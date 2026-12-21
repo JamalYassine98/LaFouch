@@ -171,36 +171,41 @@ def _andamento(busca, robo):
     """O QUE O PC ESTÁ FAZENDO AGORA (dono 21/12 08:16–08:52: "A obra terminou?" → "Verifico e respondo", e nada era verificado — work/esbocos/
     fala-acao, parte 2): os pedidos que o PC está trabalhando, o passo de cada um e os olhos que estão trabalhando — os MESMOS dados que já
     alimentam as câmeras e o balão do app (central/trabalho: _RODANDO, passo, _olhos_do_argus) — e como terminaram os últimos (o registro
-    trabalho.log da caixa). Só no corpo do PC, onde o plantão roda os trabalhos; fora dele (a nuvem) não há o que ler: None. No lugar do
-    "andamento das sessões" (pede_stella._andamento: lia docs/status/sessoes, das sessões que acabaram em 20/12, e só entrava quando a frase
-    tinha certas palavras)."""
+    trabalho.log da caixa; dos 3 mais novos, o que o pedido contou ao dono). Só no corpo do PC, onde o plantão roda os trabalhos; fora dele (a
+    nuvem) não há o que ler: None. No lugar do "andamento das sessões" (pede_stella._andamento: lia docs/status/sessoes, das sessões que
+    acabaram em 20/12, e só entrava quando a frase tinha certas palavras).
+    O FORMATO É O DO SABER (bibliotecaria.sabe: as peças separadas por " | "): cada peça é UMA frase que se lê sozinha — o último pedido
+    primeiro (21/12 09:14, na mesa: com tudo numa peça só, em linhas, o Intelecto copiava a 1ª linha, "nenhum trabalho rodando", e
+    respondia isso a "o último pedido deu certo?")."""
     T = sys.modules.get('trabalho')
     if T is None or os.environ.get('STELLA_TRABALHO'): return None
     import time
     nome = lambda x: 'a Stella' if x == casa.STELLA else 'o Argus' if x == 'ARGUS' else 'a ' + str(x)
+    so = lambda t, n: ' '.join(str(t or '').split())[:n]
     agora = []
     for e in list(T._RODANDO.values()):
         if 'log' not in e: continue
         for p in e.get('P') or [e.get('p') or {}]:
             if not p.get('id') or p['id'] in (e.get('feitos') or set()): continue
-            agora.append('- %s trabalha no pedido "%s" desde %s — agora: %s' % (nome(p.get('papel')), ' '.join(str(p.get('tarefa') or '').split())[:140],
+            agora.append('agora %s trabalha no pedido "%s", desde %s; o passo: %s' % (nome(p.get('papel')), so(p.get('tarefa'), 140),
                          time.strftime('%H:%M', time.localtime(e.get('t') or time.time())), T.passo(p['id'], p.get('papel'))))
-        for o, d in T._olhos_do_argus(e).items(): agora.append('- o olho %s trabalha: %s' % (o, ' '.join(str(d).split())[:100]))
+        for o, d in T._olhos_do_argus(e).items(): agora.append('agora o olho %s trabalha: %s' % (o, so(d, 100)))
     fim, vistos = [], set()
     try: L = open(casa.pc_central('trabalho.log'), encoding='utf-8', errors='ignore').read().splitlines()[-200:]
     except OSError: L = []
     for l in reversed(L):   # o mais novo primeiro; de cada pedido, a última linha (o estado em que ficou)
         m = re.match(r'(\d\d/\d\d) (\d\d:\d\d):\d\d trabalho (\S+) → (\w+)', l)
-        if not m or m.group(3) in vistos: continue
+        if not m or m.group(3) in vistos or m.group(4) == 'rodando': continue
         vistos.add(m.group(3)); o_que = ''
-        if len(fim) < 3 and m.group(4) != 'rodando':   # dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
+        if len(fim) < 3:   # dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
             try:
                 r = T.resultado(casa.raiz(), {'id': m.group(3), 'papel': m.group(3).split('-')[0].upper()}) or {}
-                v = sys.modules.get('vigia'); o_que = ' '.join(str(v.para_o_dono(r.get('resumo')) if v else r.get('resumo') or r.get('motivo') or '').split())[:200]
+                v = sys.modules.get('vigia'); o_que = so(v.para_o_dono(r.get('resumo')) if v else r.get('resumo') or r.get('motivo'), 200)
             except Exception: o_que = ''
-        fim.append('- %s às %s: %s%s' % (m.group(3), m.group(2), {'pronto': 'terminou', 'erro': 'parou com erro', 'parado': 'foi parado', 'rodando': 'está rodando'}.get(m.group(4), m.group(4)), (' — ' + o_que) if o_que else ''))
-        if len(fim) >= 6: break
-    return (('Trabalhando agora no PC:\n' + '\n'.join(agora)) if agora else 'Nenhum trabalho rodando agora no PC.') + ('\nOs últimos pedidos:\n' + '\n'.join(fim) if fim else '')
+        fim.append('%s (às %s) %s%s' % ('o último pedido terminado' if not fim else 'o pedido antes dele' if len(fim) == 1 else 'um pedido de antes', m.group(2),
+                   {'pronto': 'deu certo', 'erro': 'parou com erro', 'parado': 'foi parado'}.get(m.group(4), m.group(4)), (': ' + o_que) if o_que else ''))
+        if len(fim) >= 5: break
+    return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 
 
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
