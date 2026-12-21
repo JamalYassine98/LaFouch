@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "implementar o balão pensando (aprovado 21/12 00:56): app (laboratório), ponte do PC e a regra da nuvem de teste",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "tools/regras-teste.py",
+  "src/nucleo/chat-unico.js"
+ ],
  "ultimas": [
   {
    "t": 1797825330.4321306,

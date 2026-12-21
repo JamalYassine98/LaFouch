@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar o balão pensando (aprovado 21/12 00:56): app (laboratório), ponte do PC e a regra da nuvem de teste | work/stella/central/ponte_stella.py, tools/regras-teste.py, src/nucleo/chat-unico.js |
 
 ## Fila
 
