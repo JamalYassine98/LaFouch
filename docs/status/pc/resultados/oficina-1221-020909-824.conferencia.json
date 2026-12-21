@@ -1,0 +1,10 @@
+{
+ "pedido": "oficina-1221-020909-824",
+ "olho": "OFICINA",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o sonnet NÃO confirmou os números (150, 266, 281, 298, 300, 40, 8)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "sonnet"
+}

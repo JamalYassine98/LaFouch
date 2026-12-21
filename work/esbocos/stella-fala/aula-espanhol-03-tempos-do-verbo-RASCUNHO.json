@@ -1,0 +1,36 @@
+{
+ "_sobre": "RASCUNHO (21/12/2026, Stella, pedido do dono 'as suas aulas'; NÃO está na base, espera a leitura do dono). Aula 3 de espanhol: os três tempos do verbo (presente, pasado, futuro), no modelo da aula 2 (02-artigo): definição curta, cada tempo mostrado em frases, método, prova e prova paralela de 12 frases. Baseada no rascunho 'estudo-tempos-verbais-es-pt.md' e no pedido do dono de incluir o 'vos hablás' e o passado do dia a dia do Paraguai. Ficou de fora de propósito, para aulas seguintes: imperfecto, subjuntivo, condicional, conjugações completas e irregulares.",
+ "aula": "los tiempos del verbo",
+ "livro": "LOS TIEMPOS DEL VERBO (presente, pasado, futuro)\nEl verbo dice qué hace alguien. El tiempo del verbo dice CUÁNDO: ahora, antes o después.\nHay tres tiempos: presente (ahora), pasado (ya ocurrió) y futuro (todavía no ocurre).\nVea cada tiempo en frases:\n- presente: \"yo hablo\", \"vos hablás\" (así se dice en Paraguay y en el Río de la Plata), \"ella habla\", \"nosotros hablamos\". \"ella compra un estuche\" → presente.\n- pasado: \"hablé\", \"hablaste\", \"habló\", \"hablamos\". \"ayer hablé con el técnico\" → pasado. \"el pedido llegó temprano\" → pasado. \"ya envié la caja\" → pasado.\n- futuro: \"hablaré\", \"hablarás\", \"hablará\", o con \"ir a\": \"voy a hablar\", \"va a llegar\". \"mañana hablaré con el proveedor\" → futuro. \"el pedido va a llegar mañana\" → futuro.\nPistas: \"ayer\", \"anoche\" y \"ya\" suelen acompañar el pasado; \"mañana\" y \"la semana que viene\" suelen acompañar el futuro. Pero la pista no manda: manda el verbo.\nCuidado: a veces el presente habla de después (\"la semana que viene vendemos más\"). En esta aula, si la frase habla de después, la respuesta es futuro.\nCuidado: \"ir a\" + verbo es futuro (\"voy a pedir\"). \"voy a la tienda\" es presente.\nMétodo: busque el verbo conjugado, mire su forma y diga el tiempo. Si la frase no tiene verbo o no sabe decir, escriba \"duvida\".",
+ "pedido": "¿En qué tiempo está el verbo de esta frase?\nEn \"tiempo\": escriba solo una de estas tres palabras: presente, pasado o futuro.\nSi la frase no tiene ningún verbo: deje \"tiempo\" vacío y escriba en \"duvida\": no encontré verbo.\nSi no sabe decir el tiempo: escriba en \"duvida\" la palabra del verbo.\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {"type": "object", "required": ["tiempo", "duvida"], "additionalProperties": false, "properties": {"tiempo": {"type": "string", "enum": ["presente", "pasado", "futuro", ""]}, "duvida": {"type": "string", "maxLength": 140}}},
+ "prova": [
+  {"frase": "yo hablo con la clienta", "gabarito": {"tiempo": "presente", "duvida": ""}},
+  {"frase": "ayer hablé con el técnico", "gabarito": {"tiempo": "pasado", "duvida": ""}},
+  {"frase": "mañana hablaré con el proveedor", "gabarito": {"tiempo": "futuro", "duvida": ""}},
+  {"frase": "vos hablás muy rápido", "gabarito": {"tiempo": "presente", "duvida": ""}},
+  {"frase": "el pedido llegó temprano", "gabarito": {"tiempo": "pasado", "duvida": ""}},
+  {"frase": "el pedido va a llegar mañana", "gabarito": {"tiempo": "futuro", "duvida": ""}},
+  {"frase": "ella compra un estuche", "gabarito": {"tiempo": "presente", "duvida": ""}},
+  {"frase": "compramos las lentes ayer", "gabarito": {"tiempo": "pasado", "duvida": ""}},
+  {"frase": "la semana que viene vendemos más", "gabarito": {"tiempo": "futuro", "duvida": ""}},
+  {"frase": "ya envié la caja", "gabarito": {"tiempo": "pasado", "duvida": ""}},
+  {"frase": "necesito una cita", "gabarito": {"tiempo": "presente", "duvida": ""}},
+  {"frase": "voy a pedir un recibo", "gabarito": {"tiempo": "futuro", "duvida": ""}}
+ ],
+ "paralela": [
+  {"frase": "el cliente pide un recibo", "gabarito": {"tiempo": "presente"}},
+  {"frase": "pedí el recibo ayer", "gabarito": {"tiempo": "pasado"}},
+  {"frase": "mañana pediré el recibo", "gabarito": {"tiempo": "futuro"}},
+  {"frase": "vos mirás el stock", "gabarito": {"tiempo": "presente"}},
+  {"frase": "miramos el stock anoche", "gabarito": {"tiempo": "pasado"}},
+  {"frase": "van a mirar el stock después", "gabarito": {"tiempo": "futuro"}},
+  {"frase": "Titan revisa las cuentas", "gabarito": {"tiempo": "presente"}},
+  {"frase": "Titan revisó las cuentas", "gabarito": {"tiempo": "pasado"}},
+  {"frase": "Titan va a revisar las cuentas", "gabarito": {"tiempo": "futuro"}},
+  {"frase": "abro la tienda a las ocho", "gabarito": {"tiempo": "presente"}},
+  {"frase": "abrí la tienda temprano", "gabarito": {"tiempo": "pasado"}},
+  {"frase": "abriré la tienda el lunes", "gabarito": {"tiempo": "futuro"}}
+ ],
+ "respondido": []
+}

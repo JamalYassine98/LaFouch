@@ -8,15 +8,20 @@
  "comeco": "2026-12-21 02:09:39",
  "onde": "pc",
  "argus": [
-  "stella-1221-020938-853"
+  "stella-1221-020938-853",
+  "oficina-1221-020909-824"
  ],
  "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
  "sessao": "continua (8 vezes nesta conversa)",
  "modelo": "sonnet",
  "peso": "normal",
  "motores": {
-  "stella-1221-020938-853": "sonnet"
+  "stella-1221-020938-853": "sonnet",
+  "oficina-1221-020909-824": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Senhor, preparei a aula 3 de espanhol, \"os tempos do verbo\", para o senhor ler e corrigir. Ela segue o modelo da aula do artigo:\n- Define o verbo e os três tempos: presente, passado e futuro.\n- Mostra cada tempo em frases, com o \"vos hablás\" do Paraguai e o passado do dia a dia (\"ya envié la caja\").\n- Traz 12 frases de prova e 12 de prova paralela, todas minhas e novas.\n- Dá a pista do \"ayer\" e do \"mañana\", mas diz que quem manda é o verbo.\n\nDeixei de fora de propósito o imperfecto, o subjuntivo, o condicional e as conjugações completas, para as próximas aulas. Uma dúvida minha: \"la semana que viene vendemos más\" está como futuro, porque a frase fala de depois. O senhor concorda? Ela ainda não está na escola, só vai quando o senhor aprovar.\nARQUIVO{work/esbocos/stella-fala/aula-espanhol-03-tempos-do-verbo-RASCUNHO.json}\n— TÉCNICO: Criei `work/esbocos/stella-fala/aula-espanhol-03-tempos-do-verbo-RASCUNHO.json`. Ele tem as chaves da aula 2 (`_sobre`, `aula`, `livro`, `pedido`, `formulario`, `prova`, `paralela`, `respondido`), e o JSON abre com 12 + 12 frases. O formulário tem `tiempo` (enum presente/pasado/futuro) e `duvida`. Não mexi em `base/espanhol/`, não rodei treina nem prova, e a aula não foi testada em placa. Falta o dono ler e corrigir. Depois: renomear para `03-…json` em `base/espanhol`, entrar no main e pedir a prova pela escola (`estuda.py prova espanhol 03`). Interpretei \"as suas aulas\" como a aula 3 de espanhol que ficou combinada. Se ele quis outra coisa, é só dizer.",
+ "fim": "2026-12-21 02:11:56",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
