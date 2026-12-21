@@ -1,0 +1,24 @@
+{
+ "id": "stella-1221-023126-685",
+ "papel": "STELLA",
+ "quem": "STELLA",
+ "commit": "568653c51663c3e40a41557089a4604589302097",
+ "ramo": "pc/stella/stella-1221-023126-685",
+ "pedido_em": "2026-12-21 02:31:26",
+ "comeco": "2026-12-21 02:32:30",
+ "onde": "pc",
+ "argus": [
+  "argus-1221-023130-155",
+  "stella-1221-023126-685"
+ ],
+ "continua": "42219942-9fde-48fc-8a2f-5bd13d8280a2",
+ "sessao": "continua (10 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "simples",
+ "motores": {
+  "argus-1221-023130-155": "sonnet",
+  "stella-1221-023126-685": "sonnet"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
