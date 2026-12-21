@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o mapa anda pela lógica do dono (20/12 23:40): o laboratório (ramo do Teste) tem o mapa dele e recebe as alterações; o mapa do oficial muda quando o laboratório vai para o oficial",
+ "arquivos": [
+  "docs/APP-MAPA.md"
+ ],
  "ultimas": [
   {
    "t": 1797820393.2810585,

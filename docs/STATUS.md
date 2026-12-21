@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o mapa anda pela lógica do dono (20/12 23:40): o laboratório (ramo do Teste) tem o mapa dele e recebe as alterações; o mapa do oficial muda quando o laboratório vai para o oficial | docs/APP-MAPA.md |
 
 ## Fila
 
