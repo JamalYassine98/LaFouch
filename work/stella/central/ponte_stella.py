@@ -216,6 +216,10 @@ CORPO = tuple(casa.CORPOS)   # os robôs que têm corpo — a lista da casa, uma
 
 
 ACORDA = globals().get('ACORDA') or threading.Event()   # a escuta avisou: a volta da ponte começa agora (laco)
+# AS MÃOS ACORDAM POR LÓGICA (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA, não por TEMPO"): a escuta ao vivo (presenca.mjs) diz
+# quando o celular respondeu uma ordem ('respostas') ou a sala acabou ('sala_fim'); quem espera uma ordem (aparelho.no_comodo, pelo
+# vigia) dorme até a vez mudar — v = quantas vezes algo mudou; fim = por que a sala do corpo acabou ('' = viva)
+MAOS = globals().get('MAOS') or {'v': 0, 'fim': '', 'sala': '', 'cond': threading.Condition()}
 
 
 def _pres(robo='argus'):
@@ -236,6 +240,13 @@ def _ouve(p, P, log):
             P['ouvindo'] = o['ouvindo'] is True
             if o.get('pedidos'): P['ha'] = True; ACORDA.set()   # há pedido novo: a ponte busca JÁ (não espera a volta)
         if 'erro' in o and o['erro'] != P['erro']: P['erro'] = o['erro']; log('presença: ' + o['erro'][:200])   # cada erro uma vez só
+        if 'ordens' in o and o.get('sala') == MAOS['sala']:   # alguém na sala mandou uma ordem (o Claudinho na mesa): o app do dono lê a sala agora
+            try: sinal({'para': 'argus'}, cracha('argus'), log)
+            except Exception as e: log('o sinal das ordens (segue): %s' % str(e)[:120])
+        if ('respostas' in o or 'sala_fim' in o) and o.get('sala') == MAOS['sala']:   # o celular respondeu, ou a sala do corpo acabou: quem espera acorda
+            with MAOS['cond']:
+                if 'sala_fim' in o: MAOS['fim'] = str(o['sala_fim'])[:120]; log('mãos: a sala %s acabou (%s)' % (o['sala'], MAOS['fim']))
+                MAOS['v'] += 1; MAOS['cond'].notify_all()
     P['presente'] = P['ouvindo'] = False
 
 
@@ -250,29 +261,23 @@ def presenca(log, passe_atual, robo='argus', inicia=None):
         import threading; threading.Thread(target=_ouve, args=(p, P, log), daemon=True).start()
     if passe_atual != P['passe']:
         p.stdin.write(json.dumps({'token': passe_atual}) + '\n'); p.stdin.flush(); P['passe'] = passe_atual
+        if MAOS['sala'] and robo == 'argus': p.stdin.write(json.dumps({'sala': MAOS['sala']}) + '\n'); p.stdin.flush()   # o Node novo volta a ouvir a sala do corpo
 
 
-def retoma(CX, log, abre=None, liga=None, agora=time.time):
+def retoma(CX, log, abre=None, liga=None):
     """O CORPO SOBREVIVE AO PC RELIGAR (dono 06/12 22:52: "o Argus começou a me ignorar" — a Stella religou às 22:48 e o vigia, que só
-    nasce do pedido sala_entra do celular, não voltou). A verdade é a própria sala: se a última sala do corpo continua 'ligada' e a
-    batida dele parou (ninguém está lá), o corpo do Argus volta sozinho."""
+    nasce do pedido sala_entra do celular, não voltou). POR LÓGICA (dono 21/12 18:08, sem batida nem prazo): a última sala do corpo
+    (vigia.ultima) sem o corpo vivo nesta ponte (vigia.vivo) e não marcada como acabada → entra; a própria sala diz se acabou ou recusa —
+    aí fica marcada e só um sala_entra novo (a sala que o app abrir) a desmarca."""
     import vigia
-    cod = vigia.ultima(CX); bat = vigia.bate_arq(CX, cod)
-    try: b = json.load(open(bat, encoding='utf-8'))
-    except Exception: b = {}
-    if b.get('fechada') or not (cod.isdigit() and len(cod) == 6) or agora() - b.get('batida', 0) < 30: return False
-    if vigia.vivo(cod): return False   # o vigia está na mesa (só ocupado): entrar de novo abriria outra geração do crachá e derrubaria ele e as mãos
-    json.dump({'codigo': cod, 'batida': agora()}, open(bat, 'w'))   # uma tentativa por vez (a próxima, só se a batida parar de novo)
+    u = vigia.ultima(CX); cod = str(u.get('codigo', ''))
+    if u.get('fechada') or not (cod.isdigit() and len(cod) == 6) or vigia.vivo(cod): return False
+    fecha = lambda: json.dump({'codigo': cod, 'fechada': True}, open(vigia.ultima_arq(CX), 'w'))
     S = (abre or vigia.abre_sala)(cod)
     try: S.entra()
-    except SystemExit as e:   # a sala recusou: código vencido/de mesa fechada = acabou (cada tentativa conta como 'código errado' e trancava a sala de todos por 10 min)
-        if 'bloqueado' in str(e): json.dump({'codigo': cod, 'batida': agora() + 900}, open(bat, 'w'))   # trancada: espera 15 min, nem pergunta
-        elif 'código' in str(e): json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w'))
-        raise
-    d = S.sala() or {}
-    if d.get('estado') != 'ligada':   # a mesa acabou (a sala diz; ela não tem prazo): não se tenta mais (a próxima nasce do sala_entra)
-        json.dump({'codigo': cod, 'batida': agora(), 'fechada': True}, open(bat, 'w')); return False
-    log('a mesa %s continua aberta: o Argus volta sozinho' % cod)
+    except SystemExit: fecha(); raise   # a sala recusou (vencida, parada, trancada): não se tenta mais — cada tentativa contava como "código errado"
+    if (S.sala() or {}).get('estado') != 'ligada': fecha(); return False   # a sala acabou (ela diz)
+    log('a sala %s continua aberta: o corpo do Argus volta sozinho' % cod)
     (liga or vigia.liga)(cod, CX)
     return True
 
@@ -313,15 +318,12 @@ def atende(CX, doc, liga=None):
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
     if a != 'estuda':   # o dono mexeu na Central (o 'estuda' pode vir de uma sessão): está trabalhando — o estudo sozinho espera
         import dono; dono.falou(CX, 'central')
-    if a == 'sala_entra':   # o app abriu a sala do corpo: um vigia só por sala (a batida dele diz se já está lá)
+    if a == 'sala_entra':   # o app abriu a sala do corpo: um corpo só por sala (a linha dele diz se já está lá)
         d = doc.get('dados') or {}; cod = str(d.get('codigo', ''))
-        if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a mesa já acabou, a própria sala recusa a entrada
-        import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True); bat = vigia.bate_arq(CX, cod)
-        json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a mesa mais nova manda: o vigia de uma mesa antiga sai sozinho
-        try: b = json.load(open(bat, encoding='utf-8'))
-        except Exception: b = {}
-        if vigia.vivo(cod) or (b.get('codigo') == cod and time.time() - b.get('batida', 0) < 15): return json.dumps({'vigia': 'já estava'})
-        json.dump({'codigo': cod, 'batida': time.time()}, open(bat, 'w'))
+        if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a sala já acabou, ela mesma recusa a entrada
+        import vigia; os.makedirs(os.path.join(CX, 'sala'), exist_ok=True)
+        json.dump({'codigo': cod}, open(vigia.ultima_arq(CX), 'w'))   # a sala mais nova manda (e desmarca a acabada): o corpo de uma sala antiga sai sozinho
+        if vigia.vivo(cod): return json.dumps({'vigia': 'já estava'})
         (liga or vigia.liga)(cod, CX)   # o CORPO do Argus (o vigia: mãos e olhos, sem conversa)
         return json.dumps({'vigia': 'ligado'})
     if a == 'pausar':
@@ -626,8 +628,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     video = intelecto_.VIDEO_DONO.search(texto)
     if mv is not None and not foto and (video or intelecto_.VE_DONO.search(texto)) and not vigia.mandou_mexer(texto):   # A SUA TELA AO VIVO (aprovada 13/12): o que ele vê vai ao cérebro
         import queue as _q; volta = _q.Queue(); mv.put(({'faz': 've_video' if video else 've_dono'}, volta))
-        try: q = volta.get(timeout=150 if video else 90)   # na 1ª vez o Android pergunta ao dono ("Começar a gravar?")
-        except _q.Empty: q = {}
+        q = volta.get()   # sem prazo (21/12: por lógica): a mão sempre responde — a tela, o erro, ou que o corpo saiu; o "Começar a gravar?" é do dono
         q = q if isinstance(q, dict) else {'erro': str(q)}
         pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); marca_ = doc.get('_id') or int(time.time())
         if q.get('momentos'):   # a Visão achou: só as fotos desses momentos (antes · o momento · depois), no máximo 2 momentos

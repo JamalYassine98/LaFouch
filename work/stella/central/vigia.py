@@ -17,13 +17,12 @@ def vivo(codigo):
     th = ATIVO.get(str(codigo)); return bool(th and th.is_alive())
 
 
-def bate_arq(CX, cod): return os.path.join(CX, 'sala', 'vigia-%s.json' % cod)   # a batida de UM vigia (uma por mesa: nunca se pisam)
-def ultima_arq(CX): return os.path.join(CX, 'sala', 'ultima.json')   # a mesa mais nova que chamou o Argus (o sala_entra)
+def ultima_arq(CX): return os.path.join(CX, 'sala', 'ultima.json')   # a sala mais nova do corpo {codigo, fechada?} (o sala_entra a escreve)
 
 
-def ultima(CX):
-    try: return str(json.load(open(ultima_arq(CX), encoding='utf-8')).get('codigo', ''))
-    except Exception: return ''
+def ultima(CX):   # → {codigo, fechada?} ou {}
+    try: return json.load(open(ultima_arq(CX), encoding='utf-8'))
+    except Exception: return {}
 
 
 def abre_sala(codigo):
@@ -31,12 +30,11 @@ def abre_sala(codigo):
     return A.SalaNuvem(codigo, sessao=QUEM)
 
 
-def _olhos(pedidos, prazo=5):
-    """o que está na tela do aparelho DELE agora (aparelho.olha, pela mesma fila das mãos): (tela, [textos]) ou (None, [])."""
+def _olhos(pedidos):
+    """o que está na tela do aparelho DELE agora (aparelho.olha, pela mesma fila das mãos): (tela, [textos]) ou (None, []). Sem prazo: a mão
+    sempre responde — o que viu, o erro, ou que o corpo saiu (aparelho.na_mesa) — 21/12, "POR LÓGICA não por TEMPO"."""
     import queue
-    volta = queue.Queue(); pedidos.put(({'faz': 'olha'}, volta))
-    try: r = volta.get(timeout=prazo)
-    except queue.Empty: return None, []
+    volta = queue.Queue(); pedidos.put(({'faz': 'olha'}, volta)); r = volta.get()
     return (r.get('tela'), r.get('textos') or []) if isinstance(r, dict) else (None, [])
 
 
@@ -102,12 +100,6 @@ def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
     if not mandou and not ANUNCIA.search(texto or ''): return texto
     if sem_maos: return 'Não toquei, senhor: o meu aparelho não abriu agora.'   # as mãos: o cômodo pela sala, o aparelho do olho na câmera ou o DELE (aparelho.abre); sem nenhum, só se o aparelho falhou
     return nao_toquei(mensagem, quis, textos)
-
-
-def maos_espera(g):
-    """quanto esperar as mãos num gesto (dono 14/12): o "vem" espera o "Pode" do dono (aparelho.VEM_ESPERA); andar até uma tela tem vários
-    toques (e o toque num nome de tela anda até ela). Até 14/12 eram 20 s para tudo: o "vem" sempre "não respondeu a tempo"."""
-    return 70 if (g or {}).get('faz') == 'vem' else 60
 
 
 def nao_toquei(mensagem, acao, textos):
@@ -406,16 +398,13 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if rp.get('acao') and len(acoes) > 1:   # B2: os passos em ordem, cada um conferido; o "Feito" só quando todos deram
             import queue
             def um(g):
-                volta = queue.Queue(); pedidos.put((g, volta))
-                try: return volta.get(timeout=maos_espera(g))
-                except queue.Empty: return 'não achei: as minhas mãos não responderam a tempo'
+                volta = queue.Queue(); pedidos.put((g, volta)); return volta.get()   # a mão sempre responde (o feito, o erro, ou que o corpo saiu)
             rp['resultado'], _, rp['passos'] = executa(acoes, um); rp['acao'] = acoes
             if any((a or {}).get('faz') == 'vem' for a in acoes): um({'faz': 'sai'})   # foi à tela do dono para estes passos: terminou, devolve a vez
             diz(rp['resultado'])
         elif rp.get('acao'):   # o cérebro pediu um gesto: o aparelho DELE faz e ele conta o que aconteceu
             import queue; volta = queue.Queue(); pedidos.put((rp['acao'], volta))
-            try: res_ = volta.get(timeout=maos_espera(rp['acao'])); rp['resultado'] = ('Feito: %s.' if deu(res_) else 'Não deu, senhor: %s.') % res_   # o "Feito" só quando deu (o mesmo deu dos vários passos)
-            except queue.Empty: rp['resultado'] = 'Tentei, senhor, mas as minhas mãos não responderam a tempo.'
+            res_ = volta.get(); rp['resultado'] = ('Feito: %s.' if deu(res_) else 'Não deu, senhor: %s.') % res_   # o "Feito" só quando deu (o mesmo deu dos vários passos)
             diz(rp['resultado'])
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
@@ -476,28 +465,35 @@ def ao_dono(frase):
     return 'Senhor, ' + frase[:1].lower() + frase[1:]
 
 
-def vigia(S, CX, log, tok=None):
-    """O CORPO na sala até ela acabar (ou uma sala nova do dono chegar: aparelho.na_mesa manda a mão velha parar — um corpo só): a batida
-    (a ponte sabe que ele está lá) e as MÃOS (a fila que o chat usa para pedir um gesto ou a tela: aparelho.fila → a da sala). Não conversa."""
+def vigia(S, CX, log):
+    """O CORPO na sala até ela acabar (ou uma sala nova do dono chegar: aparelho.na_mesa manda a mão velha parar — um corpo só): as MÃOS (a
+    fila que o chat usa para pedir um gesto ou a tela: aparelho.fila → a da sala). Não conversa. TUDO POR LÓGICA (dono 21/12 18:08–18:10:
+    "eu quero que as ordens sejam disparadas POR LÓGICA não por TEMPO" · "elimine tudo"): sem batida de relógio — a ponte sabe que o corpo
+    está vivo pela linha dele (vivo); a escuta ao vivo do PC (presenca.mjs) avisa quando o celular responde e quando a sala acaba
+    (ponte_stella.MAOS), e é por isso que a ordem acorda (S.espera) e que o corpo sai."""
     if not getattr(S, 'porta', None): log('vigia: esta sala não tem porta para as mãos; o corpo não entra'); return
-    pasta = os.path.join(CX, 'sala'); os.makedirs(pasta, exist_ok=True); bat = bate_arq(CX, getattr(S, 'codigo', ''))
+    import ponte_stella as P_, queue
+    if not P_._pres(QUEM.lower()).get('proc'): log('vigia: sem a escuta ao vivo aqui (presenca.mjs) o corpo não entra — esperar o celular seria relógio'); return
     if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou: um crachá só
+    M = P_.MAOS; cod = getattr(S, 'codigo', '')
+    with M['cond']: M['sala'], M['fim'] = cod, ''
+    p = P_._pres(QUEM.lower())['proc']; p.stdin.write(json.dumps({'sala': cod}) + '\n'); p.stdin.flush()   # a escuta passa a ouvir esta sala
+    def espera(v):   # dorme até algo mudar na sala (v = a vez que quem espera viu) → '' (mudou: olhe de novo) ou o motivo de a sala ter acabado
+        with M['cond']:
+            M['cond'].wait_for(lambda: M['v'] != v or M['fim'] or M['sala'] != cod)
+            return M['fim'] or ('outra sala' if M['sala'] != cod else '')
+    S.vez, S.espera = (lambda: M['v']), espera
+    # O APP SÓ LÊ AS ORDENS QUANDO HÁ ORDEM: a escuta ao vivo vê cada ordem nova na sala (a do corpo e a do Claudinho) e a ponte marca o
+    # sinal do Argus (ponte_stella._ouve → sinal) — o app o escuta
     log('vigia: o corpo do Argus entrou na sala')
-    para = threading.Event()
-    def pulsa():   # a BATIDA é do relógio, não das mãos: um gesto longo (o "vem" esperando o Pode) não faz o corpo parecer abandonado
-        while not para.is_set():
-            try: json.dump({'codigo': getattr(S, 'codigo', ''), 'batida': time.time()}, open(bat, 'w'))
-            except Exception: pass
-            para.wait(5)
-    threading.Thread(target=pulsa, daemon=True).start()
-    # O APP SÓ LÊ AS ORDENS QUANDO HÁ ORDEM (dono 21/12, o fluxograma: "o PC acorda o app pelo SINAL, o mesmo do chat, só quando tem um gesto"):
-    # cada ordem que as mãos mandam marca o sinal do Argus (ponte_stella.sinal) — o app que espera um pedido o escuta e lê a sala na hora
-    # (tok = o crachá de onde o corpo está: o do PC pela ponte; a nuvem passa o dela — lugar.passe)
-    try: import ponte_stella as P_; S.avisa = lambda: P_.sinal({'para': QUEM.lower()}, (tok or P_.cracha)(QUEM.lower()))
-    except Exception as e: log('vigia: sem o sinal das ordens (%s) — o app lê quando volta à frente' % str(e)[:120])
-    import queue
+    para, pedidos = threading.Event(), queue.Queue()
+    def acaba():   # a sala acabou (a escuta disse) ou outra sala chegou: a mão acorda e sai
+        motivo = ''
+        while not motivo: motivo = espera(M['v'])
+        para.set(); pedidos.put(None)
+    threading.Thread(target=acaba, daemon=True).start()
     CORPO['S'] = S
-    try: maos_na_mesa(S, log, para, queue.Queue())   # roda até a sala acabar (ela diz) ou a mão de uma sala nova mandar parar
+    try: maos_na_mesa(S, log, para, pedidos)
     finally:
         para.set(); log('vigia: o corpo saiu da sala')
         if CORPO.get('S') is S: CORPO.pop('S', None)
@@ -516,16 +512,15 @@ def ao_claudinho(texto):
     if S: S.fala('%s, o senhor disse: %s' % (casa.SESSAO, texto))
 
 
-def liga(codigo, CX, log=None, abre=None, roda=None, tok=None):
-    """liga o corpo numa linha própria (no plantão do PC, ou no escritório da nuvem enquanto ele está acordado — lugar.no_escritorio).
-    Todo erro da linha fica escrito no vigia.log. tok = o crachá de onde o corpo está (vigia)."""
+def liga(codigo, CX, log=None, abre=None, roda=None):
+    """liga o corpo numa linha própria (no plantão do PC: é lá que mora a escuta ao vivo). Todo erro da linha fica escrito no vigia.log."""
     def registra(t):
         try: open(os.path.join(CX, 'sala', 'vigia.log'), 'a', encoding='utf-8').write(time.strftime('%d/%m %H:%M:%S ') + t + '\n')
         except Exception: pass
     log, abre = log or registra, abre or abre_sala
     S = abre(codigo)
     def corre():
-        try: S.entra(); roda(S, CX, log) if roda else vigia(S, CX, log, tok=tok)   # ENTRAR ANTES DE LER (06/12 18:16: sem o crachá a linha morria calada)
+        try: S.entra(); (roda or vigia)(S, CX, log)   # ENTRAR ANTES DE LER (06/12 18:16: sem o crachá a linha morria calada)
         except BaseException as e:
             log('vigia: parou com erro: %s: %s' % (type(e).__name__, str(e)[:300])); raise
     th = threading.Thread(target=corre, daemon=True); th.start(); ATIVO[codigo] = th; return th

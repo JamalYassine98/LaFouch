@@ -56,7 +56,7 @@ r = conv({'resposta': 'Peço a vez, senhor.', 'certeza': 0.9, 'acao': {'faz': 'v
 ok('o "vem" do cérebro chega às mãos (limpo: só o gesto)', r['acao'] == {'faz': 'vem'}, r)
 r = conv({'resposta': 'Indo.', 'certeza': 0.9, 'acoes': [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'sai'}]}, 'Argus, vem a minha tela e abre Despesas')
 ok('vem → vai → sai: os três passos passam, em ordem', r['acoes'] == [{'faz': 'vem'}, {'faz': 'vai', 'tela': 'Despesas'}, {'faz': 'sai'}], r)
-ok('as mãos esperam o "Pode" do dono no "vem" (não só 20 s)', vigia.maos_espera({'faz': 'vem'}) > 60 >= 20, vigia.maos_espera({'faz': 'vem'}))
+ok('as mãos esperam o "Pode" do dono sem prazo (21/12: por lógica — a mão sempre responde)', not hasattr(vigia, 'maos_espera'))
 ok('"não fui à sua tela" não conta como feito', not vigia.deu('não fui à sua tela: o senhor não tocou em "Pode"'))
 PQ = []; escada.soma = lambda q, **k: (PQ.append(q), {'resposta': {'resposta': 'Precisa do app novo, senhor.', 'certeza': 0.9}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}})[1]
 PS.conversa('Argus, consegue ver a minha tela?', 'Início', APP['Início'], [], lugar='chat', foto_de='sem_tela:precisa do app novo')
@@ -101,6 +101,8 @@ class SalaM:
     def __init__(s): s.R = {}; s.vistas = []
     def manda(s, n, o): s.vistas.append(o); s.R[n] = {'ok': False, 'erro': 'não achei'} if o.get('faz') == 'toca' and o.get('nome') == 'Ajustes' and len(s.vistas) == 1 else {'ok': True, 'tela': 'ajustes'}
     def resposta(s, n): return s.R.get(n)
-S_ = SalaM(); t_ = aparelho.no_comodo(S_, {'faz': 'toca', 'texto': 'Ajustes'}, 3)
+    def vez(s): return 0
+    def espera(s, v): return 'a prova não espera'   # (a resposta já está lá: manda a grava)
+S_ = SalaM(); t_ = aparelho.no_comodo(S_, {'faz': 'toca', 'texto': 'Ajustes'})
 ok('no cômodo: o toque em "Ajustes" fora da vista anda o caminho até a tela', t_.startswith('cheguei em') and len(S_.vistas) > 1, (t_, S_.vistas))
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

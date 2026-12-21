@@ -861,3 +861,12 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   plano no commit do trabalho (planos.guarda, estado aprovada, as palavras do dono); terminado e conferido, planos.muda → implementada (fechado:
   não volta ao fio). Conversa não vira plano. Os planos continuam só no git — nada de caminho novo na nuvem.
 
+### 9.43 · As mãos POR LÓGICA, sem relógio (dono 21/12 18:07–18:10: "Para de usar relógio" · "as ordens disparadas POR LÓGICA" · "JÁ EXISTE ESSA FUNÇÃO" · "elimine tudo")
+- A escuta ao vivo do PC (presenca.mjs) ouve a sala do corpo: {"respostas"} quando o celular responde, {"ordens"} a cada ordem nova, {"sala_fim"}
+  quando a sala acaba. A ponte (ponte_stella.MAOS) acorda quem espera; as ordens novas marcam o sinal do Argus, que o app escuta (também com a mesa aberta).
+- Saíram: a espera de 60–70 s da mão (maos_espera), a pergunta de 0,7 em 0,7 s pela resposta (25 s), a conferência da sala de 20 em 20 s, a
+  batida de 5 em 5 s e os 30 s/15 min da volta do corpo (retoma: a linha viva e a marca "acabada"), o "vem" repetido de 2 em 2 s (o app responde o
+  puxa quando o dono dá o Pode), a espera da foto da tela (o app responde o olhar depois da 1ª foto), a ronda do app de 2 em 2 s, o 1 s/10 min da
+  tela ao vivo (a foto sobe quando a tela muda) e os 2 min da vez. A mão sempre responde: o feito, o erro, ou que o corpo saiu.
+- O corpo é só do PC: a nuvem não tem a escuta (sem ela, esperar o celular seria relógio). O que ainda é relógio no resto do sistema: a lista a fazer.
+

@@ -303,13 +303,12 @@ if S:
     import vigia as V
     caso('20 o vigia entra com o nome do Argus (nunca outro)', V.abre_sala('123456').sessao == 'ARGUS')
     CX6 = os.path.join(T, 'caixa20'); os.makedirs(CX6)
-    # um vigia só: o pedido sala_entra liga o vigia uma vez; com a batida dele viva, outro pedido não liga um segundo
-    ligou = []
-    V.ATIVO.clear()
-    r1 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's1', 'dados': {'codigo': '123456'}}, liga=lambda *a: ligou.append(a)))
-    json.dump({'codigo': '123456', 'batida': time.time()}, open(V.bate_arq(CX6, '123456'), 'w'))
+    # um corpo só: o pedido sala_entra liga o vigia uma vez; com a linha dele viva (vigia.vivo), outro pedido não liga um segundo
+    ligou = []; import threading as _th
+    V.ATIVO.clear(); _ev = _th.Event()
+    r1 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's1', 'dados': {'codigo': '123456'}}, liga=lambda *a: ligou.append(a) or V.ATIVO.__setitem__('123456', _th.Thread(target=_ev.wait, daemon=True)) or V.ATIVO['123456'].start()))
     r2 = json.loads(PS.atende(CX6, {'acao': 'sala_entra', '_id': 's2', 'dados': {'codigo': '123456'}}, liga=lambda *a: ligou.append(a)))
-    caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava')
+    caso('20 sala_entra liga o vigia uma vez só', len(ligou) == 1 and r1.get('vigia') == 'ligado' and r2.get('vigia') == 'já estava'); _ev.set()
     caso('20 sala_entra é ação da ponte', 'sala_entra' in PS.ACOES_DA_PONTE)
     # 21 · CONVERSAR SEM CÓDIGO na Sala do robô e na Mesa de reunião (dono 15:41): a ponte responde pela Stella no jeito dele
     CX8 = os.path.join(T, 'caixa21'); os.makedirs(CX8); VISTO = []

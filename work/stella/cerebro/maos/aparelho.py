@@ -212,21 +212,20 @@ def faz(A, o):
 # mesa aberta, as mãos dele mexem no CÔMODO dele dentro do app do dono — as MESMAS ordens das sessões (ARGUS-nnnn pela sala, cumpridas
 # pelo tvCumpre no cômodo; o cursor é o olho dele) — e a câmera dele é esse cômodo, ao vivo, como a de todos. O navegador do PC (e o
 # vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
-VEM_ESPERA = 60   # s: quanto o Argus espera o "Pode" do dono para ir à tela dele
 
 
-def no_comodo(S, o, espera=25):
-    """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê)."""
-    import time
-    def ordem(x, prazo=espera):
-        S._n = max(getattr(S, '_n', 0), getattr(S, 'inicio', 0)) + 1; n = S._n; S.manda(n, x); t0 = time.time()
-        try: getattr(S, 'avisa', lambda: None)()   # o sinal: o app do dono lê a sala agora (vigia.vigia) — sem ele, a ordem segue igual
-        except Exception: pass
-        while time.time() - t0 < prazo:
+def no_comodo(S, o):
+    """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê).
+    POR LÓGICA (dono 21/12 18:08: "as ordens disparadas POR LÓGICA não por TEMPO"): a ordem espera a resposta do celular acordando só quando a
+    escuta ao vivo avisa que algo mudou na sala (S.espera, do vigia) — sem perguntar de tempo em tempo e sem prazo; a sala que acaba responde."""
+    def ordem(x):
+        S._n = max(getattr(S, '_n', 0), getattr(S, 'inicio', 0)) + 1; n = S._n; v = S.vez(); S.manda(n, x)   # a escuta vê a ordem e acorda o app (o sinal)
+        while True:
             r = S.resposta(n)
             if r: return r
-            time.sleep(0.7)
-        return {'ok': False, 'erro': 'o app não respondeu a tempo'}
+            fim = S.espera(v)
+            if fim: return {'ok': False, 'erro': 'a sala acabou (%s)' % fim}
+            v = S.vez()
     def olha_():
         r = ordem({'faz': 'coleta', 'modo': 'retrato'}); c = r.get('coleta') or {}; nomes = []
         for p in c.get('pecas') or []:
@@ -237,25 +236,17 @@ def no_comodo(S, o, espera=25):
     if faz_ == 'olha': return olha_()
     # A TELA DO DONO (14/12, aprovado: "um olho por vez"): o Argus vai como as sessões vão — PEDE a vez ('puxa'; o dono vê "Posso ir até a
     # sua tela? · Pode ›") e, com o sim dele e a tela livre, as ordens seguintes (as mesmas) são cumpridas NA TELA DELE; 'sai' devolve
-    if faz_ == 'vem':
-        t0 = time.time()
-        while time.time() - t0 < VEM_ESPERA:
-            r = ordem({'faz': 'puxa'})
-            if r.get('ok'): return 'cheguei na sua tela (%s)' % r.get('tela', '')
-            time.sleep(2)
-        return 'não fui à sua tela: o senhor não tocou em "Pode" (ou outro olho está nela)'
+    if faz_ == 'vem':   # o "Pode" do dono é a resposta: o app responde a ordem puxa quando ele toca (ou recusa) — nada de repetir de tempo em tempo
+        r = ordem({'faz': 'puxa'})
+        return ('cheguei na sua tela (%s)' % r.get('tela', '')) if r.get('ok') else 'não fui à sua tela (%s)' % r.get('erro')
     if faz_ == 'sai': r = ordem({'faz': 'solta'}); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
     if faz_ == 've_dono':   # A SUA TELA AO VIVO (aprovada 13/12): o quadro de agora (o celular tira a cada mudança; sem mudança, o último vale).
-        t0 = time.time(); r = ordem({'faz': 'olhar'}, 75)   # na 1ª vez o Android pergunta ao dono: o tempo de ele tocar em "Começar"
+        r = ordem({'faz': 'olhar'})   # o app responde DEPOIS de a 1ª foto da tela subir (TV_FAZ.olhar): a foto já está lá
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não respondeu'}
-        while time.time() - t0 < 5:
-            b = S.baixa(r['foto'], desde=t0 - 1)
-            if b: return {'jpg': b}
-            time.sleep(0.5)
-        b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela ainda não chegou'}
+        b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela não chegou'}
     if faz_ == 've_video':   # os últimos 20 s em vídeo → a Visão marca (piscou/travou/apagou, sem IA) → só as fotos desses momentos
-        r = ordem({'faz': 'olhar'}, 75)
-        if r.get('ok'): r = ordem({'faz': 'video'}, 60)
+        r = ordem({'faz': 'olhar'})
+        if r.get('ok'): r = ordem({'faz': 'video'})
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não mandou o vídeo'}
         b = S.baixa(r['foto'])
         if not b: return {'erro': 'o vídeo não chegou'}
@@ -278,7 +269,7 @@ def no_comodo(S, o, espera=25):
     alvo = str((o or {}).get('texto') or '').strip()
     if faz_ != 'toca' or not alvo: return 'não entendi o gesto pedido'
     r = ordem({'faz': 'toca', 'nome': alvo})
-    if not r.get('ok') and _e_tela(alvo): return no_comodo(S, {'faz': 'vai', 'tela': alvo}, espera)   # o nome é de uma tela: anda até ela (_e_tela)
+    if not r.get('ok') and _e_tela(alvo): return no_comodo(S, {'faz': 'vai', 'tela': alvo})   # o nome é de uma tela: anda até ela (_e_tela)
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 
 
@@ -456,32 +447,26 @@ _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' das mãos mais novas · quem → 
 
 
 def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
-    """AS MÃOS DO ARGUS NA SALA (o laboratório aberto): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
-    no CÔMODO dele dentro do app do dono — a tela DELE, que a câmera dele mostra ao vivo; com a vez (vem/sai), na tela do dono (no_comodo).
-    Roda até a sala acabar ou para.is_set(). (14/12, a limpeza da mesa velha: o navegador de cada sessão no PC com a câmera da Reunião saiu —
-    a Reunião não existe mais e o app não pede mais esse vídeo; o navegador do PC do Argus é o corpo dele: abre/pede.)"""
-    import time
-    velho = _ATIVOS.get(quem)   # UMA mão só por quem (06/12 22:21): a sala nova manda a velha parar
-    if velho and velho is not para:
-        velho.set(); t0 = time.time()
-        while _VIVOS.get(quem) is velho and time.time() - t0 < 15: time.sleep(0.5)
+    """AS MÃOS DO ARGUS NA SALA (o corpo, sempre — 21/12): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
+    no CÔMODO dele dentro do app do dono — a tela DELE; com a vez (vem/sai), na tela do dono (no_comodo). POR LÓGICA (dono 21/12 18:08): a
+    mão dorme na fila até chegar um gesto ou o aviso de sair (None: a sala acabou — vigia — ou outra sala chegou, abaixo); sem relógio.
+    Quem ainda esperava na fila quando ela sai ouve que o corpo saiu: ninguém fica esperando."""
+    velho = _SALA.get(quem)
+    if velho is not None and velho is not pedidos: velho.put(None)   # UMA mão só por quem (06/12 22:21): a sala nova acorda a velha, que sai
     _ATIVOS[quem] = para; _VIVOS[quem] = para
-    if pedidos is not None: _SALA[quem] = pedidos   # as mãos dele agora são as da sala (fila)
+    _SALA[quem] = pedidos   # as mãos dele agora são as da sala (fila)
+    log('mãos: o %s está na sala pelo cômodo dele (o app do dono)' % quem)
     try:
-        log('mãos: o %s está na sala pelo cômodo dele (o app do dono)' % quem)
-        viva_em = 0
         while not para.is_set():
-            if time.time() - viva_em > 20:   # quem diz que a sala acabou é ela (a cada 20 s)
-                viva_em = time.time()
-                try: viva = (S.sala() or {}).get('estado') in ('ligada', 'esperando')
-                except SystemExit: viva = False
-                if not viva: log('mãos: a sala acabou (ela disse)'); break
-            while pedidos is not None and not pedidos.empty():
-                o, volta = pedidos.get()
-                try: volta.put(no_comodo(S, o))
-                except BaseException as e: volta.put('o toque falhou (%s)' % str(e)[:120])   # uma ordem recusada não derruba o corpo (21/12 18:02: o 403 da ordem 10000 o tirou da sala)
-            para.wait(1)
+            x = pedidos.get()
+            if x is None: break
+            o, volta = x
+            try: volta.put(no_comodo(S, o))
+            except BaseException as e: volta.put('o toque falhou (%s)' % str(e)[:120])   # uma ordem recusada não derruba o corpo (21/12 18:02)
     finally:
         if _VIVOS.get(quem) is para: _VIVOS[quem] = None
         if _SALA.get(quem) is pedidos: _SALA.pop(quem, None)
+        while not pedidos.empty():   # quem ainda esperava na fila: o corpo saiu (a resposta vem na hora, nada fica esperando)
+            x = pedidos.get_nowait()
+            if x: x[1].put('não toquei: o meu corpo saiu da sala')
     log('mãos: o %s saiu da sala' % quem)

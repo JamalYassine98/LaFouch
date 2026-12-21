@@ -150,6 +150,7 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 1
       return (!('versao' in d) || (d.versao is string && d.versao.size() <= 40)) && (!('passo' in d) || d.passo is int) && (!('total' in d) || d.total is int)
         && (!('agora' in d) || (d.agora is string && d.agora.size() <= 80)) && (!('difs' in d) || d.difs is int);
     }
+    function argusDaCasa() { return cracha() && request.auth.token.robo == 'argus'; }   // a escuta ao vivo do PC: o corpo do Argus ouve a sala (21/12)
     match /salas/{c} {
       allow create: if c.matches('^[0-9]{6}$') && aparelho()
         && request.resource.data.keys().hasAll(['uid', 'criada', 'vence', 'estado'])
@@ -157,7 +158,7 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 1
         && request.resource.data.uid == request.auth.uid && request.resource.data.criada == request.time
         && request.resource.data.vence is timestamp && request.resource.data.vence > request.time
         && request.resource.data.vence <= request.time + duration.value(1, 'h') && request.resource.data.estado == 'esperando' && painel(request.resource.data);
-      allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c));
+      allow get: if fim(resource.data) > request.time && ((aparelho() && resource.data.uid == request.auth.uid) || daSala(c) || argusDaCasa());
       // o aparelho atualiza a faixa e pode parar/terminar; quem LIGA é só a porta salaEntra (servidor). FECHAR A MESA (21/12: a sala é UMA
       // só, a do corpo do Argus; a mesa aberta é só o Claudinho dentro): o aparelho pode TIRAR alguém da sala — só tirar, nunca pôr nem mudar
       allow update: if aparelho() && resource.data.uid == request.auth.uid && fim(resource.data) > request.time
@@ -203,6 +204,9 @@ SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 1
           && (!('coleta' in request.resource.data) || request.resource.data.coleta is map)
           && (!('foto' in request.resource.data) || request.resource.data.foto == 'salas/' + c + '/fotos/' + n + '.jpg');
         allow get: if daSala(c) && daSessao(n) && viva(c);
+        // POR LÓGICA, NÃO POR TEMPO (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA" · "JÁ EXISTE ESSA FUNÇÃO"): a escuta ao vivo do PC
+        // (presenca.mjs, com o crachá do Argus) ouve as respostas da sala — a ordem acorda quando o celular responde, sem perguntar de tempo em tempo
+        allow list: if argusDaCasa() && viva(c);
       }
     }
 """
