@@ -736,3 +736,25 @@ respondeu assim. As linhas de antes de 20/12 não têm `passo` nem `pensou`.
 
 **Visto na mesma leitura, não mexido:** as 358 fichas "ordem geral" para o dono (liberar, começar, parar, perguntar se terminou…) não têm a
 marca de trabalho (`resolve.por: sessao`): respondem sozinhas com frases que afirmam ("Já estou fazendo") e o pedido não sobe à cabeça.
+
+### 9.31 · A lentidão da conversa: o que foi medido e as mudanças 1 e 2 (21/12 00:1x, CLAUDINHO — implementado, NÃO testado no app)
+
+**Medido no PC** (o registro do servidor do Intelecto, `escola/intelecto/candidatos/gemma-4-e4b/llama-server.log`, que marca cada pedido):
+uma fala de conversa levava 15–25 s assim — a 1ª leitura (o veredito) 2,5–3,4 s + o pedido do "estado de dentro" 1,1 s · uma ESPERA de 4–9 s
+com o Intelecto parado · a 2ª leitura da mesma frase (a mesa) 2,7–3,4 s + o estado 1,1 s · espera de 0,6–7 s (a bibliotecária buscando a
+ferramenta que ele pediu) · a montagem 1,5–2,6 s (duas vezes, com ferramenta). Cada pedido relê o livro inteiro (5 mil pedaços, 0,7 s): o
+servidor tem 4 vagas e cada pedido cai numa vazia. A memória sozinha (medida com uma cópia dos arquivos do PC): menos de 0,1 s por fala.
+**A espera grande** era o Argus olhando a tela do aparelho dele em TODA fala (`vigia._olhos`, até 5 s): com a mesa aberta, a ordem vai à
+sala na nuvem, o celular do dono a lê (de 2 em 2 s), recolhe a tela e devolve.
+
+**As mudanças** (dono 21/12 00:05–00:11: "não faz sentido a mesa fazer ele mais lento só por que tá aberta" · "isso é por lógica né?… o
+intelecto entende perfeitamente o que tô pedindo, não precisa de comandos" · "Concordo" · "Implementa 1 e 2"), em `central/vigia.atende`:
+1. **A tela só quando alguém a usa:** primeiro entende, depois olha. A memória respondeu → não olha; a fala segue para a escada (quem toca
+   ou confere) → olha, uma vez. A ponte só passa a tela junto com a escada (`tela=tl_ if fica_na_escada`); a cabeça não a usa.
+2. **Uma leitura só:** a leitura da mesa (`aprende.pela_mesa`) vem ANTES do veredito, e o veredito usa essa mesma leitura (`aprende.lida`
+   acha a da mesa). O que ela decide (quem responde, a quem o dono falou) só vale depois do veredito e dos comandos, como antes.
+O registro da conversa ganhou as marcas `a leitura` e `a tela` nos tempos.
+
+**Não mexido:** o pedido do "estado de dentro" (1,1 s por leitura; dono: "quero que estude com calma… pode ser coisa delicada") e o livro
+relido a cada pedido (as vagas do servidor). **Conferido** só com o Intelecto de mentira: 1 leitura e 0 olhadas quando a memória responde;
+1 olhada quando vai à escada; 0 quando vai à cabeça; as provas com as mesmas falhas de antes.

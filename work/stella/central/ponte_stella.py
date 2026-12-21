@@ -719,7 +719,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada)
     finally:
         if escada: escada.escrevendo(None)
     if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)

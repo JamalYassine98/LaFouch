@@ -151,3 +151,4 @@
 
 - [aprovada] decisão (20/12/2026 23:02 · dono) “ta, pode fazer a parte 3” · fonte: work/esbocos/quem-fala-vem-da-porta/ESBOCO.md (parte 3: o Intelecto fica sabendo quem fala)
 - [aprovada] decisão (20/12/2026 23:53 · dono) “Pode fazer, mas o motivo dele demorar é outro, antes ele fazia instantaneo” · fonte: work/stella/memoria/LEIA.md 9.30 (guardar o raciocínio do Intelecto: o formulário inteiro da leitura e da montagem, em maior.lembra) · antes: “E por que não guardamos o raciocínio dele?” · “Pois devíamos do mesmo jeito que você faz aqui”
+- [aprovada] decisão (21/12/2026 00:11 · dono) “Implementa 1 e 2, e quero que estude com calma esse estado de uso, pode ser coisa delicada” · fonte: work/stella/memoria/LEIA.md 9.31 (a lentidão: 1 a tela só quando alguém a usa · 2 a frase lida uma vez só) · antes: “a mesa aberta devia ser apenas para você claudinho vir na mesa, não faz sentido a mesa fazer ele mais lento só por que ta aberta”

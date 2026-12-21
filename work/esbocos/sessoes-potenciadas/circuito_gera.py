@@ -10,6 +10,8 @@
 # fichas-ferramenta dentro dela, a web, a aula que ela propõe, o arquivo no balão; o pedido dela espera o plantão (de minuto em minuto) e a resposta
 # volta pelas pendentes, sem passar pela junção; (7) as sessões separadas acabaram: de fora, só o Claudinho. Conferido no PC (20/12): a voz segue
 # desligada (VOZ_VERSAO vazio), o Estuda segue pausado (pausa-estuda.json) e a folha não tem registro de ter rodado (sem estudo-da-folha.json).
+# 21/12 00:1x — A LENTIDÃO, mudanças 1 e 2 (dono: "Implementa 1 e 2"): a frase é lida UMA vez (o veredito usa a leitura da mesa: vigia.atende) e a tela
+# só é olhada quando a fala vai a quem a usa — a mesa aberta não pesa mais na conversa. No desenho: os chips O DONO JULGA e VISÃO.
 # 20/12 23:xx — QUEM FALA VEM DA PORTA (aprovado 22:36, a mesa 22:41; work/esbocos/quem-fala-vem-da-porta): o pedido chega com o carimbo que a nuvem dá
 # pelo LOGIN (de: dono) e o PC o leva até o fim (ponte_stella._conversa → vigia.atende quem=); sem o carimbo de dono só a memória responde — sem
 # ordens, mãos, escada nem cabeça. Na mesa aberta a fala do dono também vai com o login dele (app v759 + a regra da sala). No desenho: o chip O TEXTO.
@@ -347,7 +349,7 @@ trilha(f'M{cx(1) + 110} {YI + 56} V{YI + 74} H{cx(0) - 26} V{YA - 16} H{cx(1) + 
 trilha(f'M{cx(1) + 170} {YI + 56} V{YI + 84} H{cx(5) + 110} V{YH + 56}', ROXO, tracejado=True)   # e quem fala: a voz (hoje o banco de erros é dela; a juntar)
 chip(cx(0), YA, CW, 56, CINZA, 'A FALA (o som)', ('pelo microfone',), 13, glow=False)
 chip(cx(1), YA, CW, 56, ROXO, 'OUVIDO · entende o que escutou', ('só gente · hoje: o celular ouve',), 13, tracejado=True)
-chip(cx(3), YA, CW, 56, ROXO, 'VISÃO · vê', ('a tela · o movimento: piscou, travou',), 13)
+chip(cx(3), YA, CW, 56, ROXO, 'VISÃO · vê', ('a tela, só quando alguém a usa',), 13)   # 21/12: ele só olha a tela quando a fala vai a quem toca ou confere (antes: em toda fala)
 chip(cx(2), YA, CW, 56, CINZA, 'O TEXTO · o carimbo da porta', ('o login diz quem fala · quem falava',), 13, glow=False)
 chip(cx(0), YB, CW, 56, ROXO, 'A CONVERSA DE MESA (20/12)', ('a leitura diz quem responde',), 13)
 # UM INTELECTO SÓ, O MAIOR (dono 15/12 12:18; os planos, A e B de 07:28): lê toda frase, sempre, em primeiro lugar — a memória nunca fica
@@ -380,7 +382,7 @@ chip(cx(4), YG, CW, 56, ROXO, 'INTELECTO · a junção', ('uma fala só · e jul
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · tocam', ('um jeito só° · o cursor como pessoa',), 13, tracejado=True)
 chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('desligada por enquanto (17/12)',), 12)
-chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('lido em TODA fala, antes (lê 2×)',), 13)
+chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('com a MESMA leitura da mesa',), 13)   # 21/12: a frase é lida uma vez só (antes: 2×)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · uma só', ('o professor lê · prova a REGRA antes',), 13, tracejado=True)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o caderno de cada um · o da Stella',), 13)
 chip(cx(3), YI, CW, 56, OURO, 'O ESTUDA · PAUSADO', ('a fila limpa (20/12): vem material novo',), 13)

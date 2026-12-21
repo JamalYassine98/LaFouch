@@ -350,10 +350,17 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
         if dono_ and estuda.PARA_ORDEM.match(texto or ''):   # "Stella, para os estudos" (pedido-estudar, dono 08/12): a placa livre na hora
             estuda.pede_parar(CX, 'dono (conversa)'); diz('Parando os estudos agora, senhor. A placa fica livre.'); return rp
         ap = _aprende(CX)   # B5 (dono 06/12 23:55): o veredito do caso anterior, e "Argus, aprende/esquece: …"
-        ruim = False
-        if ap and dono_:   # julgar e ensinar são do DONO
+        # A FRASE É LIDA UMA VEZ SÓ (dono 21/12 00:09 "Concordo" — a lentidão: a frase era lida para o veredito e de novo para a mesa, ~4 s a
+        # mais por fala): a leitura da mesa vem PRIMEIRO e o veredito, logo abaixo, usa essa MESMA leitura (aprende.lida acha a da mesa: a ficha
+        # lida já diz se é elogio ou bronca). O que ela decide — quem responde, a quem o dono falou — só vale depois do veredito e dos comandos.
+        Q = None
+        if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
+            try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
+            except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
+            marca('a leitura')
+        if ap and dono_:   # julgar e ensinar são do DONO — do último caso de quem ESTAVA falando (q ainda é ele)
             try:
-                ruim = ap.veredito(q, texto, cita=cita) == 'ruim'   # citou uma fala dele: o veredito vai a ELA
+                ap.veredito(q, texto, cita=cita)   # citou uma fala dele: o veredito vai a ELA
                 marca('veredito'); ensinou = ap.comando(q, texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
@@ -362,13 +369,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
             if S is None: diz('O exercício é na Reunião, senhor: lá eu tenho as minhas mãos e a câmera. Abra a mesa e diga "Argus, exercício".'); return rp
             diz('Começando o exercício, senhor: abro uma cópia do app com um defeito escondido e procuro tela por tela. Uns 2 minutos.')
             threading.Thread(target=_exercicio, args=(S, CX, log), daemon=True).start(); return rp
-        tl, tx = (tela() if tela else None) or (None, []); pr = None
-        rp['tela'], rp['textos'] = tl, tx
+        tl, tx, pr = None, [], None   # a tela: só quando alguém a usa (abaixo)
         # A MEMÓRIA RESPONDE PRIMEIRO (dono 10/12 09:59: "precisamos consertar isso primeiro" — o bom-dia ia à IA nos dois corpos, e na
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
-        if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
-            try: Q, rp['para'] = ap.pela_mesa(texto, q, mesa or (q,), quem=quem); q, rp['tambem'] = Q[0], list(Q[1:])   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
-            except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
+        if Q: q, rp['tambem'], rp['para'] = Q[0], list(Q[1:]), para_   # o que a leitura (lá em cima) disse: quem responde e a quem o dono falou
         junto = junta(q) if junta else None
         if junto: texto = junto   # esta fala levou a anterior de quem responde: o texto passa a ser o das duas
         if ap and not com_foto:
@@ -390,6 +394,13 @@ def atende(texto, em, hist, fala, CX, log, lugar='reuniao', pedidos=None, tela=N
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         if not dono_ and not (pr and pr.get('resposta')): pensa = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['sem o carimbo de dono: só a memória responde (nem a escada nem a cabeça)']}   # (pr: só existe com a memória ligada)
         marca('resposta pronta')
+        # A TELA SÓ QUANDO ALGUÉM A USA (dono 21/12 00:05–00:11: "não faz sentido a mesa fazer ele mais lento só por que tá aberta" · "isso é por
+        # lógica né? … o intelecto entende perfeitamente o que tô pedindo, não precisa de comandos"): até aqui ele olhava a tela do aparelho dele
+        # em TODA fala, antes de saber para onde ela ia — com a mesa aberta, uma volta pela nuvem até o celular do dono, de até 5 s, num "pode
+        # fazer". Agora primeiro entende e só então olha: a memória respondeu → ninguém usa a tela, não olha; a fala segue para quem toca ou
+        # confere (a escada) → olha agora, uma vez. Quem chama só passa `tela` quando o caminho dele a usa (a ponte: junto com a escada).
+        if tela and not (pr and pr.get('resposta')): tl, tx = tela() or (None, []); marca('a tela')
+        rp['tela'], rp['textos'] = tl, tx
         mem = _memoria(CX).recente(q, lugar); vistos = {(x.get('em'), x.get('texto')) for x in hist}
         h = sorted([x for x in mem if (x['em'], x['texto']) not in vistos] + list(hist), key=lambda x: x.get('em', ''))
         sys.path.insert(0, casa.cerebro()); import intelecto; dito = intelecto.por_extenso(texto)   # ao cérebro, a frase com as abreviações por inteiro ("kd vc" → "cade voce"); guardado fica o original
