@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: o fio da conversa e como a mesa é montada × o chat (o robô se comporta diferente) | — |
 
 ## Fila
 
