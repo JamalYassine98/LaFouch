@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ponto 2 passo 1: a leitura diz se a fala continua o assunto ou abre outro (aula 05 da situação) | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/situacao |
 
 ## Fila
 
