@@ -19,6 +19,9 @@
   "argus-1221-023130-155": "sonnet",
   "stella-1221-023126-685": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Senhor, a matéria de espanhol tem duas aulas na escola hoje: a 01, \"classe de palavras e substantivo\", e a 02, \"artigo\". A aula 3, dos tempos do verbo, ainda está só como rascunho, fora da escola, esperando a sua leitura.\n\n— TÉCNICO: Teste só de leitura. Listei `work/stella/escola/intelecto/base/espanhol/`: `01-classe-de-palavras-e-substantivo.json`, `02-artigo.json` e `MATERIA.txt`. O rascunho `aula-espanhol-03-tempos-do-verbo-RASCUNHO.json` está em `work/esbocos/stella-fala/`. Nada foi alterado. Não chamei olho nem ajudante, porque era só uma listagem.",
+ "fim": "2026-12-21 02:32:52",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
