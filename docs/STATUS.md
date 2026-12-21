@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ponto 2 (o fio é o assunto, nos planos), passo 1: estudar a leitura (aula da situação) e a aula 'continua ou novo' | — |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 16:20 — CLAUDINHO: ponto 2 passo 1 estudado (a leitura já diz o assunto; falta continua/novo; os planos são assuntos grandes de projeto — guardar ali toda fala de chat os sujaria)
 - 21/12 16:12 — CLAUDINHO: ponto 2 (o fio): estudo e fluxogramas hoje × proposta mandados; nada mexido
 - 21/12 16:09 — CLAUDINHO: fluxograma de hoje com todos os pontos mandado ao dono (saida/tudo-hoje.png)
 - 21/12 15:51 — CLAUDINHO: estudo do fio e da mesa × chat: o fio = 4 falas dos cadernos dos robôs nos últimos 10 min (por tempo); na mesa quem responde é a regra de nomes (quem.para_quem), só o Argus, sem a leitura do Intelecto, sem balão; a conversa da mesa (Claudinho, sessões) não entra no fio
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 08:31 — CLAUDINHO: estudo da fala e da ação feito; fluxogramas Hoje × Proposta mandados ao dono (nada implementado)
 - 21/12 08:23 — CLAUDINHO: estudo da memória, do Intelecto e das ações: o 'verifico' sem ação nasce na resposta pronta (a colheita), a mão que verifica o andamento dos pedidos do PC não existe, e as travas contra promessa só valem no caminho do motor
 - 21/12 08:08 — CLAUDINHO: enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
-- 21/12 08:05 — CLAUDINHO: conserto enviado: o cartão da aula sai da fala inteira antes do corte (a AULA{…} crua no balão do Argus, 08:02)
