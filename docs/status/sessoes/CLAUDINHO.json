@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "andamento: as peças no formato do saber (uma frase por peça, separadas por ' | '), o último pedido primeiro — o Argus copiava só a 1ª linha",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1797854466.8303194,

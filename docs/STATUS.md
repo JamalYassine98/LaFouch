@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | andamento: as peças no formato do saber (uma frase por peça, separadas por ' | '), o último pedido primeiro — o Argus copiava só a 1ª linha | work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
