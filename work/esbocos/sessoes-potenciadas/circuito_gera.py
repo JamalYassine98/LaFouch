@@ -144,7 +144,8 @@ OFICIO = {'TRACO': '1 · a proposta', 'OBRA': '2 · vira app', 'VITRINE': 'o sit
 OLHOS = [(n, OFICIO.get(i, i), i == 'ARAUTO') for i, n in casa.OLHOS_NOMES]   # (o nome que se vê, o ofício — 1·2·3 = o bastão de uma proposta —, ainda a fazer?)
 PASSO = 794 // len(OLHOS); LARG = PASSO - 6
 AQUI = os.path.dirname(os.path.abspath(__file__))
-W, H = 1800, 2356
+W, H = 1800, 1384   # o desenho do cérebro foi para dentro do botão dele (dono 21/12 21:38): a página é só o circuito
+FH = 4000   # a altura da luz (glow) — vale também para os desenhos de dentro, que usam as mesmas peças
 O = []
 def a(x): O.append(x)
 def esc(t): return html.escape(t)
@@ -164,7 +165,7 @@ DE_QUEM = (('◉ DONO', 'conversa'), ('O TEXTO', 'conversa'), ('☺ CLIENTES', '
 
 
 def chip(x, y, w, h, cor, titulo, linhas=(), tam=15, tracejado=False, fundo='url(#chip)', glow=True, pinos=False, dentro=None):
-    dentro = dentro or next((k for t, k in DE_QUEM if titulo.startswith(t)), None)
+    dentro = None if dentro == '' else dentro or next((k for t, k in DE_QUEM if titulo.startswith(t)), None)
     if dentro: a(f'<g class="toca" data-dentro="{dentro}" role="button" tabindex="0" aria-label="Abrir por dentro: {esc(titulo)}">')
     d = ' stroke-dasharray="6 5"' if tracejado else ''
     g = ' filter="url(#glow)"' if glow and not tracejado else ''
@@ -278,8 +279,9 @@ chip(390, 460, 196, 245, ROSA, '⇄ A CENTRAL', ('tudo passa por ela', 'visível
 # base. A 1ª é COMUNICAR (dono 13/12 19:25–19:39: "são ferramentas demais, e todas usam a mesma base" · "e pq a comunicação não fica dentro
 # do cérebro?"): o ouvido, o intelecto, a junção, o gerador, a régua e o gesto são os passos dela — percebe, entende, monta, expressa, confere.
 # Os modelos pesados (ouvir, a voz, o gesto) são o CORPO: moram na placa, como os motores moram fora e a escada os chama.
+a('<g class="toca" data-dentro="cerebro" role="button" tabindex="0" aria-label="Abrir por dentro: o cérebro da Stella">')   # a caixa do cérebro abre o desenho inteiro dele (dono 21/12 21:38)
 a('<rect x="596" y="460" width="402" height="245" rx="9" fill="#0c0814" stroke="#d4a843" stroke-width="2" filter="url(#glow)"/>')
-a('<text x="797" y="486" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · UM SISTEMA</text>')
+a('<text x="797" y="486" class="h" font-size="15" text-anchor="middle">⚙ O CÉREBRO DA STELLA · UM SISTEMA</text><text x="990" y="477" class="lupa" text-anchor="end">⌕</text>')
 a(f'<rect x="610" y="498" width="374" height="152" rx="8" fill="url(#chip)" stroke="{ROXO}" stroke-width="1.6"/>')
 a('<text x="797" y="518" class="s" text-anchor="middle">as peças do mesmo sistema (cada uma pelo que faz)</text>')
 for k_, (t_, l_) in enumerate((('ouvido · visão', 'entende o que escutou · vê a tela'), ('intelecto', 'lê a frase · monta a fala · julga a voz'),
@@ -291,6 +293,7 @@ for k_, (t_, l_) in enumerate((('ouvido · visão', 'entende o que escutou · v�
 a(f'<rect x="610" y="658" width="374" height="40" rx="6" fill="#0a161b" stroke="{CIANO}" stroke-width="1.6"/>')
 a('<text x="797" y="674" class="lbl" font-size="11" text-anchor="middle" fill="#9be7f2">BASE COMUM: endereços · nuvem · palavras · hierarquia</text>')
 a('<text x="797" y="690" class="lbl" font-size="11" text-anchor="middle" fill="#9be7f2">os modelos do ouvido e da visão · a verdade de cada sentido</text>')
+a('</g>')
 
 silk(300, 784, 'OS ROBÔS · CADA UM É UM OFÍCIO · PENSAM E FALAM PELO CÉREBRO · CONVERSAM PELA CENTRAL')
 R = [('SEMP', 'o marketing', 'hoje: por regras', False), ('TITAN', 'o tesoureiro', 'hoje: os avisos', False),
@@ -337,6 +340,7 @@ chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('um
 # faixas repetiam o intelecto, a memória e os motores). O caminho de uma frase para TODOS os robôs, cada peça uma vez só: 1 o intelecto → 2 a
 # memória → 3 a escada (aberta: o fluxograma de work/esbocos/escada-inteligente/fluxo-2-proposta, 13/12 15:49) → 4 a consulta e a
 # conferência → a junção → a resposta, a voz, as mãos; 5 a escola ensina. Linha cheia = existe; tracejada = a fazer ----------
+I_CEREBRO = len(O)   # daqui até a legenda: o desenho do cérebro — sai da página e vai para dentro do botão dele
 regiao(20, 1280, W - 40, 946, 'O CÉREBRO DA STELLA, UM SISTEMA · AS PEÇAS NO CAMINHO DE UMA FRASE · PARA TODOS OS ROBÔS (nomes: 14/12)')
 CW = 220
 def cx(c): return 300 + c * 244            # as colunas 0–5
@@ -398,7 +402,7 @@ chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 1
 silk(cx(0), YD - 8, 'NA CONVERSA (20/12)')
 chip(cx(0), YD, CW, 76, ROXO, 'QUEM MAIS RESPONDE', ('a quem ele falou junto, ou', 'quem tem VONTADE (a ficha)'), 13)
 chip(cx(0), YD + 96, CW, 76, ROXO, 'AS FALAS SEGUIDAS', ('para a mesma pessoa:', 'viram uma só, depois da leitura'), 13)
-chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('o cartão: o que dizer E a receita (de onde tirar, a regra, a forma)', 'o dono aprova → a memória faz'), 12)
+chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('o cartão: o que dizer E a receita', 'o dono aprova → a memória faz'), 12)
 chip(cx(0), YD + 288, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
 rotulo(cx(4), YH + 4, 'a resposta da cabeça vai direto', '#9be7f2', 'start', 11); rotulo(cx(4), YH + 18, 'ao chat (sem a junção)', '#9be7f2', 'start', 11)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
@@ -435,7 +439,8 @@ for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis 
                         'A FOLHA (MONTADA 19/12)', 'o novo espera na folha', 'aos 100 ou o botão: lê', 'a escola prova a regra', 'passou: ela guarda', 'a palavra do dono: na hora')):
     a(f'<text x="54" y="{1360 + i_ * 16.1}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
-LY = 2252
+CEREBRO = O[I_CEREBRO:]; del O[I_CEREBRO:]
+LY = 1280
 a(f'<rect x="20" y="{LY}" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
 a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o pedido (da conversa: a pasta local · do Claudinho: o main) · a sessão da cabeça pega · devolve no ramo · a resposta volta a quem pediu · '
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
@@ -483,16 +488,28 @@ DENTRO.update({'conversa': ('◉ A CONVERSA — da sua frase à resposta', OURO,
 
 
 def por_dentro(k):
-    """o fluxograma de dentro de uma caixa: um passo embaixo do outro, a seta entre eles; feito = linha cheia, a fazer = tracejada"""
-    tit, cor, P = DENTRO[k]; L = 560; y = 74; o = [f'<text x="20" y="40" class="h" font-size="19">{esc(tit)}</text>']
-    for i, (t, onde, est) in enumerate(P):
-        import textwrap; T = textwrap.wrap(t, 62); h = 44 + 20 * len(T); d = ' stroke-dasharray="6 5"' if est == 'afazer' else ''
-        o.append(f'<rect x="20" y="{y}" width="{L}" height="{h}" rx="10" fill="url(#chip)" stroke="{cor}" stroke-width="2"{d}/>')
-        o.append(f'<circle cx="46" cy="{y + h / 2}" r="13" fill="{cor if est == "feito" else "#2a3340"}"/><text x="46" y="{y + h / 2}" class="num">{i + 1}</text>')
-        o.append(''.join(f'<text x="70" y="{y + 27 + k * 20}" class="t" font-size="14">{esc(l)}</text>' for k, l in enumerate(T)) + f'<text x="70" y="{y + h - 14}" class="s">{esc(onde)}{" · a fazer" if est == "afazer" else ""}</text>')
-        y += h
-        if i < len(P) - 1: o.append(f'<path d="M{20 + L / 2} {y + 2}V{y + 20}" stroke="{cor}" stroke-width="2.4" marker-end="url(#{dict(((ROSA, "ap"), (ROXO, "am"), (CIANO, "ac"), (VERDE, "av"), (CINZA, "ax"))).get(cor, "ag")})"/>'); y += 24
-    return f'<svg class="dentro-svg" viewBox="0 0 600 {y + 20}" xmlns="http://www.w3.org/2000/svg">' + ''.join(o) + '</svg>'
+    """o fluxograma de dentro de uma caixa, com as MESMAS peças do circuito (dono 21/12 21:38: "todos os botões terem o fluxograma na mesma
+    essência do circuito"): cada passo um chip, ligados por uma trilha com o número de cada um; feito = linha cheia e acesa, a fazer = tracejada.
+    O cérebro abre o desenho inteiro dele (o que ficava embaixo da página)."""
+    global O
+    if k == 'cerebro':
+        return f'<svg class="dentro-svg grande" viewBox="20 1270 {W - 40} 966" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="1270" width="{W - 40}" height="966" fill="url(#bg)"/><rect x="20" y="1270" width="{W - 40}" height="966" fill="url(#grid)"/>' + ''.join(CEREBRO) + '</svg>'
+    import textwrap
+    tit, cor, P = DENTRO[k]; guarda, O = O, []
+    try:
+        y = 92; X, LW = 76, 504; ys = []; caixas = []
+        for i, (t, onde, est) in enumerate(P):
+            T = textwrap.wrap(t, 58); h = 44 + 16 * len(T); caixas.append((y, h, T, onde, est)); ys.append(y + h / 2); y += h + 26
+        trilha(f'M38 {ys[0]} V{ys[-1]}', cor, seta=False, larg=3)   # o barramento: um caminho só, do começo ao fim
+        for i, (yy, h, T, onde, est) in enumerate(caixas):
+            fe = est == 'feito'
+            trilha(f'M50 {ys[i]} H{X - 2}', cor if fe else CINZA, tracejado=not fe)
+            chip(X, yy, LW, h, cor if fe else CINZA, T[0], tuple(T[1:]) + ('⌁ ' + onde + ('' if fe else ' · a fazer'),), 13, tracejado=not fe, pinos=i == 0, dentro='')
+            num(38, ys[i], i + 1, cor if fe else '#2a3340')
+        topo = [f'<rect width="600" height="{y + 10}" fill="url(#bg)"/><rect width="600" height="{y + 10}" fill="url(#grid)"/>',
+                f'<text x="20" y="40" class="h" font-size="19">{esc(tit)}</text>', '<text x="20" y="64" class="silk">POR DENTRO · LINHA CHEIA = FUNCIONA · TRACEJADA = A FAZER</text>']
+        return f'<svg class="dentro-svg" viewBox="0 0 600 {y + 10}" xmlns="http://www.w3.org/2000/svg">' + ''.join(topo + O) + '</svg>'
+    finally: O = guarda
 
 
 SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
@@ -502,8 +519,8 @@ SVG = f'''<svg viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">
   <linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>
   <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1f3d"/><stop offset="1" stop-color="#120d1d"/></linearGradient>
   <linearGradient id="argus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132a33"/><stop offset="1" stop-color="#0a161b"/></linearGradient>
-  <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{FH}"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{FH}"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   {''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('ag', OURO), ('ac', CIANO), ('am', ROXO), ('ap', ROSA), ('av', VERDE), ('ax', CINZA)))}
 </defs>
 {chr(10).join(O)}
@@ -518,19 +535,23 @@ html,body{{margin:0;background:#05080c;color-scheme:dark}} body>svg{{display:blo
 .toca{{cursor:pointer;-webkit-tap-highlight-color:rgba(63,208,230,.3)}} .toca:hover rect,.toca:focus rect{{stroke-width:3.5}} .lupa{{fill:#9be7f2;font-size:11px;font-weight:700}}
 #dentro{{position:fixed;inset:0;background:#05080c;display:none;overflow:auto;padding:16px}} #dentro.ab{{display:block}}
 #dentro button{{font:600 16px "Segoe UI",Roboto,Arial,sans-serif;color:#9be7f2;background:none;border:0;padding:12px 4px;cursor:pointer}}
-.dentro-svg{{width:100%;max-width:640px;height:auto;display:block;font-family:"Segoe UI",Roboto,Arial,sans-serif}}
+.dentro-svg{{width:100%;max-width:640px;height:auto;display:block;font-family:"Segoe UI",Roboto,Arial,sans-serif}} .dentro-svg.grande{{max-width:none;min-width:900px}} #dentro{{overflow-x:auto}}
 </style></head><body>{SVG}
 <div id="dentro" role="dialog" aria-modal="true"><button type="button" id="volta">‹ O circuito</button><div id="miolo"></div></div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>{''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('ag', OURO), ('ac', CIANO), ('am', ROXO), ('ap', ROSA), ('av', VERDE), ('ax', CINZA)))}</defs></svg>
 <script>
-var D = {json.dumps({k: por_dentro(k) for k in DENTRO}, ensure_ascii=False)}, box = document.getElementById('dentro');
-function abre(k) {{
-  if (k === 'cerebro') {{ window.scrollTo({{ top: 1280 * document.querySelector('body>svg').getBoundingClientRect().width / {W} - 10, behavior: 'smooth' }}); return; }}
-  document.getElementById('miolo').innerHTML = D[k]; box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus();
+var D = {json.dumps({k: por_dentro(k) for k in list(DENTRO) + ['cerebro']}, ensure_ascii=False)}, box = document.getElementById('dentro'), PILHA = [];
+function liga(raiz) {{ [].forEach.call(raiz.querySelectorAll('[data-dentro]'), function (g) {{ g.onclick = function () {{ abre(g.getAttribute('data-dentro')); }}; }}); }}
+function abre(k, voltando) {{
+  if (!D[k]) return;
+  if (!voltando && box.classList.contains('ab')) PILHA.push(box.getAttribute('data-k'));   // aberto de dentro de outro: o voltar volta para ele
+  var m = document.getElementById('miolo'); m.innerHTML = D[k]; liga(m); box.setAttribute('data-k', k);
+  document.getElementById('volta').textContent = PILHA.length ? '‹ Voltar' : '‹ O circuito';
+  box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus();
 }}
-function fecha() {{ box.classList.remove('ab'); }}
+function fecha() {{ if (PILHA.length) return abre(PILHA.pop(), true); box.classList.remove('ab'); }}
 // cada caixa com o seu próprio toque (no iPhone, o toque numa parte do desenho não chega ao documento: precisa do ouvinte nela mesma)
-[].forEach.call(document.querySelectorAll('[data-dentro]'), function (g) {{ g.onclick = function () {{ abre(g.getAttribute('data-dentro')); }}; }});
+liga(document);
 document.addEventListener('keydown', function (e) {{ var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) {{ e.preventDefault(); abre(g.getAttribute('data-dentro')); }} if (e.key === 'Escape') fecha(); }});
 document.getElementById('volta').onclick = fecha;
 </script></body></html>'''
