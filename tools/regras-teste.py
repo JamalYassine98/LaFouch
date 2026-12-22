@@ -518,7 +518,7 @@ def presenca():
                     '.validate': N2 + " && newData.hasChildren(['id', 't', 'm', 'estado', 'n'])",
                     'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,60}$/)'}, 't': TX(80), 'm': TX(40), 'diz': TX(400),
                     'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
-                    'regras': {'$j': {'.validate': N2.replace('$i', '$j'), 't': TX(80), 'x': TX(900), '$outro': {'.validate': False}}},
+                    'regras': {'$j': {'.validate': N2.replace('$i', '$j'), 'c': TX(80), 't': TX(80), 'x': TX(3000), '$outro': {'.validate': False}}},
                     'prova': {'$j': {'.validate': N2.replace('$i', '$j') + ' && newData.isString() && newData.val().length <= 200'}},
                     '$outro': {'.validate': False},
                 },

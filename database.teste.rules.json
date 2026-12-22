@@ -199,11 +199,14 @@
           "regras": {
             "$j": {
               ".validate": "$j.matches(/^[0-9]{1,2}$/)",
+              "c": {
+                ".validate": "newData.isString() && newData.val().length <= 80"
+              },
               "t": {
                 ".validate": "newData.isString() && newData.val().length <= 80"
               },
               "x": {
-                ".validate": "newData.isString() && newData.val().length <= 900"
+                ".validate": "newData.isString() && newData.val().length <= 3000"
               },
               "$outro": {
                 ".validate": false
