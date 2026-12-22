@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1222-194547-383",
+ "papel": "OFICINA",
+ "tarefa": "Rodar o programa pronto na placa de vídeo, igual ao pedido oficina-1222-191840-164 que deu certo, agora com DOIS vídeos, um depois do outro (o dono autorizou a placa em 22/12). 1) git fetch e traga o main mais novo para o ramo deste pedido (se segue.log ou .npz derem conflito, fique com qualquer um); 2) rode: D:\\LaFouch\\Stella\\ferramentas\\pecas\\see-through\\venv\\Scripts\\python.exe work/esbocos/stella-pecas/isola/segue.py corrida ; quando acabar, faça commit de work/esbocos/stella-pecas/isola/silhueta-corrida.npz (git add -f) e envie o ramo; 3) rode o mesmo com a palavra volta no lugar de corrida, commit de work/esbocos/stella-pecas/isola/silhueta-volta.npz e de segue.log, e envie o ramo. Envie MESMO com erro. NÃO instale nada, NÃO pare o Intelecto. No resumo, só: deu certo ou não cada um, e a última linha do log.",
+ "commit": "38f93d4019f4fff8253f8a9a67a149869de8a6d9",
+ "quem": "OFICINA",
+ "em": "2026-12-22 19:45:47",
+ "modelo": "haiku"
+}
