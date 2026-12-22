@@ -75,3 +75,10 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - O copo é sólido: a mão não atravessa a parede (0 quadros); o vermelho passou para o lado dela, porque do outro lado a palma cruzava o copo.
 - O pulso dela NÃO é mais fino que o do Flow (medida errada minha às 04:44, desfeita).
 - Falta: o contato de todas as outras coisas (lápis × lápis, lápis × copo, mão × mesa e caderno, cabelo × ombro e cadeira, cabeça × copo); o quarto vivo.
+
+**05:15–05:30 — fluidez.** Dono: "Que melhoria absurda!… agora só falta melhorar a fluidez e delicadeza, TA MUITO BOM" · "Articulação da própria mão".
+- A mão tem as juntas de verdade: indicador (nó, meio, ponta), médio, anelar e mínimo (nó e ponta), polegar em duas partes. O movimento corre como onda: pulso, nós, meio, pontas.
+- `contatos()` em `ossos.py` confere, em cada quadro, mão × copo, lápis × parede do copo, lápis × lápis e rosto × copo: sobrou 1 toque de 1,3 ponto num quadro. Os lápis vizinhos se inclinam e tremem quando são tocados.
+- O aro fica de fora: ele flutua do lado de cá do braço; na tela a mão passa por trás dele.
+- O gesto ficou 1/3 mais lento; gravado a 60 quadros por segundo.
+- Falta: contato do cabelo com o ombro e a cadeira; o quarto vivo (planta, poeira, estrelas).
