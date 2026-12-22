@@ -1,0 +1,22 @@
+{
+ "id": "oficina-1222-015956-505",
+ "papel": "OFICINA",
+ "quem": "OFICINA",
+ "commit": "29f4942963e2425e420541febb87e66d633eb931",
+ "ramo": "pc/oficina/oficina-1222-015956-505",
+ "pedido_em": "2026-12-22 01:59:56",
+ "comeco": "2026-12-22 02:00:13",
+ "onde": "pc",
+ "argus": [
+  "oficina-1222-015956-505"
+ ],
+ "continua": "9b9fb9e8-3e41-4987-bca8-72ca6553a22e",
+ "sessao": "continua (3 vezes nesta conversa)",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "oficina-1222-015956-505": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
