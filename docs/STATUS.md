@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | os três detalhes da Central: a barra da conversa, as datas, a frase sem prova | www/style.css, src/familias/stella-caderno.js |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 01:03 — CLAUDINHO: v775 no Teste: a faixa da conversa, as datas, a matéria sem prova
 - 22/12 00:52 — CLAUDINHO: Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar
 - 22/12 00:30 — CLAUDINHO: esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono
 - 22/12 00:22 — CLAUDINHO: tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 23:06 — CLAUDINHO: a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)
 - 21/12 22:48 — CLAUDINHO: v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)
 - 21/12 22:34 — CLAUDINHO: a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella
-- 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)

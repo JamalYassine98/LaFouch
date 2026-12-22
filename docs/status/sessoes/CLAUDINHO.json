@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "os três detalhes da Central: a barra da conversa, as datas, a frase sem prova",
- "arquivos": [
-  "www/style.css",
-  "src/familias/stella-caderno.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797912211.481392,
+   "r": "v775 no Teste: a faixa da conversa, as datas, a matéria sem prova"
+  },
   {
    "t": 1797911565.2365522,
    "r": "Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar"
@@ -41,10 +42,6 @@
   {
    "t": 1797903273.661012,
    "r": "a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella"
-  },
-  {
-   "t": 1797901419.119583,
-   "r": "os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)"
   }
  ],
  "bateria": {
