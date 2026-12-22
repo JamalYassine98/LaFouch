@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a mecha do outro lado e o segundo olho na virada | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
