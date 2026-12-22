@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "tempo livre: o erro da prova em palavras simples",
- "arquivos": [
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797909734.1179929,
+   "r": "tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela"
+  },
   {
    "t": 1797909527.7603352,
    "r": "a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela"
@@ -40,10 +42,6 @@
   {
    "t": 1797899823.6855922,
    "r": "a receita: o motor ensina a fazer"
-  },
-  {
-   "t": 1797898942.4044907,
-   "r": "agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09"
   }
  ],
  "bateria": {

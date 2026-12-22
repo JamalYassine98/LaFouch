@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | tempo livre: o erro da prova em palavras simples | work/stella/cerebro/livre.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 00:22 — CLAUDINHO: tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela
 - 22/12 00:18 — CLAUDINHO: a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela
 - 21/12 23:22 — CLAUDINHO: o material escolar entra na folha e a escola o prova (passos 2 e 4 do desenho do dono); falta testar no app
 - 21/12 23:11 — CLAUDINHO: a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)
 - 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
 - 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
-- 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
