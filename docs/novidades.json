@@ -1,8 +1,8 @@
 {
- "nome": "5.86.79",
+ "nome": "5.86.80",
  "notas": [
   "Nas telas da Stella, a lista não aparece mais embaixo da barra da conversa.",
-  "Boletim: as datas na mesma linha, e as matérias sem prova dizem por quê."
+  "Boletim: só as matérias que têm prova, com as datas na mesma linha."
  ],
- "build": 775
+ "build": 776
 }
