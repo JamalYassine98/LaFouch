@@ -25,23 +25,24 @@ function vida(I,K){
     const u1=59+48*liso(150,205,d),u2=(d-f)*1.012,u=(u1+u2+Math.hypot(u1-u2,14))/2,al=(d*d+f*f-u*u)/(2*d),h=Math.sqrt(Math.max(f*f-al*al,1)),ex=px+dx/d*al-dy/d*h,ey=py+dy/d*al+dx/d*h,a=Math.atan2(ey-py,ex-px)-K.A0,b=Math.atan2(oy-ey,ox-ex)-K.B0;
     for(const s of['','sombra-']){const o=osso(s+'antebraco');o.rotation=o.data.rotation-a/G}const o=osso('braco');o.rotation=o.data.rotation-(b-a)/G;o.scaleX=u/K.braco;
   }
-  // o cabelo e uma bola que gira: a altura de cima acompanha a cabeca, cada uma de baixo e puxada pela de cima, com peso, e passa um pouco do ponto
-  const g=K.gira,NX=g.nx,NY=g.ny,BX=40,so=n=>{const o=S.slotById_('s-'+n);return[o,S.getAttachment(o,n)]},[base,att_b]=so('cabelo-tras'),[giro_,att_g]=so('cabelo-gira'),ELOS=[[4,.62],[3.4,.58],[2.9,.52],[2.5,.46]],elos=[0,...ELOS].map(()=>({x:0,v:0})),TOPO=.36;
+  // uma cabeca so: a lua, o alto e o cabelo de tras estao pregados na mesma bola e obedecem a um angulo so; do pescoco para baixo o cabelo e solto, e cada altura e puxada pela de cima, com peso
+  const g=K.gira,NX=g.nx,NY=g.ny,BX=40,so=n=>{const o=S.slotById_('s-'+n);return[o,S.getAttachment(o,n)]},[base,att_b]=so('cabelo-tras'),[giro_,att_g]=so('cabelo-gira'),[cima]=so('cabelo-cima'),[lua_]=so('lua'),pes_g=att_g.weights,ELOS=[[4,.62],[3.4,.58],[2.9,.52],[2.5,.46]],elos=[0,...ELOS].map(()=>({x:0,v:0})),TOPO=.5;
   const lugar=(nx,ny)=>{const m=new Int32Array((nx+1)*(ny+1));let q=0;const p=(i,j)=>{m[j*(nx+1)+i]=q++};for(let i=0;i<nx;i++)p(i,0);for(let j=0;j<ny;j++)p(nx,j);for(let i=nx;i>0;i--)p(i,ny);for(let j=ny;j>0;j--)p(0,j);for(let j=1;j<ny;j++)for(let i=1;i<nx;i++)p(i,j);return m},onde_g=lugar(NX,NY),onde_b=lugar(BX,NY);
-  const asn=x=>Math.asin(Math.max(-1,Math.min(1,x)));
+  const angulo=a=>Math.asin(g.linha[0]+(g.linha[1]-g.linha[0])*a)-Math.asin(g.linha[0]),LADO=Math.PI/6;
+  const volta=(f,th)=>{const q=f+th;if(q<=LADO||th<=0)return q;const R=Math.PI/2-LADO,t=Math.min(1,(q-LADO)/(R+th)),k=Math.min(1,th/R);return LADO+R*t*(1+k*(1-t))};   // no meio gira por inteiro; so na beirada os fios se juntam
   function puxa(a,dt){
-    const k=a*(g.p.length-1),i=Math.min(g.p.length-2,Math.floor(k)),alvo=g.p[i]+(g.p[i+1]-g.p[i])*(k-i),n=Math.max(1,Math.ceil(dt*240)),d=dt/n;
+    const alvo=angulo(a),n=Math.max(1,Math.ceil(dt*240)),d=dt/n;
     for(let u=0;u<n;u++){elos[0].x=alvo;for(let j=1;j<elos.length;j++){const e=elos[j],[f,am]=ELOS[j-1],w=2*Math.PI*f;e.v+=(w*w*(elos[j-1].x-e.x)-2*am*w*e.v)*d;e.x+=e.v*d}}
   }
   const elo_em=y=>{const k=Math.max(0,(y-TOPO)/(1-TOPO))*ELOS.length,i=Math.min(ELOS.length-1,Math.floor(k));return elos[i].x+(elos[i+1].x-elos[i].x)*(k-i)};
-  function gira(){
-    const B=S.attachmentWorldVertices(base,att_b),m=giro_.bone.world,det=m.a*m.d-m.b*m.c,fora=new Array(onde_g.length*2),pes_g=att_g.weights;
-    for(let j=0;j<=NY;j++){const c=g.c[j],r=g.r[j],p=elo_em(j/NY),f0=asn((g.d0[j]-c)/r),th=(asn((g.d0[j]+(g.d1[j]-g.d0[j])*p-c)/r)-f0)*g.forca[j];
-      for(let i=0;i<=NX;i++){const x=g.x0+g.w*i/NX,u=(x-c)/r;let X=x;if(u>-1&&u<1){const f=Math.asin(u);X=c+r*Math.sin(f+th*Math.min(1.12,(Math.PI/2-f)/(Math.PI/2-f0)))}   // quem chega na beirada vai parando: a volta da cabeca, sem amontoar fios
-        
+  function gira(){const solto=dobra_bola(j=>j),presa=dobra_bola(()=>g.lua);giro_.deform.set('cabelo-gira',solto);cima.deform.set('cabelo-cima',solto);lua_.deform.set('lua',presa)}   // a lua e dura: anda inteira, na altura dela
+  function dobra_bola(linha){
+    const B=S.attachmentWorldVertices(base,att_b),m=giro_.bone.world,det=m.a*m.d-m.b*m.c,fora=new Array(onde_g.length*2);
+    for(let j=0;j<=NY;j++){const l=linha(j),c=g.c[l],r=g.r[l],th=elo_em(l/NY)*g.forca[l];
+      for(let i=0;i<=NX;i++){const x=g.x0+g.w*i/NX,u=(x-c)/r,X=u>-1&&u<1?c+r*Math.sin(volta(Math.asin(u),th)):x;
         const k=Math.max(0,Math.min(BX-1e-6,(X-g.x0)/g.w*BX)),a=Math.floor(k),t=k-a,q0=onde_b[j*(BX+1)+a]*2,q1=onde_b[j*(BX+1)+a+1]*2,wx=B[q0]+(B[q1]-B[q0])*t-m.x,wy=B[q0+1]+(B[q1+1]-B[q0+1])*t-m.y,q=onde_g[j*(NX+1)+i];
         fora[q*2]=(m.d*wx-m.b*wy)/det-pes_g[q][0].x;fora[q*2+1]=(-m.c*wx+m.a*wy)/det-pes_g[q][0].y}}
-    giro_.deform.set('cabelo-gira',fora);const vis=liso(.01,.12,Math.abs(elos[0].x)+Math.abs(elos[ELOS.length].x));giro_.color=[1,1,1,vis];
+    return fora;
   }
   I.advance=dt=>{
     agora+=dt;q+=dt;sopro+=dt;

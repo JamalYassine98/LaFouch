@@ -162,6 +162,13 @@ def do_rosto(n,verde): c,a=tira_verde(le_r(verde)); v_=miolo(a); return c*(1-v_)
 (cp_,ap_),(cf_,af_)=do_rosto('perfil','perfil-verde'),do_rosto('olha-para-o-dono','olha-verde'); MEIO_={n:do_rosto(n,n+'-verde') for n in('comeco','quase-perfil','depois-do-perfil','quase-frente')}
 def pesos_rosto(x,y): r=pesos_cabelo(x,y); m=sm(610,634,x)*(1-sm(800,842,x))*(1-sm(392,428,y)); r={b:z*(1-m) for b,z in r.items()}; r['cabeca-b']=r['cabeca-b']+m; return r
 sf_=bl(cv2.warpAffine(af_,np.float32([[1,0,-9],[0,1,15]]),(1600,900)),6)*.36; camada('sombra-rosto',np.zeros((900,1600,3),f32)+[62,44,58],sf_,'cabeca',560,56,1040,700,20,26,pesos_rosto)
+LUA_=[(702,40),(700,86),(684,118),(676,150),(672,180),(664,196),(659,226),(666,238),(680,246),(694,248),(708,244),(717,258),(840,262),(840,40)]   # a lua e o alto da cabeca, a partir da linha escura
+def ouro_(c,so_cabelo=False):   # a lua e a estrela, com o contorno escuro delas
+    m=(((c[...,2]-c[...,0]>50)&(c[...,1]-c[...,0]>20) if so_cabelo else (c[...,2]-c[...,0]>66)&(c[...,1]-c[...,0]>.52*(c[...,2]-c[...,0]))&(c[...,0]<175))&(yq>165)&(yq<270)&(xq>640)&(xq<900)).astype(np.uint8); n_,lb,st,_=cv2.connectedComponentsWithStats(m); m=np.isin(lb,[q for q in range(1,n_) if st[q,4]>60]).astype(np.uint8); return cv2.dilate(cv2.morphologyEx(m,cv2.MORPH_CLOSE,k(1)),k(4))
+def sem_lua(c,so_cabelo=False):   # a lua sai da pintura: ela e uma peca so
+    z=np.clip(c,0,255).astype(np.uint8); m=cv2.dilate(cv2.morphologyEx(ouro_(c,so_cabelo),cv2.MORPH_CLOSE,k(6)),k(6)); q=(slice(150,290),slice(630,910)); z[q]=cv2.inpaint(z[q],m[q],5,cv2.INPAINT_TELEA); return z.astype(f32)
+def corta(c,a,l):   # o desenho acaba logo depois da linha escura; dali para tras e a bola
+    li=np.interp(np.arange(900),[86,118,150,180,230],[700,684,676,672,668])+(120*l)*np.interp(np.arange(900),[60,120,200],[.5,.85,1.]); return sem_lua(c),(a*(1-sm(18,26,xq-li[:,None])*sm(88,108,yq)*(1-sm(228,240,yq)))*(1-(1-sm(88,116,yq))*sm(0,1,(xq-divisa(0.)-4)/np.maximum(divisa(l)-divisa(0.)-10,3)))).astype(f32)
 CHAVES=['cabelo','comeco','quase-perfil','perfil','depois-do-perfil','quase-frente','rosto']; LUG7=[0.,.15,.33,.52,.63,.81,1.]   # os sete desenhos-chave e em que altura da virada cada um esta
 CABELO_=[   # a mesma marca nos sete desenhos: de costas, comeco, quase perfil, perfil, depois do perfil, quase de frente, de frente
  (775,62,768,64,770,64,770,62,768,63,765,62,760,62),(690,75,685,85,690,77,690,78,690,78,690,76,690,75),(640,110,640,112,640,110,640,110,640,110,637,110,635,110),(600,160,600,165,602,160,603,160,602,160,600,157,598,155),
@@ -215,18 +222,23 @@ ate_=lambda ps:np.interp(np.arange(900),*np.array(ps,float).T[::-1])[:,None]   #
 def sem_mecha(c,a,face,franja): f=(1-sm(-1.6,-.4,xq-ate_(face)))*sm(-.6,.8,yq-np.interp(xq,*np.array(franja,float).T)); return c,(a*(1-f*(yq<=face[-1][1]))).astype(f32)
 _f12=[(624,264),(628,280),(627,295),(624,303),(618,308),(618,315),(620,325),(620,335)]; _f13=[(625,266),(626,285),(624,297),(620,307),(620,325),(622,335),(626,345),(632,355),(638,365),(645,380),(650,392)]; _fn=[(625,266),(625,292),(623.5,302),(622,312),(622,322),(623.3,332),(626.5,342),(631,352),(636.3,362),(642,372),(647,382),(651,392),(652,425),(646,448)]; _f14=[(621,262),(620,285),(617,305),(616.5,320),(619,330),(624.5,340),(630.5,350),(637,362),(637,380),(640,400),(644,420),(649,442),(645,466)]
 TODOS=[(l,n,sem_mecha(*p_,_f12,[(607,257),(624,267)]) if n=='virada-12' else sem_mecha(*p_,_f13,[(607,262),(622,269)]) if n=='virada-13' else sem_mecha(*p_,_fn,[(607,262),(622,269)]) if n=='virada-13-nariz' else p_,m) for l,n,p_,m in TODOS]
+TODOS=[(l,n,corta(*p_,l),m) for l,n,p_,m in TODOS]
 _c14,_a14=TODOS[VIRADA.index('virada-14')][2]; MECHA_LA=(_c14,(_a14*(1-sm(-.5,1.,xq-ate_(_f14)))*sm(252,260,yq)*(1-sm(466,469,yq))).astype(f32))
 _c1,_a1=entorta(*TODOS[1][2],TODOS[1][3],marca_em(0.)); camada('rosto-de-costas',_c1,_a1*sm(262,276,yq)*(1-sm(404,416,yq)),'cabeca',590,250,760,420,10,10,pesos_rosto)   # de costas, a mesma bochecha e a mesma orelha do desenho seguinte
 camada('cabelo-tras',cc,ac*(1-da_frente(0.,12.,1.5)),'cabeca',580,56,1030,668,40,54,pesos_cabelo); camada('cabelo',*TODOS[0][2],'cabeca',580,56,1030,668,40,54,pesos_cabelo)
-# A CABECA GIRA (dono 22/12 15:49, "a cabeca dela e o cabelo dela ficam estaticos e o rosto magicamente vira?"): as mesmas mechas, numa bola; vida.js leva cada altura em volta da cabeca, a de baixo atras da de cima
-GX,GY,GW,GH,GNX,GNY=580,56,450,612,60,54; _fg=(1-sm(-34.,-8.,divisa(0.)-xq)*(1-sm(484,520,yq)))
-_fino=lambda i:cv2.resize(i.astype(f32)[GY:GY+GH,GX:GX+GW],(GW//2,GH),interpolation=cv2.INTER_AREA); _ga=(ac*_fg).astype(f32); _gp=_fino(_ga)   # mais estreita: apertados na volta, os fios nao pontilham
-slot('cabelo-gira','raiz',malha('cabelo-gira',imagem('cabelo-gira',_fino(cc*_ga[...,None])/np.maximum(_gp,.02)[...,None],_gp),*R(GX,GY),GW/K_,GH/K_,GNX,GNY,lambda x,y:{'raiz':1.+0*x}))
+# UMA CABECA SO, UM ANGULO SO (dono 22/12 15:49 e 16:18, "o movimento nao acompanha totalmente… tem uma forma ainda mais simples"): a lua, o alto da cabeca e o cabelo de tras sao a mesma pintura, pregados na mesma bola; vida.js da o angulo
+# o rosto e a franja ficam por baixo e trocam de desenho escondidos: a emenda e a linha escura ao lado da lua, que existe em todos os desenhos
+GX,GY,GW,GH,GNX,GNY=580,56,450,612,60,54
+_fino=lambda i:cv2.resize(i.astype(f32)[GY:GY+GH,GX:GX+GW],(int(GW*.7),GH),interpolation=cv2.INTER_AREA)
+_cl=sem_lua(cc,True)
+def na_bola(nome,m,cor=None): g=(ac*m).astype(f32); q=_fino(g); slot(nome,'raiz',malha(nome,imagem(nome,_fino((_cl if cor is None else cor)*g[...,None])/np.maximum(q,.02)[...,None],q),*R(GX,GY),GW/K_,GH/K_,GNX,GNY,lambda x,y:{'raiz':1.+0*x}))
+na_bola('cabelo-gira',1-sm(-34.,-8.,divisa(0.)-xq)*(1-sm(484,520,yq)))
 _gy=GY+np.arange(GNY+1)*GH/GNY; _gc=np.interp(_gy,[62,80,110,160,230,300,400,490,560,668],[765,765,766,764,762,762,780,812,838,845]); _gr=np.interp(_gy,[56,62,80,110,160,230,300,400,490,560,668],[1,28,82,119,150,165,166,164,152,142,140])
-_dl=lambda s_:np.interp(_gy,np.arange(900),divisa(s_)[:,0])
-GIRA=dict(nx=GNX,ny=GNY,x0=GX,w=GW,c=_gc.round(1).tolist(),r=_gr.round(1).tolist(),d0=_dl(0.).round(1).tolist(),d1=_dl(1.).round(1).tolist(),forca=((.45+.55*sm(90,200,_gy))*(1-sm(470,640,_gy))).round(3).tolist(),p=[round(float((marca_em(q)[22][0]-722)/140),4) for q in np.linspace(0,1,41)])
+_dir=np.array([next((x for x in range(int(c_),1100) if ac[min(int(y_),899),x]<.6),1100) for y_,c_ in zip(_gy,_gc)]); _gr=np.maximum(np.minimum(_gr,_dir-_gc-5),1.)   # nunca passa do contorno: a beirada e a da pintura
+GIRA=dict(lua=int(round((215-GY)/GH*GNY)),nx=GNX,ny=GNY,x0=GX,w=GW,c=_gc.round(1).tolist(),r=_gr.round(1).tolist(),linha=[-89/165,28/165],forca=(sm(72,125,_gy)*(1-sm(390,640,_gy))).round(3).tolist())
 camada('mecha-de-la',*MECHA_LA,'cabeca',584,246,656,474,12,30,pesos_rosto)
 for _,n,(c_v,a_v),_ in TODOS[1:]: camada(n,c_v,a_v,'cabeca',570,50,930,506,16,20,pesos_rosto)
+na_bola('cabelo-cima',bl(po(LUA_),.8)*(1-sm(752,800,xq))*(1-sm(716,722,xq)*sm(222,258,yq))*sm(88,108,yq)); na_bola('lua',bl(ouro_(cc,True).astype(f32),.7),cc)
 olho_,boca_=le_r('fecha'),le_r('fala'); dif_=lambda q,x0,y0,x1,y1,e:bl(cv2.dilate(((np.abs(q-le_r('olha-para-o-dono')).max(2)>13)&(xq>x0)&(xq<x1)&(yq>y0)&(yq<y1)).astype(f32),k(e)),1.6)
 camada('olhos',olho_,dif_(olho_,612,232,805,335,3),'cabeca',600,215,820,350,16,10,lambda x,y:{'cabeca-b':1.+0*x}); camada('boca',boca_,dif_(boca_,664,328,718,386,4),'cabeca',636,320,726,396,10,10,lambda x,y:{'cabeca-b':1.+0*x})
 def nos_(slot_): at=ANEXOS['s-'+slot_][slot_]; return (np.array(at['vertices']).reshape(-1,2)*[1,-1]+[CX,CY]-R(0,0))*K_   # os nos da malha, na pintura grande
