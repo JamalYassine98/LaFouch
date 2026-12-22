@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o rosto deforma na volta | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
