@@ -401,7 +401,7 @@ def costas(n):
     f=sm(585,715,x)*(1-sm(640,730,y)); return np.stack([24*f,7*f],-1)/K_
 # o rosto: as malhas se dobram pela mesma linha, um desenho vai cobrindo o outro; as pontas do cabelo chegam depois e passam um pouco
 dob=lambda n,ks:TL.append(dict(target='deform',id='s-'+n,attachment=n,property='offsets',keys=[dict(time=round(float(a_),4),value=v_,curve=c_) for a_,v_,c_ in ks]))
-TV=[*np.linspace(V0,V2,84),*np.linspace(U0,U2,84)]; vao_=lambda k_,a_:(a_-LUG[k_-1])/(LUG[k_]-LUG[k_-1]); cobre=lambda k_,a_:np.clip((vao_(k_,a_)-.33)/.30,0,1); sai_=lambda k_,a_:sm(.63,.78,vao_(k_,a_))   # troca curta: um desenho so na tela quase o tempo todo
+TV=[*np.linspace(V0,V2,84),*np.linspace(U0,U2,84)];
 for n in('corpo','braco-esquerdo'): c_=costas(n); dob(n,[(x,empurra_nos(n,c_*float(corpo_v(x))),'linear') for x in TC_])
 _nt=nos_('cabelo-tras'); dob('cabelo-tras',[(x,empurra_nos('cabelo-tras',RBFInterpolator(MARCAS[FICA,0],(alvo(float(altura(x)))-MARCAS[FICA,0])/K_,kernel='thin_plate_spline',smoothing=2.)(_nt)),'linear') for x in TV])
 for q_,n in enumerate(VIRADA):
@@ -411,8 +411,17 @@ boca=lambda o:[round(float(q),2) for v in (o-1)*(yb_-350)/K_ for q in(v,0.)]
 dob('boca',[(float(x),boca(.35+.65*y),'linear') for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4])
 alfa=lambda n,ks:TL.append(dict(target='slot',id='s-'+n,property='color',keys=[dict(time=float(a_),value='#ffffff%02x'%int(255*v_),curve='linear') for a_,v_ in ks])); en=lambda a,b,u:a+(b-a)*u
 tv=[0.,*np.arange(V0,V2+.02,1/60),*np.arange(U0,U2+.02,1/60)]
-for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<len(LUG)-1 else 1.))) for x in tv])
-[alfa(n,[(x,1-float(sai_(1,altura(x)))) for x in tv]) for n in('cabeca-nua','rosto-de-costas')]; alfa('sombra-rosto',[(x,float(altura(x))) for x in tv]); alfa('sombra-cabelo',[(x,1-float(altura(x))) for x in tv])
+# a troca de um desenho pelo outro, marcada no instante exato dela (dono 22/12 14:25, "ao vivo ela da uns flickers"): o de cima cobre TUDO primeiro, so depois o de baixo sai; caia onde cair o quadro do celular, nunca se ve atraves dela
+na_ida=lambda a_:V0+float(np.interp(a_,_al,_ida)); na_volta=lambda a_:U0+float(np.interp(1-a_,_al,_vai)); no_vao=lambda k_,f_:LUG[k_-1]+f_*(LUG[k_]-LUG[k_-1])
+def troca(q_):   # quando o desenho q_ esta na tela
+    fim=len(LUG)-1; K=[] if q_ else [(0.,1.)]
+    if q_: K+=[(0.,0.),(na_ida(no_vao(q_,.33)),0.),(na_ida(no_vao(q_,.63)),1.)]
+    if q_<fim: K+=[(na_ida(no_vao(q_+1,.63)),1.),(na_ida(no_vao(q_+1,.78)),0.),(na_volta(no_vao(q_+1,.78)),0.),(na_volta(no_vao(q_+1,.63)),1.)]
+    if q_: K+=[(na_volta(no_vao(q_,.63)),1.),(na_volta(no_vao(q_,.33)),0.)]
+    assert all(x[0]<=y[0] for x,y in zip(K,K[1:])),(q_,K); return K
+for q_,n in enumerate(VIRADA): alfa(n,troca(q_))
+for n in('cabeca-nua','rosto-de-costas'): alfa(n,troca(0))
+alfa('sombra-rosto',[(x,float(altura(x))) for x in tv]); alfa('sombra-cabelo',[(x,1-float(altura(x))) for x in tv])
 alfa('olhos',[(0,0)]+[q for b_ in(15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
 alfa('boca',[(0,0)]+[(float(x),float(np.clip((y-.05)/.12,0,1))) for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4]+[(16.5,0)])
 for n in CAB_X:
