@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: refazer a hora de pegar o livro (mao, peso, passo, mesmo livro) | work/esbocos/stella-pecas/isola |
 
 ## Fila
 

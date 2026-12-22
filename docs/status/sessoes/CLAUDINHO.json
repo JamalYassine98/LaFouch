@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: refazer a hora de pegar o livro (mao, peso, passo, mesmo livro)",
+ "arquivos": [
+  "work/esbocos/stella-pecas/isola"
+ ],
  "ultimas": [
   {
    "t": 1797981798.3329124,
