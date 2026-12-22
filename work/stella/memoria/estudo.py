@@ -300,7 +300,8 @@ def poe_aula(pid, titulo, material, de='stella'):
     novo = dict(material, tipo='aula', de=de, titulo=titulo); eid = 'aula-' + pid; pos = [False]
     def poe_(F):
         pos[0] = False
-        if any(x.get('id') == eid for x in F): return None
+        if any(x.get('id') == eid and x.get('estado') != 'recusada' for x in F): return None
+        F[:] = [x for x in F if x.get('id') != eid]   # a que tinha saído da folha e ele pôs de novo: a linha é uma só
         for x in folha(F):
             if x['novo'].get('tipo') == 'aula' and (x['novo']['materia'], x['novo']['nome']) == (novo['materia'], novo['nome']): x['estado'] = 'recusada'; x['onde_parou'] = 'trocada pelo rascunho novo'
         F.append({'id': eid, 'area': de, 'pergunta': titulo, 'assunto': titulo, 'tipo': 'aula', 'dificuldade': 'medio', 'prioridade': 1, 'de': 'aprovada pelo dono',
@@ -321,7 +322,10 @@ def leu(ids, serve=True, guarda=None):
             if x.get('id') in ids and x.get('estado') == 'folha' and x.get('novo'):
                 n[0] += 1
                 if serve: x['novo'] = dict(x['novo'], lido='serve', **({'guarda': guarda[x['id']]} if guarda and x.get('id') in guarda else {})); x['novo'].pop('errou', None)
-                else: x['estado'] = 'recusada'; x['onde_parou'] = 'o professor leu: não serve'
+                else:   # o porquê de quem leu fica na linha (guarda = {o id: o motivo}). O MATERIAL ESCOLAR o dono aprovou: não some — volta à folha com o motivo, para ela corrigir
+                    motivo = (guarda or {}).get(x['id']); x['onde_parou'] = 'o professor leu: não serve' + (' — %s' % motivo if motivo else '')
+                    if x['novo'].get('tipo') == 'aula': x['novo'] = dict(x['novo'], errou=[{'caso': 'o professor', 'disse': motivo or 'não serve'}])
+                    else: x['estado'] = 'recusada'
         return F if n[0] else None
     muda(marca); return n[0]
 

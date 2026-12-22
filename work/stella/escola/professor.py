@@ -17,9 +17,10 @@ LE = ('Você é o PROFESSOR da Stella, o cérebro de seis robôs de uma loja. Ab
       '· REGRA com "na memória, parecida": diga a relação com a parecida — "regra": 1 = diz o mesmo (não entra) · 2 = é outra ideia (entra '
       'separada) · 3 = a mesma ideia com um detalhe novo (escreva em "texto" UMA regra só, limpa, com as duas) · 4 = corrige ou contradiz '
       '(diga em "vale" qual fica: "nova" ou "velha"). REGRA sem parecida: 2.\n'
-      '· FRASE e DÚVIDA RESPONDIDA: só "serve".\n· MATERIAL ESCOLAR (uma aula que ela escreveu e o dono aprovou): serve se o que ensina é claro e '
-      'não se contradiz, e se a resposta certa de cada pergunta sai do que ela ensina.\n· "errou na última prova": leve em conta — a linha já voltou da escola uma vez.\n\n'
-      'A FOLHA:\n%s\n\nResponda SÓ com JSON: {"linhas": [{"id": "<o id da linha>", "serve": true ou false, "regra": 1 a 4, "texto": "", "vale": ""}]} '
+      '· FRASE e DÚVIDA RESPONDIDA: só "serve".\n· MATERIAL ESCOLAR (uma aula que ela escreveu e o dono aprovou): você vê só o que ela ACRESCENTA; o livro '
+      'de antes continua inteiro ao lado, e a lista das ferramentas vai em cada pergunta. É aula de como ELA pensa e age com o dono, não de atender cliente. A nota '
+      'quem dá é a prova, depois de você: serve, a menos que ensine algo ERRADO ou que se CONTRADIGA, ou que uma pergunta tenha a resposta certa errada — aí diga qual.\n· "errou na última prova": leve em conta — a linha já voltou da escola uma vez.\n\n'
+      'A FOLHA:\n%s\n\nResponda SÓ com JSON: {"linhas": [{"id": "<o id da linha>", "serve": true ou false, "regra": 1 a 4, "texto": "", "vale": "", "porque": "<se não serve: o motivo, em uma frase>"}]} '
       '— uma entrada por linha da folha, com o id igual.')
 
 
@@ -50,7 +51,7 @@ def _conta(r):
         T.append('a aula "%s": %s, com %d de %d certas (com o livro de antes eram %d)%s%s' % (a['titulo'], 'passou na prova e entrou na escola' if a['passou'] and not a.get('preso') else a['onde'] if a.get('preso') else 'não passou e voltou à folha',
                  a['certas'], a['total'], a['antes'], '; %d que ela acertava pioraram' % a['piorou'] if a['piorou'] else '', '; errou: ' + ' · '.join('"%s" (disse %s)' % (x['caso'], x['disse']) for x in a['errou'][:8]) if a['errou'] else ''))
     if E.get('linhas'): T.append('%d regras provadas, %d entraram' % (E['linhas'], E.get('entram', 0)))
-    if r.get('nao_servem'): T.append('%d o professor leu e não serviram' % r['nao_servem'])
+    if r.get('nao_servem'): T.append('o professor leu e não aceitou: ' + '; '.join('"%s" (%s)' % (x.get('pergunta'), x.get('onde_parou')) for x in estudo.le() if x.get('id') in r.get('recusou', ())))
     return '; '.join(T) or r.get('fim') or 'nada para estudar'
 
 
@@ -75,15 +76,15 @@ def le(linhas, pensa=None, para=lambda: False):
     pen = pensa or (lambda t: escada.pensa(t, (), uso='estudo difícil', aceita=lambda j: isinstance(j.get('linhas'), list), prazo=escada.SEM_PRAZO))   # sem prazo (dono 21/12 20:14): demorou, a Central mostra e o dono pausa ou cancela
     r = pen(texto); j = r.get('resposta') if isinstance(r, dict) and 'resposta' in r else r
     if not j or para(): return None
-    de = {str(x['id']): x for x in linhas}; serve, nao, guarda = [], [], {}
+    de = {str(x['id']): x for x in linhas}; serve, nao, guarda, porque = [], [], {}, {}
     for d in j.get('linhas') or []:
         x = de.get(str((d or {}).get('id')))
         if not x: continue
-        if not d.get('serve'): nao.append(x['id']); continue
+        if not d.get('serve'): nao.append(x['id']); porque[x['id']] = ' '.join(str(d.get('porque') or 'não disse por quê').split()); continue
         serve.append(x['id'])
         if x['novo'].get('tipo') == 'regra' and d.get('regra') in (1, 2, 3, 4):
             guarda[x['id']] = {'regra': d['regra'], 'texto': str(d.get('texto') or '').strip()[:300], 'vale': d.get('vale')}
-    return (estudo.leu(serve, True, guarda) if serve else 0), (estudo.leu(nao, False) if nao else 0)
+    return (estudo.leu(serve, True, guarda) if serve else 0), (estudo.leu(nao, False, porque) if nao else 0)
 
 
 def estuda(para=lambda: False, log=print, pensa=None):
@@ -97,7 +98,7 @@ def estuda(para=lambda: False, log=print, pensa=None):
         if para(): return dict(r, fim='parou antes de ler tudo')
         n = le(F[i:i + estudo.CHEIA], pensa, para)
         if n is None: return dict(r, fim='parou enquanto o professor lia' if para() else 'o professor não respondeu: a folha espera')
-        r['servem'] += n[0]; r['nao_servem'] += n[1]; log('o professor leu: %d servem, %d não servem' % n)
+        r['servem'] += n[0]; r['nao_servem'] += n[1]; r.setdefault('recusou', []).extend(x['id'] for x in F[i:i + estudo.CHEIA] if x['id'] not in {y['id'] for y in estudo.folha(lidas=True)}); log('o professor leu: %d servem, %d não servem' % n)
     if para(): return dict(r, fim='parou antes da prova')
     import entrada; r['escola'] = entrada.entrada(log=log, para=para)
     r['fim'] = 'parou no meio da prova' if None in (r['escola'].get('aulas') or []) else 'pronto'
