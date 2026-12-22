@@ -206,3 +206,7 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - 16:55: "a gente já não pode ir trabalhando em paralelo as outras animações? Movimentação? Expressões faciais, ela pegando outros objetos, ela mexendo nas coisas, na cama, indo dormir, assistir televisão, melhorar a fluidez de tudo?"
 - 16:56: "não faz sentido você olhar pq eu tenho o olho um pouco mais afiado, deixa eu te ajudar": pôr no ar cedo e ele aponta; não ficar revendo quadro a quadro antes de mostrar.
 - 22/12 17:00: ela EM PÉ, cinco lados numa folha só do Flow (`desenhos/em-pe/folha.png`: de costas, de lado, três quartos, de frente, três quartos do outro lado), feita a partir de `de-costas.png` (já existia) e do rosto dela. Esperando o olho do dono.
+
+## 22/12 17:00 — A VIRADA DE CAMINHO: a Stella em 3D, pintada como anime, no quarto pintado (2.5D)
+- Dono: "tem alguma forma MAIS eficiente de fazer isto, repare que a gente ta fazendo uma quantidade imensuravel de folhas para ter todas as possibilidades… Ta lindo a animação, mas assim não chegamos a lugar nenhum" · sobre a proposta do 3D: "Exatamente, é o que te falei do 3D e 2.5D".
+- Teste combinado: ela em 3D, girando inteira no quarto, ao lado da pintada; ele decide se é ela. A pintada fica guardada como está. Primeiro o que for grátis; avisar antes de conta nova ou pagamento.
