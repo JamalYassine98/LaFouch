@@ -72,7 +72,7 @@
     var el = $('v-stbol'); if (!el || S.view !== 'stbol') return;
     var N = stS().notas || [];
     var h = cdTopo('Boletim', 'a nota da última prova de cada matéria') + (!N.length ? lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'As notas aparecem quando o PC contar.') : '<section class="cdBol">' + N.map(function (x) {
-      if (x.v === null) return '<div class="cdMt vz"><span>' + esc(x.n) + '</span><small>ainda sem prova</small></div>';
+      if (x.v === null) return '<div class="cdMt vz"><span>' + esc(x.n) + '</span><small>' + (x.livre ? 'não tem prova: a escolha é dela' : 'ainda sem prova') + '</small></div>';
       var min = x.aulas.filter(function (a) { return a[1] !== null; }).sort(function (a, b) { return a[1] - b[1]; })[0];   // a aula mais fraca não se esconde atrás de uma nota alta
       return '<details class="cdMt"><summary><span>' + esc(x.n) + (min && min[1] <= x.v - 10 ? '<em>a aula mais baixa: ' + min[1] + '</em>' : '') + '</span><small>' + esc(x.d) + '</small><b class="' + (x.v >= 90 ? 'ok' : x.v < 75 ? 'mau' : '') + '">' + x.v + '</b>' + dobraSeta() + '</summary>' +
         x.aulas.map(function (a) { return '<div><span>' + esc(a[0]) + '</span><small>' + esc(a[2] || '') + '</small><b>' + (a[1] === null ? 'sem prova' : a[1]) + '</b></div>'; }).join('') + '</details>'; }).join('') + '</section>');
