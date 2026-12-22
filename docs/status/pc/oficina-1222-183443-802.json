@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1222-183443-802",
+ "papel": "OFICINA",
+ "tarefa": "Rodar UM programa pronto na placa de vídeo (o dono pediu em 22/12: 'USA minha placa de video'). Passos, sem mudar nada mais: 1) entre na pasta do projeto deste pedido, no commit mais novo do main; 2) rode com o Python D:\\LaFouch\\Stella\\ferramentas\\pecas\\see-through\\venv\\Scripts\\python.exe o arquivo work/esbocos/stella-pecas/isola/segue.py com o argumento tv (baixa o modelo facebook/sam2.1-hiera-large na primeira vez, uns 900 MB; deve levar poucos minutos); 3) ele escreve work/esbocos/stella-pecas/isola/silhueta-tv.npz: faça commit SÓ desse arquivo no ramo deste pedido e envie. NÃO instale nem atualize pacotes nesse Python, NÃO pare o Intelecto nem outro programa da placa. Se der erro, não conserte o programa: devolva o texto completo do erro. No resumo, copie tudo o que o programa escreveu na tela.",
+ "commit": "05573a0de8b7cd6d1a2015cfac737dc3122b1e16",
+ "quem": "OFICINA",
+ "em": "2026-12-22 18:34:43",
+ "modelo": "haiku"
+}
