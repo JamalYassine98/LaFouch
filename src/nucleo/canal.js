@@ -30,6 +30,17 @@
   // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
   CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
   if (CANAL.comodo) CANAL.aoVivo = false;
+  // A GAVETA DO APARELHO É DO DONO (21/12 22:40: o corpo do Argus tocou no "Modo cliente" do cômodo dele, o ajuste ficou no localStorage —
+  // que é um só para os dois — e o app do dono abriu no modo loja): o cômodo LÊ os ajustes do aparelho, mas o que ele liga, desliga ou apaga
+  // fica só com ele, na memória, e some com ele. Um lugar só, antes de o resto do app rodar: vale para todo ajuste, os de hoje e os novos.
+  // (os DADOS da loja não passam por aqui: vão à casa pela ordem — src/nucleo/comodos.js, cmdOrdem)
+  if (CANAL.comodo) (function () {
+    var meu = {}, P = Storage.prototype, le = P.getItem, poe = P.setItem, tira = P.removeItem, limpa = P.clear, tudo = false, daCasa = function (s) { try { return s === window.localStorage; } catch (e) { return false; } };
+    P.getItem = function (k) { k = String(k); return !daCasa(this) ? le.call(this, k) : k in meu ? meu[k] : tudo ? null : le.call(this, k); };
+    P.setItem = function (k, v) { if (daCasa(this)) meu[String(k)] = String(v); else poe.call(this, k, v); };
+    P.removeItem = function (k) { if (daCasa(this)) meu[String(k)] = null; else tira.call(this, k); };
+    P.clear = function () { if (daCasa(this)) { meu = {}; tudo = true; } else limpa.call(this); };
+  })();
   if (CANAL.marca) {
     var canalFaixa = function () {
       if (document.getElementById('canalFaixa')) return;

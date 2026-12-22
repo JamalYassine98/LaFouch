@@ -270,7 +270,7 @@
       if (mostra >= alvo.length) { clearInterval(tic); tic = null; return; }
       mostra = Math.min(alvo.length, mostra + Math.max(2, Math.ceil((alvo.length - mostra) / 10))); ele.escrevendo = alvo.slice(0, mostra);
       var E = document.querySelectorAll('.cvEscr'), el = E[E.length - 1];
-      if (el) el.textContent = ele.escrevendo; else chatDesenha();
+      if (el) { el.textContent = ele.escrevendo; CHAT.segue(); } else chatDesenha();
     };
     var chega = function (es) {   // o que a nuvem diz que ele escreveu até aqui (recomeçou = a escada subiu: digita de novo do começo)
       if (es.indexOf(alvo.slice(0, mostra)) !== 0) mostra = 0;

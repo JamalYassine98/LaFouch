@@ -97,7 +97,7 @@
       '<textarea rows="1" maxlength="500" enterkeyhint="enter" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></textarea>' +
       (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
-    var api = { el: c, msgs: [], nAnt: 0 };
+    var api = { el: c, msgs: [], nAnt: 0, noFim: true, suas: 0 };
     var inp = c.querySelector('textarea'), pn = c.querySelector('.tvPainel'), card = c.querySelector('.cvCard'), env = c.querySelector('.tvEnv');
     try { api.visto = +localStorage.getItem(CV_VISTO) || 0; if (!api.visto) localStorage.setItem(CV_VISTO, String(api.visto = Date.now())); } catch (e) { api.visto = Date.now(); }   // a 1ª vez: nada de antes conta como não lido
     // abrir: o cartão CRESCE e vira a janela; fechar: ela ENCOLHE de volta ao cartão (a curva e o tempo do app; reduzir movimento = sem animar)
@@ -106,7 +106,7 @@
       if (sim) {
         c.classList.add('aberta'); document.documentElement.classList.add('tvTrava'); pn.classList.remove('encolhe');
         if (!REDUCED) { pn.classList.remove('cresce'); void pn.offsetWidth; pn.classList.add('cresce'); }
-        api.desenha(); api.teclado(); return;
+        api.noFim = true; api.desenha(); api.teclado(); return;   // abriu = na última
       }
       inp.blur(); pn.classList.remove('cresce');
       var fim = function () { pn.classList.remove('encolhe'); c.classList.remove('aberta'); document.documentElement.classList.remove('tvTrava'); api.desenha(); };
@@ -116,8 +116,11 @@
     api.teclado = function () { // o painel fica em cima do teclado (o mesmo jeito das janelas de baixo)
       if (!window.visualViewport) return;
       c.style.setProperty('--tvTec', Math.max(0, innerHeight - visualViewport.height - visualViewport.offsetTop) + 'px');
-      var L = c.querySelector('.tvLista'); if (L) L.scrollTop = L.scrollHeight;
+      api.segue();
     };
+    // A CONVERSA SEGUE A ÚLTIMA FALA SÓ SE ELE ESTÁ NELA (dono 21/12 22:42): o único lugar que desce a lista; onde ele está é a própria rolagem
+    // que diz (api.noFim). Quem subiu para ler não é puxado — nem pela fala nova, nem pelo teclado, nem pela foto, nem ao responder
+    api.segue = function () { var L = c.querySelector('.tvLista'); if (api.noFim) L.scrollTop = L.scrollHeight; };
     // uma fala: a sua à direita; a dos outros com o rosto e "Nome · 08:40" (o desenho aprovado das Conversas)
     // O BOTÃO COPIAR (dono 06/12 22:28: "aquele botãozinho para eu poder copiar seus prompts"): o texto que a sessão escreve entre
     // ``` … ``` (o recado para o dono colar noutra sessão) vira um bloco próprio com "Copiar" ao lado — um toque, está copiado
@@ -179,8 +182,15 @@
           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
-      if (L.innerHTML !== h) {   // desenha só o que mudou (a tela parada não muda), sempre na última; o balão que acabou de chegar NASCE subindo
-        L.innerHTML = h; L.scrollTop = L.scrollHeight;
+      // desenha só o que mudou — contra o que ELE escreveu da última vez (api.escrito), não contra a tela: a animação do balão que nasce e o dia
+      // aberto mudam a tela, e ela parecia sempre diferente. QUEM LÊ EM CIMA FICA ONDE ESTÁ (dono 21/12 22:42: "não consigo subir a conversa,
+      // ele fica puxando pra baixo"): só desce se ele estava no fim ou se acabou de mandar uma fala; o dia que ele abriu continua aberto
+      if (api.escrito !== h) {
+        var suas = api.msgs.filter(function (m) { return m.de === 'dono'; }).length, onde = L.scrollTop, abertos = [].map.call(L.querySelectorAll('.cvAnt[open] summary'), function (x) { return x.textContent; });
+        L.innerHTML = api.escrito = h;
+        if (abertos.length) [].forEach.call(L.querySelectorAll('.cvAnt'), function (x) { if (abertos.indexOf(x.querySelector('summary').textContent) >= 0) x.open = true; });
+        if (suas > api.suas) api.noFim = true;
+        api.suas = suas; L.scrollTop = onde; api.segue();
         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
       }
       api.nAnt = api.msgs.length;
@@ -287,7 +297,7 @@
     api.anexa = function (f) {
       api.anexo = f || null; var x = c.querySelector('.cvFotoCx'); if (!x) return;
       x.hidden = !f; c.classList.toggle('cvComFoto', !!f);
-      if (f) { x.querySelector('.cvMini').src = f.url; x.querySelector('small').textContent = f.w + ' × ' + f.h + ' · ' + Math.max(1, Math.round(f.kb)) + ' KB'; var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
+      if (f) { x.querySelector('.cvMini').src = f.url; x.querySelector('small').textContent = f.w + ' × ' + f.h + ' · ' + Math.max(1, Math.round(f.kb)) + ' KB'; api.segue(); }
       api.botao();
     };
     if (o.foto) {
@@ -306,12 +316,14 @@
         im.src = u;
       };
     }
+    var ondeEsta = function () { if (lista.clientHeight) api.noFim = lista.scrollHeight - lista.scrollTop - lista.clientHeight < 48; };
+    lista.addEventListener('scroll', ondeEsta, { passive: true }); lista.addEventListener('toggle', ondeEsta, true);   // rolou, ou abriu um dia
     api.resp = null;
     api.responde = function (m) {   // m = a mensagem de quem respondeu (null = desfaz): a faixa em cima da caixa mostra a quem vai
       api.resp = m ? { de: m.de, sessao: m.sessao || '', em: m.em } : null;
       var f = c.querySelector('.cvCitaCx'); f.hidden = !m; f.firstElementChild.outerHTML = m ? cita(api.resp) : '<span class="cvCita"></span>';
       c.classList.toggle('cvCitando', !!m);   // a janela abre o lugar da faixa (ela nunca cobre a última mensagem)
-      if (m) { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} inp.focus(); var L = c.querySelector('.tvLista'); L.scrollTop = L.scrollHeight; }
+      if (m) { try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} inp.focus(); api.segue(); }
     };
     c.querySelector('.cvCitaX').onclick = function () { api.responde(null); inp.focus(); };
     // O GESTO: arrastar o balão de quem falou para a DIREITA, só na horizontal (na vertical a lista rola e a janela fecha como sempre):
