@@ -295,7 +295,8 @@ def folha(CX, estado=None, por=None, **mais):
         try: return json.load(open(arq, encoding='utf-8'))
         except (OSError, ValueError): return {'estado': 'parado'}
     sys.path.append(casa.central()); import saude
-    c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c); return c
+    c = dict(mais, estado=estado, por=por, em=_agora()); saude.grava(arq, c)
+    casa.acorda(); return c   # quem estuda é o plantão, que dorme até um aviso: sem este, o estudo ligado pela conversa esperava outra coisa acordá-lo (21/12 23:26: "ela ta estudando?")
 
 
 def arruma(CX, pasta=COPIAS):
