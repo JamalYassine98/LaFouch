@@ -279,6 +279,7 @@ def sabe(frase, f, robo, nome=None):
 
 
 FIO = 8          # quantas falas da conversa vão à mesa (quatro idas e voltas) — só para a leitura não pesar; o resto está nos planos
+FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
 def fio(robo, frase=None):
@@ -305,8 +306,11 @@ def fio(robo, frase=None):
             quem_ = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem a pessoa era: o caso da resposta, do mesmo momento
             for x in C:
                 if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, ('dono' if quem_.get((x.get('em'), x.get('lugar'))) == 'dono' else 'cliente') if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(),
-                                                             ' '.join(x['texto'].split())[:200]))
-        return plano + tuple((q, tx) for _, _, q, tx in sorted(set(L))[-FIO:])   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
+                                                             ' '.join(x['texto'].split())[:casa.BALAO]))
+        T_, soma = [], 0
+        for _, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
+            tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_.append((q, tx))
+        return plano + tuple(reversed(T_))
     except Exception: return ()
 
 

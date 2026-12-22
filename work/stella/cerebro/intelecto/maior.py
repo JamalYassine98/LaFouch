@@ -366,7 +366,7 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
     corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
-    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 450)   # a fala pode ter até 500 letras (a aula 05, 20/12: a lista e a explicação cabem); com 300 pedaços o formulário podia sair cortado
+    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=lambda t: None)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
     lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
     return g, seg
 

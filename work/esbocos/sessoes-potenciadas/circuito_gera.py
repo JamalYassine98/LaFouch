@@ -472,7 +472,8 @@ DENTRO = {
         ('o senhor fala → o robô responde e faz', 'vigia.atende', 'feito'),
         ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
         ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
-        ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos e consultas), a regra e a forma (21/12 21:35)', 'ponte_stella.aula_da_fala · _passos', 'feito'),
+        ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos, consultas ou um PROGRAMA: o que já existe ou o que ela fez agora), a regra e a forma', 'ponte_stella.aula_da_fala · _passos', 'feito'),
+        ('a trava: só o programa que LÊ entra e roda sozinho; o que grava, apaga, usa a internet ou lê chave fica com a cabeça, com a sua ordem', 'fonte/programa.py', 'feito'),
         ('da 2ª vez: o Intelecto lê a ficha → os passos são refeitos, conferindo cada um, e o Intelecto monta a fala com a regra e a forma', 'ferramentas._maos · pede_stella._monta_a_receita', 'feito'),
         ('deu: "Feito", sem subir à cabeça · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
     'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [

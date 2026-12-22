@@ -174,7 +174,7 @@ def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
     try:
         ap = aprende_(); import intelecto, bibliotecaria; robo = (sessao or 'ARGUS').lower()
         pecas = [l['resposta'] for l, _ in ap._mapa_licoes(robo)['resp'].get(ap._chave(ficha_['assunto']), ()) if l.get('resposta')][:3] or ['Pronto, senhor.']
-        mais = [('o-que-a-receita-trouxe', [p.strip() for p in veio.split(';') if p.strip()][:8])] + [(n, [r[n]]) for n in ('regra', 'forma') if r.get(n)]
+        mais = [('o-que-a-receita-trouxe', [veio])] + [(n, [r[n]]) for n in ('regra', 'forma') if r.get(n)]
         m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
                             fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
         if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return m[0]
@@ -205,7 +205,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente, inteira: o corte é só da fala
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
-            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Feito, senhor: ' + res))[:480], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
+            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Feito, senhor: ' + res))[:casa.BALAO], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
     if por == 'sessao':
@@ -376,7 +376,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:480] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
+    return {'texto': t.strip()[:casa.BALAO] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
             'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

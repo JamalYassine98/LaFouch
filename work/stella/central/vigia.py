@@ -280,7 +280,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     q = (responde or QUEM).lower(); dono_ = quem == 'dono'
     if not dono_: pedidos = tela = None   # sem o carimbo de dono: nem as mãos nem a tela
     disse = []
-    def diz(t): disse.append(t); fala(t[:500])
+    def diz(t): disse.append(t); fala(t[:casa.BALAO])
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': [], 'para': (), 'tambem': []}
     t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
     g_ = sys.modules.get('guarda'); g_ and g_.medida(True)   # quanto desta fala é a memória indo à nuvem: somado, ao lado de cada marca (guarda.medida)
@@ -335,19 +335,19 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             # "recebido" da memória. A ferramenta que só CONSULTA entra na mesa da montagem (bibliotecaria.sabe): a fala sai com o que ela trouxe.
             # Até aqui só a sessão era vista, e depois de a memória já ter respondido (pela lição que respondeu)
             seguiu = None
-            if dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono
+            if dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
                 try:
                     lf = ap.lida(texto, q, quem=quem)
                     if lf:
                         sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella
-                        seguiu = pede_stella._segue_a_memoria(texto, lf, None, [], quem=QUEM if pedidos is not None else None, sessao=cabeca(q))
+                        seguiu = pede_stella._segue_a_memoria(texto, lf, None, [], quem=QUEM, sessao=cabeca(q))
                 except Exception as e: log('a memória diz o que resolve (segue): %s' % str(e)[:160])
             if seguiu and seguiu.get('degrau') == 'Ferramenta': pr = hes = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
             else:
                 try: pr = ap.pronta(q, texto, quem=quem); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
                 except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
                 if pr and pr.get('faz') and dono_ and lf:   # O INTELECTO DETERMINOU A FERRAMENTA QUE FAZ (a aula 09): faz pelo MESMO caminho da ficha que resolve com ela
-                    try: seguiu = pede_stella._segue_a_memoria(texto, dict(lf, resolve={'ferramenta': pr['faz']}), None, [], quem=QUEM if pedidos is not None else None, sessao=cabeca(q))
+                    try: seguiu = pede_stella._segue_a_memoria(texto, dict(lf, resolve={'ferramenta': pr['faz']}), None, [], quem=QUEM, sessao=cabeca(q))
                     except Exception as e: log('a ferramenta que ele determinou (segue): %s' % str(e)[:160])
                     if seguiu and seguiu.get('degrau') == 'Ferramenta': pr = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
                 if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))

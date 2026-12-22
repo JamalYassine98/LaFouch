@@ -133,6 +133,7 @@ def ref(r=None):
     except Exception: ok = False
     return 'origin/main' if ok else 'HEAD'
 
+BALAO = 1500   # O TAMANHO DE UMA FALA, NUM LUGAR SÓ (dono 21/12 22:25, "abrir a fresta: concordo"): o que cabe no balão do app — a memória, o motor, a cabeça e a montagem escrevem até aqui, e a fala volta inteira ao fio (até então 480 a 500 para escrever e 200 para reler: a lista de 9 matérias saiu com 2)
 def raiz():
     if _RAIZ is None: raise RuntimeError('esta cópia da casa está fora do projeto: só os endereços do PC (pc_*) valem aqui')
     return _RAIZ

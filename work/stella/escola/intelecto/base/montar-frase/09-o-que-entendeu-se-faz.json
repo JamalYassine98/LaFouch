@@ -44,8 +44,7 @@
     }
    },
    "fala": {
-    "type": "string",
-    "maxLength": 500
+    "type": "string"
    },
    "promete": {
     "type": "string",

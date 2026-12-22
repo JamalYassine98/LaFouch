@@ -865,10 +865,14 @@ def motor_livre():
 AULAS = 'aulas'   # <caixa>/aulas/<id do pedido>.json: o rascunho da aula que a Stella preparou e o dono ainda vai ler (os Controles: aprovar)
 
 
-def _passos(P):
+def _passos(P, porque=None):
     """os passos da aula, conferidos: os gestos que o CORPO sabe (aparelho.GESTOS — com o alvo: o nome, ou "<frase>" = o que ele disser na
-    hora) e as ferramentas da lista (ferramentas.FERRAMENTAS, as que rodam na hora), em ordem — sem gaiola (dono 21/12 18:50) → a lista ou None"""
-    sys.path[:0] = [casa.maos(), casa.cerebro()]; import aparelho; from fonte import ferramentas
+    hora), as ferramentas da lista (ferramentas.FERRAMENTAS, as que rodam na hora) e QUALQUER PROGRAMA que só lê — um do projeto ou um que a
+    cabeça fez agora, na pasta dela (o texto dele vai com a ficha) —, em ordem (dono 21/12 18:53 "liberdade de fazer quantas ferramentas ele
+    quiser"; até 22:28 só a lista fixa entrava e a aula virava "sessão" para sempre). O programa é PROVADO aqui, debaixo da trava
+    (fonte/programa): o que muda alguma coisa não entra. porque = onde se diz o motivo. → a lista ou None"""
+    sys.path[:0] = [casa.maos(), casa.cerebro()]; import aparelho, trabalho; from fonte import ferramentas, programa
+    nao = lambda t: porque.append(t) if porque is not None else None
     out = []
     for g in (P if isinstance(P, list) else []):
         if not isinstance(g, dict): return None
@@ -876,6 +880,16 @@ def _passos(P):
             n = str(g['ferramenta']).strip().lower()
             if n not in ferramentas.FERRAMENTAS or ferramentas.da_sessao(n) or n == 'maos': return None
             out.append({'ferramenta': n}); continue
+        if g.get('programa'):
+            n = str(g['programa']).strip(); x = {'programa': n[:160], 'args': [str(a)[:120] for a in (g.get('args') if isinstance(g.get('args'), list) else [])][:6]}
+            if not programa.existe(n):
+                base = os.path.realpath(os.path.join(trabalho.SESSOES, 'argus')); a = os.path.realpath(os.path.join(base, n))
+                if not (a.startswith(base + os.sep) and a.endswith('.py') and os.path.isfile(a)): nao('não achei o programa "%s"' % n[:60]); return None
+                x['codigo'] = open(a, encoding='utf-8').read(); x['programa'] = os.path.basename(a)[:80]
+                if len(x['codigo']) > programa.CODIGO: nao('o programa "%s" é grande demais para a ficha' % x['programa']); return None
+            ok, t = programa.roda(x, str(g.get('exemplo') or ''))
+            if not ok: nao('o programa "%s" não roda sozinho: %s' % (x['programa'], t)); return None
+            out.append(x); continue
         if g.get('faz') not in aparelho.GESTOS: return None
         k = aparelho.GESTOS[g['faz']]
         out.append({'faz': g['faz'], **({k: ' '.join(str(g.get(k) or '<frase>').split())[:60]} if k else {})})
@@ -885,6 +899,7 @@ def _passos(P):
 def _diz_passo(g):   # um passo da aula em palavras (o cartão)
     alvo = g.get('tela') or g.get('texto'); da_frase = alvo == '<frase>'
     if g.get('ferramenta'): return 'consultar ' + g['ferramenta']
+    if g.get('programa'): return 'rodar "%s" (%s, só lê)' % (os.path.basename(g['programa']) + ''.join(' ' + a for a in g.get('args') or []), 'o programa que ela fez agora' if g.get('codigo') else 'já existe no projeto')
     return {'vai': 'ir à tela que o senhor disser' if da_frase else 'ir a "%s"' % alvo, 'toca': 'tocar no que o senhor disser' if da_frase else 'tocar em "%s"' % alvo,
             'foto': 'tirar a foto', 'olha': 'olhar a tela', 'vem': 'ir à sua tela', 'sai': 'sair da sua tela', 've_dono': 'ver a sua tela',
             've_video': 'ver o vídeo da sua tela'}.get(g['faz'], g['faz'])
@@ -900,18 +915,19 @@ def aula_da_fala(txt, pid, CX):
     try: j = json.loads(m.group(1))
     except ValueError: return txt, None
     frases = lambda L, n, t: [' '.join(str(x).split())[:t] for x in (L if isinstance(L, list) else []) if isinstance(x, str) and x.strip()][:n]
+    porque = []
     a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
          'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
          'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
          'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300),
          'resolve': 'receita' if j.get('resolve') in ('receita', 'maos') else j.get('resolve') if j.get('resolve') in ('sessao', 'conversa') else None,   # resolve = um TRABALHO da cabeça (sessao: o pedido sobe), das MÃOS do corpo (maos: o Argus faz sozinho) ou a CONVERSA (a montagem responde pelo fio, sem subir — aprende.resolve_de)
-         'passos': _passos(j.get('passos')) if j.get('resolve') in ('receita', 'maos') else None,   # A RECEITA (dono 21/12 21:29–21:35, "ensinar a pescar"): de onde tirar (os gestos
+         'passos': _passos(j.get('passos'), porque) if j.get('resolve') in ('receita', 'maos') else None,   # A RECEITA (dono 21/12 21:29–21:35, "ensinar a pescar"): de onde tirar (os gestos
          'regra': ' '.join(str(j.get('regra') or '').split())[:300] or None, 'forma': ' '.join(str(j.get('forma') or '').split())[:160] or None}   # e as consultas, em ordem), o que fazer com o que veio, como entregar
-    if a['resolve'] == 'receita' and not a['passos']: a['resolve'] = 'sessao'   # sem de onde tirar, não há o que seguir: fica com a cabeça
+    if a['resolve'] == 'receita' and not a['passos']: a['resolve'] = 'sessao'; a['porque'] = '; '.join(porque)[:200] or None; print('a receita não entrou: %s' % (a['porque'] or 'passos fora do combinado'), flush=True)   # sem de onde tirar (ou com um programa que muda coisas), não há o que seguir sozinho: fica com a cabeça
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
-    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho seguindo a receita: ' + ' → '.join(_diz_passo(g) for g in a['passos']) + (' · a regra: ' + a['regra'] if a.get('regra') else '') + (' · entrega: ' + a['forma'] if a.get('forma') else '') if a['resolve'] == 'receita' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' if a['resolve'] else ''),
+    cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho seguindo a receita: ' + ' → '.join(_diz_passo(g) for g in a['passos']) + (' · a regra: ' + a['regra'] if a.get('regra') else '') + (' · entrega: ' + a['forma'] if a.get('forma') else '') if a['resolve'] == 'receita' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' + (' (%s)' % a['porque'] if a.get('porque') else '') if a['resolve'] else ''),
               'jeitos': a['jeitos'], 'respostas': a['respostas']}
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 

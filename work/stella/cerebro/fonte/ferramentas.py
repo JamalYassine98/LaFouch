@@ -7,7 +7,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 import os, re, json, glob, subprocess
 sys.path.insert(0, casa.cerebro())   # o intelecto e a escada, ao lado
 MAX_CONSULTAS = 2
-TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta)
+TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta) — a RECEITA (as mãos com passos) volta inteira: ela é a resposta (programa.SAIDA)
 R = casa.raiz()
 
 
@@ -166,14 +166,18 @@ def _maos(busca, robo, quem=None, passos=None):
     nomeia, em ordem (até 4)."""
     if not quem: return ''
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
-    from fonte import caminhos
+    from fonte import caminhos, programa
     resto = caminhos._n(busca).split(); feitos = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
     if passos:   # os passos, um de cada vez, conferidos (vigia.executa: o mesmo dos vários passos — para no primeiro que não deu e conta onde)
-        import vigia; marcas = []
+        import vigia; marcas, leu = [], []
         def um(g):
             g = dict(g)
-            if g.get('ferramenta'): return consulta({'onde': g['ferramenta'], 'busca': busca}, robo)   # uma consulta no meio do caminho (ler antes de fazer)
+            if g.get('ferramenta') or g.get('programa'):   # LER (uma consulta da lista ou um programa que só lê): o que veio vai INTEIRO e não passa pelo "deu?" dos gestos — uma decisão que fala em "recusado" não é um passo que falhou
+                if g.get('programa'): ok, t = programa.roda(g, busca)
+                else: t = consulta({'onde': g['ferramenta'], 'busca': busca}, robo); ok = not t.startswith(('não achei', 'a ferramenta', 'consulta inválida', 'a consulta'))
+                if not ok: return 'não achei como: %s' % t
+                leu.append(t); return 'li %s' % (g.get('ferramenta') or os.path.basename(g['programa']))
             if g.get('faz') == 'vai' and g.get('tela') == '<frase>':
                 t = _tela_da_frase(resto, telas)
                 if not t: return 'não achei na frase qual tela'
@@ -182,6 +186,7 @@ def _maos(busca, robo, quem=None, passos=None):
                 o = aparelho.pede(quem, {'faz': 'olha'}); g['texto'] = _acha_botao(resto, o.get('textos', []) if isinstance(o, dict) else [])[0]
                 if not g['texto']: return 'não achei na tela o botão que a frase diz'
             r = aparelho.pede(quem, g)
+            if str(r).startswith('sem o meu corpo'): return 'não achei o meu corpo no celular agora'
             if isinstance(r, dict):   # o que o corpo VIU (a foto, a tela do dono): a imagem vai no balão; o resto é a frase do que fez
                 m = _foto(r if r.get('jpg') else {'jpg': r.get('ultimo')})
                 if r.get('erro') or not (m or r.get('textos')): return 'não deu: %s' % (r.get('erro') or 'nada voltou')
@@ -190,7 +195,7 @@ def _maos(busca, robo, quem=None, passos=None):
             return str(r)
         fala, deu, F = vigia.executa(passos, um)
         if not deu: return 'não achei como fazer agora: ' + fala   # não deu: quem decide é a conversa (pede_stella._segue_a_memoria)
-        return ' '.join(marcas[:1] + ['; '.join(str(r) for _, r in F)])   # a marca na frente: o corte do tamanho nunca a parte
+        return ' '.join(marcas[:1] + ['\n'.join(leu) if leu else '; '.join(str(r) for _, r in F)])   # a marca na frente: o corte do tamanho nunca a parte · leu algo: a resposta é o que leu
     for _ in range(4):   # até 4 gestos numa frase (o mesmo teto dos vários passos)
         o = aparelho.pede(quem, {'faz': 'olha'})
         tx = o.get('textos', []) if isinstance(o, dict) else []
@@ -347,7 +352,7 @@ def consulta(pedido, robo='argus'):
     except Exception as e:   # A FERRAMENTA QUEBROU ≠ NÃO ACHOU (mesa 14/12 08:49: a confere_tela falhou e o Argus disse "não achei retrato da
         # Ajustes" — o erro era engolido e virava "não achei"): diz que falhou e o porquê, para ele não afirmar o que não é
         return ('a consulta "%s" FALHOU agora (não é que não exista): %s: %s' % (onde, type(e).__name__, str(e)[:160]))[:TAM]
-    return t[:TAM] if t else 'não achei nada sobre "%s" em %s.' % (busca, onde)
+    return t[:None if pedido.get('passos') else TAM] if t else 'não achei nada sobre "%s" em %s.' % (busca, onde)
 
 
 if __name__ == '__main__':
