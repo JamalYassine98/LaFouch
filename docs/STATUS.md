@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: refazer a hora de pegar o livro (mao, peso, passo, mesmo livro) | work/esbocos/stella-pecas/isola |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 20:41 — CLAUDINHO: Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje
 - 22/12 20:23 — CLAUDINHO: Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada
 - 22/12 20:16 — CLAUDINHO: Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba
 - 22/12 20:04 — CLAUDINHO: Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 19:10 — CLAUDINHO: Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo
 - 22/12 18:53 — CLAUDINHO: Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo
 - 22/12 18:22 — CLAUDINHO: Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google
-- 22/12 17:42 — CLAUDINHO: Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada

@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: refazer a hora de pegar o livro (mao, peso, passo, mesmo livro)",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797982861.0853114,
+   "r": "Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje"
+  },
   {
    "t": 1797981798.3329124,
    "r": "Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada"
@@ -40,10 +42,6 @@
   {
    "t": 1797974561.0122492,
    "r": "Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google"
-  },
-  {
-   "t": 1797972150.088324,
-   "r": "Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada"
   }
  ],
  "bateria": {
