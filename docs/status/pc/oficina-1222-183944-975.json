@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1222-183944-975",
+ "papel": "OFICINA",
+ "tarefa": "Rodar de novo UM programa pronto na placa de vídeo (o dono autorizou a placa em 22/12). O programa foi corrigido: agora ele mesmo tenta o modelo grande e depois o menor, e escreve tudo em segue.log. Passos: 1) git fetch e traga o main mais novo para o ramo deste pedido (o arquivo segue.py mudou); 2) rode, com tempo de até 15 minutos: D:\\LaFouch\\Stella\\ferramentas\\pecas\\see-through\\venv\\Scripts\\python.exe work/esbocos/stella-pecas/isola/segue.py tv ; 3) faça commit de work/esbocos/stella-pecas/isola/segue.log e, se existir, de work/esbocos/stella-pecas/isola/silhueta-tv.npz (use git add -f) no ramo deste pedido, e envie o ramo, MESMO que tenha dado erro. NÃO instale nada, NÃO pare o Intelecto. No resumo, só: deu certo ou não, e a última linha do log.",
+ "commit": "e2f72b88c00227d3cb7d1bd381094cfa6ede692a",
+ "quem": "OFICINA",
+ "em": "2026-12-22 18:39:44",
+ "modelo": "haiku"
+}
