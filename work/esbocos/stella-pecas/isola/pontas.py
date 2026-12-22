@@ -40,3 +40,8 @@ if __name__ == '__main__':
     grava('levanta-fim', poe(V, solta('frente'), 1262, 800)); grava('livro-comeco', poe(L, solta('frente'), 1130, 712))
     # ao lado da cama (a camera vai para a esquerda) e ao lado da cadeira
     le = lambda n: cv2.imread(str(D / 'cenarios' / (n + '.png'))).astype(np.float32); grava('cama-comeco', poe(le('cama'), solta('frente'), 690, 790), (0, 236, 1184)); grava('cadeira-comeco', poe(le('cadeira'), solta('frente'), 1210, 790))
+    # a hora de pegar o livro (dono 22/12 20:28: "todos esses detalhes podemos pegar no google flow"): ela abaixada com o NOSSO livro na estante -> o mesmo livro na mao e o lugar vazio
+    from livro import Pega, K, O; L = le('livro'); v = cv2.VideoCapture(str(D / 'cenas/livro.mp4')); F = [v.read()[1] for _ in range(80)]; S = np.load(A / 'silhueta-livro.npz')['s']; G = Pega(L, F[71]); G.escuro = lambda t: .74 + .26 * t
+    def ela(i, j, so=1.): a = cv2.GaussianBlur(np.clip((S[j].astype(np.float32) / 255 - .4) / .4, 0, 1), (3, 3), 0) * so; return cv2.warpAffine(np.dstack([F[i].astype(np.float32) * a[..., None], a]), np.float32([[K, 0, O[0]], [0, K, O[1]]]), (1604, 902), flags=cv2.INTER_AREA)
+    def cena(R, q, u=1012, w=754): so = np.zeros(R.shape[:2], np.float32); cv2.ellipse(so, (u + 4, w - 4), (46, 13), 8, 0, 360, 1., -1); so = cv2.GaussianBlur(so, (0, 0), 7) * .5; return R * (1 - so[..., None]) * (1 - q[..., 3:]) + q[..., :3]
+    grava('pega-comeco', cena(G.quarto(0), ela(33, 33))); grava('pega-fim', cena(G.quarto(1), ela(71, 72, G.so_mao)))
