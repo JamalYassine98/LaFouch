@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a fisica do passo (direcao e velocidade saem do pe no chao) | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
