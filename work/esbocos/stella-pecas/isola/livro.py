@@ -1,38 +1,49 @@
-"""O LIVRO COM HITBOX (dono 22/12 20:06: "ela so erra no MOMENTO que pega o livro... os nossos livros tem hitbox"). Um lugar so.
-O livro verde que esta encostado na estante do quarto e o que ela pega: tem o lugar dele (LA), sai para fora da estante pela frente, nunca pela tabua,
-sempre preso na mesma pinca dos dedos, e chega ao lugar da mao no desenho 71 (MAO). A partir dai quem leva e o proprio desenho. O lugar dele na estante fica vazio."""
+"""ELA PEGA O LIVRO (dono 22/12 20:06 "os nossos livros tem hitbox"; 20:26 "repare na hora que ela pega o livro"). Um lugar so para o gesto.
+E o livro `verde` da estante.py do comeco ao fim (o mesmo livro, a mesma capa): inclina para fora, sai pela frente, sobe com a mao; a estante e a pilha tapam pela distancia.
+O corpo: gira dando dois passinhos, desce freando, abre a mao, fecha nos dedos, puxa com o corpo todo. No desenho 71 quem leva e o proprio desenho."""
 import cv2, numpy as np
-f32 = np.float32; K = 1184 / 1280; O = np.array([420, 236.]); H, W = 902, 1604; Q = 71   # Q = o desenho em que o livro ja esta na mao
-liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
-MAO = f32([(877, 332), (893, 397), (936.5, 379.5), (928, 312.5)])              # no video: lombada em cima, quina de baixo, capa em baixo, capa em cima
-from estante import Estante
+from scipy.optimize import least_squares
+from estante import Estante, Livro as Caixa, FACES, bate, tabuas
 from pontas import tela
-FORMA = np.array([(877.5, 332), (884, 393), (893, 396.5), (935.5, 379), (926.8, 313.8), (919, 308.5), (881, 322)])  # o contorno dele na mao
-no = lambda pts, k=1.: np.round(np.array(pts) * k * 16).astype(np.int32)
-def cheio(pts, forma=(H, W)): m = np.zeros(forma, np.uint8); cv2.fillPoly(m, [no(pts)], 255, cv2.LINE_AA, 4); return m.astype(f32) / 255
+f32 = np.float32; K = 1184 / 1280; O = np.array([420, 236.]); H, W = 902, 1604; Q = 71; PINCA = np.array([890., 330.])
+liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); mistura = lambda a, b, t: a * (1 - t) + b * t
+CANTOS = {(0, 1, 0): (877.6, 332), (0, 1, 1): (888, 336), (1, 1, 1): (927.6, 313), (1, 1, 0): (919, 308.3), (0, 0, 1): (893, 396.8), (1, 0, 1): (936.2, 379.3), (0, 0, 0): (884, 393)}   # o livro na mao, no desenho 71 (video)
 G = np.array([(864, 306), (893, 308), (900.5, 323), (899, 327), (894, 325), (889, 320), (881, 325), (889.5, 335), (886, 335.5), (872, 332), (862, 325)])   # a mao em cima dele
-class Livro:
-    def __init__(s, R, Z, F, S):
-        s.R = R; q = F[Q]; livro = cheio(FORMA, q.shape[:2]); mao = cheio(G, q.shape[:2])
-        cor = cv2.inpaint(q, cv2.dilate((mao > .02).astype(np.uint8), np.ones((3, 3))) * 255, 3, cv2.INPAINT_TELEA)
-        s.tex = np.dstack([cor.astype(f32) * livro[..., None], livro]); s.so_mao = np.maximum(1 - livro, mao)   # o que e dela (sem o livro) no desenho 71
-        # a estante sem ele
-        p = lambda *l: np.array(l) / 4 + [1140, 480]; x, y = int(Z['pilha-vermelha.x']), int(Z['pilha-vermelha.y']); a = Z['pilha-vermelha.a']; s.pilha = np.zeros((H, W), f32); s.pilha[y:y + a.shape[0], x:x + a.shape[1]] = a
-        s.pilha *= cheio(p((372, 330), (480, 290), (700, 375), (700, 560), (560, 560), (335, 460), (335, 405), (372, 400)))
-        E = Estante(R); global LA; LA = f32([(tela(E.L['verde'].ponto(q)) - O) / K for q in ((0, 1, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1))])   # o mesmo livro na estante (estante.py)
-        s.vazia = E.quadro({'verde': (None, 1)})
-        # o desenho dele como esta na estante (o canto que a pilha tapa e completado)
-        m = cheio(p((258, 196), (292, 178), (398, 158), (416, 180), (442, 380), (324, 431), (286, 431))); cor = cv2.inpaint(R.clip(0, 255).astype(np.uint8), ((s.pilha > .05) & (m > .02)).astype(np.uint8) * 255, 4, cv2.INPAINT_TELEA).astype(f32); s.tex0 = np.dstack([cor * m[..., None], m])
-    def lugar(s, t):   # t = 0 na estante, 1 na mao: primeiro sai para fora (para nos), depois sobe com a mao
-        return f32(LA * (1 - t) + MAO * t + f32([-9, 9]) * np.sin(np.pi * np.clip(t * 1.25, 0, 1)) * (1 - t * .4))
-    def desvio(s, t): q = s.lugar(t); return cv2.perspectiveTransform(f32([[(890, 330)]]), cv2.getPerspectiveTransform(MAO, q))[0, 0] - [890, 330]   # quanto a pinca andou
-    def poe(s, B, t):   # devolve o quarto com ele e a camada dele sozinha
-        q = f32(s.lugar(t) * K + O); a = cv2.warpPerspective(s.tex, cv2.getPerspectiveTransform(MAO, q), (W, H), flags=cv2.INTER_AREA); b = cv2.warpPerspective(s.tex0, cv2.getPerspectiveTransform(f32(LA * K + O), q), (W, H), flags=cv2.INTER_LINEAR)
-        c = liso((t - .01) / .22); a[..., :3] *= .62 + .38 * liso(t / .8); ramo = cv2.warpPerspective(np.tile(np.linspace(-.5, 1.5, 200, dtype=f32), (200, 1)), cv2.getPerspectiveTransform(f32([(50, 50), (50, 150), (150, 150), (150, 50)]), q), (W, H), borderMode=cv2.BORDER_REPLICATE); g = a * c + b * (1 - c); tapa = s.pilha * np.clip((ramo - (.2 + t * 2.6)) * 12, 0, 1)   # o que ja passou da frente da pilha aparece; o resto ainda esta atras dela
-        g = g * (1 - tapa)[..., None]
-        so = cv2.GaussianBlur(g[..., 3], (0, 0), 5); so = np.roll(so, (7, 5), (0, 1)) * .45 * liso(t * 4) * (1 - g[..., 3]); return B * (1 - so[..., None]) * (1 - g[..., 3:]) + g[..., :3], B * (1 - so[..., None]), g
-    def braco(s, f, a, d):   # o desenho 71 com a mao levada por d (o braco acompanha, o corpo fica)
-        d = f32(d); h, w = a.shape; Y, X = np.mgrid[0:h, 0:w].astype(f32); u = ((X - 812) * .80 + (Y - 262) * .60) / 62; p = liso(u) * liso((X - 806) / 18) * liso((Y - 236) / 26); p = cv2.GaussianBlur(p, (0, 0), 4)
-        mx, my = X - p * d[0], Y - p * d[1]
-        for _ in range(6): k = cv2.remap(p, mx, my, 1); mx, my = X - k * d[0], Y - k * d[1]
-        return cv2.remap(f, mx, my, cv2.INTER_CUBIC), cv2.remap(a, mx, my, 1)
+def cheio(pts, forma): m = np.zeros(forma, np.uint8); cv2.fillPoly(m, [np.round(np.array(pts) * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); return m.astype(f32) / 255
+video = lambda p: (tela(p) - O) / K
+class Pega:
+    def __init__(s, R, quadro):
+        s.E = Estante(R); s.B = s.E.L['verde']; s.R = R; s.vazia = s.E.quadro({'verde': (None, 1)}); fora = [CANTOS[k] for k in ((0, 1, 0), (0, 0, 0), (0, 0, 1), (1, 0, 1), (1, 1, 1), (1, 1, 0))]; forma = quadro.shape[:2]
+        dentro = cv2.erode((cheio(fora, forma) > .9).astype(np.uint8), np.ones((3, 3))); mao = cv2.dilate((cheio(G, forma) > .02).astype(np.uint8), np.ones((3, 3))); r = np.s_[285:420, 850:965]
+        s.tinta = quadro.copy(); s.tinta[r] = cv2.inpaint(quadro[r], ((1 - dentro) | mao)[r] * 255, 3, cv2.INPAINT_TELEA); s.so_mao = np.maximum(1 - cheio([np.array(p) + (np.array(p) - (906, 352)) * .03 for p in fora], forma), cheio(G, forma))
+        # onde ele esta no quarto quando chega na mao: a caixa que cai em cima do desenho
+        def cx(v): return Caixa(s.B.d * v[6], s.B.h * v[6], s.B.w * v[6], v[:3], *v[3:6])
+        e = lambda v: np.r_[np.concatenate([video(cx(v).ponto(k)) - p for k, p in CANTOS.items()]), (v[0] - 1.262) * 300, (v[6] - 1.1) * 20]
+        v = least_squares(e, [1.262, .06, -1.06, 0, 0, 0, 1.1]).x; B = s.B; s.fim = v; s.erro = np.abs(e(v)[:-2]).max(); s.v0 = np.array([*B.p, B.inclina, B.vira, B.tomba, 1.])
+        s.v1 = s.v0 + [0, 0, 0, .06, 0, -.24, 0]; s.v2 = s.v0 * [1, 1, 1, .35, 1, 1, 1] + [-.062, .004, .004, 0, 0, -.20, .03]; s.cx = cx; s.resto = {k: np.array(p) - video(cx(v).ponto(k)) for k, p in CANTOS.items()}
+    def caixa(s, t): return s.cx(mistura(mistura(mistura(s.v0, s.v1, liso(t / .28)), s.v2, liso((t - .18) / .42)), s.fim, liso((t - .48) / .52)))   # inclina · sai pela frente · sobe com a mao
+    def cantos(s, t): B = s.caixa(t); c = liso((t - .48) / .52); return {k: video(B.ponto(k)) + s.resto[k] * c for k in CANTOS}
+    def desvio(s, t):   # quanto a pinca dos dedos andou: ela mora no canto da lombada
+        c = s.cantos(t); q = lambda c: f32([c[k] for k in ((0, 1, 1), (1, 1, 1), (1, 0, 1), (0, 0, 1))]); return cv2.perspectiveTransform(f32([[PINCA]]), cv2.getPerspectiveTransform(q(CANTOS), q(c)))[0, 0] - PINCA
+    def camada(s, t):   # o livro ja no lugar, na camera do quarto (cor*a, a), tapado pelo que esta na frente dele
+        c = s.cantos(t); g = np.zeros((H, W, 4), f32); k2 = 3; todos = np.array(list(c.values())) * K + O; x0, y0 = np.floor(todos.min(0)).astype(int) - 3; x1, y1 = np.ceil(todos.max(0)).astype(int) + 4; w, h = (x1 - x0) * k2, (y1 - y0) * k2; T = np.zeros((h, w, 3), f32); A = np.zeros((h, w), f32); t8 = np.zeros((h, w), np.uint8)
+        for n in ('cima', 'lombada', 'capa'):
+            p = f32([(np.array(c[k]) * K + O - [x0, y0]) * k2 for k in FACES[n]]); m = cheio(p, (h, w))[..., None]; T = T * (1 - m) + cv2.warpPerspective(s.tinta, cv2.getPerspectiveTransform(f32([CANTOS[k] for k in FACES[n]]), p), (w, h), flags=cv2.INTER_CUBIC).astype(f32) * m; A = np.maximum(A, m[..., 0]); cv2.polylines(t8, [np.round(p * 16).astype(np.int32)], True, 255, 2, cv2.LINE_AA, 4)
+        T *= (1 - .62 * t8.astype(f32) / 255)[..., None]; i = np.zeros(s.E.forma, np.int32) - 9; z = np.full(s.E.forma, 9., f32); s.E.caixa(s.caixa(t), 0, i, z); qx, qy = s.E.q[:2]
+        frente = np.minimum(np.where(s.E.id0 // 6 == s.E.n.index('verde'), 9, s.E.z0), np.where(s.E.id0 == -3, s.E.zf, 9)); tapa = cv2.resize(((frente < z - .002) & (z < 9)).astype(f32), (s.E.q[2] - qx, s.E.q[3] - qy), interpolation=cv2.INTER_AREA); tapa = cv2.dilate(tapa, np.ones((3, 3))) if t < .2 else tapa
+        r = np.s_[y0:y1, x0:x1]; g[r] = cv2.resize(np.dstack([T * A[..., None], A]), (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA); g[s.E.q[1]:s.E.q[3], qx:s.E.q[2]] *= (1 - tapa)[..., None]; return g
+    def escuro(s, t): return .50 + .40 * liso((t - .15) / .7)   # dentro da estante chega menos luz
+    def quarto(s, t):   # o quarto com o livro onde ele esta
+        g = s.camada(t); g[..., :3] *= s.escuro(t); so = cv2.GaussianBlur(np.roll(g[..., 3], (7, 5), (0, 1)), (0, 0), 5) * .45 * liso(t * 3) * (1 - g[..., 3]); return s.vazia * (1 - so[..., None]) * (1 - g[..., 3:]) + g[..., :3]
+    def prova(s):
+        L = [B for n, B in s.E.L.items() if n != 'verde'] + tabuas(); return [round(t, 2) for t in np.linspace(0, 1, 41) if any(bate(s.caixa(t), b) for b in L)]
+def mexe(q, dx, dy):   # leva cada ponto do desenho por (dx, dy)
+    h, w = q.shape[:2]; Y, X = np.mgrid[0:h, 0:w].astype(f32); a, b = X - dx, Y - dy
+    for _ in range(6): a, b = X - cv2.remap(dx, a, b, 1), Y - cv2.remap(dy, a, b, 1)
+    return cv2.remap(q, a, b, cv2.INTER_LINEAR)
+_Y, _X = np.mgrid[0:720, 0:1280].astype(f32)
+def braco(q, d, corpo=0.):   # a mao vai para onde `d` manda e o braco acompanha; o corpo se inclina `corpo` pontos para a estante (os pes ficam)
+    p = cv2.GaussianBlur(liso(((_X - 812) * .80 + (_Y - 262) * .60) / 62) * liso((_X - 806) / 18) * liso((_Y - 236) / 26), (0, 0), 4); c = corpo * liso((452 - _Y) / 330); v = corpo * liso((452 - 330) / 330)
+    return mexe(q, f32(p * (d[0] - v) + c), f32(p * d[1] + np.abs(c) * .25))
+def passo(q, longe, perto):   # o pe levanta do chao: o de tras (longe) e o da frente (perto), em pontos
+    sobe = liso((_Y - 395) / 75); lado = liso((_X - 764) / 12); return mexe(q, np.zeros_like(_X), f32(-sobe * (lado * longe + (1 - lado) * perto)))

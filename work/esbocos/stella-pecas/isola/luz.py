@@ -25,8 +25,8 @@ class Luz:
         volta = .86 + .14 * liso(alto / .42); escuro = np.array([.86, .85, .88], f32) * volta[..., None]   # o ar azul do quarto; perto do chao chega menos luz
         meia = liso(kj * .5 + .62)[..., None]; cor = g[..., :3] * escuro * (.80 + .26 * meia * (.6 + .8 * fj))
         cor += g[..., :3] * (feixe * (.35 + .65 * liso(kj * .6 + .55)))[..., None] * np.array([.20, .33, .40], f32)        # a luz dourada da janela em cima dela
-        chao = s.R[int(np.clip(chaoy, 0, s.H - 30)) - 30:int(np.clip(chaoy, 0, s.H - 30)) + 30, int(max(p0[0] - 110, 0)):int(p0[0] + 110)].reshape(-1, 3).mean(0); cor += g[..., :3] * (chao / 255 * .34) * (np.clip(.75 - alto / .42, 0, 1) * (.55 + .45 * np.clip(-ny, 0, 1)))[..., None]   # o chao claro devolve a cor dele, de baixo para cima
-        borda = np.clip(A - cv2.GaussianBlur(cv2.erode(A, np.ones((5, 5))), (0, 0), 1), 0, 1); fio = liso((kj - .05) * 2.2) * borda
+        chao = s.R[int(np.clip(chaoy, 0, s.H - 30)) - 30:int(np.clip(chaoy, 0, s.H - 30)) + 30, int(max(p0[0] - 110, 0)):int(p0[0] + 110)].reshape(-1, 3).mean(0); cor += g[..., :3] * ((chao * .5 + chao.mean() * .5) / 255 * .26) * (np.clip(.75 - alto / .42, 0, 1) * (.55 + .45 * np.clip(-ny, 0, 1)))[..., None]   # o chao claro devolve a cor dele, de baixo para cima
+        borda = np.clip(A - cv2.GaussianBlur(cv2.erode(A, np.ones((5, 5))), (0, 0), 1), 0, 1); fio = liso((kj - .05) * 2.2) * borda * (1 if reto is None else 1 - reto[r])
         linha = np.clip(A - cv2.erode(A, np.ones((3, 3))), 0, 1); cor *= (1 - .62 * linha * (1 - .55 * liso(kj * 2)))[..., None]   # a beirada clara do recorte vira o traco escuro do desenho
         cor += (fio * (.25 + .9 * feixe) * (.5 + fj))[..., None] * np.array([70, 92, 104], f32) + (kt ** 2 * borda * ft)[..., None] * np.array([60, 46, 14], f32)
         cor = cor * .955 + s.ar[r] * A[..., None] * .045   # o ar entre nos e ela
