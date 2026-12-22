@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: melhorar a alegria no quarto",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797979967.82775,
+   "r": "Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente"
+  },
   {
    "t": 1797979054.8783674,
    "r": "Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes"
@@ -40,10 +42,6 @@
   {
    "t": 1797962628.380163,
    "r": "Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada"
-  },
-  {
-   "t": 1797960777.7598493,
-   "r": "Stella: ao vivo sem pisca-pisca"
   }
  ],
  "bateria": {
