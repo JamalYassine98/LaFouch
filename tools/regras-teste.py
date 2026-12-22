@@ -508,9 +508,21 @@ def presenca():
             'caderno': {
                 '.write': DO_PC,
                 'fora': TX(120),
-                'paginas': {'$i': {'.validate': N2 + " && newData.hasChildren(['h', 'faz'])", 'h': TX(11), 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
-                                   **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta')}, '$outro': {'.validate': False}}},
+                'indice': {'$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])", 'id': {'.validate': 'newData.isString() && newData.val().matches(/^[lp]-[0-9]{14}$/)'}, 't': TX(80), 'd': TX(40),
+                                  'n': {'.validate': 'newData.isNumber() && newData.val() > 0'}, '$outro': {'.validate': False}}},
                 '$outro': {'.validate': False},
+            },
+            # as páginas de cada parte do caderno (o índice diz quais são): o app busca só a que o dono abre
+            'paginas': {
+                '$id': {
+                    '.write': DO_PC, '.validate': '$id.matches(/^[lp]-[0-9]{14}$/)',
+                    '$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['faz', 'h'])", 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'}, 'h': TX(5),
+                           **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'f', 'e', 'r', 'fez', 'g')}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
+                           'c': {'.validate': 'newData.isBoolean()'}, 's': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
+                           'desenho': {'nome': TX(60), 'partes': {'$k': {'.validate': N2.replace('$i', '$k') + " && newData.hasChildren(['forma', 'cor', 'pontos'])", 'forma': {'.validate': 'newData.isString() && newData.val().matches(/^(contorno|redondo|circulo|linha)$/)'},
+                                       'cor': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{3,10}$/)'}, 'pontos': {'.validate': 'newData.isString() && newData.val().matches(/^[0-9]{1,3},[0-9]{1,3}( [0-9]{1,3},[0-9]{1,3}){1,11}$/)'}, '$outro': {'.validate': False}}}, '$outro': {'.validate': False}},
+                           '$outro': {'.validate': False}},
+                },
             },
             'material': {
                 '.write': DO_PC,
