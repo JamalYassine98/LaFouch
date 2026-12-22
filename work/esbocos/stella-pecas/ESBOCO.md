@@ -60,3 +60,11 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Agora cada posição é uma pintura inteira do Flow, com o lápis já nos dedos (escrevendo, virando, em pé; marrom e vermelho). Nada é colado por cima.
 - O punho é junta de verdade: a mão gira, a manga aponta para o cotovelo, nenhuma das duas estica nem entorta (`mao.py`). As 20 juntas da mão estão em `esqueleto.py`.
 - Conferido em quadros do vídeo; nada no app, nada testado no celular.
+
+**04:21–04:27 — os ossos.** Dono: "repare como o pulso dela solta" · "a movimentação pode ser suave" · "parece um conjunto de PNG onde o braço estica de forma estática" · "existem FERRAMENTAS que permitem animar" · "Claro, tudo que você precisar".
+- Ferramenta: OpenBone 0.4.21 (MIT, github.com/UXCentury/open-bone). Fica no ambiente do Claude, fora do projeto; o tocador dele é o que rodaria no app.
+- `ossos.py` monta o arquivo; `grava-ossos.py` grava pelo tocador (WebGL). Vídeo: `telas/com-ossos.mp4`.
+- Nenhuma figura é trocada: uma mão só (`meia.png`), a pele do pulso curva aos poucos, o indicador dobra nas duas juntas, o lápis rola entre os dedos. O tronco sai antes da mão; o cabelo tem física.
+- Medido: maior giro da mão entre dois quadros 52 → 1,8 graus; o pulso dobra no máximo 16 graus (era 50).
+- `mesa.py` e `mao.py` ainda servem de medidas e pinturas para `ossos.py`; a animação deles está superada.
+- Falta: o quarto vivo nesta versão (planta, poeira), a mão esquerda, abrir o polegar, o cabelo separado do corpo (o Flow pinta as costas atrás dele).
