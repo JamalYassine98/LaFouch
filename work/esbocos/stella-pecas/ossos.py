@@ -9,7 +9,7 @@ from comum import *
 FPS=30; CX,CY=922.,900.; AX,AY,AW,AH=2,0,1600,900   # a origem do esqueleto e o pedaco do quarto que se ve (pontos do quarto)
 _v,_r=QT.LAPIS['vermelho'],QT.LAPIS['roxo']; QT.LAPIS['vermelho'],QT.LAPIS['roxo']=(*_v[:2],*_r[2:]),(*_r[:2],*_v[2:])   # o vermelho mora do lado dela: no lado de la, a palma atravessava o copo
 QT.LAPIS['marrom']=(*QT.LAPIS['marrom'][:2],(950.9,554.),-.02,*QT.LAPIS['marrom'][4:])   # o vao livre entre o verde e o amarelo
-rad=math.radians; COPO=np.array([-98,30])   # dentro da mesa (o tampo acaba em y=632 ali) e ao alcance do braco dela
+rad=math.radians; from corpos import COPO,BOCA   # o corpo de cada coisa do quarto mora em corpos.py
 # ---------------------------------------------------------------- o documento
 IMG=[]; BONES=[]; SLOTS=[]; ANEXOS={}; FIS=[]; TL=[]; W={}
 def imagem(nome,cor,a=None):
@@ -198,7 +198,7 @@ def junta(G):   # do lugar da pinca para o pulso, o antebraco e o giro da mao
     return P_,a,h,br,U_
 lean=np.zeros(len(t)); OM=np.tile(OMBRO,(len(t),1)); esc=lambda h:np.radians(ESC)+h
 # O QUE E SOLIDO (dono 22/12 05:05: "hitbox"): o copo tem boca e parede; os pontos da mao nunca atravessam a parede
-BOCA=np.array([951.7,586.3])+COPO; frente=lambda x:np.where(np.abs(x-BOCA[0])<21.5,BOCA[1]+8.6*np.sqrt(np.clip(1-((x-BOCA[0])/18.6)**2,0,1)),1e4)
+frente=lambda x:np.where(np.abs(x-BOCA[0])<21.5,BOCA[1]+8.6*np.sqrt(np.clip(1-((x-BOCA[0])/18.6)**2,0,1)),1e4)
 CORPO_MAO=[(427,645),(500,657),(546,646),(600,612),(650,634),(700,642),(750,634),(800,640),(812,684),(860,700)]
 def bate(P_,h):   # quanto cada quadro entrou na parede do copo (pontos do quarto)
     c,s_=np.cos(h),np.sin(h); m=np.full(len(h),-99.)

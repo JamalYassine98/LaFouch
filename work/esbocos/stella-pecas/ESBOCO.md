@@ -120,3 +120,10 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 **6. No app**: [ ] esboço da Central, Hoje × Proposta · [ ] aprovado do dono · [ ] só no Teste · [ ] parar quando não está à vista; animações desligadas = parada; bateria · [ ] os dez vídeos saem depois, com backup
 
 **Ordem recomendada pelo Claudinho (falta o dono confirmar):** olhar para o dono → painel → cores e calculadora (tudo sentada) → levantar, andar e sentar → regar, estrelas, ler, rezar, dormir → passagens sem corte → caderno → app.
+
+## 22/12, 06:35: o corpo de tudo e o rosto dela
+
+- Dono: "E o cobertor? Tem hitbox?" · "Exato pegue todos os elementos que o ambiente dela tem, e tudo precisa ter hitbox, chão, paredes, livros, planta, vaso, cadeira, mesa, cama, cobertor, o corpo dela, a estante de livros".
+- `corpos.py`: UM lugar só com o corpo de cada coisa (chão, três paredes, quadro, janela, tapete, cama, travesseiro, cobertor, mesa, cadeira, estante, cinco grupos de livros, caixa, plantinha, folhas, vaso, copo, caderno, ela em partes) e `pode_pisar()`: onde o pé dela cabe. O copo saiu do `ossos.py` e mora lá. Mapas: `telas/hitbox-do-quarto.jpg`, `telas/onde-ela-pode-andar.jpg`.
+- O MAPA ESTÁ PRONTO, O USO NÃO: hoje só copo, lápis e aro reagem. Cada coisa passa a reagir quando ela for usá-la. Falta: cada livro sozinho.
+- O rosto: `desenhos/rosto/olha-para-o-dono.png` (Flow, 0 crédito; só a cabeça mudou). Falta: o perfil no meio do caminho, piscar, falar, e virar com ossos.
