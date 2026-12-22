@@ -105,3 +105,17 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Dono 06:15: "Mas primeiro antes de dar hitbox ao livro pq não termina todo o resto?" → o caderno fica por ÚLTIMO.
 - Feito do resto: o aro tem corpo (sobe até 11 pontos e a mão passa sem cruzar); é um anel só com seis pontas que correm nele (antes, 144 fotos); o cabelo faz sombra na blusa, mecha por mecha, sem sair do corpo; o arquivo caiu de 30 MB para 3,4 MB.
 - Falta: ver no celular; os outros gestos; depois, o caderno.
+
+## A SUPER LISTA (dono 22/12 06:30: "Pq não preparamos uma SUPER lista de tudo?") — a lista viva é esta; marca-se aqui
+No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz nem cócegas". Não medido: bateria; dentro do app.
+
+**Pronto**: [x] ossos, dedos e pulso · [x] escrever, guardar e pegar o lápis · [x] hitbox do copo e dos lápis · [x] aro de seis pontas que dá passagem · [x] sombra do cabelo · [x] planta, estrelas, poeira e luz · [x] leve (3,4 MB)
+
+**1. O corpo dela**: [ ] o rosto de frente e de lado (piscar, sorrir, falar) · [ ] a mão esquerda com dedos · [ ] pernas e pés · [ ] levantar, andar, sentar, agachar, deitar
+**2. O quarto que ela usa**: [ ] cadeira que afasta · [ ] cobertor, travesseiro, lençol · [ ] cada livro · [ ] regador e água · [ ] calculadora · [ ] a caixa · [ ] hitbox em tudo isso · [ ] o painel com o texto de verdade
+**3. O que ela faz** (as dez cenas de hoje, vivas): [ ] olhar o painel · [ ] anotar · [ ] desenhar com todas as cores · [ ] calculadora · [ ] ler no tapete · [ ] ler a Bíblia, a mão acompanhando a página · [ ] rezar · [ ] regar, com a água caindo na planta · [ ] olhar as estrelas · [ ] dormir, sem o cobertor se mexer sozinho
+**4. Ela viva**: [ ] passar de uma coisa para outra sem corte e sem voltar ao começo · [ ] a cena obedece ao que ela faz de verdade (`stCena`) e ao que ela quis (`livre.py`), sem sorteio · [ ] olhar para o dono quando ele fala · [ ] falar com ele (ideia dele, não fechada)
+**5. O caderno, por último**: [ ] o livro limpo (Flow) · [ ] as mesmas letras do app, na mesma hora · [ ] virar a folha com a mão · [ ] o desenho nascendo igual nos dois
+**6. No app**: [ ] esboço da Central, Hoje × Proposta · [ ] aprovado do dono · [ ] só no Teste · [ ] parar quando não está à vista; animações desligadas = parada; bateria · [ ] os dez vídeos saem depois, com backup
+
+**Ordem recomendada pelo Claudinho (falta o dono confirmar):** olhar para o dono → painel → cores e calculadora (tudo sentada) → levantar, andar e sentar → regar, estrelas, ler, rezar, dormir → passagens sem corte → caderno → app.
