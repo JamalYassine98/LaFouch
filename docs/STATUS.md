@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | completar o estudo pela folha (passos 2 e 4 do fluxograma do dono): a aula aprovada entra na folha; a escola prova a aula | work/stella/memoria/estudo.py, work/stella/escola/entrada.py |
 
 ## Fila
 

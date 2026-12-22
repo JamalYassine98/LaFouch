@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "completar o estudo pela folha (passos 2 e 4 do fluxograma do dono): a aula aprovada entra na folha; a escola prova a aula",
+ "arquivos": [
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/entrada.py"
+ ],
  "ultimas": [
   {
    "t": 1797905461.035249,
