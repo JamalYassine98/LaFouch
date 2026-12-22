@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | terminar o como fez aprovado (21/12 18:53): a receita aceita um programa — o que já existe ou o que o motor fez —, só o que lê roda sozinho; e a fresta (as falas inteiras, a resposta do tamanho do pedido) | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 22:34 — CLAUDINHO: a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella
 - 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)
 - 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
 - 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 20:34 — CLAUDINHO: a aula de montar 08 e a fala sem peça
 - 21/12 20:18 — CLAUDINHO: sem relógio: a ponte, o canal dos olhos, o professor e os motivos
 - 21/12 19:31 — CLAUDINHO: sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso
-- 21/12 18:56 — CLAUDINHO: o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)

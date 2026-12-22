@@ -1,16 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "terminar o como fez aprovado (21/12 18:53): a receita aceita um programa — o que já existe ou o que o motor fez —, só o que lê roda sozinho; e a fresta (as falas inteiras, a resposta do tamanho do pedido)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/robos/argus/motor/pede_stella.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797903273.661012,
+   "r": "a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella"
+  },
   {
    "t": 1797901419.119583,
    "r": "os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)"
@@ -46,10 +42,6 @@
   {
    "t": 1797892287.808738,
    "r": "sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso"
-  },
-  {
-   "t": 1797890209.4409523,
-   "r": "o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)"
   }
  ],
  "bateria": {
