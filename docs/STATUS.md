@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: o quarto da Stella em peças (mesa, cadeira, caderno, fundo) | work/esbocos/stella-pecas/ESBOCO.md |
+| CLAUDINHO | esboço: a Stella escrevendo de verdade dentro do quarto em peças | work/esbocos/stella-pecas/mesa.py |
 
 ## Fila
 
