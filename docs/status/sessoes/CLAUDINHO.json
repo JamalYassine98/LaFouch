@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: levantar do chao, pegar o livro, e as pinturas da cama e da cadeira",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797980687.9833314,
+   "r": "Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo"
+  },
   {
    "t": 1797979967.82775,
    "r": "Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente"
@@ -40,10 +42,6 @@
   {
    "t": 1797966790.1906967,
    "r": "Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada"
-  },
-  {
-   "t": 1797962628.380163,
-   "r": "Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada"
   }
  ],
  "bateria": {

@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: levantar do chao, pegar o livro, e as pinturas da cama e da cadeira | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 20:04 — CLAUDINHO: Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo
 - 22/12 19:52 — CLAUDINHO: Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente
 - 22/12 19:37 — CLAUDINHO: Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes
 - 22/12 19:22 — CLAUDINHO: Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 17:42 — CLAUDINHO: Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada
 - 22/12 16:58 — CLAUDINHO: Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono
 - 22/12 16:13 — CLAUDINHO: Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada
-- 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
