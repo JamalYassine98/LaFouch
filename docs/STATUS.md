@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a carcaca dela no Flow (roteiros e pinturas de base), para o esqueleto mover | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
