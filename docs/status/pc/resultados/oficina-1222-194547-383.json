@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1222-194547-383",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "38f93d4019f4fff8253f8a9a67a149869de8a6d9",
  "ramo": "pc/oficina/oficina-1222-194547-383",
  "pedido_em": "2026-12-22 19:45:47",
+ "commit": "38f93d4019f4fff8253f8a9a67a149869de8a6d9",
  "comeco": "2026-12-22 19:46:06",
- "onde": "pc",
  "argus": [
   "oficina-1222-194547-383"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1222-194547-383": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: Deu certo nas duas, senhor. A corrida e a volta foram separadas pelo programa: 240 quadros em cada uma, e as duas silhuetas foram salvas e enviadas ao projeto. O Intelecto não foi tocado.\n\n**O que o senhor precisa decidir:** nada agora. Quando quiser, eu confiro as cinco silhuetas (TV, janela, alegria, corrida e volta) para ver se as máscaras ficaram certas.\n\n— TÉCNICO: O olho OFICINA (haiku) trouxe o main sem conflito, confirmou no código que `segue.py` aceita `corrida` e `volta`, e rodou as duas em sequência com o Python da ferramenta see-through.\n- **Corrida:** saída 0. `silhueta-corrida.npz` com 2.469.182 bytes, commit `2fa20db81`, enviado sem força.\n- **Volta:** saída 0. `silhueta-volta.npz` com 2.814.345 bytes, commit `666cac575`, enviado sem força.\n- **Log:** a última linha das duas rodadas é `saida 0`, com `pronto em 46 s · quadros com ela: 240`. O `segue.log` é reescrito a cada rodada, então o da corrida ficou só no commit `2fa20db81`. Não reli esse commit.\n- **Conferência:** `confere.py parte` gravou \"subir\" nas duas, pelo mesmo motivo das anteriores: os tamanhos não estavam na fonte. Confirmei os números com `ls -l`; não rodei de novo no motor de cima.\n- **Não testado:** se as máscaras ficaram certas. Ninguém olhou nenhuma delas.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
  "fim": "2026-12-22 19:49:13",
- "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (2469182, 2814345): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (2469182, 2814345): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 3.2233435100000003,
+ "tokens": {
+  "input_tokens": 34,
+  "cache_creation_input_tokens": 67083,
+  "cache_read_input_tokens": 1248407,
+  "output_tokens": 145,
+  "falas": 17
+ },
+ "voltas": 3,
+ "minutos": 2.9
 }
