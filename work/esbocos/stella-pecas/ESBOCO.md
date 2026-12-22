@@ -82,3 +82,9 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - O aro fica de fora: ele flutua do lado de cá do braço; na tela a mão passa por trás dele.
 - O gesto ficou 1/3 mais lento; gravado a 60 quadros por segundo.
 - Falta: contato do cabelo com o ombro e a cadeira; o quarto vivo (planta, poeira, estrelas).
+
+**05:32–05:50 — sem pausa e sem força.** Dono: "por que tem essa pausa e essa 'força' de querer colocar o lápis?" · "Não tem algo pronto que possamos usar?" · "Sem vídeo da minha parte, vamos experimentar essas possibilidades".
+- Causa: descer, parar, soltar eram três ordens; a mão levava o lápis até o fundo.
+- Agora uma curva só passa pelos pontos (`passa()`); os dedos abrem no meio da descida, o lápis escorrega sozinho os últimos 21 pontos, e os dedos fecham no vermelho enquanto ela chega. Mão parada entre sair e voltar: 0 s.
+- Experimentadas: CharAI e Joox (Apache-2.0). Como personagem são mais simples que a Stella (uma só de lado; a outra só pega caixa, xícara e telefone, e espera apoiar). Da CharAI veio o método: passar pelos pontos sem parar, com antecipação e assentamento. Nenhum código delas foi copiado.
+- Contatos: sobraram 2 toques de até 1,7 ponto, 1 quadro cada.

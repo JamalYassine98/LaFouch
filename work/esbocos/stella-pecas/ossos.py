@@ -69,7 +69,7 @@ ma=np.zeros((900,1600),f32); ma[34:866,34:]=1; ma=bl(ma,12); m3=no_fundo(ma)[...
 c_=QT._c; hc,wc_=c_['a'].shape; X3,Y3=(c_['x']+COPO[0]-AX)*Z3,(c_['y']+COPO[1]-AY)*Z3; e3=lambda i:cv2.resize(i,(wc_*Z3,hc*Z3),interpolation=cv2.INTER_CUBIC); g=fundo[Y3:Y3+hc*Z3,X3:X3+wc_*Z3]; a_=e3(c_['a']).clip(0,1)[...,None]; g[:]=g*e3(c_['s'])*(1-a_)+e3(c_['cor'])*a_
 slot('quarto','raiz',quadro_('quarto',imagem('quarto',fundo),'raiz',AX+AW/2,AY+AH/2,AW,AH))
 # a tinta: nasce onde a ponta passou
-WA,WB=V.PAL[-2],V.PAL[-1]; TA,TB=(.10,.10+WA[1]-WA[0]),(.86,.86+WB[1]-WB[0]); LENTO=1.36; REAL=lambda x:x if x<1.42 else 1.42+(x-1.42)*LENTO if x<7.46 else x+6.04*(LENTO-1); TC=(REAL(7.46),REAL(7.46)+2.1); GT=5; bx,by,bw,bh=832,630,140,95; NT=24
+WA,WB=V.PAL[-2],V.PAL[-1]; TA,TB=(.10,.10+WA[1]-WA[0]),(.86,.86+WB[1]-WB[0]); LENTO=1.24; REAL=lambda x:x if x<1.42 else 1.42+(x-1.42)*LENTO if x<7.46 else x+6.04*(LENTO-1); TC=(REAL(7.46),REAL(7.46)+2.1); GT=5; bx,by,bw,bh=832,630,140,95; NT=24
 def tinta(t):
     a=np.zeros((bh*GT,bw*GT),np.uint8); c=np.zeros_like(a); L=lambda im,p,es:cv2.polylines(im,[np.int32((np.array(p)-[bx,by])*GT*16)],False,255,es,cv2.LINE_AA,4); q=[(lv,x,y,1.) for lv,p_ in V.FEITAS for x,y in p_]+[(p[2],p[3],p[4],1.) for p in V.PAL[:-2]]+[(p[2],p[3],p[4],float(np.clip((t-z[0])/(z[1]-z[0]),0,1))) for p,z in((WA,TA),(WB,TB))]
     for lv,x,y,e in q:
@@ -132,7 +132,7 @@ def pesos_cabelo(x,y):
 camada('cabelo',cc,ac,'cabeca',580,56,1030,668,54,70,pesos_cabelo)
 slot('cadeira','raiz',quadro_('cadeira',imagem('cadeira',SA[560:900,770:1150],CAD[560:900,770:1150]),'raiz',*R(960,730),380/K_,340/K_))
 # o aro: seis pontas, sempre
-FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=12.5
+FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=11.9
 def aro_(v): z0,z1=[I.o_aro(np.full(((V.h+FO)*2,V.w*2,3),q,f32),A2,M2,Pa,-v)[:180+FO*2] for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
 NA=int(DUR*FA)+2; hx,hy=no_osso('aro',V.X0+2+V.w/2,V.Y0+45-FO/2); slot('aro','aro',dict(type='sequence',name='aro',frames=[dict(image=imagem(f'aro-{i}',*aro_(2*math.pi*i/FA/V.T))) for i in range(NA)],x=hx,y=hy,rotation=-90,scaleX=1,scaleY=1,width=V.w,height=90+FO,color='#ffffff',fps=FA,mode='holdLast',offset=0))
 for n in CAB_X:
@@ -147,9 +147,17 @@ def mola(alvo,f,am_):   # chega, passa um nadinha e assenta
         y[i]=x
     return y
 ESC=-51.3; r_=lambda a:np.stack([np.cos(a),np.sin(a)],-1); RP=(PINCA_-PULSO)
+# OS PONTOS DO GESTO (dono 22/12 05:32: "por que tem essa pausa e essa forca?"): a mao passa por eles sem parar; o lapis e solto no ar e escorrega sozinho
+T_SOLTA,T_FUNDO,T_PEGA=4.12,4.30,5.20
+def passa(ps):   # curva unica pelos pontos (Hermite, tangente de vizinho a vizinho, como na CharAI); (tempo, ponto, parado?)
+    T=np.array([REAL(p[0]) for p in ps]); P=np.array([p[1] for p in ps],float); V_=np.zeros_like(P)
+    for i in range(1,len(P)-1):
+        if not ps[i][2]: a_,b_=T[i]-T[i-1],T[i+1]-T[i]; V_[i]=((P[i]-P[i-1])/a_*b_+(P[i+1]-P[i])/b_*a_)/(a_+b_)
+    i=np.clip(np.searchsorted(T,t,'right')-1,0,len(T)-2); h_=(T[i+1]-T[i]); u=np.clip((t-T[i])/h_,0,1)[:,None]; h_=h_[:,None]
+    return (2*u**3-3*u**2+1)*P[i]+(u**3-2*u**2+u)*h_*V_[i]+(3*u**2-2*u**3)*P[i+1]+(u**3-u**2)*h_*V_[i+1]
 # o que cada junta faz (graus)
-dobra0=6*mj(1.5,2.)-10*mj(2.75,3.6)+3*mj(4.3,4.7)-3*mj(4.9,5.4)+10*mj(6.2,6.9)-6*mj(7.,7.4)+1.4*np.sin(1.7*t)*mj(1.5,1.9)*(1-mj(7.,7.4)); dobra_=dobra0; solto=mj(1.5,1.9)*(1-mj(7.05,7.45))
-rola=mj(2.7,3.4)-mj(6.1,7.05); abre=mj(4.12,4.34)-mj(5.42,5.64); fim_=REAL(7.46)+2.14-6.04*(LENTO-1); I1=-31+4*rola+mola(33*abre,2.6,.62); I2=-21*rola+mola(atras(22*abre,.07),2.4,.55); S_=16.6+11.2*rola; an={n:QT.LAPIS[n][3] for n in LAP}; copo_=lambda n:np.array(LUGAR[n]); eixo=lambda n:np.array([math.sin(an[n]),math.cos(an[n])])
+dobra0=6*mj(1.5,2.)-9*mj(2.7,3.7)+5*mj(4.0,4.5)-5*mj(4.6,5.15)+4*mj(5.2,5.7)+5*mj(5.9,6.7)-6*mj(6.9,7.4)+1.2*np.sin(1.7*t)*mj(1.5,1.9)*(1-mj(7.,7.4)); dobra_=dobra0; solto=mj(1.5,1.9)*(1-mj(7.05,7.45))
+rola=mj(2.7,3.55)-mj(5.55,6.75); abre=mj(T_SOLTA-.10,T_SOLTA+.22)-mj(T_PEGA-.40,T_PEGA+.03); fim_=REAL(7.46)+2.14-6.04*(LENTO-1); I1=-31+4*rola+mola(33*abre,2.6,.62); I2=-21*rola+mola(atras(22*abre,.07),2.4,.55); S_=16.6+11.2*rola; an={n:QT.LAPIS[n][3] for n in LAP}; copo_=lambda n:np.array(LUGAR[n]); eixo=lambda n:np.array([math.sin(an[n]),math.cos(an[n])])
 def junta(G):   # do lugar da pinca para o pulso, o antebraco e o giro da mao
     h=np.zeros(len(t)); 
     for _ in range(12):
@@ -181,13 +189,13 @@ sobe_=np.zeros(len(t)); qd=lambda v:int(REAL(v)*FPS)
 for volta in range(6):
     if volta==0: h=np.zeros(len(t))
     e=esc(h); g_esc=lambda p,i:np.array(p)+16.6*np.array([math.cos(e[i]),math.sin(e[i])]); i0,i1=int(TB[1]*FPS)+1,int(TC[0]*FPS); G0,G9=g_esc(FIMB,i0),g_esc(INI,i1); gm,gv=copo_('marrom')+eixo('marrom')*PEG['marrom'],copo_('vermelho')+eixo('vermelho')*PEG['vermelho']
-    P0=G0; P1=P0+[7,-15]; P2=gm-eixo('marrom')*57; P3=gm; P4=gm+[5,-38]; P5=gv-eixo('vermelho')*30+[2,0]; P6=gv; P7=gv-eixo('vermelho')*39; P8=G9+[8,-17]
-    G=P0+0*tip+0; G=np.tile(P0,(len(t),1)); soma=lambda a,b,d:mj(a,b)[:,None]*np.asarray(d); G=G+soma(1.42,1.95,P1-P0)+soma(2.55,3.4,(P2-P1)*[0,1])+soma(2.88,3.66,(P2-P1)*[1,0])+lomba(2.62,3.72)[:,None]*[3,-6]+soma(3.42,4.14,P3-P2)+soma(4.24,4.72,P4-P3)+soma(4.5,5.12,P5-P4)+lomba(4.5,5.12)[:,None]*[0,-5]+soma(4.98,5.5,P6-P5)+soma(5.62,6.2,P7-P6)+soma(5.98,7.12,P8-P7)+lomba(5.98,7.12)[:,None]*[3,-5]+soma(6.92,7.44,G9-P8)
-    G[:,1]+=1.2*np.sin(1.7*t+.5)*(mj(1.5,1.95)-mj(2.5,2.9)); ok=~np.isnan(tip[:,0]); G[ok]=tip[ok]+16.6*r_(e[ok])
+    P1=G0+[6,-14]; em_=eixo('marrom'); ev_=eixo('vermelho')
+    G=passa([(1.42,G0,1),(1.52,G0+[-.3,.7],0),(2.0,P1,0),(2.55,P1+[1.5,-1],0),(3.14,gm+[21,-52],0),(3.62,gm-em_*54+[1.5,0],0),(T_SOLTA,gm-em_*21,0),(4.34,gm-em_*17+[5,0],0),(4.72,(gm+gv)/2+[8,-31],0),(T_PEGA-.24,gv-ev_*11+[1.2,0],0),(T_PEGA+.02,gv,1),(5.62,gv-ev_*29+[1,0],0),(6.08,gv-ev_*29+(G9+[8,-16]-gv+ev_*29)*.38+[5,-3],0),(6.72,G9+[7,-13],0),(7.44,G9,1)])
+    G[:,1]+=1.2*np.sin(1.7*t+.5)*(mj(1.5,1.95)-mj(2.4,2.9)); ok=~np.isnan(tip[:,0]); G[ok]=tip[ok]+16.6*r_(e[ok])
     for i,ti in enumerate(t):
         if ti>=TC[0]: G[i]=V.coracao(min(1,(ti-TC[0])/(TC[1]-TC[0])))+16.6*r_(e[i])
-    G+=soma(fim_,fim_+.5,[6,-12]); ext=np.hypot(*(G-G0).T); ad=np.concatenate([ext[5:],np.repeat(ext[-1],5)]); lean=suave(ad,.16)/16.   # o tronco sai um instante antes da mao
-    G[:,1]-=sobe_; no_ar=solto*(1-np.maximum(mj(3.8,3.98)*(1-mj(4.24,4.42)),mj(5.25,5.42)*(1-mj(5.68,5.86)))); mac=np.stack([suave(G[:,k_],.11) for k_ in(0,1)],-1); G=G+(mac-G)*no_ar[:,None]; PU,a,h,br,UU=junta(G); PEG={'marrom':pega_de('marrom',qd(3.98),qd(4.28)),'vermelho':pega_de('vermelho',qd(5.38),qd(5.68))}; livre=1-np.maximum(mj(3.95,4.1)*(1-mj(4.2,4.35)),mj(5.4,5.5)*(1-mj(5.62,5.8))); sobe_=np.maximum(sobe_*livre,suave(cv2.dilate(np.maximum(bate(PU,h)+sobe_*0,0.).reshape(-1,1),np.ones((13,1)))[:,0],.13)*livre+sobe_*livre*.0) if volta<4 else sobe_; vx,vy=[suave(np.gradient(PU[:,k_],1/FPS),.05) for k_ in(0,1)]; dobra_=dobra0+mola(np.clip(.085*vy-.02*vx,-11,11)*solto,2.2,.6)
+    G=G+mj(fim_,fim_+.5)[:,None]*np.array([6,-12]); ext=np.hypot(*(G-G0).T); ad=np.concatenate([ext[5:],np.repeat(ext[-1],5)]); lean=suave(ad,.16)/16.   # o tronco sai um instante antes da mao
+    G[:,1]-=sobe_; no_ar=solto*(1-mj(T_PEGA-.4,T_PEGA-.06)*(1-mj(T_PEGA+.08,T_PEGA+.42))); mac=np.stack([suave(G[:,k_],.07) for k_ in(0,1)],-1); G=G+(mac-G)*no_ar[:,None]; PU,a,h,br,UU=junta(G); PEG={'marrom':22.,'vermelho':pega_de('vermelho',qd(T_PEGA-.1),qd(T_PEGA+.12))}; livre=1-mj(T_PEGA-.5,T_PEGA-.08)*(1-mj(T_PEGA+.1,T_PEGA+.5)); sobe_=np.maximum(sobe_*livre,suave(cv2.dilate(np.maximum(bate(PU,h)+sobe_*0,0.).reshape(-1,1),np.ones((13,1)))[:,0],.13)*livre+sobe_*livre*.0) if volta<4 else sobe_; vx,vy=[suave(np.gradient(PU[:,k_],1/FPS),.05) for k_ in(0,1)]; dobra_=dobra0+mola(np.clip(.085*vy-.02*vx,-11,11)*solto,2.2,.6)
     tq=np.radians(lean*.8); q_=OMBRO-QUADRIL; OM=QUADRIL+np.stack([q_[0]*np.cos(tq)+q_[1]*np.sin(tq)-lean*.6,-q_[0]*np.sin(tq)+q_[1]*np.cos(tq)-lean*.7],-1)
 ar=mola(np.clip(.09*vy+.07*vx,-12,12)*solto,2.,.5); escreve=np.where((t<TB[1])|(t>TC[0]),1.,0.); vive=lambda f,p:np.sin(f*t+p)
 DD={n:mola(atras(k1*abre+k2*solto,d),2.2,.55)-atras(ar,d)*k3+.9*vive(1.9,p)*(.4+solto)+1.1*escreve*vive(8.3,p) for n,(k1,k2,k3,d,p) in {'medio':(3,1,.35,.05,0.),'anelar':(6,3,.5,.10,.7),'minimo':(9,6,.7,.15,1.4)}.items()}; DP=-mola(7*abre,2.4,.6)-.6*vive(1.6,.4)*solto
@@ -210,11 +218,13 @@ alto=(mj(1.42,1.95)-mj(6.92,7.44)+mj(fim_,fim_+.5))*1.; leva('sombra-pulso',PU[:
 cor=lambda q:'#ffffff%02x'%int(q); TL.append(dict(target='slot',id='s-sombra',property='color',keys=[dict(time=float(x),value=cor(105-45*q),curve='linear') for x,q in zip(t[::3],alto[::3])]))
 chave('tronco','rotation',BD['tronco']['rotation']+tr); chave('tronco','x',BD['tronco']['x']-lean*.6); chave('tronco','y',BD['tronco']['y']+lean*.7+.5*res); chave('cabeca','rotation',BD['cabeca']['rotation']+cb)
 # ---------------------------------------------------------------- TUDO TEM CORPO (dono 22/12 05:11: "nao apenas o copo, pense que todas as coisas tem hitbox")
-SOLTA,PEGA=REAL(4.14),REAL(5.6)
+SOLTA,PEGA=REAL(T_SOLTA),REAL(T_PEGA)
 eixo_a=lambda x:np.stack([np.sin(x),np.cos(x)],-1); PTA_={}; ANG={}
 for n in LAP:
     na_mao=(t<=SOLTA) if n=='marrom' else (t>=PEGA); fi=esc(h)+(math.pi/2-an[n]-esc(h))*np.clip(rola,0,1); PTA_[n]=np.where(na_mao[:,None],G-r_(fi)*(16.6+(PEG[n]-16.6)*rola)[:,None],copo_(n)); ANG[n]=np.where(na_mao,math.pi/2-fi,an[n])
-no_ar_perto={'marrom':(t>REAL(3.0))&(t<=SOLTA),'vermelho':(t>=PEGA)&(t<REAL(6.0))}; niveis=np.linspace(BOCA[1]-38,BOCA[1]-14,12)   # so perto das pontas: la embaixo, no copo, eles ja se encostam
+q0=int(SOLTA*FPS); falta0=copo_('marrom')-PTA_['marrom'][q0]; vel0=(PTA_['marrom'][q0]-PTA_['marrom'][q0-2])*FPS/2; compr0=float(falta0@eixo('marrom')); v0=max(8.,float(vel0@eixo('marrom'))); tc_=np.clip(t-q0/FPS,0,None); anda=np.minimum(v0*tc_+230*tc_**2,compr0); T_BATE=q0/FPS+float(tc_[np.argmax(anda>=compr0-1e-6)]); de_lado=falta0-compr0*eixo('marrom'); cai=t>=q0/FPS
+PTA_['marrom']=np.where(cai[:,None],PTA_['marrom'][q0]+eixo('marrom')*anda[:,None]+de_lado*sm(0,.16,tc_)[:,None],PTA_['marrom']); ANG['marrom']=np.where(cai,ANG['marrom'][q0]+(an['marrom']-ANG['marrom'][q0])*sm(0,.16,tc_),ANG['marrom'])
+no_ar_perto={'marrom':(t>REAL(3.0))&(t<=SOLTA),'vermelho':(t>=PEGA)&(t<REAL(5.7))}; niveis=np.linspace(BOCA[1]-38,BOCA[1]-14,12)   # so perto das pontas: la embaixo, no copo, eles ja se encostam
 def em(P_,A_,y): return P_[...,0]+(y-P_[...,1])*np.tan(A_)   # onde o lapis passa nessa altura
 def empurra(j):   # quanto o vizinho tem de se inclinar para o lapis que passa caber ao lado dele
     th=np.zeros(len(t))
@@ -225,7 +235,7 @@ def empurra(j):   # quanto o vizinho tem de se inclinar para o lapis que passa c
             xm=em(PTA_[n],ANG[n],y); y0,y1=PTA_[n][:,1],PTA_[n][:,1]+COMPR*np.cos(ANG[n]); xj=em(LUGAR[j],QT.LAPIS[j][3],y); ha=no_ar_perto[n]&(y>y0)&(y<y1)&(y>LUGAR[j][1]+3); falta=np.where(ha,4.6-lado*(xj-xm),0.); falta=np.where((falta>0)&(np.abs(xj-xm)<11),falta,0.); v=lado*falta/(PE[j][1]-y); th=np.where(np.abs(v)>np.abs(th),v,th)
     return np.clip(th,-.13,.13)
 toque=np.zeros(len(t))
-for q_,f_ in((3.98,.022),(4.14,-.014),(5.62,.012)): u=np.clip(t-REAL(q_),0,None); toque+=np.where(t>=REAL(q_),f_*np.exp(-5.5*u)*np.sin(26*u),0.)   # o lapis bate no fundo: os outros tremem um nadinha
+for q_,f_ in((T_BATE,.013),(PEGA+.05,.008)): u=np.clip(t-q_,0,None); toque+=np.where(t>=q_,f_*np.exp(-5.5*u)*np.sin(26*u),0.)   # o lapis bate no fundo: os outros tremem um nadinha
 SAI={}
 for k_,n in enumerate(OUTROS): SAI[n]=mola(suave(empurra(n),.02),3.6,.30)+toque*(1,-.8,.9,-1,.7)[k_]; chave('pe-'+n,'rotation',BD['pe-'+n]['rotation']+deg(SAI[n]))
 def contatos():
@@ -247,7 +257,7 @@ def ordem(cima):   # quem esta na mao passa entre o indicador e o polegar; quem 
     for n in fora: o.insert(k_ if n=='marrom' else o.index('s-copo-laranja'),'s-lapis-'+n)
     p=o.index('s-polegar'); o[p:p]=['s-lapis-'+n for n in cima]; return o
 def com_frente(o,na_frente): o=list(o); o.insert(o.index('s-polegar')+1 if na_frente else o.index('s-dentro'),'s-copo-frente'); return o
-TL.append(dict(target='drawOrder',id='skeleton',property='order',keys=[dict(time=REAL(x),value=o,curve='stepped') for x,o in((0.,com_frente(ordem(['marrom']),False)),(3.62,com_frente(ordem(['marrom']),True)),(4.7,com_frente(ordem([]),False)),(4.98,com_frente(ordem(['vermelho']),True)),(6.12,com_frente(ordem(['vermelho']),False)))]))
+TL.append(dict(target='drawOrder',id='skeleton',property='order',keys=[dict(time=REAL(x),value=o,curve='stepped') for x,o in((0.,com_frente(ordem(['marrom']),False)),(3.6,com_frente(ordem(['marrom']),True)),(4.5,com_frente(ordem([]),False)),(4.78,com_frente(ordem(['vermelho']),True)),(5.75,com_frente(ordem(['vermelho']),False)))]))
 SLOTS.sort(key=lambda s:com_frente(ordem(['marrom']),False).index(s['id']))
 doc=dict(format='openbone',version=1,name='Stella',width=AW,height=AH,originX=CX-AX,originY=CY-AY,background='#0b1020',fps=FPS,images=IMG,skeleton=dict(bones=BONES,slots=SLOTS,skins=[dict(id='pele',name='default',attachments=ANEXOS)],ik=[],transform=[],path=[],physics=FIS),events=[],animations=[dict(id='lapis',name='lapis',duration=DUR,timelines=TL,events=[])],stateMachines=[],scripts=[])
 if __name__=='__main__':
