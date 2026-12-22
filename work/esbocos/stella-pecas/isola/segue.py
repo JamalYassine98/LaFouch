@@ -13,6 +13,11 @@ if len(sys.argv) < 3:   # quem chama: tenta o modelo grande e, se ele cair, o me
 faulthandler.enable()
 import numpy as np, cv2, torch
 from transformers import Sam2VideoModel, Sam2VideoProcessor
+from transformers.models.sam2 import modeling_sam2 as _a
+from transformers.models.sam2_video import modeling_sam2_video as _b
+for _m in (_a, _b):   # o transformers 5.0.0 do PC chama a mesma coisa por dois nomes
+    _V = getattr(_m, 'Sam2VisionEncoderOutput', None) or getattr(_m, 'Sam2VideoVisionEncoderOutput', None)
+    if _V and not hasattr(_V, 'fpn_position_embeddings'): _V.fpn_position_embeddings = property(lambda o: o.fpn_position_encoding)
 nome = sys.argv[1]; pontos = json.loads((AQUI / 'pontos.json').read_text(encoding='utf-8'))[nome]
 v = cv2.VideoCapture(str(AQUI.parent / 'desenhos' / 'cenas' / (nome + '.mp4'))); F = []
 while True:
