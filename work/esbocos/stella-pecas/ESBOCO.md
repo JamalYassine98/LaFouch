@@ -261,3 +261,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **A regra (`isola/monta-cena.py`):** quem leva o corpo é o pé que está no chão. Cada pisada (`pisa`) fica cravada no quarto; o tamanho e a direção de cada passo saem do desenho; só se escolhe de onde ela parte. Se o vídeo aumentou ela, é porque ela está mais perto, e o passo cresce junto. Para mudar a distância, tira-se ou repete-se um ciclo inteiro (na corrida, os quadros 56 e 81 são a mesma pose). Medido: pé parado com 1 a 7 px de folga.
 - Na corrida o Flow segura cada desenho por dois quadros (12 por segundo; no andar são 24): no lugar do repetido entra um desenho do meio.
 - Para outra direção, outro desenho: nunca girar o caminho. Próxima cena: andar em círculo, que dá todas as direções.
+- **19:33: a volta completa saiu** (`desenhos/cenas/volta.mp4`, jamalaliyassine, sobram 22): anda em círculo, corpo virado para onde vai, oito direções, lua certa (some do lado direito, aparece no esquerdo), termina onde começou. Conferir sempre a ordem Início/Fim no Flow: entraram trocadas e foram invertidas antes de gerar.
+- 19:33, dono: "Como é que nos animes eles fazem a movimentação ficar tão perfeita?" (poses-chave, desenhos do meio, tempo, peso, atraso, referência real). Falta caprichar no tempo: acelerar e frear.
+
+## 22/12 19:34 — A LUZ DO QUARTO EM CIMA DELA
+- Dono: "ela parece 'fora do cenário' e não parte dele sabe?". Causa: luz de estúdio igual por todos os lados e uma beirada clara do recorte.
+- **`isola/luz.py`** (um lugar só, usado por `monta-cena.py`): a direção da luz sai da pintura (o vidro da janela ligado à mancha no chão: cada 1 de altura anda 0,874 para a esquerda). Faz: dourado onde o raio cruza o corpo, com a sombra das madeiras; lado escuro pelo relevo da silhueta; o chão claro devolve cor; contorno escuro no lugar da beirada; sombra dela deitada no chão; reflexo no piso (não no tapete); o ar do quarto.

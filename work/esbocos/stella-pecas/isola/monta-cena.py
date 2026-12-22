@@ -2,6 +2,7 @@
 Um lugar so para todas: o tamanho vem da camera do quarto (pontas.py); a cena diz so por onde ela anda."""
 import cv2, numpy as np, subprocess, sys, pathlib
 from pontas import chao, tela, D, A, ALTURA
+from luz import Luz
 nome = sys.argv[1]; Z = np.load(D / 'quarto/pecas.npz'); S = np.load(A / ('silhueta-%s.npz' % nome))['s']; N = len(S); f32 = np.float32
 R = cv2.imread(str(A / 'R.png')).astype(f32); H, W = R.shape[:2]; oc = np.zeros((H, W), f32)
 for n in ('mesa', 'caderno', 'cadeira', 'lapis'):
@@ -50,8 +51,9 @@ def cena(i):
     q, p, s = camada(i)
     if i in REP: q = meio(camada(REP[i][0])[0], camada(REP[i][1])[0])
     a = q[..., 3]; ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 22 * s - 8]
-    no_ar = np.clip((p[1] - b) / 40, 0, 1); cx, lar = (L.min() + L.max()) / 2, max(26, (L.max() - L.min()) * .62); so = np.zeros((H, W), f32); cv2.ellipse(so, (int(cx * 8), int((max(b, p[1]) - 5) * 8)), (int(lar * (1 - .35 * no_ar) * 8), int((8 + lar * .13) * 8)), 8, 0, 360, 1., -1, shift=3); so = cv2.GaussianBlur(so, (0, 0), 5 + 5 * no_ar) * (.5 - .22 * no_ar) * (1 - oc)
-    k = (1 - oc)[..., None]; return (R * (1 - so[..., None]) * (1 - q[..., 3:] * k) + q[..., :3] * k).clip(0, 255).astype(np.uint8)
+    no_ar = np.clip((p[1] - b) / 40, 0, 1); cx, lar = (L.min() + L.max()) / 2, max(26, (L.max() - L.min()) * .62); so = np.zeros((H, W), f32); cv2.ellipse(so, (int(cx * 8), int((max(b, p[1]) - 5) * 8)), (int(lar * (1 - .35 * no_ar) * 8), int((8 + lar * .13) * 8)), 8, 0, 360, 1., -1, shift=3); so = cv2.GaussianBlur(so, (0, 0), 5 + 5 * no_ar) * (.62 - .36 * no_ar) * (1 - oc)
+    LUZ.R = R * (1 - so[..., None]); return LUZ.poe(q, apoio(i)[1], max(b, p[1]) - 3, no_ar).clip(0, 255).astype(np.uint8)
+LUZ = Luz(R, oc)
 def grava(arq, w, h, gera):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', '24', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(arq)], stdin=subprocess.PIPE)
     for i in SEQ: p.stdin.write(gera(i).tobytes())
