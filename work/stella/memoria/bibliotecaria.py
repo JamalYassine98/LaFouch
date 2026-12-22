@@ -235,11 +235,13 @@ def ligado():
 
 
 @functools.lru_cache(maxsize=256)
-def _proximas(frase, robo, quem, n, marca):
+def _proximas(frase, robo, quem, n, marca, assunto=None):
     import numpy as np, time
     L = _VIVO['intelecto']; V = L['gavetas'].get(lingua(frase) or 'pt'); t = time.time()
     if V is None: return (), 0.0
-    s = notas(V, L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem)
+    E = L['m'].encode([cl(frase)] + ([cl(assunto)] if assunto else []), normalize_embeddings=True, show_progress_bar=False)
+    s = notas(V, E[0], robo, quem)
+    if assunto: s = np.maximum(s, notas(V, E[1], robo, quem))   # a ficha perto da FRASE ou do ASSUNTO da conversa — uma lista só, a mais perto primeiro
     return tuple(str(V['nomes'][i]) for i in np.argsort(-s)[:n] if s[i] > -9), time.time() - t
 
 
@@ -248,8 +250,17 @@ def proximas(frase, robo, quem, n=14):
     comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua dela, de uma vez e sem leitura → os nomes das
     n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem ela nesta máquina (a nuvem, o PC sem o torch)."""
     if not ligado(): _VIVO['ultima'] = 'sem a bibliotecária' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else '') + ' · '; return None
-    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'))
-    _VIVO['ultima'] = 'a bibliotecária trouxe %d em %.2f s · ' % (len(N), seg)
+    # O INTELECTO DIZ À BIBLIOTECÁRIA O FIO (dono 21/12 21:08 "o intelecto fala para a bibliotecária o fio da conversa"): o assunto que ELE
+    # leu na fala anterior (guardado no caso: aprende.caso) vai junto — "Tenta de novo" depois de uma foto traz as fichas de repetir E a da foto
+    a_ = None
+    try:
+        sys.path.insert(0, casa.memoria()); import conversa
+        U = max(((x.get('em') or '', (x.get('caso') or {}).get('assunto')) for r in casa.oficios() if r != casa.TODOS and os.path.exists(conversa._arq(r))
+                 for x in conversa._todas(r)[-2:] if (x.get('caso') or {}).get('assunto')), default=None)
+        a_ = U[1][0] if U else None
+    except Exception: a_ = None
+    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'), a_)
+    _VIVO['ultima'] = 'a bibliotecária trouxe %d em %.2f s%s · ' % (len(N), seg, ' (pela frase e pelo assunto "%s")' % a_[:50] if a_ else '')
     return list(N)
 
 
