@@ -395,7 +395,8 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     # dela: quem chama a faz e o que ela fez é a resposta (pede_stella._segue_a_memoria, o mesmo lugar da ficha que resolve com ela)
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
     if pediu in ferramentas.FAZEM:
-        _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
+        _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}
+    if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     promete = str(g.get('promete') or '').strip()
     if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se
