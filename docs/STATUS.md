@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: isolar as animações dela | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
