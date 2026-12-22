@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1222-200754-845",
+ "papel": "OFICINA",
+ "tarefa": "Na sua pasta de trabalho, em work/esbocos/stella-pecas/isola, rode, um depois do outro, com o Python D:\\LaFouch\\Stella\\ferramentas\\pecas\\see-through\\venv\\Scripts\\python.exe : \"segue.py levantar\" e depois \"segue.py livro\". Cada um leva cerca de 1 minuto e escreve silhueta-levantar.npz e silhueta-livro.npz nessa mesma pasta. Nao mude nenhum arquivo. No fim, guarde os dois .npz no seu ramo e diga quantos quadros com ela cada um deu.",
+ "commit": "1f2d2260579fc68fffe13f0f397ea4e798a4ff2d",
+ "quem": "OFICINA",
+ "em": "2026-12-22 20:07:54",
+ "modelo": "haiku"
+}
