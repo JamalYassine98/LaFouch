@@ -222,3 +222,8 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - Dono 17:44 (a Stella desenhada, câmera girando): "Talvez não foi uma boa idéia"; 17:45: "eu achava que iamos ter todos os angulos dela, sem a necessidade de fazer infinitas folhas dela"; 17:47: "deve ter algo mais simples, pq precisamos de TANTAS fotos e vídeos? Eu achava que iamos ter um quarto livre, onde ela se mexe de forma livre, sem deformações estranhas, sem flicker".
 - **Feito como teste** (`quarto3d/`): o quarto é a pintura em formas de verdade; a Stella é o corpo montado no VRoid, repintado com as cores dela (`pinta-corpo.py`), com ossos, física no cabelo e sombra real. `corpo.js`: escolhe um lugar (janela, planta, tela, cama, estante, o dono), acha o caminho sem atravessar os móveis, anda, olha, pisca, acena. Tocar no chão manda ela ir. A câmera fica quase onde a pintura foi feita.
 - Substitui a versão de 17:33 (ela desenhada em folhas no quarto 3D). Falta: a palavra do dono sobre o rosto; o ritmo no celular; sentar, escrever, deitar, regar; o aro de seis pontas.
+
+## 22/12 17:57 — O VROID ESTÁ RECUSADO DE VEZ; vale a Stella pintada que vira e olha
+- Dono 17:55: "a questão é que essa Stella não esta no estilo de arte correto". 17:57: "Mas eu já rejeitei o vroid, sabe aquela animação dela virando e olhando para mim mantendo o estilo de arte? É isso que eu quero".
+- **Fica valendo:** a Stella pintada (ossos.py + vida.js, a página "Stella viva no quarto"). Todo movimento novo nasce nesse estilo. Não propor de novo a boneca 3D nem como molde.
+- **Recusados:** a Stella com corpo do VRoid (17:47) e a câmera girando em volta dela desenhada (17:44).
