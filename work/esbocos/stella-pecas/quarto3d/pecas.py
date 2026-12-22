@@ -7,7 +7,7 @@ def sombra(img,n,macia=5,larga=22):
     m=cv2.dilate(m,np.ones((9,9)));p=1-m;q=bl(S*p[...,None],larga)/np.maximum(bl(p,larga),1e-3)[...,None];S=S*p[...,None]+q*m[...,None];img*=np.clip(bl(S,macia),.25,1.1)
 fund=F.copy()
 for n in z['nomes']:
-    if n in('cama','planta','mesa','sentada'):sombra(fund,n,9 if n in('mesa','sentada') else 3,40 if n in('mesa','sentada') else 20)
+    if n in('cama','planta','mesa','cadeira'):sombra(fund,n,9 if n in('mesa','cadeira') else 3,40 if n in('mesa','cadeira') else 20)
 est=fund.copy()
 for n in('livros-de-pe','pilha-verde','plantinha','caixa','pilha-vermelha','livros-direita','livros-esquerda'):sombra(est,n,2,8)
 up=lambda i:cv2.resize(i,None,fx=2,fy=2,interpolation=cv2.INTER_LANCZOS4)
@@ -21,12 +21,11 @@ png('estante',est,bl(m.astype(f32),.7)/255,1125,435,420,310)
 def cheia(n):
     I=np.zeros_like(F);A=np.zeros((H,W),f32);x,y=lug(n);c=g(n,'cor').astype(f32);h,w=c.shape[:2];I[y:y+h,x:x+w]=c;A[y:y+h,x:x+w]=g(n,'a');return I,A
 I,A=cheia('mesa');s=np.ones((H,W,3),f32)
-c,a=cheia('caderno');x,y=lug('caderno');q=g('caderno','s').astype(f32);s[y:y+q.shape[0],x:x+q.shape[1]]=q;I=I*s*(1-a[...,None])+c*a[...,None];sombra(I,'sentada',5,20)
+c,a=cheia('caderno');x,y=lug('caderno');q=g('caderno','s').astype(f32);s[y:y+q.shape[0],x:x+q.shape[1]]=q;I=I*s*(1-a[...,None])+c*a[...,None];
 x,y=lug('mesa');h,w=g('mesa','a').shape;png('mesa',I,A,x,y,w,h)
 yy=np.mgrid[0:H,0:W][0]
 for n in z['nomes']:
-    if n in('mesa','caderno','lapis','copo'):continue
+    if n in('mesa','caderno','sentada'):continue
     I,A=cheia(n);x,y=lug(n);h,w=g(n,'a').shape
-    if n=='sentada':A=A*np.clip((yy-772)/26,0,1)
     png(str(n),I,A,x,y,w,h)
 c=np.load(B+'quarto3d/cam.npy');json.dump(dict(f=c[0],M=c[1:].tolist(),pecas=info),open('cena.json','w'))
