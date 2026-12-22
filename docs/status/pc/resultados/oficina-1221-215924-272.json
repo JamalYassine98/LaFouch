@@ -5,7 +5,7 @@
  "commit": "bdb360a132694ba1cdda571fb12d77bbd77f3883",
  "ramo": "pc/oficina/oficina-1221-215924-272",
  "pedido_em": "2026-12-21 21:59:24",
- "comeco": "2026-12-21 21:59:51",
+ "comeco": "2026-12-21 21:59:36",
  "onde": "pc",
  "argus": [
   "traco-1221-215936-015",
@@ -19,6 +19,9 @@
   "traco-1221-215936-015": "opus",
   "oficina-1221-215924-272": "opus"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O olho Oficina respondeu que é o Opus 5.6, identificador claude-opus-5-6, como está escrito nas instruções de sistema dele.\n— TÉCNICO: O olho não rodou comando nenhum, não houve commit nem AULA. Para gravar a conferência obrigatória, eu rodei o `confere.py`. Ele não passou: \"número sem fonte (5.6)\", com \"subir\". Não há motor acima do opus, e a única fonte são as instruções de sistema, que não são um arquivo; por isso não repeti. As minhas próprias instruções trazem o mesmo nome e identificador.",
+ "fim": "2026-12-21 22:02:28",
+ "motivo": "a conferência não passou: número sem fonte (5.6): confirme no degrau de cima e rode de novo com --compara"
 }
