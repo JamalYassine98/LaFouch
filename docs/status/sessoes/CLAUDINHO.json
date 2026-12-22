@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a carcaca dela no Flow (roteiros e pinturas de base), para o esqueleto mover",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797974561.0122492,
+   "r": "Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google"
+  },
   {
    "t": 1797972150.088324,
    "r": "Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada"
@@ -40,10 +42,6 @@
   {
    "t": 1797957826.746783,
    "r": "Stella: o cabelo de trás numa pintura só"
-  },
-  {
-   "t": 1797956644.984751,
-   "r": "Stella: vento único no quarto e cabelo que encosta"
   }
  ],
  "bateria": {
