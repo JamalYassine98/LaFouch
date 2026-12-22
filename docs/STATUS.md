@@ -334,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 22:48 — CLAUDINHO: v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)
 - 21/12 22:34 — CLAUDINHO: a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella
 - 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)
 - 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
@@ -343,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 20:55 — CLAUDINHO: a cabeça ensina o como fazer
 - 21/12 20:34 — CLAUDINHO: a aula de montar 08 e a fala sem peça
 - 21/12 20:18 — CLAUDINHO: sem relógio: a ponte, o canal dos olhos, o professor e os motivos
-- 21/12 19:31 — CLAUDINHO: sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso

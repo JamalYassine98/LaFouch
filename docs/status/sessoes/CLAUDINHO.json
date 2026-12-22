@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1797904086.3359342,
+   "r": "v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)"
+  },
+  {
    "t": 1797903273.661012,
    "r": "a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1797895089.346068,
    "r": "sem relógio: a ponte, o canal dos olhos, o professor e os motivos"
-  },
-  {
-   "t": 1797892287.808738,
-   "r": "sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso"
   }
  ],
  "bateria": {
