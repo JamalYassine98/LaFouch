@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a Stella viva (2.5D) — a cena anotando na mesa | work/esbocos/stella-pecas |
+| CLAUDINHO | esboço: o quarto da Stella em peças (mesa, cadeira, caderno, fundo) | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
