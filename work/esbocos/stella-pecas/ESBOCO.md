@@ -10,3 +10,9 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - 22/12 02:01: o Argus no PC não pôde instalar (a permissão recusou nvidia-smi e as pastas do D); a trava não se contorna. O dono instala
   com dois cliques: `D:\LaFouch\Stella\Claude outputs\pecas\INSTALAR-PECAS.bat` → `D:\LaFouch\Stella\ferramentas\pecas\see-through`.
 - 22/12 02:17: instalada, modelos baixados (6 GB); a separação parou por falta de memória na placa (8 GB). O Intelecto ocupa ~5,3 GB.
+- 22/12 02:25: a versão compactada (4 bits) quebra nesta placa; o caminho é inference_psd_blockswap.py (sem compactar). `SEPARAR.bat`.
+- O DESENHO DE COSTAS APROVADO (dono 22/12 02:32, "esse aqui ta bom"): `desenhos/de-costas.png` — na medida da Stella da janela
+  (`desenhos/medida-do-corpo.jpg`); o anterior ele recusou ("gordinha").
+- INTEGRADA AO QUARTO, nunca um PNG por cima (dono 22/12 02:27, "MUITO importante"): `integra.py` — a luz da janela na borda, o lado oposto
+  na sombra, a sombra no chão, o reflexo, a luz do fundo entrando pela borda e o raio passando na frente dela. Vale para tudo que entrar.
+- O AMBIENTE TAMBÉM VIVE (dono 22/12 02:22): o que ela usa vira peça (cadeira, livro, lápis, edredom, regador, calculadora) e lembra como ficou.
