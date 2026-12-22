@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: a sombra do cabelo que muda na virada",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py"
+ ],
  "ultimas": [
   {
    "t": 1797956644.984751,

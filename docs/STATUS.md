@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a sombra do cabelo que muda na virada | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
