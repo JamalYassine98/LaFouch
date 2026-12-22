@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a fisica do passo (direcao e velocidade saem do pe no chao)",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797979054.8783674,
+   "r": "Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes"
+  },
   {
    "t": 1797978155.7193818,
    "r": "Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album"
@@ -40,10 +42,6 @@
   {
    "t": 1797960777.7598493,
    "r": "Stella: ao vivo sem pisca-pisca"
-  },
-  {
-   "t": 1797960111.3776228,
-   "r": "Stella: a piscada suave na virada"
   }
  ],
  "bateria": {

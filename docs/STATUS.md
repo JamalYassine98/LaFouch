@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a fisica do passo (direcao e velocidade saem do pe no chao) | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 19:37 — CLAUDINHO: Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes
 - 22/12 19:22 — CLAUDINHO: Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album
 - 22/12 19:10 — CLAUDINHO: Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo
 - 22/12 18:53 — CLAUDINHO: Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 16:13 — CLAUDINHO: Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada
 - 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
 - 22/12 14:32 — CLAUDINHO: Stella: ao vivo sem pisca-pisca
-- 22/12 14:21 — CLAUDINHO: Stella: a piscada suave na virada
