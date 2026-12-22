@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: conserto do momento em que pega o livro",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ESBOCO.md"
+ ],
  "ultimas": [
   {
    "t": 1797980687.9833314,

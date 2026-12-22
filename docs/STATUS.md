@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: conserto do momento em que pega o livro | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
