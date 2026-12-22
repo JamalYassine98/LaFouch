@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a vontade, parte 1 (PC): no tempo livre a Stella escolhe, faz de verdade e escreve no caderno | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/ciclo.py, work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 00:18 — CLAUDINHO: a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela
 - 21/12 23:22 — CLAUDINHO: o material escolar entra na folha e a escola o prova (passos 2 e 4 do desenho do dono); falta testar no app
 - 21/12 23:11 — CLAUDINHO: a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)
 - 21/12 23:06 — CLAUDINHO: a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
 - 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
 - 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
-- 21/12 21:09 — CLAUDINHO: a bibliotecária busca pela frase e pelo assunto
