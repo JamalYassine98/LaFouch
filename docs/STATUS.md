@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o resto do quarto no mesmo nivel de detalhe da estante | work/esbocos/stella-pecas |
 
 ## Fila
 
