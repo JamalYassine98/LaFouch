@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: cena das estrelas so com a janela (Flow, lafouch.eyewear) | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
