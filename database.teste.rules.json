@@ -36,22 +36,43 @@
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
         ".validate": "newData.hasChildren(['aula', 'materia', 'total', 'feitas', 'fase', 'em']) && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/) && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber()) && newData.child('em').isNumber() && newData.child('em').val() <= now",
         "aula": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "materia": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "fase": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "nome": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "f": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "r": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "fez": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
         },
         "g": {
-          ".validate": "newData.isString() && newData.val().length <= 200"
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
+        "de": {
+          ".validate": "newData.isString() && newData.val().matches(/^(dono|cliente)$/)"
+        },
+        "s": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "rodada": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "antes": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
         },
         "faz": {
           ".validate": "newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)"
@@ -86,12 +107,113 @@
       "boletim": {
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
         "$i": {
-          ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v'])",
+          ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n'])",
           "n": {
             ".validate": "newData.isString() && newData.val().length <= 40"
           },
           "v": {
             ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+          },
+          "d": {
+            ".validate": "newData.isString() && newData.val().length <= 5"
+          },
+          "aulas": {
+            "$j": {
+              ".validate": "$j.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v', 'd'])",
+              "n": {
+                ".validate": "newData.isString() && newData.val().length <= 60"
+              },
+              "v": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+              },
+              "d": {
+                ".validate": "newData.isString() && newData.val().length <= 5"
+              },
+              "$outro": {
+                ".validate": false
+              }
+            }
+          },
+          "$outro": {
+            ".validate": false
+          }
+        }
+      },
+      "caderno": {
+        ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+        "fora": {
+          ".validate": "newData.isString() && newData.val().length <= 120"
+        },
+        "paginas": {
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['h', 'faz'])",
+            "h": {
+              ".validate": "newData.isString() && newData.val().length <= 11"
+            },
+            "faz": {
+              ".validate": "newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)"
+            },
+            "quero": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "porque": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "lapis": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "tinta": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "$outro": {
+              ".validate": false
+            }
+          }
+        },
+        "$outro": {
+          ".validate": false
+        }
+      },
+      "material": {
+        ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+        "$i": {
+          ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['id', 't', 'm', 'estado', 'n'])",
+          "id": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,60}$/)"
+          },
+          "t": {
+            ".validate": "newData.isString() && newData.val().length <= 80"
+          },
+          "m": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "diz": {
+            ".validate": "newData.isString() && newData.val().length <= 400"
+          },
+          "estado": {
+            ".validate": "newData.isString() && newData.val().matches(/^(ler|folha)$/)"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() >= 0"
+          },
+          "regras": {
+            "$j": {
+              ".validate": "$j.matches(/^[0-9]{1,2}$/)",
+              "t": {
+                ".validate": "newData.isString() && newData.val().length <= 80"
+              },
+              "x": {
+                ".validate": "newData.isString() && newData.val().length <= 900"
+              },
+              "$outro": {
+                ".validate": false
+              }
+            }
+          },
+          "prova": {
+            "$j": {
+              ".validate": "$j.matches(/^[0-9]{1,2}$/) && newData.isString() && newData.val().length <= 200"
+            }
           },
           "$outro": {
             ".validate": false

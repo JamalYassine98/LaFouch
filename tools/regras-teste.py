@@ -426,6 +426,12 @@ def casa_regras(real):
 
 
 
+DO_PC = "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now"   # quem escreve é o robô com o crachá do PC
+N2 = '$i.matches(/^[0-9]{1,2}$/)'                                                                       # uma lista de até 100 linhas
+NOTA = {'.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 100'}
+def TX(n): return {'.validate': 'newData.isString() && newData.val().length <= %d' % n}
+
+
 def presenca():
     return json.dumps({'rules': {
         '.read': False, '.write': False,
@@ -470,7 +476,9 @@ def presenca():
                              " && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/)"
                              " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber())"
                              " && newData.child('em').isNumber() && newData.child('em').val() <= now",
-                **{k: {'.validate': 'newData.isString() && newData.val().length <= 200'} for k in ('aula', 'materia', 'fase', 'f', 'r', 'g')},
+                **{k: {'.validate': 'newData.isString() && newData.val().length <= 400'} for k in ('aula', 'materia', 'fase', 'nome', 'f', 'e', 'r', 'fez', 'g')},   # os textos da pergunta e do caderno (22/12: a Central nova; aula_ao_vivo.TETO)
+                'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
+                **{k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('s', 'rodada', 'antes')},
                 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
                 **{k: {} for k in ('total', 'feitas', 'certas', 'em')},
                 'c': {'.validate': 'newData.isBoolean()'},
@@ -486,13 +494,32 @@ def presenca():
                 'voz': {'.validate': 'newData.isBoolean()'},
                 '$outro': {'.validate': False},
             },
-            # O BOLETIM (aprovado 17/12 17:44): a última nota de cada matéria, contada pela escola quando um estudo acaba (ao_vivo.conta_boletim)
+            # O BOLETIM (17/12 17:44; todas as matérias, com o dia e as aulas: a Central nova, aprovada 22/12 00:41), O CADERNO do tempo livre e O
+            # MATERIAL para o dono ler: contados pela escola quando o arquivo de cada um muda (escola/aula_ao_vivo.conta_tela)
             'boletim': {
-                '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
+                '.write': DO_PC,
                 '$i': {
-                    '.validate': "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v'])",
-                    'n': {'.validate': 'newData.isString() && newData.val().length <= 40'},
-                    'v': {'.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 100'},
+                    '.validate': N2 + " && newData.hasChildren(['n'])",
+                    'n': TX(40), 'v': NOTA, 'd': TX(5),
+                    'aulas': {'$j': {'.validate': N2.replace('$i', '$j') + " && newData.hasChildren(['n', 'v', 'd'])", 'n': TX(60), 'v': NOTA, 'd': TX(5), '$outro': {'.validate': False}}},
+                    '$outro': {'.validate': False},
+                },
+            },
+            'caderno': {
+                '.write': DO_PC,
+                'fora': TX(120),
+                'paginas': {'$i': {'.validate': N2 + " && newData.hasChildren(['h', 'faz'])", 'h': TX(11), 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
+                                   **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta')}, '$outro': {'.validate': False}}},
+                '$outro': {'.validate': False},
+            },
+            'material': {
+                '.write': DO_PC,
+                '$i': {
+                    '.validate': N2 + " && newData.hasChildren(['id', 't', 'm', 'estado', 'n'])",
+                    'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,60}$/)'}, 't': TX(80), 'm': TX(40), 'diz': TX(400),
+                    'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
+                    'regras': {'$j': {'.validate': N2.replace('$i', '$j'), 't': TX(80), 'x': TX(900), '$outro': {'.validate': False}}},
+                    'prova': {'$j': {'.validate': N2.replace('$i', '$j') + ' && newData.isString() && newData.val().length <= 200'}},
                     '$outro': {'.validate': False},
                 },
             },

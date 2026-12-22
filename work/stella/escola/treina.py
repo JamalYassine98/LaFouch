@@ -327,7 +327,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     O resultado (nota pelo gabarito, cada resposta, as dúvidas) fica na pasta do candidato.
     `paralela`: a prova é a do campo "paralela". `super_n`: SUPER TESTE — N frases novas geradas por moldes (escola/supergerar.py), gabarito certo por
     construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
-    `dada` = {'aula': a aula, 'arquivo': o nome dela, 'prova': as perguntas, 'para': mandaram parar?}: a aula que ainda NÃO está na pasta (o material
+    `dada` = {'aula': a aula, 'arquivo': o nome dela, 'prova': as perguntas, 'para': mandaram parar?, 'conta': o que a tela diz da prova (aula_ao_vivo.Aula: mais)}: a aula que ainda NÃO está na pasta (o material
     que espera na folha — entrada.prova_aula): o livro é o DELA, como a conversa o lê (intelecto/maior.aula). Parou no meio = None.
     Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
     lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
@@ -372,7 +372,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     R = []
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
-    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log)   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
+    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log, **({'faz': 'prova', 'mais': dada['conta']} if dada and dada.get('conta') else {}))   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
     with _maior_ligado(log) as anota:
         for q in prova:
             if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
@@ -393,7 +393,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
-            vivo.resposta(q, f, all(certo.values()))
+            vivo.resposta(q, f, all(certo.values()), seg)
             log('%s %.2f s · %s → %s%s' % ('CERTO ' if all(certo.values()) else 'ERRADO', seg, q['frase'], json.dumps(f, ensure_ascii=False)[:700], '' if all(certo.values()) else '  (esperado: %s)' % json.dumps(q['gabarito'], ensure_ascii=False)))
     vivo.fim()
     n = len(R) or 1; T = sorted(r['s'] for r in R)[:-2] or [r['s'] for r in R]; campos = sorted({k for r in R for k in r['certo']})

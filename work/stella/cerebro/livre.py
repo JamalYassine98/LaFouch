@@ -105,6 +105,9 @@ def vive(CX=None, log=print, I=None):
     if not diz: return None
     t0 = dono.ultima(CX)[0]; livre = lambda: dono.ultima(CX)[0] == t0 and estuda.folha(CX).get('estado') != 'estudando' and not estuda._RODANDO   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
     ficha = casa.personalidade(casa.STELLA, falar=True); feito = []
+    def tela():   # a Central vê a página na hora
+        try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)
+        except Exception as x: log('o caderno na tela (segue): %s' % str(x)[:120])
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         dá = {k: f(P) if f else None for k, (_, f) in PODE.items()}; pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}
@@ -115,7 +118,7 @@ def vive(CX=None, log=print, I=None):
             if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
             c = I.caderno(ficha, PODE[e][0], dá[e][1]); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'))
         with open(_arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(p, ensure_ascii=False) + '\n')
-        P.append(p); feito.append(p); log('o tempo livre: ela quis %s — "%s" (%s)%s' % (e, p['quero'], p['porque'], ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ''))
+        tela(); P.append(p); feito.append(p); log('o tempo livre: ela quis %s — "%s" (%s)%s' % (e, p['quero'], p['porque'], ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ''))
         if e == 'descansar': fim = 'descansou'; break
     return 'o tempo livre: %s · %s' % (', '.join(p['escolha'] for p in feito) or 'nada', fim)
 

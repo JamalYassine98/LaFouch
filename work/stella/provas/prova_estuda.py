@@ -62,7 +62,7 @@ class _Aula:
     def __init__(s, materia, nome, total, log=print, grava=None, faz='aula'): s.x = (materia, nome, total, faz); s.fila = s
     def passo(s, n): CONTOU.append(('comeco',) + s.x)
     def put(s, v): pass
-aula_ao_vivo.Aula = _Aula; aula_ao_vivo.fecha = lambda *a, **k: CONTOU.append(('fim',)); aula_ao_vivo.conta_boletim = lambda *a, **k: None
+aula_ao_vivo.Aula = _Aula; aula_ao_vivo.fecha = lambda *a, **k: CONTOU.append(('fim',)); aula_ao_vivo.conta_tela = lambda *a, **k: None
 r = E.comeca(CX, pede('a', 'work/e/oi.py', ['1']), PY, PROJ, COP); time.sleep(0.5)
 ok('TODO estudo que começa aparece na Central sozinho (o programa não conta nada): a matéria, o nome e o que ela faz', CONTOU == [('comeco', 'voz', 'oi.py 1', 0, 'treino')])
 ok('A TRAVA DO NOME (19/12): com a peça da escola carregada, a porta do laboratório continua tendo a SalaNuvem (o Argus entra na mesa)', _TRAVA_NOME)

@@ -6,25 +6,29 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A ESCOLA CONTA A AULA AO VIVO (dono 16/12 18:38–18:54; estudo: work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md).
 # A tela "Central Stella" do app mostra a Stella estudando: para o painel escrever a aula de VERDADE, a aula (treina.aula) conta aqui cada
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
-# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, f, r, g, c, em}.
+# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, de, f, e, r, fez, g, c, s, nome, rodada, antes, em}.
 # UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
 # (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
 # O COMEÇO E O FIM SÃO DE QUEM LIGA (dono 18/12: "pq não é automático?"): o plantão conta que um estudo começou (central/estuda.conta_o_comeco) e que
 # acabou (conta_o_fim) — TODO estudo aparece, sem o programa dele lembrar de nada; o programa que tem perguntas só acrescenta o detalhe (Aula).
 # O último passo fica também no PC (AGORA, abaixo): o plantão, que não lê a nuvem, diz o FIM do que parou ou caiu (fecha).
-#   f = a fala da pergunta · r = o que ela escreveu · g = o certo · c = acertou? — o GABARITO diz o que conta: r e g são os campos dele.
+#   de = quem escreveu ('dono' | 'cliente') · f = a fala da pergunta · e = o que ela entendeu · r = o que ela escreveu · fez = o que ela FEZ, em
+#   palavras simples · g = a correção · c = acertou? · s = os segundos que ela levou (a caneta do caderno anda nesse tempo). Na prova da folha:
+#   nome = o título da aula · rodada = 1 (antes da aula) | 2 (com a aula nova) · antes = quantas acertava nas MESMAS perguntas (a Central nova,
+#   aprovada 22/12 00:41: work/esbocos/central-viva). Sem a fala dela (as matérias da língua), r e g são os campos do gabarito.
 # Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
 # CONTAR NUNCA ATRAPALHA A AULA: grava numa fila à parte, em ordem; se a nuvem ou o crachá falhar, diz uma vez e a aula segue igual.
 import glob, json, os, queue, re, threading, time, urllib.request
 
 LUGAR = 'escola/agora'
 FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
-# O BOLETIM (dono 17/12 17:26–17:44, aprovado: "no final de todo o estudo o boletim"): escola/boletim = [{n: a matéria, v: a nota}]. Não é um
-# caderno novo: é a LEITURA do que a escola já guarda — as matérias são as PASTAS dela (escola/intelecto/base/<matéria>/, cada uma com o seu
-# MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
-# MATÉRIA NOVA ENTRA SOZINHA (dono 17/12 17:57–17:58): criou a pasta, ela fez a prova, aparece — sem o MATERIA.txt, com o nome da pasta, no fim.
+# O BOLETIM (dono 17/12 17:26–17:44; todas as matérias, 22/12 00:41): escola/boletim = [{n: a matéria, v: a nota da ÚLTIMA prova, d: o dia, aulas: [{n, v, d}]}].
+# Não é um caderno novo: é a LEITURA do que a escola já guarda — as matérias são as PASTAS dela (escola/intelecto/base/<matéria>/, cada uma com o
+# seu MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
+# MATÉRIA NOVA ENTRA SOZINHA (dono 17/12 17:57–17:58): criou a pasta, aparece — sem prova, diz que ainda não tem (v fica de fora).
 BOLETIM = 'escola/boletim'
-TETO = 200   # letras por texto (a regra da nuvem recusa mais)
+CADERNO, MATERIAL = 'escola/caderno', 'escola/material'   # o caderno do tempo livre (cerebro/livre.py) · o material esperando o dono ou o estudo
+TETO = 400   # letras por texto (a regra da nuvem recusa mais)
 
 
 def _texto(v):
@@ -33,12 +37,27 @@ def _texto(v):
 
 
 def fala(frase):
-    """a fala que vai ao painel: a linha 'Fala:' ou a última do cliente; sem elas, a primeira linha da pergunta."""
-    L = [l.strip() for l in str(frase or '').split('\n') if l.strip()]
-    for marca in ('Fala:', 'cliente:'):
-        achou = [l[len(marca):] for l in L if l.startswith(marca)]
-        if achou: return _texto(achou[-1])
-    return _texto(L[0] if L else '')
+    """a fala que vai ao caderno e ao quadro → (quem escreveu: 'dono' | 'cliente', a fala): a linha 'Fala:'; senão a última da CONVERSA; sem elas, a
+    primeira linha da pergunta. (Até 22/12 procurava só 'cliente:': nas perguntas do dono o quadro mostrava "QUEM RESPONDE:".)"""
+    t = str(frase or ''); L = [l.strip() for l in t.split('\n') if l.strip()]
+    for l in reversed(L):
+        if l.startswith('Fala:'): return 'cliente', _texto(l[5:])
+    c = t.split('CONVERSA:\n')[-1].split('\n\n')[0] if 'CONVERSA:\n' in t else t
+    for l in reversed(c.split('\n')):
+        m = re.match(r'\s*(dono|cliente): (.*)', l)
+        if m: return m.group(1), _texto(m.group(2))
+    return 'cliente', _texto(L[0] if L else '')
+
+
+FEZ = {'estudar': 'Foi estudar', 'parar_estudos': 'Parou os estudos', 'memoria': 'Consultou a memória', 'maos': 'Mexeu no celular', 'tela': 'Olhou o que foi aprovado',
+       'confere_tela': 'Conferiu a tela', 'andamento': 'Olhou o andamento', 'esboco_montavel': 'Foi fazer um esboço', 'casos': 'Olhou o que já deu certo', 'botao': 'Olhou o que o botão faz'}
+
+
+def fez(f):
+    """o que ela FEZ com o pedido, em palavras simples ('' = esta matéria não pede ação)"""
+    if not isinstance(f, dict) or 'ferramenta' not in f: return ''
+    n = str(f.get('ferramenta') or '').strip()
+    return FEZ.get(n) or 'Usou "%s"' % n if n else 'Pediu ajuda ao motor' if f.get('tipo') == 'subir' else 'Só respondeu'
 
 
 def do_gabarito(gabarito, de):
@@ -75,25 +94,94 @@ def provas(pasta=None):
         if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: yield d['materia'], d['arquivo'], d['tudo_certo_%'], a
 
 
+def nome_da_aula(arq):
+    """o nome da aula sem o número e sem a marca da rodada: a prova da folha grava "o-que-foi-mandado.json" (a aula ainda não tem número) e na pasta ela é
+    "10-o-que-foi-mandado.json" — até 22/12 as duas não se achavam e a nota dela não entrava no boletim (Montar a frase: 99 do dia 16, com a última em 72)."""
+    return re.sub(r'^\d+-', '', re.sub(r'( \(antes\))?\.json$', '', os.path.basename(str(arq or ''))))
+
+
 def boletim(pasta=None, aulas=None):
-    """a última nota de cada matéria → [{n, v}]: de cada AULA que a matéria tem hoje (escola/intelecto/base/<matéria>/NN-*.json), a prova mais
-    nova que ela fez (50 perguntas ou mais; o arquivo do resultado em `pasta`: os candidatos da escola do PC); a nota da matéria é a média das
-    aulas dela. Matéria sem prova feita não entra. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras, pelo nome."""
+    """→ [{n, v, d, aulas: [{n, v, d}]}]: de cada matéria, a nota da ÚLTIMA prova (50 perguntas ou mais) das aulas que ela tem hoje, o dia, e as aulas com
+    nota, da prova mais nova para a mais velha. Sem prova: só o nome. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras."""
     aulas = aulas or casa.escola('intelecto', 'base'); N = {}
-    for m, arq, nota_, _ in provas(pasta): N.setdefault((m, arq), nota_)   # da mais nova para a mais velha: a primeira de cada aula vale
+    for m, arq, nota_, cam in provas(pasta): N.setdefault((m, nome_da_aula(arq)), (nota_, os.path.getmtime(cam)))   # da mais nova para a mais velha: a primeira de cada aula vale
     B = []
     for d in sorted(x for x in glob.glob(os.path.join(aulas, '*')) if os.path.isdir(x)):
-        m = os.path.basename(d); v = [N[(m, os.path.basename(x))] for x in sorted(glob.glob(os.path.join(d, '*.json'))) if (m, os.path.basename(x)) in N]
+        m = os.path.basename(d); T = {}
+        for x in sorted(glob.glob(os.path.join(d, '*.json'))):
+            try: T[nome_da_aula(x)] = str(json.load(open(x, encoding='utf-8')).get('aula') or '')
+            except (OSError, ValueError): T[nome_da_aula(x)] = ''
+        titulo = lambda k: (lambda v: v[:1].upper() + v[1:])(T[k] if T[k] and list(T.values()).count(T[k]) == 1 else k.replace('-', ' '))[:60]   # aulas com o mesmo título (Montar a frase): o nome do arquivo diz qual é
+        A = sorted(((N[(m, k)], titulo(k)) for k in T if (m, k) in N), key=lambda x: -x[0][1])
         try: L = [l.strip() for l in open(os.path.join(d, 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
         except OSError: L = []
-        if v: B.append((int(L[1]) if len(L) > 1 and L[1].isdigit() else 999, (L[0] if L else m)[:40], round(sum(v) / len(v))))
-    return [{'n': n, 'v': v} for _, n, v in sorted(B)]
+        dia = lambda e: time.strftime('%d/%m', time.localtime(e)); A = [{'n': t, 'v': int(v + .5), 'd': dia(e)} for (v, e), t in A]
+        B.append((int(L[1]) if len(L) > 1 and L[1].isdigit() else 999, (L[0] if L else m)[:40], dict({'v': A[0]['v'], 'd': A[0]['d'], 'aulas': A[:20]} if A else {})))
+    return [dict({'n': n}, **x) for _, n, x in sorted(B, key=lambda b: b[:2])]
 
 
-def conta_boletim(log=print, poe=_poe):
-    """o estudo acabou: o boletim vai ao app (o plantão chama junto com o fim — central/estuda.conta_o_fim)"""
-    try: B = boletim(); poe(BOLETIM, B); return B
-    except Exception as x: log('ao vivo: não consegui contar o boletim ao app (%s)' % str(x)[:120]); return None
+def caderno(CX):
+    """o caderno dela para a tela: as 60 páginas mais novas (da mais nova para a mais velha) e, em uma linha, o que fez no último tempo livre"""
+    sys.path.insert(0, casa.cerebro()); import livre
+    P = livre.paginas(CX); hoje = time.strftime('%Y-%m-%d')
+    if not P: return {'fora': '', 'paginas': []}
+    U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')]; n = U.count('rever')
+    fora = [x for x in ('reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '') if x]
+    return {'fora': ' e '.join([', '.join(fora[:-1]), fora[-1]] if len(fora) > 1 else fora) , 'paginas': [dict({'h': p['em'][11:16] if p['em'][:10] == hoje else '%s/%s %s' % (p['em'][8:10], p['em'][5:7], p['em'][11:16]), 'faz': p['escolha']},
+            **{k: _texto(p.get(k)) for k in ('quero', 'porque', 'lapis', 'tinta') if p.get(k)}) for p in P[::-1][:60]]}
+
+
+def _regras(velho, novo):
+    """o que o livro da aula nova ACRESCENTA ao de hoje → [{t: a regra, x: o que ela diz}] — é isso que o dono lê antes de aprovar"""
+    ja = {l.strip() for l in (velho or '').split('\n')}; R = []
+    for l in (x.strip() for x in novo.split('\n')):
+        if not l or l in ja: continue
+        c = re.match(r'=+\s*(?:CAP[ÍI]TULO[^—:-]*[—:-]\s*)?(.*?)\s*=+$', l); m = re.match(r'\d+\.\s*([^a-zà-ý.,]{4,})[.,]\s*(.*)', l)
+        frase = lambda v: v[:1].upper() + v[1:].lower()
+        if c: R.append({'t': frase(c.group(1))[:80], 'x': ''})
+        elif m: R.append({'t': frase(m.group(1))[:80], 'x': (m.group(2)[:1].upper() + m.group(2)[1:])[:900]})
+        elif R and not R[-1]['x']: R[-1]['x'] = l[:900]
+        else: R.append({'t': '', 'x': l[:900]})
+    return R[:60]
+
+
+def material(CX):
+    """o MATERIAL ESCOLAR à espera, para o dono ler ANTES de ela estudar (22/12 00:41): o rascunho ('ler') e o aprovado que ainda está na folha ('folha')"""
+    sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]; import ciclo, estudo, entrada; M = []
+    try: F = {(x.get('novo') or {}).get('arquivo') for x in estudo.folha(ciclo._copia()) if (x.get('novo') or {}).get('tipo') == 'aula'}
+    except Exception: F = set()
+    for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):
+        try: a = json.load(open(f, encoding='utf-8')); m = a.get('material')
+        except (OSError, ValueError): continue
+        if not m or (a.get('estado') == 'aprovada' and m['arquivo'] not in F): continue
+        try: novo = json.load(open(m['arquivo'], encoding='utf-8')); velho = json.load(open(entrada._aulas(m['materia'])[-1], encoding='utf-8'))
+        except (OSError, ValueError, IndexError): continue
+        Q = list(novo.get('prova') or []) + list(novo.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velho.get(k) or []}
+        try: nome = open(os.path.join(casa.escola('intelecto', 'base', m['materia']), 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()
+        except OSError: nome = m['materia']
+        M.append({'id': a['id'], 't': a['titulo'][:80], 'm': nome[:40], 'estado': 'folha' if a.get('estado') == 'aprovada' else 'ler', 'diz': _texto(' '.join(a.get('ensina') or [])), 'regras': _regras(velho.get('livro'), novo['livro']),
+                  'prova': [fala(q['frase'])[1][:200] for q in Q if q['frase'] not in ja][:80], 'n': len(Q)})
+        if a.get('estado') != 'aprovada': break   # o rascunho mais novo é o que vale: os de antes ele já refez
+    return M[:4]
+
+
+_CONTOU = globals().get('_CONTOU') or {}   # o que já foi à tela (o código recarregado não reconta o mesmo)
+
+
+def conta_tela(CX=None, log=print, poe=_poe):
+    """O QUE A CENTRAL MOSTRA E MUDA DEVAGAR — o boletim, o caderno, o material — contado quando o ARQUIVO de cada um mudou (sem relógio): quem chama é a
+    ponte, a cada vez que acorda; o fim de um estudo (central/estuda.conta_o_fim); e o tempo livre, a cada página. → o que contou"""
+    CX = CX or casa.pc_central(); q = lambda *p: tuple((f, os.path.getmtime(f)) for f in sorted(glob.glob(os.path.join(*p)))); foi = []
+    sys.path.insert(0, casa.memoria())
+    try: import estudo; folha = os.path.getmtime(estudo._arq())
+    except Exception: folha = 0
+    for lugar, marca, monta in ((BOLETIM, (q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json'), q(casa.escola('intelecto', 'base'), '*', '*')), boletim),
+                                (CADERNO, (q(CX, 'caderno.jsonl'), time.strftime('%Y-%m-%d')), lambda: caderno(CX)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: material(CX))):
+        if _CONTOU.get(lugar) == marca: continue
+        try: poe(lugar, monta()); _CONTOU[lugar] = marca; foi.append(lugar)
+        except Exception as x:   # não deu: tenta de novo quando a ponte acordar; o mesmo erro não se repete no registro
+            if _CONTOU.get('erro ' + lugar) != str(x)[:120]: _CONTOU['erro ' + lugar] = str(x)[:120]; log('ao vivo: não consegui contar %s ao app (%s)' % (lugar, str(x)[:120]))
+    return foi
 
 
 def fecha(log=print, grava=_grava):
@@ -111,8 +199,8 @@ class Aula:
     de corrigir — o quadro escreve a pergunta de verdade (dono 17/12 16:34: na prova "o quadro não atualiza"); na AULA, errou = ela lê a
     correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
 
-    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula'):
-        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0}
+    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
+        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes')
         self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
@@ -129,19 +217,22 @@ class Aula:
     def _conta(self, fase, **mais):
         self.fila.put(dict(self.e, fase=fase, em={'.sv': 'timestamp'}, **mais))
 
-    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', f=fala(q.get('frase')))
+    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); de, f = fala(q.get('frase')); self._conta('pergunta', de=de, f=f)
 
     def passo(self, feitas): self.e['feitas'] = int(feitas); self._conta('passo')
 
-    def resposta(self, q, f, certo):
+    def resposta(self, q, f, certo, s=None):
         self.e['feitas'] += 1; self.e['certas'] = self.e.get('certas', 0) + bool(certo)
         self.e['faz'] = 'correcao' if self.faz == 'aula' and not certo else self.faz   # na aula, errou: ela lê a correção (dono 16/12 22:26)
-        self._conta('resposta', f=fala(q.get('frase')), r=do_gabarito(q.get('gabarito'), f), g=do_gabarito(q.get('gabarito'), q.get('gabarito')), c=bool(certo))
+        if self.antes: self.e['antes'] = sum(map(bool, self.antes[:self.e['feitas']]))
+        g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D; de, t = fala(q.get('frase'))
+        corrige = _texto(q.get('o_que_olhar')) if dela and q.get('o_que_olhar') else do_gabarito(g, g)
+        self._conta('resposta', de=de, f=t, e=_texto(D.get('interpretacao')), r=_texto(D.get('fala')) if dela else do_gabarito(g, f), fez=fez(D), g=corrige[:1].upper() + corrige[1:], c=bool(certo), **({'s': round(float(s), 2)} if s else {}))
 
     def fim(self):
         self._conta('fim'); self.fila.put(None)
         t = threading.Thread(target=self.fila.join, daemon=True); t.start(); t.join(8)   # espera o último recado sair, sem prender a aula
 
 
-if __name__ == '__main__':   # python3 aula_ao_vivo.py boletim: conta o boletim de agora ao app (a primeira vez; depois o plantão conta a cada estudo que acaba)
-    if sys.argv[1:] == ['boletim']: print(conta_boletim())
+if __name__ == '__main__':   # python3 aula_ao_vivo.py boletim: mostra o boletim de agora
+    if sys.argv[1:] == ['boletim']: print(boletim())

@@ -929,7 +929,7 @@ def _material_da_fala(dito, j, pid, CX):
     nome = re.sub(r'^\d+-', '', os.path.basename(arq)[:-5]); d = os.path.join(CX, AULAS, 'material'); os.makedirs(d, exist_ok=True)
     guardado = os.path.join(d, pid + '.json'); open(guardado, 'w', encoding='utf-8', newline='\n').write(json.dumps(a, ensure_ascii=False, indent=1) + '\n')
     titulo = ' '.join(str(j.get('titulo') or nome.replace('-', ' ')).split())[:80]; ensina = [' '.join(str(x).split()) for x in (j.get('ensina') or []) if str(x).strip()]
-    json.dump({'id': pid, 'estado': 'rascunho', 'titulo': titulo, 'material': {'materia': mt, 'nome': nome, 'arquivo': guardado}}, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    json.dump({'id': pid, 'estado': 'rascunho', 'titulo': titulo, 'ensina': ensina, 'material': {'materia': mt, 'nome': nome, 'arquivo': guardado}}, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return (dito or 'Preparei o material, senhor. Leia e me diga o que mudar.'), {'id': pid, 'estado': 'rascunho', 'titulo': titulo, 'material': True, 'quem': 'a Stella',
         'situacao': 'Material escolar. Aprovado, vai para a folha; ela estuda quando o senhor mandar.', 'jeitos': novas, 'respostas': ensina}
 
@@ -1157,6 +1157,8 @@ def ciclo(CX, ff, log):
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
     try: conta_controles(CX, log)   # os Controles da Stella: o estudo da folha e as vozes
     except Exception as e: log('os controles (segue): %s' % str(e)[:200])
+    try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)   # a Central: o boletim, o caderno e o material, quando mudam
+    except Exception as e: log('a tela da Central (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
         if fora(CX):   # fora da conversa: marca ausente (uma vez) e não religa a presença até o prazo acabar
             p = _pres(robo)['proc']

@@ -146,7 +146,7 @@ def conta_o_fim():
     justamente fazer outra coisa"; a aula parada no meio não chegava ao próprio fim e a Central Stella ficava presa). Numa linha ao lado:
     o plantão não espera a nuvem."""
     def vai():
-        try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_boletim()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
+        try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.fecha(); aula_ao_vivo.conta_tela()   # e o boletim: a última nota de cada matéria (dono 17/12 17:44)
         except Exception: pass
     threading.Thread(target=vai, daemon=True).start()
 
@@ -240,12 +240,12 @@ def _aula_de(materia, nn):
 
 
 def notas():
-    """a última nota de cada AULA (o boletim mostra a média da matéria) → [{materia, aula, nota, em}]; a aula sem prova feita vem com nota None."""
+    """a última nota de cada AULA (o boletim mostra a última da matéria) → [{materia, aula, nota, em}]; a aula sem prova feita vem com nota None."""
     sys.path.insert(0, casa.escola()); import aula_ao_vivo
     N = {}
-    for m, arq, v, cam in aula_ao_vivo.provas(): N.setdefault((m, arq), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
-    return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), os.path.basename(x)), (None, None))[0],
-             'em': N.get((os.path.basename(os.path.dirname(x)), os.path.basename(x)), (None, None))[1]} for x in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')))]
+    for m, arq, v, cam in aula_ao_vivo.provas(): N.setdefault((m, aula_ao_vivo.nome_da_aula(arq)), (v, time.strftime('%d/%m %H:%M', time.localtime(os.path.getmtime(cam)))))
+    return [{'materia': os.path.basename(os.path.dirname(x)), 'aula': os.path.basename(x)[:2], 'nome': os.path.basename(x)[3:-5], 'nota': N.get((os.path.basename(os.path.dirname(x)), aula_ao_vivo.nome_da_aula(x)), (None, None))[0],
+             'em': N.get((os.path.basename(os.path.dirname(x)), aula_ao_vivo.nome_da_aula(x)), (None, None))[1]} for x in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')))]
 
 
 def prova(materia, nn, n=100, quem='a cabeça (conversa)', CX=None):
@@ -273,7 +273,7 @@ def nota(pid, CX=None, espera=100):
     if info.get('estado') != 'pronto': return r
     sys.path.insert(0, casa.escola()); import aula_ao_vivo
     arq = os.path.basename(_aula_de(m.group(1), m.group(2)))
-    P = [(v, cam) for mt, a, v, cam in aula_ao_vivo.provas() if (mt, a) == (m.group(1), arq)]
+    P = [(v, cam) for mt, a, v, cam in aula_ao_vivo.provas() if (mt, aula_ao_vivo.nome_da_aula(a)) == (m.group(1), aula_ao_vivo.nome_da_aula(arq))]
     try: desde = time.mktime(time.strptime(str(info.get('comeco')), '%Y-%m-%d %H:%M:%S'))
     except ValueError: desde = 0
     if not P or os.path.getmtime(P[0][1]) < desde: return dict(r, motivo='a prova terminou mas não achei o resultado dela (veja %s)' % _arq(CX, pid, '.log'))   # o resultado mais novo é de ANTES desta prova: ela não gravou a nota

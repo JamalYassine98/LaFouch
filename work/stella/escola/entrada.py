@@ -128,7 +128,7 @@ def prova_aula(novo, faz=None, para=None, log=print):
     Q = list(nova['prova']) + list(nova.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velha.get(k) or []}
     R = {}
     for quem, a, nome in (('antes', velha, os.path.basename(arq)[:-5] + ' (antes).json'), ('nova', nova, novo['nome'] + '.json')):
-        r = faz(dada={'aula': a, 'arquivo': nome, 'prova': Q, 'para': para})
+        r = faz(dada={'aula': a, 'arquivo': nome, 'prova': Q, 'para': para, 'conta': {'nome': novo.get('titulo') or nome[:-5].replace('-', ' '), 'rodada': 1 if quem == 'antes' else 2, 'antes': R.get('antes')}})
         if r is None: return None
         R[quem] = [all(l['certo'].values()) for l in r['linhas']]; linhas = r['linhas']
     novas = [i for i, q in enumerate(Q) if q['frase'] not in ja]; n0, n1 = (sum(R[k][i] for i in novas) for k in ('antes', 'nova'))
