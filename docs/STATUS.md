@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o corpo vivo, sem fita (a cabeça quer, o corpo faz) | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
