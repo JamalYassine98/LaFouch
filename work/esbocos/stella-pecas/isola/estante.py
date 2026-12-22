@@ -52,6 +52,7 @@ def bate(a, b, folga=.0045):   # duas caixas se atravessam? (a folga e o erro da
         if n > 1e-6 and abs(t @ x) / n > (np.abs(ga.T @ x) @ ea + np.abs(gb.T @ x) @ eb) / n - folga: return False
     return True
 tabuas = lambda: [Livro(b - a, d - c, g - e, (a, c, e)) for a, b, c, d, e, g in TABUAS]
+_r = np.random.default_rng(7); PANO = sum(cv2.GaussianBlur(_r.standard_normal((256, 256)).astype(np.float32), (0, 0), g, borderType=cv2.BORDER_REFLECT) * g * p for g, p in ((1.2, .10), (5, .16), (16, .20)))
 NF = list(FACES); LADO = {'lombada': 1., 'cima': 1.05, 'capa': .74, 'outra': .9, 'tras': .8, 'baixo': .5}; liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
 class Estante:
     def __init__(s, R, L=None, x0=1010, y0=330, x1=1604, y1=800):
@@ -70,8 +71,9 @@ class Estante:
         for n in s.n:
             i = s.n.index(n) * 6; m = lambda k: s.I[cv2.erode((s.id0 == i + k).astype(np.uint8), np.ones((5, 5))) > 0]; lom, cima = m(0), m(1); c = np.median(lom, 0) if len(lom) else np.array([70, 80, 90.]); s.cor[n] = {f: c * LADO[f] for f in NF}; s.cor[n]['cima'] = np.median(cima, 0) if len(cima) > 30 else np.array([95, 105, 112.])
             s.cor[n]['tras'] = s.cor[n]['cima'] * .8
+            if n == 'pilha-2': s.cor[n]['cima'] = np.array([50., 46, 84])   # o do meio da pilha: capa vinho, como a beirada dele mostra
             if n in DEITADO or n in ('azul', 'verde'): s.cor[n]['capa'] = np.median(m(2), 0) if len(m(2)) else c
-            else: k = c * LADO['capa']; s.cor[n]['capa'] = (k.mean() + (k - k.mean()) * 1.7).clip(0, 255)   # a capa que a pintura esconde: a cor da lombada, mais viva
+            else: k = c * LADO['capa']; s.cor[n]['capa'] = (k.mean() + (k - k.mean()) * 1.15).clip(0, 255)   # a capa que a pintura esconde: a cor da lombada, mais viva
             s.ve[n] = {}
             for j, f in enumerate(NF): q = np.zeros(s.forma, np.uint8); cv2.fillPoly(q, [np.round((np.array([tela(p) for p in B_(n).face(f)]) - [x0, y0]) * 2).astype(np.int32)], 1); s.ve[n][f] = (s.id0 == i + j).sum() / max(q.sum(), 1)   # quanto desta face a pintura mostra
     def caixa(s, B, i, ids, z, tinta=None):
@@ -91,9 +93,12 @@ class Estante:
             B, luz = muda.get(n, (s.L[n], 1.)); i = s.n.index(n) * 6; B0 = s.L[n]
             def tinta(r, k, f, m, fu, fv, l1, l2, t):
                 p = B0.face(f); P = p[0] + fu[m][:, None] * (p[1] - p[0]) + fv[m][:, None] * (p[3] - p[0]); q = (P - OLHO) @ M; U, Vv = CENTRO[0] - FOCO * q[:, 0] / q[:, 2], CENTRO[1] + FOCO * q[:, 1] / q[:, 2]
-                a, b = f32((U - s.q[0] + .5) * 2 - .5)[None], f32((Vv - s.q[1] + .5) * 2 - .5)[None]; vis = s.visto(i + k) * (1. if s.ve[n][f] > (.3 if f != 'capa' or n in DEITADO else 2) else 0.); g = cv2.remap(vis, a, b, 1)[0]; c = cv2.remap(s.I, a, b, cv2.INTER_CUBIC)[0]
+                a, b = f32((U - s.q[0] + .5) * 2 - .5)[None], f32((Vv - s.q[1] + .5) * 2 - .5)[None]; vis = s.visto(i + k) * (1. if s.ve[n][f] > (.3 if f != 'capa' or n in DEITADO or n == 'verde' else 2) else 0.); g = cv2.remap(vis, a, b, 1)[0]; c = cv2.remap(s.I, a, b, cv2.INTER_CUBIC)[0]
                 px = FOCO / t[m] * 2; bo = np.minimum(np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2) * px; e = s.cor[n][f] * (1 + .10 * (.5 - fv[m]))[:, None]
-                if f in ('capa', 'outra') and n in PE: d = np.minimum(np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2); e = e * (1 + .35 * np.exp(-((d - .0065) / .0007) ** 2))[:, None]   # um fio na capa
+                if f in ('capa', 'outra') and n in PE:   # pano gasto, cantos ralados, um fio dourado e a etiqueta: o mesmo traco dos que a pintura mostra
+                    a1, a2 = np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2; d = np.minimum(a1, a2); u8 = lambda q, o: f32((q * 96 + o * 37) % 255)[None]; pano = cv2.remap(PANO, u8(fu[m], s.n.index(n)), u8(fv[m] * 1.4, s.n.index(n)), 1)[0]; canto = np.clip(1 - np.hypot(a1, a2) / .011, 0, 1)
+                    e = e * (1 + pano * .55)[:, None] * (1 - .16 * np.clip(1 - fu[m] / .10, 0, 1))[:, None]; e = e + (canto * .30 + .22 * np.exp(-((d - .0055) / .0006) ** 2))[:, None] * (np.array([112, 158, 176.]) - e)
+                    et = np.clip(np.minimum((.22 - np.abs(fu[m] - .54)) * l1, (.055 - np.abs(fv[m] - .27)) * l2) * px / 1.2, 0, 1) if f == 'capa' else 0; e = e * (1 - np.asarray(et)[..., None] * .62) + np.asarray(et)[..., None] * .62 * (np.array([96, 128, 138.]) * (.9 + pano[:, None]))
                 e = e * (1 - .72 * np.clip(1.6 - bo * .6, 0, 1))[:, None]; T[r][m] = np.clip((c * g[:, None] + e * (1 - g[:, None])) * luz, 0, 255)
             s.caixa(B, i, ids, z, tinta)
             if n in muda: novo |= (ids >= i) & (ids < i + 6)
