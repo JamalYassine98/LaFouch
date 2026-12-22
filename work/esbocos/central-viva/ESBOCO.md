@@ -19,3 +19,17 @@ boletim escolar, de todas as matérias" · 00:00 "como ficaria se ela não ta es
 - A ideia: hoje o app sorteia a cena (stSorteia); a proposta é o Intelecto escolher quando algo acontece (sem relógio), só ler e escrever no caderno, e poder descansar.
 - Falta o dono dizer: como é o momento de REZAR; o que mais ela faria. Falta desenhar: a tela do boletim (todas as matérias), os acertos e erros à vista na
   prova, o material para ler antes de estudar, o Religar.
+
+## O ESBOÇO DA CENTRAL NOVA (22/12/2026, madrugada — ESPERA O DONO; nada mexido no app)
+Dono 00:23 "Sim" (à pergunta: começo o esboço da Central?). Montável: `mudanca.patch` sobre a v773 (base.txt) + `arquivos/` (a letra Caveat, licença OFL, 102 KB).
+Folhas: `1-durante-a-prova.jpg` · `2-no-tempo-livre.jpg` · `3-boletim.jpg` · `4-material-e-controles.jpg`. Dados das fotos: os reais (a prova de 21/12 23:34, o caderno
+dela de 22/12 00:20, as notas do PC); o material é a aula 10 como estava antes de ele aprovar; textos dela sem retoque.
+- **O porquê:** caderno creme (23:56 "o caderno ta diferente") · certas e erradas à vista (23:56) · boletim em tela própria, embaixo do caderno (23:41, 23:59) · ler o material
+  com a conversa à mão (23:41): é TELA porque a barra da conversa já fica embaixo de toda tela · religar (23:41) · sinceridade (23:41) · a cena é a do que ela escreveu (00:08, 00:11).
+- **Sai no mesmo passo:** o sorteio (stSorteia, ST_LIVRES), os dois boletins em colunas (stBoletim, stDaProva), o robô ao lado do título, "Iniciar estudo" nos Controles.
+- **O que o PC precisa passar a contar** (o app sozinho não resolve): na prova, `de` (quem escreveu), `e` (o que entendeu), `fez` (em palavras simples), `r` = a fala dela, `rodada`,
+  `antes` (certas nas mesmas perguntas) e `nome` (o título da aula: a 10 ainda se chama "a fala montada"); o caderno (caderno.jsonl); o material esperando; o boletim com dia e aulas.
+- **DEFEITO DE HOJE achado (por dentro):** o boletim não conta a aula provada pelo caminho do material, porque a nota guarda "o-que-foi-mandado.json" e a aula na pasta é
+  "10-o-que-foi-mandado.json": Montar a frase mostra 99 (de 16/12) e a última prova deu 72. Provado chamando `aula_ao_vivo.boletim`.
+- **Limite conhecido:** ela responde em ~1,6 s e a mão escreve mais devagar: o caderno ao vivo mostra algumas perguntas inteiras; a conta anda em todas.
+- **Não incluído:** a Bíblia e o desenho (faltam o texto e o teste), responder à pergunta dela, a página virando (o vídeo mostra).
