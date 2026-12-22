@@ -1,0 +1,36 @@
+"""Segue a Stella num vídeo e guarda a silhueta dela em cada quadro (SAM 2.1, na placa do PC).
+Uso, no PC: <python do see-through> segue.py tv   → escreve silhueta-tv.npz ao lado deste arquivo."""
+import sys, json, pathlib, time
+import numpy as np, cv2, torch
+from transformers import Sam2VideoModel, Sam2VideoProcessor
+AQUI = pathlib.Path(__file__).resolve().parent
+nome = sys.argv[1]; pontos = json.loads((AQUI / 'pontos.json').read_text(encoding='utf-8'))[nome]
+v = cv2.VideoCapture(str(AQUI.parent / 'desenhos' / 'cenas' / (nome + '.mp4'))); F = []
+while True:
+    ok, f = v.read()
+    if not ok: break
+    F.append(f[..., ::-1].copy())
+h, w = F[0].shape[:2]
+# o corte seco: a cena se divide onde o desenho muda de repente
+d = np.array([0] + [float(cv2.absdiff(a[::4, ::4], b[::4, ::4]).mean()) for a, b in zip(F, F[1:])])
+cortes = [0] + [int(c) for c in pontos.get('cortes', [])] + [len(F)]
+print('quadros', len(F), 'maiores mudancas', sorted(((round(x, 1), i) for i, x in enumerate(d)), reverse=True)[:4], flush=True)
+apar = 'cuda' if torch.cuda.is_available() else 'cpu'; tipo = torch.bfloat16 if apar == 'cuda' else torch.float32
+print('aparelho', apar, flush=True)
+M = 'facebook/sam2.1-hiera-large'
+modelo = Sam2VideoModel.from_pretrained(M, dtype=tipo).to(apar).eval(); proc = Sam2VideoProcessor.from_pretrained(M)
+S = np.zeros((len(F), h, w), np.uint8); t = time.time()
+with torch.inference_mode():
+    for a, b in zip(cortes, cortes[1:]):
+        P = {int(k) - a: p for k, p in pontos['quadros'].items() if a <= int(k) < b}
+        if not P: continue
+        s = proc.init_video_session(video=F[a:b], inference_device=apar, processing_device='cpu', video_storage_device='cpu', dtype=tipo)
+        for q, p in sorted(P.items()):
+            proc.add_inputs_to_inference_session(inference_session=s, frame_idx=q, obj_ids=1, input_points=[[p['ela'] + p['nao']]], input_labels=[[[1] * len(p['ela']) + [0] * len(p['nao'])]])
+            modelo(inference_session=s, frame_idx=q)
+        for tras in (True, False):
+            for o in modelo.propagate_in_video_iterator(s, start_frame_idx=min(P), reverse=tras):
+                m = proc.post_process_masks([o.pred_masks], original_sizes=[[h, w]], binarize=False)[0]
+                S[a + o.frame_idx] = (torch.sigmoid(m.float()).squeeze().cpu().numpy() * 255).astype(np.uint8)
+np.savez_compressed(AQUI / ('silhueta-%s.npz' % nome), s=S)
+print('pronto em', round(time.time() - t), 's · quadros com ela:', int((S.reshape(len(S), -1).max(1) > 127).sum()), flush=True)
