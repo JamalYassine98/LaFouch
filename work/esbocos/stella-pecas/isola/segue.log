@@ -1,0 +1,6 @@
+=== large ===
+quadros 144 maiores mudancas [(np.float64(2.2), 85), (np.float64(2.1), 24), (np.float64(2.1), 21), (np.float64(2.0), 82)]
+aparelho cuda livre MB [7419, 8585]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+pronto em 26 s · quadros com ela: 144
+saida 0
