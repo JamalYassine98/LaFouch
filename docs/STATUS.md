@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a Stella escrevendo de verdade dentro do quarto em peças | work/esbocos/stella-pecas/mesa.py |
+| CLAUDINHO | esboço: a mão da Stella pintada pelo Flow, em partes | work/esbocos/stella-pecas/mesa.py |
 
 ## Fila
 
