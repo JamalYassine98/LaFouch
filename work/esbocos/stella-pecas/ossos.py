@@ -208,10 +208,17 @@ def do_meio(n,v,r,nome=None):   # a pintura do Flow; o rosto com a cor que os do
 TODOS=sorted([(l,n,PINT[n],MARCAS[:,q]) for q,(n,l) in enumerate(zip(CHAVES,LUG7))]+[(lugar_(v,r),f'virada-{i+1:02d}',do_meio(i+1,v,r),marca_em(lugar_(v,r))) for i,(v,r) in enumerate(MEIOS) if os.path.exists(f'desenhos/rosto/virada/{i+1:02d}.png')],key=lambda z:z[0])
 # o rosto que vai embora (dono 22/12 13:45, "ele deforma"): ela pisca no meio da virada e depois so os cilios e a ponta do nariz aparecem na beirada; dois desenhos do Flow, nada entortado
 PASSO={'virada-02':.132,'virada-03':.148,'comeco':.164}   # aqui ela pisca: a palpebra desce em tres desenhos, com o mesmo rosto
-TODOS=sorted([(PASSO.get(n,l),n,p_,m) for l,n,p_,m in TODOS]+[(l,'virada-'+n,do_meio(0,0,.5,n),marca_em(.075)) for l,n in((.116,'02-desce'),(.100,'02-quase'),(.082,'02-pisca'))]+[(.061,'virada-01-cilios',do_meio(0,0,.35,'01-cilios'),marca_em(.0375))],key=lambda z:z[0])
+TODOS=sorted([(PASSO.get(n,l),n,p_,m) for l,n,p_,m in TODOS]+[(l,'virada-'+n,do_meio(0,0,.5,n),marca_em(.075)) for l,n in((.116,'02-desce'),(.100,'02-quase'),(.082,'02-pisca'))]+[(.575,'virada-10-olho',do_meio(0,3,2/3,'10-olho'),marca_em(lugar_(3,2/3))),(.742,'virada-13-nariz',do_meio(0,4,.5,'13-nariz'),marca_em(lugar_(4,.5)))]+[(.061,'virada-01-cilios',do_meio(0,0,.35,'01-cilios'),marca_em(.0375))],key=lambda z:z[0])
 TODOS=[(l,n,encosta(*p_,l),m) for l,n,p_,m in TODOS]; VIRADA=[z[1] for z in TODOS]; LUG=[z[0] for z in TODOS]; MARCA={z[1]:z[3] for z in TODOS}
+# A MECHA DO OUTRO LADO E UMA SO (dono 22/12 15:25, "repare como o rosto dela corta"): cada desenho trazia um pedaco dela, que crescia aos saltos; agora e a do desenho 14, atras do rosto, e sai de la deslizando
+ate_=lambda ps:np.interp(np.arange(900),*np.array(ps,float).T[::-1])[:,None]   # a linha do rosto: o x em cada altura
+def sem_mecha(c,a,face,franja): f=(1-sm(-1.6,-.4,xq-ate_(face)))*sm(-.6,.8,yq-np.interp(xq,*np.array(franja,float).T)); return c,(a*(1-f*(yq<=face[-1][1]))).astype(f32)
+_f12=[(624,264),(628,280),(627,295),(624,303),(618,308),(618,315),(620,325),(620,335)]; _f13=[(625,266),(626,285),(624,297),(620,307),(620,325),(622,335),(626,345),(632,355),(638,365),(645,380),(650,392)]; _fn=[(625,266),(625,292),(623.5,302),(622,312),(622,322),(623.3,332),(626.5,342),(631,352),(636.3,362),(642,372),(647,382),(651,392),(652,425),(646,448)]; _f14=[(621,262),(620,285),(617,305),(616.5,320),(619,330),(624.5,340),(630.5,350),(637,362),(637,380),(640,400),(644,420),(649,442),(645,466)]
+TODOS=[(l,n,sem_mecha(*p_,_f12,[(607,257),(624,267)]) if n=='virada-12' else sem_mecha(*p_,_f13,[(607,262),(622,269)]) if n=='virada-13' else sem_mecha(*p_,_fn,[(607,262),(622,269)]) if n=='virada-13-nariz' else p_,m) for l,n,p_,m in TODOS]
+_c14,_a14=TODOS[VIRADA.index('virada-14')][2]; MECHA_LA=(_c14,(_a14*(1-sm(-.5,1.,xq-ate_(_f14)))*sm(252,260,yq)*(1-sm(466,469,yq))).astype(f32))
 _c1,_a1=entorta(*TODOS[1][2],TODOS[1][3],marca_em(0.)); camada('rosto-de-costas',_c1,_a1*sm(262,276,yq)*(1-sm(404,416,yq)),'cabeca',590,250,760,420,10,10,pesos_rosto)   # de costas, a mesma bochecha e a mesma orelha do desenho seguinte
 camada('cabelo-tras',cc,ac*(1-da_frente(0.,12.,1.5)),'cabeca',580,56,1030,668,40,54,pesos_cabelo); camada('cabelo',*TODOS[0][2],'cabeca',580,56,1030,668,40,54,pesos_cabelo)
+camada('mecha-de-la',*MECHA_LA,'cabeca',584,246,656,474,12,30,pesos_rosto)
 for _,n,(c_v,a_v),_ in TODOS[1:]: camada(n,c_v,a_v,'cabeca',570,50,930,506,16,20,pesos_rosto)
 olho_,boca_=le_r('fecha'),le_r('fala'); dif_=lambda q,x0,y0,x1,y1,e:bl(cv2.dilate(((np.abs(q-le_r('olha-para-o-dono')).max(2)>13)&(xq>x0)&(xq<x1)&(yq>y0)&(yq<y1)).astype(f32),k(e)),1.6)
 camada('olhos',olho_,dif_(olho_,612,232,805,335,3),'cabeca',600,215,820,350,16,10,lambda x,y:{'cabeca-b':1.+0*x}); camada('boca',boca_,dif_(boca_,664,328,718,386,4),'cabeca',636,320,726,396,10,10,lambda x,y:{'cabeca-b':1.+0*x})
@@ -408,6 +415,9 @@ no_vao=lambda k_,f_:LUG[k_-1]+f_*(LUG[k_]-LUG[k_-1])
 def troca(q_): return ([(0.,0.),(no_vao(q_,.33),0.),(no_vao(q_,.63),1.)] if q_ else [(0.,1.)])+([(no_vao(q_+1,.63),1.),(no_vao(q_+1,.78),0.)] if q_<len(LUG)-1 else [])
 for q_,n in enumerate(VIRADA): alfa(n,troca(q_))
 for n in('cabeca-nua','rosto-de-costas'): alfa(n,troca(0))
+_q=VIRADA.index('virada-14'); _nm=nos_('mecha-de-la'); LA0=.47   # a mecha do outro lado: escondida atras do rosto no perfil, encontra a do desenho 14 na hora da troca
+dob('mecha-de-la',[(a_,(np.array(dobra('mecha-de-la',_q,a_))+np.array(empurra_nos('mecha-de-la',np.stack([(1-sm(LA0,LUG[_q],a_))*(30+40*sm(340,465,_nm[:,1]))/K_,0*_nm[:,0]],-1)))).round(2).tolist(),'linear') for a_ in np.unique(np.r_[LA0,TV[(TV>LA0)&(TV<LUG[_q+1])],LUG[_q],LUG[_q+1]])])
+alfa('mecha-de-la',[(.53,0.),(.58,1.)]+troca(_q)[-2:])
 alfa('sombra-rosto',[(0.,0.),(1.,1.)]); alfa('sombra-cabelo',[(0.,1.),(1.,0.)]); OLHAR=list(TL); TL.clear()
 for n in('corpo','braco-esquerdo'): dob(n,[(0.,empurra_nos(n,costas(n)*0.),'linear'),(1.,empurra_nos(n,costas(n)),'linear')])
 CORPO_=list(TL); TL.clear(); dob('boca',[(0.,boca(.35),'linear'),(1.,boca(1.),'linear')]); alfa('boca',[(0.,0.),(.05,0.),(.17,1.)]); FALA=list(TL); TL.clear(); alfa('olhos',[(0.,0.),(1.,1.)]); PISCA=list(TL); TL.clear()

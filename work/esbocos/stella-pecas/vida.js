@@ -48,5 +48,5 @@ function vida(I,K){
     braco();S.update(dt);S.updateWorldTransform();
   };
   I.advance(0);S.resetPhysics();
-  return{chamar,quer,estado:()=>({mesa:+m.toFixed(3),olhar:+olhar.x.toFixed(3),corpo:+corpo.x.toFixed(3),ar:+ar.x.toFixed(2),ritmo:+ritmo.toFixed(2),limite,noPapel:noPapel(),...quer})};
+  return{chamar,quer,estado:()=>({mesa:+m.toFixed(3),altura:+olhar.x.toFixed(3),corpo:+corpo.x.toFixed(3),ar:+ar.x.toFixed(2),ritmo:+ritmo.toFixed(2),limite,noPapel:noPapel(),...quer})};
 }
