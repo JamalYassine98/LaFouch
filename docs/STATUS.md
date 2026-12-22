@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: uma cabeca so (um angulo para tudo) e o flicker do cabelo no 1o segundo | work/esbocos/stella-pecas/ossos.py, work/esbocos/stella-pecas/vida.js |
 
 ## Fila
 

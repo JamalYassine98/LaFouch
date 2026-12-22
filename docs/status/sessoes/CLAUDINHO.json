@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: uma cabeca so (um angulo para tudo) e o flicker do cabelo no 1o segundo",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py",
+  "work/esbocos/stella-pecas/vida.js"
+ ],
  "ultimas": [
   {
    "t": 1797966790.1906967,
