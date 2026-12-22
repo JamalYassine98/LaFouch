@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a receita: a cabeça ensina de onde tirou, a regra e a forma; a memória segue e o Intelecto monta",
- "arquivos": [
-  "work/stella/central/trabalho.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797899823.6855922,
+   "r": "a receita: o motor ensina a fazer"
+  },
   {
    "t": 1797898942.4044907,
    "r": "agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09"
@@ -42,10 +42,6 @@
   {
    "t": 1797889452.8921897,
    "r": "um corpo só, parte 1: as mãos de todos no corpo do celular; a foto"
-  },
-  {
-   "t": 1797888409.0852952,
-   "r": "o fio é a conversa: saiu o corte pelo assunto"
   }
  ],
  "bateria": {

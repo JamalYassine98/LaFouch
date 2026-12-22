@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a receita: a cabeça ensina de onde tirou, a regra e a forma; a memória segue e o Intelecto monta | work/stella/central/trabalho.py, work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
 - 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
 - 21/12 21:09 — CLAUDINHO: a bibliotecária busca pela frase e pelo assunto
 - 21/12 20:55 — CLAUDINHO: a cabeça ensina o como fazer
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 18:56 — CLAUDINHO: o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)
 - 21/12 18:50 — CLAUDINHO: um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão
 - 21/12 18:44 — CLAUDINHO: um corpo só, parte 1: as mãos de todos no corpo do celular; a foto
-- 21/12 18:26 — CLAUDINHO: o fio é a conversa: saiu o corte pelo assunto
