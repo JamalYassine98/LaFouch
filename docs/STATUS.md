@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a sombra do cabelo que muda na virada | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 13:43 — CLAUDINHO: Stella: o cabelo de trás numa pintura só
 - 22/12 13:24 — CLAUDINHO: Stella: vento único no quarto e cabelo que encosta
 - 22/12 13:10 — CLAUDINHO: Stella: virada com 23 desenhos, sem borrão
 - 22/12 12:39 — CLAUDINHO: Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 01:18 — CLAUDINHO: esboço do caderno único e do desenho pronto — esperando o dono
 - 22/12 01:03 — CLAUDINHO: v775 no Teste: a faixa da conversa, as datas, a matéria sem prova
 - 22/12 00:52 — CLAUDINHO: Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar
-- 22/12 00:30 — CLAUDINHO: esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono

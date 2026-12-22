@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a sombra do cabelo que muda na virada",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797957826.746783,
+   "r": "Stella: o cabelo de trás numa pintura só"
+  },
   {
    "t": 1797956644.984751,
    "r": "Stella: vento único no quarto e cabelo que encosta"
@@ -40,10 +42,6 @@
   {
    "t": 1797911565.2365522,
    "r": "Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar"
-  },
-  {
-   "t": 1797910213.2149675,
-   "r": "esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono"
   }
  ],
  "bateria": {
