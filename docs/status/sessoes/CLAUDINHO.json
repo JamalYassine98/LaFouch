@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o rosto deforma na volta",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797958553.4958205,
+   "r": "Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow"
+  },
   {
    "t": 1797957826.746783,
    "r": "Stella: o cabelo de trás numa pintura só"
@@ -40,10 +42,6 @@
   {
    "t": 1797912211.481392,
    "r": "v775 no Teste: a faixa da conversa, as datas, a matéria sem prova"
-  },
-  {
-   "t": 1797911565.2365522,
-   "r": "Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar"
   }
  ],
  "bateria": {
