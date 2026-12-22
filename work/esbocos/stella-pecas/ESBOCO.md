@@ -46,3 +46,8 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - A FILOSOFIA (dono 22/12 03:51-03:52): "todas as vezes que voce pediu para o google flow pintar para voce, ele foi a ajuda necessaria para voce alcancar
   a perfeicao"; "se nos dividirmos em partes, acho que o flow seria a ferramenta perfeita para te ajudar em todas as animacoes". Entao: dividir em partes, o
   Flow pinta cada parte, o programa so da o movimento. O quarto: "ta PERFEITO"; "ja separar o cobertor e detalhes assim".
+- A MAO EM PARTES (dono 22/12 03:53: "de forma que essa mao possa abrir, fechar, e pegar as coisas como os lapis"): o Flow pintou o mesmo braco com a mao em
+  cinco posicoes (`desenhos/mao/`); `mao.py` move. 04:02 "considere justamente o tamanho do braco": o antebraco tem tamanho fixo e gira no punho. A cena:
+  escreve, guarda o lapis no copo, pega o vermelho e desenha um coracao (`telas/viva-na-mesa.mp4`).
+- O ESQUELETO (dono 04:03-04:06): medidas e articulacoes tiradas da pintura da janela ("uma que ja esta no angulo perfeito a que olha para as estrelas"),
+  nao do desenho de costas ("ela nao ta perfeita"); "se necessario pega do google flow o esqueleto dela".

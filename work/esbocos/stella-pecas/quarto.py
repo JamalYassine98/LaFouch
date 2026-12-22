@@ -29,27 +29,30 @@ _c=P['copo']; _yy,_xx=np.mgrid[0:_c['a'].shape[0],0:_c['a'].shape[1]].astype(f32
 def poe_lapis(f,n,tx,ty,ang,esc=1.,op=1.):
     cor,al=LAPIS[n][:2]; k_=esc/6; c_,s_=math.cos(ang)*k_,math.sin(ang)*k_; x0,y0,W,H=int(tx)-90,int(ty)-90,180,180; M=np.float32([[c_,s_,tx-x0-(36*c_+6*s_)],[-s_,c_,ty-y0-(-36*s_+6*c_)]])*4
     a=cv2.resize(cv2.warpAffine(al,M,(W*4,H*4),flags=cv2.INTER_LINEAR),(W,H),interpolation=cv2.INTER_AREA)[...,None]*op; c=cv2.resize(cv2.warpAffine(cor,M,(W*4,H*4),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),(W,H),interpolation=cv2.INTER_AREA); f[y0:y0+H,x0:x0+W]=f[y0:y0+H,x0:x0+W]*(1-a)+c*a; return a,(x0,y0,W,H)
-def copo(f,dx=0.,dy=0.,op=1.,fora={}):
+def copo(f,dx=0.,dy=0.,op=1.,fora={},no_copo=None):
     """o copo e os seis lapis; fora[lapis]=0 (no copo) ate 1 (deitado na mesa)"""
     if op<=0: return
     dx,dy=int(round(dx)),int(round(dy)); x,y=_c['x']+dx,_c['y']+dy; h,w=_c['a'].shape; v=f[y:y+h,x:x+w]; antes=f.copy() if op<1 else None; a=_c['a'][...,None]; v[:]=v*_c['s']*(1-a)+_c['cor']*a; soltos=[]
     for n,(_,_,t,an,g,ag) in LAPIS.items():
+        if no_copo is not None and n not in no_copo: continue   # esta na mao dela
         u=fora.get(n,0.); s1=float(sm(0,.38,u)); s2=float(sm(.34,1,u)); tx,ty=t[0]+dx-math.sin(an)*36*s1,t[1]+dy-math.cos(an)*36*s1
         if u<=.36: poe_lapis(f,n,tx,ty,an,NOC)
         else: soltos.append((n,tx+(g[0]-tx)*s2,ty+(g[1]-ty)*s2-14*math.sin(math.pi*s2),an+(ag-an)*s2,s2,NOC+(1-NOC)*s2))
-    m=_fr[...,None]; v[:]=v*(1-m)+_c['cor']*m
+    frente_do_copo(f,dx,dy)
     for n,tx,ty,an,s2,e in soltos: poe_som(f,n,tx-.8+5*(1-s2),ty+2.6+16*(1-s2),an,.42*s2,e); poe_lapis(f,n,tx,ty,an,e)
     if op<1: f[:]=antes*(1-op)+f*op
+def frente_do_copo(f,dx,dy):   # o que esta dentro do copo fica atras dela
+    x,y=_c['x']+int(dx),_c['y']+int(dy); h,w=_c['a'].shape; v=f[y:y+h,x:x+w]; m=_fr[...,None]; v[:]=v*(1-m)+_c['cor']*m
 def poe_som(f,n,tx,ty,an,fo,e):   # a sombra de um lapis no tampo
     g=np.zeros((200,200,3),f32); a,_=poe_lapis(g,n,100.,100.,an,e); z=np.zeros((200,200),f32); z[10:190,10:190]=a[...,0]; x0,y0=int(round(tx))-100,int(round(ty))-100; f[y0:y0+200,x0:x0+200]*=1-bl(z,1.5)[...,None]*fo
-def monta(em={},luz=0.,v=0.,fora={}):
+def monta(em={},luz=0.,v=0.,fora={},no_copo=None):
     """o quarto num instante: em[peca]=(dx,dy,opacidade); luz 0 = janela acesa, 1 = noite; fora[lapis de cor] = 0 no copo, 1 na mesa"""
     f=FUNDO.copy()
     for n in ORDEM:
         dx,dy,op=em.get(n,(0.,0.,1.))
         if op<=0: continue
         p=P[n]; p=balanca(p,v,95,175,2.6) if n=='planta' else balanca(p,v+1,25,62,1.2) if n=='plantinha' else p; poe(f,p,dx,dy,op) if n!='copo' else None
-    copo(f,*em.get('copo',(0.,0.,1.)),fora)
+    copo(f,*em.get('copo',(0.,0.,1.)),fora,no_copo)
     return f*(1-luz+luz*NOITE) if luz>0 else f
 if __name__=='__main__':
     T=22.; Q=Quarto(FUNDO.clip(0,255).astype(np.uint8)); est=[n for n in ORDEM if n.startswith(('livros','pilha','caixa'))]
