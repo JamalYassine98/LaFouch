@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: conserto do momento em que pega o livro | work/esbocos/stella-pecas/ESBOCO.md |
+| CLAUDINHO | Stella: voltinha e livro no quarto completo, o livro com hitbox | work/esbocos/stella-pecas/isola |
 
 ## Fila
 
