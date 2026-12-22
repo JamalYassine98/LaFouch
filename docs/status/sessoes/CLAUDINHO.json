@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a piscada mais suave",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797960111.3776228,
+   "r": "Stella: a piscada suave na virada"
+  },
   {
    "t": 1797959711.914573,
    "r": "Stella: ela pisca ao virar e o rosto não some mais"
@@ -40,10 +42,6 @@
   {
    "t": 1797923351.8394036,
    "r": "a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)"
-  },
-  {
-   "t": 1797913137.5543568,
-   "r": "esboço do caderno único e do desenho pronto — esperando o dono"
   }
  ],
  "bateria": {
