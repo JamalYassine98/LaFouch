@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a receita: a cabeça ensina de onde tirou, a regra e a forma; a memória segue e o Intelecto monta | work/stella/central/trabalho.py, work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 

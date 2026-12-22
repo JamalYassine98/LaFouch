@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a receita: a cabeça ensina de onde tirou, a regra e a forma; a memória segue e o Intelecto monta",
+ "arquivos": [
+  "work/stella/central/trabalho.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797898942.4044907,
