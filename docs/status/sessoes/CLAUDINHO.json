@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a resposta inteira: sem cortes calados do PC ao app (limite folgado na nuvem de teste)",
+ "arquivos": [
+  "firestore.rules",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1797904086.3359342,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a resposta inteira: sem cortes calados do PC ao app (limite folgado na nuvem de teste) | firestore.rules, work/stella/central/ponte_stella.py |
 
 ## Fila
 
