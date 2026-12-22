@@ -39,3 +39,7 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   para ela pintar, a cadeira, os livros, a planta, a cama, e iluminacao"). O Flow pintou o mesmo quarto sem cadeira, sem mesa, sem moveis, com os
   lapis de cor e sem a luz da janela (`desenhos/quarto/`); `recorta-quarto.py` tira 14 pecas com a sombra de cada uma; `quarto.py` monta e mexe
   (`telas/quarto-montavel.mp4`). A mao do video original: "ficou muito boa". FALTA: ela por cima deste quarto, e a letra nascer no caderno ("ela nao escreve no livro").
+- ELA DENTRO DO QUARTO EM PECAS (dono 22/12 03:24: "bom trabalho"): atras dela ha pintura de verdade, nada e inventado; a letra nasce na ponta e fica no
+  caderno. "pq neste frame a mao dela ta cortada?" (03:36) e "a ponta do dedo indicador dela, parece cortado" (03:40): a pele e a manga tem quase a cor do
+  papel e o recorte pela cor as comia; agora o contorno da mao e feito a mao (`PM`, `NOAR_`) e o indicador ganhou pele e contorno.
+- OS LAPIS DE COR SAEM DO COPO (dono 03:28; 03:30: "usa o google flow"): copo vazio e seis lapis pintados pelo Flow; cada lapis e a mesma peca no copo e na mesa.
