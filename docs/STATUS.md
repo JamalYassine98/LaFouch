@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a mão da Stella pintada pelo Flow, em partes | work/esbocos/stella-pecas/mesa.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 04:09 — CLAUDINHO: a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)
 - 22/12 01:18 — CLAUDINHO: esboço do caderno único e do desenho pronto — esperando o dono
 - 22/12 01:03 — CLAUDINHO: v775 no Teste: a faixa da conversa, as datas, a matéria sem prova
 - 22/12 00:52 — CLAUDINHO: Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 23:22 — CLAUDINHO: o material escolar entra na folha e a escola o prova (passos 2 e 4 do desenho do dono); falta testar no app
 - 21/12 23:11 — CLAUDINHO: a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)
 - 21/12 23:06 — CLAUDINHO: a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)
-- 21/12 22:48 — CLAUDINHO: v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)

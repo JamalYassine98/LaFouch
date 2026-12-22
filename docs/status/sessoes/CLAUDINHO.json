@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço: a mão da Stella pintada pelo Flow, em partes",
- "arquivos": [
-  "work/esbocos/stella-pecas/mesa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797923351.8394036,
+   "r": "a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)"
+  },
   {
    "t": 1797913137.5543568,
    "r": "esboço do caderno único e do desenho pronto — esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797905182.153495,
    "r": "a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)"
-  },
-  {
-   "t": 1797904086.3359342,
-   "r": "v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)"
   }
  ],
  "bateria": {
