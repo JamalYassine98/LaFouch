@@ -26,3 +26,7 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - JANELA APROVADA no jeito (dono 22/12 02:46: "VOCÊ CONSEGUIU, É ELA MESMAAA"). Nada no app ainda.
 - A MESA (`mesa.py`, 22/12 02:55, esperando o dono): três camadas — a página limpa (o Flow tirou a mão), a mão com o lápis e ela. A linha NASCE da
   ponta do lápis; no app, a ponta e a pausa seguem o que ela escreve de verdade. O que as cenas têm em comum mora em `comum.py`; o aro, em `aro.py`.
+- O BRAÇO (dono 22/12 02:55 "um pouquinho esquisito" · 02:57 "boa referencia… justamente o video dela que esta escrevendo"): copiado do
+  `stella-anotando.mp4` — não estica: gira no cotovelo, a manga desliza por trás do cabelo; no fim da linha o punho sobe e o lápis deita um pouco;
+  escreve num trecho curto da página, com as linhas de cima já escritas. REGRA para as outras cenas: o vídeo aprovado é a referência do MOVIMENTO,
+  a pintura original é a referência da ARTE.
