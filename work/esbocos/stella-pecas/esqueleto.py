@@ -11,6 +11,8 @@ CABECA=79.   # a largura do cabelo nesta pintura: por ela se acha o tamanho dela
 OSSOS={'cabeca':('topo','nuca'),'costas':('pescoco','bacia'),'ombros':('ombro_e','ombro_d'),'braco':('ombro_d','cotovelo_d'),'antebraco':('cotovelo_d','punho_d'),'coxa':('quadril_d','joelho_d'),'canela':('joelho_d','tornozelo_d')}
 MAO=.41   # a mao aberta, medida na mao que o Flow pintou (na janela ela esta de lado, encurtada)
 DOBRA={'pescoco':(-60,60),'ombro':(-60,170),'cotovelo':(0,145),'punho':(-65,65),'cintura':(-30,80),'quadril':(-20,120),'joelho':(0,140),'tornozelo':(-20,45)}   # graus que uma pessoa dobra
+# a mao, junta por junta, na mao aberta que o Flow pintou e marcou (desenhos/mao/aberta.png e esqueleto-da-mao.jpg): da palma para a ponta
+MAO_JUNTAS={'punho':[(796,547)],'polegar':[(589,622),(485,620),(422,611)],'indicador':[(528,493),(403,455),(331,439),(287,428)],'medio':[(559,434),(431,377),(346,353),(304,340)],'anelar':[(600,401),(484,341),(410,322),(368,312)],'minimo':[(637,384),(566,325),(521,304),(489,291)]}
 osso=lambda n,cabeca=CABECA: (MAO*cabeca if n=='mao' else math.dist(*[JUNTAS[j] for j in OSSOS[n]])*cabeca/CABECA)   # o osso no tamanho da cena
 LIGA=[('topo','nuca'),('nuca','pescoco'),('pescoco','cintura'),('cintura','bacia'),('pescoco','ombro_e'),('pescoco','ombro_d'),('bacia','quadril_e'),('bacia','quadril_d'),('punho_d','mao_d')]+[(x+s,y+s) for s in('_e','_d') for x,y in(('ombro','cotovelo'),('cotovelo','punho'),('quadril','joelho'),('joelho','tornozelo'),('tornozelo','pe'))]
 def dobra(a,b,l1,l2,lado=1):

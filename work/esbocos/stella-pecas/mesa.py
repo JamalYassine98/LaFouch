@@ -13,7 +13,7 @@ a=recorta(C,np.int32(P)+[ox,oy],((0,oy+420),(oy+330,oy+720),(oy+640,h*S)),8); A=
 pr=(bl(((X>355)&(X<485)&(Y>215)&(Y<335)).astype(f32),7)*(a>0))[...,None]; C=C*(1-pr)+Cp*pr   # a lua e a estrela, que o Flow tirou junto com a mao
 l=cv2.cvtColor(C.clip(0,255).astype(np.uint8),cv2.COLOR_BGR2LAB).astype(int)-[0,128,128]; ca=(a>0)&(Y<935)&(((l[...,2]<6)&(l[...,1]<7)&(Y<640))|((l[...,1]>=7)&(l[...,2]<13)&(Y>560)))&~((X<430)&(Y>600)); ca=cv2.morphologyEx(cv2.morphologyEx(ca.astype(np.uint8),cv2.MORPH_OPEN,k(3)),cv2.MORPH_CLOSE,k(12))
 nn,lb,s,_=cv2.connectedComponentsWithStats(ca); ca=bl((lb==1+s[1:,4].argmax()).astype(f32),7); wc=ca*sm(330,900,Y)**1.2; wt=(1-sm(700,960,Y))*(1-(1-sm(330,470,X))*sm(560,680,Y)); wp=1-sm(470,800,Y)
-from mao import poe_mao,onde,gira,TIP0,GRIP0,RUMO
+from mao import poe_mao,onde,PONTA,PINCA
 import quarto as QT
 # --- a pagina: u anda na linha, v desce a pagina; a ponta do lapis na pintura esta em (304,492)
 pag=lambda u,v:(140+290*u+310*v,428-125*u+245*v-20*math.sin(math.pi*min(1,max(0,u)))*.45)
@@ -38,36 +38,34 @@ def coracao(u):
     a_=2*math.pi*u; c=nat(pag(.30,.60)); x,y=16*math.sin(a_)**3,13*math.cos(a_)-5*math.cos(2*a_)-2*math.cos(3*a_)-math.cos(4*a_); return c+np.array([.36*x*.95-.06*y,-.36*y*.80-.12*x])
 def pinta(u):
     n=9; z=u*n; i=int(min(z,n-1)); q=z-i; h_=.80-.17*i; a0,a1=[coracao(r)*.80+coracao(.5)*.0+.20*nat(pag(.30,.60)) for r in((.03+.46*(i+.5)/n),(1-.03-.46*(i+.5)/n))]; p0,p1=(a0,a1) if i%2 else (a1,a0); return p0+(p1-p0)*q
-T0=t; ev(.45,'sobe',a=ult); ev(1.5,'para',a=ult); tG=t; slot=lambda n:np.array(QT.LAPIS[n][2])+COPO; PEGA=16.; TAM={'marrom':1.,'vermelho':.80}
+T0=t; ev(.45,'sobe',a=ult); ev(1.5,'para',a=ult); tG=t;
 ev(.75,'leva',a=ult); ev(.35,'desce_no_copo'); ev(.16,'solta'); ev(.40,'vai_ao_vermelho'); ev(.18,'fecha'); ev(.40,'puxa'); C0=coracao(0); ev(.85,'volta',b=C0)
 DES=[t]; ev(2.1,'risca',f=coracao); DES.append(t); P0_=pinta(0); ev(.25,'pula',a=C0,b=P0_,al=.12); DES.append(t); ev(2.0,'risca',f=pinta); DES.append(t); PF=pinta(1); T1=t; ev(.45,'sobe',a=PF); ev(2.6,'para',a=PF); T=round(t,2); N=int(T*FPS)
 AR=(np.array([-5.,-13.]),.30)   # a mao no ar: sobe e vira no punho, e o lapis deita
-def mao_em(ponto,p0,fi): return np.array(ponto)-onde(p0,np.zeros(2),fi)   # quanto andar para esse ponto da mao cair ali
-def an_de(rumo,fi): return rumo-fi
+LUGAR={n:np.array(QT.LAPIS[n][2])+COPO for n in('marrom','vermelho')}; EIXO={n:np.array([math.sin(QT.LAPIS[n][3]),math.cos(QT.LAPIS[n][3])]) for n in LUGAR}; COR={'marrom':'','vermelho':'-vermelho'}; FUNDO_=PINCA['em-pe'][1]-PONTA['em-pe'][1]
+mao_em=lambda ponto,p0,fi: np.array(ponto)-onde(p0,np.zeros(2),fi)   # quanto andar para esse ponto da mao cair ali
+aperto=lambda n: LUGAR[n]+EIXO[n]*FUNDO_   # onde os dedos apertam o lapis que esta no copo
 def estado(t):
-    """(posicao da mao, D, giro, altura, lapis na mao, lapis de cada lugar do copo que falta)"""
-    x=next((r for r in EV if t<=r[1]),EV[-1]); a_,b_,tipo,d=x; u=float(np.clip((t-a_)/(b_-a_),0,1)); e=float(sm(0,1,u)); lp='marrom' if t<tG+1.3 else 'vermelho'
-    def escreve(p,suave,al): D=mao_em(suave,TIP0,0.); g=onde(GRIP0,D,0.); r=np.array(g)-p; return 'pinca',D,0.,al,(lp,p[0],p[1],math.atan2(r[0],r[1]),TAM[lp])
-    def no_ar(p,q): D0=mao_em(p,TIP0,0.); D=D0+AR[0]*q; fi=AR[1]*q; tp=onde(TIP0,D,fi); return D,fi,tp,an_de(RUMO,fi)
-    pr=lambda n:(slot(n)+[0.,0.]); alvo_c=lambda n,sub:pr(n)+np.array([math.sin(QT.LAPIS[n][3]),math.cos(QT.LAPIS[n][3])])*(PEGA-0)-np.array([math.sin(QT.LAPIS[n][3]),math.cos(QT.LAPIS[n][3])])*sub
-    def no_copo(n,sub,fi,pose,com):   # a pinca segura o lapis perto da ponta; sub = o quanto ele esta fora do copo
-        g=alvo_c(n,sub); D=mao_em(g,GRIP0,fi); an=QT.LAPIS[n][3]; tp=g-np.array([math.sin(an),math.cos(an)])*PEGA; return pose,D,fi,1.1,((n,tp[0],tp[1],an,QT.NOC) if com else None)
-    if t<EV[0][0]: p=EV[0][3]['f'](0); return escreve(p,p,0.)
-    if tipo=='risca': p=d['f'](u); w=[d['f'](float(np.clip(u+z/(b_-a_),0,1))) for z in np.linspace(-.22,.22,9)]; return escreve(p,np.mean(w,0),0.)
-    if tipo=='pula': p=d['a']+(d['b']-d['a'])*e+np.array([1.,-9.])*d['al']*math.sin(math.pi*e); return escreve(p,p,d['al']*math.sin(math.pi*e))
-    if tipo in('sobe','para'): q=e if tipo=='sobe' else 1.+.02*math.sin(1.9*(t-a_)); D,fi,tp,an=no_ar(d['a'],q); return 'pinca',D,fi,q,(lp,tp[0],tp[1],an,TAM[lp])
-    F2=.04
-    if tipo in('leva','volta'):   # da pagina ao copo (ou do copo a pagina): a mao anda em arco e o lapis vira na pinca
-        n='marrom' if tipo=='leva' else 'vermelho'; z=e if tipo=='leva' else 1-e
-        if tipo=='leva': D1,f1,tp,an1=no_ar(d['a'],1.); al1=1.
-        else: D1=mao_em(d['b'],TIP0,0.); f1=0.; an1=RUMO; al1=0.
-        _,D2,f2,al2,l2=no_copo(n,40.,F2,'pinca',True); D=D1+(D2-D1)*z+np.array([0,-10.])*math.sin(math.pi*z); fi=f1+(f2-f1)*z; g=onde(GRIP0,D,fi); zz=float(sm(.12,.88,z)); an=an1+(l2[3]-an1)*zz; dist=np.linalg.norm(TIP0-GRIP0)+(PEGA-np.linalg.norm(TIP0-GRIP0))*zz; tp=g-np.array([math.sin(an),math.cos(an)])*dist; return 'pinca',D,fi,al1+(al2-al1)*z,(n,tp[0],tp[1],an,TAM[n]+(QT.NOC-TAM[n])*zz)
-    if tipo=='desce_no_copo': return no_copo('marrom',40*(1-e),F2,'pinca',True)
-    if tipo=='solta': return no_copo('marrom',2*e,F2,'pinca' if u<.35 else 'meia',False)
-    if tipo=='vai_ao_vermelho': p,q=no_copo('marrom',4.,F2,'meia',False),no_copo('vermelho',0.,F2,'meia',False); return 'aberta' if .25<u<.7 else 'meia',p[1]+(q[1]-p[1])*e+np.array([4.,-13.])*math.sin(math.pi*e),F2,1.1,None
-    if tipo=='fecha': return no_copo('vermelho',0.,F2,'meia' if u<.5 else 'pinca',False)
-    return no_copo('vermelho',40*e,F2,'pinca',True)
-eL,eV=[next(x for x in EV if x[2]==n) for n in('leva','volta')]; tM=next(x for x in EV if x[2]=='solta')[0]; tV=next(x for x in EV if x[2]=='puxa')[0]; OLHA=lambda t:float(max(sm(T0+.25,T0+1.1,t)*(1-sm(tG-.35,tG+.45,t)),sm(T1+.3,T1+1.2,t)))
+    """(a pintura da mao, D, giro, altura)"""
+    x=next((r for r in EV if t<=r[1]),EV[-1]); a_,b_,tipo,d=x; u=float(np.clip((t-a_)/(b_-a_),0,1)); e=float(sm(0,1,u)); n='marrom' if t<tG+1.3 else 'vermelho'; esc='escrevendo'+COR[n]; T0_=PONTA['escrevendo']
+    no_ar=lambda p,q:(mao_em(p,T0_,0.)+AR[0]*q,AR[1]*q)
+    def no_copo(n,sub): fi=-QT.LAPIS[n][3]; return 'em-pe'+COR[n],mao_em(LUGAR[n]-EIXO[n]*sub,PONTA['em-pe'],fi),fi,1.1   # sub = o quanto o lapis esta fora do copo
+    if t<EV[0][0]: return esc,mao_em(EV[0][3]['f'](0),T0_,0.),0.,0.
+    if tipo=='risca': return esc,mao_em(d['f'](u),T0_,0.),0.,0.
+    if tipo=='pula': al=d['al']*math.sin(math.pi*e); return esc,mao_em(d['a']+(d['b']-d['a'])*e+np.array([1.,-9.])*al,T0_,0.),0.,al
+    if tipo in('sobe','para'): q=e if tipo=='sobe' else 1.+.02*math.sin(1.9*(t-a_)); return esc,*no_ar(d['a'],q),q
+    if tipo in('leva','volta'):   # entre a pagina e o copo: a mao anda em arco e o lapis vira nos dedos (escrevendo -> virando -> em pe)
+        z=e if tipo=='leva' else 1-e; D1,f1=no_ar(d['a'],1.) if tipo=='leva' else (mao_em(d['b'],T0_,0.),0.); _,D2,f2,_=no_copo(n,44.); g1,g2=onde(PINCA['escrevendo'],D1,f1),onde(PINCA['em-pe'],D2,f2); g=g1+(g2-g1)*z+np.array([0,-8.])*math.sin(math.pi*z)
+        if z<.36: p,fi='escrevendo',f1+(.42-f1)*z/.36
+        elif z<.66: p,fi='virando',.10+.50*(z-.36)/.30
+        else: p,fi='em-pe',-.45+(f2+.45)*float(sm(.66,.97,z))
+        return p+COR[n],mao_em(g,PINCA[p],fi),fi,(1. if tipo=='leva' else 0.)*(1-z)+1.1*z
+    if tipo=='desce_no_copo': return no_copo('marrom',44*(1-e))
+    if tipo=='solta': return 'meia',mao_em(aperto('marrom')-[0,3*e],PINCA['meia'],.02),.02,1.1
+    if tipo=='vai_ao_vermelho': g0,g1=aperto('marrom')-[0,3],aperto('vermelho'); p='aberta' if .25<u<.7 else 'meia'; return p,mao_em(g0+(g1-g0)*e+np.array([4.,-13.])*math.sin(math.pi*e),PINCA[p],.02),.02,1.1
+    if tipo=='fecha': return ('meia',mao_em(aperto('vermelho'),PINCA['meia'],.02),.02,1.1) if u<.5 else no_copo('vermelho',0.)
+    return no_copo('vermelho',44*e)
+eL,eV=[next(x for x in EV if x[2]==n) for n in('leva','volta')]; tM=next(x for x in EV if x[2]=='solta')[0]; _f=next(x for x in EV if x[2]=='fecha'); tV=(_f[0]+_f[1])/2; OLHA=lambda t:float(max(sm(T0+.25,T0+1.1,t)*(1-sm(tG-.35,tG+.45,t)),sm(T1+.3,T1+1.2,t)))
 def quadro(t):
     v=2*math.pi*t/T; no=[n for n in QT.LAPIS if not(n=='marrom' and t<tM) and not(n=='vermelho' and t>=tV)]; f=monta({'cadeira':(0,0,0),'lapis':(0,0,0),'copo':(*COPO,1.)},0.,v,no_copo=no)
     # 1) o que ela ja fez no caderno: nasce onde a ponta do lapis passou
@@ -81,7 +79,7 @@ def quadro(t):
     for im,c,fo in((tinta,(92,100,116),.5),(cor_,(62,58,205),.86)): q=cv2.resize(im,(bw,bh),interpolation=cv2.INTER_AREA).astype(f32)[...,None]/255*fo; g[:]=g*(1-q)+np.array(c,f32)*q
     poe_(f,P_['sentada'])
     # 2) a mao: o Flow pintou cada posicao; aqui so o movimento
-    pose,D,fi,alto,lp=estado(t); dentro=eL[0]+.9*(eL[1]-eL[0])<t<eV[0]+.10*(eV[1]-eV[0]); poe_mao(f,pose,D,fi,alto,lp,COPO if dentro and lp else None); f=f[:900,2:1602]
+    pose,D,fi,alto=estado(t); dentro=eL[0]+.88*(eL[1]-eL[0])<t<eV[0]+.12*(eV[1]-eV[0]); poe_mao(f,pose,D,fi,alto,COPO if dentro and pose.startswith('em-pe') else None); f=f[:900,2:1602]
     # 3) ela, por cima: respira, acompanha a escrita com a cabeca e, na pausa, levanta o rosto para o quadro. Atras dela esta o quarto de verdade
     r=math.sin(2*math.pi*t/3.9); r2=math.sin(2*math.pi*t/3.9-.7); olha=OLHA(t); vira=.050*olha; cx,cy=CAB_[min(N-1,int(t*FPS))]*S
     dY=-2.6*wt*r-.8*wp*r2+(X-430)*vira*wp+cy*wp; dX=-(Y-560)*vira*wp+wc*(1.7*np.sin(3*v-Y/170)+.8*np.sin(7*v-Y/95+1)-60*vira*.22)+cx*wp

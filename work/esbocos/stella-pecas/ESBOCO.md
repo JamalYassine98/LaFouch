@@ -54,3 +54,9 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - `esqueleto.py` e a REGUA UNICA (juntas do Flow sobre a pintura da janela, 1 = largura da cabeca): costas 1,27; ombros 0,80; braco 0,79; antebraco 0,58;
   mao 0,41; coxa 1,22; canela 1,17. Conferido na cena do lapis: a mao vai a 163 e o alcance dela e 170; o punho dobra 26 de 65 graus. A manga pintada da
   mesa tem 80 e a regua manda 72: a sobra fica atras do cabelo. FALTA: o Flow pintar as partes do corpo (braco, antebraco, cabeca, tronco, saia, coxa, canela, pe).
+
+**04:09–04:10 — o dedão solto.** Dono: "o dedo dela tava totalmente solto fora da mão, por isso, te falo: usa o google flow para você ter as medidas PERFEITAS, fica a vontade" · "Repara no dedão, como ta totalmente solto" · "É exatamente a questão das articulações que te falei".
+- Causa: o lápis e o polegar eram colados por cima de uma mão pintada para outra posição, e a borda era multiplicada duas vezes (riscava).
+- Agora cada posição é uma pintura inteira do Flow, com o lápis já nos dedos (escrevendo, virando, em pé; marrom e vermelho). Nada é colado por cima.
+- O punho é junta de verdade: a mão gira, a manga aponta para o cotovelo, nenhuma das duas estica nem entorta (`mao.py`). As 20 juntas da mão estão em `esqueleto.py`.
+- Conferido em quadros do vídeo; nada no app, nada testado no celular.
