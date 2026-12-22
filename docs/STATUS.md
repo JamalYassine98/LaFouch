@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: os desenhos do rosto na volta | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
