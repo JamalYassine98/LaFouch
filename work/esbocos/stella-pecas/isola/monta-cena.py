@@ -13,10 +13,12 @@ for n in ('mesa', 'caderno', 'cadeira', 'lapis'):
 # da corrida sai (56 e 81 sao a mesma pose) ou se repete. `anda` = quadros em que o apoio muda sem passo (o joelho desce ao lado do pe).
 CENAS = {'janela': dict(quadros=[(0, 239)], parte=None, pisa=[(0, 27, 231.8, 577), (33, 46, 324.7, 575), (50, 62, 420.3, 586), (69, 81, 523, 580), (98, 116, 711.5, 577), (127, 152, 819, 551), (165, 239, 892.1, 538)]),
          'alegria': dict(quadros=[(0, 56), (82, 239)], parte=(1.29, -1.03), pisa=[(0, 40, 637.5, 436.5), (45, 51, 624.5, 464), (58, 63, 633, 564), (70, 74, 594, 623), (84, 86, 629, 669), (95, 97, 597, 690), (99, 143, 606.2, 683), (146, 155, 541, 672), (178, 239, 464.5, 624)], mesmo={2: 4}, joelho={8: (-.012, .022)})}
-for n, fim in (('corrida', 215), ('volta', 239)): CENAS[n] = dict(quadros=[(0, fim)], parte=None, fixo=True, pisa=[(0, fim, 640, 560)])   # FIXO: o caminho e o tamanho nasceram certos na pintura; aqui nao se mexe neles
+for n, fim in (('corrida', 215), ('volta', 239), ('levantar', 167), ('livro', 143)): CENAS[n] = dict(quadros=[(0, fim)], parte=None, fixo=True, pisa=[(0, fim, 640, 560)])   # FIXO: o caminho e o tamanho nasceram certos na pintura; aqui nao se mexe neles
 # A CORRIDA RENDE O QUE AS PERNAS PEDEM (dono 22/12 19:47: "ajustar a velocidade"): no video o pe que pisa voltava 100 px a cada passo, como numa esteira (o corpo andava
 # menos que o passo). Sai um ciclo inteiro (74 e 96 sao a mesma pose) e o corpo anda mais em cada passo, na MESMA linha: arranca, corre, freia. `ritmo` = quadro do video: quantas vezes mais rapido
 CENAS['corrida'].update(quadros=[(0, 74), (97, 215)], corre=(41, 108), sobra=26, firma=(113, 129, 24), pisadas=[(50, 58), (62, 69), (72, 80), (94, 101)], ritmo={0: 1.1, 26: 1.15, 38: 1.3, 46: 1.45, 100: 1.45, 108: 1.25, 118: 1.1, 140: 1.2, 170: 1.15, 182: 1., 215: 1.})
+CENAS['livro']['quadros'] = [(0, 38), (71, 143)]   # do 39 ao 70 o Flow fazia o livro atravessar a tabua: ali entra o nosso livro (livro.py)
+CENAS['levantar']['adiante'] = CENAS['corrida']['sobra'] + CENAS['corrida']['firma'][2]   # ela levanta exatamente de onde a corrida a deixou sentada
 C = CENAS[nome]; K = np.array([1184 / 1280, 666 / 720]); O = np.array([420, 236]); SEQ = [i for a, b in C['quadros'] for i in range(a, b + 1)]
 from pontas import M, f as FOCO, C as CENTRO
 liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); poe3 = lambda c: np.array([c[0], 0, c[1]]); plano = lambda P: P[[0, 2]]
@@ -36,11 +38,25 @@ def apoio(i):   # o ponto do video que esta no chao e onde ele fica no quarto
         if i < a: t = liso((i - C['pisa'][k - 1][1]) / (a - C['pisa'][k - 1][1])); return PX[k - 1] * (1 - t) + PX[k] * t, ONDE[k - 1] * (1 - t) + ONDE[k] * t
     return PX[-1], ONDE[-1]
 v = cv2.VideoCapture(str(D / 'cenas' / (nome + '.mp4'))); F = [v.read()[1] for _ in range(N)]
+import json   # no quadro em que os pontos foram marcados a placa devolve a silhueta esburacada: vale a do quadro vizinho com o mesmo desenho
+if C.get('fixo') and nome in ('levantar', 'livro'):
+    S = S.copy()
+    for k in map(int, json.loads((A / 'pontos.json').read_text())[nome]['quadros']):
+        d, j = min((float(cv2.absdiff(F[k], F[j])[:, 640:960].mean()), j) for j in (k - 1, k + 1) if j in SEQ or k not in SEQ); print('silhueta', k, '<-', j, round(d, 2))
+        if d < 6: S[k] = S[j]
 def solta(i): a = cv2.GaussianBlur(liso((S[i].astype(f32) / 255 - .4) / .4), (3, 3), 0); return np.dstack([F[i].astype(f32) * a[..., None], a])
 def pe_no_chao(i): m = S[i] > 127; ys, xs = np.where(m); return np.array([xs[ys > ys.max() - 14].mean(), ys.max() - 3.])
 if C.get('fixo'):   # so para a luz: por onde ela anda no quarto, alisado (o pe que sobe na corrida nao tira ela do chao)
     pes = np.array([pe_no_chao(i) for i in range(N)], f32); pes[:, 1] = cv2.dilate(pes[:, 1:2], np.ones((9, 1)))[:, 0]; pes = np.stack([cv2.GaussianBlur(pes[:, k][None], (0, 0), 5, borderType=cv2.BORDER_REPLICATE)[0] for k in (0, 1)], 1)
-AVANCA = np.zeros(N)
+AVANCA = np.full(N, float(C.get('adiante', 0))); FASE = {}
+if nome == 'livro':   # a mao vai ate o livro, segura, puxa para fora e leva: cada desenho novo entra no fim da lista
+    from livro import Livro, Q
+    S = S.copy()
+    for i in range(Q, Q + 14): r = np.s_[i, 322:405, 835:890]; S[r] = np.clip((S[r].astype(f32) - 215) * 6.4, 0, 255)   # entre o braco e o livro a placa ficou em duvida: ali so vale a certeza
+    LIV = Livro(R, Z, F, S); d0 = LIV.desvio(0); pega = [(d0 + [-3, 13], 0)] * 2 + [(d0 + [0, 3], 0)] + [(d0, 0)] * 5 + [(LIV.desvio(t), t) for t in liso(np.arange(1, 18) / 18.)]; mS = (S[Q].astype(f32) * LIV.so_mao); nov = []
+    for k, (d, t) in enumerate(pega): f, a = LIV.braco(F[Q], mS, d); F.append(f); nov.append(a.clip(0, 255).astype(np.uint8)); FASE[N + k] = t
+    S = np.concatenate([S, np.array(nov)]); pes = np.vstack([pes] + [pes[Q:Q + 1]] * len(pega)); AVANCA = np.zeros(len(S)); a = SEQ.index(Q); SEQ[a:a] = list(range(N, len(S)))
+def base(i): return R if nome != 'livro' or i < Q else LIV.vazia if i < N else LIV.poe(LIV.vazia, FASE[i])[0] if FASE[i] else R
 if 'corre' in C:
     def testa_x(i): m = S[i] > 127; t = np.where(m.any(1))[0][0]; return np.median([np.where(m[y])[0].max() for y in range(t + 18, t + 48)])
     X = cv2.GaussianBlur(np.array([testa_x(i) for i in range(N)], f32)[None], (0, 0), 2.5, borderType=cv2.BORDER_REPLICATE)[0]; a, b = C['corre']; q = [i for i in SEQ if a <= i <= b]; n = len(q); t = np.arange(n)
@@ -66,12 +82,16 @@ def meio(a, b):
     d = cv2.DISOpticalFlow_create(2); d.setFinestScale(1); d.setPatchSize(12); d.setPatchStride(4); h, w = A1.shape[:2]; X, Y = gx[:h, :w], gy[:h, :w]
     ab, ba = (cv2.GaussianBlur(d.calc(g(p), g(q), None), (0, 0), 4) for p, q in ((A1, B1), (B1, A1))); m = lambda q, f: cv2.remap(q, X - f[..., 0] / 2, Y - f[..., 1] / 2, 1); U, V2 = m(A1, ab), m(B1, ba); o = np.zeros_like(a)
     k = cv2.GaussianBlur(cv2.dilate(((np.abs(U - V2).max(2) > 40) | (np.abs(U - V2)[..., 3] > .12)).astype(f32), np.ones((9, 9))), (0, 0), 2)[..., None]; o[r] = (U + V2) / 2 * (1 - k) + V2 * k; return o   # onde os dois nao concordam, vale um so (nunca membro transparente)
+def verde(q): b, g, r = cv2.split(q[..., :3]); m = ((g > r * 1.18) & (g > b * 1.04) & (q[..., 3] > .5)).astype(np.uint8); m = cv2.morphologyEx(cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((5, 5))), cv2.MORPH_CLOSE, np.ones((9, 9))); return cv2.GaussianBlur(cv2.dilate(m, np.ones((5, 5))).astype(f32), (0, 0), 1.5)
 def cena(i):
     q, p, s = camada(i)
     if i in REP: q = meio(camada(REP[i][0])[0], camada(REP[i][1])[0])
     a = q[..., 3]; ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 22 * s - 8]
     no_ar = np.clip((p[1] - b) / 40, 0, 1); cx, lar = (L.min() + L.max()) / 2, max(26, (L.max() - L.min()) * .62); so = np.zeros((H, W), f32); cv2.ellipse(so, (int(cx * 8), int((max(b, p[1]) - 5) * 8)), (int(lar * (1 - .35 * no_ar) * 8), int((8 + lar * .13) * 8)), 8, 0, 360, 1., -1, shift=3); so = cv2.GaussianBlur(so, (0, 0), 5 + 5 * no_ar) * (.62 - .36 * no_ar) * (1 - oc)
-    LUZ.R = R * (1 - so[..., None]) + ceu(i); return LUZ.poe(q, apoio_luz(i), max(b, p[1]) - 3, no_ar).clip(0, 255).astype(np.uint8)
+    LUZ.R = base(i) * (1 - so[..., None]) + ceu(i); luz = lambda q: LUZ.poe(q, apoio_luz(i), max(b, p[1]) - 3, no_ar, verde(q) if nome == 'livro' else None); o = luz(q)
+    if FASE.get(i, 0) > .25:   # o livro sai do escuro da estante e entra na mesma luz dela
+        _, LUZ.R, g = LIV.poe(LIV.vazia, FASE[i]); LUZ.R = LUZ.R * (1 - so[..., None]); g[..., :3] /= .62 + .38 * liso(FASE[i] / .8); k = float(liso((FASE[i] - .25) / .7)); o = o * (1 - k) + luz(q + g * (1 - q[..., 3:])) * k
+    return o.clip(0, 255).astype(np.uint8)
 LUZ = Luz(R, oc)
 # a estrela cadente que o Flow pintou no vidro entra na janela do quarto
 VID = np.zeros((720, 1280), f32); cv2.fillPoly(VID, [np.array([(1005, 0), (1086, 0), (1066, 205), (955, 160)]), np.array([(1098, 0), (1180, 0), (1155, 240), (1078, 210)])], 1.); VID = cv2.GaussianBlur(VID, (0, 0), 1.2)
@@ -89,7 +109,9 @@ def grava(arq, w, h, gera):
     p.stdin.close(); p.wait()
 for k, o in enumerate(ONDE): print('apoio', k, C['pisa'][k][:2], 'quarto', o.round(3), 'tela', tela(poe3(o)).round())
 print('desenhos do meio', sorted(REP))
-if len(sys.argv) > 2: cv2.imwrite('/tmp/s3/cenas/m.jpg', cv2.resize(np.vstack([np.hstack([cena(int(j))[200:902, 620:1604] for j in l.split(',')]) for l in sys.argv[2:]]), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)); sys.exit()
+if len(sys.argv) > 2 and sys.argv[2] == 'perto':   # so um pedaco, ampliado: perto x0,y0,x1,y1 <quadros>
+    x0, y0, x1, y1 = map(int, sys.argv[3].split(',')); cv2.imwrite('/tmp/s3/cenas/m-%s.jpg' % nome, np.vstack([np.hstack([cv2.resize(cena(int(j))[y0:y1, x0:x1], None, fx=2.4, fy=2.4, interpolation=cv2.INTER_CUBIC) for j in l.split(',')]) for l in sys.argv[4:]])); sys.exit()
+if len(sys.argv) > 2: cv2.imwrite('/tmp/s3/cenas/m-%s.jpg' % nome, cv2.resize(np.vstack([np.hstack([cena(int(j))[200:902, 620:1604] for j in l.split(',')]) for l in sys.argv[2:]]), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)); sys.exit()
 grava(A / (nome + '-no-quarto.mp4'), W, H, cena)
 def so_ela(i): q = solta(i); return (q[..., :3] + np.array([74, 52, 44], f32) * (1 - q[..., 3:])).clip(0, 255).astype(np.uint8)
 grava(A / (nome + '-so-ela.mp4'), 1280, 720, so_ela)
