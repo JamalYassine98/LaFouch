@@ -13,6 +13,10 @@ for n in ('mesa', 'caderno', 'cadeira', 'lapis'):
 # da corrida sai (56 e 81 sao a mesma pose) ou se repete. `anda` = quadros em que o apoio muda sem passo (o joelho desce ao lado do pe).
 CENAS = {'janela': dict(quadros=[(0, 239)], parte=None, pisa=[(0, 27, 231.8, 577), (33, 46, 324.7, 575), (50, 62, 420.3, 586), (69, 81, 523, 580), (98, 116, 711.5, 577), (127, 152, 819, 551), (165, 239, 892.1, 538)]),
          'alegria': dict(quadros=[(0, 56), (82, 239)], parte=(1.29, -1.03), pisa=[(0, 40, 637.5, 436.5), (45, 51, 624.5, 464), (58, 63, 633, 564), (70, 74, 594, 623), (84, 86, 629, 669), (95, 97, 597, 690), (99, 143, 606.2, 683), (146, 155, 541, 672), (178, 239, 464.5, 624)], mesmo={2: 4}, joelho={8: (-.012, .022)})}
+for n, fim in (('corrida', 215), ('volta', 239)): CENAS[n] = dict(quadros=[(0, fim)], parte=None, fixo=True, pisa=[(0, fim, 640, 560)])   # FIXO: o caminho e o tamanho nasceram certos na pintura; aqui nao se mexe neles
+# A CORRIDA RENDE O QUE AS PERNAS PEDEM (dono 22/12 19:47: "ajustar a velocidade"): no video o pe que pisa voltava 100 px a cada passo, como numa esteira (o corpo andava
+# menos que o passo). Sai um ciclo inteiro (74 e 96 sao a mesma pose) e o corpo anda mais em cada passo, na MESMA linha: arranca, corre, freia. `ritmo` = quadro do video: quantas vezes mais rapido
+CENAS['corrida'].update(quadros=[(0, 74), (97, 215)], corre=(41, 108), sobra=26, firma=(113, 129, 24), pisadas=[(50, 58), (62, 69), (72, 80), (94, 101)], ritmo={0: 1.1, 26: 1.15, 38: 1.3, 46: 1.45, 100: 1.45, 108: 1.25, 118: 1.1, 140: 1.2, 170: 1.15, 182: 1., 215: 1.})
 C = CENAS[nome]; K = np.array([1184 / 1280, 666 / 720]); O = np.array([420, 236]); SEQ = [i for a, b in C['quadros'] for i in range(a, b + 1)]
 from pontas import M, f as FOCO, C as CENTRO
 liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); poe3 = lambda c: np.array([c[0], 0, c[1]]); plano = lambda P: P[[0, 2]]
@@ -33,12 +37,27 @@ def apoio(i):   # o ponto do video que esta no chao e onde ele fica no quarto
     return PX[-1], ONDE[-1]
 v = cv2.VideoCapture(str(D / 'cenas' / (nome + '.mp4'))); F = [v.read()[1] for _ in range(N)]
 def solta(i): a = cv2.GaussianBlur(liso((S[i].astype(f32) / 255 - .4) / .4), (3, 3), 0); return np.dstack([F[i].astype(f32) * a[..., None], a])
-def onde(i): px, c = apoio(i); return px, tela(poe3(c)), REL * alt(c) / T[i]
+def pe_no_chao(i): m = S[i] > 127; ys, xs = np.where(m); return np.array([xs[ys > ys.max() - 14].mean(), ys.max() - 3.])
+if C.get('fixo'):   # so para a luz: por onde ela anda no quarto, alisado (o pe que sobe na corrida nao tira ela do chao)
+    pes = np.array([pe_no_chao(i) for i in range(N)], f32); pes[:, 1] = cv2.dilate(pes[:, 1:2], np.ones((9, 1)))[:, 0]; pes = np.stack([cv2.GaussianBlur(pes[:, k][None], (0, 0), 5, borderType=cv2.BORDER_REPLICATE)[0] for k in (0, 1)], 1)
+AVANCA = np.zeros(N)
+if 'corre' in C:
+    def testa_x(i): m = S[i] > 127; t = np.where(m.any(1))[0][0]; return np.median([np.where(m[y])[0].max() for y in range(t + 18, t + 48)])
+    X = cv2.GaussianBlur(np.array([testa_x(i) for i in range(N)], f32)[None], (0, 0), 2.5, borderType=cv2.BORDER_REPLICATE)[0]; a, b = C['corre']; q = [i for i in SEQ if a <= i <= b]; n = len(q); t = np.arange(n)
+    sobe = liso(t / 10.) * liso((n - 1 - t) / 11.); entra, sai = X[a] - X[a - 1], X[b + 1] - X[b]; base = np.where(t < n / 2, entra, sai) * (1 - sobe)   # comeca na velocidade que ela ja trazia e acaba na que o video segue
+    cheia = sobe * (1 + .16 * cv2.GaussianBlur(np.array([1. if any(c <= i <= d for c, d in C['pisadas']) else -1. for i in q], f32)[None], (0, 0), 1.6)[0]); base[0] = cheia[0] = 0
+    v = base + cheia * (X[b] + C['sobra'] - X[a] - base.sum()) / cheia.sum(); novo = X[a] + np.cumsum(v)
+    for i, x in zip(q, novo): AVANCA[i] = x - X[i]
+    c, d, mais = C['firma']; AVANCA[b + 1:] = C['sobra'] + mais * liso((np.arange(b + 1, N) - c) / (d - c))   # em pe, o pe que pisou fica onde esta
+def apoio_luz(i): return plano(chao(*((pes[i] + [AVANCA[i], 0]) * K + O))) if C.get('fixo') else apoio(i)[1]
+def onde(i):
+    if C.get('fixo'): return pes[i], (pes[i] + [AVANCA[i], 0]) * K + O, K[0]
+    px, c = apoio(i); return px, tela(poe3(c)), REL * alt(c) / T[i]
 def camada(i):
     px, p, s = onde(i); return cv2.warpAffine(solta(i), f32([[s, 0, p[0] - s * px[0]], [0, s, p[1] - s * px[1]]]), (W, H), flags=cv2.INTER_AREA if s < .9 else cv2.INTER_LINEAR), p, s
 # O DESENHO REPETIDO: na corrida o Flow segura cada desenho por dois quadros (12 por segundo) e ela da um tranco; no lugar do repetido entra o do meio
 def muda(i, j): m = (S[i] > 127) | (S[j] > 127); return float(cv2.absdiff(F[i], F[j])[m].mean())
-REP = {b: (a, c) for a, b, c in zip(SEQ, SEQ[1:], SEQ[2:]) if muda(b - 1, b) < 9 and muda(b, c) > 25}
+REP = {} if C.get('fixo') else {b: (a, c) for a, b, c in zip(SEQ, SEQ[1:], SEQ[2:]) if muda(b - 1, b) < 9 and muda(b, c) > 25}
 gy, gx = np.mgrid[0:H, 0:W].astype(f32)
 def cabeca(q): a = q[..., 3] > .5; t = np.where(a.any(1))[0][0]; return np.array([np.median([np.where(a[y])[0].mean() for y in range(t + 14, t + 36)]), t])
 def meio(a, b):
@@ -52,11 +71,21 @@ def cena(i):
     if i in REP: q = meio(camada(REP[i][0])[0], camada(REP[i][1])[0])
     a = q[..., 3]; ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 22 * s - 8]
     no_ar = np.clip((p[1] - b) / 40, 0, 1); cx, lar = (L.min() + L.max()) / 2, max(26, (L.max() - L.min()) * .62); so = np.zeros((H, W), f32); cv2.ellipse(so, (int(cx * 8), int((max(b, p[1]) - 5) * 8)), (int(lar * (1 - .35 * no_ar) * 8), int((8 + lar * .13) * 8)), 8, 0, 360, 1., -1, shift=3); so = cv2.GaussianBlur(so, (0, 0), 5 + 5 * no_ar) * (.62 - .36 * no_ar) * (1 - oc)
-    LUZ.R = R * (1 - so[..., None]); return LUZ.poe(q, apoio(i)[1], max(b, p[1]) - 3, no_ar).clip(0, 255).astype(np.uint8)
+    LUZ.R = R * (1 - so[..., None]) + ceu(i); return LUZ.poe(q, apoio_luz(i), max(b, p[1]) - 3, no_ar).clip(0, 255).astype(np.uint8)
 LUZ = Luz(R, oc)
+# a estrela cadente que o Flow pintou no vidro entra na janela do quarto
+VID = np.zeros((720, 1280), f32); cv2.fillPoly(VID, [np.array([(1005, 0), (1086, 0), (1066, 205), (955, 160)]), np.array([(1098, 0), (1180, 0), (1155, 240), (1078, 210)])], 1.); VID = cv2.GaussianBlur(VID, (0, 0), 1.2)
+def ceu(i):
+    if nome != 'corrida' or i > 40: return 0
+    d = np.clip(cv2.GaussianBlur(F[i].astype(f32) - F[0].astype(f32), (0, 0), .7) - 7, 0, 255) * VID[..., None] * 1.25; return cv2.warpAffine(d, f32(np.array([[K[0], 0, O[0]], [0, K[1], O[1]]])), (W, H))
+def tempo():   # qual desenho aparece em cada instante: 60 por segundo na tela, para o ritmo mudar sem engasgo
+    if 'ritmo' not in C: return SEQ, 24
+    r = C['ritmo']; t = np.cumsum([1 / (24 * np.interp(i, list(r), list(r.values()))) for i in SEQ]); return [SEQ[int(np.searchsorted(t, k / 60, side='right'))] for k in range(int(t[-1] * 60))], 60
 def grava(arq, w, h, gera):
-    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', '24', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(arq)], stdin=subprocess.PIPE)
-    for i in SEQ: p.stdin.write(gera(i).tobytes())
+    quais, fps = tempo(); p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', str(fps), '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(arq)], stdin=subprocess.PIPE); ult = None
+    for i in quais:
+        if i != ult: im, ult = gera(i).tobytes(), i
+        p.stdin.write(im)
     p.stdin.close(); p.wait()
 for k, o in enumerate(ONDE): print('apoio', k, C['pisa'][k][:2], 'quarto', o.round(3), 'tela', tela(poe3(o)).round())
 print('desenhos do meio', sorted(REP))
