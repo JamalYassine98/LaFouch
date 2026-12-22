@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: o corpo vivo, sem fita (a cabeça quer, o corpo faz) | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
 - 22/12 14:32 — CLAUDINHO: Stella: ao vivo sem pisca-pisca
 - 22/12 14:21 — CLAUDINHO: Stella: a piscada suave na virada
 - 22/12 14:15 — CLAUDINHO: Stella: ela pisca ao virar e o rosto não some mais
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 13:10 — CLAUDINHO: Stella: virada com 23 desenhos, sem borrão
 - 22/12 12:39 — CLAUDINHO: Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)
 - 22/12 12:19 — CLAUDINHO: Stella viva: a virada do rosto mais suave, com cinco desenhos (esboço; nada no app)
-- 22/12 08:20 — CLAUDINHO: Stella viva: vira o rosto, pisca e fala (esboço; nada no app)

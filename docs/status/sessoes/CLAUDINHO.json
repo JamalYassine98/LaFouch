@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o corpo vivo, sem fita (a cabeça quer, o corpo faz)",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797962628.380163,
+   "r": "Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada"
+  },
   {
    "t": 1797960777.7598493,
    "r": "Stella: ao vivo sem pisca-pisca"
@@ -40,10 +42,6 @@
   {
    "t": 1797952740.7715213,
    "r": "Stella viva: a virada do rosto mais suave, com cinco desenhos (esboço; nada no app)"
-  },
-  {
-   "t": 1797938426.782396,
-   "r": "Stella viva: vira o rosto, pisca e fala (esboço; nada no app)"
   }
  ],
  "bateria": {
