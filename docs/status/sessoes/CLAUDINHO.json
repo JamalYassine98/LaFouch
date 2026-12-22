@@ -1,7 +1,14 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "agir pelo que entendeu: a ferramenta que o Intelecto determina faz; os estudos pela conversa; a aula 09",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py",
+  "work/stella/central/estuda.py",
+  "work/stella/escola/intelecto/base/montar-frase"
+ ],
  "ultimas": [
   {
    "t": 1797898168.6984255,

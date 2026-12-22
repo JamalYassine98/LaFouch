@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | agir pelo que entendeu: a ferramenta que o Intelecto determina faz; os estudos pela conversa; a aula 09 | work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/central/estuda.py, work/stella/escola/intelecto/base/montar-frase |
 
 ## Fila
 
