@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1221-232956-349",
+ "papel": "OFICINA",
+ "tarefa": "Rode, da raiz do projeto do PC (casa.raiz(), a que o plantao usa e que ja esta no commit 9cc35efc5 ou mais novo; confira com grep recusou work/stella/escola/professor.py), exatamente este python3 e mais nada, e responda com a saida: python3 -c \"import sys,json,os; sys.path[:0]=['work/stella','work/stella/memoria','work/stella/central']; import casa, estudo, estuda; CX=casa.pc_central(); a=json.load(open(os.path.join(CX,'aulas','stella-1221-232439-710.json'),encoding='utf-8')); print(estudo.poe_aula(a['id'],a['titulo'],a['material']), [(x['id'],x['estado']) for x in estudo.folha()]); print(estuda.folha(CX,'estudando','dono (conversa)'))\" . O que ele faz: devolve a folha do estudo o material escolar que o dono aprovou (o professor o recusou por erro nosso) e liga o estudo da folha que o dono pediu. Nao mude nenhum arquivo do projeto.",
+ "commit": "9cc35efc5e50af20625ce84a97d9e12e5306411b",
+ "quem": "OFICINA",
+ "em": "2026-12-21 23:29:56",
+ "modelo": "haiku"
+}
