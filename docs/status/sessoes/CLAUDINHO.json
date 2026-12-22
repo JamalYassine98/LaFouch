@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço da Central nova: caderno, notas, boletim de todas as matérias, tempo livre, religar",
- "arquivos": [
-  "work/esbocos/central-viva"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797910213.2149675,
+   "r": "esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono"
+  },
   {
    "t": 1797909734.1179929,
    "r": "tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela"
@@ -40,10 +42,6 @@
   {
    "t": 1797900540.5704267,
    "r": "a escada no Opus e Sonnet 5.6; falta o claude update no PC"
-  },
-  {
-   "t": 1797899823.6855922,
-   "r": "a receita: o motor ensina a fazer"
   }
  ],
  "bateria": {
