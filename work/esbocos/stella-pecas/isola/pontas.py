@@ -12,12 +12,19 @@ def solta(nome, espelha=False, sem_lua=False):
         m = np.zeros(a.shape, np.uint8); m[y - 6:y + hh + 6, x - 6:x + w + 6] = 1   # a mecha ao lado, da mesma altura, entra no lugar
         v = np.roll(c, -(w + 18), 1); g = cv2.GaussianBlur(m.astype(np.float32), (0, 0), 5)[..., None]; c = c * (1 - g) + v * g
     ys, xs = np.where(a > .5); q = np.dstack([c * a[..., None], a])[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; return q[:, ::-1] if espelha else q
-def poe(R, q, u, v, luz=(.80, .80, .84)):
-    P = chao(u, v); t = tela(P + [0, ALTURA, 0])[1]; s = (v - t) / q.shape[0]; w, h = round(q.shape[1] * s), round(q.shape[0] * s); g = cv2.resize(q, (w, h), interpolation=cv2.INTER_AREA); x, y = round(u - w / 2), round(v - h)
+def poe(R, q, u, v, luz=(.80, .80, .84), alto=None):
+    P = chao(u, v); t = tela(P + [0, ALTURA, 0])[1]; s = (alto or v - t) / q.shape[0]; w, h = round(q.shape[1] * s), round(q.shape[0] * s); g = cv2.resize(q, (w, h), interpolation=cv2.INTER_AREA); x, y = round(u - w / 2), round(v - h)
     so = np.zeros(R.shape[:2], np.float32); cv2.ellipse(so, (int(u), int(v - 8)), (int(w * .32), int(w * .1)), 12, 0, 360, 1., -1); so = cv2.GaussianBlur(so, (0, 0), 8) * .5; R = R * (1 - so[..., None])
     r = R[y:y + h, x:x + w]; k = np.array(luz, np.float32) * np.linspace(1.04, .93, h, dtype=np.float32)[:, None, None]; g = g[:r.shape[0]]; k = k[:r.shape[0]]; r[:] = r * (1 - g[..., 3:]) + g[..., :3] * k; print(h, 'px', (x, y)); return R
 def janela(R, x, y, larg): return cv2.resize(R[y:y + round(larg * 9 / 16), x:x + larg].clip(0, 255).astype(np.uint8), (1920, 1080), interpolation=cv2.INTER_LANCZOS4)
+def sentada(q=150):   # ela sentada no chao, recortada da cena da televisao (a placa ja isolou)
+    v = cv2.VideoCapture(str(D / 'cenas/tv.mp4')); v.set(cv2.CAP_PROP_POS_FRAMES, q); f = v.read()[1].astype(np.float32); a = np.clip((np.load(A / 'silhueta-tv.npz')['s'][q].astype(np.float32) / 255 - .42) / .4, 0, 1); a = cv2.GaussianBlur(a, (3, 3), 0)
+    ys, xs = np.where(a > .5); return np.dstack([f * a[..., None], a])[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+def poe_sentada(R, q, u, v):
+    P = chao(u, v); h = v - tela(P + [0, ALTURA, 0])[1]; s = h * .196 / 138; q = cv2.resize(q, None, fx=s, fy=s, interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC); alt = q.shape[0]
+    return poe(R, q, u, v, luz=(1., 1., 1.), alto=alt)
 if __name__ == '__main__':
-    R = cv2.imread(str(D / 'cenarios/estrelas.png')).astype(np.float32); J = (420, 236, 1184)
-    cv2.imwrite(str(D / 'cenarios/estrelas-comeco.png'), janela(poe(R, solta('direita34'), 640, 770), *J))
-    cv2.imwrite(str(D / 'cenarios/estrelas-fim.png'), janela(poe(R, solta('costas34', True, True), 1240, 735), *J))
+    J = (420, 236, 1184); V = cv2.imread(str(D / 'cenarios/estrelas.png')).astype(np.float32)
+    def grava(n, R): cv2.imwrite(str(D / 'cenarios' / (n + '.png')), janela(R, *J))
+    grava('estrelas-comeco', poe(V, solta('direita34'), 640, 770)); grava('estrelas-fim', poe(V, solta('costas34', True, True), 1240, 735))
+    grava('alegria-comeco', poe(V, solta('frente'), 1010, 640)); grava('alegria-fim', poe_sentada(V, sentada(), 900, 815))
