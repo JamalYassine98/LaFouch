@@ -24,56 +24,59 @@ Am=np.clip(bl(cv2.erode(am,k(1)).astype(f32),1.8),0,1)
 # O BRACO COMO NO VIDEO ORIGINAL (dono 22/12 02:57): nao estica; GIRA no cotovelo (escondido atras do cabelo) e a manga desliza por tras dele; no punho, a mao gira pouco
 alem=hX>694; ex=np.where(alem,694+(hX-694)*.27,hX)+qx;   # a manga continua, lisa, por baixo do cabelo
 M=cv2.remap(M,ex.astype(f32),(hY+qy).astype(f32),cv2.INTER_LINEAR); Am=np.where(alem,cv2.remap(Am,ex.astype(f32),(hY+qy).astype(f32),cv2.INTER_LINEAR),Am)*(hX<830)
-COT=np.array([1010.,655.]); PUNHO=np.array([585.,425.]); PT=np.array([304.,492.]); EIXO=(PT-COT)/np.hypot(*(PT-COT)); LADO=np.array([-EIXO[1],EIXO[0]]); LG=np.hypot(*(PT-COT))
-def gira(x,y,c,g): k0,k1=np.cos(g),np.sin(g); return c[0]+(x-c[0])*k0+(y-c[1])*k1,c[1]-(x-c[0])*k1+(y-c[1])*k0   # de onde vem o ponto, desfazendo o giro g em volta de c
-def braco(alvo,alto,trem):
-    fi=.17*alto+trem; r_=PT-PUNHO; p0=PUNHO+[r_[0]*math.cos(fi)-r_[1]*math.sin(fi),r_[0]*math.sin(fi)+r_[1]*math.cos(fi)]   # a ponta depois do giro do punho
-    d=np.array(alvo)-p0; g=float(d@LADO)/LG; q=COT+[ (p0-COT)[0]*math.cos(g)-(p0-COT)[1]*math.sin(g),(p0-COT)[0]*math.sin(g)+(p0-COT)[1]*math.cos(g)]; e=np.array(alvo)-q
-    x,y=gira(hX-e[0],hY-e[1],COT,g); w_=1-sm(500,640,x); x2,y2=gira(x,y,PUNHO,fi*w_); return (x2+qx).astype(f32),(y2+qy).astype(f32)
+# MEDIDO no stella-anotando.mp4 (a ponta, a mao e a manga, quadro a quadro): a ponta anda 10, a mao 8, a manga 5 - o braco acompanha cada vez menos ate
+# o cotovelo, a 675 pontos da ponta. No ar, a mao sobe com o punho e o lapis deita.
+PT=np.array([304.,492.]); PUNHO=np.array([585.,425.]); BR=np.array([.965,-.262]); COTOVELO=675.
+def braco(alvo,alto):
+    fi=.26*alto; r_=PT-PUNHO; d=np.array(alvo)-PUNHO-[r_[0]*math.cos(fi)-r_[1]*math.sin(fi),r_[0]*math.sin(fi)+r_[1]*math.cos(fi)]; x,y=hX,hY
+    for _ in range(3): w_=np.clip(1-((x-PT[0])*BR[0]+(y-PT[1])*BR[1])/COTOVELO,0,1); x,y=hX-d[0]*w_,hY-d[1]*w_
+    g=fi*(1-sm(500,650,x)); k0,k1=np.cos(g),np.sin(g); u,v=x-PUNHO[0],y-PUNHO[1]; return (PUNHO[0]+u*k0+v*k1+qx).astype(f32),(PUNHO[1]-u*k1+v*k0+qy).astype(f32)
 # --- a pagina: u anda na linha, v desce a pagina; a ponta do lapis na pintura esta em (304,492)
 pag=lambda u,v:(140+290*u+310*v,428-125*u+245*v-20*math.sin(math.pi*min(1,max(0,u)))*.45); PONTA=(304,492)
-rng=np.random.RandomState(11); LIN=[]; t=.7
-FEITAS=[]   # o que ja estava escrito no alto da pagina, como na pintura
+rng=np.random.RandomState(11); NOAR=(62,-150)
 def palavras(u,fim):
     pal=[]
-    while u<fim-.04: c=rng.uniform(.06,.13); pal.append((u,min(u+c,fim+.02))); u+=c+.026
+    while u<fim-.04: c=rng.uniform(.06,.13); pal.append((u,min(u+c,fim+.02))); u+=c+.03
     return pal
-for v,fim in((.075,.52),(.145,.47),(.215,.50)): FEITAS.append((v,palavras(.07,fim)))
+def risco(v,u): x,y=pag(u,v); q=u*165+v*40; s_=.7+.3*math.sin(u*47+v*13); return x+2.6*math.sin(q+1.2),y+5.2*s_*math.sin(q)-1.8*math.sin(q*.5+v*9)   # letra corrida: sobe, desce e volta um pouco
+FEITAS=[(v,palavras(.07,fim)) for v,fim in((.075,.52),(.145,.47),(.215,.50))]   # o que ja estava no alto da pagina, como na pintura
+# o roteiro: (de, ate, o que, dados) - escreve uma palavra, pula para a outra, volta a linha com a mao no ar, para e olha o quadro
+R_=[]; t=.5; PAUSA=None; ult=None; PAL=[]
+def poe(dur,tipo,*x):
+    global t; R_.append((t,t+dur,tipo,x)); t+=dur
 for i,(v,fim) in enumerate([(.285,.47),(.355,.50),(.425,.43),(.495,.47)]):
-    if i==2: t+=3.1   # para e olha o quadro
-    pal=palavras(.13,fim); dur=3.3*(fim/.47); LIN.append((t,t+dur,v,pal,fim)); t+=dur+.62
-PAUSA=(LIN[1][1]+.3,LIN[2][0]-.35)
-def risco(v,u): return pag(u,v+.013*math.sin(u*165+v*40)+.009*math.sin(u*71+v*9))
+    for j,(x,y) in enumerate(palavras(.13,fim)):
+        alvo=risco(v,x)
+        if ult is not None:
+            if j: poe(.15,'pula',ult,alvo,.10)
+            elif i==2: t0=t; poe(.42,'sobe',ult); poe(2.3,'para',ult); poe(.55,'desce',ult,alvo); PAUSA=(t0+.1,t-.35)
+            else: poe(.62,'pula',ult,alvo,.62)
+        d=(y-x)*9.5; PAL.append((t,t+d,v,x,y)); poe(d,'escreve',v,x,y); ult=risco(v,y)
+poe(.42,'sobe',ult); poe(9,'para',ult)
 def onde(t):
-    """(a ponta do lapis, levantado 0-1): escreve palavra por palavra, levanta entre elas e volta para a linha de baixo"""
-    ant=None
-    for (t0,t1,v,pal,fim) in LIN:
-        if t<t0:
-            if ant is None: ini=pag(.16,.33); k_=sm(0,t0,t)
-            else: ini=risco(ant[2],ant[3][-1][1]); k_=sm(max(ant[1],t0-.62),t0,t)
-            f=risco(v,pal[0][0]); return (ini[0]+(f[0]-ini[0])*k_,ini[1]+(f[1]-ini[1])*k_),math.sin(math.pi*k_)*.85+(.75*(1-k_)*sm(ant[1],ant[1]+.5,t) if ant and t0-ant[1]>1 else 0)
-        if t<=t1:
-            u=pal[0][0]+(pal[-1][1]-pal[0][0])*(t-t0)/(t1-t0); no=any(x<=u<=y for x,y in pal); return risco(v,u),0. if no else .35
-        ant=(t0,t1,v,pal,fim)
-    e=risco(ant[2],ant[3][-1][1]); k_=sm(ant[1],ant[1]+.8,t); return (e[0]+14*k_,e[1]-6*k_),.7*k_
+    """(a ponta do lapis, o quanto a mao esta no ar: 0 a 1)"""
+    if t<R_[0][0]: return risco(*R_[0][3][:2]),0.
+    a,b,tipo,x=next(r for r in R_ if t<=r[1]); k_=(t-a)/(b-a); e=sm(0,1,k_)
+    if tipo=='escreve': v,u0,u1=x; k_=.75*k_+.25*e; return risco(v,u0+(u1-u0)*k_),0.
+    if tipo=='pula': al=x[2]*math.sin(math.pi*e)**.8; p=[p0+(p1-p0)*e for p0,p1 in zip(*x[:2])]; return p,al
+    if tipo=='sobe': return x[0],.72*e
+    if tipo=='para': return x[0],.72+.03*math.sin(1.7*(t-a))
+    return [p0+(p1-p0)*e for p0,p1 in zip(*x)],.72*(1-e)
 def quadro(t):
     f=o.astype(f32).copy(); v=2*math.pi*t/T; Q.folhas(f,v)
     # 1) o que ela ja escreveu
     ink=np.zeros((hh*R,hw*R),np.uint8)
-    for (t0,t1,lv,pal) in [(-2,-1,*x) for x in FEITAS]+[l[:4] for l in LIN]:
+    for t0,t1,lv,x,y in [(-2,-1,lv,x,y) for lv,p_ in FEITAS for x,y in p_]+PAL:
         if t<=t0: break
-        ug=pal[0][0]+(pal[-1][1]-pal[0][0])*min(1,(t-t0)/(t1-t0))
-        for x,y in pal:
-            if x>=ug: break
-            p=np.array([risco(lv,z) for z in np.arange(x,min(y,ug)+.002,.004)]); cv2.polylines(ink,[np.int32((p+[qx,qy])*16)],False,255,4,cv2.LINE_AA,4)
+        e=min(1,(t-t0)/(t1-t0)); e=.75*e+.25*sm(0,1,e); p=np.array([risco(lv,z) for z in np.arange(x,x+(y-x)*e+.002,.003)]); cv2.polylines(ink,[np.int32((p+[qx,qy])*16)],False,255,4,cv2.LINE_AA,4)
     ink=cv2.resize(ink,(hw,hh),interpolation=cv2.INTER_AREA).astype(f32)[...,None]/255*.6; g=f[hy:hy+hh,hx:hx+hw]; g[:]=g*(1-ink)+np.array([112,122,140],f32)*ink
     # 2) a mao: vai para onde a ponta do lapis esta; o punho acompanha menos, porque o cotovelo fica atras do cabelo
-    (px,py),alto=onde(t); mx,my=braco((px,py-16*alto),alto,.022*math.sin(11*t)*(alto<.1)); a1=cv2.remap(Am,mx,my,cv2.INTER_CUBIC,borderValue=0).clip(0,1); m1=cv2.remap(M,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
-    so=cv2.warpAffine(bl(cv2.resize(a1,(hw,hh),interpolation=cv2.INTER_AREA),1.8),np.float32([[1,0,1.2+alto],[0,1,2.6+1.5*alto]]),(hw,hh))[...,None]; g[:]=g*(1-so*np.array([.36,.31,.27],f32))
+    (px,py),alto=onde(t); mx,my=braco((px+NOAR[0]*alto,py+NOAR[1]*alto),alto); a1=cv2.remap(Am,mx,my,cv2.INTER_CUBIC,borderValue=0).clip(0,1); m1=cv2.remap(M,mx,my,cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    so=cv2.warpAffine(bl(cv2.resize(a1,(hw,hh),interpolation=cv2.INTER_AREA),1.8+2.4*alto),np.float32([[1,0,1.2+3*alto],[0,1,2.6+15*alto]]),(hw,hh))[...,None]; g[:]=g*(1-so*(1-.45*min(1,alto))*np.array([.36,.31,.27],f32))
     pre=cv2.resize(m1*a1[...,None],(hw,hh),interpolation=cv2.INTER_AREA); ap=cv2.resize(a1,(hw,hh),interpolation=cv2.INTER_AREA)[...,None]; mao=(hx,hy,pre,ap)
     # 3) ela, por cima da mao: respira, acompanha a escrita com a cabeca e, na pausa, levanta o rosto para o quadro
     r=math.sin(5*v); olha=sm(PAUSA[0],PAUSA[0]+.9,t)*(1-sm(PAUSA[1]-.8,PAUSA[1]+.1,t)); vira=.052*olha+(1-olha)*(-.004+.008*(px-330)/120)+.003*math.sin(3*v)
-    dY=-3.6*wt*r-1.5*wp*math.sin(5*v-.7)+(X-430)*vira*wp; dX=-(Y-560)*vira*wp+wc*(5*np.sin(3*v-Y/170)+2.6*np.sin(7*v-Y/95+1)-60*(vira-.0)*.22)+wt*1.2*math.sin(2*v)
+    dY=-3.6*wt*r-1.5*wp*math.sin(5*v-.7)+(X-430)*vira*wp; dX=-(Y-560)*vira*wp+wc*(2.4*np.sin(3*v-Y/170)+1.1*np.sin(7*v-Y/95+1)-60*(vira-.0)*.22)+wt*1.2*math.sin(2*v)
     mv=lambda i:cv2.remap(i,(xx-dX).astype(f32),(yy-dY).astype(f32),cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); A2=np.clip(mv(A),0,1); C2=mv(C)
     z=f[Y0:Y0+h,X0:X0+w]; tr1=cv2.resize(tr,(w,h),interpolation=cv2.INTER_AREA)[...,None]; TRm=cv2.resize(TR,(w,h),interpolation=cv2.INTER_AREA); z=z*(1-tr1)+(TRm+(z-o[Y0:Y0+h,X0:X0+w])*(1-cv2.resize(a.astype(f32),(w,h),interpolation=cv2.INTER_AREA)[...,None]))*tr1
     f[Y0:Y0+h,X0:X0+w]=z; g=f[hy:hy+hh,hx:hx+hw]; g[:]=g*(1-ap)+pre; z=f[Y0:Y0+h,X0:X0+w]

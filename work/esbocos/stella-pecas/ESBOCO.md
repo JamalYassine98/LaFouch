@@ -30,3 +30,5 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   `stella-anotando.mp4` — não estica: gira no cotovelo, a manga desliza por trás do cabelo; no fim da linha o punho sobe e o lápis deita um pouco;
   escreve num trecho curto da página, com as linhas de cima já escritas. REGRA para as outras cenas: o vídeo aprovado é a referência do MOVIMENTO,
   a pintura original é a referência da ARTE.
+- "UM POUCO SOLTO" (dono 22/12 03:02): medido no vídeo original — a ponta anda 10, a mão 8, a manga 5; a ponta sobe e desce a cada letra; no ar a
+  mão sobe bem mais e o lápis deita. `mesa.py` usa essas medidas (`braco`, `risco`, `onde`: escreve palavra por palavra). O cabelo balança a metade.
