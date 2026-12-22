@@ -1,7 +1,15 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "terminar o como fez aprovado (21/12 18:53): a receita aceita um programa — o que já existe ou o que o motor fez —, só o que lê roda sozinho; e a fresta (as falas inteiras, a resposta do tamanho do pedido)",
+ "arquivos": [
+  "work/stella/central/ponte_stella.py",
+  "work/stella/central/trabalho.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1797901419.119583,
