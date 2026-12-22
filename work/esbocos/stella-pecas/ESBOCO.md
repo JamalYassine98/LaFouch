@@ -19,3 +19,7 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   base → ela já pintada no quarto (`desenhos/no-quarto-janela.png`, 0 crédito). Recusado: pintar a luz e o cabelo por código ("parece plastico").
 - O ARO (`aro.py`): medido ponto a ponto na base — fio creme fino, mais largo que a cabeça; na volta: rosa, dourada, dourada, branca, rosa, dourada.
 - A luz vem pintada para o lugar: um desenho por canto (janela, mesa, planta, tapete, cama) e um neutro para andar.
+- A POSIÇÃO E O ÂNGULO DA REFERÊNCIA (ideia do dono 22/12 02:40): a cena parte da própria pintura original (`desenhos/original-na-janela.png`; o
+  Flow só tirou o aro pintado: `desenhos/original-sem-aro.png`). `viva.py` só MEXE o que está pintado: respiração, cabelo, cabeça, saia, folhas,
+  estrelas, poeira na luz; o aro gira. 16 s, volta ao começo sem trava (`telas/viva-na-janela.mp4`). Vale igual para as outras nove cenas.
+  Ela em pé no meio do quarto (`no-quarto-janela.png`) fica para o andar: as pernas saíram 7% mais curtas que as da original (medido 02:40).
