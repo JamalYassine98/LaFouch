@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a Stella em 3D no quarto de hoje (só ela, parada, lado a lado) | work/esbocos/stella-3d |
+| CLAUDINHO | esboço: a Stella viva (2.5D) — a cena anotando na mesa | work/esbocos/stella-pecas |
 
 ## Fila
 
