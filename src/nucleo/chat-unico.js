@@ -59,12 +59,17 @@
   }
   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
+  function chatAulaManda(aula) {   // a ordem "aprovar" vai ao PC → o pedido, ou '' (a nuvem recusou). Do cartão e do Material de estudo (stella-caderno.js)
+    var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6);
+    return stellaPede(id, { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'aprovar a aula da Stella' },
+      estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: 'aula' }, faz: { stringValue: String(aula) } } } } }).then(function (ok) { return ok ? id : ''; });
+  }
   function chatAula(m) {
     var a = m.aula, li = function (L) { return '<ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>'; };
     CHAT.abre(false);   // a ordem das camadas é uma só: a conversa sai, a janela de baixo abre; fechou a janela, a conversa volta ao mesmo ponto
     lfJanela({ titulo: 'Aula da Stella', cls: 'cvAulaJn', aoFechar: function () { CHAT_AULA_JN = null; CHAT.abre(true); chatDesenha(); }, monta: function (c, api) {
-      api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>Jeitos de dizer</b>' + li(a.jeitos) + '<b>Respostas</b>' + li(a.respostas) +
-        (a.estado === 'aprovada' ? '<p class="hint">Aprovada. Está na memória.</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
+      api.corpo.innerHTML = '<div class="cvAulaC"><b>' + esc(a.titulo) + '</b><p class="hint">' + esc(a.situacao) + '</p><p class="hint">Quem responde: ' + esc(a.quem) + '</p><b>' + (a.material ? 'As perguntas novas da prova' : 'Jeitos de dizer') + '</b>' + li(a.jeitos) + '<b>' + (a.material ? 'O que ela ensina' : 'Respostas') + '</b>' + li(a.respostas) +
+        (a.estado === 'aprovada' ? '<p class="hint">' + (a.material ? 'Aprovado. Foi para a folha: ela estuda quando o senhor mandar.' : 'Aprovada. Está na memória.') + '</p>' : '<button type="button" class="go" data-aprova>Aprovar aula</button><p class="hint">Para mudar algo, feche e peça à Stella na conversa.</p>') + '</div>';
       var b = api.corpo.querySelector('[data-aprova]');
       // APROVAR = a ordem vai ao PC (a caixa da Stella: acao 'controle', {que: 'aula', faz: o id do rascunho}) e a tela só muda quando ELE confirma
       // que a aula entrou na memória (o pedido "feito" — chatAulaEspera); a nuvem recusou ou o PC falhou = o aviso de erro e o cartão fica rascunho
@@ -72,12 +77,10 @@
       if (b && a.pedido) { b.disabled = true; b.textContent = 'Aprovando…'; }   // a ordem já foi (a janela reaberta enquanto o PC não confirmou)
       if (b) b.onclick = function () {
         if (!a.id) return lfToast('Este rascunho não tem como ser aprovado: peça a aula de novo à Stella.', 'erro');
-        var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6);
         b.disabled = true; b.textContent = 'Aprovando…';
-        stellaPede(id, { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'aprovar a aula da Stella' },
-          estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: 'aula' }, faz: { stringValue: String(a.id) } } } } })
-          .then(function (ok) {
-            if (!ok) { b.disabled = false; b.textContent = 'Aprovar aula'; return lfToast('Não deu para mandar a ordem ao PC.', 'erro'); }
+        chatAulaManda(a.id)
+          .then(function (id) {
+            if (!id) { b.disabled = false; b.textContent = 'Aprovar aula'; return lfToast('Não deu para mandar a ordem ao PC.', 'erro'); }
             a.pedido = id; saveSoon(); chatAulaEspera(a);   // a aula guarda o pedido dela: fechar a janela ou o app não perde a confirmação
           });
       };
@@ -89,7 +92,7 @@
     var disse = false, jn = function () { return CHAT_AULA_JN && CHAT_AULA_JN.a === a ? CHAT_AULA_JN : null; };
     pedidoEspera(a.pedido, function (p) {
       var J = jn();
-      if (p.est === 'feito') { a.estado = 'aprovada'; delete a.pedido; saveSoon(); if (J) J.api.fecha(true); else chatDesenha(); return lfToast('Aula aprovada: está na memória', 'ok'); }
+      if (p.est === 'feito') { a.estado = 'aprovada'; delete a.pedido; saveSoon(); if (J) J.api.fecha(true); else chatDesenha(); return lfToast(a.material ? 'Aprovado: está na folha' : 'Aula aprovada: está na memória', 'ok'); }
       if (p.est === 'falhou' || p.est === 'sumiu') { delete a.pedido; saveSoon(); if (J && J.b) { J.b.disabled = false; J.b.textContent = 'Aprovar aula'; } return lfToast('O PC não conseguiu guardar a aula.', 'erro'); }
       if (p.est === 'novo' && p.pc === false && !disse) { disse = true; lfToast('O PC está desligado: a aula entra quando ele ligar.'); }
     });

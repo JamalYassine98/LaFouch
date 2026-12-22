@@ -3145,13 +3145,13 @@ p.cpE{margin:0 0 8px;font-size:14px}
 
 /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
+html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbol],html[data-view=stcad],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbol] body,html[data-view=stcad] body,html[data-view=stmat] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
 /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
 html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
 html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima da cena (o globo e a mesa da Stella são uma camada só embaixo) */   /* a lista é semBarra() (40-formatos-venda) */
 html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
-html[data-view=central],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+html[data-view=central],html[data-view=stbol],html[data-view=stcad],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
 .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
 .ctLados{display:flex;gap:8px;margin:16px 0 8px}
 /* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
@@ -3495,9 +3495,32 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .stHolo.lema{align-items:center;text-align:center;color:#f1d79a;text-shadow:0 0 8px rgba(240,205,130,.9),0 0 24px rgba(235,190,100,.5)}.stHolo.lema i{font-size:38px;line-height:52px}
 .stCur{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-left:8px;box-shadow:0 0 12px 4px rgba(150,225,255,.95)}
 .stLema{color:#e6c98a}
-.stRobo{display:flex;align-items:center;gap:8px;flex:none;font-size:13px;color:var(--mute)}.stRobo img{width:24px;height:24px;border-radius:50%;object-fit:cover}
-.stBar{display:block;height:2px;margin:8px 0;background:var(--line)}.stBar i{display:block;height:100%;background:var(--accent)}
-.stBol{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;padding:24px 0 0}.stBol b{grid-column:1/-1;font-size:15px;font-weight:600;margin-bottom:8px}
-.stBol div{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;font-size:14px;border-bottom:1px solid var(--line)}.stBol span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.stBol em{flex:none;font-style:normal;font-variant-numeric:tabular-nums;color:var(--mute)}
-.stDiz{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;border-bottom:1px solid var(--line)}.stDiz b{font-size:16px;font-weight:600}
-.stAula{padding:16px 0 0}.stAula b{display:block;font-size:15px;font-weight:600}.stAula small{display:block;font-size:13px;line-height:18px;color:var(--mute)}.stAula b+small{margin-top:8px}
+
+/* ===== A CENTRAL VIVA: o que ela faz, a conta e o CADERNO (o do quarto dela: papel creme, capa de couro) ===== */
+@font-face{font-family:"Lápis da Stella";src:url(img/stella/letra/lapis.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Tinta da Stella";src:url(img/stella/letra/tinta.woff2) format("woff2");font-weight:700;font-display:swap}
+.stDiz{padding:16px 0 0}.stDiz b{display:block;font-size:17px;line-height:24px;font-weight:600}.stDiz small{display:block;font-size:13.5px;line-height:20px;color:var(--mute)}
+.stConta{display:flex;align-items:baseline;gap:16px;margin-top:8px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.stConta button{background:none;border:0;padding:0;margin:-8px 0;min-height:44px;font:inherit;cursor:pointer}.stConta b{font-size:22px;font-weight:600}.stConta span:last-child{margin-left:auto}.stConta .ok{color:var(--ok)}.stConta .mau{color:var(--bad)}
+.stBar{display:flex;height:3px;margin:8px 0 0;background:var(--line);border-radius:2px;overflow:hidden}.stBar i{display:block;height:100%}.stBar .ok{background:var(--ok)}.stBar .mau{background:var(--bad)}
+.stAntes{margin:8px 0 0;font-size:13.5px;line-height:20px;color:var(--mute)}
+.cdL{position:relative;margin:16px 4px 24px;height:clamp(224px,calc(100dvh - 582px),420px);display:flex;perspective:1500px;touch-action:pan-y}.cdTds .cdL{height:calc(100dvh - 264px);margin-top:8px}
+.cdCapa{position:absolute;inset:-4px -6px -8px;border-radius:7px 10px 10px 7px;background:linear-gradient(160deg,#7a5636,#4b321e);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.cdLado{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#d8c9a6,#efe3c6 55%,#a8956d);border-radius:4px 0 0 4px}
+.cdFl,.cdPg{border-radius:1px 7px 7px 1px}.cdFl{position:absolute;left:14px;right:0;top:0;bottom:0;background:#dccfae;border-right:1px solid #b7a67f;border-bottom:1px solid #b7a67f}.cdFl.a{transform:translate(3px,4px)}.cdFl.b{transform:translate(1.5px,2px)}
+.cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 29px,rgba(92,112,150,.15) 29px 30px),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden}.cdIn{visibility:hidden}
+.cdPe{position:absolute;z-index:3;left:14px;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#75623b;font-variant-numeric:tabular-nums}.cdPe button{min-width:56px;height:44px;background:none;border:0;padding:0;font:inherit;font-size:24px;color:#75623b;cursor:pointer}.cdPe button:disabled{opacity:.25}.cdPe .cdVivo{font-size:13.5px;font-weight:600;color:#1d2b57}
+.cdPg p{margin:0}.cdPg small{display:block;font-size:12.5px;line-height:16px;font-weight:600;color:#75623b}
+.cdQ{font-size:calc(17px*var(--k,1));line-height:calc(22px*var(--k,1));font-weight:600;color:#26262f;padding-top:4px}
+.cdLp{font:500 calc(21px*var(--k,1))/calc(23px*var(--k,1)) "Lápis da Stella",cursive;color:#6b6659;padding-top:8px}
+.cdTt{font:700 calc(26px*var(--k,1))/calc(28px*var(--k,1)) "Tinta da Stella",cursive;color:#1d2b57;padding-top:8px}
+.cdTt.x span:first-child{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px;opacity:.6}
+.cdFz{display:inline-block;font-size:13.5px;line-height:20px;font-weight:600;margin-top:8px!important;padding:2px 12px;border-radius:12px;border:1px solid}.cdFz.ok{color:#17633b}.cdFz.mau{color:#a32d20}
+.cdCt{font:700 calc(24px*var(--k,1))/calc(26px*var(--k,1)) "Tinta da Stella",cursive;color:#17633b;padding-top:8px}
+.stPonta{position:absolute;margin-top:4px;width:3px;height:18px;margin-left:2px;border-radius:2px;background:#94683a;transform:rotate(24deg)}
+.cdLug .nvL{min-height:56px;padding:8px 0}.cdAv{color:var(--accent)!important}
+.cdMt{border-bottom:1px solid var(--line)}.cdMt summary,.cdMt.vz{display:flex;align-items:center;gap:12px;min-height:56px;list-style:none;cursor:pointer}.cdMt summary::-webkit-details-marker{display:none}
+.cdMt summary>span:first-child,.cdMt.vz span{flex:1;min-width:0;font-size:16px}.cdMt .dbSt{flex:none;margin:0}.cdMt em{display:block;font-style:normal;font-size:13px;line-height:18px;color:var(--mute)}.cdMt small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.cdMt summary b{min-width:32px;text-align:right;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.cdMt .ok{color:var(--ok)}.cdMt .mau{color:var(--warn)}.cdMt.vz{cursor:default}.cdMt.vz span{color:var(--mute)}
+.cdMt>div{display:flex;align-items:baseline;gap:12px;padding:8px 32px 8px 16px}.cdMt>div span{flex:1;min-width:0;font-size:14.5px;line-height:20px;color:var(--mute)}.cdMt>div b{min-width:32px;text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.cdMt[open]{padding-bottom:8px}
+.cdMat h2{font-size:22px;line-height:28px;margin:16px 0 8px}.cdMat p{margin:0;font-size:15px;line-height:22px;color:var(--mute)}
+.cdMat h3{font-size:17px;line-height:24px;margin:24px 0 4px}.cdMat p+p{margin-top:8px}.cdRg{display:flex;gap:16px;padding-top:16px}.cdRg i{flex:none;width:20px;font-style:normal;font-size:20px;line-height:24px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}.cdRg b{display:block;font-size:16px;line-height:24px}
+.stCtl>.hint+.stCtlX{margin-top:16px}.cdMat .cdMt{margin-top:16px}.cdMat .hint{margin-top:16px}.cdMat .go{margin-top:16px}
