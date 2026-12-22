@@ -135,6 +135,10 @@ def pesos_manga(x,y): e=sm(-48,48,(x-815)*uA[0]+(y-500)*uA[1]); return dict(ante
 am_=ad*sm(565.5,567,np.mgrid[0:900,0:1600][1]+np.interp(np.arange(900),[415,430,445,470,490,500],[-12,-6,-1,2,0,-6])[:,None]).astype(f32)*(np.mgrid[0:900,0:1600][1]>562)
 camada('manga',cd,am_,'antebraco',556,228,1012,556,46,34,pesos_manga,MX)
 def pesos_corpo(x,y): h=1-sm(372,418,y); r_=sm(640,815,y); return dict(cabeca=h,tronco=(1-h)*(1-r_),raiz=(1-h)*r_)
+# a blusa numa cor so: a da pintura com ela olhando para o dono, onde o ombro aparece inteiro; a emenda da manga nas costas some
+OL_=cv2.imread('desenhos/rosto/olha-para-o-dono.png').astype(f32); cab_=tira_verde(cv2.imread('desenhos/rosto/olha-verde.png'))[1]; ve_=1-bl(cv2.dilate(np.maximum(cab_,CAD),k(13)),6); ve_=ve_*sm(425,455,yq); so_corpo=ve_*(1-bl(cv2.dilate(ae,k(3)),2))*bl(cv2.erode((aq>.9).astype(f32),k(3)),2)
+tom_=[float(np.median(OL_[...,c_][so_corpo>.9])/np.median(cq[...,c_][so_corpo>.9])) for c_ in range(3)]; bl_=sm(398,415,yq)[...,None]; cq=cq*(1-bl_)+cq*np.array(tom_,f32)*bl_; w_c=bl(so_corpo,5)[...,None]; cq=cq*(1-w_c)+OL_*w_c
+w_m=(ve_*sm(640,665,xq)*bl(cv2.erode((ae>.9).astype(f32),k(2)),1.5))[...,None]; ce=ce*(1-w_m)+OL_*w_m; ae=ae*(1-sm(0,1,(xq-(700-.0*yq))/26.)*(yq>455)*(yq<650)*(xq>690)).astype(f32)
 camada('corpo',cq,aq*sm(380,392,yq),'tronco',420,60,1030,900,40,56,pesos_corpo); camada('cabeca-nua',cq,aq*(1-sm(396,408,yq)),'cabeca',560,60,960,420,24,24,lambda x,y:dict(cabeca=1-sm(372,418,y),tronco=sm(372,418,y)))
 def pesos_esq(x,y): e=sm(575,705,x-.15*(y-600)); return dict(raiz=1-e,tronco=e)
 camada('braco-esquerdo',ce,ae,'raiz',450,452,752,744,30,28,pesos_esq)
@@ -149,37 +153,48 @@ def pesos_cabelo(x,y):
 ct_=max(cv2.findContours(((np.maximum(aq,ae)>.5)&(yq>398)).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=cv2.contourArea); ct_=cv2.approxPolyDP(ct_,2.5,True)[:,0]
 slot('corpo-limite','tronco',dict(type='clipping',name='corpo-limite',vertices=[round(float(v),3) for q in ct_ for v in no_osso('tronco',*R(*q))],end='s-sombra-rosto',color='#ffffff'))
 sc_=bl(cv2.warpAffine(ac,np.float32([[1,0,-9],[0,1,15]]),(1600,900)),6)*.36; x0,y0,x1,y1=580,56,1030,700; slot('sombra-cabelo','cabeca',malha('sombra-cabelo',imagem('sombra-cabelo',np.zeros(((y1-y0)//2,(x1-x0)//2,3),f32)+[62,44,58],cv2.resize(sc_[y0:y1,x0:x1],((x1-x0)//2,(y1-y0)//2),interpolation=cv2.INTER_AREA)),*R(x0,y0),(x1-x0)/K_,(y1-y0)/K_,27,37,lambda X,Y:pesos_cabelo((X-R(0,0)[0])*K_,(Y-R(0,0)[1])*K_)))
-# O ROSTO (dono 22/12 08:07; mais suave, 12:03): cinco desenhos do Flow; cada marca do rosto anda numa linha curva unica pelos cinco, e as malhas se dobram por ela
+# O ROSTO (dono 22/12 08:07; mais suave, 12:03 e 12:25): sete desenhos do Flow; cada marca do rosto anda numa linha curva unica, e as malhas se dobram por ela
 le_r=lambda n:cv2.imread(f'desenhos/rosto/{n}.png').astype(f32)
 def do_rosto(n,verde): c,a=tira_verde(le_r(verde)); v_=miolo(a); return c*(1-v_)+le_r(n)*v_,a
-(cp_,ap_),(cf_,af_)=do_rosto('perfil','perfil-verde'),do_rosto('olha-para-o-dono','olha-verde'); MEIO_={n:do_rosto(n,n+'-verde') for n in('quase-perfil','quase-frente')}
+(cp_,ap_),(cf_,af_)=do_rosto('perfil','perfil-verde'),do_rosto('olha-para-o-dono','olha-verde'); MEIO_={n:do_rosto(n,n+'-verde') for n in('comeco','quase-perfil','depois-do-perfil','quase-frente')}
 def pesos_rosto(x,y): r=pesos_cabelo(x,y); m=sm(610,634,x)*(1-sm(800,842,x))*(1-sm(392,428,y)); r={b:z*(1-m) for b,z in r.items()}; r['cabeca-b']=r['cabeca-b']+m; return r
 sf_=bl(cv2.warpAffine(af_,np.float32([[1,0,-9],[0,1,15]]),(1600,900)),6)*.36; camada('sombra-rosto',np.zeros((900,1600,3),f32)+[62,44,58],sf_,'cabeca',560,56,1040,700,20,26,pesos_rosto)
 camada('cabelo',cc,ac,'cabeca',580,56,1030,668,40,54,pesos_cabelo)
-VIRADA=['cabelo','quase-perfil','perfil','quase-frente','rosto']; LUG=[0.,.26,.55,.79,1.]   # os cinco desenhos e em que altura da virada cada um esta
-for n,(c_v,a_v) in zip(VIRADA[1:],(MEIO_['quase-perfil'],(cp_,ap_),MEIO_['quase-frente'],(cf_,af_))): camada(n,c_v,a_v,'cabeca',570,50,1040,690,24,33,pesos_rosto)
+VIRADA=['cabelo','comeco','quase-perfil','perfil','depois-do-perfil','quase-frente','rosto']; LUG=[0.,.15,.33,.52,.63,.81,1.]   # os sete desenhos e em que altura da virada cada um esta
+for n,(c_v,a_v) in zip(VIRADA[1:],(MEIO_['comeco'],MEIO_['quase-perfil'],(cp_,ap_),MEIO_['depois-do-perfil'],MEIO_['quase-frente'],(cf_,af_))): camada(n,c_v,a_v,'cabeca',570,50,1040,690,20,28,pesos_rosto)
 olho_,boca_=le_r('fecha'),le_r('fala'); dif_=lambda q,x0,y0,x1,y1,e:bl(cv2.dilate(((np.abs(q-le_r('olha-para-o-dono')).max(2)>13)&(xq>x0)&(xq<x1)&(yq>y0)&(yq<y1)).astype(f32),k(e)),1.6)
 camada('olhos',olho_,dif_(olho_,612,232,805,335,3),'cabeca',600,215,820,350,16,10,lambda x,y:{'cabeca-b':1.+0*x}); camada('boca',boca_,dif_(boca_,664,328,718,386,4),'cabeca',636,320,726,396,10,10,lambda x,y:{'cabeca-b':1.+0*x})
-CABELO_=[   # a mesma marca nos cinco desenhos: de costas, quase perfil, perfil, quase de frente, de frente
- (775,62,770,64,770,62,765,62,760,62),(690,75,690,77,690,78,690,76,690,75),(640,110,640,110,640,110,637,110,635,110),(600,160,602,160,603,160,600,157,598,155),(588,205,588,205,590,205,587,205,586,205),(620,263,597,263,600,255,590,250,588,252),(860,90,860,92,860,92,855,91,850,90),(900,140,897,150,905,150,902,150,900,150),(925,230,922,230,929,230,925,230,924,230),(925,300,921,300,927,300,926,300,925,300),
- (975,400,970,400,966,400,966,400,966,400),(1008,450,998,450,998,450,1000,450,1000,450),(1028,527,1020,540,1020,540,1021,538,1022,537),(988,592,988,600,988,600,990,600,992,600),(940,632,953,640,955,640,957,640,958,640),(860,660,890,668,890,668,890,668,890,668),(805,648,850,660,850,658,850,658,850,658),(780,625,825,638,820,638,824,638,825,638),(710,580,763,602,765,598,765,597,765,598),(705,490,752,490,768,490,775,490,776,490),(730,430,762,430,785,430,793,430,795,430),
- (687,217,716,221,768,220,806,222,832,225),(722,210,749,206,806,207,839,212,862,214),(636,478,643,478,648,475,653,470,655,468),(700,440,725,440,745,440,765,440,775,440),(653,300,705,300,745,300,775,308,790,312),(655,390,718,390,758,390,786,390,802,390),(800,300,820,300,850,300,868,300,880,300),(850,430,868,430,880,430,887,430,890,430),(860,540,885,545,890,545,890,545,890,545),
- *[(x,y)*5 for x in(440,1180) for y in(-40,200,450,800)]]
+CABELO_=[   # a mesma marca nos sete desenhos: de costas, comeco, quase perfil, perfil, depois do perfil, quase de frente, de frente
+ (775,62,768,64,770,64,770,62,768,63,765,62,760,62),(690,75,685,85,690,77,690,78,690,78,690,76,690,75),(640,110,640,112,640,110,640,110,640,110,637,110,635,110),(600,160,600,165,602,160,603,160,602,160,600,157,598,155),
+ (588,205,585,205,588,205,590,205,587,205,587,205,586,205),(620,263,607,260,597,263,600,255,595,258,590,250,588,252),(860,90,860,90,860,92,860,92,860,92,855,91,850,90),(900,140,900,140,897,150,905,150,903,150,902,150,900,150),
+ (925,230,926,230,922,230,929,230,927,230,925,230,924,230),(925,300,925,290,921,300,927,300,926,300,926,300,925,300),(975,400,980,390,970,400,966,400,968,400,966,400,966,400),(1008,450,1003,450,998,450,998,450,1000,450,1000,450,1000,450),
+ (1028,527,1023,527,1020,540,1020,540,1021,538,1021,538,1022,537),(988,592,990,588,988,600,988,600,990,600,990,600,992,600),(940,632,943,630,953,640,955,640,956,640,957,640,958,640),(860,660,863,660,890,668,890,668,890,668,890,668,890,668),
+ (805,648,808,647,850,660,850,658,852,660,850,658,850,658),(780,625,780,625,825,638,820,638,824,638,824,638,825,638),(710,580,713,580,763,602,765,598,766,598,765,597,765,598),(705,490,716,490,752,490,768,490,770,490,775,490,776,490),
+ (730,430,728,430,762,430,785,430,790,430,793,430,795,430),(687,217,718,216,716,221,768,220,776,219,806,222,832,225),(722,210,755,206,749,206,806,207,814,206,839,212,862,214),(636,478,638,480,643,478,648,475,647,477,653,470,655,468),
+ (700,440,702,440,725,440,745,440,748,440,765,440,775,440),(653,300,683,300,705,300,745,300,755,305,775,308,790,312),(655,390,672,390,718,390,758,390,768,390,786,390,802,390),(800,300,808,300,820,300,850,300,855,300,868,300,880,300),
+ (850,430,855,430,868,430,880,430,883,430,887,430,890,430),(860,540,862,540,885,545,890,545,890,545,890,545,890,545),
+ *[(x,y)*7 for x in(440,1180) for y in(-40,200,450,800)]]
 FACE_=[   # orelha, olho de ca (meio e canto), sobrancelha, nariz, boca (dois cantos), queixo, olho de la, mecha de la: de costas nao aparecem
- (688,315,755,312,800,316,827,320,840,325),(638,293,655,292,682,285,722,290,752,297),(658,289,678,288,710,288,758,298,785,305),(626,243,645,243,683,232,724,235,752,240),(610,320,613,320,610,305,637,316,663,318),(634,364,640,364,636,352,650,351,664,352),(642,362,650,362,657,352,680,355,695,359),(655,398,660,400,645,391,665,393,704,397),(622,272,623,272,628,268,638,272,650,272),(618,350,620,350,620,350,588,370,585,370),(640,440,640,440,640,440,615,475,612,475)]
-MARCAS=np.array(CABELO_+FACE_,float).reshape(-1,5,2)
-from scipy.interpolate import RBFInterpolator,PchipInterpolator
-marca_em=PchipInterpolator(LUG,MARCAS,axis=1)   # onde cada marca esta em qualquer altura da virada
-def dobra(slot_,quem,alt):   # quanto cada no da malha do desenho 'quem' anda para ficar na altura 'alt' da virada (na conta de cada osso)
-    at=ANEXOS['s-'+slot_][slot_]; P=np.array(at['vertices']).reshape(-1,2)*[1,-1]+[CX,CY]; q=(P-R(0,0))*K_; u_=slice(0,len(CABELO_) if quem==0 else None); d=RBFInterpolator(MARCAS[u_,quem],(marca_em(alt)[u_]-MARCAS[u_,quem])/K_,kernel='thin_plate_spline',smoothing=2.)(q); o=[]
-    for v,w in zip(d,at['weights']):
+ (688,315,717,315,755,312,800,316,808,317,827,320,840,325),(638,293,643,288,655,292,682,285,693,286,722,290,752,297),(658,289,661,285,678,288,710,288,724,288,758,298,785,305),(626,243,637,235,645,243,683,232,690,232,724,235,752,240),
+ (610,320,606,308,613,320,610,305,613,308,637,316,663,318),(634,364,630,350,640,364,636,352,637,351,650,351,664,352),(642,362,642,350,650,362,657,352,663,352,680,355,695,359),(655,398,650,387,660,400,645,391,652,393,665,393,704,397),
+ (622,272,622,272,623,272,628,268,629,270,638,272,650,272),(618,350,618,350,620,350,620,350,612,355,588,370,585,370),(640,440,640,440,640,440,640,440,632,455,615,475,612,475)]
+MARCAS=np.array(CABELO_+FACE_,float).reshape(-1,7,2)
+from scipy.interpolate import RBFInterpolator
+_s=np.array(LUG); _B=np.stack([_s*(1-_s),_s*_s*(1-_s)],1); _r=MARCAS-(MARCAS[:,:1]+(MARCAS[:,-1:]-MARCAS[:,:1])*_s[None,:,None]); CURVA=np.linalg.lstsq(_B,_r.transpose(1,0,2).reshape(7,-1),rcond=None)[0].reshape(2,-1,2)
+marca_em=lambda a:MARCAS[:,0]+(MARCAS[:,-1]-MARCAS[:,0])*a+a*(1-a)*(CURVA[0]+CURVA[1]*a)   # uma curva so do comeco ao fim: nao para em cada desenho; os desenhos e que se ajustam a ela
+def nos_(slot_): at=ANEXOS['s-'+slot_][slot_]; return (np.array(at['vertices']).reshape(-1,2)*[1,-1]+[CX,CY]-R(0,0))*K_   # os nos da malha, na pintura grande
+def empurra_nos(slot_,d):   # d: quanto cada no anda (pontos do quarto) -> na conta de cada osso
+    o=[]
+    for v,w in zip(d,ANEXOS['s-'+slot_][slot_]['weights']):
         M_=np.zeros((2,2))
         for z in w: r=rad(W[z['bone']][2]); M_+=z['weight']*np.array([[math.cos(r),math.sin(r)],[math.sin(r),-math.cos(r)]])
         o+=[round(float(x),2) for x in np.linalg.solve(M_,v)]
     return o
+def dobra(slot_,quem,alt):   # a malha do desenho 'quem' na altura 'alt' da virada
+    u_=slice(0,len(CABELO_) if quem==0 else None); return empurra_nos(slot_,RBFInterpolator(MARCAS[u_,quem],(marca_em(alt)[u_]-MARCAS[u_,quem])/K_,kernel='thin_plate_spline',smoothing=2.)(nos_(slot_)))
 slot('cadeira','raiz',quadro_('cadeira',imagem('cadeira',SA[560:900,770:1150],CAD[560:900,770:1150]),'raiz',*R(960,730),380/K_,340/K_))
 # o aro: seis pontas, sempre
-FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=19.7
+FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=20.1
 SEM=np.zeros_like(A2); tela_=((V.h+FO)*2,V.w*2); ponto_aro=lambda X,Y:(V.X0+2+X/2,V.Y0-FO+Y/2)   # da imagem do aro para o quarto
 def solta(f):   # o que f desenha, sem fundo: a cor e o quanto cobre
     z0,z1=[f(np.full((*tela_,3),q,f32)) for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
@@ -236,6 +251,10 @@ def pega_de(n,q0,q1): # onde da para apertar o lapis sem a mao bater no copo
         g=copo_(n)+eixo(n)*p; hh=h[q0:q1+1]; c,s_=np.cos(hh),np.sin(hh); W_=g-np.stack([RP[0]*c-RP[1]*s_,RP[0]*s_+RP[1]*c],-1)
         if bate(W_,hh).max()<=0: return float(p)
     return 8.
+# ela escuta o dono: vira, olha, pisca, fala e volta ao caderno. Vira o corpo TODO (dono 12:25: "o corpo parado"): a cabeca puxa, o ombro vai atras, o cabelo chega por ultimo
+V0,V2=12.1,13.55; U0,U2=17.2,18.65; e_=lambda a,b,x=t:np.clip((x-a)/(b-a),0,1); uma=lambda u:u**3*(10-15*u+6*u*u)
+altura=lambda x:uma(e_(V0,V2,x)**.92)-uma(e_(U0,U2,x)**.92); vira=altura(t); corpo_v=lambda x:uma(e_(V0+.10,V2+.40,x)**.9)-uma(e_(U0+.10,U2+.40,x)**.9)
+giro_c=.9*np.sin(math.pi*e_(V0-.15,V0+.45))**2-5.6*corpo_v(t); sobe_c=2.4*corpo_v(t)-2.4*np.sin(math.pi*corpo_v(t))   # um nadinha para a frente antes; depois o tronco acompanha
 # a ponta no papel: a letra e o coracao mandam; no ar, a soma dos gestos
 tip=np.full((len(t),2),np.nan)
 for i,ti in enumerate(t):
@@ -255,18 +274,15 @@ for volta in range(6):
         if ti>=TC[0]: G[i]=V.coracao(min(1,(ti-TC[0])/(TC[1]-TC[0])))+16.6*r_(e[i])
     G=G+mj(fim_,fim_+.5)[:,None]*np.array([6,-12]); ext=np.hypot(*(G-G0).T); ad=np.concatenate([ext[5:],np.repeat(ext[-1],5)]); lean=suave(ad,.16)/16.   # o tronco sai um instante antes da mao
     G[:,1]-=sobe_; no_ar=solto*(1-mj(T_PEGA-.4,T_PEGA-.06)*(1-mj(T_PEGA+.08,T_PEGA+.42))); mac=np.stack([suave(G[:,k_],.07) for k_ in(0,1)],-1); G=G+(mac-G)*no_ar[:,None]; PU,a,h,br,UU=junta(G); PEG={'marrom':22.,'vermelho':pega_de('vermelho',qd(T_PEGA-.1),qd(T_PEGA+.12))}; livre=1-mj(T_PEGA-.5,T_PEGA-.08)*(1-mj(T_PEGA+.1,T_PEGA+.5)); sobe_=np.maximum(sobe_*livre,suave(cv2.dilate(np.maximum(bate(PU,h)+sobe_*0,0.).reshape(-1,1),np.ones((13,1)))[:,0],.13)*livre+sobe_*livre*.0) if volta<4 else sobe_; vx,vy=[suave(np.gradient(PU[:,k_],1/FPS),.05) for k_ in(0,1)]; dobra_=dobra0+mola(np.clip(.085*vy-.02*vx,-11,11)*solto,2.2,.6)
-    tq=np.radians(lean*.8); q_=OMBRO-QUADRIL; OM=QUADRIL+np.stack([q_[0]*np.cos(tq)+q_[1]*np.sin(tq)-lean*.6,-q_[0]*np.sin(tq)+q_[1]*np.cos(tq)-lean*.7],-1)
+    tq=np.radians(lean*.8+giro_c); q_=OMBRO-QUADRIL; OM=QUADRIL+np.stack([q_[0]*np.cos(tq)+q_[1]*np.sin(tq)-lean*.6,-q_[0]*np.sin(tq)+q_[1]*np.cos(tq)-lean*.7-sobe_c],-1)
 ar=mola(np.clip(.09*vy+.07*vx,-12,12)*solto,2.,.5); escreve=np.where((t<TB[1])|(t>TC[0]),1.,0.); vive=lambda f,p:np.sin(f*t+p)
 DD={n:mola(atras(k1*abre+k2*solto,d),2.2,.55)-atras(ar,d)*k3+.9*vive(1.9,p)*(.4+solto)+1.1*escreve*vive(8.3,p) for n,(k1,k2,k3,d,p) in {'medio':(3,1,.35,.05,0.),'anelar':(6,3,.5,.10,.7),'minimo':(9,6,.7,.15,1.4)}.items()}; DP=-mola(7*abre,2.4,.6)-.6*vive(1.6,.4)*solto
 D2={n:mola(atras(k1*abre+2*solto,.07),2.,.5)+.75*atras(DD[n]-suave(DD[n],.35),.07)-.5*atras(ar,.10+.04*i) for i,(n,k1) in enumerate((('medio',2),('anelar',6),('minimo',9)))}; DP2=mola(atras(-9*abre,.06),2.2,.5)+1.3*escreve*vive(8.3,.5)+.35*atras(ar,.05)*solto
 I0=mola(6*abre,2.4,.6)-.25*ar*solto+.8*escreve*vive(8.3,.2); I1=I1-.35*atras(ar,.05)*solto*(.3+abre)+1.5*escreve*vive(8.3,-.2); I2=I2-.45*atras(ar,.09)*solto*(.3+abre)-1.8*escreve*vive(8.3,-.6)
 res=np.sin(2*math.pi*t/3.9)
-# ela escuta o dono: vira, olha, pisca, fala e volta ao caderno
-V0,V2=12.1,13.5; U0,U2=17.2,18.6; e_=lambda a,b,x=t:np.clip((x-a)/(b-a),0,1); uma=lambda u:u**3*(10-15*u+6*u*u)   # uma curva so, do comeco ao fim: sai de mansinho e chega de mansinho
-altura=lambda x:uma(e_(V0,V2,x)**.92)-uma(e_(U0,U2,x)**.92); vira=altura(t)
 olha=suave(mj(1.45,2.1)-mj(2.35,2.8),.05)
 vira_=suave(vira,.05); fala_=np.where((t>13.95)&(t<16.2),np.clip(.18+.85*np.abs(np.sin(6.6*t+.9*np.sin(2.3*t)))*(.6+.4*np.sin(3.1*t+1)),0,1),0.)*e_(13.95,14.05)*(1-e_(16.08,16.2))
-tr=lean*.8+.25*res-1.3*mola(vira_,1.3,.7); cb=2.4*mola(atras(vira_,.04),1.7,.6)-3.2*np.sin(math.pi*np.clip(vira,0,1))*1.+1.1*suave(fala_,.1)*np.sin(3.1*t)-2.6*olha+1.5*suave(lean,.2)/3.+.35*np.sin(2*math.pi*t/3.9-.7)+suave(np.gradient(G[:,0],1/FPS),.12)*-.006
+tr=lean*.8+.25*res+giro_c; cb=-.55*giro_c+2.2*suave(atras(vira_,.05),.12)-3.4*np.sin(math.pi*np.clip(vira,0,1))+1.1*suave(fala_,.1)*np.sin(3.1*t)-2.6*olha+1.5*suave(lean,.2)/3.+.35*np.sin(2*math.pi*t/3.9-.7)+suave(np.gradient(G[:,0],1/FPS),.12)*-.006
 # ---------------------------------------------------------------- as chaves
 arr=lambda q:[dict(time=round(float(x),5),value=round(float(y),4),curve='linear') for x,y in zip(t,q)]
 def chave(b,prop,q): TL.append(dict(target='bone',id=b,property=prop,keys=arr(q)))
@@ -279,7 +295,7 @@ chave('polegar-2','rotation',BD['polegar-2']['rotation']-DP2); chave('indicador-
 chave('polegar','rotation',BD['polegar']['rotation']-DP)
 alto=(mj(1.42,1.95)-mj(6.92,7.44)+mj(fim_,fim_+.5))*1.; leva('sombra-pulso',PU[:,0]+1+2*alto,PU[:,1]+2.4+13*alto); chave('sombra-antebraco','rotation',BD['antebraco']['rotation']-deg(a)); chave('sombra-mao','rotation',BD['mao']['rotation']-deg(h))
 cor=lambda q:'#ffffff%02x'%int(q); TL.append(dict(target='slot',id='s-sombra',property='color',keys=[dict(time=float(x),value=cor(105-45*q),curve='linear') for x,q in zip(t[::3],alto[::3])]))
-chave('tronco','rotation',BD['tronco']['rotation']+tr); chave('tronco','x',BD['tronco']['x']-lean*.6); chave('tronco','y',BD['tronco']['y']+lean*.7+.5*res); chave('cabeca','rotation',BD['cabeca']['rotation']+cb)
+chave('tronco','rotation',BD['tronco']['rotation']+tr); chave('tronco','x',BD['tronco']['x']-lean*.6); chave('tronco','y',BD['tronco']['y']+lean*.7+.5*res+sobe_c); chave('cabeca','x',BD['cabeca']['x']-3.2*np.sin(math.pi*np.clip(vira,0,1))); chave('cabeca','rotation',BD['cabeca']['rotation']+cb)
 # ---------------------------------------------------------------- TUDO TEM CORPO (dono 22/12 05:11: "nao apenas o copo, pense que todas as coisas tem hitbox")
 SOLTA,PEGA=REAL(T_SOLTA),REAL(T_PEGA)
 eixo_a=lambda x:np.stack([np.sin(x),np.cos(x)],-1); PTA_={}; ANG={}
@@ -321,17 +337,24 @@ tc=t; uc=np.clip((tc-9.75)/.75,0,1); leva('cadente',1536-52*uc,36+27.6*uc); TL.a
 vento=lambda a_,f_,p:a_*(np.sin(f_*t+p)+.35*np.sin(2.3*f_*t+2*p))*(1+.5*np.sin(.55*t))
 for n,(k1,p) in {'planta':(1.5,0.),'plantinha':(2.,1.7)}.items():
     for b,(a_,f_,q) in {'1':(k1,1.2,0),'2':(k1*1.5,1.2,-.5),'e':(k1*1.9,1.5,-.9),'d':(k1*1.7,1.4,-1.4)}.items(): chave(f'{n}-{b}','rotation',BD[f'{n}-{b}']['rotation']+vento(a_,f_,p+q))
+# o corpo: as costas giram por baixo da blusa (o meio anda mais que as beiradas) e o ombro de ca recua com a manga
+TC_=[*np.linspace(V0,V2+.5,20),*np.linspace(U0,U2+.5,20)]
+def costas(n):
+    q=nos_(n); x,y=q.T
+    if n=='corpo': u_=np.clip((x-640)/335,0,1); f=np.sin(math.pi*u_)**.8*(1-sm(560,720,y)); return np.stack([36*f,12*f*(1-u_)],-1)/K_
+    f=sm(585,715,x)*(1-sm(640,730,y)); return np.stack([24*f,7*f],-1)/K_
 # o rosto: as malhas se dobram pela mesma linha, um desenho vai cobrindo o outro; as pontas do cabelo chegam depois e passam um pouco
 dob=lambda n,ks:TL.append(dict(target='deform',id='s-'+n,attachment=n,property='offsets',keys=[dict(time=round(float(a_),4),value=v_,curve=c_) for a_,v_,c_ in ks]))
-TV=[*np.linspace(V0,V2,28),*np.linspace(U0,U2,28)]; cobre=lambda k_,a_:sm(LUG[k_-1]+.28*(LUG[k_]-LUG[k_-1]),LUG[k_-1]+.74*(LUG[k_]-LUG[k_-1]),a_); sai_=lambda k_,a_:sm(LUG[k_-1]+.76*(LUG[k_]-LUG[k_-1]),LUG[k_-1]+.97*(LUG[k_]-LUG[k_-1]),a_)
+TV=[*np.linspace(V0,V2,30),*np.linspace(U0,U2,30)]; cobre=lambda k_,a_:np.clip((a_-LUG[k_-1]-.08*(LUG[k_]-LUG[k_-1]))/(.80*(LUG[k_]-LUG[k_-1])),0,1); sai_=lambda k_,a_:sm(LUG[k_-1]+.88*(LUG[k_]-LUG[k_-1]),LUG[k_-1]+1.*(LUG[k_]-LUG[k_-1]),a_)
+for n in('corpo','braco-esquerdo'): c_=costas(n); dob(n,[(x,empurra_nos(n,c_*float(corpo_v(x))),'linear') for x in TC_])
 for q_,n in enumerate(VIRADA):
-    lo,hi=LUG[max(q_-1,0)],LUG[min(q_+1,4)]; dob(n,[(x,dobra(n,q_,float(np.clip(altura(x),lo,hi))),'linear') for x in TV if lo-.12<=altura(x)<=hi+.12])
+    lo,hi=LUG[max(q_-1,0)],LUG[min(q_+1,6)]; dob(n,[(x,dobra(n,q_,float(np.clip(altura(x),lo,hi))),'linear') for x in TV if lo-.12<=altura(x)<=hi+.12])
 at_=ANEXOS['s-boca']['boca']; yb_=(CY-np.array(at_['vertices'])[1::2]-R(0,0)[1])*K_   # o osso aponta para baixo: abrir a boca e andar no x dele
 boca=lambda o:[round(float(q),2) for v in (o-1)*(yb_-350)/K_ for q in(v,0.)]
 dob('boca',[(float(x),boca(.35+.65*y),'linear') for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4])
 alfa=lambda n,ks:TL.append(dict(target='slot',id='s-'+n,property='color',keys=[dict(time=float(a_),value='#ffffff%02x'%int(255*v_),curve='linear') for a_,v_ in ks])); en=lambda a,b,u:a+(b-a)*u
 tv=[0.,*np.arange(V0,V2+.02,1/60),*np.arange(U0,U2+.02,1/60)]
-for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<4 else 1.))) for x in tv])
+for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<6 else 1.))) for x in tv])
 alfa('cabeca-nua',[(x,1-float(sai_(1,altura(x)))) for x in tv]); alfa('sombra-rosto',[(x,float(altura(x))) for x in tv]); alfa('sombra-cabelo',[(x,1-float(altura(x))) for x in tv])
 alfa('olhos',[(0,0)]+[q for b_ in(13.62,15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
 alfa('boca',[(0,0)]+[(float(x),float(np.clip((y-.05)/.12,0,1))) for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4]+[(16.5,0)])
@@ -344,7 +367,7 @@ for i in range(6):
     for k_,pr_ in enumerate('xy'): TL.append(dict(target='bone',id=f'ponta-{i}',property=pr_,keys=[dict(time=round(float(x),4),value=round(float(l[k_]),4),curve='linear') for x,l in zip(ta,L_)]))
     f_=np.sin(gi+i*math.pi/3)>0; mu=np.r_[0,np.flatnonzero(np.diff(f_.astype(int)))+1]
     for lado,q in(('tras',f_),('frente',~f_)): TL.append(dict(target='slot',id=f's-ponta-{i}-{lado}',property='color',keys=[dict(time=float(t[m]),value='#ffffffff' if q[m] else '#ffffff00',curve='stepped') for m in mu]))
-CA_=np.array(W['cabeca'][:2]); gira=lambda d,x:np.stack([d[...,0]*np.cos(x)-d[...,1]*np.sin(x),d[...,0]*np.sin(x)+d[...,1]*np.cos(x)],-1); cai_=np.radians(-tr); th_=cai_-np.radians(cb); base_=QUADRIL+gira(np.tile(CA_-QUADRIL,(len(t),1)),cai_)+np.stack([-lean*.6,-lean*.7],-1)
+CA_=np.array(W['cabeca'][:2]); gira=lambda d,x:np.stack([d[...,0]*np.cos(x)-d[...,1]*np.sin(x),d[...,0]*np.sin(x)+d[...,1]*np.cos(x)],-1); cai_=np.radians(-tr); th_=cai_-np.radians(cb); base_=QUADRIL+gira(np.tile(CA_-QUADRIL,(len(t),1)),cai_)+np.stack([-lean*.6,-lean*.7-sobe_c],-1)
 VOLTA=np.array([ponto_aro(*volta_(q)) for q in np.linspace(0,2*math.pi,72,endpoint=False)]); ar_=np.stack([base_+gira(np.tile(v-CA_,(len(t),1)),th_) for v in VOLTA],1)   # [quadro, ponto da volta, xy]
 cols=np.arange(200,400,12); topo_=np.array([(x*2,2*float(np.argmax(am[:,x]>.5))) for x in cols if (am[:,x]>.5).any()]); mao_=np.stack([PU+gira(np.tile(np.array(mp(*q))-PULSO,(len(t),1)),h) for q in topo_],1)   # o contorno de cima da mao
 def aperta_(L,folga=4.):   # quanto falta para o anel, L pontos mais alto, passar por cima da mao

@@ -139,3 +139,11 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - Dono: "eu acho que a virada podia ser ainda mais suave, esta muito boa, mas ela vira em "pedaços"".
 - Causa: só três desenhos, a troca entre eles em reta e a velocidade mudando no meio. Agora são CINCO (`quase-perfil` e `quase-frente` novos, Flow, 0 crédito), cada marca do rosto anda numa linha curva única pelos cinco (`marca_em`), e a virada inteira é uma curva só de 1,4 s (antes 0,66 s em dois trechos). Mais um desenho no futuro = mais uma coluna em `CABELO_`/`FACE_`, uma imagem e um lugar em `LUG`.
 - O arquivo foi de 5 para 6,5 MB. Vídeo: `telas/vira-o-rosto.mp4`.
+
+## 22/12, 12:22 em diante: o corpo vira junto e o rosto não salta
+
+- Dono: "O corpo parado e o salto do rosto, a virada não é suave" (vendo os segundos 0 a 3 do vídeo anterior).
+- O salto: a mudança entre quadros dava quatro picos (até 1,86). Entraram `comeco` e `depois-do-perfil` (Flow, 0 crédito): são SETE desenhos; a troca ocupa o trecho inteiro em vez de estourar no meio; e as marcas seguem uma curva só (`marca_em`), sem parar em cada desenho. O pico caiu para 1,4 e ficou espalhado.
+- O corpo: `corpo_v` (sai 0,1 s depois da cabeça e chega 0,4 s depois), tronco gira 5,6 graus, `costas()` faz a blusa girar por baixo e o ombro recuar com a manga; o braço direito conta com isso em `junta`.
+- A blusa ganhou uma cor só, tirada da pintura aprovada: a emenda da manga, que o cabelo escondia, sumiu.
+- Dono 12:34: "se o corpo dela é montável, por que não conseguimos fazer animações infinitas?" → o movimento é infinito; o que se pinta uma vez é cada LADO e cada POSE que ainda não existe. A peça que falta para isso é ela montar o gesto na hora (parte 4 da super lista), em vez de gesto gravado.
