@@ -7,7 +7,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # nem créditos. O DONO FALOU, ou um estudo começou: ela para entre um passo e o outro.
 # O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta}. Quem o conta ao dono:
 # fonte/ferramentas._andamento. A Bíblia e o desenho entram aqui quando existirem de verdade (o texto; a prova do traço).
-import glob, json, os, time
+import glob, json, os, re, time
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
 
 
@@ -18,6 +18,19 @@ def paginas(CX=None):
     """o caderno, da página mais velha para a mais nova"""
     try: return [json.loads(l) for l in open(_arq(CX or casa.pc_central()), encoding='utf-8') if l.strip()]
     except (OSError, ValueError): return []
+
+
+def _simples(campo, v):
+    """um campo da prova em PALAVRAS SIMPLES (22/12 00:21: lendo "tipo: subir" ela escreveu que subir é "tirar uma foto nova"): a ferramenta pelo que
+    ela faz (a lista de sempre: fonte/ferramentas.FERRAMENTAS) e o tipo pelo que o livro dela diz que é"""
+    if campo == 'ferramenta':
+        if not v: return 'não usar nenhuma ferramenta'
+        from fonte.ferramentas import FERRAMENTAS
+        serve = re.split(r' — |; | \(|: ', FERRAMENTAS[v][0])[0].strip() if v in FERRAMENTAS else ''
+        return 'usar a ferramenta "%s"%s' % (v, ', que serve para: ' + serve if serve else ', que não existe')
+    if campo == 'tipo': return {'subir': 'dizer que não tem como fazer ou responder sozinha e passar o pedido ao motor, que pensa e faz', 'pergunta': 'fazer uma pergunta à pessoa',
+                                'resposta': 'dar uma resposta, sem perguntar nada'}.get(v, str(v))
+    return '%s: %s' % (campo.replace('_', ' '), v if v not in ('', None) else 'nada')
 
 
 def _erros(P):
@@ -32,9 +45,8 @@ def _erros(P):
             fala = q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].strip(); nome = 'erro: ' + fala[-120:]
             if all(q['certo'].values()) or nome in ja: continue
             R, g = q.get('resposta') or {}, q.get('gabarito') or {}; E = [k for k, v in q['certo'].items() if not v]
-            diz = lambda x, k: '%s: %s' % (k, x.get(k) if x.get(k) not in ('', None) else 'nada')
             return nome, 'A PERGUNTA DA PROVA:\n%s\n\nO QUE VOCÊ ENTENDEU: %s\nO QUE VOCÊ RESPONDEU: %s\n\nO CERTO: %s%s' % (
-                fala, R.get('interpretacao') or '-', ' · '.join([diz(R, k) for k in E] + ([R['fala']] if R.get('fala') else [])), ' · '.join(diz(g, k) for k in E), ' — ' + q['o_que_olhar'] if q.get('o_que_olhar') else '')
+                fala, R.get('interpretacao') or '-', ' · '.join([_simples(k, R.get(k)) for k in E] + ([R['fala']] if R.get('fala') else [])), ' · '.join(_simples(k, g.get(k)) for k in E), ' — ' + q['o_que_olhar'] if q.get('o_que_olhar') else '')
         return None
     return None
 
