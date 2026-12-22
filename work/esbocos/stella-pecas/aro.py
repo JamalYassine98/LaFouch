@@ -12,7 +12,7 @@ def o_aro(out,A,M,P,ang):
     pt=lambda t:tuple(q+(ARO['u'][k]*math.cos(t)+ARO['v'][k]*math.sin(t))*lc*(e if k==0 else 1) for k,q in enumerate((cx,cy)))
     at=1-A; um=np.ones_like(A); X,Y=np.meshgrid(np.arange(W),np.arange(H))
     for t0,t1,m in((0,math.pi,at),(math.pi,2*math.pi,um)):   # a metade de tras passa atras do cabelo
-        k=4; f=np.zeros((H*k//2,W*k//2),np.uint8); p=np.array([pt(t) for t in np.linspace(t0,t1,160)])*k/2*16; cv2.polylines(f,[p.astype(np.int32)],False,255,max(1,round(lc*.0135*k/2)),cv2.LINE_AA,4)
+        k=4; f=np.zeros((H*k//2,W*k//2),np.uint8); p=np.array([pt(t) for t in np.linspace(t0,t1,160)])*k/2*16; cv2.polylines(f,[p.astype(np.int32)],False,255,max(1,round(lc*.0105*k/2)),cv2.LINE_AA,4)
         f=cv2.resize(f,(W,H),interpolation=cv2.INTER_AREA).astype(f32)/255*m; f=np.clip(f*1.05,0,1)[...,None]
         out=out+(bl(f[...,0],lc*.022)*.55)[...,None]*np.array([95,135,165],f32); out=out*(1-f*.9)+np.array([206,230,249],f32)*f*.9
     for i,c in enumerate(CORES):
