@@ -51,3 +51,6 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   escreve, guarda o lapis no copo, pega o vermelho e desenha um coracao (`telas/viva-na-mesa.mp4`).
 - O ESQUELETO (dono 04:03-04:06): medidas e articulacoes tiradas da pintura da janela ("uma que ja esta no angulo perfeito a que olha para as estrelas"),
   nao do desenho de costas ("ela nao ta perfeita"); "se necessario pega do google flow o esqueleto dela".
+- `esqueleto.py` e a REGUA UNICA (juntas do Flow sobre a pintura da janela, 1 = largura da cabeca): costas 1,27; ombros 0,80; braco 0,79; antebraco 0,58;
+  mao 0,41; coxa 1,22; canela 1,17. Conferido na cena do lapis: a mao vai a 163 e o alcance dela e 170; o punho dobra 26 de 65 graus. A manga pintada da
+  mesa tem 80 e a regua manda 72: a sobra fica atras do cabelo. FALTA: o Flow pintar as partes do corpo (braco, antebraco, cabeca, tronco, saia, coxa, canela, pe).
