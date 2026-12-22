@@ -227,3 +227,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - Dono 17:55: "a questão é que essa Stella não esta no estilo de arte correto". 17:57: "Mas eu já rejeitei o vroid, sabe aquela animação dela virando e olhando para mim mantendo o estilo de arte? É isso que eu quero".
 - **Fica valendo:** a Stella pintada (ossos.py + vida.js, a página "Stella viva no quarto"). Todo movimento novo nasce nesse estilo. Não propor de novo a boneca 3D nem como molde.
 - **Recusados:** a Stella com corpo do VRoid (17:47) e a câmera girando em volta dela desenhada (17:44).
+
+## 22/12 18:14 — A CARCAÇA E O ESQUELETO (o método do dono)
+- Dono 18:05: "TUDO que você precisa fazer é dar todas as animações da stella ISOLADA". 18:11: "pegar MUITOS videos, de muitos angulos, e expressões faciais… Dali você combina com sua animação de esqueleto… somando com a hitbox, as animações montáveis, a iluminação, a sombra, as expressões faciais. Assim ela vai poder pegar qualquer coisa com um corpo de verdade". 18:13: "o flow só vai te dar a carcaça de todos os angulos para você manter o estilo de arte dela, o esqueleto da a movimentação". 18:14: "serve muito algumas movimentações para você ter todas as articulações".
+- O vídeo dela levantando (levanta/comeco e fim) tem o traço certo, mas ela atravessa a cadeira (4,8 a 5,3 s) e a lua troca de lado (4,17 a 4,33 s): o movimento não vem do Flow, vem do nosso esqueleto com o hitbox.
+- Feito no Flow (imagem, 0 crédito, no projeto do Flow): a carcaça de frente e a de costas, 9:16, fundo verde, vista de cima como o quarto; as silhuetas coincidem.
+- O vídeo do meio giro (frente até costas) foi BLOQUEADO pelo filtro do Google: "may include a minor in an unsafe context" (créditos devolvidos, segundo o aviso). Não reescrever o pedido para enganar o filtro.
