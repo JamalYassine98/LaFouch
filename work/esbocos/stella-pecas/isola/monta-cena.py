@@ -6,28 +6,58 @@ nome = sys.argv[1]; Z = np.load(D / 'quarto/pecas.npz'); S = np.load(A / ('silhu
 R = cv2.imread(str(A / 'R.png')).astype(f32); H, W = R.shape[:2]; oc = np.zeros((H, W), f32)
 for n in ('mesa', 'caderno', 'cadeira', 'lapis'):
     x, y = int(Z[n + '.x']), int(Z[n + '.y']); a = Z[n + '.a']; h, w = a.shape; oc[y:y + h, x:x + w] = np.maximum(oc[y:y + h, x:x + w], a)
-# chao = onde o peso dela encosta no VIDEO (quadro: x, y) · vai = o mesmo ponto no QUARTO (None = o mesmo lugar) · troca = quadro em que o caminho comeca/acaba
-CENAS = {'janela': dict(pe={0: (238, 577), 30: (240, 577), 160: (880, 539), 239: (886, 539)}, vai=None, frase=None),
-         'alegria': dict(pe={0: (633, 437), 36: (633, 438), 44: (625, 455), 56: (608, 524), 72: (600, 622), 96: (585, 688), 104: (575, 684), 150: (545, 673), 168: (505, 627), 239: (495, 625)}, vai=((1100, 655), (1238, 800)), frase=(36, 104))}
-C = CENAS[nome]; Q = np.array(sorted(C['pe'])); XY = np.array([C['pe'][q] for q in Q], float); K = np.array([1184 / 1280, 666 / 720]); O = np.array([420, 236])
-pes = np.stack([cv2.GaussianBlur(np.interp(np.arange(N), Q, XY[:, k]).astype(f32)[None], (0, 0), 3, borderType=cv2.BORDER_REPLICATE)[0] for k in (0, 1)], 1)
-liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
+# A FISICA (dono 22/12 19:24: "o movimento precisa fazer sentido com a direcao que ela esta indo e a velocidade tambem"): quem leva o corpo e o PE
+# QUE ESTA NO CHAO. `pisa` = cada pe (ou joelho) que pisa: do quadro, ao quadro, ponto no video. O tamanho e a direcao de cada passo saem do proprio
+# desenho (nunca se empurra nem se gira o caminho; so se escolhe de onde ela PARTE, em metros do quarto). `quadros` = os trechos usados: um ciclo inteiro
+# da corrida sai (56 e 81 sao a mesma pose) ou se repete. `anda` = quadros em que o apoio muda sem passo (o joelho desce ao lado do pe).
+CENAS = {'janela': dict(quadros=[(0, 239)], parte=None, pisa=[(0, 27, 231.8, 577), (33, 46, 324.7, 575), (50, 62, 420.3, 586), (69, 81, 523, 580), (98, 116, 711.5, 577), (127, 152, 819, 551), (165, 239, 892.1, 538)]),
+         'alegria': dict(quadros=[(0, 56), (82, 239)], parte=(1.29, -1.03), pisa=[(0, 40, 637.5, 436.5), (45, 51, 624.5, 464), (58, 63, 633, 564), (70, 74, 594, 623), (84, 86, 629, 669), (95, 97, 597, 690), (99, 143, 606.2, 683), (146, 155, 541, 672), (178, 239, 464.5, 624)], mesmo={2: 4}, joelho={8: (-.012, .022)})}
+C = CENAS[nome]; K = np.array([1184 / 1280, 666 / 720]); O = np.array([420, 236]); SEQ = [i for a, b in C['quadros'] for i in range(a, b + 1)]
+from pontas import M, f as FOCO, C as CENTRO
+liso = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1)); poe3 = lambda c: np.array([c[0], 0, c[1]]); plano = lambda P: P[[0, 2]]
 def testa(i): m = S[i] > 127; t = np.where(m.any(1))[0][0]; return np.median([np.ptp(np.where(m[y])[0]) for y in range(t + 18, t + 48)])
 T = cv2.GaussianBlur(np.array([testa(i) for i in range(N)], f32)[None], (0, 0), 7, borderType=cv2.BORDER_REPLICATE)[0]   # o tamanho da cabeca no video
-alt = lambda p: p[1] - tela(chao(*p) + [0, ALTURA, 0])[1]; REL = T[0] * K[0] / alt(pes[0] * K + O)   # a cabeca dela em relacao a altura, da pintura do comeco
+alt = lambda c: tela(poe3(c))[1] - tela(poe3(c) + [0, ALTURA, 0])[1]; PX = np.array([p[2:] for p in C['pisa']]); P0 = chao(*(PX[0] * K + O)); Z0 = -(M.T @ (P0 - [0, 1, 0]))[2]; REL = T[0] * K[0] / alt(plano(P0))
+def real(px, i):   # onde este pe esta de verdade no quarto, com ela do tamanho certo (se o video a aumentou, e porque ela esta mais perto)
+    u, v = np.array(px) * K + O; r = M @ np.array([(u - CENTRO[0]) / FOCO, -(v - CENTRO[1]) / FOCO, -1]); return plano(np.array([0, 1, 0]) + r * (Z0 * T[0] / T[i]))
+MED = [int((a + b) / 2) for a, b, _, _ in C['pisa']]; ONDE = [np.array(C['parte'] if C['parte'] else plano(P0))]; usado = [any(a <= m <= b for a, b in C['quadros']) for m in MED]; salto = C.get('mesmo', {})
+for k in range(1, len(PX)):
+    if k in salto.values(): ONDE.append(ONDE[[a for a, b in salto.items() if b == k][0]]); continue
+    if C['parte'] is None: ONDE.append(plano(chao(*(PX[k] * K + O)))); continue
+    ONDE.append(ONDE[k - 1] + (np.array(C['joelho'][k]) if k in C.get('joelho', {}) else real(PX[k], MED[k]) - real(PX[k - 1], MED[k - 1])))
+def apoio(i):   # o ponto do video que esta no chao e onde ele fica no quarto
+    for k, (a, b, _, _) in enumerate(C['pisa']):
+        if a <= i <= b: return PX[k], ONDE[k]
+        if i < a: t = liso((i - C['pisa'][k - 1][1]) / (a - C['pisa'][k - 1][1])); return PX[k - 1] * (1 - t) + PX[k] * t, ONDE[k - 1] * (1 - t) + ONDE[k] * t
+    return PX[-1], ONDE[-1]
 v = cv2.VideoCapture(str(D / 'cenas' / (nome + '.mp4'))); F = [v.read()[1] for _ in range(N)]
 def solta(i): a = cv2.GaussianBlur(liso((S[i].astype(f32) / 255 - .4) / .4), (3, 3), 0); return np.dstack([F[i].astype(f32) * a[..., None], a])
-def onde(i):
-    if C['vai'] is None: return pes[i] * K + O, K[0]
-    a, b = C['frase']; y0, y1 = pes[a][1], pes[b][1]; u = 1. if i > b else np.clip((pes[i][1] - y0) / (y1 - y0), 0, 1); p = np.array(C['vai'][0]) * (1 - u) + np.array(C['vai'][1]) * u; return p, REL * alt(p) / T[i]
+def onde(i): px, c = apoio(i); return px, tela(poe3(c)), REL * alt(c) / T[i]
+def camada(i):
+    px, p, s = onde(i); return cv2.warpAffine(solta(i), f32([[s, 0, p[0] - s * px[0]], [0, s, p[1] - s * px[1]]]), (W, H), flags=cv2.INTER_AREA if s < .9 else cv2.INTER_LINEAR), p, s
+# O DESENHO REPETIDO: na corrida o Flow segura cada desenho por dois quadros (12 por segundo) e ela da um tranco; no lugar do repetido entra o do meio
+def muda(i, j): m = (S[i] > 127) | (S[j] > 127); return float(cv2.absdiff(F[i], F[j])[m].mean())
+REP = {b: (a, c) for a, b, c in zip(SEQ, SEQ[1:], SEQ[2:]) if muda(b - 1, b) < 9 and muda(b, c) > 25}
+gy, gx = np.mgrid[0:H, 0:W].astype(f32)
+def cabeca(q): a = q[..., 3] > .5; t = np.where(a.any(1))[0][0]; return np.array([np.median([np.where(a[y])[0].mean() for y in range(t + 14, t + 36)]), t])
+def meio(a, b):
+    ca, cb = cabeca(a), cabeca(b); mv = lambda q, d: cv2.warpAffine(q, f32([[1, 0, d[0]], [0, 1, d[1]]]), (W, H)); a, b = mv(a, (cb - ca) / 2), mv(b, (ca - cb) / 2)
+    ys, xs = np.where((a[..., 3] > .01) | (b[..., 3] > .01)); r = np.s_[max(ys.min() - 24, 0):ys.max() + 24, max(xs.min() - 24, 0):xs.max() + 24]; A1, B1 = a[r], b[r]; g = lambda q: cv2.cvtColor((q[..., :3] + 120 * (1 - q[..., 3:])).clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2GRAY)
+    d = cv2.DISOpticalFlow_create(2); d.setFinestScale(1); d.setPatchSize(12); d.setPatchStride(4); h, w = A1.shape[:2]; X, Y = gx[:h, :w], gy[:h, :w]
+    ab, ba = (cv2.GaussianBlur(d.calc(g(p), g(q), None), (0, 0), 4) for p, q in ((A1, B1), (B1, A1))); m = lambda q, f: cv2.remap(q, X - f[..., 0] / 2, Y - f[..., 1] / 2, 1); U, V2 = m(A1, ab), m(B1, ba); o = np.zeros_like(a)
+    k = cv2.GaussianBlur(cv2.dilate(((np.abs(U - V2).max(2) > 40) | (np.abs(U - V2)[..., 3] > .12)).astype(f32), np.ones((9, 9))), (0, 0), 2)[..., None]; o[r] = (U + V2) / 2 * (1 - k) + V2 * k; return o   # onde os dois nao concordam, vale um so (nunca membro transparente)
 def cena(i):
-    p, s = onde(i); q = cv2.warpAffine(solta(i), f32([[s, 0, p[0] - s * pes[i][0]], [0, s, p[1] - s * pes[i][1]]]), (W, H), flags=cv2.INTER_AREA if s < .9 else cv2.INTER_LINEAR); a = q[..., 3]; ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 22 * s - 8]
+    q, p, s = camada(i)
+    if i in REP: q = meio(camada(REP[i][0])[0], camada(REP[i][1])[0])
+    a = q[..., 3]; ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 22 * s - 8]
     no_ar = np.clip((p[1] - b) / 40, 0, 1); cx, lar = (L.min() + L.max()) / 2, max(26, (L.max() - L.min()) * .62); so = np.zeros((H, W), f32); cv2.ellipse(so, (int(cx * 8), int((max(b, p[1]) - 5) * 8)), (int(lar * (1 - .35 * no_ar) * 8), int((8 + lar * .13) * 8)), 8, 0, 360, 1., -1, shift=3); so = cv2.GaussianBlur(so, (0, 0), 5 + 5 * no_ar) * (.5 - .22 * no_ar) * (1 - oc)
     k = (1 - oc)[..., None]; return (R * (1 - so[..., None]) * (1 - q[..., 3:] * k) + q[..., :3] * k).clip(0, 255).astype(np.uint8)
 def grava(arq, w, h, gera):
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '%dx%d' % (w, h), '-r', '24', '-i', '-', '-c:v', 'libx264', '-crf', '15', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(arq)], stdin=subprocess.PIPE)
-    for i in range(N): p.stdin.write(gera(i).tobytes())
+    for i in SEQ: p.stdin.write(gera(i).tobytes())
     p.stdin.close(); p.wait()
+for k, o in enumerate(ONDE): print('apoio', k, C['pisa'][k][:2], 'quarto', o.round(3), 'tela', tela(poe3(o)).round())
+print('desenhos do meio', sorted(REP))
 if len(sys.argv) > 2: cv2.imwrite('/tmp/s3/cenas/m.jpg', cv2.resize(np.vstack([np.hstack([cena(int(j))[200:902, 620:1604] for j in l.split(',')]) for l in sys.argv[2:]]), None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)); sys.exit()
 grava(A / (nome + '-no-quarto.mp4'), W, H, cena)
 def so_ela(i): q = solta(i); return (q[..., :3] + np.array([74, 52, 44], f32) * (1 - q[..., 3:])).clip(0, 255).astype(np.uint8)
