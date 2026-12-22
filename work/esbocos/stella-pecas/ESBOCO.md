@@ -97,3 +97,11 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Consertados no mesmo passo: a emenda na saia, a névoa forte da luz da janela e a mecha da frente, que balançava demais; o corpo aparecia através do encosto da cadeira; a estrela cadente acendia parada e agora risca o céu.
 - Vídeo: `telas/quarto-vivo.mp4` (a câmera chega perto e volta).
 - Falta: o cabelo com o ombro (hitbox); a mão passa por trás do aro; nada foi visto no celular nem entrou no app.
+
+## 22/12, 06:10 em diante
+
+- Dono 06:10: "essa idéia do caderno escrever condiz com o que ela escreve no caderno em si no app, o propio caderno pode ter hitbox e ela passar as proximas paginas, os desenhos". 06:14, confirmado com "Isso": o livro da mesa e o caderno grande do app são O MESMO caderno (mesmas letras na mesma hora; ela vira a folha na mesa e o do app vira junto; o desenho também).
+- Como fazer, sem segundo caderno: usar o que o app já tem em `stella-caderno.js` (a página e em que letra a caneta está). As pinturas do livro (páginas limpas, a folha virando, a mão na folha) vêm do Flow; as referências estão em `desenhos/livro/`.
+- Dono 06:15: "Mas primeiro antes de dar hitbox ao livro pq não termina todo o resto?" → o caderno fica por ÚLTIMO.
+- Feito do resto: o aro tem corpo (sobe até 11 pontos e a mão passa sem cruzar); é um anel só com seis pontas que correm nele (antes, 144 fotos); o cabelo faz sombra na blusa, mecha por mecha, sem sair do corpo; o arquivo caiu de 30 MB para 3,4 MB.
+- Falta: ver no celular; os outros gestos; depois, o caderno.

@@ -13,7 +13,7 @@ rad=math.radians; COPO=np.array([-98,30])   # dentro da mesa (o tampo acaba em y
 # ---------------------------------------------------------------- o documento
 IMG=[]; BONES=[]; SLOTS=[]; ANEXOS={}; FIS=[]; TL=[]; W={}
 def imagem(nome,cor,a=None):
-    c=cor.clip(0,255).astype(np.uint8); ok,b=cv2.imencode('.png',c if a is None else np.dstack([c,(a.clip(0,1)*255+.5).astype(np.uint8)])); IMG.append(dict(id='i-'+nome,name=nome,src='data:image/png;base64,'+base64.b64encode(b).decode(),width=c.shape[1],height=c.shape[0])); return 'i-'+nome
+    c=cor.clip(0,255).astype(np.uint8); ok,b=cv2.imencode('.webp',c if a is None else np.dstack([c,(a.clip(0,1)*255+.5).astype(np.uint8)]),[cv2.IMWRITE_WEBP_QUALITY,92]); IMG.append(dict(id='i-'+nome,name=nome,src='data:image/webp;base64,'+base64.b64encode(b).decode(),width=c.shape[1],height=c.shape[0])); return 'i-'+nome
 def osso(nome,pai,x,y,r=0.,comp=0.):
     """(x,y) no quarto e r em graus na tela (para baixo = positivo)"""
     W[nome]=(x,y,r); px,py,pr=W[pai] if pai else (CX,CY,0.); c,s=math.cos(rad(pr)),math.sin(rad(pr)); dx,dy=x-px,y-py
@@ -145,12 +145,28 @@ def pesos_cabelo(x,y):
     for n,z in w.items():
         q=CAB_X[n]; z=z/tot; e=sm(q[0][1]-20,q[0][1]+70,y); a=sm(q[1][1]-28,q[1][1]+28,y); b=sm(q[2][1]-28,q[2][1]+28,y); r['cabeca']=r['cabeca']+z*(1-e); r[f'cabelo-{n}1']=z*e*(1-a); r[f'cabelo-{n}2']=z*e*a*(1-b); r[f'cabelo-{n}3']=z*e*a*b
     return r
+# o cabelo encosta nela: a sombra de cada mecha cai na blusa, anda com a mecha e nunca sai do corpo
+ct_=max(cv2.findContours(((np.maximum(aq,ae)>.5)&(yq>398)).astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE)[0],key=cv2.contourArea); ct_=cv2.approxPolyDP(ct_,2.5,True)[:,0]
+slot('corpo-limite','tronco',dict(type='clipping',name='corpo-limite',vertices=[round(float(v),3) for q in ct_ for v in no_osso('tronco',*R(*q))],end='s-sombra-cabelo',color='#ffffff'))
+sc_=bl(cv2.warpAffine(ac,np.float32([[1,0,-9],[0,1,15]]),(1600,900)),6)*.36; x0,y0,x1,y1=580,56,1030,700; slot('sombra-cabelo','cabeca',malha('sombra-cabelo',imagem('sombra-cabelo',np.zeros(((y1-y0)//2,(x1-x0)//2,3),f32)+[62,44,58],cv2.resize(sc_[y0:y1,x0:x1],((x1-x0)//2,(y1-y0)//2),interpolation=cv2.INTER_AREA)),*R(x0,y0),(x1-x0)/K_,(y1-y0)/K_,27,37,lambda X,Y:pesos_cabelo((X-R(0,0)[0])*K_,(Y-R(0,0)[1])*K_)))
 camada('cabelo',cc,ac,'cabeca',580,56,1030,668,54,70,pesos_cabelo)
 slot('cadeira','raiz',quadro_('cadeira',imagem('cadeira',SA[560:900,770:1150],CAD[560:900,770:1150]),'raiz',*R(960,730),380/K_,340/K_))
 # o aro: seis pontas, sempre
 FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=11.9
-def aro_(v): z0,z1=[I.o_aro(np.full(((V.h+FO)*2,V.w*2,3),q,f32),A2,M2,Pa,-v)[:180+FO*2] for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
-NA=int(DUR*FA)+2; hx,hy=no_osso('aro',V.X0+2+V.w/2,V.Y0+45-FO/2); slot('aro','aro',dict(type='sequence',name='aro',frames=[dict(image=imagem(f'aro-{i}',*aro_(2*math.pi*i/FA/V.T))) for i in range(NA)],x=hx,y=hy,rotation=-90,scaleX=1,scaleY=1,width=V.w,height=90+FO,color='#ffffff',fps=FA,mode='holdLast',offset=0))
+SEM=np.zeros_like(A2); tela_=((V.h+FO)*2,V.w*2); ponto_aro=lambda X,Y:(V.X0+2+X/2,V.Y0-FO+Y/2)   # da imagem do aro para o quarto
+def solta(f):   # o que f desenha, sem fundo: a cor e o quanto cobre
+    z0,z1=[f(np.full((*tela_,3),q,f32)) for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
+lc_,volta_=I.lugar(M2,Pa); al_=180+FO*2; rp=int(lc_*.2)   # UM anel (a metade de tras passa atras do cabelo) e SEIS pontas que correm nele
+def meio_aro(nome,m):   # o anel e fino: desenhado no dobro, para a linha sair lisa
+    global tela_; tela_=((V.h+FO)*4,V.w*4); I.H,I.W=tela_; c,a=solta(lambda o:I.o_aro(o,np.zeros(tela_,f32),M2*2,Pa,0.,(m,),())); slot(nome,'aro',quadro_(nome,imagem(nome,c[:al_*2],a[:al_*2]),'aro',*ponto_aro(V.w,al_/2),V.w,al_/2))
+im_p=[]
+for i,c0 in enumerate(I.CORES):
+    r_p=np.hypot(*np.mgrid[-rp:rp+1,-rp:rp+1])/lc_; c0=np.array(c0,f32); fim_p=(1-sm(.15,.195,r_p))[...,None]
+    def pinta_p(o): nu=np.exp(-(r_p/.034)**4)[...,None]; return (o+np.exp(-(r_p/.075)**2)[...,None]*c0*.5*fim_p)*(1-nu)+(c0*.35+255*.65)*nu
+    z0,z1=[pinta_p(np.full((*r_p.shape,3),q,f32)) for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1).astype(f32); im_p.append(imagem(f'ponta-{i}',z0/np.maximum(a,.01)[...,None],a)); osso(f'ponta-{i}','aro',*ponto_aro(*volta_(i*math.pi/3)),-90)
+def pontas_(m):
+    for i in range(6): n=f'ponta-{i}-'+('tras','frente')[m]; slot(n,f'ponta-{i}',quadro_(n,im_p[i],f'ponta-{i}',*W[f'ponta-{i}'][:2],(2*rp+1)/2,(2*rp+1)/2))
+meio_aro('aro-tras',0); pontas_(0); meio_aro('aro',1); pontas_(1)
 for n in CAB_X:
     for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i],strength=[60,38,26][i]*(2.2 if n in('frente','nuca') else 1),damping=[2.6,1.9,1.5][i]*(1.7 if n in('frente','nuca') else 1),mass=1,gravity=0,wind=0,mix=1,fps=60))
 FIS.append(dict(id='f-aro',name='aro',bone='aro',x=.35,y=.35,rotate=.5,scaleX=0,inertia=.5,strength=70,damping=4,mass=1,gravity=0,wind=0,mix=1,fps=60))
@@ -274,7 +290,21 @@ tc=t; uc=np.clip((tc-9.75)/.75,0,1); leva('cadente',1536-52*uc,36+27.6*uc); TL.a
 vento=lambda a_,f_,p:a_*(np.sin(f_*t+p)+.35*np.sin(2.3*f_*t+2*p))*(1+.5*np.sin(.55*t))
 for n,(k1,p) in {'planta':(1.5,0.),'plantinha':(2.,1.7)}.items():
     for b,(a_,f_,q) in {'1':(k1,1.2,0),'2':(k1*1.5,1.2,-.5),'e':(k1*1.9,1.5,-.9),'d':(k1*1.7,1.4,-1.4)}.items(): chave(f'{n}-{b}','rotation',BD[f'{n}-{b}']['rotation']+vento(a_,f_,p+q))
-nomes=['s-'+s['name'] for s in SLOTS]
+# O ARO: gira por dentro e tem corpo (dono 05:11: tudo tem hitbox): e leve, entao quem cede e ele, que sobe um nada quando a mao chega perto
+gi=-2*math.pi*t/V.T; ta=t[::6]
+for i in range(6):
+    an_=gi[::6]+i*math.pi/3; X_,Y_=ponto_aro(*volta_(an_)); L_=[no_osso('aro',x,y) for x,y in zip(X_,Y_)]
+    for k_,pr_ in enumerate('xy'): TL.append(dict(target='bone',id=f'ponta-{i}',property=pr_,keys=[dict(time=round(float(x),4),value=round(float(l[k_]),4),curve='linear') for x,l in zip(ta,L_)]))
+    f_=np.sin(gi+i*math.pi/3)>0; mu=np.r_[0,np.flatnonzero(np.diff(f_.astype(int)))+1]
+    for lado,q in(('tras',f_),('frente',~f_)): TL.append(dict(target='slot',id=f's-ponta-{i}-{lado}',property='color',keys=[dict(time=float(t[m]),value='#ffffffff' if q[m] else '#ffffff00',curve='stepped') for m in mu]))
+CA_=np.array(W['cabeca'][:2]); gira=lambda d,x:np.stack([d[...,0]*np.cos(x)-d[...,1]*np.sin(x),d[...,0]*np.sin(x)+d[...,1]*np.cos(x)],-1); cai_=np.radians(-tr); th_=cai_-np.radians(cb); base_=QUADRIL+gira(np.tile(CA_-QUADRIL,(len(t),1)),cai_)+np.stack([-lean*.6,-lean*.7],-1)
+VOLTA=np.array([ponto_aro(*volta_(q)) for q in np.linspace(0,2*math.pi,72,endpoint=False)]); ar_=np.stack([base_+gira(np.tile(v-CA_,(len(t),1)),th_) for v in VOLTA],1)   # [quadro, ponto da volta, xy]
+cols=np.arange(200,400,12); topo_=np.array([(x*2,2*float(np.argmax(am[:,x]>.5))) for x in cols if (am[:,x]>.5).any()]); mao_=np.stack([PU+gira(np.tile(np.array(mp(*q))-PULSO,(len(t),1)),h) for q in topo_],1)   # o contorno de cima da mao
+def aperta_(L,folga=4.):   # quanto falta para o anel, L pontos mais alto, passar por cima da mao
+    y_=ar_[...,1]-L[:,None]; d=np.abs(ar_[:,:,None,0]-mao_[:,None,:,0])<3; return np.where(d,y_[:,:,None]+folga-mao_[:,None,:,1],-99.).max((1,2))
+cede=np.zeros(len(t)); encosta=aperta_(cede); cede=suave(cv2.dilate(np.clip(encosta,0,22).reshape(-1,1),np.ones((11,1)))[:,0],.14); chave('aro','x',BD['aro']['x']+cede)
+print('aro: a mao entrava ate %.1f; ele sobe ate %.1f; sobra dentro %.1f'%(encosta.max()-4,cede.max(),max(0,aperta_(cede).max()-4)))
+nomes=['s-'+s['name'] for s in SLOTS]; atras_=['s-aro-tras']+[f's-ponta-{i}-tras' for i in range(6)]; nomes=[n for n in nomes if n not in atras_]; k_=nomes.index('s-corpo'); nomes[k_:k_]=atras_
 def ordem(cima):   # quem esta na mao passa entre o indicador e o polegar; quem ficou no copo fica com os outros
     o=[s for s in nomes if s not in('s-lapis-marrom','s-lapis-vermelho','s-copo-frente')]; k_=o.index('s-copo-amarelo')+1; fora=[n for n in LAP if n not in cima]
     for n in fora: o.insert(k_ if n=='marrom' else o.index('s-copo-laranja'),'s-lapis-'+n)
