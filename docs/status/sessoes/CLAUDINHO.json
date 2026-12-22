@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: vento único no quarto e cabelo que encosta",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797956644.984751,
+   "r": "Stella: vento único no quarto e cabelo que encosta"
+  },
   {
    "t": 1797955826.0658047,
    "r": "Stella: virada com 23 desenhos, sem borrão"
@@ -40,10 +42,6 @@
   {
    "t": 1797910213.2149675,
    "r": "esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono"
-  },
-  {
-   "t": 1797909734.1179929,
-   "r": "tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela"
   }
  ],
  "bateria": {
