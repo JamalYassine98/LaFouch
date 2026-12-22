@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: voltinha e livro no quarto completo, o livro com hitbox",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797981367.9105608,
+   "r": "Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba"
+  },
   {
    "t": 1797980687.9833314,
    "r": "Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo"
@@ -40,10 +42,6 @@
   {
    "t": 1797969518.3443933,
    "r": "Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono"
-  },
-  {
-   "t": 1797966790.1906967,
-   "r": "Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada"
   }
  ],
  "bateria": {
