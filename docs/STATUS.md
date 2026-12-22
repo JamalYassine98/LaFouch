@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | os três detalhes da Central: a barra da conversa, as datas, a frase sem prova | www/style.css, src/familias/stella-caderno.js |
 
 ## Fila
 

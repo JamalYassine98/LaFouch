@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "os três detalhes da Central: a barra da conversa, as datas, a frase sem prova",
+ "arquivos": [
+  "www/style.css",
+  "src/familias/stella-caderno.js"
+ ],
  "ultimas": [
   {
    "t": 1797911565.2365522,
