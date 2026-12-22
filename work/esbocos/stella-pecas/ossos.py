@@ -204,8 +204,8 @@ def do_meio(n,v,r,nome=None):   # a pintura do Flow; o rosto com a cor que os do
     return c,a
 TODOS=sorted([(l,n,PINT[n],MARCAS[:,q]) for q,(n,l) in enumerate(zip(CHAVES,LUG7))]+[(lugar_(v,r),f'virada-{i+1:02d}',do_meio(i+1,v,r),marca_em(lugar_(v,r))) for i,(v,r) in enumerate(MEIOS) if os.path.exists(f'desenhos/rosto/virada/{i+1:02d}.png')],key=lambda z:z[0])
 # o rosto que vai embora (dono 22/12 13:45, "ele deforma"): ela pisca no meio da virada e depois so os cilios e a ponta do nariz aparecem na beirada; dois desenhos do Flow, nada entortado
-PASSO={'virada-02':.134,'virada-03':.156,'comeco':.176,'virada-04':.202}   # este pedaco pede mais tempo: e onde ela pisca
-TODOS=sorted([(PASSO.get(n,l),n,p_,m) for l,n,p_,m in TODOS]+[(.103,'virada-02-pisca',do_meio(0,0,.5,'02-pisca'),marca_em(.075)),(.068,'virada-01-cilios',do_meio(0,0,.35,'01-cilios'),marca_em(.0375))],key=lambda z:z[0])
+PASSO={'virada-02':.132,'virada-03':.148,'comeco':.164}   # aqui ela pisca: a palpebra desce em tres desenhos, com o mesmo rosto
+TODOS=sorted([(PASSO.get(n,l),n,p_,m) for l,n,p_,m in TODOS]+[(l,'virada-'+n,do_meio(0,0,.5,n),marca_em(.075)) for l,n in((.116,'02-desce'),(.100,'02-quase'),(.082,'02-pisca'))]+[(.061,'virada-01-cilios',do_meio(0,0,.35,'01-cilios'),marca_em(.0375))],key=lambda z:z[0])
 TODOS=[(l,n,encosta(*p_,l),m) for l,n,p_,m in TODOS]; VIRADA=[z[1] for z in TODOS]; LUG=[z[0] for z in TODOS]; MARCA={z[1]:z[3] for z in TODOS}
 _c1,_a1=entorta(*TODOS[1][2],TODOS[1][3],marca_em(0.)); camada('rosto-de-costas',_c1,_a1*sm(262,276,yq)*(1-sm(404,416,yq)),'cabeca',590,250,760,420,10,10,pesos_rosto)   # de costas, a mesma bochecha e a mesma orelha do desenho seguinte
 camada('cabelo-tras',cc,ac*(1-da_frente(0.,12.,1.5)),'cabeca',580,56,1030,668,40,54,pesos_cabelo); camada('cabelo',*TODOS[0][2],'cabeca',580,56,1030,668,40,54,pesos_cabelo)
@@ -295,8 +295,9 @@ def pega_de(n,q0,q1): # onde da para apertar o lapis sem a mao bater no copo
         if bate(W_,hh).max()<=0: return float(p)
     return 8.
 # ela escuta o dono: vira, olha, pisca, fala e volta ao caderno. Vira o corpo TODO (dono 12:25: "o corpo parado"): a cabeca puxa, o ombro vai atras, o cabelo chega por ultimo
-V0,V2=12.1,13.55; U0,U2=17.2,18.65; e_=lambda a,b,x=t:np.clip((x-a)/(b-a),0,1); uma=lambda u:u**3*(10-15*u+6*u*u)
-altura=lambda x:uma(e_(V0,V2,x)**.92)-uma(e_(U0,U2,x)**.92); vira=altura(t); corpo_v=lambda x:uma(e_(V0+.10,V2+.40,x)**.9)-uma(e_(U0+.10,U2+.40,x)**.9)
+CALMA=.24; V0,V2=12.1,13.55+CALMA; U0,U2=17.2,18.65+CALMA; e_=lambda a,b,x=t:np.clip((x-a)/(b-a),0,1); uma=lambda u:u**3*(10-15*u+6*u*u)
+_u=np.linspace(0,1,4001); _al=uma(_u**.92); _pis=lambda a_:1/(1+np.exp(-(a_-.10)/.021)); _pis_=lambda a_:(_pis(a_)-_pis(0.))/(_pis(1.)-_pis(0.))   # a cabeca se demora um tiquinho onde ela pisca (dono 22/12 14:16: "suavizar a piscada dela")
+_ida,_vai=1.45*_u+CALMA*_pis_(_al),1.45*_u+CALMA*(1-_pis_(1-_al)); altura=lambda x:np.interp(np.asarray(x)-V0,_ida,_al)-np.interp(np.asarray(x)-U0,_vai,_al); vira=altura(t); corpo_v=lambda x:uma(e_(V0+.10,V2+.40,x)**.9)-uma(e_(U0+.10,U2+.40,x)**.9)
 giro_c=.9*np.sin(math.pi*e_(V0-.15,V0+.45))**2-5.6*corpo_v(t); sobe_c=2.4*corpo_v(t)-2.4*np.sin(math.pi*corpo_v(t))   # um nadinha para a frente antes; depois o tronco acompanha
 # a ponta no papel: a letra e o coracao mandam; no ar, a soma dos gestos
 tip=np.full((len(t),2),np.nan)
@@ -400,7 +401,7 @@ def costas(n):
     f=sm(585,715,x)*(1-sm(640,730,y)); return np.stack([24*f,7*f],-1)/K_
 # o rosto: as malhas se dobram pela mesma linha, um desenho vai cobrindo o outro; as pontas do cabelo chegam depois e passam um pouco
 dob=lambda n,ks:TL.append(dict(target='deform',id='s-'+n,attachment=n,property='offsets',keys=[dict(time=round(float(a_),4),value=v_,curve=c_) for a_,v_,c_ in ks]))
-TV=[*np.linspace(V0,V2,60),*np.linspace(U0,U2,60)]; vao_=lambda k_,a_:(a_-LUG[k_-1])/(LUG[k_]-LUG[k_-1]); cobre=lambda k_,a_:np.clip((vao_(k_,a_)-.33)/.30,0,1); sai_=lambda k_,a_:sm(.63,.78,vao_(k_,a_))   # troca curta: um desenho so na tela quase o tempo todo
+TV=[*np.linspace(V0,V2,84),*np.linspace(U0,U2,84)]; vao_=lambda k_,a_:(a_-LUG[k_-1])/(LUG[k_]-LUG[k_-1]); cobre=lambda k_,a_:np.clip((vao_(k_,a_)-.33)/.30,0,1); sai_=lambda k_,a_:sm(.63,.78,vao_(k_,a_))   # troca curta: um desenho so na tela quase o tempo todo
 for n in('corpo','braco-esquerdo'): c_=costas(n); dob(n,[(x,empurra_nos(n,c_*float(corpo_v(x))),'linear') for x in TC_])
 _nt=nos_('cabelo-tras'); dob('cabelo-tras',[(x,empurra_nos('cabelo-tras',RBFInterpolator(MARCAS[FICA,0],(alvo(float(altura(x)))-MARCAS[FICA,0])/K_,kernel='thin_plate_spline',smoothing=2.)(_nt)),'linear') for x in TV])
 for q_,n in enumerate(VIRADA):
@@ -412,7 +413,7 @@ alfa=lambda n,ks:TL.append(dict(target='slot',id='s-'+n,property='color',keys=[d
 tv=[0.,*np.arange(V0,V2+.02,1/60),*np.arange(U0,U2+.02,1/60)]
 for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<len(LUG)-1 else 1.))) for x in tv])
 [alfa(n,[(x,1-float(sai_(1,altura(x)))) for x in tv]) for n in('cabeca-nua','rosto-de-costas')]; alfa('sombra-rosto',[(x,float(altura(x))) for x in tv]); alfa('sombra-cabelo',[(x,1-float(altura(x))) for x in tv])
-alfa('olhos',[(0,0)]+[q for b_ in(13.62,15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
+alfa('olhos',[(0,0)]+[q for b_ in(15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
 alfa('boca',[(0,0)]+[(float(x),float(np.clip((y-.05)/.12,0,1))) for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4]+[(16.5,0)])
 for n in CAB_X:
     for i,(am1,d_) in enumerate(((5,.05),(9,.10),(13,.16))): am1*=.35 if n in('frente','nuca') else 1; chave(f'cabelo-{n}{i+1}','rotation',BD[f'cabelo-{n}{i+1}']['rotation']-am1*(vira_-mola(atras(vira_ if n=='c' else suave(gruda(vira_,(.10,.14,.18)[i]),.05),d_),1.9-.2*i,.42)))

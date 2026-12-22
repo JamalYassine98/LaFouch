@@ -176,3 +176,4 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - `PASSO` em `ossos.py` dá mais tempo a esse pedaço; a troca entre desenhos ficou mais curta em toda a virada. De costas, a bochecha e a orelha são as do desenho 01.
 - Contas do Flow: o dono autorizou as quatro dele (normal, reserva, loja, reserva da loja); usada a lafouch.backup, imagem a 0 crédito. As do Lorenzo não se usam.
 - Ainda falta: o nariz some em dois quadros entre os cílios e a bochecha; o desenho 06; a mecha do outro lado entre o 13 e o 14.
+- 14:16, dono: "Para ficar melhor é só suavizar a piscada dela". Feito: a pálpebra desce em três desenhos (`02-desce`, `02-quase`, `02-pisca`, só o olho muda) e a cabeça se demora 0,24 s ali (`CALMA`). A piscada solta logo depois da virada saiu, para ela não piscar duas vezes seguidas.
