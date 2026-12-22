@@ -111,10 +111,10 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 
 **Pronto**: [x] ossos, dedos e pulso · [x] escrever, guardar e pegar o lápis · [x] hitbox do copo e dos lápis · [x] aro de seis pontas que dá passagem · [x] sombra do cabelo · [x] planta, estrelas, poeira e luz · [x] leve (3,4 MB)
 
-**1. O corpo dela**: [ ] o rosto de frente e de lado (piscar, sorrir, falar) · [ ] a mão esquerda com dedos · [ ] pernas e pés · [ ] levantar, andar, sentar, agachar, deitar
+**1. O corpo dela**: [x] o rosto de frente e de lado (piscar, sorrir, falar) · [ ] a mão esquerda com dedos · [ ] pernas e pés · [ ] levantar, andar, sentar, agachar, deitar
 **2. O quarto que ela usa**: [ ] cadeira que afasta · [ ] cobertor, travesseiro, lençol · [ ] cada livro · [ ] regador e água · [ ] calculadora · [ ] a caixa · [ ] hitbox em tudo isso · [ ] o painel com o texto de verdade
 **3. O que ela faz** (as dez cenas de hoje, vivas): [ ] olhar o painel · [ ] anotar · [ ] desenhar com todas as cores · [ ] calculadora · [ ] ler no tapete · [ ] ler a Bíblia, a mão acompanhando a página · [ ] rezar · [ ] regar, com a água caindo na planta · [ ] olhar as estrelas · [ ] dormir, sem o cobertor se mexer sozinho
-**4. Ela viva**: [ ] passar de uma coisa para outra sem corte e sem voltar ao começo · [ ] a cena obedece ao que ela faz de verdade (`stCena`) e ao que ela quis (`livre.py`), sem sorteio · [ ] olhar para o dono quando ele fala · [ ] falar com ele (ideia dele, não fechada)
+**4. Ela viva**: [ ] passar de uma coisa para outra sem corte e sem voltar ao começo · [ ] a cena obedece ao que ela faz de verdade (`stCena`) e ao que ela quis (`livre.py`), sem sorteio · [x] olhar para o dono (o gesto; falta ligar à fala dele) · [ ] falar com ele (ideia dele, não fechada)
  · [ ] A CABEÇA QUER, O CORPO FAZ (dono 22/12 06:34: "um intelecto NORMAL, pensa que quer fazer algo, mas não pensa que ta fazendo esse algo"; confirmado: "Exatamente, como um intelecto REAL"): o Intelecto pensa UMA vez o que ela quer; o corpo (ossos e animação) faz sozinho, sem o Intelecto; a cabeça fica livre e ela conversa enquanto as mãos continuam (06:32: "ela facilmente pode continuar fazendo o que ta fazendo e falar comigo"). Terminar é o motivo de querer a próxima coisa: por lógica, nunca por tempo. Escrever e desenhar: pensa antes o que vai no papel, depois a mão faz; a fala do dono passa na frente. Hoje em `livre.py`: a fala dele ACABA com o tempo livre e só volta com estudo acabado ou dia novo — é isso que esta regra substitui (nada mexido ainda)
 **5. O caderno, por último**: [ ] o livro limpo (Flow) · [ ] as mesmas letras do app, na mesma hora · [ ] virar a folha com a mão · [ ] o desenho nascendo igual nos dois
 **6. No app**: [ ] esboço da Central, Hoje × Proposta · [ ] aprovado do dono · [ ] só no Teste · [ ] parar quando não está à vista; animações desligadas = parada; bateria · [ ] os dez vídeos saem depois, com backup
@@ -127,3 +127,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - `corpos.py`: UM lugar só com o corpo de cada coisa (chão, três paredes, quadro, janela, tapete, cama, travesseiro, cobertor, mesa, cadeira, estante, cinco grupos de livros, caixa, plantinha, folhas, vaso, copo, caderno, ela em partes) e `pode_pisar()`: onde o pé dela cabe. O copo saiu do `ossos.py` e mora lá. Mapas: `telas/hitbox-do-quarto.jpg`, `telas/onde-ela-pode-andar.jpg`.
 - O MAPA ESTÁ PRONTO, O USO NÃO: hoje só copo, lápis e aro reagem. Cada coisa passa a reagir quando ela for usá-la. Falta: cada livro sozinho.
 - O rosto: `desenhos/rosto/olha-para-o-dono.png` (Flow, 0 crédito; só a cabeça mudou). Falta: o perfil no meio do caminho, piscar, falar, e virar com ossos.
+
+## 22/12, 08:07: ela vira o rosto para o dono
+
+- Dono, sobre o rosto do Flow: "sim". Feito em `ossos.py`: três desenhos (`cabelo`, `perfil`, `rosto`), a mesma marca nos três (`MARCAS`), e a malha de um se dobra até virar o outro (`dobra()`); um cobre o outro em poucos quadros. A cabeça nua virou camada própria e some quando o rosto aparece.
+- Ela vira (0,66 s), abre os olhos ao chegar, pisca, fala (a boca abre e fecha), pisca e volta ao caderno; as pontas do cabelo chegam depois. O tempo é o do vídeo de mostra: no app quem manda virar é a fala do dono, e a boca segue a voz dela.
+- [x] na super lista: virar o rosto, piscar, sorrir, falar. Vídeo: `telas/vira-o-rosto.mp4`. Falta: a boca com a voz de verdade; virar enquanto a mão continua escrevendo (as peças já são separadas).
