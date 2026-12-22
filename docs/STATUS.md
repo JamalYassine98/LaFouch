@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: mais desenhos na virada, tirar o borrão | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 13:10 — CLAUDINHO: Stella: virada com 23 desenhos, sem borrão
 - 22/12 12:39 — CLAUDINHO: Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)
 - 22/12 12:19 — CLAUDINHO: Stella viva: a virada do rosto mais suave, com cinco desenhos (esboço; nada no app)
 - 22/12 08:20 — CLAUDINHO: Stella viva: vira o rosto, pisca e fala (esboço; nada no app)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 00:52 — CLAUDINHO: Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar
 - 22/12 00:30 — CLAUDINHO: esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono
 - 22/12 00:22 — CLAUDINHO: tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela
-- 22/12 00:18 — CLAUDINHO: a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela
