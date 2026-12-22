@@ -170,3 +170,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - Dono: "repare no rosto dela dos segundos 6 a 8, ele deforma". Causa: entre o desenho 02 (rosto inteiro de perfil) e o 01 (só a bochecha) faltam desenhos; o rosto some de uma vez.
 - Recusado (dono 13:55, "esta deforme"): entortar o 02 até virar o 01, com marcas ou colando a mecha do 01 por cima. Não repetir: dobrar um desenho além do ângulo dele deforma.
 - O caminho: dois desenhos novos do Flow entre o 01 e o 02 (o olho só com os cílios; depois o olho meio escondido). Rascunho pronto em `desenhos/rosto/rascunho/21.png`. Também a orelha: de costas ela tem outra forma, e deve ser a do 01.
+
+## 22/12 14:05 — o rosto na volta: RESOLVIDO com dois desenhos do Flow
+- `virada/02-pisca.png` (ela pisca no meio da virada, como em anime) e `virada/01-cilios.png` (só os cílios e a ponta do nariz na beirada). Pedidos a partir dos desenhos LIMPOS, mudando só um pedacinho: nada entortado.
+- `PASSO` em `ossos.py` dá mais tempo a esse pedaço; a troca entre desenhos ficou mais curta em toda a virada. De costas, a bochecha e a orelha são as do desenho 01.
+- Contas do Flow: o dono autorizou as quatro dele (normal, reserva, loja, reserva da loja); usada a lafouch.backup, imagem a 0 crédito. As do Lorenzo não se usam.
+- Ainda falta: o nariz some em dois quadros entre os cílios e a bochecha; o desenho 06; a mecha do outro lado entre o 13 e o 14.
