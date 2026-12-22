@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | IMPLEMENTAR a Central nova (aprovada 22/12 00:41): PC, nuvem de teste, telas | work/stella/escola/aula_ao_vivo.py, work/stella/escola/treina.py, work/stella/escola/entrada.py, work/stella/cerebro/livre.py, src/familias |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 00:52 — CLAUDINHO: Central nova no Teste (v774), o PC contando; conferida num navegador com valores inventados. Falta testar no celular do dono: a prova ao vivo, o dedo na página, Religar
 - 22/12 00:30 — CLAUDINHO: esboço da Central nova pronto (work/esbocos/central-viva) — esperando o dono
 - 22/12 00:22 — CLAUDINHO: tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela
 - 22/12 00:18 — CLAUDINHO: a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 22:48 — CLAUDINHO: v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)
 - 21/12 22:34 — CLAUDINHO: a receita aceita programas que só leem; a fresta aberta; as ferramentas valem para a Stella
 - 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)
-- 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
