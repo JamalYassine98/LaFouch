@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: isolar as animações dela",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797976389.77516,
+   "r": "Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo"
+  },
   {
    "t": 1797974561.0122492,
    "r": "Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google"
@@ -40,10 +42,6 @@
   {
    "t": 1797958553.4958205,
    "r": "Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow"
-  },
-  {
-   "t": 1797957826.746783,
-   "r": "Stella: o cabelo de trás numa pintura só"
   }
  ],
  "bateria": {

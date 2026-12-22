@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: isolar as animações dela | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 18:53 — CLAUDINHO: Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo
 - 22/12 18:22 — CLAUDINHO: Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google
 - 22/12 17:42 — CLAUDINHO: Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada
 - 22/12 16:58 — CLAUDINHO: Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 14:21 — CLAUDINHO: Stella: a piscada suave na virada
 - 22/12 14:15 — CLAUDINHO: Stella: ela pisca ao virar e o rosto não some mais
 - 22/12 13:55 — CLAUDINHO: Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow
-- 22/12 13:43 — CLAUDINHO: Stella: o cabelo de trás numa pintura só
