@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a estante e cada livro com hitbox | work/esbocos/stella-pecas/isola, work/esbocos/stella-pecas/quarto3d |
 
 ## Fila
 

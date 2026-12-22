@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: a estante e cada livro com hitbox",
+ "arquivos": [
+  "work/esbocos/stella-pecas/isola",
+  "work/esbocos/stella-pecas/quarto3d"
+ ],
  "ultimas": [
   {
    "t": 1797981367.9105608,
