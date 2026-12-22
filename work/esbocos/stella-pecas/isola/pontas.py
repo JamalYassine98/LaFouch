@@ -25,7 +25,7 @@ def poe_sentada(R, q, u, v):
     return poe(R, q, u, v, luz=(1., 1., 1.), alto=alt)
 if __name__ == '__main__':
     J = (420, 236, 1184); V = cv2.imread(str(D / 'cenarios/estrelas.png')).astype(np.float32)
-    def grava(n, R): cv2.imwrite(str(D / 'cenarios' / (n + '.png')), janela(R, *J))
+    def grava(n, R, J=J): cv2.imwrite(str(D / 'cenarios' / (n + '.png')), janela(R, *J))
     grava('estrelas-comeco', poe(V, solta('direita34'), 640, 770)); grava('estrelas-fim', poe(V, solta('costas34', True, True), 1240, 735))
     grava('alegria-comeco', poe(V, solta('frente'), 1010, 640)); grava('alegria-fim', poe_sentada(V, sentada(), 900, 815))
     grava('volta-comeco', poe(V, solta('direita34'), 790, 755)); grava('volta-fim', poe(V, solta('frente'), 790, 755))
@@ -38,3 +38,5 @@ if __name__ == '__main__':
     # levantar do chao onde ela sentou (o comeco e a corrida-fim) e pegar um livro na estante
     L = cv2.imread(str(D / 'cenarios/livro.png')).astype(np.float32)
     grava('levanta-fim', poe(V, solta('frente'), 1262, 800)); grava('livro-comeco', poe(L, solta('frente'), 1130, 712))
+    # ao lado da cama (a camera vai para a esquerda) e ao lado da cadeira
+    le = lambda n: cv2.imread(str(D / 'cenarios' / (n + '.png'))).astype(np.float32); grava('cama-comeco', poe(le('cama'), solta('frente'), 690, 790), (0, 236, 1184)); grava('cadeira-comeco', poe(le('cadeira'), solta('frente'), 1210, 790))
