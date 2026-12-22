@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1222-201129-757",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "1cc152307c8759f7d6a12147da9da9cb8c0ffbf5",
  "ramo": "pc/oficina/oficina-1222-201129-757",
  "pedido_em": "2026-12-22 20:11:29",
+ "commit": "1cc152307c8759f7d6a12147da9da9cb8c0ffbf5",
  "comeco": "2026-12-22 20:11:45",
- "onde": "pc",
  "argus": [
   "oficina-1222-201129-757"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1222-201129-757": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: Deu certo, senhor. A silhueta da levantar saiu com 168 quadros com ela, em 33 segundos. O arquivo foi salvo e enviado ao projeto, e o Intelecto não foi tocado.\n\n**O que o senhor precisa decidir:** nada agora. Quando quiser, eu confiro as silhuetas (TV, janela, alegria, corrida, volta, levantar e livro) para ver se as máscaras ficaram certas.\n\n— TÉCNICO: O olho OFICINA (haiku) rodou `segue.py levantar` com o Python da ferramenta see-through, desta vez pelo modo que grava o log.\n- **Log:** `saida 0`, com `pronto em 33 s · quadros com ela: 168`. Conferi no arquivo.\n- **Arquivo:** `silhueta-levantar.npz` com 2.019.760 bytes. Conferi com `ls -l`.\n- **Commit e envio:** `4d2679235` leva o `.npz` e o `segue.log`, enviado ao ramo `lf-pc/oficina/oficina-1222-201129-757` sem força. Foi preciso `-u`, porque o ramo ainda não tinha upstream.\n- **Número divergente:** antes, a mesma levantar deu 168 quadros (pedido 200754), e o `.npz` tinha 2.082.431 bytes. Agora o tamanho é 2.019.760. O número de quadros bateu, mas o tamanho mudou. Pode ser só a compressão do arquivo, mas não confirmei.\n- **Conferência:** `confere.py parte` gravou \"subir\" pelo mesmo motivo das anteriores: o tamanho não estava na fonte. Não rodei de novo no motor de cima.\n- **Não testado:** se a máscara da levantar ficou certa. Ninguém olhou.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
  "fim": "2026-12-22 20:13:15",
- "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (2.019): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (2.019): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 3.35287688,
+ "tokens": {
+  "input_tokens": 18,
+  "cache_creation_input_tokens": 44066,
+  "cache_read_input_tokens": 948235,
+  "output_tokens": 111,
+  "falas": 9
+ },
+ "voltas": 3,
+ "minutos": 1.3
 }
