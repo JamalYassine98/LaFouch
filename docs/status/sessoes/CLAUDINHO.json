@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "esboço da Central nova: caderno, notas, boletim de todas as matérias, tempo livre, religar",
+ "arquivos": [
+  "work/esbocos/central-viva"
+ ],
  "ultimas": [
   {
    "t": 1797909734.1179929,

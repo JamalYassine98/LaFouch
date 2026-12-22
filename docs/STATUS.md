@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço da Central nova: caderno, notas, boletim de todas as matérias, tempo livre, religar | work/esbocos/central-viva |
 
 ## Fila
 
