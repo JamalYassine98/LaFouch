@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella viva: a Central com o caderno de verdade (esboço) | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
