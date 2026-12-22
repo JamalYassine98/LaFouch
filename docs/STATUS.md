@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: todos os livros da estante no mesmo nivel de detalhe | work/esbocos/stella-pecas |
 
 ## Fila
 

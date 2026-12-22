@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: todos os livros da estante no mesmo nivel de detalhe",
+ "arquivos": [
+  "work/esbocos/stella-pecas"
+ ],
  "ultimas": [
   {
    "t": 1797982861.0853114,
