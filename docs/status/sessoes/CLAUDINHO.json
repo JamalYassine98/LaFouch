@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a estante e cada livro com hitbox",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola",
-  "work/esbocos/stella-pecas/quarto3d"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797981798.3329124,
+   "r": "Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada"
+  },
   {
    "t": 1797981367.9105608,
    "r": "Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba"
@@ -41,10 +42,6 @@
   {
    "t": 1797972150.088324,
    "r": "Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada"
-  },
-  {
-   "t": 1797969518.3443933,
-   "r": "Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono"
   }
  ],
  "bateria": {
