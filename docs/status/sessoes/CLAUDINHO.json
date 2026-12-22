@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a cabeca gira de verdade e fisica no cabelo inteiro",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py",
-  "work/esbocos/stella-pecas/vida.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797966790.1906967,
+   "r": "Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada"
+  },
   {
    "t": 1797962628.380163,
    "r": "Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada"
@@ -41,10 +42,6 @@
   {
    "t": 1797953986.7435305,
    "r": "Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)"
-  },
-  {
-   "t": 1797952740.7715213,
-   "r": "Stella viva: a virada do rosto mais suave, com cinco desenhos (esboço; nada no app)"
   }
  ],
  "bateria": {
