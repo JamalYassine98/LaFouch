@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: a piscada mais suave",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py"
+ ],
  "ultimas": [
   {
    "t": 1797959711.914573,

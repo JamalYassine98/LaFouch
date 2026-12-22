@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a piscada mais suave | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
