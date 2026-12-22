@@ -150,6 +150,9 @@ service cloud.firestore {
         : !('dados' in p);
     }
     function mexe() { return ['preco', 'cupom', 'publicar', 'dinheiro', 'apagar']; }
+    // O PACOTE DA RESPOSTA (dono 21/12 23:02 "pq fica tendo esses limites toscos?" · 23:03 "concordo"): o que o PC manda à conversa do app. É só
+    // PROTEÇÃO, bem folgada (o documento aguenta ~1 milhão) — o mesmo número de casa.PACOTE
+    function pacote() { return 100000; }
     function texto(v, n) { return v is string && v.size() > 0 && v.size() <= n; }
     // o prazo de apagar (TTL do Firestore no campo "expira"): quem escreve põe a data; a regra aceita só ±1 dia do prazo aprovado
     function expiraEm(dias) {
@@ -191,7 +194,7 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'resposta', 'respondido'])
           && ((resource.data.estado == 'novo' && request.resource.data.estado in ['recebido', 'feito', 'falhou'])
               || (resource.data.estado == 'recebido' && request.resource.data.estado in ['feito', 'falhou']))
-          && (!('resposta' in request.resource.data) || texto(request.resource.data.resposta, 2000))
+          && (!('resposta' in request.resource.data) || texto(request.resource.data.resposta, pacote()))
           && request.resource.data.respondido == request.time)
         // o ANDAMENTO (dono 12/12 18:30: ver os olhos trabalhando): enquanto o pedido está "recebido", o robô conta o passo em que está
         // (uma frase curta, sempre trocada); não mexe no estado nem na resposta
@@ -201,7 +204,7 @@ service cloud.firestore {
         // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve, aos pedaços — também só enquanto "recebido"
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['escrevendo'])
-          && texto(request.resource.data.escrevendo, 2000))
+          && texto(request.resource.data.escrevendo, pacote()))
         // QUEM RESPONDE (dono 21/12 00:56, work/esbocos/balao-pensando): a leitura disse quem da mesa responde (um ou mais nomes, com vírgula) —
         // o balão "pensando…" do app passa a ser deles já, não só na resposta; também só enquanto "recebido"
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
@@ -211,7 +214,7 @@ service cloud.firestore {
         // da mesa ainda montam a deles — o app mostra a de cada um quando chega; também só enquanto "recebido"
         || (cracha() && resource.data.para == request.auth.token.robo && resource.data.estado == 'recebido'
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ja'])
-          && texto(request.resource.data.ja, 2000))
+          && texto(request.resource.data.ja, pacote()))
         || (dono() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado'])
           && resource.data.estado in ['novo', 'recebido'] && request.resource.data.estado == 'cancelado');
     }

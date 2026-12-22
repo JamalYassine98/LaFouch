@@ -1,7 +1,7 @@
 # PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39; Central fatia 2, 05/12): conta à Central o estado do PC (stellaMaquinas/pc) e
 # atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho) e a CONVERSA. Esta ponte, dentro do plantão
 # do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da COFRE 04/12 00:35, sem chave guardada: a prova de
-# quem é vem do login do dono no gcloud do Windows) e responde no pedido (estado feito|falhou + resposta JSON ≤ 2000); a VOZ de cada
+# quem é vem do login do dono no gcloud do Windows) e responde no pedido (estado feito|falhou + resposta JSON ≤ casa.PACOTE); a VOZ de cada
 # resposta sai do estúdio (o banco de falas, stellaVozes/{robo}/…mp3). (Até 13/12 o celular também pedia vozes — voz_gera/voz_ensina, o
 # caminho do VOZ.bat com o Qwen e a voz antiga — saiu, dono 13/12 22:15: "pode deletar"; está em work/obsoletos/voz-antiga-13-12.)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
@@ -103,10 +103,10 @@ def pega(doc, tok):
 
 def andamento(doc, texto, tok, campo='andamento'):
     """o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando) — só enquanto 'recebido' (a regra da nuvem); o app
-    mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22), até 2000 letras.
+    mostra no lugar do "pensando…". campo='escrevendo' = a resposta ENQUANTO o motor escreve (dono 14/12 13:22).
     campo='ja' = AS FALAS JÁ PRONTAS (21/12: a resposta como está, no formato da resposta do fim — o app mostra a de cada um quando chega).
     campo='quem' = QUEM RESPONDE, dito pela leitura (dono 21/12), os nomes separados por vírgula: o balão "pensando…" do app é deles."""
-    w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:2000 if campo in ('escrevendo', 'ja') else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
+    w = {'update': {'name': doc['_nome'], 'fields': {campo: {'stringValue': str(texto)[:casa.PACOTE if campo in ('escrevendo', 'ja') else 200]}}}, 'updateMask': {'fieldPaths': [campo]}}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
     sinal(doc, tok)
 
@@ -128,7 +128,13 @@ def anda_pendentes(CX, tok, log=print):
 
 
 def responde(doc, estado, resposta, tok):
-    w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': estado}, **({'resposta': {'stringValue': resposta[:2000]}} if resposta is not None else {})}},
+    """a resposta do pedido vai INTEIRA (um JSON cortado no meio não abre no app: vira "…", 21/12 23:00). Não cabe no pacote = diz, nunca corta calado"""
+    if resposta is not None and len(resposta) > casa.PACOTE:
+        print('A RESPOSTA NÃO COUBE NO PACOTE (%d letras): %s' % (len(resposta), doc.get('_id')), flush=True)
+        try: de = json.loads(resposta).get('de')
+        except (ValueError, AttributeError): de = None
+        resposta = json.dumps({'texto': 'Senhor, a minha resposta ficou grande demais para a conversa. Ela está inteira no PC; peça em arquivo que eu mando.', **({'de': de} if de else {})}, ensure_ascii=False)
+    w = {'update': {'name': doc['_nome'], 'fields': {'estado': {'stringValue': estado}, **({'resposta': {'stringValue': resposta}} if resposta is not None else {})}},
          'updateMask': {'fieldPaths': ['estado'] + (['resposta'] if resposta is not None else [])},
          'updateTransforms': [{'fieldPath': 'respondido', 'setToServerValue': 'REQUEST_TIME'}]}
     _http('POST', FS.rsplit('/documents', 1)[0] + '/documents:commit', {'writes': [w]}, tok)
@@ -761,10 +767,8 @@ def _fala_de(quem, texto, lingua=None):
 
 
 def _com_mais(res, mais):
-    """a resposta com as falas de quem MAIS respondeu (res['mais']) — cabendo no que a nuvem aceita (2.000 letras): não cabe, o último sai"""
-    mais = list(mais or [])
-    while mais and len(json.dumps(dict(res, mais=mais), ensure_ascii=False)) > 1900: mais.pop()
-    return dict(res, mais=mais) if mais else res
+    """a resposta com as falas de quem MAIS respondeu (res['mais'])"""
+    return dict(res, mais=list(mais)) if mais else res
 
 
 def _ocupado(CX, quem):
@@ -919,10 +923,10 @@ def aula_da_fala(txt, pid, CX):
     a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
          'para': j.get('para') if j.get('para') in ('dono', 'cliente', 'todos') else 'dono', 'lingua': 'es' if j.get('lingua') == 'es' else 'pt',
          'situacao': re.sub(r'[^a-z0-9-]+', '-', casa.sem_acento(str(j.get('situacao') or '')).lower()).strip('-')[:60],
-         'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, 300),
+         'assunto': ' '.join(str(j.get('assunto') or '').split())[:160], 'jeitos': frases(j.get('jeitos'), 12, 80), 'respostas': frases(j.get('respostas'), 8, None),
          'resolve': 'receita' if j.get('resolve') in ('receita', 'maos') else j.get('resolve') if j.get('resolve') in ('sessao', 'conversa') else None,   # resolve = um TRABALHO da cabeça (sessao: o pedido sobe), das MÃOS do corpo (maos: o Argus faz sozinho) ou a CONVERSA (a montagem responde pelo fio, sem subir — aprende.resolve_de)
          'passos': _passos(j.get('passos'), porque) if j.get('resolve') in ('receita', 'maos') else None,   # A RECEITA (dono 21/12 21:29–21:35, "ensinar a pescar"): de onde tirar (os gestos
-         'regra': ' '.join(str(j.get('regra') or '').split())[:300] or None, 'forma': ' '.join(str(j.get('forma') or '').split())[:160] or None}   # e as consultas, em ordem), o que fazer com o que veio, como entregar
+         'regra': ' '.join(str(j.get('regra') or '').split()) or None, 'forma': ' '.join(str(j.get('forma') or '').split()) or None}   # e as consultas, em ordem), o que fazer com o que veio, como entregar
     if a['resolve'] == 'receita' and not a['passos']: a['resolve'] = 'sessao'; a['porque'] = '; '.join(porque)[:200] or None; print('a receita não entrou: %s' % (a['porque'] or 'passos fora do combinado'), flush=True)   # sem de onde tirar (ou com um programa que muda coisas), não há o que seguir sozinho: fica com a cabeça
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
@@ -1047,17 +1051,15 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                 import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...origin/%s' % (r.get('commit', ''), r.get('ramo', ''))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
-                txt = (txt[:1500 if c.get('stella') else 560] or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
+                txt = (txt or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
-            falas.append({'sessao': t['sessao'], 'texto': txt[:1700 if c.get('stella') else 640]})
+            falas.append({'sessao': t['sessao'], 'texto': txt})
         import vigia   # o chamado do Argus: a fala dele, a mesma da mesa (vigia.fala_do_olho) — antes o app mostrava "…" (12/12, a print do dono)
         res = ({'texto': falas[0]['texto']} if c.get('stella') else   # a Stella responde com as palavras dela, inteiras
                {'texto': ' '.join(vigia.fala_do_olho(t['sessao'], r) for t, r in R)})
         if 'texto' in res and cartao:   # a aula — ou a ficha do que a cabeça aprendeu com a explicação do dono — vira o cartão, no balão de quem respondeu (o rascunho fica guardado no PC até o dono aprovar)
             res['aula'] = cartao
-            while len(json.dumps(res, ensure_ascii=False)) > 1900 and (len(cartao['jeitos']) > 3 or len(cartao['respostas']) > 2):   # a nuvem aceita até 2.000 letras: o cartão mostra menos; a aula guardada fica inteira
-                (cartao['jeitos'] if len(cartao['jeitos']) > 3 else cartao['respostas']).pop()
         if 'texto' in res and R:   # O ARQUIVO QUE A CABEÇA MANDOU (a imagem, o vídeo, o documento) sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_

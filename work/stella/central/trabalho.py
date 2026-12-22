@@ -671,7 +671,7 @@ def _fecha(pid, estado=None, motivo=None):
         if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos do mês acabaram — continua quando o plano voltar'
     custo = float(j.get('total_cost_usd') or 0)
     info.update(estado=estado or ('pronto' if rc == 0 and not j.get('is_error') else 'erro'), saiu=rc, fim=_agora(),
-                minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or '')[:4000],
+                minutos=round((time.time() - e['t']) / 60, 1), resumo=str(j.get('result') or ''),
                 voltas=j.get('num_turns'), custo_usd=custo)
     tk = _tokens(saida)
     if tk: info['tokens'] = tk   # o gasto cru, mesmo quando o custo não veio (o olho parado)
@@ -715,7 +715,7 @@ def resumos(falas):
     da outra faz parte dela (20/12: só a 1ª linha era guardada e as matérias que a Stella listou sumiam depois dos dois-pontos). falas = as
     falas dele (_falas) ou um texto só; o pedido sem o bloco dele fica com o resumo inteiro do Argus."""
     de = r'^\W*PEDIDO\s+([a-z0-9][a-z0-9-]{3,60})\W*[:—-]'
-    return {m.group(1): {'resumo': m.group(2).strip().lstrip('*_ ').strip()[:4000]}
+    return {m.group(1): {'resumo': m.group(2).strip().lstrip('*_ ').strip()}
             for f in ([falas] if isinstance(falas, str) else falas or []) for m in re.finditer(r'(?ms)%s\s*(.+?)(?=%s|\Z)' % (de, de), f or '')}
 
 

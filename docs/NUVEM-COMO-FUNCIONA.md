@@ -25,6 +25,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
 ## O Argus avisado dos pedidos novos — parte 1 (15/12/2026, dono 18:08 "Sim")
 - No PC, o Node da presença (`work/stella/central/presenca.mjs`, o mesmo crachá) ESCUTA a caixa de pedidos do robô (`stellaPedidos`:
   para = robô, estado = novo — a mesma busca que a ponte fazia a cada 3 s / 15 s) e diz `{"ouvindo": true, "pedidos": n}` a cada mudança.
+- **O pacote da resposta** (dono 21/12 23:03): `resposta`, `escrevendo` e `ja` do `stellaPedidos` aceitam até 100.000 letras (`pacote()` na regra = `casa.PACOTE`), só como proteção. O PC nunca corta uma fala para caber; se não couber, ele diz. Publicado só no Teste.
 - A ponte (`ponte_stella.ciclo`) só faz a busca quando há aviso (`_pres(robo)['ha']`); o aviso também acorda a volta na hora (`ACORDA`),
   então a mensagem é pega em instantes, não na volta seguinte. Sem a escuta (caiu, crachá vencido, PC fora da conversa) = pergunta por
   tempo como antes, até o próximo crachá religar a escuta. Nenhuma regra nem função nova: é a mesma leitura, escutada.

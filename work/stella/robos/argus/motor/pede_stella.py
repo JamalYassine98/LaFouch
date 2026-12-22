@@ -203,9 +203,9 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': ((ficha_ or {}).get('resolve') or {}).get('passos')}, 'argus')   # quem = de quem são as mãos; passos = o como fez que a aula guardou
         caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
-            m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente, inteira: o corte é só da fala
+            m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
-            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Feito, senhor: ' + res))[:casa.BALAO], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
+            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or 'Feito, senhor: ' + res), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
     if por == 'sessao':
@@ -376,7 +376,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip()[:casa.BALAO] if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
+    return {'texto': t.strip() if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
             'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

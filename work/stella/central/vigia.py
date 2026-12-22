@@ -280,7 +280,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     q = (responde or QUEM).lower(); dono_ = quem == 'dono'
     if not dono_: pedidos = tela = None   # sem o carimbo de dono: nem as mãos nem a tela
     disse = []
-    def diz(t): disse.append(t); fala(t[:casa.BALAO])
+    def diz(t): disse.append(t); fala(t)
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': [], 'para': (), 'tambem': []}
     t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
     g_ = sys.modules.get('guarda'); g_ and g_.medida(True)   # quanto desta fala é a memória indo à nuvem: somado, ao lado de cada marca (guarda.medida)
@@ -454,7 +454,7 @@ def fala_do_olho(s, r):
     do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
-        return ao_dono(dito if s == 'ARGUS' else '%s terminou: %s' % (quem_faz(s), dito))[:1500]   # ARGUS = a ordem que ele mesmo fez (13/12): a fala é dele, inteira
+        return ao_dono(dito if s == 'ARGUS' else '%s terminou: %s' % (quem_faz(s), dito))   # ARGUS = a ordem que ele mesmo fez (13/12): a fala é dele, inteira
     return ao_dono(('não consegui terminar: %s' if s == 'ARGUS' else quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
 
 
