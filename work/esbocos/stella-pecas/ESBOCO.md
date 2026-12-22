@@ -133,3 +133,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - Dono, sobre o rosto do Flow: "sim". Feito em `ossos.py`: três desenhos (`cabelo`, `perfil`, `rosto`), a mesma marca nos três (`MARCAS`), e a malha de um se dobra até virar o outro (`dobra()`); um cobre o outro em poucos quadros. A cabeça nua virou camada própria e some quando o rosto aparece.
 - Ela vira (0,66 s), abre os olhos ao chegar, pisca, fala (a boca abre e fecha), pisca e volta ao caderno; as pontas do cabelo chegam depois. O tempo é o do vídeo de mostra: no app quem manda virar é a fala do dono, e a boca segue a voz dela.
 - [x] na super lista: virar o rosto, piscar, sorrir, falar. Vídeo: `telas/vira-o-rosto.mp4`. Falta: a boca com a voz de verdade; virar enquanto a mão continua escrevendo (as peças já são separadas).
+
+## 22/12, 12:03: a virada mais suave
+
+- Dono: "eu acho que a virada podia ser ainda mais suave, esta muito boa, mas ela vira em "pedaços"".
+- Causa: só três desenhos, a troca entre eles em reta e a velocidade mudando no meio. Agora são CINCO (`quase-perfil` e `quase-frente` novos, Flow, 0 crédito), cada marca do rosto anda numa linha curva única pelos cinco (`marca_em`), e a virada inteira é uma curva só de 1,4 s (antes 0,66 s em dois trechos). Mais um desenho no futuro = mais uma coluna em `CABELO_`/`FACE_`, uma imagem e um lugar em `LUG`.
+- O arquivo foi de 5 para 6,5 MB. Vídeo: `telas/vira-o-rosto.mp4`.
