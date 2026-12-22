@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: todos os livros da estante no mesmo nivel de detalhe",
- "arquivos": [
-  "work/esbocos/stella-pecas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797983351.7534711,
+   "r": "Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo"
+  },
   {
    "t": 1797982861.0853114,
    "r": "Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje"
@@ -40,10 +42,6 @@
   {
    "t": 1797976389.77516,
    "r": "Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo"
-  },
-  {
-   "t": 1797974561.0122492,
-   "r": "Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google"
   }
  ],
  "bateria": {
