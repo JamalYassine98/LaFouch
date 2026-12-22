@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "tempo livre: o erro da prova em palavras simples",
+ "arquivos": [
+  "work/stella/cerebro/livre.py"
+ ],
  "ultimas": [
   {
    "t": 1797909527.7603352,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | tempo livre: o erro da prova em palavras simples | work/stella/cerebro/livre.py |
 
 ## Fila
 
