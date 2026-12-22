@@ -29,3 +29,5 @@ if __name__ == '__main__':
     grava('estrelas-comeco', poe(V, solta('direita34'), 640, 770)); grava('estrelas-fim', poe(V, solta('costas34', True, True), 1240, 735))
     grava('alegria-comeco', poe(V, solta('frente'), 1010, 640)); grava('alegria-fim', poe_sentada(V, sentada(), 900, 815))
     grava('volta-comeco', poe(V, solta('direita34'), 790, 755)); grava('volta-fim', poe(V, solta('frente'), 790, 755))
+    # a alegria no corredor livre do quarto (atras da mesa ate a janela): o caminho e o tamanho nascem certos aqui e a montagem nao mexe neles
+    grava('corrida-comeco', poe(V, solta('frente'), 640, 770)); grava('corrida-fim', poe_sentada(V, sentada(), 1262, 800))
