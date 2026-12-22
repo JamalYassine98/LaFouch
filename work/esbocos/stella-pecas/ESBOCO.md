@@ -210,3 +210,10 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 ## 22/12 17:00 — A VIRADA DE CAMINHO: a Stella em 3D, pintada como anime, no quarto pintado (2.5D)
 - Dono: "tem alguma forma MAIS eficiente de fazer isto, repare que a gente ta fazendo uma quantidade imensuravel de folhas para ter todas as possibilidades… Ta lindo a animação, mas assim não chegamos a lugar nenhum" · sobre a proposta do 3D: "Exatamente, é o que te falei do 3D e 2.5D".
 - Teste combinado: ela em 3D, girando inteira no quarto, ao lado da pintada; ele decide se é ela. A pintada fica guardada como está. Primeiro o que for grátis; avisar antes de conta nova ou pagamento.
+
+## 22/12 17:33 — O CAMINHO CERTO: o cenário é 3D, a Stella é desenho (como Demon Slayer, da ufotable)
+- Dono 17:31, ao ver a boneca do VRoid: "não era bem esse tipo de 3D que eu estava pensando". 17:32: "o MELHOR exemplo que eu posso te dar é demonslayer da ufotable". 17:33: "ISSOOOOO ele é 2D. O cenário é 3D, exatamente o que eu imaginei".
+- **Recusado:** a Stella como boneca 3D na tela (VRoid; o projeto dela ficou no PC, em Stella/Claude outputs/stella-3d, só para servir de molde escondido de movimento). Tripo: recusado antes, pelos direitos do plano grátis.
+- **Como é feito** (`quarto3d/`): `camera.py` acha a câmera da pintura pelas linhas dela (as paredes, a mesa e a estante bateram); `pecas.py` separa as pinturas que já existiam (desenhos/quarto/pecas.npz) e a sombra de cada uma; `quarto3d.js` pousa cada peça na forma de verdade (parede, chão, caixa, placa) e põe a Stella viva (a mesma de vida.js) em duas folhas: mão, lápis e copo na mesa; ela na cadeira. Luz da janela em folhas no ar e poeira.
+- Limite: a pintura só foi vista de um lado; a câmera gira pouco (uns 20 graus) para não mostrar o que ninguém pintou.
+- Página de teste só do dono: "Quarto da Stella em 3D". Falta: a palavra do dono, o ritmo no celular, os movimentos (levantar, andar, deitar).
