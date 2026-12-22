@@ -1,0 +1,22 @@
+{
+ "id": "oficina-1222-183944-975",
+ "papel": "OFICINA",
+ "quem": "OFICINA",
+ "commit": "e2f72b88c00227d3cb7d1bd381094cfa6ede692a",
+ "ramo": "pc/oficina/oficina-1222-183944-975",
+ "pedido_em": "2026-12-22 18:39:44",
+ "comeco": "2026-12-22 18:40:02",
+ "onde": "pc",
+ "argus": [
+  "oficina-1222-183944-975"
+ ],
+ "continua": "9b9fb9e8-3e41-4987-bca8-72ca6553a22e",
+ "sessao": "continua (5 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "oficina-1222-183944-975": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
