@@ -29,10 +29,11 @@ PADRAO = {
          'modelo_texto': 'openai/gpt-oss-120b',   # pergunta sem imagem (a conversa): o de visão recusou no plano grátis (429 'request too large', 05/12 15:23)
          'url': 'https://api.groq.com/openai/v1', 'chave': 'GROQ_API_KEY'},
         {'nome': 'Haiku', 'tipo': 'anthropic', 'modelo': 'claude-haiku-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [0.10, 0.50]},
-        {'nome': 'Sonnet', 'tipo': 'anthropic', 'modelo': 'claude-sonnet-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [2.0, 10.0]},
-        {'nome': 'Opus', 'tipo': 'anthropic', 'modelo': 'claude-opus-5-5', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [4.0, 20.0]},
+        {'nome': 'Sonnet', 'tipo': 'anthropic', 'modelo': 'claude-sonnet-5-6', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [2.0, 10.0]},
+        {'nome': 'Opus', 'tipo': 'anthropic', 'modelo': 'claude-opus-5-6', 'url': 'https://api.anthropic.com', 'chave': 'ANTHROPIC_API_KEY', 'usd_mtok': [4.0, 20.0]},
     ],
-    # preços por milhão de palavras-pedaço (entrada, saída), da tabela da Anthropic em 02/12/2026 (Haiku 5.5 até 100 mil pedaços)
+    # preços por milhão de palavras-pedaço (entrada, saída), da tabela da Anthropic em 21/12/2026 (Opus e Sonnet 5.6: os mesmos preços do 5.5; Haiku 5.5 até 100 mil pedaços).
+    # Pelo PLANO quem diz a versão é o Claude Code do PC: o apelido (opus · sonnet) vira o 5.6 a partir da 2.1.354
     'certeza_minima': 0.7,
     'vence': {'ANTHROPIC_API_KEY': '2027-12-15', 'ANTHROPIC_RESERVA_API_KEY': '2027-12-03'},   # a do Groq: o dono escreve a data que escolheu
 }
