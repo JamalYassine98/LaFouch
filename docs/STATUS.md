@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: levantar do chao, pegar um livro, outros jeitos de sentar | work/esbocos/stella-pecas/ESBOCO.md |
+| CLAUDINHO | Stella: levantar do chao, pegar o livro, e as pinturas da cama e da cadeira | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
