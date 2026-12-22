@@ -1,8 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a mecha do outro lado e o segundo olho na virada",
+ "agora": "Stella: a cabeca gira de verdade e fisica no cabelo inteiro",
  "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
+  "work/esbocos/stella-pecas/ossos.py",
+  "work/esbocos/stella-pecas/vida.js"
  ],
  "ultimas": [
   {

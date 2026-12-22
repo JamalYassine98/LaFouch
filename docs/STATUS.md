@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a mecha do outro lado e o segundo olho na virada | work/esbocos/stella-pecas/ossos.py |
+| CLAUDINHO | Stella: a cabeca gira de verdade e fisica no cabelo inteiro | work/esbocos/stella-pecas/ossos.py, work/esbocos/stella-pecas/vida.js |
 
 ## Fila
 
