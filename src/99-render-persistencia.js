@@ -56,7 +56,6 @@
     renderRobo();
     renderCentral();
     renderStBol();
-    renderStCad();
     renderStMat();
     renderCaso();
     renderSalaArgus();

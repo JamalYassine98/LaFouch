@@ -1,8 +1,9 @@
 {
- "nome": "5.86.80",
+ "nome": "5.86.81",
  "notas": [
-  "Nas telas da Stella, a lista não aparece mais embaixo da barra da conversa.",
-  "Boletim: só as matérias que têm prova, com as datas na mesma linha."
+  "Um caderno só na Central: provas, erros revistos, desenhos e descanso, em ordem. Toque em “página” para ir a outra parte.",
+  "A prova fica guardada no caderno depois que acaba.",
+  "A Stella já pode desenhar e colorir, quando ela tiver vontade."
  ],
- "build": 776
+ "build": 777
 }

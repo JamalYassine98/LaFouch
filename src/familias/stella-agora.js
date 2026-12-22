@@ -10,19 +10,19 @@
   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
   //   escola/boletim      as matérias, com a nota e o dia da última prova e as aulas · escola/caderno o que ela quis e escreveu no tempo livre ·
   //   escola/material     o que espera o dono ler (aula_ao_vivo.conta_tela: contados quando mudam)
-  // S.stella = {pc: null (sem notícia) | true | false, notas, caderno, fora, material (stella-caderno.js), estudo: {aula, nome, faz, rodada, antes, total, feitas, certas, fase, pags: as páginas, ix: a que ela escreve, ver: a que o dono olha (null = a de agora), letras, t0}}
+  // S.stella = {pc: null (sem notícia) | true | false, notas, indice, pags, ver, ix, mao, fora, material (stella-caderno.js), estudo: {aula, nome, faz, rodada, antes, total, feitas, certas, fase, pags: as páginas, ix: a que ela escreve, letras, t0}}
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
-  var ST_TELAS = ['central', 'stbol', 'stcad', 'stmat'], ST_VIVO = { aula: null, pc: null, bol: null, letra: 0 };
+  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { aula: null, pc: null, bol: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stCena(st) {
     var f = stFaz(st);
     if (!st.pc) return 'dormindo';
     if (f) return ST_FAZ[f][0];
-    var p = (st.caderno || [])[0];   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta
-    return p ? { rever: 'olhando', reler: 'lendo', perguntar: 'anotando', biblia: 'biblia', desenhar: 'desenhando' }[p.faz] || 'planta' : 'estrelas';
+    var p = cdHoje(st);   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta; acabou a prova e ainda não quis nada = as estrelas
+    return p ? { rever: 'olhando', reler: 'lendo', perguntar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
   }
   function stPainel(st, cena) {
     var e = st.estudo, u = e && e.q;
@@ -34,17 +34,17 @@
   }
   // o que ela faz e por quê, a conta sempre à vista (certas · erradas · quantas faltam, e as mesmas perguntas antes da aula) e o caderno dela
   function stInfo(st, cena) {
-    var e = st.estudo, f = stFaz(st), p = (st.caderno || [])[0], h;
+    var e = st.estudo, f = stFaz(st), p = cdHoje(st), h;
     if (f && e.q) {
       var mau = e.feitas - e.certas;
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + (e.rodada === 2 ? 'com a aula nova' : e.rodada === 1 ? 'antes da aula' : ST_FAZ[f][1]) + '</small></div>' +
         '<div class="stConta"><span class="ok"><b>' + e.certas + '</b> ' + (e.certas === 1 ? 'certa' : 'certas') + '</span><button type="button" class="mau" data-act="cdErradas"' + (mau ? '' : ' disabled') + '><b>' + mau + '</b> ' + (mau === 1 ? 'errada' : 'erradas') + '</button><span>' + e.feitas + ' de ' + e.total + '</span></div>' +
         '<span class="stBar"><i class="ok" style="width:' + 100 * e.certas / (e.total || 1) + '%"></i><i class="mau" style="width:' + 100 * mau / (e.total || 1) + '%"></i></span>' +
-        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdProva(e);
+        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdCaderno(st);
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
-      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdLivre(st);
-    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdLivre(st);
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando' }[p.faz] : 'Tempo livre') + '</b><small>' + (st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdLivre(st);
+      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(st);
+    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(st);
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(st);
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -77,14 +77,17 @@
   }
   // A CANETA ANDA NO TEMPO DELA (dono 22/12 00:32: "ela escreve muito rápido, tem que acompanhar"; antes, 40 ms por letra e o tempo de ler: o
   // quadro ficava para trás e pulava perguntas). O PC conta quanto ela levou em cada pergunta (s, os segundos medidos) e a página é escrita
-  // nesse tempo; acabou, vira para a seguinte. NENHUMA é pulada: cada pergunta é uma página (e.pags) e o dono volta quando quiser (e.ver).
+  // nesse tempo; acabou, vira para a seguinte. NENHUMA é pulada: cada pergunta é uma página (e.pags) e o dono volta quando quiser (st.ver).
+  // No tempo livre é a mesma caneta: a página que chega com a Central aberta (a escrita ou o desenho) é feita à vista, no tempo que ela levou (st.mao).
   // Chegou mais de uma enquanto escrevia (a internet juntou): a caneta anda mais depressa até alcançar.
   function stAlvo(u) { return u.pronta ? u.e.length + u.r.length + (u.c ? 0 : u.g.length) : 0; }   // quantas letras ela escreve nesta página
   function stEscreve() {
     if (ST_VIVO.letra) return;
     ST_VIVO.letra = setInterval(function () {
       var e = stS().estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
-      if (!u || S.view !== 'central' || !u.pronta) return para();   // sem resposta ainda: a pergunta espera na página
+      if (S.view !== 'central') return para();
+      if (!stFaz(stS())) return stLivre(para);
+      if (!u || !u.pronta) return para();   // sem resposta ainda: a pergunta espera na página
       var alvo = stAlvo(u), atras = e.pags.length - 1 - e.ix, agora = Date.now();
       if (!e.t0) e.t0 = agora;
       e.letras = Math.min(alvo, Math.round(alvo * (agora - e.t0) * Math.max(1, atras) / (1000 * (u.s || 1.6))));
@@ -92,12 +95,24 @@
       e.ix++; e.q = e.pags[e.ix]; e.letras = 0; e.t0 = 0; stDesenha();
     }, 33);
   }
+  function stLivre(para) {   // a caneta no tempo livre: as páginas novas, uma a uma; a pronta fica à vista antes de virar para a seguinte
+    var st = stS(), ult = cdTem(st) - 1, agora = Date.now(), a;
+    if (st.ix === undefined || (st.mao === undefined && st.ix >= ult)) return para();
+    if (st.mao === undefined) { st.ix++; st.mao = 0; st.t0 = 0; }
+    a = cdAcha(st, st.ix); if (!a) return para();
+    if (a.x.id.charAt(0) === 'p') { st.ix += a.x.n - 1 - a.k; st.mao = undefined; stDesenha(); return; }   // a prova já foi vista ao vivo: a caneta passa por ela
+    if (!a.p) return para();   // a página ainda vem: quem chega chama a caneta de novo
+    if (!st.t0) st.t0 = agora;
+    var alvo = cdAlvo(a.p), s = 1000 * (a.p.s || 3), foi = agora - st.t0; st.mao = Math.min(alvo, alvo * foi / s);
+    if (foi > s + (st.ix < ult ? 2500 : 0)) st.mao = undefined;
+    stDesenha();
+  }
   // O PASSO DA AULA CHEGOU (escola/agora): a mesma aula continua; outra aula (ou a mesma recomeçada) começa de novo. A pergunta da vez
   // tem o número dela (i): o canal repete o último passo ao religar, e o repetido só reescreve a mesma pergunta.
   function stChegou(d) {
     var st = stS(), e = st.estudo;
     if (!d || !d.aula) { stDesenha(); return; }
-    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) e = st.estudo = { q: null, pags: [], ix: 0, ver: null, letras: 0, t0: 0 };
+    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; st.ver = null; }
     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
     e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
     if (d.fase === 'fim') { stDesenha(); return; }
@@ -109,19 +124,20 @@
     stEscreve(); stDesenha();
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
-  function stPinta() { stDesenha(); renderStBol(); renderStCad(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+  function stPinta() { stDesenha(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
   function stLiga() {
     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };
     if (!ST_VIVO.pc) ST_VIVO.pc = vivoAbre('presenca/argus/pc', function (p) { stS().pc = !!(p && p.on); stDesenha(); }, caiu('pc'));
     if (!ST_VIVO.aula) ST_VIVO.aula = vivoAbre('escola/agora', stChegou, caiu('aula'));
     if (!ST_VIVO.ctl) ST_VIVO.ctl = vivoAbre('escola/controles', stCtlChegou, caiu('ctl'));
     if (!ST_VIVO.bol) ST_VIVO.bol = vivoAbre('escola/boletim', function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); }, caiu('bol'));
-    if (!ST_VIVO.cad) ST_VIVO.cad = vivoAbre('escola/caderno', function (d) { d = d || {}; stS().caderno = stLista(d.paginas); stS().fora = String(d.fora || ''); stPinta(); }, caiu('cad'));
+    if (!ST_VIVO.cad) ST_VIVO.cad = vivoAbre('escola/caderno', function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); }, caiu('cad'));
     if (!ST_VIVO.mat) ST_VIVO.mat = vivoAbre('escola/material', function (d) { stS().material = stLista(d); stPinta(); }, caiu('mat'));
   }
   function stDesliga() {   // saiu da Central: a câmera se desfaz (nenhum vídeo rodando escondido); saiu também das telas de dentro: o canal fecha
     if (S.view !== 'central') { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; var el = $('v-central'); if (el) el.innerHTML = ''; }
     if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'aula', 'bol', 'ctl', 'cad', 'mat'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
+    if (S.view !== 'central') cdSolta();
   }
   // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
   // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o estudo da
