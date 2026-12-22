@@ -31,5 +31,9 @@ dela de 22/12 00:20, as notas do PC); o material é a aula 10 como estava antes 
   `antes` (certas nas mesmas perguntas) e `nome` (o título da aula: a 10 ainda se chama "a fala montada"); o caderno (caderno.jsonl); o material esperando; o boletim com dia e aulas.
 - **DEFEITO DE HOJE achado (por dentro):** o boletim não conta a aula provada pelo caminho do material, porque a nota guarda "o-que-foi-mandado.json" e a aula na pasta é
   "10-o-que-foi-mandado.json": Montar a frase mostra 99 (de 16/12) e a última prova deu 72. Provado chamando `aula_ao_vivo.boletim`.
-- **Limite conhecido:** ela responde em ~1,6 s e a mão escreve mais devagar: o caderno ao vivo mostra algumas perguntas inteiras; a conta anda em todas.
+- **Ajuste 00:32–00:33 ("ela escreve muito rapido, tem que acompanhar" · "por que o caderno parece cortado? … cobrindo até o chat?" · "Sim"):** (1) a caneta anda no TEMPO DELA:
+  o PC conta `s` (os segundos medidos: 109 s nas 64 perguntas de 21/12, 1,2 a 2,6 s cada) e a página é escrita nesse tempo; nenhuma pergunta é pulada (e.pags), saem o ritmo
+  fixo de 40 ms e o tempo de ler; (2) UMA página por vez, sempre inteira, acabando acima da barra da conversa; a letra diminui se o texto é comprido (cdCabe); vira com o dedo
+  ou nas setas; "erradas" leva à errada anterior; "voltar para agora" volta ao vivo. Vídeo: `caneta-no-tempo-dela.mp4` (o código do esboço, 18 perguntas reais; o dedo é encenado).
+- **Limite conhecido:** quem abre a Central no meio da prova só volta até a pergunta em que entrou.
 - **Não incluído:** a Bíblia e o desenho (faltam o texto e o teste), responder à pergunta dela, a página virando (o vídeo mostra).
