@@ -68,3 +68,10 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Medido: maior giro da mão entre dois quadros 52 → 1,8 graus; o pulso dobra no máximo 16 graus (era 50).
 - `mesa.py` e `mao.py` ainda servem de medidas e pinturas para `ossos.py`; a animação deles está superada.
 - Falta: o quarto vivo nesta versão (planta, poeira), a mão esquerda, abrir o polegar, o cabelo separado do corpo (o Flow pinta as costas atrás dele).
+
+**04:42–05:11 — delicadeza, todas as partes, hitbox.** Dono: "a cor da mão dela perdeu a delicadeza" · "delicadeza e fluidez" · "na pintura original não tinha TANTO detalhe na mão" · "por que não pede ao flow todas as partes?" · "Hitbox" · "não apenas o copo, pense que todas as coisas têm hitbox".
+- `desenhos/corpo/ela-grande.png`: ela na mesa, em tamanho grande, no mesmo lugar da original (erro menor que 1 ponto). `desenhos/corpo/partes/`: cabelo, corpo, braço direito inteiro, braço esquerdo, quarto sem ela. A mão: `desenhos/mao/delicada.png` (sem unhas nem dobras, mesma silhueta).
+- Todos os dedos e o polegar têm osso, um sai depois do outro; a mão vem atrás do pulso e assenta devagar.
+- O copo é sólido: a mão não atravessa a parede (0 quadros); o vermelho passou para o lado dela, porque do outro lado a palma cruzava o copo.
+- O pulso dela NÃO é mais fino que o do Flow (medida errada minha às 04:44, desfeita).
+- Falta: o contato de todas as outras coisas (lápis × lápis, lápis × copo, mão × mesa e caderno, cabelo × ombro e cadeira, cabeça × copo); o quarto vivo.

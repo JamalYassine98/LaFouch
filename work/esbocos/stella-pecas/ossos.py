@@ -1,12 +1,14 @@
 """A STELLA COM OSSOS (dono 22/12 04:25: "parece um conjunto de PNG onde o braco estica"; 04:26: "existem FERRAMENTAS que permitem animar").
 Aqui se monta o arquivo do OpenBone (MIT, github.com/UXCentury/open-bone): as pinturas do Flow viram malha, a malha segue os ossos e o cabelo tem fisica.
+TODAS AS PARTES SAO DA MESMA PINTURA (dono 04:50: "por que nao pede ao flow todas as partes?"): desenhos/corpo/ela-grande.png e desenhos/corpo/partes/.
 NENHUMA FIGURA E TROCADA: a mao e uma so; o pulso curva a pele, o indicador dobra nas duas juntas dele e o lapis rola entre o indicador e o polegar.
    python3 ossos.py saida.obone      (depois: pnpm -s cli export saida.obone --format mp4 ...)"""
 import cv2,numpy as np,math,json,base64,sys
 import mesa as V,mao as M,quarto as QT,aro as I
 from comum import *
 FPS=30; CX,CY=922.,900.; AX,AY,AW,AH=682,360,480,540   # a origem do esqueleto e o pedaco do quarto que se ve (pontos do quarto)
-rad=math.radians
+_v,_r=QT.LAPIS['vermelho'],QT.LAPIS['roxo']; QT.LAPIS['vermelho'],QT.LAPIS['roxo']=(*_v[:2],*_r[2:]),(*_r[:2],*_v[2:])   # o vermelho mora do lado dela: no lado de la, a palma atravessava o copo
+rad=math.radians; COPO=np.array([-90,10])   # o copo ao alcance do braco dela
 # ---------------------------------------------------------------- o documento
 IMG=[]; BONES=[]; SLOTS=[]; ANEXOS={}; FIS=[]; TL=[]; W={}
 def imagem(nome,cor,a=None):
@@ -27,76 +29,140 @@ def malha(nome,img,x,y,w,h,nx,ny,pesos):
         v=[(b,float(np.broadcast_to(z,len(P))[q])) for b,z in pw.items()]; v=[z for z in v if z[1]>.004]; s=sum(z[1] for z in v); ps.append([dict(zip('bone x y weight'.split(),(b,*map(lambda k_:round(float(k_),4),no_osso(b,X,Y)),round(z/s,5)))) for b,z in v])
     return dict(type='mesh',name=nome,image=img,uvs=[round(float(q),5) for q in uv.ravel()],triangles=tri,vertices=[round(float(q),4) for X,Y in P for q in(X-CX,CY-Y)],weights=ps,hull=len(borda),color='#ffffff')
 # ---------------------------------------------------------------- os ossos (pintura da mao: 10 pontos = 1 do quarto)
-mp=lambda x,y:(M.OR[0]+x/10,M.OR[1]+y/10); PULSO=mp(750,556); PINCA_=np.array(mp(424,546)); PIP,DIP,PTA=(425,408),(365,468),(300,522)
-B=lambda px,py:(860+px/4,515+py/4)   # um ponto da pintura dela (mesa.py)
-osso('raiz',None,CX,CY); osso('tronco','raiz',1004,806,-94,150); osso('cabeca','tronco',*B(560,440),-90,95)
-CAB_X={'a':430,'b':610,'c':780}; NIV=[430,610,775,930]
-for n,x in CAB_X.items():
-    for i in range(3): xx_=x+(12 if n=='c' else -8 if n=='a' else 0)*i; osso(f'cabelo-{n}{i+1}',f'cabelo-{n}{i}' if i else 'cabeca',*B(xx_,NIV[i]),90,(NIV[i+1]-NIV[i])/4)
-osso('aro','cabeca',*B(510,60),-90,20)
+mp=lambda x,y:(M.OR[0]+x/10,M.OR[1]+y/10); PULSO=mp(750,556)
+PINCA_=np.array(mp(424,546)); PIP,DIP=(425,408),(365,468)
+K_=900/330.; R=lambda px,py:(710+px/K_,505+py/K_)   # um ponto da pintura grande dela, no quarto
+osso('raiz',None,CX,CY); osso('tronco','raiz',*R(860,800),-97,145); osso('cabeca','tronco',*R(775,400),-90,95)
+CAB_X={'frente':[(655,285),(655,335),(652,385),(645,440)],'nuca':[(708,330),(700,385),(675,430),(640,475)],'a':[(745,300),(738,410),(738,510),(760,625)],'b':[(850,310),(850,430),(850,545),(870,655)],'c':[(935,300),(968,400),(978,495),(985,590)]}
+for n,q in CAB_X.items():
+    for i in range(3): (x0,y0),(x1,y1)=q[i],q[i+1]; osso(f'cabelo-{n}{i+1}',f'cabelo-{n}{i}' if i else 'cabeca',*R(x0,y0),math.degrees(math.atan2(y1-y0,x1-x0)),math.hypot(x1-x0,y1-y0)/K_)
+osso('aro','cabeca',*R(770,70),-90,20)
+MX=lambda px,py:(mp(800,551)[0]+(px-568)/K_,mp(800,551)[1]+(py-455)/K_)   # a manga encosta na mao pelo punho
+COTO,OMB=np.array(MX(815,500)),np.array(MX(962,335)); FBR=float(np.hypot(*(COTO-PULSO))); UBR=float(np.hypot(*(OMB-COTO))); A0,B0=[math.atan2(*(q-p)[::-1]) for p,q in((np.array(PULSO),COTO),(COTO,OMB))]
+OMBRO=np.array(R(925,455)); QUADRIL=np.array(R(860,800))
 for s in('','sombra-'):
-    osso(s+'pulso','raiz',*PULSO); osso(s+'antebraco',s+'pulso',*PULSO,M.DESCANSO*180/math.pi,72); osso(s+'mao',s+'pulso',*PULSO,180,40)
-osso('indicador-1','mao',*mp(*PIP),135,8.5); osso('indicador-2','indicador-1',*mp(*DIP),140,8.5); LAP=('marrom','vermelho')
-for n in LAP: osso('lapis-'+n,'raiz',*V.LUGAR[n],90-math.degrees(QT.LAPIS[n][3]),60)
+    osso(s+'pulso','raiz',*PULSO); osso(s+'antebraco',s+'pulso',*PULSO,math.degrees(A0),FBR); osso(s+'mao',s+'pulso',*PULSO,180,40)
+osso('braco','antebraco',*COTO,math.degrees(B0),UBR)
+DEDOS={'medio':((445,560),(427,640)),'anelar':((490,565),(500,652)),'minimo':((530,560),(546,642))}; osso('polegar','mao',*mp(590,515),175,17)
+for n,(a_,b_) in DEDOS.items(): osso(n,'mao',*mp(*a_),90,8.5)
+osso('indicador-1','mao',*mp(*PIP),135,8.5); osso('indicador-2','indicador-1',*mp(*DIP),140,8.5); LAP=('marrom','vermelho'); LUGAR={n:np.array(QT.LAPIS[n][2])+COPO for n in LAP}
+for n in LAP: osso('lapis-'+n,'raiz',*LUGAR[n],90-math.degrees(QT.LAPIS[n][3]),60)
 # ---------------------------------------------------------------- as pecas
-f=V.monta({'cadeira':(0,0,0),'lapis':(0,0,0),'copo':(*V.COPO,1.)},0.,0.,no_copo=[]); V.poe_(f,V.P_['sentada']); g=f[:900,2:1602].copy(); V.Q.luz(g,0.); f[:900,2:1602]=g
-slot('quarto','raiz',quadro_('quarto',imagem('quarto',cv2.resize(f[AY:AY+AH,AX:AX+AW],None,fx=2,fy=2,interpolation=cv2.INTER_LANCZOS4)),'raiz',AX+AW/2,AY+AH/2,AW,AH))
+PT='desenhos/corpo/'; GR=cv2.imread(PT+'ela-grande.png').astype(f32)
+def tira_verde(i):   # um recorte so, para todas as partes: tira do pixel a parcela de verde e devolve a cor que era dele
+    i=i.astype(f32); rb=np.maximum(i[...,0],i[...,2]); a=1-np.clip((i[...,1]-rb-6)/236,0,1); c=(i-(1-a[...,None])*np.array([0,250,0],f32))/np.maximum(a,.15)[...,None]; c=c.clip(0,255); bz=bl(cv2.dilate((a<.985).astype(f32),k(2)),1.); c[...,1]=np.minimum(c[...,1],np.maximum(c[...,0],c[...,2])*.97+1); c[...,1]=c[...,1]*(1-bz)+np.minimum(c[...,1],.42*c[...,0]+.55*c[...,2])*bz; a=sm(.30,.92,a).astype(f32); g=cv2.dilate(a,k(3)); dentro=(a>.55).astype(f32); m=bl(dentro,1.6); fora=bl(c*dentro[...,None],1.6)/np.maximum(m,.004)[...,None]; q=sm(.2,.75,a)[...,None]; return (c*q+fora*(1-q)).clip(0,255).astype(f32),a
+parte=lambda n:tira_verde(cv2.imread(PT+f'partes/{n}.png'))
+(cc,ac),(cq,aq),(ce,ae),(cd,ad)=[parte(n) for n in('cabelo','corpo','braco-esquerdo','braco-direito')]; po=lambda p:cv2.fillPoly(np.zeros((900,1600),np.uint8),[np.int32(p)],1).astype(f32)
+CAD=bl(po([(782,900),(812,800),(838,728),(862,704),(958,668),(1050,624),(1112,572),(1130,567),(1144,584),(1137,640),(1112,750),(1072,900)]),.8)
+visto=lambda *c:1-bl(cv2.dilate(np.maximum.reduce(c),k(4)),1.5)[...,None]   # onde a pintura grande mostra a parte, a cor e a dela mesma
+miolo=lambda a:bl(cv2.erode((a>.9).astype(f32),k(3)),1.2)[...,None]; yq,xq=np.mgrid[0:900,0:1600]
+v_=miolo(ac); cc=cc*(1-v_)+GR*v_; v_=visto(ac)*miolo(ae); ce=ce*(1-v_)+GR*v_; onde_ve=bl((((xq<664)&(yq<372))|((xq>670)&(xq<706)&(yq>272)&(yq<352))).astype(f32),2)[...,None]; v_=visto(ac,ae,CAD)*miolo(aq)*onde_ve; cq=cq*(1-v_)+GR*v_
+# o quarto: o de sempre, com o pedaco da mesa em tamanho grande
+SA=cv2.imread(PT+'partes/quarto-sem-ela.png').astype(f32); pg=bl(po([(352,452),(515,372),(690,494),(515,585)]),2)[...,None]; SA=SA*(1-pg)+cv2.morphologyEx(SA,cv2.MORPH_CLOSE,k(7))*pg
+f=V.monta({'cadeira':(0,0,0),'lapis':(0,0,0),'copo':(0,0,0)},0.,0.); V.poe_(f,V.P_['sentada']); g=f[:900,2:1602].copy(); V.Q.luz(g,0.); f[:900,2:1602]=g; Z3=3; fundo=cv2.resize(f[AY:AY+AH,AX:AX+AW],None,fx=Z3,fy=Z3,interpolation=cv2.INTER_LANCZOS4)
+def no_fundo(i,b=cv2.BORDER_CONSTANT): e=Z3/K_; return cv2.warpAffine(i.astype(f32),np.float32([[e,0,(710-AX)*Z3],[0,e,(505-AY)*Z3]]),(AW*Z3,AH*Z3),flags=cv2.INTER_LINEAR,borderMode=b)
+ma=np.zeros((900,1600),f32); ma[34:866,34:]=1; ma=bl(ma,12); m3=no_fundo(ma)[...,None]; so_=np.clip(1-GR.mean(2)/np.maximum(SA.mean(2),1),0,.6)*bl(po([(430,640),(540,500),(720,480),(760,600),(690,730),(480,770)]),6)*(1-cv2.dilate(np.maximum(ae,aq),k(1))); SA=SA*(1-bl(np.maximum(so_,cv2.dilate(so_,k(5))*cv2.dilate(ae,k(3))),2.5)[...,None]); fundo=fundo*(1-m3)+no_fundo(SA,cv2.BORDER_REPLICATE)*m3
+c_=QT._c; hc,wc_=c_['a'].shape; X3,Y3=(c_['x']+COPO[0]-AX)*Z3,(c_['y']+COPO[1]-AY)*Z3; e3=lambda i:cv2.resize(i,(wc_*Z3,hc*Z3),interpolation=cv2.INTER_CUBIC); g=fundo[Y3:Y3+hc*Z3,X3:X3+wc_*Z3]; a_=e3(c_['a']).clip(0,1)[...,None]; g[:]=g*e3(c_['s'])*(1-a_)+e3(c_['cor'])*a_
+slot('quarto','raiz',quadro_('quarto',imagem('quarto',fundo),'raiz',AX+AW/2,AY+AH/2,AW,AH))
 # a tinta: nasce onde a ponta passou
-WA,WB=V.PAL[-2],V.PAL[-1]; TA,TB=(.10,.10+WA[1]-WA[0]),(.86,.86+WB[1]-WB[0]); TC=(7.46,9.56); GT=5; bx,by,bw,bh=832,630,140,95; NT=24
+WA,WB=V.PAL[-2],V.PAL[-1]; TA,TB=(.10,.10+WA[1]-WA[0]),(.86,.86+WB[1]-WB[0]); LENTO=1.22; REAL=lambda x:x if x<1.42 else 1.42+(x-1.42)*LENTO if x<7.46 else x+6.04*(LENTO-1); TC=(REAL(7.46),REAL(7.46)+2.1); GT=5; bx,by,bw,bh=832,630,140,95; NT=24
 def tinta(t):
     a=np.zeros((bh*GT,bw*GT),np.uint8); c=np.zeros_like(a); L=lambda im,p,es:cv2.polylines(im,[np.int32((np.array(p)-[bx,by])*GT*16)],False,255,es,cv2.LINE_AA,4); q=[(lv,x,y,1.) for lv,p_ in V.FEITAS for x,y in p_]+[(p[2],p[3],p[4],1.) for p in V.PAL[:-2]]+[(p[2],p[3],p[4],float(np.clip((t-z[0])/(z[1]-z[0]),0,1))) for p,z in((WA,TA),(WB,TB))]
     for lv,x,y,e in q:
         if e>0: L(a,[V.nat(V.risco(lv,z)) for z in np.arange(x,x+(y-x)*e+.002,.003)],3)
     e=np.clip((t-TC[0])/(TC[1]-TC[0]),0,1)
     if e>0: L(c,[V.coracao(z) for z in np.linspace(0,e,70)],6)
-    A_=np.maximum(a*.5,c*.86)/255; cor=np.where((c>0)[...,None],np.array((62,58,205),f32),np.array((92,100,116),f32)); return cor,A_.astype(f32)
+    A_=np.maximum(a*.40,c*.86)/255; cor=np.where((c>0)[...,None],np.array((62,58,205),f32),np.array((92,100,116),f32)); return cor,A_.astype(f32)
 TQ=sorted({*np.round(np.arange(0,TB[1]+.08,1/NT),4),*np.round(np.arange(TC[0],TC[1]+.08,1/NT),4)}); slot('tinta','raiz',dict(type='sequence',name='tinta',frames=[dict(image=imagem(f'tinta-{i}',*tinta(t))) for i,t in enumerate(TQ)],x=bx+bw/2-CX,y=CY-by-bh/2,rotation=0,scaleX=1,scaleY=1,width=bw,height=bh,color='#ffffff',fps=0.0001,mode='holdLast',offset=0))
 TL.append(dict(target='sequence',id='s-tinta',attachment='tinta',property='frame',keys=[dict(time=float(t),value=i,curve='stepped') for i,t in enumerate(TQ)]))
 # o braco: a mesma pintura (meia.png) em tres camadas - a mao com a manga, o indicador e o polegar
-cm,am=M._le('meia'); cm=cm*M.TOM; yy,xx=np.mgrid[0:450,0:800].astype(f32)*2; pol=lambda p,s=.7:bl(cv2.fillPoly(np.zeros((450,800),np.uint8),[np.int32(np.array(p)/2)],1).astype(f32),s); HX,HY=mp(0,0)
+LAB=lambda i:cv2.cvtColor((i/255).clip(0,1).astype(f32),cv2.COLOR_BGR2LAB)
+def da_pele_dela(n):   # a mao delicada do Flow, com os tons da mao da pintura grande
+    c,a=tira_verde(cv2.resize(cv2.imread(f'desenhos/mao/{n}.png'),(800,450),interpolation=cv2.INTER_AREA)); ref=LAB(GR[392:478,450:566]).reshape(-1,3); ref=ref[(ref[:,1]>5)&(ref[:,1]<23)&(ref[:,2]<27)&(ref[:,0]>48)]; l=LAB(c); m=a>.95; m[:,392:]=False; src=l[m]; P_=np.linspace(4,97,9); q=np.percentile(src[:,0],P_); r=np.percentile(ref[:,0],P_); cor=[np.array([z[np.abs(z[:,0]-v)<4][:,j].mean() for v in q_]) for z,q_ in((src,q),(ref,r)) for j in(1,2)]
+    q=np.maximum.accumulate(q+np.arange(9)*1e-3); r=.35*q+.65*r; da,db=cor[2]-cor[0],cor[3]-cor[1]; o=l.copy(); o[...,0]=np.interp(l[...,0],np.r_[0,q,100],np.r_[8,r,100]); pe=sm(3,9,l[...,1]); o[...,1]+=np.interp(l[...,0],q,da)*pe*.8; o[...,2]+=np.interp(l[...,0],q,db)*pe*.8; c=cv2.cvtColor(o.astype(f32),cv2.COLOR_LAB2BGR)*255; b=bl(a,.6); return bl(c*a[...,None],.6)/np.maximum(b,.02)[...,None],b
+cm,am=da_pele_dela('delicada'); yy,xx=np.mgrid[0:450,0:800].astype(f32)*2; pol=lambda p,s=.7:bl(cv2.fillPoly(np.zeros((450,800),np.uint8),[np.int32(np.array(p)/2)],1).astype(f32),s); HX,HY=mp(0,0)
 IND=[(560,325),(410,355),(272,480),(272,550),(340,550),(402,492),(440,449),(470,438),(520,431),(530,392),(560,385)]; POL=[(396,548),(406,520),(440,503),(490,486),(545,480),(592,474),(562,520),(512,572),(470,588),(425,586),(400,570)]
 dv=np.array([-.707,.707]); no_dedo=lambda x,y,p:(x-p[0])*dv[0]+(y-p[1])*dv[1]   # quanto andou pelo dedo
 ind=pol(IND); base=am*(1-ind*(no_dedo(xx,yy,PIP)>-6)); xc=lambda y:np.interp(y,M._yc*2,np.array([846,826,808,794,794,803,814.]))
+xe=np.interp(yy[:,0],M._yc*2,np.array([846,826,808,794,794,803,814.]))[:,None].astype(f32)-8; esp=np.minimum(xx,xe)/2
+def entra(c,a): d=(xx>xe)&(xx<xe+56)&(yy>478)&(yy<628); return np.where(d[...,None],cv2.remap(c,esp.astype(f32),yy/2,cv2.INTER_LINEAR),c),np.where(d,cv2.remap(a.astype(f32),esp.astype(f32),yy/2,cv2.INTER_LINEAR),a*(xx<=xe)).astype(f32)
 def pesos_braco(s):
-    def q(X,Y): x,y=(X-HX)*10,(Y-HY)*10; e=sm(-125,-4,x-xc(y)); return {s+'mao':1-e,s+'antebraco':e}   # o pulso: a pele curva aos poucos; o punho da manga nao entorta
+    def q(X,Y):
+        x,y=(X-HX)*10,(Y-HY)*10; e=sm(-125,-4,x-xc(y)); r={s+'mao':1-e,s+'antebraco':e}
+        if s: return r
+        po=(1-sm(470,600,x))*sm(484,520,y+.10*(x-400))*(1-sm(572,592,y))*sm(385,405,x); ba=sm(566,606,y)*(1-sm(566,596,x)); g=lambda a,b,c,d:sm(a,b,x)*(1-sm(c,d,x)); de={'medio':1-sm(446,470,x),'anelar':g(446,470,512,532),'minimo':sm(512,532,x)}
+        for n,z in de.items(): r[n]=ba*z*(1-po)
+        r['polegar']=po; r['mao']=np.clip(1-e-po-ba*(1-po),0,1); return r   # o pulso: a pele curva aos poucos; o punho da manga nao entorta
     return q
 def pesos_ind(X,Y):
     x,y=(X-HX)*10,(Y-HY)*10; a1=sm(-24,24,no_dedo(x,y,PIP)); a2=sm(-20,20,no_dedo(x,y,DIP)); return {'mao':1-a1,'indicador-1':a1*(1-a2),'indicador-2':a1*a2}
+cm,base=entra(cm,base)
 def recorte(nome,a,x0,y0,x1,y1,nx,ny,pesos): i=imagem(nome,cm[y0//2:y1//2,x0//2:x1//2],a[y0//2:y1//2,x0//2:x1//2]); return malha(nome,i,*mp(x0,y0),(x1-x0)/10,(y1-y0)/10,nx,ny,pesos)
-so=bl(am,9); sb=malha('sombra',imagem('sombra',np.zeros((450,800,3),f32)+[16,10,8],so),*mp(0,0),160,90,40,22,pesos_braco('sombra-')); slot('sombra','raiz',sb,'#ffffff55')
-def lapis_(n,b): c,a=QT.LAPIS[n][:2]; e=QT.NOC/6; x,y,an=*QT.LAPIS[n][2],QT.LAPIS[n][3]; h,w=a.shape; x,y=x+V.COPO[0],y+V.COPO[1]; k_=(h/2-6)*e; return quadro_(n,imagem('lapis-'+n,c*(M.TOM if n in LAP else 1),a),b,x+math.sin(an)*k_,y+math.cos(an)*k_,w*e,h*e,-math.degrees(an))
+so=np.zeros((450,800),f32); a_=M._le('fechada')[1]; so[:]=a_*(xx<800); so=np.maximum(so,cv2.warpAffine(ad,np.float32([[5/K_,0,400-568*5/K_],[0,5/K_,275.5-455*5/K_]]),(800,450))); so=bl(so,10); sb=malha('sombra',imagem('sombra',np.zeros((450,800,3),f32)+[34,40,52],so),*mp(0,0),160,90,40,22,pesos_braco('sombra-')); slot('sombra','raiz',sb,'#ffffff55')
+def lapis_(n,b): c,a=QT.LAPIS[n][:2]; e=QT.NOC/6; x,y,an=*QT.LAPIS[n][2],QT.LAPIS[n][3]; h,w=a.shape; x,y=x+COPO[0],y+COPO[1]; k_=(h/2-6)*e; return quadro_(n,imagem('lapis-'+n,c*(M.TOM if n in LAP else 1),a),b,x+math.sin(an)*k_,y+math.cos(an)*k_,w*e,h*e,-math.degrees(an))
 for n in('laranja','verde','amarelo','turquesa','roxo'): slot('copo-'+n,'raiz',lapis_(n,'raiz'))
-cf,af=M._le('fechada'); dent=af*pol([(404,392),(440,380),(530,395),(528,470),(480,500),(420,540),(404,520)],2.); i_=imagem('dentro',(cf*M.TOM)[140:300,180:290],dent[140:300,180:290]); slot('dentro','mao',malha('dentro',i_,*mp(360,280),22,32,10,14,pesos_braco('')))
-slot('mao','mao',recorte('mao',base,340,280,1600,900,63,31,pesos_braco(''))); slot('indicador','mao',recorte('indicador',am*ind,260,310,580,560,32,25,pesos_ind))
+cf,af=np.tile(np.median(cm[222:236,222:250].reshape(-1,3),0),(450,800,1)),M._le('fechada')[1]; dent=af*pol([(404,392),(440,380),(530,395),(528,470),(480,500),(420,540),(404,520)],2.); i_=imagem('dentro',cf[140:300,180:290],dent[140:300,180:290]); slot('dentro','mao',malha('dentro',i_,*mp(360,280),22,32,10,14,pesos_braco('')))
+slot('mao','mao',recorte('mao',base,340,280,900,700,56,42,pesos_braco(''))); slot('indicador','mao',recorte('indicador',am*ind,260,310,580,560,32,25,pesos_ind))
 for n in LAP: slot('lapis-'+n,'lapis-'+n,lapis_(n,'lapis-'+n))
-slot('polegar','mao',recorte('polegar',am*pol(POL,.5),380,460,610,600,12,8,pesos_braco('')))
-c_=QT._c; slot('copo-frente','raiz',quadro_('copo-frente',imagem('copo-frente',c_['cor'],QT._fr),'raiz',c_['x']+V.COPO[0]+c_['a'].shape[1]/2,c_['y']+V.COPO[1]+c_['a'].shape[0]/2,c_['a'].shape[1],c_['a'].shape[0]))
+slot('polegar','mao',recorte('polegar',am*pol(POL,.5),380,460,610,600,23,14,pesos_braco('')))
+c_=QT._c; slot('copo-frente','raiz',quadro_('copo-frente',imagem('copo-frente',c_['cor'],QT._fr*(1-((np.abs(QT._dx)>17.5)&(QT._yy+c_['y']<597)))),'raiz',c_['x']+COPO[0]+c_['a'].shape[1]/2,c_['y']+COPO[1]+c_['a'].shape[0]/2,c_['a'].shape[1],c_['a'].shape[0]))
 # ela: o tronco, a cabeca e o cabelo na mesma pintura; os pesos dizem quem segue quem
-pc,pa=cv2.resize(V.C*V.A[...,None],None,fx=.75,fy=.75,interpolation=cv2.INTER_AREA),cv2.resize(V.A,None,fx=.75,fy=.75,interpolation=cv2.INTER_AREA); m=np.maximum(pa,.02)[...,None]
-def pesos_corpo(X,Y):
-    x,y=(X-860)*4,(Y-515)*4; px=np.clip(x+V.ox,0,V.w*V.S-1).astype(int); py=np.clip(y+V.oy,0,V.h*V.S-1).astype(int); cab=V.wp[py,px]; tro=V.wt[py,px]; ca=bl(V.ca.astype(f32),14)[py,px]*sm(380,640,y); r=dict(raiz=(1-ca)*(1-cab)*(1-tro),tronco=(1-ca)*(1-cab)*tro,cabeca=(1-ca)*cab); d={n:np.exp(-((x-q)/95.)**2)+1e-4 for n,q in CAB_X.items()}; T_=sum(d.values())
-    for n in CAB_X: a=sm(NIV[1]-60,NIV[1]+60,y); b=sm(NIV[2]-60,NIV[2]+60,y); u=ca*d[n]/T_; r[f'cabelo-{n}1']=u*(1-a); r[f'cabelo-{n}2']=u*a*(1-b); r[f'cabelo-{n}3']=u*a*b
+def camada(nome,c,a,b,x0,y0,x1,y1,nx,ny,pesos,onde_=R): slot(nome,b,malha(nome,imagem(nome,c[y0:y1,x0:x1],a[y0:y1,x0:x1]),*onde_(x0,y0),(x1-x0)/K_,(y1-y0)/K_,nx,ny,lambda X,Y:pesos((X-onde_(0,0)[0])*K_,(Y-onde_(0,0)[1])*K_)))
+uA=np.array([math.cos(A0)+math.cos(B0),math.sin(A0)+math.sin(B0)]); uA/=np.hypot(*uA)
+def pesos_manga(x,y): e=sm(-48,48,(x-815)*uA[0]+(y-500)*uA[1]); return dict(antebraco=1-e,braco=e)
+am_=ad*sm(565.5,567,np.mgrid[0:900,0:1600][1]+np.interp(np.arange(900),[415,430,445,470,490,500],[-12,-6,-1,2,0,-6])[:,None]).astype(f32)*(np.mgrid[0:900,0:1600][1]>562)
+camada('manga',cd,am_,'antebraco',556,228,1012,556,46,34,pesos_manga,MX)
+def pesos_corpo(x,y): h=1-sm(372,418,y); r_=sm(640,815,y); return dict(cabeca=h,tronco=(1-h)*(1-r_),raiz=(1-h)*r_)
+camada('corpo',cq,aq,'tronco',420,60,1030,900,40,56,pesos_corpo)
+def pesos_esq(x,y): e=sm(575,705,x-.15*(y-600)); return dict(raiz=1-e,tronco=e)
+camada('braco-esquerdo',ce,ae,'raiz',450,452,752,744,30,28,pesos_esq)
+def pesos_cabelo(x,y):
+    cen={'frente':(652,38,278,300),'nuca':(690,34,330,350),'a':(742,52,290,330),'b':(850,60,290,340),'c':(965,55,280,330)}; tot=0; w={}
+    for n,(q,s_,y0,y1) in cen.items(): z=np.exp(-((x-q)/s_)**2)+1e-6; z=z*(sm(395,440,y)*(1-sm(700,722,x)) if n=='nuca' else 1)*(1-sm(395,440,y)*.85*(x>668) if n=='frente' else 1)*(1-sm(400,440,y)*(1-sm(690,715,x)) if n=='a' else 1); w[n]=z; tot=tot+z
+    r=dict(cabeca=0.)
+    for n,z in w.items():
+        q=CAB_X[n]; z=z/tot; e=sm(q[0][1]-20,q[0][1]+70,y); a=sm(q[1][1]-28,q[1][1]+28,y); b=sm(q[2][1]-28,q[2][1]+28,y); r['cabeca']=r['cabeca']+z*(1-e); r[f'cabelo-{n}1']=z*e*(1-a); r[f'cabelo-{n}2']=z*e*a*(1-b); r[f'cabelo-{n}3']=z*e*a*b
     return r
-slot('ela','cabeca',malha('ela',imagem('ela',pc/m,pa),V.X0+2,V.Y0,V.w,V.h,36,40,pesos_corpo))
+camada('cabelo',cc,ac,'cabeca',580,56,1030,668,54,70,pesos_cabelo)
+slot('cadeira','raiz',quadro_('cadeira',imagem('cadeira',SA[560:900,770:1150],CAD[560:900,770:1150]),'raiz',*R(960,730),380/K_,340/K_))
 # o aro: seis pontas, sempre
-FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=10.2
+FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=11.5
 def aro_(v): z0,z1=[I.o_aro(np.full(((V.h+FO)*2,V.w*2,3),q,f32),A2,M2,Pa,-v)[:180+FO*2] for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
 NA=int(DUR*FA)+2; hx,hy=no_osso('aro',V.X0+2+V.w/2,V.Y0+45-FO/2); slot('aro','aro',dict(type='sequence',name='aro',frames=[dict(image=imagem(f'aro-{i}',*aro_(2*math.pi*i/FA/V.T))) for i in range(NA)],x=hx,y=hy,rotation=-90,scaleX=1,scaleY=1,width=V.w,height=90+FO,color='#ffffff',fps=FA,mode='holdLast',offset=0))
 for n in CAB_X:
     for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i],strength=[85,60,45][i],damping=[3.2,2.4,2.][i],mass=1,gravity=0,wind=0,mix=1,fps=60))
 FIS.append(dict(id='f-aro',name='aro',bone='aro',x=.35,y=.35,rotate=.5,scaleX=0,inertia=.5,strength=70,damping=4,mass=1,gravity=0,wind=0,mix=1,fps=60))
 # ---------------------------------------------------------------- O MOVIMENTO: cada gesto comeca antes de o outro acabar; o corpo sai primeiro, a mao depois
-t=np.arange(int(DUR*FPS)+1)/FPS; mj=lambda a,b:(lambda u:u**3*(10-15*u+6*u*u))(np.clip((t-a)/(b-a),0,1)); suave=lambda q,s:cv2.GaussianBlur(np.asarray(q,np.float64).reshape(-1,1),(1,0) if 0 else (1,2*int(4*s*FPS)+1),0,sigmaY=s*FPS,borderType=cv2.BORDER_REPLICATE)[:,0]; lomba=lambda a,b:np.sin(math.pi*mj(a,b))
+t=np.arange(int(DUR*FPS)+1)/FPS; mj=lambda a,b:(lambda u:u**3*(10-15*u+6*u*u))(1-(1-np.clip((t-REAL(a))/(REAL(b)-REAL(a)),0,1))**1.28); suave=lambda q,s:cv2.GaussianBlur(np.asarray(q,np.float64).reshape(-1,1),(1,0) if 0 else (1,2*int(4*s*FPS)+1),0,sigmaY=s*FPS,borderType=cv2.BORDER_REPLICATE)[:,0]; lomba=lambda a,b:np.sin(math.pi*mj(a,b)); atras=lambda q,d:np.interp(t-d,t,q)
+def mola(alvo,f,am_):   # chega, passa um nadinha e assenta
+    y=np.empty_like(alvo); y[0]=alvo[0]; v_=0.; w=2*math.pi*f; n=8; d=1/FPS/n; x=y[0]
+    for i in range(1,len(alvo)):
+        for j in range(n): u=alvo[i-1]+(alvo[i]-alvo[i-1])*(j+1)/n; v_+=(w*w*(u-x)-2*am_*w*v_)*d; x+=v_*d
+        y[i]=x
+    return y
 ESC=-51.3; r_=lambda a:np.stack([np.cos(a),np.sin(a)],-1); RP=(PINCA_-PULSO)
 # o que cada junta faz (graus)
-dobra_=7*mj(1.5,2.)-13*mj(2.75,3.6)+4*mj(4.3,4.7)-4*mj(4.9,5.4)+13*mj(6.2,6.9)-7*mj(7.,7.4)+1.2*np.sin(2*t)*mj(1.5,1.9)*(1-mj(7.,7.4))
-rola=mj(2.75,3.65)-mj(6.1,7.05); abre=mj(4.12,4.34)-mj(5.42,5.64); I1=-31+4*rola+36*abre; I2=-21*rola+(24)*abre; S_=16.6+11.2*rola; an={n:QT.LAPIS[n][3] for n in LAP}; copo_=lambda n:np.array(V.LUGAR[n]); eixo=lambda n:np.array([math.sin(an[n]),math.cos(an[n])])
+dobra0=6*mj(1.5,2.)-10*mj(2.75,3.6)+3*mj(4.3,4.7)-3*mj(4.9,5.4)+10*mj(6.2,6.9)-6*mj(7.,7.4)+1.4*np.sin(1.7*t)*mj(1.5,1.9)*(1-mj(7.,7.4)); dobra_=dobra0; solto=mj(1.5,1.9)*(1-mj(7.05,7.45))
+rola=mj(2.75,3.65)-mj(6.1,7.05); abre=mj(4.12,4.34)-mj(5.42,5.64); fim_=REAL(7.46)+2.14-6.04*(LENTO-1); I1=-31+4*rola+mola(33*abre,2.6,.62); I2=-21*rola+mola(atras(22*abre,.07),2.4,.55); S_=16.6+11.2*rola; an={n:QT.LAPIS[n][3] for n in LAP}; copo_=lambda n:np.array(LUGAR[n]); eixo=lambda n:np.array([math.sin(an[n]),math.cos(an[n])])
 def junta(G):   # do lugar da pinca para o pulso, o antebraco e o giro da mao
     h=np.zeros(len(t)); 
     for _ in range(12):
-        c,s=np.cos(h),np.sin(h); P_=G-np.stack([RP[0]*c-RP[1]*s,RP[0]*s+RP[1]*c],-1); D=P_-PULSO; q=sm(8,75,np.hypot(D[:,0],D[:,1])); ob=np.array(M.OMBRO)+np.stack([-lean*2.6,-lean*1.1],-1); co=np.array(M.COTOVELO)+(ob-M.COTOVELO)*q[:,None]; a=np.arctan2(co[:,1]-P_[:,1],co[:,0]-P_[:,0])-M.DESCANSO; h=.6*a+np.radians(dobra_)
-    return P_,a,h
-lean=np.zeros(len(t)); esc=lambda h:np.radians(ESC)+h
+        c,s=np.cos(h),np.sin(h); P_=G-np.stack([RP[0]*c-RP[1]*s,RP[0]*s+RP[1]*c],-1); D=OM-P_; d=np.hypot(D[:,0],D[:,1]); U=np.maximum(59+48*sm(150,205,d),(d-FBR)*1.012); al=(d*d+FBR**2-U*U)/(2*d); hh=np.sqrt(np.maximum(FBR**2-al*al,1.)); e=D/d[:,None]; E_=P_+e*al[:,None]+np.stack([-e[:,1],e[:,0]],-1)*hh[:,None]
+        a=np.arctan2(*(E_-P_).T[::-1])-A0; br=np.arctan2(*(OM-E_).T[::-1])-B0; U_=U; h=.55*a+np.radians(dobra_)
+    return P_,a,h,br,U_
+lean=np.zeros(len(t)); OM=np.tile(OMBRO,(len(t),1)); esc=lambda h:np.radians(ESC)+h
+# O QUE E SOLIDO (dono 22/12 05:05: "hitbox"): o copo tem boca e parede; os pontos da mao nunca atravessam a parede
+BOCA=np.array([951.7,586.3])+COPO; frente=lambda x:np.where(np.abs(x-BOCA[0])<21.5,BOCA[1]+8.6*np.sqrt(np.clip(1-((x-BOCA[0])/18.6)**2,0,1)),1e4)
+CORPO_MAO=[(427,645),(500,657),(546,646),(600,612),(650,634),(700,642),(750,634),(800,640),(812,684),(860,700)]
+def bate(P_,h):   # quanto cada quadro entrou na parede do copo (pontos do quarto)
+    c,s_=np.cos(h),np.sin(h); m=np.full(len(h),-99.)
+    for q in CORPO_MAO: d=np.array(mp(*q))-PULSO; X=P_[:,0]+d[0]*c-d[1]*s_; Y=P_[:,1]+d[0]*s_+d[1]*c; m=np.maximum(m,Y+1.6-frente(X))
+    return m
+def pega_de(n,q0,q1): # onde da para apertar o lapis sem a mao bater no copo
+    for p in np.arange(27.8,8,-.2):
+        g=copo_(n)+eixo(n)*p; hh=h[q0:q1+1]; c,s_=np.cos(hh),np.sin(hh); W_=g-np.stack([RP[0]*c-RP[1]*s_,RP[0]*s_+RP[1]*c],-1)
+        if bate(W_,hh).max()<=0: return float(p)
+    return 8.
 # a ponta no papel: a letra e o coracao mandam; no ar, a soma dos gestos
 tip=np.full((len(t),2),np.nan)
 for i,ti in enumerate(t):
@@ -104,30 +170,38 @@ for i,ti in enumerate(t):
     elif ti<=TA[1]: tip[i]=V.nat(V.risco(WA[2],WA[3]+(WA[4]-WA[3])*(ti-TA[0])/(TA[1]-TA[0])))
     elif ti<TB[0]: e=float(sm(TA[1],TB[0],ti)); a_,b_=V.nat(V.risco(WA[2],WA[4])),V.nat(V.risco(WB[2],WB[3])); tip[i]=a_+(b_-a_)*e+np.array([.3,-1.6])*math.sin(math.pi*e)
     elif ti<=TB[1]: tip[i]=V.nat(V.risco(WB[2],WB[3]+(WB[4]-WB[3])*(ti-TB[0])/(TB[1]-TB[0])))
-FIMB,INI=V.nat(V.risco(WB[2],WB[4])),V.coracao(0); PEG=27.8
-for volta in range(3):
+FIMB,INI=V.nat(V.risco(WB[2],WB[4])),V.coracao(0); PEG={n:27.8 for n in LAP}
+sobe_=np.zeros(len(t)); qd=lambda v:int(REAL(v)*FPS)
+for volta in range(6):
     if volta==0: h=np.zeros(len(t))
-    e=esc(h); g_esc=lambda p,i:np.array(p)+16.6*np.array([math.cos(e[i]),math.sin(e[i])]); i0,i1=int(TB[1]*FPS)+1,int(TC[0]*FPS); G0,G9=g_esc(FIMB,i0),g_esc(INI,i1); gm,gv=copo_('marrom')+eixo('marrom')*PEG,copo_('vermelho')+eixo('vermelho')*PEG
-    P0=G0; P1=P0+[7,-15]; P2=gm-eixo('marrom')*47; P3=gm; P4=gm+[5,-43]; P5=gv-eixo('vermelho')*30+[2,0]; P6=gv; P7=gv-eixo('vermelho')*46; P8=G9+[8,-17]
+    e=esc(h); g_esc=lambda p,i:np.array(p)+16.6*np.array([math.cos(e[i]),math.sin(e[i])]); i0,i1=int(TB[1]*FPS)+1,int(TC[0]*FPS); G0,G9=g_esc(FIMB,i0),g_esc(INI,i1); gm,gv=copo_('marrom')+eixo('marrom')*PEG['marrom'],copo_('vermelho')+eixo('vermelho')*PEG['vermelho']
+    P0=G0; P1=P0+[7,-15]; P2=gm-eixo('marrom')*41; P3=gm; P4=gm+[5,-38]; P5=gv-eixo('vermelho')*30+[2,0]; P6=gv; P7=gv-eixo('vermelho')*39; P8=G9+[8,-17]
     G=P0+0*tip+0; G=np.tile(P0,(len(t),1)); soma=lambda a,b,d:mj(a,b)[:,None]*np.asarray(d); G=G+soma(1.42,1.95,P1-P0)+soma(2.62,3.72,P2-P1)+lomba(2.62,3.72)[:,None]*[4,-7]+soma(3.5,4.14,P3-P2)+soma(4.24,4.72,P4-P3)+soma(4.5,5.12,P5-P4)+lomba(4.5,5.12)[:,None]*[0,-5]+soma(4.98,5.5,P6-P5)+soma(5.62,6.2,P7-P6)+soma(5.98,7.12,P8-P7)+lomba(5.98,7.12)[:,None]*[3,-5]+soma(6.92,7.44,G9-P8)
     G[:,1]+=1.2*np.sin(1.7*t+.5)*(mj(1.5,1.95)-mj(2.5,2.9)); ok=~np.isnan(tip[:,0]); G[ok]=tip[ok]+16.6*r_(e[ok])
     for i,ti in enumerate(t):
         if ti>=TC[0]: G[i]=V.coracao(min(1,(ti-TC[0])/(TC[1]-TC[0])))+16.6*r_(e[i])
-    G+=soma(9.6,10.1,[6,-12]); ext=np.hypot(*(G-G0).T); ad=np.concatenate([ext[5:],np.repeat(ext[-1],5)]); lean=suave(ad,.16)/16.   # o tronco sai um instante antes da mao
-    PU,a,h=junta(G)
-olha=suave(mj(1.45,2.1)-mj(2.35,2.8),.05); res=np.sin(2*math.pi*t/3.9)
-tr=lean*.95+.25*res; cb=-2.6*olha+1.5*suave(lean,.2)/3.+.35*np.sin(2*math.pi*t/3.9-.7)+suave(np.gradient(G[:,0],1/FPS),.12)*-.006
+    G+=soma(fim_,fim_+.5,[6,-12]); ext=np.hypot(*(G-G0).T); ad=np.concatenate([ext[5:],np.repeat(ext[-1],5)]); lean=suave(ad,.16)/16.   # o tronco sai um instante antes da mao
+    G[:,1]-=sobe_; PU,a,h,br,UU=junta(G); PEG={'marrom':pega_de('marrom',qd(3.98),qd(4.28)),'vermelho':pega_de('vermelho',qd(5.38),qd(5.68))}; livre=1-np.maximum(mj(3.95,4.1)*(1-mj(4.2,4.35)),mj(5.4,5.5)*(1-mj(5.62,5.8))); sobe_=np.maximum(sobe_*livre,suave(cv2.dilate(np.maximum(bate(PU,h)+sobe_*0,0.).reshape(-1,1),np.ones((13,1)))[:,0],.13)*livre+sobe_*livre*.0) if volta<4 else sobe_; vx,vy=[suave(np.gradient(PU[:,k_],1/FPS),.05) for k_ in(0,1)]; dobra_=dobra0+mola(np.clip(.085*vy-.02*vx,-11,11)*solto,2.2,.6)
+    tq=np.radians(lean*.8); q_=OMBRO-QUADRIL; OM=QUADRIL+np.stack([q_[0]*np.cos(tq)+q_[1]*np.sin(tq)-lean*.6,-q_[0]*np.sin(tq)+q_[1]*np.cos(tq)-lean*.7],-1)
+ar=mola(np.clip(.09*vy+.07*vx,-12,12)*solto,2.,.5); escreve=np.where((t<TB[1])|(t>TC[0]),1.,0.); vive=lambda f,p:np.sin(f*t+p)
+DD={n:mola(atras(k1*abre+k2*solto,d),2.2,.55)-atras(ar,d)*k3+.9*vive(1.9,p)*(.4+solto)+1.1*escreve*vive(8.3,p) for n,(k1,k2,k3,d,p) in {'medio':(13,3,.6,.05,0.),'anelar':(16,6,.8,.10,.7),'minimo':(18,10,1.,.15,1.4)}.items()}; DP=-mola(9*abre,2.4,.6)-.6*vive(1.6,.4)*solto
+res=np.sin(2*math.pi*t/3.9)
+olha=suave(mj(1.45,2.1)-mj(2.35,2.8),.05)
+tr=lean*.8+.25*res; cb=-2.6*olha+1.5*suave(lean,.2)/3.+.35*np.sin(2*math.pi*t/3.9-.7)+suave(np.gradient(G[:,0],1/FPS),.12)*-.006
 # ---------------------------------------------------------------- as chaves
 arr=lambda q:[dict(time=round(float(x),5),value=round(float(y),4),curve='linear') for x,y in zip(t,q)]
 def chave(b,prop,q): TL.append(dict(target='bone',id=b,property=prop,keys=arr(q)))
 deg=np.degrees; BD={b['id']:b for b in BONES}
 def leva(b,X,Y): chave(b,'x',X-CX); chave(b,'y',CY-Y)
-leva('pulso',PU[:,0],PU[:,1]); chave('antebraco','rotation',BD['antebraco']['rotation']-deg(a)); chave('mao','rotation',BD['mao']['rotation']-deg(h)); chave('indicador-1','rotation',BD['indicador-1']['rotation']-I1); chave('indicador-2','rotation',BD['indicador-2']['rotation']-I2)
-alto=(mj(1.42,1.95)-mj(6.92,7.44)+mj(9.6,10.1))*1.; leva('sombra-pulso',PU[:,0]+1+2*alto,PU[:,1]+2.4+13*alto); chave('sombra-antebraco','rotation',BD['antebraco']['rotation']-deg(a)); chave('sombra-mao','rotation',BD['mao']['rotation']-deg(h))
+leva('pulso',PU[:,0],PU[:,1]); chave('antebraco','rotation',BD['antebraco']['rotation']-deg(a)); chave('braco','rotation',BD['braco']['rotation']-deg(br-a)); chave('braco','scaleX',UU/UBR); chave('mao','rotation',BD['mao']['rotation']-deg(h)); chave('indicador-1','rotation',BD['indicador-1']['rotation']-I1); chave('indicador-2','rotation',BD['indicador-2']['rotation']-I2)
+for n in DD: chave(n,'rotation',BD[n]['rotation']-DD[n])
+chave('polegar','rotation',BD['polegar']['rotation']-DP)
+alto=(mj(1.42,1.95)-mj(6.92,7.44)+mj(fim_,fim_+.5))*1.; leva('sombra-pulso',PU[:,0]+1+2*alto,PU[:,1]+2.4+13*alto); chave('sombra-antebraco','rotation',BD['antebraco']['rotation']-deg(a)); chave('sombra-mao','rotation',BD['mao']['rotation']-deg(h))
 cor=lambda q:'#ffffff%02x'%int(q); TL.append(dict(target='slot',id='s-sombra',property='color',keys=[dict(time=float(x),value=cor(105-45*q),curve='linear') for x,q in zip(t[::3],alto[::3])]))
-chave('tronco','rotation',BD['tronco']['rotation']+tr); chave('tronco','x',BD['tronco']['x']-lean*.5); chave('tronco','y',BD['tronco']['y']+lean*.7+.5*res); chave('cabeca','rotation',BD['cabeca']['rotation']+cb)
-SOLTA,PEGA=4.14,5.6
+chave('tronco','rotation',BD['tronco']['rotation']+tr); chave('tronco','x',BD['tronco']['x']-lean*.6); chave('tronco','y',BD['tronco']['y']+lean*.7+.5*res); chave('cabeca','rotation',BD['cabeca']['rotation']+cb)
+SOLTA,PEGA=REAL(4.14),REAL(5.6)
 for n in LAP:
+    S_=16.6+(PEG[n]-16.6)*rola
     na_mao=(t<=SOLTA) if n=='marrom' else (t>=PEGA); fc=math.pi/2-an[n]; rl=rola if n=='marrom' else rola; fi=esc(h)+(fc-esc(h))*np.clip(rl,0,1); pt=G-r_(fi)*S_[:,None]; pt=np.where(na_mao[:,None],pt,copo_(n)); fi=np.where(na_mao,fi,fc); leva('lapis-'+n,pt[:,0],pt[:,1]); chave('lapis-'+n,'rotation',-deg(fi))
 TL.append(dict(target='slot',id='s-dentro',property='color',keys=[dict(time=float(x),value=cor(255*q),curve='linear') for x,q in zip(t,1-np.clip(abre*2.2,0,1))]))
 nomes=['s-'+s['name'] for s in SLOTS]
@@ -136,8 +210,8 @@ def ordem(cima):   # quem esta na mao passa entre o indicador e o polegar; quem 
     for n in fora: o.insert(k_ if n=='marrom' else o.index('s-copo-laranja'),'s-lapis-'+n)
     p=o.index('s-polegar'); o[p:p]=['s-lapis-'+n for n in cima]; return o
 def com_frente(o,na_frente): o=list(o); o.insert(o.index('s-polegar')+1 if na_frente else o.index('s-dentro'),'s-copo-frente'); return o
-TL.append(dict(target='drawOrder',id='skeleton',property='order',keys=[dict(time=x,value=o,curve='stepped') for x,o in((0.,com_frente(ordem(['marrom']),False)),(3.62,com_frente(ordem(['marrom']),True)),(4.7,com_frente(ordem([]),False)),(4.98,com_frente(ordem(['vermelho']),True)),(6.12,com_frente(ordem(['vermelho']),False)))]))
+TL.append(dict(target='drawOrder',id='skeleton',property='order',keys=[dict(time=REAL(x),value=o,curve='stepped') for x,o in((0.,com_frente(ordem(['marrom']),False)),(3.62,com_frente(ordem(['marrom']),True)),(4.7,com_frente(ordem([]),False)),(4.98,com_frente(ordem(['vermelho']),True)),(6.12,com_frente(ordem(['vermelho']),False)))]))
 SLOTS.sort(key=lambda s:com_frente(ordem(['marrom']),False).index(s['id']))
 doc=dict(format='openbone',version=1,name='Stella',width=AW,height=AH,originX=CX-AX,originY=CY-AY,background='#0b1020',fps=FPS,images=IMG,skeleton=dict(bones=BONES,slots=SLOTS,skins=[dict(id='pele',name='default',attachments=ANEXOS)],ik=[],transform=[],path=[],physics=FIS),events=[],animations=[dict(id='lapis',name='lapis',duration=DUR,timelines=TL,events=[])],stateMachines=[],scripts=[])
 if __name__=='__main__':
-    json.dump(doc,open(sys.argv[1],'w')); pr=deg(h-a); v=np.hypot(*np.diff(PU,axis=0).T); print('pulso dobra de %.0f a %.0f graus'%(pr.min(),pr.max()),'| maior giro da mao por quadro %.1f'%np.abs(np.diff(deg(h))).max(),'| maior passo do pulso %.1f'%v.max(),'| tronco',round(tr.min(),1),round(tr.max(),1),'| imagens',len(IMG))
+    json.dump(doc,open(sys.argv[1],'w')); pr=deg(h-a); v=np.hypot(*np.diff(PU,axis=0).T); print('pega o lapis a',{n:round(p,1) for n,p in PEG.items()},'| mao dentro da parede do copo: no maximo %.1f ponto'%max(0,bate(PU,h).max()),'em',int((bate(PU,h)>.3).sum()),'quadros | braco estica ate %.2f'%(UU.max()/UBR),'pulso dobra de %.0f a %.0f graus'%(pr.min(),pr.max()),'| maior giro da mao por quadro %.1f'%np.abs(np.diff(deg(h))).max(),'| maior passo do pulso %.1f'%v.max(),'| tronco',round(tr.min(),1),round(tr.max(),1),'| imagens',len(IMG))
