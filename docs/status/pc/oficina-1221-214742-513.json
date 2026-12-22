@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1221-214742-513",
+ "papel": "OFICINA",
+ "tarefa": "O dono pediu (21/12 21:46) atualizar os motores para o Opus 5.6 e o Sonnet 5.6. Só isto, sem mexer no projeto e sem commit: (1) rode: claude --version (o mesmo binário da escada: python3 -c \"import sys; sys.path.insert(0,'work/stella/cerebro'); import escada; print(escada.claude_bin())\"). (2) se for menor que 2.1.354, rode: claude update — e de novo claude --version. (3) diga se existe ~/.argus/escada.json e, se existir, SÓ os nomes das entradas de primeiro nível e, se houver 'degraus', o nome e o modelo de cada um (nenhuma chave, nenhum outro valor). Não mude esse arquivo. (4) diga se há ANTHROPIC_DEFAULT_OPUS_MODEL ou ANTHROPIC_DEFAULT_SONNET_MODEL definidos no ambiente, e o valor. Responda com: versão antes, versão depois, o caminho do binário, e os itens 3 e 4. Não proponha AULA para este pedido.",
+ "commit": "8ec68be6b8101875f58b8de91ed3f3baaa504e6d",
+ "quem": "OFICINA",
+ "em": "2026-12-21 21:47:42",
+ "modelo": "haiku"
+}
