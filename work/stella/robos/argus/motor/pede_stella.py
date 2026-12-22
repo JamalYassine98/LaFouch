@@ -164,6 +164,24 @@ def _o_que_pede(mensagem):
 SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e respondo aqui quando terminar.'
 
 
+def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
+    """A RECEITA SEGUIDA, A FALA PELO INTELECTO (dono 21/12 21:29–21:35: o motor ensina de onde tirar, o que fazer com o que veio e como entregar —
+    a aula que a cabeça propõe, aprovada no cartão: ponte_stella.aprova_aula): o que os passos trouxeram (`veio`) vai à MESMA montagem da conversa
+    (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala, ou None (a ficha não tem
+    regra nem forma — a receita antiga, só os passos —, o Intelecto não está de pé, ou ele subiu: vale o que os passos disseram, como antes)."""
+    r = (ficha_ or {}).get('resolve') or {}
+    if not (r.get('regra') or r.get('forma')): return None
+    try:
+        ap = aprende_(); import intelecto, bibliotecaria; robo = (sessao or 'ARGUS').lower()
+        pecas = [l['resposta'] for l, _ in ap._mapa_licoes(robo)['resp'].get(ap._chave(ficha_['assunto']), ()) if l.get('resposta')][:3] or ['Pronto, senhor.']
+        mais = [('o-que-a-receita-trouxe', [p.strip() for p in veio.split(';') if p.strip()][:8])] + [(n, [r[n]]) for n in ('regra', 'forma') if r.get(n)]
+        m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
+                            fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
+        if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return m[0]
+    except Exception as e: caminho.append('a receita: a montagem não saiu (%s) — vale o que os passos disseram' % str(e)[:80])
+    return None
+
+
 def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS'):
     """A ESCADA SEGUE A MEMÓRIA (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
     ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
@@ -186,7 +204,8 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente, inteira: o corte é só da fala
-            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + ('Feito, senhor: ' + res)[:480], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
+            fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
+            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Feito, senhor: ' + res))[:480], chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
     if por == 'sessao':

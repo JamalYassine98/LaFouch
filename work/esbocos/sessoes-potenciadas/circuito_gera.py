@@ -398,7 +398,7 @@ chip(cx(0), YC, CW, 56, OURO, 'OS DADOS DA LOJA', ('a única fonte de FATO',), 1
 silk(cx(0), YD - 8, 'NA CONVERSA (20/12)')
 chip(cx(0), YD, CW, 76, ROXO, 'QUEM MAIS RESPONDE', ('a quem ele falou junto, ou', 'quem tem VONTADE (a ficha)'), 13)
 chip(cx(0), YD + 96, CW, 76, ROXO, 'AS FALAS SEGUIDAS', ('para a mesma pessoa:', 'viram uma só, depois da leitura'), 13)
-chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('o cartão: o que dizer E o como fez', 'o dono aprova → a memória faz'), 12)
+chip(cx(0), YD + 192, CW, 76, ROXO, 'A AULA QUE A CABEÇA PROPÕE', ('o cartão: o que dizer E a receita (de onde tirar, a regra, a forma)', 'o dono aprova → a memória faz'), 12)
 chip(cx(0), YD + 288, CW, 56, CINZA, 'SEM SENTIDO · SPAM', ('para aqui · a fazer',), 13, tracejado=True)
 rotulo(cx(4), YH + 4, 'a resposta da cabeça vai direto', '#9be7f2', 'start', 11); rotulo(cx(4), YH + 18, 'ao chat (sem a junção)', '#9be7f2', 'start', 11)
 chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · traz as fichas e o saber',), 13)   # 19/12: o catálogo (o menor) + a arrumação, uma peça só — hoje o catálogo já traz, na hora
@@ -467,8 +467,8 @@ DENTRO = {
         ('o senhor fala → o robô responde e faz', 'vigia.atende', 'feito'),
         ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
         ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
-        ('ou a aula da cabeça, aprovada no cartão (qualquer ferramenta, sem lista fechada)', 'ponte_stella._passos', 'feito'),
-        ('da 2ª vez: o Intelecto lê a ficha → as mãos refazem os passos, conferindo cada um', 'ferramentas._maos · vigia.executa', 'feito'),
+        ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos e consultas), a regra e a forma (21/12 21:35)', 'ponte_stella.aula_da_fala · _passos', 'feito'),
+        ('da 2ª vez: o Intelecto lê a ficha → os passos são refeitos, conferindo cada um, e o Intelecto monta a fala com a regra e a forma', 'ferramentas._maos · pede_stella._monta_a_receita', 'feito'),
         ('deu: "Feito", sem subir à cabeça · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
     'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
         ('a ponte dorme até um aviso: um pedido novo, a sala do corpo que acabou, a escuta que caiu, o plantão que acordou', 'ponte_stella.laco · ACORDA', 'feito'),
