@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1222-184716-863",
+ "papel": "OFICINA",
+ "tarefa": "Rodar mais uma vez o programa pronto na placa de vídeo (o dono autorizou em 22/12). Eu já corrigi o erro 'fpn_position_embeddings' DENTRO do segue.py; nada a instalar. Passos: 1) git fetch e traga o main mais novo para o ramo deste pedido (o segue.py mudou; se segue.log der conflito, fique com qualquer um, ele é reescrito); 2) rode, com tempo de até 15 minutos: D:\\LaFouch\\Stella\\ferramentas\\pecas\\see-through\\venv\\Scripts\\python.exe work/esbocos/stella-pecas/isola/segue.py tv ; 3) commit de work/esbocos/stella-pecas/isola/segue.log e, se existir, de work/esbocos/stella-pecas/isola/silhueta-tv.npz (git add -f) no ramo deste pedido, e envie o ramo, MESMO com erro. NÃO instale nada, NÃO pare o Intelecto. No resumo, só: deu certo ou não, e a última linha do log.",
+ "commit": "0bad5bba4685834e04b48441adad8c6841430e9b",
+ "quem": "OFICINA",
+ "em": "2026-12-22 18:47:16",
+ "modelo": "haiku"
+}
