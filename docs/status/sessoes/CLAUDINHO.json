@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: mais desenhos na virada, tirar o borrão",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py"
+ ],
  "ultimas": [
   {
    "t": 1797953986.7435305,

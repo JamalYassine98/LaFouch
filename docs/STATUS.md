@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: mais desenhos na virada, tirar o borrão | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
