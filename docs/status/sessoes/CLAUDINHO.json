@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a vontade, parte 1 (PC): no tempo livre a Stella escolhe, faz de verdade e escreve no caderno",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/ciclo.py",
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1797906158.860157,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a vontade, parte 1 (PC): no tempo livre a Stella escolhe, faz de verdade e escreve no caderno | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/ciclo.py, work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
