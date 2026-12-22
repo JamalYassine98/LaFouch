@@ -247,6 +247,26 @@ def _andamento(busca, robo):
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 
 
+def _estudos(faz):
+    """OS ESTUDOS PELA CONVERSA (dono 21/12 21:17–21:18: "eu pedi para a stella iniciar os estudos, acredita que a coitada NÃO consegue iniciar
+    os próprios estudos?" · "faça essa ligação"): o MESMO estudo da folha que os Controles da Stella ligam (central/estuda.folha — o plantão
+    estuda: plantao.estudo_da_folha) e a mesma parada de antes (estuda.pede_parar: a placa livre). Quem decide que a frase pede isso é o
+    Intelecto (a ferramenta que ele determina, maior.monta) ou a ficha — nunca uma palavra fixa (a ordem "Stella, para os estudos" saiu).
+    Só no PC (é lá que se estuda); só com as mãos do dono (quem)."""
+    def f(busca, robo, quem=None):
+        if not quem: return ''
+        sys.path.insert(0, casa.central()); import estuda; CX = casa.pc_central()
+        if not os.path.isdir(CX): return 'os estudos são no PC, e daqui (a nuvem) não os ligo'
+        e = estuda.folha(CX).get('estado') or 'parado'
+        if faz == 'estudar':
+            if e == 'estudando': return 'já estou estudando a folha'
+            estuda.folha(CX, 'estudando', 'dono (conversa)'); return 'comecei os estudos da folha: o professor lê e a escola prova'
+        estuda.pede_parar(CX, 'dono (conversa)')
+        if e == 'estudando': estuda.folha(CX, 'pausado', 'dono (conversa)')
+        return 'parei os estudos: a placa ficou livre%s' % (' e a folha pausada (continua de onde ficou)' if e == 'estudando' else '')
+    return f
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -268,6 +288,8 @@ FERRAMENTAS = {
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
+    'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que você não soube e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
+    'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
                     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
@@ -283,7 +305,7 @@ FERRAMENTAS = {
     'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
 }
 
-FAZEM = ('maos', 'confere_tela')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
+FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 

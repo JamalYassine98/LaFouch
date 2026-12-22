@@ -12,12 +12,11 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # começo, fim, a placa). O REGISTRO: estudos/registro.jsonl (quem, o script, o commit, quanto durou — "o que a Stella estudou").
 # A VEZ DA PLACA (regra de 05/12: voz e cérebro revezam os 8 GB): um estudo por vez; ele só COMEÇA sem voz/gesto esperando na caixa e
 # com a placa livre (o dono jogando/vendo vídeo = placa ocupada → espera); enquanto roda, o plantão nunca espera por ele (a voz e a
-# conversa seguem) e ele roda com prioridade baixa no Windows. "Stella, para os estudos" (conversa) / acao 'para_estudos' = para na hora.
+# conversa seguem) e ele roda com prioridade baixa no Windows. a conversa (a ferramenta parar_estudos, que o Intelecto determina) / acao 'para_estudos' = para na hora.
 import os, json, time, glob, shutil, subprocess, re, threading
 
 ESTADOS_FIM = ('pronto', 'erro', 'parado')
 COPIAS = os.path.join(os.path.expanduser('~'), '.stella', 'estudos')
-PARA_ORDEM = re.compile(r'^\s*(?:stella[\s,:]+)?(?:para|pare|parar)\s+(?:os\s+|o\s+)?estudos?\s*[.!]*\s*$', re.I)
 PLACA_OCUPADA = 60   # % de uso da placa por outro programa (jogo, vídeo) acima do qual o estudo não começa
 _RODANDO = globals().get('_RODANDO') or {}   # id -> {'proc', 'log', 'info'} do estudo que ESTE plantão ligou (a ponte recarrega o código: o dicionário fica)
 

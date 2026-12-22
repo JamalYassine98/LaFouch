@@ -88,8 +88,7 @@ os.remove(os.path.join(CX, 'pedidos', 'b.json')); E.comeca(CX, pede('longo', 'wo
 t = time.time(); n = E.para(CX)
 ok('para na hora (o que roda e o que esperava)', n == 2 and estado('longo')['estado'] == 'parado' and estado('fila')['estado'] == 'parado'
    and time.time() - t < 10 and E.rodando() is None and not glob.glob(os.path.join(CX, 'pedidos', '*.json')))
-ok('"Stella, para os estudos" é a ordem; "para de falar" não', bool(E.PARA_ORDEM.match('Stella, para os estudos')) and bool(E.PARA_ORDEM.match('para os estudos!'))
-   and not E.PARA_ORDEM.match('Stella, para de falar'))
+ok('sem ordem por palavra (dono 21/12 21:18: quem decide é o Intelecto — a ferramenta parar_estudos)', not hasattr(E, 'PARA_ORDEM'))
 p = E.pede_parar(CX); ok('o pedido de parar vai para a caixa', json.load(open(os.path.join(CX, 'pedidos', p + '.json')))['acao'] == 'para_estudos')
 # 7 · religou no meio: o que ficou "rodando" vira erro com o motivo
 json.dump({'id': 'orfao', 'estado': 'rodando'}, open(os.path.join(CX, 'resultados', 'orfao.json'), 'w'))

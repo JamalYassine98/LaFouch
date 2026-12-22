@@ -290,9 +290,6 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     mn = NUVEM_ORDEM.match(texto or '') if dono_ else None
     if mn: diz(vai_para_a_nuvem(CX, int(mn.group(1)) if mn.group(1) else None)); return rp
     try:
-        import estuda
-        if dono_ and estuda.PARA_ORDEM.match(texto or ''):   # "Stella, para os estudos" (pedido-estudar, dono 08/12): a placa livre na hora
-            estuda.pede_parar(CX, 'dono (conversa)'); diz('Parando os estudos agora, senhor. A placa fica livre.'); return rp
         ap = _aprende(CX)   # B5 (dono 06/12 23:55): o veredito do caso anterior, e "Argus, aprende/esquece: …"
         # A FRASE É LIDA UMA VEZ SÓ (dono 21/12 00:09 "Concordo" — a lentidão: a frase era lida para o veredito e de novo para a mesa, ~4 s a
         # mais por fala): a leitura da mesa vem PRIMEIRO e o veredito, logo abaixo, usa essa MESMA leitura (aprende.lida acha a da mesa: a ficha
@@ -349,6 +346,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             else:
                 try: pr = ap.pronta(q, texto, quem=quem); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
                 except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
+                if pr and pr.get('faz') and dono_ and lf:   # O INTELECTO DETERMINOU A FERRAMENTA QUE FAZ (a aula 09): faz pelo MESMO caminho da ficha que resolve com ela
+                    try: seguiu = pede_stella._segue_a_memoria(texto, dict(lf, resolve={'ferramenta': pr['faz']}), None, [], quem=QUEM if pedidos is not None else None, sessao=cabeca(q))
+                    except Exception as e: log('a ferramenta que ele determinou (segue): %s' % str(e)[:160])
+                    if seguiu and seguiu.get('degrau') == 'Ferramenta': pr = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
                 if pr and pr.get('falta'): log('a memória tem a resposta de "%s", mas a loja ainda não sabe: %s — sobe' % ((pr.get('licao') or {}).get('assunto'), ', '.join(pr['falta'])[:200]))
                 if seguiu and not (pr and pr.get('resposta')): pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])   # vai à sessão: a memória não tinha o "recebido"
             sobe = (seguiu or {}).get('chama')

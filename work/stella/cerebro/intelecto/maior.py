@@ -377,7 +377,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     as regras dele, completa: memoria/bibliotecaria.quem_responde; '' = sem ficha, monta como "o robô"). É ELE quem determina a FERRAMENTA (dono 19/12): se
     o formulário volta com uma que ainda não está na mesa, traz(o nome) busca o saber dela ([(o nome, [as peças])] — a bibliotecária) e ele
     monta de novo com ele, uma vez só → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
-    memória não responde, a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
+    memória não responde, a escada gera) · {'faz': o nome} = ele determinou a ferramenta que FAZ (quem chama a faz) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
     pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
     if not pecas or not vivo(porta, prazo=2): return None
     try:
@@ -390,7 +390,12 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
         if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem, ent); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
-    if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
+    # A FERRAMENTA QUE ELE DETERMINA, SE FAZ, FAZ (dono 21/12 21:16–21:18: "vamos demorar demais para ensinar ele cada mísera coisa" — a aula 09):
+    # ele entendeu e disse a ferramenta que FAZ o que foi pedido (as mãos, conferir, estudar…: fonte/ferramentas.FAZEM) — a fala não sai por cima
+    # dela: quem chama a faz e o que ela fez é a resposta (pede_stella._segue_a_memoria, o mesmo lugar da ficha que resolve com ela)
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
+    if pediu in ferramentas.FAZEM:
+        _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     promete = str(g.get('promete') or '').strip()
     if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se

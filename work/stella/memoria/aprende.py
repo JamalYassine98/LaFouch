@@ -709,7 +709,8 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem):
     pedaço, a do dono junto com as colhidas (fala 330) — e uma sorteada, nunca a mesma da última vez (se só há uma, ela). Desde 16/12, quando
     o INTELECTO leu a frase inteira, é ele quem MONTA a fala com essas respostas (intelecto.monta) em vez do sorteio — ou manda subir. conta=False:
     só conferir (aprender com o uso) — não conta uso nem a última. quem = quem fala ('dono' · 'cliente': o site e o modo visita).
-    → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
+    → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · {'resposta': None, 'faz': a ferramenta que o
+    Intelecto determinou e que FAZ, 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta, robo, quem)
     if not achados: return None
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
@@ -728,6 +729,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem):
         m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem) if suas else None           # "ele repete demais as frases em vez de variar"): as peças são sorteadas e nunca a da
                                                                                 # última vez — as dele e as colhidas de todos, sem passar por motor nenhum (18/12: o jeito fica na memória); sem peça nova, o sorteio de sempre
         if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
+        if isinstance(m, dict): return {'resposta': None, 'faz': m['faz'], 'licao': suas[0]}   # ele determinou a ferramenta que FAZ: quem atende a faz (vigia.atende)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre
         if m: montada[id(l)] = m[0]
         cobre |= p; cobre.update(*(b[2] for b in boas))
