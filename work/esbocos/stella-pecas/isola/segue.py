@@ -1,9 +1,18 @@
 """Segue a Stella num vídeo e guarda a silhueta dela em cada quadro (SAM 2.1, na placa do PC).
 Uso, no PC: <python do see-through> segue.py tv   → escreve silhueta-tv.npz ao lado deste arquivo."""
-import sys, json, pathlib, time
+import sys, os, json, pathlib, time, subprocess, faulthandler
+AQUI = pathlib.Path(__file__).resolve().parent
+if len(sys.argv) < 3:   # quem chama: tenta o modelo grande e, se ele cair, o menor; tudo o que cada um disser fica em segue.log
+    with open(AQUI / 'segue.log', 'w', encoding='utf-8') as g:
+        for m in ('large', 'small'):
+            g.write('=== %s ===\n' % m); g.flush()
+            r = subprocess.run([sys.executable, '-u', __file__, sys.argv[1], m], stdout=g, stderr=subprocess.STDOUT, env={**os.environ, 'HF_DEACTIVATE_ASYNC_LOAD': '1', 'HF_HUB_DISABLE_PROGRESS_BARS': '1', 'PYTHONUTF8': '1'})
+            g.write('saida %s\n' % r.returncode); g.flush()
+            if r.returncode == 0: break
+    print((AQUI / 'segue.log').read_text(encoding='utf-8')[-3000:]); sys.exit(r.returncode)
+faulthandler.enable()
 import numpy as np, cv2, torch
 from transformers import Sam2VideoModel, Sam2VideoProcessor
-AQUI = pathlib.Path(__file__).resolve().parent
 nome = sys.argv[1]; pontos = json.loads((AQUI / 'pontos.json').read_text(encoding='utf-8'))[nome]
 v = cv2.VideoCapture(str(AQUI.parent / 'desenhos' / 'cenas' / (nome + '.mp4'))); F = []
 while True:
@@ -16,8 +25,8 @@ d = np.array([0] + [float(cv2.absdiff(a[::4, ::4], b[::4, ::4]).mean()) for a, b
 cortes = [0] + [int(c) for c in pontos.get('cortes', [])] + [len(F)]
 print('quadros', len(F), 'maiores mudancas', sorted(((round(x, 1), i) for i, x in enumerate(d)), reverse=True)[:4], flush=True)
 apar = 'cuda' if torch.cuda.is_available() else 'cpu'; tipo = torch.bfloat16 if apar == 'cuda' else torch.float32
-print('aparelho', apar, flush=True)
-M = 'facebook/sam2.1-hiera-large'
+print('aparelho', apar, 'livre MB', [round(x / 1e6) for x in torch.cuda.mem_get_info()] if apar == 'cuda' else '', flush=True)
+M = 'facebook/sam2.1-hiera-' + sys.argv[2]
 modelo = Sam2VideoModel.from_pretrained(M, dtype=tipo).to(apar).eval(); proc = Sam2VideoProcessor.from_pretrained(M)
 S = np.zeros((len(F), h, w), np.uint8); t = time.time()
 with torch.inference_mode():
