@@ -1,0 +1,10 @@
+{
+ "pedido": "oficina-1221-215924-272",
+ "olho": "OFICINA",
+ "modelo": "opus",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (5.6): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}

@@ -1,0 +1,21 @@
+commit 85e3448e35692103612211b49b3514b1f64c195b
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Dec 21 08:08:00 2026 -0300
+
+    status: CLAUDINHO terminou — enviado: a cabeça chama o olho em primeiro plano (a causa do .txt pela metade e da pasta trocada às 07:59); falta: o dono mandar de novo o 'implementar o .txt' e eu ver a pasta da cabeça no PC
+
+commit f8f50db313092c7d63d5bbda0d6062dc9b18aa2f
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Dec 21 08:07:56 2026 -0300
+
+    CLAUDINHO: a cabeça chama o olho sempre em PRIMEIRO plano — às 07:59 ela chamou a Obra em segundo plano, escreveu a linha do pedido antes de a Obra acabar, a conversa fechou e a v765 ficou pela metade na pasta (print do dono 08:03); a linha de um pedido só com o trabalho terminado
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+
+commit 1aff8ea7fd1a0199816c2aeae7520f270afd18fd
+Author: Claude <noreply@anthropic.com>
+Date:   Mon Dec 21 08:01:53 2026 -0300
+
+    OBRA: v765 — o texto (.txt, .md, .csv) que quem responde manda abre DENTRO do app, no visualizador da foto e do vídeo, e não mais no navegador (dono 21/12 'Implementar o .txt'; esboço work/esbocos/txt-no-app, mudanca.patch aplicado sem diferença) — NÃO testado no celular
+    
+    Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
