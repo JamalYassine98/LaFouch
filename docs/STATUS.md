@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | IMPLEMENTAR a Central nova (aprovada 22/12 00:41): PC, nuvem de teste, telas | work/stella/escola/aula_ao_vivo.py, work/stella/escola/treina.py, work/stella/escola/entrada.py, work/stella/cerebro/livre.py, src/familias |
 
 ## Fila
 
