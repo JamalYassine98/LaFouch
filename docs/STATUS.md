@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella viva: a virada do rosto mais suave (esboço) | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
