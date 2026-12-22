@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: o pisca-pisca ao vivo",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py"
+ ],
  "ultimas": [
   {
    "t": 1797960111.3776228,

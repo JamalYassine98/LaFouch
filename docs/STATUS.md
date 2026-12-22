@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o pisca-pisca ao vivo | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
