@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "um caderno só (aprovado 22/12 01:21) e os três desenhos de experiência da Stella",
+ "arquivos": [
+  "work/stella/escola/aula_ao_vivo.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "src/familias/stella-caderno.js"
+ ],
  "ultimas": [
   {
    "t": 1797913137.5543568,

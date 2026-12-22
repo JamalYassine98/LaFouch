@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | um caderno só (aprovado 22/12 01:21) e os três desenhos de experiência da Stella | work/stella/escola/aula_ao_vivo.py, work/stella/cerebro/intelecto/maior.py, src/familias/stella-caderno.js |
 
 ## Fila
 
