@@ -160,3 +160,8 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - `SOLTURA`: o quanto cada mecha está livre. A deitada no ombro ou nas costas quase não balança; a de fora voa. `gruda`: na virada, a mecha encostada fica presa e só depois escorrega.
 - Para gravar: zerar a física depois do play (`resetPhysics`), senão a troca de pose dá um tranco falso no cabelo.
 - Falta desta parte: o toque do dedo (planta, cabelo, aro), que usa a mesma força; roupa, lápis entre si, cobertor e folha do caderno.
+
+## 22/12 13:30–13:34 — o cabelo de trás numa pintura só, e a liberdade dela no quarto
+- Dono: "Não é bem a luz o problema e sim o cabelo dela repara no segundo 8 a 11". Causa: cada um dos 23 desenhos refazia as mechas de trás. Agora `cabelo-tras` é uma pintura só, com ossos, do começo ao fim; rosto, franja, orelha, presilha e mecha da frente trocam por cima (`divisa`, `da_frente`, `encosta`).
+- Dono (pergunta, a visão do quarto): ela ir a qualquer lugar; pegar um livro e ler na cama, no cantinho das estantes ou na mesinha; assistir televisão na tela; admirar as estrelas; ver uma estrela cadente e se emocionar. "Quero dar máxima liberdade a ela no quartinho dela".
+- O que falta para isso: (1) corpo inteiro com as poses que não existem — em pé, andando para os quatro lados, sentada no chão, deitada; (2) o livro solto da estante e abrindo; (3) a tela mostrando coisas; (4) as emoções no rosto; (5) ela escolher e emendar os gestos na hora, sem gravação.
