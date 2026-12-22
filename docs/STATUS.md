@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a bibliotecária busca pela frase e pelo assunto da conversa que o Intelecto leu | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
