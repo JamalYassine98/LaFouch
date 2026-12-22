@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella em 3D pintada como anime, dentro do quarto pintado: um teste so | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 17:42 — CLAUDINHO: Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada
 - 22/12 16:58 — CLAUDINHO: Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono
 - 22/12 16:13 — CLAUDINHO: Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada
 - 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 13:55 — CLAUDINHO: Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow
 - 22/12 13:43 — CLAUDINHO: Stella: o cabelo de trás numa pintura só
 - 22/12 13:24 — CLAUDINHO: Stella: vento único no quarto e cabelo que encosta
-- 22/12 13:10 — CLAUDINHO: Stella: virada com 23 desenhos, sem borrão

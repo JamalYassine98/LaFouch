@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella em 3D pintada como anime, dentro do quarto pintado: um teste so",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797972150.088324,
+   "r": "Stella: o quarto em 3D com ela desenhada (página de teste); a boneca 3D foi recusada"
+  },
   {
    "t": 1797969518.3443933,
    "r": "Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797956644.984751,
    "r": "Stella: vento único no quarto e cabelo que encosta"
-  },
-  {
-   "t": 1797955826.0658047,
-   "r": "Stella: virada com 23 desenhos, sem borrão"
   }
  ],
  "bateria": {
