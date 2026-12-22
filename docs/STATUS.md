@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | agir pelo que entendeu: a ferramenta que o Intelecto determina faz; os estudos pela conversa; a aula 09 | work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py, work/stella/central/estuda.py, work/stella/escola/intelecto/base/montar-frase |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
 - 21/12 21:09 — CLAUDINHO: a bibliotecária busca pela frase e pelo assunto
 - 21/12 20:55 — CLAUDINHO: a cabeça ensina o como fazer
 - 21/12 20:34 — CLAUDINHO: a aula de montar 08 e a fala sem peça
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 18:50 — CLAUDINHO: um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão
 - 21/12 18:44 — CLAUDINHO: um corpo só, parte 1: as mãos de todos no corpo do celular; a foto
 - 21/12 18:26 — CLAUDINHO: o fio é a conversa: saiu o corte pelo assunto
-- 21/12 17:49 — CLAUDINHO: ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano

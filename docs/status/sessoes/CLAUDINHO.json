@@ -1,15 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "agir pelo que entendeu: a ferramenta que o Intelecto determina faz; os estudos pela conversa; a aula 09",
- "arquivos": [
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py",
-  "work/stella/central/estuda.py",
-  "work/stella/escola/intelecto/base/montar-frase"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797898942.4044907,
+   "r": "agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09"
+  },
   {
    "t": 1797898168.6984255,
    "r": "a bibliotecária busca pela frase e pelo assunto"
@@ -45,10 +42,6 @@
   {
    "t": 1797888409.0852952,
    "r": "o fio é a conversa: saiu o corte pelo assunto"
-  },
-  {
-   "t": 1797886199.202305,
-   "r": "ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano"
   }
  ],
  "bateria": {
