@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: vento único no quarto e cabelo que encosta",
+ "arquivos": [
+  "work/esbocos/stella-pecas/ossos.py"
+ ],
  "ultimas": [
   {
    "t": 1797955826.0658047,

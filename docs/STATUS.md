@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: vento único no quarto e cabelo que encosta | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
