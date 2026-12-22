@@ -32,3 +32,6 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   a pintura original é a referência da ARTE.
 - "UM POUCO SOLTO" (dono 22/12 03:02): medido no vídeo original — a ponta anda 10, a mão 8, a manga 5; a ponta sobe e desce a cada letra; no ar a
   mão sobe bem mais e o lápis deita. `mesa.py` usa essas medidas (`braco`, `risco`, `onde`: escreve palavra por palavra). O cabelo balança a metade.
+- "SUA MAO PARECE 2D, A DELA PARECE UMA MAO NORMAL" (dono 22/12 03:08): a mao desenhada por nos saiu; a mao, a letra e a sombra no papel sao as do
+  video original, quadro a quadro, e a cabeca dela acompanha a do video. O corpo, o cabelo, o quarto e o aro continuam nossos. Na pausa a mao
+  espera no ar o quanto ela pensar. Video novo do Flow em blocos de encaixe: proposto e deixado de lado (dono 03:11: "deixa quieto").

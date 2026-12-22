@@ -19,7 +19,7 @@ class Quarto:
         for x,y,rr,ph_,kk in self.PO:
             x_,y_=x+10*math.sin(kk*v+ph_),y+15*math.cos(v+ph_); e=(x_-1235)*.80-(y_-60)*.60; br=max(0,.55+.45*math.sin(2*kk*v+ph_))*math.exp(-((e+130)/85)**2)*130; i,j=int(x_)-5,int(y_)-5; yg,xg=np.mgrid[j:j+11,i:i+11]; f[j:j+11,i:i+11]+=(np.exp(-((xg-x_)**2+(yg-y_)**2)/(2*rr*rr))*br)[...,None]*np.array([.70,.90,1.])
         for x,y,ph_,kk in self.EST: d=.45*math.sin(kk*v+ph_); u=self.o[y-3:y+4,x-3:x+4].astype(f32); f[y-3:y+4,x-3:x+4]+=(u-u.min((0,1)))*d
-def grava(quadro,T,saida):
-    ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1600x900','-r','30','-i','-','-c:v','libx264','-crf','12','-preset','fast','-tune','grain','-g','480','-pix_fmt','yuv420p','-movflags','+faststart',saida],stdin=subprocess.PIPE)
-    for i in range(int(T*30)): ff.stdin.write(quadro(i/30).tobytes())
+def grava(quadro,T,saida,fps=30):
+    ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','bgr24','-s','1600x900','-r',str(fps),'-i','-','-c:v','libx264','-crf','12','-preset','fast','-tune','grain','-g','480','-pix_fmt','yuv420p','-movflags','+faststart',saida],stdin=subprocess.PIPE)
+    for i in range(round(T*fps)): ff.stdin.write(quadro(i/fps).tobytes())
     ff.stdin.close(); ff.wait()
