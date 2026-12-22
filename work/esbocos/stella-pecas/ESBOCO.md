@@ -43,3 +43,6 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
   caderno. "pq neste frame a mao dela ta cortada?" (03:36) e "a ponta do dedo indicador dela, parece cortado" (03:40): a pele e a manga tem quase a cor do
   papel e o recorte pela cor as comia; agora o contorno da mao e feito a mao (`PM`, `NOAR_`) e o indicador ganhou pele e contorno.
 - OS LAPIS DE COR SAEM DO COPO (dono 03:28; 03:30: "usa o google flow"): copo vazio e seis lapis pintados pelo Flow; cada lapis e a mesma peca no copo e na mesa.
+- A FILOSOFIA (dono 22/12 03:51-03:52): "todas as vezes que voce pediu para o google flow pintar para voce, ele foi a ajuda necessaria para voce alcancar
+  a perfeicao"; "se nos dividirmos em partes, acho que o flow seria a ferramenta perfeita para te ajudar em todas as animacoes". Entao: dividir em partes, o
+  Flow pinta cada parte, o programa so da o movimento. O quarto: "ta PERFEITO"; "ja separar o cobertor e detalhes assim".
