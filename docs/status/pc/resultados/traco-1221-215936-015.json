@@ -1,0 +1,22 @@
+{
+ "id": "traco-1221-215936-015",
+ "papel": "TRACO",
+ "quem": "chat",
+ "commit": "bdb360a132694ba1cdda571fb12d77bbd77f3883",
+ "ramo": "pc/traco/traco-1221-215936-015",
+ "pedido_em": "2026-12-21 21:59:36",
+ "comeco": "2026-12-21 21:59:36",
+ "onde": "pc",
+ "argus": [
+  "traco-1221-215936-015"
+ ],
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~6 passos que faltam custam aqui 87k a mais; nascer custa 85k",
+ "modelo": "opus",
+ "peso": "muito",
+ "motores": {
+  "traco-1221-215936-015": "opus"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
