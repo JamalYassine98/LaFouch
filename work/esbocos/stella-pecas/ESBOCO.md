@@ -205,3 +205,4 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - "a gente consegue, ter um nosso próprio estudio de animação???" (pintura no Flow, montagem, filmagem, vídeo como professor). Placa: ele pensa na 5070 Ti Super de 24 GB (não anunciada) junto com a 4060 Ti.
 - 16:55: "a gente já não pode ir trabalhando em paralelo as outras animações? Movimentação? Expressões faciais, ela pegando outros objetos, ela mexendo nas coisas, na cama, indo dormir, assistir televisão, melhorar a fluidez de tudo?"
 - 16:56: "não faz sentido você olhar pq eu tenho o olho um pouco mais afiado, deixa eu te ajudar": pôr no ar cedo e ele aponta; não ficar revendo quadro a quadro antes de mostrar.
+- 22/12 17:00: ela EM PÉ, cinco lados numa folha só do Flow (`desenhos/em-pe/folha.png`: de costas, de lado, três quartos, de frente, três quartos do outro lado), feita a partir de `de-costas.png` (já existia) e do rosto dela. Esperando o olho do dono.
