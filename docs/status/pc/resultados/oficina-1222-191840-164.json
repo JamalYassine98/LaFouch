@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1222-191840-164": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Deu certo, senhor. O programa separou a alegria com o vídeo novo: 240 quadros, em 46 segundos. A silhueta foi salva e enviada ao projeto, e o Intelecto não foi tocado.\n\n**O que o senhor precisa decidir:** nada agora. Quando quiser, eu confiro as três silhuetas (TV, janela e alegria) para ver se a máscara ficou certa.\n\n— TÉCNICO: O olho OFICINA (haiku) trouxe o main sem conflito, confirmou no código que `segue.py` aceita `alegria`, e rodou o programa com o Python da ferramenta see-through.\n- **Log:** a última linha é `saida 0`, com `pronto em 46 s · quadros com ela: 240`. Conferi no arquivo.\n- **Arquivo:** `work/esbocos/stella-pecas/isola/silhueta-alegria.npz`, 3.006.342 bytes. Conferi com `ls -l`.\n- **Commit e envio:** `a9c6c8452` leva o `segue.log` e o `silhueta-alegria.npz`, enviado ao ramo `lf-pc/oficina/oficina-1222-191840-164`, sem força.\n- **Conferência:** `confere.py parte` gravou \"subir\", pelo mesmo motivo das outras duas: o tamanho não estava na fonte. Confirmei o número com `ls -l`; não rodei de novo no motor de cima.\n- **Não testado:** se a silhueta da alegria ficou certa. Ninguém olhou a máscara.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
+ "fim": "2026-12-22 19:20:48",
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (3.006): confirme no degrau de cima e rode de novo com --compara"
 }
