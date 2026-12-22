@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1222-183944-975": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não deu certo, senhor. O programa ainda não consegue separar a TV. Ele parou por um erro da biblioteca de imagens instalada no computador, e não mexi em nada para consertar. O Intelecto continua sem ser tocado.\n\n**O que o senhor precisa decidir:** quer que eu atualize essa biblioteca no ambiente da ferramenta, ou prefere que o erro vá para o estudo da Stella para ela aprender a resolver? Sem o seu sim, não instalo nada.\n\nÚltima linha do registro: `saida 1`.\n\n— TÉCNICO: O olho OFICINA (haiku) trouxe o main novo para o ramo deste pedido, sem conflito. Rodou `segue.py tv` com o Python da ferramenta see-through.\n- **Erro:** `AttributeError: 'Sam2VisionEncoderOutput' object has no attribute 'fpn_position_embeddings'`, no `modeling_sam2_video.py` do transformers da ferramenta. Saiu com código 1.\n- **Verificado no log:** o erro aparece no próprio `segue.log` (linhas 17 a 26), e a última linha é `saida 1`.\n- **Sem arquivo:** o `silhueta-tv.npz` não existe.\n- **Commit e envio:** só o `segue.log` foi commitado (`81913fc00`) e enviado ao ramo, sem força.\n- **Dúvida:** o olho não confirmou se o programa tentou o modelo menor depois da falha. A conferência ficou gravada e passou.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança no Intelecto.",
+ "fim": "2026-12-22 18:41:39",
+ "conferencia": "a resposta está nas palavras do olho (o código confere os números, não as palavras)"
 }
