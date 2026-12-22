@@ -1,0 +1,57 @@
+=== large ===
+quadros 240 maiores mudancas [(np.float64(15.0), 89), (np.float64(5.9), 91), (np.float64(5.7), 94), (np.float64(5.0), 92)]
+aparelho cuda livre MB [7419, 8585]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Traceback (most recent call last):
+  File "\\wsl.localhost\Ubuntu\home\jamal\.stella\sessoes\argus\work\esbocos\stella-pecas\isola\segue.py", line 39, in <module>
+    modelo(inference_session=s, frame_idx=q)
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 1781, in forward
+    current_out = self._run_single_frame_inference(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 2559, in _run_single_frame_inference
+    current_vision_feats, current_vision_pos_embeds = self._prepare_vision_features(
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 1887, in _prepare_vision_features
+    vision_pos_embeds = image_outputs.fpn_position_embeddings
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Sam2VisionEncoderOutput' object has no attribute 'fpn_position_embeddings'. Did you mean: 'fpn_position_encoding'?
+saida 1
+=== small ===
+quadros 240 maiores mudancas [(np.float64(15.0), 89), (np.float64(5.9), 91), (np.float64(5.7), 94), (np.float64(5.0), 92)]
+aparelho cuda livre MB [7419, 8585]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\huggingface_hub\file_download.py:129: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in D:\huggingface\hub\models--facebook--sam2.1-hiera-small. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Traceback (most recent call last):
+  File "\\wsl.localhost\Ubuntu\home\jamal\.stella\sessoes\argus\work\esbocos\stella-pecas\isola\segue.py", line 39, in <module>
+    modelo(inference_session=s, frame_idx=q)
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\nn\modules\module.py", line 1773, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\nn\modules\module.py", line 1784, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 1781, in forward
+    current_out = self._run_single_frame_inference(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 2559, in _run_single_frame_inference
+    current_vision_feats, current_vision_pos_embeds = self._prepare_vision_features(
+                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\transformers\models\sam2_video\modeling_sam2_video.py", line 1887, in _prepare_vision_features
+    vision_pos_embeds = image_outputs.fpn_position_embeddings
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Sam2VisionEncoderOutput' object has no attribute 'fpn_position_embeddings'. Did you mean: 'fpn_position_encoding'?
+saida 1
