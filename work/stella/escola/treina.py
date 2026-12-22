@@ -318,7 +318,7 @@ def livro_da_lingua(livro, frase):
     return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
 
 
-def aula(materia, nome='', log=print, paralela=False, super_n=0):
+def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
     (RECEITA-DE-AULA.md), cada uma com: o LIVRO (a língua da matéria, num texto só), o PEDIDO, o FORMULÁRIO, a PROVA com o gabarito, a PROVA
@@ -327,17 +327,20 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     O resultado (nota pelo gabarito, cada resposta, as dúvidas) fica na pasta do candidato.
     `paralela`: a prova é a do campo "paralela". `super_n`: SUPER TESTE — N frases novas geradas por moldes (escola/supergerar.py), gabarito certo por
     construção, fora do livro e das provas escritas; o resultado vem também por molde, por classe de nome e por "o livro cita a palavra".
+    `dada` = {'aula': a aula, 'arquivo': o nome dela, 'prova': as perguntas, 'para': mandaram parar?}: a aula que ainda NÃO está na pasta (o material
+    que espera na folha — entrada.prova_aula): o livro é o DELA, como a conversa o lê (intelecto/maior.aula). Parou no meio = None.
     Uso: treina.py aula <portugues|espanhol> [NN] [paralela] [super [N]]"""
     lg = {'espanhol': 'es'}.get(materia, 'pt')   # as matérias de língua têm a sua (portugues, espanhol); as outras (contexto, montar-frase…) são em português por enquanto
-    A = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
+    A = [dada['arquivo']] if dada else sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
-    L = [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
+    L = [dada['aula']] if dada else [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
     limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
                           else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa
-    if super_n and materia == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
+    if dada: prova = [dict(q, lingua=lg) for q in dada['prova']]
+    elif super_n and materia == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
         prova = [dict(q, gabarito=dict(q['gabarito'], precisa='*', ja_disse='*')) for q in supergerar.gerar_contexto(super_n, livro, provas, semente=int(time.time()) % 100000, dificil=True)]; log('o super teste (contexto): %d conversas' % len(prova))
@@ -372,10 +375,11 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
     import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log)   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
     with _maior_ligado(log) as anota:
         for q in prova:
+            if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
             vivo.pergunta(q)
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 300)
+            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 300)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
                     cand = re.search(r'^\[%s\] (.*)$' % re.escape(str(f.get('mais_proxima'))), q['frase'], flags=re.M); fala = re.search(r'cliente: (.*)', q['frase'])
@@ -386,7 +390,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
             if materia == 'lingua-certa' and isinstance(f, dict) and 'lingua_da_fala' in f:   # a língua final é CONSEQUÊNCIA: a da fala se ela tem sinal; senão a do site (seletor)
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
-                f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip()) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
+                f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
             vivo.resposta(q, f, all(certo.values()))
@@ -401,7 +405,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0):
                'palavra_no_livro': {} if materia in ('contexto', 'montar-frase', 'situacao', 'limites', 'lingua-real', 'lingua-certa') else {str(v): '%s/%d' % (sum(all(r['certo'].values()) for r in R if r['no_livro'] is v and r['classes'] != ['-']), sum(r['no_livro'] is v and r['classes'] != ['-'] for r in R)) for v in (True, False)}} if super_n else {}),
            'pensou_em': sum(bool(r['resposta'].get('pensou')) for r in R), 'pelo_chat': sum(bool(r['resposta'].get('pelo_chat')) for r in R),
            'segundos_por_frase': {'mediana': T[len(T) // 2] if T else None, 'pior': T[-1] if T else None}, 'linhas': R}
-    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-super%d' % super_n if super_n else '-' + (paralela if isinstance(paralela, str) else 'paralela') if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump(res, open(casa.pc_escola('candidatos', GERADOR[0], 'aula-%s-%s%s-%s.json' % (materia, os.path.basename(A[ate])[:2], '-dada%d' % len(R) if dada else '-super%d' % super_n if super_n else '-' + (paralela if isinstance(paralela, str) else 'paralela') if paralela else '', time.strftime('%Y%m%d-%H%M')), materia='intelecto'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     log('A PROVA DA AULA (%s) "%s": ' % (materia, a.get('aula')) + json.dumps({k: v for k, v in res.items() if k != 'linhas'}, ensure_ascii=False)); return res
 
 

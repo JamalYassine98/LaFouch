@@ -909,6 +909,31 @@ def _diz_passo(g):   # um passo da aula em palavras (o cartão)
             've_video': 'ver o vídeo da sua tela'}.get(g['faz'], g['faz'])
 
 
+def _material_da_fala(dito, j, pid, CX):
+    """O MATERIAL ESCOLAR (dono 21/12 22:49 "eu quero que ela prepare o próprio material"): o mesmo bloco AULA{…}, com "material": o arquivo da aula
+    na pasta da sessão. É conferido aqui (a matéria existe, o formulário é o da matéria, cada pergunta tem a resposta certa) e guardado no PC; o
+    cartão é o mesmo — aprovado, vai à FOLHA (aprova_aula). O que não serve é dito na fala, nunca calado."""
+    import trabalho; sys.path.insert(0, casa.escola()); import entrada
+    try:
+        base = os.path.realpath(os.path.join(trabalho.SESSOES, 'argus')); arq = os.path.realpath(os.path.join(base, str(j['material']).strip()))
+        if not arq.startswith(base + os.sep) or not arq.endswith('.json') or not os.path.isfile(arq): raise ValueError('não achei o arquivo da aula')
+        a = json.load(open(arq, encoding='utf-8')); mt = str(j.get('materia') or '').strip(); L = entrada._aulas(mt) if re.fullmatch('[a-z-]+', mt) else []
+        if not L: raise ValueError('a matéria "%s" não existe na escola' % mt)
+        h = json.load(open(L[-1], encoding='utf-8'))
+        if a.get('formulario') != h['formulario'] or not str(a.get('livro') or '').strip() or not str(a.get('pedido') or '').strip(): raise ValueError('a aula precisa do livro, do pedido e do mesmo formulário da matéria')
+        Q = [q for k in ('prova', 'paralela') for q in a.get(k) or []]; ja = {q['frase'] for k in ('prova', 'paralela') for q in h.get(k) or []}
+        if not a.get('prova') or not a.get('paralela') or not all(isinstance(q, dict) and q.get('frase') and q.get('gabarito') for q in Q): raise ValueError('faltam as duas provas, com a resposta certa em cada pergunta')
+        novas = [entrada._fala(q) for q in Q if q['frase'] not in ja]
+        if not novas: raise ValueError('nenhuma pergunta é nova')
+    except (OSError, ValueError, KeyError) as e: return dito + '\n\n(O material ainda não pode ir para a folha: %s.)' % e, None
+    nome = re.sub(r'^\d+-', '', os.path.basename(arq)[:-5]); d = os.path.join(CX, AULAS, 'material'); os.makedirs(d, exist_ok=True)
+    guardado = os.path.join(d, pid + '.json'); open(guardado, 'w', encoding='utf-8', newline='\n').write(json.dumps(a, ensure_ascii=False, indent=1) + '\n')
+    titulo = ' '.join(str(j.get('titulo') or nome.replace('-', ' ')).split())[:80]; ensina = [' '.join(str(x).split()) for x in (j.get('ensina') or []) if str(x).strip()]
+    json.dump({'id': pid, 'estado': 'rascunho', 'titulo': titulo, 'material': {'materia': mt, 'nome': nome, 'arquivo': guardado}}, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    return (dito or 'Preparei o material, senhor. Leia e me diga o que mudar.'), {'id': pid, 'estado': 'rascunho', 'titulo': titulo, 'material': True, 'quem': 'a Stella',
+        'situacao': 'Material escolar. Aprovado, vai para a folha; ela estuda quando o senhor mandar.', 'jeitos': novas, 'respostas': ensina}
+
+
 def aula_da_fala(txt, pid, CX):
     """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
     (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
@@ -918,6 +943,7 @@ def aula_da_fala(txt, pid, CX):
     if not m: return txt, None
     try: j = json.loads(m.group(1))
     except ValueError: return txt, None
+    if j.get('material'): return _material_da_fala(txt[:m.start()].strip(), j, pid, CX)
     frases = lambda L, n, t: [' '.join(str(x).split())[:t] for x in (L if isinstance(L, list) else []) if isinstance(x, str) and x.strip()][:n]
     porque = []
     a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
@@ -1002,6 +1028,10 @@ def aprova_aula(CX, pid):
     for p_ in (casa.memoria(), casa.cerebro()):
         if p_ not in sys.path: sys.path.insert(0, p_)
     import estudo, bibliotecaria, zlib
+    if a.get('material'):   # o material escolar não entra na memória na hora: espera na FOLHA, e a escola prova (o desenho do dono, passos 2 e 4)
+        estudo.poe_aula(pid, a['titulo'], a['material'])
+        a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
+        return {'aula': 'aprovada', 'folha': True}
     x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
          'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
          'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),

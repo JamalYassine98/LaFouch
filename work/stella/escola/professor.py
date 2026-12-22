@@ -17,7 +17,8 @@ LE = ('Você é o PROFESSOR da Stella, o cérebro de seis robôs de uma loja. Ab
       '· REGRA com "na memória, parecida": diga a relação com a parecida — "regra": 1 = diz o mesmo (não entra) · 2 = é outra ideia (entra '
       'separada) · 3 = a mesma ideia com um detalhe novo (escreva em "texto" UMA regra só, limpa, com as duas) · 4 = corrige ou contradiz '
       '(diga em "vale" qual fica: "nova" ou "velha"). REGRA sem parecida: 2.\n'
-      '· FRASE e DÚVIDA RESPONDIDA: só "serve".\n· "errou na última prova": leve em conta — a linha já voltou da escola uma vez.\n\n'
+      '· FRASE e DÚVIDA RESPONDIDA: só "serve".\n· MATERIAL ESCOLAR (uma aula que ela escreveu e o dono aprovou): serve se o que ensina é claro e '
+      'não se contradiz, e se a resposta certa de cada pergunta sai do que ela ensina.\n· "errou na última prova": leve em conta — a linha já voltou da escola uma vez.\n\n'
       'A FOLHA:\n%s\n\nResponda SÓ com JSON: {"linhas": [{"id": "<o id da linha>", "serve": true ou false, "regra": 1 a 4, "texto": "", "vale": ""}]} '
       '— uma entrada por linha da folha, com o id igual.')
 
@@ -32,13 +33,34 @@ def orientacoes():
     except Exception: return []
 
 
+def _material(v):
+    """o material escolar como o professor o lê: o que o livro ganhou (as linhas que a aula de hoje não tem) e as perguntas novas com a resposta certa"""
+    import entrada
+    a = json.load(open(v['arquivo'], encoding='utf-8')); h = json.load(open(entrada._aulas(v['materia'])[-1], encoding='utf-8'))
+    tinha = set(h['livro'].split('\n')); ja = {q['frase'] for k in ('prova', 'paralela') for q in h.get(k) or []}
+    return '"%s", para a matéria %s. O QUE ENSINA DE NOVO:\n%s\nAS PERGUNTAS NOVAS:\n%s' % (v.get('titulo'), v['materia'], '\n'.join(l for l in a['livro'].split('\n') if l not in tinha),
+        '\n'.join('- %s → certo: %s (%s)' % (' / '.join(q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n')), json.dumps(q['gabarito'], ensure_ascii=False), q.get('o_que_olhar') or '') for k in ('prova', 'paralela') for q in a.get(k) or [] if q['frase'] not in ja))
+
+
+def _conta(r):
+    """o estudo contado em palavras: o que ela responde quando o dono pergunta como foi (ferramentas._andamento)"""
+    E = r.get('escola') or {}; T = []
+    for a in E.get('aulas') or []:
+        if not a: continue
+        T.append('a aula "%s": %s, com %d de %d certas (com o livro de antes eram %d)%s%s' % (a['titulo'], 'passou na prova e entrou na escola' if a['passou'] and not a.get('preso') else a['onde'] if a.get('preso') else 'não passou e voltou à folha',
+                 a['certas'], a['total'], a['antes'], '; %d que ela acertava pioraram' % a['piorou'] if a['piorou'] else '', '; errou: ' + ' · '.join('"%s" (disse %s)' % (x['caso'], x['disse']) for x in a['errou'][:8]) if a['errou'] else ''))
+    if E.get('linhas'): T.append('%d regras provadas, %d entraram' % (E['linhas'], E.get('entram', 0)))
+    if r.get('nao_servem'): T.append('%d o professor leu e não serviram' % r['nao_servem'])
+    return '; '.join(T) or r.get('fim') or 'nada para estudar'
+
+
 def mostra(item):
     """uma linha da folha como o professor a vê: o novo, de quem veio, onde se penduraria (bibliotecaria.lugar) e o que errou na última prova"""
     v = item['novo']; t = v.get('tipo'); L = bibliotecaria.lugar(item)
-    o_novo = (v.get('texto') if t == 'regra' else
+    o_novo = (v.get('texto') if t == 'regra' else _material(v) if t == 'aula' else
               'a pessoa diz: %s → o robô responde: %s' % (' | '.join((v.get('colhido') or {}).get('jeitos') or [])[:300], ' | '.join((v.get('colhido') or {}).get('respostas') or [])[:400]) if t == 'frase' else
               'a frase "%s" %s' % (v.get('jeito'), 'é da situação "%s"' % v['certa'] if v.get('certa') else 'não é de nenhuma destas: %s' % ', '.join(v.get('nao') or [])))
-    s = '[%s] %s · área %s · veio de %s\n  o novo: %s' % (item['id'], {'regra': 'REGRA', 'frase': 'FRASE', 'gaveta': 'DÚVIDA RESPONDIDA'}.get(t, t), item.get('area'), v.get('de') or '?', o_novo)
+    s = '[%s] %s · área %s · veio de %s\n  o novo: %s' % (item['id'], {'regra': 'REGRA', 'frase': 'FRASE', 'gaveta': 'DÚVIDA RESPONDIDA', 'aula': 'MATERIAL ESCOLAR'}.get(t, t), item.get('area'), v.get('de') or '?', o_novo)
     if (L.get('vizinha') or {}).get('texto'): s += '\n  na memória, parecida: "%s" (de %s)' % (L['vizinha']['texto'], L['vizinha'].get('de') or '?')
     if v.get('errou'): s += '\n  errou na última prova: %s' % '; '.join('%s — disse "%s"' % (e.get('caso'), (e.get('disse') or '')[:100]) for e in v['errou'])
     return s
@@ -77,8 +99,9 @@ def estuda(para=lambda: False, log=print, pensa=None):
         if n is None: return dict(r, fim='parou enquanto o professor lia' if para() else 'o professor não respondeu: a folha espera')
         r['servem'] += n[0]; r['nao_servem'] += n[1]; log('o professor leu: %d servem, %d não servem' % n)
     if para(): return dict(r, fim='parou antes da prova')
-    import entrada; r['escola'] = entrada.entrada(log=log)
-    return dict(r, fim='pronto')
+    import entrada; r['escola'] = entrada.entrada(log=log, para=para)
+    r['fim'] = 'parou no meio da prova' if None in (r['escola'].get('aulas') or []) else 'pronto'
+    return dict(r, conta=_conta(r))
 
 
 if __name__ == '__main__':   # quem roda é o plantão do PC (central/plantao.estudo_da_folha); para quando o estado deixa de ser 'estudando'

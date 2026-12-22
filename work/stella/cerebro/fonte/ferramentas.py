@@ -249,7 +249,20 @@ def _andamento(busca, robo):
         fim.append('%s (às %s) %s%s' % ('o último pedido terminado' if not fim else 'o pedido antes dele' if len(fim) == 1 else 'um pedido de antes', m.group(2),
                    {'pronto': 'deu certo', 'erro': 'parou com erro', 'parado': 'foi parado'}.get(m.group(4), m.group(4)), (': ' + o_que) if o_que else ''))
         if len(fim) >= 5: break
+    try:   # o estudo da folha (central/estuda.folha: o mesmo estado dos Controles da Stella)
+        sys.path.insert(0, casa.central()); import estuda; e = estuda.folha(casa.pc_central())
+        if e.get('estado') == 'estudando': agora.append('agora a Stella estuda a folha, desde %s' % str(e.get('em'))[11:16])
+        elif e.get('resumo'): fim.insert(0, 'o último estudo da Stella terminou às %s: %s' % (str(e.get('em'))[11:16], json.loads(e['resumo']).get('conta') or 'nada para estudar'))
+    except Exception: pass
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
+
+
+def _material_sem_aprovar(CX):   # o rascunho de material mais novo que o dono ainda não aprovou (o cartão: ponte_stella.aula_da_fala)
+    for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):
+        try: a = json.load(open(f, encoding='utf-8'))
+        except (OSError, ValueError): continue
+        if a.get('material'): return '' if a.get('estado') == 'aprovada' else ': o material "%s" ainda espera o senhor aprovar no cartão' % a['titulo']
+    return ''
 
 
 def _estudos(faz):
@@ -265,7 +278,11 @@ def _estudos(faz):
         e = estuda.folha(CX).get('estado') or 'parado'
         if faz == 'estudar':
             if e == 'estudando': return 'já estou estudando a folha'
-            estuda.folha(CX, 'estudando', 'dono (conversa)'); return 'comecei os estudos da folha: o professor lê e a escola prova'
+            import estudo; F = estudo.folha()   # (a memória) o que espera na folha: vazia, não há o que começar — e ela diz (21/12 23:13: "ela começou mesmo ou é mais uma frase vazia?")
+            if not F: return 'não tenho nada na folha para estudar' + _material_sem_aprovar(CX)
+            A = [x['pergunta'] for x in F if x['novo'].get('tipo') == 'aula']
+            estuda.folha(CX, 'estudando', 'dono (conversa)')
+            return 'comecei os estudos: %s. O professor lê e a escola faz a prova; quando terminar, pergunte como fui' % ('; '.join(['a aula "%s"' % t for t in A] + (['%d linha%s da folha' % (len(F) - len(A), 's' if len(F) - len(A) > 1 else '')] if len(F) > len(A) else [])))
         estuda.pede_parar(CX, 'dono (conversa)')
         if e == 'estudando': estuda.folha(CX, 'pausado', 'dono (conversa)')
         return 'parei os estudos: a placa ficou livre%s' % (' e a folha pausada (continua de onde ficou)' if e == 'estudando' else '')
@@ -288,12 +305,12 @@ FERRAMENTAS = {
                 'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
-    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando e como terminaram os últimos (terminou, parou com erro, foi parado) — é o que responde "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
+    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando, como terminaram os últimos (terminou, parou com erro, foi parado) e O ESTUDO da folha (se está estudando; a nota da prova e o que errou) — é o que responde "como foi a prova?", "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
     'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
-    'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que você não soube e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
+    'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,

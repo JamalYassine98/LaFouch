@@ -21,7 +21,7 @@ flowchart TD
 
   HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>a colheita · os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
 
-  F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase ou regra, com o carimbo<br/><i>hoje: só o Estuda escreve nela — 0 linhas</i>"]]:::folha
+  F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase, regra ou MATERIAL ESCOLAR, com o carimbo<br/><i>21/12: o material que ela prepara e o dono aprova entra aqui; e o Estuda</i>"]]:::folha
 
   R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::parado
   N{"<b>encheu?</b><br/>100 linhas<br/><i>montado 19/12</i>"}:::parado
@@ -33,6 +33,7 @@ flowchart TD
     E1["<b>1 · O ENSAIO</b><br/>uma cópia da memória + o novo<br/>(a de verdade não é tocada)<br/><i>existe para REGRA</i>"]:::parado
     E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?<br/><i>existe para REGRA</i>"]:::parado
     E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/><i>existe para REGRA</i>"]:::parado
+    EA["<b>PARA O MATERIAL ESCOLAR</b> (21/12)<br/>as provas que vêm na aula,<br/>com o livro de hoje e com o novo:<br/>acerta mais no novo, não piora no resto<br/><i>montado 21/12, ainda não visto no PC</i>"]:::parado
     EF["<b>PARA FRASE E ESCOLHA DE FICHA</b><br/>ainda não há prova:<br/>ficam na folha sem caminho"]:::falta
     E1 --> E2 --> E3
   end
@@ -47,6 +48,8 @@ flowchart TD
 
   D ==>|"entra NA HORA"| M
   D -.->|"conversa"| ST
+  ST ==>|"o material que ela prepara,<br/>aprovado por ele"| F
+  P -->|"serve"| EA --> Q
   ST -.->|"as orientações<br/>(o lugar existe, vazio:<br/>falta ela escrever nele)"| P
   S --> K
   E --> K

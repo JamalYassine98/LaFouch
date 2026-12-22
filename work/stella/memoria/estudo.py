@@ -293,6 +293,22 @@ def folha(fila=None, lidas=None):
     return F if lidas is None else [x for x in F if (x['novo'].get('lido') == 'serve') == lidas]
 
 
+def poe_aula(pid, titulo, material, de='stella'):
+    """O MATERIAL ESCOLAR APROVADO PELO DONO ESPERA NA FOLHA, como tudo o que é novo (o desenho do dono, 19/12: "de onde vem o novo: … os livros";
+    21/12 23:15: "ela preparou o material escolar, mas não conseguiu guardar na folha"). material = {'materia', 'nome', 'arquivo': onde a aula
+    está guardada no PC}. A mesma aula corrigida entra NO LUGAR da que esperava. → True, ou False se ela já estava"""
+    novo = dict(material, tipo='aula', de=de, titulo=titulo); eid = 'aula-' + pid; pos = [False]
+    def poe_(F):
+        pos[0] = False
+        if any(x.get('id') == eid for x in F): return None
+        for x in folha(F):
+            if x['novo'].get('tipo') == 'aula' and (x['novo']['materia'], x['novo']['nome']) == (novo['materia'], novo['nome']): x['estado'] = 'recusada'; x['onde_parou'] = 'trocada pelo rascunho novo'
+        F.append({'id': eid, 'area': de, 'pergunta': titulo, 'assunto': titulo, 'tipo': 'aula', 'dificuldade': 'medio', 'prioridade': 1, 'de': 'aprovada pelo dono',
+                  'estado': 'folha', 'tentativas': 0, 'onde_parou': 'na folha: espera a escola', 'quando': time.time(), 'novo': novo}); pos[0] = True
+        return F
+    muda(poe_); return pos[0]
+
+
 def leu(ids, serve=True, guarda=None):
     """O PROFESSOR LEU a folha (dono 18/12: "ele encher até certo ponto, e dali você faz"): os itens que SERVEM ficam marcados (só eles vão à
     entrada da escola); o que não serve sai da folha ('recusada': fica guardado, não entra). guarda = {o id do item: o que o professor
@@ -372,6 +388,9 @@ def entra(item, estado='provada'):
     estado = 'provada' (a escola provou) ou 'pendente' (a área não tem prova: o dono olha)."""
     import aprende, bibliotecaria
     novo = item['novo']
+    if novo.get('tipo') == 'aula':      # o material escolar: o lugar dele é a pasta da matéria na escola — é de lá que a conversa e as provas o leem
+        sys.path.insert(0, casa.escola()); import entrada
+        return {'estado': 'feito', 'onde_parou': 'na escola: %s' % entrada.guarda_aula(novo)}
     if novo.get('tipo') == 'frase':     # a situação de conversa: pela entrada única da frase (aprende.colhe), no lugar que a bibliotecária deu; o que ela não decide vira dúvida do Estuda
         x = bibliotecaria.guarda_frase(dict({k: v for k, v in item.items() if k != 'novo'}, colhido=novo['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S')), novo.get('guarda'))
         r = junta_colhido([x])

@@ -486,9 +486,9 @@ def estudo_da_folha(log=print, liga=_liga_professor):
     if p is not None:
         if p.poll() is None: return None
         FOLHA['proc'] = None; E.conta_o_fim()
-        try: fim = open(os.path.join(CX, 'estudo-da-folha.log'), encoding='utf-8').read().strip().split('\n')[-1][:600]
+        try: fim = open(os.path.join(CX, 'estudo-da-folha.log'), encoding='utf-8').read().strip().split('\n')[-1]   # a última linha é o resultado (professor.py), inteira: a conversa o lê
         except OSError: fim = ''
-        log('o estudo da folha acabou (saiu %s): %s' % (p.returncode, fim))
+        log('o estudo da folha acabou (saiu %s): %s' % (p.returncode, fim[:600]))
         if c.get('estado') == 'estudando': E.folha(CX, 'parado', 'a escola', resumo=fim)   # acabou sozinho (pausado ou cancelado, o estado é o que o dono pôs)
         return None
     if c.get('estado') != 'estudando' or _vivo(c.get('pid')): return None   # desligado — ou um professor de antes de o plantão religar ainda trabalha
