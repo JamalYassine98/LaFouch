@@ -334,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 22:03 — CLAUDINHO: os motores no 5.6: a escada e o Claude Code do PC (conferido: a sessão nova respondeu claude-opus-5-6)
 - 21/12 21:49 — CLAUDINHO: a escada no Opus e Sonnet 5.6; falta o claude update no PC
 - 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
 - 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
@@ -343,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 20:18 — CLAUDINHO: sem relógio: a ponte, o canal dos olhos, o professor e os motivos
 - 21/12 19:31 — CLAUDINHO: sem relógio 1a e 1b: o aviso do main e o plantão dorme até um aviso
 - 21/12 18:56 — CLAUDINHO: o como fez na aula; as câmeras dos olhos mostram o corpo, pelo sinal (v770)
-- 21/12 18:50 — CLAUDINHO: um corpo só, parte 2: a aula guarda as mãos e os passos; a foto no balão
