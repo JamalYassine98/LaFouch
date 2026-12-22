@@ -102,7 +102,7 @@ def nome_da_aula(arq):
 
 def boletim(pasta=None, aulas=None):
     """→ [{n, v, d, aulas: [{n, v, d}]}]: de cada matéria, a nota da ÚLTIMA prova (50 perguntas ou mais) das aulas que ela tem hoje, o dia, e as aulas com
-    nota, da prova mais nova para a mais velha. Sem prova feita: só o nome; livre = a matéria não tem prova (a 3ª linha do MATERIA.txt diz "sem prova": a vontade, o tempo livre — a escolha não tem certo). A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras."""
+    nota, da prova mais nova para a mais velha. Sem prova feita ainda: só o nome. A matéria que não tem prova (a 3ª linha do MATERIA.txt: "sem prova") fica de fora. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras."""
     aulas = aulas or casa.escola('intelecto', 'base'); N = {}
     for m, arq, nota_, cam in provas(pasta): N.setdefault((m, nome_da_aula(arq)), (nota_, os.path.getmtime(cam)))   # da mais nova para a mais velha: a primeira de cada aula vale
     B = []
@@ -115,8 +115,9 @@ def boletim(pasta=None, aulas=None):
         A = sorted(((N[(m, k)], titulo(k)) for k in T if (m, k) in N), key=lambda x: -x[0][1])
         try: L = [l.strip() for l in open(os.path.join(d, 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
         except OSError: L = []
+        if 'sem prova' in L[2:]: continue   # a vontade e o tempo livre não têm certo nem nota: não são do boletim (dono 22/12 01:07)
         dia = lambda e: time.strftime('%d/%m', time.localtime(e)); A = [{'n': t, 'v': int(v + .5), 'd': dia(e)} for (v, e), t in A]
-        B.append((int(L[1]) if len(L) > 1 and L[1].isdigit() else 999, (L[0] if L else m)[:40], dict({'v': A[0]['v'], 'd': A[0]['d'], 'aulas': A[:20]} if A else {'livre': True} if 'sem prova' in L[2:] else {})))
+        B.append((int(L[1]) if len(L) > 1 and L[1].isdigit() else 999, (L[0] if L else m)[:40], dict({'v': A[0]['v'], 'd': A[0]['d'], 'aulas': A[:20]} if A else {})))
     return [dict({'n': n}, **x) for _, n, x in sorted(B, key=lambda b: b[:2])]
 
 

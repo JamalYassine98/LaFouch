@@ -38,7 +38,7 @@ Um lugar só: toda aula nova e toda aula refeita segue esta receita. Cada passo 
 
 ## Matéria nova (dono 17/12 17:57–17:58: "se eu colocar novas matérias o boletim é atualizado automaticamente?")
 A matéria é a PASTA dela: `escola/intelecto/base/<matéria>/`, com as aulas `NN-<nome>.json`. Ao criar a pasta, pôr dentro o `MATERIA.txt`:
-o nome como aparece no boletim na 1ª linha ("Língua real") e o lugar dela no boletim na 2ª (um número). Se nela não há resposta certa (a vontade), "sem prova" na 3ª. O boletim da Central Stella
+o nome como aparece no boletim na 1ª linha ("Língua real") e o lugar dela no boletim na 2ª (um número). Se nela não há resposta certa (a vontade), "sem prova" na 3ª: ela não entra no boletim. O boletim da Central Stella
 (`escola/aula_ao_vivo.boletim`) lê as pastas: a matéria aparece sozinha quando ela faz a primeira prova (50 perguntas ou mais). Sem o
 `MATERIA.txt` ela aparece com o nome da pasta, depois das outras.
 

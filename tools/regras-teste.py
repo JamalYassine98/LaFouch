@@ -500,7 +500,7 @@ def presenca():
                 '.write': DO_PC,
                 '$i': {
                     '.validate': N2 + " && newData.hasChildren(['n'])",
-                    'n': TX(40), 'v': NOTA, 'd': TX(5), 'livre': {'.validate': 'newData.isBoolean()'},
+                    'n': TX(40), 'v': NOTA, 'd': TX(5), 
                     'aulas': {'$j': {'.validate': N2.replace('$i', '$j') + " && newData.hasChildren(['n', 'v', 'd'])", 'n': TX(60), 'v': NOTA, 'd': TX(5), '$outro': {'.validate': False}}},
                     '$outro': {'.validate': False},
                 },
