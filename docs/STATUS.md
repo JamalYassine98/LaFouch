@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella viva: a virada do rosto mais suave (esboço) | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 12:19 — CLAUDINHO: Stella viva: a virada do rosto mais suave, com cinco desenhos (esboço; nada no app)
 - 22/12 08:20 — CLAUDINHO: Stella viva: vira o rosto, pisca e fala (esboço; nada no app)
 - 22/12 04:09 — CLAUDINHO: a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)
 - 22/12 01:18 — CLAUDINHO: esboço do caderno único e do desenho pronto — esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 00:22 — CLAUDINHO: tempo livre: o erro da prova em palavras simples; conferido com valores inventados, vale no próximo tempo livre dela
 - 22/12 00:18 — CLAUDINHO: a vontade, parte 1 (PC): ela escolhe, faz e escreve no caderno; conferido só com valores inventados. Falta: a tela (esboço), a Bíblia, o desenho e responder à pergunta dela
 - 21/12 23:22 — CLAUDINHO: o material escolar entra na folha e a escola o prova (passos 2 e 4 do desenho do dono); falta testar no app
-- 21/12 23:11 — CLAUDINHO: a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)
