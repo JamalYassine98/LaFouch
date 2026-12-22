@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a bibliotecária busca pela frase e pelo assunto da conversa que o Intelecto leu",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797898168.6984255,
+   "r": "a bibliotecária busca pela frase e pelo assunto"
+  },
   {
    "t": 1797897315.7502718,
    "r": "a cabeça ensina o como fazer"
@@ -40,10 +42,6 @@
   {
    "t": 1797886199.202305,
    "r": "ponto 2, itens 3, 4 e 7: o cartão do plano no fio; a cabeça grava e fecha o plano"
-  },
-  {
-   "t": 1797885945.485083,
-   "r": "ponto 2, item 5: o mesmo fio vai ao motor (a09f93dbd). Itens 3 e 7 (o cartão do plano; o pedido vira plano e muda de estado) esperam o caminho: os planos moram no git, a memória da Stella na nuvem"
   }
  ],
  "bateria": {
