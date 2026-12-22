@@ -94,6 +94,6 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Dono 05:46, sobre o grande final: "Meu Senhor, que PERFEIÇÃO". 05:47: "Descansar é para os fracos meu caro" (seguir com o quarto).
 - Dono 05:48: "o copo ta na borda quase caindo da mesa" → o copo veio para dentro do tampo (`COPO` em `ossos.py`); a mão, os lápis e a hitbox acompanham, porque partem dele.
 - A cena agora é o quarto inteiro: planta e plantinha com ossos, estrelas piscando, luz da janela, poeira, o quadro que acende quando ela olha e uma estrela cadente.
-- Consertados no mesmo passo: a emenda na saia, a névoa forte da luz da janela e a mecha da frente, que balançava demais.
+- Consertados no mesmo passo: a emenda na saia, a névoa forte da luz da janela e a mecha da frente, que balançava demais; o corpo aparecia através do encosto da cadeira; a estrela cadente acendia parada e agora risca o céu.
 - Vídeo: `telas/quarto-vivo.mp4` (a câmera chega perto e volta).
 - Falta: o cabelo com o ombro (hitbox); a mão passa por trás do aro; nada foi visto no celular nem entrou no app.
