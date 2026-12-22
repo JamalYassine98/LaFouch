@@ -334,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 19:22 — CLAUDINHO: Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album
 - 22/12 19:10 — CLAUDINHO: Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo
 - 22/12 18:53 — CLAUDINHO: Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo
 - 22/12 18:22 — CLAUDINHO: Stella: carcaça de frente e de costas pintadas no Flow; o vídeo do giro foi bloqueado pelo filtro do Google
@@ -343,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
 - 22/12 14:32 — CLAUDINHO: Stella: ao vivo sem pisca-pisca
 - 22/12 14:21 — CLAUDINHO: Stella: a piscada suave na virada
-- 22/12 14:15 — CLAUDINHO: Stella: ela pisca ao virar e o rosto não some mais
