@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: um caderno só, e ela desenhando e colorindo | work/esbocos/caderno-unico |
 
 ## Fila
 
