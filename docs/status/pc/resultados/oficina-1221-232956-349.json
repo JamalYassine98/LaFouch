@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "oficina-1221-232956-349",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "9cc35efc5e50af20625ce84a97d9e12e5306411b",
  "ramo": "pc/oficina/oficina-1221-232956-349",
  "pedido_em": "2026-12-21 23:29:56",
+ "commit": "9cc35efc5e50af20625ce84a97d9e12e5306411b",
  "comeco": "2026-12-21 23:30:09",
- "onde": "pc",
  "argus": [
   "oficina-1221-232956-349"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1221-232956-349": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Feito, senhor. A aula do material escolar entrou na folha de estudo, e o estudo ficou ligado como \"estudando\", pelo pedido da conversa.\n\nAinda não sei se a escola já fez a prova. Isso eu só confirmo depois que ela rodar.\n\n— TÉCNICO: O olho OFICINA (haiku) rodou só o comando pedido, na raiz do projeto, que está no commit 9cc35efc5 ou mais novo. Nenhum arquivo do projeto foi alterado.\n- **Saída:** `True [('aula-stella-1221-232439-710', 'folha')]` e `{'estado': 'estudando', 'por': 'dono (conversa)', 'em': '2026-12-21 23:30:39'}`.\n- **Conferência por código:** `confere.py parte` passou, sem nada a corrigir além da fonte.\n- **Efeito real:** a aula entrou na folha e o estudo da folha foi ligado. Isso mexe no estado da escola, então vale o dono saber.\n- **Não testado:** a prova da escola, a nota e o cartão no celular do dono.\n- Não usei a ferramenta de agentes para a verificação de raiz; o olho fez isso dentro da própria ordem.",
  "fim": "2026-12-21 23:30:51",
- "conferencia": "nada a conferir além da fonte"
+ "conferencia": "nada a conferir além da fonte",
+ "custo_usd": 1.2217026249999996,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 147989,
+  "cache_read_input_tokens": 286061,
+  "output_tokens": 18,
+  "falas": 5
+ },
+ "voltas": 3,
+ "minutos": 0.5
 }
