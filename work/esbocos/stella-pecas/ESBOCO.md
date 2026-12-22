@@ -88,3 +88,12 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - Agora uma curva só passa pelos pontos (`passa()`); os dedos abrem no meio da descida, o lápis escorrega sozinho os últimos 21 pontos, e os dedos fecham no vermelho enquanto ela chega. Mão parada entre sair e voltar: 0 s.
 - Experimentadas: CharAI e Joox (Apache-2.0). Como personagem são mais simples que a Stella (uma só de lado; a outra só pega caixa, xícara e telefone, e espera apoiar). Da CharAI veio o método: passar pelos pontos sem parar, com antecipação e assentamento. Nenhum código delas foi copiado.
 - Contatos: sobraram 2 toques de até 1,7 ponto, 1 quadro cada.
+
+## 22/12, 05:46 em diante: o quarto vivo
+
+- Dono 05:46, sobre o grande final: "Meu Senhor, que PERFEIÇÃO". 05:47: "Descansar é para os fracos meu caro" (seguir com o quarto).
+- Dono 05:48: "o copo ta na borda quase caindo da mesa" → o copo veio para dentro do tampo (`COPO` em `ossos.py`); a mão, os lápis e a hitbox acompanham, porque partem dele.
+- A cena agora é o quarto inteiro: planta e plantinha com ossos, estrelas piscando, luz da janela, poeira, o quadro que acende quando ela olha e uma estrela cadente.
+- Consertados no mesmo passo: a emenda na saia, a névoa forte da luz da janela e a mecha da frente, que balançava demais.
+- Vídeo: `telas/quarto-vivo.mp4` (a câmera chega perto e volta).
+- Falta: o cabelo com o ombro (hitbox); a mão passa por trás do aro; nada foi visto no celular nem entrou no app.

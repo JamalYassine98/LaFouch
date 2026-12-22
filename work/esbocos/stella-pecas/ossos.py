@@ -6,10 +6,10 @@ NENHUMA FIGURA E TROCADA: a mao e uma so; o pulso curva a pele, o indicador dobr
 import cv2,numpy as np,math,json,base64,sys
 import mesa as V,mao as M,quarto as QT,aro as I
 from comum import *
-FPS=30; CX,CY=922.,900.; AX,AY,AW,AH=682,360,480,540   # a origem do esqueleto e o pedaco do quarto que se ve (pontos do quarto)
+FPS=30; CX,CY=922.,900.; AX,AY,AW,AH=2,0,1600,900   # a origem do esqueleto e o pedaco do quarto que se ve (pontos do quarto)
 _v,_r=QT.LAPIS['vermelho'],QT.LAPIS['roxo']; QT.LAPIS['vermelho'],QT.LAPIS['roxo']=(*_v[:2],*_r[2:]),(*_r[:2],*_v[2:])   # o vermelho mora do lado dela: no lado de la, a palma atravessava o copo
 QT.LAPIS['marrom']=(*QT.LAPIS['marrom'][:2],(950.9,554.),-.02,*QT.LAPIS['marrom'][4:])   # o vao livre entre o verde e o amarelo
-rad=math.radians; COPO=np.array([-97,9])   # o copo ao alcance do braco dela
+rad=math.radians; COPO=np.array([-98,30])   # dentro da mesa (o tampo acaba em y=632 ali) e ao alcance do braco dela
 # ---------------------------------------------------------------- o documento
 IMG=[]; BONES=[]; SLOTS=[]; ANEXOS={}; FIS=[]; TL=[]; W={}
 def imagem(nome,cor,a=None):
@@ -63,11 +63,27 @@ miolo=lambda a:bl(cv2.erode((a>.9).astype(f32),k(3)),1.2)[...,None]; yq,xq=np.mg
 v_=miolo(ac); cc=cc*(1-v_)+GR*v_; v_=visto(ac)*miolo(ae); ce=ce*(1-v_)+GR*v_; onde_ve=bl((((xq<664)&(yq<372))|((xq>670)&(xq<706)&(yq>272)&(yq<352))).astype(f32),2)[...,None]; v_=visto(ac,ae,CAD)*miolo(aq)*onde_ve; cq=cq*(1-v_)+GR*v_
 # o quarto: o de sempre, com o pedaco da mesa em tamanho grande
 SA=cv2.imread(PT+'partes/quarto-sem-ela.png').astype(f32); pg=bl(po([(352,452),(515,372),(690,494),(515,585)]),2)[...,None]; SA=SA*(1-pg)+cv2.morphologyEx(SA,cv2.MORPH_CLOSE,k(7))*pg
-f=V.monta({'cadeira':(0,0,0),'lapis':(0,0,0),'copo':(0,0,0)},0.,0.); V.poe_(f,V.P_['sentada']); g=f[:900,2:1602].copy(); V.Q.luz(g,0.); f[:900,2:1602]=g; Z3=3; fundo=cv2.resize(f[AY:AY+AH,AX:AX+AW],None,fx=Z3,fy=Z3,interpolation=cv2.INTER_LANCZOS4)
+f=V.monta({'cadeira':(0,0,0),'lapis':(0,0,0),'copo':(0,0,0),'planta':(0,0,0),'plantinha':(0,0,0)},0.,0.)
+for n in('planta','plantinha'): p=QT.P[n]; h_,w_=p['a'].shape; y_,x_=max(p['y'],0),p['x']; g=f[y_:p['y']+h_,x_:x_+w_]; g*=p['s'][y_-p['y']:y_-p['y']+g.shape[0],:g.shape[1]]
+V.poe_(f,V.P_['sentada']); Z3=2; fundo=cv2.resize(f[AY:AY+AH,AX:AX+AW],None,fx=Z3,fy=Z3,interpolation=cv2.INTER_LANCZOS4)
 def no_fundo(i,b=cv2.BORDER_CONSTANT): e=Z3/K_; return cv2.warpAffine(i.astype(f32),np.float32([[e,0,(710-AX)*Z3],[0,e,(505-AY)*Z3]]),(AW*Z3,AH*Z3),flags=cv2.INTER_LINEAR,borderMode=b)
-ma=np.zeros((900,1600),f32); ma[34:866,34:]=1; ma=bl(ma,12); m3=no_fundo(ma)[...,None]; so_=np.clip(1-GR.mean(2)/np.maximum(SA.mean(2),1),0,.6)*bl(po([(430,640),(540,500),(720,480),(760,600),(690,730),(480,770)]),6)*(1-cv2.dilate(np.maximum(ae,aq),k(1))); SA=SA*(1-bl(np.maximum(so_,cv2.dilate(so_,k(5))*cv2.dilate(ae,k(3))),2.5)[...,None]); fundo=fundo*(1-m3)+no_fundo(SA,cv2.BORDER_REPLICATE)*m3
+ma=np.zeros((900,1600),f32); ma[34:,34:]=1; ma=bl(ma,12); desce=1-sm(790,858,np.mgrid[0:900,0:1600][0]).astype(f32); ma=ma*desce; aq=aq*desce; CAD=CAD*desce; m3=no_fundo(ma)[...,None]; so_=np.clip(1-GR.mean(2)/np.maximum(SA.mean(2),1),0,.6)*bl(po([(430,640),(540,500),(720,480),(760,600),(690,730),(480,770)]),6)*(1-cv2.dilate(np.maximum(ae,aq),k(1))); SA=SA*(1-bl(np.maximum(so_,cv2.dilate(so_,k(5))*cv2.dilate(ae,k(3))),2.5)[...,None]); fundo=fundo*(1-m3)+no_fundo(SA,cv2.BORDER_REPLICATE)*m3
 c_=QT._c; hc,wc_=c_['a'].shape; X3,Y3=(c_['x']+COPO[0]-AX)*Z3,(c_['y']+COPO[1]-AY)*Z3; e3=lambda i:cv2.resize(i,(wc_*Z3,hc*Z3),interpolation=cv2.INTER_CUBIC); g=fundo[Y3:Y3+hc*Z3,X3:X3+wc_*Z3]; a_=e3(c_['a']).clip(0,1)[...,None]; g[:]=g*e3(c_['s'])*(1-a_)+e3(c_['cor'])*a_
 slot('quarto','raiz',quadro_('quarto',imagem('quarto',fundo),'raiz',AX+AW/2,AY+AH/2,AW,AH))
+# O QUARTO VIVO: a planta balanca, as estrelas piscam, a luz da janela respira e a poeira flutua nela (particulas do proprio OpenBone)
+VIDA=[]; soma_=lambda nome,img,x,y,w,h,b='raiz',cor='#ffffff00':(slot(nome,b,quadro_(nome,img,b,x,y,w,h),cor),SLOTS[-1].update(blend='additive'))
+def verde(n,topo,base,meio):
+    p=QT.P[n]; h_,w_=p['a'].shape; X,Y=p['x'],p['y']; e2=lambda i:cv2.resize(i,None,fx=2,fy=2,interpolation=cv2.INTER_CUBIC); hb=(base-topo)/2
+    osso(n+'-1','raiz',X+meio,Y+base,-90,hb); osso(n+'-2',n+'-1',X+meio,Y+base-hb,-90,hb); osso(n+'-e',n+'-1',X+meio,Y+base-hb*.7,-165,w_*.4); osso(n+'-d',n+'-1',X+meio,Y+base-hb*.7,-15,w_*.4)
+    def pesos(x,y): u=1-sm(topo+hb*1.1,base+4,y-Y); c=1-sm(topo+hb*.2,topo+hb*1.2,y-Y); l=(1-c)*u; e=l*sm(0,w_*.42,X+meio-x); d=l*sm(0,w_*.42,x-X-meio); return {'raiz':1-u,n+'-2':u*c,n+'-e':e,n+'-d':d,n+'-1':np.clip(u-u*c-e-d,0,1)}
+    slot(n,'raiz',malha(n,imagem(n,e2(p['cor']),e2(p['a'])),X,Y,w_,h_,16,22,pesos))
+verde('planta',8,176,113); verde('plantinha',6,62,70)
+yq,xq=np.mgrid[0:900,0:1600].astype(f32); feixe=np.exp(-(((xq-1235)*.80-(yq-60)*.60+130)/70)**2)*sm(90,230,yq)*(1-sm(470,640,yq))*(1-sm(1230,1300,xq)); cx0,cy0,cx1,cy1=900,80,1310,650; soma_('feixe',imagem('feixe',np.zeros((285,205,3),f32)+[150,205,240],cv2.resize(feixe[cy0:cy1,cx0:cx1],(205,285))*.5),2+(cx0+cx1)/2,(cy0+cy1)/2,410,570)
+qd_=GQ=V.o[45:605,205:975].astype(f32); br=np.clip((GQ[...,0]-GQ[...,2]-62)/90,0,1)*(GQ[...,0]>120); br=np.clip(bl(br.astype(f32),1.5)+.55*bl(br.astype(f32),9),0,1); soma_('quadro-luz',imagem('quadro-luz',np.zeros((*br.shape,3),f32)+[235,185,90],br*.8),2+205+385,45+280,770,560)
+g_=np.hypot(*np.mgrid[-16:17,-16:17]); br=np.clip(np.exp(-(g_/2.6)**2)+.35*np.exp(-(g_/7)**2),0,1).astype(f32); cz=np.minimum(1,sm(16,9,np.zeros(1))) if 0 else 1; im_e=imagem('estrela',np.zeros((33,33,3),f32)+[255,238,225],br*(g_<15.5)); EST=sorted(V.Q.EST,key=lambda e:-float(V.o[e[1]-1:e[1]+2,e[0]-1:e[0]+2].mean()))[:34]
+for i,(x,y,fa,kk) in enumerate(EST): soma_(f'estrela-{i}',im_e,x+2,y,9+5*(i%4==0),9+5*(i%4==0)); VIDA.append((f'estrela-{i}',fa,.55+.16*kk,.75 if i%4==0 else .5))
+cad_=np.exp(-((np.mgrid[0:9,0:80][0]-4)/1.3)**2)*np.linspace(0,1,80)**1.6; soma_('cadente',imagem('cadente',np.zeros((9,80,3),f32)+[255,240,225],cad_.astype(f32)),1490,66,46,4.5); ANEXOS['s-cadente']['cadente']['rotation']=-152
+osso('poeira','raiz',1122,330,0); slot('poeira','poeira',dict(type='particles',name='poeira',emitting=True,rate=9,bursts=[],maxParticles=110,duration=1,loop=True,prewarm=True,shape='box',x=0,y=0,rotation=-143,angle=40,radius=10,width=105,height=420,space='world',lifetime=[6,11],speed=[2,8],gravity=.4,drag=0,startSize=[1.1,2.2],endSize=[.9,1.8],startRotation=[0,0],endRotation=[0,0],angularVelocity=[0,0],colors=[dict(t=0,color='#ffe9c000'),dict(t=.25,color='#ffe9c0b0'),dict(t=.7,color='#ffe2b080'),dict(t=1,color='#ffe2b000')],blend='additive',look='circle',stretch=.05,seed=7))
 # a tinta: nasce onde a ponta passou
 WA,WB=V.PAL[-2],V.PAL[-1]; TA,TB=(.10,.10+WA[1]-WA[0]),(.86,.86+WB[1]-WB[0]); LENTO=1.24; REAL=lambda x:x if x<1.42 else 1.42+(x-1.42)*LENTO if x<7.46 else x+6.04*(LENTO-1); TC=(REAL(7.46),REAL(7.46)+2.1); GT=5; bx,by,bw,bh=832,630,140,95; NT=24
 def tinta(t):
@@ -136,7 +152,7 @@ FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpol
 def aro_(v): z0,z1=[I.o_aro(np.full(((V.h+FO)*2,V.w*2,3),q,f32),A2,M2,Pa,-v)[:180+FO*2] for q in(0.,255.)]; a=np.maximum((1-(z1-z0)/255).max(2),z0.max(2)/255).clip(0,1); a[a<.006]=0; return z0/np.maximum(a,.01)[...,None],a
 NA=int(DUR*FA)+2; hx,hy=no_osso('aro',V.X0+2+V.w/2,V.Y0+45-FO/2); slot('aro','aro',dict(type='sequence',name='aro',frames=[dict(image=imagem(f'aro-{i}',*aro_(2*math.pi*i/FA/V.T))) for i in range(NA)],x=hx,y=hy,rotation=-90,scaleX=1,scaleY=1,width=V.w,height=90+FO,color='#ffffff',fps=FA,mode='holdLast',offset=0))
 for n in CAB_X:
-    for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i],strength=[60,38,26][i],damping=[2.6,1.9,1.5][i],mass=1,gravity=0,wind=0,mix=1,fps=60))
+    for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i],strength=[60,38,26][i]*(2.2 if n in('frente','nuca') else 1),damping=[2.6,1.9,1.5][i]*(1.7 if n in('frente','nuca') else 1),mass=1,gravity=0,wind=0,mix=1,fps=60))
 FIS.append(dict(id='f-aro',name='aro',bone='aro',x=.35,y=.35,rotate=.5,scaleX=0,inertia=.5,strength=70,damping=4,mass=1,gravity=0,wind=0,mix=1,fps=60))
 # ---------------------------------------------------------------- O MOVIMENTO: cada gesto comeca antes de o outro acabar; o corpo sai primeiro, a mao depois
 t=np.arange(int(DUR*FPS)+1)/FPS; mj=lambda a,b:(lambda u:u**3*(10-15*u+6*u*u))(1-(1-np.clip((t-REAL(a))/(REAL(b)-REAL(a)),0,1))**1.28); suave=lambda q,s:cv2.GaussianBlur(np.asarray(q,np.float64).reshape(-1,1),(1,0) if 0 else (1,2*int(4*s*FPS)+1),0,sigmaY=s*FPS,borderType=cv2.BORDER_REPLICATE)[:,0]; lomba=lambda a,b:np.sin(math.pi*mj(a,b)); atras=lambda q,d:np.interp(t-d,t,q)
@@ -251,6 +267,13 @@ def contatos():
     th=np.radians(tr); q=np.array(R(612,280))-QUADRIL; fx=QUADRIL[0]+q[0]*np.cos(th)+q[1]*np.sin(th)-lean*.6; R_['rosto x copo']=np.maximum(BOCA[0]+21.5-fx,0); return R_
 for n in LAP: leva('lapis-'+n,PTA_[n][:,0],PTA_[n][:,1]); chave('lapis-'+n,'rotation',-90+deg(ANG[n]))
 TL.append(dict(target='slot',id='s-dentro',property='color',keys=[dict(time=float(x),value=cor(255*q),curve='linear') for x,q in zip(t,1-np.clip(abre*2.2,0,1))]))
+tw=t[::6]; hexa=lambda q:'#ffffff%02x'%int(255*float(np.clip(q,0,1))); brilha=lambda n,q,tt=tw:TL.append(dict(target='slot',id='s-'+n,property='color',keys=[dict(time=float(x),value=hexa(y),curve='linear') for x,y in zip(tt,q)]))
+for n,fa,w_,mx in VIDA: brilha(n,mx*np.clip(.35+.65*np.sin(w_*2*math.pi/2.6*tw+fa),0,1)**1.5)
+brilha('feixe',.20+.12*np.sin(tw*.9)+.05*np.sin(tw*2.1+1)); brilha('quadro-luz',.10+.07*np.sin(tw*1.3)+.30*np.interp(tw,t,atras(olha,.12)))
+tc=t; uc=np.clip((tc-9.75)/.75,0,1); TL.append(dict(target='slot',id='s-cadente',property='color',keys=[dict(time=float(x),value=hexa(y),curve='linear') for x,y in zip(tc[::2],(np.sin(math.pi*uc)**.7*(uc>0)*(uc<1))[::2])]))
+vento=lambda a_,f_,p:a_*(np.sin(f_*t+p)+.35*np.sin(2.3*f_*t+2*p))*(1+.5*np.sin(.55*t))
+for n,(k1,p) in {'planta':(1.5,0.),'plantinha':(2.,1.7)}.items():
+    for b,(a_,f_,q) in {'1':(k1,1.2,0),'2':(k1*1.5,1.2,-.5),'e':(k1*1.9,1.5,-.9),'d':(k1*1.7,1.4,-1.4)}.items(): chave(f'{n}-{b}','rotation',BD[f'{n}-{b}']['rotation']+vento(a_,f_,p+q))
 nomes=['s-'+s['name'] for s in SLOTS]
 def ordem(cima):   # quem esta na mao passa entre o indicador e o polegar; quem ficou no copo fica com os outros
     o=[s for s in nomes if s not in('s-lapis-marrom','s-lapis-vermelho','s-copo-frente')]; k_=o.index('s-copo-amarelo')+1; fora=[n for n in LAP if n not in cima]
