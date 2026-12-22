@@ -31,3 +31,10 @@ if __name__ == '__main__':
     grava('volta-comeco', poe(V, solta('direita34'), 790, 755)); grava('volta-fim', poe(V, solta('frente'), 790, 755))
     # a alegria no corredor livre do quarto (atras da mesa ate a janela): o caminho e o tamanho nascem certos aqui e a montagem nao mexe neles
     grava('corrida-comeco', poe(V, solta('frente'), 640, 770)); grava('corrida-fim', poe_sentada(V, sentada(), 1262, 800))
+    # levantar: comeca onde a corrida acaba no quarto e termina onde a cena da janela acaba (as cenas se ligam sem corte)
+    grava('levantar-comeco', poe_sentada(V, sentada(), 1308, 800)); grava('levantar-fim', poe(V, solta('costas34', True, True), 1240, 735))
+    # o livro: so a estante com os livros
+    L = cv2.imread(str(D / 'cenarios/livro.png')).astype(np.float32); grava('livro-comeco', poe(L, solta('costas34', True, True), 1240, 735))
+    # levantar do chao onde ela sentou (o comeco e a corrida-fim) e pegar um livro na estante
+    L = cv2.imread(str(D / 'cenarios/livro.png')).astype(np.float32)
+    grava('levanta-fim', poe(V, solta('frente'), 1262, 800)); grava('livro-comeco', poe(L, solta('frente'), 1130, 712))
