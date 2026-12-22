@@ -28,3 +28,4 @@ if __name__ == '__main__':
     def grava(n, R): cv2.imwrite(str(D / 'cenarios' / (n + '.png')), janela(R, *J))
     grava('estrelas-comeco', poe(V, solta('direita34'), 640, 770)); grava('estrelas-fim', poe(V, solta('costas34', True, True), 1240, 735))
     grava('alegria-comeco', poe(V, solta('frente'), 1010, 640)); grava('alegria-fim', poe_sentada(V, sentada(), 900, 815))
+    grava('volta-comeco', poe(V, solta('direita34'), 790, 755)); grava('volta-fim', poe(V, solta('frente'), 790, 755))
