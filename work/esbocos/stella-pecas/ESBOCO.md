@@ -154,3 +154,9 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - O Flow, quando recebe os dois vizinhos, copia um deles. O jeito que funciona: `rascunho-da-virada.py` monta a cabeça no lugar exato e o Flow só passa a limpo.
 - Em `ossos.py`: a cor de cada desenho do meio é igualada à dos vizinhos (não pisca) e, na troca, cada fio encontra o mesmo fio do desenho seguinte.
 - Falta: o desenho 6 (o Flow chegou ao limite de imagens do dia, sem cobrança); com ele ficam 24 — é só pôr `virada/06.png`. A mecha do outro lado do rosto ainda cresce depressa entre o 13 e o 14.
+
+## 22/12 13:13 — a física: o vento e o cabelo encostado ("Gostei")
+- UM vento só (`sopro` em `ossos.py`), força do próprio OpenBone: nasce na janela e atravessa o quarto; a plantinha sente primeiro, depois a planta do vaso, o cabelo e o aro. A conta antiga que balançava a planta saiu.
+- `SOLTURA`: o quanto cada mecha está livre. A deitada no ombro ou nas costas quase não balança; a de fora voa. `gruda`: na virada, a mecha encostada fica presa e só depois escorrega.
+- Para gravar: zerar a física depois do play (`resetPhysics`), senão a troca de pose dá um tranco falso no cabelo.
+- Falta desta parte: o toque do dedo (planta, cabelo, aro), que usa a mesma força; roupa, lápis entre si, cobertor e folha do caderno.

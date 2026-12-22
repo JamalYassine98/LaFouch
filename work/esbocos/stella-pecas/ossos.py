@@ -233,11 +233,16 @@ for i,c0 in enumerate(I.CORES):
 def pontas_(m):
     for i in range(6): n=f'ponta-{i}-'+('tras','frente')[m]; slot(n,f'ponta-{i}',quadro_(n,im_p[i],f'ponta-{i}',*W[f'ponta-{i}'][:2],(2*rp+1)/2,(2*rp+1)/2))
 meio_aro('aro-tras',0); pontas_(0); meio_aro('aro',1); pontas_(1)
-for n in CAB_X:
-    for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i],strength=[60,38,26][i]*(2.2 if n in('frente','nuca') else 1),damping=[2.6,1.9,1.5][i]*(1.7 if n in('frente','nuca') else 1),mass=1,gravity=0,wind=0,mix=1,fps=60))
+SOLTURA={'frente':.42,'nuca':.12,'a':.45,'b':.62,'c':.85}   # quem esta deitado no ombro ou nas costas balanca pouco e sente menos o vento; a mecha de fora e a mais solta
+for n,s_ in SOLTURA.items():
+    for i in range(3): FIS.append(dict(id=f'f-{n}{i}',name=f'cabelo-{n}{i+1}',bone=f'cabelo-{n}{i+1}',x=0,y=0,rotate=1,scaleX=0,inertia=[.45,.6,.75][i]*(.12+.88*s_),strength=[60,38,26][i]*(2.2 if n in('frente','nuca') else 1),damping=[2.6,1.9,1.5][i]*(1+2.2*(1-s_)),mass=1,gravity=0,wind=0,mix=1,fps=60))
 FIS.append(dict(id='f-aro',name='aro',bone='aro',x=.35,y=.35,rotate=.5,scaleX=0,inertia=.5,strength=70,damping=4,mass=1,gravity=0,wind=0,mix=1,fps=60))
 # ---------------------------------------------------------------- O MOVIMENTO: cada gesto comeca antes de o outro acabar; o corpo sai primeiro, a mao depois
 t=np.arange(int(DUR*FPS)+1)/FPS; mj=lambda a,b:(lambda u:u**3*(10-15*u+6*u*u))(1-(1-np.clip((t-REAL(a))/(REAL(b)-REAL(a)),0,1))**1.28); suave=lambda q,s:cv2.GaussianBlur(np.asarray(q,np.float64).reshape(-1,1),(1,0) if 0 else (1,2*int(4*s*FPS)+1),0,sigmaY=s*FPS,borderType=cv2.BORDER_REPLICATE)[:,0]; lomba=lambda a,b:np.sin(math.pi*mj(a,b)); atras=lambda q,d:np.interp(t-d,t,q)
+def gruda(alvo,folga,volta=1.3):   # o atrito: o que esta encostado fica preso ate a folga acabar, ai escorrega; depois se ajeita devagar
+    p=np.array(alvo,float)
+    for j in range(1,len(p)): d=alvo[j]-p[j-1]; p[j]=p[j-1]+np.sign(d)*max(abs(d)-folga,0)+d*min(abs(d),folga)/max(abs(d),1e-9)/FPS/volta
+    return p
 def mola(alvo,f,am_):   # chega, passa um nadinha e assenta
     y=np.empty_like(alvo); y[0]=alvo[0]; v_=0.; w=2*math.pi*f; n=8; d=1/FPS/n; x=y[0]
     for i in range(1,len(alvo)):
@@ -358,9 +363,21 @@ tw=t[::6]; hexa=lambda q:'#ffffff%02x'%int(255*float(np.clip(q,0,1))); brilha=la
 for n,fa,w_,mx in VIDA: brilha(n,mx*np.clip(.35+.65*np.sin(w_*2*math.pi/2.6*tw+fa),0,1)**1.5)
 brilha('feixe',.20+.12*np.sin(tw*.9)+.05*np.sin(tw*2.1+1)); brilha('quadro-luz',.10+.07*np.sin(tw*1.3)+.30*np.interp(tw,t,atras(olha,.12)))
 tc=t; uc=np.clip((tc-9.75)/.75,0,1); leva('cadente',1536-52*uc,36+27.6*uc); TL.append(dict(target='slot',id='s-cadente',property='color',keys=[dict(time=float(x),value=hexa(y),curve='linear') for x,y in zip(tc[::2],(np.sin(math.pi*uc)**.7*(uc>0)*(uc<1))[::2])]))
-vento=lambda a_,f_,p:a_*(np.sin(f_*t+p)+.35*np.sin(2.3*f_*t+2*p))*(1+.5*np.sin(.55*t))
-for n,(k1,p) in {'planta':(1.5,0.),'plantinha':(2.,1.7)}.items():
-    for b,(a_,f_,q) in {'1':(k1,1.2,0),'2':(k1*1.5,1.2,-.5),'e':(k1*1.9,1.5,-.9),'d':(k1*1.7,1.4,-1.4)}.items(): chave(f'{n}-{b}','rotation',BD[f'{n}-{b}']['rotation']+vento(a_,f_,p+q))
+# O VENTO (dono 22/12 13:13): UM so, nasce na janela e atravessa o quarto; quem esta mais longe sente depois. E forca de verdade, do proprio OpenBone: cada coisa cede conforme o peso
+JANELA=1480.; RAJ=((2.6,1.),(8.6,.75),(14.1,1.15)); w0_=2*math.pi/DUR
+def sopro(x_):   # a forca do vento num lugar do quarto, em cada quadro (a volta fecha: o fim emenda no comeco)
+    z=(t-abs(JANELA-x_)/520.)%DUR; v=.22+.10*np.sin(3*w0_*z)+.07*np.sin(7*w0_*z+1.)+.05*np.sin(13*w0_*z+2.)
+    for q,f in RAJ: d=(z-q)%DUR; v=v+f*(1-np.exp(-d/.28))*np.exp(-d/1.05)*1.55*(1+.22*np.sin(7.5*d))
+    return v
+def no_vento(id_,x_,forca,sobe=0.):   # liga o vento num osso que ja tem fisica
+    for p_,f in(('wind',-forca),('gravity',-sobe)):
+        if f: TL.append(dict(target='physics',id=id_,property=p_,keys=[dict(time=round(float(q),4),value=round(float(v),2),curve='linear') for q,v in zip(t[::3],f*sopro(x_)[::3])]))
+for n,x_,k1 in(('plantinha',1483.,1.),('planta',1115.,.62)):
+    for b,(gr,rig,amo) in {'1':(1.5,30,2.2),'2':(3.2,20,1.5),'e':(3.6,26,1.3),'d':(4.2,24,1.2)}.items():   # quanto entorta na rajada (graus), a firmeza e o amortecimento
+        L=BD[f'{n}-{b}']['length']; f_=math.tan(rad(gr*(1.5 if n=='plantinha' else 1)))*L*rig*k1; FIS.append(dict(id=f'f-{n}-{b}',name=f'{n}-{b}',bone=f'{n}-{b}',x=0,y=0,rotate=1,scaleX=0,inertia=1,strength=rig*k1,damping=amo,mass=1,gravity=0,wind=0,mix=1,fps=60)); no_vento(f'f-{n}-{b}',x_,f_,f_*.8 if b in'ed' else 0.)
+for n in CAB_X:
+    for i in range(3): z=next(q for q in FIS if q['id']==f'f-{n}{i}'); L=BD[f'cabelo-{n}{i+1}']['length']; no_vento(z['id'],R(CAB_X[n][i][0],0)[0],math.tan(rad((1.8,3.4,5.2)[i]*SOLTURA[n]))*L*z['strength'])
+no_vento('f-aro',R(770,0)[0],55.)
 # o corpo: as costas giram por baixo da blusa (o meio anda mais que as beiradas) e o ombro de ca recua com a manga
 TC_=[*np.linspace(V0,V2+.5,20),*np.linspace(U0,U2+.5,20)]
 def costas(n):
@@ -383,7 +400,7 @@ alfa('cabeca-nua',[(x,1-float(sai_(1,altura(x)))) for x in tv]); alfa('sombra-ro
 alfa('olhos',[(0,0)]+[q for b_ in(13.62,15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
 alfa('boca',[(0,0)]+[(float(x),float(np.clip((y-.05)/.12,0,1))) for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4]+[(16.5,0)])
 for n in CAB_X:
-    for i,(am1,d_) in enumerate(((5,.05),(9,.10),(13,.16))): am1*=.35 if n in('frente','nuca') else 1; chave(f'cabelo-{n}{i+1}','rotation',BD[f'cabelo-{n}{i+1}']['rotation']-am1*(vira_-mola(atras(vira_,d_),1.9-.2*i,.42)))
+    for i,(am1,d_) in enumerate(((5,.05),(9,.10),(13,.16))): am1*=.35 if n in('frente','nuca') else 1; chave(f'cabelo-{n}{i+1}','rotation',BD[f'cabelo-{n}{i+1}']['rotation']-am1*(vira_-mola(atras(vira_ if n=='c' else suave(gruda(vira_,(.10,.14,.18)[i]),.05),d_),1.9-.2*i,.42)))
 # O ARO: gira por dentro e tem corpo (dono 05:11: tudo tem hitbox): e leve, entao quem cede e ele, que sobe um nada quando a mao chega perto
 gi=-2*math.pi*t/V.T; ta=t[::6]
 for i in range(6):
