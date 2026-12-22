@@ -147,3 +147,10 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - O corpo: `corpo_v` (sai 0,1 s depois da cabeça e chega 0,4 s depois), tronco gira 5,6 graus, `costas()` faz a blusa girar por baixo e o ombro recuar com a manga; o braço direito conta com isso em `junta`.
 - A blusa ganhou uma cor só, tirada da pintura aprovada: a emenda da manga, que o cabelo escondia, sumiu.
 - Dono 12:34: "se o corpo dela é montável, por que não conseguimos fazer animações infinitas?" → o movimento é infinito; o que se pinta uma vez é cada LADO e cada POSE que ainda não existe. A peça que falta para isso é ela montar o gesto na hora (parte 4 da super lista), em vez de gesto gravado.
+
+## 22/12 12:43 — a virada com 23 desenhos
+- Dono: "na animação tem pontos "blurry" justamente pq falta adicionar mais capas" · "pelo menos 24 frames" · "0.7mb não é nada, prefiro algo bem feito".
+- Causa do borrão: dois desenhos misturados na tela por muito tempo. Agora são 7 desenhos-chave + 16 do meio (`desenhos/rosto/virada/`), e a troca é curta: quase sempre há um só na tela.
+- O Flow, quando recebe os dois vizinhos, copia um deles. O jeito que funciona: `rascunho-da-virada.py` monta a cabeça no lugar exato e o Flow só passa a limpo.
+- Em `ossos.py`: a cor de cada desenho do meio é igualada à dos vizinhos (não pisca) e, na troca, cada fio encontra o mesmo fio do desenho seguinte.
+- Falta: o desenho 6 (o Flow chegou ao limite de imagens do dia, sem cobrança); com ele ficam 24 — é só pôr `virada/06.png`. A mecha do outro lado do rosto ainda cresce depressa entre o 13 e o 14.

@@ -3,7 +3,7 @@ Aqui se monta o arquivo do OpenBone (MIT, github.com/UXCentury/open-bone): as pi
 TODAS AS PARTES SAO DA MESMA PINTURA (dono 04:50: "por que nao pede ao flow todas as partes?"): desenhos/corpo/ela-grande.png e desenhos/corpo/partes/.
 NENHUMA FIGURA E TROCADA: a mao e uma so; o pulso curva a pele, o indicador dobra nas duas juntas dele e o lapis rola entre o indicador e o polegar.
    python3 ossos.py saida.obone      (depois: pnpm -s cli export saida.obone --format mp4 ...)"""
-import cv2,numpy as np,math,json,base64,sys
+import cv2,numpy as np,math,json,base64,sys,os
 import mesa as V,mao as M,quarto as QT,aro as I
 from comum import *
 FPS=30; CX,CY=922.,900.; AX,AY,AW,AH=2,0,1600,900   # a origem do esqueleto e o pedaco do quarto que se ve (pontos do quarto)
@@ -160,10 +160,7 @@ def do_rosto(n,verde): c,a=tira_verde(le_r(verde)); v_=miolo(a); return c*(1-v_)
 def pesos_rosto(x,y): r=pesos_cabelo(x,y); m=sm(610,634,x)*(1-sm(800,842,x))*(1-sm(392,428,y)); r={b:z*(1-m) for b,z in r.items()}; r['cabeca-b']=r['cabeca-b']+m; return r
 sf_=bl(cv2.warpAffine(af_,np.float32([[1,0,-9],[0,1,15]]),(1600,900)),6)*.36; camada('sombra-rosto',np.zeros((900,1600,3),f32)+[62,44,58],sf_,'cabeca',560,56,1040,700,20,26,pesos_rosto)
 camada('cabelo',cc,ac,'cabeca',580,56,1030,668,40,54,pesos_cabelo)
-VIRADA=['cabelo','comeco','quase-perfil','perfil','depois-do-perfil','quase-frente','rosto']; LUG=[0.,.15,.33,.52,.63,.81,1.]   # os sete desenhos e em que altura da virada cada um esta
-for n,(c_v,a_v) in zip(VIRADA[1:],(MEIO_['comeco'],MEIO_['quase-perfil'],(cp_,ap_),MEIO_['depois-do-perfil'],MEIO_['quase-frente'],(cf_,af_))): camada(n,c_v,a_v,'cabeca',570,50,1040,690,20,28,pesos_rosto)
-olho_,boca_=le_r('fecha'),le_r('fala'); dif_=lambda q,x0,y0,x1,y1,e:bl(cv2.dilate(((np.abs(q-le_r('olha-para-o-dono')).max(2)>13)&(xq>x0)&(xq<x1)&(yq>y0)&(yq<y1)).astype(f32),k(e)),1.6)
-camada('olhos',olho_,dif_(olho_,612,232,805,335,3),'cabeca',600,215,820,350,16,10,lambda x,y:{'cabeca-b':1.+0*x}); camada('boca',boca_,dif_(boca_,664,328,718,386,4),'cabeca',636,320,726,396,10,10,lambda x,y:{'cabeca-b':1.+0*x})
+CHAVES=['cabelo','comeco','quase-perfil','perfil','depois-do-perfil','quase-frente','rosto']; LUG7=[0.,.15,.33,.52,.63,.81,1.]   # os sete desenhos-chave e em que altura da virada cada um esta
 CABELO_=[   # a mesma marca nos sete desenhos: de costas, comeco, quase perfil, perfil, depois do perfil, quase de frente, de frente
  (775,62,768,64,770,64,770,62,768,63,765,62,760,62),(690,75,685,85,690,77,690,78,690,78,690,76,690,75),(640,110,640,112,640,110,640,110,640,110,637,110,635,110),(600,160,600,165,602,160,603,160,602,160,600,157,598,155),
  (588,205,585,205,588,205,590,205,587,205,587,205,586,205),(620,263,607,260,597,263,600,255,595,258,590,250,588,252),(860,90,860,90,860,92,860,92,860,92,855,91,850,90),(900,140,900,140,897,150,905,150,903,150,902,150,900,150),
@@ -180,8 +177,27 @@ FACE_=[   # orelha, olho de ca (meio e canto), sobrancelha, nariz, boca (dois ca
  (622,272,622,272,623,272,628,268,629,270,638,272,650,272),(618,350,618,350,620,350,620,350,612,355,588,370,585,370),(640,440,640,440,640,440,640,440,632,455,615,475,612,475)]
 MARCAS=np.array(CABELO_+FACE_,float).reshape(-1,7,2)
 from scipy.interpolate import RBFInterpolator
-_s=np.array(LUG); _B=np.stack([_s*(1-_s),_s*_s*(1-_s)],1); _r=MARCAS-(MARCAS[:,:1]+(MARCAS[:,-1:]-MARCAS[:,:1])*_s[None,:,None]); CURVA=np.linalg.lstsq(_B,_r.transpose(1,0,2).reshape(7,-1),rcond=None)[0].reshape(2,-1,2)
+_s=np.array(LUG7); _B=np.stack([_s*(1-_s),_s*_s*(1-_s)],1); _r=MARCAS-(MARCAS[:,:1]+(MARCAS[:,-1:]-MARCAS[:,:1])*_s[None,:,None]); CURVA=np.linalg.lstsq(_B,_r.transpose(1,0,2).reshape(7,-1),rcond=None)[0].reshape(2,-1,2)
 marca_em=lambda a:MARCAS[:,0]+(MARCAS[:,-1]-MARCAS[:,0])*a+a*(1-a)*(CURVA[0]+CURVA[1]*a)   # uma curva so do comeco ao fim: nao para em cada desenho; os desenhos e que se ajustam a ela
+# os do meio (dono 22/12 12:43, "24 desenhos"): cada um nasce no lugar exato (rascunho-da-virada.py) e o Flow passa a limpo
+PINT=dict(zip(CHAVES,[(cc,ac),MEIO_['comeco'],MEIO_['quase-perfil'],(cp_,ap_),MEIO_['depois-do-perfil'],MEIO_['quase-frente'],(cf_,af_)])); QUANTOS=[3,3,3,2,3,3]
+MEIOS=[(v,i/(k_+1)) for v,k_ in enumerate(QUANTOS) for i in range(1,k_+1)]; lugar_=lambda v,r:LUG7[v]*(1-r)+LUG7[v+1]*r
+GR_=np.stack(np.meshgrid(np.arange(0,1601,20.),np.arange(0,901,20.)),-1)
+def entorta(c,a,de,para):   # a pintura com as marcas levadas de um lugar para o outro
+    p_=GR_.reshape(-1,2); m=(p_+RBFInterpolator(para,de-para,kernel='thin_plate_spline',smoothing=2.)(p_)).reshape(GR_.shape).astype(f32); m=cv2.remap(m,(xq/20).astype(f32),(yq/20).astype(f32),cv2.INTER_LINEAR)
+    f=lambda i:cv2.remap(i.astype(f32),m[...,0],m[...,1],cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); return f(c).clip(0,255),f(a).clip(0,1)
+def leva(q,s_): u_=slice(0,len(CABELO_) if q==0 else None); return entorta(*PINT[CHAVES[q]],MARCAS[u_,q],marca_em(s_)[u_])   # o desenho-chave q na altura s_ da virada
+def do_meio(n,v,r):   # a pintura do Flow, com a luz e a cor que os dois vizinhos teriam ali: de um para o outro nada pisca
+    c,a=tira_verde(cv2.imread(f'desenhos/rosto/virada/{n:02d}.png')); (c0,a0),(c1,a1)=leva(v,lugar_(v,r)),leva(v+1,lugar_(v,r)); w=a0*(1-r)+a1*r
+    b_=lambda i,w_:bl(i*w_[...,None],16)/np.maximum(bl(w_,16),1e-3)[...,None]; ref=(c0*(a0*(1-r))[...,None]+c1*(a1*r)[...,None])/np.maximum(w,1e-3)[...,None]; ab=a*np.minimum(w*4,1)
+    ga=(b_(ref,ab)/np.maximum(b_(c,ab),1.)).clip(.72,1.35); f_=np.minimum(bl(ab,16)*6,1)[...,None]; c=(c*(1+(ga-1)*f_)).clip(0,255)
+    if n==3: o_=sm(612,622,xq)*(1-sm(664,672,xq))*sm(258,266,yq)*(1-sm(306,314,yq)); c[...,1]=c[...,1]*(1-o_)+np.minimum(c[...,1],(c[...,0]+c[...,2])/2)*o_   # o olho saiu verde
+    return c,a
+TODOS=sorted([(l,n,PINT[n],MARCAS[:,q]) for q,(n,l) in enumerate(zip(CHAVES,LUG7))]+[(lugar_(v,r),f'virada-{i+1:02d}',do_meio(i+1,v,r),marca_em(lugar_(v,r))) for i,(v,r) in enumerate(MEIOS) if os.path.exists(f'desenhos/rosto/virada/{i+1:02d}.png')],key=lambda z:z[0])
+VIRADA=[z[1] for z in TODOS]; LUG=[z[0] for z in TODOS]; MARCA={z[1]:z[3] for z in TODOS}
+for _,n,(c_v,a_v),_ in TODOS[1:]: camada(n,c_v,a_v,'cabeca',570,50,1040,690,20,28,pesos_rosto)
+olho_,boca_=le_r('fecha'),le_r('fala'); dif_=lambda q,x0,y0,x1,y1,e:bl(cv2.dilate(((np.abs(q-le_r('olha-para-o-dono')).max(2)>13)&(xq>x0)&(xq<x1)&(yq>y0)&(yq<y1)).astype(f32),k(e)),1.6)
+camada('olhos',olho_,dif_(olho_,612,232,805,335,3),'cabeca',600,215,820,350,16,10,lambda x,y:{'cabeca-b':1.+0*x}); camada('boca',boca_,dif_(boca_,664,328,718,386,4),'cabeca',636,320,726,396,10,10,lambda x,y:{'cabeca-b':1.+0*x})
 def nos_(slot_): at=ANEXOS['s-'+slot_][slot_]; return (np.array(at['vertices']).reshape(-1,2)*[1,-1]+[CX,CY]-R(0,0))*K_   # os nos da malha, na pintura grande
 def empurra_nos(slot_,d):   # d: quanto cada no anda (pontos do quarto) -> na conta de cada osso
     o=[]
@@ -190,8 +206,16 @@ def empurra_nos(slot_,d):   # d: quanto cada no anda (pontos do quarto) -> na co
         for z in w: r=rad(W[z['bone']][2]); M_+=z['weight']*np.array([[math.cos(r),math.sin(r)],[math.sin(r),-math.cos(r)]])
         o+=[round(float(x),2) for x in np.linalg.solve(M_,v)]
     return o
+TROCA=[LUG[k_]+.47*(LUG[k_+1]-LUG[k_]) for k_ in range(len(LUG)-1)]; ENCONTRO=[]   # na hora da troca, cada fio de um desenho encontra o mesmo fio do outro: o quanto falta entre eles
+for k_,s_ in enumerate(TROCA):
+    par=[]
+    for q in(k_,k_+1): u_=slice(0,len(CABELO_) if q==0 else None); c,a=entorta(*TODOS[q][2],TODOS[q][3][u_],marca_em(s_)[u_]); par.append(((c*a[...,None]+128*(1-a[...,None])).astype(np.uint8),a))
+    d_=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); fl=d_.calc(*[cv2.cvtColor(i,cv2.COLOR_BGR2GRAY) for i,_ in par],None); w=par[0][1]*par[1][1]*(np.hypot(fl[...,0],fl[...,1])<22); ENCONTRO.append(np.stack([bl(fl[...,z]*w,9)/np.maximum(bl(w,9),.05) for z in(0,1)],-1))
 def dobra(slot_,quem,alt):   # a malha do desenho 'quem' na altura 'alt' da virada
-    u_=slice(0,len(CABELO_) if quem==0 else None); return empurra_nos(slot_,RBFInterpolator(MARCAS[u_,quem],(marca_em(alt)[u_]-MARCAS[u_,quem])/K_,kernel='thin_plate_spline',smoothing=2.)(nos_(slot_)))
+    u_=slice(0,len(CABELO_) if quem==0 else None); n_=nos_(slot_); de=MARCA[VIRADA[quem]][u_]; f=lambda z:RBFInterpolator(de,marca_em(z)[u_]-de,kernel='thin_plate_spline',smoothing=2.)(n_); d=f(alt)
+    for k_,lado in((quem,1),(quem-1,-1)):
+        if 0<=k_<len(TROCA) and (alt-LUG[quem])*lado>0: p_=(n_+f(TROCA[k_])).astype(f32); x_=cv2.remap(ENCONTRO[k_].astype(f32),p_[:,:1],p_[:,1:],cv2.INTER_LINEAR).reshape(-1,2); d=d+lado*.5*x_*sm(0,1,(alt-LUG[quem])/(TROCA[k_]-LUG[quem]))
+    return empurra_nos(slot_,d/K_)
 slot('cadeira','raiz',quadro_('cadeira',imagem('cadeira',SA[560:900,770:1150],CAD[560:900,770:1150]),'raiz',*R(960,730),380/K_,340/K_))
 # o aro: seis pontas, sempre
 FO=24; I.H,I.W=(V.h+FO)*2,V.w*2; A2=np.pad(cv2.resize(V.A,(V.w*2,V.h*2),interpolation=cv2.INTER_AREA),((FO*2,0),(0,0))); Pa=dict(cabeca=495/V.S,topo=((V.ox+509.5)/V.S,(V.oy+52)/V.S+FO)); M2=np.float32([[2,0,0],[0,2,0]]); FA=12; DUR=20.1
@@ -345,16 +369,16 @@ def costas(n):
     f=sm(585,715,x)*(1-sm(640,730,y)); return np.stack([24*f,7*f],-1)/K_
 # o rosto: as malhas se dobram pela mesma linha, um desenho vai cobrindo o outro; as pontas do cabelo chegam depois e passam um pouco
 dob=lambda n,ks:TL.append(dict(target='deform',id='s-'+n,attachment=n,property='offsets',keys=[dict(time=round(float(a_),4),value=v_,curve=c_) for a_,v_,c_ in ks]))
-TV=[*np.linspace(V0,V2,30),*np.linspace(U0,U2,30)]; cobre=lambda k_,a_:np.clip((a_-LUG[k_-1]-.08*(LUG[k_]-LUG[k_-1]))/(.80*(LUG[k_]-LUG[k_-1])),0,1); sai_=lambda k_,a_:sm(LUG[k_-1]+.88*(LUG[k_]-LUG[k_-1]),LUG[k_-1]+1.*(LUG[k_]-LUG[k_-1]),a_)
+TV=[*np.linspace(V0,V2,60),*np.linspace(U0,U2,60)]; vao_=lambda k_,a_:(a_-LUG[k_-1])/(LUG[k_]-LUG[k_-1]); cobre=lambda k_,a_:np.clip((vao_(k_,a_)-.22)/.50,0,1); sai_=lambda k_,a_:sm(.72,.88,vao_(k_,a_))   # troca curta: um desenho so na tela quase o tempo todo
 for n in('corpo','braco-esquerdo'): c_=costas(n); dob(n,[(x,empurra_nos(n,c_*float(corpo_v(x))),'linear') for x in TC_])
 for q_,n in enumerate(VIRADA):
-    lo,hi=LUG[max(q_-1,0)],LUG[min(q_+1,6)]; dob(n,[(x,dobra(n,q_,float(np.clip(altura(x),lo,hi))),'linear') for x in TV if lo-.12<=altura(x)<=hi+.12])
+    lo,hi=LUG[max(q_-1,0)],LUG[min(q_+1,len(LUG)-1)]; dob(n,[(x,dobra(n,q_,float(np.clip(altura(x),lo,hi))),'linear') for x in TV if lo-.03<=altura(x)<=hi+.03])
 at_=ANEXOS['s-boca']['boca']; yb_=(CY-np.array(at_['vertices'])[1::2]-R(0,0)[1])*K_   # o osso aponta para baixo: abrir a boca e andar no x dele
 boca=lambda o:[round(float(q),2) for v in (o-1)*(yb_-350)/K_ for q in(v,0.)]
 dob('boca',[(float(x),boca(.35+.65*y),'linear') for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4])
 alfa=lambda n,ks:TL.append(dict(target='slot',id='s-'+n,property='color',keys=[dict(time=float(a_),value='#ffffff%02x'%int(255*v_),curve='linear') for a_,v_ in ks])); en=lambda a,b,u:a+(b-a)*u
 tv=[0.,*np.arange(V0,V2+.02,1/60),*np.arange(U0,U2+.02,1/60)]
-for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<6 else 1.))) for x in tv])
+for q_,n in enumerate(VIRADA): alfa(n,[(x,float((cobre(q_,altura(x)) if q_ else 1.)*(1-sai_(q_+1,altura(x)) if q_<len(LUG)-1 else 1.))) for x in tv])
 alfa('cabeca-nua',[(x,1-float(sai_(1,altura(x)))) for x in tv]); alfa('sombra-rosto',[(x,float(altura(x))) for x in tv]); alfa('sombra-cabelo',[(x,1-float(altura(x))) for x in tv])
 alfa('olhos',[(0,0)]+[q for b_ in(13.62,15.05,16.6) for q in((b_,0),(b_+.06,1),(b_+.10,1),(b_+.20,0))])
 alfa('boca',[(0,0)]+[(float(x),float(np.clip((y-.05)/.12,0,1))) for x,y in zip(t[::2],fala_[::2]) if 13.8<x<16.4]+[(16.5,0)])
