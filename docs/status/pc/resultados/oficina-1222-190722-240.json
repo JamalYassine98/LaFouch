@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1222-190722-240": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Deu certo, senhor. O programa separou a janela com o vídeo novo: 240 quadros, em 45 segundos. A silhueta foi salva e enviada ao projeto, e o Intelecto não foi tocado.\n\n**O que o senhor precisa decidir:** nada agora. Quando quiser, eu sigo para a próxima peça ou para a conferência das silhuetas da TV e da janela.\n\n— TÉCNICO: O olho OFICINA (haiku) trouxe o main sem conflito e rodou `segue.py janela` com o Python da ferramenta see-through. Antes de rodar, conferiu no código que o programa aceita o argumento `janela`.\n- **Log:** a última linha é `saida 0`, com `pronto em 45 s · quadros com ela: 240`. Conferi no arquivo.\n- **Arquivo:** `work/esbocos/stella-pecas/isola/silhueta-janela.npz`, 2.669.269 bytes. Conferi com `ls -l`.\n- **Commit e envio:** `53fdc34b4` leva o `segue.log` e o `silhueta-janela.npz`, enviado ao ramo `lf-pc/oficina/oficina-1222-190722-240`, sem força.\n- **Desvio:** o olho usou timeout de 10 min, o máximo para comando em primeiro plano, e não os 15 do pedido. A execução terminou bem antes disso.\n- **Conferência:** `confere.py parte` gravou \"subir\", porque o tamanho (2.669) não estava na fonte. Confirmei o número com `ls -l`; não rodei de novo no motor de cima, pelo mesmo motivo da silhueta da TV.\n- **Não testado:** se a silhueta da janela ficou certa. Ninguém olhou a máscara ainda.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
+ "fim": "2026-12-22 19:09:35",
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (2.669): confirme no degrau de cima e rode de novo com --compara"
 }
