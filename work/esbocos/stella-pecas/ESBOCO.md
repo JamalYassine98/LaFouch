@@ -35,3 +35,7 @@ Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve in
 - "SUA MAO PARECE 2D, A DELA PARECE UMA MAO NORMAL" (dono 22/12 03:08): a mao desenhada por nos saiu; a mao, a letra e a sombra no papel sao as do
   video original, quadro a quadro, e a cabeca dela acompanha a do video. O corpo, o cabelo, o quarto e o aro continuam nossos. Na pausa a mao
   espera no ar o quanto ela pensar. Video novo do Flow em blocos de encaixe: proposto e deixado de lado (dono 03:11: "deixa quieto").
+- O QUARTO EM PECAS (dono 22/12 03:16: "fazer primeiro o ambiente inteiro montavel, por que assim ela mesma nao deforma"; 03:17: "mais lapis de cores
+  para ela pintar, a cadeira, os livros, a planta, a cama, e iluminacao"). O Flow pintou o mesmo quarto sem cadeira, sem mesa, sem moveis, com os
+  lapis de cor e sem a luz da janela (`desenhos/quarto/`); `recorta-quarto.py` tira 14 pecas com a sombra de cada uma; `quarto.py` monta e mexe
+  (`telas/quarto-montavel.mp4`). A mao do video original: "ficou muito boa". FALTA: ela por cima deste quarto, e a letra nascer no caderno ("ela nao escreve no livro").
