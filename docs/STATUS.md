@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | completar o estudo pela folha (passos 2 e 4 do fluxograma do dono): a aula aprovada entra na folha; a escola prova a aula | work/stella/memoria/estudo.py, work/stella/escola/entrada.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 21/12 23:22 — CLAUDINHO: o material escolar entra na folha e a escola o prova (passos 2 e 4 do desenho do dono); falta testar no app
 - 21/12 23:11 — CLAUDINHO: a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)
 - 21/12 23:06 — CLAUDINHO: a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)
 - 21/12 22:48 — CLAUDINHO: v773 no Teste: a conversa não puxa mais para baixo e o cômodo do Argus não muda os ajustes do aparelho (falta o dono testar no celular)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 21/12 21:37 — CLAUDINHO: a receita: o motor ensina a fazer
 - 21/12 21:22 — CLAUDINHO: agir pelo que entendeu: estudos pela conversa, a ferramenta que faz, a aula 09
 - 21/12 21:09 — CLAUDINHO: a bibliotecária busca pela frase e pelo assunto
-- 21/12 20:55 — CLAUDINHO: a cabeça ensina o como fazer
