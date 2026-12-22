@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1222-183443-802",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "05573a0de8b7cd6d1a2015cfac737dc3122b1e16",
  "ramo": "pc/oficina/oficina-1222-183443-802",
  "pedido_em": "2026-12-22 18:34:43",
+ "commit": "05573a0de8b7cd6d1a2015cfac737dc3122b1e16",
  "comeco": "2026-12-22 18:35:00",
- "onde": "pc",
  "argus": [
   "oficina-1222-183443-802"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1222-183443-802": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: Não deu, senhor. O programa começou a rodar na placa, mas caiu ao carregar o modelo (cerca de 11%), sem mensagem de erro. Não gerou a silhueta da TV e não houve envio.\n\n**O que o senhor precisa decidir:** quer que eu rode de novo? Antes, a sugestão é fechar tudo que usa a placa (inclusive o Intelecto, com pausa) para ver se a queda é falta de memória. Sem o seu sim, não mexo na placa.\n\n— TÉCNICO: O olho OFICINA (haiku) rodou `segue.py tv` com o Python do see-through. Saiu com código 1 no carregamento do SAM2 (facebook/sam2.1-hiera-large), sem traceback.\n- **Ramo:** a pasta estava em `lf-pc/oficina/oficina-1222-183443-802`, não no main. Não troquei de ramo.\n- **Números:** \"quadros 240\" e as maiores mudanças saem de `segue.py` linha 17, então não são inventados. O \"11%\" é a barra de carregamento que o olho leu.\n- **Conferência:** `confere.py parte` deu \"subir\" por número sem fonte. Não subi ao motor de cima: a segunda rodada reexecutaria o programa na placa sem nenhuma correção. A conferência ficou gravada.\n- **Não feito:** o `.npz` não existe, não há commit e nada foi instalado. Não pausei nem desliguei o Intelecto e não confirmei se ele está de pé.\n- **Limite:** o olho não conseguiu gravar o log em arquivo, porque a permissão barrou o redirecionamento. A causa da queda continua não confirmada.",
  "fim": "2026-12-22 18:37:53",
- "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (11, 240): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (11, 240): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 2.9301593499999994,
+ "tokens": {
+  "input_tokens": 26,
+  "cache_creation_input_tokens": 189688,
+  "cache_read_input_tokens": 791575,
+  "output_tokens": 72,
+  "falas": 13
+ },
+ "voltas": 4,
+ "minutos": 2.7
 }
