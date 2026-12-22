@@ -43,16 +43,19 @@
     var f = CHAT_ARQS[a.cam] = { url: esperando };
     return como(a.cam).then(function (u) { f.url = u; chatDesenha(); return u; }, function () { f.url = null; chatDesenha(); return null; });
   }
-  // tocar no cartão: pede o endereço (se ainda não tem) e ABRE — o vídeo toca onde a foto amplia (zoomFoto); o documento vai ao aparelho,
-  // que o abre com o programa dele ou guarda (o mesmo jeito dos outros links de fora do app)
+  // tocar no cartão: pede o arquivo (se ainda não tem) e ABRE onde a foto amplia (zoomFoto) — o vídeo toca ali; o TEXTO PURO (CV_LE: .txt,
+  // .md, .csv) é baixado inteiro (bfBaixa, como a imagem) e lido ali, na letra do app; o outro documento vai ao aparelho, que o abre com o
+  // programa dele ou guarda (o mesmo jeito dos outros links de fora do app)
   function chatArquivoAbre(m) {
-    var a = m.arquivo, f = CHAT_ARQS[a.cam], abre = function (u) {
+    var a = m.arquivo, le = a.tipo !== 'video' && CV_LE[cvArqExt(a)], f = CHAT_ARQS[a.cam], abre = function (u) {
       if (!u) return;
-      if (a.tipo === 'video') zoomFoto(u, true); else window.open(u, '_blank', 'noopener');
+      if (a.tipo === 'video') zoomFoto(u, 'video');
+      else if (le) fetch(u).then(function (x) { return x.text(); }).then(function (t) { zoomFoto(t, 'texto'); }, function () { CHAT_ARQS[a.cam].url = null; chatDesenha(); });
+      else window.open(u, '_blank', 'noopener');
     };
     if (f && f.url) return abre(f.url);
     if (f && f.url === 0) return;   // já está pedindo
-    chatArquivoPede(a, 0, bfLink).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
+    chatArquivoPede(a, 0, le ? bfBaixa : bfLink).then(abre); chatDesenha();   // o cartão mostra "Baixando…" até chegar
   }
   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
