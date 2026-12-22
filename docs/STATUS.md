@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella em 3D pintada como anime, dentro do quarto pintado: um teste so | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
