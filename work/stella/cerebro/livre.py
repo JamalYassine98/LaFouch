@@ -5,8 +5,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # novo, até querer descansar. A CERCA: só o que está em PODE, e tudo o que está lá só LÊ; o que ela escreve é o caderno, e ele não entra na memória
 # nem na escola (aula nova segue o caminho de sempre: rascunho → o dono aprova → a folha → a escola prova). Só o Intelecto, no PC: não gasta plano
 # nem créditos. O DONO FALOU, ou um estudo começou: ela para entre um passo e o outro.
-# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta}. Quem o conta ao dono:
-# fonte/ferramentas._andamento. A Bíblia e o desenho entram aqui quando existirem de verdade (o texto; a prova do traço).
+# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta | desenho, s: os segundos que levou}. Quem o conta ao dono:
+# fonte/ferramentas._andamento. A Bíblia entra aqui quando o texto existir no projeto.
 import glob, json, os, re, time
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
 
@@ -67,9 +67,15 @@ def _duvida(P):
     return ('pergunta: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), 'A ÚLTIMA CONVERSA:\n%s%s' % (c[1], '\n\nO QUE VOCÊ ESCREVEU NO CADERNO:\n' + e if e else '')) if c[1] or e else None
 
 
+def _desenho(P):
+    """sempre pode, quantos quiser (dono 22/12 01:29: "por que no máximo um? O nome é literalmente tempo livre") → (o nome, o que já desenhou, para não repetir)"""
+    return 'desenho: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), '\n'.join('- ' + p['desenho']['nome'] for p in P if p.get('desenho'))[-600:]
+
+
 PODE = {'rever': ('olhar de novo uma pergunta que errei na prova e entender o que confundi', _erros),
         'reler': ('reler a última conversa com o senhor', _conversa),
         'perguntar': ('escrever uma pergunta para o senhor', _duvida),
+        'desenhar': ('desenhar no caderno alguma coisa que eu quiser, a lápis, e colorir', _desenho),
         'descansar': ('descansar, até acontecer algo', None)}
 
 
@@ -104,21 +110,27 @@ def vive(CX=None, log=print, I=None):
     diz = _diz(CX, m, antes)
     if not diz: return None
     t0 = dono.ultima(CX)[0]; livre = lambda: dono.ultima(CX)[0] == t0 and estuda.folha(CX).get('estado') != 'estudando' and not estuda._RODANDO   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
-    ficha = casa.personalidade(casa.STELLA, falar=True); feito = []
+    ficha = casa.personalidade(casa.STELLA, falar=True); feito = []   # sem limite de vezes: ela para quando quer descansar (as 30 últimas coisas feitas cabem na leitura dela)
     def tela():   # a Central vê a página na hora
         try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)
         except Exception as x: log('o caderno na tela (segue): %s' % str(x)[:120])
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         dá = {k: f(P) if f else None for k, (_, f) in PODE.items()}; pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}
-        q = I.quer(ficha, diz, '\n'.join('- %s: %s' % (p['escolha'], p.get('tinta') or '') for p in feito), pode); e = q.get('escolha')
+        q = I.quer(ficha, diz, '\n'.join('- %s: %s' % (p['escolha'], p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode); e = q.get('escolha')
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'quero': q.get('quero'), 'porque': q.get('porque')}
         if dá[e]:
             if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
-            c = I.caderno(ficha, PODE[e][0], dá[e][1]); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'))
+            t = time.time()
+            if e == 'desenhar':
+                c = I.desenha(ficha, p['quero'], p['porque'], dá[e][1])
+                if not c.get('partes'): raise RuntimeError('o desenho dela não veio')
+                p.update(sobre=dá[e][0], desenho={k: c[k] for k in ('nome', 'partes')})
+            else: c = I.caderno(ficha, PODE[e][0], dá[e][1]); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'))
+            p['s'] = round(time.time() - t, 1)
         with open(_arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(p, ensure_ascii=False) + '\n')
-        tela(); P.append(p); feito.append(p); log('o tempo livre: ela quis %s — "%s" (%s)%s' % (e, p['quero'], p['porque'], ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ''))
+        P.append(p); feito.append(p); tela(); log('o tempo livre: ela quis %s — "%s" (%s)%s' % (e, p['quero'], p['porque'], ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ' · desenhou: %s' % p['desenho']['nome'] if p.get('desenho') else ''))
         if e == 'descansar': fim = 'descansou'; break
     return 'o tempo livre: %s · %s' % (', '.join(p['escolha'] for p in feito) or 'nada', fim)
 
@@ -126,4 +138,4 @@ def vive(CX=None, log=print, I=None):
 def conta(CX=None):
     """o que ela fez no último tempo livre, para quem o dono pergunta (ferramentas._andamento) → [uma frase por coisa]"""
     P = paginas(CX); P = [p for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []
-    return ['no tempo livre, às %s, a Stella quis %s porque "%s"%s' % (p['em'][11:16], {'rever': 'rever um erro da prova', 'reler': 'reler a conversa com o dono', 'perguntar': 'deixar uma pergunta para o dono'}.get(p['escolha'], p['escolha']), p.get('porque'), ' e escreveu no caderno: "%s"' % p['tinta'] if p.get('tinta') else '') for p in P]
+    return ['no tempo livre, às %s, a Stella quis %s porque "%s"%s' % (p['em'][11:16], {'rever': 'rever um erro da prova', 'reler': 'reler a conversa com o dono', 'perguntar': 'deixar uma pergunta para o dono', 'desenhar': 'desenhar'}.get(p['escolha'], p['escolha']), p.get('porque'), ' e escreveu no caderno: "%s"' % p['tinta'] if p.get('tinta') else ' e desenhou no caderno: %s' % p['desenho']['nome'] if p.get('desenho') else '') for p in P]

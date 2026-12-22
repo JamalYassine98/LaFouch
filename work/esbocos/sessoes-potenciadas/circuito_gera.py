@@ -497,13 +497,13 @@ VONTADE = [
  ('O INTELECTO OLHA quem ela é e o que aconteceu: a prova, a conversa, o que errou', 'intelecto/maior.quer · a personalidade', 'feito'),
  ('ELA ESCREVE o que quer fazer e POR QUÊ. Pode ser descansar', 'maior.quer · escola: Tempo livre 01', 'feito'),
  ('A CERCA: só o que está na lista dela, e tudo ali só lê. Não muda nada, não gasta o plano e não fala com cliente', 'livre.PODE', 'feito'),
- ('ELA FAZ DE VERDADE: revê um erro da prova, relê a conversa ou deixa uma pergunta ao senhor', 'livre._erros · _conversa · _duvida', 'feito'),
- ('MAIS COISAS PARA QUERER: ler a Bíblia (falta o texto) e desenhar (falta testar)', 'livre.PODE', 'proposto'),
- ('O CADERNO guarda o que ela escreveu. Perguntando a ela, ela conta', 'caderno.jsonl · ferramentas._andamento', 'feito'),
+ ('ELA FAZ DE VERDADE: revê um erro da prova, relê a conversa, deixa uma pergunta ao senhor ou DESENHA e colore', 'livre._erros · _conversa · _duvida · _desenho', 'feito'),
+ ('MAIS UMA COISA PARA QUERER: ler a Bíblia (falta o texto no projeto)', 'livre.PODE', 'proposto'),
+ ('UM CADERNO SÓ, em ordem: as provas, o que ela escreveu e os desenhos', 'aula_ao_vivo.caderno → stella-caderno.js (v777)', 'feito'),
  ('A CENA no app muda para o que ela ESCREVEU, nunca outra. Acabou o sorteio', 'stella-agora.stCena · Central Stella (v774)', 'feito'),
  ('TERMINOU: escolhe de novo (volta ao 4). Não repete o que já fez se nada mudou. Descansou: dorme até acontecer algo', 'livre.vive', 'feito'),
  ('O SENHOR CHAMOU, em qualquer passo: ela para e atende', 'central/dono.ultima', 'feito'),
- ('O SENHOR VOLTOU: a Central conta o que ela fez, e o Caderno tem as páginas', 'aula_ao_vivo.caderno → Central › Caderno', 'feito'),
+ ('O SENHOR VOLTOU: a Central conta o que ela fez, e o índice leva a cada parte do caderno', 'aula_ao_vivo.fora · stella-caderno.cdIr', 'feito'),
  ('O SENHOR RESPONDE à pergunta dela, e ela aprende', 'Central Stella · a memória', 'proposto'),
  ('QUIS UMA AULA NOVA: rascunho → o senhor aprova → a folha → a escola prova', 'o desenho do estudo, igual a hoje', 'feito')]
 DENTRO['vontade'] = ('♡ A VONTADE — o tempo livre dela', ROXO, VONTADE)

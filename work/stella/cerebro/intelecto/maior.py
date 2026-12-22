@@ -309,6 +309,13 @@ def caderno(ficha, fez, material, porta=PORTA):
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 400)[0]
 
 
+def desenha(ficha, quero, porque, ja, porta=PORTA):
+    """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
+    pontos, cor}]}, na ordem da mão. A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
+    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s' % (ficha, quero, porque, ja or 'nada ainda'), forma, 3000)[0]
+
+
 def _falou(mesa, nomes):
     """dos nomes que ele escreveu no "para", os que estão na mesa, na ordem da mesa"""
     return tuple(p for p in mesa if p in (nomes or []))
