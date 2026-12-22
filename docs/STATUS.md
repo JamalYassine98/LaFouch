@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: uma cabeca so (um angulo para tudo) e o flicker do cabelo no 1o segundo | work/esbocos/stella-pecas/ossos.py, work/esbocos/stella-pecas/vida.js |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 16:58 — CLAUDINHO: Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono
 - 22/12 16:13 — CLAUDINHO: Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada
 - 22/12 15:03 — CLAUDINHO: Stella: corpo vivo sentada, chamada a qualquer momento; pagina atualizada
 - 22/12 14:32 — CLAUDINHO: Stella: ao vivo sem pisca-pisca
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 13:43 — CLAUDINHO: Stella: o cabelo de trás numa pintura só
 - 22/12 13:24 — CLAUDINHO: Stella: vento único no quarto e cabelo que encosta
 - 22/12 13:10 — CLAUDINHO: Stella: virada com 23 desenhos, sem borrão
-- 22/12 12:39 — CLAUDINHO: Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)

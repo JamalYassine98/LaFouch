@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: uma cabeca so (um angulo para tudo) e o flicker do cabelo no 1o segundo",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py",
-  "work/esbocos/stella-pecas/vida.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797969518.3443933,
+   "r": "Stella: uma cabeca so (pagina no ar); ela em pe em cinco lados, esperando o dono"
+  },
   {
    "t": 1797966790.1906967,
    "r": "Stella: cabelo gira com a cabeca, ombros e manga na mesma fisica; pagina atualizada"
@@ -41,10 +42,6 @@
   {
    "t": 1797955826.0658047,
    "r": "Stella: virada com 23 desenhos, sem borrão"
-  },
-  {
-   "t": 1797953986.7435305,
-   "r": "Stella viva: vira de corpo inteiro, sem salto no rosto (esboço; nada no app)"
   }
  ],
  "bateria": {
