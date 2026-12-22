@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella viva: ela vira o rosto para o dono, pisca e sorri (esboço)",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797938426.782396,
+   "r": "Stella viva: vira o rosto, pisca e fala (esboço; nada no app)"
+  },
   {
    "t": 1797923351.8394036,
    "r": "a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)"
@@ -40,10 +42,6 @@
   {
    "t": 1797905461.035249,
    "r": "a montagem volta a subir quando o Intelecto diz que não serve (linha tirada por engano às 21:22)"
-  },
-  {
-   "t": 1797905182.153495,
-   "r": "a resposta inteira do PC ao app: regra de teste publicada e cortes tirados (falta o dono testar)"
   }
  ],
  "bateria": {
