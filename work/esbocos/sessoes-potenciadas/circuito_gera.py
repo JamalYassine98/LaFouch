@@ -442,7 +442,7 @@ for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis 
 CEREBRO = O[I_CEREBRO:]; del O[I_CEREBRO:]
 # A VONTADE (dono 20/12 "pense como se eles tivessem vontade de responder" · 22/12 00:11 "se ela quer estudar mais, pode estudar… Ela é livre… ISSO JÁ EXISTE"): por dentro, o hoje e a proposta
 trilha('M1567 812 V858', ROXO, tracejado=True)
-chip(1372, 862, 390, 124, ROXO, '♡ A VONTADE · o tempo livre dela', ('hoje: diz quem quer entrar na conversa', 'proposto: "o que eu quero fazer agora?"', 'acontece algo → ela escolhe → faz de verdade → escreve', 'livre para ler e criar · mudar, só com o senhor'), 14, tracejado=True, dentro='vontade')
+chip(1372, 862, 390, 124, ROXO, '♡ A VONTADE · o tempo livre dela', ('hoje: diz quem quer entrar na conversa', 'e no PC: "o que eu quero fazer agora?"', 'acontece algo → ela escolhe → faz de verdade → escreve', 'livre para ler e criar · mudar, só com o senhor'), 14, tracejado=True, dentro='vontade')
 LY = 1280
 a(f'<rect x="20" y="{LY}" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
 a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o pedido (da conversa: a pasta local · do Claudinho: o main) · a sessão da cabeça pega · devolve no ramo · a resposta volta a quem pediu · '
@@ -497,15 +497,17 @@ VONTADE_HOJE = [
  ('Mas ela só decide UMA coisa: entrar ou não na conversa da mesa', 'vigia.com_vontade', 'feito'),
  ('E o código diz: trabalho não se faz por vontade', 'vigia.tambem', 'feito')]
 VONTADE_PROPOSTA = [
- ('ALGO ACONTECE: acabou a prova, a resposta ao senhor foi entregue, o PC ligou. Sem relógio', 'cerebro/ciclo.motivos (mais um motivo)', 'proposto'),
- ('ELA ESTÁ LIVRE? Sem pedido, sem estudo e o senhor não chamou', 'central/dono.ocupado · estuda.rodando', 'proposto'),
- ('O INTELECTO OLHA quem ela é e o que aconteceu: a prova, a conversa, o que errou', 'maior.vontade · a personalidade · a memória', 'proposto'),
- ('ELA ESCREVE o que quer fazer e POR QUÊ. Pode ser descansar', 'a mesma vontade, outra pergunta · escola: Vontade 02', 'proposto'),
- ('A CERCA: ler, refazer exercício, desenhar e escrever no caderno, pode. Mudar, gastar o plano ou falar com cliente: pergunta ao senhor', 'fonte/programa (só lê) · ferramentas', 'proposto'),
- ('ELA FAZ DE VERDADE, com as ferramentas que já tem', 'treina.aula · ferramentas · a memória', 'proposto'),
- ('O CADERNO guarda, e a cena muda para o que ela ESCREVEU, nunca outra', 'escola/aula_ao_vivo → Central Stella', 'proposto'),
- ('TERMINOU: escolhe de novo (volta ao 3). Não repete o que já fez se nada mudou. Descansou: dorme até acontecer algo', 'cerebro/ciclo.motivos', 'proposto'),
- ('O SENHOR CHAMOU, em qualquer passo: ela para e atende', 'central/dono.ocupado', 'proposto'),
+ ('ALGO ACONTECE: acabou um estudo ou começou um dia novo. Sem relógio', 'cerebro/ciclo.MOTIVOS · livre.aconteceu', 'feito'),
+ ('ELA ESTÁ LIVRE? Sem estudo e o senhor não falou', 'livre.vive · central/dono.ultima', 'feito'),
+ ('O INTELECTO OLHA quem ela é e o que aconteceu: a prova, a conversa, o que errou', 'intelecto/maior.quer · a personalidade', 'feito'),
+ ('ELA ESCREVE o que quer fazer e POR QUÊ. Pode ser descansar', 'maior.quer · escola: Tempo livre 01', 'feito'),
+ ('A CERCA: só o que está na lista dela, e tudo ali só lê. Não muda nada, não gasta o plano e não fala com cliente', 'livre.PODE', 'feito'),
+ ('ELA FAZ DE VERDADE: revê um erro da prova, relê a conversa ou deixa uma pergunta ao senhor', 'livre._erros · _conversa · _duvida', 'feito'),
+ ('MAIS COISAS PARA QUERER: ler a Bíblia (falta o texto) e desenhar (falta testar)', 'livre.PODE', 'proposto'),
+ ('O CADERNO guarda o que ela escreveu. Perguntando a ela, ela conta', 'caderno.jsonl · ferramentas._andamento', 'feito'),
+ ('A CENA no app muda para o que ela ESCREVEU, nunca outra', 'Central Stella', 'proposto'),
+ ('TERMINOU: escolhe de novo (volta ao 3). Não repete o que já fez se nada mudou. Descansou: dorme até acontecer algo', 'livre.vive', 'feito'),
+ ('O SENHOR CHAMOU, em qualquer passo: ela para e atende', 'central/dono.ultima', 'feito'),
  ('O SENHOR VOLTOU: "Enquanto o senhor estava fora". Ele responde à pergunta dela, e ela aprende', 'Central Stella · a memória', 'proposto'),
  ('QUIS UMA AULA NOVA: rascunho → o senhor aprova → a folha → a escola prova', 'o desenho do estudo, igual a hoje', 'feito')]
 DENTRO['vontade'] = ('♡ A VONTADE — hoje e a proposta', ROXO, [('HOJE · ' + x[0],) + x[1:] for x in VONTADE_HOJE] + [('PROPOSTA · ' + x[0],) + x[1:] for x in VONTADE_PROPOSTA])

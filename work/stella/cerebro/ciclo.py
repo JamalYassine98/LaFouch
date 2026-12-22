@@ -32,6 +32,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → a bibliotecária lê de novo só as que mudaram (_catalogo);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
+#   · O TEMPO LIVRE DA STELLA (22/12): acabou um estudo, virou o dia → ela escolhe, faz e escreve (livre.py);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e o plano da semana está livre (18/12).
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
 # do dia e da semana, "o dono parou" (olhado de minuto em minuto pelo plantão) e a pergunta da SOBRA (a regra dela conta horas).
@@ -172,6 +173,16 @@ def folha_cheia(agora=None):
     except (OSError, ValueError, AttributeError): return False
 
 
+def _marca_livre(agora=None):
+    import livre; return tuple(livre.aconteceu(casa.pc_central()) or ())
+
+
+def _livre(agora=None):
+    """O TEMPO LIVRE (22/12): acabou um estudo ou virou o dia → a Stella escolhe o que quer fazer, faz e escreve no caderno (cerebro/livre.py)"""
+    import livre; r = livre.vive(log=lambda t: print(t, flush=True))
+    casa.acorda(); return r   # os outros motivos esperaram por ela (uma linha só): o plantão olha de novo
+
+
 def _liga_folha(agora=None, CX=None):
     """A FOLHA ENCHEU → O PROFESSOR LÊ (dono 19/12; o desenho: work/esbocos/colheita-fila-de-entrada). Só LIGA o estudo da folha (o mesmo
     estado que o botão da Central muda: central/estuda.folha); quem estuda é o plantão (estudo_da_folha). O dono pausou ou cancelou: só ele
@@ -189,8 +200,9 @@ MOTIVOS = (('livros', _marca_livros, _livros),
            ('dia', lambda agora: datetime.date.fromtimestamp(agora).isoformat(), lambda agora: memoria_do_dia(agora)),   # usa a IA: só o PC
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
            ('mapa vivo', _marca_mapa, _mapa_vivo),                                                         # a versão do Teste mudou (ou um passeio terminou)
-           ('intelecto', _aulas, _estuda_intelecto),
-           ('folha', lambda agora: folha_cheia(), lambda agora: _liga_folha(agora)))                         # a folha encheu: o professor lê (o plantão estuda)                                                           # juntou aulas da conversa: o Intelecto estuda
+           ('intelecto', _aulas, _estuda_intelecto),                                                       # juntou aulas da conversa: o Intelecto estuda
+           ('folha', lambda agora: folha_cheia(), lambda agora: _liga_folha(agora)),                         # a folha encheu: o professor lê (o plantão estuda)
+           ('tempo livre', _marca_livre, _livre))
 
 
 def motivos(agora=None, quais=None):

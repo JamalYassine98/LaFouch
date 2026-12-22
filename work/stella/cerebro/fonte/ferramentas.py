@@ -254,6 +254,8 @@ def _andamento(busca, robo):
         if e.get('estado') == 'estudando': agora.append('agora a Stella estuda a folha, desde %s' % str(e.get('em'))[11:16])
         elif e.get('resumo'): fim.insert(0, 'o último estudo da Stella terminou às %s: %s' % (str(e.get('em'))[11:16], json.loads(e['resumo']).get('conta') or 'nada para estudar'))
     except Exception: pass
+    try: import livre; fim += livre.conta(casa.pc_central())   # o que a Stella quis fazer no tempo livre (o caderno dela)
+    except Exception: pass
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 
 
@@ -305,7 +307,7 @@ FERRAMENTAS = {
                 'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
-    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando, como terminaram os últimos (terminou, parou com erro, foi parado) e O ESTUDO da folha (se está estudando; a nota da prova e o que errou) — é o que responde "como foi a prova?", "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
+    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando, como terminaram os últimos (terminou, parou com erro, foi parado) e O ESTUDO da folha (se está estudando; a nota da prova e o que errou) — e O TEMPO LIVRE da Stella (o que ela quis fazer, por quê e o que escreveu no caderno) — é o que responde "como foi a prova?", "o que você fez no tempo livre?", "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
     'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),

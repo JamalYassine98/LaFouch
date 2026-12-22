@@ -294,6 +294,21 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
+def quer(ficha, aconteceu, ja_fiz, pode, porta=PORTA):
+    """O QUE EU QUERO FAZER AGORA? — a mesma vontade (acima), com outra pergunta (dono 22/12 00:11: "se ela quer estudar mais, pode estudar… Ela
+    é livre"): com quem ela é (a ficha), o que aconteceu e o que já fez neste tempo livre, o Intelecto ESCOLHE uma das coisas que pode (pode =
+    {o nome: o que é}) → {'vi', 'quero', 'escolha', 'porque'}. A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
+    livro, forma = aula('tempo-livre'); forma = dict(forma, properties=dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)}))   # só o que pode: a cerca é a lista
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU:\n%s\n\nO QUE JÁ FIZ NESTE TEMPO LIVRE:\n%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, aconteceu, ja_fiz or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()))
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 400)[0]
+
+
+def caderno(ficha, fez, material, porta=PORTA):
+    """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela}. A aula: 'tempo-livre', capítulo 2."""
+    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 400)[0]
+
+
 def _falou(mesa, nomes):
     """dos nomes que ele escreveu no "para", os que estão na mesa, na ordem da mesa"""
     return tuple(p for p in mesa if p in (nomes or []))
