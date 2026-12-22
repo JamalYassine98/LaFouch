@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: os desenhos do rosto na volta",
- "arquivos": [
-  "work/esbocos/stella-pecas/ossos.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797959711.914573,
+   "r": "Stella: ela pisca ao virar e o rosto não some mais"
+  },
   {
    "t": 1797958553.4958205,
    "r": "Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow"
@@ -40,10 +42,6 @@
   {
    "t": 1797913137.5543568,
    "r": "esboço do caderno único e do desenho pronto — esperando o dono"
-  },
-  {
-   "t": 1797912211.481392,
-   "r": "v775 no Teste: a faixa da conversa, as datas, a matéria sem prova"
   }
  ],
  "bateria": {

@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: os desenhos do rosto na volta | work/esbocos/stella-pecas/ossos.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 14:15 — CLAUDINHO: Stella: ela pisca ao virar e o rosto não some mais
 - 22/12 13:55 — CLAUDINHO: Stella: o rosto na volta fica aberto, esperando dois desenhos do Flow
 - 22/12 13:43 — CLAUDINHO: Stella: o cabelo de trás numa pintura só
 - 22/12 13:24 — CLAUDINHO: Stella: vento único no quarto e cabelo que encosta
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 08:20 — CLAUDINHO: Stella viva: vira o rosto, pisca e fala (esboço; nada no app)
 - 22/12 04:09 — CLAUDINHO: a mão da Stella em partes, a cena do lápis e o esqueleto com as medidas (esboço)
 - 22/12 01:18 — CLAUDINHO: esboço do caderno único e do desenho pronto — esperando o dono
-- 22/12 01:03 — CLAUDINHO: v775 no Teste: a faixa da conversa, as datas, a matéria sem prova
