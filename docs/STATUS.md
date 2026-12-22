@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: melhorar a alegria no quarto | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
