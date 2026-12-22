@@ -117,6 +117,9 @@
           "d": {
             ".validate": "newData.isString() && newData.val().length <= 5"
           },
+          "livre": {
+            ".validate": "newData.isBoolean()"
+          },
           "aulas": {
             "$j": {
               ".validate": "$j.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['n', 'v', 'd'])",
