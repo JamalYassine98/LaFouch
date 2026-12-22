@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | os motores: Opus e Sonnet 5.6 na escada | work/stella/cerebro/escada.py |
 
 ## Fila
 
