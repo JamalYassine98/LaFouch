@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: fisica do cabelo por mechas (fios), na Oficina",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798043403.2741868,
+   "r": "Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados"
+  },
   {
    "t": 1798036187.384682,
    "r": "Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono"
@@ -38,10 +42,6 @@
   {
    "t": 1798025147.3389134,
    "r": "Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)"
-  },
-  {
-   "t": 1797995627.2351892,
-   "r": "Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono"
   }
  ],
  "bateria": {
