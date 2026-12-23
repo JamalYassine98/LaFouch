@@ -21,10 +21,32 @@ def braco(G, P, pai, braco_, ante, frente):   # poe o braco esquerdo numa pose: 
     G = G.copy(); P = P.copy(); filhos = lambda j: [i for i in range(len(pai)) if i == j or any(i == k or 0 for k in ()) or (lambda q: j in q)((lambda f: f(f, i))(lambda f, x: [] if pai[x] < 0 else [pai[x]] + f(f, pai[x])))]
     def gira(j, R): c = P[j].copy(); f = filhos(j); P[f] = (P[f] - c) @ R.T + c; G[f] = R @ G[f]
     un = lambda v: np.array(v, float) / np.linalg.norm(v); gira(12, leva_a(P[13] - P[12], un(braco_))); gira(13, leva_a(P[14] - P[13], un(ante))); gira(14, leva_a(P[24] - P[14], un(ante) * .97 + un(braco_) * .03)); e = un(ante); n = np.cross(P[34] - P[14], P[19] - P[14]); n = n - (n @ e) * e; f = np.array(frente, float); f = f - (f @ e) * e; g = math.atan2(np.cross(n, f) @ e, n @ f); gira(14, giro(e, g)); return G, P
+QUARTO = .518 / 1.45 * .73   # um metro da gravacao (gente grande) no quarto, no corpo dela
+def gira_junta(G, P, pai, j, R):   # gira uma junta e tudo o que vem depois dela
+    f = []
+    for i in range(len(pai)):
+        x = i
+        while x >= 0 and x != j: x = pai[x]
+        if x == j: f.append(i)
+    c = P[j].copy(); P[f] = (P[f] - c) @ R.T + c; G[f] = R @ G[f]
+def pose(G, P, pai, onde, rumo, alto, pes, curva=0., maos=None, olha=0., vira=0.):   # o corpo apoiado: a altura do quadril, quanto os pes estao a frente dele, a curva do tronco e onde as maos encostam (a frente, altura). Olhando para +z e depois virado para o rumo
+    G, P = G.copy(), P.copy(); un = lambda v: np.array(v, float) / np.linalg.norm(v); X = np.array([1., 0, 0]); tor = P[69, 1]; vai = lambda a, b, d: gira_junta(G, P, pai, a, leva_a(P[b] - P[a], un(d)))
+    def dois(a, b, c, alvo, dobra):   # dois ossos ate o alvo, com a dobra para o lado pedido
+        r = alvo - P[a]; A, B = np.linalg.norm(P[b] - P[a]), np.linalg.norm(P[c] - P[b]); D = float(np.clip(np.linalg.norm(r), abs(A - B) + .02, (A + B) * .995)); e = un(r); q = np.array(dobra, float); q = un(q - (q @ e) * e); k = (A * A + D * D - B * B) / (2 * A * D); m = P[a] + e * A * k + q * A * math.sqrt(max(1 - k * k, 0)); vai(a, b, m - P[a]); vai(b, c, P[a] + e * D - P[b])
+    P[:] += [0, alto - (P[67, 1] + P[72, 1]) / 2, 0] - (P[67] + P[72]) / 2 * [1, 0, 1]
+    for t_ in (1, 2, 3): gira_junta(G, P, pai, t_, giro(X, math.radians(curva / 3)))
+    gira_junta(G, P, pai, 4, giro(X, math.radians(olha - curva * .55)))
+    [gira_junta(G, P, pai, t_, giro(np.array([0, 1., 0]), math.radians(vira) * w)) for t_, w in ((3, .2), (4, .3), (5, .2), (6, .3))]
+    for h, k, t, sg in ((67, 68, 69, 1), (72, 73, 74, -1)): pe = G[t].copy(); dois(h, k, t, np.array([P[h, 0] + sg * .02, tor, pes]), (sg * .12, .1, 1)); gira_junta(G, P, pai, t, pe @ G[t].T)
+    if maos:
+        for o, c, p, m, sg in ((12, 13, 14, 24, 1), (40, 41, 42, 52, -1)): dois(o, c, p, np.array([sg * .20, maos[1], maos[0]]), (sg * .7, -1, -.35)); vai(p, m, (-sg * .1, -.12, 1))
+    R = giro(np.array([0, 1., 0]), rumo); return R @ G, P @ R.T + [onde[0], 0, onde[1]]
+def rota(pontos, n):   # uma curva macia por pontos (quadro, x, z, para onde o corpo olha em graus)
+    from scipy.interpolate import PchipInterpolator as C; q = np.array(pontos, float); t = np.arange(n); return np.stack([C(q[:, 0], q[:, k])(t.clip(q[0, 0], q[-1, 0])) for k in (1, 2)], 1), np.radians(C(q[:, 0], q[:, 3])(t.clip(q[0, 0], q[-1, 0])))
 VISTA = [math.sin(math.radians(34)), 0, math.cos(math.radians(34))]   # onde o dono esta
 DENTRO = [-1., 0, .15]   # a palma virada para o proprio corpo: e assim que a mao sobe e desce; so se abre para o dono la em cima, com o antebraco em pe
-C_, SOBE = (.80, -.46, .38), [((.25, -.95, .15), (.12, -.15, .98), DENTRO), ((.48, -.80, .30), (.15, .55, .82), DENTRO), ((.70, -.60, .36), (.22, .92, .32), [-.55, 0, .83])]
-OI = [(f, *p) for f, p in zip((13, 19, 25), SOBE)] + [(f, C_, a, VISTA) for f, a in ((32, (.2, .97, .12)), (40, (.45, .88, .12)), (50, (-.05, .99, .12)), (60, (.45, .88, .12)), (70, (-.05, .99, .12)), (80, (.45, .88, .12)), (88, (.2, .97, .12)))] + [(f, *p) for f, p in zip((95, 101, 107), SOBE[::-1])]   # quadro, osso de cima, osso de baixo, para onde olha a palma (x = a esquerda dela, y = para cima, z = para a frente)
+C_, SOBE = (.80, -.46, .38), [((.25, -.95, .15), (.12, -.15, .98), DENTRO), ((.50, -.78, .30), (.30, .60, .74), DENTRO), ((.72, -.56, .36), (.48, .86, .16), [-.8, 0, .6])]
+OI = [(f, *p) for f, p in zip((13, 19, 25), SOBE)] + [(f, C_, a, VISTA) for f, a in ((32, (.55, .83, .10)), (40, (.78, .62, .10)), (50, (.34, .93, .10)), (60, (.78, .62, .10)), (70, (.34, .93, .10)), (80, (.78, .62, .10)), (88, (.55, .83, .10)))] + [(f, *p) for f, p in zip((95, 101, 107), SOBE[::-1])]   # quadro, osso de cima, osso de baixo, para onde olha a palma (x = a esquerda dela, y = para cima, z = para a frente)
 if __name__ == '__main__':
     nome, sai = sys.argv[1:3]; semente = int(sys.argv[3]) if len(sys.argv) > 3 else 7; torch.manual_seed(semente); np.random.seed(semente); torch.set_num_threads(2)
     m = load_model('Kimodo-SOMA-RP-v1.2', device='cpu', text_encoder=Vazio())
@@ -34,7 +56,16 @@ if __name__ == '__main__':
         for f, b, a, pa in OI: K[f] = braco(G0, P0, pai, b, a, pa)
         ax = {f: matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(g, dtype=torch.float32)[None], S))[0].numpy().tolist() for f, (g, p) in K.items()}; raiz = {f: p[0].tolist() for f, (g, p) in K.items()}; parado = [0, 124, n - 1]; mao = [k[0] for k in OI]
         c = load_constraints_lst([dict(type='root2d', frame_indices=list(range(n)), smooth_root_2d=[[0., 0.]] * n), dict(type='fullbody', frame_indices=parado, local_joints_rot=[ax[f] for f in parado], root_positions=[raiz[f] for f in parado]), dict(type='right-hand', frame_indices=list(range(8, 116, 9)), local_joints_rot=[ax[0]] * 12, root_positions=[raiz[0]] * 12), dict(type='left-hand', frame_indices=mao, local_joints_rot=[ax[f] for f in mao], root_positions=[raiz[f] for f in mao])], m.skeleton); p, a = np.zeros((n, 2)), np.zeros(n)
+    elif nome == 'janela':
+        from kimodo.skeleton import SOMASkeleton77, global_rots_to_local_rots; from kimodo.geometry import matrix_to_axis_angle
+        S = SOMASkeleton77(); pai = [int(v) for v in S.joint_parents]; d = np.load('gravacoes/reto.npz'); G0, P0 = d['global_rot_mats'][-1].astype(float), d['posed_joints'][-1].astype(float); import jeitos as JE; F0 = JE.fila(); n = F0[-1][0] + 1; q = lambda x, z: (x / QUARTO, z / QUARTO); LEV = F0[:len(JE.GIRA)]
+        JANELA = [(0, *LEV[0][1][2:4], LEV[0][1][5])] + [(f, a[2], a[3], a[5]) for f, a in LEV[1:]] + [(f, *a[2:5]) for f, a in F0[len(LEV):]]
+        K = {f: pose(G0, P0, pai, q(a[2], a[3]), math.radians(a[5]), a[4], a[6], a[7], a[8], a[9], a[10]) for f, a in LEV}
+        Gf, Pf = G0.copy(), P0.copy(); [gira_junta(Gf, Pf, pai, j, giro(np.array([1., 0, 0]), -math.radians(g))) for j, g in ((3, 3), (4, 8), (5, 8), (6, 8))]; R = giro(np.array([0, 1., 0]), math.pi / 2); Pf = (Pf - Pf[0] * [1, 0, 1]) @ R.T + [q(*JANELA[-1][1:3])[0], 0, q(*JANELA[-1][1:3])[1]]; Gf = R @ Gf   # parada, a cabeca para cima: as estrelas
+        K.update({f: (Gf, Pf) for f in (n - 48, n - 24, n - 1)}); K[5] = K[0]; ax = {f: matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(g, dtype=torch.float32)[None], S))[0].numpy().tolist() for f, (g, _) in K.items()}; F_ = sorted(K)
+        p, a = rota(JANELA, n); p = p / QUARTO; f = list(range(0, n - 72)); c = load_constraints_lst([dict(type='fullbody', frame_indices=F_, local_joints_rot=[ax[k] for k in F_], root_positions=[K[k][1][0].tolist() for k in F_]), dict(type='root2d', frame_indices=f, smooth_root_2d=p[f].tolist(), global_root_heading=np.stack([np.cos(a[f]), np.sin(a[f])], 1).tolist())], m.skeleton); np.savez('/tmp/poses.npz', q=F_, P=np.stack([K[k][1] for k in F_]), G=np.stack([K[k][0][6] for k in F_]))
     else:
         p, a = caminho(FALAS[nome]); p -= p[0]; n = len(p); c = load_constraints_lst([dict(type='root2d', frame_indices=list(range(n)), smooth_root_2d=p.tolist(), global_root_heading=np.stack([np.cos(a), np.sin(a)], 1).tolist())], m.skeleton)
     print('quadros', n)
-    o = m([''], [n], constraint_lst=c, num_denoising_steps=100, num_samples=1, multi_prompt=True, post_processing=True, return_numpy=True); np.savez_compressed(sai, caminho=p, rumo=a, **{k: v[0] for k, v in o.items() if hasattr(v, 'shape')}); print({k: v.shape for k, v in o.items() if hasattr(v, 'shape')})
+    if os.environ.get('SO_POSES'): sys.exit()
+    o = m([''], [n], constraint_lst=c, num_denoising_steps=int(os.environ.get('PASSOS', 100)), num_samples=1, multi_prompt=True, post_processing=True, return_numpy=True); np.savez_compressed(sai, caminho=p, rumo=a, **{k: v[0] for k, v in o.items() if hasattr(v, 'shape')}); print({k: v.shape for k, v in o.items() if hasattr(v, 'shape')})
