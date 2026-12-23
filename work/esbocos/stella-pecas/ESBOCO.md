@@ -1,4 +1,30 @@
 # A Stella em 2.5D (por peças) — em andamento, nada no app
+
+## A RECEITA DE TODA ANIMAÇÃO DA STELLA (dono, 23/12 00:19: "Exatamente, guarde toda essa receita") — vale para ela e para os objetos; ler ANTES de animar
+**O que ela junta (palavras dele):** "As leis da fisica" · "Os seus estudos sobre os fundamentos de animação" · "As hitbox, a lógica, iluminação, fluidez, e delicadeza".
+
+**1. As leis da física** ("as LEIS existem"; é a física de aula)
+- Força: nasce no centro do corpo e passa adiante — tronco → ombro → cotovelo → pulso → dedos. Nada se mexe sozinho.
+- Direção e sentido: a mão vai para onde o braço leva; a palma gira junto com o antebraço; o corpo anda para onde aponta.
+- Peso e inércia: arranca devagar, freia antes de parar, a gravidade ajuda na descida; cabelo e saia chegam depois.
+- Atrito e reação: o pé preso não escorrega; quem empurra é empurrado (a cadeira abre PORQUE ela empurra, não depois).
+
+**2. Os fundamentos de animação** (estudo de 23/12: 12 princípios da Disney; anime — ficha de modelo e diretor de desenho; Animation Mentor, AnimSchool; Toon Boom)
+- Ficha de modelo: a mesma paleta, proporção, ângulos, mãos e rosto em todo desenho.
+- Poses-chave primeiro, naturais e fáceis de ler pela silhueta; anatomia possível para uma pessoa.
+- Pose de passagem: diz o arco, quem puxa e quem vem atrasado.
+- Tempo e espaço: mais desenhos perto das poses, poucos no meio. Tudo anda em arco.
+- O que gira troca de desenho pintado, nunca se espreme; nunca parar a mão de perfil; dedos sempre um pouco curvos, desiguais.
+- Parada ela ainda respira e pisca.
+
+**3. As hitbox:** todo objeto e o próprio corpo dela têm volume; ela encosta, não atravessa; a mão não solta do punho; todos os objetos podem ser interagidos.
+**4. A lógica:** a causa vem antes do efeito e a regra mora num lugar só. Se toda hora precisa de correção, o método está errado: voltar à causa, nunca consertar quadro por quadro. O desenho é escolhido pelos ossos gravados, não por regras de grau.
+**5. A iluminação:** a cor dela é fixa (a paleta); só a luz do ambiente a muda; sombra no chão junto do pé; ela faz parte do cenário.
+**6. A fluidez:** "fluida e afiada" — sem tranco, sem emenda aparente, sem borrão; o que aparece é desenho pintado.
+**7. A delicadeza:** gestos suaves, mãos pequenas e delicadas como na pintura original; o corpo inteiro, sem deformar, nem aumentar ou diminuir.
+
+**A ordem, em toda animação:** ficha → poses-chave → O DONO APROVA AS POSES PARADAS → passagem → tempo → acabamento. Cada etapa é conferida contra os sete itens antes de ir a ele.
+
 Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve inclusive ter ferramentas com isso" (01:55) · "ah tranquilo, pode fazer" (01:57).
 - Ela é o DESENHO dela, separado em peças que se mexem; só o ARO é 3D, com SEIS pontas (dono, 3 vezes: "são 6 pontas não 4"), nas cores
   da base aprovada: três douradas, duas rosa, uma branca. O Flow desenha 4: o aro dele nunca se usa (pedir o desenho SEM aro).
@@ -325,13 +351,7 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **22:19, dono (2 fotos):** "o corpo dela ta literalmente cortando, e dois a cor dela não condiz com o ambiente".
 - **22:21, dono:** "talvez o seu material não é suficiente, eu jurava que te dei suficientes angulos e desenhos de referencia para ter o modelo completo dela".
 
-## OS REQUISITOS DE TODA CENA DA STELLA (dono, 22/12 22:23 — nenhuma cena vai a ele sem passar por estes)
-1. "o corpo deve ficar inteiro"
-2. "a fisica deve ser respeitada em todos os sentidos (hitbox, direção, sentido, toque)"
-3. "a animação precisa manter todas as articulações, manter o estilo de arte, as cores devem condizer com o ambiente, e não deve deformar, nem aumentar ou diminuir o personagem"
-4. "a movimentação precisa ser fluida e afiada"
-5. "os objetos todos podem ser interagidos"
-
+## 22/12 22:23 — os requisitos de toda cena: foram para A RECEITA, no começo deste arquivo
 - **A cadeira v3 pelos requisitos (medido, NAO enviada como pronta):** vira pelo lado curto, luz com a cor do lugar (`luz.py`), `fisica.py` (pé preso: escorrega 0; menor folga −0,5 cm com a mesa). Reprovada: 1 (por alguns quadros as duas pernas viram uma; farrapo branco embaixo da cadeira no quadro 150) · 3 (a cabeça vai de 22,5% para 19% da altura que a câmera manda: encolhe ~15%) · 4 (o giro é emenda de dois vídeos). Causa: faltam os desenhos DELA virando ao lado da mesa. Proposta: pintar de graça (Nano Banana, 0 crédito) os desenhos-chave desse giro dentro do nosso quarto, corpo inteiro, e animar por eles.
 - **O QUE É "FÍSICA" NO REQUISITO 2 (dono, 22/12 22:26):** "sabe FISICA: a matéria fisica de aula? nela existe a questào da força aplicada sobre os objetos, e nela também existe o movimento o atrito e todas as coisas que giram em torno das leis da fisica. uma delas é justamente isso se ela esta se levantando, repare que a cadeira so ABRE depois dela se levantar, e não é assim que a fisica funciona. se você respeitar as LEIS da fisica, ja melhora praticamente tudo, faltando apenas fluidez de animação, quão afiado fica o modelo dela, se as cores e proporções se mantém, e ficam integrados ao ambiente em si"
   Ordem certa de levantar: as mãos empurram a mesa (força) → a reação leva ela E a cadeira para trás, ela ainda sentada (atrito alto, começa devagar) → pés firmes, tronco para a frente até o peso ficar em cima dos pés → só então sobe → a cadeira, agora leve, leva um empurrãozinho das pernas, desliza e para pelo atrito → o primeiro passo começa com o pé empurrando o chão. `fisica.empurra` de hoje só copia o quanto o corpo encosta: trocar por força, massa e atrito.
@@ -369,3 +389,4 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **00:14 (esperando o dono): O BRACO COM LIGAMENTOS.** `modelo/bracos.png` (6 dobras do cotovelo, Flow, 0 credito) → `braco.py` (dobradica 4–145 graus, ossos de medida fixa, antebraco por cima) · `corpo.py` (o corpo dela e hitbox: saia, tronco, ombros, cabeca; empurra o braco para fora antes de desenhar) · `grava.py oi` → `gravacoes/oi.npz` (o aceno agora e GRAVADO; saiu o montado a mao) · `veste.py`: grava+grava emendadas, a mao nasce de dentro do punho, limite do pulso e do giro do antebraco.
   - Provas: braco jogado de proposito 127 pontos para dentro do corpo → sobra 0,4; no aceno nada encosta. Falta: cabelo e saia por mecha com hitbox, objetos do quarto (`../corpos.py`) ligados a esta mesma trava, o outro braco com as dobras pintadas.
 - **00:14–00:16, dono (foto da palma no aceno), braco e mao NAO aprovados:** "De novo pq a mão dela ta invertida?" · "Não cara, não é assim que funciona, se toda santa hora precisa de correção, é por que ta errado" · "Permitame ajudar" · "A ferramenta de animação é boa: O que te falta são fundamentos de animação" · "Pega minha lista de fisicas". → Parar de remendar mao por mao. Causa medida: a gravacao traz os 24 ossos da mao e eu escolhia o desenho por regras de grau; e o lado da palma estava calculado ~1/4 de volta errado, tambem nas poses pedidas ao Kimodo.
+- **00:17–00:19, dono:** "Tem mais coisa, os animadores profissionais com certeza tem fundamentos de animação para manter o mesmo padrão de qualidade e fluidez do personagem" · "Exatamente, guarde toda essa receita" → A RECEITA, no começo deste arquivo. Próximo: as poses-chave do "oi", paradas, para ele aprovar.
