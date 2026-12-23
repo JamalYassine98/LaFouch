@@ -1,7 +1,7 @@
 """VESTE A GRAVACAO NA STELLA: o esqueleto gravado (77 juntas, em 3D) manda; as pecas pintadas acompanham. As medidas sao as DELA; da gravacao vem so a direcao de cada osso e o caminho no chao.
    python3 veste.py gravacao.npz[+outra.npz] saida.mp4 [tempos soltos -> .png]"""
 import sys, math, subprocess, numpy as np, cv2, skia
-from ossos_modelo import Modelo, Peca, J, sm, giro, f32, A
+from ossos_modelo import Modelo, Peca, J, METRO, sm, giro, f32, A
 import maos as MA, braco as BR, corpo as CO
 from rosto import Rosto
 N = dict(Hips=0, Chest=3, Neck1=4, Head=6, HeadEnd=7); L = dict(D=dict(omb=12, cot=13, pul=14, mao=24, qua=67, joe=68, tor=69, ded=70), E=dict(omb=40, cot=41, pul=42, mao=52, qua=72, joe=73, tor=74, ded=75))   # o lado D da tela e a esquerda dela
@@ -23,16 +23,19 @@ def emenda(arqs, liga=10):   # uma gravacao depois da outra: a seguinte comeca o
 class Vestida(Modelo):
     def __init__(s, arq):
         super().__init__(); s.P.update({k: Peca(v, 14) for f in ('maos.npz', 'braco.npz') for k, v in np.load(A / f).items()}); s.dono = MA.dono(s.P['gira6'].p); s.rosto = Rosto(np.load(A / 'frente34.npz')['cabeca']); s.caras = {}; P, H, Gm = emenda(arq); s.n = len(P); s.R = P[:, 0].copy(); u = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); v = lambda a, b: u(P[:, b] - P[:, a]); rumo = np.unwrap(np.arctan2(H[:, 1], H[:, 0])); par = slice(0, 10)
-        perna = np.linalg.norm(P[0, 67] - P[0, 68]) + np.linalg.norm(P[0, 68] - P[0, 69]); s.k = (d_('quadrilD', 'joelhoD') + d_('joelhoD', 'tornoD')) / perna; c = math.cos(VIRA); meia_q, meia_o = 60 / c, 101 / c; q = {}; u3 = lambda t: np.array([t[0] * c, -t[1], -t[0] * math.sin(VIRA)])   # um osso do desenho, no quarto
+        perna = np.linalg.norm(P[0, 67] - P[0, 68]) + np.linalg.norm(P[0, 68] - P[0, 69]); s.k = (d_('quadrilD', 'joelhoD') + d_('joelhoD', 'tornoD')) / perna; s.fps = 30 / math.sqrt(s.k / METRO); c = math.cos(VIRA); meia_q, meia_o = 60 / c, 101 / c; q = {}; u3 = lambda t: np.array([t[0] * c, -t[1], -t[0] * math.sin(VIRA)])   # um osso do desenho, no quarto
         def dela(x, alvo, quanto=1.):   # o jeito DELA de ficar parada: a gravacao diz o quanto o osso sai do descanso; o descanso e o do desenho
             l = roda_y(x, -rumo); m = l[par].mean(0); G = leva_a(m, u(u3(alvo)) * quanto + m / np.linalg.norm(m) * (1 - quanto)); longe = np.degrees(np.arccos((u(l) @ u(m)).clip(-1, 1))); f = (1 - sm(18, 55, longe))[:, None]; return roda_y(u((l @ G.T) * f + l * (1 - f)), rumo)
         # as pernas: o pe fica onde a gravacao pisou; o quadril sobe ate a perna dela esticar; o joelho se acha sozinho
         pe = {l: P[:, L[l]['tor']] * s.k for l in 'DE'}; eixo_q = P[:, 67] - P[:, 72]; bac = s.R * s.k; quad = {l: bac + sg * u(eixo_q) * meia_q + [0, -8, 0] for l, sg in (('D', 1), ('E', -1))}; igual = lambda a, b: (d_(a + 'D', b + 'D') + d_(a + 'E', b + 'E')) / 2; com = {l: igual('quadril', 'joelho') + igual('joelho', 'torno') for l in 'DE'}   # as duas pernas tem a mesma medida; a da frente so parece maior no desenho
         cabe = []
         for l in 'DE': d = quad[l] - pe[l]; h = np.hypot(d[:, 0], d[:, 2]); cabe.append(np.sqrt(np.maximum((com[l] * .9985) ** 2 - h ** 2, 1)) - d[:, 1])
-        sobe = np.minimum(*cabe); sobe = np.array([sobe[max(i - 3, 0):i + 4].min() for i in range(s.n)]); sobe = liso(np.minimum(sobe, 90)[:, None], 4)[:, 0]; bac = bac + np.stack([0 * sobe, sobe, 0 * sobe], 1); q['bacia'] = bac
+        teto = np.minimum(np.minimum(*cabe), 90); jan = lambda x, n, f: np.array([f(x[max(i - n, 0):i + n + 1]) for i in range(s.n)])
+        # o quadril balanca o que a gravacao balanca, contado do ponto mais alto de cada passo; so desce mais onde a perna nao alcanca
+        y = bac[:, 1]; topo = liso((jan(y + liso(jan(teto, 3, np.min)[:, None], 4)[:, 0], 9, np.max) - jan(y, 9, np.max))[:, None], 6)[:, 0]
+        sobe = liso(jan(np.minimum(topo, teto), 3, np.min)[:, None], 3)[:, 0]; bac = bac + np.stack([0 * sobe, sobe, 0 * sobe], 1); q['bacia'] = bac
         for l, sg in (('D', 1), ('E', -1)):
-            i = L[l]; A_, B_ = igual('quadril', 'joelho'), igual('joelho', 'torno'); a = bac + sg * u(eixo_q) * meia_q + [0, -8, 0]; b = pe[l]; r = b - a; D = np.linalg.norm(r, axis=1).clip(1, (A_ + B_) * .9995); e = u(r); k_ = P[:, i['joe']] - P[:, i['qua']]; pol = k_ - (k_ * e).sum(1, keepdims=True) * e; pol = u(liso(u(pol) * np.linalg.norm(pol, axis=1, keepdims=True), 3)); co = ((A_ ** 2 + D ** 2 - B_ ** 2) / (2 * A_ * D)).clip(-1, 1)
+            i = L[l]; A_, B_ = igual('quadril', 'joelho'), igual('joelho', 'torno'); a = bac + sg * u(eixo_q) * meia_q + [0, -8, 0]; b = pe[l]; r = b - a; D = np.linalg.norm(r, axis=1).clip(1, (A_ + B_) * .9995); e = u(r); k_ = P[:, i['joe']] - P[:, i['qua']]; pol = k_ - (k_ * e).sum(1, keepdims=True) * e; pol = liso(pol, 3); pol = u(pol - (pol * e).sum(1, keepdims=True) * e); co = ((A_ ** 2 + D ** 2 - B_ ** 2) / (2 * A_ * D)).clip(-1, 1)
             q['quadril' + l] = a; q['joelho' + l] = a + e * (A_ * co)[:, None] + pol * (A_ * np.sqrt(1 - co ** 2))[:, None]; q['torno' + l] = b; f = 1.12; q['bola' + l] = b + v(i['tor'], i['ded']) * d_('torno' + l, 'bola' + l) * f; q['dedos' + l] = q['bola' + l] + v(i['ded'], i['ded'] + 1) * d_('bola' + l, 'dedos' + l) * f
         # a coluna: quatro pedacos, cada um com a sua dobra; a clavicula leva o ombro
         for a, b, x, y in (('bacia', 'lombar', 0, 1), ('lombar', 'cintura', 1, 2), ('cintura', 'peito', 2, 3), ('peito', 'pescoco', 3, 4)): q[b] = q[a] + dela(v(x, y), J[b] - J[a], .8) * d_(a, b)
@@ -51,10 +54,10 @@ class Vestida(Modelo):
         for k, (fr, am, for_) in dict(cabelo=(1.1, .3, -4.2 * vx - 2.2 * s.cab), mecha=(1.6, .28, -2.6 * vx - 1.8 * s.cab), saia=(2., .33, -2.2 * vb), sobe=(1.5, .3, -1.6 * vy)).items():
             x = y = 0.; o = []; w = 2 * math.pi * fr
             for f in for_:
-                for _ in range(4): y += (w * w * (f - x) - 2 * am * w * y) / 120; x += y / 120
+                for _ in range(4): y += (w * w * (f - x) - 2 * am * w * y) / (4 * s.fps); x += y / (4 * s.fps)
                 o.append(x)
             s.mola[k] = np.array(o)
-    def quando(s, x, t): i = min(max(t * 30, 0), s.n - 1.001); a = int(i); return x[a] * (1 - (i - a)) + x[a + 1] * (i - a)
+    def quando(s, x, t): i = min(max(t * s.fps, 0), s.n - 1.001); a = int(i); return x[a] * (1 - (i - a)) + x[a + 1] * (i - a)
     def cara(s, t):   # o olho desce e sobe pelos desenhos pintados; a boca diz o som da hora
         olho = 'aberto'
         for b in (1.3, 3.4, 4.7, 9.3):
@@ -75,7 +78,7 @@ class Vestida(Modelo):
             r = osso(p, nos[0], nos[1], lim[0])
             for i in range(1, len(nos) - 1): w_ = eixo(p, nos[i - 1], nos[i], mole[i - 1]); r = r * (1 - w_) + osso(p, nos[i], nos[i + 1], lim[i]) * w_
             return r
-        db = [G(x) for x in s.dobras]; tr_ = db[3]; gi, gq = G(s.gira), G(s.gira_q); base = Q['bacia']; alt = [(860, 765, 'bacia'), (770, 660, 'lombar'), (670, 550, 'cintura'), (560, 430, 'peito')]
+        db = [G(x) for x in s.dobras]; tr_ = db[3]; gi, gq = G(s.gira), G(s.gira_q); base = Q['bacia']; alt = [(J[a][1] + 5, J[b][1], a) for a, b in (('bacia', 'lombar'), ('lombar', 'cintura'), ('cintura', 'peito'), ('peito', 'pescoco'))]
         def coluna(p):   # cada pedaco da coluna acrescenta a sua dobra a do pedaco de baixo; os ombros giram para um lado e a bacia para o outro
             q = p.astype(float).copy(); y = p[..., 1]
             for i in (3, 2, 1, 0): a, b, no = alt[i]; q = giro(q, J[no], (db[i] - (db[i - 1] if i else 0.)) * sm(a, b, y))
@@ -92,7 +95,7 @@ class Vestida(Modelo):
         F['tronco'] = F['gola'] = corpo; F['pescoco'] = lambda p: (lambda h: corpo(p) * (1 - h) + cab(p) * h)(sm(425, 345, p[..., 1])[..., None])
         for l in 'DE': F['braco' + l] = (lambda l: lambda p: cadeia(p, ['ombro' + l, 'cotovelo' + l, 'pulso' + l, 'ponta' + l], (40, 12), ((.62, 1.12), (.62, 1.12), (.8, 1.08))))(l); F['perna' + l] = (lambda l: lambda p: cadeia(p, ['quadril' + l, 'joelho' + l, 'torno' + l, 'bola' + l, 'dedos' + l], (42, 20, 9), ((.62, 1.06), (.62, 1.06), (.72, 1.12), (.7, 1.12))))(l)
         def saia(p):   # presa na bacia; a barra vai com as coxas
-            y = p[..., 1]; h = sm(700, 935, y); u = sm(650, 920, p[..., 0]); m = {l: F['perna' + l](np.array([[J['quadril' + l][0], 925.]]))[0] - (base + e * (np.array([J['quadril' + l][0], 925.]) - J['bacia'])) for l in 'DE'}; b = base + e * (giro(p, J['bacia'], db[0] * .6 * sm(860, 660, y)) - J['bacia']); return b + (h * (1 - u))[..., None] * m['E'] * [.7, .55] + (h * u)[..., None] * m['D'] * [.7, .55] + np.stack([h * (w('saia') + 1.2 * np.sin(t * 2.2 + p[..., 0] / 50)), 0 * h], -1)
+            y = p[..., 1]; h = sm(700, 935, y); u = sm(650, 920, p[..., 0]); m = {l: F['perna' + l](np.array([[J['quadril' + l][0], 925.]]))[0] - (base + e * (np.array([J['quadril' + l][0], 925.]) - J['bacia'])) for l in 'DE'}; b = base + e * (giro(p, J['bacia'], db[0] * .6 * sm(J['bacia'][1], 660, y)) - J['bacia']); return b + (h * (1 - u))[..., None] * m['E'] * [.7, .55] + (h * u)[..., None] * m['D'] * [.7, .55] + np.stack([h * (w('saia') + 1.2 * np.sin(t * 2.2 + p[..., 0] / 50)), 0 * h], -1)
         F['saia'] = saia
         c0, p0, h0 = (Q[k].copy() for k in ('cotoveloD', 'pulsoD', 'pontaD')); prende = lambda a, b, m: (lambda r, c: r / max(c, 1e-6) * np.clip(c, .6 * m, 1.08 * m))(b - a, np.hypot(*(b - a))); Q['cotoveloD'] = Q['ombroD'] + prende(Q['ombroD'], c0, BR.CIMA * e); Q['pulsoD'] = Q['cotoveloD'] + prende(c0, p0, BR.BAIXO * e); Q['pontaD'] = Q['pulsoD'] + h0 - p0   # o ligamento: manga e mao usam o MESMO pulso, a mao nunca solta
         g_ = BR.dobra(Q['cotoveloD'] - Q['ombroD'], Q['pulsoD'] - Q['cotoveloD']); s.antes = BR.qual(g_, s.antes); s.manga = f'manga{s.antes}'; F[s.manga], F['ante'] = ((lambda an_: lambda p: BR.manga(p, s.antes, Q['ombroD'], Q['cotoveloD'], Q['pulsoD'], e, an_))(k) for k in (False, True))
@@ -100,7 +103,7 @@ class Vestida(Modelo):
         dentro = Q['pulsoD'] - 7 * e * np.array([math.sin(ru), -math.cos(ru)]); F['maoD'] = lambda p: osso(p, 'pulsoD', 'pontaD', (.9, 1.05)) + dentro - Q['pulsoD'];   # a mao nasce de DENTRO do punho
         s.mao = 'maoD'
         # a mao TROCA de desenho e nunca para de perfil (vira lamina, os dedos somem): dorso solto -> tres quartos, de passagem -> palma solta, dedos curvos -> palma aberta
-        cruza = abs(((math.degrees(ru) + 180) % 360) - 180) if math.sin(ru) < 0 else 0.; pg = max(G(s.palma), 150 * sm(28, 50, cruza));   # o ligamento do antebraco: cruzado na frente do corpo, a palma olha para o corpo, nunca para fora
+        cruza = abs(((math.degrees(ru) + 180) % 360) - 180) if math.sin(ru) < 0 else 0.; pg = max(G(s.palma), 150 * sm(8, 20, cruza));   # o ligamento do antebraco: cruzado na frente do corpo, a palma olha para o corpo, nunca para fora
         s.mao = 'maoD' if pg > 95 else 'gira5' if pg > 45 else 'gira6' if er > .93 and pg < 30 else 'solta'
         if s.mao != 'maoD':
             ang = lambda x: (lambda d: math.degrees(math.atan2(d[0], -d[1])))(s.quando(s.q['pulsoD'], x) - s.quando(s.q['cotoveloD'], x)); ag = ang(t); ab = sm(.93, 1., er)
@@ -110,7 +113,7 @@ class Vestida(Modelo):
 ORD = ('costas', 'bracoE', 'pernaE', 'pernaD', 'saia', 'gola', 'pescoco', 'tronco', 'mao', 'manga', 'cabeca')
 LIG = [('bacia', 'lombar'), ('lombar', 'cintura'), ('cintura', 'peito'), ('peito', 'pescoco'), ('pescoco', 'cabeca'), ('pescoco', 'ombroD'), ('pescoco', 'ombroE'), ('bacia', 'quadrilD'), ('bacia', 'quadrilE')] + [(a + l, b + l) for l in 'DE' for a, b in (('ombro', 'cotovelo'), ('cotovelo', 'pulso'), ('pulso', 'ponta'), ('quadril', 'joelho'), ('joelho', 'torno'), ('torno', 'bola'), ('bola', 'dedos'))]
 def filme(arq, sai, fotos=None, FPS=60, oi=5.6, dur=None):
-    m = Vestida(arq); m.oi = oi; W, H = 1920, 1080; z = .5; dur = dur or (m.n - 1) / 30; n = int(dur * FPS); fim = m.chao[-1]; ox, oy = 400 - fim[0] * z, 1010 - fim[1] * z; yy, xx = np.mgrid[:H, :W].astype(f32); F0 = np.zeros((H, W, 3), f32); F0[:] = np.array([74, 58, 42]); hz = 470; ch = sm(hz - 12, hz + 12, yy)[..., None]; F0 = F0 * (1 - ch) + (np.array([58, 70, 92]) * (.55 + .5 * ((yy - hz) / (H - hz)).clip(0, 1))[..., None]) * ch
+    m = Vestida(arq); m.oi = oi; W, H = 1920, 1080; z = .5; dur = dur or (m.n - 1) / m.fps; n = int(dur * FPS); fim = m.chao[-1]; ox, oy = 400 - fim[0] * z, 1010 - fim[1] * z; yy, xx = np.mgrid[:H, :W].astype(f32); F0 = np.zeros((H, W, 3), f32); F0[:] = np.array([74, 58, 42]); hz = 470; ch = sm(hz - 12, hz + 12, yy)[..., None]; F0 = F0 * (1 - ch) + (np.array([58, 70, 92]) * (.55 + .5 * ((yy - hz) / (H - hz)).clip(0, 1))[..., None]) * ch
     F0 = F0.astype(np.uint8).copy()
     for i in range(-14, 15): a = np.array([[i * 260., 0, -3200.], [i * 260., 0, 1500.]]); b = np.array([[-3600., 0, i * 260.], [3600., 0, i * 260.]]); [cv2.line(F0, *[tuple(int(v * 16) for v in (p * z + [ox, oy])) for p in camera(l + [m.R[-1, 0] * m.k, 0, m.R[-1, 2] * m.k])[0]], (74, 88, 112), 1, cv2.LINE_AA, 4) for l in (a, b)]
     F0[:hz] = [74, 58, 42]; B = skia.Image.fromarray(np.ascontiguousarray(np.dstack([F0, np.full((H, W), 255, np.uint8)])), skia.kBGRA_8888_ColorType); sup = skia.Surface(W, H); saem = []; ff = None if fotos else subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-crf', '17', '-preset', 'veryfast', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', sai], stdin=subprocess.PIPE)
@@ -125,7 +128,7 @@ def filme(arq, sai, fotos=None, FPS=60, oi=5.6, dur=None):
             if lado: cv.saveLayerAlpha(None, 80)
             for k in (ORD if not m.gesto else [x for x in ORD if x not in ('mao', 'manga')] + ['manga', 'mao', 'ante']): s_ = m.mao if k == 'mao' else m.manga if k == 'manga' else k; pc = m.cara(t) if k == 'cabeca' else m.P[m.manga.replace('manga', 'ante') if k == 'ante' else s_]; pc.desenha(cv, F[s_](pc.p))
             if lado:
-                cv.restore(); f_ = min(int(round(t * 30)), m.n - 1)
+                cv.restore(); f_ = min(int(round(t * m.fps)), m.n - 1)
                 for k, p in CO.aros(m.q3, f_, m.rumo[f_]): c_ = skia.Color(255, 210, 90, 235) if k[:5] == 'braco' and m.toque[k[5]][f_] else skia.Color(140, 255, 170, 150); pa_ = skia.Path(); pa_.addPoly([skia.Point(*map(float, x)) for x in camera(p)[0]], True); cv.drawPath(pa_, skia.Paint(AntiAlias=True, Color=c_, StrokeWidth=3, Style=skia.Paint.kStroke_Style))
                 for a, b in LIG: cv.drawLine(*map(float, (*Q[a], *Q[b])), skia.Paint(AntiAlias=True, Color=skia.Color(120, 225, 255), StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap)); [cv.drawCircle(float(q[0]), float(q[1]), 10, skia.Paint(AntiAlias=True, Color=skia.Color(255, 190, 90))) for q in (Q[a], Q[b])]
             cv.restore()

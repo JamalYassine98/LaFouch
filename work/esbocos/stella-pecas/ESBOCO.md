@@ -6,6 +6,10 @@
 2. **O corpo dela, não o do adulto** — passo, ritmo e postura (estudo, E4).
 3. **O andar num lado só**, com o pé preso e a palma pelos ossos → ele aprova.
 4. **Os outros lados** no MESMO modelo (`modelo/lados.py`, os 8 aprovados 01:39), cada um nas mesmas peças; depois a virada.
+**Andamento (23/12):**
+- Etapa 1, 08:22 "Sim": as juntas gravadas em `modelo/ossos_modelo.py`. O quadril estava 62 pontos baixo; o primeiro conserto (descer mais) estava ERRADO e foi desfeito: supor coxa = canela não vale para ela. Vale a leitura do esqueleto nos 5 desenhos em pé e em 652 quadros dos vídeos (o quadril a 0,37 do caminho ombro → tornozelo). O joelho ficou na marca pintada. **Junta escondida pela roupa: medir em muitos desenhos dela, nunca por suposição.**
+- Etapa 2, poses paradas esperando o dono: tempo × √s (100 → 117 passos por minuto), caminho × s (passo de 42 cm, 1,45 m de altura); o quadril balança o que a gravação balança e nunca puxa a perna além do comprimento; coxa e canela com medida exata em todo quadro. A cabeça ainda sobe e desce 4,1 cm (a gravação, na escala dela, 2,9).
+- Falta antes do vídeo: a falhinha no traço atrás do joelho muito dobrado; a postura (só dá para julgar andando).
 5. **No quarto** (hitbox, luz, sombra) → **as ações** (levantar, sentar, pegar o livro) → **vida própria**, no LaFouch Teste.
 
 **Regras:** uma etapa por vez, só passa com o "aprovado" · pose parada antes do vídeo · falhou, conserta dentro da etapa, sem trocar de método · se faltar peça, pedir ao Flow em IMAGEM (01:50: "se falta PEÇA MAIS"), nunca depender dele para o movimento (01:47: "eu NÃO QUERO depender do flow").

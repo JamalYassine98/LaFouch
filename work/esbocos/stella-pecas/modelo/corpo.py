@@ -5,7 +5,7 @@ import numpy as np
 un = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-9)
 def volumes(q, f):   # cada um: ponta de baixo, ponta de cima, meia largura e meia fundura em cada ponta
     b, l, c, p, n, k, t = (q[x][f] for x in ('bacia', 'lombar', 'cintura', 'peito', 'pescoco', 'cabeca', 'topo')); y = np.array([0, 1., 0]); cima = un(t - k)
-    return dict(saia=(b - 130 * y, b + 50 * y, (150, 128), (92, 72)), tronco=(b + 50 * y, p, (92, 66), (102, 72)), ombros=(p, n, (102, 72), (52, 44)), cabeca=(k + cima * 50, k + cima * 140, (118, 104), (118, 104)))
+    return dict(saia=(b - 192 * y, b - 12 * y, (150, 128), (92, 72)), tronco=(b - 12 * y, p, (92, 66), (102, 72)), ombros=(p, n, (102, 72), (52, 44)), cabeca=(k + cima * 50, k + cima * 140, (118, 104), (118, 104)))
 def fundo(p, r, vol, lado, frente):   # o quanto a bola (centro p, raio r) entrou no volume, e para onde sair
     a, b, ra, rb = vol; ax = b - a; s = np.clip((p - a) @ ax / (ax @ ax), 0, 1); d = p - (a + ax * s); w, z = np.array(ra) * (1 - s) + np.array(rb) * s; x, zz = d @ lado, d @ frente; y = d[1]; al = max(w, z) if s in (0, 1) and vol[2] == vol[3] else 1e9 if 0 < s < 1 else 20.; g = np.sqrt((x / w) ** 2 + (zz / z) ** 2 + (y / al) ** 2)
     if g < 1e-6: return 0., frente
