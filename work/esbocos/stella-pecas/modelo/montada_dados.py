@@ -1,7 +1,7 @@
 """AS PARTES QUE FALTAVAM, COM A VOLTA INTEIRA (dono 23/12 16:41: "monta tudo menos as pernas então").
-   Blusa: as 120 fotos do video dela. Braco: um corpo solido (a forma sai dos 8 contornos) com a pintura dos 8 lados enrolada nele, uma so. Mao: corpo solido medido no desenho (mao.c), com as cores e a linha dele.
-   Grava em oficina/: blusa-0/1.webp, braco.webp, mao.webp e montada.json. Medidas em pontos; PX = pontos por metro dela."""
-import cv2, numpy as np, json, pathlib, subprocess, tempfile
+   Blusa: as 120 fotos do video dela. Braco: um corpo solido (a forma sai dos 8 contornos) com a pintura dos 8 lados enrolada nele, uma so; dobra no ombro e no cotovelo (oficina/braco.js). Mao: corpo solido medido no desenho, com cada dedo articulado (oficina/mao.js).
+   Grava em oficina/: blusa-0/1.webp, gola.webp, manga.webp e montada.json. Medidas em pontos; PX = pontos por metro dela."""
+import cv2, numpy as np, json, pathlib
 from scipy.ndimage import gaussian_filter1d as gs
 from scipy.interpolate import PchipInterpolator
 A = pathlib.Path(__file__).resolve().parent; O = A / 'oficina'; LADOS = ['frente', 'frente34', 'esquerda', 'costas34', 'costas', 'costas34d', 'direita', 'direita34']; PX = 1300; J = dict(PX=PX)
@@ -56,6 +56,12 @@ def blusa():
     for j in sorted(novo):
         if novo[j] > no[-1][1] + .6 and novo[j] < 359: no.append((j, novo[j]))
     no.append((n, 360.)); ang = PchipInterpolator(*zip(*no))(np.arange(n)); ang = np.r_[ang[0], gs(np.r_[ang, 360 + ang[:9]], 1.2)[1:n]]
+    for i, f in enumerate(F):   # a cava fechada: com o braco levantado ve-se ali o pano, nunca um buraco
+        g = f.astype(np.float32); vd = g[..., 1] - np.maximum(g[..., 0], g[..., 2]) > 60; l = cv2.GaussianBlur(g @ np.float32([.11, .59, .3]), (3, 3), 0); k, lab = cv2.connectedComponents(vd.astype(np.uint8)); fora = vd & (lab == lab[5, 5]); m = vd & ~fora; esc = (l > 120) & (l < 203) & ~vd; esc[:300] = 0; esc[700:] = 0; k, lab, st, _ = cv2.connectedComponentsWithStats(cv2.erode(esc.astype(np.uint8), np.ones((3, 3)))); perto = cv2.dilate(m.astype(np.uint8), np.ones((25, 25))) > 0
+        for q in range(1, k):
+            if st[q, 4] > 500 and st[q, 1] < 480 and (l[lab == q].mean() < 192 or (perto & (lab == q)).any()): m |= lab == q
+        if m.sum() < 60: continue
+        m = cv2.dilate(cv2.morphologyEx(m.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(2, (31, 31))), cv2.getStructuringElement(2, (13, 13))); d_ = (m > 0) & ~(cv2.dilate(fora.astype(np.uint8), np.ones((7, 7))) > 0); a_ = cv2.GaussianBlur(d_.astype(np.float32), (0, 0), 1.5)[..., None]; P[i] = P[i] * (1 - a_) + np.float32([212, 226, 233, 255]) * a_
     AB = abertura(F); gola = []
     # o tamanho dela no desenho aprovado (dono 23/12 17:05: "pq ela não veste a roupa?"): mais larga que o cos, cai fofa por cima dele e acaba na costura
     W, H = 380, 446; ey = .384e-3 * PX; out = []; Y, X = np.mgrid[:H, :W].astype(np.float32); suave = lambda v, a, b: (lambda q: q * q * (3 - 2 * q))(np.clip((v - a) / (b - a), 0, 1)); yv = 204 + (Y - 8) / ey
@@ -76,21 +82,10 @@ def braco():
         fs = np.arange(-20, 65.01, .5) + 45 * i; a, b = tira(i, fs), tira((i + 1) % 8, fs if i < 7 else fs - 360); ga, gb = cinza(a), cinza(b); f, g = [np.clip(cv2.GaussianBlur(dis.calc(*q, None), (0, 0), 7), -26, 26) for q in ((ga, gb), (gb, ga))]
         X, Y = np.meshgrid(np.arange(len(fs), dtype=np.float32), y_); p = np.clip((fs - 45 * i - 2) / 41, 0, 1); p = (p * p * (3 - 2 * p)).astype(np.float32)[None]; aa = cv2.remap(a, X - f[..., 0] * p, Y - f[..., 1] * p, 1, borderMode=1); bb = cv2.remap(b, X - g[..., 0] * (1 - p), Y - g[..., 1] * (1 - p), 1, borderMode=1)
         tex[:, (np.arange(90) + 90 * i) % NF] = (aa * (1 - p[..., None]) + bb * p[..., None])[:, 40:130]
-    tex[:16] = tex[16:17]; tex[-9:] = tex[-10:-9]; tex = np.hstack([tex, tex[:, :4]]); LINHA = np.array([70, 76, 95.]); S = 3; e = .385 / ((.97 - .085) * H) * PX; W, Hs = 190, int(H * e) + 10; out = []; LW = 260; X = (np.arange(LW * S) + .5) / S - LW / 2; Y = np.clip((np.arange(H * S) + .5) / S - .5, 0, H - 1)
-    for k in range(120):
-        t = np.radians(3 * k); r = np.interp(Y, y_, np.sqrt(np.maximum(q2[0] + q2[1] * np.cos(2 * t) + q2[2] * np.sin(2 * t), .25)))[:, None]; x0 = np.interp(Y, y_, xc * np.cos(t) - zc * np.sin(t))[:, None]; u = (X[None] - x0) / r; m = np.abs(u) <= 1
-        im = cv2.remap(tex, ((np.degrees(np.arcsin(np.clip(u, -1, 1))) + 3 * k) % 360 * 2).astype(np.float32), np.repeat(Y[:, None], LW * S, 1).astype(np.float32), 1); som = np.clip((u - .62) * 6, 0, 1) * .10 + np.clip((-u - .80) * 7, 0, 1) * .06
-        d = cv2.distanceTransform(cv2.copyMakeBorder(m.astype(np.uint8), 2, 2, 2, 2, 0), 2, 5)[2:-2, 2:-2] / S; v = (Y / H)[:, None]; g = np.clip((v - .16) / .26, 0, 1); dentro = np.clip(np.cos(t) * 2.2, -1, 1); some = np.where(u < 0, max(dentro, 0), max(-dentro, 0)) * (1 - g); some = np.maximum(some, np.clip(abs(np.sin(t)) * 2 - 1, 0, 1) * np.clip((.17 - v) / .06, 0, 1))   # costurado na blusa: do lado do corpo a linha e a sombra somem perto do ombro
-        l = (np.clip(2.5 - d, 0, 1) * .93 * (1 - some))[..., None]; im = im * (1 - (som * (1 - some))[..., None] * np.array([1.05, 1.15, .95])); im = im * (1 - l) + LINHA * l; o = np.dstack([im * m[..., None], m * 255.]).astype(np.float32); o = cv2.resize(o, (LW, H), interpolation=3)
-        out.append(solta(cv2.warpAffine(o, np.float32([[e, 0, W / 2 - LW / 2 * e], [0, e, 4]]), (W, Hs), flags=1).clip(0, 255)))
-    folha('braco.webp', out, 20, tom_de(out)); y1 = int(.97 * H); J['braco'] = dict(w=W, h=Hs, x=W / 2, y=4 + .085 * H * e, col=20, py=4 + y1 * e, px=float(xc[y1] * e), pz=float(zc[y1] * e), r=62 * e)
-def mao():
-    W, H, S, E = 128, 206, 3, PX * .138 / 328; z = np.load(A / 'pecas/mao.npz')['esquerda']; p = z[z[..., 3] > 250][:, :3].astype(float); l = p @ [.11, .59, .3]; q = lambda a, b: np.median(p[(l >= np.percentile(l, a)) & (l <= np.percentile(l, b))], 0); PELE, SOM, LINHA = q(45, 80), q(8, 16), q(0, 2.5); out = []
-    with tempfile.TemporaryDirectory() as d:
-        subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-fopenmp', str(A / 'mao.c'), '-o', d + '/mao', '-lm'], check=True); subprocess.run([d + '/mao', d + '/o', str(W), str(H), str(S), '120', str(E)], check=True); R = np.fromfile(d + '/o', 'f4').reshape(120, H * S, W * S, 5)
-    for o in R:
-        D, nx, ny, nz, _ = [o[..., i] for i in range(5)]; m = D > -900; k = np.clip((.52 - (nx * -.42 + ny * -.28 + nz * .86)) * 7, 0, 1)[..., None]; im = PELE * (1 - k) + (PELE * .25 + SOM * .75) * k; k = np.clip((nx * -.6 + nz * .8 - .93) * 10, 0, 1)[..., None] * .25; im = im * (1 - k) + np.clip(PELE + [14, 10, 4], 0, 255) * k
-        dd = np.where(m, D, -300).astype(np.float32); l = cv2.dilate(((dd - cv2.erode(dd, np.ones((3, 3))) > 8) & m).astype(np.float32), cv2.getStructuringElement(2, (3, 3))) * .95; b = cv2.distanceTransform(cv2.copyMakeBorder(m.astype(np.uint8), 1, 1, 1, 1, 0), 2, 5)[1:-1, 1:-1] / S; l = np.maximum(l, np.clip(1.7 - b, 0, 1) * .95)[..., None]; im = im * (1 - l) + LINHA * l   # onde um dedo passa na frente do outro ha uma linha
-        out.append(solta(cv2.resize(np.dstack([im * m[..., None], m * 255.]).astype(np.float32), (W, H), interpolation=3).clip(0, 255)))
-    folha('mao.webp', out, 20); J['mao'] = dict(w=W, h=H, x=W / 2, y=38 * E, col=20)
+    tex[:16] = tex[16:17]; tex[-9:] = tex[-10:-9]; p = tex[60:560].reshape(-1, 3); l = p.sum(1); tex *= LUZ / np.median(p[(l > np.percentile(l, 40)) & (l < np.percentile(l, 90))], 0)
+    cv2.imwrite(str(O / 'manga.webp'), np.hstack([tex[:, -8:], tex, tex[:, :8]]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92]); em = .385 / (.885 * H)   # metros por ponto
+    ys = np.unique(np.r_[0, 3, 8, 16, 28, np.arange(44, 260, 24), np.arange(260, 392, 12), np.arange(392, 520, 16), np.arange(520, 600, 9), 599]).astype(int); g = lambda v: [round(float(x), 5) for x in v]   # os aneis da manga: altura, eixo e a elipse de cada um
+    J['manga'] = dict(y=g((ys - .085 * H) * em), v=g(ys / H), xc=g(xc[ys] * em), zc=g(zc[ys] * em), xx=g((q2[0] + q2[1])[ys] * em * em * 1e4), zz=g((q2[0] - q2[1])[ys] * em * em * 1e4), xz=g(-q2[2][ys] * em * em * 1e4))
+def mao():   # as cores da mao, do desenho; a forma e as juntas dela moram em oficina/mao.js
+    z = np.load(A / 'pecas/mao.npz')['esquerda']; p = z[z[..., 3] > 250][:, :3].astype(float); l = p @ [.11, .59, .3]; q = lambda a, b: [round(float(v) / 255, 4) for v in np.median(p[(l >= np.percentile(l, a)) & (l <= np.percentile(l, b))], 0)[::-1]]; J['pele'] = dict(luz=q(45, 80), sombra=q(8, 16), linha=q(0, 2.5))
 if __name__ == '__main__': J['encaixe'] = json.loads((O / 'montada.json').read_text())['encaixe']; blusa(); braco(); mao(); (O / 'montada.json').write_text(json.dumps(J))   # o encaixe e do encaixador (encaixa.py)
