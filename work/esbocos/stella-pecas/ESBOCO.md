@@ -41,7 +41,12 @@ Os vídeos TÊM quadros nítidos que servem de desenho (dono, 00:25: "eu dúvido
 
 **9. A ferramenta à altura** ("a ferramenta precisa acompanhar o parâmetro de qualidade") — a que GRAVA o movimento (Kimodo, 77 juntas) é boa. A que PINTA (Flow) segue a ficha quando recebe a referência. A que MONTA (`modelo/veste.py`, `braco.py`, `maos.py`) é a fraca: joga fora os 24 ossos da mão e escolhe desenho por regra de grau; tem de passar a casar os ossos gravados com os ossos marcados em cada desenho.
 
-**A ordem, em toda animação:** ficha → materiais → poses-chave → O DONO APROVA AS POSES PARADAS → passagem → tempo → acabamento. Cada etapa é conferida contra os nove itens antes de ir a ele.
+**10. O controle de qualidade** (dono, 00:35: "Lembra que a gente fez a escola, e nela tinha como deve soar uma voz humana? Aqui o principio é como se faz uma animação de qualidade, bem fluida e natural. Já te dei as ferramentas, receita, material, só falta o controle de qualidade") — o princípio da régua da voz (`work/esbocos/voz-qualidade/ESBOCO.md`), aqui para o movimento: a régua aprende comparando BONS com RUINS, não com regra inventada; passa numa prova com movimentos que nunca viu antes de valer; vê ANTES do dono; o que reprova volta; cada "gostei"/"está estranho" vira lição; o juiz final é o dono.
+- Bons: o que ele aprovou (ida à janela e volta completa, "simplesmente perfeitas"; o andar gravado, "extremamente bom"; a virada do rosto) e animes de qualidade (00:36, "Sim, e muito mais fácil") — do anime só se MEDE o movimento (tempo, espaço, arco), nada se copia.
+- Ruins: o que ele reprovou (boneca de pano, mão invertida, mão em lâmina, caranguejo, cores erradas, encolher).
+- Olha: natural (anatomia) · fluida (arranca e freia macio, sem salto) · física (pé preso, encosta sem atravessar) · é ela (cor, traço, tamanho da ficha).
+
+**A ordem, em toda animação:** ficha → materiais → poses-chave → O DONO APROVA AS POSES PARADAS → passagem → tempo → acabamento. Cada etapa é conferida contra os dez itens antes de ir a ele.
 
 Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve inclusive ter ferramentas com isso" (01:55) · "ah tranquilo, pode fazer" (01:57).
 - Ela é o DESENHO dela, separado em peças que se mexem; só o ARO é 3D, com SEIS pontas (dono, 3 vezes: "são 6 pontas não 4"), nas cores
