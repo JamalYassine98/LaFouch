@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o esqueleto dela e a hitbox, tirados dos 8 lados | work/esbocos/stella-pecas/modelo/lados.py |
 
 ## Fila
 

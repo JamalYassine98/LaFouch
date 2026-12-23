@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: o esqueleto dela e a hitbox, tirados dos 8 lados",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/lados.py"
+ ],
  "ultimas": [
   {
    "t": 1798035590.112738,
