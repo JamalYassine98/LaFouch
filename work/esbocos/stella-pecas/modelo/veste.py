@@ -7,18 +7,32 @@ VIRA, ALTO, LONGE = math.radians(34), math.radians(13), 5200.   # para onde o de
 d_ = lambda a, b: np.linalg.norm(J[a] - J[b])
 def camera(p):   # do quarto (x, y, z em pontos dela) para a tela; devolve tambem o tamanho naquela distancia
     x = p[..., 0] * math.cos(VIRA) - p[..., 2] * math.sin(VIRA); z = p[..., 0] * math.sin(VIRA) + p[..., 2] * math.cos(VIRA); y = p[..., 1] * math.cos(ALTO) - z * math.sin(ALTO); pr = z * math.cos(ALTO) + p[..., 1] * math.sin(ALTO); s = LONGE / (LONGE - pr); return np.stack([x * s, -y * s], -1), s
+roda_y = lambda v, h: np.stack([v[..., 0] * np.cos(h) + v[..., 2] * np.sin(h), v[..., 1], -v[..., 0] * np.sin(h) + v[..., 2] * np.cos(h)], -1)
+def leva_a(a, b):   # o giro que leva a direcao a para a direcao b
+    a, b = a / np.linalg.norm(a), b / np.linalg.norm(b); v = np.cross(a, b); c = a @ b; K = np.array([[0, -v[2], v[1]], [v[2], 0, -v[0]], [-v[1], v[0], 0]]); return np.eye(3) + K + K @ K / (1 + c)
+liso = lambda x, n: np.apply_along_axis(lambda c: np.convolve(np.pad(c, n, mode='edge'), np.hanning(2 * n + 3)[1:-1] / np.hanning(2 * n + 3).sum(), 'valid'), 0, x)
 class Vestida(Modelo):
     def __init__(s, arq):
-        super().__init__(); g = np.load(arq); P = g['posed_joints'].astype(float); s.n = len(P); s.R = g['root_positions'].astype(float); u = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); v = lambda a, b: u(P[:, b] - P[:, a]); perna = np.linalg.norm(P[0, 67] - P[0, 68]) + np.linalg.norm(P[0, 68] - P[0, 69]); s.k = (d_('quadrilD', 'joelhoD') + d_('joelhoD', 'tornoD')) / perna
-        c = math.cos(VIRA); q = {}; q['bacia'] = s.R * s.k; meia_q = 60 / c; meia_o = 101 / c; q['cintura'] = q['bacia'] + v(0, 2) * 200; q['pescoco'] = q['cintura'] + v(2, 4) * 246; q['cabeca'] = q['pescoco'] + v(4, 6) * 75; q['topo'] = q['cabeca'] + v(6, 7) * 260; eixo_o = P[:, 12] - P[:, 40]; eixo_q = P[:, 67] - P[:, 72]
+        super().__init__(); g = np.load(arq); P = g['posed_joints'].astype(float); s.n = len(P); s.R = g['root_positions'].astype(float); u = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); v = lambda a, b: u(P[:, b] - P[:, a]); H = g['global_root_heading']; rumo = np.unwrap(np.arctan2(H[:, 1], H[:, 0])); par = slice(0, 10)
+        perna = np.linalg.norm(P[0, 67] - P[0, 68]) + np.linalg.norm(P[0, 68] - P[0, 69]); s.k = (d_('quadrilD', 'joelhoD') + d_('joelhoD', 'tornoD')) / perna; c = math.cos(VIRA); meia_q, meia_o = 60 / c, 101 / c; q = {}; u3 = lambda t: np.array([t[0] * c, -t[1], -t[0] * math.sin(VIRA)])   # um osso do desenho, no quarto
+        def dela(x, alvo, quanto=1.):   # o jeito DELA de ficar parada: a gravacao diz o quanto o osso sai do descanso; o descanso e o do desenho
+            l = roda_y(x, -rumo); m = l[par].mean(0); G = leva_a(m, u(u3(alvo)) * quanto + m / np.linalg.norm(m) * (1 - quanto)); return roda_y(l @ G.T, rumo)
+        # as pernas: o pe fica onde a gravacao pisou; o quadril sobe ate a perna dela esticar; o joelho se acha sozinho
+        pe = {l: P[:, L[l]['tor']] * s.k for l in 'DE'}; eixo_q = P[:, 67] - P[:, 72]; bac = s.R * s.k; quad = {l: bac + sg * u(eixo_q) * meia_q + [0, -8, 0] for l, sg in (('D', 1), ('E', -1))}; igual = lambda a, b: (d_(a + 'D', b + 'D') + d_(a + 'E', b + 'E')) / 2; com = {l: igual('quadril', 'joelho') + igual('joelho', 'torno') for l in 'DE'}   # as duas pernas tem a mesma medida; a da frente so parece maior no desenho
+        cabe = []
+        for l in 'DE': d = quad[l] - pe[l]; h = np.hypot(d[:, 0], d[:, 2]); cabe.append(np.sqrt(np.maximum((com[l] * .9985) ** 2 - h ** 2, 1)) - d[:, 1])
+        sobe = np.minimum(*cabe); sobe = np.array([sobe[max(i - 3, 0):i + 4].min() for i in range(s.n)]); sobe = liso(np.minimum(sobe, 90)[:, None], 4)[:, 0]; bac = bac + np.stack([0 * sobe, sobe, 0 * sobe], 1); q['bacia'] = bac
         for l, sg in (('D', 1), ('E', -1)):
-            i = L[l]; med = dict(b=d_('ombro' + l, 'cotovelo' + l), a=d_('cotovelo' + l, 'pulso' + l), m=d_('pulso' + l, 'ponta' + l), c=d_('quadril' + l, 'joelho' + l), p=d_('joelho' + l, 'torno' + l), f=d_('torno' + l, 'dedos' + l) * 1.12)
-            o = q['pescoco'] + sg * u(eixo_o) * meia_o + [0, -34, 0] + (P[:, i['omb']] - (P[:, 12] + P[:, 40]) / 2 - sg * eixo_o / 2) * s.k; q['ombro' + l] = o; q['cotovelo' + l] = o + v(i['omb'], i['cot']) * med['b']; q['pulso' + l] = q['cotovelo' + l] + v(i['cot'], i['pul']) * med['a']; q['ponta' + l] = q['pulso' + l] + v(i['pul'], i['mao']) * med['m']
-            h = q['bacia'] + sg * u(eixo_q) * meia_q + [0, -8, 0]; q['quadril' + l] = h; q['joelho' + l] = h + v(i['qua'], i['joe']) * med['c']; q['torno' + l] = q['joelho' + l] + v(i['joe'], i['tor']) * med['p']; q['dedos' + l] = q['torno' + l] + v(i['tor'], i['ded']) * med['f']
-        baixo = np.minimum(q['dedosD'][:, 1], q['dedosE'][:, 1]); tor = np.minimum(q['tornoD'][:, 1], q['tornoE'][:, 1]) - 62; sobe = -np.minimum(baixo - 8, tor); sobe = np.convolve(np.pad(sobe, 3, mode='edge'), np.ones(7) / 7, 'valid')   # as pernas dela tem outra medida: o corpo desce ate o pe tocar no chao
-        for k in q: q[k] = q[k] + np.stack([0 * sobe, sobe, 0 * sobe], 1)
-        meio = q['bacia'].copy(); meio[:, 1] = 0; s.chao, s.tam = camera(meio); s.q = {k: (camera(x)[0]) for k, x in q.items()}; s.pes = {l: camera(q['torno' + l] * [1, 0, 1])[0] for l in 'DE'}; s.alto_pe = {l: np.minimum(q['torno' + l][:, 1] - 62, q['dedos' + l][:, 1] - 8) for l in 'DE'}
-        an = lambda a, b: np.degrees(np.arctan2((s.q[b] - s.q[a])[:, 0], -(s.q[b] - s.q[a])[:, 1])); z = lambda x: x - np.median(np.r_[x[:8], x[-8:]]); s.tronco = z(an('bacia', 'pescoco')); s.cab = z(an('cabeca', 'topo')); s.lombar = z(an('bacia', 'cintura')); e = eixo_o; s.gira = z(np.degrees(np.arctan2(e[:, 2], e[:, 0])))
+            i = L[l]; A_, B_ = igual('quadril', 'joelho'), igual('joelho', 'torno'); a = bac + sg * u(eixo_q) * meia_q + [0, -8, 0]; b = pe[l]; r = b - a; D = np.linalg.norm(r, axis=1).clip(1, (A_ + B_) * .9995); e = u(r); k_ = P[:, i['joe']] - P[:, i['qua']]; pol = k_ - (k_ * e).sum(1, keepdims=True) * e; pol = u(liso(u(pol) * np.linalg.norm(pol, axis=1, keepdims=True), 3)); co = ((A_ ** 2 + D ** 2 - B_ ** 2) / (2 * A_ * D)).clip(-1, 1)
+            q['quadril' + l] = a; q['joelho' + l] = a + e * (A_ * co)[:, None] + pol * (A_ * np.sqrt(1 - co ** 2))[:, None]; q['torno' + l] = b; f = 1.12; q['bola' + l] = b + v(i['tor'], i['ded']) * d_('torno' + l, 'bola' + l) * f; q['dedos' + l] = q['bola' + l] + v(i['ded'], i['ded'] + 1) * d_('bola' + l, 'dedos' + l) * f
+        # a coluna: quatro pedacos, cada um com a sua dobra; a clavicula leva o ombro
+        for a, b, x, y in (('bacia', 'lombar', 0, 1), ('lombar', 'cintura', 1, 2), ('cintura', 'peito', 2, 3), ('peito', 'pescoco', 3, 4)): q[b] = q[a] + dela(v(x, y), J[b] - J[a], .8) * d_(a, b)
+        q['cabeca'] = q['pescoco'] + dela(v(4, 6), J['cabeca'] - J['pescoco'], .7) * 75; q['topo'] = q['cabeca'] + v(6, 7) * 260; eixo_o = P[:, 12] - P[:, 40]
+        for l, sg in (('D', 1), ('E', -1)):
+            i = L[l]; w = roda_y(P[:, i['omb']] - P[:, 4], -rumo); w0 = w[par].mean(0); kk = meia_o / abs(w0[0]); al = np.array([sg * meia_o, -(J['ombro' + l][1] - J['pescoco'][1]) - 6., -8.]); q['ombro' + l] = q['pescoco'] + roda_y(al + (w - w0) * kk, rumo)
+            q['cotovelo' + l] = q['ombro' + l] + dela(v(i['omb'], i['cot']), J['cotovelo' + l] - J['ombro' + l], .85) * d_('ombro' + l, 'cotovelo' + l); q['pulso' + l] = q['cotovelo' + l] + dela(v(i['cot'], i['pul']), J['pulso' + l] - J['cotovelo' + l], .8) * d_('cotovelo' + l, 'pulso' + l); q['ponta' + l] = q['pulso' + l] + dela(v(i['pul'], i['mao']), J['ponta' + l] - J['pulso' + l], .8) * d_('pulso' + l, 'ponta' + l)
+        s.q3 = q; meio = bac.copy(); meio[:, 1] = 0; s.chao, s.tam = camera(meio); s.q = {k: camera(x)[0] for k, x in q.items()}; s.pes = {l: camera(((q['torno' + l] + q['bola' + l]) / 2) * [1, 0, 1])[0] for l in 'DE'}; s.alto_pe = {l: np.minimum(q['torno' + l][:, 1] - pe[l][:, 1].min(), q['bola' + l][:, 1] - q['bola' + l][:, 1].min()) for l in 'DE'}
+        an = lambda a, b: np.degrees(np.arctan2((s.q[b] - s.q[a])[:, 0], -(s.q[b] - s.q[a])[:, 1])); z = lambda x: x - np.median(np.r_[x[:8], x[-8:]]); s.dobras = [z(an(a, b)) for a, b in (('bacia', 'lombar'), ('lombar', 'cintura'), ('cintura', 'peito'), ('peito', 'pescoco'))]; s.tronco = s.dobras[3]; s.cab = z(an('cabeca', 'topo')); y_ = lambda e: np.degrees(np.unwrap(np.arctan2(-e[:, 2], e[:, 0])) - rumo); s.gira = z(y_(eixo_o)); s.gira_q = z(y_(eixo_q))
         # cabelo e saia: mola empurrada pelo que o corpo faz
         s.mola = {}; vx = np.gradient(s.q['pescoco'][:, 0]); vb = np.gradient(s.q['bacia'][:, 0]); vy = np.gradient(s.q['cabeca'][:, 1])
         for k, (fr, am, for_) in dict(cabelo=(1.1, .3, -4.2 * vx - 2.2 * s.cab), mecha=(1.6, .28, -2.6 * vx - 1.8 * s.cab), saia=(2., .33, -2.2 * vb), sobe=(1.5, .3, -1.6 * vy)).items():
@@ -33,21 +47,31 @@ class Vestida(Modelo):
         def osso(p, a, b, lim=(.62, 1.12)):   # leva a peca do osso parado para o osso gravado: gira, e encurta quando ele aponta para nos
             r0, r1 = J[b] - J[a], Q[b] - Q[a]; c = float(np.clip(np.hypot(*r1) / np.hypot(*r0) / e, *lim)); u0 = r0 / np.hypot(*r0); u1 = r1 / max(np.hypot(*r1), 1e-6); d = p - J[a]; al, tr = d @ u0, d @ [-u0[1], u0[0]]; return Q[a] + e * (np.outer(al * c, u1) + np.outer(tr, [-u1[1], u1[0]]))
         eixo = lambda p, a, b, m: sm(-m, m, (p - J[b]) @ ((J[b] - J[a]) / d_(a, b)))[:, None]
-        def cadeia(p, a, b, c, d, m1, m2, l3): r = osso(p, a, b); w1, w2 = eixo(p, a, b, m1), eixo(p, b, c, m2); return (r * (1 - w1) + osso(p, b, c) * w1) * (1 - w2) + osso(p, c, d, l3) * w2
-        tr_ = G(s.tronco); lo = G(s.lombar); gi = G(s.gira); base = Q['bacia']
-        def corpo(p):   # a coluna em curva: a bacia fica, a cintura dobra, o peito dobra mais; e o peito gira um pouco para os lados
-            y = p[..., 1]; h = sm(800, 430, y); q = giro(p, J['bacia'], lo * sm(860, 640, y) * .6); q = giro(q, J['cintura'], (tr_ - lo * .6) * h); q[..., 0] += gi * .55 * h * np.cos((q[..., 0] - 785) / 120); return base + e * (q - J['bacia'])
+        def cadeia(p, nos, mole, lim):   # a peca segue uma fila de juntas; em cada uma ela se dobra num pedaco macio
+            r = osso(p, nos[0], nos[1], lim[0])
+            for i in range(1, len(nos) - 1): w_ = eixo(p, nos[i - 1], nos[i], mole[i - 1]); r = r * (1 - w_) + osso(p, nos[i], nos[i + 1], lim[i]) * w_
+            return r
+        db = [G(x) for x in s.dobras]; tr_ = db[3]; gi, gq = G(s.gira), G(s.gira_q); base = Q['bacia']; alt = [(860, 765, 'bacia'), (770, 660, 'lombar'), (670, 550, 'cintura'), (560, 430, 'peito')]
+        def coluna(p):   # cada pedaco da coluna acrescenta a sua dobra a do pedaco de baixo; os ombros giram para um lado e a bacia para o outro
+            q = p.astype(float).copy(); y = p[..., 1]
+            for i in (3, 2, 1, 0): a, b, no = alt[i]; q = giro(q, J[no], (db[i] - (db[i - 1] if i else 0.)) * sm(a, b, y))
+            h = sm(800, 430, y); return base + e * (q + np.stack([(gi * .6 * h + gq * .5 * (1 - h)) * np.cos((p[..., 0] - 785) / 120), 0 * y], -1) - J['bacia'])
+        puxa = {l: Q['ombro' + l] - coluna(J['ombro' + l][None])[0] for l in 'DE'}
+        def corpo(p):   # a clavicula: o pano do ombro vai com o ombro
+            r = coluna(p)
+            for l in 'DE': r = r + np.exp(-((p - J['ombro' + l]) ** 2).sum(-1) / 78 ** 2)[..., None] * puxa[l] * .9
+            return r
         c_ = G(s.cab)
         def cab(p, f=0., so=0.): q = p.copy(); q[..., 0] += so; q[..., 0] += gi * .25 * np.exp(-((p[..., 1] - 230) / 150) ** 2) * f; q = giro(q, J['cabeca'], (c_ - tr_) * .75); q = giro(q, J['pescoco'], (c_ - tr_) * .25); g = J['pescoco']; b = corpo(np.stack([g, g + [0, -40]])); an = math.atan2(*(b[1] - b[0])); c, s_ = math.cos(an - math.pi), math.sin(an - math.pi); d = q - g; return b[0] + e * np.stack([d[..., 0] * c + d[..., 1] * s_, -d[..., 0] * s_ + d[..., 1] * c], -1)
         fio = lambda p, a, b: sm(a, b, p[..., 1]) ** 1.3; F = {}
         F['costas'] = lambda p: cab(p, .2, fio(p, 250, 620) * (w('cabelo') + 2.5 * np.sin(t * 1.9 + p[..., 0] / 60 + p[..., 1] / 110))) + [0, 1] * (fio(p, 300, 620) * w('sobe'))[..., None] * e; F['cabeca'] = F['fecha'] = lambda p: cab(p, 1., fio(p, 330, 500) * (w('mecha') * .7 + 1.2 * np.sin(t * 2 + p[..., 0] / 70)))
         F['tronco'] = F['gola'] = corpo; F['pescoco'] = lambda p: (lambda h: corpo(p) * (1 - h) + cab(p) * h)(sm(425, 345, p[..., 1])[..., None])
-        for l in 'DE': F['braco' + l] = (lambda l: lambda p: cadeia(p, 'ombro' + l, 'cotovelo' + l, 'pulso' + l, 'ponta' + l, 40, 12, (.8, 1.08)))(l); F['perna' + l] = (lambda l: lambda p: cadeia(p, 'quadril' + l, 'joelho' + l, 'torno' + l, 'dedos' + l, 42, 20, (.8, 1.1)))(l)
+        for l in 'DE': F['braco' + l] = (lambda l: lambda p: cadeia(p, ['ombro' + l, 'cotovelo' + l, 'pulso' + l, 'ponta' + l], (40, 12), ((.62, 1.12), (.62, 1.12), (.8, 1.08))))(l); F['perna' + l] = (lambda l: lambda p: cadeia(p, ['quadril' + l, 'joelho' + l, 'torno' + l, 'bola' + l, 'dedos' + l], (42, 20, 9), ((.62, 1.06), (.62, 1.06), (.72, 1.12), (.7, 1.12))))(l)
         def saia(p):   # presa na bacia; a barra vai com as coxas
-            y = p[..., 1]; h = sm(700, 935, y); u = sm(650, 920, p[..., 0]); m = {l: F['perna' + l](np.array([[J['quadril' + l][0], 925.]]))[0] - (base + e * (np.array([J['quadril' + l][0], 925.]) - J['bacia'])) for l in 'DE'}; b = base + e * (giro(p, J['bacia'], lo * .5 * sm(860, 660, y)) - J['bacia']); return b + (h * (1 - u))[..., None] * m['E'] * [.7, .55] + (h * u)[..., None] * m['D'] * [.7, .55] + np.stack([h * (w('saia') + 1.2 * np.sin(t * 2.2 + p[..., 0] / 50)), 0 * h], -1)
+            y = p[..., 1]; h = sm(700, 935, y); u = sm(650, 920, p[..., 0]); m = {l: F['perna' + l](np.array([[J['quadril' + l][0], 925.]]))[0] - (base + e * (np.array([J['quadril' + l][0], 925.]) - J['bacia'])) for l in 'DE'}; b = base + e * (giro(p, J['bacia'], db[0] * .6 * sm(860, 660, y)) - J['bacia']); return b + (h * (1 - u))[..., None] * m['E'] * [.7, .55] + (h * u)[..., None] * m['D'] * [.7, .55] + np.stack([h * (w('saia') + 1.2 * np.sin(t * 2.2 + p[..., 0] / 50)), 0 * h], -1)
         F['saia'] = saia; return F, Q, e
 ORD = ('costas', 'bracoE', 'pernaE', 'pernaD', 'saia', 'gola', 'pescoco', 'tronco', 'bracoD', 'cabeca')
-LIG = [('bacia', 'cintura'), ('cintura', 'pescoco'), ('pescoco', 'cabeca'), ('pescoco', 'ombroD'), ('pescoco', 'ombroE'), ('bacia', 'quadrilD'), ('bacia', 'quadrilE')] + [(a + l, b + l) for l in 'DE' for a, b in (('ombro', 'cotovelo'), ('cotovelo', 'pulso'), ('pulso', 'ponta'), ('quadril', 'joelho'), ('joelho', 'torno'), ('torno', 'dedos'))]
+LIG = [('bacia', 'lombar'), ('lombar', 'cintura'), ('cintura', 'peito'), ('peito', 'pescoco'), ('pescoco', 'cabeca'), ('pescoco', 'ombroD'), ('pescoco', 'ombroE'), ('bacia', 'quadrilD'), ('bacia', 'quadrilE')] + [(a + l, b + l) for l in 'DE' for a, b in (('ombro', 'cotovelo'), ('cotovelo', 'pulso'), ('pulso', 'ponta'), ('quadril', 'joelho'), ('joelho', 'torno'), ('torno', 'bola'), ('bola', 'dedos'))]
 def filme(arq, sai, fotos=None, FPS=60):
     m = Vestida(arq); W, H = 1920, 1080; z = .5; dur = (m.n - 1) / 30; n = int(dur * FPS); fim = m.chao[-1]; ox, oy = 400 - fim[0] * z, 1010 - fim[1] * z; yy, xx = np.mgrid[:H, :W].astype(f32); F0 = np.zeros((H, W, 3), f32); F0[:] = np.array([74, 58, 42]); hz = 470; ch = sm(hz - 12, hz + 12, yy)[..., None]; F0 = F0 * (1 - ch) + (np.array([58, 70, 92]) * (.55 + .5 * ((yy - hz) / (H - hz)).clip(0, 1))[..., None]) * ch
     F0 = F0.astype(np.uint8).copy()
