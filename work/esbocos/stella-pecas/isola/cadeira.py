@@ -22,27 +22,8 @@ FL, SL = le('levanta'); SL = remenda(FL, SL, (68, 88, 98, 104, 120, 136, 144, 16
 def alfa(s): return cv2.GaussianBlur(liso((cv2.GaussianBlur(s.astype(f32), (0, 0), 1.7) / 255 - .40) / .30), (3, 3), 0)   # a beirada da placa vem em degraus: alisa o contorno antes de cortar
 def solta(F, a): return np.dstack([F.astype(f32) * a[..., None], a])
 def leva(q, M): return cv2.warpAffine(q, f32(M), (W, H), flags=cv2.INTER_AREA)
-# ---- a sala: tudo no lugar menos a cadeira e o lapis, que sao pecas
-def peca(T, n, d=None, tudo=True):
-    a = Z[n + '.a'].astype(f32)[..., None]; c, s = Z[n + '.cor'].astype(f32), Z[n + '.s'].astype(f32); x, y = int(Z[n + '.x']), int(Z[n + '.y']); h, w = a.shape[:2]
-    if d is None: r = np.s_[y:y + h, x:x + w]; T[r] = T[r] * s * (1 - a) + c * a; return a
-    I = np.zeros((H + 0, W, 4), f32); Q = np.ones((H, W, 3), f32); I[y:y + h, x:x + w] = np.dstack([c * a, a]); Q[y:y + h, x:x + w] = s; q = cv2.warpAffine(I, f32(d), (W, H), flags=cv2.INTER_LINEAR); Q = cv2.warpAffine(Q, f32(d), (W, H), borderValue=(1, 1, 1)); T *= Q * (1 - q[..., 3:]); T += q[..., :3]; return q[..., 3]
-T0 = Z['fundo'].astype(f32).copy()
-for n in Z['nomes']:
-    if n not in ('sentada', 'copo', 'cadeira', 'lapis'): peca(T0, n)
-R = m.R; k = np.zeros((H, W), np.uint8)
-for n in ('cadeira', 'lapis'): x, y = int(Z[n + '.x']), int(Z[n + '.y']); h, w = Z[n + '.a'].shape; k[y:y + h, x:x + w] = 1
-k = cv2.GaussianBlur(cv2.dilate(k, np.ones((9, 9))).astype(f32), (0, 0), 3)[..., None]; T0 = R * (1 - k) + T0 * k   # so onde elas estavam aparece o que ha atras
-c0 = np.array([.80, 0, -.70])
-def onde_cadeira(d):   # para tras no chao = para baixo e para a direita na tela, e um tico maior
-    a, b = tela(c0), tela(c0 + [0, 0, d]); e = (tela(c0 + [.1, 0, d])[0] - b[0]) / (tela(c0 + [.1, 0, 0])[0] - a[0]); return [[e, 0, b[0] - e * a[0]], [0, e, b[1] - e * a[1]]]
-def lapis():   # onde ela o largou, atras do caderno
-    x, y = 917 - 0, 756; a, e = np.deg2rad(43), .74; c, s = np.cos(a) * e, np.sin(a) * e; u, v = 922., 736.; return [[c, -s, 974 - c * u + s * v], [s, c, 660 - s * u - c * v]]
-_l = Z['lapis.cor'].astype(f32); _p = ((_l[..., 2] > _l[..., 0] * 1.5) & (_l[..., 2] > 70) & (Z['lapis.a'] > .5)).astype(np.uint8); _p = cv2.morphologyEx(cv2.morphologyEx(_p, cv2.MORPH_OPEN, np.ones((3, 3))), cv2.MORPH_CLOSE, np.ones((7, 7))); _q, _r, _t, _ = cv2.connectedComponentsWithStats(_p); _p = cv2.dilate((_r == 1 + _t[1:, 4].argmax()).astype(np.uint8), np.ones((5, 5)))
-Z = dict(Z); Z['lapis.a'] = Z['lapis.a'] * cv2.GaussianBlur(_p.astype(f32), (0, 0), .7); Z['lapis.s'] = np.ones_like(Z['lapis.s'])   # so o lapis, sem o risco do caderno que veio junto
-_e = np.array([(888, 842), (894, 836.5), (984, 794.5), (992, 792.5), (1006, 793), (1009, 783), (1015.5, 770.5), (1023, 764.5), (1050, 754), (1078, 741), (1100, 729), (1117, 714.8), (1122, 713.5), (1126.5, 717), (1126, 731), (1115, 765), (1106.5, 805), (1100, 848), (1094, 859), (1087.5, 867), (1094, 904), (1083, 904), (1077.5, 877.5), (1050, 886.5), (1008, 904), (978, 904), (940, 884), (927, 874), (914, 873), (903, 869), (899, 880), (896, 904), (882.5, 904), (885, 880), (889.5, 857), (886.5, 850)]) - [int(Z['cadeira.x']), int(Z['cadeira.y'])]
-_g = np.zeros((4 * Z['cadeira.a'].shape[0], 4 * Z['cadeira.a'].shape[1]), np.uint8); cv2.fillPoly(_g, [np.round(_e * 4).astype(np.int32)], 255); _g = cv2.resize(cv2.GaussianBlur(_g, (0, 0), 2.4), Z['cadeira.a'].shape[::-1], interpolation=cv2.INTER_AREA).astype(f32) / 255
-_k = cv2.inpaint(Z['cadeira.cor'].clip(0, 255).astype(np.uint8), (cv2.erode((Z['cadeira.a'] > .9).astype(np.uint8) * (_g > .98).astype(np.uint8), np.ones((3, 3))) == 0).astype(np.uint8), 3, cv2.INPAINT_TELEA); Z['cadeira.cor'] = _k.astype(f32); Z['cadeira.a'] = _g   # o contorno dela desenhado liso, sem os farrapos da pintura
+# ---- a sala (as pecas do quarto e onde cada uma esta): sala.py, a mesma que lembra como ela deixou
+from sala import peca, T0, R, Z, c0, onde_cadeira, lapis
 SALAS = {}
 def sala(d, com_lapis):
     ch = (round(d, 4), com_lapis)
