@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: gravar o movimento de levantar e ir a janela",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/grava.py"
+ ],
  "ultimas": [
   {
    "t": 1798028991.3038993,

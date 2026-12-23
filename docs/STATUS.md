@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: gravar o movimento de levantar e ir a janela | work/esbocos/stella-pecas/modelo/grava.py |
 
 ## Fila
 
