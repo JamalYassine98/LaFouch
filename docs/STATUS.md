@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: as poses de levantar e ir a janela, dentro do quarto com memoria | work/esbocos/stella-pecas/modelo/jeitos.py, work/esbocos/stella-pecas/modelo/grava.py |
 
 ## Fila
 

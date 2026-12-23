@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: as poses de levantar e ir a janela, dentro do quarto com memoria",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/jeitos.py",
+  "work/esbocos/stella-pecas/modelo/grava.py"
+ ],
  "ultimas": [
   {
    "t": 1798027477.55416,
