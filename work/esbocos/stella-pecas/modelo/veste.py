@@ -3,6 +3,7 @@
 import sys, math, subprocess, numpy as np, cv2, skia
 from ossos_modelo import Modelo, Peca, J, sm, giro, f32, A
 import maos as MA
+from rosto import Rosto
 N = dict(Hips=0, Chest=3, Neck1=4, Head=6, HeadEnd=7); L = dict(D=dict(omb=12, cot=13, pul=14, mao=24, qua=67, joe=68, tor=69, ded=70), E=dict(omb=40, cot=41, pul=42, mao=52, qua=72, joe=73, tor=74, ded=75))   # o lado D da tela e a esquerda dela
 VIRA, ALTO, LONGE = math.radians(34), math.radians(13), 5200.   # para onde o desenho olha, o quanto a camera olha de cima e a distancia dela
 d_ = lambda a, b: np.linalg.norm(J[a] - J[b])
@@ -14,7 +15,7 @@ def leva_a(a, b):   # o giro que leva a direcao a para a direcao b
 liso = lambda x, n: np.apply_along_axis(lambda c: np.convolve(np.pad(c, n, mode='edge'), np.hanning(2 * n + 3)[1:-1] / np.hanning(2 * n + 3).sum(), 'valid'), 0, x)
 class Vestida(Modelo):
     def __init__(s, arq):
-        super().__init__(); s.maos = {k: Peca(v, 9 if k == 'palmaD' else 14) for k, v in np.load(A / 'maos.npz').items()}; s.P.update(s.maos); s.dono = MA.dono(s.P['palmaD'].p); g = np.load(arq); P = g['posed_joints'].astype(float); s.n = len(P); s.R = g['root_positions'].astype(float); u = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); v = lambda a, b: u(P[:, b] - P[:, a]); H = g['global_root_heading']; rumo = np.unwrap(np.arctan2(H[:, 1], H[:, 0])); par = slice(0, 10)
+        super().__init__(); s.P.update({k: Peca(v, 14) for k, v in np.load(A / 'maos.npz').items()}); s.dono = MA.dono(s.P['gira6'].p); s.rosto = Rosto(np.load(A / 'frente34.npz')['cabeca']); s.caras = {}; g = np.load(arq); P = g['posed_joints'].astype(float); s.n = len(P); s.R = g['root_positions'].astype(float); u = lambda v: v / np.linalg.norm(v, axis=-1, keepdims=True); v = lambda a, b: u(P[:, b] - P[:, a]); H = g['global_root_heading']; rumo = np.unwrap(np.arctan2(H[:, 1], H[:, 0])); par = slice(0, 10)
         perna = np.linalg.norm(P[0, 67] - P[0, 68]) + np.linalg.norm(P[0, 68] - P[0, 69]); s.k = (d_('quadrilD', 'joelhoD') + d_('joelhoD', 'tornoD')) / perna; c = math.cos(VIRA); meia_q, meia_o = 60 / c, 101 / c; q = {}; u3 = lambda t: np.array([t[0] * c, -t[1], -t[0] * math.sin(VIRA)])   # um osso do desenho, no quarto
         def dela(x, alvo, quanto=1.):   # o jeito DELA de ficar parada: a gravacao diz o quanto o osso sai do descanso; o descanso e o do desenho
             l = roda_y(x, -rumo); m = l[par].mean(0); G = leva_a(m, u(u3(alvo)) * quanto + m / np.linalg.norm(m) * (1 - quanto)); return roda_y(l @ G.T, rumo)
@@ -43,13 +44,21 @@ class Vestida(Modelo):
                 o.append(x)
             s.mola[k] = np.array(o)
     def quando(s, x, t): i = min(max(t * 30, 0), s.n - 1.001); a = int(i); return x[a] * (1 - (i - a)) + x[a + 1] * (i - a)
+    def cara(s, t):   # o olho desce e sobe pelos desenhos pintados; a boca diz o som da hora
+        olho = 'aberto'
+        for b in (1.3, 3.4, 4.7, 9.3):
+            if 0 <= t - b < .2: olho = 'meio' if t - b < .05 or t - b > .13 else 'fecha'
+        u = t - s.oi; f0, f1 = 1.62, 2.75; boca = 'o' if 1.02 < u < 1.2 else 'e' if 1.2 <= u < 1.42 else 'a' if 1.42 <= u < 1.5 else 'feliz' if 1.5 <= u < f1 + .15 else 'aberto'
+        if f0 <= u < f1: olho = 'meio' if u < f0 + .05 or u > f1 - .06 else 'feliz'
+        if (olho, boca) not in s.caras: s.caras[olho, boca] = Peca(s.rosto(olho, boca))
+        return s.caras[olho, boca]
     def aceno(s, t, q, c0):   # a vontade: dizer oi. Antecipa (desce um pouquinho), sobe, abre os dedos, balanca do cotovelo para a ponta, e volta
         u = t - c0; sobe = sm(.1, 1.02, u) * (1 - sm(3.0, 3.75, u)); ante = math.exp(-((u - .08) / .09) ** 2) + .6 * math.exp(-((u - 2.95) / .1) ** 2); ba = sm(.95, 1.25, u) * (1 - sm(2.6, 2.95, u)); f = 2 * math.pi * 1.9; b0, b1 = [math.sin(f * (u - .95 - k)) * ba for k in (0, .085)]
         un = lambda v: v / np.linalg.norm(v); mix = lambda v, w, m: un(un(v) * (1 - m) + un(w) * m) * np.linalg.norm(v); br, an, mo = q['cotoveloD'] - q['ombroD'], q['pulsoD'] - q['cotoveloD'], q['pontaD'] - q['pulsoD']; fora = np.array([.87, 0, -.42]); cima = np.array([0, 1., 0]); fr = np.array([0, 0, 1.])
         lev = sm(.0, .85, sobe); q['ombroD'] = q['ombroD'] + cima * (16 * sobe - 5 * ante) + fora * -4 * sobe; q['cotoveloD'] = q['ombroD'] + mix(br, fora * (.84 + .03 * b0) - cima * (.58 - .03 * b0) + fr * .16, lev); g_ = -.10 + .27 * b0; m2 = sm(.1, 1., sobe); via = fora * .9 + cima * .1 + fr * .5; alvo = fora * math.sin(g_ + .42) + cima * math.cos(g_ + .42) + fr * .12; an2 = mix(an, via, min(m2 * 2, 1.)) if m2 < .5 else mix(via * np.linalg.norm(an), alvo, m2 * 2 - 1)
         q['pulsoD'] = q['cotoveloD'] + un(an2) * np.linalg.norm(an); q['pontaD'] = q['pulsoD'] + mix(mo, un(an2) + fora * (.24 * b1 - .12 * sobe), min(m2 * 1.6, 1.)); abre = [sm(.62 + .06 * i, 1.02 + .06 * i, u) * (1 - sm(2.75 + .04 * i, 3.2 + .04 * i, u)) for i in range(5)]; de = {}
-        for i, (k, le) in enumerate(dict(polegar=16, indicador=7, medio=1, anelar=-6, minimo=-15).items()): de[k] = (.72 * (1 - abre[i]) + .07 + .07 * math.sin(f * (u - .95) - .5 * i - .8) * ba, le * (1 - abre[i]) + 2.5 * math.sin(f * (u - .95) - .5 * i) * ba)
-        s.gesto = dict(gira=sm(.46, .8, u) * (1 - sm(3.12, 3.42, u)), dedos=de, cab=4.5 * sobe + .8 * b0, tronco=-1.6 * sobe + .3 * b0 + .8 * ante, sorri=1.3 < u < 2.55); return q
+        for i, (k, le) in enumerate(dict(polegar=6, indicador=3, medio=0, anelar=-2, minimo=-5).items()): de[k] = (.25 * (1 - abre[i]) + .05 + .06 * math.sin(f * (u - .95) - .5 * i - .8) * ba, le * (1 - abre[i]) - le * 1.1 * abre[i] + 2.5 * math.sin(f * (u - .95) - .5 * i) * ba)
+        s.gesto = dict(gira=float(np.clip((u - .44) / .36, 0, 1) * (1 - np.clip((u - 3.06) / .36, 0, 1))), dedos=de, cab=4.5 * sobe + .8 * b0, tronco=-1.6 * sobe + .3 * b0 + .8 * ante); return q
     def veste(s, t):
         q = {k: s.quando(x, t).copy() for k, x in s.q3.items()}; s.gesto = None; pa = sm(4.6, 5.2, t); res = pa * (1 - math.cos(2 * math.pi * (t - 4.6) / 3.2)) / 2
         for k in q:
@@ -76,16 +85,16 @@ class Vestida(Modelo):
         c_ = G(s.cab) + ge['cab'] + db[3] * 0
         def cab(p, f=0., so=0.): q = p.copy(); q[..., 0] += so; q[..., 0] += gi * .25 * np.exp(-((p[..., 1] - 230) / 150) ** 2) * f; q = giro(q, J['cabeca'], (c_ - tr_) * .75); q = giro(q, J['pescoco'], (c_ - tr_) * .25); g = J['pescoco']; b = corpo(np.stack([g, g + [0, -40]])); an = math.atan2(*(b[1] - b[0])); c, s_ = math.cos(an - math.pi), math.sin(an - math.pi); d = q - g; return b[0] + e * np.stack([d[..., 0] * c + d[..., 1] * s_, -d[..., 0] * s_ + d[..., 1] * c], -1)
         fio = lambda p, a, b: sm(a, b, p[..., 1]) ** 1.3; F = {}
-        F['costas'] = lambda p: cab(p, .2, fio(p, 250, 620) * (w('cabelo') + 2.5 * np.sin(t * 1.9 + p[..., 0] / 60 + p[..., 1] / 110))) + [0, 1] * (fio(p, 300, 620) * w('sobe'))[..., None] * e; F['cabeca'] = F['fecha'] = lambda p: cab(p, 1., fio(p, 330, 500) * (w('mecha') * .7 + 1.2 * np.sin(t * 2 + p[..., 0] / 70)))
+        F['costas'] = lambda p: cab(p, .2, fio(p, 250, 620) * (w('cabelo') + 2.5 * np.sin(t * 1.9 + p[..., 0] / 60 + p[..., 1] / 110))) + [0, 1] * (fio(p, 300, 620) * w('sobe'))[..., None] * e; F['cabeca'] = lambda p: cab(p, 1., fio(p, 330, 500) * (w('mecha') * .7 + 1.2 * np.sin(t * 2 + p[..., 0] / 70)))
         F['tronco'] = F['gola'] = corpo; F['pescoco'] = lambda p: (lambda h: corpo(p) * (1 - h) + cab(p) * h)(sm(425, 345, p[..., 1])[..., None])
         for l in 'DE': F['braco' + l] = (lambda l: lambda p: cadeia(p, ['ombro' + l, 'cotovelo' + l, 'pulso' + l, 'ponta' + l], (40, 12), ((.62, 1.12), (.62, 1.12), (.8, 1.08))))(l); F['perna' + l] = (lambda l: lambda p: cadeia(p, ['quadril' + l, 'joelho' + l, 'torno' + l, 'bola' + l, 'dedos' + l], (42, 20, 9), ((.62, 1.06), (.62, 1.06), (.72, 1.12), (.7, 1.12))))(l)
         def saia(p):   # presa na bacia; a barra vai com as coxas
             y = p[..., 1]; h = sm(700, 935, y); u = sm(650, 920, p[..., 0]); m = {l: F['perna' + l](np.array([[J['quadril' + l][0], 925.]]))[0] - (base + e * (np.array([J['quadril' + l][0], 925.]) - J['bacia'])) for l in 'DE'}; b = base + e * (giro(p, J['bacia'], db[0] * .6 * sm(860, 660, y)) - J['bacia']); return b + (h * (1 - u))[..., None] * m['E'] * [.7, .55] + (h * u)[..., None] * m['D'] * [.7, .55] + np.stack([h * (w('saia') + 1.2 * np.sin(t * 2.2 + p[..., 0] / 50)), 0 * h], -1)
-        F['saia'] = saia; F['mangaD'] = F['maoD'] = F['bracoD']; gi_ = ge['gira']   # a mao gira no pulso: fica de perfil um instante e mostra o outro lado
-        if gi_ > 0:
-            v_ = Q['pontaD'] - Q['pulsoD']; ru = math.atan2(v_[0], -v_[1]); la = -math.cos(math.pi * gi_); F['palmaD'] = lambda p: MA.palma(p, Q['pulsoD'], ru, e, ge['dedos'], s.dono, max(la, .42))
-            vira = max(math.cos(math.pi * gi_), .42); a_ = v_ / np.hypot(*v_); F['maoD'] = lambda p: (lambda r: r - np.outer((r - Q['pulsoD']) @ [-a_[1], a_[0]] * (1 - vira), [-a_[1], a_[0]]))(F['bracoD'](p))
-        s.mao = 'palmaD' if gi_ > .5 else 'maoD'; return F, Q, e
+        F['saia'] = saia; F['mangaD'] = F['maoD'] = F['bracoD']; gi_ = ge['gira']
+        v_ = Q['pontaD'] - Q['pulsoD']; ru = math.atan2(v_[0], -v_[1]); n = min(int(gi_ * 6) + 1, 6) if gi_ > 0 else 0; s.mao = f'gira{n}' if n > 1 else 'maoD'   # a mao da a volta trocando de desenho
+        if n == 6: F['gira6'] = lambda p: MA.palma(p, Q['pulsoD'], ru, e, ge['dedos'], s.dono)
+        elif n > 1: F[s.mao] = lambda p: MA.poe(p, n, Q['pulsoD'], ru, e)
+        return F, Q, e
 ORD = ('costas', 'bracoE', 'pernaE', 'pernaD', 'saia', 'gola', 'pescoco', 'tronco', 'mao', 'mangaD', 'cabeca')
 LIG = [('bacia', 'lombar'), ('lombar', 'cintura'), ('cintura', 'peito'), ('peito', 'pescoco'), ('pescoco', 'cabeca'), ('pescoco', 'ombroD'), ('pescoco', 'ombroE'), ('bacia', 'quadrilD'), ('bacia', 'quadrilE')] + [(a + l, b + l) for l in 'DE' for a, b in (('ombro', 'cotovelo'), ('cotovelo', 'pulso'), ('pulso', 'ponta'), ('quadril', 'joelho'), ('joelho', 'torno'), ('torno', 'bola'), ('bola', 'dedos'))]
 def filme(arq, sai, fotos=None, FPS=60, oi=5.3, dur=10.2):
@@ -102,7 +111,7 @@ def filme(arq, sai, fotos=None, FPS=60, oi=5.3, dur=10.2):
             else: cv.translate(ox, oy); cv.scale(z, z)
             for l in 'DE': p = m.quando(m.pes[l], t); h = max(m.quando(m.alto_pe[l], t), 0); cv.drawOval(skia.Rect.MakeXYWH(float(p[0] - 125 * e), float(p[1] - 8 * e), 175 * e, 38 * e), skia.Paint(Color=skia.Color(8, 8, 16, int(125 / (1 + h / 22))), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9)))
             if lado: cv.saveLayerAlpha(None, 80)
-            for k in (ORD if not m.gesto else [x for x in ORD if x not in ('mao', 'mangaD')] + ['mao', 'mangaD']): s_ = m.mao if k == 'mao' else 'fecha' if k == 'cabeca' and (any(0 <= t - b < .12 for b in (1.3, 4.6, 9.4)) or (m.gesto or {}).get('sorri')) else k; m.P[s_].desenha(cv, F[s_](m.P[s_].p))
+            for k in (ORD if not m.gesto else [x for x in ORD if x not in ('mao', 'mangaD')] + ['mao', 'mangaD']): s_ = m.mao if k == 'mao' else k; pc = m.cara(t) if k == 'cabeca' else m.P[s_]; pc.desenha(cv, F[s_](pc.p))
             if lado:
                 cv.restore()
                 for a, b in LIG: cv.drawLine(*map(float, (*Q[a], *Q[b])), skia.Paint(AntiAlias=True, Color=skia.Color(120, 225, 255), StrokeWidth=7, StrokeCap=skia.Paint.kRound_Cap)); [cv.drawCircle(float(q[0]), float(q[1]), 10, skia.Paint(AntiAlias=True, Color=skia.Color(255, 190, 90))) for q in (Q[a], Q[b])]
