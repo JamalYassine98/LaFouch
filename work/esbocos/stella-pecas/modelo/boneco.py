@@ -39,3 +39,11 @@ def cena(P, G, q, r=(560, 330, 1560, 902)):   # o quarto, com ela dentro: a mesa
                     o = tuple(int(v * 16) for v in na(p)); rr = int((ra * FOCO / np.linalg.norm(p - CAM) * K + ext) * 16); cv2.circle(c_, o, rr, tuple(v * (.4 if ext else 1) for v in cor), -1, cv2.LINE_AA, 4); cv2.circle(a, o, rr, 255, -1, cv2.LINE_AA, 4)
         a = (a / 255.)[..., None] * (1 - (mesa if sob else 0)) * (1 - (enc if atras_enc else 0)); f = f * (1 - a) + c_ * a
     return f.clip(0, 255).astype(np.uint8)
+def guias(poses, pasta):   # uma imagem 16:9 por pose, no quarto como ele esta naquela hora: serve de guia para a pintura dela
+    d = np.load(poses); Q = U * .73; q = S.Quarto(); q.acomoda('copo', 'Stella', 'as cores para desenhar', na_mesa=True); ix = [0] + list(range(2, len(d['q']) - 3)); L = [(d['P'][i] * Q, d['G'][i]) for i in ix]
+    g = np.load(A / 'gravacoes/reto.npz'); p = g['posed_joints'][69].astype(float); h = np.radians(108); R = np.array([[np.cos(h), 0, np.sin(h)], [0, 1, 0], [-np.sin(h), 0, np.cos(h)]]); L.append((((p - p[0] * [1, 0, 1]) @ R.T) * Q + [1.02, 0, -.775], R @ g['global_rot_mats'][69][6])); L.append((d['P'][-1] * Q, d['G'][-1])); vazio = {}
+    for k, (P, G) in enumerate(L):
+        if k == 3: q.muda('cadeira', 'Stella', 'empurrou a mesa', z=float(d['recua']))
+        r = VISTA[k > 9]; cv2.imwrite('%s/guia-%02d.jpg' % (pasta, k + 1), cv2.resize(cena(P, G, q, r), (1600, 900), interpolation=cv2.INTER_AREA), [1, 90])
+VISTA = [(560, 339, 1560, 902), (444, 250, 1604, 902)]   # perto (na mesa) e longe (o caminho e a janela)
+if __name__ == '__main__': guias(sys.argv[1], sys.argv[2])
