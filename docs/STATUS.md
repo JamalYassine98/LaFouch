@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: caminhar e correr | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
