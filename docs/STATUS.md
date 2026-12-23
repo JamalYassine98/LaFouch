@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: ela mesma nas 12 poses de levantar e ir a janela | work/esbocos/stella-pecas/modelo/boneco.py |
 
 ## Fila
 

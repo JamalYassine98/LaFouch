@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: ela mesma nas 12 poses de levantar e ir a janela",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/boneco.py"
+ ],
  "ultimas": [
   {
    "t": 1798027964.2539268,
