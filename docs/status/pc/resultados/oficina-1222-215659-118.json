@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1222-215659-118",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "b60c492e6c52acb8bcf3c11c43c1b9304c110ee4",
  "ramo": "pc/oficina/oficina-1222-215659-118",
  "pedido_em": "2026-12-22 21:56:59",
+ "commit": "b60c492e6c52acb8bcf3c11c43c1b9304c110ee4",
  "comeco": "2026-12-22 21:57:16",
- "onde": "pc",
  "argus": [
   "oficina-1222-215659-118"
  ],
@@ -17,9 +18,18 @@
  "motores": {
   "oficina-1222-215659-118": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: As duas rodaram, senhor, mas só uma ficou completa.\n\n- **Levanta:** 240 de 240 quadros com a Stella. A silhueta foi salva e enviada.\n- **Estrelas:** só 62 de 240. A marcação de pontos da cena para nos quadros a partir do 62 não existe, então o programa deixou esse trecho vazio. Não mexi no arquivo de pontos: isso precisa de quem marca os pontos (o senhor ou o olho TRAÇO).\n\n**O que o senhor precisa decidir:** quer que eu peça ao TRAÇO para marcar os pontos das estrelas a partir do quadro 62? E quer que eu investigue por que a levanta deu 101 quadros no pedido anterior e agora deu 240, com o mesmo nome de cena?\n\n— TÉCNICO: O olho OFICINA (haiku) confirmou no código que `levanta` e `estrelas` são aceitos, e rodou os dois com o Python da ferramenta see-through.\n- **Levanta:** `saida 0`, com 240 quadros. `silhueta-levanta.npz` com 3.854.908 bytes, commit `7a0b99f42`.\n- **Estrelas:** `saida 0`, com 62 quadros. `silhueta-estrelas.npz` com 1.180.467 bytes, commit `f7794097f`.\n- **Causa das estrelas, conferida:** `pontos.json` tem `cortes: [62]` na cena, mas só 4 entradas de quadros, do 0 ao 56. Sem pontos a partir do 62, o programa deixa o trecho vazio.\n- **Inconsistência não resolvida:** a levanta de 214049 deu 101 quadros com o mesmo nome. Agora deu 240. Não consigo explicar só com o que li. Pode ser `pontos.json` ter mudado entre um pedido e outro (o `git merge` de origin/main trouxe mudanças nos pedidos recentes). Não verifiquei isso.\n- **Logs:** o `segue.log` é reescrito a cada rodada. Cada commit guardou só o log daquela rodada.\n- **Conferência:** `confere.py parte` gravou \"subir\" pelo motivo de sempre: os números não estavam na fonte. Confirmei tamanhos e quadros com `ls -l` e com o `pontos.json`; não rodei de novo no motor de cima.\n- **Não testado:** se as máscaras ficaram certas. Ninguém olhou.\n- **Não feito:** nenhuma alteração em `pontos.json`, nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
  "fim": "2026-12-22 21:59:56",
- "motivo": "a conferência não passou: número sem fonte (1.180, 3.854): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: número sem fonte (1.180, 3.854): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 3.759438565,
+ "tokens": {
+  "input_tokens": 24,
+  "cache_creation_input_tokens": 65510,
+  "cache_read_input_tokens": 1672415,
+  "output_tokens": 101,
+  "falas": 12
+ },
+ "voltas": 5,
+ "minutos": 2.5
 }
