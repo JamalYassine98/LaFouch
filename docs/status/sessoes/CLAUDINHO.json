@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: tirar o livro duplicado da pintura da mao",
+ "arquivos": [
+  "work/esbocos/stella-pecas/desenhos/cenarios/pega-mao.png"
+ ],
  "ultimas": [
   {
    "t": 1797984512.5940053,

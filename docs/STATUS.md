@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: tirar o livro duplicado da pintura da mao | work/esbocos/stella-pecas/desenhos/cenarios/pega-mao.png |
 
 ## Fila
 
