@@ -6,7 +6,7 @@ import cv2, numpy as np, pathlib, math
 from ossos_modelo import J, sm, giro, f32
 A = pathlib.Path(__file__).parent
 X6, Y6 = 1696, 340; DEDOS = dict(indicador=[(607, 352), (597, 250), (594, 180), (586, 82)], medio=[(685, 347), (686, 232), (688, 143), (692, 46)], anelar=[(752, 357), (760, 260), (768, 180), (776, 90)], minimo=[(812, 392), (832, 328), (846, 277), (864, 202)], polegar=[(585, 545), (540, 480), (520, 408), (465, 335)]); DEDOS = {k: np.array(v, float) + [X6, Y6] for k, v in DEDOS.items()}
-ESC = 118 / 693; PULSOS = {2: (768, 1078), 3: (1172, 1078), 4: (1568, 1078), 5: (1921, 1078), 6: (2392, 1078)}; PULSO = np.array(PULSOS[6], float)   # gira.png: a mesma mao dando a volta, do dorso (2) a palma (6)
+ESC = 118 / 693; PULSOS = {2: (768, 1078), 3: (1172, 1078), 4: (1568, 1078), 5: (1921, 1078), 6: (2392, 1078), 'solta': (1055, 634)}; TAM = {'solta': 1.2}; PULSO = np.array(PULSOS[6], float)   # gira.png: a mesma mao dando a volta, do dorso (2) a palma (6) · solta = a palma relaxada, dedos curvos (palmas.png)
 def dono(p):   # de quem e cada ponto da palma: o dedo mais perto, so depois da base dele
     W = {}; d = {}
     for k, q in DEDOS.items():
@@ -25,12 +25,13 @@ def palma(p, onde, rumo, tam, a, W):
         x = giro(x, q[0], le); r = r + (x - p) * w
     d = (r - PULSO) * ESC * tam; c, s = math.cos(rumo), math.sin(rumo); return onde + np.stack([d[..., 0] * c - d[..., 1] * s, d[..., 0] * s + d[..., 1] * c], -1)
 def poe(p, n, onde, rumo, tam):   # um dos desenhos da volta, no pulso, apontando para onde a mao vai
-    d = (p - np.array(PULSOS[n], float)) * ESC * tam; c, s = math.cos(rumo), math.sin(rumo); return onde + np.stack([d[..., 0] * c - d[..., 1] * s, d[..., 0] * s + d[..., 1] * c], -1)
+    d = (p - np.array(PULSOS[n], float)) * ESC * tam * TAM.get(n, 1.); c, s = math.cos(rumo), math.sin(rumo); return onde + np.stack([d[..., 0] * c - d[..., 1] * s, d[..., 0] * s + d[..., 1] * c], -1)
 if __name__ == '__main__':
     import partes as T
     o = {}
     for n, (x, y, c, a) in enumerate(T.recorta(cv2.imread(str(A / 'gira.png')), 6), 1):
         if n == 1: continue
         yy = np.mgrid[:a.shape[0], :a.shape[1]][0] + y; G_ = np.zeros((1300, 2720, 4), np.uint8); a = a * (1 - sm(1066, 1071, yy)); h, w = a.shape; G_[y:y + h, x:x + w] = np.dstack([c, a * 255]).clip(0, 255)[:1300 - y, :2720 - x]; o[f'gira{n}'] = G_
-    G = np.load(A / 'frente34.npz'); q = G['bracoD'].copy(); u = J['pontaD'] - J['pulsoD']; u /= np.linalg.norm(u); yy, xx = np.mgrid[:q.shape[0], :q.shape[1]].astype(f32); s_ = (xx - J['pulsoD'][0]) * u[0] + (yy - J['pulsoD'][1]) * u[1]; mao = q.copy(); mao[..., 3] = (q[..., 3] * sm(-9, -5, s_)).astype(np.uint8); q[..., 3] = (q[..., 3] * (1 - sm(4, 8, s_))).astype(np.uint8); o['mangaD'] = q; o['maoD'] = mao   # a manga de um lado, a mao pintada do outro
+    x0, x1, y1 = 840, 1260, 760; x, y, c, a = T.recorta(cv2.imread(str(A / 'palmas.png'))[:y1, x0:x1], 1)[0]; yy = np.mgrid[:a.shape[0], :a.shape[1]][0] + y; a = a * (1 - sm(624, 629, yy)); G_ = np.zeros((1300, 2720, 4), np.uint8); h, w = a.shape; G_[y:y + h, x0 + x:x0 + x + w] = np.dstack([c, a * 255]).clip(0, 255); o['solta'] = G_
+    G = np.load(A / 'frente34.npz'); q = G['bracoD'].copy(); u = J['pontaD'] - J['pulsoD']; u /= np.linalg.norm(u); yy, xx = np.mgrid[:q.shape[0], :q.shape[1]].astype(f32); s_ = (xx - J['pulsoD'][0]) * u[0] + (yy - J['pulsoD'][1]) * u[1]; q[..., 3] = (q[..., 3] * sm(3, 7, s_)).astype(np.uint8); o['maoD'] = q   # a mao pendurada, do braco pintado
     np.savez_compressed(A / 'maos.npz', **o); print({k: v.shape for k, v in o.items()})

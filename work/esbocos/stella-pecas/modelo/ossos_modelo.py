@@ -8,7 +8,7 @@ def giro(p, c, g):   # cada ponto gira o quanto lhe cabe em volta da junta: dobr
 class Peca:
     def __init__(s, img, passo=14):
         a = img[..., 3]; ys, xs = np.where(a > 4); s.x0, s.y0, x1, y1 = xs.min() - 2, ys.min() - 2, xs.max() + 3, ys.max() + 3; q = img[s.y0:y1, s.x0:x1].astype(f32); q[..., :3] *= q[..., 3:] / 255
-        s.im = skia.Image.fromarray(np.ascontiguousarray(q.clip(0, 255).astype(np.uint8)), skia.kBGRA_8888_ColorType)
+        s.im = skia.Image.fromarray(np.ascontiguousarray(q.clip(0, 255).astype(np.uint8)), skia.kBGRA_8888_ColorType, skia.AlphaType.kPremul_AlphaType)
         w, h = x1 - s.x0, y1 - s.y0; nx, ny = max(w // passo, 2), max(h // passo, 2); X, Y = np.meshgrid(np.linspace(0, w, nx + 1), np.linspace(0, h, ny + 1)); s.uv = np.stack([X, Y], -1).reshape(-1, 2); s.p = s.uv + [s.x0, s.y0]
         i = np.arange((nx + 1) * (ny + 1)).reshape(ny + 1, nx + 1); a_, b, c, d = i[:-1, :-1].ravel(), i[:-1, 1:].ravel(), i[1:, :-1].ravel(), i[1:, 1:].ravel(); s.tri = np.stack([a_, b, c, b, d, c], -1).ravel().tolist(); s.pts = [skia.Point(*map(float, v)) for v in s.uv]
         s.tinta = skia.Paint(AntiAlias=True, Shader=s.im.makeShader(skia.TileMode.kDecal, skia.TileMode.kDecal, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)))
