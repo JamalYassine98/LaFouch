@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: nitidez e lag da Oficina",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798062070.2354524,
+   "r": "Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)"
+  },
   {
    "t": 1798043403.2741868,
    "r": "Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados"
@@ -40,10 +42,6 @@
   {
    "t": 1798026453.4847853,
    "r": "Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono"
-  },
-  {
-   "t": 1798025147.3389134,
-   "r": "Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)"
   }
  ],
  "bateria": {

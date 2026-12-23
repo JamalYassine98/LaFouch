@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: nitidez e lag da Oficina | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 18:41 — CLAUDINHO: Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)
 - 23/12 13:30 — CLAUDINHO: Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados
 - 23/12 11:29 — CLAUDINHO: Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono
 - 23/12 11:19 — CLAUDINHO: Stella: costas retas erradas tiradas; nova do Flow espera o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 09:12 — CLAUDINHO: Stella: 12 poses de levantar e ir a janela no quarto vivo; esperando o dono
 - 23/12 09:04 — CLAUDINHO: Stella: o quarto completo com memoria e hitbox; esperando o dono
 - 23/12 08:47 — CLAUDINHO: Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono
-- 23/12 08:25 — CLAUDINHO: Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)
