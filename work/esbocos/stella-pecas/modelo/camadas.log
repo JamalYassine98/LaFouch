@@ -1,0 +1,18 @@
+=== 1024 ===
+livre na placa: 7075 de 8187 MiB
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "D:\LaFouch\Stella\ferramentas\pecas\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1075, in _bootstrap_inner
+    self.run()
+  File "D:\LaFouch\Stella\ferramentas\pecas\python\cpython-3.12-windows-x86_64-none\Lib\threading.py", line 1012, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\LaFouch\Stella\ferramentas\pecas\python\cpython-3.12-windows-x86_64-none\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "<frozen codecs>", line 322, in decode
+UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6 in position 8: invalid continuation byte
+D:\LaFouch\Stella\ferramentas\pecas\see-through\venv\Lib\site-packages\huggingface_hub\utils\_validators.py:206: UserWarning: The `local_dir_use_symlinks` argument is deprecated and ignored in `hf_hub_download`. Downloading to a local directory does not use symlinks anymore.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading pipeline components...:   0%|          | 0/5 [00:00<?, ?it/s]Loading pipeline components...: 100%|██████████| 5/5 [00:01<00:00,  2.83it/s]
+Blockswap enabled on cuda. UNet blocks will be swapped in/out of VRAM.

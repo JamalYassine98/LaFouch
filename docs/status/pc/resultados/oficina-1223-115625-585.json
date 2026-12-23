@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1223-115625-585": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui separar as camadas, senhor. O programa travou na primeira peça, a frente, às 11:57, e está parado há mais de 10 minutos sem avançar. Nenhuma camada ficou pronta e nada foi enviado.\n\n**O que o senhor precisa decidir:** pode fechar o programa travado no computador (o \"camadas.py frente\")? Eu não consigo ver nem encerrar processos daqui sem sua permissão, e um processo parado pode estar segurando a placa. Depois disso, eu corrijo o erro de leitura e tento de novo, lado por lado.\n\n— TÉCNICO: O olho OFICINA (haiku) fez o merge com o main sem conflito e listou os 8 lados. Rodou `camadas.py frente` e parou ali.\n- **Erro:** `UnicodeDecodeError: 'utf-8' codec can't decode byte 0xc6` na thread que lê a saída de um subprocesso. O `camadas.log` tem 1.223 bytes e não avança desde 11:57.\n- **Causa provável:** a leitura de uma saída com acentos em uma chamada de texto no caminho da see-through. Ainda não localizei a linha exata; o erro vem da biblioteca, não do `camadas.py` diretamente.\n- **Estado do processo:** não sei se ainda está vivo. O `ps` pediu aprovação nesta sessão, então não verifiquei.\n- **Por que não rodei de novo:** uma nova tentativa pode bater no mesmo erro e pode disputar a placa com um processo que talvez ainda esteja vivo.\n- **Não feito:** nenhum commit (o log ficou sem rastrear), nenhuma pasta `camadas/` criada, nenhuma pausa, nenhuma alteração em `pausa.json` ou `estado.json`, nenhum arquivo alterado.\n- **Plano:** a ordem não foi guardada como plano, porque não há commit de trabalho ainda. Guardo quando houver algo para commitar.",
+ "fim": "2026-12-23 12:08:00",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
