@@ -25,10 +25,10 @@ class Montada {
   fotos(r) { const { g, U } = this; g.useProgram(this.pr); g.bindVertexArray(this.quad); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.uniform2f(U.T, r.W, r.H); g.uniform2f(U.O, r.ox, r.oy) }
   /* as juntas do braço l (1: esquerdo dela; -1: direito, o mesmo no espelho): a conta uma vez por quadro */
   junta(l) { const { d, B } = this, g = this.pose[l > 0 ? 'E' : 'D'] || Braco.SOLTO, e = d.encaixe.mao, q = B.pose({ ...g, pulso: g.pulso - e.abre * (1 - g.solta), quina: g.quina + e.frente * (1 - g.solta) }), k = .138 / 328 * e.s, mk = q.mao.map((x, i) => i % 3 === 1 ? -x * k : x * k); q.dedos = MaoOssos.pele(g).map(([G, v]) => [J3.mul(mk, G), J3.ap(mk, v).map((x, i) => x + q.W[i])]); return q }
-  braco(l, q, r) {
+  braco(l, q, r, fundo) {
     const n = l > 0 ? 'E' : 'D', c = this.corpo, s = Math.sin(c.a), up = Math.pow(q.baixo, 6);
-    if (this.tem('braco' + n)) this.so_.tinta(this.mBraco, q.ossos, l, c, r, { textura: this.manga, linha: LINHA, h: [1.8, 1.2], folga: [s * l < 0 ? 34 * Math.max(0, 1 - 2.2 * Math.abs(s)) : 34, -22 * up] });
-    if (this.tem('mao' + n)) this.so_.tinta(this.mMao, q.dedos, l, c, r, { pele: this.d.pele, linha: this.d.pele.linha, h: [1.5, 1.4], folga: [0, -22 * up] })
+    if (this.tem('braco' + n)) this.so_.tinta(this.mBraco, q.ossos, l, c, r, { textura: this.manga, linha: LINHA, h: [1.8, 1.2], fundo, folga: [s * l < 0 ? 34 * Math.max(0, 1 - 2.2 * Math.abs(s)) : 34, -22 * up] });
+    if (this.tem('mao' + n)) this.so_.tinta(this.mMao, q.dedos, l, c, r, { pele: this.d.pele, linha: this.d.pele.linha, h: [1.5, 1.4], fundo, folga: [0, -22 * up] })
   }
   desenha(ox, oy, W, H) {
     const { cv, g, U, d, telaCabelo: T } = this, C = this.corpo, { cabeca: K, saia: S, blusa: B } = d.encaixe, sn = Math.sin(C.a), cs = Math.cos(C.a), t = ((C.a * 180 / Math.PI) % 360 + 360) % 360, r = { ox, oy, W, H, M, ALTO, INC }, bra = [1, -1].map(l => this.junta(l)), cabelo = f => { if (this.tem('cabeca')) T.desenha((ox - K.z * M * sn) / K.s, (oy + (ALTO - K.y) * M) / K.s, W / K.s, H / K.s, f, K.s / 600) };
@@ -37,7 +37,7 @@ class Montada {
     cabelo(0); if (this.tem('blusa')) { this.fotos(r); g.disable(g.DEPTH_TEST); g.uniform2f(U.c, .004, 2); blusa('gola') } cabelo(1);   /* ela veste a roupa: o fundo da gola, o pescoço dentro dela, a frente da gola por cima */
     g.enable(g.DEPTH_TEST); if (this.tem('saia')) this.telaSaia.desenha((ox - S.z * M * sn) / S.s, (oy + (ALTO - S.y) * M) / S.s - this.saia.o.V0, W / S.s, H / S.s, S.s / 600); g.enable(g.DEPTH_TEST); this.braco(1, bra[0], r); this.braco(-1, bra[1], r);
     if (this.tem('blusa')) { this.fotos(r); for (const v of [0, 1]) { g.depthMask(!v); g.uniform2f(U.c, v ? .03 : .7, v ? .7 : 2); blusa('blusa') } g.depthMask(true) }   /* primeiro o miolo, depois a beirada macia: o fundo não vaza entre duas partes */
-    if (!this.so) { g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); this.braco(1, bra[0], r); this.braco(-1, bra[1], r); g.colorMask(true, true, true, true) } g.depthMask(false); cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
+    if (!this.so) { g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); this.braco(1, bra[0], r, 1); this.braco(-1, bra[1], r, 1); g.colorMask(true, true, true, true) } g.depthMask(false); cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
     g.bindVertexArray(null)
   }
 }

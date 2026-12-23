@@ -11,10 +11,11 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
     for (let i = 0; i < L; i++) for (let j = 0; j < C; j++) { const k = i * C + j; this.r.set(o.ponto(i, j), 3 * k); this.w[k] = i < o.presas ? 0 : 1; this.K[k] = o.memoria(i) }
     this.p.set(this.r); this.q.set(this.r); this.alvo.set(this.r);
     /* fios: [a, b, menor, maior, quanto cede]. Em pe quase nao estica; de lado abre e fecha */
-    const F = this.F = [], f = o.fios, dist = (a, b) => Math.hypot(this.r[3 * a] - this.r[3 * b], this.r[3 * a + 1] - this.r[3 * b + 1], this.r[3 * a + 2] - this.r[3 * b + 2]), tem = j => this.fecha || j < C, em = (i, j) => i * C + j % C, fio = (a, b, [x, y, c]) => { if (this.w[a] + this.w[b]) { const l = dist(a, b); F.push([a, b, l * x, l * y, c]) } };
+    const F = [], f = o.fios, dist = (a, b) => Math.hypot(this.r[3 * a] - this.r[3 * b], this.r[3 * a + 1] - this.r[3 * b + 1], this.r[3 * a + 2] - this.r[3 * b + 2]), tem = j => this.fecha || j < C, em = (i, j) => i * C + j % C, fio = (a, b, [x, y, c]) => { if (this.w[a] + this.w[b]) { const l = dist(a, b); F.push([a, b, l * x, l * y, c]) } };
     for (let i = 0; i < L; i++) for (let j = 0; j < C; j++) { const k = em(i, j);
       if (i < L - 1) { fio(k, k + C, f.pe); if (tem(j + 1)) { fio(k, em(i + 1, j + 1), f.cruz); fio(em(i, j + 1), k + C, f.cruz) } }
       if (tem(j + 1)) fio(k, em(i, j + 1), f.lado); if (tem(j + 2)) fio(k, em(i, j + 2), f.lado2); if (i < L - 2) fio(k, k + 2 * C, f.pe2) }
+    this.fa = Uint16Array.from(F, e => e[0]); this.fb = Uint16Array.from(F, e => e[1]); this.fc = Float64Array.from(F.flatMap(e => [e[2], e[3], e[4], this.w[e[0]] + this.w[e[1]]]));   /* menor, maior, quanto cede, peso das duas pontas */
     this.cint = { x: 0, y: 0, z: 0, a: 0, tomba: 0 }; this.o = o; this.junto = o.junto ? o.junto() : null; if (d.corte) { this.alvo.set(d.corte); for (let i = 0; i < 40; i++) this.passo(1 / 60, 3); this.v.fill(0) } else this.arruma();
   }
   arruma() {   /* o corte: acha a forma do molde que, com o peso do proprio tecido, cai exatamente como na pintura */
@@ -22,23 +23,24 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
   }
   mundo(x, y, z, c = this.cint) { const s = Math.sin(c.a), o = Math.cos(c.a), t = Math.sin(c.tomba), u = Math.cos(c.tomba), y1 = y * u - z * t, z1 = y * t + z * u; return [x * o - z1 * s + c.x, y1 + c.y, x * s + z1 * o + c.z] }
   passo(dt, freio = this.freia) {
-    const { p, q, v, w, n, C, F, alvo } = this, S = 10, h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, jt = this.junto ? [...this.junto] : null, ja = this.ja || jt;
+    const { p, q, v, w, n, fa, fb, fc, alvo } = this, nf = fa.length, S = 10, h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, jt = this.junto ? [...this.junto] : null, ja = this.ja || jt;
     for (let s = 1; s <= S; s++) {
       const f = s / S, c = this.cint = { x: ant.x + (at.x - ant.x) * f, y: ant.y + (at.y - ant.y) * f, z: ant.z + (at.z - ant.z) * f, a: ant.a + (at.a - ant.a) * f, tomba: ant.tomba + (at.tomba - ant.tomba) * f }; if (jt) this.junto = jt.map((x, i) => ja[i] + (x - ja[i]) * f);
-      const d = Math.exp(-freio * h);
-      for (let k = 0; k < n; k++) { const i = 3 * k, K = KK[k], m = this.mundo(alvo[i], alvo[i + 1], alvo[i + 2], c); q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
-        if (!w[k]) { p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] = m[2]; continue }
-        v[i] = (v[i] + (m[0] - p[i]) * K * h) * d; v[i + 1] = (v[i + 1] + this.g * h + (m[1] - p[i + 1]) * K * h) * d; v[i + 2] = (v[i + 2] + (m[2] - p[i + 2]) * K * h) * d; p[i] += v[i] * h; p[i + 1] += v[i + 1] * h; p[i + 2] += v[i + 2] * h }
-      for (let k = 0; k < 2; k++) for (const [a, b, mn, mx, ce] of F) { const i = 3 * a, j = 3 * b; let x = p[j] - p[i], y = p[j + 1] - p[i + 1], z = p[j + 2] - p[i + 2]; const l = Math.sqrt(x * x + y * y + z * z) || 1e-6, e = l < mn ? l - mn : l > mx ? l - mx : 0; if (!e) continue; const t = e / l / (w[a] + w[b] + ce / h / h); x *= t; y *= t; z *= t; p[i] += x * w[a]; p[i + 1] += y * w[a]; p[i + 2] += z * w[a]; p[j] -= x * w[b]; p[j + 1] -= y * w[b]; p[j + 2] -= z * w[b] }
+      const d = Math.exp(-freio * h), sa = Math.sin(c.a), ca = Math.cos(c.a), st = Math.sin(c.tomba), ct = Math.cos(c.tomba);
+      for (let k = 0; k < n; k++) { const i = 3 * k, K = KK[k], y1 = alvo[i + 1] * ct - alvo[i + 2] * st, z1 = alvo[i + 1] * st + alvo[i + 2] * ct, m0 = alvo[i] * ca - z1 * sa + c.x, m1 = y1 + c.y, m2 = alvo[i] * sa + z1 * ca + c.z; q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
+        if (!w[k]) { p[i] = m0; p[i + 1] = m1; p[i + 2] = m2; continue }
+        v[i] = (v[i] + (m0 - p[i]) * K * h) * d; v[i + 1] = (v[i + 1] + this.g * h + (m1 - p[i + 1]) * K * h) * d; v[i + 2] = (v[i + 2] + (m2 - p[i + 2]) * K * h) * d; p[i] += v[i] * h; p[i + 1] += v[i + 1] * h; p[i + 2] += v[i + 2] * h }
+      for (let k = 0; k < 2; k++) for (let u = 0; u < nf; u++) { const a = fa[u], b = fb[u], i = 3 * a, j = 3 * b, mn = fc[4 * u], mx = fc[4 * u + 1]; let x = p[j] - p[i], y = p[j + 1] - p[i + 1], z = p[j + 2] - p[i + 2]; const l2 = x * x + y * y + z * z; if (l2 >= mn * mn && l2 <= mx * mx) continue; const l = Math.sqrt(l2) || 1e-6, e = l < mn ? l - mn : l - mx, t = e / l / (fc[4 * u + 3] + fc[4 * u + 2] / h / h); x *= t; y *= t; z *= t; p[i] += x * w[a]; p[i + 1] += y * w[a]; p[i + 2] += z * w[a]; p[j] -= x * w[b]; p[j + 1] -= y * w[b]; p[j + 2] -= z * w[b] }
       this.bate(); for (let i = 0; i < n * 3; i++) v[i] = (p[i] - q[i]) / h;
     }
     this.cint = at; this.ant = at; this.junto = this.ja = jt;
   }
   bate() {   /* a hitbox de dentro: bolas achatadas [x, y, z, rx, ry, rz, giro] e capsulas [x, y, z, x, y, z, r, r] */
     const { p, w, n } = this, { bolas, caps } = this.o.corpo(this);
+    const O6 = bolas.map(O => [...O.slice(0, 6), Math.sin(O[6]), Math.cos(O[6])]), G = caps.map(g => { const a = [g[3] - g[0], g[4] - g[1], g[5] - g[2]]; const r = Math.max(g[6], g[7]); return [...g, ...a, a[0] * a[0] + a[1] * a[1] + a[2] * a[2], ...[0, 1, 2].flatMap(e => [Math.min(g[e], g[e + 3]) - r, Math.max(g[e], g[e + 3]) + r])] });   /* no fim, a caixa em volta: longe dela nem se faz a conta */
     for (let k = 0; k < n; k++) { if (!w[k]) continue; const i = 3 * k;
-      for (const O of bolas) { const s = Math.sin(O[6]), o = Math.cos(O[6]); let x = p[i] - O[0], y = p[i + 1] - O[1], z = p[i + 2] - O[2], lx = x * o + z * s, lz = -x * s + z * o, e = Math.sqrt(lx * lx / O[3] / O[3] + y * y / O[4] / O[4] + lz * lz / O[5] / O[5]); if (e < 1) { const t = 1 / Math.max(e, .2); lx *= t; y *= t; lz *= t; p[i] = lx * o - lz * s + O[0]; p[i + 1] = y + O[1]; p[i + 2] = lx * s + lz * o + O[2]; this.roca(i) } }
-      for (const g of caps) { const ax = g[3] - g[0], ay = g[4] - g[1], az = g[5] - g[2]; let u = ((p[i] - g[0]) * ax + (p[i + 1] - g[1]) * ay + (p[i + 2] - g[2]) * az) / (ax * ax + ay * ay + az * az); u = u < 0 ? 0 : u > 1 ? 1 : u; const r = g[6] + (g[7] - g[6]) * u, X = p[i] - g[0] - ax * u, Y = p[i + 1] - g[1] - ay * u, Z = p[i + 2] - g[2] - az * u, l = Math.sqrt(X * X + Y * Y + Z * Z) || 1; if (l < r) { const t = r / l - 1; p[i] += X * t; p[i + 1] += Y * t; p[i + 2] += Z * t; this.roca(i) } } }
+      for (let b = 0; b < O6.length; b++) { const O = O6[b], s = O[6], o = O[7]; let x = p[i] - O[0], y = p[i + 1] - O[1], z = p[i + 2] - O[2], lx = x * o + z * s, lz = -x * s + z * o; const e2 = lx * lx / O[3] / O[3] + y * y / O[4] / O[4] + lz * lz / O[5] / O[5]; if (e2 < 1) { const t = 1 / Math.max(Math.sqrt(e2), .2); lx *= t; y *= t; lz *= t; p[i] = lx * o - lz * s + O[0]; p[i + 1] = y + O[1]; p[i + 2] = lx * s + lz * o + O[2]; this.roca(i) } }
+      for (let b = 0; b < G.length; b++) { const g = G[b]; if (p[i] < g[12] || p[i] > g[13] || p[i + 1] < g[14] || p[i + 1] > g[15] || p[i + 2] < g[16] || p[i + 2] > g[17]) continue; const ax = g[8], ay = g[9], az = g[10]; let u = ((p[i] - g[0]) * ax + (p[i + 1] - g[1]) * ay + (p[i + 2] - g[2]) * az) / g[11]; u = u < 0 ? 0 : u > 1 ? 1 : u; const r = g[6] + (g[7] - g[6]) * u, X = p[i] - g[0] - ax * u, Y = p[i + 1] - g[1] - ay * u, Z = p[i + 2] - g[2] - az * u, l2 = X * X + Y * Y + Z * Z; if (l2 < r * r) { const t = r / (Math.sqrt(l2) || 1) - 1; p[i] += X * t; p[i + 1] += Y * t; p[i + 2] += Z * t; this.roca(i) } } }
   }
   roca(i) { const { p, q } = this; for (let e = 0; e < 3; e++) p[i + e] -= (p[i + e] - q[i + e]) * .25 }   /* atrito do pano na pele */
 }
