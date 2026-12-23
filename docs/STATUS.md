@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o nosso proprio movimento - fichas dos desenhos de andar e virar | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
