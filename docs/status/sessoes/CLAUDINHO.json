@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: braco com ligamentos (cotovelo dobradica, pulso com limite) e o aceno gravado",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797995627.2351892,
+   "r": "Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono"
+  },
   {
    "t": 1797994026.1042469,
    "r": "Stella: mao que gira e rosto com pecas pintadas; esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797985709.1770856,
    "r": "Pinturas da Stella segurando o livro de cima e o da pilha"
-  },
-  {
-   "t": 1797985426.9059525,
-   "r": "Pinturas da Stella pegando livro em cima da estante e na pilha"
   }
  ],
  "bateria": {

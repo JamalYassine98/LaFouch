@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: braco com ligamentos (cotovelo dobradica, pulso com limite) e o aceno gravado | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 00:13 — CLAUDINHO: Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono
 - 22/12 23:47 — CLAUDINHO: Stella: mao que gira e rosto com pecas pintadas; esperando o dono
 - 22/12 23:35 — CLAUDINHO: Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto
 - 22/12 23:27 — CLAUDINHO: Stella: modelo camada 2 pronta; proxima = maos com dedos
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 22:07 — CLAUDINHO: Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)
 - 22/12 21:51 — CLAUDINHO: Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais
 - 22/12 21:28 — CLAUDINHO: Pinturas da Stella segurando o livro de cima e o da pilha
-- 22/12 21:23 — CLAUDINHO: Pinturas da Stella pegando livro em cima da estante e na pilha
