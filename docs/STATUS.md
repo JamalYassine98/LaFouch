@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a hitbox do corpo inteiro | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
