@@ -46,7 +46,7 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
 }
 /* A SAIA */
 const saia = d => { const V0 = 25, H = (d.alto - 22 - V0 - .21 * 180) / DEITA, L = 15, C = 60, de = (a, h) => { const t = Math.max(.06, Math.min(.93, (V0 + h * DEITA) / d.alto)) * (a.length - 1), i = Math.floor(t), f = t - i; return a[i] * (1 - f) + a[Math.min(i + 1, a.length - 1)] * f };   /* a barra e da forma, nao da pintura: por isso ela nunca se rasga ao girar */
-  return { L, C, fecha: true, freia: 1.4, metro: 1342, sobe: .21, deita: DEITA, V0, presas: 2, memoria: () => 60, junto: () => [0, 0], fios: { pe: [.995, 1.004, 0], cruz: [.82, 1.16, 2e-7], lado: [.72, 1.22, 1e-7], lado2: [.80, 1.3, 6e-7], pe2: [.965, 1.01, 5e-7] },
+  return { L, C, fecha: true, freia: 1.4, metro: 1342, sobe: .21, deita: DEITA, V0, presas: 2, memoria: i => 230 - 90 * i / (L - 1), junto: () => [0, 0], fios: { pe: [.995, 1.004, 0], cruz: [.82, 1.16, 2e-7], lado: [.72, 1.22, 1e-7], lado2: [.80, 1.3, 6e-7], pe2: [.965, 1.01, 5e-7] },
     ponto(i, j) { const h = i < 2 ? i * 42 : 42 + (H - 42) * (i - 1) / (L - 2), f = j / C * 2 * Math.PI, s = Math.cos(f); return [Math.sin(f) * de(d.a, h) * .985, h - (i === L - 1 ? (j % 3) * 5 : 0), s * de(s > 0 ? d.frente : d.atras, h) * .985] },
     corpo(P) { const caps = [1, -1].map((l, i) => { const g = P.junto[i], A = P.mundo(l * 82, 150, 2), B = P.mundo(l * 74, 150 + Math.cos(g) * 400, 2 + Math.sin(g) * 400); return [...A, ...B, 72, 58] }), O = P.mundo(0, 105, 4); return { bolas: [[...O, 150, 120, 112, P.cint.a]], caps: P.bracos ? [...caps, ...P.bracos] : caps } } } };
 class Tela {   /* a pintura por cima do tecido: UMA só, enrolada na volta inteira e presa nele; as pregas giram com a saia */
