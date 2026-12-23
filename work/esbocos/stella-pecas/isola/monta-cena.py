@@ -3,7 +3,7 @@ Um lugar so para todas: o tamanho vem da camera do quarto (pontas.py); a cena di
 import cv2, numpy as np, subprocess, sys, pathlib
 from pontas import chao, tela, D, A, ALTURA
 from luz import Luz
-nome = sys.argv[1]; FONTE = {'cadeira': 'janela'}.get(nome, nome); Z = np.load(D / 'quarto/pecas.npz'); S = np.load(A / ('silhueta-%s.npz' % FONTE))['s']; N = len(S); f32 = np.float32
+nome = sys.argv[1]; Z = np.load(D / 'quarto/pecas.npz'); S = np.load(A / ('silhueta-%s.npz' % nome))['s']; N = len(S); f32 = np.float32
 R = cv2.imread(str(A / 'R.png')).astype(f32); H, W = R.shape[:2]; oc = np.zeros((H, W), f32)
 for n in ('mesa', 'caderno', 'cadeira', 'lapis'):
     x, y = int(Z[n + '.x']), int(Z[n + '.y']); a = Z[n + '.a']; h, w = a.shape; oc[y:y + h, x:x + w] = np.maximum(oc[y:y + h, x:x + w], a)
@@ -17,8 +17,6 @@ for n, fim in (('corrida', 215), ('volta', 239), ('levantar', 167), ('livro', 14
 # A CORRIDA RENDE O QUE AS PERNAS PEDEM (dono 22/12 19:47: "ajustar a velocidade"): no video o pe que pisa voltava 100 px a cada passo, como numa esteira (o corpo andava
 # menos que o passo). Sai um ciclo inteiro (74 e 96 sao a mesma pose) e o corpo anda mais em cada passo, na MESMA linha: arranca, corre, freia. `ritmo` = quadro do video: quantas vezes mais rapido
 CENAS['corrida'].update(quadros=[(0, 74), (97, 215)], corre=(41, 108), sobra=26, firma=(113, 129, 24), pisadas=[(50, 58), (62, 69), (72, 80), (94, 101)], ritmo={0: 1.1, 26: 1.15, 38: 1.3, 46: 1.45, 100: 1.45, 108: 1.25, 118: 1.1, 140: 1.2, 170: 1.15, 182: 1., 215: 1.})
-# da cadeira a janela (cadeira.py): os passos da cena da janela, sem um ciclo (54 e 88 sao a mesma pose), com cada pe pousado no caminho que sai da cadeira
-CENAS['cadeira'] = dict(quadros=[(18, 54), (88, 239)], parte=(.70, -.745), pisa=[(0, 27, 231.8, 577), (33, 46, 324.7, 575), (48, 54, 415, 586), (88, 90, 620, 575), (98, 116, 711.5, 577), (127, 152, 819, 551), (165, 239, 892.1, 538)], onde=[(.70, -.745), (.79, -.762), (.885, -.795), (.885, -.795), (.985, -.83), (1.085, -.862), (1.155, -.886)])
 CENAS['livro']['quadros'] = [(0, 7), (71, 143)]   # do 8 ao 70 entra o gesto refeito (livro.py): o Flow girava os pes sem passo e o livro atravessava a tabua
 CENAS['levantar']['adiante'] = CENAS['corrida']['sobra'] + CENAS['corrida']['firma'][2]   # ela levanta exatamente de onde a corrida a deixou sentada
 C = CENAS[nome]; K = np.array([1184 / 1280, 666 / 720]); O = np.array([420, 236]); SEQ = [i for a, b in C['quadros'] for i in range(a, b + 1)]
@@ -31,7 +29,6 @@ def real(px, i):   # onde este pe esta de verdade no quarto, com ela do tamanho 
     u, v = np.array(px) * K + O; r = M @ np.array([(u - CENTRO[0]) / FOCO, -(v - CENTRO[1]) / FOCO, -1]); return plano(np.array([0, 1, 0]) + r * (Z0 * T[0] / T[i]))
 MED = [int((a + b) / 2) for a, b, _, _ in C['pisa']]; ONDE = [np.array(C['parte'] if C['parte'] else plano(P0))]; usado = [any(a <= m <= b for a, b in C['quadros']) for m in MED]; salto = C.get('mesmo', {})
 for k in range(1, len(PX)):
-    if 'onde' in C: ONDE.append(np.array(C['onde'][k])); continue
     if k in salto.values(): ONDE.append(ONDE[[a for a, b in salto.items() if b == k][0]]); continue
     if C['parte'] is None: ONDE.append(plano(chao(*(PX[k] * K + O)))); continue
     ONDE.append(ONDE[k - 1] + (np.array(C['joelho'][k]) if k in C.get('joelho', {}) else real(PX[k], MED[k]) - real(PX[k - 1], MED[k - 1])))
@@ -40,7 +37,7 @@ def apoio(i):   # o ponto do video que esta no chao e onde ele fica no quarto
         if a <= i <= b: return PX[k], ONDE[k]
         if i < a: t = liso((i - C['pisa'][k - 1][1]) / (a - C['pisa'][k - 1][1])); return PX[k - 1] * (1 - t) + PX[k] * t, ONDE[k - 1] * (1 - t) + ONDE[k] * t
     return PX[-1], ONDE[-1]
-v = cv2.VideoCapture(str(D / 'cenas' / (FONTE + '.mp4'))); F = [v.read()[1] for _ in range(N)]
+v = cv2.VideoCapture(str(D / 'cenas' / (nome + '.mp4'))); F = [v.read()[1] for _ in range(N)]
 import json   # no quadro em que os pontos foram marcados a placa devolve a silhueta esburacada: vale a do quadro vizinho com o mesmo desenho
 if C.get('fixo') and nome in ('levantar', 'livro'):
     S = S.copy()

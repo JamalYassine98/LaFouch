@@ -1,8 +1,8 @@
 """ELA LEVANTA DA CADEIRA (dono 22/12 21:38: "Ela levantar da cadeira com hitbox"): python3 cadeira.py [quadros para olhar]
-levanta.mp4 (escreve, larga o lapis, apoia as maos, levanta) ate o desenho 94; dali o Flow atravessava a cadeira e trocava a lua de lado: entram os giros da
-cena levantar e os passos da cena da janela. A cadeira e uma peca solida: so anda para tras (+z) e ela so passa no vao que a cadeira abriu."""
+UM movimento so, o de levanta.mp4 do comeco ao fim (21:51: colado de tres videos ficava estranho). Aqui so se conserta o desenho: a lua do lado errado sai,
+a saia e as pernas que a cadeira tapava sao pintadas com as dela de outras cenas, cada pe no ponto do chao onde ele pisa. A cadeira e solida e abre o vao."""
 import sys, importlib.util, pathlib, cv2, numpy as np, subprocess
-QUADROS = sys.argv[1:]; sys.argv = ['monta-cena.py', 'cadeira']; A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A))
+QUADROS = sys.argv[1:]; sys.argv = ['monta-cena.py', 'janela']; A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A))
 _s = importlib.util.spec_from_file_location('monta', A / 'monta-cena.py'); m = importlib.util.module_from_spec(_s); _s.loader.exec_module(m)
 from pontas import tela, D, ALTURA
 from ar import Ar
@@ -13,7 +13,11 @@ def le(n):
         ok, f = v.read()
         if not ok: return F, np.load(A / ('silhueta-%s.npz' % n))['s']
         F.append(f)
-FL, SL = le('levanta'); FG, SG = le('levantar')
+def remenda(F, S, ks):   # nos desenhos marcados a mao a placa devolve furos: a silhueta vem dos dois vizinhos, levada pelo movimento
+    S = S.copy(); d = cv2.DISOpticalFlow_create(1); g = lambda i: cv2.cvtColor(F[i], cv2.COLOR_BGR2GRAY); gy, gx = np.mgrid[0:F[0].shape[0], 0:F[0].shape[1]].astype(f32)
+    for k in ks: r = [cv2.remap(S[j], gx + f[..., 0], gy + f[..., 1], 1) for j in (k - 1, k + 1) for f in (d.calc(g(k), g(j), None),)]; S[k] = (r[0].astype(f32) + r[1]) / 2
+    return S
+FL, SL = le('levanta'); SL = remenda(FL, SL, (68, 88, 98, 104, 120, 136, 144, 160, 200)); FG, SG = le('levantar'); FJ, SJ = le('janela')
 def alfa(s): return cv2.GaussianBlur(liso((s.astype(f32) / 255 - .4) / .4), (3, 3), 0)
 def solta(F, a): return np.dstack([F.astype(f32) * a[..., None], a])
 def leva(q, M): return cv2.warpAffine(q, f32(M), (W, H), flags=cv2.INTER_AREA)
@@ -45,7 +49,7 @@ def sala(d, com_lapis):
         if com_lapis: peca(T, 'lapis', lapis())
         SALAS[ch] = (T, None); oc = peca(T, 'cadeira', onde_cadeira(d)); SALAS[ch] = (T, oc)
     return SALAS[ch]
-# ---- ela sentada e levantando (levanta.mp4)
+# ---- ela, o video inteiro (levanta.mp4)
 def na_mesa(i):
     a = alfa(SL[i])
     if i < 40:   # o lapis na mao e a perna debaixo da mesa: o que mudou em relacao a mesa vazia
@@ -54,47 +58,72 @@ def na_mesa(i):
     if i < 84:
         dif = cv2.GaussianBlur(np.abs(FL[i].astype(f32) - FL[236].astype(f32)).max(2), (0, 0), 1.); h = FL[i].astype(f32); pele = (h[..., 2] > h[..., 0] * 1.18) & (dif > 22); b = np.zeros_like(a); b[590:720, 418:520] = pele[590:720, 418:520]; b = cv2.morphologyEx(b, cv2.MORPH_OPEN, np.ones((5, 5))); b = cv2.GaussianBlur(cv2.dilate(b, np.ones((5, 5))), (0, 0), 1.); a = np.maximum(a, b)
     return solta(FL[i], a.clip(0, 1))
-def cintura(F, S):   # a linha de cima da saia: meio e largura
-    g = (S > 127) & (F[..., 0].astype(int) > F[..., 2].astype(int) + 8) & (F.max(2) < 95); g = cv2.morphologyEx(g.astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 9))); ys = np.where(g.sum(1) > 40)[0]; y = ys.min() + 10; x = np.where(g[y])[0]; return np.array([x.min(), x.max(), y - 10.])
-DE, ATE = 80, 95; topo = lambda S: np.where((S > 127).sum(1) > 12)[0][0]
-MAIOR = .15; FIM = np.array(m.C['onde'][-1]); maior = lambda c: 1 + MAIOR * float(np.linalg.norm(np.array(c) - FIM) / np.linalg.norm(P0[[0, 2]] - FIM))   # na mesa ela foi pintada maior que a medida da camera: a diferenca some no caminho, junto com a distancia
-sg = (1 + MAIOR) * .925 * m.alt(P0[[0, 2]]) / m.alt(m.plano(m.chao(*(np.array([893, 612]) * .925 + [420, 236])))); pe = tela(P0)
-G = [[sg, 0, pe[0] - sg * 893], [0, sg, pe[1] - sg * 612]]   # a cena levantar pousada ao lado da cadeira
-cg = cintura(FG[112], SG[112]); cl = cintura(FL[94], SL[94]); alvo = np.array([(cg[0] + cg[1]) / 2 * sg + G[0][2], cg[2] * sg + G[1][2]]); tg = topo(SG[112]) * sg + G[1][2]; e94 = (alvo[1] - tg) / ((cl[2] - topo(SL[94])) * .8346); print('cintura', cg, cl, 'alvo', alvo.round(), 'tamanho em pe', round(e94, 3))
-def Ml(i):   # o Flow aumentou ela ao ficar em pe: o tamanho volta ao da camera enquanto ela sobe
-    t = float(liso((i - DE) / (ATE - 1 - DE))); e = 1 + (e94 - 1) * t; M = mapa.copy(); c = np.array([(cl[0] + cl[1]) / 2 * .836 + 499.7, cl[2] * .8346 + 299.9]); M[:, :2] *= e; M[:, 2] = (mapa[:, 2] - c) * e + c + (alvo - c) * t; return M
-_f = FG[112].astype(int); _n = ((_f[..., 0] > _f[..., 2] + 4) & (_f.max(2) < 105) & (SG[112] > 127)).astype(np.uint8); _n[:int(cg[2])] = 0; _n = cv2.morphologyEx(cv2.morphologyEx(_n, cv2.MORPH_OPEN, np.ones((5, 5))), cv2.MORPH_CLOSE, np.ones((9, 9))); _b = np.where(_n.sum(1) > 60)[0].max()
-_x = np.where(_n[_b - 6])[0]; _y0 = int(cg[2]); _h = np.arange(_y0, _b + 1); _u = (_h - _y0) / (_b - _y0); _dir = cg[1] - 12 + (_x.max() + 12 - cg[1]) * _u ** 1.05; _esq = np.array([np.where(_n[y])[0].min() if _n[y].any() else cg[0] for y in _h]); _pol = np.zeros_like(_n); cv2.fillPoly(_pol, [np.vstack([np.c_[_esq, _h], np.c_[_dir, _h][::-1]]).astype(np.int32)], 1)
-_tapa = ((_pol > 0) & (cv2.erode(_n, np.ones((5, 5))) == 0) & (np.mgrid[0:720, 0:1280][1] > np.median(_x) + 6)).astype(np.uint8); SAIA = cv2.inpaint(FG[112], _tapa, 5, cv2.INPAINT_TELEA); _n = _pol   # onde o braco daquela cena tapava, a saia continua
-SO_SAIA = _pol.astype(f32); SO_SAIA[_b - 10:, _x.min() + 6:_x.max() - 12] = 1; SO_SAIA = cv2.GaussianBlur(SO_SAIA, (0, 0), 1)
-_c = lambda F, S: np.median(F[(F[..., 0].astype(int) > F[..., 2].astype(int) + 4) & (F.max(2) < 105) & (S > 127)].astype(f32), 0); TOM = 1 - np.minimum(_c(FL[88], SL[88]) / _c(FG[112], SG[112]), 1); _n2 = cv2.GaussianBlur(_n.astype(f32), (0, 0), 1)[..., None]; print('tom da saia', TOM.round(2))
-def saia(i):   # o que a cadeira escondia e agora aparece: a mesma saia e as pernas dela, em pe
-    c = cintura(FL[i], SL[i]); M = Ml(i); a, b = c[0] * M[0][0] + M[0][2], c[1] * M[0][0] + M[0][2]; y = c[2] * M[1][1] + M[1][2]; e = sg; q = solta(SAIA, np.maximum(alfa(SG[112]), cv2.GaussianBlur(_pol.astype(f32), (0, 0), 1)) * SO_SAIA); q[..., :3] *= 1 - TOM * _n2; q[:int(cg[2]) + 6] = 0; l = e * 1.04; return leva(q, [[l, 0, (a + b) / 2 - l * (cg[0] + cg[1]) / 2], [0, e, y - e * cg[2]]])
+Ml = lambda i: mapa
+def navy(F, S): f = F.astype(int); g = ((f[..., 0] > f[..., 2] + 4) & (f.max(2) < 112) & (S > 127)).astype(np.uint8); g = cv2.morphologyEx(cv2.morphologyEx(g, cv2.MORPH_OPEN, np.ones((5, 5))), cv2.MORPH_CLOSE, np.ones((11, 11))); k, L, st, _ = cv2.connectedComponentsWithStats(g); return (L == 1 + st[1:, 4].argmax()).astype(np.uint8)
+TOM0 = np.median(FL[88][navy(FL[88], SL[88]) > 0].astype(f32), 0); DOA = {}
+def doa(q, k):   # a saia inteira e as duas pernas de um desenho em que nada tapava ela
+    if (q, k) in DOA: return DOA[q, k]
+    F, S = {'g': (FG, SG), 'j': (FJ, SJ)}[q]; F, S = F[k], S[k]; n = navy(F, S); ys = np.where(n.sum(1) > 30)[0]; y0, y1 = ys.min(), ys.max(); w = np.where(n[y0 + 10])[0]; b = np.where(n[y1 - 14])[0]; h = np.arange(y0, y1 + 1); u = (h - y0) / (y1 - y0)
+    esq, dir = w.min() + (b.min() - w.min()) * u ** .95, w.max() + (b.max() - w.max()) * u ** .95; pol = np.zeros_like(n); cv2.fillPoly(pol, [np.vstack([np.c_[esq, h], np.c_[dir, h][::-1]]).astype(np.int32)], 1); pol[y1 - 16:] = 0; pol = pol | (n * (np.mgrid[0:720, 0:1][0] > y1 - 18)); pol = cv2.morphologyEx(pol, cv2.MORPH_OPEN, cv2.getStructuringElement(2, (9, 9)))
+    tapa = ((pol > 0) & (cv2.erode(n, np.ones((3, 3))) == 0)).astype(np.uint8); P = cv2.inpaint(F, tapa, 5, cv2.INPAINT_TELEA); saia = solta(P, cv2.GaussianBlur(pol.astype(f32), (0, 0), .9)); tom = np.median(F[n > 0].astype(f32), 0)
+    a = alfa(S) * (1 - cv2.dilate(n, np.ones((5, 5)))) * (1 - ((F[..., 2].astype(int) < F[..., 0].astype(int) + 6) & (F.max(2) < 120) & (np.mgrid[0:720, 0:1][0] < y1 + 14))); a[:y1 - 6] = 0; a = cv2.morphologyEx(a.astype(f32), cv2.MORPH_OPEN, np.ones((5, 5))); a[:, :b.min() + 4] = 0; a[:, b.max() - 6:] = 0; pes = np.where((a > .5).any(1))[0].max(); mm = np.where(a[y1 + 40] > .5)[0]; meio = (mm.min() + mm.max()) / 2; per = []
+    for lado in (0, 1):
+        p = a.copy(); x = np.arange(1280)[None]; p *= (x < meio) if lado == 0 else (x >= meio); m_ = p > .5; yy, xx = np.where(m_); f = yy.max(); per.append((solta(F, p), (xx[yy < y1 + 8].mean(), y1 - 6.), (xx[yy > f - 12].mean(), float(f - 4))))
+    DOA[q, k] = saia, tom, ((w.min() + w.max()) / 2, float(y0), float(w.max() - w.min())), (b.mean(), float(y1), float(b.max() - b.min())), per; return DOA[q, k]
+def perna(p, hip, pe, larg):   # leva uma perna: o quadril aqui, o pe ali
+    q, a, b = p; M = cv2.getAffineTransform(f32([a, b, [a[0] + 20, a[1]]]), f32([hip, pe, [hip[0] + 20 * larg, hip[1]]])); return cv2.warpAffine(q, M, (1280, 800), flags=cv2.INTER_LINEAR)
+# de qual desenho vem a saia e as pernas em cada trecho, e o ponto do video onde cada pe pisa (esquerdo da tela, direito da tela)
+TR = [(81, 99, ('g', 110)), (99, 107, ('g', 101)), (107, 115, ('j', 6)), (115, 124, ('j', 22)), (124, 152, ('j', 24))]
+PE_E, PE_D, PE_A = np.array([672., 722]), np.array([712., 697]), np.array([752., 617])   # parada: esquerdo e direito; o primeiro passo
+CIN = {}
+def _cin(k):   # a cintura: onde a saia comeca, no meio do corpo
+    if k not in CIN: n = navy(FL[k], SL[k]); y = np.where(n.sum(1) > 34)[0].min(); x = np.where(n[y + 4:y + 22])[1]; CIN[k] = [(np.percentile(x, 4) + np.percentile(x, 96)) / 2, float(y)]
+    return CIN[k]
+def cin(i): return np.median(np.array([_cin(k) for k in range(max(i - 2, 80), i + 3)]), 0)
+def abaixo(i):   # a saia pintada so entra embaixo da linha em que a cadeira cortou a dela, nunca ao lado da cintura
+    n = navy(FL[i], SL[i]); y, x = np.where(n); c = cin(i); r = np.zeros((800, 1280), f32); b = np.array([y[x == u].max() if (x == u).any() else -1 for u in range(1280)]); d = x.max(); y0 = b[max(d - 4, 0)]
+    dir = np.array([d + 2 + max(v - y0, 0) * .34 for v in range(800)]); esq = x.min() - 2; v, u = np.mgrid[0:800, 0:1280]; lim = np.where(b >= 0, b - 7, 9999).astype(int); lim[d:] = y0 - 7; r = ((v > lim[None]) & (u >= esq) & (u <= dir[:, None])).astype(f32); return cv2.GaussianBlur(r, (0, 0), 1.2)
+def tapado(i):   # tudo o que a cadeira escondia: volta uma camada para por DEBAIXO dela
+    d = next(q for a, b, q in TR if a <= i < b); saia, tom, w, b, per = doa(*d); c = cin(i); ey = float(np.interp(i, [81, 100, 117, 128], [150, 147, 143, 126])) / (b[1] - w[1]); ex = float(np.interp(i, [81, 100, 117, 128], [172, 180, 158, 140])) / b[2]; e = ex; O = np.zeros((800, 1280, 4), f32); hem = np.array([c[0] + (b[0] - w[0]) * e, c[1] + (b[1] - w[1]) * ey]); t = float(liso((i - 124) / 4))
+    pd = (PE_D + np.array([-22, 0]) * (1 - liso((i - 94) / 8))) * (1 - t) + PE_A * t + [0, -14 * np.sin(np.pi * t)]; pe = PE_E + np.array([-40, -4]) * (1 - liso((i - 99) / 9)) if i < 118 else PE_E * (1 - liso((i - 118) / 6)) + np.array([707., 694]) * liso((i - 118) / 6)
+    if i > 129: pe = pe + (np.array([740., 652]) - pe) * float(liso((i - 129) / 6))
+    if i < 136: O = sobre(perna(per[0], hem + [-19 * e, -18], pe, 1.3), O)
+    O = sobre(perna(per[1], hem + [(17 - 27 * float(liso((i - 129) / 9))) * e, -18], pd, 1.3), O)
+    if i < 122:
+        s = saia.copy(); s[..., :3] *= (TOM0 / tom).clip(0, 1); O = sobre(cv2.warpAffine(s, f32([[e, 0, c[0] - e * w[0]], [0, ey, c[1] - ey * w[1]]]), (1280, 800)) * abaixo(i)[..., None], O)
+    return O
+def sem_lua(q, i):   # quando se ve o lado direito dela a lua esta escondida: ali fica o cabelo
+    if not 101 <= i <= 184: return q
+    a = q[..., 3]; ys, xs = np.where(a > .5); t = ys.min(); u = (q[..., :3] / np.maximum(a, .01)[..., None]).clip(0, 255).astype(np.uint8); h = cv2.cvtColor(u, cv2.COLOR_BGR2HSV); g = ((h[..., 0] > 12) & (h[..., 0] < 34) & (h[..., 1] > 78) & (a > .3)).astype(np.uint8); g[t + 105:] = 0; g[:t + 8] = 0
+    k, L, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(g, np.ones((7, 7)))); g = np.zeros_like(g)
+    for n in range(1, k):
+        if st[n, 4] > 60 and not (i < 104 and st[n, 0] > (xs.min() + xs.max()) / 2): g[L == n] = 1   # a que esta no lado esquerdo dela fica
+    if not g.any(): return q
+    g = cv2.dilate(g, np.ones((5, 5))); y0, y1 = np.where(g.any(1))[0][[0, -1]]; x0, x1 = np.where(g.any(0))[0][[0, -1]]; w = x1 - x0 + 6; v = np.roll(u, w, 1) if i > 108 or x0 > (xs.min() + xs.max()) / 2 else np.roll(u, -w, 1); va = np.roll(a, w if i > 108 or x0 > (xs.min() + xs.max()) / 2 else -w, 1)
+    p = cv2.inpaint(u, g, 5, cv2.INPAINT_TELEA).astype(f32); k = (cv2.GaussianBlur((va > .98).astype(f32), (0, 0), 1) > .99)[..., None]; p = np.where(k, p * .35 + v.astype(f32) * .65, p); g = cv2.GaussianBlur(g.astype(f32), (0, 0), 1.6)[..., None].clip(0, 1); u = u * (1 - g) + p * g; return np.dstack([u * a[..., None], a])
 def sobre(a, b): return b * (1 - a[..., 3:]) + a
-# ---- o roteiro: cada item = (desenho, onde ela pisa, quanto a cadeira andou, o lapis esta na mesa)
-Q = []; INI = 6
+# ---- o roteiro: um desenho por quadro, na ordem do video; so a cadeira tem o tempo dela
+INI, FIM = 6, 236; Q = list(range(INI, FIM)); N = len(Q)
 def fase(i): return ANDA * float(liso((i - 87) / 15))
-for i in range(INI, ATE): Q.append(('mesa', i))
-giro = [112, 112, 110, 110, 108, 108, 107, 106, 105, 104, 103, 102, 101, 100, 100]
-Q += [('meio', (('mesa', 94), ('gira', 112), t)) for t in (.34, .67)] + [('gira', i) for i in giro] + [('anda', i) for i in (12, 12, 13, 13, 14, 15, 16, 17)]+ [('anda', i) for i in m.SEQ]
-N = len(Q)
-def corpo(it, corta=True):
-    n, i = it
-    if n == 'mesa': q = leva(na_mesa(i), Ml(i)); return sobre(q, saia(i) * (1 - sala(fase(i), True)[1][..., None] * corta)) if i >= 81 else q   # a placa ja cortou ela na cadeira; so o que aparece de novo passa por tras da cadeira que andou
-    if n == 'gira': return leva(solta(FG[i], alfa(SG[i])), G)
-    if n == 'anda': px, p, e = m.onde(i); e *= maior(m.apoio(i)[1]); return leva(m.solta(i), [[e, 0, p[0] - e * px[0]], [0, e, p[1] - e * px[1]]])
-    a, b, t = i; return m.meio(corpo(a, False), corpo(b), t)
+def corpo(i):
+    q = na_mesa(i)
+    if 81 <= i < 124: n = navy(FL[i], SL[i]); b = cv2.dilate(n, np.ones((9, 9))) * (cv2.erode((q[..., 3] > .5).astype(np.uint8), np.ones((7, 7))) == 0) * (np.mgrid[0:720, 0:1][0] > cin(i)[1] + 55); q = q * (1 - cv2.GaussianBlur((b * (cv2.boxFilter(n.astype(f32), -1, (1, 25), normalize=False, anchor=(0, 24)) > 6)).astype(f32), (0, 0), .8).clip(0, 1))[..., None]   # sai o fio escuro da cadeira na beirada do corte
+    if i < 126 and i > 90: k, L, st, _ = cv2.connectedComponentsWithStats((q[..., 3] > .3).astype(np.uint8)); q = q * cv2.dilate((L == 1 + st[1:, 4].argmax()).astype(np.uint8), np.ones((3, 3)))[..., None]
+    q = leva(sem_lua(q, i), mapa); return sobre(q, leva(tapado(i)[:], mapa) * (1 - sala(fase(i), True)[1][..., None])) if 81 <= i < 146 else q
+def _pisa():   # o ponto do chao em que ela se apoia, para a luz e a sombra
+    r = []
+    for i in range(240):
+        if i < 126: r.append([692., 708]); continue
+        y, x = np.where(SL[i] > 127); r.append([x[y > y.max() - 14].mean(), y.max() - 3.])
+    return np.stack([cv2.GaussianBlur(np.array(r, f32)[:, k][None], (0, 0), 4, borderType=cv2.BORDER_REPLICATE)[0] for k in (0, 1)], 1) * [mapa[0][0], mapa[1][1]] + mapa[:, 2]
+PISA = _pisa()
 LUZ = m.LUZ; AR = Ar(R)
 def quadro(k):
-    it = Q[k]; n, i = it; d = fase(INI + k); T, oc = sala(d, INI + k >= 34); q = corpo(it)
-    if n == 'anda': c = m.apoio(i)[1]; cy = m.onde(i)[1][1]
-    else: c, cy = P0[[0, 2]], pe[1]
-    T = T.copy(); a = q[..., 3]
-    if n == 'mesa': so = cv2.GaussianBlur(np.roll(np.roll(a, 7, 0), -5, 1), (0, 0), 5) * .30 * float(1 - liso((i - 80) / 14)); so[720:] = 0; T *= (1 - so)[..., None]   # a sombra das maos e dos bracos na mesa
-    elif cy < H + 40:
-        ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 26]; so = np.zeros((H, W), f32); cv2.ellipse(so, (int(L.mean()), int(min(max(b, cy), H + 30) - 5)), (int(max(26, np.ptp(L) * .62)), 13), 8, 0, 360, 1., -1); T *= (1 - cv2.GaussianBlur(so, (0, 0), 5) * .6)[..., None]
-        T[:] = T * (1 - oc[..., None]) + sala(d, INI + k >= 34)[0] * oc[..., None]
-    LUZ.R, LUZ.oc = T, oc * float(n != 'mesa'); o = LUZ.poe(q, c, min(cy, H + 200)); return AR.poe(o, k / 24, a).clip(0, 255).astype(np.uint8)
+    i = Q[k]; T0_, oc = sala(fase(i), i >= 40); q = corpo(i); px = PISA[i]; c = m.plano(m.chao(*px)); cy = px[1]; T = T0_.copy(); a = q[..., 3]
+    if i < 96: so = cv2.GaussianBlur(np.roll(np.roll(a, 7, 0), -5, 1), (0, 0), 5) * .30 * float(1 - liso((i - 80) / 14)); so[720:] = 0; T *= (1 - so)[..., None]   # a sombra das maos e dos bracos na mesa
+    if i > 118:
+        ys, xs = np.where(a > .5); b = ys.max(); L = xs[ys > b - 26]; so = np.zeros((H, W), f32); cv2.ellipse(so, (int(L.mean()), int(max(b, cy) - 5)), (int(max(26, np.ptp(L) * .62)), 13), 8, 0, 360, 1., -1); T *= (1 - cv2.GaussianBlur(so, (0, 0), 5) * .6)[..., None]; T[:] = T * (1 - oc[..., None]) + T0_ * oc[..., None]
+    LUZ.R, LUZ.oc = T, oc * float(i >= 126); o = LUZ.poe(q, c, cy); return AR.poe(o, k / 24, a).clip(0, 255).astype(np.uint8)
 if __name__ == '__main__':
     print('quadros', N, 'segundos', round(N / 24, 1))
     if QUADROS: cv2.imwrite('/tmp/s3/cenas/m-cadeira.jpg', np.vstack([np.hstack([cv2.resize(quadro(int(j))[380:902, 700:1400], None, fx=.8, fy=.8, interpolation=cv2.INTER_AREA) for j in l.split(',')]) for l in QUADROS])); sys.exit()
