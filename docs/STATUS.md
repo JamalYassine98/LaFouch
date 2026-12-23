@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: osso firme, ligamentos e hitbox com a forma dela | work/esbocos/stella-pecas/modelo/costas.py |
 
 ## Fila
 

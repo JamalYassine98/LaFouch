@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: osso firme, ligamentos e hitbox com a forma dela",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/costas.py"
+ ],
  "ultimas": [
   {
    "t": 1798032594.5612297,
