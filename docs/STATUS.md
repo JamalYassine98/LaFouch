@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: so levantar da cadeira, no MuJoCo | work/esbocos/stella-pecas/modelo/levantar.py |
+| CLAUDINHO | Stella: juntar todas as partes dela, com articulacao e inclinacao (ao vivo com o dono) | work/esbocos/stella-pecas |
 
 ## Fila
 

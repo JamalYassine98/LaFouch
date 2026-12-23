@@ -1,8 +1,8 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: so levantar da cadeira, no MuJoCo",
+ "agora": "Stella: juntar todas as partes dela, com articulacao e inclinacao (ao vivo com o dono)",
  "arquivos": [
-  "work/esbocos/stella-pecas/modelo/levantar.py"
+  "work/esbocos/stella-pecas"
  ],
  "ultimas": [
   {
