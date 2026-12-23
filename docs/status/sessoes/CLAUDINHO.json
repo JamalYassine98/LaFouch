@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: terminar o quarto com memoria (cama, caderno, livros em qualquer lugar, mesa, cadeira virada, lapis de cor)",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola/sala.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798027477.55416,
+   "r": "Stella: o quarto completo com memoria e hitbox; esperando o dono"
+  },
   {
    "t": 1798026453.4847853,
    "r": "Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797989064.9601955,
    "r": "Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3"
-  },
-  {
-   "t": 1797988077.0028396,
-   "r": "Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)"
   }
  ],
  "bateria": {
