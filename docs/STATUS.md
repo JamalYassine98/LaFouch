@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: pinturas dela segurando o livro de cima e o da pilha | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
