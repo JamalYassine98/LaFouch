@@ -128,11 +128,16 @@ for i in range(17,NW):
 S/=np.maximum(Q,.2);S[yy>290]=((S+np.roll(S[:,::-1],1,1))/2)[yy>290]
 S[:, np.abs(FI)>112]=1;S=cv2.GaussianBlur(S,(0,0),sigmaX=.7,sigmaY=2.2)
 
+# a ponta da mecha que passa por tras do ombro acaba em bico: do queixo para baixo a janela do ombro abre aos poucos
+q_ = np.clip((np.abs(FI)[None] - 76) / 3, 0, 1) * np.clip((90 + (np.arange(len(S)) - T0 - 620)[:, None] * .13 - np.abs(FI)[None]) / 3, 0, 1); S = np.where(q_ > 0, S * (1 - q_) - q_, S).astype(np.float32)
+
 # GRAVA
 ESC = .62; HW, HH, LIN = 420, 620, 46; mon = np.maximum.accumulate(tg); u8 = lambda q: q.clip(0, 255).astype(np.uint8)
+def limpa(p):   # nas pontas o cabelo e so rosa e linha escura: o que o verde do fundo tingiu volta para a cor da ponta, com a mesma claridade
+    p = p.astype(np.float32).copy(); r = p[620:]; a = np.maximum(r[..., 3], 1); c = r[..., :3] * 255 / a[..., None]; m = np.clip((c[..., 1] - c[..., 2] * .80 - 4) / 10, 0, 1) * np.clip((np.arange(len(r)) - 30) / 60, 0, 1)[:, None] * np.clip((150 - c[..., 1]) / 20, 0, 1); l = c @ np.float32([.11, .59, .3]); k = np.clip(l / 150, 0, 1)[..., None]; rosa = np.float32([48, 44, 72]) * (1 - k) + np.float32([150, 138, 222]) * k; r[..., :3] += (rosa * a[..., None] / 255 - r[..., :3]) * m[..., None]; return p
 def folha(ps, col, esc): q = [cv2.resize(p.astype(np.float32), None, fx=esc, fy=esc, interpolation=cv2.INTER_AREA) for p in ps]; q += [np.zeros_like(q[0])] * (-len(q) % col); return np.vstack([np.hstack(q[j:j + col]) for j in range(0, len(q), col)])
 def grava(n, ps, col, esc): q = folha(ps, col, esc); cv2.imwrite(str(O / n), u8(np.dstack([np.where(q[..., 3:] > 1, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), 0), q[..., 3]])), [cv2.IMWRITE_WEBP_QUALITY, 84])
-for q in range(12): grava(f'cabelo-{q:02d}.webp', CB[16 * q:16 * q + 16], 4, ESC)
+for q in range(12): grava(f'cabelo-{q:02d}.webp', [limpa(p) for p in CB[16 * q:16 * q + 16]], 4, ESC)
 for q in range(2): grava(f'cabeca-{q}.webp', [p[:HH, (CW - HW) // 2:(CW + HW) // 2] for p in CA[60 * q:60 * q + 60]], 10, ESC)
 SF = S * 127.5 + 127.5; cv2.imwrite(str(O / 'peruca.webp'), u8(np.hstack([SF[:, -120:], SF, SF[:, :120]])), [cv2.IMWRITE_WEBP_QUALITY, 100])   # de -300 a 300 graus; mais que o meio = cabelo
 # O PASSO DO ROSTO COM O CABELO, perto da frente (dono 15:50: "o rosto dela e o cabelo meio que nao acompanham corretamente somente ali"): os olhos, o nariz e a boca de um lado, a franja do outro, seguidos de foto em foto com a mesma regua
