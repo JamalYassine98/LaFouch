@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a cadeira empurrada pelo contato (hitbox mais sensivel)",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola/cadeira.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797989064.9601955,
+   "r": "Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3"
+  },
   {
    "t": 1797988077.0028396,
    "r": "Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)"
@@ -40,10 +42,6 @@
   {
    "t": 1797982861.0853114,
    "r": "Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje"
-  },
-  {
-   "t": 1797981798.3329124,
-   "r": "Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada"
   }
  ],
  "bateria": {

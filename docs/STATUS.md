@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a cadeira empurrada pelo contato (hitbox mais sensivel) | work/esbocos/stella-pecas/isola/cadeira.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 22:24 — CLAUDINHO: Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3
 - 22/12 22:07 — CLAUDINHO: Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)
 - 22/12 21:51 — CLAUDINHO: Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais
 - 22/12 21:28 — CLAUDINHO: Pinturas da Stella segurando o livro de cima e o da pilha
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 21:08 — CLAUDINHO: O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro
 - 22/12 20:49 — CLAUDINHO: Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo
 - 22/12 20:41 — CLAUDINHO: Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje
-- 22/12 20:23 — CLAUDINHO: Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada
