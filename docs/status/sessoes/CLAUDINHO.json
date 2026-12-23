@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o nosso proprio movimento - fichas dos desenhos de andar e virar",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797988077.0028396,
+   "r": "Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)"
+  },
   {
    "t": 1797987079.9540484,
    "r": "Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais"
@@ -40,10 +42,6 @@
   {
    "t": 1797981798.3329124,
    "r": "Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada"
-  },
-  {
-   "t": 1797981367.9105608,
-   "r": "Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba"
   }
  ],
  "bateria": {
