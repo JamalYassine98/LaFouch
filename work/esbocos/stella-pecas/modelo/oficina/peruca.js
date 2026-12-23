@@ -1,11 +1,49 @@
-/* A CABEÇA DELA COM A PERUCA SÓLIDA. Como o aro do Argus: uma régua 3D só diz onde cada parte está e se passa na frente ou atrás da cabeça; a pintura vai inteira, foto por foto (192 do cabelo, 120 da cabeça).
+/* A CABEÇA DELA COM A PERUCA SÓLIDA, E O CABELO SOLTO EM CIMA DELA. Como o aro do Argus: uma régua 3D só diz onde cada parte está e se passa na frente ou atrás da cabeça; a pintura vai inteira, foto por foto (192 do cabelo, 120 da cabeça).
+   A física não é de pano: são FIOS. Cada mecha é uma corrente com peso, presa só pela raiz; não estica e escorrega na vizinha. Parada, a imagem é a pintura, igualzinha; em movimento, cada ponto da peruca vai com a mecha que passa por ali.
    Régua: 2480 pontos = 1 m; x para a direita, y para baixo, z para a frente dela. */
 (R => {
-class Cabeca {   /* um corpo sólido: o crânio e o pescoço */
-  constructor(d) { this.d = d; const metro = 2480; this.g = 9.81 * metro; this.cint = { x: 0, y: 0, z: 0, a: 0, tomba: 0 }; this.junto = [0, 0, 0]; this.F = [{}]; this.o = { metro, V0: 0, sobe: 0, deita: 1, corpo: P => P.corpo() } }
-  corpo() { const c = this.cint; return { bolas: [[c.x, 232 + c.y, 0, 172, 214, 168, c.a]], caps: [[c.x, 400 + c.y, 0, c.x, 520 + c.y, 0, 62, 70]] } }
-  passo() {}
+const sorte = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s) };
+const K = 12, DOBRA = 1400;
+class Cabelo {
+  constructor(d) {
+    this.d = d; const metro = 2480; this.g = 9.81 * metro; this.cint = { x: 0, y: 0, z: 0, a: 0, tomba: 0 }; this.junto = [0, 0, 0]; this.o = { metro, V0: 0, sobe: 0, deita: 1, corpo: P => P.corpo() };
+    const F = this.F = [], fio = (pts, o) => { const n = pts.length, r = new Float32Array(pts.flat()), l = new Float32Array(n), u = new Float32Array(n * 3); for (let k = 1; k < n; k++) { const i = 3 * k, x = r[i] - r[i - 3], y = r[i + 1] - r[i - 2], z = r[i + 2] - r[i - 1]; l[k] = Math.hypot(x, y, z); u[i] = x / l[k]; u[i + 1] = y / l[k]; u[i + 2] = z / l[k] } F.push({ n, r, l, u, p: r.slice(), q: r.slice(), v: new Float32Array(n * 3), rep: r.slice(), ...o }) };
+    const linha = (f, y0, y1, n, o) => fio(Array.from({ length: n }, (_, k) => { const y = y0 + (y1 - y0) * k / (n - 1), r = this.raio(f, y), a = f * Math.PI / 180; return [r * Math.sin(a), y, r * Math.cos(a)] }), { f, y0, y1, ...o });
+    this.N = 17; for (let i = 0; i < 17; i++) linha(98 + 164 * i / 16, 170, 840, K, { mecha: 0, duro: .6 + sorte(i) * .8, ar: 1.7 + sorte(i + 40) * 1.9 });   /* o cabelo de trás; cada mecha tem o seu peso, a sua dureza e o seu tempo */
+    for (const l of [1, -1]) linha(63 * l, 170, 700, K, { mecha: l, duro: .9, ar: 2.1 + l * .3 });   /* as duas do lado do rosto */
+    for (let i = 0; i < 5; i++) linha(-40 + 20 * i, 130, 290, 6, { franja: 1, mecha: 2, duro: 5, ar: 4 + sorte(i + 70) * 2 });   /* a franja: curta e leve, quase não sai do lugar */
+    for (let i = 0; i < 240; i++) this.passo(1 / 60, 6); for (const f of F) { f.rep.set(f.p); f.v.fill(0) }   /* como ela cai parada: e ai que a pintura e a pintura */
+  }
+  raio(f, y) { const d = this.d, b = (((f + 180) % 360 + 360) % 360) / 5, b0 = Math.floor(b), g = Math.max(0, Math.min(d.LIN - 1.001, (y + d.T0) / d.CH * (d.LIN - 1))), j = Math.floor(g), l = j => d.raio[j * 72 + b0 % 72] * (1 - b + b0) + d.raio[j * 72 + (b0 + 1) % 72] * (b - b0); return l(j) * (1 - g + j) + l(j + 1) * (g - j) }   /* o corpo da peruca: a que distância do eixo está o cabelo neste ângulo e nesta altura */
+  mundo(x, y, z, c = this.cint) { const s = Math.sin(c.a), o = Math.cos(c.a); return [x * o - z * s + c.x, y + c.y, x * s + z * o + c.z] }
+  corpo() { const c = this.cint, [a, x, y] = this.junto, s = Math.sin(a), o = Math.cos(a), om = l => [l * 138 * o + x, 668 + y, l * 138 * s]; return { bolas: [[...this.mundo(0, 232, -4), 172, 214, 168, c.a], [x + 30 * s, 850 + y, -30 * o, 186, 236, 108, a]], caps: [[...this.mundo(0, 400, -18), x, 640 + y, -8, 74, 82], [...om(-1), ...om(1), 72, 72]] } }
+  passo(dt, freio = 0) {
+    const S = 8, h = dt / S, at = { ...this.cint }, an = this.ant || at, jt = [...this.junto], ja = this.ja || jt, F = this.F;
+    for (let s = 1; s <= S; s++) {
+      const f = s / S, c = this.cint = {}; for (const k in at) c[k] = an[k] + (at[k] - an[k]) * f; this.junto = jt.map((v, i) => ja[i] + (v - ja[i]) * f); const cs = Math.cos(c.a), sn = Math.sin(c.a), { bolas, caps } = this.corpo();
+      const bate = (p, i) => { let x = p[i], y = p[i + 1], z = p[i + 2];
+        for (const O of bolas) { const so = Math.sin(O[6]), co = Math.cos(O[6]); let X = x - O[0], Y = y - O[1], Z = z - O[2], a = X * co + Z * so, b = -X * so + Z * co; const e = Math.sqrt(a * a / O[3] / O[3] + Y * Y / O[4] / O[4] + b * b / O[5] / O[5]); if (e < 1) { const w = 1 / Math.max(e, .2); a *= w; b *= w; x = a * co - b * so + O[0]; y = Y * w + O[1]; z = a * so + b * co + O[2] } }
+        for (const g of caps) { const ax = g[3] - g[0], ay = g[4] - g[1], az = g[5] - g[2]; let w = ((x - g[0]) * ax + (y - g[1]) * ay + (z - g[2]) * az) / (ax * ax + ay * ay + az * az); w = w < 0 ? 0 : w > 1 ? 1 : w; const ra = g[6] + (g[7] - g[6]) * w, X = x - g[0] - ax * w, Y = y - g[1] - ay * w, Z = z - g[2] - az * w, L = Math.sqrt(X * X + Y * Y + Z * Z) || 1; if (L < ra) { const e = ra / L - 1; x += X * e; y += Y * e; z += Z * e } }
+        if (x !== p[i] || y !== p[i + 1]) { p[i] = x; p[i + 1] = y; p[i + 2] = z; return 1 } return 0 };
+      for (const fi of F) { const { p, q, v, u, l, r, n } = fi; q.set(p); const m = this.mundo(r[0], r[1], r[2]); p[0] = m[0]; p[1] = m[1]; p[2] = m[2]; const roca = 1 - Math.exp(-3.5 * h);
+        for (let k = n - 1; k > 1; k--) for (let e = 0; e < 3; e++) { const i = 3 * k + e; v[i] += (v[i - 3] - v[i]) * roca }   /* o atrito de dentro da mecha */
+        let ux = 0, uy = 1, uz = 0, wx = 0, wy = 1, wz = 0;   /* a direcao de descanso e a de agora do elo de cima */
+        for (let k = 1; k < n; k++) { const i = 3 * k, t = k / (n - 1), D = Math.exp(-(fi.ar * (.5 + t) + freio) * h);
+          v[i] *= D; v[i + 1] = v[i + 1] * D + this.g * h; v[i + 2] *= D; p[i] += v[i] * h; p[i + 1] += v[i + 1] * h; p[i + 2] += v[i + 2] * h;
+          const gx = u[i] * cs - u[i + 2] * sn, gy = u[i + 1], gz = u[i] * sn + u[i + 2] * cs; let ex = gx, ey = gy, ez = gz;   /* para onde este elo quer apontar: o descanso, levado pela dobra do elo de cima */
+          if (k > 1) { const ax = uy * wz - uz * wy, ay = uz * wx - ux * wz, az = ux * wy - uy * wx, co = ux * wx + uy * wy + uz * wz, e = 1 / (1 + Math.max(co, -.9)), cx = ay * gz - az * gy, cy = az * gx - ax * gz, cz = ax * gy - ay * gx; ex = gx + cx + (ay * cz - az * cy) * e; ey = gy + cy + (az * cx - ax * cz) * e; ez = gz + cz + (ax * cy - ay * cx) * e }
+const B = fi.duro * (DOBRA * Math.pow(1 - t, 2) + 25) * h * h; for (let e = 0; e < 3; e++) { const f = (p[i - 3 + e] + (e ? e > 1 ? ez : ey : ex) * l[k] - p[i + e]) * B; p[i + e] += f; if (k > 1) p[i - 3 + e] -= f }   /* a mola da dobra: empurra o elo e recebe a reacao */
+          const X = p[i] - p[i - 3], Y = p[i + 1] - p[i - 2], Z = p[i + 2] - p[i - 1], L = Math.sqrt(X * X + Y * Y + Z * Z) || 1; ux = gx; uy = gy; uz = gz; wx = X / L; wy = Y / L; wz = Z / L }
+        for (let rep = 0; rep < 2; rep++) {   /* o fio nao estica: a tensao da mecha inteira, resolvida de uma vez da raiz a ponta */
+          const T = this.T || (this.T = new Float64Array(5 * 16)); for (let k = 1; k < n; k++) { const i = 3 * k, X = p[i] - p[i - 3], Y = p[i + 1] - p[i - 2], Z = p[i + 2] - p[i - 1], L = Math.sqrt(X * X + Y * Y + Z * Z) || 1; T[5 * k] = X / L; T[5 * k + 1] = Y / L; T[5 * k + 2] = Z / L; let dg = k > 1 ? 2 : 1, C = L - l[k]; const of = k > 1 ? -(T[5 * k] * T[5 * k - 5] + T[5 * k + 1] * T[5 * k - 4] + T[5 * k + 2] * T[5 * k - 3]) : 0; if (k > 1) { const w = of / T[5 * k - 2]; dg -= w * of; C -= w * T[5 * k - 1] } T[5 * k + 3] = dg; T[5 * k + 4] = C }
+          let la = 0; for (let k = n - 1; k > 0; k--) { const of = k < n - 1 ? -(T[5 * k] * T[5 * k + 5] + T[5 * k + 1] * T[5 * k + 6] + T[5 * k + 2] * T[5 * k + 7]) : 0, nl = (T[5 * k + 4] - of * la) / T[5 * k + 3]; const i = 3 * k; for (let e = 0; e < 3; e++) p[i + e] -= T[5 * k + e] * nl - (k < n - 1 ? T[5 * k + 5 + e] * la : 0); la = nl } }
+        for (let k = 1; k < n; k++) { const i = 3 * k; for (let e = 0; e < 3; e++) v[i + e] = (p[i + e] - q[i + e]) / h; const X = p[i], Y = p[i + 1], Z = p[i + 2]; if (bate(p, i)) { let a = p[i] - X, b = p[i + 1] - Y, c2 = p[i + 2] - Z; const L = Math.hypot(a, b, c2) || 1; a /= L; b /= L; c2 /= L; const vn = v[i] * a + v[i + 1] * b + v[i + 2] * c2; if (vn < 0) { v[i] -= a * vn; v[i + 1] -= b * vn; v[i + 2] -= c2 * vn } const at2 = Math.exp(-6 * h); v[i] *= at2; v[i + 1] *= at2; v[i + 2] *= at2 } } }   /* bateu no corpo: para de entrar e escorrega com atrito */
+      const A = 1 - Math.exp(-1.2 * h); for (let i = 0; i < this.N - 1; i++) { const a = F[i], b = F[i + 1]; for (let k = 3; k < 3 * a.n; k++) { const e = (b.v[k] - a.v[k]) * A * .5; a.v[k] += e; b.v[k] -= e } }   /* vizinhas se roçam: andam quase juntas, nunca coladas */
+    }
+    this.cint = at; this.ant = at; this.junto = this.ja = jt; this.t = (this.t || 0) + dt;
+  }
 }
+const XN = 71;   /* colunas da folha: cada ponto da pintura tem um movimento só */
 const NO = [-125, -94, -76, -49, 0, 49, 76, 94, 125];   /* os contornos da peruca em volta da cabeça, em graus */
 class TelaPeruca {
   constructor(cv, P, forma, cabs, cabelos) {
@@ -17,29 +55,49 @@ class TelaPeruca {
     const tx = (i, f = g.RGBA) => { const x = g.createTexture(); g.bindTexture(g.TEXTURE_2D, x); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, f === g.RGBA); g.pixelStorei(g.UNPACK_ALIGNMENT, 1); g.texImage2D(g.TEXTURE_2D, 0, f, f, g.UNSIGNED_BYTE, i); for (const [k, v] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); return x };
     g.activeTexture(g.TEXTURE1); this.forma = tx(forma, g.LUMINANCE); g.activeTexture(g.TEXTURE0); this.cabs = cabs.map(i => tx(i)); this.cabelos = cabelos.map(i => tx(i));
     const malha = (nx, ny) => { const I = []; for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i; I.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1) } const b = g.createBuffer(); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, b); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), g.STATIC_DRAW); return { nx, ny, b, q: I.length, A: new Float32Array(nx * ny * 6) } };
-    this.mQ = malha(2, 2); this.mP = malha(115, d.LIN); this.mC = malha(15, 14);
+    this.mP = malha(115, d.LIN); this.mC = malha(15, 14); this.D = new Float32Array(120 * d.LIN * 2); this.x = new Float32Array(115 * d.LIN); this.G = [0, 1].map(() => new Float32Array(XN * d.LIN * 2));
+    const k = document.createElement('canvas'); k.width = 600; k.height = forma.height; const q = k.getContext('2d', { willReadFrequently: true }); q.drawImage(forma, 0, 0, 600, k.height); const px = q.getImageData(0, 0, 600, k.height).data, S = this.S = new Float32Array(600 * d.LIN);   /* onde há cabelo do lado de cá, com uma folga em volta */
+    for (let j = 0; j < d.LIN; j++) for (let i = 0; i < 600; i++) { let m = 0; for (let e = -9; e <= 9; e++) for (const h of [-6, 0, 6]) { const y = Math.max(0, Math.min(k.height - 1, Math.round(j / (d.LIN - 1) * (k.height - 1)) + h)), x = Math.max(0, Math.min(599, i + e)); m = Math.max(m, Math.min(1, Math.max(0, (px[4 * (y * 600 + x)] / 127.5 - 1.22) * 4 + .5)) * Math.min(1, (11 - Math.abs(e)) / 6)) } S[j * 600 + i] = m }
   }
   joga(m, tex, c) { const { g, U } = this; g.uniform1f(U.c, c); g.bindTexture(g.TEXTURE_2D, tex); g.bufferData(g.ARRAY_BUFFER, m.A, g.DYNAMIC_DRAW); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, m.b); g.drawElements(g.TRIANGLES, m.q, g.UNSIGNED_SHORT, 0) }
-  foto(tex, n, col, lin, w, h) {   /* uma foto inteira, no lugar */
-    const { P: { d, cint: c }, mQ: { A } } = this; for (let v = 0; v < 4; v++) { const i = v & 1, j = v >> 1, k = 6 * v; A[k] = (i - .5) * w + c.x; A[k + 1] = j * h - d.T0 + c.y; A[k + 2] = (n % col + .002 + .996 * i) / col; A[k + 3] = (Math.floor(n / col) + .002 + .996 * j) / lin } this.joga(this.mQ, tex, 0)
+  anda() {   /* quanto cada mecha saiu do lugar, em volta da cabeça (de 3 em 3 graus) e altura por altura */
+    const { P, D } = this, d = P.d, L = d.LIN, F = P.F, M = F.length, E = this.E || (this.E = new Float32Array(M * L * 2));
+    F.forEach((f, m) => { for (let j = 0; j < L; j++) { const y = j / (L - 1) * d.CH - d.T0, e = Math.max(0, Math.min(f.n - 1.001, (y - f.y0) / (f.y1 - f.y0) * (f.n - 1))), q = Math.floor(e), w = e - q, i = 3 * q, a = P.mundo(f.rep[i], f.rep[i + 1], f.rep[i + 2]), b = P.mundo(f.rep[i + 3], f.rep[i + 4], f.rep[i + 5]), n = 2 * (m * L + j); E[n] = (f.p[i] - a[0]) * (1 - w) + (f.p[i + 3] - b[0]) * w; E[n + 1] = (f.p[i + 1] - a[1]) * (1 - w) + (f.p[i + 4] - b[1]) * w } });
+    const N = P.N, roda = [N, ...Array.from({ length: N }, (_, i) => i), N + 1], an = roda.map(m => (F[m].f + 360) % 360);
+    for (let g = 0; g < 120; g++) { const a = g * 3, b = a > 180 ? a - 360 : a; let i = roda.length - 1; for (let q = 0; q < roda.length - 1; q++) if (a >= an[q] && a < an[q + 1]) i = q; const i1 = (i + 1) % roda.length, vao = (an[i1] - an[i] + 360) % 360, u = ((a - an[i] + 360) % 360) / vao, fr = Math.max(0, Math.min(1, (56 - Math.abs(b)) / 10)), z = Math.max(0, Math.min(3.999, (b + 40) / 20)), z0 = Math.floor(z);
+      for (let j = 0; j < L; j++) { const y = j / (L - 1) * d.CH - d.T0, dz = 1 + 1.1 * Math.max(0, Math.min(1, (y - 450) / 300)), w = Math.max(0, Math.min(1, (u - .5) * dz + .5)), v = w * w * (3 - 2 * w), n0 = 2 * (roda[i] * L + j), n1 = 2 * (roda[i1] * L + j), t = fr * Math.max(0, Math.min(1, (345 - y) / 40)), m0 = 2 * ((N + 2 + z0) * L + j), m1 = m0 + 2 * L; for (let e = 0; e < 2; e++) D[2 * (g * L + j) + e] = (E[n0 + e] * (1 - v) + E[n1 + e] * v) * (1 - t) + (E[m0 + e] * (1 - z + z0) + E[m1 + e] * (z - z0)) * t } }   /* perto da raiz as vizinhas andam juntas; nas pontas cada uma é uma */
   }
+  passo_(a, j, e) { const g = ((a % 360 + 360) % 360) / 3, g0 = Math.floor(g), L = this.P.d.LIN; return this.D[2 * ((g0 % 120) * L + j) + e] * (1 - g + g0) + this.D[2 * (((g0 + 1) % 120) * L + j) + e] * (g - g0) }
   cabeca(tex, n, falta) {   /* a foto da cabeça; o que falta de giro até a foto do cabelo (menos de meia foto) o rosto anda na superfície dele; o pescoço fica */
     const { P: { d, cint: c }, mC: { A, nx, ny } } = this; for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = (i / (nx - 1) - .5) * d.HW, y = j / (ny - 1) * d.HH - d.T0, v = 6 * (j * nx + i); A[v] = x - falta * Math.sqrt(Math.max(0, 172 * 172 - x * x)) * Math.max(0, Math.min(1, (500 - y) / 40)) + c.x; A[v + 1] = y + c.y; A[v + 2] = (n % 10 + .002 + .996 * i / (nx - 1)) / 10; A[v + 3] = (Math.floor(n / 10) + .002 + .996 * j / (ny - 1)) / 6 } this.joga(this.mC, tex, 0)
   }
-  peruca(k) {   /* o corpo da peruca, girado: a parte dele que está do lado de cá da cabeça, com a pintura desta foto */
-    const { P: { d, cint: c }, mP: { A, nx, ny } } = this, t = (d.ang[k] + 180) % 360 - 180, n = k % 16, meio = (nx - 1) / 2, N = d.ang.length, no = (e, j) => e % 4 ? d.encosta[((e < 4 ? e - 1 : e - 2) * N + k) * ny + j] : 0;
+  corpo(k) {   /* o corpo da peruca, girado: onde cai, na foto, cada ângulo dele */
+    const { P: { d }, mP: { nx, ny } } = this, t = (d.ang[k] + 180) % 360 - 180, meio = (nx - 1) / 2, N = d.ang.length, no = (e, j) => e % 4 ? d.encosta[((e < 4 ? e - 1 : e - 2) * N + k) * ny + j] : 0;
     for (let j = 0; j < ny; j++) {
       const y = j / (ny - 1) * d.CH - d.T0, X = i => { const q = (i - meio) * 2, w = ((q + t + 180) % 360 + 360) % 360, b = w / 5, b0 = Math.floor(b), r = d.raio[j * 72 + b0 % 72] * (1 - b + b0) + d.raio[j * 72 + (b0 + 1) % 72] * (b - b0), a = w - 180; let e = 0; if (a > -125 && a < 125) { let s = 0; while (NO[s + 1] < a) s++; const v = (a - NO[s]) / (NO[s + 1] - NO[s]); e = no(s, j) * (1 - v) + no(s + 1, j) * v } return r * Math.sin(q * Math.PI / 180) + e };
-      const janela = q => { const a = ((q + t + 180) % 360 + 360) % 360 - 180, b = Math.abs(a); return Math.abs(q) > 69 && b > 73 && b < 95 ? q + Math.sign(a) * (115 - b) : q };   /* de raspão, a janela da orelha está fechada pelo cabelo */
-      const poe = (i, x, g0) => { const v = 6 * (j * nx + i), l = Math.max(1 - d.CW / 2, Math.min(d.CW / 2 - 1, x)); A[v] = l + c.x; A[v + 1] = y + c.y; A[v + 2] = (n % 4 + l / d.CW + .5) / 4; A[v + 3] = (Math.floor(n / 4) + .002 + .996 * j / (ny - 1)) / 4; A[v + 4] = (g0 + t + 300) / 600; A[v + 5] = j / (ny - 1) };
-      for (const l of [1, -1]) for (let n = 0, x = X(meio); n <= meio; n++) { const i = meio + l * n; x = n === meio ? l * d.CW / 2 : l * Math.max(l * x, l * X(i)); poe(i, x, janela(l * n * 2)) } }
-    this.joga(this.mP, this.cabelos[k >> 4], 1)
+      for (const l of [1, -1]) for (let n = 0, x = X(meio); n <= meio; n++) { const i = meio + l * n; x = n === meio ? l * d.CW / 2 : l * Math.max(l * x, l * X(i)); this.x[j * nx + i] = Math.max(1 - d.CW / 2, Math.min(d.CW / 2 - 1, x)) } }
+  }
+  campo(k) {   /* o movimento de cada ponto da pintura: G[1] = o lado de cá, com as mechas de cá; G[0] = a pintura de trás, com as de lá (e por baixo das de cá, acompanha) */
+    const { P: { d }, mP: { nx }, S, G } = this, L = d.LIN, B = this.B || (this.B = new Float32Array(XN * d.LIN)), t = (d.ang[k] + 180) % 360 - 180, meio = (nx - 1) / 2, dx = d.CW / (XN - 1), lim = (v, m) => v < -m ? -m : v > m ? m : v;
+    for (let j = 0; j < L; j++) for (const l of [1, 0]) for (let c = 0, a = meio - 45; c < XN; c++) { const x = (c - (XN - 1) / 2) * dx, X = i => this.x[j * nx + i]; while (a < meio + 44 && X(a + 1) < x) a++; const u = X(a + 1) > X(a) ? Math.max(0, Math.min(1, (x - X(a)) / (X(a + 1) - X(a)))) : 0, q = (a + u - meio) * 2, n = 2 * (j * XN + c), z = Math.max(0, Math.min(1, (Math.abs(q) - 30) / 50)), w = B[j * XN + c] = z * z * (3 - 2 * z), s = S[j * 600 + Math.max(0, Math.min(599, Math.round(q + t + 300)))];
+      for (let e = 0; e < 2; e++) { const ca = this.passo_(q + t, j, e), la = this.passo_(180 - q + t, j, e), v = l ? ca : la + lim(ca - la, 120) * s; G[l][n + e] = v + ((ca + la) / 2 - v) * w }   /* na beirada da cabeça a frente e o fundo são a mesma mecha: andam juntos */
+      }
+    const T = this.T || (this.T = new Float32Array(XN * L * 2)); for (const [l, vezes, min, max] of [[1, 2, .55, 1.5], [0, 4, .45, 1.8]]) { const g = G[l];
+      for (let v = 0; v < vezes; v++) { for (let j = 0; j < L; j++) for (let c = 0; c < XN; c++) for (let e = 0; e < 2; e++) { const n = 2 * (j * XN + c) + e; T[n] = (g[n] * 2 + g[n - (c ? 2 : 0)] + g[n + (c < XN - 1 ? 2 : 0)]) / 4 } for (let j = 0; j < L; j++) for (let n = 2 * j * XN; n < 2 * (j + 1) * XN; n++) g[n] = (T[n] * 2 + T[n - (j ? 2 * XN : 0)] + T[n + (j < L - 1 ? 2 * XN : 0)]) / 4 }
+      for (let j = 0; j < L; j++) for (let e = 0; e < 2; e++) { const n = c => 2 * (j * XN + c) + e, lo = e ? -.5 : min - 1, hi = e ? .5 : max - 1; let a = T[0] = g[n(0)]; for (let c = 1; c < XN; c++) T[c] = a = Math.max(a + lo * dx, Math.min(a + hi * dx, g[n(c)])); a = g[n(XN - 1)]; for (let c = XN - 1; c >= 0; c--) { if (c < XN - 1) a = Math.max(a - hi * dx, Math.min(a - lo * dx, g[n(c)])); g[n(c)] = (a + T[c]) / 2 } } }   /* cabelo não estica: entre vizinhas, só abre ou aperta um pouco */
+    for (let n = 0; n < G[0].length; n++) { const m = (G[0][n] + G[1][n]) / 2, w = B[n >> 1]; G[0][n] += (m - G[0][n]) * w; G[1][n] += (m - G[1][n]) * w }
+  }
+  peruca(k, ca) {   /* ca = 1: só o lado de cá da cabeça. ca = 0: a pintura inteira, atrás dela; onde se vê o lado de lá, ela vai com as mechas de lá */
+    const { P: { d, cint: c }, mP: { A, nx, ny } } = this, G = this.G[ca], dx = d.CW / (XN - 1), t = (d.ang[k] + 180) % 360 - 180, n = k % 16, meio = (nx - 1) / 2, janela = (q, j) => { const a = ((q + t + 180) % 360 + 360) % 360 - 180, b = Math.abs(a); return Math.abs(q) > 89 && b < 80 && j / (ny - 1) * d.CH - d.T0 > 300 ? q - a : Math.abs(q) > 69 && b > 73 && b < 95 ? q + Math.sign(a) * (115 - b) : q };   /* passou da beirada: a mecha do rosto já está atrás dele. De raspão, a janela da orelha está fechada pelo cabelo */
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const v = 6 * (j * nx + i), l = this.x[j * nx + i], q = (i - meio) * 2, f = janela(q, j) + t, b = (l + d.CW / 2) / dx, b0 = Math.min(XN - 2, Math.floor(b)), m = 2 * (j * XN + b0), mo = e => G[m + e] * (1 - b + b0) + G[m + 2 + e] * (b - b0);
+      A[v] = l + c.x + mo(0); A[v + 1] = j / (ny - 1) * d.CH - d.T0 + c.y + mo(1); A[v + 2] = (n % 4 + l / d.CW + .5) / 4; A[v + 3] = (Math.floor(n / 4) + .002 + .996 * j / (ny - 1)) / 4; A[v + 4] = (f + 300) / 600; A[v + 5] = j / (ny - 1) }
+    this.joga(this.mP, this.cabelos[k >> 4], ca)
   }
   desenha(ox, oy, W, H) {
     const { g, P, U } = this, d = P.d, gr = ((P.cint.a * 180 / Math.PI) % 360 + 360) % 360, k = d.ang.reduce((b, v, i) => { const e = Math.abs((gr - v + 540) % 360 - 180); return e < b[1] ? [i, e] : b }, [0, 999])[0], h = d.par[k];
     g.viewport(0, 0, this.cv.width, this.cv.height); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.uniform2f(U.T, W, H); g.uniform2f(U.O, ox, oy);
-    this.foto(this.cabelos[k >> 4], k % 16, 4, 4, d.CW, d.CH); this.cabeca(this.cabs[Math.floor(h / 60)], h % 60, d.des[k] * Math.PI / 180); this.peruca(k)   /* a peruca inteira, a cabeça dentro dela, e o lado da peruca que está na frente da cabeça */
+this.anda(); this.corpo(k); this.campo(k); this.peruca(k, 0); this.cabeca(this.cabs[Math.floor(h / 60)], h % 60, d.des[k] * Math.PI / 180); this.peruca(k, 1)   /* a peruca inteira, a cabeça dentro dela, e o lado da peruca que está na frente da cabeça */
   }
 }
-R.Cabeca = Cabeca; R.TelaPeruca = TelaPeruca;
+R.Cabelo = Cabelo; R.TelaPeruca = TelaPeruca;
 })(typeof window !== 'undefined' ? window : globalThis);
