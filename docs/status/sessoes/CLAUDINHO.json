@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: pinturas dela segurando o livro de cima e o da pilha",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797985709.1770856,
+   "r": "Pinturas da Stella segurando o livro de cima e o da pilha"
+  },
   {
    "t": 1797985426.9059525,
    "r": "Pinturas da Stella pegando livro em cima da estante e na pilha"
@@ -40,10 +42,6 @@
   {
    "t": 1797980687.9833314,
    "r": "Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo"
-  },
-  {
-   "t": 1797979967.82775,
-   "r": "Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente"
   }
  ],
  "bateria": {
