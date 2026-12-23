@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: vivendo no quarto, as cenas ligadas numa so com os toques finais | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
