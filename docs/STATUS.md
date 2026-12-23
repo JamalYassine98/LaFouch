@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: terminar o quarto com memoria (cama, caderno, livros em qualquer lugar, mesa, cadeira virada, lapis de cor) | work/esbocos/stella-pecas/isola/sala.py |
 
 ## Fila
 
