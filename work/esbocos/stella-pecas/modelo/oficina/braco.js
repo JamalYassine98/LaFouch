@@ -11,16 +11,16 @@ class Braco {
   pose(g) {
     const E = this.d.encaixe.braco, O = E.ombro, P = E.pulso, tam = E.s, D = un([P[0] - O[0], P[1] - O[1], P[2] - O[2]]), ex = un([D[2] * 0 - D[1] * 0 - D[2], 0, D[0]]), an = Math.acos(-D[1]), R0 = eixo(ex, an);   /* do braço reto para baixo ao braço em descanso dela */
     const o = mul(eixo([0, 0, 1], g.lado), mul(eixo([1, 0, 0], -g.frente), mul(R0, eixo([0, 1, 0], g.giro)))), yc = -COT * (this.pulsoY) * tam, c0 = [0, yc, 0], dob = eixo([1, 0, 0], -g.dobra), f = mul(o, mul(dob, eixo([0, 1, 0], g.torce * .55))), C = ap(o, c0);
-    const leva = (p, w) => { const a = ap(o, p), q = ap(f, [p[0], p[1] - yc, p[2]]); q[0] += C[0]; q[1] += C[1]; q[2] += C[2]; return [a[0] + (q[0] - a[0]) * w, a[1] + (q[1] - a[1]) * w, a[2] + (q[2] - a[2]) * w] }, vira = (n, w) => { const a = ap(o, n), q = ap(f, n); return un([a[0] + (q[0] - a[0]) * w, a[1] + (q[1] - a[1]) * w, a[2] + (q[2] - a[2]) * w]) };
-    const m = this.m, k = this.N - 1, W = leva([m.xc[k] * tam, -this.pulsoY * tam, m.zc[k] * tam], 1), mao = mul(o, mul(dob, mul(eixo([0, 1, 0], g.torce), mul(eixo([0, 0, 1], -g.pulso), eixo([1, 0, 0], -g.quina))))); return { O, leva, vira, W, mao, baixo: Math.max(0, -ap(o, [0, -1, 0])[1]), tam, yc }
+    const m = this.m, k = this.N - 1, no = (G, base, q) => { const v = ap(G, q); return base.map((x, e) => x + v[e]) }, W = no(f, C, [m.xc[k] * tam, -this.pulsoY * tam - yc, m.zc[k] * tam]), mao = mul(o, mul(dob, mul(eixo([0, 1, 0], g.torce), mul(eixo([0, 0, 1], -g.pulso), eixo([1, 0, 0], -g.quina))))), v = ap(f, [0, yc, 0]);
+    return { ossos: [[o, O], [f, O.map((x, e) => x + C[e] - v[e])]], W: W.map((x, e) => x + O[e]), mao, baixo: Math.max(0, -ap(o, [0, -1, 0])[1]) }
   }
-  fios() { const I = [], c = this.S + 1; for (let i = 0; i < this.N - 1; i++) for (let j = 0; j < this.S; j++) { const a = i * c + j, b = a + c; I.push(a, b, a + 1, a + 1, b, b + 1) } return new Uint16Array(I) }
-  malha(q, l, corpo, M, ALTO, INC, FOLGA) {   /* os pontos da manga na tela: x, y, z, nx, ny, nz, ângulo e altura na pintura, quanto de linha */
-    const { m, N, S, fim } = this, A = this.A || (this.A = {}), a = A[l] || (A[l] = new Float32Array(N * (S + 1) * 9)), s = Math.sin(corpo.a), c = Math.cos(corpo.a), tam = q.tam, desce = Math.pow(q.baixo, 6);
-    for (let i = 0; i < N; i++) { const xx = m.xx[i] / 1e4, zz = m.zz[i] / 1e4, xz = m.xz[i] / 1e4, y = m.y[i], w = suave(y * tam, -q.yc - .042, -q.yc + .042), dy = (m.y[Math.min(N - 1, i + 1)] - m.y[Math.max(0, i - 1)]);
-      for (let j = 0; j <= S; j++) { const f = j / S * 2 * Math.PI, sn = Math.sin(f), cn = Math.cos(f), h = Math.sqrt(Math.max(1e-9, xx * sn * sn + zz * cn * cn + 2 * xz * sn * cn)), px = (xx * sn + xz * cn) / h, pz = (xz * sn + zz * cn) / h, r = i2 => Math.sqrt(Math.max(1e-9, m.xx[i2] / 1e4 * sn * sn + m.zz[i2] / 1e4 * cn * cn)), sobe = (r(Math.min(N - 1, i + 1)) - r(Math.max(0, i - 1))) / dy, p = q.leva([(m.xc[i] + px) * tam, -y * tam, (m.zc[i] + pz) * tam], w), n = q.vira(un([sn, sobe, cn]), w), e = 9 * (i * (S + 1) + j), X = (p[0] + q.O[0]) * l, Y = p[1] + q.O[1], Z = p[2] + q.O[2], nx = n[0] * l, zt = X * s + Z * c, dist = Math.hypot(p[0], p[1], p[2]);
-        a[e] = (X * c - Z * s) * M + corpo.x; a[e + 1] = (ALTO - Y + zt * INC) * M + corpo.y; a[e + 2] = zt * M + FOLGA * (1 - suave(dist, .03, .13)) - 22 * desce * suave(dist, .03, .13); a[e + 3] = nx * c - n[2] * s; a[e + 4] = -n[1]; a[e + 5] = nx * s + n[2] * c; a[e + 6] = f; a[e + 7] = m.v[i]; a[e + 8] = suave(dist, .045, .12) } } return a }
+  malha() {   /* a manga parada, uma vez só: cada ponto diz quanto segue o braço e quanto segue o antebraço */
+    const { m, N, S } = this, tam = this.d.encaixe.braco.s, yc = COT * this.pulsoY * tam, v = [], n = [], t = [], o = [], w = [], f = [];
+    for (let i = 0; i < N; i++) { const xx = m.xx[i] / 1e4, zz = m.zz[i] / 1e4, xz = m.xz[i] / 1e4, y = m.y[i], a = Math.max(0, i - 1), b = Math.min(N - 1, i + 1), p = suave(y * tam, yc - .042, yc + .042);
+      for (let j = 0; j <= S; j++) { const q = j / S * 2 * Math.PI, sn = Math.sin(q), cn = Math.cos(q), h = Math.sqrt(Math.max(1e-9, xx * sn * sn + zz * cn * cn + 2 * xz * sn * cn)), r = k => Math.sqrt(Math.max(1e-9, m.xx[k] / 1e4 * sn * sn + m.zz[k] / 1e4 * cn * cn)), x = [(m.xc[i] + (xx * sn + xz * cn) / h) * tam, -y * tam, (m.zc[i] + (xz * sn + zz * cn) / h) * tam], d = Math.hypot(...x);
+        v.push(...x); n.push(...un([sn, (r(b) - r(a)) / (m.y[b] - m.y[a]), cn])); t.push(j / S, m.v[i], suave(d, .045, .12), suave(d, .03, .13)); o.push(0, 1, 0); w.push(1 - p, p, 0); if (i < N - 1 && j < S) { const e = i * (S + 1) + j, g = e + S + 1; f.push(e, g, e + 1, e + 1, g, g + 1) } } }
+    return { v: new Float32Array(v), n: new Float32Array(n), t: new Float32Array(t), o: new Float32Array(o), w: new Float32Array(w), f: new Uint16Array(f) } }
 }
 Braco.SOLTO = { frente: 0, lado: 0, giro: 0, dobra: 0, torce: 0, pulso: 0, quina: 0, solta: 0, dedos: [0, 0, 0, 0], polegar: 0, abre: 0 };   /* o descanso, como no desenho aprovado */
 R.Braco = Braco; R.J3 = { mul, ap, eixo, un, suave };
-})(window);
+})(typeof window !== "undefined" ? window : globalThis);

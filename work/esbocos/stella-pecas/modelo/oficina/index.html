@@ -18,16 +18,16 @@ figure{margin:0;flex:0 0 112px;scroll-snap-align:start;background:var(--folha);c
 figure div{height:132px;display:grid;place-items:center;padding:6px}figure img,figure video{max-width:100%;max-height:120px;display:block}
 figcaption{font-size:13px;line-height:1.25;padding:5px 7px 7px;background:#e6e6e8}figcaption b{display:block}
 .falta{outline:2px dashed #b8326a;outline-offset:-2px}.falta figcaption b{color:#a1235a}
-.viva canvas[aria-label]{width:100%;height:min(76vh,590px);display:block;background:var(--folha);border-radius:10px;touch-action:none;cursor:grab}
+.viva canvas[aria-label]{width:100%;height:min(54vh,590px);display:block;background:var(--folha);border-radius:10px;touch-action:none;cursor:grab}
 .viva label{display:block;margin-top:10px;font-weight:700}.viva input{width:100%;height:44px;accent-color:#b8326a}
-.viva h3{margin-top:18px}.juntas label{margin-top:8px;font-size:15px}.bot{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}button{font:700 16px "Zen Maru Gothic",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:var(--azul);color:#fff}button[aria-pressed=true]{background:#b8326a}button:focus-visible,input:focus-visible{outline:3px solid #ff9cc0;outline-offset:2px}
+.palco{position:sticky;top:0;z-index:2;background:var(--bg)}.viva h3{margin-top:18px}.juntas label{margin-top:8px;font-size:15px}.bot{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}button{font:700 16px "Zen Maru Gothic",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:var(--azul);color:#fff}button[aria-pressed=true]{background:#b8326a}button:focus-visible,input:focus-visible{outline:3px solid #ff9cc0;outline-offset:2px}
 ol{list-style:none;padding:0;margin:8px 0 60px}ol li{padding:9px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:56px 1fr;gap:8px}ol time{color:var(--rosa);font-weight:700}
 .grande figure{flex-basis:168px}.grande figure div{height:210px}.grande figure img{max-height:196px}
 @media(min-width:760px){figure{flex-basis:126px}}
 </style></head><body>
 <header><div><h1>Oficina da Stella</h1><div id="agora"></div><small id="hora"></small></div></header>
 <main><section class="viva" id="viva-ela"><h2>Ela montada, com braços e dedos que dobram</h2><p>Arraste com o dedo ou gire. Embaixo, mexa em cada junta do braço e da mão.</p>
-<canvas aria-label="A Stella montada, sem as pernas, que se arrasta com o dedo"></canvas><label for="giro-ela">Girar</label><input id="giro-ela" type="range" min="-180" max="180" value="0">
+<div class="palco"><canvas aria-label="A Stella montada, com braços e dedos que dobram, que se arrasta com o dedo"></canvas></div><label for="giro-ela">Girar</label><input id="giro-ela" type="range" min="-180" max="180" value="0">
 <div class="bot"><button data-f="volta">Dar uma volta</button><button data-f="nao">Dizer que não</button><button data-f="anda" aria-pressed="false">Andar</button><button data-f="pula">Pular</button><button data-f="caixa" aria-pressed="false">Ver a hitbox</button></div><h3>Braço e mão</h3>
 <div class="bot"><button data-g="acena">Acenar</button><button data-g="dobra">Dobrar o braço</button><button data-g="conta">Contar nos dedos</button><button data-g="fecha">Fechar a mão</button><button data-g="joinha">Joinha</button><button data-g="solto">Soltar</button><button data-f="dois" aria-pressed="false">Os dois braços</button></div><div class="juntas"></div><small></small></section>
 <h2>Agora</h2><img id="mostra" alt="O último resultado"><p id="leg"></p>
@@ -43,4 +43,4 @@ for(const s of [...(d.novas||[]),...d.partes]){const P=$(s.nova?'novas':'partes'
  for(const f of s.tiras){const t=e('div',null,s.nova?'tira grande':'tira');for(const q of f){const g=e('figure',null,q.falta?'falta':''),b=e('div');if(q.img){const i=e('img');i.src=q.img;i.alt=s.nome+', '+q.lado;i.loading='lazy';b.append(i)}const c=e('figcaption');c.append(e('b',q.txt),q.lado);g.append(b,c);t.append(g)}P.append(t)}}
 for(const l of d.diario){const i=e('li');i.append(e('time',l[0]),e('div',l[1]));$('diario').append(i)}
 }).catch(x=>{$('agora').textContent='Não consegui abrir os dados. Recarregue a página.'})
-}</script><script src="pano.js"></script><script src="peruca.js"></script><script src="braco.js"></script><script src="mao.js"></script><script src="montada.js"></script><script src="viva.js"></script></body></html>
+}</script><script src="pano.js"></script><script src="peruca.js"></script><script src="braco.js"></script><script src="mao.js"></script><script src="solido.js"></script><script src="montada.js"></script><script src="viva.js"></script></body></html>
