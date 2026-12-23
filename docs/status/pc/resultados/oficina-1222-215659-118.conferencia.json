@@ -1,0 +1,10 @@
+{
+ "pedido": "oficina-1222-215659-118",
+ "olho": "OFICINA",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "número sem fonte (1.180, 3.854): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
