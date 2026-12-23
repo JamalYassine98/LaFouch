@@ -2,7 +2,7 @@
 Os 8 lados pintados (lados.npz) sao 8 fotos do MESMO corpo parado. Daqui saem, no espaco, as juntas no meio de cada parte e a hitbox: fatias deitadas (centro, meia largura, meia fundura) que precisam caber nos 8 contornos ao mesmo tempo. Nada vem de gravacao nem de boneco pronto.
 Eixos dela: x = para a esquerda dela, y = para cima, z = para a frente; em metros dela, com o chao em 0.   python3 dela.py -> dela.npz e a prova nos 8 lados"""
 import sys, pathlib, cv2, numpy as np
-A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A.parents[2] / 'stella/ferramentas/gesto')); f32 = np.float32
+A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A.parents[2] / 'stella/ferramentas/gesto')); import ossos as O; f32 = np.float32
 LADOS = ['frente', 'frente34', 'esquerda', 'costas34', 'costas', 'costas34d', 'direita', 'direita34']; M = 920 / 1.45; CHAO = 955.   # pontos do desenho por metro dela
 lab = lambda c: cv2.cvtColor(c.astype(f32) / 255, cv2.COLOR_BGR2LAB)
 def tons(v):   # o que e cada ponto do desenho, pela cor: saia, blusa, cabelo, pele, meia
@@ -13,7 +13,7 @@ def fita(x, y, s):   # uma curva macia por pontos que podem faltar
     from scipy.ndimage import gaussian_filter1d as g; ok = ~np.isnan(y); return g(np.interp(x, x[ok], y[ok]), s, mode='nearest')
 class Oito:
     def __init__(s):
-        import ossos as O; s.V = dict(np.load(A / 'lados.npz')); s.t = {k: tons(v) for k, v in s.V.items()}; s.P = {}
+        s.V = dict(np.load(A / 'lados.npz')); s.t = {k: tons(v) for k, v in s.V.items()}; s.P = {}
         for k, v in s.V.items(): q = v[..., 3:] / 255.; i = np.uint8(v[..., :3] * q + 200 * (1 - q)); ys, xs = np.where(v[..., 3] > 128); s.P[k] = O.le(i, (xs.min(), ys.min(), xs.max(), ys.max()))
         s.acha_vistas()
     def acha_vistas(s):   # de que angulo cada desenho foi pintado, onde fica o meio dela nele e o quanto se olha de cima: o que faz as 12 juntas serem as mesmas nos 8
