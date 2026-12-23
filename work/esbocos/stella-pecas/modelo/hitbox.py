@@ -4,6 +4,7 @@ O corpo sao as bolas de boneco.corpo(); os moveis, as medidas de isola/fisica.py
 import sys, pathlib, numpy as np; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'isola')); import fisica as F
 U = .518 / 1.45; un = lambda v: v / max(np.linalg.norm(v), 1e-9)
 TAMPO, ASSENTO = (.205, .24), .135; ALTO = {'estante': .1463, 'cama': .12, 'vaso': .12}
+def encosto(q): c = np.array(q.cadeira(), float); u = un(c[2] - c[1]); return poli([c[3], c[2], c[2] + u * .02, c[3] + u * .02]), ASSENTO, .305   # as costas da cadeira: uma tabua fina, do assento ate 85 cm (medida na pintura)
 MEMBROS = {'mE': (12, 13, 14, 26), 'mD': (40, 41, 42, 54), 'pE': (67, 68, 69, 70), 'pD': (72, 73, 74, 75)}   # ombro, cotovelo, pulso, mao · quadril, joelho, tornozelo, ponta do pe
 PARTES = {'braco': 0, 'antebraco': 1, 'mao': 2, 'coxa': 0, 'joelho': 0, 'canela': 1, 'meia': 1, 'pe': 2}
 TRONCO = ('barriga', 'quadril', 'ombros', 'pescoco', 'cabelo', 'rosto')
@@ -20,7 +21,7 @@ def poli(o):   # um movel visto de cima: as beiradas, com o lado de fora
 def caixa(P, r, L, y0, y1):   # bolas (n,3) contra um movel: quanto cada uma entrou, e por onde sai mais perto
     s = np.stack([r - (P[:, [0, 2]] - o) @ n for n, o in L] + [y1 - P[:, 1] + r] + ([P[:, 1] + r - y0] if y0 > 0 else []), 1); i = s.argmin(1); D = np.array([[n[0], 0, n[1]] for n, _ in L] + [[0, 1., 0]] + ([[0, -1., 0]] if y0 > 0 else [])); return s[np.arange(len(P)), i], D[i]
 def contatos(B, q, senta):   # tudo o que esta dentro de alguma coisa agora: (parte, com o que, quanto, para onde sai, onde no osso)
-    N = {n: (np.array([b[0] for b in g[::4]]), np.array([b[1] for b in g[::4]])) for n, g in B.items() if n not in ('nariz', 'lua')}; o = []; m = q.mesa(); L = [('tampo da mesa', poli(m), *TAMPO)] + [(k, poli(F.FIXOS[k]), 0, h) for k, h in ALTO.items()] + [('cadeira', poli(q.cadeira()), 0, ASSENTO)]
+    N = {n: (np.array([b[0] for b in g[::4]]), np.array([b[1] for b in g[::4]])) for n, g in B.items() if n not in ('nariz', 'lua')}; o = []; m = q.mesa(); L = [('tampo da mesa', poli(m), *TAMPO)] + [(k, poli(F.FIXOS[k]), 0, h) for k, h in ALTO.items()] + [('cadeira', poli(q.cadeira()), 0, ASSENTO), ('encosto', *encosto(q))]
     def poe(n, com, d, D): i = int(np.argmax(d)); d[i] > 1e-5 and o.append((n, com, float(d[i]), D[i], i * 4 / 29))
     for n, (P, r) in N.items():
         for k, l, y0, y1 in L:
@@ -42,6 +43,13 @@ def liga(P, G, pai):   # os LIGAMENTOS: quem passa do limite volta para ele, e l
                 u, v = un(P[i, b] - P[i, a]), un(P[i, c] - P[i, b]); g = np.degrees(np.arccos(np.clip(u @ v, -1, 1))); L = LIMITE[nome]; lo, hi = L if isinstance(L, tuple) else (0., L); q = min(max(g, lo), hi)
                 if abs(q - g) < .1: continue
                 conta[nome, k[1]] = max(conta.get((nome, k[1]), 0), round(abs(q - g))); e = un(np.cross(u, v)); r = np.radians(q); al = u * np.cos(r) + np.cross(e, u) * np.sin(r); R = leva(v, al); w = P[i, b].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]
+    for i in range(n):   # pescoco, ombro e quadril: um cone em volta do tronco
+        hq = (P[i, 67] + P[i, 72]) / 2; cima = un(P[i, 3] - hq); tras = un(np.cross(P[i, 40] - P[i, 12], cima))
+        for nome, b, c, jeito, lim in (('pescoco', 4, 6, 'dobra', 45.), ('ombro E', 12, 13, 'tras', 50.), ('ombro D', 40, 41, 'tras', 50.), ('quadril E', 67, 68, 'tras', 25.), ('quadril D', 72, 73, 'tras', 25.)):
+            v = un(P[i, c] - P[i, b])
+            if jeito == 'dobra': u = un(P[i, 4] - P[i, 3]); g = np.degrees(np.arccos(np.clip(u @ v, -1, 1))); e = un(np.cross(u, v)); al = u * np.cos(np.radians(lim)) + np.cross(e, u) * np.sin(np.radians(lim))
+            else: g = np.degrees(np.arcsin(np.clip(v @ tras, -1, 1))); w = un(v - (v @ tras) * tras); al = w * np.cos(np.radians(lim)) + tras * np.sin(np.radians(lim))
+            if g > lim + .1: conta[nome] = max(conta.get(nome, 0), round(g - lim)); R = leva(v, al); f = ramo(pai, b); w = P[i, b].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]
     return P, G, conta
 def ergue(P, G, pai, desde, para, quase=.997):   # em pe ela fica reta: o quadril sobe ate a perna que apoia quase esticar (a gravacao, de gente grande, anda de joelho mole); o pe fica onde pisou
     P, G = P.copy(), G.copy(); n = len(P); alto = np.full(n, 1.); e = np.clip((np.arange(n) - para) / 20., 0, 1); e = (e * e * (3 - 2 * e))[:, None]; hq = (P[:, 67] + P[:, 72]) / 2; fr = (P[:, 70] - P[:, 69] + P[:, 75] - P[:, 74]) / 2; vai = ((P[:, 69] + P[:, 74]) / 2 + fr * .3 - hq) * [1, 0, 1] * e   # parada, o peso fica em cima dos pes

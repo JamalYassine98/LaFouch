@@ -18,7 +18,7 @@ def carrega():   # as pecas dos dois lados: 'D' = virada para a direita (como na
             if lado == 'E':
                 i = i[:, ::-1].copy(); troca = lambda k: k[:-1] + dict(D='E', E='D')[k[-1]] if k[-1] in 'DE' else k; nn = troca(n); j = {troca(k): (w - 1 - x, y) for k, (x, y) in j.items()} if isinstance(j, dict) else [(w - 1 - x, y) for x, y in j] if j else None
             p = margem(i); o[lado, nn] = (p, j if j is None or isinstance(j, dict) else np.array(j, float), w)
-        o[lado, 'cabeca'] = (margem(cab[lado == 'E'], 24), np.array([(500, 350) if lado == 'D' else (400, 350)], float), cab[lado == 'E'].shape[1])
+        o[lado, 'cabeca'] = (margem(cab[lado == 'E'], 24), np.array([(525, 350) if lado == 'D' else (384, 350)], float), cab[lado == 'E'].shape[1])
     o['E', 'bracoD'] = o['D', 'bracoD']   # virada para a mesa, as duas maos apoiam com o dorso para cima
     return o
 def margem(i, passo=12): q = np.zeros((i.shape[0] + 8, i.shape[1] + 8, 4), np.uint8); q[4:-4, 4:-4] = i; p = Peca(q, passo); p.p = p.p - 4; return p
@@ -44,7 +44,7 @@ class Cabelo:   # O PANO DELA: cinco mechas de elos que nao esticam, com peso, q
             for _ in range(5):
                 for k in range(s.ELOS): d = s.x[:, k + 1] - s.x[:, k]; n = np.linalg.norm(d, axis=1, keepdims=True).clip(1e-9); e = d * (1 - L / n); s.x[:, k + 1] -= e * (1. if k == 0 else .5); s.x[:, k] += 0 if k == 0 else e * .5
                 y = s.x[:, 1:].reshape(-1, 3); d = y[:, None] - cp[None]; n = np.linalg.norm(d, axis=2); f = cr[None] - n; j = f.argmax(1); m = f[np.arange(len(y)), j]; y = y + np.where(m > 0, m, 0)[:, None] * d[np.arange(len(y)), j] / n[np.arange(len(y)), j][:, None].clip(1e-9)
-                for poly, y0, y1 in ((HB.poli(q.mesa()), *HB.TAMPO),): h, D = HB.caixa(y, np.full(len(y), .008 * U), poly, y0, y1); y = y + np.maximum(h, 0)[:, None] * D
+                for poly, y0, y1 in ((HB.poli(q.mesa()), *HB.TAMPO), HB.encosto(q)): h, D = HB.caixa(y, np.full(len(y), .008 * U), poly, y0, y1); y = y + np.maximum(h, 0)[:, None] * D
                 s.x[:, 1:] = y.reshape(5, s.ELOS, 3)
         return s.x
 class Stella:
