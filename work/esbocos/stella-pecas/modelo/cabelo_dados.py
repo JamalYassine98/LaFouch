@@ -1,60 +1,102 @@
-"""O CABELO POR MECHAS (dono 23/12 13:21: "a fisica do cabelo, que e diferente de pano"; 13:31: cabeca e cabelo ISOLADOS de verdade). Junta as pecas pintadas, alinhadas na mesma regua, para oficina/fios.js:
-   cabeca SEM cabelo (16 lados), franja com a lua (16), cabelo de tras inteiro (8) e a mecha solta do lado do rosto. De frente: tras, cabeca, a beirada de fora do cabelo, orelha, franja. De costas: cabeca, franja, cabelo.
-   Regua: 2480 pontos = 1 m, x=0 no eixo, y=0 no alto.      python3 cabelo_dados.py [previa.jpg]"""
+"""O CABELO E A CABECA DELA, NA VOLTA INTEIRA (dono 23/12: 13:46 "solicitar videos da volta completa"; 14:04 "se a montagem esta correta ele nao precisaria de correcao"; 14:08 HITBOX no encaixe, "e CABELO nao pano"; 14:13 "so o cabelo pede o cabelo").
+   O cabelo e uma peruca inteira e oca (volta-cabelo-detalhe.mp4, aprovado 14:59); a cabeca (volta-cabeca.mp4) veste por dentro. Os dois giram no mesmo passo: 48 lados, para oficina/fios.js.
+   ATRAS da cabeca vai o avesso inteiro; na FRENTE dela, o resto da mesma pintura (a mascara diz so isso: o que passa na frente). As costuras dizem onde uma mecha acaba e a outra comeca: pelo traco pintado mais perto.
+   Regua: 2480 pontos = 1 m, x=0 no eixo, y=0 no alto do cabelo.      python3 cabelo_dados.py [previa.jpg]"""
 import sys, json, pathlib, cv2, numpy as np
-A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A)); from peca import solta
-F_ = A.parent / 'desenhos/partes/flow'; O = A / 'oficina'; CW, CH, T0 = 760, 910, 30; E = 1.22
-def cel(f,mn):
-    o={}
-    for x,y,q in solta(cv2.imread(str(F_ / f)),mn):
-        c=(1 if y+q.shape[0]/2>720 else 0)*4+int((x+q.shape[1]/2)//640); o.setdefault(c,[]).append((x-(c%4)*640,y-(c//4)*720,q))
-    return o
-def inter(a,b): return [x for p in zip(a,b) for x in p]
-c8,cm=cel('careca-8.jpg',15000),cel('careca-meio.jpg',15000); f8,fm=cel('franja-8.jpg',700),cel('franja-meio.jpg',700)
-H=inter([c8[i][0] for i in range(8)],[cm[i][0] for i in range(8)]); F=inter([f8.get(i,[]) for i in range(8)],[fm.get(i,[]) for i in range(8)])
-T=[cel('cabelo-tras-limpo.jpg',15000)[i][0][2] for i in range(8)]
-T=[cv2.resize(q,None,fx=E,fy=E,interpolation=cv2.INTER_CUBIC) for q in T]
-def fx(q,a,b): m=(q[...,3]>128); y0=np.where(m.any(1))[0][0]; x=np.where(m[y0+a:y0+b].any(0))[0]; return x.min(),x.max(),y0
-def casa(q,x,y): p=q.astype(np.float32); p[...,:3]*=p[...,3:]/255; return cv2.warpAffine(p,np.float32([[1,0,x],[0,1,y]]),(CW,CH))
-EAR={1:(435,497,358,462),2:(418,488,352,464),3:(368,438,347,458),4:(316,388,342,455),12:(252,324,321,434),13:(252,320,324,434),14:(147,218,334,442),15:(149,222,334,442)}
-def orelha(i,ox,oy):
-    if i not in EAR: return None
-    a,b,c,d=EAR[i]; x,y,q=H[i]; g=q.copy(); m=np.zeros(q.shape[:2],np.uint8); s_=np.s_[c-y:d-y,a-x:b-x]; e=(q[s_][...,:3].max(2)<150).astype(np.uint8); n,l,st,_=cv2.connectedComponentsWithStats(e); k=1+np.argmax(st[1:,4]); p=np.argwhere(l==k)[:,::-1]; h=cv2.convexHull(p.astype(np.int32)); mm=np.zeros(e.shape,np.uint8); cv2.fillConvexPoly(mm,h,1); m[s_]=mm; g[...,3]=(cv2.GaussianBlur(m.astype(np.float32),(0,0),.8)*g[...,3]).astype(np.uint8); return casa(g,x+ox,y+oy)
-def faixa_fora(t,k):   # a parte de fora do cabelo de tras, do lado perto: vai na frente do cranio
-    h,w=t.shape[:2]; f=t[...,:3].astype(np.float32); hsv=cv2.cvtColor(t[...,:3],cv2.COLOR_BGR2HSV); dentro=((f.max(2)<185)&(f[...,2]-f[...,1]>8)&(t[...,3]>200)).astype(np.uint8); dentro=cv2.morphologyEx(dentro,cv2.MORPH_OPEN,np.ones((9,9))); n,l,st,_=cv2.connectedComponentsWithStats(dentro); j=1+np.argmax(st[1:,4]); mi=cv2.morphologyEx((l==j).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((41,41))); lim=np.full(h,np.nan)
-    for y in range(h):
-        x=np.where(mi[y])[0]
-        if len(x): lim[y]=x.max() if k==1 else x.min()
-    ys=np.where(~np.isnan(lim))[0]; lim=np.interp(np.arange(h),ys,lim[ys]); lim=cv2.GaussianBlur(lim[None].astype(np.float32),(0,0),6)[0]; X=np.arange(w)[None]; m=np.clip((X-lim[:,None]-2 if k==1 else lim[:,None]-2-X),0,1)*np.clip((470-np.arange(h)[:,None])/60.,0,1); o=t.copy(); o[...,3]=(t[...,3]*m).astype(np.uint8); return o
-P=[];s=lambda a:28*np.sin(np.radians(a))
-for i in range(16):
-    x,y,q=H[i]; a,b,y0=fx(q,80,190); ox=CW/2-(a+b)/2-x-s(22.5*i); oy=T0+12-(y+y0)   # a careca comeca 12 abaixo do alto do cabelo
-    cab=casa(q,x+ox,y+oy); j={6:5,10:11}.get(i,i); xj,yj,qj=H[j]; aj,bj,y0j=fx(qj,80,190); oxj=CW/2-(aj+bj)/2-xj-s(22.5*i); fr=[casa(z[2],z[0]+oxj,z[1]+T0+12-(yj+y0j)) for z in F[j]]; ore=orelha(i,ox,oy)
-    ang=i*22.5; k=[0,1,1,2,2,3,3,4,4,4,5,5,6,6,7,7][i]; t=T[k]; c0,c1,ty=fx(t,100,210); L=a+x+ox; Rr=b+x+ox
-    tx={0:(L+Rr)/2-(c0+c1)/2,1:(L+Rr)/2-(c0+c1)/2,7:(L+Rr)/2-(c0+c1)/2,4:(L+Rr)/2-(c0+c1)/2}.get(k, Rr+16-c1 if k in(2,3) else L-16-c0)
-    ty -= 0 if k in (3, 4, 5) else 9; tr=casa(t,tx,T0-8-ty); X_ = np.arange(CW)[None, :, None]; Y_ = 95 * np.clip((230 - np.arange(CH)[:, None, None] + T0) / 90., 0, 1); fora=casa(faixa_fora(t,k),tx,T0-8-ty) * np.clip((X_ - 455 + Y_ if k == 1 else 305 + Y_ - X_) / 4., 0, 1) if k in(1,7) else None;   # nunca passa na frente do olho
-    P.append((cab,fr,tr,k,fora,ore))
-def comp(b, p): return b * (1 - p[..., 3:] / 255) + p[..., :3]
-def pilha(ps):
-    o = np.zeros((CH, CW, 4), np.float32)
-    for p in ps: o = o * (1 - p[..., 3:] / 255) + p
-    return o
-def cobre(q): return q[..., 3] > 128
-def recorta(q): m = cobre(q); ys, xs = np.where(m); return q[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-cabeca, frente = [], []
-for cab, fr, tr, k, fora, ore in P:
-    tras_ = k in (3, 4, 5); cabeca.append(pilha([cab] + fr) if tras_ else cab); frente.append(pilha([] if tras_ else ([ore] if ore is not None else []) + fr))
-y = np.arange(CH)[:, None, None] - T0; c = [P[2 * k][2] for k in range(8)]
-for k in (0, 1, 7): c[k] = c[k] * np.clip((y - 40) / 80., 0, 1)
-fora = [P[2][4], P[14][4]]
+A = pathlib.Path(__file__).resolve().parent; F_, O = A.parent / 'desenhos/partes/flow', A / 'oficina'; N, CW, CH, T0, ALTO, EIXO = 48, 704, 900, 12, 202, 360; E = lambda n: np.ones((n, n), np.uint8); D = lambda q: cv2.distanceTransform((~q).astype(np.uint8), cv2.DIST_L2, 5)
+def quadros(f):
+    v, o = cv2.VideoCapture(str(F_ / f)), []
+    while 1:
+        ok, q = v.read()
+        if not ok: return o
+        o.append(q)
+# em que angulo esta cada quadro: medido pelas orelhas e pelo nariz da cabeca (as orelhas dos dois videos caem no mesmo lugar)
+QA = [0, 7, 11, 15, 19, 23, 27, 30, 34, 38, 42, 46, 49, 53, 57, 61, 65, 69, 72, 76, 80, 84, 88, 92, 95, 99, 103, 107, 111, 115, 119]; AN = [0, 3, 8, 16, 26, 34, 42, 49, 57, 67, 77, 85, 93, 102, 113, 127, 144, 165, 175, 185, 201, 223, 240, 254, 264, 282, 298, 314, 331, 346, 359]
+ang = cv2.GaussianBlur(np.interp(range(120), QA, AN)[None].astype(np.float32), (0, 0), 1.5)[0]; ANG = [k * 360 / N for k in range(N)]; perto_ = lambda t: [0] + [int(np.abs(t - g).argmin()) for g in ANG[1:]]
+# o cabelo tem o seu proprio passo (192 quadros): ate as costas, pela lua; dali em diante, pelo quanto a pintura andou (conferido com o espelho do primeiro lado)
+QL = [0, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72, 78, 84, 90, 96, 102, 108, 118, 124, 132, 138, 144, 150, 156, 162, 168, 172, 176, 180, 184, 188, 191]; AL = [0, 1, 8, 22, 35, 48, 60, 73, 86, 99, 112, 125, 138, 149, 157, 165, 172, 181, 187, 199, 209, 219, 230, 243, 258, 277, 291, 307, 322, 338, 352, 360]
+AW = cv2.GaussianBlur(np.interp(range(192), QL, AL)[None].astype(np.float32), (0, 0), 1.5)[0]; QUAL, QW = perto_(ang), perto_(AW)
+def verde(q):   # beirada = traco x fundo: acha quanto e traco e devolve a cor dele limpa
+    q = q.astype(np.float32); bg = q[20, 20]; d = q[..., 1] - np.maximum(q[..., 0], q[..., 2]); a = np.where(d > 150, 0, 1 - np.clip((d - 8) / 205, 0, 1)); c = ((q - (1 - a[..., None]) * bg) / np.maximum(a[..., None], .08)).clip(0, 255); c[..., 1] = np.minimum(c[..., 1], np.where(a < .97, (c[..., 0] + c[..., 2]) / 2 + 4, np.maximum(c[..., 0], c[..., 2])))
+    s = a > .8; n = cv2.blur(s.astype(np.float32), (5, 5)); f = cv2.blur(c * s[..., None], (5, 5)) / np.maximum(n, .04)[..., None]; c = np.where((~s & (n > .04))[..., None], np.minimum(c, f + 20), c); return c, np.clip((a - .12) / .8, 0, 1)
+# FRENTE E TRAS PELA POSICAO (dono 14:28), nao pela cor: a mecha do lado do rosto esta presa num ponto da cabeca (52 graus para o lado, a 165 do eixo); girou, calcula-se onde ela cai. Antes dela e a abertura; depois da orelha, o pescoco.
+#   beirada: (angulo na cabeca, distancia do eixo, para que lado fica a abertura). A pintura so ajeita poucos pontos, ate o traco mais perto, e o ajuste anda liso de um quadro para o outro.
+HB = np.arange(264, 460, 6); ROSTO = lambda h: 52 + 0 * h; ATRAS = lambda h: np.interp(h, [370, 400, 460], [78, 77, 74]);
+def onde(fi, t, R=165): return EIXO + R * np.sin(np.radians(fi - t))
+def costura(V, x0, lado, larg):   # o traco escuro mais perto da posicao calculada, de cima ate embaixo, sem dar pulo
+    g = np.arange(-larg, larg + 1, 2); C = np.stack([V[ALTO + h - 2:ALTO + h + 3][:, np.clip(x0[q] + g, 1, 718).astype(int)].mean(0) for q, h in enumerate(HB)]) / 70 + (g / larg) ** 2 * .7; T, B, u = C.copy(), np.zeros(C.shape, int), np.arange(len(g))
+    for q in range(1, len(HB)): p = T[q - 1][None] + .02 * (u[:, None] - u[None]) ** 2; B[q] = p.argmin(1); T[q] += p.min(1)
+    k = [int(T[-1].argmin())]; [k.append(int(B[q][k[-1]])) for q in range(len(HB) - 1, 0, -1)]; return g[np.array(k[::-1])] + 3. * lado
+def beiradas(cs):   # os tres contornos em cada quadro, com o ajuste alisado no tempo
+    r = {}
+    for nome, fi, larg in (('rosto', ROSTO, 14), ('atras', ATRAS, 10)):
+        for s in (1, -1):
+            P = np.stack([onde(s * fi(HB), AW[i]) for i in range(len(cs))]); A_ = np.stack([costura(cs[i], P[i], -s if nome != 'atras' else s, larg) for i in range(len(cs))]); A_ = np.median(np.stack([np.roll(A_, d, 0) for d in range(-3, 4)]), 0); A_ = cv2.GaussianBlur(np.vstack([A_[-9:], A_, A_[:9]]).astype(np.float32), (0, 0), sigmaX=.9, sigmaY=2.2)[9:-9]; r[nome, s] = P + A_
+    return r
+def avesso(c, a, i, B):
+    H, W = a.shape; t = AW[i]; h = np.arange(H) - ALTO; X = np.arange(W)[None]; L = lambda n, s: np.interp(h, HB, B[n, s][i])[:, None]; passa = lambda d: np.clip(d / 1.6 + .5, 0, 1); frente = lambda fi: np.cos(np.radians(fi - t)) > .2; ab = np.ones((H, W), np.float32) * (abs(180 - t) < 180 - 1)
+    if frente(52) or frente(-52):
+        e = passa(L('rosto', 1) - X) if frente(52) else (X < -1); d = passa(X - L('rosto', -1)) if frente(-52) else (X > W); ab = np.float32((e if frente(52) else 1.) * (d if frente(-52) else 1.) * np.ones((H, W)))
+    else: ab = np.zeros((H, W), np.float32)
+    b, g, r = c[..., 0], c[..., 1], c[..., 2]; V = c.max(2); roxo = (a > .9) & (b - g > 1) & (r - g > 3) & (r - g < 48) & (V >= 95) & (V < 202); roxo = cv2.morphologyEx(roxo.astype(np.uint8), cv2.MORPH_OPEN, E(5)) > 0; claro = cv2.morphologyEx(((a > .9) & ~roxo & (V >= 100)).astype(np.uint8), cv2.MORPH_OPEN, E(5)) > 0; cor = ~claro & (D(roxo) < D(claro)) & (D(roxo) < 14); limpa = lambda q, n_: np.isin((z := cv2.connectedComponentsWithStats(q.astype(np.uint8)))[1], [j for j in range(1, z[0]) if z[2][j, 4] > n_]); cor = limpa(cor, 500); cor = ~limpa(~cor, 500); cor = np.clip((cv2.GaussianBlur(cor.astype(np.float32), (0, 0), 1.8) - .5) * 4 + .5, 0, 1)
+    hh = h[:, None]; pos = np.clip((hh - 276) / 10., 0, 1); m = np.where(hh > 95, ab * (pos + (1 - pos) * cor), 0)   # so entre os fios da franja quem diz e a pintura: ali nao ha beirada lisa
+    for s in (1, -1):
+        p = np.abs((s * 80 - t + 180) % 360 - 180); jan = np.clip((hh - 300) / 8., 0, 1) * np.clip((66 - p) / 6., 0, 1) * np.clip((36 - (t if s > 0 else 360 - t) + 80) / 5., 0, 1)   # embaixo da orelha, enquanto o pescoco esta deste lado, o avesso passa por tras dele
+        m = np.maximum(m, jan * cor * (passa(X - L('atras', s) + 14) * passa(onde(122, t) + 14 - X) if s > 0 else passa(L('atras', s) + 14 - X) * passa(X - onde(-122, t) + 14)))
+        if frente(s * 52) and min(t, 360 - t) < 60: q = np.clip((hh - 372) / 8., 0, 1) * (np.abs(X - L('rosto', s)) < 46); m = m * (1 - q) + cor * q   # abaixo do queixo a mecha abre em curva
+    if min(t, 360 - t) < 58:
+        for s in (1, -1): m = np.maximum(m, cor * (hh > 260) * (hh < 470) * (np.abs(X - L('rosto', s)) < 26))   # o vao fino entre a pontinha da franja e a mecha
+    return m
+def frente(q, c, a, i, B):   # a parte da peruca que passa na frente da cabeca e do avesso: ate o queixo pela posicao; dali para baixo pelo traco que contorna cada mecha
+    m = 1 - avesso(c, a, i, B); t = AW[i]; lon = min(t, 360 - t)
+    if lon > 118: return m
+    H, W = a.shape; h = np.arange(H)[:, None] - ALTO; b, g, r = c[..., 0], c[..., 1], c[..., 2]; V = c.max(2); so = a > .9; limpa = lambda q_, n_: np.isin((z := cv2.connectedComponentsWithStats(q_.astype(np.uint8)))[1], [j for j in range(1, z[0]) if z[2][j, 4] > n_])
+    roxo = so & (b - g > 1) & (r - g > 3) & (r - g < 48) & (V >= 95) & (V < 202) & (h > 240); rosa = so & (h > 430) & (V < 222) & (V > 120) & (r - g > 40) & (b - g > 6); de = limpa(cv2.morphologyEx((roxo | rosa).astype(np.uint8), cv2.MORPH_OPEN, E(7)), 900); fo = limpa(cv2.morphologyEx((so & (V >= 226)).astype(np.uint8), cv2.MORPH_OPEN, E(3)), 60) & ~de
+    k = np.zeros((H, W), np.int32); k[a < .1] = 3; k[de] = 1; k[fo] = 2; k = cv2.watershed(c.astype(np.uint8).copy(), k); n, l, st, _ = cv2.connectedComponentsWithStats((k == 2).astype(np.uint8)); f = np.isin(l, [j for j in range(1, n) if st[j, 4] > 1500 and st[j, 1] < ALTO + 330])
+    if lon > 26:   # a mecha do OUTRO lado do rosto ja passou para tras: inteira, nao so ate o queixo
+        s = 1 if t < 180 else -1; e = np.interp(455, HB, B['rosto', s][i]); n, l, st, ce = cv2.connectedComponentsWithStats(f.astype(np.uint8)); fx = slice(ALTO + 436, ALTO + 500); f = np.isin(l, [j for j in range(1, n) if (lambda z: len(z) == 0 or (np.median(z) - e) * s > -50)(np.where(l[fx] == j)[1])])
+    X = np.arange(W)[None]; y0 = slice(ALTO + 440, ALTO + 476)
+    for s, perto in ((1, t < 118 or t > 330), (-1, t > 242 or t < 30)):   # o cabelo de fora, de cada lado que se ve: da beirada de dentro dele para fora, ate as pontas
+        if not perto: continue
+        x = []
+        for y in range(y0.start, y0.stop, 4):
+            u = np.where(a[y] > .5)[0]; e = u.max() if s > 0 else u.min(); w = f[y][::-s] if s > 0 else f[y]; w = f[y, :e + 1][::-1] if s > 0 else f[y, e:]; p = np.argmax(w); z = np.where(~w[p:])[0]; x.append(e - s * (p + (z[0] if len(z) else 0)))
+        x = np.median(x); f |= (h > 455) & (a > .1) & ((X >= x) if s > 0 else (X <= x))
+    f = limpa(f & (h > 430), 900); f = cv2.GaussianBlur(cv2.morphologyEx(f.astype(np.uint8), cv2.MORPH_CLOSE, E(5)).astype(np.float32), (0, 0), 1.1); p = np.clip((h - 446) / 10., 0, 1); return m * (1 - p) + np.clip((f - .5) * 2.5 + .5, 0, 1) * p
+def fundo(p, f, k):   # o avesso inteiro daquele lado: o que as mechas tapam e completado com a cor do avesso em volta, para nunca abrir buraco quando elas balancam
+    lon = min(ANG[k], 360 - ANG[k])
+    if lon > 112: return np.zeros_like(p)
+    q = p.astype(np.float32); d = (q[..., 3] > 235) & (f < .04) & (np.arange(CH)[:, None] > T0 + 230); d = cv2.erode(d.astype(np.uint8), E(5)).astype(np.float32); o = q[..., :3] * d[..., None]; A_ = np.zeros((CH, CW, 3), np.float32); w = np.zeros((CH, CW), np.float32)
+    for g in (5, 12, 28, 70): b = cv2.GaussianBlur(o, (0, 0), g); n = cv2.GaussianBlur(d, (0, 0), g); u = (1 - w) * np.clip(n * 6, 0, 1); A_ += b / np.maximum(n, 1e-4)[..., None] * u[..., None]; w += u
+    A_ += (1 - w)[..., None] * (o.sum((0, 1)) / max(d.sum(), 1)); liv = cv2.GaussianBlur(((f < .04) & (q[..., 3] > 20)).astype(np.float32), (0, 0), 1.2); cor_ = np.where(q[..., 3:] > 20, q[..., :3] * 255 / np.maximum(q[..., 3:], 1), A_); cor_ = cor_ * liv[..., None] + A_ * (1 - liv[..., None])
+    casco = cv2.erode(cv2.morphologyEx((q[..., 3] > 128).astype(np.uint8), cv2.MORPH_CLOSE, E(5)), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (23, 23))).astype(np.float32)
+    casco = cv2.GaussianBlur(casco, (0, 0), 2) * np.clip((np.arange(CH)[:, None] - T0 - 70) / 60., 0, 1); al = np.maximum(casco, liv * q[..., 3] / 255); return np.dstack([cor_ * al[..., None], 255 * al]).clip(0, 255).astype(np.uint8)
+S_ = .965; VESTE = np.float32([[S_, 0, 360 * (1 - S_)], [0, S_, 210 - 214 * S_]])   # a cabeca no tamanho em que a orelha dela cai na orelha da peruca
+Y0, X0 = ALTO - T0, EIXO - CW // 2; corta = lambda p: p[Y0:Y0 + CH, X0:X0 + CW]; comp = lambda b, p: b * (1 - p[..., 3:] / 255) + p[..., :3]; junta = lambda c, a: np.dstack([c * a[..., None], 255 * a]).astype(np.float32)
+hq, wq = quadros('volta-cabeca.mp4'), quadros('volta-cabelo-detalhe.mp4'); CA, CB, MA, TI, FU = [], [], [], [], []; u8 = lambda p: p.clip(0, 255).astype(np.uint8); BE = beiradas([np.where(q[..., 1].astype(int) - np.maximum(q[..., 0], q[..., 2]) > 100, 200, q.max(2)).astype(np.uint8) for q in wq])
+for k in range(N):
+    i = QUAL[k]; c, a = verde(hq[i]); CA.append(u8(corta(cv2.warpAffine(junta(c, a), VESTE, (720, 1280))))); w = QW[k]; c, a = verde(wq[w]); CB.append(u8(corta(junta(c, a)))); MA.append(corta(frente(wq[w], c, a, w, BE)).astype(np.float32)); FU.append(fundo(CB[-1], MA[-1], k)); TI.append(u8(corta(np.where(a > .5, c.max(2), 60))))
 if len(sys.argv) > 1:
-    o = []
-    for i, (cab, fr, tr, k, fo, ore) in enumerate(P): b = np.full((CH, CW, 3), 205, np.float32); [b := comp(b, p) for p in ([cabeca[i], c[k]] if k in (3, 4, 5) else [c[k], cabeca[i]] + ([fo] if fo is not None else []) + [frente[i]] if k in (0, 1, 7) else [cabeca[i], c[k], frente[i]])]; o.append(cv2.resize(b.clip(0, 255).astype(np.uint8), None, fx=.6, fy=.6, interpolation=cv2.INTER_AREA))
-    cv2.imwrite(sys.argv[1], np.vstack([np.hstack(o[j:j + 4]) for j in range(0, 16, 4)]))
-tira = lambda p: np.dstack([np.where(p[..., 3:] > 0, p[..., :3] * 255 / np.maximum(p[..., 3:], 1), p[..., :3]), p[..., 3]]).clip(0, 255).astype(np.uint8); grava = lambda n, c, col: cv2.imwrite(str(O / n), np.vstack([np.hstack(c[j:j + col]) for j in range(0, len(c), col)]), [cv2.IMWRITE_WEBP_QUALITY, 88])
-vazio = np.zeros((CH, CW, 4), np.uint8); grava('cabelo.webp', [tira(p) for p in c + fora] + [vazio] * 2, 4); HW, HH = 580, 640; corta = lambda p: tira(p)[T0 - 10:T0 - 10 + HH, (CW - HW) // 2:(CW + HW) // 2]; grava('cabecas.webp', [corta(p) for p in cabeca], 4); grava('frente.webp', [corta(p) for p in frente], 4)
-LW, LH, k_ = 220, 540, .8; m = []
-for q in [recorta(p[2]) for p in solta(cv2.imread(str(F_ / 'mecha.jpg')), 8000)]: q[..., 3] = cv2.GaussianBlur(cv2.erode(q[..., 3], np.ones((3, 3)), iterations=2), (0, 0), .8); q = cv2.resize(q, None, fx=k_, fy=k_, interpolation=cv2.INTER_AREA); xs = np.where(cobre(q)[int(190 * k_):int(330 * k_)].any(0))[0]; p = casa(q, LW / 2 - (xs.min() + xs.max()) / 2, 10)[:LH, :LW]; m.append(tira(p * np.clip((np.arange(LH)[:, None, None] - 245) / 80., 0, 1)))   # a raiz some dentro da mecha curta da franja
-grava('mecha.webp', m, 8); hs = list(range(150, 811, 20)); lar = lambda p, h: (lambda x: (x.min() - CW / 2, x.max() - CW / 2) if len(x) else (0, 0))(np.where(p[T0 + h - 8:T0 + h + 8, :, 3].max(0) > 128)[0])
-S = lambda v: [round(float(x), 1) for x in cv2.GaussianBlur(np.maximum.accumulate(np.float32(v))[None], (0, 0), 1.6)[0]]; la = [(lar(c[4], h)[1] - lar(c[4], h)[0]) / 2 for h in hs]; tr = [lar(c[2], h)[1] for h in hs]
-json.dump(dict(CW=CW, CH=CH, T0=T0, HW=HW, HH=HH, HT=10, LW=LW, LH=LH, hs=hs, lado=S(la), tras=S(tr)), open(O / 'cabelo.json', 'w')); print('lado', S(la)[::5], 'tras', S(tr)[::5]); print({n: (O / n).stat().st_size for n in ('cabelo.webp', 'cabecas.webp', 'frente.webp', 'mecha.webp')})
+    o = [cv2.resize(comp(comp(comp(np.full((CH, CW, 3), 205, np.float32), FU[k]), CA[k]), CB[k] * MA[k][..., None]).clip(0, 255).astype(np.uint8), None, fx=.42, fy=.42, interpolation=cv2.INTER_AREA) for k in range(0, N, 2)]; cv2.imwrite(sys.argv[1], np.vstack([np.hstack(o[j:j + 8]) for j in range(0, 24, 8)]))
+def folha(ps, col, esc): r = [cv2.resize(p.astype(np.float32), None, fx=esc, fy=esc, interpolation=cv2.INTER_AREA) for p in ps]; return np.vstack([np.hstack(r[j:j + col]) for j in range(0, len(r), col)])
+def grava(n, ps, col, esc): r = folha(ps, col, esc); cv2.imwrite(str(O / n), np.dstack([np.where(r[..., 3:] > 1, r[..., :3] * 255 / np.maximum(r[..., 3:], 1), 0), r[..., 3]]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 86])
+HW, HH = 420, 620
+for j in range(3): grava(f'cabelo-{j}.webp', CB[16 * j:16 * j + 16], 4, .8)
+grava('fundo.webp', FU, 8, .5); grava('cabecas.webp', [p[:HH, (CW - HW) // 2:(CW + HW) // 2] for p in CA], 8, .9); cv2.imwrite(str(O / 'avesso.webp'), (folha(MA, 8, .5) * 255).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90])
+hs = list(range(150, 831, 20)); lar = lambda p, h: (lambda x: (x.min() - CW / 2, x.max() - CW / 2) if len(x) else (0, 0))(np.where(p[T0 + h - 8:T0 + h + 8, :, 3].max(0) > 128)[0]); S = lambda v: [round(float(x), 1) for x in cv2.GaussianBlur(np.maximum.accumulate(np.float32(v))[None], (0, 0), 1.6)[0]]
+la = S([(lar(CB[24], h)[1] - lar(CB[24], h)[0]) / 2 for h in hs]); tr = S([lar(CB[12], h)[1] for h in hs])
+# as mechas: 17 em volta da nuca e uma de cada lado do rosto; e, em cada lado, a costura entre duas vizinhas que se veem
+RAIZ, PONTA, NF, K, LIN = 170, 830, 17, 12, 24; H_ = [RAIZ + (PONTA - RAIZ) * q / (K - 1) for q in range(K)]; F = []
+for i in range(NF): f = np.radians((2 * i / (NF - 1) - 1) * 104); F.append([[-np.sin(f) * np.interp(h, hs, la) * .93, h, -np.cos(f) * np.interp(h, hs, tr) * (.95 if np.cos(f) > 0 else .6)] for h in H_])
+for l in (1, -1): F.append([[l * np.interp(h, [170, 200, 300, 400, 500, 700], [150, 150, 140, 125, 108, 118]), h, np.interp(h, [170, 300, 400, 500, 700], [92, 88, 84, 92, 104])] for h in [RAIZ + 530 * q / (K - 1) for q in range(K)]])
+F = np.float32(F); yl = np.linspace(-T0, CH - T0, LIN); COST = []
+for k in range(N):
+    t = np.radians(ANG[k]); X = F[..., 0] * np.cos(t) - F[..., 2] * np.sin(t); Z = F[..., 0] * np.sin(t) + F[..., 2] * np.cos(t); perto = [m for m in range(NF + 2) if Z[m, 4:9].mean() > (-60 if m < NF else -118)]; perto.sort(key=lambda m: X[m, 4:9].mean()); ts = cv2.GaussianBlur(TI[k].astype(np.float32), (0, 0), 1.2); cs = []
+    for a_, b_ in zip(perto, perto[1:]):
+        xa, xb = [np.interp(yl, F[m, :, 1], X[m]) for m in (a_, b_)]; me = (xa + xb) / 2; r = np.clip((xb - xa) * .38, 3, 20); g = np.linspace(-1, 1, 21); C = np.zeros((LIN, 21))
+        for j in range(LIN): y = int(np.clip(yl[j] + T0, 6, CH - 7)); x = np.clip(me[j] + g * r[j] + CW / 2, 0, CW - 1).astype(int); C[j] = ts[y - 6:y + 7, x].mean(0) / 60 + g ** 2 * .5
+        T = C.copy(); B = np.zeros((LIN, 21), int); u = np.arange(21)
+        for j in range(1, LIN): p = T[j - 1][None] + .06 * (u[:, None] - u[None]) ** 2; B[j] = p.argmin(1); T[j] += p.min(1)
+        q = [int(T[-1].argmin())]; [q.append(int(B[j][q[-1]])) for j in range(LIN - 1, 0, -1)]; cs.append([int(round(me[j] + g[q[LIN - 1 - j]] * r[j])) for j in range(LIN)])
+    COST.append(dict(m=perto, c=cs))
+json.dump(dict(N=N, ang=ANG, CW=CW, CH=CH, T0=T0, HW=HW, HH=HH, LIN=LIN, fios=[[[round(float(v), 1) for v in p] for p in f] for f in F], nuca=NF, costura=COST), open(O / 'cabelo.json', 'w'), separators=(',', ':')); print('lado', la[::5], 'tras', tr[::5]); print([len(c['m']) for c in COST][::4], {p.name: p.stat().st_size for p in O.glob('cab*')}, (O / 'avesso.webp').stat().st_size)
