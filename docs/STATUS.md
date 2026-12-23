@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: Kimodo no PC, uma gravacao so, para o vocabulario de movimentos | work/esbocos/stella-pecas |
 
 ## Fila
 
