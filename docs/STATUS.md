@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: pinturas dos gestos de pegar livro em cima e na pilha | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
