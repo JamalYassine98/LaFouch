@@ -132,14 +132,8 @@ def gira(u):   # u de 0 (levantou) a 1 (primeiro passo)
     hem = np.array([np.interp(hy, [w[1], b[1]], [W2[0], B2[0]]), np.interp(hy, [w[1], b[1]], [W2[1], B2[1]])]); return pernas(r(q), u, hem, e_)
 # ---- o roteiro: cada desenho no seu tempo; entre dois desenhos entra o do meio (48 por segundo, para o movimento nao dar degraus)
 INI, FIM = 6, 236; _u = lambda k: (k + 1) / (NG + 1); BASE = [('L', i) for i in range(INI, SAI + 1)] + [('M', (('L', SAI), ('G', _u(0)), t)) for t in (.3, .65)] + [('G', _u(k)) for k in range(NG)] + [('M', (('G', _u(NG - 1)), ('L', ENTRA), t)) for t in (.3, .65)] + [('L', i) for i in range(ENTRA, FIM)]; NS = SAI - INI + 1; N = 2 * len(BASE) - 1
-def sobe(b):   # quanto o corpo ja subiu (0 sentada, 1 em pe): a cintura diz
-    n, i = b
-    if n == 'M': return sobe(i[0]) * (1 - i[2]) + sobe(i[1]) * i[2]
-    y = cin(i)[1] if n == 'L' and i >= 80 else 542. if n == 'L' else curva(cs, cvs, ce, cve, i, NG)[1]; return float(np.clip((536 - y) / (536 - 420), 0, 1))
-def vira(b): n, i = b; return vira(i[0]) * (1 - i[2]) + vira(i[1]) * i[2] if n == 'M' else i if n == 'G' else float(i >= ENTRA)
-# LEI 3: sentada, a batata da perna esta na beira do assento (z -0,823); em pe, a perna reta fica 6 cm atras; ao virar, o quadril varre mais 10. A cadeira vai o tanto que ela empurra
-BEIRA, FUNDO, CX = -.823, -.69, (.606, .742); _r = np.maximum.accumulate([sobe(b) if k < NS + NG + 4 else 1. for k, b in enumerate(BASE)]); _v = np.array([float(liso(vira(b) / .5)) for b in BASE])
-ANDOU = fis.empurra(BEIRA, BEIRA + .115 * _r + .08 * _v); ANDOU = cv2.GaussianBlur(f32(ANDOU)[None], (0, 0), 1., borderType=cv2.BORDER_REPLICATE)[0]
+# quem decide onde a cadeira esta e a conta de forca, peso e atrito (fisica.Levantar); o corpo comeca a subir no desenho 80
+BEIRA, FUNDO, CX = -.823, -.69, (.606, .742); LEV = fis.Levantar(.27, .17); ANDOU = np.array([LEV.em(LEV.t['sobe'][0] + (p - (80 - INI)) / 24) for p in range(len(BASE))])
 caixa_da = lambda d: {'cadeira': [(CX[0], BEIRA + d), (CX[1], BEIRA + d), (CX[1], FUNDO + d), (CX[0], FUNDO + d)]}
 def desenho(p, d):
     return desenha(*BASE[p])
