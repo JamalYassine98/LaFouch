@@ -2,8 +2,14 @@
    python3 pano_dados.py saia -> oficina/saia.json"""
 import sys, json, base64, pathlib, cv2, numpy as np
 A = pathlib.Path(__file__).resolve().parent; L = ['frente', 'frente34', 'esquerda', 'costas34', 'costas', 'costas34d', 'direita', 'direita34']; n = sys.argv[1]; z = np.load(A / 'pecas' / (n + '.npz')); CW, CH = 640, 520; F = np.zeros((CH * 2, CW * 4, 4), np.uint8); C = []; pf = {}
+def igual(q):   # a mesma cor de tecido na volta inteira: sai a mancha de luz pintada em cada lado (ela trocava a cor da saia ao girar, dono 23/12 13:46); ficam as pregas e o traco
+    f32 = np.float32; Q = cv2.cvtColor(q[..., :3].astype(f32) / 255, cv2.COLOR_BGR2LAB); m = q[..., 3] > 200; pano = (m & (Q[..., 0] > 17)).astype(f32); g = lambda x, s: cv2.GaussianBlur(x * pano, (0, 0), s) / cv2.GaussianBlur(pano, (0, 0), s).clip(1e-3)
+    lu = g(Q[..., 0], 38); Q[..., 0] += (COR[0] - lu) * np.clip((Q[..., 0] - 6) / 12, 0, 1) * .9
+    for c in (1, 2): Q[..., c] = COR[c] + (Q[..., c] - g(Q[..., c], 20)) * .25
+    o = q.copy(); o[..., :3] = (cv2.cvtColor(Q, cv2.COLOR_LAB2BGR) * 255).clip(0, 255).astype(np.uint8); return o
+COR = np.median(np.vstack([cv2.cvtColor(z[l][..., :3].astype(np.float32) / 255, cv2.COLOR_BGR2LAB)[(z[l][..., 3] > 200) & (z[l][..., 1] > 40)] for l in L]), 0); print('cor do tecido', COR.round(1))
 for k, l in enumerate(L):
-    q = np.zeros((z[l].shape[0], z[l].shape[1] + 80, 4), np.uint8); q[:, 40:-40] = z[l]; h, w = q.shape[:2]; m = q[..., 3] > 128; ys, xs = np.where(m); larga = np.array([np.ptp(np.where(r)[0]) if r.any() else 0 for r in m]); fim = int(larga.argmax()); q0 = q.copy()
+    q = np.zeros((z[l].shape[0], z[l].shape[1] + 80, 4), np.uint8); q[:, 40:-40] = igual(z[l]); h, w = q.shape[:2]; m = q[..., 3] > 128; ys, xs = np.where(m); larga = np.array([np.ptp(np.where(r)[0]) if r.any() else 0 for r in m]); fim = int(larga.argmax()); q0 = q.copy()
     for y in range(ys.min() + 30, fim + 1):   # a linha pintada dos lados sai (quem a desenha e a forma, no angulo de agora) e a cor segue um pouco para fora
         r = np.where(m[y])[0]; a, b = r[0] + 11, r[-1] - 11; q[y, max(a - 48, 0):a] = q0[y, a]; q[y, b + 1:b + 49] = q0[y, b]
     x0, y0 = (CW - w) // 2, 8; F[(k // 4) * CH + y0:(k // 4) * CH + y0 + h, (k % 4) * CW + x0:(k % 4) * CW + x0 + w] = q
