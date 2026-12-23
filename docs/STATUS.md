@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: vivendo no quarto, as cenas ligadas numa so com os toques finais | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 21:51 — CLAUDINHO: Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais
 - 22/12 21:28 — CLAUDINHO: Pinturas da Stella segurando o livro de cima e o da pilha
 - 22/12 21:23 — CLAUDINHO: Pinturas da Stella pegando livro em cima da estante e na pilha
 - 22/12 21:17 — CLAUDINHO: Corrida, voltinha e janela da Stella no quarto novo
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 20:41 — CLAUDINHO: Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje
 - 22/12 20:23 — CLAUDINHO: Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada
 - 22/12 20:16 — CLAUDINHO: Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba
-- 22/12 20:04 — CLAUDINHO: Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo

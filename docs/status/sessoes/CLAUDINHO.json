@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: vivendo no quarto, as cenas ligadas numa so com os toques finais",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797987079.9540484,
+   "r": "Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais"
+  },
   {
    "t": 1797985709.1770856,
    "r": "Pinturas da Stella segurando o livro de cima e o da pilha"
@@ -40,10 +42,6 @@
   {
    "t": 1797981367.9105608,
    "r": "Stella no quarto completo: pega o livro da estante (hitbox) e levanta com a voltinha de onde a corrida acaba"
-  },
-  {
-   "t": 1797980687.9833314,
-   "r": "Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo"
   }
  ],
  "bateria": {
