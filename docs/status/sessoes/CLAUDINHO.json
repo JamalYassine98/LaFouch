@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a hitbox do corpo inteiro",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798063812.5641866,
+   "r": "Stella: hitbox na forma dela e pose em T na Oficina (esperando o olho do dono)"
+  },
   {
    "t": 1798063109.7032406,
    "r": "Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1798027964.2539268,
    "r": "Stella: 12 poses de levantar e ir a janela no quarto vivo; esperando o dono"
-  },
-  {
-   "t": 1798027477.55416,
-   "r": "Stella: o quarto completo com memoria e hitbox; esperando o dono"
   }
  ],
  "bateria": {

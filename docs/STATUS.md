@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a hitbox do corpo inteiro | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 19:10 — CLAUDINHO: Stella: hitbox na forma dela e pose em T na Oficina (esperando o olho do dono)
 - 23/12 18:58 — CLAUDINHO: Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)
 - 23/12 18:41 — CLAUDINHO: Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)
 - 23/12 13:30 — CLAUDINHO: Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 10:29 — CLAUDINHO: Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono
 - 23/12 09:29 — CLAUDINHO: Stella: ela em 11 das 12 poses de levantar e ir a janela; a 8 barrada pelo filtro do Google; espera o dono
 - 23/12 09:12 — CLAUDINHO: Stella: 12 poses de levantar e ir a janela no quarto vivo; esperando o dono
-- 23/12 09:04 — CLAUDINHO: Stella: o quarto completo com memoria e hitbox; esperando o dono
