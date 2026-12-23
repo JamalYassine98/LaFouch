@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: pinturas dos gestos de pegar livro em cima e na pilha",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797985426.9059525,
+   "r": "Pinturas da Stella pegando livro em cima da estante e na pilha"
+  },
   {
    "t": 1797985024.2305434,
    "r": "Corrida, voltinha e janela da Stella no quarto novo"
@@ -40,10 +42,6 @@
   {
    "t": 1797979967.82775,
    "r": "Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente"
-  },
-  {
-   "t": 1797979054.8783674,
-   "r": "Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes"
   }
  ],
  "bateria": {
