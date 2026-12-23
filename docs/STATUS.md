@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: corrida, janela e voltinha no quarto novo | work/esbocos/stella-pecas/isola/monta-cena.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 21:17 — CLAUDINHO: Corrida, voltinha e janela da Stella no quarto novo
 - 22/12 21:14 — CLAUDINHO: Tirado o livro duplicado da pintura em que ela pega o livro
 - 22/12 21:08 — CLAUDINHO: O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro
 - 22/12 20:49 — CLAUDINHO: Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 20:04 — CLAUDINHO: Stella: levanta do chao com uma voltinha, pega um livro na estante, e pinturas dela lendo na cama, vendo TV na cadeira e dormindo
 - 22/12 19:52 — CLAUDINHO: Stella: corrida nova com direcao, tamanho e velocidade certos, no quarto completo com a estrela cadente
 - 22/12 19:37 — CLAUDINHO: Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes
-- 22/12 19:22 — CLAUDINHO: Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album

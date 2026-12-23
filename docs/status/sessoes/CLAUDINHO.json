@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: corrida, janela e voltinha no quarto novo",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola/monta-cena.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797985024.2305434,
+   "r": "Corrida, voltinha e janela da Stella no quarto novo"
+  },
   {
    "t": 1797984857.2059133,
    "r": "Tirado o livro duplicado da pintura em que ela pega o livro"
@@ -40,10 +42,6 @@
   {
    "t": 1797979054.8783674,
    "r": "Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes"
-  },
-  {
-   "t": 1797978155.7193818,
-   "r": "Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album"
   }
  ],
  "bateria": {
