@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: pernas e pés | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
