@@ -1,0 +1,26 @@
+"""A pagina ao vivo (dono 23/12 11:54: "eu quero ver o seu trabalho AO vivo"): junta a colecao, o ultimo resultado e o diario em oficina/ (o artifact "Oficina da Stella").
+   python3 oficina.py "o que faco agora" "legenda da imagem" [imagem] [linha para o diario]"""
+import sys, json, base64, pathlib, time, cv2, numpy as np, os
+A = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(A)); O_ = A / 'oficina'; import colecao as CO; from dela import LADOS
+os.environ['TZ'] = 'America/Asuncion'; time.tzset(); hora = time.strftime('%H:%M')
+NOME = dict(frente='de frente', frente34='meio de frente, lado esquerdo', esquerda='lado esquerdo', costas34='meio de costas, lado esquerdo', costas='de costas', costas34d='meio de costas, lado direito', direita='lado direito', direita34='meio de frente, lado direito')
+SEC = [('Cabeça e cabelo', ['cabeca']), ('Tronco', ['tronco']), ('Braço (do ombro ao cotovelo)', ['bracoE', 'bracoD']), ('Antebraço (do cotovelo ao pulso)', ['antebracoE', 'antebracoD']), ('Mão', ['maoE', 'maoD']), ('Saia', ['saia']), ('Coxa', ['coxaE', 'coxaD']), ('Canela', ['canelaE', 'canelaD']), ('Pé', ['peE', 'peD'])]
+def main():
+    V = np.load(A / 'lados.npz'); c = np.load(A / 'colecao.npz'); vis = json.loads(str(c['vistas'])); f = O_ / 'dados.json'; d = json.loads(f.read_text()) if f.exists() else dict(diario=[], mostra='', legenda=''); P = []
+    for nome, ps in SEC:
+        T = []
+        for p in ps:
+            t = []
+            for n in LADOS:
+                m = c['r.' + n] == CO.PARTES.index(p) + 1; v = int(vis[n][p] * 100); img = ''
+                if m.sum() > 60:
+                    ys, xs = np.where(m); s = np.s_[max(ys.min() - 3, 0):ys.max() + 4, max(xs.min() - 3, 0):xs.max() + 4]; q = V[n][s].copy(); q[..., 3] = np.minimum(q[..., 3], cv2.GaussianBlur((m[s] * 255).astype(np.uint8), (0, 0), .7)); img = 'data:image/webp;base64,' + base64.b64encode(cv2.imencode('.webp', q, [cv2.IMWRITE_WEBP_QUALITY, 88])[1]).decode()
+                t.append(dict(lado=NOME[n], img=img, falta=v < 60, txt=('à vista' if v >= 85 else f'{v}% à vista') if v >= 10 else 'escondida'))
+            T.append(t)
+        n_ = sum(q['falta'] for t in T for q in t); P.append(dict(nome=nome, tiras=T, nota='esquerdo em cima, direito embaixo' if len(ps) > 1 else ''))
+    a = sys.argv; tot = sum(len(t) for s in P for t in s['tiras']); fal = sum(q['falta'] for s in P for t in s['tiras'] for q in t)
+    if len(a) > 3 and a[3]: im = cv2.imread(a[3]); k = min(1, 1600 / im.shape[1]); d['mostra'] = 'mostra.jpg?' + time.strftime('%H%M%S'); cv2.imwrite(str(O_ / 'mostra.jpg'), cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_AREA), [1, 88])
+    d.update(agora=a[1], legenda=a[2] or d['legenda'], hora=hora, partes=P, resumo=f'São {tot} desenhos de partes nos 8 lados. {tot - fal} aparecem bem; {fal} estão quase todos atrás de outra parte e precisam ser completados (contorno tracejado).')
+    if len(a) > 4 and a[4]: d['diario'].insert(0, [hora, a[4]])
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=0))
+if __name__ == '__main__': main()

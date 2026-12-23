@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Oficina da Stella</title>
+<meta name="claude:search" content="Página de acompanhamento ao vivo da montagem da Stella por partes: o que está sendo feito agora, o último resultado em imagem, a coleção de cada parte do corpo vista dos 8 lados com a porcentagem à vista, e o diário do trabalho. Tiras horizontais de desenhos sobre fundo cinza de folha de modelo, com azul-marinho e rosa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d3d3d5,#171b2b);--ink:light-dark(#1d2238,#ecebf0);--sub:light-dark(#4b5068,#a9adc4);--folha:#cfcfcf;--azul:#27304f;--rosa:light-dark(#b8326a,#ff9cc0);--linha:light-dark(#b6b7bf,#333a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Zen Maru Gothic",system-ui,sans-serif;overflow-x:clip}
+main,header>div{max-width:1100px;margin:auto;padding:0 16px}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:900}h2{font-size:26px;margin:40px 0 4px}h3{font-size:18px}
+p{margin:6px 0;max-width:66ch}small{font-size:14px;color:var(--sub)}
+header{background:var(--azul);color:#f3f1f4;padding:22px 0 20px}header h1{font-size:34px}header small{color:#c3c7de}
+#agora{font-size:20px;font-weight:700;color:#ffc2d8;margin-top:8px}
+#mostra{width:100%;display:block;background:var(--folha);border-radius:0 0 10px 10px}
+.tira{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 0 10px;margin:0 -16px;padding-inline:16px}
+figure{margin:0;flex:0 0 112px;scroll-snap-align:start;background:var(--folha);color:#1d2238;border-radius:8px;overflow:hidden}
+figure div{height:132px;display:grid;place-items:center;padding:6px}figure img,figure video{max-width:100%;max-height:120px;display:block}
+figcaption{font-size:13px;line-height:1.25;padding:5px 7px 7px;background:#e6e6e8}figcaption b{display:block}
+.falta{outline:2px dashed #b8326a;outline-offset:-2px}.falta figcaption b{color:#a1235a}
+ol{list-style:none;padding:0;margin:8px 0 60px}ol li{padding:9px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:56px 1fr;gap:8px}ol time{color:var(--rosa);font-weight:700}
+@media(min-width:760px){figure{flex-basis:126px}}
+</style></head><body>
+<header><div><h1>Oficina da Stella</h1><div id="agora"></div><small id="hora"></small></div></header>
+<main><img id="mostra" alt="O último resultado"><p id="leg"></p>
+<h2>As partes dela</h2><p id="resumo"></p><div id="partes"></div>
+<h2>Diário</h2><ol id="diario"></ol></main>
+<script>{
+const $=i=>document.getElementById(i),e=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
+fetch('dados.json').then(r=>r.json()).then(d=>{
+$('agora').textContent=d.agora;$('hora').textContent='Atualizado às '+d.hora+'. A página muda sozinha quando eu termino uma parte.';
+$('mostra').src=d.mostra;$('leg').textContent=d.legenda;$('resumo').textContent=d.resumo;
+for(const s of d.partes){const h=e('h3',s.nome);h.style.marginTop='20px';$('partes').append(h,e('small',s.nota));
+ for(const f of s.tiras){const t=e('div',null,'tira');for(const q of f){const g=e('figure',null,q.falta?'falta':''),b=e('div');if(q.img){const i=e('img');i.src=q.img;i.alt=s.nome+', '+q.lado;i.loading='lazy';b.append(i)}const c=e('figcaption');c.append(e('b',q.txt),q.lado);g.append(b,c);t.append(g)}$('partes').append(t)}}
+for(const l of d.diario){const i=e('li');i.append(e('time',l[0]),e('div',l[1]));$('diario').append(i)}
+}).catch(x=>{$('agora').textContent='Não consegui abrir os dados. Recarregue a página.'})
+}</script></body></html>
