@@ -23,7 +23,20 @@
 **6. A fluidez:** "fluida e afiada" — sem tranco, sem emenda aparente, sem borrão; o que aparece é desenho pintado.
 **7. A delicadeza:** gestos suaves, mãos pequenas e delicadas como na pintura original; o corpo inteiro, sem deformar, nem aumentar ou diminuir.
 
-**A ordem, em toda animação:** ficha → poses-chave → O DONO APROVA AS POSES PARADAS → passagem → tempo → acabamento. Cada etapa é conferida contra os sete itens antes de ir a ele.
+**8. Os materiais** (dono, 23/12 00:21: "De nada adianta você ter toda a receita sem material para montar e manter a ficha do personagem") — antes de animar, conferir se cada pose tem o seu desenho pintado; faltou, pede-se ao Flow; nunca espremer, espelhar ou inventar para tapar o buraco. Conferido em 23/12 na pasta:
+| material | tem | falta |
+|---|---|---|
+| ângulos do corpo inteiro (`desenhos/em-pe/folha.png`) | 5 | costas inteiras, perfil direito, 3/4 de costas do outro lado |
+| ângulos separados em peças (`modelo/frente34-partes.png`) | 1 (3/4 de frente) | os outros |
+| dobras do cotovelo (`modelo/bracos.png`) | braço esquerdo, 6 | braço direito; antebraço apontando para nós |
+| dobras do joelho | nenhuma (só a perna esticada) | as duas pernas, e o pé dobrando |
+| mãos (`gira`, `palmas`, `maos`) | a volta da esquerda em 6; 8 palmas; 8 dorso, pinça e punho | a volta da direita |
+| rosto (`modelo/rostos.png`) | 8 expressões num ângulo | nos outros ângulos |
+| cabelo e saia | peça inteira | mecha por mecha, prega por prega |
+
+**9. A ferramenta à altura** ("a ferramenta precisa acompanhar o parâmetro de qualidade") — a que GRAVA o movimento (Kimodo, 77 juntas) é boa. A que PINTA (Flow) segue a ficha quando recebe a referência. A que MONTA (`modelo/veste.py`, `braco.py`, `maos.py`) é a fraca: joga fora os 24 ossos da mão e escolhe desenho por regra de grau; tem de passar a casar os ossos gravados com os ossos marcados em cada desenho.
+
+**A ordem, em toda animação:** ficha → materiais → poses-chave → O DONO APROVA AS POSES PARADAS → passagem → tempo → acabamento. Cada etapa é conferida contra os nove itens antes de ir a ele.
 
 Dono 22/12: "2.5D, mantém exatamente o estilo de arte dela" (01:55) · "deve inclusive ter ferramentas com isso" (01:55) · "ah tranquilo, pode fazer" (01:57).
 - Ela é o DESENHO dela, separado em peças que se mexem; só o ARO é 3D, com SEIS pontas (dono, 3 vezes: "são 6 pontas não 4"), nas cores
@@ -390,3 +403,4 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
   - Provas: braco jogado de proposito 127 pontos para dentro do corpo → sobra 0,4; no aceno nada encosta. Falta: cabelo e saia por mecha com hitbox, objetos do quarto (`../corpos.py`) ligados a esta mesma trava, o outro braco com as dobras pintadas.
 - **00:14–00:16, dono (foto da palma no aceno), braco e mao NAO aprovados:** "De novo pq a mão dela ta invertida?" · "Não cara, não é assim que funciona, se toda santa hora precisa de correção, é por que ta errado" · "Permitame ajudar" · "A ferramenta de animação é boa: O que te falta são fundamentos de animação" · "Pega minha lista de fisicas". → Parar de remendar mao por mao. Causa medida: a gravacao traz os 24 ossos da mao e eu escolhia o desenho por regras de grau; e o lado da palma estava calculado ~1/4 de volta errado, tambem nas poses pedidas ao Kimodo.
 - **00:17–00:19, dono:** "Tem mais coisa, os animadores profissionais com certeza tem fundamentos de animação para manter o mesmo padrão de qualidade e fluidez do personagem" · "Exatamente, guarde toda essa receita" → A RECEITA, no começo deste arquivo. Próximo: as poses-chave do "oi", paradas, para ele aprovar.
+- **00:21, dono:** "Calma tem um ingredientes chaves: Os materiais: De nada adianta você ter toda a receita sem material para montar e manter a ficha do personagem e além disso a ferramenta precisa acompanhar o parâmetro de qualidade. Assim alcançaremos o nível de animação que estamos buscando" → itens 8 e 9 da RECEITA. As poses do "oi" esperam os materiais.
