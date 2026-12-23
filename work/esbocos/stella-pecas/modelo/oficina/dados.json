@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"15:46",
+"Peruca sólida em 3D: as 192 fotos do cabelo e as 120 da cabeça, sem física"
+],
+[
 "15:10",
 "Cabeça vestida no cabelo novo, com 48 lados; a física agora é de mechas"
 ],
@@ -61,10 +65,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?151046",
-"legenda": "Em cima: virando a cabeça devagar. Embaixo: uma volta rápida e o cabelo assentando.",
-"agora": "Vestindo a cabeça no cabelo aprovado e soltando mecha por mecha",
-"hora": "15:10",
+"mostra": "mostra.jpg?154630",
+"legenda": "Oito lados tirados do giro de verdade: a mesma peruca, com a cabeça dentro.",
+"agora": "Cabeça com hitbox e peruca sólida, em 3D como o aro do Argus",
+"hora": "15:46",
 "partes": [
 {
 "nome": "Cabeça e cabelo",
