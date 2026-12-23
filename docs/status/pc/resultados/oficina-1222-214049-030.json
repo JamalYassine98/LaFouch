@@ -17,6 +17,9 @@
  "motores": {
   "oficina-1222-214049-030": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Deu certo, senhor. Usei a cena \"levanta\", que é um vídeo diferente da \"levantar\" do pedido anterior. Ela deu 101 quadros com a Stella, de 240 no total, e a silhueta foi salva e enviada ao projeto. O Intelecto não foi tocado.\n\n**O que o senhor precisa decidir:** confirme se \"levanta\" e \"levantar\" são a mesma cena ou duas cenas diferentes. Pelo código são dois vídeos, e por isso os resultados são diferentes (101 quadros contra 168).\n\n— TÉCNICO: O olho OFICINA (haiku) leu `segue.py` antes de rodar. O código aceita `levanta` porque existem `pontos.json` com essa cena e `desenhos/cenas/levanta.mp4`. Rodou com o Python da ferramenta see-through.\n- **Log:** `saida 0`, com `pronto em 19 s · quadros com ela: 101`. Conferi no arquivo.\n- **Arquivo:** `silhueta-levanta.npz` com 1.688.533 bytes. Conferi com `ls -l`.\n- **Commit e envio:** `d4a0f91f0` leva o `.npz` e o `segue.log`, enviado ao ramo `lf-pc/oficina/oficina-1222-214049-030` sem força.\n- **Divergência com a levantar:** o pedido anterior (201129) deu 168 quadros e o `.npz` com 2.019.760 bytes. Esta cena deu outra coisa. Não é erro, se as cenas forem diferentes.\n- **Conferência:** `confere.py parte` gravou \"subir\" pelo mesmo motivo das anteriores: os números não estavam na fonte. Confirmei com `ls -l` e com o log; não rodei de novo no motor de cima.\n- **Não testado:** se a máscara ficou certa. Ninguém olhou.\n- **Não feito:** nenhuma instalação, nenhuma pausa e nenhuma mudança em `pausa.json` ou `estado.json`.",
+ "fim": "2026-12-22 21:42:54",
+ "motivo": "a conferência não passou: a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (1.688): confirme no degrau de cima e rode de novo com --compara"
 }

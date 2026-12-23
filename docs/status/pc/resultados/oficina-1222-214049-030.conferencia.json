@@ -1,0 +1,10 @@
+{
+ "pedido": "oficina-1222-214049-030",
+ "olho": "OFICINA",
+ "modelo": "haiku",
+ "peso": "muito",
+ "passou": false,
+ "motivo": "a resposta está nas palavras do olho (o código confere os números, não as palavras); número sem fonte (1.688): confirme no degrau de cima e rode de novo com --compara",
+ "fazer": "subir",
+ "modelo_cima": null
+}
