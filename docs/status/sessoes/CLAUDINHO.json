@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: as leis da fisica de verdade ao levantar da cadeira, e os desenhos-chave",
- "arquivos": [
-  "work/esbocos/stella-pecas/isola/fisica.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797990938.5173771,
+   "r": "Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono"
+  },
   {
    "t": 1797989064.9601955,
    "r": "Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3"
@@ -40,10 +42,6 @@
   {
    "t": 1797983351.7534711,
    "r": "Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo"
-  },
-  {
-   "t": 1797982861.0853114,
-   "r": "Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje"
   }
  ],
  "bateria": {
