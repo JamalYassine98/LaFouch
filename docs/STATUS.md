@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: encaixe dos ombros e hitbox de cada fio | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
