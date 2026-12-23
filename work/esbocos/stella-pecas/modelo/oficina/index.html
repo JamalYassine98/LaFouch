@@ -26,7 +26,10 @@ ol{list-style:none;padding:0;margin:8px 0 60px}ol li{padding:9px 0;border-top:1p
 @media(min-width:760px){figure{flex-basis:126px}}
 </style></head><body>
 <header><div><h1>Oficina da Stella</h1><div id="agora"></div><small id="hora"></small></div></header>
-<main><section class="viva" id="viva-saia"><h2>A saia é pano</h2><p>Arraste a saia com o dedo. O cós vai com a cintura; o resto tem peso.</p>
+<main><section class="viva" id="viva-cabelo"><h2>O cabelo dela, em mechas</h2><p>Arraste a cabeça com o dedo. Cada mecha tem o peso e o tempo dela.</p>
+<canvas aria-label="A cabeça da Stella com o cabelo solto, que se arrasta com o dedo"></canvas><label for="giro-cabelo">Girar</label><input id="giro-cabelo" type="range" min="-180" max="180" value="0">
+<div class="bot"><button data-f="nao">Dizer que não</button><button data-f="volta">Dar uma volta</button><button data-f="anda" aria-pressed="false">Andar</button><button data-f="pula">Pular</button><button data-f="caixa" aria-pressed="false">Ver os fios e a hitbox</button></div><small></small></section>
+<section class="viva" id="viva-saia"><h2>A saia é pano</h2><p>Arraste a saia com o dedo. O cós vai com a cintura; o resto tem peso.</p>
 <canvas aria-label="A saia da Stella, em pano, que se arrasta com o dedo"></canvas><label for="giro-saia">Girar</label><input id="giro-saia" type="range" min="-180" max="180" value="0">
 <div class="bot"><button data-f="volta">Dar uma volta</button><button data-f="anda" aria-pressed="false">Andar</button><button data-f="pula">Pular</button><button data-f="ergue" aria-pressed="false">Levantar a perna</button><button data-f="caixa" aria-pressed="false">Ver a hitbox</button></div><small></small></section>
 <h2>Agora</h2><img id="mostra" alt="O último resultado"><p id="leg"></p>
@@ -42,4 +45,4 @@ for(const s of [...(d.novas||[]),...d.partes]){const P=$(s.nova?'novas':'partes'
  for(const f of s.tiras){const t=e('div',null,s.nova?'tira grande':'tira');for(const q of f){const g=e('figure',null,q.falta?'falta':''),b=e('div');if(q.img){const i=e('img');i.src=q.img;i.alt=s.nome+', '+q.lado;i.loading='lazy';b.append(i)}const c=e('figcaption');c.append(e('b',q.txt),q.lado);g.append(b,c);t.append(g)}P.append(t)}}
 for(const l of d.diario){const i=e('li');i.append(e('time',l[0]),e('div',l[1]));$('diario').append(i)}
 }).catch(x=>{$('agora').textContent='Não consegui abrir os dados. Recarregue a página.'})
-}</script><script src="pano.js"></script><script src="viva.js"></script></body></html>
+}</script><script src="pano.js"></script><script src="fios.js"></script><script src="viva.js"></script></body></html>
