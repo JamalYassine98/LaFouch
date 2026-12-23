@@ -32,12 +32,14 @@ class Montada {
   }
   desenha(ox, oy, W, H) {
     const { cv, g, U, d, telaCabelo: T } = this, C = this.corpo, { cabeca: K, saia: S, blusa: B } = d.encaixe, sn = Math.sin(C.a), cs = Math.cos(C.a), t = ((C.a * 180 / Math.PI) % 360 + 360) % 360, r = { ox, oy, W, H, M, ALTO, INC }, bra = [1, -1].map(l => this.junta(l)), cabelo = f => { if (this.tem('cabeca')) T.desenha((ox - K.z * M * sn) / K.s, (oy + (ALTO - K.y) * M) / K.s, W / K.s, H / K.s, f, K.s / 600) };
-    const an = d.blusa.ang, n = an.reduce((b, v, i) => { const e = Math.abs((t - v + 540) % 360 - 180); return e < b[1] ? [i, e] : b }, [0, 999])[0], L = Math.sqrt((116 * cs) ** 2 + (104 * sn) ** 2), D = 116 * 104 / L, x = (116 * 116 - 104 * 104) * sn * cs / L / L, q = this.pt(0, B.y, B.z, C), lx = Math.sqrt((B.l * 116 * cs) ** 2 + (B.f * 104 * sn) ** 2) / L / B.h, blusa = p => this.poe(p, n, q[0], q[1], lx, B.h, [q[2] + 6, x], [L, D]);
+    const an = d.blusa.ang, n = an.reduce((b, v, i) => { const e = Math.abs((t - v + 540) % 360 - 180); return e < b[1] ? [i, e] : b }, [0, 999])[0], L = Math.sqrt((116 * cs) ** 2 + (104 * sn) ** 2), D = 116 * 104 / L, x = (116 * 116 - 104 * 104) * sn * cs / L / L, q = this.pt(0, B.y, B.z, C), lx = Math.sqrt((B.l * 116 * cs) ** 2 + (B.f * 104 * sn) ** 2) / L / B.h, blusa = (p, k = 1, f = 0) => this.poe(p, n, q[0], q[1], lx, B.h, [q[2] + 6 + f, x], [L * k, D]);
     g.viewport(0, 0, cv.width, cv.height); g.depthMask(true); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.depthFunc(g.LEQUAL);
     cabelo(0); if (this.tem('blusa')) { this.fotos(r); g.disable(g.DEPTH_TEST); g.uniform2f(U.c, .004, 2); blusa('gola') } cabelo(1);   /* ela veste a roupa: o fundo da gola, o pescoço dentro dela, a frente da gola por cima */
     g.enable(g.DEPTH_TEST); if (this.tem('saia')) this.telaSaia.desenha((ox - S.z * M * sn) / S.s, (oy + (ALTO - S.y) * M) / S.s - this.saia.o.V0, W / S.s, H / S.s, S.s / 600); g.enable(g.DEPTH_TEST); this.braco(1, bra[0], r); this.braco(-1, bra[1], r);
     if (this.tem('blusa')) { this.fotos(r); for (const v of [0, 1]) { g.depthMask(!v); g.uniform2f(U.c, v ? .03 : .7, v ? .7 : 2); blusa('blusa') } g.depthMask(true) }   /* primeiro o miolo, depois a beirada macia: o fundo não vaza entre duas partes */
-    if (!this.so) { g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); this.braco(1, bra[0], r, 1); this.braco(-1, bra[1], r, 1); g.colorMask(true, true, true, true) } cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
+    const so = fn => { g.depthMask(true); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); fn(); g.colorMask(true, true, true, true) }, bracos = () => { this.braco(1, bra[0], r, 1); this.braco(-1, bra[1], r, 1) };
+    if (!this.so && T.passaDeLa) { so(() => { bracos(); this.fotos(r); g.uniform2f(U.c, .7, 2); blusa('blusa', 1.25, 45) }); cabelo(3) }   /* a mecha do lado de lá passa na frente do braço de lá, e por trás dela */
+    if (!this.so) so(bracos); cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
     g.bindVertexArray(null)
   }
 }
