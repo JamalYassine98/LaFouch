@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: gravar o movimento de levantar e ir a janela | work/esbocos/stella-pecas/modelo/grava.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 10:29 — CLAUDINHO: Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono
 - 23/12 09:29 — CLAUDINHO: Stella: ela em 11 das 12 poses de levantar e ir a janela; a 8 barrada pelo filtro do Google; espera o dono
 - 23/12 09:12 — CLAUDINHO: Stella: 12 poses de levantar e ir a janela no quarto vivo; esperando o dono
 - 23/12 09:04 — CLAUDINHO: Stella: o quarto completo com memoria e hitbox; esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 23:47 — CLAUDINHO: Stella: mao que gira e rosto com pecas pintadas; esperando o dono
 - 22/12 23:35 — CLAUDINHO: Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto
 - 22/12 23:27 — CLAUDINHO: Stella: modelo camada 2 pronta; proxima = maos com dedos
-- 22/12 23:23 — CLAUDINHO: Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono
