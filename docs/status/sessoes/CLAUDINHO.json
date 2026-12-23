@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: fecha encosto, limites e cabeca; video com osso firme",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/costas.py"
+ ],
  "ultimas": [
   {
    "t": 1798033829.613208,

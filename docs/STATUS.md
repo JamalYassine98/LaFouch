@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: fecha encosto, limites e cabeca; video com osso firme | work/esbocos/stella-pecas/modelo/costas.py |
 
 ## Fila
 
