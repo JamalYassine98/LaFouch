@@ -3,6 +3,8 @@
 ## A RECEITA DE TODA ANIMAÇÃO DA STELLA (dono, 23/12 00:19: "Exatamente, guarde toda essa receita") — vale para ela e para os objetos; ler ANTES de animar
 **O que ela junta (palavras dele):** "As leis da fisica" · "Os seus estudos sobre os fundamentos de animação" · "As hitbox, a lógica, iluminação, fluidez, e delicadeza".
 
+**O CONCEITO (elaborado com o dono, 00:28–00:33; "Isso e pega de novo minha receita"):** um esqueleto só, vestido por TODAS as fotos, vivendo no quarto DELA. Com uma foto ela se mexe presa a um lado ("com apenas uma misera foto você conseguiu fazer a animação dela se mexer"); com todas, para qualquer lado. Nunca animar num fundo vazio: ela QUER alguma coisa, o quarto (que já tem hitbox) diz o caminho, o apoio e a luz, o esqueleto anda, as fotos vestem. "Não falta material para ela se mexer."
+
 **1. As leis da física** ("as LEIS existem"; é a física de aula)
 - Força: nasce no centro do corpo e passa adiante — tronco → ombro → cotovelo → pulso → dedos. Nada se mexe sozinho.
 - Direção e sentido: a mão vai para onde o braço leva; a palma gira junto com o antebraço; o corpo anda para onde aponta.
@@ -23,7 +25,7 @@
 **6. A fluidez:** "fluida e afiada" — sem tranco, sem emenda aparente, sem borrão; o que aparece é desenho pintado.
 **7. A delicadeza:** gestos suaves, mãos pequenas e delicadas como na pintura original; o corpo inteiro, sem deformar, nem aumentar ou diminuir.
 
-**8. Os materiais** (dono, 23/12 00:21: "De nada adianta você ter toda a receita sem material para montar e manter a ficha do personagem") — antes de animar, conferir se cada pose tem o seu desenho pintado; faltou, pede-se ao Flow; nunca espremer, espelhar ou inventar para tapar o buraco. **Antes de dizer que falta, olhar TUDO o que está guardado, não só as folhas já em peças** (dono, 00:23: "Você TEM todos os materiais guardados" — tinha razão). O guardado, visto em 23/12: 18 vídeos em `desenhos/cenas/` = 3.048 quadros, mais as pinturas de `desenhos/`:
+**8. Os materiais** (dono, 23/12 00:21: "De nada adianta você ter toda a receita sem material para montar e manter a ficha do personagem") — o material está TODO guardado: não pedir mais ao Flow; nunca espremer, espelhar ou inventar para tapar o buraco. **Antes de dizer que falta, olhar TUDO o que está guardado, não só as folhas já em peças** (dono, 00:23: "Você TEM todos os materiais guardados" — tinha razão). O guardado, visto em 23/12: 18 vídeos em `desenhos/cenas/` = 3.048 quadros, mais as pinturas de `desenhos/`:
 | material | onde está |
 |---|---|
 | costas, os dois perfis, todos os 3/4 | `volta`, `janela`, `levanta`, `corrida` · nítidos: `em-pe/folha.png`, `chave-pe-costas` |
@@ -409,3 +411,4 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **00:21, dono:** "Calma tem um ingredientes chaves: Os materiais: De nada adianta você ter toda a receita sem material para montar e manter a ficha do personagem e além disso a ferramenta precisa acompanhar o parâmetro de qualidade. Assim alcançaremos o nível de animação que estamos buscando" → itens 8 e 9 da RECEITA. As poses do "oi" esperam os materiais.
 - **00:22–00:23, dono:** "Calma o que vai pedir ao Google flow?" · "Você TEM todos os materiais guardados" → certo: eu tinha contado so as folhas em pecas. Tabela do item 8 refeita; NADA a pedir ao Flow agora.
 - **00:27, dono:** "Cara você não entendeu, duas coisas: Um TUDO ISSO é material para você construir um único modelo e assim ter todas as possibilidades. Dois tem a iluminação do quarto" → item 8 da RECEITA.
+- **00:28–00:33, dono:** "Vamos elaborar os conceitos juntos antes de você continuar" · "Repare que com apenas uma misera foto você conseguiu fazer a animação dela se mexer?" · "Tem centenas, milhares de fotos, tem todas as partes dela para montar. Ou seja NÃO FALTA ângulo, e com o esqueleto. E a receita que eu te passei. É impossível a animação não sair fluida" · "você já deve considera o próprio quarto dela, que já tem tudo com hitbox" · "Isso e pega de novo minha receita" → O CONCEITO, na RECEITA.
