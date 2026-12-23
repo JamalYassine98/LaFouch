@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: braco com ligamentos (cotovelo dobradica, pulso com limite) e o aceno gravado | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
