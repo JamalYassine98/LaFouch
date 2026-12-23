@@ -33,7 +33,7 @@
 | sentar, ajoelhar, deitar | `alegria`, `corrida`, `tv`, `cama-*`, `chave-0/1` |
 | rosto em muitos ângulos | `rosto/virada` (23), `modelo/rostos.png`, `estrelas`, `tv` |
 | cabelo e saia em movimento | `corrida`, `levantar` (vira), `volta` |
-Os vídeos dão a POSE e o movimento (ela tem ~470 pontos de altura e sai borrada); o traço que aparece vem das pinturas nítidas. O que falta não é material: é estar SEPARADO e marcado com os ossos.
+Os vídeos TÊM quadros nítidos que servem de desenho (dono, 00:25: "eu dúvido que não tem uma misera foto que não sirva" — conferido: os melhores de cada vídeo têm traço limpo, dedos e pregas): escolher sempre o quadro mais nítido de cada pose, nunca o do meio do movimento; a cor se acerta pela paleta. O que falta não é material: é estar SEPARADO e marcado com os ossos.
 
 **9. A ferramenta à altura** ("a ferramenta precisa acompanhar o parâmetro de qualidade") — a que GRAVA o movimento (Kimodo, 77 juntas) é boa. A que PINTA (Flow) segue a ficha quando recebe a referência. A que MONTA (`modelo/veste.py`, `braco.py`, `maos.py`) é a fraca: joga fora os 24 ossos da mão e escolhe desenho por regra de grau; tem de passar a casar os ossos gravados com os ossos marcados em cada desenho.
 
