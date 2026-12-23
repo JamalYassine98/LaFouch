@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: modelo, camada 2 (coluna, clavicula, ponta do pe, pe preso, jeito dela) | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
