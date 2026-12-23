@@ -17,6 +17,8 @@ def fios(n, c, a):   # os fios soltos do cabelo que o recorte antigo comeu: volt
     f = cv2.imread(str(D / 'em-pe' / 'folha.png')).astype(f32); e = f[..., 1] - np.maximum(f[..., 0], f[..., 2]); fa = np.clip(1 - (e - 40) / 130, 0, 1); k, l, s, _ = cv2.connectedComponentsWithStats((e < 60).astype(np.uint8)); q = sorted([v for v in s[1:] if v[4] > 50000], key=lambda v: v[0])[NA_FOLHA[n]]; x, y, w, h = q[:4]
     ys, xs = np.where(a > .5); X, Y = xs.min(), ys.min(); sx, sy = (xs.max() - X + 1) / w, (ys.max() - Y + 1) / h; M = f32([[sx, 0, X - sx * x], [0, sy, Y - sy * y]]); fc = f.copy(); fc[..., 1] = np.minimum(fc[..., 1], (fc[..., 0] + fc[..., 2]) / 2)
     tam = (a.shape[1], a.shape[0]); fc, fa = cv2.warpAffine(fc, M, tam, flags=cv2.INTER_CUBIC).clip(0, 255), cv2.warpAffine(fa, M, tam, flags=cv2.INTER_CUBIC).clip(0, 1); z = np.zeros(a.shape, bool); z[Y + int(.13 * h * sy):Y + int(.36 * h * sy), max(X - 4, 0):X + int(w * sx) + 4] = True; z &= fa > a + .12; return np.where(z[..., None], fc, c), np.where(z, fa, a)
+def cinza(n):   # pintada no fundo cinza liso (as costas)
+    from partes import recorta; i = cv2.imread(str(D / 'em-pe' / f'{n}.png')); K = 1.6; (x, y, c, a), = recorta(cv2.resize(i, None, fx=K, fy=K, interpolation=cv2.INTER_CUBIC), 1); return c, a
 def filme(v, k):
     c = cv2.VideoCapture(str(D / 'cenas' / f'{v}.mp4')); c.set(cv2.CAP_PROP_POS_FRAMES, k); _, i = c.read(); m = np.load(A.parent / 'isola' / f'silhueta-{v}.npz')['s'][k].astype(f32) / 255
     if m.shape != i.shape[:2]: m = cv2.resize(m, i.shape[1::-1])
@@ -48,8 +50,7 @@ def nitido(c): return (c + .55 * (c - cv2.GaussianBlur(c, (0, 0), 1.5))).clip(0,
 if __name__ == '__main__':
     o = {}
     for n in LADOS:
-        if n == 'costas': continue
-        c, a = limpa(*(filme(*DE[n]) if n in DE else verde(n))); o[n] = encaixa(c, a, n in DE)
+        c, a = limpa(*(filme(*DE[n]) if n in DE else cinza(n) if n == 'costas' else verde(n))); o[n] = encaixa(c, a, n in DE)
     ficha = np.nanmean([cores(*o[n]) for n in o if n not in DE], 0); print(dict(zip(FAIXAS, ficha.round(1).tolist())))
     for n in DE:
         c, a = o[n]; an = np.nanmax(np.abs(cores(c, a) - ficha)); c = nitido(tira_luz(c, a, ficha)); o[n] = c, a; print(n, 'cor longe da ficha: antes %.1f, agora %.1f' % (an, np.nanmax(np.abs(cores(c, a) - ficha))))
