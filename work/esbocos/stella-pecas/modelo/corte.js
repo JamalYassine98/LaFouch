@@ -1,0 +1,2 @@
+// acha o corte da roupa uma vez (o molde que, com o proprio peso, cai como na pintura) e guarda no json:  node corte.js saia
+const fs = require('fs'), b = __dirname + '/oficina/', n = process.argv[2]; require(b + 'pano.js'); const d = JSON.parse(fs.readFileSync(b + n + '.json')); delete d.corte; const P = new Pano(d); d.corte = [...P.alvo].map(v => +v.toFixed(1)); fs.writeFileSync(b + n + '.json', JSON.stringify(d));

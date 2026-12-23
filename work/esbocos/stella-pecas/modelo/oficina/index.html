@@ -18,20 +18,29 @@ figure{margin:0;flex:0 0 112px;scroll-snap-align:start;background:var(--folha);c
 figure div{height:132px;display:grid;place-items:center;padding:6px}figure img,figure video{max-width:100%;max-height:120px;display:block}
 figcaption{font-size:13px;line-height:1.25;padding:5px 7px 7px;background:#e6e6e8}figcaption b{display:block}
 .falta{outline:2px dashed #b8326a;outline-offset:-2px}.falta figcaption b{color:#a1235a}
+#saia{width:100%;height:min(70vh,520px);display:block;background:var(--folha);border-radius:10px;touch-action:none;cursor:grab}
+#viva label{display:block;margin-top:10px;font-weight:700}#giro{width:100%;height:44px;accent-color:#b8326a}
+#bot{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}button{font:700 16px "Zen Maru Gothic",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:0;border-radius:22px;background:var(--azul);color:#fff}button[aria-pressed=true]{background:#b8326a}button:focus-visible,input:focus-visible{outline:3px solid #ff9cc0;outline-offset:2px}
 ol{list-style:none;padding:0;margin:8px 0 60px}ol li{padding:9px 0;border-top:1px solid var(--linha);display:grid;grid-template-columns:56px 1fr;gap:8px}ol time{color:var(--rosa);font-weight:700}
+.grande figure{flex-basis:168px}.grande figure div{height:210px}.grande figure img{max-height:196px}
 @media(min-width:760px){figure{flex-basis:126px}}
 </style></head><body>
 <header><div><h1>Oficina da Stella</h1><div id="agora"></div><small id="hora"></small></div></header>
-<main><img id="mostra" alt="O último resultado"><p id="leg"></p>
-<h2>As partes dela</h2><p id="resumo"></p><div id="partes"></div>
+<main><section id="viva"><h2 style="margin-top:18px">A saia é pano</h2><p>Arraste a saia com o dedo. Gire na barra. O cós vai com a cintura; o resto tem peso.</p>
+<canvas id="saia" aria-label="A saia da Stella, em pano, que se arrasta com o dedo"></canvas>
+<label for="giro">Girar</label><input id="giro" type="range" min="-180" max="180" value="0">
+<div id="bot"><button data-f="volta">Dar uma volta</button><button data-f="anda" aria-pressed="false">Andar</button><button data-f="pula">Pular</button><button data-f="ergue" aria-pressed="false">Levantar a perna</button><button data-f="caixa" aria-pressed="false">Ver a hitbox</button></div><small id="aviso"></small></section>
+<h2>Agora</h2><img id="mostra" alt="O último resultado"><p id="leg"></p>
+<h2>Partes inteiras</h2><p>Cada uma pintada sozinha, nos 8 lados de uma vez. Esperam o seu olho.</p><div id="novas"></div>
+<h2>O que ainda é recorte ruim</h2><p id="resumo"></p><div id="partes"></div>
 <h2>Diário</h2><ol id="diario"></ol></main>
 <script>{
 const $=i=>document.getElementById(i),e=(t,x,c)=>{const n=document.createElement(t);if(x!=null)n.textContent=x;if(c)n.className=c;return n};
 fetch('dados.json').then(r=>r.json()).then(d=>{
 $('agora').textContent=d.agora;$('hora').textContent='Atualizado às '+d.hora+'. A página muda sozinha quando eu termino uma parte.';
 $('mostra').src=d.mostra;$('leg').textContent=d.legenda;$('resumo').textContent=d.resumo;
-for(const s of d.partes){const h=e('h3',s.nome);h.style.marginTop='20px';$('partes').append(h,e('small',s.nota));
- for(const f of s.tiras){const t=e('div',null,'tira');for(const q of f){const g=e('figure',null,q.falta?'falta':''),b=e('div');if(q.img){const i=e('img');i.src=q.img;i.alt=s.nome+', '+q.lado;i.loading='lazy';b.append(i)}const c=e('figcaption');c.append(e('b',q.txt),q.lado);g.append(b,c);t.append(g)}$('partes').append(t)}}
+for(const s of [...(d.novas||[]),...d.partes]){const P=$(s.nova?'novas':'partes'),h=e('h3',s.nome);h.style.marginTop='20px';P.append(h,e('small',s.nota));
+ for(const f of s.tiras){const t=e('div',null,s.nova?'tira grande':'tira');for(const q of f){const g=e('figure',null,q.falta?'falta':''),b=e('div');if(q.img){const i=e('img');i.src=q.img;i.alt=s.nome+', '+q.lado;i.loading='lazy';b.append(i)}const c=e('figcaption');c.append(e('b',q.txt),q.lado);g.append(b,c);t.append(g)}P.append(t)}}
 for(const l of d.diario){const i=e('li');i.append(e('time',l[0]),e('div',l[1]));$('diario').append(i)}
 }).catch(x=>{$('agora').textContent='Não consegui abrir os dados. Recarregue a página.'})
-}</script></body></html>
+}</script><script src="pano.js"></script><script src="viva.js"></script></body></html>
