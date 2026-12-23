@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: o esqueleto dela e a hitbox, tirados dos 8 lados | work/esbocos/stella-pecas/modelo/lados.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 11:29 — CLAUDINHO: Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono
 - 23/12 11:19 — CLAUDINHO: Stella: costas retas erradas tiradas; nova do Flow espera o dono
 - 23/12 10:50 — CLAUDINHO: Stella: osso firme, ligamentos e hitbox com a forma dela, em 8 poses paradas; espera o dono
 - 23/12 10:29 — CLAUDINHO: Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 08:47 — CLAUDINHO: Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono
 - 23/12 08:25 — CLAUDINHO: Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)
 - 23/12 00:13 — CLAUDINHO: Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono
-- 22/12 23:47 — CLAUDINHO: Stella: mao que gira e rosto com pecas pintadas; esperando o dono

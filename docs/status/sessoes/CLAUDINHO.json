@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o esqueleto dela e a hitbox, tirados dos 8 lados",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/lados.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798036187.384682,
+   "r": "Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono"
+  },
   {
    "t": 1798035590.112738,
    "r": "Stella: costas retas erradas tiradas; nova do Flow espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797995627.2351892,
    "r": "Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono"
-  },
-  {
-   "t": 1797994026.1042469,
-   "r": "Stella: mao que gira e rosto com pecas pintadas; esperando o dono"
   }
  ],
  "bateria": {
