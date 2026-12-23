@@ -4,7 +4,7 @@ O corpo sao as bolas de boneco.corpo(); os moveis, as medidas de isola/fisica.py
 import sys, pathlib, numpy as np; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'isola')); import fisica as F
 U = .518 / 1.45; un = lambda v: v / max(np.linalg.norm(v), 1e-9)
 TAMPO, ASSENTO = (.205, .24), .135; ALTO = {'estante': .1463, 'cama': .12, 'vaso': .12}
-MEMBROS = {'mE': (12, 13, 14, 24), 'mD': (40, 41, 42, 52), 'pE': (67, 68, 69, 70), 'pD': (72, 73, 74, 75)}   # ombro, cotovelo, pulso, mao · quadril, joelho, tornozelo, ponta do pe
+MEMBROS = {'mE': (12, 13, 14, 26), 'mD': (40, 41, 42, 54), 'pE': (67, 68, 69, 70), 'pD': (72, 73, 74, 75)}   # ombro, cotovelo, pulso, mao · quadril, joelho, tornozelo, ponta do pe
 PARTES = {'braco': 0, 'antebraco': 1, 'mao': 2, 'coxa': 0, 'joelho': 0, 'canela': 1, 'meia': 1, 'pe': 2}
 TRONCO = ('barriga', 'quadril', 'ombros', 'pescoco', 'cabelo', 'rosto')
 def par(a, b):   # estas duas partes dela podem se encontrar? (as vizinhas de osso nao contam)
@@ -32,9 +32,39 @@ def contatos(B, q, senta):   # tudo o que esta dentro de alguma coisa agora: (pa
     return o
 def macio(x, s): k = np.exp(-.5 * (np.arange(-3 * s, 3 * s + 1) / s) ** 2); k /= k.sum(); return np.stack([np.convolve(np.pad(c, 3 * s, mode='edge'), k, 'valid') for c in x.T], 1)
 def leva(a, b): a, b = un(a), un(b); v = np.cross(a, b); s = np.linalg.norm(v); k = v / max(s, 1e-9); K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]]); return np.eye(3) + s * K + (1 - a @ b) * K @ K
+LIMITE = dict(cotovelo=145., joelho=140., pulso=55., tornozelo=(55., 120.))   # ate onde cada junta de uma pessoa dobra
+def liga(P, G, pai):   # os LIGAMENTOS: quem passa do limite volta para ele, e leva junto tudo o que vem depois
+    P, G = P.copy(), G.copy(); n = len(P); conta = {}
+    for k, (o, j, t, m) in MEMBROS.items():
+        for nome, (a, b, c) in ((('cotovelo' if k[0] == 'm' else 'joelho'), (o, j, t)), (('pulso' if k[0] == 'm' else 'tornozelo'), (j, t, m))):
+            f = ramo(pai, b)
+            for i in range(n):
+                u, v = un(P[i, b] - P[i, a]), un(P[i, c] - P[i, b]); g = np.degrees(np.arccos(np.clip(u @ v, -1, 1))); L = LIMITE[nome]; lo, hi = L if isinstance(L, tuple) else (0., L); q = min(max(g, lo), hi)
+                if abs(q - g) < .1: continue
+                conta[nome, k[1]] = max(conta.get((nome, k[1]), 0), round(abs(q - g))); e = un(np.cross(u, v)); r = np.radians(q); al = u * np.cos(r) + np.cross(e, u) * np.sin(r); R = leva(v, al); w = P[i, b].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]
+    return P, G, conta
+def ergue(P, G, pai, desde, para, quase=.997):   # em pe ela fica reta: o quadril sobe ate a perna que apoia quase esticar (a gravacao, de gente grande, anda de joelho mole); o pe fica onde pisou
+    P, G = P.copy(), G.copy(); n = len(P); alto = np.full(n, 1.); e = np.clip((np.arange(n) - para) / 20., 0, 1); e = (e * e * (3 - 2 * e))[:, None]; hq = (P[:, 67] + P[:, 72]) / 2; fr = (P[:, 70] - P[:, 69] + P[:, 75] - P[:, 74]) / 2; vai = ((P[:, 69] + P[:, 74]) / 2 + fr * .3 - hq) * [1, 0, 1] * e   # parada, o peso fica em cima dos pes
+    for i in range(n):
+        if np.linalg.norm(vai[i]) < 1e-5: continue
+        alvo = {k: P[i, m[2]].copy() for k, m in MEMBROS.items() if k[0] == 'p'}; P[i] += vai[i]; [dobra(P, G, pai, i, MEMBROS[k][:3], al, P[i, MEMBROS[k][1]]) for k, al in alvo.items()]
+    for h, j, t in ((67, 68, 69), (72, 73, 74)): A, B = np.linalg.norm(P[0, j] - P[0, h]), np.linalg.norm(P[0, t] - P[0, j]); d = P[:, h] - P[:, t]; alto = np.minimum(alto, np.sqrt(np.maximum(((A + B) * quase) ** 2 - d[:, 0] ** 2 - d[:, 2] ** 2, 0)) - d[:, 1])
+    alto = np.clip(alto, 0, .06 * U); alto = np.array([alto[max(i - 5, 0):i + 6].min() for i in range(n)]); e = np.clip((np.arange(n) - desde + 12) / 24., 0, 1); alto = macio((alto * e * e * (3 - 2 * e))[:, None], 4)[:, 0]
+    for i in range(n):
+        if alto[i] < 1e-5: continue
+        alvo = {k: P[i, m[2]].copy() for k, m in MEMBROS.items() if k[0] == 'p'}; P[i, :, 1] += alto[i]
+        for k, al in alvo.items(): o, j, t, _ = MEMBROS[k]; dobra(P, G, pai, i, (o, j, t), al, P[i, j])
+    return P, G, alto
+def ramo(pai, j, _g={}):
+    if j not in _g: _g[j] = [i for i in range(len(pai)) if (lambda f, x: f(f, x))(lambda f, x: x == j or (pai[x] >= 0 and f(f, pai[x])), i)]
+    return _g[j]
+def dobra(P, G, pai, i, osso, alvo, meio):   # leva a ponta do braco ou da perna ate o alvo sem mudar o tamanho dos ossos; a mao e o pe guardam para onde apontam
+    o, j, t = osso; A, B = np.linalg.norm(P[i, j] - P[i, o]), np.linalg.norm(P[i, t] - P[i, j]); r = alvo - P[i, o]; D = float(np.clip(np.linalg.norm(r), abs(A - B) + .003, (A + B) * .998)); e = un(r); q = meio - P[i, o]; q = un(q - (q @ e) * e); h = (A * A + D * D - B * B) / (2 * A * D); todo = np.eye(3)
+    for x, y, z in ((o, j, P[i, o] + e * A * h + q * A * np.sqrt(max(1 - h * h, 0))), (j, t, P[i, o] + e * D)): R = leva(P[i, y] - P[i, x], z - P[i, x]); f = ramo(pai, x); w = P[i, x].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]; todo = R @ todo
+    f = ramo(pai, t); w = P[i, t].copy(); P[i, f] = (P[i, f] - w) @ todo + w; G[i, f] = todo.T @ G[i, f]
 def age(P, G, pai, quarto, senta, toque, voltas=16):   # P (quadros, 77, 3) no quarto; quarto(i) = o quarto naquele quadro; senta(i); toque = o encosto normal do corpo dela, {(parte, com o que): quanto}
-    import boneco as BO; P, G = P.copy(), G.copy(); n = len(P); filhos = lambda j: [i for i in range(len(pai)) if (lambda f, x: f(f, x))(lambda f, x: x == j or (pai[x] >= 0 and f(f, pai[x])), i)]; RAMO = {j: filhos(j) for m in MEMBROS.values() for j in m[:3]}
-    med = {k: [np.linalg.norm(P[0, m[i + 1]] - P[0, m[i]]) for i in range(2)] for k, m in MEMBROS.items()}; folga = lambda a, b: toque.get((a, b), 0.) + .004 * U; mede = lambda i: [(a, b, d - folga(a, b), D, t) for a, b, d, D, t in contatos(BO.corpo(P[i], G[i, 6]), quarto(i), senta(i)) if d > folga(a, b)]; M = [mede(i) for i in range(n)]; conta = [resumo(M)]
+    import boneco as BO; P, G = P.copy(), G.copy(); n = len(P)
+    folga = lambda a, b: toque.get((a, b), 0.) + .004 * U; mede = lambda i: [(a, b, d - folga(a, b), D, t) for a, b, d, D, t in contatos(BO.corpo(P[i], G[i, 6]), quarto(i), senta(i)) if d > folga(a, b)]; M = [mede(i) for i in range(n)]; conta = [resumo(M)]
     for v in range(voltas):
         if not any(M): break
         c, p, cen = {k: np.zeros((n, 3)) for k in MEMBROS}, {k: np.zeros((n, 3)) for k in MEMBROS}, np.zeros((n, 3)); maior = lambda V, i, e: V.__setitem__(i, e) if np.linalg.norm(e) > np.linalg.norm(V[i]) else None
@@ -51,9 +81,7 @@ def age(P, G, pai, quarto, senta, toque, voltas=16):   # P (quadros, 77, 3) no q
             alvo = {k: P[i, m[2]].copy() for k, m in MEMBROS.items()}; meio = {k: P[i, m[1]].copy() for k, m in MEMBROS.items()}; P[i] += cen[i]
             for k, (o, j, t, m) in MEMBROS.items():
                 if mexe[i] + np.linalg.norm(c[k][i]) + np.linalg.norm(p[k][i]) < 1e-6: continue
-                A, B = med[k]; al = alvo[k] + p[k][i]; r = al - P[i, o]; D = float(np.clip(np.linalg.norm(r), abs(A - B) + .003, (A + B) * .998)); e = un(r); q = meio[k] + c[k][i] - P[i, o]; q = un(q - (q @ e) * e); h = (A * A + D * D - B * B) / (2 * A * D); joelho = P[i, o] + e * A * h + q * A * np.sqrt(max(1 - h * h, 0)); fim = P[i, o] + e * D; todo = np.eye(3)
-                for x, y, z in ((o, j, joelho), (j, t, fim)): R = leva(P[i, y] - P[i, x], z - P[i, x]); f = RAMO[x]; w = P[i, x].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]; todo = R @ todo
-                R = todo.T; f = RAMO[t]; w = P[i, t].copy(); P[i, f] = (P[i, f] - w) @ R.T + w; G[i, f] = R @ G[i, f]   # a mao e o pe guardam para onde apontavam
+                dobra(P, G, pai, i, (o, j, t), alvo[k] + p[k][i], meio[k] + c[k][i])
         M = [mede(i) for i in range(n)]; conta.append(resumo(M))
     return P, G, conta
 def resumo(M):   # o pior de cada encontro, em cm dela
@@ -72,6 +100,6 @@ def solta(arq, sai):   # a gravacao inteira de levantar e ir a janela, com tudo 
     cad = np.maximum.accumulate(np.clip(H[:T[4] + 1, 2] - H[0, 2], 0, rec)); cad = np.r_[cad, np.full(len(P) - len(cad), rec)]   # a cadeira vai com ela enquanto empurra
     def quarto(i): q.e['cadeira']['z'] = float(cad[i]); return q
     toque.update({(a, b): d for a, b, d, *_ in contatos(BO.corpo(P[sobe], G[sobe, 6]), quarto(sobe), False) if b == 'cadeira'})   # o quanto ela afunda no assento sentada
-    P, G, conta = age(P, G, pai, quarto, lambda i: i <= sobe, toque); np.savez_compressed(sai, P=P, G=G, cad=cad); return conta
+    P, G, fora = liga(P, G, pai); print('passava do limite (graus):', fora or 'nada'); P, G, alto = ergue(P, G, pai, T[n - 1], T[-2] - 8); print('em pe subiu ate %.1f cm' % (alto.max() / U * 100)); P, G, conta = age(P, G, pai, quarto, lambda i: i <= sobe, toque); np.savez_compressed(sai, P=P, G=G, cad=cad); return conta
 if __name__ == '__main__':
     c = solta(*sys.argv[1:3]); print('entrava:', c[0]); print('sobrou:', c[-1] or 'nada')
