@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a palma abria cedo demais no aceno | — |
 
 ## Fila
 
