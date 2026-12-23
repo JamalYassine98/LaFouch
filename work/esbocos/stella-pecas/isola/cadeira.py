@@ -138,9 +138,9 @@ caixa_da = lambda d: {'cadeira': [(CX[0], BEIRA + d), (CX[1], BEIRA + d), (CX[1]
 def desenho(p, d):
     return desenha(*BASE[p])
 def desenha(n, i):
-    if n == 'G': return gira(i)
+    if n == 'G': return m.Luz.paleta(gira(i), 1.08)
     if n == 'M': return m.meio(desenha(*i[0]), desenha(*i[1]), i[2])
-    q = sem_lua(na_mesa(i), i); q = np.vstack([q, np.zeros((80, 1280, 4), f32)])
+    q = m.Luz.paleta(sem_lua(na_mesa(i), i), 1.33 - .15 * float(liso((i - 100) / 60))); q = np.vstack([q, np.zeros((80, 1280, 4), f32)])
     if 81 <= i < 146: q = sobre(q, tapado(i)); q = costura(q, i) if i <= SAI else q
     return q
 def costura(q, i):   # a saia sem rasgo: o que ficou aberto entre o pedaco dela e o pintado fecha com a cor do lado
