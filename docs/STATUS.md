@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: as poses de levantar e ir a janela, dentro do quarto com memoria | work/esbocos/stella-pecas/modelo/jeitos.py, work/esbocos/stella-pecas/modelo/grava.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 09:12 — CLAUDINHO: Stella: 12 poses de levantar e ir a janela no quarto vivo; esperando o dono
 - 23/12 09:04 — CLAUDINHO: Stella: o quarto completo com memoria e hitbox; esperando o dono
 - 23/12 08:47 — CLAUDINHO: Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono
 - 23/12 08:25 — CLAUDINHO: Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 23:27 — CLAUDINHO: Stella: modelo camada 2 pronta; proxima = maos com dedos
 - 22/12 23:23 — CLAUDINHO: Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono
 - 22/12 22:55 — CLAUDINHO: Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono
-- 22/12 22:24 — CLAUDINHO: Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3
