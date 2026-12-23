@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a cadeira empurrada pelo contato (hitbox mais sensivel) | work/esbocos/stella-pecas/isola/cadeira.py |
 
 ## Fila
 

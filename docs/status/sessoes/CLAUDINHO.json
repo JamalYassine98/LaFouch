@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: a cadeira empurrada pelo contato (hitbox mais sensivel)",
+ "arquivos": [
+  "work/esbocos/stella-pecas/isola/cadeira.py"
+ ],
  "ultimas": [
   {
    "t": 1797988077.0028396,
