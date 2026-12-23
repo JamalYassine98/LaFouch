@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: tirar o livro duplicado da pintura da mao",
- "arquivos": [
-  "work/esbocos/stella-pecas/desenhos/cenarios/pega-mao.png"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797984857.2059133,
+   "r": "Tirado o livro duplicado da pintura em que ela pega o livro"
+  },
   {
    "t": 1797984512.5940053,
    "r": "O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro"
@@ -40,10 +42,6 @@
   {
    "t": 1797978155.7193818,
    "r": "Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album"
-  },
-  {
-   "t": 1797977451.1035945,
-   "r": "Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo"
   }
  ],
  "bateria": {
