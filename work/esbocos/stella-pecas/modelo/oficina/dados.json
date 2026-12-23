@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"19:17",
+"O cabelo fica colado na coroa inteira quando ela chacoalha, a manga nasce no ombro, e cada mecha passa inteira na frente ou atrás do braço."
+],
+[
 "19:10",
 "A hitbox agora é a forma dela: rosto, pescoço, gola, tronco, braços e cada dedo. A pose em T foi ideia do senhor, e mostrou um erro que eu não via."
 ],
@@ -117,10 +121,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?191002",
-"legenda": "Rosa: o corpo dela. Roxo: braços, mãos e cada dedo. Azul e amarelo: as mechas.",
-"agora": "A hitbox com a forma dela, conferida na sua pose em T",
-"hora": "19:10",
+"mostra": "mostra.jpg?191707",
+"legenda": "Chacoalhando de um lado para o outro: de frente, em T e de costas.",
+"agora": "Cabelo colado à cabeça, ombro no lugar e mechas que não atravessam",
+"hora": "19:17",
 "partes": [
 {
 "nome": "Cabeça e cabelo",
