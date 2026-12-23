@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: modelo, camada 3 (maos com dedos) | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 23:35 — CLAUDINHO: Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto
 - 22/12 23:27 — CLAUDINHO: Stella: modelo camada 2 pronta; proxima = maos com dedos
 - 22/12 23:23 — CLAUDINHO: Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono
 - 22/12 22:55 — CLAUDINHO: Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 21:28 — CLAUDINHO: Pinturas da Stella segurando o livro de cima e o da pilha
 - 22/12 21:23 — CLAUDINHO: Pinturas da Stella pegando livro em cima da estante e na pilha
 - 22/12 21:17 — CLAUDINHO: Corrida, voltinha e janela da Stella no quarto novo
-- 22/12 21:14 — CLAUDINHO: Tirado o livro duplicado da pintura em que ela pega o livro

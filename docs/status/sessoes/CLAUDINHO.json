@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: modelo, camada 3 (maos com dedos)",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797993351.6275926,
+   "r": "Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto"
+  },
   {
    "t": 1797992839.2324247,
    "r": "Stella: modelo camada 2 pronta; proxima = maos com dedos"
@@ -40,10 +42,6 @@
   {
    "t": 1797985024.2305434,
    "r": "Corrida, voltinha e janela da Stella no quarto novo"
-  },
-  {
-   "t": 1797984857.2059133,
-   "r": "Tirado o livro duplicado da pintura em que ela pega o livro"
   }
  ],
  "bateria": {
