@@ -334,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 08:47 — CLAUDINHO: Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono
 - 23/12 08:25 — CLAUDINHO: Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)
 - 23/12 00:13 — CLAUDINHO: Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono
 - 22/12 23:47 — CLAUDINHO: Stella: mao que gira e rosto com pecas pintadas; esperando o dono
@@ -343,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 22:55 — CLAUDINHO: Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono
 - 22/12 22:24 — CLAUDINHO: Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3
 - 22/12 22:07 — CLAUDINHO: Stella levanta da cadeira num movimento so; os pes de cada desenho ja sao lidos (comeco das fichas)
-- 22/12 21:51 — CLAUDINHO: Stella levanta da cadeira (cadeira com hitbox) e vai ate a janela, com os toques finais
