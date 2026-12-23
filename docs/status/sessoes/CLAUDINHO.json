@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: encaixe dos ombros e hitbox de cada fio",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798065419.4638104,
+   "r": "Stella: ombros e hitbox de cada fio na Oficina (esperando o olho do dono)"
+  },
   {
    "t": 1798064237.481507,
    "r": "Stella: cabelo colado, ombro e hitbox do cabelo na Oficina (esperando o olho do dono)"
@@ -40,10 +42,6 @@
   {
    "t": 1798032594.5612297,
    "r": "Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono"
-  },
-  {
-   "t": 1798028991.3038993,
-   "r": "Stella: ela em 11 das 12 poses de levantar e ir a janela; a 8 barrada pelo filtro do Google; espera o dono"
   }
  ],
  "bateria": {
