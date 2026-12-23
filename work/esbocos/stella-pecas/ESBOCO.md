@@ -1,15 +1,15 @@
 # A Stella em 2.5D (por peças) — em andamento, nada no app
 
-## O PLANO (dono, 23/12 01:35: "Vamos tentar") — a ordem do trabalho; a RECEITA abaixo diz como fazer cada etapa
-**Objetivo:** ela viver sozinha no quarto, com UM modelo só. Uma etapa por vez; só passa com o "aprovado" do dono.
-1. **O corpo inteiro** — os lados que faltam (perfis e costas), das fotos dela; ela parada em cada lado junto da pintura. ✔ APROVADO (01:39, "Pra mim ta perfeito"): `modelo/lados.py` → `lados.npz`
-2. **A virada** — gira parada no lugar; passa quando não der para ver a troca de desenho (o maior risco). ← ESTAMOS AQUI (`modelo/vira.py`)
-3. **Braço e mão** — a mão segue os ossos da gravação, sem regra de grau; poses paradas, depois o aceno.
-4. **No quarto** — da mesa à janela, com hitbox, luz e sombra; nada se atravessa e a cor é a dela.
-5. **As ações** — sentar, levantar, pegar o livro, regar; uma por vez.
-6. **Vida própria** — ela escolhe o que quer fazer; no LaFouch Teste, aprovado no celular dele.
+## O PLANO (dono, 23/12 02:09: "Ferramenta de esqueleto · Receita que te passei com as leis da fisica · As MILHARES de fotos montáveis que te dei · E UM ESTUDO COMPLETO de animação de anime") — substitui o de 01:35
+**O que é:** UM boneco 2D em camadas ("LITERALMENTE o que eu te pedi", 01:57), feito das peças pintadas dela, movido pelo ESQUELETO gravado (`modelo/veste.py` + `grava.py`; "eu ainda acho que o esqueleto foi o melhor, só que teve detalhes muito bobos", 02:07), pelas regras da RECEITA e do ESTUDO abaixo.
+1. **As juntas no lugar** — ombro, cotovelo, pulso, quadril, joelho e tornozelo marcados na pintura, no centro da junta; ele vê a pintura parada com os pontos. ← COMEÇA AQUI
+2. **O corpo dela, não o do adulto** — passo, ritmo e postura (estudo, E4).
+3. **O andar num lado só**, com o pé preso e a palma pelos ossos → ele aprova.
+4. **Os outros lados** no MESMO modelo (`modelo/lados.py`, os 8 aprovados 01:39), cada um nas mesmas peças; depois a virada.
+5. **No quarto** (hitbox, luz, sombra) → **as ações** (levantar, sentar, pegar o livro) → **vida própria**, no LaFouch Teste.
 
-**Regras do plano:** se falhar, conserta-se dentro da etapa, sem trocar de método (se o método não servir: parar e explicar antes) · pose parada antes do vídeo · proibido colar vídeos (a cadeira: três vídeos emendados ficaram estranhos), redesenhar ela ou pedir material novo · não se refaz o aprovado: o andar gravado, olhos e boca, a forma do rosto (`modelo/cabeca/`, 01:29) · medir contra a pintura antes de mostrar; ao dono só se pergunta se gosta.
+**Regras:** uma etapa por vez, só passa com o "aprovado" · pose parada antes do vídeo · falhou, conserta dentro da etapa, sem trocar de método · se faltar peça, pedir ao Flow em IMAGEM (01:50: "se falta PEÇA MAIS"), nunca depender dele para o movimento (01:47: "eu NÃO QUERO depender do flow").
+**RECUSADO nesta noite, não refazer:** recortar ela dos vídeos (01:56: "sempre dá flicker") · colar cenas (01:33) · girar esticando 8 desenhos parados · 3D (01:57) · o andar tirado do vídeo plano (02:07: "o jeito de andar é estranho"). **Aprovado, não se refaz:** o andar gravado, olhos e boca, a forma do rosto (01:29), os 8 lados (01:39).
 
 ## A RECEITA DE TODA ANIMAÇÃO DA STELLA (dono, 23/12 00:19: "Exatamente, guarde toda essa receita") — vale para ela e para os objetos; ler ANTES de animar
 **O que ela junta (palavras dele):** "As leis da fisica" · "Os seus estudos sobre os fundamentos de animação" · "As hitbox, a lógica, iluminação, fluidez, e delicadeza".
@@ -29,6 +29,23 @@
 - Tempo e espaço: mais desenhos perto das poses, poucos no meio. Tudo anda em arco.
 - O que gira troca de desenho pintado, nunca se espreme; nunca parar a mão de perfil; dedos sempre um pouco curvos, desiguais.
 - Parada ela ainda respira e pisca.
+
+### O ESTUDO DE ANIMAÇÃO DE ANIME (23/12 02:09, pedido do dono: "regras, politica de trabalho dos estudios… guardar tudo para ser uma referência de como fazer")
+**E1. Como o estúdio trabalha** — quem faz nunca é quem confere.
+| etapa do estúdio | o que é | aqui |
+|---|---|---|
+| ficha do personagem | todos os ângulos, rostos, mãos e medidas; quem foge dela está "fora do modelo" | `lados.npz`, `rosto`, `maos` |
+| layout | onde ela está no quarto, câmera, cenário; o diretor aprova ANTES de animar | a pose parada no quarto → o dono |
+| desenho-chave (genga) | só as poses principais, com o tempo de cada uma anotado | as poses-chave → o dono |
+| diretor de animação (sakkan) | corrige os desenhos-chave para ficarem iguais à ficha | medir contra a pintura |
+| intervalos (douga) | os desenhos do meio, seguindo o arco e o tempo marcados | o esqueleto |
+| conferência dos intervalos | tempo errado, rosto diferente da chave, linha que treme ("derreter") | revisor separado, depois o dono |
+A Kyoto Animation põe a ATUAÇÃO acima de tudo: até parada, a postura mostra o que ela sente. Em *A Voz do Silêncio* a conferência foi dividida em duas: uma do layout, outra do movimento.
+**E2. O andar** — quatro poses: CONTATO (o pé da frente encosta), BAIXO (o joelho recebe o peso), PASSAGEM (uma perna cruza a outra), ALTO (impulso). O que dá vida: acelera e freia, sobe e desce, anda em arco e TORCE (ombro ao contrário do quadril). Braço e perna são dois movimentos separados (Mitsuo Iso); tronco ou cabeça vai na frente e o resto chega depois. Cabelo e roupa sempre atrasados.
+**E3. Quadros:** o anime mistura: 1 em 1 para o que é vivo e rápido, 2 em 2 e 3 em 3 para o normal e o pesado. Fluido não é só ter muitos quadros: é arco certo, tempo certo e atraso entre as partes.
+**E4. A gravação é de ADULTO e ela é criança (a causa do andar estranho):** trocar só o tamanho do corpo faz "uma criança andando como adulto" (Gleicher). Com `s` = perna dela ÷ perna de quem foi gravado: o caminho no chão × s, o tempo × √s, e o pé preso por cinemática inversa enquanto pisa. Medido em gente: criança dá ~130 passos por minuto e passada de 110 cm; adulto, ~116 e 135 cm. **Só isso não basta no andar:** no teste de Dong, o andar assim ajustado ainda parecia de adulto; falta mudar postura e coordenação → tirar das fotos DELA (joelho mais solto, braço mais junto do corpo) e conferir com o dono.
+**E5. O boneco em camadas (Toon Boom e Live2D):** a junta é um CÍRCULO, com o eixo no centro exato dela; as duas peças se sobrepõem em meia-lua e o traço some dentro da dobra; se a peça dobra por deformação, não se corta na junta. Mão, pé, cabeça e rosto são peças à parte: não esticam, TROCAM de desenho. Tudo o que fica escondido é pintado (pescoço, ombro, coxa sob a saia, testa sob a franja), senão aparece buraco. Cabelo: franja, lados e costas separados. A virada só funciona se os ângulos foram desenhados com o mesmo padrão. Primeiro o movimento principal; física de cabelo e saia só no fim.
+**Fontes:** Anime News Network, guia dos créditos (2016) · Sakugabooru, KyoAni School (2020) e mesa-redonda de *Koe no Katachi* (2017) · Wikipedia, Walk cycle · E. Hoarfrost, Ebata walk (Medium) · Clip Studio (走り方) · Gleicher, *Retargetting Motion* (1998) · ManyBody (arXiv 2612.00865) · Dong e outros, MIG 2017 · PMC1628350 (tabela 1) · Toon Boom Harmony, Articulations · Live2D, Illustration Processing. **Não achei** uma tabela confiável de quantos quadros por passo os estúdios usam para criança; o livro de Toshiyuki Inoue sobre "andar" (P.A. Works, 2018) trata disso e não foi lido.
 
 **3. As hitbox:** todo objeto e o próprio corpo dela têm volume; ela encosta, não atravessa; a mão não solta do punho; todos os objetos podem ser interagidos.
 **4. A lógica:** a causa vem antes do efeito e a regra mora num lugar só. Se toda hora precisa de correção, o método está errado: voltar à causa, nunca consertar quadro por quadro. O desenho é escolhido pelos ossos gravados, não por regras de grau.
@@ -437,3 +454,5 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **01:29, dono:** "Mas eu não entendo onde isso te ajuda? Você ja tem todas essas informações" · **01:31:** "VOCÊ JÁ TEM tantas animações prontas… o que mais supostamente falta???" · **01:33** (à ideia de juntar as cenas): "Você também fez isso e a animação ficou toda esquisita" · **01:34:** "Eu acho que precisamos de um plano" · **01:35:** "Vamos tentar" → O PLANO, no começo.
 - **ETAPA 1, os 8 lados (`modelo/lados.py`):** cinco são da folha pintada (`em-pe/`); o lado direito é o esquerdo virado SEM a lua, conferido com as fotos de verdade (`janela` 98 e 228), de onde vem o cabelo do lugar da lua; as costas se montam das partes dela (01:37, dono: "Pega o cabelo dela tem partes disso também"). **01:39, dono: "Pra mim ta perfeito".** 01:42: "eu tenho certeza que tem ela de costas já pronto também" → tinha: `levanta` 182–186, de costas de verdade; por ela se conferiram e acertaram a blusa, o joelho e o calcanhar.
 - **ETAPA 2, a virada (`modelo/vira.py`), esperando o dono:** pontos marcados do corpo andam de um desenho ao outro; cada desenho anda só o pouco que aguenta (1/4 do caminho) e a troca é no instante mais rápido; nunca dois desenhos misturados (dava fantasma); no perfil o braço e as pernas não puxam o corpo (deformava).
+- **01:47, dono:** "me dá UMA animação; ela se levantando da cadeira e pegando um livro" → `isola/levanta-e-pega.py` (corte de câmera, só vídeos já guardados). 01:49: não era isso: "UM ÚNICO modelo da Stella, que tenha o mesmo tamanho, cor, formato, sem deformar para ela poder se mexer de forma livre". 01:51–01:52, a analogia: stop motion (um boneco só, com juntas), mas "aqueles animes bem fluidos".
+- **02:07, dono, sobre o boneco de perfil:** "A questão é as articulações o jeito de andar é estranho, não é a fluidez o problema". Erros meus: ossos lidos de vídeo plano filmado de cima, quadril e joelho postos no olho, a mesma perna dos dois lados.
