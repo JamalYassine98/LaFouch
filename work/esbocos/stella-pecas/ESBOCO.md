@@ -1,5 +1,16 @@
 # A Stella em 2.5D (por peças) — em andamento, nada no app
 
+## O PLANO (dono, 23/12 01:35: "Vamos tentar") — a ordem do trabalho; a RECEITA abaixo diz como fazer cada etapa
+**Objetivo:** ela viver sozinha no quarto, com UM modelo só. Uma etapa por vez; só passa com o "aprovado" do dono.
+1. **O corpo inteiro** — os lados que faltam (perfis e costas), das fotos dela; ela parada em cada lado junto da pintura. ← ESTAMOS AQUI
+2. **A virada** — gira parada no lugar; passa quando não der para ver a troca de desenho (o maior risco: ainda não provado no corpo inteiro).
+3. **Braço e mão** — a mão segue os ossos da gravação, sem regra de grau; poses paradas, depois o aceno.
+4. **No quarto** — da mesa à janela, com hitbox, luz e sombra; nada se atravessa e a cor é a dela.
+5. **As ações** — sentar, levantar, pegar o livro, regar; uma por vez.
+6. **Vida própria** — ela escolhe o que quer fazer; no LaFouch Teste, aprovado no celular dele.
+
+**Regras do plano:** se falhar, conserta-se dentro da etapa, sem trocar de método (se o método não servir: parar e explicar antes) · pose parada antes do vídeo · proibido colar vídeos (a cadeira: três vídeos emendados ficaram estranhos), redesenhar ela ou pedir material novo · não se refaz o aprovado: o andar gravado, olhos e boca, a forma do rosto (`modelo/cabeca/`, 01:29) · medir contra a pintura antes de mostrar; ao dono só se pergunta se gosta.
+
 ## A RECEITA DE TODA ANIMAÇÃO DA STELLA (dono, 23/12 00:19: "Exatamente, guarde toda essa receita") — vale para ela e para os objetos; ler ANTES de animar
 **O que ela junta (palavras dele):** "As leis da fisica" · "Os seus estudos sobre os fundamentos de animação" · "As hitbox, a lógica, iluminação, fluidez, e delicadeza".
 
@@ -421,3 +432,6 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **00:55–00:59, RECUSADO:** a cabeça dela modelada em 3D por código (three.js, volume com traço de anime): "Deixa quieto ja vi e não gostei". Não refazer. O caminho continua sendo as fotos dela.
 - **A RÉGUA, estado às 01:03 (NÃO vale ainda):** `work/stella/ferramentas/gesto/ossos.py` lê os ossos dela em qualquer foto ou vídeo (DWPose, Apache 2.0, sem placa) — funciona. Movimento: separa certo (andar de caranguejo treme 0,13–0,18; o andar aprovado 0,02; o braço de boneca estica 2–3 contra 0,2–0,4). Pose: REPROVADA no exame — 19 acenos de gente de verdade que ela nunca viu tiram 0,30 (mediana) e os nossos ruins 0,19–0,26: não distingue "novo" de "errado", e deixa passar a mão invertida. Nada disso entrou em `regua.py`.
 - **01:00, dono (duas fotos: a cabeça em 3D × a pintura):** "Onde que a primeira foto é igual a segunda?" · "você faz animações 1 milhão de vezes mais complicadas, onde que estamos errando? É prompt? Skill? Ferramentas? Lógica?" → a lógica: eu redesenhava a Stella no olho. O que se vê dela sai sempre da pintura; o código LÊ a pintura e se mede contra ela. Prova antes de animar: o modelo na pose de uma foto tem de sair igual à foto. (01:01: "pq não faz com código justamente minha Stella?")
+- **01:05, dono:** "Sim" ao rosto tirado da pintura com revisor. **01:09:** "Mas você já tem o material separado??? Pq separa de novo?"
+- **O ROSTO VIVO (`modelo/cabeca/`):** a pintura inteira, sem corte, um campo só de movimento (viradas até ~9°). 01:26, dono: "ele deforma o formato do rosto" (duas fotos) → causa: cada ponto andava uma distância diferente. Agora a cabeça gira inteira; a medida é `forma.py` (contorno 1,85% → 0,03%; crânio 2,9% → 0,44%). O revisor separado NÃO tinha visto a deformação. **01:29, dono: "Sim"** (a forma, nas poses paradas).
+- **01:29, dono:** "Mas eu não entendo onde isso te ajuda? Você ja tem todas essas informações" · **01:31:** "VOCÊ JÁ TEM tantas animações prontas… o que mais supostamente falta???" · **01:33** (à ideia de juntar as cenas): "Você também fez isso e a animação ficou toda esquisita" · **01:34:** "Eu acho que precisamos de um plano" · **01:35:** "Vamos tentar" → O PLANO, no começo.
