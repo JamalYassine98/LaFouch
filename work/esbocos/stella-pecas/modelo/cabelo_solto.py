@@ -22,7 +22,7 @@ def solta(I,verde,cx):
     # a cor da beirada vem de dentro, nao do fundo
     b=cv2.erode((a>.97).astype(np.uint8),np.ones((3,3))); f=np.clip(f,0,255).astype(np.uint8); G=cv2.inpaint(f,((a>0)&(b==0)).astype(np.uint8),3,cv2.INPAINT_TELEA) if not verde else f; o=np.where(b[...,None]>0,f,G)
     ys,xs=np.where(a>.02); return np.dstack([o,(a*255).astype(np.uint8)])[ys.min()-2:ys.max()+3,xs.min()-2:xs.max()+3]
-P=dict(costas34=solta(junta(L('costas34-1'),L('costas34-2')),1,600),costas=solta(junta(L('costas-1'),L('costas-2')),0,560),porDentro=solta(junta(L('porDentro-1'),L('porDentro-2')),0,600))
+P=dict(costas=solta(junta(L('costas-1'),L('costas-2')),0,560),porDentro=solta(junta(L('porDentro-1'),L('porDentro-2')),0,600))
 for k,q in P.items(): cv2.imwrite(D+f'cabelo-solto-{k}.png',q); print(k,q.shape)
 V=[]
 for q in P.values():
