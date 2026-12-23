@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: fecha encosto, limites e cabeca; video com osso firme | work/esbocos/stella-pecas/modelo/costas.py |
+| CLAUDINHO | Stella: tira as costas retas erradas; nova do Flow | work/esbocos/stella-pecas/modelo/lados.py |
 
 ## Fila
 

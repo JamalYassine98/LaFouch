@@ -1,8 +1,8 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: fecha encosto, limites e cabeca; video com osso firme",
+ "agora": "Stella: tira as costas retas erradas; nova do Flow",
  "arquivos": [
-  "work/esbocos/stella-pecas/modelo/costas.py"
+  "work/esbocos/stella-pecas/modelo/lados.py"
  ],
  "ultimas": [
   {
