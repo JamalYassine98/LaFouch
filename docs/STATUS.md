@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: modelo, camada 2 (coluna, clavicula, ponta do pe, pe preso, jeito dela) | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 23:27 — CLAUDINHO: Stella: modelo camada 2 pronta; proxima = maos com dedos
 - 22/12 23:23 — CLAUDINHO: Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono
 - 22/12 22:55 — CLAUDINHO: Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono
 - 22/12 22:24 — CLAUDINHO: Fisica e luz do lugar na cena da cadeira; os 5 requisitos do dono anotados; a cena ainda reprova em 3
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 21:23 — CLAUDINHO: Pinturas da Stella pegando livro em cima da estante e na pilha
 - 22/12 21:17 — CLAUDINHO: Corrida, voltinha e janela da Stella no quarto novo
 - 22/12 21:14 — CLAUDINHO: Tirado o livro duplicado da pintura em que ela pega o livro
-- 22/12 21:08 — CLAUDINHO: O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro

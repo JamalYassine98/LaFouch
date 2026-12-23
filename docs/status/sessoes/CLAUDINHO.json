@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: modelo, camada 2 (coluna, clavicula, ponta do pe, pe preso, jeito dela)",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797992839.2324247,
+   "r": "Stella: modelo camada 2 pronta; proxima = maos com dedos"
+  },
   {
    "t": 1797992597.8569012,
    "r": "Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797984857.2059133,
    "r": "Tirado o livro duplicado da pintura em que ela pega o livro"
-  },
-  {
-   "t": 1797984512.5940053,
-   "r": "O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro"
   }
  ],
  "bateria": {
