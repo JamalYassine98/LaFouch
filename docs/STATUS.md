@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: modelo, camada 3 (maos com dedos) | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
