@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: juntar todas as partes dela, com articulacao e inclinacao (ao vivo com o dono) | work/esbocos/stella-pecas |
+| CLAUDINHO | Stella: fisica do cabelo por mechas (fios), na Oficina | — |
 
 ## Fila
 
