@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: montagem do ombro | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
