@@ -25,6 +25,6 @@ const vive = async (nome, alto, cx0, junta, salto, faz) => {
   const q = t => { const dt = Math.min(.05, (t - (a || t)) / 1000); a = t; if (perto) { resto += dt; let v = 0; while (resto > 1 / 60 && v++ < 3) { passa(1 / 60); resto -= 1 / 60 } desenha() } requestAnimationFrame(q) }; requestAnimationFrame(q);
   } catch (e) { aviso.textContent = 'Não consegui abrir aqui: ' + e.message }
 };
-vive('cabelo', 1120, 130, M => ({ extra: Math.sin(M.tn * 2 * Math.PI * 1.15) * .5 * Math.max(0, 1 - M.tn / 2.4) + Math.cos(M.fase) * .05 * M.f, junto: (c, corpo) => [corpo, c.x, c.y] }), .95, async (d, cv, pinta) => { const P = new Cabelo(d); return [P, new TelaCabelo(cv, P, ...await Promise.all(['cabecas.webp', 'cabelo.webp', 'mecha.webp'].map(pinta)))] });
+vive('cabelo', 1120, 130, M => ({ extra: Math.sin(M.tn * 2 * Math.PI * 1.15) * .5 * Math.max(0, 1 - M.tn / 2.4) + Math.cos(M.fase) * .05 * M.f, junto: (c, corpo) => [corpo, c.x, c.y] }), .95, async (d, cv, pinta) => { const P = new Cabelo(d); return [P, new TelaCabelo(cv, P, ...await Promise.all(['cabecas.webp', 'cabelo.webp', 'mecha.webp', 'frente.webp'].map(pinta)))] });
 vive('saia', 900, 210, M => { const w = M.fase, s = M.s * M.s * (3 - 2 * M.s); return { extra: Math.cos(w) * .07 * M.f, junto: () => [Math.sin(w) * .42 * M.f + s * 1.25, -Math.sin(w) * .42 * M.f] } }, 1.7, async (d, cv, pinta) => { const P = new Pano(d, ROUPA.saia(d)); return [P, new TelaPano(cv, P, await pinta(d.folha))] });
 }
