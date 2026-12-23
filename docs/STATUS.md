@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: o rosto tirado da pintura (sem redesenhar), com revisor | work/esbocos/stella-pecas/ESBOCO.md |
+| CLAUDINHO | Stella: as juntas no lugar (etapa 1) e o passo e o ritmo do corpo dela (etapa 2) | work/esbocos/stella-pecas/modelo/ossos_modelo.py, work/esbocos/stella-pecas/modelo/veste.py, work/esbocos/stella-pecas/modelo/corpo.py, work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
