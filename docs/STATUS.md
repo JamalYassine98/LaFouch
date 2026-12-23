@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: as leis da fisica de verdade ao levantar da cadeira, e os desenhos-chave | work/esbocos/stella-pecas/isola/fisica.py |
 
 ## Fila
 

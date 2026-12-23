@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: as leis da fisica de verdade ao levantar da cadeira, e os desenhos-chave",
+ "arquivos": [
+  "work/esbocos/stella-pecas/isola/fisica.py"
+ ],
  "ultimas": [
   {
    "t": 1797989064.9601955,
