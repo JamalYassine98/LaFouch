@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: montagem do ombro",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798063109.7032406,
+   "r": "Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)"
+  },
   {
    "t": 1798062070.2354524,
    "r": "Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)"
@@ -40,10 +42,6 @@
   {
    "t": 1798027477.55416,
    "r": "Stella: o quarto completo com memoria e hitbox; esperando o dono"
-  },
-  {
-   "t": 1798026453.4847853,
-   "r": "Stella: o quarto com memoria (isola/sala.py) e os jeitos de levantar pela hitbox; poses do girar esperando o dono"
   }
  ],
  "bateria": {
