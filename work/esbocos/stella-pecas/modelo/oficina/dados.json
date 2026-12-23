@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"18:21",
+"A mão nova: solta e curvada como no desenho aprovado, com as juntas da mão que montamos em 22/12."
+],
+[
 "18:04",
 "Hitbox do braço: ele para no corpo, os dois se cruzam sem se atravessar, e o cabelo fica atrás de quem está mais perto."
 ],
@@ -101,10 +105,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?180457",
-"legenda": "O braço não atravessa nada, e o cabelo sai da frente dele.",
-"agora": "Hitbox do braço pronta: corpo, cabelo, saia e o outro braço.",
-"hora": "18:04",
+"mostra": "mostra.jpg?182156",
+"legenda": "Em cima, o desenho aprovado. No meio, a mão nova parada. Embaixo, os gestos: acenar, dobrar, fechar, joinha e contar.",
+"agora": "A mão dela foi refeita; depois do seu olhar, as pernas",
+"hora": "18:21",
 "partes": [
 {
 "nome": "Cabeça e cabelo",

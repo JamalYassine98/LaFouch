@@ -4,12 +4,12 @@
 const VS = `#version 300 es
 in vec3 q;in vec3 n;in vec4 t;in vec3 o;in vec3 w;uniform highp vec4 B[48];uniform highp vec4 T;uniform highp vec2 F;uniform highp vec2 h;out vec3 N;out vec3 V;
 void main(){int a=int(o.x+.5)*3,b=int(o.y+.5)*3,c=int(o.z+.5)*3;vec4 r0=B[a]*w.x+B[b]*w.y+B[c]*w.z,r1=B[a+1]*w.x+B[b+1]*w.y+B[c+1]*w.z,r2=B[a+2]*w.x+B[b+2]*w.y+B[c+2]*w.z,p=vec4(q,1.);vec3 s=vec3(dot(r0,p),dot(r1,p),dot(r2,p)+mix(F.x,F.y,t.w));
-N=normalize(vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n)));V=t.xyz;vec2 e=s.xy+T.xy;if(h.x>0.)e+=N.xy/max(length(N.xy),.001)*h.x*t.z;gl_Position=vec4(e.x/T.z*2.-1.,1.-e.y/T.w*2.,clamp((h.y-s.z)/600.,-1.,1.),1.);}`;
+N=normalize(vec3(dot(r0.xyz,n),dot(r1.xyz,n),dot(r2.xyz,n)));V=t.xyz;vec2 e=s.xy+T.xy;if(h.x>0.)e+=N.xy*h.x*t.z;gl_Position=vec4(e.x/T.z*2.-1.,1.-e.y/T.w*2.,clamp((h.y-s.z)/600.,-1.,1.),1.);}`;
 const FS = `#version 300 es
 precision highp float;in vec3 N;in vec3 V;out vec4 cor;uniform sampler2D tx;uniform highp vec2 h;uniform vec4 modo;uniform vec3 luz,sombra,linha;
 void main(){if(h.x>0.){if(V.z<.15)discard;cor=vec4(linha,1.);return;}vec3 n=normalize(N);
-if(modo.x>.5){float e=dot(n,vec3(-.42,-.28,.86));vec3 c=mix(luz,mix(luz,sombra,.75),clamp((.52-e)*7.,0.,1.));c=mix(c,min(luz+vec3(.02,.04,.055),1.),clamp((n.x*-.6+n.z*.8-.93)*10.,0.,1.)*.25);cor=vec4(c,1.);return;}
-vec3 c=texture(tx,vec2((V.x*720.+8.)/736.,V.y)).rgb;if(gl_FrontFacing!=(modo.y>.5)){cor=vec4(c*.72,1.);return;}float s=(clamp((n.x-.62)*6.,0.,1.)*.10+clamp((-n.x-.8)*7.,0.,1.)*.06)*V.z;cor=vec4(c*(1.-s*vec3(.95,1.15,1.05)),1.);}`;
+if(modo.x>.5){float e=dot(n,vec3(-.42,-.28,.86));float k=max(clamp((.50-e)*6.,0.,1.),.85*smoothstep(.13,.07,V.y));vec3 c=mix(luz,mix(luz,sombra,.62),k);c=mix(c,min(luz+vec3(.02,.04,.055),1.),clamp((n.x*-.6+n.z*.8-.93)*10.,0.,1.)*.25);cor=vec4(c,1.);return;}
+if(V.y>.986){cor=vec4(linha,1.);return;}vec3 c=texture(tx,vec2((V.x*720.+8.)/736.,V.y)).rgb;if(gl_FrontFacing!=(modo.y>.5)){cor=vec4(c*.72,1.);return;}float s=(clamp((n.x-.62)*6.,0.,1.)*.10+clamp((-n.x-.8)*7.,0.,1.)*.06)*V.z;cor=vec4(c*(1.-s*vec3(.95,1.15,1.05)),1.);}`;
 class Solidos {
   constructor(g, programa) { this.g = g; const p = this.p = programa(VS, FS).p; this.U = {}; for (const n of ['B', 'T', 'F', 'h', 'modo', 'luz', 'sombra', 'linha']) this.U[n] = g.getUniformLocation(p, n) }
   /* v, n: 3 por ponto; t: ângulo e altura na pintura, quanto de linha, quanto de folga; o, w: 3 ossos e pesos */

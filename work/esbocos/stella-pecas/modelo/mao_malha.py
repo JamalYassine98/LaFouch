@@ -1,4 +1,4 @@
-"""A PELE DA MAO DELA: uma malha so, do corpo solido medido no desenho dos 8 lados (as capsulas de oficina/mao.js, na mao parada), com o quanto cada ponto segue cada osso.
+"""A PELE DA MAO DELA: uma malha so, do corpo solido medido no desenho dos 8 lados (as capsulas de oficina/mao.js, com as juntas da mao articulada de 22/12, na mao aberta), com o quanto cada ponto segue cada osso.
    Grava oficina/mao.json: v = pontos (x, y, z), n = normais, o = 3 ossos por ponto, w = pesos, f = triangulos."""
 import json, base64, pathlib, subprocess, numpy as np
 from skimage.measure import marching_cubes
@@ -12,9 +12,17 @@ def forma(p):   # cada dedo entra macio na palma; entre si, so encostam
     u = sm(g[1], g[0], 14); m = None
     for j in range(2, 7): e = sm(u, g[j], 14 if j == 6 else 7); m = e if m is None else np.minimum(m, e)
     return m
-P = 4.2; lo, hi = np.array([-50, -42, -80.]), np.array([52, 275, 112.]); ax = [np.arange(a, b, P) for a, b in zip(lo, hi)]; V = forma(np.stack(np.meshgrid(*ax, indexing='ij'), -1)); v, f, _, _ = marching_cubes(V, 0, spacing=(P,) * 3); v = v + lo
-for _ in range(2): e = 1.; n = np.stack([forma(v + e * u) - forma(v - e * u) for u in np.eye(3)], -1); n /= np.linalg.norm(n, axis=1, keepdims=True); v = v - n * forma(v)[:, None]
-osso = np.array([c[6] for c in C]); d = np.stack([seg(v, c) for c in C], 1); D = np.stack([d[:, osso == k].min(1) for k in range(16)], 1); W = np.exp(-(D - D.min(1, keepdims=True)) / 3.2)
+P = 3.6; lo, hi = np.array([-58, -60, -110.]), np.array([62, 290, 150.]); ax = [np.arange(a, b, P) for a, b in zip(lo, hi)]; V = forma(np.stack(np.meshgrid(*ax, indexing='ij'), -1)); v, f, _, _ = marching_cubes(V, 0, spacing=(P,) * 3); v = v + lo
+for _ in range(6):   # junta os pontos colados: triangulo minusculo vira do avesso e risca a linha
+    e = np.vstack([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]); c = np.linalg.norm(v[e[:, 0]] - v[e[:, 1]], axis=1); e = e[c < .5 * P]; c = c[c < .5 * P]
+    if not len(e): break
+    para = np.arange(len(v)); usado = np.zeros(len(v), bool)
+    for a, b in e[np.argsort(c)]:
+        if usado[a] or usado[b] or a == b: continue
+        v[a] = (v[a] + v[b]) / 2; para[b] = a; usado[a] = usado[b] = True
+    f = para[f]; f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]; u, k = np.unique(f, return_inverse=True); v = v[u]; f = k.reshape(-1, 3)
+for _ in range(3): e = .8; n = np.stack([forma(v + e * u) - forma(v - e * u) for u in np.eye(3)], -1); n /= np.linalg.norm(n, axis=1, keepdims=True); v = v - n * forma(v)[:, None]
+osso = np.array([c[6] for c in C]); d = np.stack([seg(v, c) for c in C], 1); D = np.stack([d[:, osso == k].min(1) for k in range(16)], 1); W = np.exp(-(D - D.min(1, keepdims=True)) / 4.)
 perto = D.argmin(1); dedo = lambda k: -1 if k == 0 else (k - 1) // 3
 for k in range(16):   # um dedo nunca puxa o vizinho
     for q in range(16):

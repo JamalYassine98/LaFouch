@@ -84,8 +84,9 @@ def braco():
         tex[:, (np.arange(90) + 90 * i) % NF] = (aa * (1 - p[..., None]) + bb * p[..., None])[:, 40:130]
     tex[:16] = tex[16:17]; tex[-9:] = tex[-10:-9]; p = tex[60:560].reshape(-1, 3); l = p.sum(1); tex *= LUZ / np.median(p[(l > np.percentile(l, 40)) & (l < np.percentile(l, 90))], 0)
     cv2.imwrite(str(O / 'manga.webp'), np.hstack([tex[:, -8:], tex, tex[:, :8]]).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 92]); em = .385 / (.885 * H)   # metros por ponto
+    pu = lambda y: 1 - .20 * np.clip((y / H - .875) / .05, 0, 1)   # o punho da manga: 6 cm no desenho aprovado, 7,4 na folha
     ys = np.unique(np.r_[0, 3, 8, 16, 28, np.arange(44, 260, 24), np.arange(260, 392, 12), np.arange(392, 520, 16), np.arange(520, 600, 9), 599]).astype(int); g = lambda v: [round(float(x), 5) for x in v]   # os aneis da manga: altura, eixo e a elipse de cada um
-    J['manga'] = dict(y=g((ys - .085 * H) * em), v=g(ys / H), xc=g(xc[ys] * em), zc=g(zc[ys] * em), xx=g((q2[0] + q2[1])[ys] * em * em * 1e4), zz=g((q2[0] - q2[1])[ys] * em * em * 1e4), xz=g(-q2[2][ys] * em * em * 1e4))
+    J['manga'] = dict(y=g((ys - .085 * H) * em), v=g(ys / H), xc=g(xc[ys] * em), zc=g(zc[ys] * em), xx=g((q2[0] + q2[1])[ys] * (em * pu(ys))**2 * 1e4), zz=g((q2[0] - q2[1])[ys] * (em * pu(ys))**2 * 1e4), xz=g(-q2[2][ys] * (em * pu(ys))**2 * 1e4))
 def mao():   # as cores da mao, do desenho; a forma e as juntas dela moram em oficina/mao.js
     z = np.load(A / 'pecas/mao.npz')['esquerda']; p = z[z[..., 3] > 250][:, :3].astype(float); l = p @ [.11, .59, .3]; q = lambda a, b: [round(float(v) / 255, 4) for v in np.median(p[(l >= np.percentile(l, a)) & (l <= np.percentile(l, b))], 0)[::-1]]; J['pele'] = dict(luz=q(45, 80), sombra=q(8, 16), linha=q(0, 2.5))
 if __name__ == '__main__': J['encaixe'] = json.loads((O / 'montada.json').read_text())['encaixe']; blusa(); braco(); mao(); (O / 'montada.json').write_text(json.dumps(J))   # o encaixe e do encaixador (encaixa.py)
