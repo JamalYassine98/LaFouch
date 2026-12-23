@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: so levantar da cadeira, no MuJoCo | work/esbocos/stella-pecas/modelo/levantar.py |
 
 ## Fila
 
