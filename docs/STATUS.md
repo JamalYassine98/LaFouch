@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a regua da animacao (controle de qualidade), depois o corpo unico | work/esbocos/stella-pecas/ESBOCO.md |
+| CLAUDINHO | Stella: o rosto tirado da pintura (sem redesenhar), com revisor | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
