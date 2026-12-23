@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: corrida, janela e voltinha no quarto novo | work/esbocos/stella-pecas/isola/monta-cena.py |
 
 ## Fila
 

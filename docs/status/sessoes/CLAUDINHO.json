@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: corrida, janela e voltinha no quarto novo",
+ "arquivos": [
+  "work/esbocos/stella-pecas/isola/monta-cena.py"
+ ],
  "ultimas": [
   {
    "t": 1797984857.2059133,
