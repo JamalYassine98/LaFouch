@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: nitidez e lag da Oficina | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
