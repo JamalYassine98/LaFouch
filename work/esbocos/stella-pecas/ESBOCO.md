@@ -315,3 +315,5 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **`isola/ar.py`** (toques finais, um lugar só): estrelas piscam, poeira na luz, o quadro pulsa de leve. Falta ligar nas outras cenas.
 - `monta-cena.py` agora pode ser usado por outra cena (`FONTE`, `onde`).
 - Limites: conferido em fotos; por ~8 desenhos a emenda da saia aparece de perto; a cadeira fica afastada no fim (nas outras cenas ela está no lugar: ligar isso).
+- **21:51, dono, sobre a cadeira:** "Pq o movimento dela ficou tão estranho?" Causa: três vídeos colados no olho — giro ao contrário, ~1 s parada na emenda, passos de lado num caminho que vai para o fundo.
+- **21:55, dono:** "Sabe o que podemos fazer? Pegar todo esse material e construir o nosso propio movimento" · "Eu tenho certeza que temos suficiente material". → Fichar cada desenho (para onde olha, que pé pisa, fase do passo, velocidade) e escolher o próximo pelo caminho (motion matching). Teste: cadeira → janela.
