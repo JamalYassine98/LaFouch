@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: osso firme, ligamentos e hitbox com a forma dela",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/costas.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798033829.613208,
+   "r": "Stella: osso firme, ligamentos e hitbox com a forma dela, em 8 poses paradas; espera o dono"
+  },
   {
    "t": 1798032594.5612297,
    "r": "Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797993351.6275926,
    "r": "Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto"
-  },
-  {
-   "t": 1797992839.2324247,
-   "r": "Stella: modelo camada 2 pronta; proxima = maos com dedos"
   }
  ],
  "bateria": {
