@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: o resto do quarto no mesmo nivel de detalhe da estante | work/esbocos/stella-pecas |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 22/12 21:08 — CLAUDINHO: O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro
 - 22/12 20:49 — CLAUDINHO: Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo
 - 22/12 20:41 — CLAUDINHO: Stella pega o livro: as tres pinturas certas (olha, a mao pega pela lombada, segura); falta o video, sem credito hoje
 - 22/12 20:23 — CLAUDINHO: Estante com hitbox: as tabuas, os 21 livros e a caixa; cada livro sai e volta sem atravessar nada
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 22/12 19:37 — CLAUDINHO: Stella: fisica do passo (o pe no chao leva o corpo), luz do quarto em cima dela e a volta completa em oito direcoes
 - 22/12 19:22 — CLAUDINHO: Stella: cena alegria (susto, corrida, freada, riso, sentar, pensar) no quarto completo e a primeira pagina do album
 - 22/12 19:10 — CLAUDINHO: Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo
-- 22/12 18:53 — CLAUDINHO: Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo

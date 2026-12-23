@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o resto do quarto no mesmo nivel de detalhe da estante",
- "arquivos": [
-  "work/esbocos/stella-pecas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797984512.5940053,
+   "r": "O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro"
+  },
   {
    "t": 1797983351.7534711,
    "r": "Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo"
@@ -40,10 +42,6 @@
   {
    "t": 1797977451.1035945,
    "r": "Stella anda até a janela: cena feita no cômodo isolado, isolada pela placa e posta no quarto completo"
-  },
-  {
-   "t": 1797976389.77516,
-   "r": "Stella isolada do vídeo da televisão pela placa do PC e posta no quarto, no tamanho certo"
   }
  ],
  "bateria": {
