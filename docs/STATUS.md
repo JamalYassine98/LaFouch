@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: saia um pouco mais firme | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
