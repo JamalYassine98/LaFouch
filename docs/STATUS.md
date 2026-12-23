@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: tira as costas retas erradas; nova do Flow | work/esbocos/stella-pecas/modelo/lados.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 11:19 — CLAUDINHO: Stella: costas retas erradas tiradas; nova do Flow espera o dono
 - 23/12 10:50 — CLAUDINHO: Stella: osso firme, ligamentos e hitbox com a forma dela, em 8 poses paradas; espera o dono
 - 23/12 10:29 — CLAUDINHO: Stella: ela em pecas (de costas) levanta da cadeira e vai a janela, com a hitbox agindo; espera o dono
 - 23/12 09:29 — CLAUDINHO: Stella: ela em 11 das 12 poses de levantar e ir a janela; a 8 barrada pelo filtro do Google; espera o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 08:25 — CLAUDINHO: Stella: juntas no lugar (etapa 1 aprovada); passo e ritmo dela em poses paradas, esperando o dono (etapa 2)
 - 23/12 00:13 — CLAUDINHO: Stella: braco com ligamentos, corpo hitbox, aceno gravado; video esperando o dono
 - 22/12 23:47 — CLAUDINHO: Stella: mao que gira e rosto com pecas pintadas; esperando o dono
-- 22/12 23:35 — CLAUDINHO: Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto

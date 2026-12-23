@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: tira as costas retas erradas; nova do Flow",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/lados.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798035590.112738,
+   "r": "Stella: costas retas erradas tiradas; nova do Flow espera o dono"
+  },
   {
    "t": 1798033829.613208,
    "r": "Stella: osso firme, ligamentos e hitbox com a forma dela, em 8 poses paradas; espera o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797994026.1042469,
    "r": "Stella: mao que gira e rosto com pecas pintadas; esperando o dono"
-  },
-  {
-   "t": 1797993351.6275926,
-   "r": "Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto"
   }
  ],
  "bateria": {
