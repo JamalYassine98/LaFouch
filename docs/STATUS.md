@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: cabelo colado, ombro e hitbox do cabelo | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
