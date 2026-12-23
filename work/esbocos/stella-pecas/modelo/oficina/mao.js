@@ -13,5 +13,7 @@ const PARADA = { dedos: [-1, -1, -1, -1], abre: 1, polegar: 0 }, CASA = ossos(PA
 /* quanto cada osso saiu da casa dele: [giro, passo] em pontos da mão; o primeiro é a palma, parada */
 const pele = p => [[[1, 0, 0, 0, 1, 0, 0, 0, 1], [0, 0, 0]], ...ossos(p).map(([q, G], i) => { const [c, Gt] = CASA[i], m = mul(G, Gt), v = ap(m, c); return [m, q.map((x, e) => x - v[e])] })];
 const casa = () => { const O = ossos(PARADA), C = PALMA.map(c => [...c, 0]); DEDOS.forEach(([K, L, r], i) => { for (let k = 0; k < 3; k++) { const [q, , d] = O[3 * i + k]; C.push([q, q.map((v, e) => v + d[e] * L[k]), r[k], r[k + 1], k ? 2.5 : 5, i + 2, 1 + 3 * i + k]) } }); [[26, 20.5, 18], [19, 15.5, 5], [15.2, 11.4, 4]].forEach(([a, b, s], k) => { const [q, , d] = O[12 + k]; C.push([q, q.map((v, e) => v + d[e] * COMP[k]), a, b, s, 6, 13 + k]) }); return C };   /* a mão parada em cápsulas, para fazer a malha */
-R.MaoOssos = { pele, casa };
+/* do nó à ponta, em pontos da mão: indicador, médio, anelar, mínimo e polegar */
+const juntas = p => { const O = ossos(p); return [0, 1, 2, 3, 4].map(i => { const L = i < 4 ? DEDOS[i][1] : COMP, o = O[3 * i + 2]; return [i < 4 ? O[3 * i][0] : O[3 * i + 1][0], i < 4 ? O[3 * i + 1][0] : o[0], o[0].map((x, e) => x + o[2][e] * L[2])] }) };
+R.MaoOssos = { pele, casa, juntas };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"19:10",
+"A hitbox agora é a forma dela: rosto, pescoço, gola, tronco, braços e cada dedo. A pose em T foi ideia do senhor, e mostrou um erro que eu não via."
+],
+[
 "18:57",
 "O braço agora é o da folha das 6 dobras, mais justo, e o ombro nasce da blusa sem emenda. A folha dos pés saiu: misturava esquerdo e direito."
 ],
@@ -113,10 +117,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?185734",
-"legenda": "Em cima, o seu desenho do braço em 6 dobras. Embaixo, ela ao vivo, de lado e de frente, nas mesmas dobras.",
-"agora": "O braço da sua folha e o ombro inteiro; depois, as pernas e os pés",
-"hora": "18:57",
+"mostra": "mostra.jpg?191002",
+"legenda": "Rosa: o corpo dela. Roxo: braços, mãos e cada dedo. Azul e amarelo: as mechas.",
+"agora": "A hitbox com a forma dela, conferida na sua pose em T",
+"hora": "19:10",
 "partes": [
 {
 "nome": "Cabeça e cabelo",

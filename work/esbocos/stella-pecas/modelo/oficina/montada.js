@@ -27,7 +27,7 @@ class Montada {
   junta(l) { const { d, B } = this, g = this.pose[l > 0 ? 'E' : 'D'] || Braco.SOLTO, e = d.encaixe.mao, q = B.pose({ ...g, pulso: g.pulso - e.abre * (1 - g.solta), quina: g.quina + e.frente * (1 - g.solta) }), { q: forma, m: malha } = this.manga_[l], k = .138 / 328 * e.s, mk = q.mao.map((x, i) => i % 3 === 1 ? -x * k : x * k); q.dobra = B.molda(g, forma); this.so_.muda(malha, forma); q.dedos = MaoOssos.pele(g).map(([G, v]) => [J3.mul(mk, G), J3.ap(mk, v).map((x, i) => x + q.W[i])]); return q }
   braco(l, q, r, fundo) {
     const n = l > 0 ? 'E' : 'D', c = this.corpo, s = Math.sin(c.a), up = Math.pow(q.baixo, 6);
-    if (this.tem('braco' + n)) this.so_.tinta(this.manga_[l].m, q.ossos, l, c, r, { textura: this.manga, dobra: q.dobra, linha: LINHA, h: [1.8, 1.2], fundo, folga: fundo ? [0, 0].fill(-190 * J3.suave(-Math.cos(c.a), -.1, .6)) : [s * l < 0 ? 34 * Math.max(0, 1 - 2.2 * Math.abs(s)) : 34, -22 * up] });
+    if (this.tem('braco' + n)) this.so_.tinta(this.manga_[l].m, q.ossos, l, c, r, { textura: this.manga, dobra: q.dobra, linha: LINHA, h: [1.8, 1.2], fundo, folga: fundo ? [-60, 0].map(v => v - 190 * J3.suave(-Math.cos(c.a), -.1, .6)) : [s * l < 0 ? 34 * Math.max(0, 1 - 2.2 * Math.abs(s)) : 34, -22 * up] });
     if (this.tem('mao' + n)) this.so_.tinta(this.mMao, q.dedos, l, c, r, { pele: this.d.pele, linha: this.d.pele.linha, h: [1.5, 1.4], fundo, folga: [0, -22 * up] })
   }
   desenha(ox, oy, W, H) {
@@ -41,5 +41,5 @@ class Montada {
     g.bindVertexArray(null)
   }
 }
-Object.assign(R, { Montada, REGUA: { M, ALTO } });
+Object.assign(R, { Montada, REGUA: { M, ALTO, INC } });
 })(window);
