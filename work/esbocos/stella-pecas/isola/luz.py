@@ -30,6 +30,11 @@ class Luz:
         linha = np.clip(A - cv2.erode(A, np.ones((3, 3))), 0, 1); cor *= (1 - .62 * linha * (1 - .55 * liso(kj * 2)))[..., None]   # a beirada clara do recorte vira o traco escuro do desenho
         cor += (fio * (.25 + .9 * feixe) * (.5 + fj))[..., None] * np.array([70, 92, 104], f32) + (kt ** 2 * borda * ft)[..., None] * np.array([60, 46, 14], f32)
         cor = cor * .955 + s.ar[r] * A[..., None] * .045   # o ar entre nos e ela
+        # A COR DO LUGAR (dono 22/12 22:19: "a cor dela nao condiz com o ambiente"): fora do raio ela ficava fria e chapada. A luz da janela rebate na madeira e no chao:
+        # o lado virado para a janela esquenta mesmo fora do raio, o lado de la escurece, e a tinta dela puxa para a cor do quarto em volta
+        fora = 1 - np.clip(feixe * 1.2, 0, 1); per = cv2.GaussianBlur(A, (0, 0), 24) * (1 - A) + 1e-4; viz = (s.R[r] * per[..., None]).reshape(-1, 3).sum(0) / per.sum(); tom = np.clip((viz / viz.mean()) ** .20, .90, 1.10); tom = tom / (tom @ np.array([.114, .587, .299], f32))
+        reb = (liso(kj * .75 + .45) * (.55 + .45 * liso(alto / .40)) * fora)[..., None]; cor = cor * (1 + (tom - 1) * fora[..., None]) * (1 - .13 * fora[..., None] * (1 - liso(kj * .8 + .55)[..., None])) + g[..., :3] * reb * np.array([.015, .050, .075], f32)
+        u = cor / np.maximum(A[..., None], .02); y = u @ np.array([.114, .587, .299], f32); y2 = y + fora * .30 * (y - 128) * (1 - np.abs(y - 128) / 160).clip(0, 1); u = y2[..., None] + (u - y[..., None]) * (1 + .12 * fora[..., None]); cor = np.where(A[..., None] > .02, u.clip(0, 255) * A[..., None], cor)
         # no chao: a sombra que a janela faz, o reflexo no piso e o escuro bem embaixo do pe
         lar = float(np.ptp(xs)) * .75 + 20; ref = lambda alt: f32([[p0[0] - lar, chaoy - alt * (p0[1] - topo) / .518], [p0[0] + lar, chaoy - alt * (p0[1] - topo) / .518]]); cantos = np.vstack([ref(0), ref(.5)[::-1]]) - [x0, y0]
         def deita(fn): o = []; [o.append(fn(sg * lar / K, al)) for sg, al in ((-1, 0), (1, 0), (1, .5), (-1, .5))]; return cv2.getPerspectiveTransform(f32(cantos), f32(np.array([tela(v) for v in o]) - [x0, y0]))

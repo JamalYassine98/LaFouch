@@ -319,3 +319,17 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **21:55, dono:** "Sabe o que podemos fazer? Pegar todo esse material e construir o nosso propio movimento" · "Eu tenho certeza que temos suficiente material". → Fichar cada desenho (para onde olha, que pé pisa, fase do passo, velocidade) e escolher o próximo pelo caminho (motion matching). Teste: cadeira → janela.
 - **Cadeira, versão 2** (`cadeira.py`, 9,6 s): UM movimento só, o `levanta.mp4` inteiro (silhueta do 0 ao 239 pela placa). Consertos só no desenho: a lua do lado errado apagada (101–184), a saia e as pernas que a cadeira tapava pintadas com as dela (`doa`), cada pé preso no ponto em que pisa; a cadeira anda e abre o vão. A versão 1 (três vídeos colados) saiu.
 - **O nosso próprio movimento, começo:** `pes.py` lê em cada desenho onde está cada pé; o pé parado diz quando ele pisa e o tamanho e a direção do passo (volta: 8 direções). `silhueta-estrelas.npz` (0–61) dá os passos vindo para a câmera (a lua troca de lado do 36 em diante: apagar). Próximo: as fichas (direção, pé, fase) e a escolha do próximo desenho pelo caminho.
+- **22:10, dono, sobre a cadeira v2:** "Ainda falta bastante, talvez a hitbox não esta sensível o suficiente".
+- **22:11, dono:** "O movimento tem serrilhados, falta um pouco mais, e ela da uma volta esquisita ao levantar antes de ir na direção da janela" → virar pelo lado curto (de costas), beiradas lisas, a cadeira empurrada pelo corpo e não pelo relógio.
+- **22:15, dono (foto):** "A isso eu me refiro com hitbox, pés no chão e colisão com objetos" (o pé dentro da perna da mesa, a sombra longe do pé). **22:16:** "Deve ter uma lógica para aplicar fisica na animação" → `isola/fisica.py`, um lugar só, com quatro leis: pé preso, colisão, empurrão, peso; as medidas vêm de `corpos.py`.
+- **22:19, dono (2 fotos):** "o corpo dela ta literalmente cortando, e dois a cor dela não condiz com o ambiente".
+- **22:21, dono:** "talvez o seu material não é suficiente, eu jurava que te dei suficientes angulos e desenhos de referencia para ter o modelo completo dela".
+
+## OS REQUISITOS DE TODA CENA DA STELLA (dono, 22/12 22:23 — nenhuma cena vai a ele sem passar por estes)
+1. "o corpo deve ficar inteiro"
+2. "a fisica deve ser respeitada em todos os sentidos (hitbox, direção, sentido, toque)"
+3. "a animação precisa manter todas as articulações, manter o estilo de arte, as cores devem condizer com o ambiente, e não deve deformar, nem aumentar ou diminuir o personagem"
+4. "a movimentação precisa ser fluida e afiada"
+5. "os objetos todos podem ser interagidos"
+
+- **A cadeira v3 pelos requisitos (medido, NAO enviada como pronta):** vira pelo lado curto, luz com a cor do lugar (`luz.py`), `fisica.py` (pé preso: escorrega 0; menor folga −0,5 cm com a mesa). Reprovada: 1 (por alguns quadros as duas pernas viram uma; farrapo branco embaixo da cadeira no quadro 150) · 3 (a cabeça vai de 22,5% para 19% da altura que a câmera manda: encolhe ~15%) · 4 (o giro é emenda de dois vídeos). Causa: faltam os desenhos DELA virando ao lado da mesa. Proposta: pintar de graça (Nano Banana, 0 crédito) os desenhos-chave desse giro dentro do nosso quarto, corpo inteiro, e animar por eles.
