@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: mao que gira e olho que fecha com pecas pintadas | work/esbocos/stella-pecas/modelo |
 
 ## Fila
 
