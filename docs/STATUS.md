@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a palma abria cedo demais no aceno | — |
+| CLAUDINHO | Stella: a regua da animacao (controle de qualidade), depois o corpo unico | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
