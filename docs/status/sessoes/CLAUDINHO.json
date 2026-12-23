@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: mao que gira e olho que fecha com pecas pintadas",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797994026.1042469,
+   "r": "Stella: mao que gira e rosto com pecas pintadas; esperando o dono"
+  },
   {
    "t": 1797993351.6275926,
    "r": "Stella: modelo camada 3 (mao com dedos, diz oi); proxima = rosto"
@@ -40,10 +42,6 @@
   {
    "t": 1797985426.9059525,
    "r": "Pinturas da Stella pegando livro em cima da estante e na pilha"
-  },
-  {
-   "t": 1797985024.2305434,
-   "r": "Corrida, voltinha e janela da Stella no quarto novo"
   }
  ],
  "bateria": {
