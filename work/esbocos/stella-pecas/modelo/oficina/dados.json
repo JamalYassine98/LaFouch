@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"15:55",
+"Acertado o passo do rosto com o cabelo, de −15° a +18°; o resto ficou igual"
+],
+[
 "15:46",
 "Peruca sólida em 3D: as 192 fotos do cabelo e as 120 da cabeça, sem física"
 ],
@@ -65,10 +69,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?154630",
-"legenda": "Oito lados tirados do giro de verdade: a mesma peruca, com a cabeça dentro.",
-"agora": "Cabeça com hitbox e peruca sólida, em 3D como o aro do Argus",
-"hora": "15:46",
+"mostra": "mostra.jpg?155600",
+"legenda": "O trecho que o senhor apontou: −15°, +5°, +10° e +18°.",
+"agora": "Rosto e cabelo virando juntos perto da frente",
+"hora": "15:55",
 "partes": [
 {
 "nome": "Cabeça e cabelo",

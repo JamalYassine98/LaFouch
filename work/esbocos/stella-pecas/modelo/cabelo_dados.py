@@ -135,6 +135,16 @@ def grava(n, ps, col, esc): q = folha(ps, col, esc); cv2.imwrite(str(O / n), u8(
 for q in range(12): grava(f'cabelo-{q:02d}.webp', CB[16 * q:16 * q + 16], 4, ESC)
 for q in range(2): grava(f'cabeca-{q}.webp', [p[:HH, (CW - HW) // 2:(CW + HW) // 2] for p in CA[60 * q:60 * q + 60]], 10, ESC)
 SF = S * 127.5 + 127.5; cv2.imwrite(str(O / 'peruca.webp'), u8(np.hstack([SF[:, -120:], SF, SF[:, :120]])), [cv2.IMWRITE_WEBP_QUALITY, 100])   # de -300 a 300 graus; mais que o meio = cabelo
+# O PASSO DO ROSTO COM O CABELO, perto da frente (dono 15:50: "o rosto dela e o cabelo meio que nao acompanham corretamente somente ali"): os olhos, o nariz e a boca de um lado, a franja do outro, seguidos de foto em foto com a mesma regua
+def segue(fr, caixa, ordem, R):
+    g = [cv2.cvtColor(fr[k], cv2.COLOR_BGR2GRAY) for k in ordem]; m = np.zeros_like(g[0]); x0, y0, x1, y1 = caixa; m[y0:y1, x0:x1] = 255; p = cv2.goodFeaturesToTrack(g[0], 60, .02, 9, mask=m); Q = [p[:, 0]]
+    for u, v in zip(g, g[1:]): p = cv2.calcOpticalFlowPyrLK(u, v, p, None, winSize=(31, 31), maxLevel=4)[0]; Q.append(p[:, 0])
+    Q = np.stack(Q); Q = Q[:, (np.abs(Q[..., 1] - Q[0, :, 1]) < 9).all(0), 0] - EIXO; f0 = np.arcsin(np.clip(Q[0] / R, -.95, .95)); return dict(zip(ordem, np.median(np.degrees(f0 - np.arcsin(np.clip(Q / R, -.98, .98))), 1)))
+ROS, FRA = (225, 430, 500, 640), (280, 330, 440, 490); mc = {**segue(hq, ROS, list(range(22)), 158), **{k: v for k, v in segue(hq, ROS, [0] + list(range(NC - 1, 103, -1)), 158).items() if k}}; mw = {**segue(wq, FRA, list(range(17, 40)), 166), **segue(wq, FRA, list(range(NW - 1, 174, -1)), 166)}
+dobra = lambda v: (v + 180) % 360 - 180; mede = lambda velho, m: np.array([(lambda o: o if k not in m else m[k] + (o - m[k]) * np.clip((abs(m[k]) - 18) / 20, 0, 1))(float(dobra(o_))) for k, o_ in enumerate(velho)])   # medido ate 18 graus; dali ate 38 volta aos poucos ao que ja estava aprovado
+cab = mede(ang, mc); cab[NC - 1] = 999; pel = mede(mon, {**{k: 0. for k in range(17)}, **mw}); par = np.array([int(np.abs(np.where(cab > 500, 999, dobra(cab - v))).argmin()) for v in pel]); cab[NC - 1] = cab[NC - 2]
+des = np.array([float(dobra(pel[k] - cab[par[k]])) for k in range(NW)]) * np.clip((38 - np.abs(pel)) / 14, 0, 1)   # o que falta entre duas fotos da cabeca (ate 2 graus)
+print('rosto x cabelo, sobra em graus:', np.round(np.abs(des).max(), 2))
 lin = np.linspace(0, H - 1, LIN).round().astype(int); J = lambda q, n=1: [round(float(v), n) for v in np.ravel(q)]
-json.dump(dict(CW=CW, CH=CH, T0=T0, HW=HW, HH=HH, LIN=LIN, ang=J(mon, 2), cab=J(ang, 2), raio=J(R[lin][:, ::5] * 2), encosta=J(np.stack([np.stack([np.interp(yy[lin], hs, G[s_, c_, i]) * np.clip((yy[lin] - 235) / 45, 0, 1) * 2 for i in range(NW)]) for s_, c_ in ((1, 2), (1, 1), (1, 0), (0, 0), (0, 1), (0, 2))]))), open(O / 'cabelo.json', 'w'), separators=(',', ':'))
+json.dump(dict(CW=CW, CH=CH, T0=T0, HW=HW, HH=HH, LIN=LIN, ang=J(mon, 2), par=[int(v) for v in par], des=J(des, 2), raio=J(R[lin][:, ::5] * 2), encosta=J(np.stack([np.stack([np.interp(yy[lin], hs, G[s_, c_, i]) * np.clip((yy[lin] - 235) / 45, 0, 1) * 2 for i in range(NW)]) for s_, c_ in ((1, 2), (1, 1), (1, 0), (0, 0), (0, 1), (0, 2))]))), open(O / 'cabelo.json', 'w'), separators=(',', ':'))
 print({p.name: p.stat().st_size // 1024 for p in sorted(O.glob('*')) if p.name[:4] in ('cabe', 'peru')})
