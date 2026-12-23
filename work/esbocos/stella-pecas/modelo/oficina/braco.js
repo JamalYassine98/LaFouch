@@ -12,7 +12,7 @@ class Braco {
     const E = this.d.encaixe.braco, O = E.ombro, P = E.pulso, tam = E.s, D = un([P[0] - O[0], P[1] - O[1], P[2] - O[2]]), ex = un([D[2] * 0 - D[1] * 0 - D[2], 0, D[0]]), an = Math.acos(-D[1]), R0 = eixo(ex, an);   /* do braço reto para baixo ao braço em descanso dela */
     const o = mul(eixo([0, 0, 1], g.lado), mul(eixo([1, 0, 0], -g.frente), mul(R0, eixo([0, 1, 0], g.giro)))), yc = -COT * (this.pulsoY) * tam, c0 = [0, yc, 0], dob = eixo([1, 0, 0], -g.dobra), f = mul(o, mul(dob, eixo([0, 1, 0], g.torce * .55))), C = ap(o, c0);
     const m = this.m, k = this.N - 1, no = (G, base, q) => { const v = ap(G, q); return base.map((x, e) => x + v[e]) }, W = no(f, C, [m.xc[k] * tam, -this.pulsoY * tam - yc, m.zc[k] * tam]), mao = mul(o, mul(dob, mul(eixo([0, 1, 0], g.torce), mul(eixo([0, 0, 1], -g.pulso), eixo([1, 0, 0], -g.quina))))), v = ap(f, [0, yc, 0]);
-    return { ossos: [[o, O], [f, O.map((x, e) => x + C[e] - v[e])]], W: W.map((x, e) => x + O[e]), mao, baixo: Math.max(0, -ap(o, [0, -1, 0])[1]) }
+    return { ossos: [[o, O], [f, O.map((x, e) => x + C[e] - v[e])]], W: W.map((x, e) => x + O[e]), O, cotovelo: O.map((x, e) => x + C[e]), mao, baixo: Math.max(0, -ap(o, [0, -1, 0])[1]) }
   }
   malha() {   /* a manga parada, uma vez só: cada ponto diz quanto segue o braço e quanto segue o antebraço */
     const { m, N, S } = this, tam = this.d.encaixe.braco.s, yc = COT * this.pulsoY * tam, v = [], n = [], t = [], o = [], w = [], f = [];

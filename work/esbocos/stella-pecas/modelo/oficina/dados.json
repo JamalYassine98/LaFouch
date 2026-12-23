@@ -1,6 +1,10 @@
 {
 "diario": [
 [
+"18:04",
+"Hitbox do braço: ele para no corpo, os dois se cruzam sem se atravessar, e o cabelo fica atrás de quem está mais perto."
+],
+[
 "17:54",
 "Braço e mão mais leves: malha com ossos, como em jogo, e uma tela só em vez de três."
 ],
@@ -97,10 +101,10 @@
 "Cada parte do corpo separada nos 8 lados aprovados. A sua placa de vídeo está pintando o que fica escondido (começou 11:57)."
 ]
 ],
-"mostra": "mostra.jpg?175423",
-"legenda": "Acenar, dobrar, joinha e contar nos dedos, com ela girando.",
-"agora": "Mais leve: tudo numa tela só, e a mão virou malha com ossos.",
-"hora": "17:54",
+"mostra": "mostra.jpg?180457",
+"legenda": "O braço não atravessa nada, e o cabelo sai da frente dele.",
+"agora": "Hitbox do braço pronta: corpo, cabelo, saia e o outro braço.",
+"hora": "18:04",
 "partes": [
 {
 "nome": "Cabeça e cabelo",
