@@ -1,6 +1,6 @@
 === large ===
-quadros 240 maiores mudancas [(np.float64(3.6), 96), (np.float64(3.4), 100), (np.float64(3.4), 97), (np.float64(3.3), 98)]
+quadros 240 maiores mudancas [(np.float64(5.2), 149), (np.float64(5.2), 147), (np.float64(5.2), 145), (np.float64(4.9), 127)]
 aparelho cuda livre MB [7419, 8585]
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-pronto em 51 s · quadros com ela: 240
+pronto em 12 s · quadros com ela: 62
 saida 0
