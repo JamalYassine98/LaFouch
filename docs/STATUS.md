@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: pernas e pés | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 20:51 — CLAUDINHO: Stella: pernas e pés na Oficina, esperando o olho do dono
 - 23/12 20:03 — CLAUDINHO: Stella: hitbox do cabelo e da saia na Oficina; próximo: pernas e pés
 - 23/12 19:45 — CLAUDINHO: Stella: aprovada da cintura para cima (dono 19:43); saia mais firme na Oficina; depois, pernas e pés
 - 23/12 19:36 — CLAUDINHO: Stella: ombros e hitbox de cada fio na Oficina (esperando o olho do dono)
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 18:41 — CLAUDINHO: Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)
 - 23/12 13:30 — CLAUDINHO: Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados
 - 23/12 11:29 — CLAUDINHO: Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono
-- 23/12 11:19 — CLAUDINHO: Stella: costas retas erradas tiradas; nova do Flow espera o dono
