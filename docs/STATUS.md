@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: hitbox do cabelo e da saia | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
