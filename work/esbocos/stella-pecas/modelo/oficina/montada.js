@@ -7,7 +7,7 @@ const LINHA = [.372, .298, .274], dado = (b, T) => { const s = atob(b), u = new 
 class Montada {
   /* partes: { cabelo, cabeca, peruca, forma, saia, blusa, gola, manga, mao } com as pinturas e a malha da mão; P e S: a física do cabelo e a da saia */
   constructor(cv, d, partes, P, S) {
-    this.cv = cv; this.d = d; const g = this.g = cv.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!g) throw Error('sem WebGL2');
+    this.cv = cv; this.d = d; const g = this.g = cv.getContext('webgl2', { antialias: true, alpha: true, stencil: true, premultipliedAlpha: true, powerPreference: 'high-performance' }); if (!g) throw Error('sem WebGL2');
     const programa = (v, f) => { const p = g.createProgram(); for (const [t, x] of [[g.VERTEX_SHADER, v], [g.FRAGMENT_SHADER, f]]) { const q = g.createShader(t); g.shaderSource(q, x); g.compileShader(q); if (!g.getShaderParameter(q, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(q)); g.attachShader(p, q) } g.bindAttribLocation(p, 0, 'q'); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); return { p } };
     this.pr = programa('#version 300 es\nin vec2 q;uniform vec4 A;uniform vec2 O,T,P;uniform vec4 L,F;out vec2 u,l;void main(){vec2 s=vec2(q.x*L.x,q.y*L.y)-P;l=s*L.z;vec2 p=vec2(A.x*l.x*L.w-A.y*l.y,A.y*l.x*L.w+A.x*l.y)+A.zw+O;u=(F.xy+q)*F.zw;gl_Position=vec4(p.x/T.x*2.-1.,1.-p.y/T.y*2.,0.,1.);}', '#version 300 es\nprecision highp float;in vec2 u,l;out vec4 o;uniform sampler2D t;uniform vec3 z;uniform vec2 c;uniform vec4 s;void main(){o=texture(t,u);if(o.a<c.x||o.a>=c.y)discard;float w=max(1.,s.x+s.y*l.y),e=clamp(l.x/w,-1.,1.);float Z=z.x+z.y*l.x+z.z*l.y+(s.z+s.w*l.y)*sqrt(1.-e*e);gl_FragDepth=clamp(.5-Z/1200.,0.,1.);}').p;
     this.U = {}; for (const n of ['A', 'O', 'T', 'P', 'L', 'F', 'z', 's', 'c']) this.U[n] = g.getUniformLocation(this.pr, n);
@@ -39,7 +39,7 @@ class Montada {
     if (this.tem('blusa')) { this.fotos(r); for (const v of [0, 1]) { g.depthMask(!v); g.uniform2f(U.c, v ? .03 : .7, v ? .7 : 2); blusa('blusa') } g.depthMask(true) }   /* primeiro o miolo, depois a beirada macia: o fundo não vaza entre duas partes */
     const so = fn => { g.depthMask(true); g.clear(g.DEPTH_BUFFER_BIT); g.colorMask(false, false, false, false); fn(); g.colorMask(true, true, true, true) }, bracos = () => { this.braco(1, bra[0], r, 1); this.braco(-1, bra[1], r, 1) };
     if (!this.so && T.passaDeLa) { so(() => { bracos(); this.fotos(r); g.uniform2f(U.c, .7, 2); blusa('blusa', 1.25, 45) }); cabelo(3) }   /* a mecha do lado de lá passa na frente do braço de lá, e por trás dela */
-    if (!this.so) so(bracos); cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
+    if (!this.so) so(() => { g.clearStencil(0); g.clear(g.STENCIL_BUFFER_BIT); g.enable(g.STENCIL_TEST); g.stencilFunc(g.ALWAYS, 1, 255); g.stencilOp(g.KEEP, g.REPLACE, g.REPLACE); bracos(); this.fotos(r); g.uniform2f(U.c, .5, 2); g.depthMask(false); blusa('blusa'); g.depthMask(true); g.disable(g.STENCIL_TEST) }); cabelo(2); g.depthMask(true);   /* cabelo x braço: em cada ponto aparece quem está mais perto */
     g.bindVertexArray(null)
   }
 }
