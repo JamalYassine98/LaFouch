@@ -2,8 +2,8 @@
 
 ## O PLANO (dono, 23/12 01:35: "Vamos tentar") — a ordem do trabalho; a RECEITA abaixo diz como fazer cada etapa
 **Objetivo:** ela viver sozinha no quarto, com UM modelo só. Uma etapa por vez; só passa com o "aprovado" do dono.
-1. **O corpo inteiro** — os lados que faltam (perfis e costas), das fotos dela; ela parada em cada lado junto da pintura. ← ESTAMOS AQUI
-2. **A virada** — gira parada no lugar; passa quando não der para ver a troca de desenho (o maior risco: ainda não provado no corpo inteiro).
+1. **O corpo inteiro** — os lados que faltam (perfis e costas), das fotos dela; ela parada em cada lado junto da pintura. ✔ APROVADO (01:39, "Pra mim ta perfeito"): `modelo/lados.py` → `lados.npz`
+2. **A virada** — gira parada no lugar; passa quando não der para ver a troca de desenho (o maior risco). ← ESTAMOS AQUI (`modelo/vira.py`)
 3. **Braço e mão** — a mão segue os ossos da gravação, sem regra de grau; poses paradas, depois o aceno.
 4. **No quarto** — da mesa à janela, com hitbox, luz e sombra; nada se atravessa e a cor é a dela.
 5. **As ações** — sentar, levantar, pegar o livro, regar; uma por vez.
@@ -435,3 +435,5 @@ No celular dele (Xiaomi 13T, 06:28): 59 quadros por segundo de perto. "Não faz 
 - **01:05, dono:** "Sim" ao rosto tirado da pintura com revisor. **01:09:** "Mas você já tem o material separado??? Pq separa de novo?"
 - **O ROSTO VIVO (`modelo/cabeca/`):** a pintura inteira, sem corte, um campo só de movimento (viradas até ~9°). 01:26, dono: "ele deforma o formato do rosto" (duas fotos) → causa: cada ponto andava uma distância diferente. Agora a cabeça gira inteira; a medida é `forma.py` (contorno 1,85% → 0,03%; crânio 2,9% → 0,44%). O revisor separado NÃO tinha visto a deformação. **01:29, dono: "Sim"** (a forma, nas poses paradas).
 - **01:29, dono:** "Mas eu não entendo onde isso te ajuda? Você ja tem todas essas informações" · **01:31:** "VOCÊ JÁ TEM tantas animações prontas… o que mais supostamente falta???" · **01:33** (à ideia de juntar as cenas): "Você também fez isso e a animação ficou toda esquisita" · **01:34:** "Eu acho que precisamos de um plano" · **01:35:** "Vamos tentar" → O PLANO, no começo.
+- **ETAPA 1, os 8 lados (`modelo/lados.py`):** cinco são da folha pintada (`em-pe/`); o lado direito é o esquerdo virado SEM a lua, conferido com as fotos de verdade (`janela` 98 e 228), de onde vem o cabelo do lugar da lua; as costas se montam das partes dela (01:37, dono: "Pega o cabelo dela tem partes disso também"). **01:39, dono: "Pra mim ta perfeito".** 01:42: "eu tenho certeza que tem ela de costas já pronto também" → tinha: `levanta` 182–186, de costas de verdade; por ela se conferiram e acertaram a blusa, o joelho e o calcanhar.
+- **ETAPA 2, a virada (`modelo/vira.py`), esperando o dono:** pontos marcados do corpo andam de um desenho ao outro; cada desenho anda só o pouco que aguenta (1/4 do caminho) e a troca é no instante mais rápido; nunca dois desenhos misturados (dava fantasma); no perfil o braço e as pernas não puxam o corpo (deformava).
