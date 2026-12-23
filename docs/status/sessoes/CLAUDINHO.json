@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: Kimodo no PC, uma gravacao so, para o vocabulario de movimentos",
- "arquivos": [
-  "work/esbocos/stella-pecas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1797992597.8569012,
+   "r": "Stella: primeira gravacao de movimento (andar e parar) vestida no modelo; esperando o dono"
+  },
   {
    "t": 1797990938.5173771,
    "r": "Stella: o MODELO dela com ossos (partes inteiras do Flow); anda, acena e inclina de um desenho so; esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1797984512.5940053,
    "r": "O quarto inteiro da Stella redesenhado no mesmo nivel de detalhe, e as tres pinturas dela pegando o livro"
-  },
-  {
-   "t": 1797983351.7534711,
-   "r": "Estante redesenhada: os 21 livros no mesmo nivel de detalhe, no quarto, com as hitboxes valendo"
   }
  ],
  "bateria": {
