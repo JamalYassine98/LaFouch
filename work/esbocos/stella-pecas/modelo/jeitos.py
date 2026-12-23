@@ -9,14 +9,15 @@ ASSENTO = dict(x=(.606, .742), z=(-.823, -.69), alto=.135)   # a cadeira no luga
 ELA = np.array([.685, -.755]); COXA = .34 * E; CORPO = .13 * E   # onde o quadril esta; do quadril ao joelho; meio corpo dela
 MESA_Z = max(z for _, z in F.FIXOS['mesa'])
 PES_MESA = F.FIXOS['mesa']   # debaixo do tampo (0,24 de altura) e vazio: sentada, so os quatro pes seguram as pernas dela
-def perna_livre(rumo, ela=ELA):   # a coxa inteira e o pe, virados para la: quanto sobra ate o pe da mesa mais perto
-    d = np.array([math.sin(rumo), math.cos(rumo)]); lado = np.array([d[1], -d[0]]); return min(np.linalg.norm(ela + lado * sg * .10 * E + d * COXA * k - p) for sg in (-1, 1) for k in (.5, .75, 1., 1.15) for p in PES_MESA) - (.055 + .02) * E
-def livre(P, r): return F.folga(np.array(P))[0] + F.RAIO - r   # quanto sobra ate o movel mais perto
+def perna_livre(rumo, ela=ELA, pes=PES_MESA):   # a coxa inteira e o pe, virados para la: quanto sobra ate o pe da mesa mais perto
+    d = np.array([math.sin(rumo), math.cos(rumo)]); lado = np.array([d[1], -d[0]]); return min(np.linalg.norm(ela + lado * sg * .10 * E + d * COXA * k - p) for sg in (-1, 1) for k in (.5, .75, 1., 1.15) for p in pes) - (.055 + .02) * E
+def livre(P, r, soltos={}): return F.folga(np.array(P), soltos)[0] + F.RAIO - r   # quanto sobra ate o movel mais perto
 def cabe(quarto=None):   # o quarto como ESTA (isola/sala.py): a cadeira onde ela deixou leva o lugar dela junto. Cada jeito: (cabe?, quanto sobra em cm dela, por que)
+    if quarto and quarto.e['cadeira']['para'] == 'a janela': return {'de frente': (True, 99., 'a cadeira ja olha para a janela: e so inclinar e subir')}
     c = quarto.e['cadeira'] if quarto else dict(x=0., z=0.); ela = ELA + [c['x'], c['z']]
-    arco = min(perna_livre(a, ela) for a in np.radians(np.arange(180, 89, -5)))   # os joelhos saindo de debaixo da mesa pela direita
-    pe = min(livre((ASSENTO['x'][1] + c['x'] + d, ela[1]), CORPO) for d in np.arange(.02, .12, .01)); chao = -.51 - ASSENTO['z'][1] - c['z']   # atras da cadeira, ate a beirada do chao que se ve
-    preso = max(MESA_Z - (ela[1] - COXA), 0)   # quanto da coxa esta debaixo da mesa
+    arco = min(perna_livre(a, ela, np.array(quarto.mesa()) if quarto else PES_MESA) for a in np.radians(np.arange(180, 89, -5)))   # os joelhos saindo de debaixo da mesa pela direita
+    pe = min(livre((ASSENTO['x'][1] + c['x'] + d, ela[1]), CORPO, {'mesa': np.float32(quarto.mesa())} if quarto else {}) for d in np.arange(.02, .12, .01)); chao = -.51 - ASSENTO['z'][1] - c['z']   # atras da cadeira, ate a beirada do chao que se ve
+    mz = max(z for _, z in quarto.mesa()) if quarto else MESA_Z; preso = max(mz - (ela[1] - COXA), 0)   # quanto da coxa esta debaixo da mesa
     return {'gira': (min(arco, pe) > 0, min(arco, pe) / E * 100, 'os joelhos passam ao lado do pe da mesa e ha chao livre a direita'), 'empurra': (chao > preso, (chao - preso) / E * 100, 'a cadeira recua o bastante para soltar as pernas'), 'puxa': (chao > preso * .6, (chao - preso * .6) / E * 100, 'a cadeira recua um pouco e ela sobe no vao')}
 Q = E * .73                            # um metro da gravacao (gente grande), no quarto
 S, T, JO = .603, .24 / Q + .03, .60   # quadril sentada, tampo da mesa, em cima dos joelhos

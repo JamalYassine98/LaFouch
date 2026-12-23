@@ -85,22 +85,29 @@ class Estante:
             t = f32((p[0] - OLHO) @ nor) / (ray @ nor.astype(f32)); q = ray * t[..., None] - f32(p[0] - OLHO); fu, fv = q @ f32(e1 / (e1 @ e1)), q @ f32(e2 / (e2 @ e2)); m = (fu >= -.002) & (fu <= 1.002) & (fv >= -.002) & (fv <= 1.002) & (t > 0) & (t < z[r])
             z[r][m] = t[m]; ids[r][m] = i + k if i >= 0 else i
             if tinta is not None and m.any(): tinta(r, k, n, m, fu, fv, np.linalg.norm(e1), np.linalg.norm(e2), t)
+    def pinta(s, n, T, luz):   # quem pinta cada face do livro n: a propria pintura onde ela mostra, e a capa nossa onde ela esconde
+        i = s.n.index(n) * 6; B0 = s.L[n]
+        def tinta(r, k, f, m, fu, fv, l1, l2, t):
+            p = B0.face(f); P = p[0] + fu[m][:, None] * (p[1] - p[0]) + fv[m][:, None] * (p[3] - p[0]); q = (P - OLHO) @ M; U, Vv = CENTRO[0] - FOCO * q[:, 0] / q[:, 2], CENTRO[1] + FOCO * q[:, 1] / q[:, 2]
+            a, b = f32((U - s.q[0] + .5) * 2 - .5)[None], f32((Vv - s.q[1] + .5) * 2 - .5)[None]; vis = s.visto(i + k) * (1. if s.ve[n][f] > (.3 if f != 'capa' or n in DEITADO or n == 'verde' else 2) else 0.); g = cv2.remap(vis, a, b, 1)[0]; c = cv2.remap(s.I, a, b, cv2.INTER_CUBIC)[0]
+            px = FOCO / t[m] * 2; bo = np.minimum(np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2) * px; e = s.cor[n][f] * (1 + .10 * (.5 - fv[m]))[:, None]
+            if f in ('capa', 'outra') and n in PE:   # pano gasto, cantos ralados, um fio dourado e a etiqueta: o mesmo traco dos que a pintura mostra
+                a1, a2 = np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2; d = np.minimum(a1, a2); u8 = lambda q, o: f32((q * 96 + o * 37) % 255)[None]; pano = cv2.remap(PANO, u8(fu[m], s.n.index(n)), u8(fv[m] * 1.4, s.n.index(n)), 1)[0]; canto = np.clip(1 - np.hypot(a1, a2) / .011, 0, 1)
+                e = e * (1 + pano * .55)[:, None] * (1 - .16 * np.clip(1 - fu[m] / .10, 0, 1))[:, None]; e = e + (canto * .30 + .22 * np.exp(-((d - .0055) / .0006) ** 2))[:, None] * (np.array([112, 158, 176.]) - e)
+                et = np.clip(np.minimum((.22 - np.abs(fu[m] - .54)) * l1, (.055 - np.abs(fv[m] - .27)) * l2) * px / 1.2, 0, 1) if f == 'capa' else 0; e = e * (1 - np.asarray(et)[..., None] * .62) + np.asarray(et)[..., None] * .62 * (np.array([96, 128, 138.]) * (.9 + pano[:, None]))
+            e = e * (1 - .72 * np.clip(1.6 - bo * .6, 0, 1))[:, None]; T[r][m] = np.clip((c * g[:, None] + e * (1 - g[:, None])) * luz, 0, 255)
+        return tinta
+    def solto(s, livros):   # livros fora da estante: {nome: (caixa, luz)} -> a cor e a forma, no tamanho do quarto
+        ids, z, T = np.full(s.forma, -1, np.int32), np.full(s.forma, 9., f32), np.zeros(s.forma + (3,), f32); o = np.zeros((H, W, 4), f32); x0, y0, x1, y1 = s.q
+        for n, (B, luz) in livros.items(): s.caixa(B, s.n.index(n) * 6, ids, z, s.pinta(n, T, luz))
+        a = (ids >= 0).astype(f32); q = cv2.resize(np.dstack([T * a[..., None], a]), (x1 - x0, y1 - y0), interpolation=cv2.INTER_AREA); o[y0:y1, x0:x1] = q; return o
     def quadro(s, muda):   # muda = {nome: (caixa nova ou None = saiu, luz)} · devolve o quarto inteiro
         if not muda: return s.R.copy()
         ids, z = s.tab[0].copy(), s.tab[1].copy(); T = np.zeros(s.forma + (3,), f32); novo = np.zeros(s.forma, bool)
         for n in s.n:
             if n in muda and muda[n][0] is None: continue
-            B, luz = muda.get(n, (s.L[n], 1.)); i = s.n.index(n) * 6; B0 = s.L[n]
-            def tinta(r, k, f, m, fu, fv, l1, l2, t):
-                p = B0.face(f); P = p[0] + fu[m][:, None] * (p[1] - p[0]) + fv[m][:, None] * (p[3] - p[0]); q = (P - OLHO) @ M; U, Vv = CENTRO[0] - FOCO * q[:, 0] / q[:, 2], CENTRO[1] + FOCO * q[:, 1] / q[:, 2]
-                a, b = f32((U - s.q[0] + .5) * 2 - .5)[None], f32((Vv - s.q[1] + .5) * 2 - .5)[None]; vis = s.visto(i + k) * (1. if s.ve[n][f] > (.3 if f != 'capa' or n in DEITADO or n == 'verde' else 2) else 0.); g = cv2.remap(vis, a, b, 1)[0]; c = cv2.remap(s.I, a, b, cv2.INTER_CUBIC)[0]
-                px = FOCO / t[m] * 2; bo = np.minimum(np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2) * px; e = s.cor[n][f] * (1 + .10 * (.5 - fv[m]))[:, None]
-                if f in ('capa', 'outra') and n in PE:   # pano gasto, cantos ralados, um fio dourado e a etiqueta: o mesmo traco dos que a pintura mostra
-                    a1, a2 = np.minimum(fu[m], 1 - fu[m]) * l1, np.minimum(fv[m], 1 - fv[m]) * l2; d = np.minimum(a1, a2); u8 = lambda q, o: f32((q * 96 + o * 37) % 255)[None]; pano = cv2.remap(PANO, u8(fu[m], s.n.index(n)), u8(fv[m] * 1.4, s.n.index(n)), 1)[0]; canto = np.clip(1 - np.hypot(a1, a2) / .011, 0, 1)
-                    e = e * (1 + pano * .55)[:, None] * (1 - .16 * np.clip(1 - fu[m] / .10, 0, 1))[:, None]; e = e + (canto * .30 + .22 * np.exp(-((d - .0055) / .0006) ** 2))[:, None] * (np.array([112, 158, 176.]) - e)
-                    et = np.clip(np.minimum((.22 - np.abs(fu[m] - .54)) * l1, (.055 - np.abs(fv[m] - .27)) * l2) * px / 1.2, 0, 1) if f == 'capa' else 0; e = e * (1 - np.asarray(et)[..., None] * .62) + np.asarray(et)[..., None] * .62 * (np.array([96, 128, 138.]) * (.9 + pano[:, None]))
-                e = e * (1 - .72 * np.clip(1.6 - bo * .6, 0, 1))[:, None]; T[r][m] = np.clip((c * g[:, None] + e * (1 - g[:, None])) * luz, 0, 255)
-            s.caixa(B, i, ids, z, tinta)
+            B, luz = muda.get(n, (s.L[n], 1.)); i = s.n.index(n) * 6
+            s.caixa(B, i, ids, z, s.pinta(n, T, luz))
             if n in muda: novo |= (ids >= i) & (ids < i + 6)
         f = s.fixo & (s.zf < z); ids[f] = -3; era = np.zeros(s.forma, bool)
         for n in muda: i = s.n.index(n) * 6; era |= (s.id0 >= i) & (s.id0 < i + 6)
