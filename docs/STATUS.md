@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Stella responde mais rápido: sem o passo do juiz e a fala aparece enquanto ela escreve | work/stella/cerebro/intelecto/maior.py |
+| CLAUDINHO | a Stella conta o que vive (o caderno dela na conversa), pede algo ao dono, o livro aberto e o conserto do esquece | work/stella/cerebro/livre.py |
 
 ## Fila
 
