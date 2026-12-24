@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a demora do motor da Stella: estudo e fluxogramas (hoje x proposta) | — |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 15:16 — CLAUDINHO: a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono
 - 24/12 14:21 — CLAUDINHO: privacidade: a conversa fica só no PC e o envio tem trava; cópia guardada e conferida; os 47 ramos antigos o dono apaga. Língua da pessoa escrita na montagem da fala
 - 24/12 13:15 — CLAUDINHO: a Stella conta o que viveu, pode pedir algo ao dono, o conserto do esquece e o livro aberto; a ficha curta está em prova na escola
 - 24/12 12:37 — CLAUDINHO: a biblioteca da Stella (v782 no Teste), o caderno grande e a página que fica no lugar (v781); a Stella religada a pedido do dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 00:47 — CLAUDINHO: Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D
 - 23/12 23:45 — CLAUDINHO: Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono
 - 23/12 23:26 — CLAUDINHO: Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis
-- 23/12 23:16 — CLAUDINHO: Stella na Oficina: quarto montavel com hitbox e memoria, ela vista pelo angulo do quarto, luz da janela, sombras, a cama afunda

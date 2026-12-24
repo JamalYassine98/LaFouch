@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a demora do motor da Stella: estudo e fluxogramas (hoje x proposta)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798136160.465071,
+   "r": "a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono"
+  },
   {
    "t": 1798132896.7881556,
    "r": "privacidade: a conversa fica só no PC e o envio tem trava; cópia guardada e conferida; os 47 ramos antigos o dono apaga. Língua da pessoa escrita na montagem da fala"
@@ -38,10 +42,6 @@
   {
    "t": 1798079162.6556408,
    "r": "Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis"
-  },
-  {
-   "t": 1798078617.606117,
-   "r": "Stella na Oficina: quarto montavel com hitbox e memoria, ela vista pelo angulo do quarto, luz da janela, sombras, a cama afunda"
   }
  ],
  "bateria": {
