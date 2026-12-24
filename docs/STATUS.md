@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: o quarto montavel, com hitbox e memoria, na Oficina | work/esbocos/stella-pecas/modelo/quarto_dados.py, work/esbocos/stella-pecas/modelo/oficina/quarto.js |
 
 ## Fila
 

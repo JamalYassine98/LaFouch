@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: o quarto montavel, com hitbox e memoria, na Oficina",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/quarto_dados.py",
+  "work/esbocos/stella-pecas/modelo/oficina/quarto.js"
+ ],
  "ultimas": [
   {
    "t": 1798076948.3301208,
