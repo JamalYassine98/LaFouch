@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | 3 aulas de reforço na folha; medindo a aula 12 das ferramentas | work/stella/escola/intelecto |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 18:12 — CLAUDINHO: 3 aulas de reforço na folha; aula 12 das ferramentas medida (esperando o dono); pausar para tudo; o estudo está pausado pelo dono desde 18:08
 - 24/12 17:25 — CLAUDINHO: v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho
 - 24/12 15:22 — CLAUDINHO: motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado
 - 24/12 15:16 — CLAUDINHO: a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 11:28 — CLAUDINHO: Escola da Stella: materia Optica (os problemas da vista 54/60 com a aula, 33 sem; as lentes 63/63, 58 sem) e 11 situacoes entraram; a receita corrigida esta estudando. No tempo livre ela ja escolhe estudar. NAO testado no app pelo dono.
 - 24/12 10:55 — CLAUDINHO: Escola da Stella: 27 das 32 situacoes que tinham voltado entraram, com o verbo em portugues e o adjetivo em espanhol; v778 o caderno abre; v779 a pagina do exercicio com a aula e a pergunta. NAO testado no celular (v779).
 - 24/12 07:19 — CLAUDINHO: Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app.
-- 24/12 00:47 — CLAUDINHO: Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D

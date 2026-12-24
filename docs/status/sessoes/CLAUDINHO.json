@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "3 aulas de reforço na folha; medindo a aula 12 das ferramentas",
- "arquivos": [
-  "work/stella/escola/intelecto"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798146760.4750261,
+   "r": "3 aulas de reforço na folha; aula 12 das ferramentas medida (esperando o dono); pausar para tudo; o estudo está pausado pelo dono desde 18:08"
+  },
   {
    "t": 1798143942.5134964,
    "r": "v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho"
@@ -40,10 +42,6 @@
   {
    "t": 1798107577.3784478,
    "r": "Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app."
-  },
-  {
-   "t": 1798084038.0799515,
-   "r": "Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D"
   }
  ],
  "bateria": {
