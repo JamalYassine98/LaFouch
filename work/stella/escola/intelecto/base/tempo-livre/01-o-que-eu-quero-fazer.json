@@ -19,14 +19,14 @@
    },
    "quero": {
     "type": "string",
-    "maxLength": 120
+    "maxLength": 200
    },
    "escolha": {
     "type": "string"
    },
    "porque": {
     "type": "string",
-    "maxLength": 160
+    "maxLength": 300
    }
   }
  },
