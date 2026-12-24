@@ -5,6 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
 import os, re, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
+from .porta import lingua
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
@@ -369,6 +370,9 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
     corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
+    # A LÍNGUA DA PESSOA VAI ESCRITA (24/12): a ficha e o saber chegam em português, e a regra 3 da aula 11 (uma língua só) ficava sem o fato — quem reconhece a língua é porta.lingua
+    lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase))
+    if lg: corpo += '\n\nLÍNGUA DA PESSOA: %s — a fala inteira sai em %s.' % (lg, lg)
     # A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir
     # (escada.escrevendo) recebe a fala letra a letra. Só a que vale: serve, sem ferramenta que FAZ e sem saber que ainda falta trazer (ele monta de
     # novo); até a 1ª {lacuna}, que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
