@@ -3145,13 +3145,13 @@ p.cpE{margin:0 0 8px;font-size:14px}
 
 /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbib] body body,html[data-view=stbol] body body,html[data-view=stmat] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
+html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=staula],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbib] body,html[data-view=stbol] body,html[data-view=stmat] body,html[data-view=staula] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
 /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
 html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
 html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima da cena (o globo e a mesa da Stella são uma camada só embaixo) */   /* a lista é semBarra() (40-formatos-venda) */
 html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
-html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=staula],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
 .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
 .ctLados{display:flex;gap:8px;margin:16px 0 8px}
 /* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
@@ -3521,7 +3521,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .cdFz{display:inline-block;font-size:13.5px;line-height:20px;font-weight:600;margin-top:8px!important;padding:2px 12px;border-radius:12px;border:1px solid}.cdFz.ok{color:#17633b}.cdFz.mau{color:#a32d20}
 .cdCt{font:700 calc(24px*var(--k,1))/calc(26px*var(--k,1)) "Tinta da Stella",cursive;color:#17633b;padding-top:8px}
 .stPonta{position:absolute;margin-top:4px;width:3px;height:18px;margin-left:2px;border-radius:2px;background:#94683a;transform:rotate(24deg)}
-.cdLug .nvL{min-height:56px;padding:8px 0}.cdAv{color:var(--accent)!important}
+.cdLug .nvL{min-height:56px;padding:8px 0}.cdMt .cdLug{margin:0 0 0 16px}.cdMt .cdLug .nvL{min-height:48px;border:0}.cdMt .cdLug .nvTx b{font-size:15px;font-weight:400;color:var(--mute)}.cdAv{color:var(--accent)!important}
 .bbEst{margin-top:24px}.bbPr{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:0 0 60px 12px;margin-bottom:8px}
 .bbPr::after{content:"";position:absolute;left:-4px;right:-4px;bottom:44px;height:16px;border-radius:2px;background:linear-gradient(#8d6440 0 2px,#6b4729 3px 9px,#3a2514);box-shadow:0 12px 20px -6px rgba(0,0,0,.7)}
 .bbL{position:relative;z-index:1;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.bbL:active .bbC{transform:translateY(-6px)}

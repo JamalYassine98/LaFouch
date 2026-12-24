@@ -83,6 +83,7 @@
     ['stbib', 'Biblioteca'],
     ['stbol', 'Boletim'],
     ['stmat', 'Material de estudo'],
+    ['staula', 'Aula'],
     ['caso', 'Caso'],
     ['argus', 'Sala do Argus'],
     ['argcam', 'Olho'],
@@ -98,7 +99,7 @@
   var AO_ABRIR = {}, AO_SAIR = {};
   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
-  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stbol', 'stmat', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
+  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stbol', 'stmat', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
   // Uma lista só, lida pela navegação (99c, nvDesenha)
   function voltaInicio(v) { return semBarra(v); }

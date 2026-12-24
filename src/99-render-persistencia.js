@@ -58,6 +58,7 @@
     renderStBib();
     renderStBol();
     renderStMat();
+    renderStAula();
     renderCaso();
     renderSalaArgus();
     chatConversa();

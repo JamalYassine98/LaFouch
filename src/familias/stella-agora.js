@@ -9,12 +9,12 @@
   //   escola/agora        o que ela faz agora, contado por quem faz (work/stella/escola/ao_vivo.py): faz · o passo (pergunta · resposta) · fim
   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
   //   escola/boletim      as matérias, com a nota e o dia da última prova e as aulas · escola/caderno o que ela quis e escreveu no tempo livre ·
-  //   escola/material     o que espera o dono ler (aula_ao_vivo.conta_tela: contados quando mudam)
+  //   escola/material     o que espera por ela: o rascunho para o dono ler, as aulas da folha e quantas conversas (aula_ao_vivo.conta_tela: contados quando mudam)
   // S.stella = {pc: null (sem notícia) | true | false, notas, indice, pags, ver, ix, mao, fora, material (stella-caderno.js), estudo: {aula, nome, faz, rodada, antes, total, feitas, certas, fase, pags: as páginas, ix: a que ela escreve, letras, t0}}
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
-  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stCena(st) {
@@ -89,12 +89,14 @@
       var e = stS().estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
       if (S.view !== 'central' && !CD_GR) return para();
       if (!stFaz(stS())) return stLivre(para);
-      if (!u || !u.pronta) return para();   // sem resposta ainda: a pergunta espera na página
-      var alvo = stAlvo(u), atras = e.pags.length - 1 - e.ix, agora = Date.now();
+      var atras = e.pags.length - 1 - e.ix, vira = function () { e.ix++; e.q = e.pags[e.ix]; e.letras = 0; e.t0 = 0; stDesenha(); };
+      if (!u || !u.pronta && atras < 1) return para();   // sem resposta ainda: a pergunta espera na página
+      if (!u.pronta) return vira();   // a resposta se perdeu no caminho (a internet caiu) e ela já está adiante: a caneta não espera o que não vem mais (dono 24/12 17:18) — a página inteira fica no caderno, quando a prova acaba
+      var alvo = stAlvo(u), agora = Date.now();
       if (!e.t0) e.t0 = agora;
       e.letras = Math.min(alvo, Math.round(alvo * (agora - e.t0) * Math.max(1, atras) / (1000 * (u.s || 1.6))));
       if (e.letras < alvo || atras < 1) { stDesenha(); if (e.letras >= alvo) para(); return; }
-      e.ix++; e.q = e.pags[e.ix]; e.letras = 0; e.t0 = 0; stDesenha();
+      vira();
     }, 33);
   }
   function stLivre(para) {   // a caneta no tempo livre: as páginas novas, uma a uma; a pronta fica à vista antes de virar para a seguinte
@@ -126,13 +128,13 @@
     stEscreve(); stDesenha();
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
-  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); renderStAula(); }   // chegou notícia: só a tela aberta se redesenha
   // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
   var ST_CHEGA = {
     agora: stChegou, controles: stCtlChegou,
     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
     caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); st.indice.forEach(function (x) { x.c = String(x.c || 'Diário'); }); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
-    material: function (d) { stS().material = stLista(d); stPinta(); }
+    material: function (d) { stS().material = { aulas: stLista(d && d.aulas), frases: d && d.frases || {} }; stPinta(); }
   };
   function stLiga() {
     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };

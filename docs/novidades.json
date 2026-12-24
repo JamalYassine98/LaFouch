@@ -1,7 +1,8 @@
 {
- "nome": "5.86.88",
+ "nome": "5.86.89",
  "notas": [
-  "No tempo livre, a Stella pode pedir ao senhor uma coisa que ela gostaria de ter ou de fazer."
+  "O Material de estudo mostra tudo o que espera a Stella: as aulas de cada matéria, para ler, e quantas conversas faltam.",
+  "O caderno da Stella não para mais no meio da prova quando a internet perde uma resposta."
  ],
- "build": 784
+ "build": 785
 }
