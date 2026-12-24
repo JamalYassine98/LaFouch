@@ -7,3 +7,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24d: as 32 situações que voltaram da prova (a etiqueta de cada uma agora cobre todas as frases dela) e três aulas em que ela copia a frase antes de responder: verbo em português, adjetivo e pronome em espanhol.
 - 2026-12-24e: o pronome em espanhol (a frase sem pronome conta certa com a lista vazia, como nas outras aulas).
 - 2026-12-24f: a matéria nova Óptica (três aulas: os problemas da vista, a receita, as lentes; a fonte está no `_sobre` de cada uma) e 16 situações de cliente sobre o mesmo.
+- 2026-12-24g: a aula da receita (a DNP vai do nariz a cada pupila; o professor pegou o erro) e as cinco situações de óptica que voltaram, com a etiqueta inteira.
