@@ -5,6 +5,10 @@ import cv2, numpy as np, json, pathlib
 from scipy.ndimage import gaussian_filter1d as gs
 from scipy.interpolate import PchipInterpolator
 A = pathlib.Path(__file__).resolve().parent; O = A / 'oficina'; LADOS = ['frente', 'frente34', 'esquerda', 'costas34', 'costas', 'costas34d', 'direita', 'direita34']; PX = 1300; J = dict(PX=PX)
+def dobra_macia(i, H):   # a dobra do cotovelo era um risco fechado que, de longe, parecia um furo na manga (dono 23/12 23:37): vira so sombra
+    for k in range(1, len(i) // H):
+        c = i[k * H:(k + 1) * H].astype(np.float32); g = c.mean(2); m = np.zeros_like(g); r = slice(int(.43 * H), int(.60 * H)); m[r] = ((cv2.GaussianBlur(g, (0, 0), 14) - g)[r] > 12); m = cv2.GaussianBlur(cv2.dilate(m, np.ones((9, 9))), (0, 0), 4)[..., None].clip(0, 1); i[k * H:(k + 1) * H] = (c * (1 - m) + cv2.GaussianBlur(c, (0, 0), 9) * m).clip(0, 255)
+    return i
 def solta(rgba): a = rgba[..., 3:] / 255.; rgba = rgba.copy(); rgba[..., :3] = np.where(a > .004, rgba[..., :3] / np.maximum(a, .004), 0); return np.clip(rgba, 0, 255).astype(np.uint8)   # da cor multiplicada para a cor solta
 LUZ = np.float32([229, 244, 251])   # a cor do tecido branco na luz, medida na blusa e na manga do desenho aprovado: uma so para as duas pecas
 def tom_de(q): p = np.vstack([x[x[..., 3] > 200][::7, :3] for x in q[::6]]).astype(np.float32); l = p.sum(1); return LUZ / np.median(p[(l > np.percentile(l, 60)) & (l < np.percentile(l, 92))], 0)
@@ -116,7 +120,7 @@ def dobras(volta):   # O BRACO DELA E O DA FOLHA DAS 6 DOBRAS (dono 23/12 18:52)
     base = cv2.remap(volta.astype(np.float32), np.repeat(np.arange(NF, dtype=np.float32)[None], H, 0), np.repeat(yv.astype(np.float32)[:, None], NF, 1), 1)
     for d in range(N):
         O_, I_ = [np.stack([np.interp(iv, np.arange(n), P[d, :, e, i]) for i in (0, 1)], 1) for e in (0, 1)]; u = .5 + .5 * cs * .90; X = O_[:, None] + (I_ - O_)[:, None] * u[None, :, None]; t = cv2.remap(q.astype(np.float32), X[..., 0].astype(np.float32), X[..., 1].astype(np.float32), 2); p = t[120:520, :].reshape(-1, 3); s_ = p.sum(1); t *= LUZ / np.median(p[(s_ > np.percentile(s_, 40)) & (s_ < np.percentile(s_, 90))], 0); t = base * (1 - lado) + t * lado; k_ = np.clip((np.arange(H) - 30) / 22, 0, 1)[:, None, None]; t = LUZ * (1 - k_) + t * k_; T.append(np.hstack([t[:, -8:], t, t[:, :8]]))
-    cv2.imwrite(str(O / 'manga.webp'), np.vstack(T).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_WEBP_QUALITY, 90]); g = lambda x: np.asarray(x).round(5).tolist()
+    cv2.imwrite(str(O / 'manga.webp'), dobra_macia(np.vstack(T).clip(0, 255).astype(np.uint8), H), [cv2.IMWRITE_WEBP_QUALITY, 90]); g = lambda x: np.asarray(x).round(5).tolist()
     J['manga'] = dict(v=g(v), peso=g(peso), ang=g(ang), larg=g(larg), cot=g(cot[1]), fim=g(fim[1]), P=g(G.ravel()))   # P: por dobra e por anel, [z, y] de fora e [z, y] de dentro, desenrolados
 def mao():   # as cores da mao, do desenho; a forma e as juntas dela moram em oficina/mao.js
     z = np.load(A / 'pecas/mao.npz')['esquerda']; p = z[z[..., 3] > 250][:, :3].astype(float); l = p @ [.11, .59, .3]; q = lambda a, b: [round(float(v) / 255, 4) for v in np.median(p[(l >= np.percentile(l, a)) & (l <= np.percentile(l, b))], 0)[::-1]]; J['pele'] = dict(luz=q(45, 80), sombra=q(8, 16), linha=q(0, 2.5))
