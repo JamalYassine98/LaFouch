@@ -363,6 +363,13 @@ def _fazem():
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas.FAZEM
 
 
+def conclui(g):
+    """o que ela disse tem CONSEQUÊNCIA (aula 12, 24/12): se ela mesma leu que a pessoa só comentou ou deu uma ideia, nada foi pedido — nenhuma ferramenta
+    roda. Um lugar só, para a conversa (monta) e para a prova da escola (treina.aula). A aula que não pergunta isso (o campo "ele") segue como antes."""
+    if isinstance(g, dict) and g.get('ele') in ('comentou', 'deu uma ideia'): g['ferramenta'] = ''
+    return g
+
+
 def _da_sessao(nome):
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas.da_sessao(nome)
 
@@ -387,7 +394,7 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
         dito = e_._parcial(t, 'fala').split('{')[0]
         if dito.strip(): ouve('Memória', dito)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=ve)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
-    lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
+    g = conclui(g); lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
     return g, seg
 
 
