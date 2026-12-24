@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a fundura ponto por ponto (hitbox dos moveis) no quarto | work/esbocos/stella-pecas |
 
 ## Fila
 
