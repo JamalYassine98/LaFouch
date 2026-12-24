@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a demora do motor da Stella: estudo e fluxogramas (hoje x proposta) | — |
 
 ## Fila
 
