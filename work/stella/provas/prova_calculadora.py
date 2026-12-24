@@ -19,7 +19,7 @@ ok('fala sem número nenhum: não é conta (nem chama o Intelecto)', C.responde(
 
 if sys.argv[1:] == ['ao-vivo']:
     from intelecto import maior
-    FALAS = [('quanto fica 480 mil em 6 vezes?', '80 mil'), ('quanto dá 25% de desconto em 320 mil?', '80 mil'), ('si me da 100 mil y el estuche sale 35 mil, ¿cuánto es el vuelto?', '65 mil'), ('soma para mim 125 mil, 90 mil e 40 mil', '255 mil'),
+    FALAS = [('quanto fica 480 mil em 6 vezes?', '80 mil'), ('de quanto é o desconto de 25% em 320 mil?', '80 mil'), ('si me da 100 mil y el estuche sale 35 mil, ¿cuánto es el vuelto?', '65 mil'), ('soma para mim 125 mil, 90 mil e 40 mil', '255 mil'),
              ('dólar a 7300, quanto dá 60 dólares em guaranis?', '438'), ('o de 390 mil com 20% de desconto fica por quanto?', '312 mil'), ('¿en cuántos dólares queda un lente de 560 mil si el dólar está a 7 mil?', '80'), ('em 5 vezes de 75 mil ou 350 mil à vista: quanto a mais eu pago?', '25 mil'),
              ('quanto é 80 dólares em guaranis?', 'falta'), ('três estojos de 35 mil e dois cordões de 20 mil', '145 mil'), ('a conta de luz veio 300 mil este mês, que susto', ''), ('metade de 750 mil', '375 mil')]
     with maior.ligado(print):
