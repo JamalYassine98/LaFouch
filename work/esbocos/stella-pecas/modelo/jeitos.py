@@ -43,6 +43,20 @@ def fila(quarto=None):   # o que ela faz, do jeito que o quarto esta: [(quadro e
     z0 = antes; desce = lambda L: [(a[0], a[1], a[2] + q.e['cadeira']['x'], a[3] + z0, *a[4:]) for a in L]; com = desce(OLHA + (recua(d) if d else []) + gira(d)); t = 0.; o = []
     for k, a in enumerate(com + anda(z0 + d)): t += a[1]; o.append((round(t * 30), a))
     return o, len(com), d
+def senta(quarto=None):   # a volta (dono 23/12 23:54: "ela centar na cadeira e colocar as pernas embaixo da mesa"): a cadeira ja foi puxada; ela chega de frente para ela, da as costas, senta de lado, gira com os joelhos juntos para baixo da mesa e se aproxima. [(quadro, acao)]: primeiro o caminho (motivo, s, x, z, rumo), depois as poses, e quanto a cadeira esta recuada
+    d = fila(quarto)[2]; z = -.755 + d; V = [('vem para a cadeira', .01, 1.00, z - .06, 262), ('chega', .95, .845, z - .005, 262), ('da as costas para o assento', .6, .800, z, 178), ('sente a cadeira atras da perna', .55, .784, z + .004, 94)]
+    P = [('equilibra, olha o assento por cima do ombro', .25, .782, z + .004, .925, 92, .0, 4, None, 6, 24), ('o quadril vai para tras e o tronco para a frente', .45, .744, z + .004, .77, 92, .08, 36, (.26, .74), 4, 8),
+         ('o assento recebe o peso', .40, .712, z + .003, S + .012, 92, .19, 38, (.34, JO), 2, 0), ('o peso assentou: endireita', .45, .704, z + .003, S, 94, .24, 8, (.30, JO), 0, 0), ('olha a mesa', .30, .698, z + .003, S, 100, .30, 5, (.28, JO), 0, -30),
+         ('gira no assento, joelhos juntos', .50, .690, z, S, 138, .33, 5, (.30, JO), 2, -24), ('as pernas entram embaixo da mesa', .45, .685, z, S, 180, .30, 6, (min(.36 + d / Q, .60), T), 4, 0),
+         ('firma as maos na beirada e puxa a cadeira para perto', .75, .685, -.755, S, 180, .34, 10, (.36, T), 6, 0), ('pousa os bracos', .5, .685, -.755, S, 180, .36, 10, (.44, T), 14, 0), ('escreve, sentada', .6, .685, -.755, S, 180, .36, 10, (.44, T), 14, 0)]
+    t = 0.; o = []
+    for a in V + P: t += a[1]; o.append((round(t * 30), a))
+    return o, len(V), d
+def puxa(quarto=None):   # antes de sentar: do lado direito da cadeira, a mao esquerda no canto do encosto; puxa com o corpo, dando um passo para o lado, e solta. [(quadro, (motivo, s, x, z, altura, rumo, tronco, olhar, cabeca virada))], quando pega e solta, onde esta o canto em cada quadro, e em que quadro de 'senta' ela continua
+    d = fila(quarto)[2]; P = [('em pe, do lado da cadeira', 0, .822, -.725, .925, 262, 0, 6, 0), ('olha o encosto e leva a mao', .55, .820, -.722, .925, 262, 5, 14, 10), ('firma a mao', .22, .820, -.722, .92, 262, 7, 14, 10), ('puxa com o corpo', .45, .818, -.690, .915, 262, 9, 14, 10), ('a cadeira para', .45, .806, -.662, .925, 258, 4, 10, 6), ('solta e comeca a dar as costas', .35, .792, -.662, .925, 245, 0, 4, 0)]
+    t = 0.; o = []
+    for a in P: t += a[1]; o.append((round(t * 30), a))
+    q = [f for f, _ in o]; k = lambda f: (lambda u: u * u * (3 - 2 * u))(min(max((f - q[2]) / (q[4] - q[2]), 0), 1)); return o, (q[1], q[4]), lambda f: (.738, .305, -.679 + d * k(f)), 48
 if __name__ == '__main__':
     for n, (s, d, pq) in cabe().items(): print(n, 'CABE' if s else 'nao cabe', '· sobra %.0f cm ·' % d, pq)
     print('coxa debaixo da mesa: %.0f cm' % ((MESA_Z - (ELA[1] - COXA)) / E * 100))

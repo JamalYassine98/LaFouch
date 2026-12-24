@@ -1,7 +1,7 @@
 """A GRAVACAO UNICA (dono 22/12 23:02: "uma gravacao so... nao precisariamos mais do motor"). O Kimodo (NVIDIA, codigo Apache-2.0, pesos NVIDIA Open Model) devolve o esqueleto se mexendo; aqui se guarda so ele.
 Sem frase escrita: o pedido e o CAMINHO no chao e para onde o corpo aponta. (Com frase, precisa do leitor de texto, que e da Meta e pede o aceite do dono.)
    python3 grava.py reto|curva|corre|oi saida.npz [semente]"""
-import sys, math, os, numpy as np, torch
+import sys, math, os, numpy as np, torch; sys.path.insert(0, '/home/claude/ferramentas/kimodo')
 os.environ['CHECKPOINT_DIR'] = '/home/claude/ferramentas/kimodo/pesos-por-nome'
 if not hasattr(torch.jit, 'script'): torch.jit.script = lambda f=None, *a, **k: f if f else (lambda g: g)   # o torch novo ja nao tem
 from kimodo.model.load_model import load_model
@@ -29,10 +29,11 @@ def gira_junta(G, P, pai, j, R):   # gira uma junta e tudo o que vem depois dela
         while x >= 0 and x != j: x = pai[x]
         if x == j: f.append(i)
     c = P[j].copy(); P[f] = (P[f] - c) @ R.T + c; G[f] = R @ G[f]
+def dois_ossos(G, P, pai, a, b, c, alvo, dobra):   # dois ossos ate o alvo, com a dobra para o lado pedido
+    un = lambda v: np.array(v, float) / np.linalg.norm(v); vai = lambda a, b, d: gira_junta(G, P, pai, a, leva_a(P[b] - P[a], un(d))); r = alvo - P[a]; A, B = np.linalg.norm(P[b] - P[a]), np.linalg.norm(P[c] - P[b]); D = float(np.clip(np.linalg.norm(r), abs(A - B) + .02, (A + B) * .995)); e = un(r); q = np.array(dobra, float); q = un(q - (q @ e) * e); k = (A * A + D * D - B * B) / (2 * A * D); m = P[a] + e * A * k + q * A * math.sqrt(max(1 - k * k, 0)); vai(a, b, m - P[a]); vai(b, c, P[a] + e * D - P[b])
 def pose(G, P, pai, onde, rumo, alto, pes, curva=0., maos=None, olha=0., vira=0.):   # o corpo apoiado: a altura do quadril, quanto os pes estao a frente dele, a curva do tronco e onde as maos encostam (a frente, altura). Olhando para +z e depois virado para o rumo
     G, P = G.copy(), P.copy(); un = lambda v: np.array(v, float) / np.linalg.norm(v); X = np.array([1., 0, 0]); tor = P[69, 1]; vai = lambda a, b, d: gira_junta(G, P, pai, a, leva_a(P[b] - P[a], un(d)))
-    def dois(a, b, c, alvo, dobra):   # dois ossos ate o alvo, com a dobra para o lado pedido
-        r = alvo - P[a]; A, B = np.linalg.norm(P[b] - P[a]), np.linalg.norm(P[c] - P[b]); D = float(np.clip(np.linalg.norm(r), abs(A - B) + .02, (A + B) * .995)); e = un(r); q = np.array(dobra, float); q = un(q - (q @ e) * e); k = (A * A + D * D - B * B) / (2 * A * D); m = P[a] + e * A * k + q * A * math.sqrt(max(1 - k * k, 0)); vai(a, b, m - P[a]); vai(b, c, P[a] + e * D - P[b])
+    dois = lambda *a: dois_ossos(G, P, pai, *a)
     P[:] += [0, alto - (P[67, 1] + P[72, 1]) / 2, 0] - (P[67] + P[72]) / 2 * [1, 0, 1]
     for t_ in (1, 2, 3): gira_junta(G, P, pai, t_, giro(X, math.radians(curva / 3)))
     gira_junta(G, P, pai, 4, giro(X, math.radians(olha - curva * .55)))
@@ -70,6 +71,24 @@ if __name__ == '__main__':
         K.update({f: (Gf, Pf) for f in (n - 48, n - 24, n - 1)}); K[0] = K[LEV[0][0]]; p, a = rota(JANELA, n); MAO, PE = apoios(LEV, p, a, G0, P0, pai); ax = {f: matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(g, dtype=torch.float32)[None], S))[0].numpy().tolist() for f, (g, _) in K.items()}; F_ = sorted(K)
         p = p / QUARTO; f = [i for i in range(0, n - 72) if i not in K and i not in MAO and i not in PE]; toca = lambda t, A: dict(type=t, frame_indices=sorted(A), local_joints_rot=[matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(A[k][0], dtype=torch.float32)[None], S))[0].numpy().tolist() for k in sorted(A)], root_positions=[A[k][1][0].tolist() for k in sorted(A)])
         c = load_constraints_lst([toca('left-hand', MAO), toca('right-hand', MAO), toca('left-foot', PE), toca('right-foot', PE),dict(type='fullbody', frame_indices=F_, local_joints_rot=[ax[k] for k in F_], root_positions=[K[k][1][0].tolist() for k in F_]), dict(type='root2d', frame_indices=f, smooth_root_2d=p[f].tolist(), global_root_heading=np.stack([np.cos(a[f]), np.sin(a[f])], 1).tolist())], m.skeleton); np.savez('/tmp/poses.npz', q=F_, P=np.stack([K[k][1] for k in F_]), G=np.stack([K[k][0][6] for k in F_]), acoes=[a[0] for f, a in F0], quadros=[f for f, a in F0], recua=RECUA)
+    elif nome == 'senta':   # chega, da as costas, senta, poe as pernas embaixo da mesa e se aproxima (jeitos.senta)
+        from kimodo.skeleton import SOMASkeleton77, global_rots_to_local_rots; from kimodo.geometry import matrix_to_axis_angle
+        S = SOMASkeleton77(); pai = [int(v) for v in S.joint_parents]; d = np.load('gravacoes/reto.npz'); G0, P0 = d['global_rot_mats'][-1].astype(float), d['posed_joints'][-1].astype(float); import jeitos as JE; F0, NV_, RECUA = JE.senta(); n = F0[-1][0] + 1; LEV = F0[NV_:]
+        K = {f: pose(G0, P0, pai, (a[2] / QUARTO, a[3] / QUARTO), math.radians(a[5]), a[4], a[6], a[7], a[8], a[9], a[10]) for f, a in LEV}
+        p, a = rota([(0, *F0[0][1][2:5])] + [(f, *x[2:5]) for f, x in F0[1:NV_]] + [(f, x[2], x[3], x[5]) for f, x in LEV], n)
+        from scipy.interpolate import PchipInterpolator as C; q = [f for f, _ in LEV]; v = lambda k, t: float(C(q, [x[k] for _, x in LEV])(t)); mesa = [f for f, x in LEV if x[8] and x[8][1] == JE.T]; mao = lambda t: [float(C(mesa, [dict(LEV)[f][8][k] for f in mesa])(t)) for k in (0, 1)]
+        for f in range(mesa[0] + 3, mesa[-1], 3):
+            if f not in K: K[f] = pose(G0, P0, pai, p[f] / QUARTO, a[f], v(4, f), v(6, f), v(7, f), mao(f), v(9, f), v(10, f))
+        F_ = sorted(K); ax = {f: matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(g, dtype=torch.float32)[None], S))[0].numpy().tolist() for f, (g, _) in K.items()}; p = p / QUARTO; f = [i for i in range(n) if i not in K]
+        c = load_constraints_lst([dict(type='fullbody', frame_indices=F_, local_joints_rot=[ax[k] for k in F_], root_positions=[K[k][1][0].tolist() for k in F_]), dict(type='root2d', frame_indices=f, smooth_root_2d=p[f].tolist(), global_root_heading=np.stack([np.cos(a[f]), np.sin(a[f])], 1).tolist())], m.skeleton); print([(f, x[0]) for f, x in F0], 'recua', RECUA)
+    elif nome == 'puxa':   # de pe do lado da cadeira, a mao esquerda no canto do encosto, puxa, e acaba na pose em que a gravacao 'senta' da as costas (jeitos.puxa)
+        from kimodo.skeleton import SOMASkeleton77, global_rots_to_local_rots; from kimodo.geometry import matrix_to_axis_angle; from scipy.interpolate import PchipInterpolator as C
+        S = SOMASkeleton77(); pai = [int(v) for v in S.joint_parents]; d = np.load('gravacoes/reto.npz'); G0, P0 = d['global_rot_mats'][-1].astype(float), d['posed_joints'][-1].astype(float); import jeitos as JE; F0, (pega, solta), canto, fim = JE.puxa(); d = np.load('gravacoes/senta.npz'); n0 = F0[-1][0]; n = n0 + 12
+        q = [f for f, _ in F0]; v = lambda k, t: float(C(q, [x[k] for _, x in F0])(t)); corpo = lambda f: pose(G0, P0, pai, (v(2, f) / QUARTO, v(3, f) / QUARTO), math.radians(v(5, f)), v(4, f), 0., v(6, f), None, v(7, f), v(8, f))
+        def segura(f): G, P = corpo(f); dois_ossos(G, P, pai, 12, 13, 14, np.array(canto(f)) / QUARTO + [.05, -.02, 0], (.5, -1, .3)); gira_junta(G, P, pai, 14, leva_a(P[24] - P[14], np.array([-1., -.25, 0]))); return G, P
+        K = {0: corpo(0), 5: corpo(5), pega: segura(pega), pega + 6: segura(pega + 6)}; K.update({n0 + i: (d['global_rot_mats'][fim + i].astype(float), d['posed_joints'][fim + i].astype(float)) for i in range(0, 12, 2)}); H = {f: segura(f) for f in range(pega, solta + 1, 2)}
+        ax = lambda G: matrix_to_axis_angle(global_rots_to_local_rots(torch.tensor(G, dtype=torch.float32)[None], S))[0].numpy().tolist(); F_ = sorted(K); f = [i for i in range(n) if i not in K]; p = np.array([[v(2, min(i, n0)), v(3, min(i, n0))] for i in range(n)]) / QUARTO; a = np.radians([v(5, min(i, n0)) for i in range(n)])
+        c = load_constraints_lst([dict(type='fullbody', frame_indices=F_, local_joints_rot=[ax(K[k][0]) for k in F_], root_positions=[K[k][1][0].tolist() for k in F_]), dict(type='left-hand', frame_indices=sorted(H), local_joints_rot=[ax(H[k][0]) for k in sorted(H)], root_positions=[H[k][1][0].tolist() for k in sorted(H)]), dict(type='root2d', frame_indices=f, smooth_root_2d=p[f].tolist(), global_root_heading=np.stack([np.cos(a[f]), np.sin(a[f])], 1).tolist())], m.skeleton); print([(f, x[0]) for f, x in F0])
     else:
         p, a = caminho(FALAS[nome]); p -= p[0]; n = len(p); c = load_constraints_lst([dict(type='root2d', frame_indices=list(range(n)), smooth_root_2d=p.tolist(), global_root_heading=np.stack([np.cos(a), np.sin(a)], 1).tolist())], m.skeleton)
     print('quadros', n)
