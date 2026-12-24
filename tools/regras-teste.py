@@ -476,7 +476,7 @@ def presenca():
                              " && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/)"
                              " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber())"
                              " && newData.child('em').isNumber() && newData.child('em').val() <= now",
-                **{k: {'.validate': 'newData.isString() && newData.val().length <= 400'} for k in ('aula', 'materia', 'fase', 'nome', 'p', 'f', 'e', 'r', 'fez', 'g')},   # os textos da pergunta e do caderno (22/12: a Central nova; aula_ao_vivo.TETO)
+                **{k: {'.validate': 'newData.isString() && newData.val().length <= 400'} for k in ('aula', 'materia', 'cad', 'fase', 'nome', 'p', 'f', 'e', 'r', 'fez', 'g')},   # os textos da pergunta e do caderno (22/12: a Central nova; aula_ao_vivo.TETO)
                 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
                 **{k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('s', 'rodada', 'antes')},
                 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
@@ -508,7 +508,7 @@ def presenca():
             'caderno': {
                 '.write': DO_PC,
                 'fora': TX(120),
-                'indice': {'$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])", 'id': {'.validate': 'newData.isString() && newData.val().matches(/^[lp]-[0-9]{14}$/)'}, 't': TX(80), 'd': TX(40),
+                'indice': {'$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])", 'id': {'.validate': 'newData.isString() && newData.val().matches(/^[lp]-[0-9]{14}$/)'}, 'c': TX(40), 't': TX(80), 'd': TX(40),
                                   'n': {'.validate': 'newData.isNumber() && newData.val() > 0'}, '$outro': {'.validate': False}}},
                 '$outro': {'.validate': False},
             },

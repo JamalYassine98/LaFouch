@@ -41,6 +41,9 @@
         "materia": {
           ".validate": "newData.isString() && newData.val().length <= 400"
         },
+        "cad": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
         "fase": {
           ".validate": "newData.isString() && newData.val().length <= 400"
         },
@@ -152,6 +155,9 @@
             ".validate": "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])",
             "id": {
               ".validate": "newData.isString() && newData.val().matches(/^[lp]-[0-9]{14}$/)"
+            },
+            "c": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
             },
             "t": {
               ".validate": "newData.isString() && newData.val().length <= 80"
