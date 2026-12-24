@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | as conversas ficam só no PC: não vão mais ao GitHub | work/stella/central/trabalho.py |
 
 ## Fila
 
