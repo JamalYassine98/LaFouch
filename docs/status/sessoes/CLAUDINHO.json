@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o motor mais rápido (1 a pasta pronta, 2 a conta da bateria) e o circuito completo da Stella",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798136564.1772516,
+   "r": "motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado"
+  },
   {
    "t": 1798136160.465071,
    "r": "a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono"
@@ -38,10 +42,6 @@
   {
    "t": 1798080305.1227903,
    "r": "Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono"
-  },
-  {
-   "t": 1798079162.6556408,
-   "r": "Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis"
   }
  ],
  "bateria": {
