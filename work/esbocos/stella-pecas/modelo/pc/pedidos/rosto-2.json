@@ -1,0 +1,28 @@
+[
+ {
+  "nome": "cima-2a",
+  "base": "stella-frente.png",
+  "semente": 7,
+  "texto": "Change only the head pose: her head tilts straight back, facing the camera, not turned to the side, chin raised, so the soft underside of her chin is visible and her cheeks look round. Her eyes look up toward the ceiling. Small gentle closed smile. Keep everything else exactly as in the original picture: the same girl, same face shape, same eye size and distance, same soft painted shading, same brown outlines, same silver-green hair with pink tips, same moon and star hair clip, same cream blouse, same body size and position, same gray background."
+ },
+ {
+  "nome": "cima-2b",
+  "base": "stella-frente.png",
+  "semente": 21,
+  "angulos": 0.35,
+  "texto": "<sks> front view low-angle shot medium shot. Only her head tilts straight back, chin raised, round soft cheeks, soft underside of the chin visible, eyes looking up, small gentle closed smile. Keep everything else exactly as in the original picture: the same girl, same face shape, same eye size and distance, same soft painted shading, same brown outlines, same silver-green hair with pink tips, same moon and star hair clip, same cream blouse, same body size and position, same gray background."
+ },
+ {
+  "nome": "cima-2c",
+  "base": "stella-frente.png",
+  "semente": 21,
+  "angulos": 0.6,
+  "texto": "Only her head tilts straight back, facing the camera, chin raised, round soft cheeks, eyes looking up, small gentle closed smile. The camera does not move. Keep everything else exactly as in the original picture: the same girl, same face shape, same eye size and distance, same soft painted shading, same brown outlines, same silver-green hair with pink tips, same moon and star hair clip, same cream blouse, same body size and position, same gray background."
+ },
+ {
+  "nome": "baixo-2a",
+  "base": "stella-frente.png",
+  "semente": 7,
+  "texto": "Change only the head pose: her head bows straight forward, facing the camera, chin down, showing more of the top of her hair. Her eyelids are half lowered and she looks down at the floor. Small gentle closed smile. Keep everything else exactly as in the original picture: the same girl, same face shape, same eye size and distance, same soft painted shading, same brown outlines, same silver-green hair with pink tips, same moon and star hair clip, same cream blouse, same body size and position, same gray background."
+ }
+]
