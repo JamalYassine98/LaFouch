@@ -182,7 +182,7 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     info.update({'estado': 'rodando', 'commit': c, 'comeco': _agora(), '_t': time.time(), 'python': python, 'args': args, 'dados_de': dados_de,
                  'placa': pl and {'nome': pl[0], 'memoria_usada_mib': pl[2], 'memoria_total_mib': pl[3]}})
     info.pop('motivo', None)
-    _RODANDO[pid] = {'proc': pr, 'log': log, 'info': info, 'CX': CX, 'marca': cam(cop)}
+    _RODANDO[pid] = {'arq': arq, 'proc': pr, 'log': log, 'info': info, 'CX': CX, 'marca': cam(cop)}
     conta_o_comeco(str(d.get('materia')), str(d.get('nome') or d.get('porque') or '%s %s' % (os.path.basename(script), ' '.join(args))), d.get('faz'))   # a Central mostra TODO estudo que começa: o nome e o que ela faz vêm do pedido
     _grava(CX, pid, {k: v for k, v in info.items() if not k.startswith('_')})
     shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq)))
@@ -193,9 +193,16 @@ def comeca(CX, arq, python, raiz=None, pasta=COPIAS):
     return 'rodando'
 
 
-def para(CX, motivo='o dono mandou parar'):
+def pausado(CX):
+    """o DONO pausou (ou cancelou) o estudo nos Controles da Stella? Vale para TODO estudo, também os pedidos das sessões (dono 24/12 17:52: "Pausei o
+    estudo mas ela meio que continuou estudando" — a pausa só alcançava a folha)."""
+    c = folha(CX); return c.get('por') == 'dono' and c.get('estado') in ('pausado', 'parado')
+
+
+def para(CX, motivo='o dono mandou parar', volta=False):
     """'Stella, para os estudos': para o estudo que roda na hora (o processo e os filhos dele, no Windows também) e devolve os
-    pedidos de estudo que esperavam para feitos/ (nada se apaga). Devolve quantos parou."""
+    pedidos de estudo que esperavam para feitos/ (nada se apaga). Devolve quantos parou. volta = é uma PAUSA: o que rodava volta à caixa e
+    os que esperam ficam nela; quando o dono continuar, o plantão os faz (o que parou no meio recomeça)."""
     n = 0
     for pid, e in list(_RODANDO.items()):
         if e['proc'].poll() is None:
@@ -205,6 +212,9 @@ def para(CX, motivo='o dono mandou parar'):
             try: e['proc'].wait(10)
             except subprocess.TimeoutExpired: pass
         e['log'].write('\n# parado: %s (%s)\n' % (motivo, _agora())); e['info']['motivo'] = motivo; _fecha(pid, e, 'parado'); n += 1
+        feito = os.path.join(CX, 'feitos', os.path.basename(e['arq']))
+        if volta and os.path.exists(feito): shutil.move(feito, e['arq'])
+    if volta: return n
     for a in glob.glob(os.path.join(CX, 'pedidos', '*.json')):
         try: p = json.load(open(a, encoding='utf-8-sig'))
         except Exception: continue

@@ -401,13 +401,14 @@ def uma():
     """faz os pedidos da caixa, do mais velho para o mais novo. Um pedido igual a outro que já espera na fila (dois cliques,
     a Sala e o ícone ao mesmo tempo) não roda de novo: vai para repetidos/, sem apagar nada (dono 02/12)."""
     vistos = set(); E.rodando()   # fecha o estudo que terminou (resultados/<id>.json pronto|erro e o registro)
+    if E.pausado(CX) and E.rodando(): print('o dono pausou o estudo: parei', E.para(CX, 'o dono pausou o estudo', volta=True), flush=True)
     for arq in sorted(glob.glob(os.path.join(CX, 'pedidos', '*.json')), key=os.path.getmtime):
         try: pj = json.load(open(arq, encoding='utf-8-sig')); k = chave(pj)
         except Exception: pj, k = {}, None
         if pj.get('acao') == 'para_estudos':   # "Stella, para os estudos": na hora
             print('para os estudos:', E.para(CX), flush=True); shutil.move(arq, os.path.join(CX, 'feitos', os.path.basename(arq))); continue
         if pj.get('acao') == 'estuda':   # o ESTUDO (central/estuda.py): roda ao lado, o plantão nunca espera por ele
-            if not P.pausado('estudo'):
+            if not P.pausado('estudo') and not E.pausado(CX):
                 r_ = E.comeca(CX, arq, voz_python()); print('estudo', os.path.basename(arq), '→', r_, flush=True)
                 if r_ == 'rodando': confere_motores(sys.stdout, estudo=True)   # a voz sai da placa enquanto o estudo roda (dono 14/12 22:34)
             continue
