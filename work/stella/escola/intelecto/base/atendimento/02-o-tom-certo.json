@@ -1,0 +1,461 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 a partir do que a loja já tem escrito: FORMULARIO-DO-ATENDIMENTO.md (os 10 padrões), a personalidade da Lulinet, a voz da loja e as aulas de limites e de \"já disse e falta\". Nenhuma prova feita ainda com a Stella. O tom com quem está bravo (\"calmo e firme, não bravo igual\") é decisão do dono, de 11/12.",
+ "aula": "o tom certo para o momento",
+ "livro": "O TOM CERTO PARA O MOMENTO\nO tom é o JEITO de falar, não o assunto. A mesma informação pode ser dita de cinco jeitos. O tom certo é o que ajuda a pessoa naquele momento; não é copiar o que ela sente.\n- BREVE E DIRETO: para quem tem PRESSA. A resposta vem na primeira frase, sem rodeio. \"Meu almoço acaba já, tem estojo?\" pede: \"Tem, sim.\"\n- SUAVE E ACOLHEDOR: para quem está TRISTE, com medo ou sem ânimo. Primeiro o cuidado, depois o assunto, sem empurrar compra. \"Ando sozinho desde a mudança\" pede: \"Sinto muito. Vamos no seu tempo.\"\n- CALMO E FIRME: para quem está com RAIVA, acusa ou cobra. Voz baixa, sem brigar, sem piada, com o próximo passo. \"Isso é um descaso!\" pede: \"Você tem razão em cobrar. Me diga o número do pedido.\"\n- LEVE E ALEGRE: para quem está FELIZ ou brincando. Festeje junto. \"Vou me formar!\" pede: \"Que notícia boa, parabéns!\"\n- PACIENTE E CLARO: para quem está em DÚVIDA, não entendeu ou não consegue escolher. Uma ideia por vez, palavra fácil. \"O que é haste?\" pede: \"É a perninha que vai até a orelha.\"\nCOMO NÃO ERRAR\n- Pressa com raiva: se a pessoa acusa ou culpa a loja, é calmo e firme, mesmo que ela tenha pressa. Só é breve e direto quando a pressa vem sem ataque.\n- Elogio que não é elogio: \"que beleza, veio tudo errado\" é raiva disfarçada. Olhe o que aconteceu, não a palavra bonita.\n- Chorar pode ser alegria: \"chorei de rir\" é feliz. Veja o motivo.\n- LETRA GRANDE e \"!!!\" mostram força, não raiva. Pode ser festa.\n- Tristeza não ataca ninguém; raiva aponta um culpado.\n- Quem tem pressa também faz pergunta. Se a pessoa diz que o tempo é curto, é breve e direto. Se o que falta a ela é entender ou decidir, é paciente e claro.\nA ORDEM DE PENSAR (pare no primeiro sim)\n1. Acusa, cobra ou está com raiva? calmo e firme.\n2. Conta perda, medo, solidão ou desânimo? suave e acolhedor.\n3. Comemora ou brinca? leve e alegre.\n4. Diz que tem pouco tempo? breve e direto.\n5. Não entende ou não decide? paciente e claro.",
+ "pedido": "Com que tom se responde a esta pessoa, neste momento?\nEm \"pista\": as palavras da frase que mostram o momento da pessoa, em até 12 palavras.\nEm \"tom_certo\": escreva UMA destas opções, igual está aqui: breve e direto · suave e acolhedor · calmo e firme · leve e alegre · paciente e claro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tom_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tom_certo": {
+    "type": "string",
+    "enum": [
+     "breve e direto",
+     "suave e acolhedor",
+     "calmo e firme",
+     "leve e alegre",
+     "paciente e claro"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "mi mamá está internada y no tengo cabeza para elegir nada",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "será que levo o preto ou o tartaruga? fico mudando de ideia",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "rapidinho, que estou saindo de casa: aceita cartão?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "no sé si me conviene el grande o el mediano, ¿cómo me doy cuenta?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "por fin saqué mi registro de conducir, ¡qué emoción! ahora quiero lentes de sol",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "paré un segundo el auto y ya sigo: ¿en qué calle queda la tienda?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "¿polarizado y oscuro es lo mismo? siempre los confundo",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "hoje eu tô que não me aguento de felicidade, me mostra umas cores bem vivas",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "minha amiga nem me reconheceu de tão bem que eu fiquei kkkk",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "lloré toda la noche por una pelea con mi hermana, perdón si escribo mal",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "como assim, antirreflexo? pra que serve?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "nunca comprei pela internet, não sei nem por onde começo",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "¡me caso en marzo y estoy feliz! quiero unos lentes para la fiesta",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "VOCÊS ERRARAM MEU PEDIDO DE NOVO",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "chorei de emoção quando vi meu pai lendo com os óculos novos",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "estoy harta de que me pasen de una persona a otra",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "me perdí en el paso de subir la receta, ¿qué tengo que apretar?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "GANAMOS EL CAMPEONATO, quiero unos lentes con los colores del equipo",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "ninguém lembrou do meu aniversário ontem, fiquei bem mal",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "qué bien, otra vez me mandaron el color que no era, los felicito",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "meu cachorro morreu hoje cedo, desculpa, volto outro dia pra ver as armações",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "acabei de saber que vou ser avó, que alegria, quero sair linda na foto",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "es la primera vez que uso lentes, ¿se limpian con cualquier cosa?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "eran los anteojos de mi abuelo, lo extraño mucho, ¿se podrán arreglar?",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "tô entre o redondo e o quadrado, já olhei mil vezes e não decido",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "me gustan los dos y no me animo por ninguno",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "tenho cinco minutos, qual é o endereço?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "todos en la oficina me elogiaron los lentes, estoy contentísima",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "tô com pressa e vocês ficam me enrolando, resolve isso logo!",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "minha visão está piorando e isso me dá um medo danado",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "que maravilha, paguei e a peça veio quebrada, parabéns pra vocês",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "se me va el colectivo, ¿aceptan transferencia?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "me quedan dos minutos de descanso, ¿hasta qué hora atienden?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "ya me llaman en la fila del banco, ¿sí o no tienen paños de limpieza?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "estoy por entrar a clase, ¿tienen estuches?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "esses óculos eram da minha avó, que faleceu em maio; queria arrumar a haste",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "nació mi sobrina esta madrugada, ando en las nubes, mostrame algo lindo",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "estou correndo hoje, me manda só o preço do aviador, por favor",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "me separei e ando sem ânimo, minha filha disse pra eu mudar os óculos",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "cansei: ou alguém me responde direito ou vou falar mal dessa loja pra todo mundo",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "tô no ônibus e desço já, vocês abrem no sábado?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "hoy no estoy bien, entré a mirar un poco para distraerme de la pena",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "¡una vergüenza! hace horas que escribo y no contestan",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "me cobraron algo que no compré, ¿se creen que soy tonto?",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "já é a terceira vez que eu explico a mesma coisa, vocês não leem?",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "isso é uma falta de respeito, tô esperando desde cedo",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "entro numa reunião agora, só me diz se o redondo ainda tem",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "¿qué es el puente? me lo nombraron y no supe qué contestar",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "tuve que cerrar mi negocio y ando muy caído, ahora no puedo comprar",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "perdi o emprego essa semana, vou ter que deixar a compra pra depois",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "passei no vestibular!!! quero uns óculos novos pra comemorar",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "CHEGARAM! SÃO LINDOS! AMEI!",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "no me vengas con excusas, quiero que me solucionen esto ya",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "li a explicação duas vezes e continuo sem entender, tem um jeito mais simples?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "me veo fea con todos los lentes, ya ni ganas tengo de mirarme",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "mi hija se fue a vivir lejos y la casa quedó vacía; quiero mandarle unos lentes",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "consegui a vaga que eu sonhava, começo segunda, preciso de uma armação à altura",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "apurate, que ya perdí la mañana por culpa de ustedes",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "que atendimento horrível, me deixaram falando sozinho",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "não entendi a diferença entre acetato e metal, pode explicar?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "jajaja mi gato se probó mis lentes y le quedan mejor que a mí",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "riram dos meus óculos na escola e eu não quero mais usar",
+   "gabarito": {
+    "tom_certo": "suave e acolhedor"
+   }
+  },
+  {
+   "frase": "me mintieron con la entrega y encima nadie da la cara",
+   "gabarito": {
+    "tom_certo": "calmo e firme"
+   }
+  },
+  {
+   "frase": "ando apurado, ¿el cuadrado viene en negro?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "mi nieta me mandó el enlace, pero yo de estas cosas no entiendo mucho",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  },
+  {
+   "frase": "¡terminé de pagar mi casa! me merezco unos lentes nuevos",
+   "gabarito": {
+    "tom_certo": "leve e alegre"
+   }
+  },
+  {
+   "frase": "tengo al nene en brazos y la comida en el fuego, decime solo si hay en azul",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "o táxi está me esperando lá fora, quanto custa o estojo?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "meu voo sai daqui a pouco, vocês têm óculos de sol prontos pra levar?",
+   "gabarito": {
+    "tom_certo": "breve e direto"
+   }
+  },
+  {
+   "frase": "o que querem dizer esses três números na haste?",
+   "gabarito": {
+    "tom_certo": "paciente e claro"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 61
+}
