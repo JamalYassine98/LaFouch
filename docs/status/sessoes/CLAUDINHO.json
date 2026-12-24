@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Escola da Stella: encher a folha e as materias (12 horas)",
- "arquivos": [],
+ "agora": "aula das ferramentas da Stella e a adaptação às ferramentas novas (dono 24/12 16:40)",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1798136564.1772516,

@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Escola da Stella: encher a folha e as materias (12 horas) | — |
+| CLAUDINHO | aula das ferramentas da Stella e a adaptação às ferramentas novas (dono 24/12 16:40) | work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
