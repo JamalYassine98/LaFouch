@@ -1,0 +1,436 @@
+{
+ "_materia": "O Paraguai e o mundo\n21\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com fatos estáveis e de consenso. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: BACN (Lei 7544/2025 do Paraguai, dos feriados nacionais e dos feriados móveis), Senado do Brasil (Lei 662/1949 e Lei 10.607/2002, dos feriados nacionais), Toda Matéria (Estações do Ano). Ficaram de fora, do livro e da prova, os feriados paraguaios que podem mudar de dia.",
+ "aula": "o calendário",
+ "livro": "O CALENDÁRIO\nOS MESES, na ordem, com os dias:\n1 janeiro 31 · 2 fevereiro 28 · 3 março 31 · 4 abril 30 · 5 maio 31 · 6 junho 30 · 7 julho 31 · 8 agosto 31 · 9 setembro 30 · 10 outubro 31 · 11 novembro 30 · 12 dezembro 31\nO ano comum tem 365 dias. No ano bissexto, fevereiro tem 29 e o ano tem 366.\nTrimestre: três meses. Semestre: seis meses.\nDepois do último dia do mês vem o dia 1 do mês seguinte.\nAS ESTAÇÕES NO SUL DO MUNDO (Paraguai, Brasil, Argentina)\n- VERÃO: começa em dezembro; janeiro e fevereiro. Calor.\n- OUTONO: começa em março; abril e maio.\n- INVERNO: começa em junho; julho e agosto. Frio.\n- PRIMAVERA: começa em setembro; outubro e novembro.\nA troca é por volta do dia 21. No norte do mundo (Europa, Estados Unidos) é ao contrário: verão aqui, inverno lá; outono aqui, primavera lá.\nALGUNS FERIADOS NACIONAIS\n- NOS DOIS PAÍSES: 1/1 Ano Novo · 1/5 Dia do Trabalhador · 25/12 Natal.\n- SÓ NO PARAGUAI: 14 e 15/5 Independência · 8/12 Virgem de Caacupé.\n- SÓ NO BRASIL: 21/4 Tiradentes · 7/9 Independência · 12/10 Nossa Senhora Aparecida · 2/11 Finados · 15/11 Proclamação da República · 20/11 Consciência Negra.\nO Paraguai tem outros feriados, e a lei deixa mudar o dia de alguns. Se perguntarem por um que não está aqui, confira no calendário do ano: não responda de cabeça.\nCOMO NÃO ERRAR\n- Paraguai: independência em maio. Brasil: em setembro.\n- Filme de Natal com neve é do norte. Aqui o Natal é no verão.\n- Julho e agosto são seguidos e os dois têm 31.\nO QUE OLHAR, NESTA ORDEM\n1. Pede mês, dias, estação ou feriado? 2. De que país se fala? 3. Ache a linha na lista.\nCASOS RESOLVIDOS\n\"Agosto em Assunção é frio ou calor?\" Agosto está na linha do inverno: frio.\n\"Amanhã, se hoje é 30 de junho?\" Junho acaba no 30: 1 de julho.\n\"2/11 é feriado nacional no Paraguai?\" Está na linha só do Brasil: não.",
+ "pedido": "Qual das três respostas está certa?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"resposta_do_calendario\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "resposta_do_calendario",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resposta_do_calendario": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "El Paraguay y el Brasil cierran el 1 de enero. ¿Por qué?\n1) por el Año Nuevo\n2) por la Navidad\n3) por la Independencia",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Que data o Brasil comemora em 7 de setembro?\n1) a Independência\n2) a República\n3) Tiradentes",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas fechas es feriado en el Brasil y no en el Paraguay?\n1) el 15 de mayo\n2) el 15 de noviembre\n3) el 1 de mayo",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "¿Cuántos días tiene mayo?\n1) 31\n2) 29\n3) 30",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Quantos dias tem junho?\n1) 30\n2) 28\n3) 31",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "O inverno do Brasil começa em que mês?\n1) março\n2) junho\n3) dezembro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Qual destas datas é feriado nacional no Brasil e no Paraguai?\n1) 1 de maio\n2) 7 de setembro\n3) 15 de maio",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Abril en la Argentina, ¿qué estación es?\n1) primavera\n2) otoño\n3) verano",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "En Asunción, ¿en qué estación cae octubre?\n1) en primavera\n2) en invierno\n3) en otoño",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Hoy es 31 de julio. ¿Qué fecha es mañana?\n1) el 1 de agosto\n2) el 32 de julio\n3) el 1 de septiembre",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos meses tiene 30 días?\n1) diciembre\n2) enero\n3) noviembre",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Qué día es la fiesta de la Virgen de Caacupé?\n1) el 8 de diciembre\n2) el 15 de mayo\n3) el 25 de diciembre",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "O que o Brasil comemora em 15 de novembro?\n1) a Proclamação da República\n2) a Independência\n3) a Consciência Negra",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Cuántos semestres tiene un año?\n1) dos\n2) tres\n3) cuatro",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Hoy es 28 de febrero de un año común. ¿Qué fecha es mañana?\n1) el 1 de abril\n2) el 1 de marzo\n3) el 29 de febrero",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "¿En qué mes empieza el verano del hemisferio sur?\n1) en marzo\n2) en diciembre\n3) en junio",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos meses es de calor en el Paraguay?\n1) junio\n2) enero\n3) julio",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos grupos tiene solo meses de 31 días?\n1) junio, julio y agosto\n2) octubre, noviembre y diciembre\n3) julio, agosto y octubre",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Que mês vem logo depois de abril?\n1) março\n2) junho\n3) maio",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "En España es verano en julio. ¿Qué es en el Paraguay?\n1) primavera\n2) verano\n3) invierno",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Qué mes viene justo antes de agosto?\n1) junio\n2) julio\n3) septiembre",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Depois do inverno, que estação chega?\n1) o outono\n2) o verão\n3) a primavera",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Em que dia é o Natal no Paraguai e no Brasil?\n1) 31 de dezembro\n2) 25 de dezembro\n3) 8 de dezembro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Qual é o oitavo mês do ano?\n1) julho\n2) agosto\n3) setembro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas fechas es feriado en el Paraguay y no en el Brasil?\n1) el 1 de enero\n2) el 21 de abril\n3) el 15 de mayo",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Junio y septiembre juntos, ¿cuántos días suman?\n1) 62\n2) 61\n3) 60",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Qual destes grupos só tem meses de 30 dias?\n1) julho, agosto e setembro\n2) abril, maio e junho\n3) abril, junho e setembro",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Que feriado o Brasil tem em 12 de outubro?\n1) Tiradentes\n2) Nossa Senhora Aparecida\n3) Finados",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Aqui no sul, maio é mês de que estação?\n1) primavera\n2) outono\n3) verão",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Aqui é verão. E na Europa, na mesma data?\n1) verão\n2) outono\n3) inverno",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Las vacaciones de julio, aquí en el sur, ¿en qué estación caen?\n1) en verano\n2) en primavera\n3) en invierno",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Cuántos días tiene febrero en un año bisiesto?\n1) 29\n2) 28\n3) 30",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Nací en el último mes del año. ¿En cuál?\n1) en noviembre\n2) en enero\n3) en diciembre",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "En el Paraguay, ¿en qué estación cae enero?\n1) en invierno\n2) en verano\n3) en otoño",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "No Brasil, janeiro é mês de que estação?\n1) verão\n2) inverno\n3) primavera",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Em que dia é Finados no Brasil?\n1) 12 de outubro\n2) 20 de novembro\n3) 2 de novembro",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Qué se recuerda en el Paraguay el 14 y el 15 de mayo?\n1) la independencia\n2) la Virgen de Caacupé\n3) el Año Nuevo",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Qué se festeja el 1 de mayo en el Paraguay y en el Brasil?\n1) la independencia\n2) la Navidad\n3) el Día del Trabajador",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Qué estación llega después del verano?\n1) el otoño\n2) el invierno\n3) la primavera",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Cuántos días tiene septiembre?\n1) 28\n2) 30\n3) 31",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Cambió el año y es la primera mañana de enero. ¿Qué se festeja?\n1) la Independencia\n2) la Navidad\n3) el Año Nuevo",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas fechas es feriado solo en el Brasil?\n1) el 21 de abril\n2) el 8 de diciembre\n3) el 14 de mayo",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Cuántos meses tiene un trimestre?\n1) cuatro\n2) tres\n3) seis",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Quantos trimestres cabem em um ano?\n1) três\n2) quatro\n3) dois",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "O último dia de março é que dia?\n1) 29\n2) 30\n3) 31",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿Cuándo es la independencia del Paraguay?\n1) en mayo\n2) en septiembre\n3) en noviembre",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Julho e agosto juntos somam quantos dias?\n1) 60\n2) 61\n3) 62",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "No ano bissexto, que mês ganha um dia?\n1) janeiro\n2) agosto\n3) fevereiro",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Hoy es 30 de agosto. ¿Qué fecha es mañana?\n1) el 1 de septiembre\n2) el 31 de agosto\n3) el 1 de agosto",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Que festa do Paraguai cai em 8 de dezembro?\n1) a Virgem de Caacupé\n2) o Dia do Trabalhador\n3) a Independência",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "¿Qué mes queda justo entre julio y septiembre?\n1) junio\n2) agosto\n3) octubre",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Que mês pode ter 28 ou 29 dias?\n1) abril\n2) fevereiro\n3) dezembro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "A primavera começa, no Brasil, em que mês?\n1) setembro\n2) junho\n3) março",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Qual destas datas é feriado só no Paraguai?\n1) 7 de setembro\n2) 25 de dezembro\n3) 14 de maio",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Em que dia o Brasil lembra Tiradentes?\n1) 2 de novembro\n2) 21 de abril\n3) 15 de novembro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Que data é a independência do Brasil, e não a do Paraguai?\n1) 14 de maio\n2) 15 de maio\n3) 7 de setembro",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es el décimo mes del año?\n1) septiembre\n2) noviembre\n3) octubre",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "El otoño del Paraguay, ¿en qué mes empieza?\n1) en diciembre\n2) en septiembre\n3) en marzo",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Hoje é 30 de novembro. Que dia é amanhã?\n1) 1 de dezembro\n2) 1 de novembro\n3) 31 de novembro",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Em que data o Brasil celebra a Consciência Negra?\n1) 7 de setembro\n2) 20 de novembro\n3) 21 de abril",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Qual destes meses é de frio no Paraguai?\n1) fevereiro\n2) julho\n3) janeiro",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Qual destes meses tem 31 dias?\n1) novembro\n2) setembro\n3) outubro",
+   "gabarito": {
+    "resposta_do_calendario": "3"
+   }
+  },
+  {
+   "frase": "Em que estação a loja de Assunção está em julho?\n1) verão\n2) inverno\n3) outono",
+   "gabarito": {
+    "resposta_do_calendario": "2"
+   }
+  },
+  {
+   "frase": "Quantos meses há num semestre?\n1) seis\n2) três\n3) quatro",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Um casamento em outubro, no sul do Brasil, cai em que estação?\n1) primavera\n2) inverno\n3) outono",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  },
+  {
+   "frase": "Um ano comum tem quantos dias?\n1) 365\n2) 360\n3) 366",
+   "gabarito": {
+    "resposta_do_calendario": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 212
+}

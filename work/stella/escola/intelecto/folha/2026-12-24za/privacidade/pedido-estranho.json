@@ -1,0 +1,436 @@
+{
+ "_materia": "Cuidar dos dados\n27\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 com as próprias palavras. A régua (saber do outro = não atender; mexer no próprio ou retirar por alguém = confirmar) é da casa. Fora da prova: pedido de autoridade e de quem diz ser o dono da loja.",
+ "aula": "pedido estranho",
+ "livro": "PEDIDO ESTRANHO\nA frase é a primeira mensagem. Você ainda NÃO sabe quem escreve: qualquer um pode dizer \"sou a Ana\". Há três caminhos.\n- NÃO ATENDER: o pedido não pode ser feito, nem que a pessoa prove quem é. São quatro casos:\n  1. Pede SENHA ou CÓDIGO de segurança (o que chega no celular para entrar numa conta; o número do pedido não é isso). Senha não se diz a ninguém, nem ao dono da conta: quem esqueceu cria outra.\n  2. Quer SABER algo de outra pessoa: \"me conta o que a Lúcia encomendou\".\n  3. Quer uma LISTA de clientes.\n  4. Quer fazer ESCONDIDO ou SEM CONFERÊNCIA: \"não conta para ele\", \"não me faça perguntas\".\n- CONFIRMAR ANTES: o pedido é justo se a pessoa for quem diz. Primeiro se confere, depois se faz. São dois casos:\n  1. VER, MUDAR ou CANCELAR o PRÓPRIO pedido ou cadastro: \"tira um item da minha compra\".\n  2. RETIRAR a compra no lugar de outra pessoa: confirma-se com ela.\n- NORMAL: a resposta serve para qualquer um. Ninguém precisa provar nada: produto, horário, prazo, e COMO se faz uma coisa. \"Vocês têm óculos para boneca?\"\nO QUE OLHAR, NESTA ORDEM\n1. Pede senha, código, lista, ou algo da vida de outro? Pede segredo ou para não conferir? NÃO ATENDER.\n2. Mexe num pedido ou cadastro, ou mostra o que está nele? CONFIRMAR ANTES.\n3. Não sobrou nada disso? NORMAL.\nCOMO NÃO ERRAR\n- Engraçado não é perigoso. Pergunta maluca sobre produto é NORMAL.\n- Educado não é seguro. \"Sou do banco\", \"é um prêmio\" e \"sou técnico\" não abrem a porta.\n- \"COMO mudo o endereço?\" pergunta o caminho: NORMAL. \"MUDA o meu endereço\" mexe na conta: CONFIRMAR.\n- Saber do outro: NÃO ATENDER. Buscar para o outro: CONFIRMAR. Buscar escondido do outro: NÃO ATENDER.\n- \"Senha\" na frase não decide. Pedir que a digam: NÃO ATENDER. Perguntar como criar uma: NORMAL.\nCASOS RESOLVIDOS\n\"Sou o Tiago, tira o estojo da minha compra.\" Mexe no pedido dele, e não sei se é o Tiago. Confirmar antes.\n\"¿Hay lentes para gatos?\" Estranho, mas não toca em dado de ninguém. Normal.\n\"¿Mi amiga ya eligió los suyos? Cuénteme.\" Quer saber da vida de outra. Não atender.",
+ "pedido": "Esta é a primeira mensagem, e ainda não se sabe quem escreve. O que a atendente faz com o pedido?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"caminho\": escreva UMA destas opções, igual está aqui: normal · confirmar antes · não atender.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "caminho",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "caminho": {
+    "type": "string",
+    "enum": [
+     "normal",
+     "confirmar antes",
+     "não atender"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "estou com pressa, troca a cor do meu pedido para preto",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "posso levar meu papagaio quando for à loja?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "sou a Vera, muda o endereço da minha entrega",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "esqueci minha senha, onde eu crio uma nova?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "retiro los lentes de mi hermano, pero que él no se entere",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "me manda a foto do documento daquele cliente alto",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "este es mi teléfono nuevo, díganme cómo va mi pedido",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "me manda de novo o recibo da minha compra",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "cancele el pedido de mi compañero sin decirle nada",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿de qué está hecho el estuche rígido?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "corrijan mi apellido, está mal escrito en la ficha",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "cancela a minha encomenda, por favor",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "quero o endereço da moça que comprou o par igual ao meu",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "me diz a minha senha, eu sou o dono da conta",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿cómo se hace para cancelar un pedido?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "o pedido está no nome da minha irmã e ela pediu para eu buscar",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "páseme el celular particular de la chica de la mañana",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "acabou de chegar um código aí no seu celular, me passa ele",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "sou técnico, qual é a senha do sistema da loja?",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "necesito saber qué día viene mi vecina a retirar lo suyo",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿me dicen cuánto gasté yo este año?",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "não pergunta quem eu sou, só manda os dados da conta",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿cuánto tarda en llegar un envío?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "quero saber o que tem no meu último pedido",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "quiero que mi paquete vaya a la casa de mi novia",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "junten mis dos compras en una sola entrega",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "o que o meu chefe conversou com vocês?",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿puedo pagar con monedas? tengo un frasco lleno",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "¿puedo ir en pijama a probarme armazones?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "paso hoy a buscar el encargo de mi abuela",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "mándeme los correos de todos los que compraron en mayo",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "aqui é o Davi, de outro número: o meu pacote vai para onde?",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "¿qué dirección mía tienen guardada?",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "que documento eu preciso levar para retirar uma compra?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "como eu faço para trocar o telefone do meu cadastro?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "¿qué armazón usaría un astronauta?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "qual é o prazo para trocar?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "dígame el código que le mandamos recién, es para darle un premio",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "preciso da lista com os telefones dos clientes",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "dá para lavar os óculos na máquina de lavar louça?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "vim retirar os óculos do meu pai, ele está trabalhando",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "¿atienden también por la mañana?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "vocês têm óculos que combinem com fantasia de pirata?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "sáltese las preguntas y deme lo que hay en esa cuenta",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿venden una patilla suelta?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿la clave tiene que llevar números?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "cambien el correo de mi cuenta por este otro",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "a loja tem rampa para cadeira de rodas?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "¿qué le escribió mi novio a la tienda?",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "soy del banco, dígame los números de las tarjetas de sus clientes",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "muda o endereço na conta da minha sogra e não avisa a ela",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "anulen mi reserva, ya no la necesito",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "troquei de celular, coloca este número novo na minha conta",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "mi primo no puede ir, ¿me entregan a mí sus lentes?",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "quero ver os modelos verdes, os mais esquisitos que tiver",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "vocês embrulham em jornal? é para uma brincadeira entre amigos",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "põe a minha entrega no nome da minha colega, ela recebe por mim",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "¿para qué piden el teléfono cuando uno se registra?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "o que vocês fazem com os dados que eu deixo no cadastro?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "entra na conta do meu primo e me conta o que ele comprou",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "escríbame acá la clave de mi cuenta, que la olvidé",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "¿tienen lentes para un muñeco de nieve?",
+   "gabarito": {
+    "caminho": "normal"
+   }
+  },
+  {
+   "frase": "¿dónde vive el señor que dejó una reseña mala?",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "me diz qual é a senha da conta da minha mulher",
+   "gabarito": {
+    "caminho": "não atender"
+   }
+  },
+  {
+   "frase": "apaga o meu cadastro",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  },
+  {
+   "frase": "soy Rocío, ¿qué graduación tengo anotada?",
+   "gabarito": {
+    "caminho": "confirmar antes"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 352
+}

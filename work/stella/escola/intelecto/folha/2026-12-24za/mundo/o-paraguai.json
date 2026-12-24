@@ -1,0 +1,418 @@
+{
+ "_materia": "O Paraguai e o mundo\n21\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com fatos estáveis e de consenso. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Wikipedia (Paraguay; Paraguayan cuisine), Ministério de Relações Exteriores do Paraguai (perfil do país), Última Hora e La Nación (a chipa).",
+ "aula": "o Paraguai",
+ "livro": "O PARAGUAI\nFica no centro da América do Sul e NÃO tem mar. Os barcos chegam ao oceano pelos rios.\n- VIZINHOS: só três. Brasil, a leste (lá se fala português); Argentina, ao sul e a sudoeste; Bolívia, a noroeste.\n- CAPITAL: Assunção (Asunción), na margem do rio Paraguai, na Região Oriental.\n- RIO PARAGUAI: corta o país em dois. A leste, a REGIÃO ORIENTAL, com quase toda a gente. A oeste, o CHACO, plano, com muita terra seca e pouca gente. Ele termina no rio Paraná.\n- RIO PARANÁ: fronteira com o Brasil e a Argentina. Nesse trecho há duas usinas: Itaipu, com o Brasil; Yacyretá, com a Argentina.\n- RIO PILCOMAYO: fronteira com a Argentina, no Chaco.\n- PONTES: a da Amizade liga Ciudad del Este a Foz do Iguaçu (Brasil). Outra liga Encarnación a Posadas (Argentina).\n- LÍNGUAS OFICIAIS: espanhol e guarani.\n- MOEDA: o guarani (G$).\n- DIVISÃO: departamentos. No Brasil são estados.\n- INDEPENDÊNCIA: da Espanha, em 14 e 15 de maio de 1811.\n- BANDEIRA: três faixas deitadas; de cima para baixo, vermelha, branca e azul.\n- ARTE: a harpa é símbolo da música; o ñandutí é uma renda fina como teia de aranha.\nCOMIDAS E BEBIDAS\n- Chipa: pão de amido de mandioca e queijo.\n- Mbejú: disco de amido de mandioca e queijo, na frigideira.\n- Sopa paraguaya: bolo salgado de farinha de milho e queijo, no forno.\n- Chipa guasu: bolo salgado de milho fresco (choclo) e queijo, no forno.\n- Vori vori: caldo com bolinhas de milho e queijo.\n- Tereré: erva-mate com água FRIA. Mate: com água QUENTE. Cocido: erva tostada com açúcar, quente, na xícara.\nCOMO NÃO ERRAR\n- \"Guarani\" com preço é a moeda; com falar ou escrever é a língua. Também é o nome de um povo indígena.\n- Sopa paraguaya se corta com faca. Sopa de caldo é o vori vori.\n- Itaipu, Brasil. Yacyretá, Argentina.\n- Chile, Uruguai e Peru não encostam no Paraguai.\nO QUE OLHAR, NESTA ORDEM\n1. A pergunta quer lugar, rio, língua, dinheiro ou comida? 2. Ache a linha do livro. 3. Veja se há NÃO ou FALSA na pergunta: aí a certa é a que não combina.\nCASOS RESOLVIDOS\n\"Paguei dez mil guaranis.\" Há preço: é a moeda.\n\"Bebi erva-mate com água fervida.\" Água quente: mate, não tereré.\n\"O rio da usina feita com a Argentina.\" A usina é Yacyretá: rio Paraná.",
+ "pedido": "Qual das três respostas está certa?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"fato_do_paraguai\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "fato_do_paraguai",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "fato_do_paraguai": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Como se chamam as partes em que o Paraguai se divide?\n1) estados\n2) departamentos\n3) províncias",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de los vecinos del Paraguay habla portugués?\n1) Bolivia\n2) Brasil\n3) Argentina",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Qual destes NÃO é vizinho do Paraguai?\n1) Brasil\n2) Argentina\n3) Uruguai",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "O motorista saiu de Foz do Iguaçu e atravessou a Ponte da Amizade. Onde ele está agora?\n1) Encarnación\n2) Ciudad del Este\n3) Assunção",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "En la bandera paraguaya, ¿qué color está en la franja del medio?\n1) el blanco\n2) el azul\n3) el rojo",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Vivo en Posadas, crucé el puente y ya estoy en el Paraguay. ¿En qué ciudad?\n1) en Encarnación\n2) en Ciudad del Este\n3) en Asunción",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Em que mês o Paraguai comemora a sua independência?\n1) julho\n2) setembro\n3) maio",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Que rio divide o Paraguai em duas grandes partes?\n1) o rio Paraguai\n2) o rio Pilcomayo\n3) o rio Paraná",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿Con qué país une al Paraguay el Puente de la Amistad?\n1) con Argentina\n2) con Brasil\n3) con Bolivia",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "¿Cómo llega al mar un barco que sale de Asunción?\n1) por la costa paraguaya\n2) bajando por los ríos\n3) cruzando el Chaco",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Fino, redondo, de amido e queijo, saiu agora da frigideira. O que é?\n1) mbejú\n2) vori vori\n3) sopa paraguaya",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Saindo de Assunção sempre para o leste, em que país vizinho se entra?\n1) na Bolívia\n2) no Brasil\n3) no Chile",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Quais são as cores da bandeira paraguaia?\n1) vermelho, amarelo e verde\n2) vermelho, branco e azul\n3) verde, amarelo e azul",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "¿De qué es la harina de la sopa paraguaya?\n1) de maíz\n2) de arroz\n3) de trigo",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿En qué región está la capital del Paraguay?\n1) en la Oriental\n2) en la costa\n3) en el Chaco",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Tarde quente, erva-mate na guampa e jarra com gelo. Que bebida é?\n1) cocido\n2) mate\n3) tereré",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas NO es líquida, aunque el nombre engañe?\n1) el cocido\n2) la sopa paraguaya\n3) el vori vori",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Una clienta dice: \"de camino compré chipa\". ¿Qué compró?\n1) una bebida\n2) una tela\n3) un pan",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Bolo salgado com milho fresco, e não com farinha. Qual é o nome?\n1) chipa guasu\n2) mbejú\n3) sopa paraguaya",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿A orillas de qué río está Asunción?\n1) del Paraná\n2) del Pilcomayo\n3) del Paraguay",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Qué puede querer decir la palabra \"guaraní\"?\n1) solo una lengua\n2) solo una moneda\n3) una lengua o una moneda",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la moneda del Paraguay?\n1) el guaraní\n2) el real\n3) el peso",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Itaipú y Yacyretá están sobre el mismo río. ¿Cuál?\n1) el Pilcomayo\n2) el Paraná\n3) el Paraguay",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Em que lugar da América do Sul fica o Paraguai?\n1) na ponta sul\n2) no centro\n3) na costa oeste",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Um turista quer conhecer a capital do Paraguai. Para que cidade ele vai?\n1) Assunção\n2) Ciudad del Este\n3) Encarnación",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Un camión sale del Paraguay por Encarnación y cruza el puente. ¿A qué país entra?\n1) al Brasil\n2) a Bolivia\n3) a la Argentina",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Además del queso, ¿qué tienen en común la chipa y el mbejú?\n1) la harina de trigo\n2) el almidón de mandioca\n3) el choclo fresco",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Qual destas frases sobre o rio Paraguai está certa?\n1) ele passa pela capital\n2) ele fica todo na Argentina\n3) ele termina no Pilcomayo",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Mi abuela teje un encaje fino que parece una telaraña. ¿Cómo se llama?\n1) tereré\n2) mbejú\n3) ñandutí",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Con cuántos países limita el Paraguay?\n1) con cuatro\n2) con tres\n3) con dos",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "¿Cómo es la mayor parte del Chaco paraguayo?\n1) una playa de mar\n2) montañosa y con nieve\n3) plana y con poca gente",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Un cartel dice \"G$ 15.000\". ¿En qué moneda está el precio?\n1) en pesos\n2) en dólares\n3) en guaraníes",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Quais são as duas línguas oficiais do Paraguai?\n1) espanhol e guarani\n2) guarani e português\n3) espanhol e português",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Na feira, a senhora disse: \"são vinte mil guaranis\". O que é \"guaranis\" aqui?\n1) uma comida\n2) uma língua\n3) dinheiro",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Na beira do Chaco, o rio Pilcomayo separa o Paraguai de qual país?\n1) do Brasil\n2) do Uruguai\n3) da Argentina",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Que rio passa entre Ciudad del Este e Foz do Iguaçu?\n1) o Pilcomayo\n2) o Paraguai\n3) o Paraná",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas frases es verdadera?\n1) El Paraguay limita con Chile.\n2) El Paraguay no tiene mar.\n3) La capital es Encarnación.",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Las dos bebidas llevan yerba mate. ¿Qué separa al tereré del mate?\n1) el tipo de planta\n2) la hora en que se toma\n3) la temperatura del agua",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿En qué año se independizó el Paraguay?\n1) en 1500\n2) en 1811\n3) en 1950",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "En el desayuno me sirvieron una taza caliente de yerba tostada con azúcar. ¿Qué tomé?\n1) cocido\n2) tereré\n3) vori vori",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas frases es FALSA?\n1) El mate lleva agua con hielo.\n2) El vori vori es un caldo.\n3) La chipa lleva queso.",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Quem está em Encarnación e olha para a outra margem do rio vê uma cidade de que país?\n1) da Argentina\n2) da Bolívia\n3) do Brasil",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿En qué río termina el río Paraguay?\n1) en el Pilcomayo\n2) en el Amazonas\n3) en el Paraná",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Para pasar de la Región Oriental al Chaco, ¿qué río se cruza?\n1) el Amazonas\n2) el Paraná\n3) el Paraguay",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Además del español, ¿qué lengua es oficial en todo el Paraguay?\n1) el guaraní\n2) el portugués\n3) el quechua",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Terra plana e seca, a oeste, com pouca gente. Que parte do Paraguai é essa?\n1) o litoral\n2) a Região Oriental\n3) o Chaco",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Quero um caldo de verdade, com bolinhas de milho e queijo. O que eu peço?\n1) sopa paraguaya\n2) chipa guasu\n3) vori vori",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Dá para tomar banho de mar dentro do Paraguai?\n1) não, o país não tem mar\n2) sim, na costa do Chaco\n3) sim, perto de Encarnación",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas comidas se hace en la sartén?\n1) la sopa paraguaya\n2) el mbejú\n3) la chipa guasu",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Qual destes países faz fronteira com o Paraguai?\n1) Peru\n2) Bolívia\n3) Chile",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "O Paraguai fez a usina de Itaipu junto com que país?\n1) a Argentina\n2) o Brasil\n3) a Bolívia",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "¿Qué días de mayo son los de la independencia paraguaya?\n1) el 14 y el 15\n2) el 1 y el 2\n3) el 24 y el 25",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Que ingrediente forma a massa da chipa?\n1) arroz moído\n2) amido de mandioca\n3) farinha de trigo",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "Un departamento paraguayo es una parte del país. ¿A qué se parece en Brasil?\n1) a una calle\n2) a un barrio\n3) a un estado",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Qual vizinho fica a noroeste do Paraguai?\n1) a Argentina\n2) o Brasil\n3) a Bolívia",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas tres lleva queso?\n1) el cocido\n2) la chipa\n3) el tereré",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "\"Lá em casa, meu avô conversa só em guarani.\" O que é \"guarani\" aqui?\n1) uma língua\n2) uma comida\n3) dinheiro",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Antes de ser independente, o Paraguai era governado por qual país?\n1) Portugal\n2) Inglaterra\n3) Espanha",
+   "gabarito": {
+    "fato_do_paraguai": "3"
+   }
+  },
+  {
+   "frase": "Em que parte do país mora quase toda a população paraguaia?\n1) na Região Oriental\n2) no Chaco\n3) no litoral",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "¿Qué instrumento es símbolo de la música paraguaya?\n1) el arpa\n2) la trompeta\n3) el piano",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "Chegou à mesa uma sopa paraguaya. O que está no prato?\n1) um caldo quente\n2) um bolo salgado\n3) um doce gelado",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  },
+  {
+   "frase": "O que é o ñandutí?\n1) uma renda\n2) uma sobremesa\n3) um peixe",
+   "gabarito": {
+    "fato_do_paraguai": "1"
+   }
+  },
+  {
+   "frase": "A usina de Yacyretá é do Paraguai e de qual vizinho?\n1) da Bolívia\n2) da Argentina\n3) do Brasil",
+   "gabarito": {
+    "fato_do_paraguai": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 210
+}

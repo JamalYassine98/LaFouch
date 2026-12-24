@@ -25,3 +25,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24x: a 2a leva: sentimentos e convivencia 5 aulas
 - 2026-12-24y: a 2a leva: computador e celular 5 e marketing 6 aulas
 - 2026-12-24z: os dias da semana, com a calculadora
+- 2026-12-24za: a 2a leva: o Paraguai e o mundo 5 e cuidar dos dados 4 aulas
