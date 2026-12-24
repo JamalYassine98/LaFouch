@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Escola da Stella: corrigir o que voltou da prova (32 situacoes, verbo pt, adjetivo es, pronome es) | work/stella/escola/intelecto/folha, work/stella/escola/intelecto/base |
 
 ## Fila
 

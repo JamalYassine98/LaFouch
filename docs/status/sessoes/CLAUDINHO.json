@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Escola da Stella: corrigir o que voltou da prova (32 situacoes, verbo pt, adjetivo es, pronome es)",
+ "arquivos": [
+  "work/stella/escola/intelecto/folha",
+  "work/stella/escola/intelecto/base"
+ ],
  "ultimas": [
   {
    "t": 1798107577.3784478,
