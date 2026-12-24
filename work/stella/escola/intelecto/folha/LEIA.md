@@ -1,0 +1,4 @@
+# O que vai para a FOLHA da Stella
+Cada pasta (a data) = uma leva: `*.jsonl` são situações de conversa (o formato da colheita) e `<matéria>/<nome>.json` são aulas. O caminho é o do desenho `work/esbocos/colheita-fila-de-entrada`: folha → limpeza (sai o que a memória já tem) → professor → escola (a prova) → memória. NÃO pôr em `colheita/`: o que cai lá entra direto na memória, sem prova.
+No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/intelecto/folha/<data> [estuda]` (com cópia da memória antes).
+- 2026-12-24: 412 situações novas com palavras que a memória não tinha (as listas de frequência do `wordfreq` menos o vocabulário das fichas) e 15 aulas (português 08–12, espanhol 03–10, vocabulário 01–02).

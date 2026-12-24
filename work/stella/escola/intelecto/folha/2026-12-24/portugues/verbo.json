@@ -1,0 +1,716 @@
+{
+ "_sobre": "Fonte: Nomenclatura Gramatical Brasileira (Portaria MEC 36/1959: o verbo entre as dez classes; modos, tempos e formas nominais) e a definicao tradicional da gramatica normativa (Bechara). Escrito pelo professor sem abrir o texto original nesta noite: conferir antes de valer.",
+ "aula": "o verbo",
+ "livro": "O VERBO\nVerbo é a palavra que diz o que alguém faz, o que acontece ou como alguém está, e que muda conforme quem faz e quando faz.\nO verbo muda de forma: \"eu vendo\", \"ela vende\", \"nós vendemos\", \"eles venderam\". Nenhuma outra classe muda assim. Esse é o jeito mais seguro de achar o verbo: troque quem faz (\"eu\", \"ela\", \"eles\") ou quando faz (\"ontem\", \"amanhã\") e veja qual palavra teve de mudar.\nVeja cada caso em frases:\n- o que alguém faz: \"a costureira mede o tecido\": o verbo é \"mede\". Com \"eles\", fica \"medem\": mudou, então é verbo.\n- o que acontece: \"choveu cedo\": o verbo é \"choveu\".\n- como alguém é ou está: \"o café é forte\": o verbo é \"é\". \"a porta está aberta\": \"está\". Verbos pequenos também são verbos: é, está, foi, são, tem, há.\n- o verbo sozinho, sem dizer quem: \"cheguei\": o verbo é \"cheguei\"; a própria palavra já mostra que sou eu.\n- o pedido ou a ordem: \"fecha a janela\": o verbo é \"fecha\".\n- a forma que termina em -r (o nome do verbo): \"é bom viajar\": os verbos são \"é\" e \"viajar\".\n- a forma que termina em -ndo: \"o menino corre cantando\": os verbos são \"corre\" e \"cantando\".\n- dois verbos que trabalham juntos: \"vou dormir\": os verbos são \"vou\" e \"dormir\". \"a sopa está fervendo\": \"está\" e \"fervendo\". \"eu queria saber\": \"queria\" e \"saber\". Escreva os dois, na ordem.\n- nenhum: \"bom dia, vizinha\": esta frase não tem verbo. \"que calor hoje\": também não.\nO QUE NÃO É VERBO\n- O substantivo dá nome: em \"a compra foi rápida\", \"compra\" é nome (tem o artigo \"a\" antes) e o verbo é \"foi\". Em \"ela compra pão\", \"compra\" é verbo: com \"eles\", fica \"compram\".\n- O adjetivo diz como é o ser: em \"o pano ficou limpo\", \"limpo\" é adjetivo e o verbo é \"ficou\".\n- O advérbio não muda nunca (ontem, aqui, devagar, não).\n- As palavras que ligam (de, com, para, e, mas) não são verbos.",
+ "pedido": "Quais palavras desta frase são verbos?\nEm \"verbos\": escreva só as palavras que estão escritas na frase e são verbos, na ordem em que aparecem.\nSe a frase não tem nenhum verbo: deixe \"verbos\" vazia e escreva em \"duvida\": não encontrei verbo.\nSe você não sabe dizer se uma palavra da frase é verbo: escreva essa palavra em \"duvida\".\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "verbos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "verbos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o cliente trouxe a receita",
+   "gabarito": {
+    "verbos": [
+     "trouxe"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha filha usa óculos",
+   "gabarito": {
+    "verbos": [
+     "usa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "essa armação é leve",
+   "gabarito": {
+    "verbos": [
+     "é"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês entregam no centro",
+   "gabarito": {
+    "verbos": [
+     "entregam"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "preciso de um estojo",
+   "gabarito": {
+    "verbos": [
+     "preciso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a lente riscou ontem",
+   "gabarito": {
+    "verbos": [
+     "riscou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu quero trocar a cor",
+   "gabarito": {
+    "verbos": [
+     "quero",
+     "trocar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o pedido está pronto",
+   "gabarito": {
+    "verbos": [
+     "está"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vou passar aí mais tarde",
+   "gabarito": {
+    "verbos": [
+     "vou",
+     "passar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "boa tarde, moça",
+   "gabarito": {
+    "verbos": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "a reserva venceu na sexta",
+   "gabarito": {
+    "verbos": [
+     "venceu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele perdeu a haste direita",
+   "gabarito": {
+    "verbos": [
+     "perdeu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estou procurando um presente",
+   "gabarito": {
+    "verbos": [
+     "estou",
+     "procurando"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, abre a tela de vendas",
+   "gabarito": {
+    "verbos": [
+     "abre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nós pagamos em guaranis",
+   "gabarito": {
+    "verbos": [
+     "pagamos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o preço subiu de novo",
+   "gabarito": {
+    "verbos": [
+     "subiu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "gostei muito do modelo redondo",
+   "gabarito": {
+    "verbos": [
+     "gostei"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quanto custa o estojo preto",
+   "gabarito": {
+    "verbos": [
+     "custa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tem desconto para lojista",
+   "gabarito": {
+    "verbos": [
+     "tem"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha mãe enxerga pouco de longe",
+   "gabarito": {
+    "verbos": [
+     "enxerga"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pode embrulhar a caixa",
+   "gabarito": {
+    "verbos": [
+     "pode",
+     "embrulhar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a entrega foi rápida",
+   "gabarito": {
+    "verbos": [
+     "foi"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a promoção terminou",
+   "gabarito": {
+    "verbos": [
+     "terminou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "elas preferem armação fina",
+   "gabarito": {
+    "verbos": [
+     "preferem"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "que lindo esse vinho",
+   "gabarito": {
+    "verbos": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "o espelho caiu e quebrou",
+   "gabarito": {
+    "verbos": [
+     "caiu",
+     "quebrou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu nunca comprei pela internet",
+   "gabarito": {
+    "verbos": [
+     "comprei"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a loja fechou às oito",
+   "gabarito": {
+    "verbos": [
+     "fechou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "queria ver o tartaruga",
+   "gabarito": {
+    "verbos": [
+     "queria",
+     "ver"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "os óculos apertam atrás da orelha",
+   "gabarito": {
+    "verbos": [
+     "apertam"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, confere o câmbio de hoje",
+   "gabarito": {
+    "verbos": [
+     "confere"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "meu marido dirige à noite",
+   "gabarito": {
+    "verbos": [
+     "dirige"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a caixa chegou vazia",
+   "gabarito": {
+    "verbos": [
+     "chegou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "não consigo ler de perto",
+   "gabarito": {
+    "verbos": [
+     "consigo",
+     "ler"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o parafuso sumiu",
+   "gabarito": {
+    "verbos": [
+     "sumiu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "você lembra do meu nome",
+   "gabarito": {
+    "verbos": [
+     "lembra"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "somos três irmãs",
+   "gabarito": {
+    "verbos": [
+     "somos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele está esperando na porta",
+   "gabarito": {
+    "verbos": [
+     "está",
+     "esperando"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a foto saiu escura",
+   "gabarito": {
+    "verbos": [
+     "saiu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "deixei o sinal com a atendente",
+   "gabarito": {
+    "verbos": [
+     "deixei"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "fica bom em rosto redondo",
+   "gabarito": {
+    "verbos": [
+     "fica"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "até amanhã, Luna",
+   "gabarito": {
+    "verbos": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "ontem eles devolveram duas peças",
+   "gabarito": {
+    "verbos": [
+     "devolveram"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a cor desbotou no sol",
+   "gabarito": {
+    "verbos": [
+     "desbotou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu moro longe da loja",
+   "gabarito": {
+    "verbos": [
+     "moro"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "posso pagar metade agora",
+   "gabarito": {
+    "verbos": [
+     "posso",
+     "pagar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "esse modelo existe em azul",
+   "gabarito": {
+    "verbos": [
+     "existe"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o técnico ajustou a ponte",
+   "gabarito": {
+    "verbos": [
+     "ajustou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vamos fazer uma lista nova",
+   "gabarito": {
+    "verbos": [
+     "vamos",
+     "fazer"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a senhora prefere retirar ou receber",
+   "gabarito": {
+    "verbos": [
+     "prefere",
+     "retirar",
+     "receber"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a menina escolheu o rosa",
+   "gabarito": {
+    "verbos": [
+     "escolheu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o vidro embaça no inverno",
+   "gabarito": {
+    "verbos": [
+     "embaça"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu uso só para leitura",
+   "gabarito": {
+    "verbos": [
+     "uso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha tia mandou um áudio",
+   "gabarito": {
+    "verbos": [
+     "mandou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quero cancelar a reserva",
+   "gabarito": {
+    "verbos": [
+     "quero",
+     "cancelar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "oi, tudo certo",
+   "gabarito": {
+    "verbos": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "as peças novas chegam na terça",
+   "gabarito": {
+    "verbos": [
+     "chegam"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o conserto demorou demais",
+   "gabarito": {
+    "verbos": [
+     "demorou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês abrem no feriado",
+   "gabarito": {
+    "verbos": [
+     "abrem"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "essa cor combina com tudo",
+   "gabarito": {
+    "verbos": [
+     "combina"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu estava pensando no preto",
+   "gabarito": {
+    "verbos": [
+     "estava",
+     "pensando"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Semp, prepara o post da semana",
+   "gabarito": {
+    "verbos": [
+     "prepara"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o cartão passou duas vezes",
+   "gabarito": {
+    "verbos": [
+     "passou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela sentou e provou cinco armações",
+   "gabarito": {
+    "verbos": [
+     "sentou",
+     "provou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nenhuma armação serviu nele",
+   "gabarito": {
+    "verbos": [
+     "serviu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha vista cansa rápido",
+   "gabarito": {
+    "verbos": [
+     "cansa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "há peças em oferta",
+   "gabarito": {
+    "verbos": [
+     "há"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu esqueci o número do pedido",
+   "gabarito": {
+    "verbos": [
+     "esqueci"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "dá para gravar o nome",
+   "gabarito": {
+    "verbos": [
+     "dá",
+     "gravar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "que pena, moço",
+   "gabarito": {
+    "verbos": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "o frete ficou caro",
+   "gabarito": {
+    "verbos": [
+     "ficou"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles vendem lente de contato",
+   "gabarito": {
+    "verbos": [
+     "vendem"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a haste machuca aqui",
+   "gabarito": {
+    "verbos": [
+     "machuca"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vim buscar um pacote",
+   "gabarito": {
+    "verbos": [
+     "vim",
+     "buscar"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "os dois custam igual",
+   "gabarito": {
+    "verbos": [
+     "custam"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 8
+}

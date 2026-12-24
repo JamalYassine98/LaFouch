@@ -191,20 +191,30 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
     log('a prova das frases: %d de %d perguntas certas · %d situações passaram · %d voltam · %d leituras' % (R['certas'], R['de'], len(R['entram']), len(R['voltam']), n)); return R
 
 
+LEVA = 40   # as situações são provadas e entram de tantas em tantas: parar no meio (ou o PC cair) não perde o que já passou
+
+
 def _entram_frases(linhas, le, para, log):
-    """as situações da folha: a prova → as que passaram entram JUNTAS na memória (estudo.entra_frases: uma gravação só) e saem da folha; as outras ficam com o que ela errou"""
+    """as situações da folha, de LEVA em LEVA: a prova → as que passaram entram JUNTAS na memória (estudo.entra_frases: uma gravação só) e saem da
+    folha; as outras ficam com o que ela errou → a conta de todas, ou None se mandaram parar no meio (o que já entrou fica)"""
     from intelecto import maior
-    with maior.ligado(log) if le is _le_a_mesa else contextlib.nullcontext(): p = prova_frases(linhas, le, para, log)
-    if p is None: return None
-    r = estudo.entra_frases(p['entram']) if p['entram'] else {}
-    passou = {x['id'] for x in p['entram']}
-    def muda(F):
-        for x in F:
-            if x.get('estado') != 'folha': continue
-            if x.get('id') in passou: x['estado'], x['onde_parou'], x['quando'] = 'feito', 'na memória: passou na prova da frase', time.time(); x.pop('novo', None)
-            elif x.get('id') in p['voltam']: E = p['voltam'][x['id']]; x['onde_parou'] = 'a escola: não reconheceu — %s' % E[0]['disse'][:120]; x['quando'] = time.time(); x['novo'] = dict({k: v for k, v in x['novo'].items() if k != 'lido'}, errou=E)
-        return F
-    estudo.muda(muda); return {'linhas': len(linhas), 'entram': len(passou), 'voltam': len(p['voltam']), 'certas': p['certas'], 'de': p['de'], 'perguntas': p['perguntas'], **{k: r.get(k) for k in ('fichas', 'licoes') if r.get(k) is not None}}
+    T = {'linhas': len(linhas), 'entram': 0, 'voltam': 0, 'certas': 0, 'de': 0, 'perguntas': 0, 'fichas': 0, 'licoes': 0}
+    with maior.ligado(log) if le is _le_a_mesa else contextlib.nullcontext():
+        for a in range(0, len(linhas), LEVA):
+            p = prova_frases(linhas[a:a + LEVA], le, para, log)
+            if p is None: return None
+            r = estudo.entra_frases(p['entram']) if p['entram'] else {}
+            passou = {x['id'] for x in p['entram']}
+            def muda(F):
+                for x in F:
+                    if x.get('estado') != 'folha': continue
+                    if x.get('id') in passou: x['estado'], x['onde_parou'], x['quando'] = 'feito', 'na memória: passou na prova da frase', time.time(); x.pop('novo', None)
+                    elif x.get('id') in p['voltam']: E = p['voltam'][x['id']]; x['onde_parou'] = 'a escola: não reconheceu — %s' % E[0]['disse'][:120]; x['quando'] = time.time(); x['novo'] = dict({k: v for k, v in x['novo'].items() if k != 'lido'}, errou=E)
+                return F
+            estudo.muda(muda)
+            for k, v in (('entram', len(passou)), ('voltam', len(p['voltam'])), ('certas', p['certas']), ('de', p['de']), ('perguntas', p['perguntas']), ('fichas', r.get('fichas') or 0), ('licoes', r.get('licoes') or 0)): T[k] += v
+            log('até aqui: %d de %d provadas · %d na memória' % (min(a + LEVA, len(linhas)), len(linhas), T['entram']))
+    return T
 
 
 def _fala(q): return q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n')[-1][:160]   # a última fala da pergunta: o que se conta a quem lê

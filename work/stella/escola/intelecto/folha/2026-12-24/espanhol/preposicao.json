@@ -1,0 +1,559 @@
+{
+ "_sobre": "RASCUNHO escrito pelo professor na noite de 24/12: nenhuma prova feita ainda. FONTE escolhida: RAE/ASALE, Glosario de términos gramaticales (GTG) e Nueva gramática. FOI LIDO: nada do texto. A busca desta noite só devolveu títulos e endereços (nem resumo); as páginas não foram abertas. Ela só confirma que o verbete existe: https://www.rae.es/gtg/preposición, https://www.rae.es/gtg/término-de-la-preposición e https://www.rae.es/buen-uso-español/las-preposiciones. A definição foi escrita com palavras próprias, do conhecimento do professor: CONFERIR no verbete antes de valer. DECIDIDO PELO PROFESSOR: a lista do livro é a tradicional, escrita de memória. FORA das provas: al e del (preposição + artigo), locuções (cerca de, antes de, a tiempo), \"para que\", \"por qué\", versus, vía, cabe e so. Conferido depois, em 24/12 03:20, no que a busca mostrou do Glosario da RAE: adjetivo, adverbio, conjuncao, preposicao, numeral e pronome pessoal.",
+ "aula": "a preposição (espanhol)",
+ "livro": "LA PREPOSICIÓN\nLa preposición es la palabra que va delante de otra y la une al resto de la frase: lo que viene después depende de ella. Nunca cambia de forma: no tiene femenino ni plural.\nLas preposiciones son una lista corta: a, ante, bajo, con, contra, de, desde, durante, en, entre, hacia, hasta, mediante, para, por, según, sin, sobre, tras. (Cabe y so son antiguas; casi nadie las usa.)\nVea la preposición en frases:\n- \"la silla de Juan\": \"de\" une \"silla\" con \"Juan\".\n- \"fui a Areguá\": \"a\" dice adónde.\n- \"nadamos en el arroyo\": \"en\" dice dónde.\n- \"sopa con queso\": \"con\". \"sopa sin sal\": \"sin\".\n- \"un jarrón para flores\": \"para\" dice el fin.\n- \"pasamos por el puente\": \"por\".\n- \"llovió desde el lunes hasta el jueves\": hay dos, \"desde\" y \"hasta\".\n- \"el barco va hacia la isla\": \"hacia\".\n- \"el mantel está sobre la cama\": \"sobre\". \"el ratón corrió bajo la cama\": \"bajo\".\n- \"un secreto entre amigas\": \"entre\".\n- \"la pelota pegó contra el muro\": \"contra\".\n- \"dormí durante la película\": \"durante\".\n- \"según mi tía, va a nevar\": hay dos, \"según\" y \"a\".\n- \"el policía corrió tras el ladrón\": \"tras\".\n- \"llamé a Pedro\": \"a\" delante de una persona también es preposición.\n- ninguna: \"la maestra corrigió los cuadernos\": ninguna palabra de la lista. \"Rosa, traé las sillas\": tampoco.\nQUÉ NO ES PREPOSICIÓN\n- El artículo (el, la, los, las, un, una) acompaña al sustantivo y cambia de forma. En \"nadamos en el arroyo\", \"el\" es artículo.\n- \"Y\", \"o\", \"pero\" unen dos cosas del mismo peso; lo que sigue no depende de ellas. Se estudian en la próxima lección.\n- \"Sobre\" y \"bajo\" a veces tienen otro oficio: en \"abrí el sobre\", \"sobre\" es una cosa de papel, es sustantivo; en \"un muro bajo\", dice cómo es el muro, es adjetivo.\n- Los adverbios (hoy, aquí, bien) no necesitan nada después; la preposición siempre lleva algo detrás.\n- \"Al\" y \"del\" son una preposición y el artículo \"el\" pegados (a + el, de + el). No se preguntan en esta lección.\nMÉTODO\nRecorra la frase con la lista en la mano, de la primera palabra a la última. Si una palabra está en la lista y une lo que viene detrás, escríbala. No se olvide de las cortas: a, de, en. Puede haber más de una, y la misma puede salir dos veces.",
+ "pedido": "¿Qué palabras de esta frase son preposiciones?\nEn \"preposicoes\": escriba solo las palabras que están escritas en la frase y son preposiciones, en el orden en que aparecen.\nSi la frase no tiene ninguna preposición: deje \"preposicoes\" vacía y escriba en \"duvida\": no encontré preposición.\nSi no sabe decir si una palabra de la frase es preposición: escriba esa palabra en \"duvida\".\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "preposicoes",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "preposicoes": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el armazón es de metal",
+   "gabarito": {
+    "preposicoes": [
+     "de"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "voy a la tienda",
+   "gabarito": {
+    "preposicoes": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero lentes para leer",
+   "gabarito": {
+    "preposicoes": [
+     "para"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pagué con tarjeta",
+   "gabarito": {
+    "preposicoes": [
+     "con"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta salió sin el recibo",
+   "gabarito": {
+    "preposicoes": [
+     "sin"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la funda está en la caja",
+   "gabarito": {
+    "preposicoes": [
+     "en"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan revisó las ventas",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "mandá la foto por correo",
+   "gabarito": {
+    "preposicoes": [
+     "por"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abrimos desde las ocho",
+   "gabarito": {
+    "preposicoes": [
+     "desde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "atendemos hasta las seis",
+   "gabarito": {
+    "preposicoes": [
+     "hasta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el gato duerme bajo la mesa",
+   "gabarito": {
+    "preposicoes": [
+     "bajo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "dejé las llaves sobre el mostrador",
+   "gabarito": {
+    "preposicoes": [
+     "sobre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "elegí entre dos marcos",
+   "gabarito": {
+    "preposicoes": [
+     "entre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos llegaste temprano",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el marco golpeó contra la puerta",
+   "gabarito": {
+    "preposicoes": [
+     "contra"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "camino hacia la plaza",
+   "gabarito": {
+    "preposicoes": [
+     "hacia"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito una bolsa de papel con manija",
+   "gabarito": {
+    "preposicoes": [
+     "de",
+     "con"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la lente azul cuesta más",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "hablé con la vendedora por teléfono",
+   "gabarito": {
+    "preposicoes": [
+     "con",
+     "por"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido viene de Asunción",
+   "gabarito": {
+    "preposicoes": [
+     "de"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no hubo luz durante la tarde",
+   "gabarito": {
+    "preposicoes": [
+     "durante"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "esperame en la esquina",
+   "gabarito": {
+    "preposicoes": [
+     "en"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella usa anteojos desde niña",
+   "gabarito": {
+    "preposicoes": [
+     "desde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compré un regalo para mamá",
+   "gabarito": {
+    "preposicoes": [
+     "para"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el técnico cambió el tornillo",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "según el médico, veo bien",
+   "gabarito": {
+    "preposicoes": [
+     "según"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "viajamos a Encarnación en ómnibus",
+   "gabarito": {
+    "preposicoes": [
+     "a",
+     "en"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la tienda cierra a las siete",
+   "gabarito": {
+    "preposicoes": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quedó una funda sin precio",
+   "gabarito": {
+    "preposicoes": [
+     "sin"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el cartel está sobre la entrada",
+   "gabarito": {
+    "preposicoes": [
+     "sobre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, mostrame los pagos",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "la nena corrió tras el perro",
+   "gabarito": {
+    "preposicoes": [
+     "tras"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "trajimos muestras de Brasil para la vidriera",
+   "gabarito": {
+    "preposicoes": [
+     "de",
+     "para"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la garantía cubre hasta marzo",
+   "gabarito": {
+    "preposicoes": [
+     "hasta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mi vecino compró dos estuches",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "cambié el armazón por otro color",
+   "gabarito": {
+    "preposicoes": [
+     "por"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la discusión entre los socios terminó",
+   "gabarito": {
+    "preposicoes": [
+     "entre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "lavá el cristal con agua tibia",
+   "gabarito": {
+    "preposicoes": [
+     "con"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los precios subieron ayer",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "llamé a mi hermana",
+   "gabarito": {
+    "preposicoes": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "la bolsa es de tela",
+   "gabarito": {
+    "preposicoes": [
+     "de"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "volvé con la receta",
+   "gabarito": {
+    "preposicoes": [
+     "con"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el señor mira hacia la vidriera",
+   "gabarito": {
+    "preposicoes": [
+     "hacia"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vendimos armazones sin marca",
+   "gabarito": {
+    "preposicoes": [
+     "sin"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella eligió el marco redondo",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el paquete sale para Luque",
+   "gabarito": {
+    "preposicoes": [
+     "para"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "dejé el auto bajo un árbol",
+   "gabarito": {
+    "preposicoes": [
+     "bajo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "trabajo en el centro desde enero",
+   "gabarito": {
+    "preposicoes": [
+     "en",
+     "desde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Luna atiende a los clientes",
+   "gabarito": {
+    "preposicoes": [
+     "a"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el espejo chico se cayó",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "pasá por la caja",
+   "gabarito": {
+    "preposicoes": [
+     "por"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "hay descuento hasta el domingo",
+   "gabarito": {
+    "preposicoes": [
+     "hasta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la escalera está contra la pared",
+   "gabarito": {
+    "preposicoes": [
+     "contra"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "perdí un lente durante el viaje",
+   "gabarito": {
+    "preposicoes": [
+     "durante"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la charla sobre cristales empieza hoy",
+   "gabarito": {
+    "preposicoes": [
+     "sobre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vino un señor con un estuche de cuero",
+   "gabarito": {
+    "preposicoes": [
+     "con",
+     "de"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos sabés la respuesta",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el puente está entre las dos lentes",
+   "gabarito": {
+    "preposicoes": [
+     "entre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "manejo de noche sin problemas",
+   "gabarito": {
+    "preposicoes": [
+     "de",
+     "sin"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la foto salió oscura",
+   "gabarito": {
+    "preposicoes": [],
+    "duvida": "*"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 26
+}

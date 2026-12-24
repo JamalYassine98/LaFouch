@@ -1,0 +1,555 @@
+{
+ "_sobre": "RASCUNHO escrito pelo professor na noite de 24/12: nenhuma prova feita ainda. FONTE escolhida: RAE/ASALE, Glosario de términos gramaticales (GTG) e Nueva gramática. FOI LIDO: nada do texto. A busca desta noite só devolveu títulos e endereços (nem resumo); as páginas não foram abertas. Ela só confirma que o verbete existe: https://www.rae.es/gtg/conjunción, https://www.rae.es/gtg/conjunción-coordinante e https://www.rae.es/gtg/conjunción-subordinante. A definição foi escrita com palavras próprias, do conhecimento do professor: CONFERIR no verbete antes de valer. DECIDIDO PELO PROFESSOR: \"porque\", \"aunque\" e \"si\" contam como conjunção; em \"ni... ni\" escrevem-se as duas. FORA das provas: \"que\", cuando/donde/como, mientras, luego, pues, mas, \"sin embargo\", \"para que\", \"así que\", \"sino que\" e o \"y\" dentro de um número. Conferido depois, em 24/12 03:20, no que a busca mostrou do Glosario da RAE: adjetivo, adverbio, conjuncao, preposicao, numeral e pronome pessoal.",
+ "aula": "a conjunção (espanhol)",
+ "livro": "LA CONJUNCIÓN\nLa conjunción es la palabra que une dos palabras o dos partes de la frase. No cambia nunca de forma.\nPuede unir dos cosas del mismo peso (pan y queso) o unir una parte con otra que depende de ella (me abrigo porque hace frío).\nVea cada caso en una frase:\n- sumar: \"sembró maíz y mandioca\": la conjunción es \"y\". Delante de una palabra que empieza con el sonido i, \"y\" se vuelve \"e\": \"aguja e hilo\": \"e\".\n- sumar lo que se niega: \"no come carne ni pescado\": \"ni\". Si sale dos veces, escriba las dos: \"ni canta ni baila\": \"ni\" y \"ni\".\n- elegir: \"té o mate\": \"o\". Delante del sonido o, se vuelve \"u\": \"plata u oro\": \"u\".\n- contrastar: \"el burro es lento pero fuerte\": \"pero\".\n- corregir lo que se negó: \"no fue martes sino jueves\": \"sino\".\n- la causa: \"riego la planta porque está seca\": \"porque\".\n- la condición: \"si nieva, no salgo\": \"si\". También la pregunta indirecta: \"no sé si cantan\": \"si\".\n- el obstáculo que no impide: \"aunque duele, camina\": \"aunque\".\n- entre dos partes con sus propios artículos: \"la luna y las estrellas brillan\": \"y\". Los artículos no molestan: la conjunción está en el medio.\n- dos en la misma frase: \"bailó y cantó, pero se cansó\": \"y\" y \"pero\".\n- ninguna: \"la maestra borró el pizarrón\": ninguna palabra une dos cosas. \"Pedro, regá las plantas\": tampoco.\nQUÉ NO ES CONJUNCIÓN\n- La preposición (a, con, de, en, para, por, sin...) también une, pero lo que sigue depende de ella: \"pan con queso\", \"silla de mimbre\". Ahí no hay conjunción.\n- \"Sí\" con tilde afirma y es adverbio; \"si\" sin tilde pone una condición y es conjunción.\n- \"Por\" sola es preposición; \"porque\", en una sola palabra, es conjunción.\n- El artículo, el sustantivo, el adjetivo y el número no unen partes de la frase.\n- Las palabras que dicen cuándo, dónde o cómo (hoy, después, bien) son adverbios.\nMÉTODO\nBusque dos cosas o dos acciones en la frase y mire qué palabra las une. Recorra esta lista: y, e, ni, o, u, pero, sino, porque, si, aunque. La lengua tiene otras conjunciones, pero en esta lección solo se preguntan estas. No responda que no hay ninguna sin haber buscado las de una sola letra.",
+ "pedido": "¿Qué palabras de esta frase son conjunciones?\nEn \"conjuncoes\": escriba solo las palabras que están escritas en la frase y son conjunciones, en el orden en que aparecen.\nSi la frase no tiene ninguna conjunción: deje \"conjuncoes\" vacía y escriba en \"duvida\": no encontré conjunción.\nSi no sabe decir si una palabra de la frase es conjunción: escriba esa palabra en \"duvida\".\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conjuncoes",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conjuncoes": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "compré lentes y una funda",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "querés el negro o el azul",
+   "gabarito": {
+    "conjuncoes": [
+     "o"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "es lindo pero caro",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no vino porque llovió",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "si pagás hoy, hay descuento",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "aunque es tarde, te atiendo",
+   "gabarito": {
+    "conjuncoes": [
+     "aunque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la vendedora guardó el armazón en la caja",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "no trajo la receta ni el recibo",
+   "gabarito": {
+    "conjuncoes": [
+     "ni"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el marco no es rojo sino marrón",
+   "gabarito": {
+    "conjuncoes": [
+     "sino"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vinieron Marta e Inés",
+   "gabarito": {
+    "conjuncoes": [
+     "e"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quedan siete u ocho modelos",
+   "gabarito": {
+    "conjuncoes": [
+     "u"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llamé pero nadie contestó",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el técnico limpió y ajustó las patillas",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero cristales para la computadora",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "avisame si llega el paquete",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "cerramos temprano porque es feriado",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pagá con tarjeta o con efectivo",
+   "gabarito": {
+    "conjuncoes": [
+     "o"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me gusta aunque pesa mucho",
+   "gabarito": {
+    "conjuncoes": [
+     "aunque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el estuche de cuero cuesta más",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "ni el padre ni la madre usan anteojos",
+   "gabarito": {
+    "conjuncoes": [
+     "ni",
+     "ni"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abrí la puerta y entré",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "es viejo pero funciona",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, cerrá la caja del día",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "no quiero dos sino tres",
+   "gabarito": {
+    "conjuncoes": [
+     "sino"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la tienda es chica y linda",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compro hoy si me hacés precio",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la nena lloró porque perdió su muñeca",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "puede ser redondo u ovalado",
+   "gabarito": {
+    "conjuncoes": [
+     "u"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella volvió ayer con su marido",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "probé tres marcos y elegí el verde, pero era caro",
+   "gabarito": {
+    "conjuncoes": [
+     "y",
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "hablan español e inglés",
+   "gabarito": {
+    "conjuncoes": [
+     "e"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no llamó ni escribió",
+   "gabarito": {
+    "conjuncoes": [
+     "ni"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "te espero aunque llueva",
+   "gabarito": {
+    "conjuncoes": [
+     "aunque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mandá la foto o pasá por la tienda",
+   "gabarito": {
+    "conjuncoes": [
+     "o"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los armazones llegaron desde Italia",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "si no te gusta, lo cambiamos",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos elegís el color y yo preparo la caja",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el lente se rayó porque cayó al piso",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la promo termina el domingo",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "pesa poco pero aprieta",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "traé la receta y el documento",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "es barato pero frágil",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "prefiere metal o plástico",
+   "gabarito": {
+    "conjuncoes": [
+     "o"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el cliente espera en la puerta",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "no compré porque estaba cerrado",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "si venís mañana, te muestro más modelos",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no habla portugués ni francés",
+   "gabarito": {
+    "conjuncoes": [
+     "ni"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me lo llevo aunque es caro",
+   "gabarito": {
+    "conjuncoes": [
+     "aunque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido sale para Caacupé",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "no busco gafas sino lupas",
+   "gabarito": {
+    "conjuncoes": [
+     "sino"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "conocí a Raúl e Isabel",
+   "gabarito": {
+    "conjuncoes": [
+     "e"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "trae diez u once cajas",
+   "gabarito": {
+    "conjuncoes": [
+     "u"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "revisé el stock y pedí más fundas",
+   "gabarito": {
+    "conjuncoes": [
+     "y"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la lente es fina pero resistente",
+   "gabarito": {
+    "conjuncoes": [
+     "pero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Semp preparó la foto de la vidriera",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "llamame si tenés dudas",
+   "gabarito": {
+    "conjuncoes": [
+     "si"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "cerrá la ventana porque hace frío",
+   "gabarito": {
+    "conjuncoes": [
+     "porque"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ni Carlos ni Rosa vinieron",
+   "gabarito": {
+    "conjuncoes": [
+     "ni",
+     "ni"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el espejo está sobre la mesa",
+   "gabarito": {
+    "conjuncoes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "pasá hoy o escribinos",
+   "gabarito": {
+    "conjuncoes": [
+     "o"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 27
+}

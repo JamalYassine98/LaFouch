@@ -1,0 +1,560 @@
+{
+ "_materia": "O sentido das palavras\n11\n",
+ "_sobre": "Escrito pelo professor na noite de 24/12, RASCUNHO: nenhuma prova feita ainda com a Stella. Pares de palavras parecidas e escolha pelo sentido, escritos de memoria. A busca na internet desta noite devolveu so titulos e enderecos (Priberam, Dicio, Infopedia e outros apareceram na lista), sem texto: NENHUM verbete foi lido, nem em resumo. Conferir os pares no dicionario antes de valer como fonte. Decisoes do professor: em cada pergunta as duas palavras erradas deixam a frase falsa, contraditoria ou sem sentido; frases em que duas palavras podiam servir (por exemplo demorar/durar, olhar/ver, escutar/ouvir) ficaram fora. \"Retificar\" e \"ratificar\", \"iminente\" e \"eminente\", \"seccao, sessao e cessao\" seguem a distincao tradicional dos dicionarios.",
+ "aula": "a palavra mais exata",
+ "livro": "A PALAVRA MAIS EXATA\nMuitas palavras são parecidas, mas em cada lugar só uma diz exatamente o que se quer. Escolher bem é o que deixa a fala precisa e bonita.\nCOMO ESCOLHER\n1. Leia a frase inteira e diga para você mesmo o que ela quer contar.\n2. Ache a pista: a palavra ou o pedaço que só combina com uma das opções. Em \"o piso está ____ de cera, cuidado para não cair\", a pista é \"não cair\": escorregadio, e não áspero.\n3. Ponha cada uma das três no espaço e leia. Duas vão deixar a frase falsa, contrária ou sem sentido.\n4. Cuidado com o contrário: subir e descer, antes e depois. As duas falam da mesma coisa, mas só uma concorda com a pista.\nPALAVRAS QUE SE PARECEM NO SOM OU NA ESCRITA\n- conserto (arrumar o que quebrou) e concerto (música ao vivo): \"conserto do rádio\", \"concerto de piano\".\n- comprimento (medida) e cumprimento (saudação): \"o comprimento do tapete\", \"um cumprimento com a mão\".\n- acento (sinal na letra) e assento (lugar de sentar): \"acento agudo\", \"assento do trem\".\n- descrição (dizer como é) e discrição (agir sem chamar atenção): \"a descrição da casa\", \"falou com discrição\".\n- tráfego (movimento de veículos) e tráfico (comércio proibido).\n- seção (parte de uma loja ou de um texto), sessão (tempo de um encontro, um filme, uma consulta) e cessão (ato de ceder): \"a seção de brinquedos\", \"a sessão de fotos\", \"a cessão do terreno\".\n- absorver (sugar, puxar para dentro) e absolver (declarar sem culpa): \"o pano absorve\", \"o tribunal absolve\".\n- iminente (que está para acontecer) e eminente (muito importante): \"perigo iminente\", \"professora eminente\".\n- retificar (corrigir) e ratificar (confirmar): \"retifique o erro\", \"ratifique o acordo\".\n- emergir (subir para fora da água) e imergir (mergulhar).\n- receitar (o médico indica um remédio) e recitar (dizer um poema em voz alta).\n- coincidência (acaso), concorrência (disputa) e competência (capacidade de fazer bem).\nPALAVRAS DA MESMA FAMÍLIA DE IDEIAS\n- adiar é passar para depois; antecipar é passar para antes; cancelar é desistir de vez.\n- emprestar é ceder por um tempo; vender é ceder por dinheiro.\n- trocar é dar um e receber outro; devolver é entregar de volta.\n- opaco não deixa ver através; transparente deixa ver tudo.\n- derramar é o líquido cair para fora; secar é o líquido sumir.\nA REGRA DE OURO\nNão escolha a palavra mais difícil nem a mais bonita: escolha a que a frase pede. Se você consegue apontar a pista, está certo.",
+ "pedido": "Qual das três palavras completa a frase no lugar de ____ ?\nEm \"palavra\": escreva o número da única que serve: 1, 2 ou 3.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "palavra",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "palavra": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Frase: Ela treinou muitos anos e hoje é bem ____ no que faz.\n[1] inexperiente\n[2] experiente\n[3] desastrada",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Esse quadro é ____: o pintor nunca fez outro igual.\n[1] repetido\n[2] comum\n[3] único",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A esponja ____ a água da pia.\n[1] abrevia\n[2] absorve\n[3] absolve",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ele me ____ o guarda-chuva, e amanhã eu devolvo.\n[1] emprestou\n[2] vendeu\n[3] escondeu",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ele entrou e fez um ____ educado com a cabeça.\n[1] comprimento\n[2] documento\n[3] cumprimento",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A sopa ficou ____ porque esqueci o sal.\n[1] insossa\n[2] apimentada\n[3] salgada",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A luz estava fraca e eu mal conseguia ____ as letras.\n[1] escutar\n[2] enxergar\n[3] cheirar",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Meu cachorro adoeceu e eu o levei ao ____.\n[1] vestiário\n[2] vegetariano\n[3] veterinário",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Os estojos ficam na ____ de acessórios, no fundo da loja.\n[1] sessão\n[2] cessão\n[3] seção",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ela pagou a conta com ____, sem ninguém perceber.\n[1] discussão\n[2] discrição\n[3] descrição",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ela não come carne de nenhum tipo: é ____.\n[1] veterinária\n[2] vegetariana\n[3] voluntária",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Com o ar ligado o dia inteiro, o ____ de energia subiu.\n[1] consolo\n[2] consumo\n[3] conselho",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Perdi a chave de casa e tive de chamar o ____.\n[1] padeiro\n[2] jardineiro\n[3] chaveiro",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O preço é ____: não dá para baixar nem um guarani.\n[1] flexível\n[2] fixo\n[3] negociável",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Não posso ir hoje; vamos ____ a visita para a semana que vem.\n[1] adiar\n[2] antecipar\n[3] apagar",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A sala está ____: não cabe mais ninguém.\n[1] vazia\n[2] lotada\n[3] deserta",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A última ____ do cinema começa às dez.\n[1] sessão\n[2] seção\n[3] cessão",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A banda dá um ____ no teatro às nove.\n[1] acento\n[2] conserto\n[3] concerto",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: ____ os valores: trinta mais sessenta dá noventa.\n[1] Perdi\n[2] Dividi\n[3] Somei",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A palavra \"café\" leva ____ na última letra.\n[1] assento\n[2] acento\n[3] assunto",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Meça o ____ da haste antes de pedir outra.\n[1] sentimento\n[2] cumprimento\n[3] comprimento",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Meu avô junta moedas: já tem uma ____ de trezentas peças.\n[1] correção\n[2] coleção\n[3] colisão",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O diretor já tinha dito sim, e hoje só veio ____ a decisão.\n[1] ratificar\n[2] riscar\n[3] retificar",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O menino mentiu tanto que ninguém mais ____ nele.\n[1] cabe\n[2] confia\n[3] desconfia",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A tempestade é ____: o céu já escureceu e começou a trovejar.\n[1] iminente\n[2] inocente\n[3] eminente",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O doutor Ramos é um cientista ____, respeitado no mundo inteiro.\n[1] eminente\n[2] iniciante\n[3] iminente",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Pela ____ do cliente, a mochila é verde com zíper preto.\n[1] discrição\n[2] descrição\n[3] digestão",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Para abrir a conta, é preciso ____ o formulário com nome e endereço.\n[1] prever\n[2] prender\n[3] preencher",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A chuva foi rápida: ____ só cinco minutos.\n[1] durou\n[2] correu\n[3] pesou",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Fale mais alto, por favor; não consegui ____ o preço.\n[1] ouvir\n[2] enxergar\n[3] provar",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Esse tapete é muito ____: lavei dez vezes e continua igual.\n[1] resistente\n[2] frágil\n[3] delicado",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A camisa encolheu na máquina e agora está ____.\n[1] larga\n[2] folgada\n[3] apertada",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O chá acalma: tomei e fiquei mais ____.\n[1] aflita\n[2] tranquila\n[3] nervosa",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O juiz ____ o réu por falta de provas.\n[1] absolveu\n[2] absorveu\n[3] abasteceu",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O voo das dez agora sai às oito: a companhia ____ a saída.\n[1] cancelou\n[2] adiou\n[3] antecipou",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ninguém mora naquele prédio há anos: ele está ____.\n[1] abandonado\n[2] habitado\n[3] lotado",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O estojo veio com defeito; quero ____ por outro igual.\n[1] torcer\n[2] tossir\n[3] trocar",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A lente está tão suja que preciso de uma flanela para ____.\n[1] limpá-la\n[2] quebrá-la\n[3] perdê-la",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O técnico vai fazer o ____ da haste quebrada.\n[1] conserto\n[2] convite\n[3] concerto",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O elevador parou; vamos ter de subir pela ____.\n[1] vitrine\n[2] gaveta\n[3] escada",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Este ____ do ônibus está livre, pode se sentar.\n[1] acento\n[2] assento\n[3] aumento",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Como é surpresa, embrulhe em papel ____, para não se ver nada.\n[1] translúcido\n[2] transparente\n[3] opaco",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Na ____ entre os dois carros, ninguém se feriu.\n[1] canção\n[2] coleção\n[3] colisão",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Digitei o nome errado e preciso ____ o cadastro.\n[1] festejar\n[2] ratificar\n[3] retificar",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O mergulhador ficou sem ar e teve de ____ depressa.\n[1] mergulhar\n[2] emergir\n[3] imergir",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O café está ____ demais; espere um pouco para não queimar a língua.\n[1] quente\n[2] frio\n[3] gelado",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O ____ de carros fica lento às seis da tarde.\n[1] tropeço\n[2] tráfego\n[3] tráfico",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O copo encheu demais e a água ____ na toalha.\n[1] ferveu\n[2] derramou\n[3] secou",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Por favor, guarde segredo e não ____ a surpresa a ninguém.\n[1] revele\n[2] esconda\n[3] agradeça",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Desisti da viagem e mandei ____ as passagens.\n[1] cancelar\n[2] colorir\n[3] comemorar",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Frase: A rua é muito ____: durmo com tampões nos ouvidos.\n[1] silenciosa\n[2] barulhenta\n[3] calma",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O rádio está baixo; aumente o ____.\n[1] volume\n[2] preço\n[3] peso",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Dirija com ____, porque a pista está molhada.\n[1] pressa\n[2] raiva\n[3] cuidado",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A terapeuta marcou a próxima ____ para quinta às três.\n[1] cessão\n[2] seção\n[3] sessão",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O leite estragou: está com gosto ____.\n[1] ótimo\n[2] azedo\n[3] fresco",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A calça arrastava no chão, e a costureira diminuiu o ____.\n[1] casamento\n[2] cumprimento\n[3] comprimento",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Faltam documentos: o cadastro está ____.\n[1] concluído\n[2] incompleto\n[3] completo",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Compre o queijo na ____ de frios do mercado.\n[1] seção\n[2] sessão\n[3] cessão",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Meu tio perdeu o avião porque chegou ____ ao aeroporto.\n[1] atrasado\n[2] cedo\n[3] adiantado",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Esqueci a senha e não consigo ____ no sistema.\n[1] nadar\n[2] entrar\n[3] chover",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O ator subiu ao palco e ____ um poema de memória.\n[1] recortou\n[2] receitou\n[3] recitou",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Ela plantou rosas, e agora o ____ está florido.\n[1] elevador\n[2] asfalto\n[3] jardim",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O corte foi ____: nem precisou de pontos.\n[1] superficial\n[2] profundo\n[3] grave",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Que ____! Nascemos no mesmo dia e na mesma cidade.\n[1] competência\n[2] concorrência\n[3] coincidência",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Choveu muito, e o casamento de sábado foi ____ para o domingo.\n[1] apagado\n[2] antecipado\n[3] adiado",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O médico ____ um xarope para a tosse.\n[1] recitou\n[2] receitou\n[3] resistiu",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O pianista ensaiou o mês inteiro para o ____ de domingo.\n[1] concerto\n[2] conserto\n[3] cadastro",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Abriram cinco farmácias na mesma rua, e a ____ derrubou os preços.\n[1] coincidência\n[2] concorrência\n[3] consciência",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Escreva \"você\" com ____ circunflexo.\n[1] acento\n[2] assalto\n[3] assento",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O guarda desviou o ____ por causa do acidente na avenida.\n[1] tráfego\n[2] tráfico\n[3] trigo",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O pão acabou de sair do forno: está ____.\n[1] congelado\n[2] quentinho\n[3] mofado",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A mala é tão ____ que precisei de ajuda para levantar.\n[1] pesada\n[2] vazia\n[3] leve",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: A rainha tem um ____ reservado na primeira fila.\n[1] acento\n[2] assento\n[3] assunto",
+   "gabarito": {
+    "palavra": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: Pode me ____ uma caneta? Já devolvo.\n[1] emprestar\n[2] quebrar\n[3] vender",
+   "gabarito": {
+    "palavra": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Frase: O algodão ____ o suor e deixa a pele seca.\n[1] absolve\n[2] abençoa\n[3] absorve",
+   "gabarito": {
+    "palavra": "3",
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 2
+}

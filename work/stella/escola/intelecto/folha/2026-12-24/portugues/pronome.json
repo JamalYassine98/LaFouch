@@ -1,0 +1,701 @@
+{
+ "_sobre": "Escrito pelo professor na noite de 24/12, RASCUNHO: nenhuma prova feita ainda com a Stella. Nomes e tipos: Nomenclatura Gramatical Brasileira (Portaria MEC 36/1959: pronome pessoal, possessivo, demonstrativo, indefinido, interrogativo, relativo) e a definicao tradicional da gramatica normativa (Bechara), escritos de memoria. A busca na internet desta noite devolveu so titulos e enderecos de paginas, sem texto: NENHUMA pagina foi lida, nem em resumo. Decisoes do professor: em \"o senhor / a senhora\" a resposta e so \"senhor / senhora\" (o artigo fica fora), dito no livro; ficaram FORA das provas os casos discutiveis: que, quem, qual, quanto, se, nos, o/a no lugar do nome, a gente, dele/dela, neste/disso (preposicao junta), muito/pouco/varios/mais, mesmo, proprio, certo. O \"*\" em \"duvida\" (frase sem pronome) segue a aula do verbo: basta dizer algo.",
+ "aula": "o pronome",
+ "livro": "O PRONOME\nPronome é a palavra que fica no lugar do nome (\"ela\" no lugar de \"Marta\") ou que acompanha o nome para mostrar de quem é, qual é ou se é um, todos ou nenhum (\"minha chave\", \"aquela chave\", \"nenhuma chave\").\nVeja cada tipo em frases:\n- PESSOAIS, as pessoas da conversa: eu, tu, ele, ela, nós, eles, elas. \"eu fechei o portão\": o pronome é \"eu\". \"nós jantamos cedo\": \"nós\".\n- PESSOAIS com outra forma: me, te, lhe, mim, comigo, conosco. \"o vizinho me chamou\": o pronome é \"me\". \"sobrou bolo para mim\": \"mim\". \"a tia lhe ensinou crochê\": \"lhe\". \"vem comigo ao parque\": \"comigo\".\n- DE TRATAMENTO, o jeito de chamar a pessoa com quem se fala: você, vocês, senhor, senhora. \"você dormiu pouco\": o pronome é \"você\". \"o senhor conhece Assunção\": escreva só \"senhor\", sem o artigo.\n- POSSESSIVOS, de quem é: meu, minha, teu, tua, seu, sua, nosso, nossa e os plurais. \"a minha chave caiu\": o pronome é \"minha\". \"nosso quintal é grande\": \"nosso\".\n- DEMONSTRATIVOS, qual é: este, esta, isto, esse, essa, isso, aquele, aquela, aquilo e os plurais. \"esta rua é calma\": o pronome é \"esta\". \"aquele ônibus parou\": \"aquele\". \"isso parece fácil\": \"isso\".\n- INDEFINIDOS, falam sem dizer exatamente quem ou quantos: alguém, ninguém, algo, tudo, nada, cada, qualquer, algum, nenhum, todo, outro, com os femininos e plurais. \"alguém bateu no portão\": o pronome é \"alguém\". \"cada aluno leu uma página\": \"cada\". \"tudo secou\": \"tudo\". \"outra janela abriu\": \"outra\".\nDois ou mais na mesma frase: escreva todos, na ordem.\n- \"eu perdi minha chave\": os pronomes são \"eu\" e \"minha\".\n- \"ela guardou tudo para mim\": \"ela\", \"tudo\" e \"mim\".\nNenhum:\n- \"o ônibus parou na esquina\": esta frase não tem pronome.\n- \"fechei o portão\": também não tem. Pela forma do verbo se sabe que fui eu, mas a palavra \"eu\" não está escrita. Só vale o que está escrito.\n- \"Rafa, rega a horta\": não tem; \"Rafa\" é nome.\nO QUE NÃO É PRONOME\n- O substantivo dá o nome (chave, vizinho, Marta).\n- O artigo só vem antes do nome (o, a, os, as, um, uma): em \"o meu casaco\", \"o\" é artigo e \"meu\" é pronome.\n- O adjetivo diz como é (grande, azul). O numeral conta (dois, dez).\n- O advérbio diz onde, quando ou como (aqui, ali, ontem, bem).\nAs palavras \"que\", \"quem\", \"qual\" e \"quanto\" ficam para outra aula e não aparecem nas perguntas desta.\nDica: leia palavra por palavra e pergunte: ela está no lugar de um nome, ou diz de quem é, qual é, ou fala de alguém sem dizer quem? Se sim, é pronome.",
+ "pedido": "Quais palavras desta frase são pronomes?\nEm \"pronomes\": escreva só as palavras que estão escritas na frase e são pronomes, na ordem em que aparecem.\nSe a frase não tem nenhum pronome: deixe \"pronomes\" vazia e escreva em \"duvida\": não encontrei pronome.\nSe você não sabe dizer se uma palavra da frase é pronome: escreva essa palavra em \"duvida\".\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pronomes",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pronomes": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "eu prefiro lente fina",
+   "gabarito": {
+    "pronomes": [
+     "eu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o meu estojo rasgou",
+   "gabarito": {
+    "pronomes": [
+     "meu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "alguém esqueceu um guarda-chuva na loja",
+   "gabarito": {
+    "pronomes": [
+     "alguém"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "essa cor ficou linda",
+   "gabarito": {
+    "pronomes": [
+     "essa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a senhora quer água",
+   "gabarito": {
+    "pronomes": [
+     "senhora"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o técnico lixou a haste",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "ela comprou nossa última peça",
+   "gabarito": {
+    "pronomes": [
+     "ela",
+     "nossa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ninguém atendeu o telefone",
+   "gabarito": {
+    "pronomes": [
+     "ninguém"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "você tem troco para cem",
+   "gabarito": {
+    "pronomes": [
+     "você"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "este parafuso está frouxo",
+   "gabarito": {
+    "pronomes": [
+     "este"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me mostra a vitrine de cima",
+   "gabarito": {
+    "pronomes": [
+     "me"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tudo chegou inteiro",
+   "gabarito": {
+    "pronomes": [
+     "tudo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles pagaram com cartão",
+   "gabarito": {
+    "pronomes": [
+     "eles"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "aquele modelo saiu de linha",
+   "gabarito": {
+    "pronomes": [
+     "aquele"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha sogra enxerga bem",
+   "gabarito": {
+    "pronomes": [
+     "minha"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nenhuma haste serviu em mim",
+   "gabarito": {
+    "pronomes": [
+     "nenhuma",
+     "mim"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o vidro secou depressa",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "o senhor pode sentar",
+   "gabarito": {
+    "pronomes": [
+     "senhor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "cada armação tem um número",
+   "gabarito": {
+    "pronomes": [
+     "cada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nós abrimos aos domingos",
+   "gabarito": {
+    "pronomes": [
+     "nós"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "isso não é arranhão",
+   "gabarito": {
+    "pronomes": [
+     "isso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele deixou o recibo comigo",
+   "gabarito": {
+    "pronomes": [
+     "ele",
+     "comigo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "seu pedido está pronto",
+   "gabarito": {
+    "pronomes": [
+     "seu"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês consertam relógio",
+   "gabarito": {
+    "pronomes": [
+     "vocês"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o outro par ficou em casa",
+   "gabarito": {
+    "pronomes": [
+     "outro"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, soma as vendas de ontem",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "aquilo é uma lupa",
+   "gabarito": {
+    "pronomes": [
+     "aquilo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "algumas lentes riscam fácil",
+   "gabarito": {
+    "pronomes": [
+     "algumas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "elas viajam amanhã",
+   "gabarito": {
+    "pronomes": [
+     "elas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "meu irmão levou esta caixa",
+   "gabarito": {
+    "pronomes": [
+     "meu",
+     "esta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "não sobrou nada na gaveta",
+   "gabarito": {
+    "pronomes": [
+     "nada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a entrega atrasou duas horas",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "eu quero outro estojo",
+   "gabarito": {
+    "pronomes": [
+     "eu",
+     "outro"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "todos os modelos são leves",
+   "gabarito": {
+    "pronomes": [
+     "todos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nosso gerente viajou",
+   "gabarito": {
+    "pronomes": [
+     "nosso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "qualquer estojo cabe na bolsa",
+   "gabarito": {
+    "pronomes": [
+     "qualquer"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o motoboy te ligou",
+   "gabarito": {
+    "pronomes": [
+     "te"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "você viu minha carteira",
+   "gabarito": {
+    "pronomes": [
+     "você",
+     "minha"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, mostra esse pedido",
+   "gabarito": {
+    "pronomes": [
+     "esse"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "boa noite, Lana",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "tua prima passou aqui",
+   "gabarito": {
+    "pronomes": [
+     "tua"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "algo caiu atrás do balcão",
+   "gabarito": {
+    "pronomes": [
+     "algo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela lhe entregou a nota",
+   "gabarito": {
+    "pronomes": [
+     "ela",
+     "lhe"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o espelho grande quebrou na mudança",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "isto serve de presente",
+   "gabarito": {
+    "pronomes": [
+     "isto"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o cliente voltou sem a receita",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "eu falei com aquela vendedora",
+   "gabarito": {
+    "pronomes": [
+     "eu",
+     "aquela"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a loja mandou uma foto para mim",
+   "gabarito": {
+    "pronomes": [
+     "mim"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ninguém mexeu em minhas coisas",
+   "gabarito": {
+    "pronomes": [
+     "ninguém",
+     "minhas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês querem provar estes dois",
+   "gabarito": {
+    "pronomes": [
+     "vocês",
+     "estes"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "ele mora perto do rio",
+   "gabarito": {
+    "pronomes": [
+     "ele"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a nossa vitrine ganhou luz nova",
+   "gabarito": {
+    "pronomes": [
+     "nossa"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "você prefere preto ou marrom",
+   "gabarito": {
+    "pronomes": [
+     "você"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "alguém trocou as etiquetas",
+   "gabarito": {
+    "pronomes": [
+     "alguém"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "aquela caixa está vazia",
+   "gabarito": {
+    "pronomes": [
+     "aquela"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "os clientes chegaram cedo",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "me empresta a caneta",
+   "gabarito": {
+    "pronomes": [
+     "me"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "esses preços subiram",
+   "gabarito": {
+    "pronomes": [
+     "esses"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu guardei tudo no cofre",
+   "gabarito": {
+    "pronomes": [
+     "eu",
+     "tudo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "suas lentes ficam prontas na quinta",
+   "gabarito": {
+    "pronomes": [
+     "suas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o senhor assina no fim da página",
+   "gabarito": {
+    "pronomes": [
+     "senhor"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ninguém reclamou do prazo",
+   "gabarito": {
+    "pronomes": [
+     "ninguém"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Luna, confirma o endereço da entrega",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "elas escolheram cada detalhe",
+   "gabarito": {
+    "pronomes": [
+     "elas",
+     "cada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "isso resolve o problema",
+   "gabarito": {
+    "pronomes": [
+     "isso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "meus filhos adoram azul",
+   "gabarito": {
+    "pronomes": [
+     "meus"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "outra cliente pediu desconto",
+   "gabarito": {
+    "pronomes": [
+     "outra"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nada ficou pendente",
+   "gabarito": {
+    "pronomes": [
+     "nada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o relógio da parede parou",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "nós confiamos em você",
+   "gabarito": {
+    "pronomes": [
+     "nós",
+     "você"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "este frete é grátis",
+   "gabarito": {
+    "pronomes": [
+     "este"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o gerente falou comigo",
+   "gabarito": {
+    "pronomes": [
+     "comigo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "algum parafuso ficou solto",
+   "gabarito": {
+    "pronomes": [
+     "algum"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a senhora conhece minha irmã",
+   "gabarito": {
+    "pronomes": [
+     "senhora",
+     "minha"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a armação dourada vendeu rápido",
+   "gabarito": {
+    "pronomes": [],
+    "duvida": "*"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 10
+}
