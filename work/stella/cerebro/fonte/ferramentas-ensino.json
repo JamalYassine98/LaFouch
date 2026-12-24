@@ -26,7 +26,7 @@
  },
  "memoria": {
   "fez": "Consultou a memória",
-  "nao": "escreve, resume nem junta nada: só ACHA o que já está escrito; o que o PC fez é do andamento",
+  "nao": "escreve, resume, junta nem faz lista nova: só ACHA o que já está escrito; o que o PC fez é de andamento, e o que uma tela aprovada tem é de tela",
   "usa": [
    "o que eu decidi sobre a cor do botão principal?",
    "eu já aprovei o cupom de aniversário?",
@@ -97,7 +97,7 @@
  },
  "andamento": {
   "fez": "Olhou o andamento",
-  "nao": "começa, acelera nem cancela trabalho: só conta o que está rodando e como terminou",
+  "nao": "começa, acelera nem cancela trabalho: só conta o que o PC está rodando e como terminou; o que o Claudinho faz ou mudou no projeto é de mudou_hoje",
   "usa": [
    "ainda falta muito para acabar o que está rodando?",
    "como você foi na última prova?",
@@ -145,7 +145,7 @@
  },
  "mudou_hoje": {
   "fez": "Viu o que mudou hoje",
-  "nao": "publica, desfaz nem explica como o código funciona",
+  "nao": "publica nem desfaz; o que o PC está rodando é de andamento",
   "usa": [
    "o que mudou no projeto hoje?",
    "o que o Claudinho está fazendo agora?",
@@ -169,7 +169,7 @@
  },
  "tela": {
   "fez": "Olhou o que foi aprovado",
-  "nao": "abre a tela (maos), confere a de agora (confere_tela) nem muda a tela",
+  "nao": "abre a tela (é de maos), confere a de agora (é de confere_tela) nem muda a tela: conta o que ficou aprovado, botões e textos",
   "usa": [
    "quais botões a tela de Câmbio tem no que eu aprovei?",
    "como ficou aprovada a tela de Clientes?",
@@ -357,7 +357,7 @@
  },
  "esboco_montavel": {
   "fez": "Foi fazer um esboço",
-  "nao": "muda o app de verdade",
+  "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela",
   "usa": [
    "faz um esboço da tela de Clientes com a busca em cima",
    "desenha como ficaria o Início sem o aviso"

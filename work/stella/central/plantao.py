@@ -467,8 +467,14 @@ FOLHA = globals().get('FOLHA') or {'proc': None}   # o estudo da folha que ESTE 
 
 
 def _vivo(pid):
-    try: os.kill(int(pid), 0); return True
+    """o processo ainda trabalha? O professor ligado por este plantão ANTES de ele recomeçar com código novo (o mesmo processo: os.execv) continua filho
+    dele: quando morre, só some depois de recolhido — até 24/12 o morto contava como vivo e a folha ficava "estudando" sem ninguém estudar."""
+    try:
+        if os.waitpid(int(pid), os.WNOHANG)[0]: return False
+    except ChildProcessError: pass   # não é filho: basta existir
     except (OSError, ValueError, TypeError): return False
+    try: os.kill(int(pid), 0); return True
+    except OSError: return False
 
 
 def _liga_professor():

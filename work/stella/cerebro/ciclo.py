@@ -113,24 +113,44 @@ def _aulas(agora=None):
     import aprende; return aprende.aulas_pendentes() // AULAS_PARA_ESTUDAR
 
 
-def _estuda_intelecto(agora=None, CX=None):
-    """O INTELECTO ESTUDA POR MOTIVO (dono 15/12 00:01; "como a stella vai aprender se ninguém ensina ela?"): juntou aulas da conversa →
-    o pedido 'estuda' na caixa do PC (escola/treina.py aprende: cresce por dentro, estuda, e só vai ao cérebro se a prova de sempre não
-    cair), no main de agora. Um por vez: com um já pedido ou rodando, espera ele terminar."""
-    import aprende, glob, json, subprocess
-    if aprende.aulas_pendentes() < AULAS_PARA_ESTUDAR: return None
+def _pede_estudo(comeco, script, args, porque, CX=None):
+    """um pedido 'estuda' na caixa do PC, no main de agora — um por vez: com um do mesmo começo já pedido ou rodando, espera ele terminar (None)"""
+    import glob, json, subprocess
     CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
-    if glob.glob(os.path.join(CX, 'pedidos', APRENDE + '*.json')): return None
-    for a in glob.glob(os.path.join(CX, 'resultados', APRENDE + '*.json')):
+    if glob.glob(os.path.join(CX, 'pedidos', comeco + '*.json')): return None
+    for a in glob.glob(os.path.join(CX, 'resultados', comeco + '*.json')):
         try:
             if json.load(open(a, encoding='utf-8')).get('estado') not in estuda.ESTADOS_FIM: return None
         except (OSError, ValueError): pass
     g = lambda *a: subprocess.run(['git', '-C', casa.raiz()] + list(a), capture_output=True, text=True)
     g('fetch', '-q', 'origin'); commit = g('rev-parse', 'origin/main').stdout.strip()
     if not commit: raise RuntimeError('sem o main de agora')
-    pid = estuda.pede(CX, {'commit': commit, 'materia': 'intelecto', 'script': 'work/stella/escola/treina.py', 'args': ['aprende'], 'quem': 'STELLA',
-                           'porque': '%d aulas da conversa para estudar' % aprende.aulas_pendentes()}, APRENDE + str(int(time.time())))
-    return 'o Intelecto vai estudar (%s)' % pid
+    return estuda.pede(CX, {'commit': commit, 'materia': 'intelecto', 'script': script, 'args': args, 'quem': 'STELLA', 'porque': porque}, comeco + str(int(time.time())))
+
+
+def _estuda_intelecto(agora=None, CX=None):
+    """O INTELECTO ESTUDA POR MOTIVO (dono 15/12 00:01; "como a stella vai aprender se ninguém ensina ela?"): juntou aulas da conversa →
+    o pedido 'estuda' na caixa do PC (escola/treina.py aprende: cresce por dentro, estuda, e só vai ao cérebro se a prova de sempre não
+    cair), no main de agora."""
+    import aprende
+    if aprende.aulas_pendentes() < AULAS_PARA_ESTUDAR: return None
+    pid = _pede_estudo(APRENDE, 'work/stella/escola/treina.py', ['aprende'], '%d aulas da conversa para estudar' % aprende.aulas_pendentes(), CX)
+    return pid and 'o Intelecto vai estudar (%s)' % pid
+
+
+def _marca_ferramentas(agora=None):
+    from fonte import ferramentas; return ferramentas.marca()
+
+
+def _ferramentas(agora=None, CX=None):
+    """A FERRAMENTA NOVA (dono 24/12 16:40: "futuras ferramentas… ela tem que já ir se adaptando sempre"): a lista, o ensino de uma ferramenta ou a aula
+    mudou → ela faz a prova das ferramentas (escola/entrada.prova_ferramentas). Já feita com a lista de hoje: nada."""
+    import json; from fonte import ferramentas; CX = CX or casa.pc_central()
+    try: feita = json.load(open(os.path.join(CX, ferramentas.PROVADAS), encoding='utf-8')).get('marca')
+    except (OSError, ValueError): feita = None
+    if feita == ferramentas.marca(): return None
+    pid = _pede_estudo('ferramentas-', 'work/stella/escola/entrada.py', ['ferramentas'], 'a lista de ferramentas mudou', CX)
+    return pid and 'a lista de ferramentas mudou: ela vai fazer a prova delas (%s)' % pid
 
 
 _CATALOGO = {'linha': None}
@@ -201,6 +221,7 @@ MOTIVOS = (('livros', _marca_livros, _livros),
            ('semana', lambda agora: datetime.datetime.utcfromtimestamp(agora).strftime('%G-S%V'), _titan),
            ('mapa vivo', _marca_mapa, _mapa_vivo),                                                         # a versão do Teste mudou (ou um passeio terminou)
            ('intelecto', _aulas, _estuda_intelecto),                                                       # juntou aulas da conversa: o Intelecto estuda
+           ('ferramentas', _marca_ferramentas, _ferramentas),                                             # ferramenta nova, ou o ensino dela mudou: a prova das ferramentas
            ('folha', lambda agora: folha_cheia(), lambda agora: _liga_folha(agora)),                         # a folha encheu: o professor lê (o plantão estuda)
            ('tempo livre', _marca_livre, _livre))
 

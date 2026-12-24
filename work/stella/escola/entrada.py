@@ -321,6 +321,22 @@ def sem_o_livro(pasta, faz=None, log=print, livro=False):
     return R
 
 
+def prova_ferramentas(faz=None, log=print):
+    """ELA SE ADAPTA ÀS FERRAMENTAS NOVAS (dono 24/12 16:40): com a aula de hoje, ela responde às falas do registro de cada ferramenta da lista de hoje
+    (supergerar.gerar_ferramentas) e às de ferramentas que ainda não existem. Quem pede é o ciclo, quando a lista muda. Fica guardado
+    (ferramentas.PROVADAS) quanto ela acertou de cada uma e o que errou: ferramenta fraca = a linha dela não está clara, e é a linha que se conserta."""
+    sys.path.insert(0, casa.cerebro()); import supergerar; from fonte import ferramentas
+    if faz is None: import treina; faz = lambda **k: treina.aula('montar-frase', log=log, **k)
+    m = ferramentas.marca(); arq = _aulas('montar-frase')[-1]; Q = supergerar.gerar_ferramentas(); N = {}; errou = []
+    r = faz(dada={'aula': json.load(open(arq, encoding='utf-8')), 'arquivo': 'as-ferramentas.json', 'prova': Q, 'para': None, 'conta': {'nome': 'as ferramentas que ela tem', 'rodada': 1}})
+    for l in r['linhas']:
+        ok = all(l['certo'].values()); n = N.setdefault(l['de'], [0, 0]); n[0] += ok; n[1] += 1
+        if not ok: errou.append({'de': l['de'], 'caso': _fala(l), 'certo': l['o_que_olhar'], 'disse': (l.get('resposta') or {}).get('ferramenta') or (l.get('resposta') or {}).get('tipo')})
+    R = {'marca': m, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'certas': len(Q) - len(errou), 'de': len(Q), 'notas': N, 'errou': errou}
+    json.dump(R, open(os.path.join(casa.pc_central(), ferramentas.PROVADAS), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return R
+
+
 if __name__ == '__main__':
+    if sys.argv[1:] == ['ferramentas']: print(json.dumps(prova_ferramentas(), ensure_ascii=False)); sys.exit()
     if sys.argv[1:2] in (['sem-o-livro'], ['compara']): print(json.dumps(sem_o_livro(os.path.join(casa.raiz(), sys.argv[2]), livro=sys.argv[1] == 'compara'), ensure_ascii=False)); sys.exit()   # compara = as versões de uma aula, cada uma com o seu livro
     print(json.dumps(entrada(so_ver='--so-ver' in sys.argv), ensure_ascii=False))

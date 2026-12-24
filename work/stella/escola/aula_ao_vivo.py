@@ -222,7 +222,7 @@ def _regras(velho, novo):
     ja = {l.strip() for l in (velho or '').split('\n')}; R = []
     for l in (x.strip() for x in novo.split('\n')):
         if not l or l in ja: continue
-        c = re.match(r'=+\s*(?:CAP[ÍI]TULO[^—:-]*[—:-]\s*)?(.*?)\s*=+$', l); m = re.match(r'\d+\.\s*([^a-zà-ý.,]{4,})[.,]\s*(.*)', l)
+        c = re.match(r'=+\s*(?:CAP[ÍI]TULO[^—:-]*[—:-]\s*)?(.*?)\s*=+$', l) or re.match(r'([^a-zà-ÿ]{4,60})$', l); m = re.match(r'\d+\.\s*([^a-zà-ý.,]{4,})[.,]\s*(.*)', l)
         frase = lambda v: v[:1].upper() + v[1:].lower()
         if c: R.append({'c': frase(c.group(1))[:80], 'x': ''})
         elif m: R.append({'t': frase(m.group(1))[:80], 'x': m.group(2)[:1].upper() + m.group(2)[1:]})

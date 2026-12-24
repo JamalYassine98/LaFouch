@@ -315,7 +315,7 @@ FERRAMENTAS = {
     'minha_vida': ('o que a STELLA viveu no tempo livre dela, do próprio caderno: o que mais escolhe fazer, os desenhos que fez, o que estudou, o que pediu ao senhor — é o que responde "o que você gosta de fazer?", "o que faz quando descansa?", "tem algum hobby?"', _minha_vida, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'minha_vida'),
     'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
-    'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
+    'botao': ('o que um botão do app faz e onde ele fica', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
@@ -344,6 +344,15 @@ def ensino(nome=None):
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ferramentas-ensino.json'); m = os.path.getmtime(p)
     if _ENSINO[0] != m: _ENSINO[:] = m, {k: v for k, v in json.load(open(p, encoding='utf-8')).items() if k != '_sobre'}
     return _ENSINO[1] if nome is None else _ENSINO[1].get(nome) or {}
+
+
+PROVADAS = 'ferramentas-provadas.json'   # na caixa do PC: a prova das ferramentas mais nova {marca, em, notas: {a ferramenta: [certas, de]}, errou}
+
+
+def marca():
+    """o que a prova das ferramentas mede, num número: a lista, o ensino de cada uma e a aula que ela usa. Mudou = ela faz a prova de novo (cerebro/ciclo)."""
+    import zlib; from intelecto import maior
+    return '%08x' % zlib.crc32((lista(nao=True) + json.dumps(ensino(), ensure_ascii=False, sort_keys=True) + maior.aula('montar-frase')[0]).encode('utf-8'))
 
 
 FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as

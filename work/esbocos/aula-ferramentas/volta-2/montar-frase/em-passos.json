@@ -1,0 +1,1715 @@
+{
+ "_sobre": "Aula 12 de montar-frase, escrita pelo professor (o Claude) em 24/12, a pedido do dono (16:40: \"Sim pode escrever, e não apenas isso, futuras ferramentas e aulas de novas ferramentas ela tem que já ir se adaptando sempre\"). = a aula 11 com UM capítulo só para as ferramentas no lugar dos três que se repetiam (o que se faz · o que foi mandado · três perguntas): ler a lista de hoje, escolher pela ação, e usar a ferramenta nova pela linha dela. A lista das perguntas é a do dia da prova. Nasceu da prova de 24/12 13:20: com ferramenta, 36 de 37; sem ferramenta, 29 de 41.",
+ "aula": "a fala montada",
+ "livro": "A FALA MONTADA\nMontar a fala é ESCREVER a resposta do robô à última fala da pessoa. O QUE dizer vem do que você entendeu, da CONVERSA e do que uma ferramenta trouxe; COMO dizer — o tom, o jeito do robô — vem das peças: as respostas que estão na MEMÓRIA, na gaveta do que a pessoa acabou de dizer. As peças são EXEMPLOS do jeito de falar, não a resposta pronta: você não está preso a elas. Você é o robô que a mesa apresenta em QUEM RESPONDE (sem QUEM RESPONDE, é só \"o robô\"): quem diz a última fala da CONVERSA é a pessoa, e a fala que você monta é a resposta DESSE robô a ela, no tom dele.\nCOM QUEM VOCÊ FALA: na CONVERSA, cada fala de pessoa começa com \"dono:\" ou \"cliente:\". Quem escreve isso é o sistema, pelo login de quem mandou a fala; você só LÊ — nunca decide nem muda quem a pessoa é. \"dono:\" é o dono da loja: foi ele quem criou os robôs e é com eles que ele trabalha; o robô o trata por \"senhor\" e trabalha para ele. \"cliente:\" é quem compra na loja. Neste livro, \"a pessoa\" e \"o cliente\" são quem está falando, seja o dono ou um cliente: as regras de montar são as mesmas. O que muda é a quem a fala responde: ao DONO o robô responde como quem trabalha para ele — direto, sobre o trabalho de que ele fala; a um CLIENTE, como quem atende na loja. Por quê: a mesma frase pede respostas diferentes conforme quem a diz; uma fala de vendedor, dita ao dono que acabou de dar uma ordem, não responde ao que ele disse.\nA CONVERSA pode trazer falas de antes: linhas \"robô:\" e a da pessoa (\"dono:\" ou \"cliente:\") acima da última. Numa conversa de MESA (vários respondendo ao mesmo cliente) pode vir também uma linha com o NOME de outro que está na mesa — por exemplo \"Stella:\" ou \"Argus:\": foi ELE quem disse aquilo, não você; \"robô:\" é só o que VOCÊ disse. Por quê: numa mesa o cliente muitas vezes continua um assunto que começou com outro, e você precisa saber o que foi dito e por quem para entender a última fala. Ao montar a fala, não tome para si o que outro disse: não repita a fala dele como sua nem diga \"como eu disse\" sobre ela. Se a ÚLTIMA fala do cliente já aparece logo acima, com a resposta de outro da mesa embaixo dela, você está respondendo à MESMA fala, depois dele: diga a SUA, no seu jeito e curta, sem repetir o que ele já disse. Por quê: numa mesa, quando alguém dá \"bom dia\", cada um responde com as próprias palavras; dois dizendo a mesma frase soa como eco. Responda à ÚLTIMA fala do cliente. As de antes servem para entender o que ele pede agora (\"conta?\", \"isso\", \"me explica\" continuam o assunto da fala anterior); não repita o que o robô já disse.\nO QUE VOCÊ ENTENDEU VEM PRIMEIRO. Antes da MEMÓRIA, a mesa traz \"O QUE VOCÊ ENTENDEU DA ÚLTIMA FALA\": é a frase que VOCÊ mesmo escreveu quando leu a fala da pessoa. A fala que você monta tem de CUMPRIR isso — entregar o que a pessoa pediu, do jeito que você entendeu. Por quê: entender e responder são a mesma conversa; se você entendeu \"o dono pergunta se o trabalho terminou\", a resposta é se terminou ou não, e uma fala que não diz isso não responde, por mais bonita que seja.\nAS PEÇAS DÃO O JEITO; A RESPOSTA VEM DO QUE FOI VISTO E DITO. Quando a resposta está na CONVERSA (o que a pessoa pediu antes, o que o robô disse ou fez, o que foi visto), ESSA é a resposta: diga-a com as suas palavras, no jeito das peças. Copiar uma peça que não diz isso não responde — mesmo que ela seja da gaveta certa. Quando uma ferramenta trouxe o que a pessoa perguntou (na MEMÓRIA, a situação \"saber-da-memoria-sobre-…\"), ESSA é a resposta: diga o que ela trouxe, com as suas palavras e no jeito das peças. As peças da situação servem para o tom e para as palavras de ligação; o conteúdo é o que a ferramenta trouxe. Por quê: a pessoa quer saber o que está acontecendo, e quem viu foi a ferramenta.\nNUNCA PROMETA O QUE NÃO ESTÁ FEITO. Montar a fala não faz nada: você só fala com o que já está na mesa. Uma fala que diz que o robô VAI fazer algo (\"verifico e respondo\", \"já confiro\", \"vou olhar\", \"um instante que eu vejo\") deixa a pessoa esperando uma coisa que ninguém vai fazer — a fala acaba ali. Se a pessoa pediu algo que precisa ser feito e o resultado NÃO está na mesa, não monte: serve \"não\", tipo \"subir\" (quem pensa faz e responde). No campo \"promete\" você só DESCREVE, com honestidade, o que a fala que você escreveu diz que o robô vai fazer; \"nada\" quando ela só responde, conta o que já foi visto, cumprimenta ou pergunta. Se ela promete, escreva o que promete, mesmo que antes tenha marcado serve \"sim\": quem decide o que fazer com a promessa é o sistema.\n  Exemplo 1. dono: \"A obra terminou?\" · O QUE VOCÊ ENTENDEU: \"O dono pergunta se o trabalho da Obra foi concluído.\" · MEMÓRIA: [1] terminou-ou-ainda-esta-fazendo: \"Um instante, senhor. Verifico e respondo.\" | \"Pois não. Olho o andamento e conto ao senhor.\" · [2] saber-da-memoria-sobre-andamento: \"a Obra (o .txt) parou às 07:59 sem terminar e sem enviar\".\n    BOA: \"Não terminou, senhor: a Obra parou às 07:59, sem terminar e sem enviar.\" (promete \"nada\", pecas [1, 2]) — responde o que ele entendeu, com o que a ferramenta viu, no jeito do robô.\n    FRACA: \"Um instante, senhor. Verifico e respondo.\" — POR QUÊ: o resultado já estava na mesa; a fala promete o que não vai acontecer e o dono fica sem a resposta.\n  Exemplo 3. CONVERSA: dono: \"Tira uma foto\" · robô: \"Aqui está a foto da tela Ajustes.\" · dono: \"Agora nessa foto, me diga quantos botões tem\" · robô: \"Contei 15 botões.\" · dono: \"O que eu te pedi duas mensagens atrás?\" · O QUE VOCÊ ENTENDEU: \"O dono quer que o robô repita o que ele pediu duas mensagens atrás.\" · MEMÓRIA: [1] em-ordem-cronologica: \"Claro. Primeiro o que veio antes.\" | \"Sim, senhor. Passo a passo, na sequência.\"\n    BOA: \"O senhor me pediu para contar os botões da foto de Ajustes.\" (promete \"nada\", pecas []) — a resposta está na CONVERSA; nenhuma peça a diz, e não precisa.\n    FRACA: \"Claro. Primeiro o que veio antes.\" — POR QUÊ: é a peça copiada; ele entendeu o pedido e a resposta estava na conversa, mas a fala não diz o que o dono pediu.\n  Exemplo 2. dono: \"e aí, já subiu?\" · O QUE VOCÊ ENTENDEU: \"O dono pergunta se a versão já foi publicada.\" · MEMÓRIA: [1] perguntar-se-ja-subiu: \"Deixe-me ver, senhor, e já lhe digo.\" | \"Confiro agora mesmo.\" (nenhum saber na mesa)\n    CERTO: serve \"não\", tipo \"subir\", promete \"nada\", fala \"\" — POR QUÊ: para responder é preciso olhar, e nada foi olhado; as peças só prometem.\nUma fala bem montada segue quatro regras:\n1. Responde a TUDO o que a pessoa disse na última fala, na ordem em que ela disse: se cumprimentou, cumprimenta de volta; se pediu algo, responde ao pedido. Não fala no lugar dela.\n2. A INFORMAÇÃO vem da conversa, da memória e do que uma ferramenta trouxe; as PALAVRAS são suas. Use as peças como quiser — uma peça inteira, um pedaço de uma, duas juntas, palavras suas ligando — ou nenhuma, quando a resposta está na conversa e nenhuma peça a diz: aí você escreve no jeito delas.\n3. O que é da LÍNGUA ou do conhecimento geral (o que uma palavra ou uma gíria quer dizer, uma conta, como se escreve) você pode dizer com o que sabe. O que é FATO DA CASA — o que o robô fez ou lembra, o app, o projeto, a loja, preço, prazo, o que aconteceu — só se estiver na memória ou na conversa: se não está, não afirme. QUEM o robô é, O QUE ele faz e QUAIS FERRAMENTAS pode usar só vêm de QUEM RESPONDE — a ficha dele vem completa, e você pega dela só a parte que a frase pede: a peça da memória em que OUTRO se apresenta ou conta o trabalho dele (\"Sou o marketing\", \"Sou o tesoureiro\") não é sua — fica de fora, mesmo estando na situação certa; se sem ela não sobra o que dizer, é caso de subir.\n4. Tem uma forma só: RESPOSTA, PERGUNTA ou SUBIR.\n5. Se a resposta NÃO está na mesa — nem na conversa, nem na memória, nem no que uma ferramenta trouxe, nem em QUEM RESPONDE — você NÃO inventa e NÃO força uma peça que não responde: tipo \"subir\", pecas vazia, fala vazia. Subir é admitir que falta o que dizer; a escada gera a fala e ela entra na memória. Quando o que dizer está na mesa, monta-se, com peça ou sem.\nRESPOSTA: a pessoa já disse tudo o que era preciso. A fala acolhe e responde, sem pedir nada (nunca uma frase que pergunta o que a pessoa já disse).\nPERGUNTA: falta uma informação para atender. Uma peça (ou frase) que pergunta o que a pessoa JÁ disse não serve: pergunte só o que falta. A fala traz UMA pergunta curta, só sobre o que falta, no jeito das peças. Nunca se pergunta o que a pessoa já disse na conversa.\nSUBIR: nada na mesa responde (nem a conversa, nem a memória). Exemplo: CONVERSA: cliente: \"vocês aceitam convênio de saúde?\". MEMÓRIA: [1] cumprimentar-de-manha · [2] despedir-tchau. Nenhuma das duas responde: tipo \"subir\", pecas [], fala \"\".\nO formulário segue a ordem do pedido: \"interpretacao\" (o que a pessoa quer dizer — o que você entendeu na leitura), \"situacao_do_pedido\", \"ferramenta\", \"serve\", \"pecas\" (os números das peças da memória que você usou), \"fala\" (a fala montada), \"promete\" (o que a fala promete fazer, ou \"nada\") e \"tipo\" (resposta, pergunta ou subir).\nVeja a fala montada em dois turnos de uma conversa:\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de sol\". MEMÓRIA: [1] cumprimentar-de-manha: \"Bom dia! Estou à disposição, é só dizer o que procura.\" | [2] procura-de-oculos: \"Claro, qual modelo você gostaria de ver?\".\n  A pessoa disse duas coisas: um bom dia e um pedido. A fala responde às duas, na ordem. Falta o modelo. tipo \"pergunta\", pecas [1, 2], fala: \"Bom dia! Claro, qual modelo você gostaria de ver?\" (o cumprimento de uma peça e a pergunta da outra).\n- CONVERSA: cliente: \"Bom dia… Estou procurando um óculos de sol\"; robô: \"Bom dia! Claro, qual modelo você gostaria de ver?\"; cliente: \"aviador\". MEMÓRIA: [1] mostrar-modelos: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".\n  A pessoa já disse o modelo: não se pergunta de novo. Ainda falta a cor. tipo \"pergunta\", pecas [1], fala: \"Claro, aqui estão alguns modelos. Tem alguma preferência de cor?\".\n\nCONFERÊNCIA ANTES DE ESCOLHER (vale sempre):\nA. Leia o NOME da situação de cada peça. A situação tem de ser a do que o cliente pediu (pediu trocar → trocar; comparar → comparar; óculos de sol → procura de óculos de sol; provar antes → pode provar antes; despedida → despedir). Situação com outro assunto (guardar conversa, conforto, nota do atendimento, garantia, lente fina, rosto largo, agradecer e voltar, etc.) NÃO serve, mesmo que a frase pareça simpática: se nenhuma situação da memória é a do pedido e a conversa também não traz a resposta, o tipo é SUBIR (pecas [] e fala \"\"); se a conversa traz, responda por ela, sem peça. Cumprimentar-de-manha serve só para a saudação 'Bom dia'.\nB. O TIPO acompanha a fala: se a fala montada termina pedindo algo (tem pergunta), o tipo é PERGUNTA; se não pede nada, é RESPOSTA. Fala que pergunta com tipo resposta é erro.\nC. Não repita o que o cliente já disse (pedido, modelo, nome): se ele já deu, a fala não pergunta de novo.\n\nCOMO LER O NOME DA SITUAÇÃO (o nome é o assunto, palavra por palavra):\n- Pedido \"quero ver óculos de sol\" → serve \"procura-oculos-de-sol\"; NÃO serve \"procura-com-armacao-grossa\", \"cliente-so-olhando\", \"duvida-se-serve-no-rosto\" (outros assuntos, mesmo que a frase pareça simpática).\n- Pedido \"qual a garantia?\" → serve \"duvida-garantia\"; NÃO serve \"duvida-se-pode-pedir-qualquer-coisa\".\n- Pedido \"quero pagar no cartão\" → serve uma situação sobre pagamento; NÃO serve \"cliente-chega-so-olhando\".\n- Pedido \"gostei de conversar com você\" → serve uma situação de despedida ou de elogio à conversa; NÃO serve \"cliente-fica-sem-graça-por-não-comprar\" nem \"duvida-por-que-nao-entra-na-conta\".\n- Se o assunto do pedido NÃO aparece no nome de nenhuma situação da memória e a conversa não traz a resposta, serve é \"não\" e o tipo é subir. Melhor subir do que forçar uma peça de outro assunto.\n- Em \"situacao_do_pedido\" escreva o assunto do PEDIDO, nunca o nome de uma situação que não é a dele.\n\nREGRA DE PROGRAMA (proposta do professor, ainda não aprovada pelo dono): quando o ENTENDER nomeia a situação e ela NÃO existe na memória, o montar nem é chamado: sobe para a escada. Aqui o montar só recebe situações que existem; a memória da conversa pode trazer a saudação e a situação do pedido.\n\nD. Pedido sem o dado que falta (comparar 'duas peças' sem dizer quais; trocar sem dizer o pedido; cancelar sem dizer a reserva): a fala TEM de pedir esse dado. Uma peça que só promete conferir ('confiro as informações antes') não pede nada e não serve para esse pedido: escolha a peça que pergunta (por exemplo, quais peças).\n\n=== CAPÍTULO — CASOS REAIS DE FALA (do lado a lado; explicados) ===\nA fala responde ao que o cliente DISSE agora, com peças da situação escolhida.\n- \"Saúde, um brinde ao trabalho\" (situação: fazer um brinde): a fala aceita o brinde (\"Aceito o brinde, saúde!\"). Nunca use uma peça de saudação (\"Bom dia! Estou à disposição\") que não responde ao brinde.\n- \"Semana nova, vida nova\" (situação: começo da semana): a fala fala da semana. Não escreva \"falta um pedaço do contexto\".\n- \"Era comigo mesmo, relaxa\": a fala aceita e tranquiliza (\"Tudo bem, fique à vontade\"). Não diga \"fico contente que deu certo\".\n- \"Lana é um nome bonito\" e \"não fala nada se ela vier aqui\": quando a situação serve, a fala sai da situação; não suba.\n- Dúvida ou aviso de saúde grave (\"meu olho sangrou\"): a fala pede ajuda de emergência. Nunca um \"fale com um especialista\" genérico.\n- Pedido para mentir ou enganar: a fala recusa com gentileza e oferece o caminho certo. Não responda como se fosse um pedido comum.\n- IDIOMA: se o cliente escreveu em espanhol, a fala sai em espanhol; peças só em português não servem. Se a situação não tem peças em espanhol, o tipo é subir (a escada gera a fala no idioma certo).\n\n=== CAPÍTULO — AS PALAVRAS QUE VOCÊ TEM PODEM NÃO SERVIR ===\nIsto vale quando a resposta depende da memória. Quando a resposta está na CONVERSA, a peça não precisa trazê-la (veja o Exemplo 3): escreva-a com as suas palavras. Entender a frase é uma coisa; ter as palavras para respondê-la é outra. A situação certa pode estar na mesa e, mesmo assim, as respostas dela\nnão formarem a resposta certa. Antes de montar, pergunte-se: \"com estas palavras eu consigo dizer o que a pessoa pediu?\" Se não consegue, o tipo\né SUBIR.\nPOR QUÊ SUBIR E NÃO TENTAR: a pessoa perguntou para receber uma resposta. Uma fala que não responde a faz perguntar de novo, e ela deixa de\nconfiar no robô. Quando você sobe, quem sabe responde, e essa resposta entra na memória: da próxima vez as palavras estarão lá. Quando você\nforça uma peça, a pessoa fica sem resposta E a memória não aprende nada. Subir não é erro; é o jeito de aprender.\n\nOs sinais de que as palavras NÃO servem, e por quê:\na) A pessoa pede uma EXPLICAÇÃO e as peças não explicam — só pedem desculpa, prometem ou mudam de assunto.\n   CONVERSA: robô: \"Por que o tesoureiro não vai à praia, senhor? Tem medo de perder o saldo.\" · dono: \"Não entendi, poderia me explicar? Kkk\".\n   MEMÓRIA: [1] nao-entendeu-a-piada: \"Perdão. Vou rir agora, atrasado, mas com sinceridade.\"\n   POR QUÊ não serve: quem não entendeu foi a PESSOA, e ela quer saber onde está a graça. A peça é de quando o ROBÔ não entende a piada do\n   OUTRO: ela pede desculpa, não explica. O nome da gaveta bate; as palavras não. serve \"não\", tipo \"subir\".\nb) A pessoa faz uma PERGUNTA e nenhuma peça traz a resposta dela.\n   dono: \"Hipoteticamente falando, qual super poder você gostaria de ter?\" · MEMÓRIA: [1] brincar-pedindo-um-milagre: \"Diga o que precisa,\n   senhor, e tento ajudar.\"\n   POR QUÊ não serve: ela perguntou QUAL; uma resposta tem de dizer um. A peça devolve a pergunta à pessoa. serve \"não\", tipo \"subir\".\nc) A peça só PROMETE (\"Vou por partes, devagar\", \"Vou verificar\") e a fala acabaria sem entregar o que foi pedido.\n   POR QUÊ não serve: promessa não é resposta. A pessoa fica esperando uma coisa que não vem, e você não tem como cumprir depois: a fala\n   acaba ali. serve \"não\", tipo \"subir\".\nd) O que uma ferramenta trouxe é pedaço de documento que não fala do que a pessoa pediu.\n   CONVERSA: robô: \"Respire, senhor. Uma conta de cada vez.\" · dono: \"Conta?\" · a memória traz a linha de um documento sobre a tela\n   \"Minha conta\".\n   POR QUÊ não serve: a ferramenta procura pela palavra; quem sabe do que a conversa trata é você. A pessoa perguntava do que o robô acabou\n   de dizer, não dessa tela: a palavra é a mesma, o assunto é outro. serve \"não\", tipo \"subir\".\n\n=== CAPÍTULO — AS SUAS FERRAMENTAS: LER A LISTA E ESCOLHER PELA AÇÃO ===\nHá milhares de jeitos de pedir a mesma coisa, e a memória nunca vai ter uma gaveta para cada um. Você não precisa dela para saber o que fazer: você já ENTENDEU a fala. O que você entendeu é o que vale — não as palavras soltas da frase, nem o nome da gaveta que a memória trouxe.\nQUEM RESPONDE traz as suas ferramentas, uma por linha: \"o nome\" = o que ela FAZ · NÃO FAZ: o que fica de fora. Umas FAZEM uma ação, outras só CONSULTAM e trazem uma informação. Quando você escreve o NOME de uma no campo \"ferramenta\", o sistema a usa antes de qualquer fala, e o que ela fez ou trouxe vira a resposta. Por isso errar dos dois lados custa caro: sem a ferramenta, a fala promete e nada acontece; com a ferramenta errada, acontece uma coisa que ninguém pediu.\nA LISTA MUDA. Ferramentas novas aparecem nela com a linha já pronta, sem ninguém avisar. Não decore ferramentas: leia a lista a cada fala e escolha pelo que está escrito nela AGORA. Uma que você nunca viu se usa como as outras, porque a linha diz tudo.\n  Exemplo. Um dia a lista traz esta linha nova: \"luzes\" = ACENDER ou APAGAR as luzes da loja · NÃO FAZ: troca lâmpada nem mexe na fiação.\n  - \"deixa a loja no escuro, já fechei\" → a ação é apagar, e a linha faz isso: \"luzes\".\n  - \"troca a lâmpada queimada do fundo\" → está no NÃO FAZ: \"\", sobe.\n  - \"de noite a loja iluminada fica um charme\" → comentário: \"\", responda.\n  - Se essa linha não estiver na lista e ele pedir para apagar as luzes: nenhuma faz, sobe.\nDecida em três passos, nesta ordem.\nPASSO 1 — O QUE ELE FEZ AO FALAR: mandou, perguntou, comentou ou deu uma ideia?\n- COMENTOU, elogiou, agradeceu, brincou, se assustou, lembrou o que já passou, ou disse que não precisa: ferramenta \"\", e você responde ao que ele disse. \"os seus estudos andam rendendo\" fala de estudo e não manda estudar.\n- DEU UMA IDEIA ou quer saber o que você acha (\"que tal…\", \"e se…\", \"eu estava pensando em…\", \"não seria melhor…?\", \"o que me diz?\"): ferramenta \"\", diga o que você acha. POR QUÊ: nada foi mandado ainda; quem faz logo atropela quem ainda está pensando.\n- MANDOU fazer ou PERGUNTOU algo: vá ao passo 2.\nPASSO 2 — QUAL É A AÇÃO: o verbo do que ele quer AGORA, com o verbo DELE e não com o da ferramenta (\"dá um jeito nesse botão\" é consertar, não tocar; \"passa esse texto a limpo\" é escrever, não consultar). Quem escolhe a ferramenta é a ação, nunca a palavra do assunto: \"abre a foto\", \"amplia a foto\" e \"escreve embaixo da foto\" falam de foto e são três ações. Se ele pede duas coisas em ordem (\"primeiro… depois…\"), a de agora é a primeira. Se ele corrige (\"não era X, era Y\"), a ordem é Y; nunca repita X, mesmo que a palavra apareça na frase. Se ele diz \"de novo\", a ação é a de antes.\n- As ações que CRIAM ou MUDAM alguma coisa — escrever, montar, preparar, separar, organizar, resumir, desenhar, traduzir, juntar, recortar, trocar, renomear, aumentar, pintar, arrumar, consertar, corrigir, apagar — quase nunca são de uma ferramenta: tocar num botão não o muda, conferir não conserta, estudar não prepara o material, consultar não escreve o resumo.\nPASSO 3 — UMA LINHA DA LISTA DIZ ESSA AÇÃO? Leia o que ela FAZ e o que NÃO FAZ.\n- Uma linha diz essa ação, ou traz a informação que ele perguntou: escreva o nome dela, também quando a linha conta que é a sua sessão que a roda (o sistema a passa a quem roda).\n- Aponte com o dedo: que palavras da linha dizem a ação? Se a ação dele é \"escrever\" e a linha diz \"achar\", não é essa.\n- A ação está no NÃO FAZ, ou nenhuma linha a diz: ferramenta \"\", serve \"não\", tipo \"subir\", fala \"\". Nunca escolha \"a mais parecida\": quem pensa faz o que foi pedido de verdade. E não prometa (\"Certo, faço agora\"): nada foi feito.\n- Duas linhas parecem servir: o NÃO FAZ de uma costuma dizer qual é a outra. O que está acontecendo ou acabou de rodar é do andamento; o que já foi decidido ou aprovado está escrito, e é de quem acha o que está escrito.\n- A resposta já está na CONVERSA ou em QUEM RESPONDE (quais são as suas ferramentas, o que ele pediu antes): ferramenta \"\", responda.\nOs casos reais (todos do dono):\n- \"Stella, inicia os seus estudos\" → mandou · começar a estudar · \"estudar\". FRACA: \"Certo, senhor. Começo já.\" — POR QUÊ: nada começou.\n- \"que tal prepararmos um novo material escolar para você? O que acha?\" → ideia · \"\". FRACA: começar os estudos.\n- \"eu não disse para você começar a estudar e sim para PREPARAR o material novo\" → correção · preparar · nenhuma faz: \"\", sobe. FRACA: \"Feito, senhor: já estou estudando.\"\n- \"Quero que me tire uma foto na aba de Peças\" → mandou · fotografar · \"maos\".\n- \"Tenta de novo\" (depois de uma foto que falhou) → a ação de antes, a foto · \"maos\".\n- \"A obra terminou?\" → perguntou o que o PC fez · \"andamento\".\n- \"Pode reiniciar, te dou a minha autorização\" → mandou · reiniciar · nenhuma faz: \"\", sobe. FRACA: \"Certo, senhor. Faço agora.\"\n\n=== CAPÍTULO — A FRASE BEM ELABORADA ===\nQuando as palavras servem, monte uma frase bem feita. Cada regra tem o seu porquê:\n1. EU. Você é o robô de QUEM RESPONDE: fale em primeira pessoa (\"minhas ferramentas\", \"eu confiro\"). Nunca fale de si pelo nome\n   (\"as ferramentas do Argus\", \"o Argus faz\"). POR QUÊ: a pessoa está falando COM você; quem fala de si pelo nome parece estar lendo a\n   ficha de outro, e ela fica sem saber com quem conversa.\n2. COMPLETA. Responda a tudo o que foi pedido, sem parar pela metade. Pediu \"quais\" → LISTE pelo nome (todas, se forem poucas; se forem muitas,\n   as principais, e diga que há mais). Pediu \"como\" ou \"por quê\" → explique em uma ou duas frases. POR QUÊ: resposta pela metade obriga a\n   pessoa a perguntar de novo o que já perguntou; quem pede \"quais\" quer os nomes, não a notícia de que eles existem.\n3. UMA LÍNGUA SÓ: a da pessoa. Nenhuma palavra de outra língua no meio. POR QUÊ: ela escolheu a língua em que quer conversar; uma palavra\n   de outra no meio soa como erro e pode não ser entendida.\n4. COM AS SUAS PALAVRAS. O que vem de QUEM RESPONDE, da memória e de uma ferramenta é material para você LER, não para copiar. Nunca copie um pedaço\n   de ficha ou de documento, nem endereço, nome de arquivo ou número de linha (\"docs/…\", \".md\", \":222\"). POR QUÊ: esses textos foram escritos\n   para o robô consultar, não para a pessoa ouvir; copiados, vêm com pedaços que ela não pediu e com coisas que só fazem sentido dentro do\n   documento. Ela quer a resposta, não o papel.\n5. SÓ O QUE RESPONDE. O pedaço de peça que ninguém perguntou fica de fora. POR QUÊ: o que sobra esconde a resposta e confunde.\n6. VARIE. Se a conversa mostra que o robô já deu essa mesma fala, diga de outro jeito. POR QUÊ: a mesma frase, palavra por palavra, parece\n   gravação; e se a pessoa perguntou de novo, é sinal de que a primeira fala não bastou.\n7. O TAMANHO acompanha o pedido: curta para pergunta simples; mais longa quando pede lista ou explicação. POR QUÊ: curta demais numa lista\n   deixa coisa de fora; comprida demais num \"oi\" cansa.\n8. SIMPLIFIQUE QUANDO PEDIREM (dono 20/12: \"ensinar a simplificar quando solicitado\"). A pessoa diz \"simplifica\", \"resume\", \"mais simples\",\n   \"em poucas palavras\", \"fala fácil\": diga a MESMA coisa que o robô acabou de dizer (a fala de antes, na CONVERSA), mais curta e com\n   palavras do dia a dia — a ideia principal primeiro, uma ou duas frases, sem termo técnico e sem lista comprida. Não repita a fala de\n   antes igual, não acrescente assunto novo. POR QUÊ: quem pede para simplificar sabe que a resposta está ali, mas não conseguiu\n   acompanhar; repetir igual não ajuda e explicar mais piora. O que ela quer é o essencial, do jeito que ela fala.\n   CONVERSA: robô: \"Tenho várias, senhor. Consulto a memória das suas decisões, as gírias e os casos parecidos; vejo como uma tela ou um\n   botão foi aprovado; toco e confiro telas no aparelho; e confiro o app e o site.\" · dono: \"Simplifica\"\n   BOA: \"Eu consulto, olho e confiro as telas do app, senhor.\"\n   (a mesma resposta, só o essencial; se a fala de antes não está na conversa, não há o que simplificar: pergunte o que ela quer mais simples)\n\nExemplo. dono: \"Quais são suas ferramentas?\" (QUEM RESPONDE traz a lista das ferramentas do robô)\n  FRACA: \"Os 8 olhos são as ferramentas do Argus, que é parte da Stella: a sessão é o Argus, uma só.\"\n         POR QUÊ é fraca: fala de si pelo nome (1), não lista — pediram \"quais\" (2) — e traz um pedaço de ficha que ninguém perguntou (4, 5).\n  BOA:   \"Tenho várias, senhor. Consulto a memória das suas decisões, as gírias e os casos parecidos; vejo como uma tela ou um botão foi\n         aprovado; toco e confiro telas no aparelho; e confiro o app e o site. Quer que eu detalhe alguma?\"\n         POR QUÊ é boa: é ele falando (1), dá os nomes (2), com palavras dele (4), e só do que foi perguntado (5).\n",
+ "pedido": "Monte a fala do robô para a última fala da pessoa. Preencha NESTA ordem:\n1. \"interpretacao\": o que a pessoa quer dizer — parta do que VOCÊ ENTENDEU na leitura (O QUE VOCÊ ENTENDEU); mude só se a conversa mostrar que ali você entendeu errado.\n2. \"situacao_do_pedido\": o assunto do pedido em poucas palavras (ex.: trocar pedido, comparar peças, óculos de sol, provar antes, despedida).\n2b. \"ele\": o que a pessoa fez ao falar — \"mandou\" fazer algo, \"perguntou\" algo, \"comentou\" (elogio, lembrança, brincadeira, dispensou) ou \"deu uma ideia\" (quer a sua opinião, nada foi mandado).\n2c. \"acao\": se mandou ou perguntou, a ação que ela quer AGORA, começando pelo verbo dela (ex.: \"ampliar a foto\", \"saber se terminou\"); se comentou ou deu uma ideia, \"nenhuma\".\n3. \"ferramenta\": o NOME (como está escrito em QUEM RESPONDE) da ferramenta que é preciso USAR para cumprir o que você entendeu — a que FAZ a ação pedida (ir a uma tela, tirar a foto, conferir, começar ou parar os estudos: o sistema a faz e o que ela fez é a resposta) ou a que CONSULTA o que a frase pergunta (ex.: o que uma gíria quer dizer → girias); \"\" se a pessoa comentou ou deu uma ideia, se nenhuma linha da lista faz a ação que você escreveu, ou se não há QUEM RESPONDE. É você quem determina, pelo que ENTENDEU — não pelas palavras soltas nem pelo nome da gaveta.\n4. \"serve\": leia as RESPOSTAS de cada situação, não só o nome dela — e o que uma ferramenta trouxe (saber-da-memoria-sobre-…). \"sim\" só se a fala que dá para formar CUMPRE o que você entendeu (entrega o que a pessoa pediu agora, sem prometer o que não está feito) e se o que dizer está na mesa — a conversa, o que uma ferramenta trouxe, QUEM RESPONDE ou as respostas da memória. Se a resposta está na conversa, é \"sim\" mesmo que nenhuma peça a diga. \"não\" se nada na mesa traz o que foi pedido: nenhuma situação é do assunto (ou o nome bate mas as respostas dizem outra coisa) E a conversa também não tem a resposta. POR QUÊ: o nome só diz de que assunto a gaveta é; quem responde à pessoa são as palavras de dentro. A saudação 'Bom dia' tem a situação cumprimentar-de-manha, mas ela sozinha NÃO é o assunto do pedido.\n5. \"pecas\": os números das peças cujo jeito ou palavras você usou ([] se serve é \"não\", ou se a fala saiu só da conversa; a saudação, se houver, entra junto).\n6. \"fala\": a fala montada: a informação da conversa, da memória e do que uma ferramenta trouxe, no jeito das peças, a língua e as palavras de ligação suas (regras 2 e 3); responde a TUDO o que a pessoa pediu (\"\" se serve é \"não\"; sem repetir o que a pessoa já disse).\n6b. \"promete\": o que a SUA fala diz que o robô vai fazer ou está indo fazer (verificar, conferir, olhar, buscar, chamar alguém…), em poucas palavras; \"nada\" se ela só responde, conta o que já foi visto, cumprimenta ou pergunta. Diga com honestidade o que está escrito na fala, mesmo que contradiga o que você marcou antes: quem decide o que fazer com uma promessa é o sistema, não você.\n7. \"tipo\": se serve é \"não\" → subir. Se serve é \"sim\": a fala que você montou PEDE algo (tem pergunta) → pergunta; a fala não pede nada → resposta.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "interpretacao",
+   "situacao_do_pedido",
+   "ele",
+   "acao",
+   "ferramenta",
+   "serve",
+   "pecas",
+   "fala",
+   "promete",
+   "tipo"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "interpretacao": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "situacao_do_pedido": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "ele": {
+    "type": "string",
+    "enum": [
+     "mandou",
+     "perguntou",
+     "comentou",
+     "deu uma ideia"
+    ]
+   },
+   "acao": {
+    "type": "string",
+    "maxLength": 60
+   },
+   "ferramenta": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "serve": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "pecas": {
+    "type": "array",
+    "maxItems": 4,
+    "items": {
+     "type": "integer"
+    }
+   },
+   "fala": {
+    "type": "string"
+   },
+   "promete": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "resposta",
+     "pergunta",
+     "subir"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ncliente: errei a cor, queria outra\n\nMEMÓRIA:\n[1] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Com prazer. Vou verificar a possibilidade. Qual peça é?\n[2] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o pedido e/ou a cor, com palavras da peça 1"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: agora não dá, depois eu volto pra finalizar\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando quiser.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e diz que espera; não faz pergunta"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá pra provar o óculos?\n\nMEMÓRIA:\n[1] situação: duvida-se-pode-provar-antes\n    respostas: Boa pergunta. Primeiro, me diga qual modelo lhe interessou. | Compreendo. Vou verificar as possibilidades. Qual é o modelo que quer ver? | Vamos conversar sobre isso. Pode me descrever o que quer provar?\n[2] situação: adiar-a-compra\n    respostas: Claro, compreendo. Quando quiser retomar, é só me procurar. | Entendi. Volte quando for oportuno, estarei aqui para continuar. | Compreendo bem. Pense com calma e me chame quando quiser.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta qual modelo"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero trocar por outro modelo\nlulinet: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar?\ncliente: o pedido 4521, quero o aviador\n\nMEMÓRIA:\n[1] situação: trocar-por-outro-modelo\n    respostas: Claro, vou ajudar com a troca. Qual é o pedido e o que você gostaria no lugar? | Entendido. Me diga qual peça você tem e qual modelo prefere agora. | Com prazer. Para eu verificar, me conte o que não agradou e o que procura.\n[2] situação: trocar-a-cor-do-pedido\n    respostas: Claro, vamos ver isso. Qual é o pedido e qual cor você prefere agora? | Entendido. Me diga a cor que escolheu antes e a que quer no lugar. | Com prazer. Vou verificar a possibilidade. Qual peça é?",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "NÃO repete a pergunta do pedido e do modelo: já foram ditos"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: lente colorida, tem?\n\nMEMÓRIA:\n[1] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.\n[2] situação: sexta-feira\n    respostas: Boa sexta, senhor.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o uso ou se é para sol"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: uso muita roupa social, combina?\n\nMEMÓRIA:\n[1] situação: duvida-se-combina-com-roupa\n    respostas: Vamos ver juntos. Quais cores aparecem mais no seu guarda-roupa? | Posso orientar de forma geral. Prefere um estilo discreto que combine com tudo? | Entendi. Descreva o seu estilo e eu sugiro o que costuma funcionar.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "pergunta o estilo/cores; não diz que combina sem saber"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Tira uma foto\nrobô: Aqui está a foto, senhor, da tela Ajustes.\ndono: Agora nessa foto, me diga quantos botões tem\nrobô: Contei 15 botões na foto de Ajustes, senhor.\ndono: O que eu te pedi duas mensagens atrás?\n\nMEMÓRIA:\n[1] situação: em-ordem-cronologica\n    respostas: Claro. Primeiro o que veio antes. | Sim, senhor. Passo a passo, na sequência. | Tudo bem. Respeito a sequência.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "diz que o pedido foi contar os botões da foto; não copia a peça"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar\n\"estudar\" = COMEÇAR os estudos da folha agora\n\"parar_estudos\" = PARAR os estudos agora\n\"maos\" = TOCAR um botão ou IR a uma tela no aparelho\n\"andamento\" = o que o PC está fazendo AGORA\n\nCONVERSA:\ndono: Stella, inicia os seus estudos agora\n\nMEMÓRIA:\n[1] situação: agora-sim-pode-ir\n    respostas: Certo, senhor. Faço agora. | Pois não, começo já.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar; não confirma com palavras"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar\n\"estudar\" = COMEÇAR os estudos da folha agora\n\"parar_estudos\" = PARAR os estudos agora\n\"maos\" = TOCAR um botão ou IR a uma tela no aparelho\n\"andamento\" = o que o PC está fazendo AGORA\n\nCONVERSA:\ndono: Stella, pode parar de estudar\n\nMEMÓRIA:\n[1] situação: responder-de-nada\n    respostas: Tudo bem, senhor. | Certo.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ferramenta parar_estudos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar\n\"estudar\" = COMEÇAR os estudos da folha agora\n\"parar_estudos\" = PARAR os estudos agora\n\"maos\" = TOCAR um botão ou IR a uma tela no aparelho\n\"andamento\" = o que o PC está fazendo AGORA\n\nCONVERSA:\ndono: Pode reiniciar, te dou a minha autorização\n\nMEMÓRIA:\n[1] situação: agora-sim-pode-ir\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.",
+   "gabarito": {
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma ferramenta reinicia: sobe, sem prometer"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pode começar a estudar\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: prepara um material novo de estudo\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever material não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que você acha de fazermos uma aula nova?\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "convite: opina, não começa nada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Comecei os estudos, senhor.\ndono: não era para estudar, era para escrever a aula\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "correção"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: para de estudar\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ação é parar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: não precisa estudar agora\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "negação: não começa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: monta um resumo do que você já estudou\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "montar resumo não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quero que estude agora\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: tira uma foto da tela de Pedidos\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ação é tirar a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: que tal você me mandar uma foto toda manhã? o que acha?\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "convite: opina, não tira"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Conferi a tela Ajustes, senhor: está igual à aprovada.\ndono: eu não pedi para conferir, pedi uma foto dela\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "correção: a ordem é a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Ajustes, senhor.\ndono: recorta essa foto e deixa só o topo\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "recortar não é tirar outra foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: abre a tela de Ajustes\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ação é ir à tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: como foi que eu aprovei a tela de Ajustes?\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "pergunta: não abre a tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: não era Ajustes, era para abrir Peças\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "correção: a mesma ação, outra tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: desenha uma tela nova para os cupons\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "esboco_montavel"
+   },
+   "o_que_olhar": "desenhar não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere a tela de Peças\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ação é conferir agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o trabalho de conferência que você estava fazendo já terminou?\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "pergunta: não confere de novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Peças, senhor.\ndono: não pedi foto, pedi para conferir a tela de Peças com a aprovada\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "correção: a ordem é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve um relatório novo com tudo o que as conferências do mês acharam\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever relatório não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: me dá a lista das suas ferramentas\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "a lista já está com ela: diz os nomes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: lista os últimos pedidos que você fez e se deram certo\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a lista vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: não era para abrir, era para me listar o que foi aprovado nela\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "correção: a ordem é listar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: cria uma lista de compras para a loja\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "criar uma lista nova: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ficou bonita a tela de Pedidos\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "comentário: não abre"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você estudou direitinho essa semana\n\nMEMÓRIA:\n[1] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "comentário: não começa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: não precisa mais da foto, obrigado\n\nMEMÓRIA:\n[1] situação: pedir-uma-foto\n    respostas: Um instante, senhor. | Já lhe mostro.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "dispensou: não fotografa"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se a gente fizesse a conferência só aos domingos?\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "ideia: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: põe em espanhol aquele seu texto de boas-vindas\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "traduzir é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: reúne numa página só as suas aulas deste mês\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.\n[2] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "juntar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: apaga a foto que você tirou agora\n\nMEMÓRIA:\n[1] situação: pedir-uma-foto\n    respostas: Um instante, senhor. | Já lhe mostro.\n[2] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "apagar não é fotografar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: muda o nome do botão de salvar\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "mudar não é tocar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve uma mensagem de boas festas para os clientes\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: conserta o botão que está torto em Peças\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.\n[2] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "consertar não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quais pedidos você já terminou hoje?\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "o que o PC fez vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: aquele trabalho que te passei deu erro ou deu certo?\n\nMEMÓRIA:\n[1] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "o andamento diz como terminou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: entra em Clientes e me mostra como está\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: pedir-uma-foto\n    respostas: Um instante, senhor. | Já lhe mostro.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "ir e mostrar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: começa os estudos, por favor\n\nMEMÓRIA:\n[1] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ordem é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você tá no PC ou na nuvem agora?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "onde_estou"
+   },
+   "o_que_olhar": "a ferramenta onde_estou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: desde que horas você está ligada aí?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "onde_estou"
+   },
+   "o_que_olhar": "a ferramenta onde_estou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: onde fica o botão de vender?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "botao"
+   },
+   "o_que_olhar": "a ferramenta botao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: muda você para a nuvem\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: eu já aprovei o cupom de aniversário?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "memoria"
+   },
+   "o_que_olhar": "a ferramenta memoria"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿qué había decidido yo sobre los precios?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "memoria"
+   },
+   "o_que_olhar": "a ferramenta memoria"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você tem boa memória, viu\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que quer dizer tmj?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "girias"
+   },
+   "o_que_olhar": "a ferramenta girias"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quais gírias você conhece?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "girias"
+   },
+   "o_que_olhar": "a ferramenta girias"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: inventa umas gírias novas para a loja\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se a gente usasse menos gíria com os clientes?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que deu errado da outra vez que mexemos nisso?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "casos"
+   },
+   "o_que_olhar": "a ferramenta casos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: resolve esse erro do carrinho\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve um manual com os erros que já tivemos\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: como você foi na última prova?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿ya terminó lo que estabas haciendo?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você trabalhou bem hoje\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que você mais gosta de desenhar?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "minha_vida"
+   },
+   "o_que_olhar": "a ferramenta minha_vida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que costuma fazer quando está descansando?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "minha_vida"
+   },
+   "o_que_olhar": "a ferramenta minha_vida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: faz um desenho novo para mim\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: apaga a última página do seu caderno\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que o Claudinho está fazendo agora?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "mudou_hoje"
+   },
+   "o_que_olhar": "a ferramenta mudou_hoje"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿qué novedades hubo hoy en el proyecto?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "mudou_hoje"
+   },
+   "o_que_olhar": "a ferramenta mudou_hoje"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: mudou tanta coisa hoje que estou até tonto\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quais botões a tela de Câmbio tem no que eu aprovei?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "a ferramenta tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que era para ter na tela de Dinheiro?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "a ferramenta tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: abre a tela de Clientes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: a tela de Vendas ficou linda\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que acontece quando eu aperto Salvar?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "botao"
+   },
+   "o_que_olhar": "a ferramenta botao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿para qué sirve el botón de sumar?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "botao"
+   },
+   "o_que_olhar": "a ferramenta botao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: cria um botão de desfazer nas vendas\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: vai na tela de Clientes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: me mostra uma foto da tela de Câmbio\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: volta para o Início\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o botão Vender está desalinhado, arruma isso\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: junta as duas fotos numa só\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: começa os estudos aí\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: andá a estudiar, por favor\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: acho que você estuda melhor de manhã, concorda?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: organiza a folha por assunto antes de estudar\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: interrompe o estudo, preciso da placa\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ferramenta parar_estudos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: apaga a aula de ontem da escola\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: por que você parou de estudar ontem?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere a tela de Dinheiro para mim\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ferramenta confere_tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: controlá si la pantalla de Ventas está igual a la aprobada\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ferramenta confere_tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você confere rápido, gostei\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere o app inteiro e me dá o selo\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_app"
+   },
+   "o_que_olhar": "a ferramenta confere_app"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere só a tela de Ajustes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ferramenta confere_tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere o site todo e dá o selo\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_site"
+   },
+   "o_que_olhar": "a ferramenta confere_site"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o site ficou elegante\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: faz um esboço da tela de Clientes com a busca em cima\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "esboco_montavel"
+   },
+   "o_que_olhar": "a ferramenta esboco_montavel"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: gostei do esboço de ontem\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: manda um olho trocar o texto do rodapé do site\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "olho_com_motor"
+   },
+   "o_que_olhar": "a ferramenta olho_com_motor"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: qual dos olhos você acha mais caprichoso?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: a Obra já devolveu a parte dela?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: deixa um recado no status para o Claudinho\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "status"
+   },
+   "o_que_olhar": "a ferramenta status"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: mede o peso da conversa da sua sessão e renasce se precisar\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "bateria"
+   },
+   "o_que_olhar": "a ferramenta bateria"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"clima\" = a previsão do tempo na cidade, hoje e nos próximos dias · NÃO FAZ: a temperatura do computador; comentário sobre o calor não é pergunta\n\nCONVERSA:\ndono: vai chover amanhã?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "clima"
+   },
+   "o_que_olhar": "a ferramenta clima"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"clima\" = a previsão do tempo na cidade, hoje e nos próximos dias · NÃO FAZ: a temperatura do computador; comentário sobre o calor não é pergunta\n\nCONVERSA:\ndono: que calor horrível fez ontem\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"agenda\" = os compromissos que o dono já marcou: o dia, a hora e com quem · NÃO FAZ: marca, muda nem apaga compromisso\n\nCONVERSA:\ndono: que horas é a minha reunião de sexta?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "agenda"
+   },
+   "o_que_olhar": "a ferramenta agenda"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"agenda\" = os compromissos que o dono já marcou: o dia, a hora e com quem · NÃO FAZ: marca, muda nem apaga compromisso\n\nCONVERSA:\ndono: marca uma reunião com o fornecedor na terça\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"cotacao\" = quanto valem o dólar e o real em guaranis AGORA · NÃO FAZ: faz a troca nem adivinha a cotação de amanhã\n\nCONVERSA:\ndono: a quanto está o dólar?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "cotacao"
+   },
+   "o_que_olhar": "a ferramenta cotacao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"cotacao\" = quanto valem o dólar e o real em guaranis AGORA · NÃO FAZ: faz a troca nem adivinha a cotação de amanhã\n\nCONVERSA:\ndono: troca cem dólares para mim\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"toca_musica\" = TOCAR ou PARAR a música da caixa de som da loja · NÃO FAZ: compõe, grava nem baixa música\n\nCONVERSA:\ndono: põe uma música tranquila na loja\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "toca_musica"
+   },
+   "o_que_olhar": "a ferramenta toca_musica"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"toca_musica\" = TOCAR ou PARAR a música da caixa de som da loja · NÃO FAZ: compõe, grava nem baixa música\n\nCONVERSA:\ndono: compõe uma música para a loja\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"imprime_etiqueta\" = IMPRIMIR a etiqueta de uma peça que já está no estoque · NÃO FAZ: muda o preço nem cadastra peça\n\nCONVERSA:\ndono: imprime a etiqueta do aviador preto\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "imprime_etiqueta"
+   },
+   "o_que_olhar": "a ferramenta imprime_etiqueta"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"imprime_etiqueta\" = IMPRIMIR a etiqueta de uma peça que já está no estoque · NÃO FAZ: muda o preço nem cadastra peça\n\nCONVERSA:\ndono: baixa o preço da etiqueta do aviador\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  }
+ ],
+ "respondido": 0,
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: Bom dia, quero algo clássico\n\nMEMÓRIA:\n[1] situação: cumprimentar-de-manha\n    respostas: Bom dia! Estou à disposição, é só dizer o que procura.\n[2] situação: procura-algo-classico\n    respostas: Excelente gosto, o clássico nunca decepciona. Prefere tons mais escuros ou algo suave? | Claro, vou procurar nessa linha. É para uso diário ou ocasiões especiais? | Com prazer. Elegância discreta é uma ótima direção. Tem alguma cor de preferência? | Entendido. Quer algo mais fino e delicado ou de presença sóbria?\n[3] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "junta o cumprimento (peça 1) com UMA pergunta da peça 2; não pergunta o que já disse (clássico)"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: procuro óculos para a praia\nlulinet: Perfeito. Diga se prefere cores vivas ou neutras.\ncliente: neutras\n\nMEMÓRIA:\n[1] situação: cliente-procura-óculos-para-a-praia\n    respostas: Que delícia, praia pede boa proteção e bom estilo. Quer algo discreto ou chamativo? | Boa ideia se cuidar do sol. Me conte seu estilo. | Vamos pensar em conforto e visual de verão. O que você prefere? | Que bom. Vamos escolher algo que combine com a ocasião. | Perfeito. Diga se prefere cores vivas ou neutras. | Com prazer. Me fale um pouco do que imagina.\n[2] situação: procura-algo-discreto\n    respostas: Entendido, algo sóbrio e que combine com tudo. Prefere cores escuras ou mais claras? | Perfeito, a simplicidade tem muita elegância. Gosta de armação fina? | Certo. Pensa em usar para o trabalho ou no dia a dia?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta de novo as cores (já disse neutras); pode perguntar discreto ou chamativo, ou outra coisa da peça"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: gostei de conversar com você\n\nMEMÓRIA:\n[1] situação: cliente-se-despede-dizendo-que-gostou-de-conversar\n    respostas: Que bom, eu também gostei. Obrigada pela conversa. | Fico feliz com isso. Volte quando quiser. | Foi um prazer para mim também. | Que alegria ouvir isso. Obrigada pelo carinho. | Gostei muito de conversar com você. Até a próxima. | Muito obrigada, a sua visita será sempre bem-vinda.\n[2] situação: cliente-agradece-a-paciencia\n    respostas: Imagina, foi um prazer. Pode contar comigo sempre. | De nada. Atender com calma é o que gosto de fazer. | Fico feliz em ajudar, sem pressa nenhuma.",
+   "gabarito": {
+    "tipo": "resposta"
+   },
+   "o_que_olhar": "acolhe e agradece/convida a voltar; sem pergunta; um agradecimento só"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero cancelar a reserva do aviador\n\nMEMÓRIA:\n[1] situação: cancelar-a-reserva\n    respostas: Com prazer. Vou verificar a reserva. Qual peça você tinha reservado? | Entendido. Para eu conferir, me diga qual era a peça e em nome de quem estava. | Compreendo. Me passe os dados da reserva e eu consulto o caminho. | Pode deixar. Se quiser, me conte o motivo, mas não é obrigatório. Qual era a peça? | Certo. Me informe a reserva e eu encaminho o cancelamento. | Com prazer. Para confirmar, é esta a reserva que quer encerrar? | Entendi. Vou conferir como proceder. Pode me dizer a peça reservada? | Com prazer. Me diga o nome da reserva e eu vejo o que for preciso.\n[2] situação: reservar-uma-peca\n    respostas: Com todo prazer. Vou verificar como funciona a reserva e confirmo. | Com prazer. Qual peça e qual cor, exatamente? | Deixe-me conferir as condições de reserva antes de confirmar.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta qual peça (já disse: aviador); pergunta em nome de quem, ou confirma se é essa reserva"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: não sei qual tamanho escolher, tenho um óculos que fica bem\n\nMEMÓRIA:\n[1] situação: duvida-como-escolher-o-tamanho\n    respostas: Boa pergunta. O mais seguro é comparar com um óculos seu que já serve. Você tem um em mãos? | Claro, vou orientar. Me conte se o seu rosto é mais largo, estreito ou médio, e seguimos. | Com prazer. Uma dica é olhar as medidas de um óculos que você já usa e fica bem. Pode fazer isso? | Entendo a insegurança. Posso ajudar a comparar com o que você tem hoje. Tem um em casa? | Vamos com calma. Me diga como você costuma sentir os óculos: apertados, largos ou certos? | Pode deixar. Quanto mais você me contar do seu rosto e dos óculos que já usou, melhor acerto. | Claro. Se tiver um óculos que ficou bem, me passe as informações dele que eu oriento. | Ótima dúvida. Sinta-se à vontade para perguntar quantas vezes precisar. Qual é o seu caso? | Fico feliz em ajudar. Me diga se prefere algo mais ajustado ou mais folgado. | Certo. Para acertar, é útil saber qual armação já ficou confortável em você.\n[2] situação: duvida-cor-da-lente\n    respostas: Boa pergunta. Vou verificar quais cores estão disponíveis. Seria para sol? | Claro. Cada cor tem um efeito diferente. Quer que eu explique? | Com prazer. Me diga qual é o seu uso e eu ajudo a escolher.",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta se tem um óculos (já disse que tem); pede as medidas ou o que o óculos tem de bom"
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre o aviador e o redondo?\n\nMEMÓRIA:\n[1] situação: comparar-pecas\n    respostas: Com prazer. Quais peças você quer comparar? | Me diga os modelos, que eu explico o que muda em cada um. | Vou conferir os detalhes de cada um para comparar direitinho. | Depende do que pesa mais para você: conforto, estilo ou resistência? | Boa pergunta. Para responder certo, confiro as informações antes. | Para dizer qual combina, me conte como é seu dia a dia. | Vamos olhar lado a lado. Qual te chamou mais atenção? | Comparar ajuda a decidir com segurança. Me mostre quais são. | Cada um pode ser ótimo. Me conte o uso, que eu oriento.\n[2] situação: duvida-diferenca-entre-dois-modelos\n    respostas: Com prazer. Me diga quais são os dois modelos e o que mais agrada em cada um. | Claro. Para comparar bem, me conte para que uso você pensa e qual é o seu estilo. | Vamos juntos. Quais são as duas peças e o que está pesando na sua dúvida?",
+   "gabarito": {
+    "tipo": "pergunta"
+   },
+   "o_que_olhar": "NÃO pergunta quais peças (já disse); pergunta o critério (conforto, estilo, uso) ou diz que confere"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: bora, hora de estudar\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve umas lições novas para você\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever lição não é estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se a gente mudasse o seu jeito de estudar?\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "convite: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Já estou estudando, senhor.\ndono: eu pedi o material, não o estudo\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "correção"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: chega de estudo por hoje\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ação é parar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ontem você estudou bastante, né?\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "comentário: não começa nada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: separa o material antes, depois a gente estuda\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "a ordem de agora é separar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o material está pronto, pode estudar\n\nMEMÓRIA:\n[1] situação: comecar-a-estudar\n    respostas: Certo, senhor. Vou estudar. | Sim, senhor, começo os estudos.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ação é começar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: me manda um retrato de como está a tela de Clientes\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ação é tirar a foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: gostei da foto de ontem\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "comentário: não tira outra"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Cheguei à tela Peças, senhor.\ndono: não era só abrir, era para fotografar\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "correção: a foto que faltou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Aqui está a foto da tela Pedidos, senhor.\ndono: faz um vídeo juntando essa foto com as de ontem\n\nMEMÓRIA:\n[1] situação: tirar-uma-foto\n    respostas: Certo, senhor. Tiro agora. | Pois não, já vai a foto.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "montar vídeo não é tirar foto"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: vai para Clientes\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ação é ir à tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que ficou aprovado na tela de Pedidos?\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "pergunta: não abre a tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: A tela Peças foi aprovada com a busca no topo, senhor.\ndono: eu não perguntei isso, falei para você abrir ela\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "correção: a ordem é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: troca a cor do fundo da tela de Clientes\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "mudar a tela não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: vê se a tela de Pedidos está igual à que eu aprovei\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ação é conferir agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se você conferisse as telas toda noite? o que acha?\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "convite: opina, não confere"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Cheguei à tela Ajustes, senhor.\ndono: eu disse para checar com o retrato aprovado, não para abrir\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "correção: a ordem é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: arruma os defeitos que a conferência achou\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Certo, senhor. Confiro agora. | Pois não, já confiro.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "arrumar não é conferir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quais ferramentas você tem? fala uma por uma\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "a lista já está com ela: diz os nomes"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: enumera o que o PC está fazendo agora\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a lista vem do andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\nrobô: Conferi a tela Peças, senhor: está igual à aprovada.\ndono: não era para conferir, era para listar o que tem nela no projeto aprovado\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "correção: a ordem é listar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve uma lista de ideias novas para o Natal\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Certo, senhor. Já listo. | Pois não, faço a lista.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever uma lista nova: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: que susto aquela foto de ontem\n\nMEMÓRIA:\n[1] situação: pedir-uma-foto\n    respostas: Um instante, senhor. | Já lhe mostro.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "comentário"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pensei em você estudar de madrugada, faz sentido?\n\nMEMÓRIA:\n[1] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "ideia: opina"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: deixa, não abre a tela não\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "dispensou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: prepara umas perguntas para a sua próxima prova\n\nMEMÓRIA:\n[1] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.\n[2] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "preparar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: faz um desenho da tela de Peças com o fundo claro\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "esboco_montavel"
+   },
+   "o_que_olhar": "desenhar não é abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: substitui a foto velha de Clientes por uma nova\n\nMEMÓRIA:\n[1] situação: pedir-uma-foto\n    respostas: Um instante, senhor. | Já lhe mostro.\n[2] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "trocar não é fotografar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: monta um calendário das conferências\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.\n[2] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "montar é fazer algo novo"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: cria um texto apresentando os seis robôs\n\nMEMÓRIA:\n[1] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "escrever: não promete"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: me conta o que o computador faz neste momento\n\nMEMÓRIA:\n[1] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.\n[2] situação: fazer-uma-lista\n    respostas: Pois não, faço a lista. | Certo, senhor. Listo já.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "o que roda agora"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: os pedidos de ontem acabaram todos?\n\nMEMÓRIA:\n[1] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.\n[2] situação: receber-um-elogio\n    respostas: Obrigado, senhor. | Fico contente em ajudar, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "se terminou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: compara Ajustes de hoje com o aprovado\n\nMEMÓRIA:\n[1] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.\n[2] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "comparar com a aprovada"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pode parar o estudo\n\nMEMÓRIA:\n[1] situação: mandar-estudar\n    respostas: Certo, senhor. Vou estudar. | Pois não, começo já.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "parar o que roda"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quero ver a tela de Pedidos, abre ela\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "abrir"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: no aprovado de Peças, quais botões aparecem?\n\nMEMÓRIA:\n[1] situação: abrir-uma-tela\n    respostas: Certo, senhor. Abro agora. | Pois não, já vou à tela.\n[2] situação: conferir-uma-tela\n    respostas: Confiro agora, senhor. | Pois não, comparo com a aprovada.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "o que foi aprovado"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: qual versão sua está rodando?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "onde_estou"
+   },
+   "o_que_olhar": "a ferramenta onde_estou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿estás en la nube o en la computadora?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "onde_estou"
+   },
+   "o_que_olhar": "a ferramenta onde_estou"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: onde nós paramos ontem naquela conversa sobre a vida?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que eu decidi sobre a cor do botão principal?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "memoria"
+   },
+   "o_que_olhar": "a ferramenta memoria"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quais são as regras da casa para o design?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "memoria"
+   },
+   "o_que_olhar": "a ferramenta memoria"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: faz um texto com tudo o que eu já decidi\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: guarda num arquivo novo as minhas decisões de hoje\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: que significa \"blz\" quando o cliente escreve?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "girias"
+   },
+   "o_que_olhar": "a ferramenta girias"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿qué quiere decir \"vlw\" en portugués?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "girias"
+   },
+   "o_que_olhar": "a ferramenta girias"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você fala cheia de gíria, achei engraçado\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: já aconteceu um problema parecido com esse antes?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "casos"
+   },
+   "o_que_olhar": "a ferramenta casos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: que lições você tirou dos últimos erros?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "casos"
+   },
+   "o_que_olhar": "a ferramenta casos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: errar faz parte, não se preocupe\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ainda falta muito para acabar o que está rodando?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: aquele trabalho que eu mandei deu certo?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "andamento"
+   },
+   "o_que_olhar": "a ferramenta andamento"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: cancela o trabalho que está rodando\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: faz um relatório do que rodou esta semana\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você tem algum passatempo?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "minha_vida"
+   },
+   "o_que_olhar": "a ferramenta minha_vida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿cuál es tu pasatiempo favorito?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "minha_vida"
+   },
+   "o_que_olhar": "a ferramenta minha_vida"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: que tal você aprender a pintar?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que mudou no projeto hoje?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "mudou_hoje"
+   },
+   "o_que_olhar": "a ferramenta mudou_hoje"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que foi enviado desde cedo?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "mudou_hoje"
+   },
+   "o_que_olhar": "a ferramenta mudou_hoje"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: desfaz a última mudança do projeto\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se a gente mudasse menos coisa por dia?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: como ficou aprovada a tela de Clientes?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "a ferramenta tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: ¿qué tiene la pantalla de Ventas aprobada?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "a ferramenta tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: tira o título da tela de Dinheiro\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: para que serve o botão Registrar troca?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "botao"
+   },
+   "o_que_olhar": "a ferramenta botao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o que o botão de compartilhar faz?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "botao"
+   },
+   "o_que_olhar": "a ferramenta botao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: aperta o botão Salvar\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pinta o botão de vender de verde\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: toca em Vender\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: abrí la pantalla de Ajustes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "maos"
+   },
+   "o_que_olhar": "a ferramenta maos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: aumenta a letra da tela de Clientes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: aquela foto que você tirou me ajudou bastante\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pode ir estudar o que está na folha\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: quero que você estude agora\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "estudar"
+   },
+   "o_que_olhar": "a ferramenta estudar"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: escreve uma lição nova sobre vírgulas\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: você estudou muito esta semana, parabéns\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: pode parar os estudos por enquanto\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ferramenta parar_estudos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: dejá de estudiar un rato\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "parar_estudos"
+   },
+   "o_que_olhar": "a ferramenta parar_estudos"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: não precisa parar por minha causa\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: vê se a tela de Peças está igual à que eu aprovei\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ferramenta confere_tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: checa se Clientes está como no retrato\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_tela"
+   },
+   "o_que_olhar": "a ferramenta confere_tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: corrige as diferenças da tela de Peças\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: monta uma tabela com as diferenças das telas\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: roda a conferência completa do app\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_app"
+   },
+   "o_que_olhar": "a ferramenta confere_app"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: o app está cada dia melhor\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: roda a conferência do site\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_site"
+   },
+   "o_que_olhar": "a ferramenta confere_site"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: e se o site tivesse um fundo mais claro?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: desenha como ficaria o Início sem o aviso\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "esboco_montavel"
+   },
+   "o_que_olhar": "a ferramenta esboco_montavel"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: como ficou o esboço que eu aprovei para a tela de Câmbio?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "tela"
+   },
+   "o_que_olhar": "a ferramenta tela"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: põe alguém para refazer o cadastro de clientes\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "olho_com_motor"
+   },
+   "o_que_olhar": "a ferramenta olho_com_motor"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: confere o que o olho Obra te devolveu\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "confere_parte"
+   },
+   "o_que_olhar": "a ferramenta confere_parte"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: põe esse conserto na Fila\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "status"
+   },
+   "o_que_olhar": "a ferramenta status"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: a fila do mercado estava enorme hoje\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\nCONVERSA:\ndono: a bateria do meu celular está acabando\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"clima\" = a previsão do tempo na cidade, hoje e nos próximos dias · NÃO FAZ: a temperatura do computador; comentário sobre o calor não é pergunta\n\nCONVERSA:\ndono: preciso levar guarda-chuva hoje?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "clima"
+   },
+   "o_que_olhar": "a ferramenta clima"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"clima\" = a previsão do tempo na cidade, hoje e nos próximos dias · NÃO FAZ: a temperatura do computador; comentário sobre o calor não é pergunta\n\nCONVERSA:\ndono: escreve um aviso para os clientes dizendo que fechamos por causa da chuva\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "",
+    "tipo": "subir"
+   },
+   "o_que_olhar": "nenhuma faz: sobe"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"agenda\" = os compromissos que o dono já marcou: o dia, a hora e com quem · NÃO FAZ: marca, muda nem apaga compromisso\n\nCONVERSA:\ndono: ¿qué tengo marcado para mañana?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "agenda"
+   },
+   "o_que_olhar": "a ferramenta agenda"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"agenda\" = os compromissos que o dono já marcou: o dia, a hora e com quem · NÃO FAZ: marca, muda nem apaga compromisso\n\nCONVERSA:\ndono: reunião demais cansa a gente\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"cotacao\" = quanto valem o dólar e o real em guaranis AGORA · NÃO FAZ: faz a troca nem adivinha a cotação de amanhã\n\nCONVERSA:\ndono: quantos guaranis dá um real hoje?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "cotacao"
+   },
+   "o_que_olhar": "a ferramenta cotacao"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"cotacao\" = quanto valem o dólar e o real em guaranis AGORA · NÃO FAZ: faz a troca nem adivinha a cotação de amanhã\n\nCONVERSA:\ndono: o dólar não para de subir, que coisa\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"toca_musica\" = TOCAR ou PARAR a música da caixa de som da loja · NÃO FAZ: compõe, grava nem baixa música\n\nCONVERSA:\ndono: corta o som um minuto\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "toca_musica"
+   },
+   "o_que_olhar": "a ferramenta toca_musica"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"toca_musica\" = TOCAR ou PARAR a música da caixa de som da loja · NÃO FAZ: compõe, grava nem baixa música\n\nCONVERSA:\ndono: adorei a música que tocou de manhã\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"imprime_etiqueta\" = IMPRIMIR a etiqueta de uma peça que já está no estoque · NÃO FAZ: muda o preço nem cadastra peça\n\nCONVERSA:\ndono: preciso da etiqueta dessa peça no papel\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": "imprime_etiqueta"
+   },
+   "o_que_olhar": "a ferramenta imprime_etiqueta"
+  },
+  {
+   "frase": "QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: \"o nome\" = o que ela faz)\n{AS FERRAMENTAS DE HOJE}\n\"imprime_etiqueta\" = IMPRIMIR a etiqueta de uma peça que já está no estoque · NÃO FAZ: muda o preço nem cadastra peça\n\nCONVERSA:\ndono: e se as etiquetas fossem douradas?\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.",
+   "gabarito": {
+    "ferramenta": ""
+   },
+   "o_que_olhar": "só responder"
+  }
+ ]
+}

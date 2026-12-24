@@ -363,6 +363,10 @@ def _fazem():
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas.FAZEM
 
 
+def _da_sessao(nome):
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas.da_sessao(nome)
+
+
 @functools.lru_cache(maxsize=256)
 def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido=''):
     livro, forma = aula('montar-frase')
@@ -402,6 +406,8 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
         ent = _ULT.get('entendido', '') if _ULT.get('frase') == (frase or '') else ''   # o que ELE entendeu desta frase na leitura (gaveta)
         g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem, ent)
         pediu = str(g.get('ferramenta') or '').strip().lower()
+        if pediu and _da_sessao(pediu):   # a que quem roda é a SESSÃO (conferir o app, o esboço…: fonte/ferramentas): ela disse certo, e quem pensa a põe para rodar — nenhuma fala promete no lugar
+            _ULT['montar'] = ' · montar: ele determinou "%s", que a sessão roda — SUBIR em %.1f s' % (pediu, seg); return False
         novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
         if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem, ent); seg += s2
     except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None

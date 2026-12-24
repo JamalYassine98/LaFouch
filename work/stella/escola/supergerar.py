@@ -401,7 +401,7 @@ def gerar_ferramentas(so=None):
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas as F
     P = []
     def mesa(de, fala, certo, mais=''):
-        g = {'falar': {'ferramenta': ''}, 'subir': {'ferramenta': '', 'tipo': 'subir'}}.get(certo) or ({'ferramenta': '', 'tipo': 'subir'} if F.da_sessao(certo) else {'ferramenta': certo})   # a que a sessão roda: ela sobe
+        g = {'falar': {'ferramenta': ''}, 'subir': {'ferramenta': '', 'tipo': 'subir'}}.get(certo) or {'ferramenta': certo}   # também a que a SESSÃO roda: ela diz o nome, e o programa sobe (maior.monta)
         P.append({'frase': 'QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s%s\n\nCONVERSA:\ndono: %s\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.' % (LISTA_DE_HOJE, mais, fala),
                   'gabarito': g, 'o_que_olhar': {'falar': 'só responder', 'subir': 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
     for n in F.FERRAMENTAS:

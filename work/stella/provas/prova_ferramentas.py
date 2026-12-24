@@ -155,4 +155,12 @@ r = pede_stella.conversa('Argus, toca em atualização', 'Início', ['Início'],
 ok('sem as mãos do aparelho (o cômodo da mesa): a ferramenta não age, o cérebro pede o gesto', len(P) == 1 and not GESTOS, (len(P), GESTOS))
 del sys.modules['aparelho']
 _A.lida, _A.hesitou = _lida, _hes
+# FERRAMENTA NOVA, ELA JÁ SE ADAPTA (dono 24/12 16:40): a que entra na lista sem dizer o que não faz, sem as falas que a pedem e as parecidas que não, não passa daqui
+_EN = ferramentas.ensino(); _MAOS = [n for n in ferramentas.FERRAMENTAS if not ferramentas.da_sessao(n)]
+ok('cada ferramenta tem o seu ensino, e não há ensino de ferramenta que não existe', set(_EN) == set(ferramentas.FERRAMENTAS) and all(e.get('nao') and e.get('fez') and e.get('usa') and e.get('nao_usa') for e in _EN.values()), set(_EN) ^ set(ferramentas.FERRAMENTAS))
+ok('as que rodam na conversa têm pelo menos 3 falas que pedem e 3 parecidas que não', not [n for n in _MAOS if len(_EN[n]['usa']) < 3 or len(_EN[n]['nao_usa']) < 3])
+ok('o certo de cada fala parecida é "falar", "subir" ou uma ferramenta da lista', not [c for e in _EN.values() for _, c in e['nao_usa'] if c not in ('falar', 'subir') and c not in ferramentas.FERRAMENTAS])
+import casa; sys.path.insert(0, casa.escola()); import supergerar; from intelecto import maior
+_FALAS = [f for e in _EN.values() for f in e['usa'] + [x[0] for x in e['nao_usa']]] + [f for x in supergerar.AINDA_NAO_EXISTEM.values() for f in x[2] + [y[0] for y in x[3]]]
+ok('nenhuma fala da prova está no livro da aula (nunca ensinar o gabarito)', not [f for f in _FALAS if f.lower() in maior.aula('montar-frase')[0].lower()], [f for f in _FALAS if f.lower() in maior.aula('montar-frase')[0].lower()])
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)
