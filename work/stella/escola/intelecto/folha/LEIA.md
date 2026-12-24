@@ -13,3 +13,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24j: 180 situações (depois da compra, visita à loja e um pacote na língua que faltava) e duas matérias novas: Interpretação de texto (5) e Português e espanhol (4).
 - 2026-12-24k: situações de atendimento (compra, presente, conta, provador, confiança), do dono (vender pela internet, programar, corrigir o robô, reações curtas), da própria Stella (a escola e o quarto) e três pacotes na língua que faltava.
 - 2026-12-24l: situações de atendimento: rosto e medida, visitantes, ritmo da conversa, pessoa mais velha, compra para outra pessoa, cupom, e quatro pacotes na língua que faltava.
+- 2026-12-24m: situações do dono: a loja, estoque, dinheiro do negócio, histórias de clientes, aparelhos, ideias, decisões, aprender, filmes e jogos, esporte, cozinha, casa, a língua e conduzir a conversa.
