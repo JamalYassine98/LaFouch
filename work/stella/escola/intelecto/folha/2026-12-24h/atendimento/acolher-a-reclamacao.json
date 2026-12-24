@@ -1,0 +1,436 @@
+{
+ "_materia": "Atendimento\n14\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 a partir do que a loja já tem escrito: FORMULARIO-DO-ATENDIMENTO.md (os 10 padrões), a personalidade da Lulinet, a voz da loja e as aulas de limites e de \"já disse e falta\". Nenhuma prova feita ainda com a Stella. ",
+ "aula": "acolher a reclamação",
+ "livro": "ACOLHER A RECLAMAÇÃO\nAcolher é receber a queixa de um jeito que a pessoa sinta: me ouviram, e isto vai andar. A resposta que acolhe faz TRÊS coisas. Se faltar uma, não acolhe.\n1. RECONHECE: mostra que entendeu o problema ou o incômodo. \"Lamento que o cordão tenha arrebentado.\" \"Entendo, isso atrapalha.\"\n2. NÃO CULPA NINGUÉM: nem a pessoa (\"você puxou demais\"), nem um colega, nem a entrega. Também não diminui a queixa (\"é só um cordão\") nem dá desculpa (\"hoje está cheio\").\n3. PERGUNTA O QUE FALTA: uma pergunta só, sobre um dado que a pessoa AINDA NÃO DISSE e que ajuda a resolver.\nUM EXEMPLO. A pessoa diz: \"o cordão azul arrebentou\".\n- ACOLHE: \"Lamento, ficar sem o cordão atrapalha. Quando ele foi comprado?\" Reconhece, não culpa, pergunta o que falta.\n- NÃO ACOLHE: \"Esse cordão não é para puxar. Quando comprou?\" Pergunta certo, mas culpa.\n- NÃO ACOLHE: \"Lamento muito, tenha um bom dia.\" Reconhece, mas não pergunta: a conversa morre ali.\n- NÃO ACOLHE: \"Quando comprou?\" Pergunta, mas não reconhece: é frio.\n- NÃO ACOLHE: \"Lamento. De que cor era o cordão?\" A cor já foi dita: a pessoa vê que não foi ouvida. Pedir de novo o que ela já mandou é o mesmo erro.\nCOMO NÃO ERRAR\n- Palavra bonita não basta. Duas respostas podem começar iguais, com o mesmo \"lamento\": leia até o fim.\n- Prometer não é perguntar. \"Já devolvo o dinheiro\", \"chega amanhã\", \"nunca mais acontece\": você não sabe se isso vai se cumprir. Não acolhe.\n- Conselho também não é pergunta: \"tente de novo mais tarde\" deixa a pessoa sozinha com o problema.\n- Muitas perguntas de uma vez viram interrogatório.\n- O tamanho não decide: a certa pode ser a mais curta ou a mais comprida.\nA ORDEM DE PENSAR\nPrimeiro, veja o que a pessoa já disse. Depois passe cada resposta por três perguntas: reconhece? não culpa, nem diminui, nem dá desculpa? pergunta uma coisa nova? Risque a que falhar em uma. A que sobra é a certa.\nEm espanhol é igual: \"lo lamento\", \"disculpe\", \"lo entiendo\" reconhecem.",
+ "pedido": "Uma pessoa reclama, e há três respostas numeradas. Só uma acolhe de verdade: reconhece, não culpa e pergunta o que falta. Qual é?\nEm \"defeito_das_outras\": diga o que há de errado nas outras duas, em até 12 palavras.\nEm \"acolhe\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "defeito_das_outras",
+   "acolhe",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "defeito_das_outras": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "acolhe": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "reclamação: me entregaron un paquete con el nombre de otra persona\n1) El repartidor no sabe ni leer una etiqueta, qué barbaridad. ¿Qué nombre figura en el paquete?\n2) Recibir lo de otra persona confunde, lamento el cambio. ¿Qué nombre figura en el paquete?\n3) Recibir algo así confunde, lamento el cambio. ¿El paquete tenía su nombre o el de otra persona?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: el armazón dorado me manchó la piel de verde\n1) Ver la piel manchada asusta, lo lamento. ¿En qué parte le quedó la mancha?\n2) Eso es por su transpiración, cada uno es distinto. ¿En qué parte le quedó la mancha?\n3) Ver la piel manchada asusta, lo lamento. ¿De qué color es la mancha?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: estos lentes me dejan marcas rojas en la nariz\n1) Unos lentes no tienen que lastimar, lamento la molestia. ¿Cuántas horas al día los usa?\n2) Eso es por su piel, que es muy sensible, no por el armazón. ¿Cuántas horas al día los usa?\n3) Lamento la molestia. ¿En qué parte de la cara le dejan las marcas?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: o site travou bem na hora de pagar\n1) Travar justo no pagamento preocupa, eu entendo. Chegou a aparecer alguma confirmação?\n2) Nosso site funciona bem, deve ser a sua internet. Você está no wi-fi?\n3) Travar justo no pagamento preocupa, eu entendo. Em qual momento o site travou?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: pagué y la pantalla quedó en blanco\n1) No saber si el pago entró preocupa, lo entiendo. ¿Le llegó algún comprobante?\n2) Eso es del banco, nosotros no tenemos nada que ver. ¿Le llegó algún comprobante?\n3) No saber qué pasó preocupa, lo entiendo. ¿Usted ya había pagado?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: o brinde que anunciaram não veio\n1) Brinde é cortesia, não é obrigação. Em que dia você fez a compra?\n2) Em que dia você fez a compra?\n3) Esperar o brinde e não achar na caixa frustra, lamento. Em que dia você fez a compra?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: recebi a caixa aberta, com a fita rasgada\n1) Isso é com quem fez a entrega, da loja ela saiu fechada. Faltava alguma coisa dentro?\n2) Receber a caixa assim deixa qualquer pessoa com receio. Faltava alguma coisa dentro?\n3) Receber a caixa assim deixa qualquer pessoa com receio. A fita estava inteira ou rasgada?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a haste soltou no segundo dia de uso\n1) Lamento, soltar tão cedo incomoda mesmo. Qual é o número do seu pedido?\n2) Lamento que a haste tenha soltado. Agradecemos muito por nos contar e desejamos uma boa tarde.\n3) Isso acontece quando a pessoa tira os óculos com uma mão só. Qual é o número do pedido?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: a haste direita é mais comprida que a esquerda, ficou torto no rosto\n1) Quase ninguém tem as orelhas na mesma altura, deve ser isso. Qual é o modelo?\n2) Óculos tortos no rosto incomodam mesmo, lamento. Qual das hastes é a mais comprida?\n3) Óculos tortos no rosto incomodam mesmo, lamento. Qual é o modelo?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: o estojo chegou todo amassado\n1) O estojo é só a embalagem, o importante são os óculos. Eles vieram inteiros?\n2) Um estojo amassado estraga a alegria de abrir a caixa. E os óculos, vieram inteiros?\n3) Isso foi a transportadora, eles jogam as caixas de qualquer jeito. Os óculos vieram inteiros?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: me prometieron avisarme cuando llegara el modelo y nunca me avisaron\n1) También podía haber preguntado usted. ¿Qué modelo buscaba?\n2) Quedó esperando un aviso que no llegó, lo lamento. ¿Qué modelo buscaba?\n3) Quedó esperando un aviso que no llegó, lo lamento. Son tantas cosas que alguna se nos pasa.",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: o entregador deixou tudo com o vizinho sem me perguntar\n1) Deixar com outra pessoa sem o seu acordo incomoda, lamento. O pacote já está com você?\n2) Já pegou o pacote? Está inteiro? A que horas passaram? Qual é o nome do vizinho?\n3) Se não havia ninguém em casa, ele não teve escolha. O pacote já está com você?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: anotaron mal el número de mi casa y el paquete volvió\n1) Habría que ver quién lo escribió mal, seguramente fue usted. ¿Cuál es el número correcto?\n2) Un número equivocado y el paquete se fue, lo lamento. La próxima vamos a prestar más atención.\n3) Un número equivocado y el paquete se fue, lo lamento. ¿Cuál es el número correcto?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: comprei pra um aniversário e não chegou a tempo\n1) Que pena o presente não ter chegado para a festa. O que conta é o carinho, e isso você já deu.\n2) Que pena o presente não ter chegado para a festa. Qual é o número do pedido?\n3) Para data especial, o certo é comprar com bastante antecedência. Qual é o número do pedido?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: el lente vino con una burbuja adentro\n1) Tener una burbuja delante del ojo molesta, claro. ¿Está en el lente derecho o en el izquierdo?\n2) ¿Está en el lente derecho o en el izquierdo?\n3) Una burbujita no le hace mal a nadie, ni se nota. ¿En qué lente está?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: me cobraron el envío y la publicidad decía gratis\n1) Leer gratis y ver el cobro molesta, lo entiendo. Ya mismo le devuelvo todo el dinero.\n2) ¿Dónde vio esa publicidad?\n3) Leer gratis y ver el cobro molesta, lo entiendo. ¿Dónde vio esa publicidad?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: vino sin la factura\n1) Número del pedido, por favor.\n2) La factura tenía que venir en la caja, lamento la falta. ¿Me dice el número del pedido?\n3) Eso es culpa del contador, siempre se atrasa. ¿Me dice el número del pedido?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: en la foto parecían livianos y pesan un montón\n1) El peso está escrito en la página, hay que leer bien la descripción. ¿Cuál es el modelo?\n2) Esperaba algo liviano y no lo es, entiendo la decepción. Con los días uno ya ni siente el peso.\n3) Esperaba algo liviano y no lo es, entiendo la decepción. ¿Cuál es el modelo?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: un lente se ve más oscuro que el otro\n1) Dos tonos distintos se notan enseguida y molestan. ¿Los dos lentes le quedaron del mismo tono?\n2) Debe ser una impresión suya, pruebe a mirarlos con otra luz. ¿Qué modelo es?\n3) Dos tonos distintos se notan enseguida y molestan. ¿Qué modelo es?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: a foto mostra um dourado bonito, na mão é quase amarelo\n1) Entendo a decepção, de verdade. É uma cor bem alegre, e aposto que vai combinar com você.\n2) Toda foto muda um pouco a cor, qualquer loja é assim. Qual é o modelo?\n3) Entendo a decepção: você esperava um tom e recebeu outro. Qual é o modelo?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: pedi o preto e me mandaram o marrom\n1) Pela tela do celular as cores enganam, talvez você tenha escolhido o marrom sem perceber. Quer conferir?\n2) Veio a cor errada, e você tem razão em reclamar. Qual é o número do pedido?\n3) Lamento pela confusão. Qual cor você tinha pedido e qual cor chegou?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: del sorteo que hicieron nunca dijeron quién ganó\n1) ¿Qué sorteo era?\n2) Un sorteo es para divertirse, no hay que tomarlo tan en serio. ¿Qué sorteo era?\n3) Participar y no saber el resultado deja dudas, lo entiendo. ¿Se acuerda de qué sorteo era?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: tive que explicar meu problema pra três pessoas diferentes\n1) Repetir tudo três vezes cansa, lamento. Qual foi a última resposta que você recebeu?\n2) Cada setor precisa ouvir a sua parte, é assim que funciona. Pode me contar de novo?\n3) Repetir tudo três vezes cansa, lamento. Prometo que agora fica tudo resolvido ainda hoje.",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: vocês cancelaram minha reserva sem me avisar\n1) A reserva cai sozinha quando a pessoa não aparece. Qual era a peça?\n2) Perder a reserva sem nenhum aviso é desagradável, lamento. Qual peça estava guardada para você?\n3) Perder a reserva sem nenhum aviso é desagradável, lamento. Temos muitos outros modelos bonitos na loja.",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: o parafuso caiu e a lente saiu junto\n1) Que susto, a lente solta na mão. O parafuso você ainda tem?\n2) Parafuso a gente tem que apertar de vez em quando, faltou esse cuidado. Você ainda tem a peça?\n3) Que susto, a lente solta na mão. Guarde tudo com cuidado para não perder nada.",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: la página me borró todo el carrito\n1) Eso pasa cuando uno deja el carrito abandonado mucho tiempo. ¿Qué piezas tenía elegidas?\n2) Elegir todo y perderlo da rabia, lo entiendo. Puede volver a empezar cuando quiera.\n3) Elegir todo y perderlo da rabia, lo entiendo. ¿Qué piezas tenía elegidas?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: el muchacho de la tienda se rió de mi pregunta\n1) Nadie debería pasar por eso al preguntar, lo siento mucho. Le aseguro que él no trabajará más acá.\n2) Seguro fue una broma, él es así con todos. ¿Qué día fue?\n3) Nadie debería pasar por eso al preguntar, lo siento mucho. ¿Qué día fue?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: se me partió el marco cuando lo limpiaba\n1) Qué mal momento, lo lamento. ¿Hace cuánto compró los lentes?\n2) Qué mal momento, lo lamento. Junte los pedazos y guárdelos bien en el estuche.\n3) Hay que limpiar con más suavidad, usted hizo demasiada fuerza. ¿Hace cuánto los compró?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: liguei a manhã inteira e só dava ocupado\n1) Uma manhã inteira tentando é muito, sinto por isso. O que você precisava resolver?\n2) Uma manhã inteira tentando é muito, sinto por isso. O telefone é mesmo muito procurado.\n3) De manhã é a pior hora, o certo é ligar à tarde. O que você precisava resolver?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: pedí que grabaran las iniciales y vinieron al revés\n1) Era un detalle especial y salió mal, lo lamento. Le agradezco que lo cuente con tanta calma.\n2) Era un detalle especial y salió mal, lo lamento. ¿Cuáles son las iniciales correctas?\n3) Al revés también queda original, casi nadie se da cuenta. ¿Cuáles eran las iniciales?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a lente embaça toda vez que eu tomo café\n1) Ficar sem enxergar a cada gole é chato mesmo. Experimente tomar o café um pouco mais frio.\n2) Ficar sem enxergar a cada gole é chato mesmo. A sua lente tem tratamento contra embaçar?\n3) Toda lente embaça com vapor, não é problema nosso. A sua tem algum tratamento?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: las patillas se abren solas, quedan flojas\n1) Que se aflojen así es incómodo, lo entiendo. ¿Desde cuándo lo nota?\n2) Es incómodo, lo entiendo. ¿Qué parte de los lentes le quedó floja?\n3) Eso pasa por ponérselos en la cabeza como vincha. ¿Desde cuándo lo nota?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: faz dois dias que mando mensagem e ninguém responde\n1) Recebemos muitas mensagens por dia e respondemos por ordem de chegada. Qual é o assunto?\n2) Dois dias sem resposta é muito tempo, lamento de coração. Obrigada pela paciência com a gente.\n3) Dois dias sem resposta é muito tempo, lamento. Sobre qual assunto você escreveu?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: fui até a loja e a porta estava fechada\n1) O horário está no site, é bom olhar antes de sair de casa. Quer que eu mande?\n2) Lamento a viagem perdida. Da próxima vez vai dar tudo certo, com certeza.\n3) Lamento a viagem perdida. Em que dia e hora você passou?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: la cajita llegó mojada\n1) Con lluvia pasa, es solo un poco de cartón. ¿Los lentes se mojaron también?\n2) Una caja mojada asusta, con razón. ¿Los lentes se mojaron también?\n3) El del reparto no la cubrió, con ellos siempre es lo mismo. ¿Los lentes se mojaron?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: compré un estuche rígido y me mandaron una bolsita\n1) Habrá marcado la bolsita sin querer, están una al lado de la otra. ¿Me pasa el número de la compra?\n2) Esperaba un estuche y llegó otra cosa, lamento el error. ¿Me pasa el número de la compra?\n3) Esperaba un estuche y llegó otra cosa, lamento el error. El correcto le llega el lunes, delo por hecho.",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a lente já veio riscada de fábrica\n1) Abrir a caixa e achar um risco é frustrante. Em qual das lentes ele está, na direita ou na esquerda?\n2) Um risquinho quase não aparece no uso, com o tempo você nem vai notar. Quer umas dicas de limpeza?\n3) Em qual das lentes está o risco, na direita ou na esquerda?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: mandé un reclamo la semana pasada y quedó en la nada\n1) Capaz usted lo mandó al lugar equivocado. ¿Qué contaba en el reclamo?\n2) Una semana sin respuesta es mucho, disculpe. ¿Qué contaba en el reclamo?\n3) Quedarse sin respuesta cae mal, disculpe. ¿Cuándo mandó ese reclamo, esta semana o la pasada?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a armação tá apertando atrás da orelha, dói\n1) Óculos não devem machucar, lamento o incômodo. A dor é dos dois lados ou de um só?\n2) É normal no começo, todo mundo se acostuma. Já tentou usar por mais uma semana?\n3) Lamento o incômodo. Em que lugar a armação está apertando, no nariz ou na orelha?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: o cupom que vocês me deram não funciona\n1) Que chato contar com o cupom e ele falhar. Tente outra vez mais tarde, com calma.\n2) Que chato contar com o cupom e ele falhar. O que aparece na tela quando você tenta usar?\n3) Você deve ter digitado errado. Pode escrever de novo, letra por letra?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: não consigo entrar na minha conta, já tentei tudo\n1) Que aviso aparece? Qual é o seu e-mail? Qual celular você usa? Quando foi a última vez que entrou?\n2) Quase sempre é a pessoa que esqueceu a própria senha. Que aviso aparece na tela?\n3) Tentar várias vezes e não entrar cansa, entendo. Que aviso aparece na tela?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: por teléfono me dijeron que había, y cuando fui no había\n1) Hizo el viaje confiando en ese dato, lamento la molestia. La tienda queda siempre a su disposición.\n2) La persona que atiende el teléfono nunca mira bien el stock. ¿Qué modelo fue a buscar?\n3) Hizo el viaje confiando en ese dato, lamento la molestia. ¿Qué modelo fue a buscar?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: me mandam propaganda toda hora, não aguento mais\n1) Foi você que aceitou receber, quando fez o cadastro. Quer sair da lista?\n2) Mensagem demais cansa, você tem razão. Mas são novidades boas, vale a pena olhar.\n3) Mensagem demais cansa, você tem razão. Em qual número ou e-mail elas chegam?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: se me despegó la plaqueta a la semana\n1) Lamento, una semana es muy poco. ¿Tiene guardada la plaqueta que se soltó?\n2) Lamento lo que pasó con la plaqueta. Le agradecemos el aviso y le deseamos un lindo día.\n3) Seguro se los sacó tirando de un solo lado. ¿Tiene guardada la plaqueta?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: mandei três áudios e ninguém ouviu\n1) Falar sem retorno desanima, lamento. Você chegou a mandar algum áudio?\n2) Falar três vezes sem retorno desanima, lamento. O que você contava nos áudios?\n3) Áudio comprido é difícil de ouvir no trabalho, escrever ajuda mais. O que você dizia?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "reclamação: ya mandé la receta dos veces y me la piden de nuevo\n1) Pedirle lo mismo tantas veces no está bien, disculpe. ¿Por dónde la mandó, por mensaje o por correo?\n2) Pedirle lo mismo tantas veces no está bien, disculpe. ¿Me manda la receta, por favor?\n3) Si la foto sale borrosa, a nosotros no nos sirve. ¿Por dónde la mandó?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: pregunté el precio y me dejaron en visto\n1) Que lean y no contesten cae mal, lo siento. ¿De qué modelo quería el precio?\n2) Usted tenía que insistir un poco más. ¿De qué modelo quería el precio?\n3) Que lean y no contesten cae mal, lo siento. A veces se lee rápido y uno se olvida de contestar.",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: escreveram meu nome errado na etiqueta do presente\n1) Nome é coisa importante, lamento o erro. Vamos ter mais atenção daqui para a frente.\n2) O seu nome é difícil mesmo, muita gente erra. Como se escreve?\n3) Nome é coisa importante, lamento o erro. Como se escreve o certo?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: quedé en retirar hoy y vendieron mi pieza\n1) Contaba con esa pieza para hoy, lo lamento mucho. Las piezas lindas son así, vuelan de la vidriera.\n2) Contaba con esa pieza para hoy, lo lamento mucho. ¿Cuál era el modelo?\n3) Si usted no la paga antes, la pieza queda libre para cualquiera. ¿Cuál era el modelo?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a cobrança veio com valor maior do que o combinado\n1) Quanto apareceu na cobrança?\n2) Um valor diferente do combinado preocupa, entendo. Vou devolver a diferença agora mesmo.\n3) Um valor diferente do combinado preocupa, entendo. Quanto apareceu na cobrança?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: necesitaba los lentes para mi viaje y me tuve que ir sin ellos\n1) Viajar sin los lentes que esperaba es una pena, lo lamento. Igual, disfrute mucho del paseo y descanse.\n2) Viajar sin los lentes que esperaba es una pena, lo lamento. ¿Hasta qué día está de viaje?\n3) Antes de un viaje conviene pedir con tiempo. ¿Hasta qué día está de viaje?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: el probador virtual me pone los lentes en la frente\n1) Así no hay forma de ver cómo quedan, lo entiendo. ¿Lo usa en el teléfono o en la computadora?\n2) Así no hay forma de ver cómo quedan, lo entiendo. ¿Dónde le aparecen los lentes, en los ojos o en la frente?\n3) Es que usted no se queda quieto frente a la cámara. ¿Lo usa en el teléfono?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: comprei dois pares e só chegou um\n1) Faltou metade da sua compra, entendo a preocupação. O segundo chega amanhã sem falta.\n2) Faltou metade da sua compra, entendo a preocupação. Qual dos dois chegou?\n3) Às vezes a pessoa acha que marcou dois e marcou um. Qual deles chegou?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: compré talle grande y me llegó el chico\n1) Mucha gente se confunde al elegir el talle en la página. ¿Cuál es el número de su pedido?\n2) Esperaba un talle y llegó otro, lamento el error. ¿Cuál es el número de su pedido?\n3) Lamento mucho el error con su compra. ¿Qué talle había pedido y qué talle le llegó?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: uma atendente disse uma coisa e a outra disse o contrário\n1) Duas respostas diferentes confundem, entendo bem. Qualquer coisa, estamos à disposição.\n2) Com certeza foi a segunda que se enganou, ela é nova aqui. Sobre o que era?\n3) Duas respostas diferentes confundem, e a confusão não é sua. Sobre o que era a informação?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: me atenderam com a maior má vontade ontem\n1) Sinto muito, você merecia outro cuidado. Isso nunca mais vai se repetir, eu garanto.\n2) Quem atendeu ontem estava num dia difícil, tente entender. O que você precisava?\n3) Sinto muito, você merecia outro cuidado. O que aconteceu no atendimento?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: hace una hora que espero que me conteste alguien\n1) Una hora esperando es demasiado, disculpe. Muchas gracias por seguir ahí con nosotros.\n2) Hoy hay mucha gente escribiendo y hay que tener paciencia. ¿Qué necesitaba resolver?\n3) Una hora esperando es demasiado, disculpe. ¿Qué necesitaba resolver?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: meus óculos escorregam do nariz o tempo todo\n1) Ficar empurrando os óculos incomoda mesmo. Qual é o modelo que você usa?\n2) Talvez o seu nariz seja fino demais para esse modelo. Qual é o nome dele?\n3) Isso incomoda mesmo. Os seus óculos ficam firmes ou escorregam?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: pedi para embrulhar pra presente e veio numa sacola comum\n1) Lamento pelo embrulho. Agradeço a gentileza de escrever e espero que a pessoa goste do presente.\n2) Você pediu com carinho e o embrulho não foi, lamento. O presente já foi entregue ou ainda dá tempo?\n3) Embrulho é um detalhe, quem recebe olha é para o presente. Você já entregou?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: a cor da armação está descascando\n1) Ver a cor sair assim desanima, lamento. Em que parte da armação começou?\n2) Lamento. O que está acontecendo com a cor da sua armação?\n3) Suor e perfume estragam qualquer pintura, faltou limpar direito. Em que parte começou?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: el que trajo la caja me la tiró por arriba del portón\n1) Así no se entrega nada, lamento ese trato. ¿Se dañó algo adentro?\n2) ¿Se dañó algo? ¿A qué hora fue? ¿Tiene fotos? ¿Cómo era el muchacho?\n3) Si nadie sale a abrir, algo tiene que hacer el pobre. ¿Se dañó algo adentro?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: a fila tava enorme e só tinha uma pessoa atendendo\n1) Uma espera assim cansa, lamento. Você chegou a conseguir atendimento?\n2) Em dia de movimento é desse jeito em todo lugar. Você conseguiu atendimento?\n3) Uma espera assim cansa, lamento. A fila estava grande ou pequena?",
+   "gabarito": {
+    "acolhe": "1"
+   }
+  },
+  {
+   "frase": "reclamação: los lentes de sol no me tapan nada, veo todo igual de claro\n1) Si la luz le molesta igual, no le están sirviendo, lo entiendo. Un sombrero también ayuda mucho.\n2) Si la luz le molesta igual, no le están sirviendo, lo entiendo. ¿Cuál es el modelo?\n3) El lente está bien, los que fallan deben ser sus ojos. ¿Cuál es el modelo?",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: me llamaron a las siete de la mañana para ofrecerme lentes\n1) Una llamada a esa hora molesta, tiene razón. Igual, la oferta era muy buena y vale la pena.\n2) A esa hora casi todo el mundo ya está despierto. ¿En qué número la recibió?\n3) Una llamada a esa hora molesta, tiene razón. ¿En qué número la recibió?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  },
+  {
+   "frase": "reclamação: veio sem o paninho de limpeza\n1) Foi o pessoal da embalagem que esqueceu, eles andam distraídos. Qual é o número da compra?\n2) O paninho devia estar na caixa, lamento a falta. Qual é o número da compra?\n3) Número da compra, por favor.",
+   "gabarito": {
+    "acolhe": "2"
+   }
+  },
+  {
+   "frase": "reclamação: la aplicación se cierra cada vez que la abro\n1) Su teléfono debe ser muy viejo para esto. ¿Qué modelo tiene?\n2) ¿Qué teléfono tiene? ¿Qué versión? ¿Cuándo la instaló? ¿Le queda espacio libre?\n3) Así no se puede usar nada, entiendo el fastidio. ¿Qué teléfono tiene?",
+   "gabarito": {
+    "acolhe": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 60
+}

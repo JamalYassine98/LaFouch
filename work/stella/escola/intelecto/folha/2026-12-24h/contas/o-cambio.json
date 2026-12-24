@@ -1,0 +1,431 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os preços são inventados para a aula; não são os da loja. A cotação vem sempre dita na pergunta: a de verdade muda todo dia e se consulta, nunca se decora.",
+ "aula": "o câmbio",
+ "livro": "O CÂMBIO\nCâmbio é trocar o valor de uma moeda pelo valor na outra. A cotação diz quanto vale UMA unidade da moeda mais forte: \"dólar a 7 mil\" quer dizer: cada dólar são 7 mil guaranis.\nDE DÓLAR PARA GUARANI: multiplique pela cotação. 30 dólares, dólar a 7 mil: 30 x 7 = 210 mil guaranis.\nDE GUARANI PARA DÓLAR: divida pela cotação. 420 mil guaranis, dólar a 7 mil: 420 : 7 = 60 dólares.\nCom o real é igual: um real a 2 mil, 50 reais: 50 x 2 = 100 mil guaranis.\nCOMO SABER SE MULTIPLICA OU DIVIDE: em guaranis o número é sempre MAIOR do que em dólares. Se a resposta em dólares deu maior que a em guaranis, você fez a conta ao contrário.\nA COTAÇÃO NÃO SE DECORA: ela muda todo dia. Se ninguém disse a cotação, não invente: pergunte ou consulte.",
+ "pedido": "Leia a pergunta e faça a conta com a cotação que ela diz.\nEm \"conta\": escreva a conta, curta.\nEm \"valor_trocado\": só o número (em mil guaranis ou em dólares, como a pergunta pede), sem a palavra.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "valor_trocado",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "valor_trocado": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "con el dólar a 6 mil, ¿cuántos miles de guaraníes son 90 dólares?",
+   "gabarito": {
+    "valor_trocado": "540"
+   }
+  },
+  {
+   "frase": "o óculos é 660 mil guaranis; com o dólar a 6 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "110"
+   }
+  },
+  {
+   "frase": "um dólar vale 6 mil guaranis. 300 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "50"
+   }
+  },
+  {
+   "frase": "o óculos é 455 mil guaranis; com o dólar a 7 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "65"
+   }
+  },
+  {
+   "frase": "a peça custa 90 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "630"
+   }
+  },
+  {
+   "frase": "cotação de 7 mil guaranis por dólar; o cliente deve 90 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "630"
+   }
+  },
+  {
+   "frase": "con el dólar a 6 mil, ¿cuántos miles de guaraníes son 20 dólares?",
+   "gabarito": {
+    "valor_trocado": "120"
+   }
+  },
+  {
+   "frase": "tengo 520 mil guaraníes y el dólar está a 8 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "65"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 340 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "680"
+   }
+  },
+  {
+   "frase": "tengo 60 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "10"
+   }
+  },
+  {
+   "frase": "um dólar vale 6 mil guaranis. 60 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "360"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 360 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "720"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 70 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "140"
+   }
+  },
+  {
+   "frase": "a peça custa 10 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "70"
+   }
+  },
+  {
+   "frase": "a peça custa 10 dólares e o dólar está a 6 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "60"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 110 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "770"
+   }
+  },
+  {
+   "frase": "o óculos é 385 mil guaranis; com o dólar a 7 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "55"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 110 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "220"
+   }
+  },
+  {
+   "frase": "tengo 210 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "35"
+   }
+  },
+  {
+   "frase": "con el dólar a 6 mil, ¿cuántos miles de guaraníes son 30 dólares?",
+   "gabarito": {
+    "valor_trocado": "180"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 200 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "400"
+   }
+  },
+  {
+   "frase": "con el dólar a 6 mil, ¿cuántos miles de guaraníes son 45 dólares?",
+   "gabarito": {
+    "valor_trocado": "270"
+   }
+  },
+  {
+   "frase": "um dólar vale 6 mil guaranis. 50 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "300"
+   }
+  },
+  {
+   "frase": "cotação de 6 mil guaranis por dólar; o cliente deve 105 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "630"
+   }
+  },
+  {
+   "frase": "a peça custa 30 dólares e o dólar está a 6 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "180"
+   }
+  },
+  {
+   "frase": "cotação de 7 mil guaranis por dólar; o cliente deve 110 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "770"
+   }
+  },
+  {
+   "frase": "tengo 450 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "75"
+   }
+  },
+  {
+   "frase": "a peça custa 85 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "595"
+   }
+  },
+  {
+   "frase": "o óculos é 30 mil guaranis; com o dólar a 6 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "5"
+   }
+  },
+  {
+   "frase": "cotação de 8 mil guaranis por dólar; o cliente deve 120 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "960"
+   }
+  },
+  {
+   "frase": "con el dólar a 8 mil, ¿cuántos miles de guaraníes son 15 dólares?",
+   "gabarito": {
+    "valor_trocado": "120"
+   }
+  },
+  {
+   "frase": "con el dólar a 7 mil, ¿cuántos miles de guaraníes son 35 dólares?",
+   "gabarito": {
+    "valor_trocado": "245"
+   }
+  },
+  {
+   "frase": "um dólar vale 6 mil guaranis. 65 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "390"
+   }
+  },
+  {
+   "frase": "con el dólar a 8 mil, ¿cuántos miles de guaraníes son 110 dólares?",
+   "gabarito": {
+    "valor_trocado": "880"
+   }
+  },
+  {
+   "frase": "o óculos é 60 mil guaranis; com o dólar a 6 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "10"
+   }
+  },
+  {
+   "frase": "tengo 385 mil guaraníes y el dólar está a 7 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "55"
+   }
+  },
+  {
+   "frase": "um dólar vale 8 mil guaranis. 920 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "115"
+   }
+  },
+  {
+   "frase": "um dólar vale 8 mil guaranis. 880 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "110"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 350 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "700"
+   }
+  },
+  {
+   "frase": "a peça custa 35 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "245"
+   }
+  },
+  {
+   "frase": "cotação de 7 mil guaranis por dólar; o cliente deve 95 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "665"
+   }
+  },
+  {
+   "frase": "cotação de 6 mil guaranis por dólar; o cliente deve 100 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "600"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 300 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "600"
+   }
+  },
+  {
+   "frase": "um dólar vale 6 mil guaranis. 10 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "60"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "um dólar vale 8 mil guaranis. 960 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "120"
+   }
+  },
+  {
+   "frase": "cotação de 8 mil guaranis por dólar; o cliente deve 115 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "920"
+   }
+  },
+  {
+   "frase": "o óculos é 35 mil guaranis; com o dólar a 7 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "5"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 105 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "735"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 105 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "15"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 45 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "315"
+   }
+  },
+  {
+   "frase": "a peça custa 40 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "280"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 245 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "35"
+   }
+  },
+  {
+   "frase": "um real vale 2 mil guaranis. 130 reais são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "260"
+   }
+  },
+  {
+   "frase": "a peça custa 115 dólares e o dólar está a 8 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "920"
+   }
+  },
+  {
+   "frase": "cotação de 7 mil guaranis por dólar; o cliente deve 40 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "280"
+   }
+  },
+  {
+   "frase": "um dólar vale 8 mil guaranis. 125 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "1000"
+   }
+  },
+  {
+   "frase": "con el dólar a 8 mil, ¿cuántos miles de guaraníes son 100 dólares?",
+   "gabarito": {
+    "valor_trocado": "800"
+   }
+  },
+  {
+   "frase": "um dólar vale 8 mil guaranis. 105 dólares são quantos mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "840"
+   }
+  },
+  {
+   "frase": "tengo 300 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "50"
+   }
+  },
+  {
+   "frase": "cotação de 8 mil guaranis por dólar; o cliente deve 60 dólares, quanto dá em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "480"
+   }
+  },
+  {
+   "frase": "um dólar vale 7 mil guaranis. 665 mil guaranis são quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "95"
+   }
+  },
+  {
+   "frase": "con el dólar a 7 mil, ¿cuántos miles de guaraníes son 65 dólares?",
+   "gabarito": {
+    "valor_trocado": "455"
+   }
+  },
+  {
+   "frase": "o óculos é 840 mil guaranis; com o dólar a 8 mil, custa quantos dólares?",
+   "gabarito": {
+    "valor_trocado": "105"
+   }
+  },
+  {
+   "frase": "tengo 600 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "100"
+   }
+  },
+  {
+   "frase": "tengo 120 mil guaraníes y el dólar está a 6 mil, ¿cuántos dólares son?",
+   "gabarito": {
+    "valor_trocado": "20"
+   }
+  },
+  {
+   "frase": "a peça custa 75 dólares e o dólar está a 7 mil guaranis: quanto é em mil guaranis?",
+   "gabarito": {
+    "valor_trocado": "525"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 53
+}

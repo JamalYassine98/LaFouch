@@ -1,0 +1,396 @@
+{
+ "_materia": "Contas da loja\n13\n",
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os preços são inventados para a aula; não são os da loja.",
+ "aula": "o troco",
+ "livro": "O TROCO\nTroco é o que a loja DEVOLVE quando a pessoa entrega mais dinheiro do que a compra custou.\nA CONTA: o que a pessoa ENTREGOU, menos o que a compra CUSTOU.\nCOMO NÃO ERRAR: ache primeiro os dois números e diga qual é qual. O que foi entregue é sempre o maior; a compra é o menor. A frase pode dizer um antes do outro: não vá pela ordem, vá pelo sentido.\n- \"O estojo é 40 mil e ela me deu 50 mil\": entregou 50, custou 40. 50 - 40 = 10. Troco: 10 mil.\n- \"Pagou com 200 mil uma flanela de 35 mil\": entregou 200, custou 35. 200 - 35 = 165. Troco: 165 mil.\nPARA CONFERIR: some o troco com a compra. Tem de dar o que a pessoa entregou. 165 + 35 = 200: certo.\nEM ESPANHOL troco é \"vuelto\". \"¿Cuánto es el vuelto?\" pergunta a mesma coisa.\nCom cliente, diga o valor da compra, o que recebeu e o troco, nessa ordem: assim os dois conferem juntos.",
+ "pedido": "Quanto é o troco?\nEm \"conta\": escreva a conta, curta.\nEm \"troco\": só o número, em mil guaranis, sem a palavra mil.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "troco",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "troco": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "la cuenta fue de 267 mil, entregó 300 mil",
+   "gabarito": {
+    "troco": "33"
+   }
+  },
+  {
+   "frase": "compró un estuche de 152 mil con un billete de 300 mil",
+   "gabarito": {
+    "troco": "148"
+   }
+  },
+  {
+   "frase": "spray e paninho: 23 mil; ela pagou 50 mil",
+   "gabarito": {
+    "troco": "27"
+   }
+  },
+  {
+   "frase": "pagó con 300 mil una compra de 296 mil",
+   "gabarito": {
+    "troco": "4"
+   }
+  },
+  {
+   "frase": "cobrei 46 mil, me deram 100 mil",
+   "gabarito": {
+    "troco": "54"
+   }
+  },
+  {
+   "frase": "la cuenta fue de 20 mil, entregó 100 mil",
+   "gabarito": {
+    "troco": "80"
+   }
+  },
+  {
+   "frase": "o cordão custa 194 mil e a senhora entregou 300 mil",
+   "gabarito": {
+    "troco": "106"
+   }
+  },
+  {
+   "frase": "o valor era 65 mil e recebi 100 mil",
+   "gabarito": {
+    "troco": "35"
+   }
+  },
+  {
+   "frase": "pagó con 200 mil una compra de 82 mil",
+   "gabarito": {
+    "troco": "118"
+   }
+  },
+  {
+   "frase": "deu 27 mil no total, a nota era de 100 mil",
+   "gabarito": {
+    "troco": "73"
+   }
+  },
+  {
+   "frase": "le cobré 55 mil y me pagó con 100 mil",
+   "gabarito": {
+    "troco": "45"
+   }
+  },
+  {
+   "frase": "um rapaz pagou 201 mil com 300 mil em dinheiro",
+   "gabarito": {
+    "troco": "99"
+   }
+  },
+  {
+   "frase": "la cuenta fue de 425 mil, entregó 500 mil",
+   "gabarito": {
+    "troco": "75"
+   }
+  },
+  {
+   "frase": "pagó con 100 mil una compra de 25 mil",
+   "gabarito": {
+    "troco": "75"
+   }
+  },
+  {
+   "frase": "são 65 mil; recebi uma nota de 100 mil",
+   "gabarito": {
+    "troco": "35"
+   }
+  },
+  {
+   "frase": "le cobré 43 mil y me pagó con 100 mil",
+   "gabarito": {
+    "troco": "57"
+   }
+  },
+  {
+   "frase": "deu 46 mil no total, a nota era de 100 mil",
+   "gabarito": {
+    "troco": "54"
+   }
+  },
+  {
+   "frase": "o cordão custa 65 mil e a senhora entregou 200 mil",
+   "gabarito": {
+    "troco": "135"
+   }
+  },
+  {
+   "frase": "o conserto saiu por 46 mil e o cliente deixou 50 mil no balcão",
+   "gabarito": {
+    "troco": "4"
+   }
+  },
+  {
+   "frase": "el total es 142 mil y me dio 150 mil",
+   "gabarito": {
+    "troco": "8"
+   }
+  },
+  {
+   "frase": "el total es 165 mil y me dio 200 mil",
+   "gabarito": {
+    "troco": "35"
+   }
+  },
+  {
+   "frase": "le cobré 30 mil y me pagó con 100 mil",
+   "gabarito": {
+    "troco": "70"
+   }
+  },
+  {
+   "frase": "são 160 mil; recebi uma nota de 500 mil",
+   "gabarito": {
+    "troco": "340"
+   }
+  },
+  {
+   "frase": "el total es 109 mil y me dio 200 mil",
+   "gabarito": {
+    "troco": "91"
+   }
+  },
+  {
+   "frase": "a compra deu 15 mil e a cliente pagou com 300 mil",
+   "gabarito": {
+    "troco": "285"
+   }
+  },
+  {
+   "frase": "o conserto saiu por 92 mil e o cliente deixou 100 mil no balcão",
+   "gabarito": {
+    "troco": "8"
+   }
+  },
+  {
+   "frase": "são 136 mil; recebi uma nota de 200 mil",
+   "gabarito": {
+    "troco": "64"
+   }
+  },
+  {
+   "frase": "cobrei 19 mil, me deram 100 mil",
+   "gabarito": {
+    "troco": "81"
+   }
+  },
+  {
+   "frase": "são 57 mil; recebi uma nota de 100 mil",
+   "gabarito": {
+    "troco": "43"
+   }
+  },
+  {
+   "frase": "um rapaz pagou 60 mil com 100 mil em dinheiro",
+   "gabarito": {
+    "troco": "40"
+   }
+  },
+  {
+   "frase": "o conserto saiu por 270 mil e o cliente deixou 300 mil no balcão",
+   "gabarito": {
+    "troco": "30"
+   }
+  },
+  {
+   "frase": "o valor era 15 mil e recebi 300 mil",
+   "gabarito": {
+    "troco": "285"
+   }
+  },
+  {
+   "frase": "ele entregou 100 mil para pagar um estojo de 90 mil",
+   "gabarito": {
+    "troco": "10"
+   }
+  },
+  {
+   "frase": "a compra deu 120 mil e a cliente pagou com 300 mil",
+   "gabarito": {
+    "troco": "180"
+   }
+  },
+  {
+   "frase": "deu 360 mil no total, a nota era de 500 mil",
+   "gabarito": {
+    "troco": "140"
+   }
+  },
+  {
+   "frase": "ele entregou 100 mil para pagar um estojo de 59 mil",
+   "gabarito": {
+    "troco": "41"
+   }
+  },
+  {
+   "frase": "um rapaz pagou 263 mil com 300 mil em dinheiro",
+   "gabarito": {
+    "troco": "37"
+   }
+  },
+  {
+   "frase": "cobrei 190 mil, me deram 200 mil",
+   "gabarito": {
+    "troco": "10"
+   }
+  },
+  {
+   "frase": "la cuenta fue de 287 mil, entregó 500 mil",
+   "gabarito": {
+    "troco": "213"
+   }
+  },
+  {
+   "frase": "um rapaz pagou 87 mil com 150 mil em dinheiro",
+   "gabarito": {
+    "troco": "63"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a compra deu 75 mil e a cliente pagou com 100 mil",
+   "gabarito": {
+    "troco": "25"
+   }
+  },
+  {
+   "frase": "spray e paninho: 135 mil; ela pagou 300 mil",
+   "gabarito": {
+    "troco": "165"
+   }
+  },
+  {
+   "frase": "pagó con 100 mil una compra de 90 mil",
+   "gabarito": {
+    "troco": "10"
+   }
+  },
+  {
+   "frase": "compró un estuche de 150 mil con un billete de 300 mil",
+   "gabarito": {
+    "troco": "150"
+   }
+  },
+  {
+   "frase": "spray e paninho: 177 mil; ela pagou 200 mil",
+   "gabarito": {
+    "troco": "23"
+   }
+  },
+  {
+   "frase": "o cordão custa 183 mil e a senhora entregou 500 mil",
+   "gabarito": {
+    "troco": "317"
+   }
+  },
+  {
+   "frase": "o valor era 77 mil e recebi 200 mil",
+   "gabarito": {
+    "troco": "123"
+   }
+  },
+  {
+   "frase": "deu 16 mil no total, a nota era de 50 mil",
+   "gabarito": {
+    "troco": "34"
+   }
+  },
+  {
+   "frase": "cobrei 152 mil, me deram 200 mil",
+   "gabarito": {
+    "troco": "48"
+   }
+  },
+  {
+   "frase": "ele entregou 100 mil para pagar um estojo de 35 mil",
+   "gabarito": {
+    "troco": "65"
+   }
+  },
+  {
+   "frase": "o cordão custa 49 mil e a senhora entregou 50 mil",
+   "gabarito": {
+    "troco": "1"
+   }
+  },
+  {
+   "frase": "o conserto saiu por 90 mil e o cliente deixou 100 mil no balcão",
+   "gabarito": {
+    "troco": "10"
+   }
+  },
+  {
+   "frase": "le cobré 95 mil y me pagó con 100 mil",
+   "gabarito": {
+    "troco": "5"
+   }
+  },
+  {
+   "frase": "a compra deu 33 mil e a cliente pagou com 100 mil",
+   "gabarito": {
+    "troco": "67"
+   }
+  },
+  {
+   "frase": "compró un estuche de 81 mil con un billete de 100 mil",
+   "gabarito": {
+    "troco": "19"
+   }
+  },
+  {
+   "frase": "spray e paninho: 42 mil; ela pagou 50 mil",
+   "gabarito": {
+    "troco": "8"
+   }
+  },
+  {
+   "frase": "el total es 29 mil y me dio 100 mil",
+   "gabarito": {
+    "troco": "71"
+   }
+  },
+  {
+   "frase": "ele entregou 300 mil para pagar um estojo de 231 mil",
+   "gabarito": {
+    "troco": "69"
+   }
+  },
+  {
+   "frase": "o valor era 85 mil e recebi 100 mil",
+   "gabarito": {
+    "troco": "15"
+   }
+  },
+  {
+   "frase": "compró un estuche de 47 mil con un billete de 50 mil",
+   "gabarito": {
+    "troco": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 50
+}

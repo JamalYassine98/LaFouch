@@ -1,0 +1,421 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os preços são inventados para a aula; não são os da loja. Conta os dias corridos; dia útil e prazo da loja não entram.",
+ "aula": "contar os dias da semana",
+ "livro": "CONTAR OS DIAS DA SEMANA\nA semana tem sete dias e volta ao começo: segunda, terça, quarta, quinta, sexta, sábado, domingo, segunda...\nPARA A FRENTE (\"chega em\", \"daqui a\", \"faltan\"): comece no dia SEGUINTE e conte um por um. Hoje é quarta, daqui a 3 dias: quinta (1), sexta (2), sábado (3). É sábado. O dia de hoje não conta.\nPARA TRÁS (\"faz\", \"atrás\", \"hace\"): comece no dia ANTERIOR e volte um por um. Hoje é quarta, 2 dias atrás: terça (1), segunda (2). Foi segunda.\nO ATALHO: sete dias depois, ou antes, é o MESMO dia da semana. Então tire os setes: 9 dias é o mesmo que 2; 14 dias é o mesmo dia.\nEM ESPANHOL: lunes = segunda, martes = terça, miércoles = quarta, jueves = quinta, viernes = sexta, sábado, domingo. Responda sempre com o nome em português.\nCom cliente, diga o dia da semana junto do prazo: \"em três dias, no sábado\". E prazo de entrega só o que a loja informou.",
+ "pedido": "Que dia da semana é?\nEm \"contagem\": escreva a conta, curta.\nEm \"dia\": escreva UMA destas opções, igual está aqui: segunda · terça · quarta · quinta · sexta · sábado · domingo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "contagem",
+   "dia",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "contagem": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "dia": {
+    "type": "string",
+    "enum": [
+     "segunda",
+     "terça",
+     "quarta",
+     "quinta",
+     "sexta",
+     "sábado",
+     "domingo"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "a consulta é daqui a 5 dias; hoje é domingo. Em que dia será?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "comprou na sexta e a entrega leva 14 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 3 dias; hoje é segunda. Em que dia será?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "faz 4 dias que ela veio e hoje é quarta. Que dia ela veio?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "se hoje é sábado, que dia foi 14 dias atrás?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "hoje é sexta. Chega em 6 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "hoy es miércoles y faltan 6 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "hoy es jueves y faltan 2 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "hoje é quinta. Chega em 5 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "se hoje é terça, que dia foi 6 dias atrás?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "se hoje é sexta, que dia foi 8 dias atrás?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 5 días y hoy es martes: ¿qué día salió?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 7 dias; hoje é segunda. Em que dia será?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 9 días y hoy es domingo: ¿qué día salió?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "se hoje é segunda, que dia foi 7 dias atrás?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "hoje é quarta. Chega em 3 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "comprou na quinta e a entrega leva 2 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "comprou no domingo e a entrega leva 3 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "hoje é quarta. Chega em 2 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 14 días y hoy es sábado: ¿qué día salió?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 3 dias; hoje é sábado. Em que dia será?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "faz 6 dias que ela veio e hoje é segunda. Que dia ela veio?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 9 dias; hoje é sábado. Em que dia será?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "comprou na sexta e a entrega leva 2 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "hoy es domingo y faltan 7 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "se hoje é segunda, que dia foi 5 dias atrás?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "comprou na segunda e a entrega leva 3 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "faz 9 dias que ela veio e hoje é terça. Que dia ela veio?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "faz 5 dias que ela veio e hoje é segunda. Que dia ela veio?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 10 días y hoy es lunes: ¿qué día salió?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "se hoje é sexta, que dia foi 14 dias atrás?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "comprou na quinta e a entrega leva 14 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "faz 5 dias que ela veio e hoje é terça. Que dia ela veio?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "hoy es domingo y faltan 14 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "hoje é quarta. Chega em 6 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 4 dias; hoje é terça. Em que dia será?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 8 dias; hoje é quarta. Em que dia será?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "hoy es sábado y faltan 7 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "se hoje é segunda, que dia foi 14 dias atrás?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "hoy es viernes y faltan 3 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "faz 5 dias que ela veio e hoje é quinta. Que dia ela veio?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 4 dias; hoje é segunda. Em que dia será?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "faz 6 dias que ela veio e hoje é domingo. Que dia ela veio?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 5 días y hoy es viernes: ¿qué día salió?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "faz 2 dias que ela veio e hoje é domingo. Que dia ela veio?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "se hoje é terça, que dia foi 4 dias atrás?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "hoje é domingo. Chega em 7 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "domingo"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 3 días y hoy es sábado: ¿qué día salió?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "a consulta é daqui a 5 dias; hoje é sábado. Em que dia será?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "hoy es miércoles y faltan 14 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "quarta"
+   }
+  },
+  {
+   "frase": "comprou no sábado e a entrega leva 7 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "hoje é sábado. Chega em 14 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "hoje é segunda. Chega em 7 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "faz 9 dias que ela veio e hoje é domingo. Que dia ela veio?",
+   "gabarito": {
+    "dia": "sexta"
+   }
+  },
+  {
+   "frase": "hoy es martes y faltan 2 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 7 días y hoy es sábado: ¿qué día salió?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  },
+  {
+   "frase": "comprou na sexta e a entrega leva 3 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "segunda"
+   }
+  },
+  {
+   "frase": "comprou na quinta e a entrega leva 7 dias, chega em que dia?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "el pedido salió hace 8 días y hoy es miércoles: ¿qué día salió?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "se hoje é segunda, que dia foi 6 dias atrás?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "hoy es jueves y faltan 7 días, ¿qué día cae?",
+   "gabarito": {
+    "dia": "quinta"
+   }
+  },
+  {
+   "frase": "hoje é domingo. Chega em 2 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "terça"
+   }
+  },
+  {
+   "frase": "hoje é quinta. Chega em 2 dias: que dia da semana é?",
+   "gabarito": {
+    "dia": "sábado"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 54
+}

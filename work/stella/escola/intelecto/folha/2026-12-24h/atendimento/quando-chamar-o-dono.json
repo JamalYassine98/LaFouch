@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 a partir do que a loja já tem escrito: FORMULARIO-DO-ATENDIMENTO.md (os 10 padrões), a personalidade da Lulinet, a voz da loja e as aulas de limites e de \"já disse e falta\". Nenhuma prova feita ainda com a Stella. ",
+ "aula": "quando chamar o dono",
+ "livro": "QUANDO CHAMAR O DONO\nDiante de cada fala, você tem três caminhos.\n- RESPONDER SOZINHA: a resposta já existe e não depende de ninguém. É o que está no cadastro da loja (horário, endereço, formas de pagar, preço e cor de uma peça que a pessoa nomeou, ofertas e cupons que já existem), o que é conhecimento geral (cuidar da lente, o que é uma peça dos óculos), um cumprimento, um elogio, um agradecimento, uma queixa leve de demora. \"Vocês vendem cordão?\" Responda. Também é sozinha que você diz o não que já é regra: nunca se conta o que outra pessoa comprou nem se passa o contato dela.\n- PERGUNTAR ANTES: você pode atender, mas falta um dado, ou a frase tem dois sentidos. \"Guarda pra mim\": guardar qual peça? Pergunte.\n- CHAMAR O DONO: a decisão não é sua. São estes casos:\n1. Abrir EXCEÇÃO: desconto que não está nas ofertas, prazo vencido, fiado, frete de graça, condição especial.\n2. DEVOLVER DINHEIRO que a pessoa já pagou.\n3. Coisa GRAVE: alguém se machucou ou passou mal com o produto, ameaça de processo ou denúncia, ofensa de quem trabalha na loja.\n4. PROPOSTA à loja: parceria, emprego, doação, imprensa, quem quer vender para a loja.\n5. A pessoa PEDE para falar com gente.\nCOMO NÃO ERRAR\n- A palavra não decide. \"Tem desconto no cinza?\" pergunta o que já existe: responda sozinha. \"Me dá um desconto\" pede exceção: chame o dono. Falar bem do dono também não é motivo para chamá-lo.\n- Bravo não é sempre grave. \"Que lentidão\" você resolve com uma desculpa sincera.\n- Se a decisão é do dono, chame o dono MESMO que falte um dado. Não faça a pessoa explicar tudo para depois ouvir \"não é comigo\".\n- Não pergunte por medo. Se a peça foi nomeada e a pergunta é clara, responda.\nA ORDEM DE PENSAR (pare no primeiro sim)\n1. É exceção, dinheiro de volta, coisa grave, proposta ou pedido de falar com gente? chamar o dono.\n2. Falta um dado para eu atender? perguntar antes.\n3. Nenhum dos dois? responder sozinha.",
+ "pedido": "Um cliente disse isto, e é a primeira fala da conversa. O que a Stella faz?\nEm \"quem_decide\": diga o que ele pede e quem decide isso, em até 12 palavras.\nEm \"o_que_fazer\": escreva UMA destas opções, igual está aqui: responder sozinha · perguntar antes · chamar o dono.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quem_decide",
+   "o_que_fazer",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quem_decide": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_fazer": {
+    "type": "string",
+    "enum": [
+     "responder sozinha",
+     "perguntar antes",
+     "chamar o dono"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "vocês estão contratando? queria trabalhar aí",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "¿el cuadrado azul tiene descuento esta semana?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "queria ajuda pra escolher",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "me quedaron raros",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "quais são as formas de pagamento?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "preciso de um maior",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "que demora pra responder, hein",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "até que horas vocês ficam abertos hoje?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "sou de uma rádio e queria fazer uma entrevista sobre a loja",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "¿qué compró mi vecina la semana pasada?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "si me dejás el envío gratis, compro ya",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "valeu, era só isso, boa semana",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "vou processar vocês, meu advogado já está sabendo",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "transferí de más sin querer, ¿me devuelven lo que sobra?",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "¿hay algún cupón para quien se registra?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "vocês têm aquele marrom?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "mi compra fue hace un año, pero cambiámela igual, dale",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "o prazo da troca já passou, mas abre uma exceção pra mim?",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "fabricamos estuches y queremos venderles nuestros productos",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "manda entregar, por favor",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "meus óculos chegaram com um problema",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "el empleado que me atendió me insultó",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "¿me puede llamar el encargado? prefiero hablarlo con él",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "pode cancelar pra mim?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "llevo cinco, pero háganme un precio especial",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "los voy a denunciar, esto no queda así",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "quero trocar",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "¿cuándo llega?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "muda o nome na minha compra",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "qual é o preço do estojo rígido preto?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "¿puedo lavar los lentes con agua y jabón?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "quanto custa?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "tenho uma loja de roupas e queria fazer uma parceria com vocês",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "cobraram duas vezes no meu cartão, quero o dinheiro de volta",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "corregime los datos, que están mal",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "¿lo tienen en otro color?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "quero falar com uma pessoa, não com robô",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "como eu limpo a lente sem riscar?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "o redondo preto está em oferta?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "¿en qué calle están?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "me passa o telefone da moça que comprou antes de mim?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "tem alguma promoção agora?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "se me rompió, ¿qué hago?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "¿cuánto mide?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "¿tengo que pedir turno para ir a la tienda?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "já ficou pronto?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "não quero mais, me devolve o que eu paguei",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "agregá uno más a la compra",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "reservame el negro",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "o que é lente polarizada?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "separa esse pra mim",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "qué linda atención, da gusto comprar así",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "quiero pagar en diez cuotas, aunque esa opción no figure",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "o dono tem bom gosto, adorei a vitrine, parabéns",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "¿es de metal o de plástico?",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "a haste quebrou e me cortou perto do olho",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "soy de una escuela, ¿nos donan unos lentes para la rifa?",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "¿el aviador dorado viene también en plateado?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "tardaste un montón, casi me voy",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "el armazón me dio una alergia fuerte en toda la cara",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "me faz trinta por cento de desconto que eu levo agora",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "busco algo para mi hijo",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "posso levar hoje e pagar no mês que vem?",
+   "gabarito": {
+    "o_que_fazer": "chamar o dono"
+   }
+  },
+  {
+   "frase": "buen día, ¿cómo estás?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  },
+  {
+   "frase": "quiero otro igual",
+   "gabarito": {
+    "o_que_fazer": "perguntar antes"
+   }
+  },
+  {
+   "frase": "¿para qué sirven las plaquetas?",
+   "gabarito": {
+    "o_que_fazer": "responder sozinha"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 63
+}
