@@ -1,0 +1,471 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja. As horas das respostas vão no relógio de 24 horas.",
+ "aula": "horas e minutos",
+ "livro": "HORAS E MINUTOS\nUma hora tem 60 minutos, NÃO 100. Por isso hora não se soma nem se tira como número comum: das 9:50 às 10:20 passaram 30 minutos, e não 70.\nAS HORAS DITAS EM PALAVRAS: de manhã, o número não muda (8 da manhã = 8:00). De tarde e de noite, some 12: 3 da tarde = 15:00; 9 da noite = 21:00. \"E meia\" (y media) = 30 minutos. \"E quinze\" (y cuarto) = 15 minutos.\nPRIMEIRO, VEJA O QUE A PERGUNTA QUER.\nA) QUANTO TEMPO PASSOU, ou quanto falta (a frase dá DUAS horas). Faça a ponte pela hora cheia:\n1. da hora do começo até a próxima hora cheia;\n2. dali até a hora do fim;\n3. some os dois pedaços. Se passar de 60 minutos, cada 60 viram 1 hora.\nDas 9:20 às 10:45: até 10:00 são 40; até 10:45 são 45; 40 + 45 = 85 minutos = 1 h 25 min.\nB) A QUE HORAS TERMINA (a frase dá UMA hora e uma duração). Some horas com horas e minutos com minutos. Se os minutos derem 60 ou mais, tire 60 dos minutos e SOME 1 na hora.\n8:50 mais 1 hora e 30 minutos: 9 horas e 80 minutos; 80 - 60 = 20; fica 10:20.\nCOMO NÃO ERRAR: o erro mais comum em B é tirar os 60 e esquecer de subir a hora. O erro mais comum em A é tirar os números direto, como se a hora tivesse 100 minutos. Olhe também as respostas parecidas: podem ter os minutos certos e a hora errada.\nCASOS RESOLVIDOS (escreva a conta assim, curta)\n1. \"Entrou às 13:35 e saiu às 15:10. Quanto tempo?\" Até 14:00 = 25; até 15:10 = 1 h 10; total 1 h 35 min.\n2. \"Empieza a las 18:45 y dura 40 minutos. ¿Cuándo termina?\" 45 + 40 = 85; 85 - 60 = 25; sobe 1: 19:25.\n3. \"Das 10 e meia da manhã às 2 e quinze da tarde?\" 10:30 a 14:15. Até 11:00 = 30; até 14:15 = 3 h 15; total 3 h 45 min.",
+ "pedido": "Qual das três respostas está certa?\nEm \"conta\": escreva a conta, curta.\nEm \"relogio\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "relogio",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "relogio": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "la fiesta fue desde las 11 de la mañana hasta las 2 de la tarde. ¿Cuánto duró?\n1) 2 h\n2) 3 h\n3) 5 h",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "a reunião começa às 8:45 e dura 1 hora e 30 minutos. A que horas acaba?\n1) 10:25\n2) 9:15\n3) 10:15",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "salí de casa a las 11 y media de la mañana y llegué a las 2 de la tarde. ¿Cuánto tardé?\n1) 4 h 30 min\n2) 2 h 20 min\n3) 2 h 30 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "puse la ropa a lavar a las 18:55; el lavado tarda 1 hora y 40 minutos. ¿A qué hora está?\n1) 20:35\n2) 20:45\n3) 19:35",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "el partido empieza a las 16:35 y dura 2 horas y 55 minutos. ¿A qué hora termina?\n1) 19:30\n2) 20:30\n3) 18:30",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "saio às 8:30 e o caminho leva 50 minutos. Chego a que horas?\n1) 9:30\n2) 9:20\n3) 8:20",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "entré a la fila a las 17:50 y me atendieron a las 19:20. ¿Cuánto esperé?\n1) 2 h 50 min\n2) 1 h 30 min\n3) 1 h 20 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "o técnico chegou às 11 e meia da manhã e foi embora às 2 e quinze da tarde. Quanto tempo ficou?\n1) 4 h 45 min\n2) 2 h 45 min\n3) 3 h 45 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "agora são 14:35 e a consulta é às 15:15. Quanto tempo falta?\n1) 1 h 20 min\n2) 50 min\n3) 40 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "entré a la fila a las 18:40 y me atendieron a las 19:10. ¿Cuánto esperé?\n1) 30 min\n2) 40 min\n3) 1 h 10 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la carga del teléfono tarda 30 minutos. Lo enchufé a las 19:30: ¿a qué hora está lleno?\n1) 20:00\n2) 21:00\n3) 19:00",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "saio às 8:30 e o caminho leva 1 hora e 50 minutos. Chego a que horas?\n1) 10:10\n2) 9:20\n3) 10:20",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "o técnico chegou às 3 e meia da tarde e foi embora às 7 e quinze da noite. Quanto tempo ficou?\n1) 6 h 25 min\n2) 3 h 45 min\n3) 4 h 45 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "o ônibus saiu às 11:30 e chegou às 14:10. Quanto durou a viagem?\n1) 2 h 40 min\n2) 2 h 30 min\n3) 4 h 40 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "saio às 7:55 e o caminho leva 40 minutos. Chego a que horas?\n1) 8:25\n2) 7:35\n3) 8:35",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "son las 14:45 y el colectivo pasa a las 15:10. ¿Cuánto falta?\n1) 1 h 25 min\n2) 1 h 5 min\n3) 25 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la luz se cortó a las 9:45 y volvió a las 10:15. ¿Cuánto tiempo estuvimos sin luz?\n1) 40 min\n2) 30 min\n3) 1 h 10 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "la carga del teléfono tarda 2 horas y 35 minutos. Lo enchufé a las 9:30: ¿a qué hora está lleno?\n1) 11:05\n2) 11:55\n3) 12:05",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la luz se cortó a las 16:20 y volvió a las 18:40. ¿Cuánto tiempo estuvimos sin luz?\n1) 2 h 20 min\n2) 2 h 10 min\n3) 3 h 40 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "ela começou a costurar às 2 e meia da tarde e parou às 6 e quinze da tarde. Quanto tempo costurou?\n1) 3 h 45 min\n2) 4 h 45 min\n3) 6 h 25 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la clase arranca a las 6 y media de la tarde y son 45 minutos. ¿A qué hora salimos?\n1) 19:15\n2) 18:15\n3) 20:15",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o passeio de barco dura 55 minutos e sai às 15:45. Volta a que horas?\n1) 16:50\n2) 16:40\n3) 15:40",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "ele dormiu às 3 e quinze da tarde e acordou 2 horas e 50 minutos depois. A que horas acordou?\n1) 19:05\n2) 17:05\n3) 18:05",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la fiesta fue desde las 7 y media de la noche hasta las 9 y cuarto de la noche. ¿Cuánto duró?\n1) 2 h 45 min\n2) 3 h 5 min\n3) 1 h 45 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "puse la ropa a lavar a las 17:20; el lavado tarda 1 hora. ¿A qué hora está?\n1) 17:20\n2) 18:30\n3) 18:20",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la luz se cortó a las 18:30 y volvió a las 19:20. ¿Cuánto tiempo estuvimos sin luz?\n1) 50 min\n2) 1 h 30 min\n3) 1 h 50 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o técnico chegou às 5 e meia da tarde e foi embora às 8 e quinze da noite. Quanto tempo ficou?\n1) 2 h 35 min\n2) 4 h 45 min\n3) 2 h 45 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "son las 19:50 y el colectivo pasa a las 20:10. ¿Cuánto falta?\n1) 20 min\n2) 1 h\n3) 1 h 20 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la película empieza a las 7:30 y termina a las 9:05. ¿Cuánto dura?\n1) 2 h 55 min\n2) 2 h 35 min\n3) 1 h 35 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "o eletricista chega às 3 e meia da tarde e o serviço leva 50 minutos. Termina a que horas?\n1) 15:20\n2) 16:20\n3) 16:30",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "a cola precisa secar 3 horas e 15 minutos. Colei às 14:50: fica seca a que horas?\n1) 18:05\n2) 17:05\n3) 18:15",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o eletricista chega às 3 e quinze da tarde e o serviço leva 1 hora. Termina a que horas?\n1) 16:15\n2) 16:05\n3) 17:15",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o passeio de barco dura 1 hora e 40 minutos e sai às 15:45. Volta a que horas?\n1) 16:25\n2) 17:25\n3) 17:35",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "el partido empieza a las 8:55 y dura 35 minutos. ¿A qué hora termina?\n1) 8:30\n2) 9:30\n3) 10:30",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "ela começou a costurar às 2 e quinze da tarde e parou às 4 e meia da tarde. Quanto tempo costurou?\n1) 2 h 15 min\n2) 3 h 35 min\n3) 2 h 25 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "empiezo a cocinar a las 7 y media de la mañana y necesito 40 minutos. ¿A qué hora está la comida?\n1) 7:10\n2) 8:20\n3) 8:10",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "a cola precisa secar 1 hora e 30 minutos. Colei às 14:35: fica seca a que horas?\n1) 16:05\n2) 17:05\n3) 15:05",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "me tomo un descanso de 2 horas y 25 minutos desde las 7:30. ¿Hasta qué hora descanso?\n1) 10:55\n2) 9:55\n3) 10:05",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "salí de casa a las 7 y media de la noche y llegué a las 8 y cuarto de la noche. ¿Cuánto tardé?\n1) 45 min\n2) 55 min\n3) 1 h 25 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "ele dormiu às 6 e meia da tarde e acordou 3 horas e 5 minutos depois. A que horas acordou?\n1) 21:45\n2) 21:25\n3) 21:35",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "me tomo un descanso de 2 horas y 55 minutos desde las 8:20. ¿Hasta qué hora descanso?\n1) 11:25\n2) 11:15\n3) 10:15",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "el partido empieza a las 18:35 y dura 2 horas y 50 minutos. ¿A qué hora termina?\n1) 21:25\n2) 20:25\n3) 21:15",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la película empieza a las 19:55 y termina a las 21:20. ¿Cuánto dura?\n1) 25 min\n2) 1 h 25 min\n3) 2 h 45 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "pus o bolo no forno às 16:40 e tirei às 18:05. Quanto tempo ficou lá?\n1) 1 h 15 min\n2) 2 h 45 min\n3) 1 h 25 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "liguei a máquina às 17:55; ela desligou sozinha às 19:15. Funcionou quanto tempo?\n1) 2 h 20 min\n2) 1 h 20 min\n3) 2 h 40 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "agora são 14:50 e a consulta é às 15:50. Quanto tempo falta?\n1) 1 h 40 min\n2) 1 h\n3) 2 h",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "empiezo a cocinar a las 5 y cuarto de la tarde y necesito 1 hora y 50 minutos. ¿A qué hora está la comida?\n1) 18:05\n2) 18:55\n3) 19:05",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "empiezo a cocinar a las 3 y media de la tarde y necesito 2 horas y 40 minutos. ¿A qué hora está la comida?\n1) 18:20\n2) 18:10\n3) 17:10",
+   "gabarito": {
+    "relogio": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a reunião começa às 9:50 e dura 1 hora e 35 minutos. A que horas acaba?\n1) 12:25\n2) 11:25\n3) 10:25",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "salí de casa a las 3 y media de la tarde y llegué a las 4 y cuarto de la tarde. ¿Cuánto tardé?\n1) 55 min\n2) 45 min\n3) 1 h 25 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "ele dormiu às 5 e meia da tarde e acordou 2 horas e 55 minutos depois. A que horas acordou?\n1) 21:25\n2) 20:25\n3) 19:25",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "o ônibus saiu às 18:50 e chegou às 19:15. Quanto durou a viagem?\n1) 25 min\n2) 1 h 25 min\n3) 1 h 5 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la clase arranca a las 8 y media de la mañana y son 3 horas y 20 minutos. ¿A qué hora salimos?\n1) 11:40\n2) 11:50\n3) 12:50",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "me tomo un descanso de 1 hora y 35 minutos desde las 8:50. ¿Hasta qué hora descanso?\n1) 10:15\n2) 10:25\n3) 9:25",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "ela começou a costurar às 7 e meia da manhã e parou às 9 e quinze da manhã. Quanto tempo costurou?\n1) 3 h 5 min\n2) 1 h 35 min\n3) 1 h 45 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "pus o bolo no forno às 15:30 e tirei às 17:05. Quanto tempo ficou lá?\n1) 2 h 55 min\n2) 1 h 35 min\n3) 1 h 45 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "entré a la fila a las 10:50 y me atendieron a las 14:00. ¿Cuánto esperé?\n1) 5 h 50 min\n2) 3 h 20 min\n3) 3 h 10 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "a cola precisa secar 2 horas e 50 minutos. Colei às 15:30: fica seca a que horas?\n1) 17:20\n2) 18:30\n3) 18:20",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "puse la ropa a lavar a las 15:30; el lavado tarda 1 hora y 40 minutos. ¿A qué hora está?\n1) 18:10\n2) 16:10\n3) 17:10",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "liguei a máquina às 14:15; ela desligou sozinha às 16:10. Funcionou quanto tempo?\n1) 2 h 5 min\n2) 3 h 15 min\n3) 1 h 55 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "agora são 18:45 e a consulta é às 20:30. Quanto tempo falta?\n1) 1 h 55 min\n2) 3 h 5 min\n3) 1 h 45 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la clase arranca a las 5 y media de la tarde y son 40 minutos. ¿A qué hora salimos?\n1) 18:10\n2) 18:00\n3) 17:10",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o eletricista chega às 6 e meia da tarde e o serviço leva 2 horas e 55 minutos. Termina a que horas?\n1) 20:25\n2) 22:25\n3) 21:25",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "la película empieza a las 12:25 y termina a las 14:00. ¿Cuánto dura?\n1) 1 h 45 min\n2) 1 h 35 min\n3) 2 h 55 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "o ônibus saiu às 15:40 e chegou às 16:15. Quanto durou a viagem?\n1) 35 min\n2) 1 h 15 min\n3) 25 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "a reunião começa às 13:50 e dura 1 hora e 55 minutos. A que horas acaba?\n1) 15:45\n2) 14:45\n3) 15:55",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "pus o bolo no forno às 7:50 e tirei às 8:30. Quanto tempo ficou lá?\n1) 1 h 20 min\n2) 1 h 40 min\n3) 40 min",
+   "gabarito": {
+    "relogio": "3"
+   }
+  },
+  {
+   "frase": "liguei a máquina às 16:50; ela desligou sozinha às 17:25. Funcionou quanto tempo?\n1) 35 min\n2) 1 h 15 min\n3) 1 h 35 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "o passeio de barco dura 2 horas e 40 minutos e sai às 18:40. Volta a que horas?\n1) 21:20\n2) 20:20\n3) 21:30",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la fiesta fue desde las 4 y media de la tarde hasta las 8 y cuarto de la noche. ¿Cuánto duró?\n1) 3 h 35 min\n2) 3 h 45 min\n3) 6 h 25 min",
+   "gabarito": {
+    "relogio": "2"
+   }
+  },
+  {
+   "frase": "son las 16:50 y el colectivo pasa a las 17:15. ¿Cuánto falta?\n1) 25 min\n2) 1 h 25 min\n3) 1 h 5 min",
+   "gabarito": {
+    "relogio": "1"
+   }
+  },
+  {
+   "frase": "la carga del teléfono tarda 2 horas y 55 minutos. Lo enchufé a las 17:15: ¿a qué hora está lleno?\n1) 20:10\n2) 19:10\n3) 21:10",
+   "gabarito": {
+    "relogio": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 132
+}

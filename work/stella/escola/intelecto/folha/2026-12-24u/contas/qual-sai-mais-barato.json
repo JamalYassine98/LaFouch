@@ -1,0 +1,435 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja.",
+ "aula": "qual sai mais barato",
+ "livro": "QUAL SAI MAIS BARATO\nTrês ofertas da mesma coisa, ditas de jeitos diferentes. Para comparar, é preciso pôr as três na MESMA medida. O número que aparece na frase quase nunca é o que se compara.\nPRIMEIRO, VEJA O QUE A PERGUNTA PEDE.\nA) PACOTES DE TAMANHOS DIFERENTES, \"por unidade\": ache o preço de UM. Divida o preço do pacote pela quantidade.\n\"2 por 26 mil\" = 13 cada; \"7 por 70 mil\" = 10 cada. O segundo custa mais dinheiro, mas cada um sai mais barato.\nB) UMA PEÇA SÓ, \"no total\": ache tudo o que sai do bolso.\n- à vista (al contado): é o próprio número.\n- com desconto: tire o desconto do preço. 10%: divida por 10. 20%: o dobro disso. 25%: a quarta parte. 50%: a metade.\n- em parcelas (cuotas): número de vezes x valor da parcela.\n- com entrega (envío): some a entrega.\nC) UMA QUANTIDADE CERTA, \"preciso de 6\": ache quanto custa levar essa quantidade.\n- cada unidade a X: quantidade x preço.\n- leve 3 e pague 2: de cada 3, pague 2. Para levar 6, paga 4. Para 9, paga 6. Para 12, paga 8.\n- leve 2 e pague 1: paga a metade. Para levar 8, paga 4.\n- pacote com a quantidade certa: é o próprio preço.\nCOMO NÃO ERRAR: o maior desconto nem sempre é o menor preço; o maior pacote nem sempre tem a unidade mais barata; a parcela pequena pode somar muito. Faça as TRÊS contas antes de escolher, e escolha o MENOR resultado. A resposta é o número da oferta (1, 2 ou 3), não o preço.\nCASOS RESOLVIDOS (escreva a conta assim, curta)\n1. \"Velas: 1) 3 por 33 mil 2) 7 por 63 mil 3) 9 por 90 mil. Por unidade?\" 1) 11; 2) 9; 3) 10. Resposta: 2.\n2. \"La misma lámpara: 1) 400 mil con 50% de descuento 2) al contado por 190 mil 3) 7 cuotas de 30 mil.\" 1) 200; 2) 190; 3) 210. Resposta: 2.\n3. \"Preciso de 6 pratos: 1) leve 3 e pague 2, cada unidade a 14 mil 2) cada unidade a 10 mil 3) o pacote com 6 por 66 mil.\" 1) 4 x 14 = 56; 2) 60; 3) 66. Resposta: 1.",
+ "pedido": "Compare as três ofertas e escolha a mais barata.\nEm \"conta\": escreva a conta, curta.\nEm \"oferta\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "oferta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "oferta": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Paños iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 6 por 66 mil\n2) 4 por 28 mil\n3) 10 por 80 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Necesito 9 rollos de cinta iguales. ¿Qué oferta sale más barata?\n1) el paquete de 9 por 184 mil\n2) cada unidad a 15 mil\n3) lleve 3 y pague 2, cada unidad a 21 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 4 cadernos iguais. Qual oferta sai mais barata?\n1) leve 2 e pague 1, cada unidade a 39 mil\n2) cada unidade a 8 mil\n3) o pacote com 4 por 62 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "El mismo espejo, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 400 mil con 10% de descuento\n2) al contado por 415 mil\n3) 375 mil y 15 mil más de envío",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "O mesmo violão, em três lojas. Em qual oferta se paga menos no total?\n1) 280 mil e mais 40 mil de entrega\n2) à vista por 270 mil\n3) 320 mil com 20% de desconto",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Frascos de spray iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 10 por 100 mil\n2) 8 por 120 mil\n3) 3 por 54 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Sacos de carvão iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 8 por 80 mil\n2) 6 por 102 mil\n3) 5 por 60 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Cadernos iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 6 por 78 mil\n2) 5 por 50 mil\n3) 3 por 15 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 6 sacos de carvão iguais. Qual oferta sai mais barata?\n1) leve 3 e pague 2, cada unidade a 29 mil\n2) o pacote com 6 por 62 mil\n3) cada unidade a 18 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Bolígrafos iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 3 por 27 mil\n2) 10 por 40 mil\n3) 6 por 48 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Preciso de 9 toalhas iguais. Qual oferta sai mais barata?\n1) cada unidade a 16 mil\n2) leve 3 e pague 2, cada unidade a 30 mil\n3) o pacote com 9 por 191 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Sacos de carvão iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 8 por 104 mil\n2) 4 por 60 mil\n3) 6 por 108 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Lâmpadas iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 3 por 27 mil\n2) 4 por 60 mil\n3) 8 por 104 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "A mesma bicicleta, em três lojas. Em qual oferta se paga menos no total?\n1) à vista por 350 mil\n2) 345 mil e mais 10 mil de entrega\n3) 460 mil com 25% de desconto",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Necesito 6 vasos iguales. ¿Qué oferta sale más barata?\n1) el paquete de 6 por 137 mil\n2) cada unidad a 9 mil\n3) lleve 3 y pague 2, cada unidad a 28 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Necesito 6 paños iguales. ¿Qué oferta sale más barata?\n1) el paquete de 6 por 92 mil\n2) cada unidad a 20 mil\n3) lleve 3 y pague 2, cada unidad a 14 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 6 lâmpadas iguais. Qual oferta sai mais barata?\n1) leve 3 e pague 2, cada unidade a 45 mil\n2) cada unidade a 28 mil\n3) o pacote com 6 por 113 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Sabonetes iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 12 por 180 mil\n2) 8 por 136 mil\n3) 6 por 96 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Preciso de 9 lâmpadas iguais. Qual oferta sai mais barata?\n1) leve 3 e pague 2, cada unidade a 26 mil\n2) cada unidade a 14 mil\n3) o pacote com 9 por 150 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "A mesma cadeira, em três lojas. Em qual oferta se paga menos no total?\n1) à vista por 495 mil\n2) 940 mil com 50% de desconto\n3) 5 vezes de 95 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Bolígrafos iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 3 por 12 mil\n2) 6 por 42 mil\n3) 2 por 18 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Pilas iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 6 por 36 mil\n2) 4 por 16 mil\n3) 12 por 60 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Preciso de 4 toalhas iguais. Qual oferta sai mais barata?\n1) cada unidade a 12 mil\n2) leve 2 e pague 1, cada unidade a 21 mil\n3) o pacote com 4 por 57 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "El mismo reloj, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 6 cuotas de 75 mil\n2) 620 mil con 20% de descuento\n3) al contado por 500 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Rollos de cinta iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 3 por 21 mil\n2) 6 por 96 mil\n3) 5 por 75 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "A mesma mala, em três lojas. Em qual oferta se paga menos no total?\n1) 320 mil com 10% de desconto\n2) à vista por 305 mil\n3) 10 vezes de 25 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 8 sabonetes iguais. Qual oferta sai mais barata?\n1) cada unidade a 17 mil\n2) o pacote com 8 por 71 mil\n3) leve 2 e pague 1, cada unidade a 28 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Necesito 9 vasos iguales. ¿Qué oferta sale más barata?\n1) el paquete de 9 por 214 mil\n2) cada unidad a 29 mil\n3) lleve 3 y pague 2, cada unidad a 38 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Lâmpadas iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 12 por 156 mil\n2) 6 por 108 mil\n3) 3 por 42 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "La misma radio, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 240 mil con 10% de descuento\n2) 4 cuotas de 55 mil\n3) al contado por 185 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "O mesmo violão, em três lojas. Em qual oferta se paga menos no total?\n1) 10 vezes de 40 mil\n2) 480 mil com 25% de desconto\n3) à vista por 390 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Preciso de 8 sabonetes iguais. Qual oferta sai mais barata?\n1) cada unidade a 20 mil\n2) leve 2 e pague 1, cada unidade a 26 mil\n3) o pacote com 8 por 122 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "La misma cocina, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) al contado por 265 mil\n2) 210 mil y 30 mil más de envío\n3) 380 mil con 50% de descuento",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "La misma radio, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 4 cuotas de 130 mil\n2) 600 mil con 20% de descuento\n3) al contado por 450 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "A mesma cadeira, em três lojas. Em qual oferta se paga menos no total?\n1) à vista por 440 mil\n2) 600 mil com 25% de desconto\n3) 4 vezes de 105 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Necesito 4 frascos de spray iguales. ¿Qué oferta sale más barata?\n1) el paquete de 4 por 105 mil\n2) lleve 2 y pague 1, cada unidad a 37 mil\n3) cada unidad a 12 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 12 paninhos iguais. Qual oferta sai mais barata?\n1) leve 2 e pague 1, cada unidade a 45 mil\n2) o pacote com 12 por 225 mil\n3) cada unidade a 16 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "El mismo espejo, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 900 mil con 50% de descuento\n2) 4 cuotas de 110 mil\n3) al contado por 480 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "El mismo ventilador, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 240 mil y 15 mil más de envío\n2) al contado por 240 mil\n3) 280 mil con 20% de descuento",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "El mismo ventilador, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 300 mil y 25 mil más de envío\n2) 340 mil con 25% de descuento\n3) al contado por 270 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Vasos iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 12 por 120 mil\n2) 8 por 136 mil\n3) 5 por 65 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "La misma mochila, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) al contado por 310 mil\n2) 400 mil con 10% de descuento\n3) 325 mil y 25 mil más de envío",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Necesito 6 pilas iguales. ¿Qué oferta sale más barata?\n1) cada unidad a 21 mil\n2) el paquete de 6 por 112 mil\n3) lleve 2 y pague 1, cada unidad a 31 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Rollos de cinta iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 3 por 51 mil\n2) 6 por 66 mil\n3) 12 por 156 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Cadernos iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 10 por 40 mil\n2) 4 por 44 mil\n3) 3 por 15 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Necesito 8 rollos de cinta iguales. ¿Qué oferta sale más barata?\n1) lleve 2 y pague 1, cada unidad a 31 mil\n2) el paquete de 8 por 160 mil\n3) cada unidad a 9 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "La misma cocina, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) 325 mil y 25 mil más de envío\n2) al contado por 315 mil\n3) 400 mil con 20% de descuento",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "El mismo reloj, en tres tiendas. ¿En qué oferta se paga menos en total?\n1) al contado por 360 mil\n2) 440 mil con 10% de descuento\n3) 340 mil y 30 mil más de envío",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Necesito 9 frascos de spray iguales. ¿Qué oferta sale más barata?\n1) el paquete de 9 por 153 mil\n2) cada unidad a 19 mil\n3) lleve 3 y pague 2, cada unidad a 35 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Necesito 6 pilas iguales. ¿Qué oferta sale más barata?\n1) el paquete de 6 por 57 mil\n2) cada unidad a 8 mil\n3) lleve 3 y pague 2, cada unidad a 15 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Necesito 9 bolígrafos iguales. ¿Qué oferta sale más barata?\n1) el paquete de 9 por 109 mil\n2) cada unidad a 8 mil\n3) lleve 3 y pague 2, cada unidad a 11 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Sabonetes iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 8 por 64 mil\n2) 12 por 156 mil\n3) 2 por 34 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "A mesma mesa, em três lojas. Em qual oferta se paga menos no total?\n1) 3 vezes de 100 mil\n2) 640 mil com 50% de desconto\n3) à vista por 335 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Toalhas iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 5 por 75 mil\n2) 6 por 72 mil\n3) 8 por 136 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Preciso de 6 sacos de carvão iguais. Qual oferta sai mais barata?\n1) cada unidade a 13 mil\n2) o pacote com 6 por 65 mil\n3) leve 3 e pague 2, cada unidade a 15 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "A mesma mesa, em três lojas. Em qual oferta se paga menos no total?\n1) 255 mil e mais 10 mil de entrega\n2) à vista por 310 mil\n3) 500 mil com 50% de desconto",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Necesito 6 bolígrafos iguales. ¿Qué oferta sale más barata?\n1) el paquete de 6 por 103 mil\n2) lleve 3 y pague 2, cada unidad a 30 mil\n3) cada unidad a 30 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "A mesma mochila, em três lojas. Em qual oferta se paga menos no total?\n1) 455 mil e mais 35 mil de entrega\n2) à vista por 420 mil\n3) 480 mil com 10% de desconto",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "A mesma mala, em três lojas. Em qual oferta se paga menos no total?\n1) 5 vezes de 60 mil\n2) à vista por 290 mil\n3) 380 mil com 25% de desconto",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Preciso de 6 cadernos iguais. Qual oferta sai mais barata?\n1) o pacote com 6 por 122 mil\n2) leve 2 e pague 1, cada unidade a 38 mil\n3) cada unidade a 24 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Paninhos iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 2 por 10 mil\n2) 4 por 32 mil\n3) 8 por 48 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Pilas iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 12 por 156 mil\n2) 5 por 50 mil\n3) 8 por 64 mil",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "A mesma bicicleta, em três lojas. Em qual oferta se paga menos no total?\n1) 330 mil e mais 35 mil de entrega\n2) à vista por 350 mil\n3) 360 mil com 10% de desconto",
+   "gabarito": {
+    "oferta": "3"
+   }
+  },
+  {
+   "frase": "Frascos de spray iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 10 por 100 mil\n2) 12 por 96 mil\n3) 5 por 60 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  },
+  {
+   "frase": "Toalhas iguais, em pacotes de tamanhos diferentes. Qual sai mais barato por unidade?\n1) 12 por 48 mil\n2) 5 por 40 mil\n3) 3 por 18 mil",
+   "gabarito": {
+    "oferta": "1"
+   }
+  },
+  {
+   "frase": "Vasos iguales, en paquetes de distinto tamaño. ¿Cuál sale más barato por unidad?\n1) 10 por 180 mil\n2) 12 por 108 mil\n3) 2 por 22 mil",
+   "gabarito": {
+    "oferta": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 135
+}

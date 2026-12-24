@@ -1,0 +1,448 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja.",
+ "aula": "mais, menos, vezes ou dividir",
+ "livro": "MAIS, MENOS, VEZES OU DIVIDIR\nAntes de calcular, é preciso saber QUAL conta a pergunta pede. Aqui só se escolhe a conta; não precisa do resultado.\nOLHE NESTA ORDEM:\n1. HÁ GRUPOS IGUAIS? (cada, por dia, por mês, fileiras, caixas iguais, parcelas iguais, o dobro, a metade.) Se há, é VEZES ou DIVIDIR.\n- VEZES: sei quanto tem em UM grupo e quantos grupos são, e quero o total. \"3 sacos com 20 pedras em cada um: quantas pedras?\" Também o dobro (2 vezes) e o triplo (3 vezes).\n- DIVIDIR: já sei o TOTAL. Quero saber quanto fica em cada grupo, ou quantos grupos dá. \"60 pedras em 3 sacos iguais: quantas em cada?\" \"60 pedras, 20 por saco: quantos sacos?\" Também a metade e a quarta parte.\n2. NÃO HÁ GRUPOS IGUAIS? É MAIS ou MENOS.\n- MAIS: quero o número MAIOR: juntar duas partes, ou voltar ao que havia antes de tirar.\n- MENOS: quero o número MENOR ou o pedaço: o que sobrou, o que falta, a diferença, a outra parte, ou o que havia antes de ganhar.\nCOMO NÃO ERRAR: não decida por uma palavra solta. Pergunte: \"a resposta vai ser maior ou menor do que os números da frase?\"\n- \"Quantos a mais?\" compara dois números: é MENOS (a diferença).\n- \"Perdi 8 e fiquei com 12. Quanto tinha?\" Tinha mais do que 12: é MAIS, embora se fale em perder.\n- \"Ganhei 8 e fiquei com 12. Quanto tinha?\" Tinha menos do que 12: é MENOS, embora se fale em ganhar.\n- \"Distribuiu 5 a cada um\": se quero o total distribuído, é VEZES. Só é dividir quando o total já está na frase.\nCASOS RESOLVIDOS (escreva a pista assim, curta)\n1. \"Cada gaveta guarda 16 pares. São 4 gavetas. Quantos pares?\" Grupos iguais, falta o total: vezes.\n2. \"La soga mide 30 metros y la corto en 5 partes iguales. ¿Cuánto mide cada parte?\" Grupos iguais, já sei o total: dividir.\n3. \"Meu pai é 3 cm mais baixo do que eu e mede 172 cm. Qual é a minha altura?\" Sem grupos; eu sou o maior: mais.\n4. \"Un equipo hizo 58 puntos y el otro 49. ¿Por cuántos ganó?\" Sem grupos; quer a diferença: menos.",
+ "pedido": "Qual conta a pergunta pede? (Não faça a conta, só escolha.)\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"operacao\": escreva UMA destas opções, igual está aqui: mais · menos · vezes · dividir.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "operacao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "operacao": {
+    "type": "string",
+    "enum": [
+     "mais",
+     "menos",
+     "vezes",
+     "dividir"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Tinha 35 armações na vitrine e coloquei outras 12. Quantas há agora?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "A costura levou 20 minutos e o acabamento, 35. Quanto tempo levou tudo?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Os dois cestos, somados, têm 80 laranjas. Um deles tem 34. Quantas tem o outro?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "En cada viaje el camión lleva 90 cajas. ¿Cuántas cajas lleva en 6 viajes?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Tardé 45 minutos en hacer 9 paquetes iguales. ¿Cuántos minutos llevó cada uno?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Cada camisa leva 7 botões. Quantos botões levam 15 camisas?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Hoje fez 28 graus, 5 graus a menos do que ontem. Quanto fez ontem?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Tengo 56 tornillos y cada mesa lleva 8. ¿Cuántas mesas armo?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "A corda velha mede 9 metros. A nova tem 4 vezes esse tamanho. Quanto mede a nova?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "São 86 convidados e a metade já chegou. Quantos já chegaram?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "El pasaje costaba 22 mil y subió 4 mil. ¿Cuánto cuesta ahora?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Quero repartir 48 balas entre 6 crianças, a mesma quantidade para todas. Quantas cada uma recebe?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Entre mi hermano y yo juntamos 130 mil; yo puse 55 mil. ¿Cuánto puso él?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Vinieron 46 personas en total: 29 adultos y los demás, niños. ¿Cuántos niños vinieron?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "A avó deu 4 balas a cada um dos 9 netos. Quantas balas ela distribuiu?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "O livro tem 180 páginas e leio 15 por dia. Em quantos dias termino?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "O irmão dela tem 9 anos. Ela é 6 anos mais velha. Quantos anos ela tem?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Depois de ganhar 5 canetas, fiquei com 22. Quantas eu tinha antes?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "O auditório tem 14 fileiras de 20 lugares. Quantos lugares tem?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Un albañil coloca 60 ladrillos por hora. ¿Cuántos coloca en 7 horas?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Uma peça de 300 mil em 5 parcelas iguais. Quanto é cada parcela?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "En cada colectivo entran 40 pasajeros. ¿Cuántos colectivos llenan 200 pasajeros?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Tenía 200 mil en la billetera y pagué 85 mil. ¿Cuánto me queda?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "El precio pasó de 70 mil a 95 mil. ¿Cuánto subió?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Ya caminé 7 cuadras y me faltan 5. ¿Cuántas cuadras tiene el camino entero?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "El examen tiene 40 preguntas y ya contesté 26. ¿Cuántas me faltan?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Tengo 60 figuritas y mi primo tiene la cuarta parte de eso. ¿Cuántas tiene él?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Pago 45 mil por mês de internet. Quanto pago em 8 meses?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Dei 40 mil de sinal e depois paguei os 110 mil que faltavam. Quanto paguei ao todo?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Ella corrió 8 km y yo corrí 3 km menos. ¿Cuántos corrí yo?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "O prédio tem 12 andares e já subi 7. Quantos ainda tenho de subir?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "A caixa tinha 50 paninhos e 18 já foram vendidos. Quantos ficaram?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Tirei 8 livros da estante e sobraram 21. Quantos havia no começo?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "En 5 cajas iguales hay 125 lápices en total. ¿Cuántos lápices hay en cada caja?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "En cada mesa se sientan 8 invitados y hay 11 mesas llenas. ¿Cuántos invitados hay?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Vieram 14 clientes de manhã e 23 à tarde. Quantos vieram no dia?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "La torre mide 27 metros, 3 veces la altura de la casa. ¿Cuánto mide la casa?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Repartí 5 globos a cada uno de los 14 chicos. ¿Cuántos globos repartí?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "El estuche cuesta 25 mil y el cordón 15 mil. ¿Cuánto cuestan los dos juntos?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Regalé 15 caramelos y me quedan 27. ¿Cuántos tenía al principio?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Comprei 5 quilos de arroz a 8 mil o quilo. Quanto gastei?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Ontem fez 31 graus e hoje faz 22. Quantos graus a temperatura caiu?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Paguei 36 mil por 9 pães iguais. Quanto custou cada pão?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Son 10 cuotas de 35 mil. ¿Cuánto se paga en total?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Recebi 100 mil por uma compra de 65 mil. Quanto devolvo?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Mi tía es 12 años menor que mi papá. Ella tiene 41. ¿Cuántos años tiene mi papá?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Gastamos 160 mil entre 4 amigos y pagamos partes iguales. ¿Cuánto paga cada uno?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Bebo 3 copos de água por dia. Quantos copos bebo em 30 dias?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "El cartel mide 150 cm y la pared 210 cm. ¿Cuántos centímetros más mide la pared?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Uma loja vende por 90 mil; a outra, por 75 mil. Qual é a diferença de preço?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Me regalaron 6 imanes y ahora tengo 31. ¿Cuántos tenía antes del regalo?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Bajaron 6 personas del colectivo y quedaron 18. ¿Cuántas iban antes?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Gastei 30 mil e ainda fiquei com 50 mil. Quanto eu tinha antes de gastar?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Cortei um rolo de 20 metros em pedaços de 2 metros. Quantos pedaços saíram?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "La docena trae 12 huevos. ¿Cuántos huevos hay en 5 docenas?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "A impressora faz 25 folhas por minuto. Quantas faz em 10 minutos?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Tenho 72 ovos e cada bandeja leva 12. Quantas bandejas eu encho?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Preciso de 60 cadeiras e só tenho 43. Quantas faltam?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "Tu ahorro es de 50 mil y el mío es el triple. ¿De cuánto es el mío?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "En una caja hay 48 tornillos y en la otra 36. ¿Cuántos hay entre las dos?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Ana juntó 32 botellas; Luis juntó 9 más que ella. ¿Cuántas juntó Luis?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "São 6 caixas com 12 frascos cada uma. Quantos frascos são ao todo?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  },
+  {
+   "frase": "Andamos 240 km em 4 horas, sempre na mesma velocidade. Quantos km por hora?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "O fio vermelho mede 45 cm; o azul mede 10 cm a mais. Quanto mede o azul?",
+   "gabarito": {
+    "operacao": "mais"
+   }
+  },
+  {
+   "frase": "Con una jarra de 1000 ml lleno vasos de 250 ml. ¿Cuántos vasos lleno?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "Hay 90 sillas para poner en 6 filas iguales. ¿Cuántas van en cada fila?",
+   "gabarito": {
+    "operacao": "dividir"
+   }
+  },
+  {
+   "frase": "O Pedro tem 27 anos e o Caio, 19. Quantos anos o Pedro tem a mais?",
+   "gabarito": {
+    "operacao": "menos"
+   }
+  },
+  {
+   "frase": "El piso tiene 13 filas de 16 baldosas. ¿Cuántas baldosas son?",
+   "gabarito": {
+    "operacao": "vezes"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 133
+}

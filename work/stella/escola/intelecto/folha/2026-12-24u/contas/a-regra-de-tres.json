@@ -1,0 +1,467 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja.",
+ "aula": "a regra de três do dia a dia",
+ "livro": "A REGRA DE TRÊS DO DIA A DIA\nA frase dá três números e pede o quarto. Dois números formam um PAR conhecido (4 cadernos com 60 mil). O terceiro é o caso NOVO.\nPASSO 1, PERGUNTE: se um aumenta, o outro aumenta ou diminui?\nA) AUMENTAM JUNTOS: mais cadernos, mais dinheiro; mais litros, mais km; mais horas, mais peças prontas. Ache o valor de UM: divida. Depois olhe o que falta:\n- falta o TOTAL do caso novo: multiplique. \"4 cadernos, 60 mil. E 7 cadernos?\" 60 : 4 = 15 cada; 15 x 7 = 105.\n- falta QUANTOS cabem no total novo: divida o total novo pelo valor de um. \"4 cadernos, 60 mil. Com 90 mil, quantos compro?\" 60 : 4 = 15; 90 : 15 = 6.\nB) UM AUMENTA E O OUTRO DIMINUI: mais gente trabalhando, menos dias; mais bocas, a comida dura menos; mais pessoas dividindo, cada uma paga menos; mais páginas por dia, menos dias. Aqui, MULTIPLIQUE o par conhecido: é o trabalho todo, ou o estoque todo. Depois divida pelo caso novo.\n- \"4 pedreiros, 9 dias. E 6 pedreiros?\" 4 x 9 = 36; 36 : 6 = 6 dias.\nCOMO NÃO ERRAR: antes de escrever, veja se a resposta faz sentido. No tipo A, caso novo maior dá resposta maior. No tipo B, caso novo maior dá resposta MENOR. Se 6 pedreiros demoraram mais do que 4, a conta está trocada.\nCuidado com a ordem da frase: \"60 mil por 4 cadernos\" é o mesmo par que \"4 cadernos por 60 mil\".\nCASOS RESOLVIDOS (escreva a conta assim, curta)\n1. \"5 baldes enchem com 85 litros. E 3 baldes?\" Juntos. 85 : 5 = 17; 17 x 3 = 51.\n2. \"3 fotos cuestan 27 mil. ¿Cuántas fotos con 63 mil?\" Juntos. 27 : 3 = 9; 63 : 9 = 7.\n3. \"2 máquinas fazem o serviço em 15 horas. E 5 máquinas?\" Mais máquinas, menos horas. 2 x 15 = 30; 30 : 5 = 6.\n4. \"El queso alcanza 12 días para 3 ratones. ¿Y para 2?\" Menos bocas, mais dias. 3 x 12 = 36; 36 : 2 = 18.",
+ "pedido": "Veja se os dois aumentam juntos ou se um diminui, e faça a conta.\nEm \"conta\": escreva a conta, curta.\nEm \"quarto_numero\": só o número, com algarismos, sem palavra nem símbolo junto.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "quarto_numero",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quarto_numero": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "3 paquetes traen 66 tornillos. ¿Cuántos tornillos vienen en 10 paquetes?",
+   "gabarito": {
+    "quarto_numero": "220"
+   }
+  },
+  {
+   "frase": "con 6 litros el auto anda 54 km. ¿Cuántos km anda con 15 litros?",
+   "gabarito": {
+    "quarto_numero": "135"
+   }
+  },
+  {
+   "frase": "2 camiones llevan toda la arena con 9 viajes cada uno. Con 6 camiones, ¿cuántos viajes hace cada uno?",
+   "gabarito": {
+    "quarto_numero": "3"
+   }
+  },
+  {
+   "frase": "paguei 12 mil por 2 quilos de tomate. Por 10 quilos, quantos mil eu pagaria?",
+   "gabarito": {
+    "quarto_numero": "60"
+   }
+  },
+  {
+   "frase": "en 2 semanas gastamos 8 rollos de papel. ¿Cuántos gastamos en 9 semanas?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "4 entradas de cine cuestan 180 mil. ¿Cuántas entradas compro con 315 mil?",
+   "gabarito": {
+    "quarto_numero": "7"
+   }
+  },
+  {
+   "frase": "dividindo o presente entre 5 amigos, cada um paga 60 mil. Se forem 4 amigos, cada um paga quantos mil?",
+   "gabarito": {
+    "quarto_numero": "75"
+   }
+  },
+  {
+   "frase": "a receita de 6 porções leva 180 gramas de farinha. Quantos gramas para 14 porções?",
+   "gabarito": {
+    "quarto_numero": "420"
+   }
+  },
+  {
+   "frase": "4 caixas iguais pesam 24 quilos. Quanto pesam 5 caixas, em quilos?",
+   "gabarito": {
+    "quarto_numero": "30"
+   }
+  },
+  {
+   "frase": "con 6 litros el auto anda 54 km. ¿Cuántos km anda con 30 litros?",
+   "gabarito": {
+    "quarto_numero": "270"
+   }
+  },
+  {
+   "frase": "5 paquetes traen 180 tornillos. ¿Cuántos tornillos vienen en 6 paquetes?",
+   "gabarito": {
+    "quarto_numero": "216"
+   }
+  },
+  {
+   "frase": "em 9 minutos ela embrulha 27 presentes. Em 24 minutos, embrulha quantos?",
+   "gabarito": {
+    "quarto_numero": "72"
+   }
+  },
+  {
+   "frase": "2 paquetes traen 52 tornillos. ¿Cuántos tornillos vienen en 3 paquetes?",
+   "gabarito": {
+    "quarto_numero": "78"
+   }
+  },
+  {
+   "frase": "la bicicleta hace 56 km en 4 horas. A la misma velocidad, ¿cuántos km hace en 6 horas?",
+   "gabarito": {
+    "quarto_numero": "84"
+   }
+  },
+  {
+   "frase": "el agua del tanque alcanza 20 días para 4 personas. Si son 5 personas, ¿cuántos días alcanza?",
+   "gabarito": {
+    "quarto_numero": "16"
+   }
+  },
+  {
+   "frase": "la bicicleta hace 39 km en 3 horas. A la misma velocidad, ¿cuántos km hace en 7 horas?",
+   "gabarito": {
+    "quarto_numero": "91"
+   }
+  },
+  {
+   "frase": "a torneira pinga 65 ml em 5 minutos. Em quantos minutos pinga 260 ml?",
+   "gabarito": {
+    "quarto_numero": "20"
+   }
+  },
+  {
+   "frase": "paguei 48 mil por 4 quilos de tomate. Por 6 quilos, quantos mil eu pagaria?",
+   "gabarito": {
+    "quarto_numero": "72"
+   }
+  },
+  {
+   "frase": "la bicicleta hace 48 km en 4 horas. A la misma velocidad, ¿cuántos km hace en 3 horas?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "dividindo o presente entre 3 amigos, cada um paga 20 mil. Se forem 5 amigos, cada um paga quantos mil?",
+   "gabarito": {
+    "quarto_numero": "12"
+   }
+  },
+  {
+   "frase": "a receita de 4 porções leva 200 gramas de farinha. Quantos gramas para 8 porções?",
+   "gabarito": {
+    "quarto_numero": "400"
+   }
+  },
+  {
+   "frase": "leyendo 20 páginas por día termino el libro en 18 días. Si leo 40 por día, ¿en cuántos días lo termino?",
+   "gabarito": {
+    "quarto_numero": "9"
+   }
+  },
+  {
+   "frase": "8 pintores pintam a casa em 12 dias. No mesmo ritmo, 2 pintores levam quantos dias?",
+   "gabarito": {
+    "quarto_numero": "48"
+   }
+  },
+  {
+   "frase": "para 5 camisas usé 30 botones. ¿Cuántos necesito para 11 camisas iguales?",
+   "gabarito": {
+    "quarto_numero": "66"
+   }
+  },
+  {
+   "frase": "4 cadernos custam 52 mil. Quanto custam 11 cadernos, em mil guaranis?",
+   "gabarito": {
+    "quarto_numero": "143"
+   }
+  },
+  {
+   "frase": "a máquina corta 27 lentes em 3 horas. No mesmo ritmo, quantas corta em 4 horas?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "el agua del tanque alcanza 8 días para 9 personas. Si son 8 personas, ¿cuántos días alcanza?",
+   "gabarito": {
+    "quarto_numero": "9"
+   }
+  },
+  {
+   "frase": "4 torneiras iguais enchem a piscina em 6 horas. Com 2 torneiras abertas, em quantas horas enche?",
+   "gabarito": {
+    "quarto_numero": "12"
+   }
+  },
+  {
+   "frase": "2 cadernos custam 22 mil. Quanto custam 11 cadernos, em mil guaranis?",
+   "gabarito": {
+    "quarto_numero": "121"
+   }
+  },
+  {
+   "frase": "con 7 litros el auto anda 63 km. ¿Cuántos km anda con 15 litros?",
+   "gabarito": {
+    "quarto_numero": "135"
+   }
+  },
+  {
+   "frase": "pagué 110 mil por 5 metros de tela. ¿Cuántos miles cuestan 8 metros?",
+   "gabarito": {
+    "quarto_numero": "176"
+   }
+  },
+  {
+   "frase": "paguei 55 mil por 5 quilos de tomate. Por 6 quilos, quantos mil eu pagaria?",
+   "gabarito": {
+    "quarto_numero": "66"
+   }
+  },
+  {
+   "frase": "3 caixas iguais pesam 24 quilos. Quanto pesam 9 caixas, em quilos?",
+   "gabarito": {
+    "quarto_numero": "72"
+   }
+  },
+  {
+   "frase": "pagué 42 mil por 3 metros de tela. ¿Cuántos miles cuestan 7 metros?",
+   "gabarito": {
+    "quarto_numero": "98"
+   }
+  },
+  {
+   "frase": "en 5 semanas gastamos 45 rollos de papel. ¿Cuántos gastamos en 10 semanas?",
+   "gabarito": {
+    "quarto_numero": "90"
+   }
+  },
+  {
+   "frase": "la impresora saca 34 hojas en 2 minutos. ¿En cuántos minutos saca 136 hojas?",
+   "gabarito": {
+    "quarto_numero": "8"
+   }
+  },
+  {
+   "frase": "6 camiones llevan toda la arena con 12 viajes cada uno. Con 2 camiones, ¿cuántos viajes hace cada uno?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "a torneira pinga 20 ml em 2 minutos. Em quantos minutos pinga 100 ml?",
+   "gabarito": {
+    "quarto_numero": "10"
+   }
+  },
+  {
+   "frase": "em 9 minutos ela embrulha 36 presentes. Em 30 minutos, embrulha quantos?",
+   "gabarito": {
+    "quarto_numero": "120"
+   }
+  },
+  {
+   "frase": "dividindo o presente entre 6 amigos, cada um paga 30 mil. Se forem 5 amigos, cada um paga quantos mil?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "2 pintores pintam a casa em 9 dias. No mesmo ritmo, 3 pintores levam quantos dias?",
+   "gabarito": {
+    "quarto_numero": "6"
+   }
+  },
+  {
+   "frase": "6 metros de cordão custam 18 mil. Com 39 mil, compro quantos metros?",
+   "gabarito": {
+    "quarto_numero": "13"
+   }
+  },
+  {
+   "frase": "o saco de ração dura 21 dias para 6 cachorros. Para 3 cachorros iguais, dura quantos dias?",
+   "gabarito": {
+    "quarto_numero": "42"
+   }
+  },
+  {
+   "frase": "la impresora saca 60 hojas en 3 minutos. ¿En cuántos minutos saca 200 hojas?",
+   "gabarito": {
+    "quarto_numero": "10"
+   }
+  },
+  {
+   "frase": "4 metros de cordão custam 16 mil. Com 20 mil, compro quantos metros?",
+   "gabarito": {
+    "quarto_numero": "5"
+   }
+  },
+  {
+   "frase": "6 metros de cordão custam 42 mil. Com 70 mil, compro quantos metros?",
+   "gabarito": {
+    "quarto_numero": "10"
+   }
+  },
+  {
+   "frase": "6 albañiles levantan el muro en 5 días. Al mismo ritmo, ¿cuántos días tardan 2 albañiles?",
+   "gabarito": {
+    "quarto_numero": "15"
+   }
+  },
+  {
+   "frase": "el agua del tanque alcanza 8 días para 10 personas. Si son 4 personas, ¿cuántos días alcanza?",
+   "gabarito": {
+    "quarto_numero": "20"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "6 albañiles levantan el muro en 12 días. Al mismo ritmo, ¿cuántos días tardan 3 albañiles?",
+   "gabarito": {
+    "quarto_numero": "24"
+   }
+  },
+  {
+   "frase": "a máquina corta 21 lentes em 3 horas. No mesmo ritmo, quantas corta em 4 horas?",
+   "gabarito": {
+    "quarto_numero": "28"
+   }
+  },
+  {
+   "frase": "em 8 minutos ela embrulha 24 presentes. Em 30 minutos, embrulha quantos?",
+   "gabarito": {
+    "quarto_numero": "90"
+   }
+  },
+  {
+   "frase": "a máquina corta 36 lentes em 4 horas. No mesmo ritmo, quantas corta em 8 horas?",
+   "gabarito": {
+    "quarto_numero": "72"
+   }
+  },
+  {
+   "frase": "en 3 semanas gastamos 9 rollos de papel. ¿Cuántos gastamos en 12 semanas?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "a receita de 6 porções leva 300 gramas de farinha. Quantos gramas para 5 porções?",
+   "gabarito": {
+    "quarto_numero": "250"
+   }
+  },
+  {
+   "frase": "leyendo 20 páginas por día termino el libro en 12 días. Si leo 10 por día, ¿en cuántos días lo termino?",
+   "gabarito": {
+    "quarto_numero": "24"
+   }
+  },
+  {
+   "frase": "o saco de ração dura 28 dias para 5 cachorros. Para 2 cachorros iguais, dura quantos dias?",
+   "gabarito": {
+    "quarto_numero": "70"
+   }
+  },
+  {
+   "frase": "para 4 camisas usé 24 botones. ¿Cuántos necesito para 11 camisas iguales?",
+   "gabarito": {
+    "quarto_numero": "66"
+   }
+  },
+  {
+   "frase": "leyendo 15 páginas por día termino el libro en 16 días. Si leo 40 por día, ¿en cuántos días lo termino?",
+   "gabarito": {
+    "quarto_numero": "6"
+   }
+  },
+  {
+   "frase": "3 camiones llevan toda la arena con 10 viajes cada uno. Con 6 camiones, ¿cuántos viajes hace cada uno?",
+   "gabarito": {
+    "quarto_numero": "5"
+   }
+  },
+  {
+   "frase": "a torneira pinga 30 ml em 5 minutos. Em quantos minutos pinga 66 ml?",
+   "gabarito": {
+    "quarto_numero": "11"
+   }
+  },
+  {
+   "frase": "pagué 48 mil por 2 metros de tela. ¿Cuántos miles cuestan 8 metros?",
+   "gabarito": {
+    "quarto_numero": "192"
+   }
+  },
+  {
+   "frase": "8 pintores pintam a casa em 7 dias. No mesmo ritmo, 4 pintores levam quantos dias?",
+   "gabarito": {
+    "quarto_numero": "14"
+   }
+  },
+  {
+   "frase": "6 cadernos custam 60 mil. Quanto custam 3 cadernos, em mil guaranis?",
+   "gabarito": {
+    "quarto_numero": "30"
+   }
+  },
+  {
+   "frase": "la impresora saca 88 hojas en 4 minutos. ¿En cuántos minutos saca 154 hojas?",
+   "gabarito": {
+    "quarto_numero": "7"
+   }
+  },
+  {
+   "frase": "4 torneiras iguais enchem a piscina em 9 horas. Com 3 torneiras abertas, em quantas horas enche?",
+   "gabarito": {
+    "quarto_numero": "12"
+   }
+  },
+  {
+   "frase": "3 entradas de cine cuestan 105 mil. ¿Cuántas entradas compro con 175 mil?",
+   "gabarito": {
+    "quarto_numero": "5"
+   }
+  },
+  {
+   "frase": "o saco de ração dura 20 dias para 6 cachorros. Para 2 cachorros iguais, dura quantos dias?",
+   "gabarito": {
+    "quarto_numero": "60"
+   }
+  },
+  {
+   "frase": "para 7 camisas usé 63 botones. ¿Cuántos necesito para 4 camisas iguales?",
+   "gabarito": {
+    "quarto_numero": "36"
+   }
+  },
+  {
+   "frase": "2 albañiles levantan el muro en 10 días. Al mismo ritmo, ¿cuántos días tardan 4 albañiles?",
+   "gabarito": {
+    "quarto_numero": "5"
+   }
+  },
+  {
+   "frase": "3 torneiras iguais enchem a piscina em 4 horas. Com 4 torneiras abertas, em quantas horas enche?",
+   "gabarito": {
+    "quarto_numero": "3"
+   }
+  },
+  {
+   "frase": "2 entradas de cine cuestan 70 mil. ¿Cuántas entradas compro con 140 mil?",
+   "gabarito": {
+    "quarto_numero": "4"
+   }
+  },
+  {
+   "frase": "3 caixas iguais pesam 15 quilos. Quanto pesam 4 caixas, em quilos?",
+   "gabarito": {
+    "quarto_numero": "20"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 131
+}
