@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o motor mais rápido (1 a pasta pronta, 2 a conta da bateria) e o circuito completo da Stella | — |
 
 ## Fila
 
