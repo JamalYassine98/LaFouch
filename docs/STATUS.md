@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Escola da Stella: corrigir o que voltou da prova (32 situacoes, verbo pt, adjetivo es, pronome es) | work/stella/escola/intelecto/folha, work/stella/escola/intelecto/base |
+| CLAUDINHO | Escola da Stella: a folha corrigida esta estudando no PC; o caderno que nao abre no app | work/stella/escola/aula_ao_vivo.py |
 
 ## Fila
 
