@@ -1,0 +1,431 @@
+{
+ "_sobre": "Páginas procuradas: RAE, Diccionario panhispánico de dudas, \"muy\" e \"mucho\"; Dudas rápidas, \"¿Es correcto decir muy mucho?\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova: \"mucho más\" antes de substantivo (muchas más cajas), \"mayor\" e \"azúcar\", que aceita os dois gêneros.",
+ "aula": "muy e mucho (espanhol)",
+ "livro": "MUY E MUCHO\nO português usa \"muito\" nos dois casos: \"muito bonito\", \"muito trabalho\". O espanhol divide em dois: \"muy\" e \"mucho\".\nMUY vai antes de palavra que diz COMO é ou COMO se faz (adjetivo ou advérbio). Nunca muda.\n- \"el té está muy dulce\", \"dos calles muy anchas\", \"canta muy mal\", \"vive muy cerca\".\n- Também antes de adjetivo seguido do nome: \"una muy linda tarde\".\nMUCHO vai antes do NOME de uma coisa, e combina com ele:\n- mucho + masculino, um só: \"mucho ruido\".\n- mucha + feminino, um só: \"mucha luz\".\n- muchos + masculino plural: \"muchos barcos\".\n- muchas + feminino plural: \"muchas cartas\".\nMUCHO, sem mudar, também vai:\n- com o verbo, dizendo quanto: \"ella lee mucho\", \"nevó mucho\".\n- sozinho, na resposta: \"¿Bailaste? Sí, mucho\".\n- antes de más, menos, mejor, peor, antes e después: \"mucho más barato\", \"mucho mejor\", \"mucho después\". Aqui o brasileiro erra: não existe \"muy mejor\" nem \"muy más\". Só se depois de \"más\" ou \"menos\" vier um nome de coisa é que combina com ele: \"muchos más barcos\", \"mucha más luz\".\nCOMO NÃO ERRAR\n- FRIO, CALOR, FOME, SEDE, SONO são nomes de coisas em espanhol: \"hace mucho calor\", \"tengo mucho miedo\", \"tengo mucha pena\". Nunca \"muy calor\" nem \"muy hambre\". Mas \"caliente\" diz como é: \"muy caliente\". \"Frío\" também pode dizer como a coisa está: \"el té está muy frío\".\n- O gênero é o do ESPANHOL. São femininas: sal, sed, gente, hambre, agua, mano, foto. Hambre e agua levam \"el\", mas continuam femininas: com elas se diz \"mucha\".\n- \"Bien\" e \"mal\" pedem muy: \"muy mal\". \"Mejor\" e \"peor\" pedem mucho.\n- \"Muy\" nunca fica sozinho no fim da frase.\nORDEM PARA PENSAR\n1. Olhe a palavra que vem logo depois do espaço.\n2. É más, menos, mejor, peor, antes ou después? Mucho (com nome de coisa depois de más ou menos, combine com ele).\n3. Diz como é ou como se faz (alto, tarde, lejos, bien)? Muy.\n4. É nome de coisa ou de gente? Veja: um ou vários, masculino ou feminino. Mucho, mucha, muchos, muchas.\n5. O espaço vem depois do verbo e fala de quanto se faz? Mucho.",
+ "pedido": "Qual palavra completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"quanto_certo\": escreva UMA destas opções, igual está aqui: muy · mucho · mucha · muchos · muchas.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "quanto_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quanto_certo": {
+    "type": "string",
+    "enum": [
+     "muy",
+     "mucho",
+     "mucha",
+     "muchos",
+     "muchas"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el colectivo pasa ___ temprano los sábados",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "plantó ___ flores en la entrada",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "tardó ___ horas en volver",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "esta silla es ___ mejor que la otra",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "me dio ___ vergüenza hablar en público",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "hoy me siento ___ bien",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "no tengo ___ plata ahora",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "mi casa está ___ lejos del centro",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "hoy hay ___ tránsito en la avenida",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "hay ___ hojas secas en la vereda",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "hoy hay ___ humedad en el aire",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "necesito ___ clavos para esta tabla",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "en esta calle hay ___ casas viejas",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "este año cayó ___ lluvia en el campo",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "compró ___ libros usados",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "los mangos están ___ maduros",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "ese edificio es ___ más alto que el nuestro",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "hubo ___ alegría cuando ganó el equipo",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "caminar bajo este sol da ___ sed",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "llamé ___ veces y nadie atendió",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "estudió ___ meses para ese examen",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "tuviste una ___ buena idea",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "no me quedan ___ ganas de salir",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "no pises descalzo, la arena está ___ caliente",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "mi papá trabaja ___, casi no lo veo",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "no quedan ___ días de vacaciones",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "trajo ___ ropa en la valija",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "mi tía hace ___ preguntas",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "anoche llovió ___ en toda la ciudad",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "guardo ___ recuerdos lindos de ese barrio",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "ese perro es ___ grande para un departamento",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "el pueblo queda ___ más lejos de lo que pensaba",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "la abuela teje ___ despacio",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "mi rodilla está ___ peor que ayer",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "en el patio hay ___ pájaros",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "la maestra corrigió ___ cuadernos",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "la moto nueva gasta ___ nafta",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "son dos hermanas ___ unidas",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "la casa tiene ___ ventanas",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "el álbum tiene ___ fotos de la familia",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "tuvimos ___ problemas con el auto",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "tomá ___ agua, que hace calor",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "—¿te gustó la torta? —sí, ___",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "en la fiesta había ___ chicos corriendo",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "tengo ___ sueño, me voy a dormir",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "hace ___ años que no lo veo",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "caminás ___ rápido, esperame",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "la sopa quedó ___ salada",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "se cayeron ___ ramas con el viento",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "___ gracias por la comida",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "tengo ___ hambre, ¿comemos?",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "llegaron ___ tarde y sin avisar",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "te extraño ___ desde que te mudaste",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "en invierno hace ___ frío acá",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "hacen falta ___ manos para mover el ropero",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "el mercado tiene ___ puestos de fruta",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "la hermana llegó ___ antes que él",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "el examen fue ___ difícil, casi nadie aprobó",
+   "gabarito": {
+    "quanto_certo": "muy"
+   }
+  },
+  {
+   "frase": "a esta hora hay ___ gente en el banco",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "___ vecinos firmaron la carta",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "no le pongas ___ aceite a la ensalada",
+   "gabarito": {
+    "quanto_certo": "mucho"
+   }
+  },
+  {
+   "frase": "el techo tiene ___ agujeros",
+   "gabarito": {
+    "quanto_certo": "muchos"
+   }
+  },
+  {
+   "frase": "vi ___ estrellas anoche en el campo",
+   "gabarito": {
+    "quanto_certo": "muchas"
+   }
+  },
+  {
+   "frase": "hace falta ___ paciencia con los cachorros",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  },
+  {
+   "frase": "le puso ___ sal al arroz",
+   "gabarito": {
+    "quanto_certo": "mucha"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 92
+}
