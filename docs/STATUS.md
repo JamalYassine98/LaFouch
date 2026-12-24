@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: rollback no andar e cabelo no ombro | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
