@@ -319,16 +319,17 @@ def livro_da_lingua(livro, frase):
 
 
 def _como_corrige(formulario, prova):
-    """como se pergunta e se corrige esta aula, pelo que as respostas certas dela são → (o formulário, se o ACENTO conta).
+    """como se pergunta e se corrige esta aula, pelo que as respostas certas dela são → (o formulário, se o ACENTO conta, os campos que são o resultado de uma conta).
     · O NÚMERO se pede como número (24/12: "4 x 40" certo na conta e o valor saía "}, {": o campo era de texto, ela ia escrever o número e o
       formulário a obrigava a abrir aspas — três aulas de contas com quase zero).
-    · O ACENTO só conta quando é ele que separa duas respostas da aula ("por que" e "por quê"): aí esquecê-lo é errar; nas outras, é só um tropeço."""
+    · O ACENTO só conta quando é ele que separa duas respostas da aula ("por que" e "por quê"): aí esquecê-lo é errar; nas outras, é só um tropeço.
+    · O RESULTADO é da calculadora (dono 24/12 20:39): a aula que pede a conta e o número mede se ela a montou certo; quem a faz é o programa."""
     C = {}
     for q in prova:
         for k, v in q['gabarito'].items(): C.setdefault(k, []).append(v)
     P = {k: {'type': 'integer'} if v.get('type') == 'string' and not v.get('enum') and C.get(k) and all(re.fullmatch(r'\d+', str(x)) for x in C[k]) else v for k, v in (formulario.get('properties') or {}).items()}
     diz = {str(x).lower() for k, v in C.items() for y in v + list((P.get(k) or {}).get('enum') or []) for x in (y if isinstance(y, list) else [y])}
-    return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz)
+    return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz), [k for k, v in P.items() if v.get('type') == 'integer'] if 'conta' in P else []
 
 
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
@@ -382,9 +383,9 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=int(time.time()) % 100000 if materia in ('portugues', 'espanhol') else super_n, lg_lista=(lg,), chave=list(a['formulario']['properties'])[0])]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
     else: prova = [dict(q, lingua=lg) for q in next(x for x in reversed(L) if (paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova') in x)[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # a prova pedida é a da aula mais nova que a tem: um teste grande (ex.: paralela400) mora numa aula só e vale para o livro de qualquer aula depois dela   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
-    import supergerar; from fonte import ferramentas; hoje = ferramentas.lista('\n', nao=True)   # a lista de ferramentas de HOJE entra na mesa na hora da prova (24/12: a que estava colada nas perguntas já era outra)
+    import supergerar; from fonte import calculadora, ferramentas; hoje = ferramentas.lista('\n', nao=True)   # a lista de ferramentas de HOJE entra na mesa na hora da prova (24/12: a que estava colada nas perguntas já era outra)
     prova = [dict(q, frase=q['frase'].replace(supergerar.LISTA_DE_HOJE, hoje)) for q in prova]
-    forma, conta_acento = _como_corrige(a['formulario'], prova); limpa_ = limpa; limpa = limpa_ if conta_acento else lambda x: casa.sem_acento(limpa_(x))
+    forma, conta_acento, da_conta = _como_corrige(a['formulario'], prova); limpa_ = limpa; limpa = limpa_ if conta_acento else lambda x: casa.sem_acento(limpa_(x))
     R = []
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
@@ -407,6 +408,9 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
             if materia == 'lingua-certa' and isinstance(f, dict) and 'lingua_da_fala' in f:   # a língua final é CONSEQUÊNCIA: a da fala se ela tem sinal; senão a do site (seletor)
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
             if materia == 'montar-frase': f = ferramentas.conclui(f)
+            if da_conta and isinstance(f, dict):
+                r = calculadora.faz(f.get('conta'), q['frase'])
+                if r: f.update({k: r['valor'] for k in da_conta}, calculadora=calculadora.escreve(r))
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}

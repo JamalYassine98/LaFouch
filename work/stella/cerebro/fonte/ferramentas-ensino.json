@@ -75,6 +75,36 @@
    ]
   ]
  },
+ "calculadora": {
+  "fez": "Usou a calculadora",
+  "acao": "olha",
+  "nao": "sabe preço, cotação nem quanto vendeu: só faz a conta com os números que estão na fala",
+  "usa": [
+   "quanto fica 480 mil em 6 vezes?",
+   "quanto dá 25% de desconto em 320 mil?",
+   "si me da 100 mil y el estuche sale 35 mil, ¿cuánto es el vuelto?",
+   "soma para mim 125 mil, 90 mil e 40 mil",
+   "a 7300 o dólar, quanto dá 60 dólares em guaranis?"
+  ],
+  "nao_usa": [
+   [
+    "quem fez aquela conta errou feio",
+    "falar"
+   ],
+   [
+    "a conta de luz veio alta este mês",
+    "falar"
+   ],
+   [
+    "monta uma planilha com as parcelas de todos os clientes",
+    "subir"
+   ],
+   [
+    "e se a gente parcelasse em mais vezes?",
+    "falar"
+   ]
+  ]
+ },
  "casos": {
   "fez": "Olhou o que já deu certo",
   "acao": "olha",
