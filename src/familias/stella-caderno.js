@@ -2,8 +2,8 @@
   // Tudo o que ela escreveu e desenhou, em ordem: as provas, os erros revistos, os desenhos, o descanso — e, no fim, a prova que ela faz AGORA. O que
   // se mostra é o que ela escreveu: nenhuma frase daqui é nossa. O PC conta o ÍNDICE (escola/caderno: as partes, da mais velha para a mais nova) e as
   // páginas de cada parte (escola/paginas/<id>); o app busca só a parte que está à vista.
-  // S.stella.indice = [{id, t: o título, d: quando, n: quantas páginas}] · .pags = {id: [as páginas]} · .ver = a página que o dono olha, contada no
-  // caderno inteiro (null = onde ela está) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
+  // S.stella.indice = [{id, t: o título, d: quando, n: quantas páginas}] · .pags = {id: [as páginas]} · .ver = a página que o dono olha (null = onde ela está):
+  // marcada pelo que ela é, {x: a parte, k: a página dentro dela} ou {e: a prova, k: a pergunta}, nunca pelo número: o caderno cresce e a página fica (dono 24/12 12:03) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
   // .notas = [{n, v, d, aulas: [[nome, nota, dia]]}] (v null = ainda sem prova) · .material = [{id, t, m, estado: 'ler' | 'folha', diz, regras: [{c:
   // capítulo} | {t: a regra, x: o que diz}], prova: [as perguntas novas], n}] — tudo contado por work/stella/escola/aula_ao_vivo.conta_tela.
   var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', descansar: 'Descansou', desenhar: 'Desenhou' };
@@ -19,7 +19,7 @@
   function cdFolha(d, n) {
     if (n === undefined) n = Infinity;
     var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
-    return '<div class="cdPg" data-k="' + d.k + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
+    return '<div class="cdPg" data-act="cdGrande" data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
       (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
   }
   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
@@ -57,15 +57,18 @@
   }
   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
-  function cdDaProva(u, num, i, aula) { return { k: 'p' + i, n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
-  function cdDoLivre(p, i, t) { return { k: 'l' + i, n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
+  function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
   function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
-  function cdAcha(st, i) {   // a página i do que está guardado → {x: a parte, k: a página dentro dela, p: a página, ou undefined enquanto não chega}
-    var I = st.indice || [], de = 0, m = 0; while (m < I.length && i >= de + I[m].n) { de += I[m].n; m++; }
-    if (!I[m]) return null; var L = (st.pags || {})[I[m].id]; if (!L || L.length < I[m].n) cdBusca(I[m].id);
-    return { x: I[m], k: i - de, p: L && L[i - de] };
+  function cdPag(st, x, k) { var L = (st.pags || {})[x.id]; if (!L || L.length < x.n) cdBusca(x.id); return L && L[k]; }   // a página k da parte x (undefined enquanto não chega)
+  function cdParte(st, i) { var I = st.indice || [], de = 0, m = 0; while (m < I.length && i >= de + I[m].n) { de += I[m].n; m++; } return I[m] ? { x: I[m], k: i - de } : null; }   // a página i do que está guardado
+  function cdAcha(st, i) { var a = cdParte(st, i); if (a) a.p = cdPag(st, a.x, a.k); return a; }
+  function cdConta(st, v) {   // o caminho de volta: a página marcada → o número dela hoje. A prova que já passou fica entre o guardado e o agora
+    var T = cdTem(st), I = st.indice || [], de = 0, m = 0;
+    if (v.e) return v.e === cdProvaAgora(st) ? T + v.k : T - 1 + (v.k + 1) / (v.e.pags.length + 1);
+    while (m < I.length && I[m].id !== v.x.id) { de += I[m].n; m++; } return I[m] ? de + v.k : 0;
   }
   var CD_BUSCA = {};   // as partes que estão vindo da nuvem: a escuta fecha quando a parte chega inteira
   function cdBusca(id) {
@@ -81,11 +84,12 @@
   function cdAgora(st) { var T = cdTem(st), e = cdProvaAgora(st); return e ? T + e.ix : Math.min(st.ix === undefined ? T - 1 : st.ix, T - 1); }   // onde a caneta dela está
   function cdHoje(st) { var a = cdAcha(st, cdAgora(st)); return cdProvaAgora(st) ? null : a && a.p || null; }   // a última página dela, no tempo livre: a cena e a frase da tela saem daqui
   function cdCaderno(st) {
-    var T = cdTem(st), e = cdProvaAgora(st), agora = cdAgora(st), total = e ? T + e.ix + 1 : T, i = st.ver === undefined || st.ver === null ? agora : Math.min(st.ver, total - 1), vivo = i !== agora && (!!e || st.mao !== undefined);
-    if (total < 1) return '';
-    if (i >= T) return cdLivro(cdDaProva(e.pags[i - T], e.pags[i - T].i + 1, i, cdNome(e.nome || e.aula)), i === agora ? e.letras : undefined, i, total, vivo);
-    var a = cdAcha(st, i); if (!a.p) return cdLivro({ k: 'v' + i, n: i, topo: 'Abrindo a página…' }, undefined, i, total, vivo);
-    return cdLivro(a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t), i === agora ? st.mao : undefined, i, total, vivo);
+    var v = st.ver, T = cdTem(st), e = cdProvaAgora(st), i = cdOnde(st), total = e ? T + e.ix + 1 : T, vivo = !!v && i !== cdAgora(st) && (!!e || !!v.e || st.mao !== undefined), P = v ? v.e : e, a, d;
+    if (total < 1 && !v) return '';
+    if (P) { a = P.pags[v ? v.k : P.ix]; d = cdDaProva(a, a.i + 1, i, cdNome(P.nome || P.aula)); d.k = P.aula + '.' + a.i; return cdLivro(d, v ? undefined : e.letras, i, total, vivo); }
+    a = v ? { x: v.x, k: v.k, p: cdPag(st, v.x, v.k) } : cdAcha(st, i);
+    d = !a.p ? { n: i, topo: 'Abrindo a página…' } : a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t); d.k = a.x.id + '.' + a.k;
+    return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo);
   }
   function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
@@ -93,19 +97,40 @@
     var L = el.querySelector('.cdL'); if (!L) return;
     var pg = L.querySelector('.cdPg'), tx = pg.firstChild, cabe = function () { var k = 1; pg.style.removeProperty('--k'); while (tx.scrollHeight > tx.clientHeight + 1 && k > .6) { k -= .04; pg.style.setProperty('--k', k); } };
     cabe(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(cabe);   // a letra dela ainda carrega: mede de novo com ela
-    if (!antes || antes.dataset.n === pg.dataset.n) return;
+    if (!antes || antes.dataset.k === pg.dataset.k) return;
     var volta = +antes.dataset.n > +pg.dataset.n, v = volta ? pg : antes; if (!volta) L.insertBefore(antes, L.querySelector('.cdPe'));
     v.classList.add('vira'); if (REDUCED) { if (!volta) antes.remove(); return; }
     if (volta) L.insertBefore(antes, pg);
     var q = [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-178deg)' }], an = v.animate(volta ? q.reverse() : q, { duration: 280, easing: 'cubic-bezier(.45,.05,.3,1)' });
     an.onfinish = function () { antes.remove(); pg.classList.remove('vira'); };
   }
+  // O CADERNO GRANDE (dono 24/12 11:58 e 12:03: "só o caderno" · "o tamanho original do caderno e uma forma de voltar"): o MESMO caderno (cdCaderno) na proporção de um
+  // caderno de verdade (A5, 148 × 210), sozinho na tela, com o "‹ Central Stella" em cima. Volta por ele, tocando no caderno ou no voltar do celular (lfJanela). stDesenha pinta os dois.
+  var CD_GR = null;
   function cdPagina(el) { var p = el.querySelector('.cdPg'); if (p) p = p.cloneNode(true); return p; }
-  function cdOnde() { var st = stS(); return st.ver === undefined || st.ver === null ? cdAgora(st) : st.ver; }
-  function cdMuda(i) { var st = stS(), agora = cdAgora(st); st.ver = i === null || (i >= agora && (cdProvaAgora(st) || st.mao !== undefined || i >= cdTem(st) - 1)) ? null : Math.max(0, i); stDesenha(); }   // olhar outra página (null = onde ela está)
+  function cdOnde(st) { return st.ver ? cdConta(st, st.ver) : cdAgora(st); }
+  function cdMuda(i) {   // olhar a página i (null = onde ela está)
+    var st = stS(), T = cdTem(st), e = cdProvaAgora(st); if (i !== null) i = Math.max(0, i);
+    st.ver = i === null || (i >= cdAgora(st) && (e || st.mao !== undefined || i >= T - 1)) ? null : i >= T ? { e: e, k: i - T } : cdParte(st, i); stDesenha();
+  }
+  function cdPassa(n) {   // a página do lado (1 ou -1); na prova que já passou, as perguntas dela, e nas pontas o guardado ou o agora
+    var st = stS(), v = st.ver, k = v && v.k + n; if (!v || !v.e || v.e === cdProvaAgora(st)) return cdMuda(cdOnde(st) + n);
+    if (v.e.pags[k]) { st.ver = { e: v.e, k: k }; stDesenha(); } else cdMuda(k < 0 ? cdTem(st) - 1 : null);
+  }
   document.addEventListener('DOMContentLoaded', function () {
-    ACT.cdVira = function (v) { cdMuda(cdOnde() + +v); };
+    ACT.cdVira = function (v) { cdPassa(+v); };
     ACT.cdVivo = function () { cdMuda(null); };
+    ACT.cdGrande = function () {
+      if (CD_GR) return CD_GR.fecha();
+      var de = document.querySelector('.stInfo .cdL').getBoundingClientRect(), j = CD_GR = lfJanela({ cls: 'cdGr', aoFechar: function () { CD_GR = null; } }), L;
+      j.corpo.insertAdjacentHTML('beforebegin', '<button type="button" class="nvVs" data-act="cdGrande" aria-label="Voltar para a Central Stella"><i aria-hidden="true">‹</i>Central Stella</button>'); stDesenha(); L = j.corpo.firstChild;
+      if (REDUCED || !L) return;
+      j.jn.style.transitionDuration = '0s'; L.style.visibility = 'hidden';   // não sobe de baixo: cresce do lugar em que estava
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        L = j.corpo.firstChild; var a = L.getBoundingClientRect(); L.style.visibility = ''; L.style.transformOrigin = '0 0';
+        L.animate([{ transform: 'translate(' + (de.left - a.left) + 'px,' + (de.top - a.top) + 'px) scale(' + de.width / a.width + ',' + de.height / a.height + ')' }, { transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.45,.05,.3,1)' }).onfinish = function () { j.jn.style.transitionDuration = ''; };
+      }); });
+    };
     ACT.cdIr = function () {   // O ÍNDICE: as partes do caderno, da mais nova para a mais velha (uma prova tem 64 páginas); tocar abre a 1ª página dela
       var de = 0, L = (stS().indice || []).map(function (x) { var y = { x: x, i: de }; de += x.n; return y; }).reverse();
       lfJanela({ titulo: 'Ir para', cls: 'cdIrJn', monta: function (c, api) {
@@ -114,13 +139,13 @@
       } });
     };
     ACT.cdErradas = function () {   // tocar em "erradas": a errada anterior à página que está à vista (depois da primeira, volta à última)
-      var st = stS(), e = cdProvaAgora(st), T = cdTem(st), i = cdOnde(); if (!e) return;
+      var st = stS(), e = cdProvaAgora(st), T = cdTem(st), i = cdOnde(st); if (!e) return;
       var M = e.pags.map(function (u, k) { return u.pronta && !u.c && k < e.ix ? T + k : -1; }).filter(function (k) { return k >= 0; }), a = M.filter(function (k) { return k < i; });
       if (M.length) cdMuda(a.length ? a[a.length - 1] : M[M.length - 1]);
     };
     var x0 = null, y0 = 0;   // virar com o dedo
     document.addEventListener('touchstart', function (ev) { x0 = ev.target.closest && ev.target.closest('.cdL') ? ev.touches[0].clientX : null; y0 = ev.touches[0].clientY; }, { passive: true });
-    document.addEventListener('touchend', function (ev) { if (x0 === null) return; var t = ev.changedTouches[0], dx = t.clientX - x0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(t.clientY - y0)) cdMuda(cdOnde() + (dx < 0 ? 1 : -1)); }, { passive: true });
+    document.addEventListener('touchend', function (ev) { if (x0 === null) return; var t = ev.changedTouches[0], dx = t.clientX - x0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(t.clientY - y0)) cdPassa(dx < 0 ? 1 : -1); }, { passive: true });
   });
   // as linhas de lugar embaixo do caderno (›)
   function cdLugares(st) {

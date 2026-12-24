@@ -73,7 +73,7 @@
     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
     if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
-    [['.stVidro', stPainel(st, cena)], ['.stInfo', stInfo(st, cena)]].forEach(function (x) { var el = z.querySelector(x[0]); if (el._h !== x[1]) { var a = cdPagina(el); el.innerHTML = x[1]; el._h = x[1]; cdPronto(el, a); } });
+    [[z.querySelector('.stVidro'), stPainel(st, cena)], [z.querySelector('.stInfo'), stInfo(st, cena)]].concat(CD_GR ? [[CD_GR.corpo, cdCaderno(st)]] : []).forEach(function (x) { var el = x[0]; if (el._h !== x[1]) { var a = cdPagina(el); el.innerHTML = x[1]; el._h = x[1]; cdPronto(el, a); } });
   }
   // A CANETA ANDA NO TEMPO DELA (dono 22/12 00:32: "ela escreve muito rápido, tem que acompanhar"; antes, 40 ms por letra e o tempo de ler: o
   // quadro ficava para trás e pulava perguntas). O PC conta quanto ela levou em cada pergunta (s, os segundos medidos) e a página é escrita
@@ -112,7 +112,7 @@
   function stChegou(d) {
     var st = stS(), e = st.estudo;
     if (!d || !d.aula) { stDesenha(); return; }
-    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; st.ver = null; }
+    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; }
     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
     e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
     if (d.fase === 'fim') { stDesenha(); return; }
@@ -129,7 +129,7 @@
   var ST_CHEGA = {
     agora: stChegou, controles: stCtlChegou,
     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
-    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
     material: function (d) { stS().material = stLista(d); stPinta(); }
   };
   function stLiga() {
