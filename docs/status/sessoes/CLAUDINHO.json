@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Escola da Stella: colheita, folha, prova das frases e materias novas",
- "arquivos": [
-  "work/stella/escola/entrada.py",
-  "work/stella/memoria/estudo.py",
-  "work/stella/escola/intelecto"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798107577.3784478,
+   "r": "Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app."
+  },
   {
    "t": 1798084038.0799515,
    "r": "Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D"
@@ -42,10 +42,6 @@
   {
    "t": 1798071306.6272476,
    "r": "Stella: caminhar e correr na Oficina, esperando o olho do dono"
-  },
-  {
-   "t": 1798069860.6333997,
-   "r": "Stella: pernas e pés na Oficina, esperando o olho do dono"
   }
  ],
  "bateria": {

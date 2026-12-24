@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Escola da Stella: colheita, folha, prova das frases e materias novas | work/stella/escola/entrada.py, work/stella/memoria/estudo.py, work/stella/escola/intelecto |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 07:19 — CLAUDINHO: Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app.
 - 24/12 00:47 — CLAUDINHO: Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D
 - 23/12 23:45 — CLAUDINHO: Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono
 - 23/12 23:26 — CLAUDINHO: Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 22:19 — CLAUDINHO: Stella: tremor do cabelo parado resolvido
 - 23/12 21:48 — CLAUDINHO: Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono
 - 23/12 21:15 — CLAUDINHO: Stella: caminhar e correr na Oficina, esperando o olho do dono
-- 23/12 20:51 — CLAUDINHO: Stella: pernas e pés na Oficina, esperando o olho do dono
