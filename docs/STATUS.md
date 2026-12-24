@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: cabelo tremendo parada | work/esbocos/stella-pecas/modelo/oficina/peruca.js, work/esbocos/stella-pecas/modelo/oficina/viva.js |
 
 ## Fila
 
