@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: terminar o corpo (pescoço, coluna, ombros) | work/esbocos/stella-pecas/modelo/oficina |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 00:47 — CLAUDINHO: Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D
 - 23/12 23:45 — CLAUDINHO: Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono
 - 23/12 23:26 — CLAUDINHO: Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis
 - 23/12 23:16 — CLAUDINHO: Stella na Oficina: quarto montavel com hitbox e memoria, ela vista pelo angulo do quarto, luz da janela, sombras, a cama afunda
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 21:48 — CLAUDINHO: Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono
 - 23/12 21:15 — CLAUDINHO: Stella: caminhar e correr na Oficina, esperando o olho do dono
 - 23/12 20:51 — CLAUDINHO: Stella: pernas e pés na Oficina, esperando o olho do dono
-- 23/12 20:03 — CLAUDINHO: Stella: hitbox do cabelo e da saia na Oficina; próximo: pernas e pés

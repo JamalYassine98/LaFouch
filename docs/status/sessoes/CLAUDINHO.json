@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: terminar o corpo (pescoço, coluna, ombros)",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798084038.0799515,
+   "r": "Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D"
+  },
   {
    "t": 1798080305.1227903,
    "r": "Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798069860.6333997,
    "r": "Stella: pernas e pés na Oficina, esperando o olho do dono"
-  },
-  {
-   "t": 1798067032.3884037,
-   "r": "Stella: hitbox do cabelo e da saia na Oficina; próximo: pernas e pés"
   }
  ],
  "bateria": {
