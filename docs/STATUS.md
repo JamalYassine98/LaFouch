@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o dono pausou o estudo: parei a prova da aula 12; pausar tem de parar tudo | work/stella/central |
+| CLAUDINHO | 3 aulas de reforço na folha; medindo a aula 12 das ferramentas | work/stella/escola/intelecto |
 
 ## Fila
 
