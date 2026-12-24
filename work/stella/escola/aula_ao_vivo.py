@@ -257,6 +257,7 @@ def material(CX):
     def poe(id_, titulo, materia, arquivo, estado, de, diz=''):
         try: a, n = _aula_lida(arquivo, materia, titulo)
         except (OSError, ValueError, KeyError): return False
+        if not a['regras']: return False   # não ensina nada que a escola já não tenha (a aula já entrou): não há o que ler, e a nuvem recusa a página vazia
         try: nome = open(casa.escola('intelecto', 'base', materia, 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()
         except OSError: nome = str(json.load(open(arquivo, encoding='utf-8')).get('_materia') or materia.replace('-', ' ').capitalize()).split('\n')[0]   # a matéria que ainda vai nascer com esta aula
         M.append({'id': id_, 't': titulo[:80], 'm': nome[:40], 'estado': estado, 'de': de, 'n': n}); P['aula-' + id_] = [dict(a, diz=diz)]; return True
