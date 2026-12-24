@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a aula 12 das ferramentas e 3 aulas de reforço (dono 24/12 17:40) | work/stella/escola/intelecto |
+| CLAUDINHO | o dono pausou o estudo: parei a prova da aula 12; pausar tem de parar tudo | work/stella/central |
 
 ## Fila
 
