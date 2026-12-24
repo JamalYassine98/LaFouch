@@ -14,7 +14,7 @@
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
-  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { aula: null, pc: null, bol: null, letra: 0 };
+  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stCena(st) {
@@ -125,18 +125,21 @@
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
   function stPinta() { stDesenha(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+  // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
+  var ST_CHEGA = {
+    agora: stChegou, controles: stCtlChegou,
+    boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
+    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+    material: function (d) { stS().material = stLista(d); stPinta(); }
+  };
   function stLiga() {
     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };
     if (!ST_VIVO.pc) ST_VIVO.pc = vivoAbre('presenca/argus/pc', function (p) { stS().pc = !!(p && p.on); stDesenha(); }, caiu('pc'));
-    if (!ST_VIVO.aula) ST_VIVO.aula = vivoAbre('escola/agora', stChegou, caiu('aula'));
-    if (!ST_VIVO.ctl) ST_VIVO.ctl = vivoAbre('escola/controles', stCtlChegou, caiu('ctl'));
-    if (!ST_VIVO.bol) ST_VIVO.bol = vivoAbre('escola/boletim', function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); }, caiu('bol'));
-    if (!ST_VIVO.cad) ST_VIVO.cad = vivoAbre('escola/caderno', function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); }, caiu('cad'));
-    if (!ST_VIVO.mat) ST_VIVO.mat = vivoAbre('escola/material', function (d) { stS().material = stLista(d); stPinta(); }, caiu('mat'));
+    if (!ST_VIVO.esc) ST_VIVO.esc = vivoAbre('escola', function (d, qual) { (qual ? [qual] : Object.keys(ST_CHEGA)).forEach(function (k) { if (ST_CHEGA[k]) ST_CHEGA[k](d && d[k]); }); }, caiu('esc'), 'material');
   }
   function stDesliga() {   // saiu da Central: a câmera se desfaz (nenhum vídeo rodando escondido); saiu também das telas de dentro: o canal fecha
     if (S.view !== 'central') { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; var el = $('v-central'); if (el) el.innerHTML = ''; }
-    if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'aula', 'bol', 'ctl', 'cad', 'mat'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
+    if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'esc'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
     if (S.view !== 'central') cdSolta();
   }
   // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====

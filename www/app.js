@@ -2085,7 +2085,7 @@
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
-  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { aula: null, pc: null, bol: null, letra: 0 };
+  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stCena(st) {
@@ -2196,18 +2196,21 @@
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
   function stPinta() { stDesenha(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+  // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
+  var ST_CHEGA = {
+    agora: stChegou, controles: stCtlChegou,
+    boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
+    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+    material: function (d) { stS().material = stLista(d); stPinta(); }
+  };
   function stLiga() {
     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };
     if (!ST_VIVO.pc) ST_VIVO.pc = vivoAbre('presenca/argus/pc', function (p) { stS().pc = !!(p && p.on); stDesenha(); }, caiu('pc'));
-    if (!ST_VIVO.aula) ST_VIVO.aula = vivoAbre('escola/agora', stChegou, caiu('aula'));
-    if (!ST_VIVO.ctl) ST_VIVO.ctl = vivoAbre('escola/controles', stCtlChegou, caiu('ctl'));
-    if (!ST_VIVO.bol) ST_VIVO.bol = vivoAbre('escola/boletim', function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); }, caiu('bol'));
-    if (!ST_VIVO.cad) ST_VIVO.cad = vivoAbre('escola/caderno', function (d) { d = d || {}; var st = stS(), novo = !st.indice; st.indice = stLista(d.indice); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); }, caiu('cad'));
-    if (!ST_VIVO.mat) ST_VIVO.mat = vivoAbre('escola/material', function (d) { stS().material = stLista(d); stPinta(); }, caiu('mat'));
+    if (!ST_VIVO.esc) ST_VIVO.esc = vivoAbre('escola', function (d, qual) { (qual ? [qual] : Object.keys(ST_CHEGA)).forEach(function (k) { if (ST_CHEGA[k]) ST_CHEGA[k](d && d[k]); }); }, caiu('esc'), 'material');
   }
   function stDesliga() {   // saiu da Central: a câmera se desfaz (nenhum vídeo rodando escondido); saiu também das telas de dentro: o canal fecha
     if (S.view !== 'central') { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; var el = $('v-central'); if (el) el.innerHTML = ''; }
-    if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'aula', 'bol', 'ctl', 'cad', 'mat'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
+    if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'esc'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
     if (S.view !== 'central') cdSolta();
   }
   // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
@@ -3534,9 +3537,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 777;
+  var APP_BUILD = 778;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.81'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.82'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -24438,25 +24441,27 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // UM JEITO SÓ DE ESCUTAR O CANAL AO VIVO da nuvem de teste (o canal de eventos do Realtime Database: chega quando muda, sem relógio) —
   // a presença dos robôs (a Mesa) e a aula da Stella (a Central, familias/stella-agora.js). vivoAbre(caminho, chega, caiu) → a escuta (ou
   // null: sem o canal, sem o login da nuvem ou sem EventSource); chega(dado) recebe o caminho inteiro já com cada troca (put) e mistura
-  // (patch); caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  // (patch), e qual parte de cima mudou (nada = todas); so = só até esta parte, por ordem de nome; caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  // SÃO SEIS LIGAÇÕES POR VEZ, no máximo (a nuvem fala HTTP/1.1 e o celular não abre a sétima: ela espera para sempre — dono 24/12 10:34: o caderno
+  // parado em "Abrindo a página…"): o que mora no mesmo lugar da nuvem vem numa escuta só.
   // A VOLTA DO SEGUNDO PLANO (dono 18/12 14:16: "deixo o app em segundo plano, e depois volto, a tela da central trava"): o celular corta a
   // escuta parada e ela não volta sozinha — ao voltar à frente (ou a internet voltar), toda escuta aberta abre de novo (caiu(true): o canal
   // repete o último passo ao religar); a recusada de vez (não religa sozinha) também.
   var VIVOS = [];
   function vivoVolta() { if (!document.hidden) VIVOS.slice().forEach(function (o) { if (o.es) o.caiu(true); }); }
   document.addEventListener('visibilitychange', vivoVolta); window.addEventListener('online', vivoVolta);
-  function vivoAbre(caminho, chega, caiu) {
+  function vivoAbre(caminho, chega, caiu, so) {
     if (!CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return null;
     var o = { es: 1, dado: null, caiu: caiu }; VIVOS.push(o);
     nvToken().then(function (t) {
       if (!o.es) return;   // fechou antes de o crachá chegar
-      var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t));
+      var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t) + (so ? '&orderBy=' + encodeURIComponent('"$key"') + '&endAt=' + encodeURIComponent('"' + so + '"') : ''));
       var poe = function (e) {
         var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
         var k = String(d.path || '/').split('/').filter(Boolean);
         if (!k.length) o.dado = e.type === 'put' ? d.data : Object.assign(o.dado || {}, d.data || {});
         else { var p = o.dado = o.dado || {}; for (var i = 0; i < k.length - 1; i++) p = p[k[i]] = p[k[i]] || {}; p[k[k.length - 1]] = e.type === 'patch' ? Object.assign(p[k[k.length - 1]] || {}, d.data) : d.data; }
-        chega(o.dado);
+        chega(o.dado, k[0]);
       };
       es.addEventListener('put', poe); es.addEventListener('patch', poe);
       es.addEventListener('auth_revoked', function () { caiu(true); });

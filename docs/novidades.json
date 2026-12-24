@@ -1,9 +1,7 @@
 {
- "nome": "5.86.81",
+ "nome": "5.86.82",
  "notas": [
-  "Um caderno só na Central: provas, erros revistos, desenhos e descanso, em ordem. Toque em “página” para ir a outra parte.",
-  "A prova fica guardada no caderno depois que acaba.",
-  "A Stella já pode desenhar e colorir, quando ela tiver vontade."
+  "O caderno da Stella abre: as páginas ficavam paradas em “Abrindo a página…”."
  ],
- "build": 777
+ "build": 778
 }

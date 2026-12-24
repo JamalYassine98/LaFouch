@@ -232,25 +232,27 @@
   // UM JEITO SÓ DE ESCUTAR O CANAL AO VIVO da nuvem de teste (o canal de eventos do Realtime Database: chega quando muda, sem relógio) —
   // a presença dos robôs (a Mesa) e a aula da Stella (a Central, familias/stella-agora.js). vivoAbre(caminho, chega, caiu) → a escuta (ou
   // null: sem o canal, sem o login da nuvem ou sem EventSource); chega(dado) recebe o caminho inteiro já com cada troca (put) e mistura
-  // (patch); caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  // (patch), e qual parte de cima mudou (nada = todas); so = só até esta parte, por ordem de nome; caiu(revogado) = o crachá não veio (false) ou venceu (true: quem escuta abre de novo). Fecha com vivoFecha.
+  // SÃO SEIS LIGAÇÕES POR VEZ, no máximo (a nuvem fala HTTP/1.1 e o celular não abre a sétima: ela espera para sempre — dono 24/12 10:34: o caderno
+  // parado em "Abrindo a página…"): o que mora no mesmo lugar da nuvem vem numa escuta só.
   // A VOLTA DO SEGUNDO PLANO (dono 18/12 14:16: "deixo o app em segundo plano, e depois volto, a tela da central trava"): o celular corta a
   // escuta parada e ela não volta sozinha — ao voltar à frente (ou a internet voltar), toda escuta aberta abre de novo (caiu(true): o canal
   // repete o último passo ao religar); a recusada de vez (não religa sozinha) também.
   var VIVOS = [];
   function vivoVolta() { if (!document.hidden) VIVOS.slice().forEach(function (o) { if (o.es) o.caiu(true); }); }
   document.addEventListener('visibilitychange', vivoVolta); window.addEventListener('online', vivoVolta);
-  function vivoAbre(caminho, chega, caiu) {
+  function vivoAbre(caminho, chega, caiu, so) {
     if (!CANAL_NUVEM_TESTE || !S.nuvem || !S.nuvem.rt || typeof EventSource !== 'function') return null;
     var o = { es: 1, dado: null, caiu: caiu }; VIVOS.push(o);
     nvToken().then(function (t) {
       if (!o.es) return;   // fechou antes de o crachá chegar
-      var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t));
+      var es = o.es = new EventSource('https://' + CANAL.nuvem.p + '-default-rtdb.firebaseio.com/' + caminho + '.json?auth=' + encodeURIComponent(t) + (so ? '&orderBy=' + encodeURIComponent('"$key"') + '&endAt=' + encodeURIComponent('"' + so + '"') : ''));
       var poe = function (e) {
         var d = {}; try { d = JSON.parse(e.data); } catch (x) { return; }
         var k = String(d.path || '/').split('/').filter(Boolean);
         if (!k.length) o.dado = e.type === 'put' ? d.data : Object.assign(o.dado || {}, d.data || {});
         else { var p = o.dado = o.dado || {}; for (var i = 0; i < k.length - 1; i++) p = p[k[i]] = p[k[i]] || {}; p[k[k.length - 1]] = e.type === 'patch' ? Object.assign(p[k[k.length - 1]] || {}, d.data) : d.data; }
-        chega(o.dado);
+        chega(o.dado, k[0]);
       };
       es.addEventListener('put', poe); es.addEventListener('patch', poe);
       es.addEventListener('auth_revoked', function () { caiu(true); });
