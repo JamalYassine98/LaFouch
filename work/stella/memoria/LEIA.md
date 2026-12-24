@@ -809,6 +809,9 @@ Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até a
 - **Falta**: o veredito que lê a frase de novo (07:11: +4,8 s); o livro reavaliado a cada pedido (0,8 s).
 - **Achado no app (não mexido)**: se o último a falar foi um robô que não é o Argus nem a Stella (entrou pela conversa de mesa), a fala seguinte sem nome vai para ele e o app responde "ainda não conversa" sem mandar nada (`chatRobo`).
 
+### 9.36b · A conversa não vai ao GitHub (24/12)
+O resultado de um pedido nascido na conversa do app (`trabalho.conversa`: `quem` = chat) é um arquivo do PC (`~/.stella/sessoes/conversas/<id>.json`): não entra em commit nem é empurrado. O código que ela mudou fica no ramo local `lf-…` (`trabalho.guardado` diz onde está). O pedido de trabalho das sessões segue como antes, no ramo `pc/…`. A trava: `tools/envia.py` recusa `docs/status/pc/resultados`.
+
 ### 9.37 · DESFEITO: "a cabeça só distribui" (o Claudinho, 21/12 07:5x) — a cabeça voltou a fazer ela mesma
 
 Às 07:34 o dono perguntou à Stella "Você releu mesmo ou só está mentindo?"; o pedido subiu (stella-1221-073435-223) e ficou "trabalhando…" mais de 10 minutos; ele mandou parar duas vezes (a memória respondeu, nada parou) e a fala seguinte ficou em "lendo o pedido…". A noite toda a mesma cabeça respondia em 25–40 s. O que mudou entre uma coisa e outra foi a instrução das 02:15–02:35 (9.34): o ajudante em segundo plano — um caminho que NUNCA tinha rodado de verdade (medido às 02:10: todas as chamadas com `run_in_background` False). Os dois testes das 02:3x eram perguntas de uma linha e não provaram esse caminho.

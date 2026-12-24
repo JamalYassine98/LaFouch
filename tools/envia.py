@@ -7,7 +7,8 @@ Aqui nada é escondido e nada é dado como feito sem conferir:
   3. a mensagem leva a autoria (Co-Authored-By e, se a sessão informar CLAUDE_SESSION, o Claude-Session);
   4. traz o que outras sessões enviaram antes (rebase), envia e CONFERE no GitHub arquivo por arquivo;
   5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py."""
-import os, sys, subprocess
+import os, re, sys, subprocess
+CONVERSA = re.compile(r'(^|/)docs/status/pc/resultados(/|$)')   # a trava (dono 24/12): o que o PC respondeu numa conversa fica no PC (central/trabalho.conversa)
 
 def git(*a, ok=True):
     r = subprocess.run(['git'] + list(a), capture_output=True, text=True)
@@ -28,6 +29,8 @@ def main(args):
     ramo = git('rev-parse', '--abbrev-ref', 'HEAD').stdout.strip()
     ja = [x for x in git('diff', '--cached', '--name-only').stdout.split() if x not in pede + apaga]
     if ja: para('já há arquivos preparados que não foram pedidos: %s' % ', '.join(ja))
+    fora = [p for p in pede if CONVERSA.search(os.path.relpath(p).replace(os.sep, '/'))]
+    if fora: para('resultado de pedido ao PC não vai ao GitHub por aqui (o projeto é público e a conversa do dono é dele): %s' % ', '.join(fora))
     for p in pede:
         if not os.path.exists(p): para('não existe: %s' % p)
         git('add', '--', p)

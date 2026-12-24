@@ -149,6 +149,12 @@ def continua(pasta_sessoes=SESSOES):
 def _agora(): return time.strftime('%Y-%m-%d %H:%M:%S')
 def _g(raiz, *a, **k): return subprocess.run(['git', '-C', raiz] + list(a), capture_output=True, text=True, **k)
 def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
+def conversa(p): return str(p.get('quem') or '').startswith('chat')   # o pedido nasceu na conversa do app (pede_local). O QUE SE DIZ NELA É DO DONO, E O GITHUB É PÚBLICO (dono 24/12 14:10: "e essas conversas, como podemos deixar privado?"):
+# o resultado é um arquivo desta máquina (_da_conversa), nunca entra num commit; o código que ela mudou fica no ramo local (guardado)
+def _da_conversa(pid): return os.path.join(SESSOES, 'conversas', pid + '.json')
+def guardado(raiz, p):
+    """o ramo em que está o resultado de um pedido: o do GitHub (origin/…, os pedidos de trabalho) ou o LOCAL (lf-…: o corpo da nuvem, e o código que uma conversa mudou); None = nenhum ainda."""
+    return next((x for x in ('origin/' + ramo(p), 'lf-' + ramo(p)) if _g(raiz, 'rev-parse', '-q', '--verify', x).returncode == 0), None)
 
 
 def _pasta(p, pasta_sessoes=SESSOES):
@@ -215,8 +221,12 @@ def pedidos(raiz, pasta_locais=None, so_locais=False):
 def resultado(raiz, p):
     """o resultado que está no ramo do pedido (o que o Argus no PC já contou), ou None. O ramo do GitHub primeiro; sem ele, o ramo LOCAL do
     trabalho (lf-<ramo>): o corpo da nuvem não empurra para o GitHub (12/12, juntar a casa nuvem) e o resultado mora só aqui."""
-    r = _g(raiz, 'show', 'origin/%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
-    if r.returncode: r = _g(raiz, 'show', 'lf-%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
+    try: return json.load(open(_da_conversa(p['id']), encoding='utf-8'))   # a conversa: só nesta máquina
+    except (OSError, ValueError): pass
+    de = guardado(raiz, p)
+    if not de: return None
+    r = _g(raiz, 'show', '%s:%s/resultados/%s.json' % (de, PASTA, p['id']))
+    if r.returncode and not de.startswith('lf-'): r = _g(raiz, 'show', 'lf-%s:%s/resultados/%s.json' % (ramo(p), PASTA, p['id']))
     try: return json.loads(r.stdout) if r.returncode == 0 else None
     except ValueError: return None
 
@@ -390,16 +400,17 @@ def instrucao(P, continua_=False, aberto=True):
 
 def _conta(pasta, P, info, log='', por=None):
     """o andamento no ramo de CADA pedido do grupo (a sessão lê pelo git): o mesmo commit, o resultado de cada um (por[id] = o que é só
-    dele: o resumo) e empurra SÓ os ramos pc/… (nunca o main)."""
+    dele: o resumo) e empurra SÓ os ramos pc/… (nunca o main). A CONVERSA não vai ao GitHub: o ramo dela é só local (conversa, guardado)."""
     P = P if isinstance(P, list) else [P]
     d = os.path.join(pasta, PASTA, 'resultados'); os.makedirs(d, exist_ok=True)
+    os.makedirs(os.path.dirname(_da_conversa('x')), exist_ok=True)
     for p in P:
         json.dump(dict(info, id=p['id'], papel=p['papel'], quem=p.get('quem'), ramo=ramo(p), pedido_em=p.get('em'), **((por or {}).get(p['id']) or {})),
-                  open(os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-        if log: open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])
-    _g(pasta, 'add', '-A'); _g(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm',
+                  open(_da_conversa(p['id']) if conversa(p) else os.path.join(d, p['id'] + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        if log and not any(conversa(x) for x in P): open(os.path.join(d, p['id'] + '.log'), 'w', encoding='utf-8').write(log[-60000:])   # (o registro é o da conversa inteira: com uma fala do dono no meio, fica no das sessões)
+    _g(pasta, 'add', '-A', '--', '.', *[':(exclude)%s/resultados/%s*' % (PASTA, p['id']) for p in P if conversa(p)]); _g(pasta, '-c', 'user.name=Argus PC', '-c', 'user.email=argus-pc@lafouch', 'commit', '-qm',
                                'Argus %s · %s · %s' % ('NUVEM' if info.get('onde') == 'nuvem' else 'PC', ' '.join(p['id'] for p in P), info['estado']))
-    return all(_g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p)).returncode == 0 for p in P)
+    return all((_g(pasta, 'update-ref', 'refs/heads/lf-' + ramo(p), 'HEAD') if conversa(p) else _g(pasta, 'push', '-q', '-f', 'origin', 'HEAD:refs/heads/' + ramo(p))).returncode == 0 for p in P)
 
 
 def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
@@ -701,7 +712,7 @@ def _fecha(pid, estado=None, motivo=None):
     # (acompanha) nunca recebia o custo, que só sai aqui, no fim): o resultado que cada um já tem ganha o gasto, e nada dele muda
     cedo, G, ja = [x for x in e.get('P') or [] if x['id'] in e.get('feitos', ())], {k: info[k] for k in ('custo_usd', 'tokens', 'voltas', 'minutos', 'gasto_de') if info.get(k) is not None}, {}
     for x in cedo:
-        try: ja[x['id']] = dict({k: v for k, v in json.load(open(os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.json'), encoding='utf-8')).items() if k not in ('id', 'papel', 'quem', 'ramo', 'pedido_em')}, **G)   # (esses cinco quem escreve é o _conta, do próprio pedido)
+        try: ja[x['id']] = dict({k: v for k, v in json.load(open(_da_conversa(x['id']) if conversa(x) else os.path.join(e['pasta'], PASTA, 'resultados', x['id'] + '.json'), encoding='utf-8')).items() if k not in ('id', 'papel', 'quem', 'ramo', 'pedido_em')}, **G)   # (esses cinco quem escreve é o _conta, do próprio pedido)
         except (OSError, ValueError): pass
     if ja: _conta(e['pasta'], [x for x in cedo if x['id'] in ja], {'estado': info['estado'], 'onde': info.get('onde')}, '', ja)
     return info['estado']
@@ -728,7 +739,7 @@ def resumos(falas):
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
     pasta = _pasta(p, pasta_sessoes)
     if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
-    _g(raiz, 'worktree', 'prune'); _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, 'origin/' + ramo(p))
+    _g(raiz, 'worktree', 'prune'); _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, guardado(raiz, p))
     _conta(pasta, p, dict(r, estado='erro', motivo='o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)', fim=_agora()))
 
 

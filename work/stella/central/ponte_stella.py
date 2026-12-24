@@ -1083,10 +1083,10 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         falas = []
         for t, r in R:
-            est = r.get('estado'); txt = r.get('resumo') or ''
+            est = r.get('estado'); txt = r.get('resumo') or ''; p_ = {'id': t['id'], 'papel': t['sessao']}
             if est == 'pronto':
                 import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
-                mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...origin/%s' % (r.get('commit', ''), r.get('ramo', ''))], capture_output=True, text=True).stdout.split()
+                mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), trabalho.guardado(raiz, p_))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
                 txt = (txt or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
