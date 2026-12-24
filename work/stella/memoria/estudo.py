@@ -450,10 +450,10 @@ def entra_frases(itens):
 def poe_frases(linhas, de='colheita'):
     """A COLHEITA ESPERA NA FOLHA (o desenho do dono: "as sessões, a colheita em quantidade" → o carimbo → A FOLHA; até 24/12 ela entrava direto).
     linhas = as situações no formato da colheita {oficio, lingua, para, categoria, grupo, situacao, assunto, jeitos, respostas}. A mesma
-    situação (ofício · língua · para quem · nome) não espera duas vezes. → quantas ficaram na folha"""
+    situação (ofício · língua · para quem · nome) não espera duas vezes; a que voltou da prova dá o lugar à corrigida. → quantas ficaram na folha"""
     n = [0]
     def poe_(F):
-        n[0] = 0; tem = {x.get('id') for x in F if x.get('estado') == 'folha' or (x.get('estado') == 'feito' and str(x.get('id')).startswith('frase-'))}
+        n[0] = 0; tem = {x.get('id') for x in F if (x.get('estado') == 'folha' and not (x.get('novo') or {}).get('errou')) or (x.get('estado') == 'feito' and str(x.get('id')).startswith('frase-'))}
         for x in linhas:
             if x.get('oficio') not in AREAS or not x.get('respostas') or not x.get('jeitos'): continue
             i = 'frase-%d' % (zlib.crc32(('%s|%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('para'), x.get('situacao'))).encode()) % 10 ** 9)
@@ -574,7 +574,7 @@ if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda n
         import aprende; print(json.dumps(aprende.tira_colhida(sys.argv[2:]), ensure_ascii=False))
     elif sys.argv[1:2] == ['para-a-folha'] and len(sys.argv) > 2:   # a colheita (*.jsonl) e as aulas (<matéria>/<nome>.json) de uma pasta do projeto vão para a FOLHA, com cópia da memória antes; "estuda" no fim = o dono mandou estudar já (o mesmo estado do botão INICIAR)
         import glob, shutil, aprende
-        de = casa.raiz() + '/' + sys.argv[2]; guardou = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-antes-da-folha')); r = {'copia': guardou, 'frases': 0, 'aulas': []}
+        de = casa.raiz() + '/' + sys.argv[2]; guardou = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-%H%M-antes-da-folha')); r = {'copia': guardou, 'frases': 0, 'aulas': []}
         le(); aprende.fichas(); aprende._le('licoes.jsonl')   # a cópia desta máquina em dia com a nuvem
         if not os.path.isdir(guardou):
             os.makedirs(guardou)
