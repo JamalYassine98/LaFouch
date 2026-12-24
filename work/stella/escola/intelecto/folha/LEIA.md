@@ -11,3 +11,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24h: 300 situações (indecisão, preço, reclamação difícil e 120 na língua que faltava) e duas matérias novas: Contas da loja e Atendimento (5 aulas cada).
 - 2026-12-24i: 592 situações (lentes, sol, pagamento, entrega, troca, ajuste e quatro pacotes na língua que faltava), a matéria nova Frase elaborada (5) e mais 7 aulas de Português e 7 de Espanhol.
 - 2026-12-24j: 180 situações (depois da compra, visita à loja e um pacote na língua que faltava) e duas matérias novas: Interpretação de texto (5) e Português e espanhol (4).
+- 2026-12-24k: situações de atendimento (compra, presente, conta, provador, confiança), do dono (vender pela internet, programar, corrigir o robô, reações curtas), da própria Stella (a escola e o quarto) e três pacotes na língua que faltava.
