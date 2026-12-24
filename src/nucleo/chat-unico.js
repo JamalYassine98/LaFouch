@@ -363,7 +363,8 @@
       if (chatPasso(ele, id, (f.andamento || {}).stringValue || '')) chatDesenha();   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
       // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
       var es = (f.escrevendo || {}).stringValue || '';
-      if (es && es !== alvo) chega(es);
+      if (es && !es.trim()) { if (alvo) { clearInterval(tic); tic = null; alvo = ''; mostra = 0; delete ele.escrevendo; chatDesenha(); } }   // só um espaço: o que ela escrevia não vai sair (a fala subiu à cabeça) — volta a pensar
+      else if (es && es !== alvo) chega(es);
     });
   }
   // a miniatura que mora na conversa (localStorage é pequeno): a foto reduzida a 480 px; a grande vai só à nuvem
