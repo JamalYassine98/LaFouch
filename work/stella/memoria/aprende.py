@@ -463,8 +463,8 @@ def comando(robo, texto):
                 % (len(P), '; '.join('"%s"' % l['texto'][:90] for l in P[:8]) + (' … e mais %d' % (len(P) - 8) if len(P) > 8 else '')))[:900]
     if APRENDEU.match(texto or ''):
         U = aprendidas(robo)
-        if not U: return 'Sozinho, ainda nada, senhor: eu guardo a resposta que o senhor diz que serviu.'
-        return ('Aprendi sozinho, senhor, %d resposta(s): %s. Se alguma estiver errada, é só reclamar logo depois dela que eu desfaço.'
+        if not U: return 'Por conta própria, ainda nada, senhor: eu guardo a resposta que o senhor diz que serviu.'
+        return ('Aprendi por conta própria, senhor, %d resposta(s): %s. Se alguma estiver errada, é só reclamar logo depois dela que eu desfaço.'
                 % (len(U), '; '.join('"%s" → "%s"' % (' / '.join(l.get('perguntas') or [])[:60], l['resposta'][:70]) for l in U[:8])))[:900]
     rpt = RESPOSTA.match(texto or '')
     if rpt:
