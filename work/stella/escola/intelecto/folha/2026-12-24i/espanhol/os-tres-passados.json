@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas procuradas: RAE, Glosario de términos gramaticales, \"pretérito perfecto simple\", \"pretérito imperfecto\", \"pretérito pluscuamperfecto\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova: \"he comprado\" (varia por país) e as frases em que o passado simples também serve no lugar do anterior (\"porque llovió / había llovido\").",
+ "aula": "os três passados (espanhol)",
+ "livro": "OS TRÊS PASSADOS\nO espanhol tem três passados muito usados, e o português tem os mesmos três. Aqui cada um tem um modelo, com o verbo comprar.\n1. COMPRÉ (em português, comprei): o fato ACONTECEU E ACABOU. É um ponto na linha do tempo.\n- \"El martes Rosa pintó la puerta.\"\n- Pistas: ayer, anoche, el lunes pasado, en 1998, hace una hora, de golpe, de repente, una vez, dos veces.\n- Vale também para o que durou muito, se a frase diz quanto durou ou quando acabou: \"reinó treinta años\".\n2. COMPRABA (em português, comprava): COSTUME de antes, ou a CENA que estava em curso quando outra coisa aconteceu.\n- Costume: \"de joven, Rosa pintaba todos los domingos\".\n- Cena: \"Rosa pintaba cuando entró el gato\". A cena é comprida (pintaba); o que entra no meio é curto (entró).\n- Também a hora, a idade e o tempo que fazia: \"era la una\", \"tenía ocho años\", \"había niebla\".\n- Pistas: todos los días, siempre, cada vez, antes, en esa época, mientras, de chico.\n3. HABÍA COMPRADO (em português, tinha comprado): já estava FEITO ANTES de outro momento do passado.\n- \"Cuando entró el gato, Rosa ya había pintado la pared\": primeiro pintou, depois o gato entrou.\n- Pistas: \"cuando..., ya...\"; \"hasta ese día nunca...\"; \"antes de aquel año nunca...\".\nCOMO NÃO ERRAR\n- Não decida por uma palavra só. \"Ya\" aparece também com o primeiro: \"ya comí, hace un rato\". E \"ayer\" pode vir com a cena: \"ayer, cuando te vi, llevabas sombrero\".\n- \"Cuando\" serve aos três. Compare os dois fatos. Um logo depois do outro: compré (\"cuando lo vio, gritó\"). Um em curso quando o outro chega: compraba (\"cuando lo vi, dormía\"). Um já terminado antes: había comprado (\"cuando lo vi, ya había dormido\").\nORDEM PARA PENSAR\n1. Há dois momentos no passado, e este já estava pronto antes do outro? Había comprado.\n2. É costume, cena em curso, hora, idade ou tempo que fazia? Compraba.\n3. É um fato que aconteceu e terminou? Compré.",
+ "pedido": "O verbo do parêntese vai no lugar de ___ . Em qual dos três passados, seguindo os modelos do verbo comprar?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"passado\": escreva UMA destas opções, igual está aqui: compré · compraba · había comprado.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "passado",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "passado": {
+    "type": "string",
+    "enum": [
+     "compré",
+     "compraba",
+     "había comprado"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "anoche ___ desde las diez hasta las doce (llover)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando los invitados tocaron el timbre, nosotros ya ___ todo y nos sobraba tiempo (preparar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "el año pasado ___ dos veces al mar (viajar, ellos)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "el martes pasado el doctor me ___ el remedio (cambiar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando escuchó el timbre, ___ a abrir la puerta (correr, ella)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "anteayer ___ el paraguas en el ómnibus (perder, yo)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "mis abuelos ___ casados cincuenta años, hasta 2010 (estar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "en 2015 la escuela ___ cien años (cumplir)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "el gato ___ de repente sobre la mesa (saltar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "esta mañana ___ un plato sin querer (romper, yo)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "ayer a las cinco en punto ___ mi hermano de viaje (llegar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando volví, alguien ya ___ el portón con candado y no pude entrar (cerrar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando era joven, mi abuela ___ en la radio todos los sábados (cantar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando éramos chicos, ___ a la laguna todos los veranos (ir, nosotros)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando llegamos a la terminal, el ómnibus ya ___ y tuvimos que esperar el siguiente (salir)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando entró a primer grado, mi hija ya ___ a leer y terminaba cuentos enteros (aprender)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando quise comprar la última torta, otra señora ya se la ___ un rato antes (llevar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "ayer mi prima me ___ tres veces (llamar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "de niño, él ___ el mismo cuento casi todas las noches (pedir)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando llegaron los bomberos, los vecinos ya ___ el fuego y no quedaba ni humo (apagar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando me desperté, mi mamá ya ___ el desayuno y estaba servido (hacer)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando sonó la alarma, él ya se ___ hacía una hora (despertar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando nació mi hermano, mis padres ya se ___ a la ciudad dos años antes (mudar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "de chica, ___ en la calle todas las tardes (jugar, yo)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "mientras ___ hacia la parada, empezó a llover (caminar, nosotros)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "el lunes pasado ___ la heladera vieja (vender, nosotros)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "antes los trenes ___ por acá cada mañana (pasar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "ya ___ la cuenta de la luz, ayer a la tarde (pagar, yo)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "mientras yo ___, mi hermana lavaba la ropa (barrer)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "hasta aquella mañana, nunca ___ en el pueblo (nevar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "mientras ella ___, yo ponía la mesa (cocinar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando volví al barrio no reconocí la calle: ya ___ todos los carteles (cambiar, ellos)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cada vez que venía, mi madrina me ___ caramelos (traer)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "el partido ___ hace diez minutos (terminar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "yo ___ tranquila cuando me despertó un ruido (dormir)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "en primer grado, la maestra nos ___ un cuento cada viernes (leer)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "llegué tarde al cine: la película ya ___ hacía diez minutos (empezar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "___ las once de la noche cuando sonó el teléfono (ser)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando busqué al cartero para darle la carta, ya se ___ hacía rato (ir)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "ayer ___ el ómnibus exactamente una hora (esperar, yo)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando pedí la cuenta, mi amigo ya la ___ a escondidas (pagar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "a los quince años, él ya ___ todos los días con su papá (trabajar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "a las seis, cuando me llamaste, yo ya ___ la mudanza y estaba descansando (terminar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "ayer, cuando pasé por tu casa, ___ muy fuerte (llover)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "en aquel tiempo no ___ luz en el pueblo (haber)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "hasta ese día, yo nunca ___ el mar (ver)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "anoche ella primero ___ los platos y después los guardó (lavar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando me invitaron a la mesa, yo ya ___ en casa una hora antes (almorzar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "cuando entré, los chicos ___ la tele en silencio (mirar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "antes de aquel viaje, ella nunca ___ a un avión (subir)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "de golpe se ___ la luz en todo el barrio (cortar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "mi bisabuelo se ___ todos los días a las cuatro de la mañana (levantar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "cuando mi papá me ofreció ayuda, yo ya ___ la bicicleta solo y andaba perfecta (arreglar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "el día que lo conocí, él ya ___ la carrera y tenía su título (terminar)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "mi vecina ___ su bebé la semana pasada (tener)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "ese día probé el mate amargo; hasta entonces nunca lo ___ (tomar, yo)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "el nene lloraba porque le ___ la panza (doler)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "ella ___ veinte años cuando conoció a su marido (tener)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "en esa época, mi papá ___ un camión todos los días (manejar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "la fiesta del domingo ___ tres horas exactas (durar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "afuera ___ mucho frío cuando salimos del cine (hacer)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "anoche yo ___ cenando cuando golpearon la puerta (estar)",
+   "gabarito": {
+    "passado": "compraba"
+   }
+  },
+  {
+   "frase": "el sábado pasado ___ al dentista (ir, yo)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "cuando le presté el libro, ella ya lo ___ dos veces (leer)",
+   "gabarito": {
+    "passado": "había comprado"
+   }
+  },
+  {
+   "frase": "mi tío ___ en 1960 (nacer)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  },
+  {
+   "frase": "las clases ___ el viernes pasado (empezar)",
+   "gabarito": {
+    "passado": "compré"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 95
+}

@@ -1,0 +1,434 @@
+{
+ "_sobre": "Página procurada: RAE, El buen uso del español, \"Las preposiciones por y para\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova, por aceitarem as duas com sentidos diferentes: \"lo hice por/para vos\", \"trabaja por/para\", \"vino por/para verte\".",
+ "aula": "por e para (espanhol)",
+ "livro": "POR E PARA\nO português usa \"por\" e \"para\" quase do mesmo jeito. Em espanhol só existem \"por\" e \"para\": não há \"pelo\", \"pela\" nem \"pra\". \"Pela rua\" é \"por la calle\".\nPARA olha para a FRENTE: aponta um fim, alguém que recebe, um lugar de chegada ou um prazo.\n- o fim, a utilidade: \"uso anteojos para leer\", \"jabón para la ropa\".\n- quem recebe: \"la carta es para Elsa\".\n- o destino: \"el barco sale para Pilar\".\n- o prazo, a data: \"lo quiero para el martes\".\n- a opinião: \"para Julio, eso está mal\".\n- quantos cabem: \"una olla para diez platos\".\n- também \"falta poco para...\".\nPOR olha para TRÁS ou para o CAMINHO: diz a causa, por onde, por que meio, em troca de quê.\n- a causa, o motivo: \"no fui por la lluvia\", \"gracias por venir\", \"lo premiaron por ayudar\".\n- por onde se passa ou se anda: \"paseamos por el parque\".\n- o meio: \"lo mandó por avión\", \"por radio\".\n- a troca e o preço: \"te doy mi gorra por la tuya\", \"lo compró por veinte mil\".\n- a quantidade de cada vez: \"dos litros por persona\", \"una vez por mes\", \"por ciento\".\n- quem fez, com \"fue\" e a forma em -ado ou -ido: \"fue elegido por el pueblo\".\n- frases feitas: por favor, por fin, por suerte, por ejemplo, por lo menos.\nCOMO NÃO ERRAR\n- Antes de verbo há os dois. \"Compré un pincel para pintar\": o fim, ainda vai pintar. \"Lo retaron por pintar la pared\": a causa, já pintou.\n- Lugar também tem os dois. \"Salió para el centro\": vai chegar lá. \"Paseó por el centro\": andou ali dentro.\n- Data: \"para el martes\" é o prazo.\n- Pergunta: \"¿para qué?\" quer saber a utilidade; \"¿por qué?\" quer saber a causa.\nORDEM PARA PENSAR\n1. É frase feita (por favor, por fin, por suerte)? Por.\n2. Troque por \"com o fim de\", \"destinado a\" ou \"até o dia\". Deu certo? Para.\n3. Troque por \"por causa de\", \"através de\", \"em troca de\" ou \"em cada\". Deu certo? Por.",
+ "pedido": "Qual palavra completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"preposicao\": escreva UMA destas opções, igual está aqui: por · para.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "preposicao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "preposicao": {
+    "type": "string",
+    "enum": [
+     "por",
+     "para"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "te cambio dos figuritas ___ esa",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el auto va a ochenta kilómetros ___ hora",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "compré pintura ___ arreglar la reja",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "hay un curso de cocina ___ principiantes",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el portón fue golpeado ___ un camión",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "no dormí ___ culpa de un mosquito",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "hay un sobre ___ vos en la mesa",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el agua bajaba ___ las escaleras",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "falta poco ___ las vacaciones",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "estas cortinas son ___ el cuarto del bebé",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "la encomienda es ___ la vecina del segundo piso",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "la noticia salió ___ la radio",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "di una vuelta ___ el centro antes de volver",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "hay que entregar el informe ___ fin de mes",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "la encomienda va ___ barco y tarda más",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "necesito una linterna ___ entrar al sótano",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el perro corrió ___ toda la casa con la media en la boca",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "me mandó las fotos ___ correo",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "perdón ___ la demora, había mucho tránsito",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el jardinero cobra ___ día de trabajo",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "¿me prestás un lápiz ___ anotar la dirección?",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "___ mi abuela, el mejor remedio es dormir bien",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "___ suerte nadie se lastimó",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "multaron al chofer ___ manejar sin luces",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "¿me pasás la sal, ___ favor?",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "pagué demasiado ___ esa bicicleta usada",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "lo castigaron ___ mentir",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "sacó un banco ___ alcanzar el estante",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el gato entró ___ la ventana del baño",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "vendió el lavarropas viejo ___ muy poca plata",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el último tren ___ la capital sale a las nueve",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el techo tiene que estar terminado ___ el quince de diciembre, ni un día más",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "este cepillo es ___ lavar botellas",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "___ miedo a las alturas, no subió al mirador",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "busco una crema ___ las manos secas",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "te llamo ___ teléfono más tarde",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "es una mesa ___ seis personas",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "ahorra todos los meses ___ comprarse una moto",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "guardá un pedazo de torta ___ tu hermano, que llega tarde",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "esta carta es ___ el director, entregásela",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "este champú es ___ pelo rizado",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el penal fue atajado ___ el arquero suplente",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "puse una alarma ___ no olvidarme",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "el avión despegó ___ Lima con dos horas de atraso",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "necesito la tarea lista ___ el lunes",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "¡___ fin llegó el verano!",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "en el auto hay lugar ___ cuatro",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "abrió la ventana ___ que entre aire",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "cambié la campera azul ___ una negra",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el diez ___ ciento de los alumnos faltó",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "mañana salimos ___ Concepción en el primer ómnibus",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "¿___ qué sirve este botón?",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "hay que regar la planta tres veces ___ día",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el turno quedó ___ el jueves a las diez",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "encendé la luz ___ ver mejor",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "la felicitaron ___ sus notas",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "la ruta está cortada ___ un accidente",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "los ingredientes ___ la ensalada están en la heladera",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "___ mí, esa película es buenísima",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "¿tenés pastillas ___ el dolor de garganta?",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "___ nosotros fue una sorpresa verlos juntos",
+   "gabarito": {
+    "preposicao": "para"
+   }
+  },
+  {
+   "frase": "caminamos ___ la costanera hasta que oscureció",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "el vuelo se atrasó ___ la tormenta",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "gracias ___ la paciencia",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "viene a limpiar dos veces ___ semana",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  },
+  {
+   "frase": "cerraron la escuela ___ el calor",
+   "gabarito": {
+    "preposicao": "por"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 91
+}

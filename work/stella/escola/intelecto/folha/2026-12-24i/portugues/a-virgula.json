@@ -1,0 +1,430 @@
+{
+ "_sobre": "Regra da norma escrita. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Fonte para conferir: Manual de Comunicação do Senado, verbete Vírgula (www12.senado.leg.br/manualdecomunicacao/estilos/virgula). FORA da prova, por serem facultativos ou discutidos: a palavra curta de tempo ou lugar no começo (\"Ontem, saí\"), vírgula antes de \"e\", de \"porque\" e depois de \"Quem...\" como sujeito.",
+ "aula": "a vírgula",
+ "livro": "A VÍRGULA\nA vírgula separa pedaços da frase. Ela não serve para marcar onde se respira: serve para mostrar o que está junto e o que está à parte.\nA REGRA MAIS IMPORTANTE: ONDE NUNCA VAI\n- Entre quem faz e o verbo, mesmo que o começo seja comprido. \"Os primos do João viajaram\", nunca \"Os primos do João, viajaram\". Só uma explicação no meio, com DUAS vírgulas, pode ficar ali (regra 5).\n- Entre o verbo e o que ele pede. \"Vendi a bicicleta velha\", nunca \"Vendi, a bicicleta velha\".\n- No meio de um grupo que é uma coisa só: \"a tampa da panela\", nunca \"a tampa, da panela\".\nMuitas frases certas não têm nenhuma vírgula.\nONDE VAI\n1. CHAMAR ALGUÉM. O nome de quem você chama fica separado. No começo: \"Paulo, venha cá.\" No fim: \"Venha cá, Paulo.\" No meio, uma de cada lado: \"Venha, Paulo, o jogo começou.\"\n2. SIM E NÃO que respondem: \"Sim, eu quero.\" \"Não, eu fico.\"\n3. LISTA: uma vírgula entre as coisas, e \"e\" antes da última. \"Vendo mesas, bancos e camas.\" Não vai vírgula antes da primeira coisa.\n4. ANTES de \"mas\", \"porém\" e \"por isso\" quando ligam duas ideias: \"Corri, mas cansei.\" A vírgula vem ANTES da palavra, não depois.\n5. EXPLICAÇÃO NO MEIO da frase: uma vírgula antes e OUTRA depois. \"Lima, capital do Peru, é grande.\" Se tirar o que está entre as duas, a frase continua inteira: \"Lima é grande\". Uma só está errada.\n6. FRASE QUE COMEÇA com \"quando\", \"se\", \"enquanto\", \"como\", \"assim que\", \"depois que\": a vírgula fica no fim desse primeiro pedaço. \"Se fizer sol, vamos ao rio.\"\n7. CIDADE E DATA, RUA E NÚMERO: \"Recife, 3 de abril de 2021.\" \"Rua do Porto, 45.\"\nCOMO NÃO ERRAR\n- Não escolha a frase com mais vírgulas nem a com menos. Veja se cada uma tem um motivo da lista.\n- Confundem-se quem faz e quem é chamado. \"Paulo saiu\": ele faz, sem vírgula. \"Paulo, saia\": ele é chamado, com vírgula.\nA ORDEM DE PENSAR: 1) Ache o verbo e quem faz. Há UMA vírgula sozinha separando os dois? Risque essa frase. Duas, com uma explicação no meio, podem ficar. 2) Há alguém chamado, lista, \"mas\", explicação ou começo com \"quando\" ou \"se\"? A vírgula é obrigatória ali. 3) Escolha a que tem todas as necessárias e nenhuma a mais.",
+ "pedido": "A mesma frase está escrita de três jeitos. Em qual a vírgula está certa?\nEm \"virgula_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "virgula_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "virgula_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) O filho da vizinha, quebrou a janela.\n2) O filho da vizinha quebrou a janela.\n3) O filho da vizinha quebrou, a janela.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Misture a farinha, o leite e os ovos.\n2) Misture a farinha o leite e os ovos.\n3) Misture, a farinha, o leite e os ovos.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Os dois irmãos, do Pedro moram na mesma rua.\n2) Os dois irmãos do Pedro, moram na mesma rua.\n3) Os dois irmãos do Pedro moram na mesma rua.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Depois que todos, foram embora lavei a louça.\n2) Depois que todos foram embora, lavei a louça.\n3) Depois que todos foram embora lavei a louça.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A minha tia, mora sozinha numa casa enorme.\n2) A minha tia mora sozinha numa casa enorme.\n3) A minha tia mora sozinha numa, casa enorme.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Não, obrigado, já almocei.\n2) Não obrigado, já almocei.\n3) Não, obrigado já almocei.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O meu cunhado professor de piano, ensaia de manhã.\n2) O meu cunhado, professor de piano ensaia de manhã.\n3) O meu cunhado, professor de piano, ensaia de manhã.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Não ela, ainda não ligou.\n2) Não ela ainda não ligou.\n3) Não, ela ainda não ligou.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O preço do tomate subiu de novo.\n2) O preço, do tomate subiu de novo.\n3) O preço do tomate, subiu de novo.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O parque tem lago, trilha quadra e biblioteca.\n2) O parque, tem lago, trilha, quadra e biblioteca.\n3) O parque tem lago, trilha, quadra e biblioteca.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A rua é bonita mas, é barulhenta.\n2) A rua é bonita mas é barulhenta.\n3) A rua é bonita, mas é barulhenta.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Enquanto o arroz cozinha, eu corto a salada.\n2) Enquanto o arroz, cozinha eu corto a salada.\n3) Enquanto o arroz cozinha eu corto a salada.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Comprei, arroz, feijão e café.\n2) Comprei arroz feijão e café.\n3) Comprei arroz, feijão e café.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Venha ver a lua, amor.\n2) Venha ver, a lua amor.\n3) Venha ver a lua amor.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Os sapatos de couro marrom, estão na promoção.\n2) Os sapatos de couro marrom estão na promoção.\n3) Os sapatos de couro marrom estão, na promoção.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) As meninas do terceiro ano ganharam o prêmio.\n2) As meninas do terceiro ano ganharam, o prêmio.\n3) As meninas do terceiro ano, ganharam o prêmio.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Eu, gosto de pão com manteiga.\n2) Eu gosto de pão com manteiga.\n3) Eu gosto, de pão com manteiga.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Se o copo quebrar não pegue, os cacos com a mão.\n2) Se o copo quebrar não pegue os cacos com a mão.\n3) Se o copo quebrar, não pegue os cacos com a mão.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O vendedor abriu a mala, tirou os tecidos e sorriu.\n2) O vendedor, abriu a mala, tirou os tecidos e sorriu.\n3) O vendedor abriu a mala tirou os tecidos e sorriu.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Ela, pediu um copo de água gelada.\n2) Ela pediu um copo de água gelada.\n3) Ela pediu, um copo de água gelada.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Levei, casaco, luvas e botas para a serra.\n2) Levei casaco, luvas e botas para a serra.\n3) Levei casaco luvas e botas para a serra.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O homem de chapéu preto comprou, dois jornais.\n2) O homem de chapéu preto, comprou dois jornais.\n3) O homem de chapéu preto comprou dois jornais.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Tentei abrir a tampa, mas ela, não girou.\n2) Tentei abrir a tampa mas, ela não girou.\n3) Tentei abrir a tampa, mas ela não girou.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Sim eu moro, aqui perto.\n2) Sim, eu moro aqui perto.\n3) Sim eu moro aqui perto.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O forno quebrou, por isso não há pão.\n2) O forno quebrou por isso não há pão.\n3) O forno, quebrou, por isso não há pão.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Professora eu terminei a tarefa.\n2) Professora, eu terminei a tarefa.\n3) Professora eu terminei, a tarefa.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O sofá é velho, porém é confortável.\n2) O sofá, é velho porém é confortável.\n3) O sofá é velho porém é confortável.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O quarto é claro, limpo e silencioso.\n2) O quarto é claro limpo e silencioso.\n3) O quarto, é claro, limpo e silencioso.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Como, faltou luz acendi uma vela.\n2) Como faltou luz acendi uma vela.\n3) Como faltou luz, acendi uma vela.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Perdi, o trem, por isso cheguei tarde.\n2) Perdi o trem, por isso cheguei tarde.\n3) Perdi o trem por isso cheguei tarde.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Doutor posso comer antes do exame?\n2) Doutor, posso comer antes do exame?\n3) Doutor posso comer, antes do exame?",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Você viu, a minha chave pai?\n2) Você viu a minha chave, pai?\n3) Você viu a minha chave pai?",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A sopa de legumes da minha tia ficou salgada.\n2) A sopa de legumes da minha tia, ficou salgada.\n3) A sopa de legumes da minha tia ficou, salgada.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) As flores do jardim, precisam de sol.\n2) As flores do jardim precisam de sol.\n3) As flores do jardim precisam, de sol.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Eu queria ir, mas, estava chovendo.\n2) Eu queria ir mas, estava chovendo.\n3) Eu queria ir, mas estava chovendo.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A dona da pensão, uma senhora calma serve o café cedo.\n2) A dona da pensão uma senhora calma, serve o café cedo.\n3) A dona da pensão, uma senhora calma, serve o café cedo.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Vieram o Beto a Sandra e o Gil.\n2) Vieram o Beto, a Sandra e o Gil.\n3) Vieram, o Beto, a Sandra e o Gil.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A capital do Chile, Santiago, fica perto das montanhas.\n2) A capital do Chile, Santiago fica perto das montanhas.\n3) A capital do Chile Santiago, fica perto das montanhas.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O motorista do ônibus esperou a senhora subir.\n2) O motorista do ônibus, esperou a senhora subir.\n3) O motorista do ônibus esperou, a senhora subir.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Quando a chuva parou saímos de casa.\n2) Quando, a chuva parou saímos de casa.\n3) Quando a chuva parou, saímos de casa.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A gaveta tem pregos, parafusos e fita.\n2) A gaveta tem pregos parafusos e fita.\n3) A gaveta, tem pregos, parafusos e fita.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Gente o almoço, está pronto.\n2) Gente, o almoço está pronto.\n3) Gente o almoço está pronto.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Ela ligou duas vezes mas, ninguém atendeu.\n2) Ela ligou, duas vezes mas ninguém atendeu.\n3) Ela ligou duas vezes, mas ninguém atendeu.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O pudim, receita da minha avó, leva seis ovos.\n2) O pudim receita da minha avó, leva seis ovos.\n3) O pudim, receita da minha avó leva seis ovos.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Todos os alunos, daquela turma passaram de ano.\n2) Todos os alunos daquela turma, passaram de ano.\n3) Todos os alunos daquela turma passaram de ano.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) Ela canta dança e toca violão.\n2) Ela, canta, dança e toca violão.\n3) Ela canta, dança e toca violão.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Dona Marta, o seu bolo chegou.\n2) Dona Marta o seu bolo chegou.\n3) Dona Marta, o seu bolo, chegou.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Choveu pouco porém a avenida, alagou.\n2) Choveu pouco, porém a avenida alagou.\n3) Choveu pouco porém a avenida alagou.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Espere aqui, meu filho que eu já volto.\n2) Espere aqui meu filho, que eu já volto.\n3) Espere aqui, meu filho, que eu já volto.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O gato da vizinha um siamês gordo, dorme na janela.\n2) O gato da vizinha, um siamês gordo dorme na janela.\n3) O gato da vizinha, um siamês gordo, dorme na janela.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Não corra na escada, menino!\n2) Não corra, na escada menino!\n3) Não corra na escada menino!",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Sim a vaga, é sua.\n2) Sim a vaga é sua.\n3) Sim, a vaga é sua.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O livro que você me emprestou é, ótimo.\n2) O livro que você me emprestou, é ótimo.\n3) O livro que você me emprestou é ótimo.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O seu Rui, dono da padaria, acorda às quatro.\n2) O seu Rui, dono da padaria acorda às quatro.\n3) O seu Rui dono da padaria, acorda às quatro.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O pão e o leite acabaram ontem.\n2) O pão, e o leite acabaram ontem.\n3) O pão e o leite, acabaram ontem.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) A chave do carro, está em cima da geladeira.\n2) A chave do carro está em cima da geladeira.\n3) A chave, do carro está em cima da geladeira.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Bom dia Carlos.\n2) Bom, dia Carlos.\n3) Bom dia, Carlos.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O cachorro late muito mas não morde.\n2) O cachorro late muito, mas não morde.\n3) O cachorro, late muito, mas não morde.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Obrigada pela carona, Renata.\n2) Obrigada pela carona Renata.\n3) Obrigada, pela carona Renata.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Santos 8 de maio de 2019.\n2) Santos 8, de maio de 2019.\n3) Santos, 8 de maio de 2019.",
+   "gabarito": {
+    "virgula_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Ela abriu a porta e saiu.\n2) Ela, abriu a porta e saiu.\n3) Ela abriu, a porta e saiu.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Assim que o barco, chegar eu te aviso.\n2) Assim que o barco chegar, eu te aviso.\n3) Assim que o barco chegar eu te aviso.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O meu cachorro comeu o chinelo novo.\n2) O meu cachorro comeu, o chinelo novo.\n3) O meu cachorro, comeu o chinelo novo.",
+   "gabarito": {
+    "virgula_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Moro, na rua das Flores 120.\n2) Moro na rua das Flores, 120.\n3) Moro na rua das Flores 120.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A irmã mais nova da noiva, chorou a festa inteira.\n2) A irmã mais nova da noiva chorou a festa inteira.\n3) A irmã, mais nova da noiva chorou a festa inteira.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Se você, precisar de ajuda me chame.\n2) Se você precisar de ajuda, me chame.\n3) Se você precisar de ajuda me chame.",
+   "gabarito": {
+    "virgula_certa": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 81
+}

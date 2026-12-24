@@ -1,0 +1,434 @@
+{
+ "_sobre": "Página procurada: RAE/ASALE, Nueva gramática e Diccionario panhispánico de dudas (ser, estar). A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova, por aceitarem os dois verbos: casado, soltero, feliz, caro, nuevo, rico.",
+ "aula": "ser e estar (espanhol)",
+ "livro": "SER E ESTAR\nEm espanhol, como em português, há dois verbos: ser (soy, sos, es, somos, son, era, fue) e estar (estoy, estás, está, estamos, están, estaba).\nSER diz O QUE a coisa é, ou como ela é por natureza. Use ser para:\n- quem é, o que é, a profissão: \"Julia es abogada\".\n- o material, o dono, a origem: \"la olla es de barro\", \"el sombrero es de Pedro\", \"soy de Pilar\".\n- para quem é: \"la flor es para vos\".\n- a forma e o jeito de ser: \"la torre es cuadrada\".\n- a hora, o dia e a conta: \"es la una\", \"ayer fue lunes\", \"uno más uno son dos\".\n- onde ou quando ACONTECE um evento (festa, aula, reunião, jogo): \"la fiesta es en el patio\".\nESTAR diz COMO a coisa está ou ONDE ela está. Use estar para:\n- o lugar de uma pessoa, de um objeto ou de um prédio: \"el gato está en el techo\".\n- o estado: \"la calle está vacía\", \"estoy triste\", \"¿cómo estás?\".\n- o que está acontecendo: \"está nevando\".\n- \"estar de acuerdo\", \"estar de viaje\", \"estar de vacaciones\".\nCOMO NÃO ERRAR\n- LUGAR: em português se diz \"o banco é na esquina\". Em espanhol, não: \"el banco está en la esquina\". Prédio, cidade e país não saem do lugar, e mesmo assim levam estar.\n- EVENTO não é objeto. \"La clase es en el segundo piso\" (acontece ali: ser). \"Los bancos están en el segundo piso\" (ficam ali: estar). Pergunte: posso trocar por \"acontece\"? Então é ser.\n- Não decida por \"dura muito\" ou \"dura pouco\". \"Soy alumno\" acaba um dia e é ser, porque diz o que a pessoa é.\n- Algumas palavras mudam de sentido. Aprenda estas três:\nlisto: \"es listo\" (é esperto), \"está listo\" (está pronto).\naburrido: \"es aburrido\" (causa tédio), \"está aburrido\" (sente tédio).\nmalo: \"es malo\" (é mau), \"está malo\" (está doente ou estragado).\nORDEM PARA PENSAR\n1. A frase diz ONDE? Coisa ou pessoa: estar. Evento: ser. (DE ONDE é origem: ser.)\n2. Não é lugar? Diz o que é, de quem, de que, para quem, que dia ou que hora: ser.\n3. Diz como está agora, ou o que está acontecendo: estar.",
+ "pedido": "Qual verbo completa a frase no lugar de ___ ? Pense no verbo, não na forma dele.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"verbo_certo\": escreva UMA destas opções, igual está aqui: ser · estar.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "verbo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "verbo_certo": {
+    "type": "string",
+    "enum": [
+     "ser",
+     "estar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "dos más cinco ___ siete",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la nena ___ contenta con su mochila nueva",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "ya ___ las cuatro y todavía no almorcé",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el puente viejo ___ a dos cuadras del mercado",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "me duele la cabeza, ___ un poco mal desde anoche",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "perdoná, ___ hablando por teléfono",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "los chicos ___ aburridos porque no para de llover",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "¿cómo ___ tu mamá después de la operación?",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "hoy ___ jueves, mañana cobro",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el examen ___ en el aula doce, el lunes a primera hora",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "mi hermana ___ dentista en un hospital",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "¿ya ___ lista? el taxi te espera",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "ese estuche ___ de cuero",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el pastel ya ___ listo, podés sacarlo del horno",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "los guantes rojos ___ de mi sobrina",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la cancha ___ llena de barro, se suspendió el partido",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "yo ___ de acuerdo con tu idea",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "mañana ___ feriado, no hay clases",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "___ cansadísima, caminé todo el día",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "las llaves ___ debajo de la alfombra",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "los tornillos de esta silla ___ de bronce",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "mi hijo ___ resfriado, hoy no va a la escuela",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "estas galletitas ___ de Uruguay, me las trajo un primo",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "mi abuelo ___ panadero cuando vivía en el campo",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "¿dónde ___ la parada del colectivo?",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "la ventana ___ abierta y entra frío",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "el cable ___ desenchufado, por eso no prende",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "no veas esa película, ___ muy aburrida",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la mesa del comedor ___ redonda",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "ese volcán ___ en el sur de Chile",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "tu hija ___ muy lista, aprendió a leer sola",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el casamiento de Lucía ___ en una quinta, a las siete",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "las tijeras ___ en el cajón de arriba",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "lo más difícil ___ levantarse temprano en invierno",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "Ana ___ sentada al lado de la ventana",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "mis suegros ___ en casa, vinieron a almorzar",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "¿cuál ___ tu color preferido?",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el bautismo ___ en la capilla del barrio, no en la catedral",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "¿de quién ___ estas llaves que quedaron en la mesa?",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "no entres, el bebé ___ durmiendo",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "¿vos ___ el hermano de Raúl?",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "yo ___ de Encarnación, pero vivo lejos hace años",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la salida del paseo ___ a las seis en punto",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "tu camisa ___ en la soga, todavía húmeda",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "esa señora de azul ___ la dueña del local",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el auto ___ mal estacionado",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "en nuestro equipo yo ___ el arquero",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la biblioteca ___ enfrente de la plaza, en un edificio antiguo",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "nosotros ___ esperando el colectivo hace media hora",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "mi vecino ___ mecánico y también arregla bicicletas",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "Bolivia ___ al norte de Paraguay",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "mi jefa ___ de vacaciones hasta el lunes",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "la sopa ya ___ fría, calentala un poco",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "mi prima todavía ___ estudiante de enfermería",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el concierto ___ en la plaza, llevá tu silla",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la reunión de padres ___ en el salón de actos",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "la farmacia ___ cerrada los domingos",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "Paula ___ mi mejor amiga desde la escuela",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el mate ___ una bebida que se toma caliente",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el vaso ___ lleno hasta el borde",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "los platos ___ sucios, ¿quién los lava?",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "aquel edificio alto ___ un hotel",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el lobo del cuento ___ malo y engaña a todos",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  },
+  {
+   "frase": "el ascensor no funciona, ___ roto desde ayer",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "el piso ___ mojado, cuidado al pasar",
+   "gabarito": {
+    "verbo_certo": "estar"
+   }
+  },
+  {
+   "frase": "este ramo ___ para la maestra",
+   "gabarito": {
+    "verbo_certo": "ser"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 90
+}

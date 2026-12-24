@@ -1,0 +1,448 @@
+{
+ "_sobre": "Regra da norma escrita. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Fonte para conferir: Manual de Comunicação do Senado, verbete Crase e as duas listas de locuções (www12.senado.leg.br/manualdecomunicacao/estilos/crase). FORA da prova, por valerem dos dois jeitos ou serem discutidos: antes de \"minha/sua\", de nome de mulher, depois de \"até\", \"à mão\", \"a distância\", \"casa\" e \"terra\".",
+ "aula": "a crase",
+ "livro": "A CRASE\nCrase é a junção de dois \"a\" num só, marcada com um acento: à, às. O primeiro é a preposição \"a\" (dar algo A alguém, ir A um lugar). O segundo é o artigo feminino (A porta, AS portas). Só há crase quando os DOIS estão ali.\nAS QUATRO ESCOLHAS\n- à: preposição + artigo, uma só. \"Dei o livro à aluna.\"\n- às: preposição + artigo, várias. \"Dei os livros às alunas.\"\n- a: só o artigo (\"lavei a blusa\") ou só a preposição (\"andei a cavalo\").\n- as: só o artigo, várias. \"Lavei as blusas.\"\nO TESTE DA TROCA: ponha um nome masculino no lugar do feminino. Deu \"ao\"? É \"à\". Deu \"aos\"? É \"às\". Deu \"o\" ou \"os\"? Não tem acento. \"Dei o livro ao aluno\", então \"à aluna\". \"Lavei o casaco\", então \"a blusa\".\nSEMPRE COM CRASE\n- Horas do relógio: \"às cinco\", \"à uma\", \"à meia-noite\", \"das duas às cinco\".\n- Dias que se repetem: \"às terças\".\n- Expressões de palavra feminina: à noite, à vista, à direita, à vontade, à procura de, à espera de, às vezes, às pressas, às claras e outras assim.\nNUNCA COM CRASE\n- Antes de palavra masculina: \"a cavalo\", \"a prazo\".\n- Antes de verbo: \"aprendi a nadar\", \"a partir de maio\".\n- Antes de \"um\", \"uma\", \"você\", \"ela\", \"ninguém\", \"cada\", \"esta\": \"contei a uma amiga\".\n- Entre palavras repetidas: \"gota a gota\".\n- Na distância, no tempo que falta e de um dia a outro: \"a três metros\", \"daqui a um mês\", \"de quarta a sábado\".\n- Depois de outra preposição (para, com, sobre, desde, entre, após): o \"a\" ou \"as\" que vem é só artigo. \"Foi para a escola.\"\nCIDADE E PAÍS: pense na volta. \"Volto DA Bahia\": vou à Bahia. \"Volto DE Recife\": vou a Recife.\nCOMO NÃO ERRAR\n- \"à uma\" só quando é a hora do relógio. \"a uma\" quando é uma pessoa ou coisa.\n- A hora perde o acento depois de outra preposição: \"chego às cinco\", mas \"marquei para as cinco\".\nA ORDEM DE PENSAR: 1) A palavra seguinte é feminina? Se não é, fica \"a\". 2) Já há outra preposição antes? Então sem acento. 3) É hora ou expressão feminina? Com acento. 4) Nos outros casos, faça a troca. 5) Uma ou várias? \"a, à\" ou \"as, às\".",
+ "pedido": "Qual destas palavras cabe no lugar de ___, na escrita correta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"cabe\": escreva UMA destas opções, igual está aqui: a · à · as · às.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "cabe",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "cabe": {
+    "type": "string",
+    "enum": [
+     "a",
+     "à",
+     "as",
+     "às"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o rapaz está ___ procura de um presente para a mãe",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "nas férias ele quer ir ___ Argentina de ônibus",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "ela prefere pagar ___ vista e ficar livre da conta",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "a médica guardou ___ receita na pasta",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "meu avô ainda vai ___ pé para o trabalho",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "voltei ___ oficina porque o carro ainda falhava",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "o filme começa ___ sete e quinze",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "daqui ___ uma semana eu te ligo",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "após ___ seis não tem mais ninguém na portaria",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "o ônibus sai ___ dez em ponto",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o menino levou o cachorro para ___ varanda",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "a chuva molhou ___ cadeiras da calçada",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "no domingo fomos ___ praia com as crianças",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "___ vezes a luz do corredor pisca sozinha",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "a moça começou ___ rir no meio da foto",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "dei um abraço de despedida ___ cozinheira da escola",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "fomos ___ compras no sábado com a tia",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "a feira funciona das seis ___ onze da manhã",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "ela chegou com ___ mãos cheias de sacolas",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "entregaram os brindes ___ demais convidadas",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o baile termina ___ meia-noite em ponto",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "ela entregou o recibo ___ um rapaz de boné",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "os gatos dormem sobre ___ toalhas limpas",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "temos ensaio do coral ___ quintas-feiras",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o pintor já lixou ___ portas do corredor",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "o avião pousou ___ onze e vinte",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "ela conversou com ___ vizinha no portão",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "mandei consertar ___ persianas da sala",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "não devo nada ___ ninguém",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "o portão está aberto desde ___ sete da manhã",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "andei ___ cegas pela casa sem luz",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o padeiro conhece ___ freguesas pelo nome",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "três pessoas estão ___ espera de atendimento",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "alguém esqueceu ___ luvas no balcão",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "a costureira mediu ___ mangas duas vezes",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "adiaram a festa para ___ duas da tarde",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "ele preparou a surpresa ___ escondidas da esposa",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "peço desculpas ___ senhora pela demora",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "o restaurante da esquina vive ___ moscas",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o bairro fica muito silencioso ___ noite",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "entregue o pacote ___ moça do caixa",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "ele comprou a geladeira ___ prazo",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "preencha a ficha ___ lápis, por favor",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "o mercado fica ___ duas quadras daqui",
+   "gabarito": {
+    "cabe": "a"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "chegamos ___ rodoviária antes de todo mundo",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "a consulta da minha avó é ___ quatro e meia",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "já expliquei isso ___ você três vezes",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "neste verão voltamos ___ mesmas praias do ano passado",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "o curso é de segunda ___ quinta",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "o menino não obedeceu ___ professora nenhuma vez",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "conversamos sobre tudo ___ claras, sem segredo",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "confira ___ medidas antes de cortar a madeira",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "a nossa reunião começa ___ uma da tarde",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "meu tio vendeu ___ vacas do sítio",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "o novo horário vale ___ partir de quinta",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "a biblioteca não abre ___ segundas",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "ela saiu ___ pressas e esqueceu o casaco",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "pedi um copo de água ___ uma garçonete",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "fique ___ vontade para olhar tudo",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "o garçom quebrou ___ duas xícaras azuis",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "este ano vamos ___ Curitiba de trem",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "guarde ___ fotos numa caixa seca",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "a padaria fecha ___ oito da noite",
+   "gabarito": {
+    "cabe": "às"
+   }
+  },
+  {
+   "frase": "na segunda quadra, vire ___ esquerda",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "amanhã cedo eu vou ___ farmácia buscar algodão",
+   "gabarito": {
+    "cabe": "à"
+   }
+  },
+  {
+   "frase": "os dois ficaram cara ___ cara no corredor",
+   "gabarito": {
+    "cabe": "a"
+   }
+  },
+  {
+   "frase": "marquei o dentista para ___ três da tarde",
+   "gabarito": {
+    "cabe": "as"
+   }
+  },
+  {
+   "frase": "o técnico vem entre ___ nove e o meio-dia",
+   "gabarito": {
+    "cabe": "as"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 80
+}

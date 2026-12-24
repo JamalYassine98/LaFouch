@@ -1,0 +1,448 @@
+{
+ "_sobre": "Regra da norma escrita. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Títulos achados que tratam da regra, para conferir: Toda Matéria e Norma Culta (regência verbal), Migalhas/Gramatigalhas (assistir). O livro avisa que na conversa se fala de outro jeito (\"chegar em\", \"assistir o\", \"esquecer de\"). FORA da prova, por valerem dos dois jeitos ou serem discutidos: atender, avisar, perdoar, implicar, visar, aspirar, pisar, responder, telefonar, \"precisar\" antes de verbo, \"participar em\", \"interessar-se em\" e \"acostumar-se\".",
+ "aula": "a regência do dia a dia",
+ "livro": "A REGÊNCIA DO DIA A DIA\nRegência é a palavrinha que um verbo ou um nome pede depois dele: a, de, em, com, por, ou nenhuma. Não se adivinha: aprende-se com cada verbo.\nPEDEM \"A\"\n- assistir (ver): \"assisti ao show\", \"assisti às aulas\".\n- obedecer e desobedecer: \"obedeço ao médico\".\n- ir, chegar, levar alguém a um lugar: \"fui ao banco\", \"cheguei à loja\". Na escrita, não se usa \"em\" com eles.\n- preferir uma coisa A outra: \"prefiro uva a pera\". Nunca \"do que\", \"que\" nem \"mais\".\n- pagar, agradecer, pedir a uma PESSOA: \"paguei ao padeiro\". A coisa vai sem \"a\": \"paguei o pão\".\n- igual a, alérgico a.\nPEDEM \"DE\"\n- gostar, precisar, necessitar, cuidar, depender, desistir, duvidar, participar: \"gosto de frio\".\n- medo de, saudade de, cheio de, perto de, diferente de.\nPEDEM \"EM\"\n- confiar, acreditar, pensar, insistir, morar: \"moro em Natal\".\nPEDEM \"COM\"\n- concordar, combinar, sonhar, casar, preocupar-se. E simpatizar, que não leva \"me\" nem \"se\": \"simpatizo com ele\".\nPEDEM \"POR\"\n- apaixonar-se, responsável: \"responsável pelo caixa\".\nNÃO PEDEM NADA\n- namorar, visitar, abraçar, conhecer, cumprimentar, convidar: \"namoro o Luís\", nunca \"namoro com o Luís\".\nESQUECER E LEMBRAR têm dois jeitos, e não se misturam:\n- Sem \"me\" ou \"se\", sem \"de\": \"esqueci o guarda-chuva\".\n- Com \"me\" ou \"se\", com \"de\": \"me esqueci do guarda-chuva\".\nQUANDO O NOME VEM ANTES, a palavrinha vai junto, antes de \"que\" ou \"quem\": gosto DE uva, \"a uva de que gosto\"; assisti A um show, \"o show a que assisti\"; confio EM alguém, \"a pessoa em quem confio\".\nLEMBRE: a + o = ao; a + a = à; de + o = do; em + o = no.\nCOMO NÃO ERRAR: na conversa se ouve \"assisti o show\", \"cheguei no banco\", \"namoro com ele\", e você entende igual. Mas ao escrever siga a lista. Não vá pelo que soa comum.\nA ORDEM DE PENSAR: 1) Ache o verbo ou o nome que manda. 2) Lembre o que ele pede. 3) Veja se há \"me\" ou \"se\". 4) Escolha a frase com essa palavrinha, nem a mais nem a menos.",
+ "pedido": "A mesma frase está escrita de três jeitos. Qual segue a norma da escrita?\nEm \"regencia_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "regencia_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "regencia_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) quem cuida na horta é o meu avô\n2) quem cuida da horta é o meu avô\n3) quem cuida à horta é o meu avô",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) chegamos o cinema atrasados\n2) chegamos ao cinema atrasados\n3) chegamos no cinema atrasados",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a casa a que moro é antiga\n2) a casa em que moro é antiga\n3) a casa que moro é antiga",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a Carla namora ao meu primo\n2) a Carla namora com o meu primo\n3) a Carla namora o meu primo",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ele nunca esquece um rosto\n2) ele nunca esquece de um rosto\n3) ele nunca se esquece um rosto",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) ela se esqueceu da senha\n2) ela se esqueceu na senha\n3) ela se esqueceu a senha",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o livro que preciso está esgotado\n2) o livro em que preciso está esgotado\n3) o livro de que preciso está esgotado",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) esta noite eu sonhei de um cavalo branco\n2) esta noite eu sonhei a um cavalo branco\n3) esta noite eu sonhei com um cavalo branco",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) eu não conheço desse rapaz\n2) eu não conheço a esse rapaz\n3) eu não conheço esse rapaz",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) paguei do pedreiro na sexta\n2) paguei ao pedreiro na sexta\n3) paguei o pedreiro na sexta",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o meu lápis é igual ao seu\n2) o meu lápis é igual no seu\n3) o meu lápis é igual do seu",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) ele desobedeceu ao pai e saiu\n2) ele desobedeceu o pai e saiu\n3) ele desobedeceu do pai e saiu",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) convidei dos vizinhos para o almoço\n2) convidei os vizinhos para o almoço\n3) convidei aos vizinhos para o almoço",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) ela insistiu em pagar a conta\n2) ela insistiu a pagar a conta\n3) ela insistiu de pagar a conta",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) eles moram a rua do mercado\n2) eles moram na rua do mercado\n3) eles moram à rua do mercado",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) você já assistiu a esse filme?\n2) você já assistiu esse filme?\n3) você já assistiu nesse filme?",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) preciso da sua ajuda para carregar a mesa\n2) preciso na sua ajuda para carregar a mesa\n3) preciso a sua ajuda para carregar a mesa",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) pedi do garçom um copo limpo\n2) pedi ao garçom um copo limpo\n3) pedi o garçom um copo limpo",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o trem chegou na estação quase vazio\n2) o trem chegou da estação quase vazio\n3) o trem chegou à estação quase vazio",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ninguém acreditou da história dele\n2) ninguém acreditou à história dele\n3) ninguém acreditou na história dele",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) o copo está cheio a leite\n2) o copo está cheio de leite\n3) o copo está cheio em leite",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) obedeça aos sinais de trânsito\n2) obedeça nos sinais de trânsito\n3) obedeça os sinais de trânsito",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) visitamos à avó dele no sábado\n2) visitamos a avó dele no sábado\n3) visitamos na avó dele no sábado",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) esse molho precisa com mais sal\n2) esse molho precisa em mais sal\n3) esse molho precisa de mais sal",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) eu prefiro chá que café\n2) eu prefiro chá do que café\n3) eu prefiro chá a café",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ela casou em um pescador\n2) ela casou com um pescador\n3) ela casou de um pescador",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a música em que mais gosto é bem lenta\n2) a música que mais gosto é bem lenta\n3) a música de que mais gosto é bem lenta",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) meu pai prefere peixe a carne\n2) meu pai prefere mais peixe do que carne\n3) meu pai prefere peixe do que carne",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) a peça de que assisti foi engraçada\n2) a peça que assisti foi engraçada\n3) a peça a que assisti foi engraçada",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) todos participaram a festa\n2) todos participaram à festa\n3) todos participaram da festa",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) sou alérgico em camarão\n2) sou alérgico a camarão\n3) sou alérgico de camarão",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) há dois anos ele namora a vizinha\n2) há dois anos ele namora da vizinha\n3) há dois anos ele namora com a vizinha",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) você se lembra na nossa primeira casa?\n2) você se lembra a nossa primeira casa?\n3) você se lembra da nossa primeira casa?",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) prefiro o verde que o azul\n2) prefiro o verde ao azul\n3) prefiro o verde do que o azul",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) ontem nós assistimos ao jogo na casa dele\n2) ontem nós assistimos o jogo na casa dele\n3) ontem nós assistimos no jogo na casa dele",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) abracei ao meu amigo na chegada\n2) abracei o meu amigo na chegada\n3) abracei do meu amigo na chegada",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) ontem eu esqueci o celular em casa\n2) ontem eu me esqueci o celular em casa\n3) ontem eu esqueci do celular em casa",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) amanhã vou ao dentista\n2) amanhã vou o dentista\n3) amanhã vou no dentista",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) levei o gato ao veterinário\n2) levei o gato o veterinário\n3) levei o gato no veterinário",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) minha tia assiste na novela todos os dias\n2) minha tia assiste a novela todos os dias\n3) minha tia assiste à novela todos os dias",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) cumprimentei ao porteiro e entrei\n2) cumprimentei do porteiro e entrei\n3) cumprimentei o porteiro e entrei",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) fomos na feira no domingo\n2) fomos à feira no domingo\n3) fomos da feira no domingo",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) agradeci a enfermeira pelo cuidado\n2) agradeci na enfermeira pelo cuidado\n3) agradeci à enfermeira pelo cuidado",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) minha irmã se apaixonou no mar\n2) minha irmã se apaixonou pelo mar\n3) minha irmã se apaixonou ao mar",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) nunca fui ao Peru\n2) nunca fui no Peru\n3) nunca fui o Peru",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) ela prefere mais o campo que a cidade\n2) ela prefere o campo à cidade\n3) ela prefere o campo do que a cidade",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) as crianças assistiram os desenhos a manhã toda\n2) as crianças assistiram aos desenhos a manhã toda\n3) as crianças assistiram nos desenhos a manhã toda",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) essa blusa combina com aquela saia\n2) essa blusa combina daquela saia\n3) essa blusa combina naquela saia",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) já paguei da conta de luz\n2) já paguei à conta de luz\n3) já paguei a conta de luz",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) eu me simpatizei com o novo vizinho\n2) eu se simpatizei com o novo vizinho\n3) eu simpatizei com o novo vizinho",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) este tom é diferente ao outro\n2) este tom é diferente no outro\n3) este tom é diferente do outro",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) não se preocupe com a louça\n2) não se preocupe a louça\n3) não se preocupe na louça",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) nós gostamos com música antiga\n2) nós gostamos de música antiga\n3) nós gostamos música antiga",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) concordo a você\n2) concordo com você\n3) concordo em você",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) eu duvido dessa promessa\n2) eu duvido nessa promessa\n3) eu duvido com essa promessa",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o cachorro só obedece o dono\n2) o cachorro só obedece ao dono\n3) o cachorro só obedece do dono",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a viagem depende do tempo\n2) a viagem depende o tempo\n3) a viagem depende ao tempo",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) ela é responsável à limpeza\n2) ela é responsável pela limpeza\n3) ela é responsável na limpeza",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) sinto saudade à minha terra\n2) sinto saudade na minha terra\n3) sinto saudade da minha terra",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) o jardim necessita de cuidados\n2) o jardim necessita em cuidados\n3) o jardim necessita a cuidados",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) penso com você todos os dias\n2) penso em você todos os dias\n3) penso a você todos os dias",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) não me lembro o nome dele\n2) não me lembro ao nome dele\n3) não me lembro do nome dele",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) eu prefiro ficar em casa que sair na chuva\n2) eu prefiro ficar em casa a sair na chuva\n3) eu prefiro ficar em casa do que sair na chuva",
+   "gabarito": {
+    "regencia_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o meu irmão tem medo de trovão\n2) o meu irmão tem medo em trovão\n3) o meu irmão tem medo a trovão",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) você lembrou o endereço?\n2) você lembrou do endereço?\n3) você se lembrou o endereço?",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) a padaria fica perto na praça\n2) a padaria fica perto à praça\n3) a padaria fica perto da praça",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) a amiga em quem confio mora longe\n2) a amiga que confio mora longe\n3) a amiga de quem confio mora longe",
+   "gabarito": {
+    "regencia_certa": "1"
+   }
+  },
+  {
+   "frase": "1) confio muito a minha irmã\n2) confio muito da minha irmã\n3) confio muito na minha irmã",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ele desistiu o curso\n2) ele desistiu ao curso\n3) ele desistiu do curso",
+   "gabarito": {
+    "regencia_certa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 85
+}

@@ -1,0 +1,448 @@
+{
+ "_sobre": "Regras do Acordo Ortográfico de 1990, na grafia do Brasil. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Fonte para conferir: Manual de Comunicação do Senado, verbete Acentuação, e o tutorial ortográfico da Câmara dos Deputados (camara.leg.br). FORA da prova: palavras que o Brasil e Portugal acentuam de modo diferente (bebê/bebé, econômico/económico), \"fôrma\", \"dêmos\" e o verbo \"para\".",
+ "aula": "a acentuação",
+ "livro": "A ACENTUAÇÃO\nEm toda palavra de duas sílabas ou mais, uma é a mais forte. O acento, quando existe, vai na sílaba FORTE. Mas nem toda sílaba forte leva acento: depende do lugar dela e do fim da palavra.\nAS REGRAS\n1. FORTE A ANTEPENÚLTIMA (a terceira, contando do fim): sempre com acento. \"Pássaro\", \"xícara\".\n2. FORTE A PENÚLTIMA (a segunda, contando do fim): com acento se termina em L, R, X, N, I, US, UM, ou em duas vogais como IA, IO, UA. \"Túnel\", \"lápis\", \"bônus\", \"farmácia\", \"armário\". As que acabam em EIA ou OIA seguem a regra 5. Sem acento se termina em A, E, O, EM, ENS: \"mesa\", \"leite\", \"ontem\", \"homens\". Também sem acento: \"item\", \"rubrica\", \"gratuito\".\n3. FORTE A ÚLTIMA: com acento se termina em A, E, O, EM, ENS. \"Jacaré\", \"cipó\", \"ninguém\". Sem acento se termina em I, U, R, L, Z: \"aqui\", \"peru\", \"mulher\", \"feliz\".\n4. I ou U FORTE, sozinho na sílaba depois de outra vogal: com acento. \"Ra-í-do\", \"vi-ú-va\", \"ju-í-za\". Sem acento se vem junto de Z ou L na mesma sílaba ou antes de NH: \"Ra-ul\", \"ba-i-nha\", \"ju-iz\".\n5. ÉI, ÓI, ÉU abertos: com acento só no FIM da palavra ou em palavra de uma sílaba. \"Anéis\", \"anzóis\", \"céu\". No meio, não: \"geleia\", \"boia\".\n6. OO e EEM não levam acento: \"perdoo\", \"veem\".\nQUANDO O ACENTO MUDA A PALAVRA\n- pôde (ontem) e pode (hoje); pôr (colocar) e por (preposição).\n- tem (um só) e têm (vários).\n- avó (mulher) e avô (homem); país (nação) e pais (pai e mãe).\n- está (verbo) e esta (esta aqui); secretária (a moça) e secretaria (o lugar).\n- sabia (verbo saber), sábia (mulher que sabe muito), sabiá (pássaro).\nCOMO NÃO ERRAR\n- \"Idéia\" e \"vôo\" são a escrita antiga: hoje, sem acento.\n- Não ponha acento só porque a sílaba é forte: \"urubu\" não leva.\n- Singular e plural podem mudar: \"juiz\" e \"juízes\".\nA ORDEM DE PENSAR: 1) Diga a palavra e ache a sílaba forte: risque a que marca a sílaba errada. 2) Veja como a palavra termina e aplique a regra. 3) Se as duas escritas existem, o sentido da frase escolhe.",
+ "pedido": "Qual palavra cabe no lugar de ___, escrita como manda a regra de hoje?\nEm \"acento_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "acento_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "acento_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "eles não ___ em fantasmas\n1) creêm\n2) creem\n3) crêem",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o gesto do bombeiro foi ___\n1) heroico\n2) heroíco\n3) heróico",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "falta um ___ na lista\n1) ítem\n2) item\n3) itém",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o ___ da sala é verde\n1) sofá\n2) sófa\n3) sofa",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "a ___ engoliu um rato\n1) jiboía\n2) jibóia\n3) jiboia",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "as ___ da árvore levantaram a calçada\n1) raízes\n2) ráizes\n3) raizes",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "lavei os ___ da cama\n1) lénçois\n2) lençóis\n3) lençois",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a ___ de costura está quebrada\n1) máquina\n2) maquína\n3) maquina",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ estava cheio de sacos de milho\n1) ármazem\n2) armazém\n3) armazem",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o ___ tem dez andares\n1) predio\n2) prédio\n3) predío",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "anote o ___ do meu telefone\n1) número\n2) numero\n3) numéro",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ me receitou repouso\n1) medico\n2) médico\n3) medíco",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "eu não ___ que você cantava\n1) sabiá\n2) sábia\n3) sabia",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "a minha ___ faz crochê na varanda\n1) avo\n2) avô\n3) avó",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "os meus ___ são casados há trinta anos\n1) país\n2) páis\n3) pais",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "peguei um ___ até a rodoviária\n1) taxí\n2) taxi\n3) táxi",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "tomei ___ sem leite\n1) cafe\n2) cáfe\n3) café",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "o gato derrubou o pote de ___\n1) água\n2) agua\n3) aguá",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "a ___ usava uma coroa de ouro\n1) raínha\n2) rainha\n3) ráinha",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a sacola é de ___\n1) plastíco\n2) plastico\n3) plástico",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "o Chile é um ___ comprido e estreito\n1) país\n2) páis\n3) pais",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ para Lima sai cedo\n1) vôo\n2) voó\n3) voo",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "essa conta é ___ de fazer\n1) facil\n2) facíl\n3) fácil",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "as roupas antigas estão no ___\n1) baú\n2) báu\n3) bau",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "___ quer mais arroz?\n1) vôce\n2) você\n3) voce",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a ___ dessa árvore é funda\n1) ráiz\n2) raiz\n3) raíz",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o meu ___ se chama Antônio\n1) avo\n2) avó\n3) avô",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "a biblioteca ___ fecha aos domingos\n1) publica\n2) publíca\n3) pública",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "tomei suco de ___\n1) cajú\n2) caju\n3) cáju",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o porteiro é muito ___ com todos\n1) simpatíco\n2) simpático\n3) simpatico",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "ponha a sua ___ em cada página\n1) rubrica\n2) rubríca\n3) rúbrica",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "___ cadeira aqui é minha\n1) esta\n2) estâ\n3) está",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "descasquei um ___ maduro\n1) abacaxí\n2) abacaxi\n3) abacáxi",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a nova vizinha é uma moça ___\n1) amavel\n2) amavél\n3) amável",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "mexa a sopa com a ___\n1) colhér\n2) cólher\n3) colher",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "caminhar faz bem para a ___\n1) saúde\n2) sáude\n3) saude",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ cantou na laranjeira\n1) sábia\n2) sabiá\n3) sabia",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "um canivete é sempre ___ no acampamento\n1) utíl\n2) util\n3) útil",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "___ pelo seu aniversário\n1) parabéns\n2) parabens\n3) párabens",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "ela ___ gosta de dançar\n1) também\n2) tambem\n3) támbem",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "no filme, o ___ salva a cidade\n1) héroi\n2) heroi\n3) herói",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "vou ___ a mesa para o jantar\n1) por\n2) pôr\n3) pór",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o ___ da gripe muda todo ano\n1) virus\n2) vírus\n3) virús",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a ___ fica nos fundos do cinema\n1) saída\n2) sáida\n3) saida",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "guardo as fotos num ___\n1) álbum\n2) album\n3) albúm",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o meu joelho ___ quando chove\n1) dói\n2) doi\n3) doí",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "as minhas tias ___ dois cachorros\n1) têm\n2) tem\n3) tém",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "senti ___ no barco\n1) enjoo\n2) enjoó\n3) enjôo",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ leu a sentença em voz alta\n1) juíz\n2) juiz\n3) júiz",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "o meu primo ___ uma bicicleta vermelha\n1) têm\n2) tem\n3) tém",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "passei ___ aqui na semana passada\n1) por\n2) pôr\n3) pór",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "a ___ aplaudiu de pé\n1) platéia\n2) plateia\n3) plateía",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "a avó contou uma ___ antiga\n1) historia\n2) historía\n3) história",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "a ___ do dentista casou no sábado\n1) secretaría\n2) secretaria\n3) secretária",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "ontem ela não ___ vir, estava doente\n1) pôde\n2) pode\n3) podê",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o ___ fez um buraco no quintal\n1) tatú\n2) tatu\n3) tátu",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "comprei uma ___ nova para o abajur\n1) lâmpada\n2) lampáda\n3) lampada",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o estacionamento do parque é ___\n1) gratuíto\n2) gratúito\n3) gratuito",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "agora ela já ___ sair do hospital\n1) podê\n2) pôde\n3) pode",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "não coloque ___ no meu chá\n1) açucár\n2) açucar\n3) açúcar",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "perdi o ___ trem da noite\n1) ultímo\n2) último\n3) ultimo",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "as ___ esconderam o sol\n1) nuvéns\n2) nuvens\n3) núvens",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "que ___ boa você teve\n1) ideia\n2) idéia\n3) ideía",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "os alunos ___ um livro por mês\n1) leem\n2) lêem\n3) leêm",
+   "gabarito": {
+    "acento_certo": "1"
+   }
+  },
+  {
+   "frase": "o vento levou o meu ___\n1) chapeu\n2) chapéu\n3) chápeu",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "guarde os ___ na pasta azul\n1) papeis\n2) pápeis\n3) papéis",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "foi ___ subir a ladeira\n1) dificíl\n2) dificil\n3) difícil",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  },
+  {
+   "frase": "o bolo já ___ pronto\n1) esta\n2) está\n3) estâ",
+   "gabarito": {
+    "acento_certo": "2"
+   }
+  },
+  {
+   "frase": "tenha um pouco de ___ comigo\n1) paciencia\n2) pacienciá\n3) paciência",
+   "gabarito": {
+    "acento_certo": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 84
+}

@@ -1,0 +1,430 @@
+{
+ "_sobre": "Regra da norma escrita, no uso do Brasil. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Títulos achados que tratam da regra, para conferir: InfoEscola (substantivos de gênero vacilante), Toda Matéria (flexões de número, plural dos compostos), Dicio (plural das palavras em -ão). O champanhe é ensinado no livro, mas FICOU FORA da prova, porque os dicionários e o uso não são unânimes. Também fora, por terem mais de uma forma aceita: vulcão, corrimão, aldeão, couve-flor, \"personagem\", \"mascote\", \"musse\".",
+ "aula": "o gênero e o plural difíceis",
+ "livro": "O GÊNERO E O PLURAL DIFÍCEIS\nGênero é ser masculino (o) ou feminino (a). O que fala do nome combina com ele: \"o mapa rasgado\", \"a foto rasgada\". A última letra engana: \"o mapa\" termina em A e é masculino.\nSÓ EXISTEM NO PLURAL\n- óculos, férias, parabéns: \"os óculos novos\", \"as férias longas\". Um objeto só também é \"os óculos\". Para contar: \"um par de óculos\", \"três pares de óculos\".\nMASCULINOS QUE ENGANAM\n- o grama, quando é PESO: \"cem gramas\", \"quinhentos gramas\".\n- o dó (pena), o eclipse, o guaraná, o gengibre, o milhar.\n- muitos em -MA: o telefonema, o diploma, o aroma, o hematoma, o problema.\n- o champanhe: é a forma tradicional da escrita, embora muita gente diga \"a champanhe\".\nFEMININOS QUE ENGANAM\n- a alface, a couve, a cal, a aguardente.\n- \"criança\", \"pessoa\" e \"testemunha\" são femininas, mesmo se falam de um homem: \"Rui é uma boa pessoa\".\nO GÊNERO MUDA O SENTIDO\n- o grama (peso), a grama (planta). O capital (dinheiro), a capital (cidade). O rádio (aparelho), a rádio (emissora). O caixa (onde se paga), a caixa (de guardar).\nO PLURAL\n- -ÃO tem três caminhos. O mais comum é -ÕES: balões, limões, botões. Com -ÃOS: mãos, irmãos, cidadãos, órgãos. Com -ÃES: pães, cães, alemães, capitães.\n- -AL, -EL, -OL, -UL: troque L por IS. \"Jornais\", \"papéis\", \"faróis\", \"azuis\".\n- -IL: forte no fim, -IS (\"funis\", \"barris\"); fraco, -EIS (\"úteis\", \"répteis\").\n- -ÉU e -AU só ganham S: \"céus\", \"graus\".\n- -M vira -NS: \"nuvens\". -R, -Z e S forte ganham ES: \"flores\", \"vozes\", \"meses\", \"países\".\n- S com a última sílaba fraca não muda: \"um pires, dois pires\"; também lápis, ônibus, tênis.\n- Duas palavras unidas por hífen: se a primeira é VERBO (guarda, beija), só a segunda muda: \"guarda-sóis\". Se são nome e adjetivo, ou número e nome, as duas mudam: \"terças-feiras\", \"obras-primas\".\n- \"Qualquer\" muda no meio: \"quaisquer\".\nCOMO NÃO ERRAR: \"troféu\" termina em ÉU, não em ÉL: não vira \"troféis\".\nA ORDEM DE PENSAR: 1) É masculino ou feminino, e em que sentido? 2) É um ou são vários? 3) Como termina no singular? 4) Tudo em volta combina?",
+ "pedido": "A mesma frase está escrita de três jeitos. Qual está certa?\nEm \"forma_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "forma_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "forma_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) o menino tem olhos azules\n2) o menino tem olhos azuls\n3) o menino tem olhos azuis",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) apague as luzs antes de sair\n2) apague as luzes antes de sair\n3) apague as luzis antes de sair",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) os capitãos dos dois times se cumprimentaram\n2) os capitões dos dois times se cumprimentaram\n3) os capitães dos dois times se cumprimentaram",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) pedi um guaraná gelado\n2) pedi uma guaraná gelada\n3) pedi um guaraná gelada",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) ela trabalha todas as segundas-feira\n2) ela trabalha todas as segundas-feiras\n3) ela trabalha todas as segunda-feiras",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o porteiro foi a único testemunha do caso\n2) o porteiro foi a única testemunha do caso\n3) o porteiro foi o único testemunha do caso",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) comprei seis pães na padaria\n2) comprei seis pãos na padaria\n3) comprei seis pões na padaria",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) todos os cidadãos têm os mesmos direitos\n2) todos os cidadões têm os mesmos direitos\n3) todos os cidadães têm os mesmos direitos",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) estendi os lençóus no varal\n2) estendi os lençols no varal\n3) estendi os lençóis no varal",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) três ônibuses passaram cheios\n2) três ônibus passaram cheios\n3) três ônibu passaram cheios",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) lave bem as mões antes de comer\n2) lave bem as mães antes de comer\n3) lave bem as mãos antes de comer",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) as grama do quintal está alta\n2) a grama do quintal está alta\n3) o grama do quintal está alta",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) seu Raul é um pessoa honesto\n2) seu Raul é uma pessoa honesta\n3) seu Raul é uma pessoa honesto",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) achei uns óculos antigos na gaveta\n2) achei uns óculos antigo na gaveta\n3) achei um óculos antigo na gaveta",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) lavei a alface para a salada\n2) lavei os alface para a salada\n3) lavei o alface para a salada",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) os meus dois irmães moram longe\n2) os meus dois irmões moram longe\n3) os meus dois irmãos moram longe",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) a camisa perdeu três botões\n2) a camisa perdeu três botãos\n3) a camisa perdeu três botães",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o anel pesa vinte e dois grama\n2) o anel pesa vinte e dois gramas\n3) o anel pesa vinte e duas gramas",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) bati o joelho e ficou um hematoma roxo\n2) bati o joelho e ficou uma hematoma roxa\n3) bati o joelho e ficou uma hematoma roxo",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) minha avó picou o couve fresco\n2) minha avó picou a couve fresco\n3) minha avó picou a couve fresca",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) fiquei com muito dó do cachorrinho\n2) fiquei com muita dó do cachorrinho\n3) fiquei com muitas dó do cachorrinho",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) vieram alguns milhares de pessoas\n2) vieram algumas milhares de pessoas\n3) vieram alguns milhar de pessoas",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o curso dura três mêis\n2) o curso dura três meses\n3) o curso dura três mês",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a receita leva duzentas grama de manteiga\n2) a receita leva duzentas gramas de manteiga\n3) a receita leva duzentos gramas de manteiga",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) guardei os sapatos no caixa de papelão\n2) guardei os sapatos nas caixa de papelão\n3) guardei os sapatos na caixa de papelão",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) essa aguardente é muito forte\n2) esse aguardente é muito forte\n3) essas aguardente é muito forte",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) esqueci dois guarda-chuvas no trem\n2) esqueci dois guardas-chuvas no trem\n3) esqueci dois guardas-chuva no trem",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) a capital do Peru é Lima\n2) o capital do Peru é Lima\n3) as capital do Peru é Lima",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o time ganhou dois troféis\n2) o time ganhou dois troféuses\n3) o time ganhou dois troféus",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) o quarto tem dois guardas-roupa enormes\n2) o quarto tem dois guarda-roupas enormes\n3) o quarto tem dois guardas-roupas enormes",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) liguei o rádio na tomada para ouvir o jogo\n2) liguei os rádio na tomada para ouvir o jogo\n3) liguei a rádio na tomada para ouvir o jogo",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) as féria acabaram depressa\n2) a férias acabaram depressa\n3) as férias acabaram depressa",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) lavei os dois tênises brancos\n2) lavei os dois têni brancos\n3) lavei os dois tênis brancos",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) os pire combinam com as xícaras\n2) os pireses combinam com as xícaras\n3) os pires combinam com as xícaras",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) o museu guarda várias obra-primas\n2) o museu guarda várias obras-primas\n3) o museu guarda várias obras-prima",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) os jovems chegaram cedo ao baile\n2) os joveis chegaram cedo ao baile\n3) os jovens chegaram cedo ao baile",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) quero trezentas gramas de queijo\n2) quero trezentos gramas de queijo\n3) quero trezentos grama de queijo",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) cobras e lagartos são réptis\n2) cobras e lagartos são répteis\n3) cobras e lagartos são réptils",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) ralei uma gengibre pequeno para o chá\n2) ralei um gengibre pequeno para o chá\n3) ralei uma gengibre pequena para o chá",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) vimos as eclipse da lua pela janela\n2) vimos o eclipse da lua pela janela\n3) vimos a eclipse da lua pela janela",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o Miguel é um criança calma\n2) o Miguel é um criança calmo\n3) o Miguel é uma criança calma",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) recebi uma telefonema de manhã\n2) recebi uns telefonema de manhã\n3) recebi um telefonema de manhã",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ele juntou o capital para abrir um restaurante\n2) ele juntou a capital para abrir um restaurante\n3) ele juntou os capital para abrir um restaurante",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) os beijas-flor visitam o jardim\n2) os beija-flores visitam o jardim\n3) os beijas-flores visitam o jardim",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) os chapéus estão no cabide\n2) os chapéuses estão no cabide\n3) os chapéis estão no cabide",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) chegaram dois barreis de azeite\n2) chegaram dois barris de azeite\n3) chegaram dois barrils de azeite",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) aqueles homes são pescadores\n2) aqueles homems são pescadores\n3) aqueles homens são pescadores",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) aceito quaisquer cores, menos cinza\n2) aceito quaisqueres cores, menos cinza\n3) aceito qualquers cores, menos cinza",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) o aroma de café encheu a casa\n2) a aroma de café encheu a casa\n3) as aroma de café encheu a casa",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) há três sinais nesta avenida\n2) há três sinals nesta avenida\n3) há três sinales nesta avenida",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) ela comprou dois pares de óculo\n2) ela comprou dois par de óculos\n3) ela comprou dois pares de óculos",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) os meu óculos sumiram outra vez\n2) o meu óculos sumiram outra vez\n3) os meus óculos sumiram outra vez",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ela resolveu uma enigma complicada\n2) ela resolveu um enigma complicado\n3) ela resolveu um enigma complicada",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) dê o meu parabéns à noiva\n2) dê a minha parabéns à noiva\n3) dê os meus parabéns à noiva",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ele pendurou o diploma nova na parede\n2) ele pendurou o diploma novo na parede\n3) ele pendurou a diploma nova na parede",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) ela usa dois anéus nos dedos\n2) ela usa dois anels nos dedos\n3) ela usa dois anéis nos dedos",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) quero conhecer dois país novos\n2) quero conhecer dois países novos\n3) quero conhecer dois paísis novos",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) o pedreiro misturou os cal com areia\n2) o pedreiro misturou a cal com areia\n3) o pedreiro misturou o cal com areia",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) os dois turistas são alemães\n2) os dois turistas são alemãos\n3) os dois turistas são alemões",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) faltou só uma gramas de sal\n2) faltou só uma grama de sal\n3) faltou só um grama de sal",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) comprei dois lápi de cor\n2) comprei dois lápis de cor\n3) comprei dois lápises de cor",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) faltam duas colheres na mesa\n2) faltam duas colhers na mesa\n3) faltam duas colheris na mesa",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) essas contas são fácils\n2) essas contas são fáciles\n3) essas contas são fáceis",
+   "gabarito": {
+    "forma_certa": "3"
+   }
+  },
+  {
+   "frase": "1) o coração e o fígado são órgões\n2) o coração e o fígado são órgãos\n3) o coração e o fígado são órgães",
+   "gabarito": {
+    "forma_certa": "2"
+   }
+  },
+  {
+   "frase": "1) subi vinte degraus até a porta\n2) subi vinte degrais até a porta\n3) subi vinte degrauses até a porta",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  },
+  {
+   "frase": "1) os cães latiram a noite toda\n2) os cãos latiram a noite toda\n3) os cões latiram a noite toda",
+   "gabarito": {
+    "forma_certa": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 86
+}

@@ -1,0 +1,463 @@
+{
+ "_sobre": "Regra da norma escrita. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Títulos achados que tratam da regra, para conferir: Dicio (erros gramaticais), Correio Braziliense e Educa Mais Brasil, sobre onde/aonde e mal/mau. Decisão do professor: a aula cobra a separação da norma entre \"onde\" e \"aonde\"; na fala, e em bons escritores antigos, as duas se misturam.",
+ "aula": "mas, mais, más; mal, mau; onde, aonde",
+ "livro": "MAS, MAIS, MÁS · MAL, MAU · ONDE, AONDE\nSão palavras de som parecido e trabalho diferente. Para escolher, veja o sentido e faça a troca.\nO PRIMEIRO GRUPO\n- MAS: liga duas ideias contrárias. Vale \"porém\". \"Estudei, mas esqueci.\" Também em \"não só... mas também\".\n- MAIS: quantidade, soma ou comparação; é o contrário de \"menos\". \"Comi mais bolo.\" \"Ele é mais forte que eu.\" Também quer dizer \"já não\" em \"não chove mais\", e \"além desses\" em \"quem mais?\".\n- MÁS: o contrário de \"boas\". É o plural de \"má\" e acompanha palavra feminina no plural. \"Eram más vizinhas.\"\nO SEGUNDO GRUPO\n- MAL: o contrário de \"bem\". \"Ele escreve mal.\" Serve ainda para três casos: \"o mal\", a coisa ruim, contrário de \"o bem\"; \"assim que\", em \"mal sentei, dormi\"; e o começo de palavras como \"mal-educado\" (contrário: bem-educado).\n- MAU: o contrário de \"bom\". Acompanha palavra masculina. \"Um mau aluno.\"\nO TERCEIRO GRUPO\n- ONDE: o lugar em que algo ESTÁ ou acontece. \"Onde está o balde?\" \"A rua onde caí.\"\n- AONDE: o lugar PARA o qual se vai. É \"a\" + \"onde\" e pede verbo de movimento: ir, chegar, levar, voltar. \"Aonde ele foi?\" Vale \"para onde\".\nCOMO NÃO ERRAR\n- MAL ou MAU: troque. Coube \"bem\"? É \"mal\". Coube \"bom\"? É \"mau\". \"Mau humor\" (bom humor), mas \"mal-humorado\" (bem-humorado).\n- MAS ou MAIS: coube \"porém\"? É \"mas\". Coube \"menos\"? É \"mais\".\n- MÁS ou MAIS: \"boas\" cabe no lugar de \"más\".\n- Se já existe \"para\" ou \"de\" antes, use ONDE, mesmo com movimento: \"para onde ele foi\", \"de onde ele veio\". Nunca \"para aonde\".\n- \"Morar\", \"ficar\", \"deixar\", \"guardar\" e \"trabalhar\" não levam a outro lugar: ONDE.\nA ORDEM DE PENSAR: 1) A frase fala de lugar? Olhe o verbo: está (onde) ou vai (aonde). 2) Fala de coisa ruim? Troque por \"bem\", \"bom\" ou \"boas\". 3) Fala de quantidade ou de ideia contrária? Troque por \"menos\" ou \"porém\".",
+ "pedido": "Qual destas palavras cabe no lugar de ___, na escrita correta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"palavra_certa\": escreva UMA destas opções, igual está aqui: mas · mais · más · mal · mau · onde · aonde.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "palavra_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "palavra_certa": {
+    "type": "string",
+    "enum": [
+     "mas",
+     "mais",
+     "más",
+     "mal",
+     "mau",
+     "onde",
+     "aonde"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "dormi ___ por causa do barulho da obra",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "preciso de ___ tempo para pensar",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "a praia ___ fomos estava vazia",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "o café esfriou, ___ eu tomei assim mesmo",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "chegar tarde foi um ___ exemplo para os irmãos menores",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "as ___ línguas já estão falando da festa",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "um copo de leite não faz ___ nenhum",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "não comprei o sofá, ___ gostei bastante dele",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "ainda faltam ___ dois pratos na mesa",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "é aqui ___ eu trabalho",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "quem ___ vai querer suco?",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "ele não é um homem ___, só é calado",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "estou satisfeito, não quero ___ sobremesa",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "me diga ___ você quer chegar com essa conversa",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "o telhado estava em ___ condições e caiu",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "ela canta muito ___, vive desafinando",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "___ fica o banheiro, por favor?",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "a cidade ___ nasci tem só uma praça",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "para ___ vai esse ônibus?",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "___ fechei a porta, o telefone tocou",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "aponte com o dedo ___ dói",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "ela não só canta, ___ também toca piano",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "ninguém ali tinha ___ intenções, foi só um engano",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "tentei ligar, ___ o telefone estava desligado",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "ele fala ___ dos vizinhos pelas costas",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "o chefe acordou ___-humorado hoje",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "dois ___ três são cinco",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "não sei ___ deixei o guarda-chuva",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "o avô passou ___ no almoço e foi ao hospital",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "foram duas ___ ideias seguidas",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "___ você vai com tanta pressa?",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "roer as unhas é um ___ hábito",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "a receita é simples, ___ demora duas horas",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "o sítio ___ vamos no domingo tem um lago",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "ela teve um ___ pressentimento naquela noite",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "o voo atrasou por causa do ___ tempo",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "___ as crianças querem ir nas férias?",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "tenho uma boa e duas ___ notícias",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "hoje está ___ frio do que ontem",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "___ vocês estão agora?",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "foi um ___ negócio e perdi dinheiro",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "as ___ escolhas dele custaram caro",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "não são pessoas ___, só estão cansadas",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "quero ajudar, ___ não sei por onde começar",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "___ levaram os móveis da sala?",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "ele prometeu vir, ___ não apareceu",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "não sei ___ ela foi depois do almoço",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "o irmão dele é ___ alto que o pai",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "que ___ cheiro vem dessa pia!",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "ela se mudou, não mora ___ aqui",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "esse foi o bolo ___ gostoso da festa",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "coloque ___ água na panela",
+   "gabarito": {
+    "palavra_certa": "mais"
+   }
+  },
+  {
+   "frase": "ninguém sabe ___ o gato foi",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "eu irei ___ você for",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "o paletó foi ___ cortado e ficou torto",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "esta é a casa ___ moramos por dez anos",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "de ___ veio essa caixa?",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "minha avó dizia que espelho quebrado é ___ sinal",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "ela é baixinha, ___ corre muito",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "___ você guardou a tesoura?",
+   "gabarito": {
+    "palavra_certa": "onde"
+   }
+  },
+  {
+   "frase": "as bruxas ___ da história perderam no fim",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "foi tudo um ___-entendido, já nos falamos",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  },
+  {
+   "frase": "fique longe das ___ influências",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "o lobo ___ assustou os três porquinhos",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "a mãe teme que ele ande com ___ companhias",
+   "gabarito": {
+    "palavra_certa": "más"
+   }
+  },
+  {
+   "frase": "o quarto é pequeno, ___ tem uma vista linda",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "___ é que vocês foram ontem à noite?",
+   "gabarito": {
+    "palavra_certa": "aonde"
+   }
+  },
+  {
+   "frase": "não ligue, ele está de ___ humor",
+   "gabarito": {
+    "palavra_certa": "mau"
+   }
+  },
+  {
+   "frase": "a blusa é linda, ___ ficou apertada",
+   "gabarito": {
+    "palavra_certa": "mas"
+   }
+  },
+  {
+   "frase": "no fim do filme, o bem vence o ___",
+   "gabarito": {
+    "palavra_certa": "mal"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 83
+}

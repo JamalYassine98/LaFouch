@@ -1,0 +1,448 @@
+{
+ "_sobre": "Regra da norma escrita brasileira. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas de memória, pela gramática normativa; conferir na fonte indicada antes de valer. Títulos achados que tratam da regra, para conferir: Toda Matéria, InfoEscola, Significados e Gran Cursos, sobre o uso dos porquês. FORA da prova: \"não vejo porquê/por que\", o plural \"porquês\" e as frases em que \"porque\" e \"por que\" cabem com sentidos diferentes.",
+ "aula": "por que, porque, por quê, porquê",
+ "livro": "POR QUE, PORQUE, POR QUÊ, PORQUÊ\nO som é quase o mesmo. A escrita muda conforme o trabalho que a palavra faz na frase.\n1. POR QUE (separado, sem acento): PERGUNTA. Vale \"por que motivo\".\n- Pergunta direta: \"Por que o trem parou?\"\n- Pergunta escondida, sem o sinal \"?\": \"Quero entender por que o trem parou.\" Também depois de \"não sei\", \"me explique\", \"descubra\".\n- Com a palavra \"motivo\" ou \"razão\" logo depois: \"por que razão\".\n- Quando vale \"pelo qual\", \"pela qual\": \"a ponte por que passamos\" (pela qual passamos).\n2. PORQUE (junto, sem acento): RESPONDE, dá a causa. Vale \"pois\" ou \"já que\".\n- \"O trem parou porque faltou energia.\"\n3. POR QUÊ (separado, com acento): é a pergunta no FIM, encostada no ponto ou no \"?\".\n- \"O trem parou por quê?\" \"Parou, e não sei por quê.\"\n- Também sozinha: \"Por quê?\"\n4. PORQUÊ (junto, com acento): é um NOME. Quer dizer \"o motivo\". Vem com \"o\", \"um\", \"do\", \"no\", \"seu\", \"esse\" ou \"algum\" na frente.\n- \"Não sei o porquê da parada.\" \"Tudo tem um porquê.\"\nCOMO NÃO ERRAR\n- Nem toda frase com \"?\" pede \"por que\". Em \"Você chora porque caiu?\", quem pergunta já diz a causa: vale \"já que\". É \"porque\", junto.\n- Nem toda pergunta tem \"?\". \"Me diga por que você veio\" pede um motivo: separado.\n- No fim da frase há dois possíveis. Sem \"o\" antes: \"não disse por quê\". Com \"o\" antes: \"não disse o porquê\".\nA ORDEM DE PENSAR\n1) Tem \"o\", \"um\", \"seu\", \"esse\", \"algum\" logo antes? PORQUÊ.\n2) Está no fim, encostado no ponto? POR QUÊ.\n3) Dá para trocar por \"pois\" ou \"já que\"? PORQUE.\n4) Dá para trocar por \"por que motivo\" ou \"pelo qual\"? POR QUE.",
+ "pedido": "Qual destas formas cabe no lugar de ___, na escrita correta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"porque_certo\": escreva UMA destas opções, igual está aqui: por que · porque · por quê · porquê.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "porque_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "porque_certo": {
+    "type": "string",
+    "enum": [
+     "por que",
+     "porque",
+     "por quê",
+     "porquê"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "a rua ___ passei estava alagada.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "sumiu uma caixa do depósito e é preciso descobrir ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "o senhor quer devolver a cadeira ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "tanta tristeza ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "só voltei ___ esqueci a carteira.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "___ será que o pão não cresceu?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ele largou o violão ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "a calçada está molhada ___ choveu de madrugada.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "apague o fogo ___ a água já ferveu.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "fale baixo ___ o bebê dormiu.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "me conte o ___ de tanta alegria.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "gosto dela ___ sempre diz a verdade.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "vocês venderam a casa ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "me explica ___ o ingresso ficou mais caro.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "estou cansado ___ não dormi nada.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "___ você não senta um pouco?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "não é ___ está barato que eu vou levar.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "você sabe ___ o elevador parou?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "desconheço o ___ da mudança de horário.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "ninguém me disse o ___ da demora.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "mudaram a data da prova ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "___ a luz da cozinha está acesa?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "esse ___ não me convenceu.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "estou pensando no ___ daquela resposta.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "há um ___ para essa porta ficar trancada.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "quero entender o ___ dessa briga.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "ele recusou o convite, mas não explicou ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "não fui à aula ___ estava com febre.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "ela mudou de opinião; só não contou ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "mas ___ tanta pressa hoje?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "e ___ não fazemos uma festa surpresa?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ele chegou atrasado ___ perdeu o ônibus?",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "“Por que vocês pararam?” “___ acabou a gasolina.”",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "ficou bravo de repente, e eu queria saber o ___.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "recusou a oferta e não disse o ___.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "trocar de escola agora, ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "comprei outro guarda-chuva ___ o primeiro quebrou.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "descubra ___ o gato não quer comer.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "o ___ do atraso foi a neblina.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "deve existir algum ___ para o silêncio dela.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "não faço ideia de ___ ela mudou de penteado.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ninguém descobriu ainda ___ o muro rachou.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "gostei mais deste, nem sei dizer ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "ela saiu chorando e ninguém sabe ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "nesta casa, cada regra tem o seu ___.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "a senhora vai devolver a blusa ___ ficou apertada?",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "você não veio ontem, ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "fechei a janela ___ entrava muito vento.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "está tão calado hoje, ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "afinal, ___ eles brigaram?",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ela vive perguntando ___ o céu é azul.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "“Não quero ir ao cinema.” “___?”",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "o caminho ___ viemos é mais curto.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "a festa acabou cedo ___ os vizinhos reclamaram.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "você está triste ___ ele viajou?",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "leve um casaco ___ vai esfriar.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "a máquina travou e eu não sei ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "o menino ri sozinho e não diz ___.",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "ele nunca revelou o ___ do apelido.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "o motor esquenta demais. Você imagina ___?",
+   "gabarito": {
+    "porque_certo": "por quê"
+   }
+  },
+  {
+   "frase": "não sei ___ motivo a porta não abre.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "diga ___ razão o senhor quer trocar de quarto.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ela explicou o ___ de ter saído cedo.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "o enfermeiro explicou o ___ do jejum.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "falta descobrir o ___ do barulho no teto.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  },
+  {
+   "frase": "eu me pergunto ___ ninguém varre essa calçada.",
+   "gabarito": {
+    "porque_certo": "por que"
+   }
+  },
+  {
+   "frase": "ela sorriu ___ ganhou flores.",
+   "gabarito": {
+    "porque_certo": "porque"
+   }
+  },
+  {
+   "frase": "o ___ da escolha só ela conhece.",
+   "gabarito": {
+    "porque_certo": "porquê"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 82
+}

@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas procuradas: RAE, Diccionario panhispánico de dudas, \"agua\", \"el\", \"género\", \"lente\", \"gente\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova, por aceitarem os dois gêneros ou variarem por país: mar, azúcar, sartén, radio, \"un/una aula\" e \"la lente / el lente\" no singular (e \"las lentes\"): só se cobra \"los lentes\" com o sentido de óculos.",
+ "aula": "o gênero e a concordância (espanhol)",
+ "livro": "O GÊNERO E A CONCORDÂNCIA\nTodo nome em espanhol é masculino (el, un, los, unos) ou feminino (la, una, las, unas). O que fala dele combina com ele: \"el muro alto\", \"las torres altas\".\nO GÊNERO QUE ENGANA O BRASILEIRO\n- FEMININAS em espanhol: nariz, leche, sal, miel, crema, señal, costumbre, legumbre, cumbre.\n- MASCULINAS em espanhol: puente, color, dolor, árbol, origen, reloj, e todas as em -aje: viaje, mensaje, equipaje, paisaje, garaje.\n- Terminam em A e são MASCULINAS: día, mapa, planeta, problema, tema, sistema, programa, idioma, clima.\n- Terminam em O e são FEMININAS: mano, foto, moto.\n- As outras em -a quase sempre são femininas: pesadilla, computadora, tijera.\nO CASO DE \"EL AGUA\"\n\"Agua\" é FEMININA. Só troca o artigo: \"la\" vira \"el\" (e \"una\" costuma virar \"un\") quando vem colado antes de A com força (agua, águila, aula, ala, hacha, hambre). O resto fica feminino:\n- \"el alma buena\", \"esta alma\", \"toda el alma\", \"mucha alma\". No plural volta \"las\": \"las almas buenas\".\n- Se a força não está no primeiro A, nada muda: \"la abeja\" (a força está em BE); assim também la arena, la almohada, la harina.\nÓCULOS\n- \"Los lentes\" e \"los anteojos\" (óculos) são masculinos e plurais, mesmo sendo um par só: \"tus anteojos limpios\", nunca \"el lentes\".\nO VERBO TAMBÉM COMBINA\n- \"La gente\" é uma só: \"la gente canta\". Nunca \"la gente cantan\".\n- Gustar, doler e faltar combinam com a COISA que vem depois: \"me gusta el pan\", \"me gustan los panes\"; \"le duele un diente\", \"le duelen dos dientes\".\n- Masculino e feminino juntos: masculino plural. \"Un gato y dos gatas dormidos.\" Só femininas: feminino plural.\nORDEM PARA PENSAR\n1. Ache o nome. É masculino ou feminino EM ESPANHOL? É um ou são vários?\n2. Confira o artigo. Se for \"el\", veja se é um caso como \"el agua\".\n3. Confira o adjetivo: a terminação combina com o nome?\n4. Confira o verbo. A frase certa é a única em que tudo combina.",
+ "pedido": "Só uma das três frases está escrita certa. Qual?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"frase_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "frase_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "frase_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) las gente del barrio es amable\n2) la gente del barrio es amable\n3) la gente del barrio son amables",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) vimos el águila blanco\n2) vimos la águila blanca\n3) vimos el águila blanca",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ese lentes es caro\n2) esos lentes son caras\n3) esos lentes son caros",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) pintaron los aulas nuevos\n2) pintaron las aulas nuevas\n3) pintaron las aulas nuevos",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) se acabó la harina blanca\n2) se acabó el harina blanca\n3) se acabó el harina blanco",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) tenemos un problema seria\n2) tenemos un problema serio\n3) tenemos una problema seria",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) la maestra y la directora están ocupadas\n2) la maestra y la directora están ocupados\n3) la maestra y la directora está ocupada",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) quiero el almohada blanda\n2) quiero el almohada blando\n3) quiero la almohada blanda",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) levantá la mano derecho\n2) levantá la mano derecha\n3) levantá el mano derecho",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) le quedan bien las anteojos redondas\n2) le quedan bien los anteojos redondos\n3) le queda bien el anteojos redondo",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) la planeta es redonda\n2) el planeta es redonda\n3) el planeta es redondo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) el equipaje quedó mojado\n2) la equipaje quedó mojada\n3) el equipaje quedó mojada",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) el arena está mojada\n2) la arena está mojada\n3) el arena está mojado",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) elegí una tema nueva\n2) elegí un tema nueva\n3) elegí un tema nuevo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) ¡qué paisajes tan hermosas!\n2) ¡qué paisaje tan hermoso!\n3) ¡qué paisaje tan hermosa!",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) estos pantalones son largos\n2) estos pantalones son largo\n3) estos pantalones son largas",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) la leche está frío\n2) la leche está fría\n3) el leche está frío",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) la casa tiene un garaje pequeña\n2) la casa tiene un garaje pequeño\n3) la casa tiene una garaje pequeña",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) la agua de la canilla está helada\n2) el agua de la canilla está helado\n3) el agua de la canilla está helada",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) me hizo una señal claro\n2) me hizo un señal claro\n3) me hizo una señal clara",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) cortaron el árbol seca\n2) cortaron el árbol seco\n3) cortaron la árbol seca",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) a mi tía le gustan las novelas\n2) a mi tía le gusta las novelas\n3) a mi tía le gustan la novela",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) encontré un foto antiguo\n2) encontré una foto antiguo\n3) encontré una foto antigua",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) los relojes antiguas\n2) los relojes antiguos\n3) las relojes antiguas",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) compré una miel muy puro\n2) compré una miel muy pura\n3) compré un miel muy puro",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) colgó el mapa vieja\n2) colgó la mapa vieja\n3) colgó el mapa viejo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) guardá el hacha afilada\n2) guardá el hacha afilado\n3) guardá la hacha afilada",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) los aguas del lago son oscuras\n2) las aguas del lago son oscuras\n3) los aguas del lago son oscuros",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) es un sistema complicado\n2) es un sistema complicada\n3) es una sistema complicada",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) se me congeló la nariz\n2) se me congeló el nariz\n3) se me congelaron la nariz",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) mi hermano y mi hermana está cansado\n2) mi hermano y mi hermana están cansadas\n3) mi hermano y mi hermana están cansados",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) había poca agua en el tanque\n2) había poco agua en el tanque\n3) había pocos agua en el tanque",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) me duelen los pies\n2) me duele los pies\n3) me duelen el pie",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) siento un dolor aguda\n2) siento una dolor aguda\n3) siento un dolor agudo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) pasame la sal fina\n2) pasame la sal fino\n3) pasame el sal fino",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) el aula quedó vacía\n2) el aula quedó vacío\n3) la aula quedó vacía",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) los chicos tienen muchos hambre\n2) los chicos tienen mucho hambre\n3) los chicos tienen mucha hambre",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) no encuentro mis lentes nuevos\n2) no encuentro mi lentes nuevo\n3) no encuentro mis lentes nuevo",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) la gente está contenta\n2) la gente están contenta\n3) la gente están contentos",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) la crema quedó espeso\n2) el crema quedó espeso\n3) la crema quedó espesa",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) compraron una computadora nuevo\n2) compraron una computadora nueva\n3) compraron un computadora nuevo",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) los tijeras están afilados\n2) las tijeras están afiladas\n3) las tijeras están afilada",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) cruzamos la puente nueva\n2) cruzamos el puente nueva\n3) cruzamos el puente nuevo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) prefiero el color oscuro\n2) prefiero el color oscura\n3) prefiero la color oscura",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) las blusas verde son baratas\n2) las blusas verdes son baratos\n3) las blusas verdes son baratas",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) esa legumbre está cocida\n2) ese legumbre está cocido\n3) esa legumbre está cocido",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) tuve una pesadilla larga\n2) tuve una pesadilla largo\n3) tuve un pesadilla largo",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) me gusta los perros\n2) me gusto los perros\n3) me gustan los perros",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) el tío y las sobrinas llegó juntos\n2) el tío y las sobrinas llegaron juntos\n3) el tío y las sobrinas llegaron juntas",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) es una costumbre antiguo\n2) es una costumbre antigua\n3) es un costumbre antiguo",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) esta agua está limpia\n2) este agua está limpio\n3) este agua está limpia",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) la moto roja es mía\n2) el moto rojo es mío\n3) la moto rojo es mía",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) el origen es desconocido\n2) el origen es desconocida\n3) la origen es desconocida",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) el pájaro tiene el ala roto\n2) el pájaro tiene el ala rota\n3) el pájaro tiene la ala rota",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) vimos una programa divertida\n2) vimos un programa divertida\n3) vimos un programa divertido",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) se volcó toda la agua\n2) se volcó todo el agua\n3) se volcó toda el agua",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) me dejó un mensaje larguísimo\n2) me dejó una mensaje larguísima\n3) me dejó un mensaje larguísima",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) nos gustan el helado de coco\n2) nos gusta el helado de coco\n3) nos gustamos el helado de coco",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) pasamos unas días lindas\n2) pasamos unos días lindos\n3) pasamos unos días lindas",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) llegaron unos cartas\n2) llegaron unas cartas\n3) llegó unas cartas",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  },
+  {
+   "frase": "1) falta dos sillas\n2) faltan dos silla\n3) faltan dos sillas",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) hablan un idioma raro\n2) hablan un idioma rara\n3) hablan una idioma rara",
+   "gabarito": {
+    "frase_certa": "1"
+   }
+  },
+  {
+   "frase": "1) el clima está húmeda\n2) la clima está húmeda\n3) el clima está húmedo",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) fue un viaje corta\n2) fue una viaje corta\n3) fue un viaje corto",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) perdí unos anteojos dorado\n2) perdí un anteojos dorado\n3) perdí unos anteojos dorados",
+   "gabarito": {
+    "frase_certa": "3"
+   }
+  },
+  {
+   "frase": "1) se me cayeron los lentes negras\n2) se me cayeron los lentes negros\n3) se me cayó el lentes negro",
+   "gabarito": {
+    "frase_certa": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 96
+}

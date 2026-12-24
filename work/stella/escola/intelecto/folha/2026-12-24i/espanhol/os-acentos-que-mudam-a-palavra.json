@@ -1,0 +1,434 @@
+{
+ "_sobre": "Páginas procuradas: RAE, Ortografía, \"La tilde diacrítica\"; Diccionario panhispánico de dudas, \"tilde\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova: solo/sólo e este/éste (a regra mudou e ainda se discute), aun/aún, porque/por qué, e \"no tengo que/qué comer\", que aceita os dois.",
+ "aula": "os acentos que mudam a palavra (espanhol)",
+ "livro": "OS ACENTOS QUE MUDAM A PALAVRA\nEm espanhol, alguns pares soam igual ou quase igual e só o acento (a \"tilde\") separa um do outro. Não é enfeite: muda o sentido.\nOS PARES CURTOS (primeiro COM acento, depois SEM)\n- tú (a pessoa: \"tú sabes\"); tu (de quem é: \"tu gorra\").\n- él (a pessoa: \"él duerme\"); el (o artigo: \"el sol\").\n- mí (depois de a, de, para, por: \"es para mí\"); mi (de quem é: \"mi gorra\").\n- sí (afirma: \"sí, quiero\"); si (condição ou dúvida: \"si podés, vení\").\n- sé (de saber: \"yo sé\"); se (\"se cayó\", \"se vende\").\n- té (a bebida); te (\"te vi\").\n- dé (de dar: \"ojalá me dé permiso\"); de (\"pan de maíz\").\n- más (quantidade, o contrário de menos: \"más pan\"). Sem acento, \"mas\" quer dizer \"porém\" e é raro.\n- \"Ti\" NUNCA leva acento: \"a ti\", \"para ti\".\nAS PALAVRAS DE PERGUNTA\nQué, cómo, dónde, cuándo, quién, cuánto levam acento quando PERGUNTAM ou EXCLAMAM:\n- na pergunta: \"¿Qué comiste?\"\n- na exclamação: \"¡Cuánto pesa!\"\n- na pergunta escondida, sem sinal, depois de saber, preguntar, explicar, averiguar: \"no sabe dónde está\", \"preguntale qué quiere\".\nSEM acento, elas só LIGAM duas partes:\n- \"dijo que venía\", \"la calle donde vivo\", \"fuerte como un toro\", \"cuando salga el sol, vamos\", \"la mujer a quien saludé\".\n- \"como\" no começo também pode dar a causa: \"como llovía, no fui\".\nCOMO NÃO ERRAR\n- O sinal ¿? não basta. Em \"¿Creés que viene?\" a pergunta é sobre crer; \"que\" só liga: sem acento.\n- TÚ ou TU: vem um nome de coisa logo depois (\"tu mesa\")? Sem acento.\n- ÉL ou EL: dá para trocar por \"ella\"? Com acento.\n- MÍ ou MI: vem o nome de uma coisa ou de um parente logo depois? Sem acento.\nORDEM PARA PENSAR\n1. Leia a frase inteira e veja o trabalho da palavra que falta.\n2. É a pessoa (tú, él, mí), a resposta \"sim\", saber, a bebida, quantidade (más), dar, ou uma pergunta de verdade (clara ou escondida)? Com acento.\n3. Diz de quem é, é artigo, é condição, ou só liga? Sem acento.",
+ "pedido": "No lugar de ___ entra uma das duas palavras do parêntese. É a que tem acento ou a que não tem?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tilde\": escreva UMA destas opções, igual está aqui: com acento · sem acento.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tilde",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tilde": {
+    "type": "string",
+    "enum": [
+     "com acento",
+     "sem acento"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "avisame ___ llegues a tu casa (cuando / cuándo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "la muchacha con ___ hablé es su prima (quien / quién)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "se rieron de ___ por el sombrero (mi / mí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "no sé ___ traer abrigo (si / sí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "a ___ te queda bien el verde (ti / tí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "te ayudo ___ me esperás un ratito (si / sí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "¿querés ___ te acompañe? (que / qué)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "poné un poco ___ de sal (mas / más)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ estaba cansada, me acosté temprano (como / cómo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "¿hay alguna carta para ___? (mi / mí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ duele mucho la muela? (te / té)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "—¿venís mañana? —___, a las nueve (si / sí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¡___ lindo jardín! (que / qué)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "me dijo que ___, que acepta la invitación (si / sí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿pensás ___ está bien así? (que / qué)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "fui al cine con ___ y con su hermana (el / él)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "me encanta ___ peinado nuevo (tu / tú)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "mi hijo nada ___ un pez (como / cómo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "perdí ___ billetera en el colectivo (mi / mí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "¿___ cuesta el pasaje? (cuanto / cuánto)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ traje unas empanadas (te / té)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "esta es la plaza ___ nos conocimos (donde / dónde)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "dejalo ___ estaba antes (como / cómo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "___ hermana menor baila muy bien (mi / mí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "el nene ___ lastimó la rodilla (se / sé)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "vengo ___ la casa de mi madrina (de / dé)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "___ y yo hicimos la tarea juntos (tu / tú)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ terminó la película, todos aplaudieron (cuando / cuándo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "¿querés un ___ de manzanilla? (te / té)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "nadie sabe ___ vive ese señor (donde / dónde)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿a ___ le toca lavar los platos? (quien / quién)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ hora es? (que / qué)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "cerrá ___ portón antes de salir (el / él)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "yo ___ dónde esconden los caramelos (se / sé)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ prefiere el café sin azúcar (el / él)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "el libro ___ me prestaste es buenísimo (que / qué)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "el vaso es ___ vidrio (de / dé)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "la bicicleta roja es de ___ (el / él)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "no ___ nadar, me quedo en la orilla (se / sé)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "no sé ___ ponerme para la cena (que / qué)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "no le ___ chocolate al perro, señora (de / dé)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ se prende esta radio? (como / cómo)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ dejaste las llaves? (donde / dónde)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "espero que el doctor me ___ el alta (de / dé)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "explicame ___ llegaste tan rápido (como / cómo)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿dónde queda ___ correo? (el / él)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "es más alto ___ su papá (que / qué)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "¡___ creció tu hijo! (como / cómo)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "parece ___ va a llover (que / qué)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "acá ___ habla guaraní y español (se / sé)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "claro que ___, contá conmigo (si / sí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ era chica, vivía en el campo (cuando / cuándo)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "me preguntaron ___ había roto el jarrón (quien / quién)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ también vas al partido? (tu / tú)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "a ___ me gusta la lluvia (mi / mí)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ empieza el curso? (cuando / cuándo)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "guardá ___ paraguas, ya no llueve (tu / tú)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "hoy hace ___ frío que ayer (mas / más)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ llueve, nos quedamos en casa (si / sí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "averiguá ___ sale el último ómnibus (cuando / cuándo)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "___ vecino de arriba toca la guitarra (el / él)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "el pueblo ___ nació mi abuelo cambió mucho (donde / dónde)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "la abuela toma ___ a las cinco (te / té)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "creo que ___ cantas mejor que nadie (tu / tú)",
+   "gabarito": {
+    "tilde": "com acento"
+   }
+  },
+  {
+   "frase": "¿___ perro muerde? (tu / tú)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  },
+  {
+   "frase": "este dibujo es para ___, espero que te guste (ti / tí)",
+   "gabarito": {
+    "tilde": "sem acento"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 93
+}
