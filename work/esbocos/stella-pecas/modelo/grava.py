@@ -1,6 +1,6 @@
 """A GRAVACAO UNICA (dono 22/12 23:02: "uma gravacao so... nao precisariamos mais do motor"). O Kimodo (NVIDIA, codigo Apache-2.0, pesos NVIDIA Open Model) devolve o esqueleto se mexendo; aqui se guarda so ele.
 Sem frase escrita: o pedido e o CAMINHO no chao e para onde o corpo aponta. (Com frase, precisa do leitor de texto, que e da Meta e pede o aceite do dono.)
-   python3 grava.py reto|curva|oi saida.npz [semente]"""
+   python3 grava.py reto|curva|corre|oi saida.npz [semente]"""
 import sys, math, os, numpy as np, torch
 os.environ['CHECKPOINT_DIR'] = '/home/claude/ferramentas/kimodo/pesos-por-nome'
 if not hasattr(torch.jit, 'script'): torch.jit.script = lambda f=None, *a, **k: f if f else (lambda g: g)   # o torch novo ja nao tem
@@ -14,7 +14,7 @@ class Vazio:   # o leitor de texto, quando nao ha frase
 def caminho(trechos):   # (segundos, metros por segundo, graus que vira) -> onde esta e para onde aponta em cada quadro, arrancando e freando com suavidade
     v = np.concatenate([np.full(int(s * FPS), float(m)) for s, m, g in trechos]); w = np.concatenate([np.full(int(s * FPS), math.radians(g) / s) for s, m, g in trechos]); k = np.hanning(21); k /= k.sum(); f = lambda q: np.convolve(np.pad(q, 10, mode='edge'), k, 'valid'); v, w = f(v), f(w); a = np.cumsum(w) / FPS; a -= a[0]
     return np.stack([np.cumsum(v * np.sin(a)), np.cumsum(v * np.cos(a))], 1) / FPS, a
-FALAS = dict(reto=[(.8, 0, 0), (3.4, .95, 0), (1.8, 0, 0)], curva=[(.7, 0, 0), (2.6, 1.0, 0), (1.6, .85, 75), (2.0, 1.0, 0), (1.6, 0, 0)])
+FALAS = dict(corre=[(.5, 0, 0), (3.4, 2.9, 0), (1.4, 0, 0)], reto=[(.8, 0, 0), (3.4, .95, 0), (1.8, 0, 0)], curva=[(.7, 0, 0), (2.6, 1.0, 0), (1.6, .85, 75), (2.0, 1.0, 0), (1.6, 0, 0)])
 def giro(eixo, g): eixo = eixo / np.linalg.norm(eixo); K = np.array([[0, -eixo[2], eixo[1]], [eixo[2], 0, -eixo[0]], [-eixo[1], eixo[0], 0]]); return np.eye(3) + math.sin(g) * K + (1 - math.cos(g)) * K @ K
 def leva_a(a, b): a, b = a / np.linalg.norm(a), b / np.linalg.norm(b); v = np.cross(a, b); return giro(v, math.atan2(np.linalg.norm(v), a @ b)) if np.linalg.norm(v) > 1e-6 else np.eye(3)
 def braco(G, P, pai, braco_, ante, frente):   # poe o braco esquerdo numa pose: para onde vai o osso de cima, o de baixo, e para onde olha a palma. Devolve os giros de todas as juntas
