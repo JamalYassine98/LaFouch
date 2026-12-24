@@ -98,6 +98,13 @@ def a_vez(para=None, log=print):
         except OSError: pass
 
 
+def faz_de(materia, faz):
+    """a cena da matéria (dono 24/12 20:38: nas contas, "a animação onde ela usa a calculadora dela"): a aula e a prova de uma matéria que diz "faz: contas" no
+    MATERIA.txt são contadas à tela com a cena dela, e não com a de escrever. Matéria nova escolhe a sua na mesma linha."""
+    L = [l[4:].strip() for l in diz_a_materia(str(materia or '')).split('\n') if l.startswith('faz:')]
+    return L[0] if L and L[0] in FAZ and faz in ('aula', 'prova') else faz
+
+
 def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o último passo contado, no PC
 
 
@@ -368,7 +375,7 @@ class Aula:
     correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
 
     def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {pedido: o que a aula pergunta, nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
-        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'cad': caderno_de(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
+        faz = faz_de(materia, faz); self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'cad': caderno_de(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
         self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
