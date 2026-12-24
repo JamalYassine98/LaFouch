@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Stella: as acoes no quarto (janela, painel, planta, livros, cadeira, cama)",
+ "arquivos": [
+  "work/esbocos/stella-pecas/modelo/oficina/viva.js"
+ ],
  "ultimas": [
   {
    "t": 1798075996.7610462,

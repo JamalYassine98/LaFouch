@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: as acoes no quarto (janela, painel, planta, livros, cadeira, cama) | work/esbocos/stella-pecas/modelo/oficina/viva.js |
 
 ## Fila
 
