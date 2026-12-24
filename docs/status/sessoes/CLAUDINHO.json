@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: quarto inteiro na placa (fps), rosto, saia, lapis, cadeira na mao",
- "arquivos": [
-  "work/esbocos/stella-pecas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798080305.1227903,
+   "r": "Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono"
+  },
   {
    "t": 1798079162.6556408,
    "r": "Stella na Oficina: a profundidade decidida ponto por ponto pelas caixas dos moveis"
@@ -40,10 +42,6 @@
   {
    "t": 1798067032.3884037,
    "r": "Stella: hitbox do cabelo e da saia na Oficina; próximo: pernas e pés"
-  },
-  {
-   "t": 1798065930.226953,
-   "r": "Stella: aprovada da cintura para cima (dono 19:43); saia mais firme na Oficina; depois, pernas e pés"
   }
  ],
  "bateria": {
