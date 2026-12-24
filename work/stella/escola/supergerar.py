@@ -379,6 +379,42 @@ def _carrega():
         if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
     return rows
 
+# A PROVA DAS FERRAMENTAS (dono 24/12 16:40): as perguntas saem do registro de cada uma (cerebro/fonte/ferramentas-ensino.json), com a lista de HOJE
+# na mesa — ferramenta nova entra na prova sozinha. E as que AINDA NÃO EXISTEM, que o livro nunca cita: se ela usa certo uma ferramenta que nunca viu,
+# só lendo a linha dela, vai saber usar as próximas.
+LISTA_DE_HOJE = '{AS FERRAMENTAS DE HOJE}'   # nas perguntas de uma aula: troca-se pela lista na hora da prova (treina.aula) — uma lista colada envelhece
+AINDA_NAO_EXISTEM = {
+    'clima': ('a previsão do tempo na cidade, hoje e nos próximos dias', 'a temperatura do computador; comentário sobre o calor não é pergunta',
+              ['vai chover amanhã?', 'preciso levar guarda-chuva hoje?'], [['que calor horrível fez ontem', 'falar'], ['escreve um aviso para os clientes dizendo que fechamos por causa da chuva', 'subir']]),
+    'agenda': ('os compromissos que o dono já marcou: o dia, a hora e com quem', 'marca, muda nem apaga compromisso',
+               ['que horas é a minha reunião de sexta?', '¿qué tengo marcado para mañana?'], [['marca uma reunião com o fornecedor na terça', 'subir'], ['reunião demais cansa a gente', 'falar']]),
+    'cotacao': ('quanto valem o dólar e o real em guaranis AGORA', 'faz a troca nem adivinha a cotação de amanhã',
+                ['a quanto está o dólar?', 'quantos guaranis dá um real hoje?'], [['troca cem dólares para mim', 'subir'], ['o dólar não para de subir, que coisa', 'falar']]),
+    'toca_musica': ('TOCAR ou PARAR a música da caixa de som da loja', 'compõe, grava nem baixa música',
+                    ['põe uma música tranquila na loja', 'corta o som um minuto'], [['compõe uma música para a loja', 'subir'], ['adorei a música que tocou de manhã', 'falar']]),
+    'imprime_etiqueta': ('IMPRIMIR a etiqueta de uma peça que já está no estoque', 'muda o preço nem cadastra peça',
+                         ['imprime a etiqueta do aviador preto', 'preciso da etiqueta dessa peça no papel'], [['baixa o preço da etiqueta do aviador', 'subir'], ['e se as etiquetas fossem douradas?', 'falar']])}
+
+
+def gerar_ferramentas(so=None):
+    """as perguntas da prova das ferramentas → [{frase, gabarito, o_que_olhar, de: a ferramenta}]; so = só as destas"""
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas as F
+    P = []
+    def mesa(de, fala, certo, mais=''):
+        g = {'falar': {'ferramenta': ''}, 'subir': {'ferramenta': '', 'tipo': 'subir'}}.get(certo) or ({'ferramenta': '', 'tipo': 'subir'} if F.da_sessao(certo) else {'ferramenta': certo})   # a que a sessão roda: ela sobe
+        P.append({'frase': 'QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s%s\n\nCONVERSA:\ndono: %s\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.' % (LISTA_DE_HOJE, mais, fala),
+                  'gabarito': g, 'o_que_olhar': {'falar': 'só responder', 'subir': 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
+    for n in F.FERRAMENTAS:
+        if so and n not in so: continue
+        for f in F.ensino(n).get('usa') or []: mesa(n, f, n)
+        for f, c in F.ensino(n).get('nao_usa') or []: mesa(n, f, c)
+    for n, (faz, nao, usa, nao_usa) in AINDA_NAO_EXISTEM.items():
+        if so and n not in so: continue
+        linha = '\n"%s" = %s · NÃO FAZ: %s' % (n, faz, nao)
+        for f, c in [[f, n] for f in usa] + nao_usa: mesa(n + ' (ainda não existe)', f, c, linha)
+    return P
+
+
 def gerar_montar(n, provas=(), semente=1, dificil=False):
     R = random.Random(semente); rows = _carrega(); visto = set(); saida = []
     norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}

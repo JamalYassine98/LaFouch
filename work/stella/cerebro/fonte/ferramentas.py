@@ -334,6 +334,18 @@ FERRAMENTAS = {
     'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
 }
 
+_ENSINO = [None, {}]   # (quando o arquivo mudou, o que ele diz)
+
+
+def ensino(nome=None):
+    """O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: "futuras ferramentas… ela tem que já ir se adaptando sempre"): fonte/ferramentas-ensino.json,
+    um registro por ferramenta — o que ela NÃO faz (vai na linha que ele lê, em lista()), as falas que a pedem e as parecidas que não (a prova:
+    escola/entrada.prova_ferramentas) e como a Central conta. Ferramenta nova = a linha em FERRAMENTAS + o registro dela lá: nada mais muda."""
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ferramentas-ensino.json'); m = os.path.getmtime(p)
+    if _ENSINO[0] != m: _ENSINO[:] = m, {k: v for k, v in json.load(open(p, encoding='utf-8')).items() if k != '_sobre'}
+    return _ENSINO[1] if nome is None else _ENSINO[1].get(nome) or {}
+
+
 FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
@@ -348,10 +360,10 @@ def viva(nome, robo='argus', busca=''):
     except Exception: return None
 
 
-def lista(entre='; '):
+def lista(entre='; ', nao=False):   # nao = com o que cada uma NÃO faz (só a prova da aula 12 o pede; passou, vira o de sempre)
     """a frase das ferramentas para a pergunta: TODAS, sempre (dono 15/12). entre = o que separa uma da outra (a ficha do robô que a
     bibliotecária leva ao Intelecto traz cada ferramenta na sua linha: bibliotecaria.quem_responde)."""
-    return entre.join('"%s" = %s' % (n, f[0]) for n, f in FERRAMENTAS.items())
+    return entre.join('"%s" = %s%s' % (n, f[0], ' · NÃO FAZ: ' + ensino(n)['nao'] if nao and ensino(n).get('nao') else '') for n, f in FERRAMENTAS.items())
 
 
 def da_sessao(nome):

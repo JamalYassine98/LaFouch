@@ -1,0 +1,430 @@
+{
+ "_sobre": "O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: ferramenta nova, ela já vai se adaptando). A lista é a de ferramentas.py; aqui, por ferramenta: \"nao\" = o que ela NÃO faz (vai na linha que a Stella lê em toda conversa) · \"usa\" = falas que a pedem · \"nao_usa\" = falas parecidas que não, com o certo: \"falar\" (só responder), \"subir\" (nenhuma faz: quem pensa faz) ou o nome de outra · \"fez\" = como a Central conta. A prova das ferramentas sai daqui (escola/entrada.py ferramentas); as falas da prova nunca vão ao livro. Ferramenta nova sem estes quatro não passa na prova do código (provas/prova_ferramentas.py).",
+ "onde_estou": {
+  "fez": "Viu onde está",
+  "nao": "o que você está fazendo (andamento) nem o que mudou no projeto (mudou_hoje)",
+  "usa": [
+   "você tá no PC ou na nuvem agora?",
+   "qual versão sua está rodando?",
+   "desde que horas você está ligada aí?",
+   "¿estás en la nube o en la computadora?"
+  ],
+  "nao_usa": [
+   [
+    "onde fica o botão de vender?",
+    "botao"
+   ],
+   [
+    "onde nós paramos ontem naquela conversa sobre a vida?",
+    "falar"
+   ],
+   [
+    "muda você para a nuvem",
+    "subir"
+   ]
+  ]
+ },
+ "memoria": {
+  "fez": "Consultou a memória",
+  "nao": "escreve, resume nem junta nada: só ACHA o que já está escrito; o que o PC fez é do andamento",
+  "usa": [
+   "o que eu decidi sobre a cor do botão principal?",
+   "eu já aprovei o cupom de aniversário?",
+   "quais são as regras da casa para o design?",
+   "¿qué había decidido yo sobre los precios?"
+  ],
+  "nao_usa": [
+   [
+    "faz um texto com tudo o que eu já decidi",
+    "subir"
+   ],
+   [
+    "você tem boa memória, viu",
+    "falar"
+   ],
+   [
+    "guarda num arquivo novo as minhas decisões de hoje",
+    "subir"
+   ]
+  ]
+ },
+ "girias": {
+  "fez": "Olhou as gírias",
+  "nao": "cria gíria, traduz texto nem ensina gramática",
+  "usa": [
+   "o que quer dizer tmj?",
+   "que significa \"blz\" quando o cliente escreve?",
+   "quais gírias você conhece?",
+   "¿qué quiere decir \"vlw\" en portugués?"
+  ],
+  "nao_usa": [
+   [
+    "inventa umas gírias novas para a loja",
+    "subir"
+   ],
+   [
+    "você fala cheia de gíria, achei engraçado",
+    "falar"
+   ],
+   [
+    "e se a gente usasse menos gíria com os clientes?",
+    "falar"
+   ]
+  ]
+ },
+ "casos": {
+  "fez": "Olhou o que já deu certo",
+  "nao": "resolve o caso de agora nem abre chamado: só conta os parecidos que já passaram",
+  "usa": [
+   "já aconteceu um problema parecido com esse antes?",
+   "o que deu errado da outra vez que mexemos nisso?",
+   "que lições você tirou dos últimos erros?"
+  ],
+  "nao_usa": [
+   [
+    "resolve esse erro do carrinho",
+    "subir"
+   ],
+   [
+    "errar faz parte, não se preocupe",
+    "falar"
+   ],
+   [
+    "escreve um manual com os erros que já tivemos",
+    "subir"
+   ]
+  ]
+ },
+ "andamento": {
+  "fez": "Olhou o andamento",
+  "nao": "começa, acelera nem cancela trabalho: só conta o que está rodando e como terminou",
+  "usa": [
+   "ainda falta muito para acabar o que está rodando?",
+   "como você foi na última prova?",
+   "aquele trabalho que eu mandei deu certo?",
+   "¿ya terminó lo que estabas haciendo?"
+  ],
+  "nao_usa": [
+   [
+    "cancela o trabalho que está rodando",
+    "subir"
+   ],
+   [
+    "você trabalhou bem hoje",
+    "falar"
+   ],
+   [
+    "faz um relatório do que rodou esta semana",
+    "subir"
+   ]
+  ]
+ },
+ "minha_vida": {
+  "fez": "Leu o próprio caderno",
+  "nao": "muda o caderno nem escolhe o que fazer agora: conta o que já foi vivido nele",
+  "usa": [
+   "o que você mais gosta de desenhar?",
+   "você tem algum passatempo?",
+   "o que costuma fazer quando está descansando?",
+   "¿cuál es tu pasatiempo favorito?"
+  ],
+  "nao_usa": [
+   [
+    "faz um desenho novo para mim",
+    "subir"
+   ],
+   [
+    "que tal você aprender a pintar?",
+    "falar"
+   ],
+   [
+    "apaga a última página do seu caderno",
+    "subir"
+   ]
+  ]
+ },
+ "mudou_hoje": {
+  "fez": "Viu o que mudou hoje",
+  "nao": "publica, desfaz nem explica como o código funciona",
+  "usa": [
+   "o que mudou no projeto hoje?",
+   "o que o Claudinho está fazendo agora?",
+   "o que foi enviado desde cedo?",
+   "¿qué novedades hubo hoy en el proyecto?"
+  ],
+  "nao_usa": [
+   [
+    "desfaz a última mudança do projeto",
+    "subir"
+   ],
+   [
+    "mudou tanta coisa hoje que estou até tonto",
+    "falar"
+   ],
+   [
+    "e se a gente mudasse menos coisa por dia?",
+    "falar"
+   ]
+  ]
+ },
+ "tela": {
+  "fez": "Olhou o que foi aprovado",
+  "nao": "abre a tela (maos), confere a de agora (confere_tela) nem muda a tela",
+  "usa": [
+   "quais botões a tela de Câmbio tem no que eu aprovei?",
+   "como ficou aprovada a tela de Clientes?",
+   "o que era para ter na tela de Dinheiro?",
+   "¿qué tiene la pantalla de Ventas aprobada?"
+  ],
+  "nao_usa": [
+   [
+    "abre a tela de Clientes",
+    "maos"
+   ],
+   [
+    "tira o título da tela de Dinheiro",
+    "subir"
+   ],
+   [
+    "a tela de Vendas ficou linda",
+    "falar"
+   ]
+  ]
+ },
+ "botao": {
+  "fez": "Olhou o que o botão faz",
+  "nao": "aperta o botão (maos) nem muda o botão",
+  "usa": [
+   "para que serve o botão Registrar troca?",
+   "o que acontece quando eu aperto Salvar?",
+   "o que o botão de compartilhar faz?",
+   "¿para qué sirve el botón de sumar?"
+  ],
+  "nao_usa": [
+   [
+    "aperta o botão Salvar",
+    "maos"
+   ],
+   [
+    "cria um botão de desfazer nas vendas",
+    "subir"
+   ],
+   [
+    "pinta o botão de vender de verde",
+    "subir"
+   ]
+  ]
+ },
+ "maos": {
+  "fez": "Mexeu no celular",
+  "nao": "muda, conserta, desenha, recorta nem apaga: não mexe no que a tela É, só abre, toca e fotografa",
+  "usa": [
+   "vai na tela de Clientes",
+   "toca em Vender",
+   "me mostra uma foto da tela de Câmbio",
+   "abrí la pantalla de Ajustes",
+   "volta para o Início"
+  ],
+  "nao_usa": [
+   [
+    "aumenta a letra da tela de Clientes",
+    "subir"
+   ],
+   [
+    "o botão Vender está desalinhado, arruma isso",
+    "subir"
+   ],
+   [
+    "aquela foto que você tirou me ajudou bastante",
+    "falar"
+   ],
+   [
+    "junta as duas fotos numa só",
+    "subir"
+   ]
+  ]
+ },
+ "estudar": {
+  "fez": "Foi estudar",
+  "nao": "prepara, escreve nem separa material, nem muda o jeito de estudar; e uma ideia sobre estudo não é ordem",
+  "usa": [
+   "pode ir estudar o que está na folha",
+   "começa os estudos aí",
+   "quero que você estude agora",
+   "andá a estudiar, por favor"
+  ],
+  "nao_usa": [
+   [
+    "escreve uma lição nova sobre vírgulas",
+    "subir"
+   ],
+   [
+    "acho que você estuda melhor de manhã, concorda?",
+    "falar"
+   ],
+   [
+    "você estudou muito esta semana, parabéns",
+    "falar"
+   ],
+   [
+    "organiza a folha por assunto antes de estudar",
+    "subir"
+   ]
+  ]
+ },
+ "parar_estudos": {
+  "fez": "Parou os estudos",
+  "nao": "apaga o que foi estudado nem tira aula da escola",
+  "usa": [
+   "pode parar os estudos por enquanto",
+   "interrompe o estudo, preciso da placa",
+   "dejá de estudiar un rato"
+  ],
+  "nao_usa": [
+   [
+    "apaga a aula de ontem da escola",
+    "subir"
+   ],
+   [
+    "não precisa parar por minha causa",
+    "falar"
+   ],
+   [
+    "por que você parou de estudar ontem?",
+    "andamento"
+   ]
+  ]
+ },
+ "confere_tela": {
+  "fez": "Conferiu a tela",
+  "nao": "conserta o que achou diferente nem escreve relatório; e saber como a tela foi aprovada é da ferramenta tela",
+  "usa": [
+   "vê se a tela de Peças está igual à que eu aprovei",
+   "confere a tela de Dinheiro para mim",
+   "checa se Clientes está como no retrato",
+   "controlá si la pantalla de Ventas está igual a la aprobada"
+  ],
+  "nao_usa": [
+   [
+    "corrige as diferenças da tela de Peças",
+    "subir"
+   ],
+   [
+    "você confere rápido, gostei",
+    "falar"
+   ],
+   [
+    "monta uma tabela com as diferenças das telas",
+    "subir"
+   ]
+  ]
+ },
+ "confere_app": {
+  "fez": "Foi conferir o app",
+  "nao": "conserta nem publica o app; uma tela só é da confere_tela",
+  "usa": [
+   "confere o app inteiro e me dá o selo",
+   "roda a conferência completa do app"
+  ],
+  "nao_usa": [
+   [
+    "confere só a tela de Ajustes",
+    "confere_tela"
+   ],
+   [
+    "o app está cada dia melhor",
+    "falar"
+   ]
+  ]
+ },
+ "confere_site": {
+  "fez": "Foi conferir o site",
+  "nao": "muda nem publica o site",
+  "usa": [
+   "confere o site todo e dá o selo",
+   "roda a conferência do site"
+  ],
+  "nao_usa": [
+   [
+    "o site ficou elegante",
+    "falar"
+   ],
+   [
+    "e se o site tivesse um fundo mais claro?",
+    "falar"
+   ]
+  ]
+ },
+ "esboco_montavel": {
+  "fez": "Foi fazer um esboço",
+  "nao": "muda o app de verdade",
+  "usa": [
+   "faz um esboço da tela de Clientes com a busca em cima",
+   "desenha como ficaria o Início sem o aviso"
+  ],
+  "nao_usa": [
+   [
+    "gostei do esboço de ontem",
+    "falar"
+   ],
+   [
+    "como ficou o esboço que eu aprovei para a tela de Câmbio?",
+    "tela"
+   ]
+  ]
+ },
+ "olho_com_motor": {
+  "fez": "Passou a um olho",
+  "nao": "conversa nem dá opinião",
+  "usa": [
+   "manda um olho trocar o texto do rodapé do site",
+   "põe alguém para refazer o cadastro de clientes"
+  ],
+  "nao_usa": [
+   [
+    "qual dos olhos você acha mais caprichoso?",
+    "falar"
+   ]
+  ]
+ },
+ "confere_parte": {
+  "fez": "Conferiu a parte",
+  "nao": "faz a parte",
+  "usa": [
+   "confere o que o olho Obra te devolveu"
+  ],
+  "nao_usa": [
+   [
+    "a Obra já devolveu a parte dela?",
+    "andamento"
+   ]
+  ]
+ },
+ "status": {
+  "fez": "Marcou no status",
+  "nao": "diz o que mudou hoje (mudou_hoje)",
+  "usa": [
+   "põe esse conserto na Fila",
+   "deixa um recado no status para o Claudinho"
+  ],
+  "nao_usa": [
+   [
+    "a fila do mercado estava enorme hoje",
+    "falar"
+   ]
+  ]
+ },
+ "bateria": {
+  "fez": "Mediu a bateria",
+  "nao": "mede a bateria do celular",
+  "usa": [
+   "mede o peso da conversa da sua sessão e renasce se precisar"
+  ],
+  "nao_usa": [
+   [
+    "a bateria do meu celular está acabando",
+    "falar"
+   ]
+  ]
+ }
+}
