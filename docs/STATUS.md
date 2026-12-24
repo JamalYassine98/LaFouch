@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: ela viva dentro do quarto (Oficina) | work/esbocos/stella-pecas/modelo/oficina/viva.js |
 
 ## Fila
 
