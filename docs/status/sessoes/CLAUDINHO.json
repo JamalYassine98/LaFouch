@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: ela viva dentro do quarto (Oficina)",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina/viva.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798075996.7610462,
+   "r": "Stella: viva dentro do quarto, pontas dos pés, saia mais calma; na Oficina, esperando o dono"
+  },
   {
    "t": 1798075152.3959923,
    "r": "Stella: tremor do cabelo parado resolvido"
@@ -40,10 +42,6 @@
   {
    "t": 1798063812.5641866,
    "r": "Stella: hitbox na forma dela e pose em T na Oficina (esperando o olho do dono)"
-  },
-  {
-   "t": 1798063109.7032406,
-   "r": "Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)"
   }
  ],
  "bateria": {
