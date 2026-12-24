@@ -15,3 +15,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24l: situações de atendimento: rosto e medida, visitantes, ritmo da conversa, pessoa mais velha, compra para outra pessoa, cupom, e quatro pacotes na língua que faltava.
 - 2026-12-24m: situações do dono: a loja, estoque, dinheiro do negócio, histórias de clientes, aparelhos, ideias, decisões, aprender, filmes e jogos, esporte, cozinha, casa, a língua e conduzir a conversa.
 - 2026-12-24n: situações: acessórios, receita, curiosidades de cliente, carro, viagem, bichos e plantas, tempo, família, amigos e rotina.
+- 2026-12-24o: situações: estados de ânimo, gentileza, ciência simples, lugares e povos, contas do dia a dia, brincadeiras, lembranças e compras.
