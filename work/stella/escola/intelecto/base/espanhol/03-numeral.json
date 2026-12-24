@@ -1,0 +1,555 @@
+{
+ "_sobre": "RASCUNHO escrito pelo professor na noite de 24/12: nenhuma prova feita ainda. FONTE escolhida: RAE/ASALE, Glosario de términos gramaticales (GTG) e Nueva gramática. FOI LIDO: nada do texto. A busca desta noite só devolveu títulos e endereços (nem resumo); as páginas não foram abertas. Ela só confirma que o verbete existe: https://www.rae.es/gtg/numeral, https://www.rae.es/gtg/cuantificador-numeral e https://www.rae.es/gramática/sintaxis/numerales-multiplicativos. A definição foi escrita com palavras próprias, do conhecimento do professor: CONFERIR no verbete antes de valer. DECIDIDO PELO PROFESSOR: número de duas palavras (cincuenta mil) = escrever as duas. FORA das provas: un/uno/una (artigo ou numeral, a fonte admite os dois), medio e mitad, números com \"y\" (treinta y dos), millón, docena, par, último, ambos, e \"primero\" que diz quando. Decidido com clareza no livro e cobrado na prova: muchos, pocos, varios e algunos NÃO são numerais (não dizem número exato); os ordinais contam como numerais, embora a RAE também os trate como adjetivos. Conferido depois, em 24/12 03:20, no que a busca mostrou do Glosario da RAE: adjetivo, adverbio, conjuncao, preposicao, numeral e pronome pessoal.",
+ "aula": "o numeral (espanhol)",
+ "livro": "EL NUMERAL\nEl numeral es la palabra que dice un número: cuántos son exactamente, qué lugar ocupan en el orden, cuántas veces es más grande o en cuántas partes se dividió.\nVea cada tipo en una frase:\n- cardinal (cuántos son): \"plantó doce árboles\": el numeral es \"doce\". \"hay cien sillas\": \"cien\".\n- cardinal de dos palabras: \"viven ahí sesenta mil personas\": escriba las dos, \"sesenta\" y \"mil\".\n- cardinal en la hora, la edad o la fecha: \"la misa es a las diez\": \"diez\". \"mi sobrino cumplió nueve\": \"nueve\".\n- cardinal sin sustantivo al lado: \"de esos platos, lavé cinco\": \"cinco\"; dice cuántos platos.\n- ordinal (qué lugar en el orden): \"vive en el segundo piso\": el numeral es \"segundo\". \"la cuarta calle es angosta\": \"cuarta\". Cambia con el sustantivo: primero, primera, primeros, primeras.\n- ordinal acortado: \"fue mi primer viaje\": \"primer\". \"el tercer día llovió\": \"tercer\". Primer y tercer también son numerales.\n- multiplicativo (cuántas veces): \"comió el doble\": el numeral es \"doble\". También triple y cuádruple.\n- fraccionario (qué parte): \"regó un tercio de la huerta\": el numeral es \"tercio\". \"la quinta parte\": \"quinta\".\n- dos en la misma frase: \"la segunda hija tiene dos perros\": \"segunda\" y \"dos\". Escriba los dos, en orden.\n- ninguno: \"el jardinero podó el rosal\": nadie cuenta ni ordena nada. \"el agua hierve\": tampoco.\nQUÉ NO ES NUMERAL\n- Las palabras de cantidad sin número exacto: muchos, pocos, varios, algunos, bastantes. En \"vinieron varios primos\" no se sabe cuántos: ningún numeral. En \"vinieron ocho primos\": \"ocho\".\n- El artículo (el, la, los, las, unos, unas). \"Un\" y \"una\" pueden ser artículo o número: esa duda no se pregunta en esta lección.\n- El sustantivo da nombre (árboles, piso). Cuidado con \"cuarto\": en \"barrió el cuarto\", \"cuarto\" es una habitación, es sustantivo; en \"el cuarto hijo\", dice el orden, es numeral.\n- El adjetivo dice cómo es la cosa (alto, viejo, lindo), no cuántas son.\n- Las palabras que dicen lo que alguien hace o cuándo lo hace (corrió, ayer) no son numerales.\nMÉTODO\nLea hasta el final y pregunte por cada palabra: ¿se puede escribir con una cifra? Doce es 12, tercero es 3.º, triple es 3 veces. Si se puede, es numeral. Si no se sabe el número, no lo es. No se olvide de los ordinales.",
+ "pedido": "¿Qué palabras de esta frase son numerales?\nEn \"numerais\": escriba solo las palabras que están escritas en la frase y son numerales, en el orden en que aparecen.\nSi la frase no tiene ningún numeral: deje \"numerais\" vacía y escriba en \"duvida\": no encontré numeral.\nSi no sabe decir si una palabra de la frase es numeral: escriba esa palabra en \"duvida\".\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "numerais",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "numerais": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "vendimos ocho armazones",
+   "gabarito": {
+    "numerais": [
+     "ocho"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta probó cinco modelos",
+   "gabarito": {
+    "numerais": [
+     "cinco"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero la tercera foto",
+   "gabarito": {
+    "numerais": [
+     "tercera"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llegaron muchos paquetes",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el primer cliente entró a las nueve",
+   "gabarito": {
+    "numerais": [
+     "primer",
+     "nueve"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pagó cincuenta mil guaraníes",
+   "gabarito": {
+    "numerais": [
+     "cincuenta",
+     "mil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tengo dos hijas",
+   "gabarito": {
+    "numerais": [
+     "dos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el local está en el cuarto piso",
+   "gabarito": {
+    "numerais": [
+     "cuarto"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostrame los diez más baratos",
+   "gabarito": {
+    "numerais": [
+     "diez"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la funda es de cuero",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "cuesta el doble",
+   "gabarito": {
+    "numerais": [
+     "doble"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "faltan tres tornillos",
+   "gabarito": {
+    "numerais": [
+     "tres"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos pediste seis estuches",
+   "gabarito": {
+    "numerais": [
+     "seis"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el segundo armazón me quedó mejor",
+   "gabarito": {
+    "numerais": [
+     "segundo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abrimos a las siete",
+   "gabarito": {
+    "numerais": [
+     "siete"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el técnico arregló la patilla",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "somos cuatro hermanos",
+   "gabarito": {
+    "numerais": [
+     "cuatro"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "es la quinta vez que llamo",
+   "gabarito": {
+    "numerais": [
+     "quinta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, sumá los veinte pagos",
+   "gabarito": {
+    "numerais": [
+     "veinte"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la garantía dura doce meses",
+   "gabarito": {
+    "numerais": [
+     "doce"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "algunos clientes volvieron",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "ganamos el triple este año",
+   "gabarito": {
+    "numerais": [
+     "triple"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella cumple quince el sábado",
+   "gabarito": {
+    "numerais": [
+     "quince"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la primera caja vino vacía",
+   "gabarito": {
+    "numerais": [
+     "primera"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me sobran cien guaraníes",
+   "gabarito": {
+    "numerais": [
+     "cien"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el flete sale treinta mil",
+   "gabarito": {
+    "numerais": [
+     "treinta",
+     "mil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el espejo grande se rompió",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "juntamos once cupones",
+   "gabarito": {
+    "numerais": [
+     "once"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estoy en la octava fila",
+   "gabarito": {
+    "numerais": [
+     "octava"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compramos catorce cajas en marzo",
+   "gabarito": {
+    "numerais": [
+     "catorce"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la mañana estuvo tranquila",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el sexto pedido salió hoy",
+   "gabarito": {
+    "numerais": [
+     "sexto"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "nos quedan dos en azul y tres en negro",
+   "gabarito": {
+    "numerais": [
+     "dos",
+     "tres"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "esperé cuarenta minutos",
+   "gabarito": {
+    "numerais": [
+     "cuarenta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pocos modelos tienen garantía",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "el séptimo día descansamos",
+   "gabarito": {
+    "numerais": [
+     "séptimo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "trajo mil pesos",
+   "gabarito": {
+    "numerais": [
+     "mil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la tienda cumple trece años",
+   "gabarito": {
+    "numerais": [
+     "trece"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "revisá las dos patillas",
+   "gabarito": {
+    "numerais": [
+     "dos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "dejé el recibo en casa",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "compré nueve fundas",
+   "gabarito": {
+    "numerais": [
+     "nueve"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la segunda cuota vence mañana",
+   "gabarito": {
+    "numerais": [
+     "segunda"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "varios vecinos preguntaron",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "atendemos a dieciséis personas por día",
+   "gabarito": {
+    "numerais": [
+     "dieciséis"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el décimo cliente gana el premio",
+   "gabarito": {
+    "numerais": [
+     "décimo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "pagué el doble por la urgencia",
+   "gabarito": {
+    "numerais": [
+     "doble"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "llegó a las once",
+   "gabarito": {
+    "numerais": [
+     "once"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la lente es finita",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "mandame las tres fotos",
+   "gabarito": {
+    "numerais": [
+     "tres"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "trajeron sesenta anteojos",
+   "gabarito": {
+    "numerais": [
+     "sesenta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos sos la primera en llegar",
+   "gabarito": {
+    "numerais": [
+     "primera"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el señor perdió la tarjeta",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "la nena tiene ocho años",
+   "gabarito": {
+    "numerais": [
+     "ocho"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el tercer cajón no abre",
+   "gabarito": {
+    "numerais": [
+     "tercer"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "hay veinticinco modelos en oferta",
+   "gabarito": {
+    "numerais": [
+     "veinticinco"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "setenta mil cuesta el arreglo",
+   "gabarito": {
+    "numerais": [
+     "setenta",
+     "mil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los colores son suaves",
+   "gabarito": {
+    "numerais": [],
+    "duvida": "*"
+   }
+  },
+  {
+   "frase": "quedan cuatro días",
+   "gabarito": {
+    "numerais": [
+     "cuatro"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "fue la novena compra del mes",
+   "gabarito": {
+    "numerais": [
+     "novena"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "cambiá los dos tornillos",
+   "gabarito": {
+    "numerais": [
+     "dos"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 24
+}
