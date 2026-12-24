@@ -201,7 +201,7 @@ def _entram_frases(linhas, le, para, log):
     T = {'linhas': len(linhas), 'entram': 0, 'voltam': 0, 'certas': 0, 'de': 0, 'perguntas': 0, 'fichas': 0, 'licoes': 0}
     with maior.ligado(log) if le is _le_a_mesa else contextlib.nullcontext():
         for a in range(0, len(linhas), LEVA):
-            p = prova_frases(linhas[a:a + LEVA], le, para, log)
+            with __import__('aula_ao_vivo').a_vez(para, log) if le is _le_a_mesa else contextlib.nullcontext(True) as minha: p = prova_frases(linhas[a:a + LEVA], le, para, log) if minha else None
             if p is None: return None
             r = estudo.entra_frases(p['entram']) if p['entram'] else {}
             passou = {x['id'] for x in p['entram']}

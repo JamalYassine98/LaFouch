@@ -18,7 +18,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   aprovada 22/12 00:41: work/esbocos/central-viva). Sem a fala dela (as matérias da língua), r e g são os campos do gabarito.
 # Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
 # CONTAR NUNCA ATRAPALHA A AULA: grava numa fila à parte, em ordem; se a nuvem ou o crachá falhar, diz uma vez e a aula segue igual.
-import glob, json, os, queue, re, threading, time, urllib.request, zlib
+import contextlib, glob, json, os, queue, re, threading, time, urllib.request, zlib
 
 LUGAR = 'escola/agora'
 FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
@@ -66,6 +66,36 @@ def do_gabarito(gabarito, de):
     """os campos que o gabarito corrige, lidos em `de` (a resposta dela ou o próprio gabarito); o '*' (basta dizer algo) não é um certo a mostrar."""
     T = [_texto(de.get(k)) for k, v in (gabarito or {}).items() if v != '*' and isinstance(de, dict)]
     return _texto(' · '.join(t for t in T if t)) or ('nenhuma' if any(isinstance(v, list) for v in (gabarito or {}).values()) else '')   # a lista vazia é resposta: nenhuma palavra
+
+
+@contextlib.contextmanager
+def a_vez(para=None, log=print):
+    """UMA PROVA DE CADA VEZ (dono 24/12 20:16: "ela ta fazendo duas aulas ao mesmo tempo?" — a folha e a prova das ferramentas dividiam a placa, e a
+    tela pulava de uma para a outra): quem vai perguntar pega a vez e a solta no fim; a outra espera. A vez é uma PASTA na caixa do PC (criar pasta é
+    de um só, no Windows e no Ubuntu); quem a tem a toca de 15 em 15 s: sem toque há 1 minuto, o dono dela caiu, e ela é de quem chegar.
+    → True, ou False se mandaram parar enquanto esperava."""
+    d = os.path.join(casa.pc_central(), 'a-vez-da-prova'); avisou = False
+    while True:
+        try: os.mkdir(d); break
+        except FileExistsError: pass
+        except OSError: yield True; return   # sem a caixa do PC (outra máquina): não há com quem dividir
+        try:
+            if time.time() - os.path.getmtime(d) > 60: os.rmdir(d); continue
+        except OSError: continue
+        if para and para(): yield False; return
+        if not avisou: avisou = True; log('outra prova está rodando: espero a vez')
+        time.sleep(2)
+    fim = threading.Event()
+    def toca():
+        while not fim.wait(15):
+            try: os.utime(d)
+            except OSError: pass
+    threading.Thread(target=toca, daemon=True).start()
+    try: yield True
+    finally:
+        fim.set()
+        try: os.rmdir(d)
+        except OSError: pass
 
 
 def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o último passo contado, no PC
