@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a Stella responde mais rápido: sem o passo do juiz e a fala aparece enquanto ela escreve | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

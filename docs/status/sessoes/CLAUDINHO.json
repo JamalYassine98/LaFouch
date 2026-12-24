@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Stella responde mais rápido: sem o passo do juiz e a fala aparece enquanto ela escreve",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798126640.3215342,
