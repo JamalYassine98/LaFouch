@@ -430,6 +430,8 @@ DO_PC = "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && 
 N2 = '$i.matches(/^[0-9]{1,2}$/)'                                                                       # uma lista de até 100 linhas
 NOTA = {'.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 100'}
 def TX(n): return {'.validate': 'newData.isString() && newData.val().length <= %d' % n}
+AULA_REGRAS = {'$j': {'.validate': N2.replace('$i', '$j'), 'c': TX(80), 't': TX(80), 'x': TX(3000), '$outro': {'.validate': False}}}   # o que a aula ensina: os capítulos e as regras
+AULA_PROVA = {'$j': {'.validate': N2.replace('$i', '$j') + ' && newData.isString() && newData.val().length <= 200'}}
 
 
 def presenca():
@@ -515,8 +517,8 @@ def presenca():
             # as páginas de cada parte do caderno (o índice diz quais são): o app busca só a que o dono abre
             'paginas': {
                 '$id': {
-                    '.write': DO_PC, '.validate': '$id.matches(/^[lp]-[0-9]{14}$/)',
-                    '$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['faz', 'h'])", 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'}, 'h': TX(5),
+                    '.write': DO_PC, '.validate': '$id.matches(/^[lp]-[0-9]{14}$/) || $id.matches(/^aula-[a-z0-9-]{4,120}$/)',   # aula-… = o texto de uma aula da folha (24/12), buscado quando o dono a abre
+                    '$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren(['faz', 'h']) || newData.hasChildren(['regras']))", 'diz': TX(400), 'regras': AULA_REGRAS, 'prova': AULA_PROVA, 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'}, 'h': TX(5),
                            **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'p', 'f', 'e', 'r', 'fez', 'g')}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
                            'c': {'.validate': 'newData.isBoolean()'}, 's': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
                            'desenho': {'nome': TX(60), 'partes': {'$k': {'.validate': N2.replace('$i', '$k') + " && newData.hasChildren(['forma', 'cor', 'pontos'])", 'forma': {'.validate': 'newData.isString() && newData.val().matches(/^(contorno|redondo|circulo|linha)$/)'},
@@ -524,16 +526,16 @@ def presenca():
                            '$outro': {'.validate': False}},
                 },
             },
+            # o material de estudo (24/12 17:12: a folha inteira): a lista das aulas que esperam e quantas conversas
             'material': {
                 '.write': DO_PC,
-                '$i': {
-                    '.validate': N2 + " && newData.hasChildren(['id', 't', 'm', 'estado', 'n'])",
-                    'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,60}$/)'}, 't': TX(80), 'm': TX(40), 'diz': TX(400),
-                    'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
-                    'regras': {'$j': {'.validate': N2.replace('$i', '$j'), 'c': TX(80), 't': TX(80), 'x': TX(3000), '$outro': {'.validate': False}}},
-                    'prova': {'$j': {'.validate': N2.replace('$i', '$j') + ' && newData.isString() && newData.val().length <= 200'}},
-                    '$outro': {'.validate': False},
-                },
+                'aulas': {'$i': {
+                    '.validate': N2 + " && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",
+                    'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,115}$/)'}, 't': TX(80), 'm': TX(40),
+                    'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(stella|professor)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
+                    '$outro': {'.validate': False}}},
+                'frases': {k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('cliente', 'dono')} | {'$outro': {'.validate': False}},
+                '$outro': {'.validate': False},
             },
         },
     }}, ensure_ascii=False, indent=2) + '\n'
