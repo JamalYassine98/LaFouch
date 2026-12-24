@@ -1,0 +1,448 @@
+{
+ "_sobre": "Regra da norma escrita: pontuação. Escrita SEM consulta: de memória, só com o que é consenso na gramática normativa brasileira. FORA da prova, por aceitarem dois sinais: \"portanto\" e \"por isso\" no começo da segunda ideia, a explicação sem palavra que a anuncie (\"não vá, chove\") e os dois-pontos logo depois do verbo.",
+ "aula": "dois-pontos, ponto e vírgula, reticências e vírgula",
+ "livro": "DOIS-PONTOS, PONTO E VÍRGULA, RETICÊNCIAS E VÍRGULA\nQuatro sinais, quatro trabalhos. Na pergunta, [ ] marca o lugar do sinal. Leia o que vem ANTES e o que vem DEPOIS dele, nesta ordem.\nPASSO 1. A FRASE FICOU PELA METADE? RETICÊNCIAS (...)\nQuem fala parou, hesitou, foi interrompido ou deixou o resto para o outro imaginar. \"Se eu fosse você...\" \"Ele se chama... ai, esqueci.\" Também a lista que podia continuar: \"Vi patos, gansos, cisnes...\"\nPASSO 2. O QUE VEM ANTES ANUNCIA O QUE VEM DEPOIS? DOIS-PONTOS (:)\nAnuncia uma lista (\"trouxe o seguinte: livros, mapas e fotos\"), a fala de alguém (Ela disse: \"Entre.\"), ou a explicação prometida (\"o plano é este: sair cedo\"). Também depois de um título curto: \"Local: salão azul.\"\nPASSO 3. SEPARA PEDAÇOS GRANDES, QUE JÁ TÊM VÍRGULA DENTRO? PONTO E VÍRGULA (;)\n- Itens que já têm vírgula: \"Vieram Rui, o pintor; Lia, a cantora; e Noé, o avô.\"\n- Duas ideias completas, com \"porém\" ou \"no entanto\" no MEIO da segunda: \"A rua é curta; a praça, porém, é longa.\"\n- O verbo não se repete, e uma vírgula fica no lugar dele: \"Rui pinta quadros; Lia, paredes.\"\n- Itens de um regulamento, com letras: \"a) chegar cedo; b) trazer a ficha.\"\nPASSO 4. É UMA PAUSA PEQUENA, DENTRO DE UMA IDEIA SÓ? VÍRGULA (,)\nLista simples: \"patos, gansos e cisnes\". Chamar alguém: \"Rui, venha.\" Depois do começo com \"quando\" ou \"se\". Antes de \"mas\". Depois de \"sim\" ou \"não\" que responde. Explicação no meio: \"Rui, o pintor, chegou.\" Cidade e data, rua e número.\nCOMO NÃO ERRAR\n- Dois-pontos ficam ANTES da lista; a vírgula, DENTRO dela.\n- \"Mas\" abre a segunda ideia: vírgula antes dele. \"Porém\" no meio da segunda ideia: ponto e vírgula entre as duas.\n- No fim da frase, destes quatro sinais, só as reticências podem ficar.\nCASOS RESOLVIDOS\n1. \"Só faltam estas peças[ ] a roda, o pino e a mola.\" \"Estas peças\" anuncia, o resto é a lista. DOIS-PONTOS.\n2. \"Lia toca flauta[ ] Noé, tambor.\" A vírgula está no lugar de \"toca\". São duas ideias. PONTO E VÍRGULA.\n3. \"Eu ia dizer que[ ] não, nada.\" Parou no meio. RETICÊNCIAS.\n4. \"Lia toca flauta[ ] tambor e gaita.\" Lista simples, já dentro dela. VÍRGULA.",
+ "pedido": "Que sinal cabe no lugar de [ ]?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"sinal\": escreva UMA destas opções, igual está aqui: dois-pontos · ponto e vírgula · reticências · vírgula.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "sinal",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "sinal": {
+    "type": "string",
+    "enum": [
+     "dois-pontos",
+     "ponto e vírgula",
+     "reticências",
+     "vírgula"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Meu avô repetia sempre a mesma frase[ ] “Devagar se vai ao longe.”",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Comprei cebola[ ] alho e pimentão.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O cartaz dizia[ ] “Cuidado com o cachorro.”",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Só existe uma regra nesta cozinha[ ] quem suja lava.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "O resultado da votação foi o seguinte[ ] nove a favor e três contra.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Ingredientes[ ] dois ovos, leite e farinha.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "O guarda avisou[ ] “O parque fecha às seis.”",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Se aquelas paredes falassem[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Era uma vez um rei, uma rainha e[ ] ih, esqueci o resto!",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "No sábado jogamos bola[ ] no domingo, cartas.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "O nome daquele ator é[ ] como é mesmo? Fugiu da memória.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Ele prometeu que ia mudar, que ia chegar cedo, que ia ajudar[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Anote o endereço completo[ ] Rua do Sol, 80, segundo andar.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Na bolsa dela havia chaves, balas, recibos, botões[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "A prova dura três horas[ ] ninguém, porém, pode sair antes da primeira.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "De manhã ela dá aulas[ ] à noite, consultas.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "A casa ficou vazia por um motivo[ ] a família se mudou para o litoral.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Meu tio mora na Rua das Palmeiras[ ] 312.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Enquanto você descansa[ ] eu lavo a louça.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Quando o sino toca[ ] os alunos saem correndo.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O ladrão estava bem atrás da[ ] ai, que susto, era só o gato!",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Você pode me ajudar[ ] Teresa?",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Chegaram Davi, o mecânico[ ] Rosa, a professora; e Ivo, o padeiro.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Boa tarde[ ] dona Célia.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Vou te dar um conselho[ ] nunca viaje sem água.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Bom, quer dizer, eu acho que[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Para costurar preciso de três coisas[ ] linha, agulha e botão.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Venha provar este bolo[ ] Marcos.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Quem tudo quer[ ] você conhece o ditado.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Corri até o ponto[ ] mas perdi o ônibus.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Eu gosto dele, só que[ ] sei lá, é difícil de explicar.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "O inverno foi seco[ ] a primavera, no entanto, trouxe muita água.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "É proibido: a) correr na borda[ ] b) entrar com copos de vidro.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Abri o forno, olhei para o bolo e[ ] melhor nem lembrar.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Quito[ ] capital do Equador, fica no alto das montanhas.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Uns pediram peixe[ ] outros, frango.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "O caminho novo é mais bonito[ ] o antigo, no entanto, é mais seguro.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "A sopa esfriou[ ] mas continua gostosa.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Leve roupa leve, para o dia[ ] casaco, para a noite; e botas, para a trilha.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Eu até ajudaria, mas[ ] deixa para lá.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Se der tempo[ ] passo na padaria.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Meu irmão torce pelo time azul[ ] eu, pelo vermelho.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Temos duas opções[ ] esperar o trem ou ir a pé.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Na mesa um ficam Ana, Rui e Zeca[ ] na mesa dois, Lia, Téo e Bruna.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Vou te contar um segr[ ] silêncio, vem gente!",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Assunto[ ] mudança de sala.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Assim que parar a chuva[ ] recolho a roupa.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O sócio deve: a) pagar em dia[ ] b) cuidar dos livros.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Horário de visita[ ] das duas às quatro.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "O placar do jogo foi este[ ] dois a zero.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Sim[ ] a biblioteca abre amanhã.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O pintor trouxe rolo[ ] escada e balde.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Visitamos Natal, no Rio Grande do Norte[ ] Olinda, em Pernambuco; e Ilhéus, na Bahia.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "A menina perguntou baixinho[ ] “Falta muito?”",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "Ela abriu a carta, leu e[ ] não, eu não posso contar.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Jorge, o dono do barco[ ] nos levou até a ilha.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O filme agradou às crianças[ ] os adultos, porém, dormiram.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "O quarto é pequeno[ ] a sala, porém, é enorme.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Você não sabe da maior! O Ivo e a Nina estão[ ] não, promete que não conta?",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Belém[ ] 4 de maio de 2022.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "O pai cuida da horta[ ] a mãe, das galinhas.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "“Eu só queria dizer que[ ]”, começou ele, e a campainha tocou.",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "A sala ficou escura, a porta rangeu devagar e então[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Entrou na loja uma senhora alta[ ] elegante e muito simpática.",
+   "gabarito": {
+    "sinal": "vírgula"
+   }
+  },
+  {
+   "frase": "Bia prefere chá[ ] Caio, café.",
+   "gabarito": {
+    "sinal": "ponto e vírgula"
+   }
+  },
+  {
+   "frase": "Ah, se eu pudesse voltar àquele verão[ ]",
+   "gabarito": {
+    "sinal": "reticências"
+   }
+  },
+  {
+   "frase": "Os convidados são estes[ ] Beto, Nina, Caio e Lara.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  },
+  {
+   "frase": "A receita da vovó tem um segredo[ ] o forno precisa estar bem quente.",
+   "gabarito": {
+    "sinal": "dois-pontos"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 391
+}

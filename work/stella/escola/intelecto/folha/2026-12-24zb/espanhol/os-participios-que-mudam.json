@@ -1,0 +1,399 @@
+{
+ "_sobre": "Escrito sem consulta: nenhuma página foi lida. São regras de consenso da norma do espanhol, escritas do conhecimento do professor. Fora da prova, por terem duas formas aceitas: freído/frito, imprimido/impreso, proveído/provisto, descrito/descripto, inscrito/inscripto, e elegir (elegido/electo). \"Pago\" por \"pagado\" se ouve na região depois de estar; a prova só usa pagar com haber.",
+ "aula": "roto, abierto, escrito, dicho, hecho: os particípios que mudam (espanhol)",
+ "livro": "ROTO, ABIERTO, ESCRITO, DICHO, HECHO\nO particípio é a forma do verbo que diz a coisa já feita: \"había bailado\", \"la puerta está cerrada\".\nA REGRA GERAL\nVerbo em -ar faz -ado: bailar, bailado. Verbo em -er ou -ir faz -ido: beber, bebido; subir, subido. Ser faz sido; ir faz ido. Se antes do -er ou -ir vem A, E ou O, o I leva acento: caer, caído.\nOS QUE FOGEM DA REGRA (de memória)\n- fim -to: abrir, abierto · cubrir, cubierto · escribir, escrito · morir, muerto · poner, puesto · romper, roto · ver, visto · volver, vuelto · resolver, resuelto.\n- fim -cho: decir, dicho · hacer, hecho · satisfacer, satisfecho.\n- Os filhos seguem o pai: descubrir, descubierto; devolver, devuelto; deshacer, deshecho; componer, compuesto. Estes não seguem: bendecir, bendecido; maldecir, maldecido; corromper, corrompido.\n- Com duas formas certas: imprimir, impreso ou imprimido; freír, frito ou freído.\nPARTICÍPIOS QUE NÃO EXISTEM: \"rompido\", \"abrido\", \"escribido\", \"ponido\", \"volvido\", \"hacido\", \"decido\".\nCUIDADO COM O PORTUGUÊS\nMuitos que são curtos em português são regulares em espanhol: ganho é ganado; gasto, gastado; pago, pagado; limpo, limpiado; aceito, aceptado; entregue, entregado; vindo, venido.\nQUANDO O FIM MUDA (-o, -a, -os, -as)\n- Depois de HABER (he, has, ha, hemos, han, había, habrá, haya, haber) o fim é SEMPRE -o, mesmo com coisa feminina ou várias: \"ha abierto las cajas\".\n- Junto do nome, ou com estar, ser, quedar, o particípio COMBINA com a coisa: \"la caja está abierta\", \"cajas abiertas\".\nO QUE OLHAR, NESTA ORDEM\n1. O verbo do parêntese está na lista dos que fogem, ou é filho de um deles? Se está, corte a forma em -ado ou -ido. Se não está, é a regra geral, sem jeito de português.\n2. Vem uma forma de haber antes? O fim é -o.\n3. Não vem haber? Ache a coisa e combine: masculina ou feminina, uma ou várias.\nCASOS RESOLVIDOS\n- \"Rosa ha ___ dos jarras (romper)\": foge, roto; vem \"ha\": roto, não rotas.\n- \"las jarras están ___ (romper)\": foge; com estar, combina com \"jarras\": rotas.\n- \"Rosa había ___ la jarra (llenar)\": não está na lista: llenado.",
+ "pedido": "O verbo está no parêntese. Qual das três formas completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"participio\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "participio",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "participio": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "tiro estas medias porque están ___ (romper)\n1) rompidas\n2) roto\n3) rotas",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "mis primas han ___ frutillas del campo (traer)\n1) traídas\n2) traydo\n3) traído",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "el cartel está ___ en dos idiomas (escribir)\n1) escrita\n2) escrito\n3) escribido",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "Berta había ___ los vidrios con papel de diario (limpiar)\n1) limpiado\n2) limpio\n3) limpo",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "los músicos han ___ de muy lejos (venir)\n1) venido\n2) vindo\n3) venidos",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "trajo una torta ___ en casa (hacer)\n1) hecha\n2) hecho\n3) hacida",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "habían ___ todo el sueldo en una semana (gastar)\n1) gasto\n2) gastado\n3) gastos",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "las camisas ya están ___ y dobladas (planchar)\n1) planchadas\n2) planchada\n3) planchado",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "¿ya has ___ la cuenta de la luz? (pagar)\n1) pagada\n2) pagado\n3) pago",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "he ___ la invitación con gusto (aceptar)\n1) aceptada\n2) aceito\n3) aceptado",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "salió a la calle con el saco ___ al revés (poner)\n1) ponido\n2) posto\n3) puesto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "hemos ___ una siesta larguísima (dormir)\n1) durmido\n2) dormido\n3) dormida",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "no he ___ a tu prima en todo el día (ver)\n1) veído\n2) visto\n3) vista",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "mi equipo ha ___ los tres partidos (ganar)\n1) gano\n2) ganho\n3) ganado",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "el nene llora porque sus juguetes están ___ (romper)\n1) rompidos\n2) rotos\n3) roto",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "las dudas ya están ___, sigamos (resolver)\n1) resuelto\n2) resueltas\n3) resolvidas",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "habíamos ___ dos calles cuando empezó a llover (cruzar)\n1) cruzando\n2) cruzadas\n3) cruzado",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "se me cayó el plato y quedó ___ (romper)\n1) rota\n2) roto\n3) rompido",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "siempre había ___ una persona alegre (ser)\n1) seído\n2) sida\n3) sido",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "a esa hora la panadería ya está ___ (abrir)\n1) abierto\n2) abierta\n3) abrida",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "la mesa ya está ___ para la cena (poner)\n1) puesto\n2) puesta\n3) ponida",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "dormimos con las ventanas ___ (abrir)\n1) abiertas\n2) abierto\n3) abridas",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "nunca habían ___ esa puerta vieja (abrir)\n1) abierta\n2) abierto\n3) abrida",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "nadie me había ___ la verdad (decir)\n1) dicha\n2) decido\n3) dicho",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "habíamos ___ empanadas para todos (hacer)\n1) hacido\n2) hechas\n3) hecho",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "cuando haya ___ la luz, seguimos (volver)\n1) volvido\n2) vuelto\n3) vuelta",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "¿ya has ___ la cama? (hacer)\n1) hecha\n2) hacido\n3) hecho",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "la planta del balcón está ___ (morir)\n1) muerta\n2) muerto\n3) morida",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "¿has ___ el cuento del zorro? (leer)\n1) leído\n2) leydo\n3) lido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "nunca había ___ tanta agua en un día (beber)\n1) bebada\n2) bebida\n3) bebido",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "no te sientes en esa silla, está ___ (romper)\n1) rota\n2) roto\n3) rompida",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "las montañas estaban ___ de nieve (cubrir)\n1) cubiertas\n2) cubridas\n3) cubierto",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "esta canasta está ___ de mimbre (hacer)\n1) hecha\n2) hecho\n3) hacida",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "hemos ___ las dudas en una tarde (resolver)\n1) resueltas\n2) resuelto\n3) resolvido",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "encontré una nota ___ a mano (escribir)\n1) escrita\n2) escrito\n3) escribida",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "encontré las valijas ___ sobre la cama (deshacer)\n1) deshechas\n2) deshecho\n3) deshacidas",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "el viento ha ___ dos ramas del mango (romper)\n1) rotas\n2) rompido\n3) roto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "el problema quedó ___ enseguida (resolver)\n1) resuelta\n2) resolvido\n3) resuelto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "he ___ las tazas en el estante de arriba (poner)\n1) puesto\n2) puestas\n3) ponido",
+   "gabarito": {
+    "participio": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "las instrucciones vienen ___ en la caja (escribir)\n1) escrito\n2) escribidas\n3) escritas",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "ella se ha ___ sin despedirse (ir)\n1) ida\n2) ido\n3) irido",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "unos bancos ___ con madera vieja (hacer)\n1) hacidos\n2) hechos\n3) hecho",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "el cartero ha ___ el sobre equivocado (entregar)\n1) entregue\n2) entregando\n3) entregado",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "dejaron la luz ___ toda la noche (prender)\n1) prendido\n2) prendida\n3) prendidas",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "quedaron dos platos ___ en la mesa (poner)\n1) puestos\n2) ponidos\n3) puesto",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "mi abuela ha ___ muchas cartas (escribir)\n1) escritas\n2) escribido\n3) escrito",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "el pasto amaneció ___ de escarcha (cubrir)\n1) cubrido\n2) cubierto\n3) cubierta",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "comió tres platos y quedó ___ la señora (satisfacer)\n1) satisfacida\n2) satisfecha\n3) satisfecho",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "te lo he ___ mil veces (decir)\n1) dicho\n2) decido\n3) dizido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "¿alguna vez habías ___ una nevada? (ver)\n1) visto\n2) vista\n3) vido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "haberme ___ eso fue muy amable (decir)\n1) decido\n2) dicho\n3) dito",
+   "gabarito": {
+    "participio": "2"
+   }
+  },
+  {
+   "frase": "la vecina me ha ___ los moldes (devolver)\n1) devuelto\n2) devueltos\n3) devolvido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "mis tíos no han ___ todavía de la chacra (volver)\n1) volvido\n2) vueltos\n3) vuelto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "los chicos han ___ un escondite nuevo (descubrir)\n1) descobierto\n2) descubrido\n3) descubierto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "encontramos un pajarito ___ en el patio (morir)\n1) morido\n2) muerta\n3) muerto",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "la ventana del altillo sigue ___ con un cartón (cubrir)\n1) cubrida\n2) cubierto\n3) cubierta",
+   "gabarito": {
+    "participio": "3"
+   }
+  },
+  {
+   "frase": "ella ha ___ varias horas en la cocina (estar)\n1) estado\n2) estada\n3) estido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "¿quién ha ___ la heladera? (abrir)\n1) abierto\n2) abierta\n3) abrido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "ha ___ una canción para su hija (componer)\n1) compuesto\n2) compuesta\n3) componido",
+   "gabarito": {
+    "participio": "1"
+   }
+  },
+  {
+   "frase": "el nene se ha ___ de la hamaca (caer)\n1) cayido\n2) caído\n3) caydo",
+   "gabarito": {
+    "participio": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 404
+}

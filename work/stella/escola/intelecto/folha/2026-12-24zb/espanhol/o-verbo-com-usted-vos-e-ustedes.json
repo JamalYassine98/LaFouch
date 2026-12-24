@@ -1,0 +1,399 @@
+{
+ "_sobre": "Escrito sem consulta: nenhuma página foi lida. São regras de consenso da norma do espanhol, escritas do conhecimento do professor. Fora da prova, por variarem: a ordem com \"no\" e o subjuntivo com vos (vengas/vengás), e \"alguno, ninguno, la mayoría de ustedes\" (há quem aceite singular e plural).",
+ "aula": "o verbo com usted, vos e ustedes (espanhol)",
+ "livro": "O VERBO COM USTED, VOS E USTEDES\nO verbo combina com a pessoa com quem se fala. São três tratos.\n- USTED: UMA pessoa, com respeito (o senhor, a senhora). O verbo fica como o de \"ele, ela\": usted baila.\n- VOS: UMA pessoa próxima (você, no Paraguai). O verbo tem forma própria: vos bailás.\n- USTEDES: VÁRIAS pessoas, com ou sem respeito (vocês). O verbo fica como o de \"eles\", com N: ustedes bailan.\nAS FORMAS, NA ORDEM usted · vos · ustedes\n- agora: baila · bailás · bailan. bebe · bebés · beben. sube · subís · suben.\n- ser: es · sos · son. ir: va · vas · van. haber: ha · has · han.\n- passado: bailó · bailaste · bailaron. bebió · bebiste · bebieron. Com vos termina em -ste, sem S no fim.\n- passado de costume: bailaba · bailabas · bailaban.\n- futuro: bailará · bailarás · bailarán.\n- ordem: baile · bailá · bailen.\n- a palavrinha junto do verbo: SE com usted e ustedes, TE com vos. \"Usted se peina\", \"vos te peinás\", \"ustedes se peinan\".\nQUANDO O TRATO NÃO ESTÁ ESCRITO\nProcure outra pista e mantenha o mesmo trato até o fim da frase:\n- outro verbo: \"si está cansado, siéntese\" é de usted; \"si estás cansado, sentate\" é de vos.\n- o jeito de chamar: señor, señora, don, doña, doctor pedem usted; chicos, amigas, señores pedem ustedes.\nCOMO NÃO ERRAR\n- Usted com outra pessoa são duas: \"usted y su hija bailan\". Vos com outra pessoa também: \"vos y Rosa bailan\", nunca \"bailás\".\n- Se \"yo\" está no grupo, é nosotros: \"vos y yo bailamos\".\n- \"Quién, uno, cada uno, la más alta DE USTEDES\" é UM só: \"¿quién de ustedes baila?\".\nO QUE OLHAR, NESTA ORDEM\n1. Quem faz a ação do espaço? Uma pessoa, várias, ou \"um de vocês\"?\n2. Se é uma, é usted ou vos? Veja o trato, o chamado ou o outro verbo.\n3. Veja o tempo: agora, passado, futuro ou ordem. Escolha a forma da lista.\nCASOS RESOLVIDOS\n- \"doña Rosa, ¿ya ___ el mate?\": doña pede usted; passado: bebió.\n- \"vos y Tito ___ bien\": são dois: bailan.\n- \"uno de ustedes ___ mal\": um só: baila.",
+ "pedido": "Qual das três formas do verbo combina com a pessoa da frase, no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"forma_do_verbo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "forma_do_verbo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forma_do_verbo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "ustedes ___ en la mesa del fondo\n1) están\n2) estás\n3) está",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "¿usted se ___ en este hotel el año pasado?\n1) alojaron\n2) alojaste\n3) alojó",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "si tenés frío, ___ esta manta\n1) agarren\n2) agarre\n3) agarrá",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿a qué hora ___ usted mañana?\n1) sale\n2) salen\n3) salís",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "¿vos ___ temprano los domingos?\n1) te levantás\n2) se levantan\n3) se levanta",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "ustedes ___ mucho ruido anoche\n1) hiciste\n2) hizo\n3) hicieron",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vos todavía no ___ mi casa nueva\n1) conoce\n2) conocen\n3) conocés",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "usted y su esposo ___ los últimos en llegar ayer\n1) fueron\n2) fue\n3) fuiste",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "¿por qué ustedes no ___ antes del aguacero?\n1) se fue\n2) te fuiste\n3) se fueron",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "señores, ___ por esta puerta, por favor\n1) pase\n2) pasen\n3) pasá",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿vos y Raúl ___ en la misma escuela?\n1) estudian\n2) estudiás\n3) estudia",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "ustedes ___ cansados del viaje, vayan a dormir\n1) parecen\n2) parece\n3) parecés",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "chicos, ¿___ helado de postre?\n1) quiere\n2) quieren\n3) querés",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "vos ___ demasiado café, después no dormís\n1) tomás\n2) toman\n3) toma",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "¿te cansaste? entonces ___ un rato\n1) descansen\n2) descansá\n3) descanse",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿quién de ustedes ___ manejar?\n1) sabe\n2) saben\n3) sabés",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "usted ___ muy bien el piano\n1) tocás\n2) toca\n3) tocan",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿ya te vas? ___ la campera, que refresca\n1) llévese\n2) llévense\n3) llevate",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿vos ___ a la reunión del viernes?\n1) va\n2) van\n3) vas",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "mañana usted ___ los resultados por correo\n1) recibirás\n2) recibirán\n3) recibirá",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "cada uno de ustedes ___ un número\n1) tienen\n2) tenés\n3) tiene",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "doña Elsa, ¿cómo ___ hoy de la espalda?\n1) se sienten\n2) se siente\n3) te sentís",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿por qué vos nunca me ___?\n1) cree\n2) creen\n3) creés",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vos ___ mi mejor amigo\n1) sos\n2) son\n3) es",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "señora, ¿___ ayuda con las bolsas?\n1) necesita\n2) necesitás\n3) necesitan",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "si está perdido, ___ en la oficina\n1) pregunten\n2) pregunte\n3) preguntá",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "si usted ___ temprano, encontrará lugar\n1) llegás\n2) llega\n3) llegan",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "doctor, ¿usted ___ ayer en el hospital?\n1) estuvieron\n2) estuviste\n3) estuvo",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "usted ___ muy amable, señora\n1) son\n2) es\n3) sos",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿usted ya ___ la carta del banco?\n1) leíste\n2) leyeron\n3) leyó",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vos ___ en el segundo piso, ¿no?\n1) vive\n2) viven\n3) vivís",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿vos ___ esa película con tus primos?\n1) viste\n2) vio\n3) vieron",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "vos ___ un cuento muy lindo el mes pasado\n1) escribieron\n2) escribiste\n3) escribió",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "la más joven de ustedes ___ que esperar afuera ayer\n1) tuvo\n2) tuviste\n3) tuvieron",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "niños, ¿ya ___ la tarea?\n1) terminó\n2) terminaron\n3) terminaste",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "Ana, vos y tu novio ___ muy bien el tango\n1) bailás\n2) bailan\n3) baila",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "vos ayer ___ la llave en la puerta\n1) dejaron\n2) dejaste\n3) dejó",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "don Luis, usted ___ razón\n1) tiene\n2) tenés\n3) tienen",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "vos y tu hermana ___ la misma sonrisa\n1) tenés\n2) tienen\n3) tiene",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "amigas, ___ las manos y vengan a comer\n1) lavate\n2) lávese\n3) lávense",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿usted ___ azúcar en el café?\n1) quieren\n2) querés\n3) quiere",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vos ___ una sorpresa cuando abras esa caja\n1) tendrá\n2) tendrás\n3) tendrán",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "ustedes nunca ___ de acuerdo en nada\n1) se ponen\n2) te ponés\n3) se pone",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "¿cuándo ___ vos y los chicos de la playa?\n1) vuelve\n2) volvés\n3) vuelven",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "cuando eras chico, vos ___ con la luz prendida\n1) dormías\n2) dormía\n3) dormían",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "pase, señor, y ___ cómodo\n1) pónganse\n2) póngase\n3) ponete",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "decime la verdad: ¿vos ___ mi postre?\n1) comieron\n2) comiste\n3) comió",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿ustedes ___ en tren o en auto?\n1) vinieron\n2) viniste\n3) vino",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "mañana ustedes ___ en la casa de la tía\n1) cenarás\n2) cenará\n3) cenarán",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿ustedes ___ hermanos?\n1) es\n2) son\n3) sos",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "tranquilo, vos no ___ nada malo\n1) hizo\n2) hicieron\n3) hiciste",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "abuelo, usted siempre me ___ cuentos de noche\n1) contaba\n2) contaban\n3) contabas",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "uno de ustedes ___ la luz prendida anoche\n1) dejaron\n2) dejó\n3) dejaste",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "espere acá, por favor, y ___ su nombre en la lista\n1) anote\n2) anotá\n3) anoten",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "vos nunca ___ de los cumpleaños\n1) se acuerdan\n2) se acuerda\n3) te acordás",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "¿vos ___ guaraní en tu casa?\n1) habla\n2) hablás\n3) hablan",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "¿ustedes ___ juntos cuando eran chicos?\n1) jugabas\n2) jugaban\n3) jugaba",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "usted y sus vecinos ___ una linda plaza\n1) cuida\n2) cuidás\n3) cuidan",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "si querés jugar, ___ con nosotros\n1) vení\n2) vengan\n3) venga",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "si ustedes ___ paciencia, les muestro el truco\n1) tienen\n2) tenés\n3) tiene",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 403
+}

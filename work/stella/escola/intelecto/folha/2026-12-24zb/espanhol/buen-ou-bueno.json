@@ -1,0 +1,417 @@
+{
+ "_sobre": "Escrito sem consulta: nenhuma página foi lida. São regras de consenso da norma do espanhol, escritas do conhecimento do professor. Fora da prova, por aceitarem mais de um jeito: \"algún/alguna\" antes de nome feminino que começa por A forte (agua, arma) e \"primer\" antes de nome feminino, que se ouve mas a norma cuidada evita.",
+ "aula": "buen ou bueno, gran ou grande, primer ou primero, algún ou alguno (espanhol)",
+ "livro": "BUEN OU BUENO, GRAN OU GRANDE, PRIMER OU PRIMERO, ALGÚN OU ALGUNO\nEm espanhol, algumas palavras perdem o fim quando vêm ANTES do nome da coisa ou da pessoa.\nGRUPO 1: bueno, malo, primero, tercero, alguno, ninguno, uno\n- Forma curta: buen, mal, primer, tercer, algún, ningún, un. Só antes de nome MASCULINO e de UM só: \"un buen libro\", \"el tercer libro\", \"ningún libro\".\n- Antes de feminino não corta: \"una buena silla\", \"la tercera silla\", \"alguna silla\".\n- Depois do nome, ou longe dele, não corta: \"un libro bueno\", \"el libro es malo\", \"llegó tercero\".\n- Sozinha, no lugar do nome, não corta: \"no queda ninguno\", \"quiero uno\".\n- Antes de \"de\", não corta: \"alguno de los libros\".\nGRUPO 2: grande\n- GRAN antes do nome, se é UM só, masculino ou feminino: \"un gran libro\", \"una gran silla\".\n- GRANDE depois do nome ou com ser, parecer, quedar: \"una silla grande\".\n- GRANDES quando são vários, antes ou depois: \"grandes libros\".\nCOMO NÃO ERRAR\n- Outra palavra pode ficar no meio, e corta igual: \"algún otro libro\", \"el primer gran libro\".\n- Olhe o gênero do nome em ESPANHOL: \"viaje\", \"mensaje\", \"color\", \"puente\", \"árbol\", \"dolor\" são masculinos; \"nariz\", \"sal\", \"sangre\", \"costumbre\" são femininos.\n- Exceção: un, algún e ningún também vão logo antes de nome feminino que começa por A forte: \"un águila\", \"ningún águila\".\n- \"Mal\" também diz COMO se faz algo, perto de um verbo, e aí não muda: \"Rosa lee mal\". \"Malo, mala\" dizem como a coisa é.\nO QUE OLHAR, NESTA ORDEM\n1. A palavra vem antes do nome a que se refere? Se não, ou se vem \"de\" depois, use a inteira, com o gênero do nome.\n2. Vem antes. O nome é masculino e um só? Use a curta. É feminino? Use a de fim A, e com grande use gran.\n3. Com grande, são vários? Grandes.\nCASOS RESOLVIDOS\n- \"fue un ___ invierno (bueno)\": antes de \"invierno\", masculino, um só: buen.\n- \"el invierno fue ___ (bueno)\": depois do nome: bueno.\n- \"la ___ nevada (primero)\": antes, mas \"nevada\" é feminino: primera.\n- \"___ de los trineos anda (ninguno)\": vem \"de\" depois; trineo é masculino: ninguno.",
+ "pedido": "Qual das três formas completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"forma_curta_ou_inteira\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "forma_curta_ou_inteira",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forma_curta_ou_inteira": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "mi tío es un ___ cocinero\n1) bueno\n2) buen\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "hubo ___ cambios en el barrio\n1) grandes\n2) grande\n3) gran",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "mi abuelo fue un ___ bailarín\n1) grandes\n2) gran\n3) grande",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "la ___ hoja del cuaderno está en blanco\n1) primera\n2) primero\n3) primer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "tengo ___ perro y dos gatos\n1) un\n2) una\n3) uno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "nos dio una ___ alegría verte\n1) grande\n2) grandes\n3) gran",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "de los tres relojes no anda ___\n1) ninguna\n2) ninguno\n3) ningún",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "doblá en la ___ calle a la derecha\n1) tercero\n2) tercera\n3) tercer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "de los dos turnos prefiero el ___\n1) primera\n2) primero\n3) primer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "¿tenés ___ dolor en la rodilla?\n1) algún\n2) alguna\n3) alguno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "si te gustan los caramelos, llevate ___\n1) algún\n2) alguno\n3) alguna",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "golpeó y al ___ intento abrió la puerta\n1) tercero\n2) tercera\n3) tercer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el clima de esa montaña es ___ en julio\n1) malo\n2) mala\n3) mal",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "este abrigo me queda ___\n1) grande\n2) gran\n3) grandes",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "el pan de esta panadería es muy ___\n1) buen\n2) bueno\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "___ otro día te cuento esa historia\n1) alguna\n2) alguno\n3) algún",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "comer tan rápido es ___ para el estómago\n1) mal\n2) mala\n3) malo",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el nene ya perdió su ___ diente\n1) primer\n2) primera\n3) primero",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "encontramos un ___ lugar para acampar\n1) bueno\n2) buena\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el ___ mensaje del día llegó a las seis\n1) primero\n2) primera\n3) primer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "los dos son ___ amigos desde la infancia\n1) gran\n2) grande\n3) grandes",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "la cocina de la abuela era ___ y luminosa\n1) gran\n2) grande\n3) grandes",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "¿___ de estos paraguas es tuyo?\n1) algún\n2) alguna\n3) alguno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "hay dos hermanos mayores y yo soy el ___\n1) tercera\n2) tercero\n3) tercer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "en el pueblo hay un ___ puente de piedra\n1) grande\n2) gran\n3) grandes",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "¿conocés ___ canción en guaraní?\n1) alguna\n2) alguno\n3) algún",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "la sopa te salió ___\n1) buena\n2) bueno\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "ir en tren es una ___ idea\n1) buen\n2) bueno\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "hoy recibí una ___ noticia\n1) buen\n2) bueno\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el ___ de la fila soy yo\n1) primera\n2) primer\n3) primero",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "pasó los exámenes sin problema ___\n1) algún\n2) alguno\n3) alguna",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "hoy es un ___ día para lavar las frazadas\n1) bueno\n2) buena\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "ese dentista es ___, no duele nada\n1) bueno\n2) buena\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "que tengas un ___ viaje\n1) buen\n2) bueno\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "Ana fue la ___ en terminar\n1) primero\n2) primera\n3) primer",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "¿hay ___ kiosco abierto a esta hora?\n1) algún\n2) alguna\n3) alguno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "no encontré ___ color que me gustara\n1) ninguno\n2) ningún\n3) ninguna",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "Julio llegó ___ a la meta\n1) primero\n2) primer\n3) primera",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "no me des dos vasos, con ___ alcanza\n1) una\n2) uno\n3) un",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "busco un colchón ___ y barato\n1) buen\n2) buena\n3) bueno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el elefante es más ___ que el caballo\n1) grandes\n2) gran\n3) grande",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "no veo ___ pájaro en esa rama\n1) ningún\n2) ninguna\n3) ninguno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "esas ollas son demasiado ___ para nosotros dos\n1) grande\n2) grandes\n3) gran",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "compraron una mesa ___ para toda la familia\n1) grande\n2) gran\n3) grandes",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "hacía calor, pero el viaje estuvo ___\n1) buena\n2) bueno\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "es la ___ vez que veo la nieve\n1) primero\n2) primer\n3) primera",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "vivo en el ___ piso, no uso el ascensor\n1) primera\n2) primer\n3) primero",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "la película era tan ___ que me dormí\n1) malo\n2) mala\n3) mal",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "el loro habla ___, no se le entiende nada\n1) malo\n2) mala\n3) mal",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "no todo lo caro es ___\n1) buen\n2) bueno\n3) buena",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "hicieron una ___ fiesta en el club\n1) grande\n2) grandes\n3) gran",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "fue una ___ decisión salir sin botas\n1) mala\n2) malo\n3) mal",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "mi prima tiene ___ memoria\n1) bueno\n2) buena\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  },
+  {
+   "frase": "necesito un ___ consejo\n1) buen\n2) buena\n3) bueno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "probé varias llaves y no sirve ___\n1) ningún\n2) ninguno\n3) ninguna",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "hoy no pasó ___ colectivo por acá\n1) ninguna\n2) ninguno\n3) ningún",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "¿te queda ___ de las cartas viejas?\n1) alguno\n2) algún\n3) alguna",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "___ de mis primos sabe nadar\n1) ninguna\n2) ningún\n3) ninguno",
+   "gabarito": {
+    "forma_curta_ou_inteira": "3"
+   }
+  },
+  {
+   "frase": "el ___ árbol de la izquierda es un lapacho\n1) tercer\n2) tercero\n3) tercera",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "ayer tuve un ___ día, me salió todo al revés\n1) mal\n2) mala\n3) malo",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "lavarse las manos es una ___ costumbre\n1) buena\n2) bueno\n3) buen",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "no quedó ___ vela encendida\n1) ninguna\n2) ninguno\n3) ningún",
+   "gabarito": {
+    "forma_curta_ou_inteira": "1"
+   }
+  },
+  {
+   "frase": "esa mancha tiene ___ olor\n1) malo\n2) mal\n3) mala",
+   "gabarito": {
+    "forma_curta_ou_inteira": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 401
+}

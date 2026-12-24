@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da escrita cuidada: o pleonasmo vicioso (a redundância). Escrita SEM consulta: de memória, só com o que é consenso na gramática normativa brasileira. FORA da prova, por serem discutidos: \"outra alternativa\", \"certeza absoluta\", \"fato real\", \"pequenos detalhes\", \"ambos os dois\", \"como por exemplo\", \"ainda continua\", \"gritar alto\", \"sorriso nos lábios\", e a repetição de propósito, da poesia.",
+ "aula": "o que sobra na frase",
+ "livro": "O QUE SOBRA NA FRASE\nÀs vezes uma palavra repete o que outra já disse. Quem \"sobe\" só pode ir para cima: em \"subir para cima\", o \"para cima\" sobra. Na escrita cuidada, tira-se o que sobra.\nO TESTE, PARA CADA FRASE\n1. Procure a palavra suspeita: para cima, para baixo, para dentro, para fora, para trás, atrás, de novo, junto, antes, depois, inesperado, final.\n2. Tire essa palavra e leia outra vez.\n3. A frase diz EXATAMENTE o mesmo? A palavra sobra. Perdeu uma informação? Não sobra, ela é necessária.\nO QUE SOBRA QUASE SEMPRE\n- Movimento: descer para baixo, entrar para dentro, sair para fora, recuar para trás.\n- Tempo: \"há três dias atrás\", \"faz três dias atrás\". \"Há\" e \"faz\" já dizem que passou. Fica \"há três dias\" ou \"três dias atrás\": um ou o outro.\n- \"De novo\" depois de um verbo com re- que já diz outra vez: repetir de novo, reler de novo, recomeçar de novo.\n- \"Junto\" com quem já une: conviver junto, juntar junto.\n- \"Antes\" e \"depois\" já ditos pelo verbo: prever antes, planejar antes, adiar para depois.\n- O nome que já traz a ideia: surpresa inesperada, elo de ligação, acabamento final, duas metades iguais, principal protagonista, multidão de pessoas, cardume de peixes, hemorragia de sangue, monopólio exclusivo.\n- Outros: encarar de frente, ganhar de graça, exportar para fora do país, \"mas porém\" (basta um dos dois), todos foram unânimes.\nO QUE NÃO SOBRA, MESMO PARECENDO\n- O lugar exato: \"subi para o sótão\", \"saí para o jardim\", \"entrou na gruta\". Sem ele, não se sabe onde. Mas em \"entrou para dentro da gruta\" sobra o \"para dentro\": basta \"entrou na gruta\".\n- \"Três dias atrás\", sem \"há\" nem \"faz\".\n- \"Atrás\", \"em cima\" e \"dentro\" que dizem onde está a coisa: \"atrás da porta\".\n- Uma informação nova: \"surpresa triste\", \"repetiu duas vezes\", \"adiar para maio\", \"cardume de sardinhas\".\nCASOS RESOLVIDOS\n1. \"Desci para baixo devagar.\" Tiro \"para baixo\": quem desce vai para baixo. SOBRA.\n2. \"Desci para a garagem devagar.\" Tiro \"para a garagem\": não sei mais aonde ele foi. NÃO SOBRA.\n3. \"Casei faz seis anos atrás.\" Há \"faz\" e há \"atrás\", os dois juntos. SOBRA.\n4. \"Adiamos o baile para maio.\" Tiro \"para maio\": perco a nova data. NÃO SOBRA.",
+ "pedido": "São três frases diferentes. Em qual delas NÃO há nenhuma palavra sobrando?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"sem_sobra\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "sem_sobra",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "sem_sobra": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) Há poucos minutos atrás o telefone tocou.\n2) Poucos minutos atrás o telefone tocou.\n3) O telefone tocou faz poucos minutos atrás.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Os dois irmãos convivem juntos um com o outro.\n2) Convivo bem com os meus sogros.\n3) Convivo junto com os meus sogros.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Uma multidão de pessoas esperava na porta.\n2) Vi uma multidão de pessoas na praça.\n3) Uma multidão esperava na porta do estádio.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Ela tomou metade do suco e guardou o resto.\n2) Ela dividiu o suco em duas metades iguais.\n3) Corte o pão em duas metades iguais.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Os jurados foram unânimes na escolha.\n2) Todos os jurados foram unânimes.\n3) Foi uma decisão unânime de todos.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) A fábrica exporta sapatos para fora do país.\n2) O país exporta café e laranja.\n3) O país exporta café para fora do país.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Saiam todos para fora da sala agora.\n2) Saia pela rua de trás, que é mais calma.\n3) Saia para fora, que aqui está quente.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Os cachorros entraram para dentro no verão.\n2) Os cachorros saíram para fora.\n3) Os cachorros dormem lá fora no verão.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) O casaco é velho, mas porém é quente.\n2) O casaco é caro, porém dura muitos anos.\n3) O casaco é caro, mas porém dura muito.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Ponha os lençóis limpos aqui e suba para cima.\n2) Subi para cima com os lençóis limpos.\n3) Guardei os lençóis em cima do guarda-roupa.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) O corte no dedo quase não sangrou.\n2) Teve hemorragia de sangue depois do corte.\n3) O corte causou uma hemorragia de sangue.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O passarinho entrou para dentro do ninho.\n2) Olhe para cima e veja aquele ninho.\n3) Suba para cima e veja aquele ninho.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) O carro recuou para trás na garagem.\n2) O carro entrou para dentro de ré.\n3) O carro entrou na garagem de ré.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Há um bilhete dentro da gaveta.\n2) Entrei para dentro e li o bilhete.\n3) Achei um bilhete há dois dias atrás.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Entrem para dentro, por favor.\n2) Entrem pela porta dos fundos, por favor.\n3) Entrem já para dentro, que está chovendo.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) O médico encarou a doença de frente.\n2) O médico encarou a doença com coragem.\n3) É preciso encarar os problemas de frente.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) A loja de selos fechou faz um ano.\n2) Faz um ano atrás que fechou a loja de selos.\n3) A loja fechou faz um ano atrás.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Com o vento, saí para fora da varanda.\n2) O vento entrou para dentro da varanda.\n3) O vento forte jogou a cadeira para fora da varanda.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) O ônibus velho subiu a serra para cima.\n2) Subimos para cima num ônibus velho.\n3) Subimos a serra num ônibus velho.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Foi uma escolha unânime de todos.\n2) Todos foram unânimes sobre a data.\n3) Todos concordaram com a data do passeio.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Ela saiu para fora sem os chinelos.\n2) Ela saiu para a varanda sem os chinelos.\n3) Ela desceu para baixo sem os chinelos.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) O cardume de peixes fugiu da rede.\n2) O cardume fugiu quando a rede caiu.\n3) A rede pegou um cardume de peixes.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Eles moram juntos desde o casamento.\n2) Eles casaram há nove anos atrás.\n3) Eles convivem juntos desde o casamento.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O marceneiro cortou a tábua em duas partes.\n2) Ele cortou a tábua em duas metades iguais.\n3) O marceneiro já fez o acabamento final.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O mergulhador desceu para baixo.\n2) O mergulhador desceu trinta metros.\n3) O mergulhador desceu até o fundo, para baixo.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Ela previu antes que o teatro ia encher.\n2) Previram antes a fila enorme do teatro.\n3) Ela chegou antes de todo mundo ao teatro.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Pintei a parede de novo porque manchou.\n2) Repintei de novo a parede manchada.\n3) Repintei outra vez de novo a parede.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O coral recomeçou outra vez de novo.\n2) Vamos recomeçar o ensaio às três.\n3) Vamos recomeçar de novo o ensaio.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) O gato subiu no armário da cozinha.\n2) O gato subiu para cima.\n3) Entre para dentro, gatinho.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O amor pela música é o elo da família.\n2) A música é o elo de ligação da família.\n3) A avó é o elo de ligação entre os primos.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O professor repetiu de novo a explicação.\n2) O professor repetiu a explicação bem devagar.\n3) Pedi, e ele repetiu outra vez de novo.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Comprei um relógio e ganhei a pulseira.\n2) Ganhei a pulseira de graça.\n3) Comprei o relógio e ganhei de graça a pulseira.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) A notícia inesperada deixou a família feliz.\n2) Foi mesmo uma surpresa inesperada para todos.\n3) A surpresa inesperada alegrou a família.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Eu tive uma surpresa inesperada ontem.\n2) A visita da minha irmã foi uma surpresa boa.\n3) A visita dela foi uma surpresa inesperada.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Adiaram a prova para depois.\n2) A viagem da turma foi adiada para depois.\n3) Adiaram a prova para a semana que vem.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Ela encarou de frente o medo da água.\n2) A menina encarou o problema de frente.\n3) A menina encarou o problema com calma.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) A ponte ficou lá atrás há um mês atrás.\n2) A ponte é o elo de ligação dos bairros.\n3) A ponte é o elo entre os dois bairros.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) O caranguejo recuou para trás.\n2) O caranguejo saiu do buraco para fora.\n3) O caranguejo andou para trás na areia.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Juntei as moedas num pote de vidro.\n2) Ele juntou todas as moedas juntas num pote só.\n3) Juntei junto as moedas num pote.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Ele desceu a escada para baixo com força.\n2) Desça para baixo e puxe a alavanca.\n3) Puxe a alavanca para baixo com força.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Peguei o ônibus errado duas semanas atrás.\n2) Peguei o ônibus errado há duas semanas atrás.\n3) Há duas semanas atrás perdi o ônibus.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O elevador desceu para baixo.\n2) O elevador subiu para cima vazio.\n3) O elevador desceu até o térreo.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Lavei esses pratos há uma hora atrás.\n2) Entre para dentro e lave os pratos.\n3) Ponha os pratos dentro do armário.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) A vassoura quebrou faz um mês atrás.\n2) A vassoura está atrás da porta do banheiro.\n3) A vassoura sumiu há dois dias atrás.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Ganhei um ingresso na rifa da escola.\n2) Ganhei um ingresso de graça.\n3) Ganhei de graça uma camiseta na feira.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) Melhor adiar para depois a reunião.\n2) A reunião de terça passou para quinta.\n3) A reunião de terça foi adiada para depois.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Mudei faz oito meses atrás.\n2) Mudei de casa há oito meses atrás.\n3) Mudei de casa uns oito meses atrás.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) O ferido teve uma hemorragia na perna.\n2) O médico parou a hemorragia de sangue.\n3) O ferido teve hemorragia de sangue.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Eu queria ir, mas estou com febre.\n2) Eu queria ir, mas porém estou com febre.\n3) O dia estava lindo, mas porém muito frio.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O corredor caiu há três voltas atrás.\n2) O corredor cansado recuou para trás.\n3) O corredor deixou os outros para trás.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Todos entraram para dentro de casa.\n2) Depois do almoço entramos para dentro.\n3) Depois do almoço todos foram para dentro de casa.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Eu já reli outra vez de novo a carta.\n2) Reli de novo a carta da minha avó.\n3) Reli a carta da minha avó ontem à noite.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Há muito tempo atrás, nós nos conhecemos num baile.\n2) Nós nos conhecemos há muito tempo.\n3) Eu a conheci há muito tempo atrás.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Ali passou um cardume enorme de peixes.\n2) O barco seguiu um cardume de peixes.\n3) O barco seguiu um cardume de atuns.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Mudamos de escola há quatro anos.\n2) Isso já foi há uns quatro anos atrás.\n3) Mudamos de escola há quatro anos atrás.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) O soldado recuou alguns passos.\n2) O soldado assustado recuou para trás depressa.\n3) O soldado recuou para trás.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Ele foi o principal protagonista da peça.\n2) Aquele ator foi o protagonista da peça.\n3) Ela é a principal protagonista do filme.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) O aluno repetiu de novo a mesma frase.\n2) O aluno repetiu a frase três vezes.\n3) O aluno releu de novo a mesma frase.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Dois séculos atrás, aqui só havia mato.\n2) Faz dois séculos atrás que isto era só mato.\n3) Há dois séculos atrás, aqui só havia mato.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) Exportamos trigo para fora do país.\n2) A importação de trigo aumentou este ano.\n3) Este ano exportamos mais trigo para fora do país.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) Falta só o acabamento final do muro.\n2) O pedreiro deu o acabamento final na obra.\n3) O pedreiro terminou a obra na sexta.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Ninguém previu antes essa chuva.\n2) O jornal previu antes a chuva de sábado.\n3) O jornal previu chuva para sábado.",
+   "gabarito": {
+    "sem_sobra": "3"
+   }
+  },
+  {
+   "frase": "1) Preciso ir ao dentista de novo em junho.\n2) Vou repetir de novo o exame em junho.\n3) Tive de refazer de novo o exame em junho.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  },
+  {
+   "frase": "1) É bom planejar com antecedência prévia.\n2) Planejamos a festa com a ajuda da vizinha.\n3) Planejamos antes a festa que vai ser em maio.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) A pipa subiu para cima até sumir.\n2) A pipa subiu até sumir nas nuvens.\n3) A pipa caiu faz uma hora atrás.",
+   "gabarito": {
+    "sem_sobra": "2"
+   }
+  },
+  {
+   "frase": "1) A empresa tem o monopólio do gás na ilha.\n2) É um monopólio exclusivo de uma só empresa.\n3) Ela tem o monopólio exclusivo do gás.",
+   "gabarito": {
+    "sem_sobra": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 393
+}

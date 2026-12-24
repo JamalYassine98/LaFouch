@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da norma escrita; \"a gente\" é da conversa, e a concordância dela é regra também. Escrita SEM consulta: de memória, só com o que é consenso na gramática normativa brasileira. FORA da prova, por serem discutidos: a comparação (\"maior que eu\"), \"exceto eu\", \"fui eu quem\", \"a gente cansado/cansada\", o infinitivo com \"nós\" depois de \"para\".",
+ "aula": "eu e mim, comigo e conosco, nós e a gente",
+ "livro": "EU E MIM · COMIGO E CONOSCO · NÓS E A GENTE\nOlhe primeiro o que está perto da palavra: um verbo depois dela, ou uma preposição antes (para, de, sem, entre, com).\nPASSO 1. EU OU MIM? OLHE O QUE VEM DEPOIS.\n- EU faz a ação. Vem um verbo logo depois, e quem faz sou eu: \"trouxe a carta para EU assinar\". Mesmo com \"para\", \"sem\", \"antes de\" na frente. \"Mim\" nunca faz nada: \"para mim assinar\" está errado.\n- MIM recebe. Vem depois de preposição, e não há verbo que eu faça: \"a carta é para MIM\", \"não vá sem MIM\".\n- ENTRE pede MIM: \"entre MIM e o Rui\", \"entre o Rui e MIM\".\nArmadilha: \"é fácil\", \"é difícil\", \"é bom\", \"é um prazer\". \"Para MIM, nadar é fácil\" e \"é fácil para MIM nadar\". Ponha o verbo no começo: \"nadar é fácil para mim\". A frase ficou boa e diz o mesmo? Então é MIM: a coisa fácil é \"nadar\", e \"para mim\" só diz a quem parece fácil.\nPASSO 2. COM + EU, COM + NÓS.\n- com + eu = COMIGO. Nunca \"com eu\" nem \"com mim\".\n- com + nós = CONOSCO: \"venha conosco\". Mas, se depois vem \"dois\", \"três\", \"todos\", \"mesmos\" ou \"próprios\", fica separado: \"venha com NÓS dois\".\n- com + a gente = \"com a gente\", na conversa.\nPASSO 3. NÓS OU A GENTE? OLHE O VERBO.\n- NÓS pede verbo em -mos: \"nós cantamos\", \"nós fomos\". \"Eu e o Rui\" vale nós: \"eu e o Rui cantamos\".\n- A GENTE quer dizer o mesmo, mas o verbo fica como o de \"ela\": \"a gente canta\", \"a gente foi\". Nunca \"a gente cantamos\" nem \"nós canta\".\n- O pronome acompanha: \"nós NOS vimos\", \"a gente SE viu\".\n- AGENTE, junto, é outra coisa: a pessoa que trabalha, \"o agente do banco\".\nCOMO NÃO ERRAR: em dúvida entre EU e MIM, pergunte \"quem vai fazer?\". Se a resposta é \"eu\", e o verbo vem logo depois, é EU, menos na armadilha do \"é fácil\".\nCASOS RESOLVIDOS\n1. \"Separou a roupa para ___ passar.\" Quem vai passar? Eu, e o verbo vem depois. EU.\n2. \"Separou esta roupa para ___.\" Não vem verbo. MIM.\n3. \"É bom para ___ caminhar.\" Verbo no começo: \"caminhar é bom para mim\". Ficou boa. MIM.\n4. \"Ela viajou com ___ três.\" Vem \"três\" depois. NÓS, separado; não é \"conosco\".\n5. \"A gente ___ tarde ontem.\" O verbo fica como o de \"ela\": \"ela acordou\". ACORDOU, não \"acordamos\".",
+ "pedido": "Qual das três cabe no lugar de ___, na escrita cuidada?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"pessoa_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "pessoa_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pessoa_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Ela saiu sem ___ perceber.\n1) mim\n2) eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Falta pouco para ___ terminar o curso.\n1) eu\n2) comigo\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Estamos perdidos; ninguém falou ___ ainda.\n1) conosco\n2) com nosco\n3) com nós",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Para ___, acordar cedo é um sacrifício.\n1) eu\n2) comigo\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Ficamos bravos com ___ mesmos.\n1) nós\n2) nosco\n3) conosco",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Nós ___ sempre os últimos a sair.\n1) é\n2) são\n3) somos",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Eu sempre levo ___ uma garrafa de água.\n1) com mim\n2) conosco\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "O porteiro me deu a chave para ___ abrir o portão.\n1) mim\n2) eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Nós ___ o ônibus das seis.\n1) pegamos\n2) pega\n3) peguei",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Amanhã ___ se fala com mais calma.\n1) agente\n2) nós\n3) a gente",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Antes de ___ chegar, a festa já tinha acabado.\n1) me\n2) mim\n3) eu",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Trouxeram dois livros para ___ ler nas férias.\n1) eu\n2) me\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Trouxemos ___ as fotos da viagem.\n1) com nós\n2) comigo\n3) conosco",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "O ___ de viagens marcou o nosso passeio.\n1) agente\n2) a gente\n3) nós",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "O tio Rubens vai morar com ___.\n1) agente\n2) a gente\n3) nós",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Ele deixou o formulário para ___ preencher.\n1) eu\n2) mim\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Nós dois vamos ao lago; quer vir ___?\n1) com nós\n2) conosco\n3) com nosco",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "A gente já ___ esse filme.\n1) viu\n2) vimos\n3) vi",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "O cachorro correu até ___ abanando o rabo.\n1) mim\n2) eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Ontem a gente ___ muito daquela piada.\n1) riu\n2) rimos\n3) riram",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Este buquê é para ___?\n1) mim\n2) eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Domingo nós ___ à casa da vovó.\n1) irão\n2) iremos\n3) irá",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Nós ___ sentamos na última fila.\n1) se\n2) me\n3) nos",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Eu e a Paula ___ no mesmo prédio.\n1) moram\n2) mora\n3) moramos",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Sozinha não vou; você vem ___?\n1) com mim\n2) com eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Não comecem o jogo sem ___.\n1) eu\n2) me\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "É fácil para ___ decorar nomes.\n1) eu\n2) me\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "___ ficou sem luz ontem à noite.\n1) Nós\n2) A gente\n3) Eu",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "A gente sempre ___ encontra na padaria.\n1) me\n2) nos\n3) se",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "O diretor vai almoçar com ___ todos.\n1) nosco\n2) conosco\n3) nós",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Meus pais e eu ___ um passeio de barco.\n1) fizemos\n2) fizeram\n3) fez",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "A Lúcia e eu ___ a mesa para o jantar.\n1) pusemos\n2) pôs\n3) puseram",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Perdi a paciência ___ mesma.\n1) com mim\n2) comigo\n3) conosco",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Empreste a caneta para ___ anotar o número.\n1) me\n2) eu\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "A gente não ___ onde fica a estação.\n1) sabem\n2) sabemos\n3) sabe",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Nós não ___ culpa nenhuma.\n1) têm\n2) temos\n3) tem",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Nós ___ a parede de azul no mês passado.\n1) pintou\n2) pintamos\n3) pinta",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Está na hora de ___ dormir.\n1) mim\n2) eu\n3) me",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Entre ___ e a minha irmã há dez anos de diferença.\n1) eu\n2) mim\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "A gente ___ esperando o resultado.\n1) está\n2) estamos\n3) estão",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Para ___, está ótimo assim.\n1) mim\n2) eu\n3) me",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "___ chegamos atrasados por causa da chuva.\n1) A gente\n2) Nós\n3) Vocês",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Não há nenhum segredo entre ele e ___.\n1) comigo\n2) eu\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "A gente ___ de trem amanhã cedo.\n1) vamos\n2) vai\n3) vão",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Depois de ___ insistir muito, ele aceitou.\n1) mim\n2) eu\n3) comigo",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "___ vai precisar de mais cadeiras.\n1) A gente\n2) Nós\n3) Eu",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Os vizinhos jantaram ___ ontem, na nossa casa.\n1) com nós\n2) com nosco\n3) conosco",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Meu irmão divide o quarto ___ desde que eu nasci.\n1) comigo\n2) com eu\n3) com mim",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "O guia vai caminhar com ___ quatro até a cachoeira.\n1) nós\n2) nosco\n3) conosco",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Isso fica só entre você e ___.\n1) comigo\n2) mim\n3) eu",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "O segredo morre ___, eu prometo.\n1) comigo\n2) com mim\n3) com eu",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "A bola passou por ___ e entrou no gol.\n1) eu\n2) mim\n3) me",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Ela quer conversar com ___ dois agora.\n1) conosco\n2) nós\n3) nosco",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Ela falou de ___ na entrevista.\n1) comigo\n2) eu\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "A gente ___ perdeu no caminho.\n1) se\n2) nos\n3) me",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Se a gente ___ sorte, ainda acha lugar.\n1) tiverem\n2) tiver\n3) tivermos",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Minha mãe guardou um pedaço de torta para ___ provar.\n1) eu\n2) comigo\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "___ precisamos de mais cadeiras.\n1) Eles\n2) Nós\n3) A gente",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Nós ___ encontramos no cinema por acaso.\n1) se\n2) me\n3) nos",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "A gente ___ no parque todo sábado.\n1) corremos\n2) corro\n3) corre",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Quando a gente ___ criança, tudo parecia maior.\n1) eram\n2) era\n3) éramos",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "___ gosta muito de dançar.\n1) Nós\n2) Eu\n3) A gente",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "Um ___ de trânsito parou o caminhão.\n1) agente\n2) a gente\n3) nós",
+   "gabarito": {
+    "pessoa_certa": "1"
+   }
+  },
+  {
+   "frase": "Foi difícil para ___ aceitar aquela notícia.\n1) me\n2) eu\n3) mim",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  },
+  {
+   "frase": "___ vamos plantar uma árvore no quintal.\n1) A gente\n2) Nós\n3) Ela",
+   "gabarito": {
+    "pessoa_certa": "2"
+   }
+  },
+  {
+   "frase": "Eu e o meu primo ___ a corrida juntos.\n1) terminou\n2) terminaram\n3) terminamos",
+   "gabarito": {
+    "pessoa_certa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 394
+}

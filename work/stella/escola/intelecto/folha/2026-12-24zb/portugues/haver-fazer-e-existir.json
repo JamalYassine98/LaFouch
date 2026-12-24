@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da norma escrita: verbos impessoais. Escrita SEM consulta: de memória, só com o que é consenso na gramática normativa brasileira. FORA da prova: \"ter\" no lugar de \"haver\" (\"tem gente\"), que é da fala.",
+ "aula": "haver, fazer e existir: singular ou plural",
+ "livro": "HAVER, FAZER E EXISTIR: SINGULAR OU PLURAL\nSingular é a forma de um só: \"existe\". Plural é a forma de vários: \"existem\". Quase todo verbo combina com a coisa de que se fala. Dois verbos, em certos sentidos, não combinam com nada e ficam SEMPRE no singular. Olhe a frase nesta ordem.\nPASSO 1. É \"HAVER\" E QUER DIZER \"EXISTIR\" OU \"ACONTECER\"?\nFica no singular, mesmo com muitas coisas: \"há ratos\", \"havia ratos\", \"houve festas\", \"haverá festas\", \"se houver ratos\", \"talvez haja ratos\". Nunca \"haviam ratos\", \"houveram festas\", \"hajam ratos\".\nPASSO 2. É \"FAZER\" CONTANDO TEMPO QUE PASSOU, OU FALANDO DO CLIMA?\nFica no singular: \"faz sete dias que parti\", \"fazia sete dias\", \"faz dez graus\". Nunca \"fazem sete dias que parti\". HAVER contando tempo é igual: \"há sete dias\", \"havia sete dias\".\nPASSO 3. HÁ UM VERBO AJUDANTE ANTES (vai, deve, pode, costuma, está, tem)?\nO ajudante faz o que o outro verbo faria. \"Deve haver ratos\" e \"vai fazer sete dias\": singular. \"Devem existir ratos\": plural, porque existir combina.\nPASSO 4. É OUTRO VERBO?\nExistir, acontecer, ocorrer, faltar, sobrar, restar, surgir, aparecer combinam com a coisa, mesmo quando ela vem depois: \"existe um rato\", \"existem ratos\", \"ocorreram festas\", \"faltam pratos\".\nCOMO NÃO ERRAR\n- \"Haver\" e \"existir\" dizem o mesmo e se escrevem ao contrário: \"havia ratos\", \"existiam ratos\".\n- FAZER com alguém que faz é verbo comum: \"os padeiros fazem pão\", \"elas fazem anos hoje\".\n- HAVER como ajudante, no lugar de \"ter\", também combina: \"eles haviam saído\" (tinham saído).\nCASOS RESOLVIDOS\n1. \"Houveram três greves\" ou \"houve três greves\"? É haver, quer dizer aconteceram. Passo 1: HOUVE.\n2. \"Pode existir vagas\" ou \"podem existir vagas\"? O verbo é existir, e ele combina com \"vagas\". O ajudante vai junto: PODEM EXISTIR.\n3. \"Vão fazer dez dias que parou\" ou \"vai fazer dez dias que parou\"? Tempo que passou: VAI FAZER.\n4. \"Os alunos havia lido\" ou \"os alunos haviam lido\"? Quer dizer \"tinham lido\", é ajudante: HAVIAM.",
+ "pedido": "São três frases. Só uma está certa na escrita cuidada. Qual?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"verbo_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "verbo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "verbo_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) Os meninos fez um castelo de areia.\n2) Os meninos vai fazer um castelo de areia.\n3) Os meninos fizeram um castelo de areia.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Amanhã fazem dois meses do nosso encontro.\n2) Amanhã faz dois meses do nosso encontro.\n3) Amanhã vão fazer dois meses do nosso encontro.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Haviam dois invernos que não nevava.\n2) Fazia dois invernos que não nevava.\n3) Faziam dois invernos que não nevava.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Ontem estavam fazendo dez anos que eles se casaram.\n2) Ontem fizeram dez anos que eles se casaram.\n3) Ontem fez dez anos que eles se casaram.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Hão muitos séculos que a ponte caiu.\n2) Fazem muitos séculos que a ponte caiu.\n3) Faz muitos séculos que a ponte caiu.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Num bairro novo haveriam mais parques.\n2) Num bairro novo existiria mais parques.\n3) Num bairro novo existiriam mais parques.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Aqui fazem trinta graus à sombra.\n2) Aqui costumam fazer trinta graus à sombra.\n3) Aqui faz trinta graus à sombra.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Ia fazer doze dias que chovia.\n2) Faziam doze dias que chovia.\n3) Iam fazer doze dias que chovia.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Os grilos faz barulho no quintal.\n2) Os grilos fazem barulho no quintal.\n3) Os grilos fazia barulho no quintal.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Está fazendo vinte anos que o clube abriu.\n2) Estão fazendo vinte anos que o clube abriu.\n3) Fazem vinte anos que o clube abriu.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Faltavam duas peças do quebra-cabeça.\n2) Faltava duas peças do quebra-cabeça.\n3) Estava faltando duas peças do quebra-cabeça.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Talvez hajam baús no porão.\n2) Talvez exista baús no porão.\n3) Talvez existam baús no porão.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Houveram duas tempestades em janeiro.\n2) Houve duas tempestades em janeiro.\n3) Caiu duas tempestades em janeiro.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Hão quadros tortos na parede.\n2) Há quadros tortos na parede.\n3) Existe quadros tortos na parede.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Faz cinco anos que moro sozinho.\n2) Hão cinco anos que moro sozinho.\n3) Fazem cinco anos que moro sozinho.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Ainda hão trens a vapor.\n2) Ainda existe trens a vapor.\n3) Ainda existem trens a vapor.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Devem fazer umas nove horas que ela dorme.\n2) Deve fazer umas nove horas que ela dorme.\n3) Fazem umas nove horas que ela dorme.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Nós havia combinado outra coisa.\n2) Nós tinha combinado outra coisa.\n3) Nós havíamos combinado outra coisa.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Já fazem três meses que ele viajou.\n2) Vão fazer três meses que ele viajou.\n3) Vai fazer três meses que ele viajou.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Ontem voou pipas no céu inteiro.\n2) Ontem havia pipas no céu inteiro.\n3) Ontem haviam pipas no céu inteiro.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Não hão atalhos para aprender piano.\n2) Não existe atalhos para aprender piano.\n3) Não existem atalhos para aprender piano.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Logo farão quatro anos que me formei.\n2) Logo vão fazer quatro anos que me formei.\n3) Logo fará quatro anos que me formei.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Começou a haver goteiras no quarto.\n2) Começaram a haver goteiras no quarto.\n3) Começou a aparecer goteiras no quarto.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Hão dois poços no terreno.\n2) Existe dois poços no terreno.\n3) Existem dois poços no terreno.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Se houver dúvidas, pergunte ao guia.\n2) Se houverem dúvidas, pergunte ao guia.\n3) Se existir dúvidas, pergunte ao guia.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Pode ocorrer falhas no som.\n2) Podem ocorrer falhas no som.\n3) Podem haver falhas no som.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Devem existir cópias dessa chave.\n2) Devem haver cópias dessa chave.\n3) Deve existir cópias dessa chave.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Se existirem provas, mostre ao juiz.\n2) Se houverem provas, mostre ao juiz.\n3) Se existir provas, mostre ao juiz.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Minha tia fizeram tortas de maçã.\n2) Minha tia faz tortas de maçã.\n3) Minha tia fazem tortas de maçã.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Costumam haver casamentos naquele salão.\n2) Costumam acontecer casamentos naquele salão.\n3) Costuma acontecer casamentos naquele salão.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Existia moinhos à beira do rio.\n2) Haviam moinhos à beira do rio.\n3) Existiam moinhos à beira do rio.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Ocorreram vários roubos de bicicleta.\n2) Houveram vários roubos de bicicleta.\n3) Ocorreu vários roubos de bicicleta.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Está havendo mudanças no bairro.\n2) Está ocorrendo mudanças no bairro.\n3) Estão havendo mudanças no bairro.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Vai existir outras chances.\n2) Vão existir outras chances.\n3) Vão haver outras chances.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Acho que já faz umas duas horas.\n2) Acho que já fazem umas duas horas.\n3) Acho que já devem fazer umas duas horas.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Talvez hajam ovos na geladeira.\n2) Talvez exista ovos na geladeira.\n3) Talvez haja ovos na geladeira.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Vão haver três bailes neste inverno.\n2) Vai acontecer três bailes neste inverno.\n3) Vai haver três bailes neste inverno.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Espero que haja vagas na escola.\n2) Espero que hajam vagas na escola.\n3) Espero que exista vagas na escola.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Restou sete empadas da festa.\n2) Sobraram sete empadas da festa.\n3) Sobrou sete empadas da festa.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Nunca houve lobos nesta ilha.\n2) Nunca houveram lobos nesta ilha.\n3) Nunca existiu lobos nesta ilha.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Faltam três degraus na escada.\n2) Está faltando três degraus na escada.\n3) Falta três degraus na escada.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Os guardas havia fechado o portão.\n2) Os guardas haviam fechado o portão.\n3) Os guardas tinha fechado o portão.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Poderia haver menos buracos na rua.\n2) Poderiam haver menos buracos na rua.\n3) Poderia existir menos buracos na rua.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Virá muitos turistas à praia.\n2) Haverá muitos turistas na praia.\n3) Haverão muitos turistas na praia.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Existem um túnel debaixo da igreja.\n2) Existe um túnel debaixo da igreja.\n3) Haviam um túnel debaixo da igreja.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) Já começam a haver carros sem motorista.\n2) Já começam a existir carros sem motorista.\n3) Já começa a existir carros sem motorista.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) As gêmeas faz doze anos no domingo.\n2) As gêmeas fazem doze anos no domingo.\n3) As gêmeas vai fazer doze anos no domingo.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Deve haver outras saídas no prédio.\n2) Deve existir outras saídas no prédio.\n3) Devem haver outras saídas no prédio.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Já houveram eleições para síndico.\n2) Já aconteceu eleições para síndico.\n3) Já houve eleições para síndico.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Os dois vai fazer aniversário em maio.\n2) Os dois fazem aniversário em maio.\n3) Os dois faz aniversário em maio.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Fizeram dias quentes em outubro.\n2) Houveram dias quentes em outubro.\n3) Fez dias quentes em outubro.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Havia formigas no açucareiro.\n2) Saiu formigas do açucareiro.\n3) Haviam formigas no açucareiro.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Tem surgido reclamações do barulho.\n2) Tem havido reclamações do barulho.\n3) Têm havido reclamações do barulho.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Elas havia esquecido as luvas.\n2) Elas tinha esquecido as luvas.\n3) Elas haviam esquecido as luvas.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Aconteceu coisas estranhas naquela noite.\n2) Aconteceram coisas estranhas naquela noite.\n3) Houveram coisas estranhas naquela noite.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Restam poucas folhas no caderno.\n2) Resta poucas folhas no caderno.\n3) Hão poucas folhas no caderno.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Estão havendo pequenos tremores.\n2) Estão ocorrendo pequenos tremores.\n3) Está ocorrendo pequenos tremores.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Pode existir erros nesta conta.\n2) Podem haver erros nesta conta.\n3) Pode haver erros nesta conta.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Acho que há corujas naquela torre.\n2) Acho que existe corujas naquela torre.\n3) Acho que hão corujas naquela torre.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Houve vários acidentes nesta curva.\n2) Aconteceu vários acidentes nesta curva.\n3) Houveram vários acidentes nesta curva.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Pode fazer noites frias em abril.\n2) Podem haver noites frias em abril.\n3) Podem fazer noites frias em abril.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Não haveriam tantas brigas sem o jogo.\n2) Não haveria tantas brigas sem o jogo.\n3) Não existiria tantas brigas sem o jogo.",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "1) Haviam uma raposa no galinheiro.\n2) Apareceram uma raposa no galinheiro.\n3) Apareceu uma raposa no galinheiro.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Surgiram manchas de umidade no teto.\n2) Surgiu manchas de umidade no teto.\n3) Houveram manchas de umidade no teto.",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "1) Se houvessem mais bancos, eu sentaria.\n2) Se existisse mais bancos, eu sentaria.\n3) Se houvesse mais bancos, eu sentaria.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "1) Costuma existir filas enormes no banco.\n2) Costumam haver filas enormes no banco.\n3) Costuma haver filas enormes no banco.",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 390
+}

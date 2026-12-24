@@ -1,0 +1,463 @@
+{
+ "_sobre": "Escrito sem consulta: nenhuma página foi lida. São regras de consenso da norma do espanhol, escritas do conhecimento do professor. Fora da prova, por aceitarem dois jeitos: \"pero\" no meio de duas partes em que \"aunque\" também cabe (\"es viejo, pero/aunque anda\"), \"no entiendo porque/por qué…\" e \"por que\" separado e sem acento.",
+ "aula": "aunque, sino, si no, pero, porque, por qué, porqué (espanhol)",
+ "livro": "AUNQUE, SINO, SI NO, PERO, PORQUE, POR QUÉ, PORQUÉ\nCada uma tem um teste: troque pela tradução e veja se a frase continua com sentido.\nAS TRÊS DA CAUSA\n- POR QUÉ (separado, com acento) PERGUNTA o motivo. Teste: \"por qual motivo\". Vale na pergunta com sinais, \"¿Por qué corrés?\", e na contada: \"decime por qué corrés\".\n- PORQUE (junto, sem acento) DIZ a causa. Teste: \"já que\". \"Corro porque llueve.\"\n- PORQUÉ (junto, com acento) é um nome: o motivo. Vem depois de el, un, su, este, cada: \"el porqué de la carrera\".\nAS QUATRO DO CONTRASTE\n- SINO (junto) TROCA uma coisa por outra: não isto, e sim aquilo. Precisa de um \"no\" antes: \"no corre, sino que camina\", \"no es río, sino lago\". Também em \"no solo… sino también\".\n- SI NO (separado) é CONDIÇÃO: \"se não\". \"Si no corrés, te mojás.\" Sozinho, quer dizer \"caso contrário\": \"corré; si no, te mojás\".\n- AUNQUE é \"embora\" ou \"mesmo que\": diz um obstáculo que não muda o resultado. \"Aunque llueve, corro\", \"corro aunque llueva\".\n- PERO é \"mas\": a parte que vem depois freia, corrige ou impede a de antes. \"Quise correr, pero me caí.\" É ele que vai antes de uma ordem, uma pergunta ou um espanto: \"llueve, pero ¡corré!\".\nO QUE OLHAR, NESTA ORDEM\n1. Vem el, un, su, este, cada logo antes? PORQUÉ.\n2. Pergunta o motivo, com sinais ou contada (decime, no sé, preguntó)? POR QUÉ.\n3. Diz a causa do que está na outra parte? PORQUE.\n4. Dá para dizer \"se não\" ou \"caso contrário\"? SI NO.\n5. Há um \"no\" antes e a frase troca uma coisa por outra? SINO.\n6. Cabe \"embora\" ou \"mesmo que\"? AUNQUE. Cabe só \"mas\"? PERO.\nCOMO NÃO ERRAR\n- O sinal ¿? não basta: em \"¿Corrés porque llueve?\" a causa já está dita: PORQUE.\n- SINO ou SI NO: ponha \"acaso\" no meio. \"Si acaso no corrés\" dá certo: separado. \"No es río, si acaso no lago\" não dá: junto.\n- SINO ou PERO: \"no es río, sino lago\" troca. \"No es río, pero tiene peces\" não troca, só acrescenta: PERO.\nCASOS RESOLVIDOS\n- \"no vino en moto, ___ a caballo\": há \"no\", e troca moto por cavalo. SINO.\n- \"¿quién ladra, ___ es tu perro?\": \"se não é o teu cachorro\". SI NO.\n- \"___ ladra mucho, no muerde\": embora lata muito. AUNQUE.",
+ "pedido": "Qual destas palavras completa a frase no lugar de ___ ? (A maiúscula do começo não conta.)\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"palavra_que_liga\": escreva UMA destas opções, igual está aqui: aunque · sino · si no · pero · porque · por qué · porqué.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "palavra_que_liga",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "palavra_que_liga": {
+    "type": "string",
+    "enum": [
+     "aunque",
+     "sino",
+     "si no",
+     "pero",
+     "porque",
+     "por qué",
+     "porqué"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "no quiero té, ___ café con leche",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "no sé ___ el gato le tiene miedo a la escoba",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "buscaba el ___ de aquella tristeza",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "se fue sin darnos un ___",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "probá la sopa, ___ soplá primero, que quema",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "___ los dos son mellizos, no se parecen en nada",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "devolvele la pelota; ___, no juega más con vos",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "¿lloraste ___ la muela te dolía mucho?",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "no vino Marta, ___ su hermana",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "quiero saber el ___ de tanto apuro",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "¡___ qué alto está tu hijo!",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "___ sea domingo, mañana me levanto a las seis",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "___ fuera por el bastón, el abuelo se habría caído",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "el piso está mojado ___ alguien volcó un balde",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "___ no tenía hambre, comió dos platos de guiso",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "nadie conoce el ___ de su enojo",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "¿y ___ tu hermano tiene esa cara tan larga?",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "¿estás triste ___ ayer se fue tu prima?",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "¿para qué comprás tantos libros ___ los leés?",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "la nena se ríe ___ su papá le hace cosquillas",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "¿me explicás ___ el cielo se ve azul?",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "el médico explicó el ___ de cada remedio",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "¿quién rompió el vidrio, ___ fuiste vos?",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "no abrieron la biblioteca ___ ayer era feriado",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "el abuelo sale a caminar todos los días ___ haga un frío terrible",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "el tren no sale a las ocho, ___ a las nueve",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "averiguá ___ ella se fue tan temprano",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "no se enojó, ___ que se puso a reír",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "la culpa no fue del perro, ___ del gato",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "cerré la ventana ___ entraban mosquitos",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "¿a quién se lo voy a contar ___ es a vos?",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "mi cumpleaños no es en mayo, ___ en junio",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "esto no es un juguete, ___ una herramienta",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "cerrá bien la bolsa de galletitas; ___, se ponen blandas",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "me gustaría ayudarte, ___ ¿cómo?",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "¡___ si recién son las cinco!",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "¿___ no me avisaste que venías?",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "ya es tarde, ___ contame cómo te fue",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "te presto la bicicleta, ___ devolvela antes de las seis",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "¿___ hay tanta gente en la vereda?",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "quise llamarte, ___ se me acabó la batería",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "nadie me dio el ___ de ese cambio",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "contame ___ llegaste con los zapatos embarrados",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "iré a tu fiesta ___ tenga que volver a pie",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "voy a meterme al río ___ el agua esté helada",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "esta costumbre tiene su ___",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "estoy contenta ___ mañana llega mi hermano",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "comé algo ahora, que ___ te va a doler la cabeza",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "voy a terminar este rompecabezas ___ me lleve un mes",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "le voy a decir la verdad ___ se enoje",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "no lo dijo en voz baja, ___ a los gritos",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "preguntale ___ Julia dejó el coro",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "el loro no habla, ___ ¡cómo canta!",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "las plantas se secaron ___ nadie las regó",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "no solo canta, ___ que también baila",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "___ ella vive a una cuadra de la escuela, siempre llega tarde",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "hasta hoy se discute el ___ de esa pelea",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "perdón, ___ este asiento está ocupado",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "apurate; ___, perdemos el tren",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "la maestra quiere saber ___ ayer faltaste a clase",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "no hubo un ___ claro para tanto silencio",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "cada ___ de la nena necesita una respuesta",
+   "gabarito": {
+    "palavra_que_liga": "porqué"
+   }
+  },
+  {
+   "frase": "¿de qué sirve el paraguas ___ lo llevás?",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "no lo compró, ___ que lo alquiló por una semana",
+   "gabarito": {
+    "palavra_que_liga": "sino"
+   }
+  },
+  {
+   "frase": "___ Pablo estudió mucho, le fue mal en el examen",
+   "gabarito": {
+    "palavra_que_liga": "aunque"
+   }
+  },
+  {
+   "frase": "¿sabés ___ el puente está cerrado desde el lunes?",
+   "gabarito": {
+    "palavra_que_liga": "por qué"
+   }
+  },
+  {
+   "frase": "me quedé en la cama ___ ayer tenía fiebre",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  },
+  {
+   "frase": "quería salir a pasear, ___ ¿con quién?",
+   "gabarito": {
+    "palavra_que_liga": "pero"
+   }
+  },
+  {
+   "frase": "¿cómo vas a aprender a nadar ___ entrás al agua?",
+   "gabarito": {
+    "palavra_que_liga": "si no"
+   }
+  },
+  {
+   "frase": "llegamos tarde ___ se pinchó una rueda",
+   "gabarito": {
+    "palavra_que_liga": "porque"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 402
+}

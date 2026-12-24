@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da norma escrita, conforme o Acordo Ortográfico de 1990. Escrita SEM consulta: de memória, só com o que é consenso na gramática normativa brasileira. FORA da prova, por serem facultativos ou discutidos: rua/avenida/praça, títulos e cargos (doutor, presidente), santo, disciplinas da escola, regiões (o Sul), sol e lua, internet, carnaval, e a palavra \"rio\" antes do nome.",
+ "aula": "maiúscula ou minúscula",
+ "livro": "MAIÚSCULA OU MINÚSCULA\nMaiúscula é a letra grande no começo da palavra (M). Minúscula é a letra pequena (m). O comum é a minúscula: a maiúscula precisa de um motivo. Olhe uma palavra por vez, nesta ordem.\nPASSO 1. ELA COMEÇA A FRASE?\nMaiúscula na primeira palavra do texto e depois de ponto ou \"?\": \"Parou. Vamos?\" Também quando começa a fala de alguém, entre aspas, depois de dois-pontos: Ela disse: \"Entre.\"\nDepois de vírgula, de ponto e vírgula, ou de dois-pontos com uma lista, continua minúscula: \"levo isto: pão e mel\".\nPASSO 2. É NOME PRÓPRIO, O NOME DE UM SÓ? Maiúscula:\n- gente e bicho com nome: Sofia, o gato Mingau;\n- país, cidade, rio, mar, continente, planeta: Peru, Santiago, Tocantins, Vênus;\n- festas: Natal, Páscoa.\nAs palavrinhas de, da, do, das, e no meio do nome ficam pequenas: \"Foz do Iguaçu\".\nSIGLA curta se escreve toda com letras grandes: CEP.\nPASSO 3. NÃO É NENHUM DOS DOIS? Minúscula. Aqui se erra mais:\n- dias da semana: segunda-feira, sábado;\n- meses: maio, novembro;\n- estações: verão, outono;\n- línguas e povos: o holandês, os mexicanos;\n- profissões: o pedreiro, a dentista;\n- direções: norte, sul, leste, oeste (mas grande dentro de um nome próprio: \"Coreia do Sul\");\n- coisas comuns, mesmo as que se vendem: óculos, mesa, casaco.\nCOMO NÃO ERRAR\n- O país é nome próprio; o povo e a língua, não: \"no México, os mexicanos\".\n- Em espanhol e em português é igual: dia e mês com letra pequena. Em inglês é que muda.\n- A mesma palavra pode ser nome ou coisa: \"a Margarida regou a margarida\"; \"a Terra é um planeta\", \"a terra do vaso\".\n- Importante não quer dizer maiúscula. \"Promoção de Casacos\" no meio da frase está errado.\nCASOS RESOLVIDOS\n1. \"Em Maio vou ao Peru\" ou \"Em maio vou ao Peru\"? Maio é mês, passo 3: pequena. Peru é país: grande. A segunda.\n2. \"O gato mingau sumiu\" ou \"O gato Mingau sumiu\"? É o nome dele: MINGAU com grande. \"Gato\" é coisa comum.\n3. \"Parou. vamos?\" ou \"Parou. Vamos?\" Vem depois de ponto: VAMOS com grande.",
+ "pedido": "A mesma frase está escrita de três jeitos. Em qual delas todas as letras maiúsculas e minúsculas estão certas?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"letra_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "letra_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "letra_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) O Verão em Madri é muito quente.\n2) O verão em Madri é muito quente.\n3) O verão em madri é muito quente.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O navio saiu de Santos em outubro.\n2) O navio saiu de Santos em Outubro.\n3) O navio saiu de santos em outubro.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Em março viajo para Lima.\n2) Em Março viajo para Lima.\n3) Em março viajo para lima.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O trem de São Paulo não vai até lisboa.\n2) O trem de São Paulo não vai até Lisboa.\n3) O trem de São paulo não vai até Lisboa.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Já passou das dez. vamos embora?\n2) já passou das dez. Vamos embora?\n3) Já passou das dez. Vamos embora?",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Na primavera o cachorro trovão não para em casa.\n2) Na primavera o cachorro Trovão não para em casa.\n3) Na Primavera o cachorro Trovão não para em casa.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Vou pintar a sala de Verde em agosto.\n2) Vou pintar a sala de verde em Agosto.\n3) Vou pintar a sala de verde em agosto.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A costureira só atende na Segunda.\n2) A Costureira só atende na segunda.\n3) A costureira só atende na segunda.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Comemos rabanada no Natal e em janeiro fazemos dieta.\n2) Comemos rabanada no natal e em janeiro fazemos dieta.\n3) Comemos rabanada no Natal e em Janeiro fazemos dieta.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) acabou a luz. Alguém tem vela?\n2) Acabou a luz. alguém tem vela?\n3) Acabou a luz. Alguém tem vela?",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Na quinta-feira vimos marte no céu.\n2) Na Quinta-feira vimos Marte no céu.\n3) Na quinta-feira vimos Marte no céu.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O Rio de Janeiro recebeu muitos turistas.\n2) O Rio de janeiro recebeu muitos turistas.\n3) O Rio De Janeiro recebeu muitos turistas.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O rio amazonas passa pelo Brasil.\n2) O rio Amazonas passa pelo Brasil.\n3) O rio Amazonas passa pelo brasil.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Vendemos óculos, Estojos e Cordões.\n2) Vendemos Óculos, estojos e cordões.\n3) Vendemos óculos, estojos e cordões.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A reunião é na Quarta-feira, às nove.\n2) A reunião é na quarta-feira, às nove.\n3) A Reunião é na quarta-feira, às nove.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O barco seguiu para o oeste.\n2) O barco seguiu para o Oeste.\n3) O Barco seguiu para o oeste.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O mar mediterrâneo banha a Grécia.\n2) O mar Mediterrâneo banha a Grécia.\n3) O mar Mediterrâneo banha a grécia.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Rita, o davi ligou para você.\n2) Rita, o Davi ligou para você.\n3) rita, o Davi ligou para você.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Todo sábado o bruno lava o carro.\n2) Todo sábado o Bruno lava o carro.\n3) Todo Sábado o Bruno lava o carro.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A Marina e o Tiago moram em curitiba.\n2) A Marina e o Tiago moram em Curitiba.\n3) A marina e o Tiago moram em Curitiba.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O outono começa em março.\n2) O outono começa em Março.\n3) O Outono começa em março.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Está frio. feche a janela.\n2) está frio. Feche a janela.\n3) Está frio. Feche a janela.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) a avó respondeu: “Nunca provei.”\n2) A avó respondeu: “Nunca provei.”\n3) A avó respondeu: “nunca provei.”",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) O planeta terra é menor do que Júpiter.\n2) O planeta Terra é menor do que Júpiter.\n3) O planeta Terra é menor do que júpiter.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Passamos a Páscoa em salvador.\n2) Passamos a páscoa em Salvador.\n3) Passamos a Páscoa em Salvador.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O médico pediu o número do CPF.\n2) O médico pediu o número do cpf.\n3) O Médico pediu o número do CPF.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Os japoneses chegaram a belém no inverno.\n2) Os japoneses chegaram a Belém no Inverno.\n3) Os japoneses chegaram a Belém no inverno.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O Japão e a Itália ganharam medalhas.\n2) O japão e a Itália ganharam medalhas.\n3) O Japão e a itália ganharam medalhas.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Meu irmão perdeu o RG em Fortaleza.\n2) Meu irmão perdeu o rg em Fortaleza.\n3) Meu irmão perdeu o RG em fortaleza.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O papagaio Zeca veio de manaus.\n2) O papagaio zeca veio de Manaus.\n3) O papagaio Zeca veio de Manaus.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O menino gritou: “olha o trem!”\n2) o menino gritou: “Olha o trem!”\n3) O menino gritou: “Olha o trem!”",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O gato dorme; O cachorro vigia.\n2) O gato dorme; o Cachorro vigia.\n3) O gato dorme; o cachorro vigia.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Ganhei uma Rosa da minha amiga Clara.\n2) Ganhei uma rosa da minha amiga clara.\n3) Ganhei uma rosa da minha amiga Clara.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A primavera traz flores e abelhas.\n2) A Primavera traz flores e abelhas.\n3) A primavera traz Flores e Abelhas.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Os argentinos gostam de mate.\n2) Os Argentinos gostam de mate.\n3) Os argentinos gostam de Mate.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) No Natal, a Lúcia canta no coral.\n2) No natal, a Lúcia canta no coral.\n3) No Natal, a lúcia canta no coral.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Minha prima mora em Porto Alegre desde Abril.\n2) Minha prima mora em Porto alegre desde abril.\n3) Minha prima mora em Porto Alegre desde abril.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Choveu no sábado, Mas no domingo fez sol.\n2) Choveu no sábado, mas no domingo fez sol.\n3) Choveu no sábado, mas no Domingo fez sol.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) No Domingo a Helena faz torta.\n2) No domingo a Helena faz torta.\n3) No domingo a helena faz torta.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Este ano a páscoa cai em abril.\n2) Este ano a Páscoa cai em abril.\n3) Este ano a Páscoa cai em Abril.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Encha o vaso de terra preta.\n2) Encha o Vaso de terra preta.\n3) Encha o vaso de Terra preta.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Meu tio fala guarani e espanhol.\n2) Meu tio fala guarani e Espanhol.\n3) Meu tio fala Guarani e espanhol.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Nosso carteiro é português.\n2) Nosso Carteiro é português.\n3) Nosso carteiro é Português.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) A cadela pipoca nasceu em Olinda.\n2) A cadela Pipoca nasceu em Olinda.\n3) A cadela Pipoca nasceu em olinda.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Os turistas uruguaios chegam em Fevereiro.\n2) Os turistas Uruguaios chegam em fevereiro.\n3) Os turistas uruguaios chegam em fevereiro.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) O padeiro atende em russo.\n2) O padeiro atende em Russo.\n3) O Padeiro atende em russo.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Em janeiro, As aulas param.\n2) Em janeiro, as aulas param.\n3) Em Janeiro, as aulas param.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A Bolívia e o equador ficam na América do Sul.\n2) A Bolívia e o Equador ficam na América do Sul.\n3) A Bolívia e o Equador ficam na américa do Sul.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A minha vizinha Lívia não entende inglês.\n2) A minha vizinha Lívia não entende Inglês.\n3) A minha vizinha lívia não entende inglês.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) A turma só ouviu francês em Paris.\n2) A turma só ouviu francês em paris.\n3) A turma só ouviu Francês em Paris.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Toda terça tem feira no Bairro.\n2) Toda terça tem feira no bairro.\n3) Toda Terça tem feira no bairro.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Quem chegou? Foi o Carteiro.\n2) Quem chegou? foi o carteiro.\n3) Quem chegou? Foi o carteiro.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Os peruanos plantam batata perto de cusco.\n2) Os Peruanos plantam batata perto de Cusco.\n3) Os peruanos plantam batata perto de Cusco.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) A neve cai em julho no Chile.\n2) A neve cai em Julho no Chile.\n3) A neve cai em julho no chile.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Ande dois Quarteirões para o norte.\n2) Ande dois quarteirões para o Norte.\n3) Ande dois quarteirões para o norte.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Um engenheiro Italiano visitou Recife.\n2) Um engenheiro italiano visitou recife.\n3) Um engenheiro italiano visitou Recife.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Meu dentista nasceu em cuba.\n2) Meu Dentista nasceu em Cuba.\n3) Meu dentista nasceu em Cuba.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) Buenos Aires é a capital da argentina.\n2) Buenos aires é a capital da Argentina.\n3) Buenos Aires é a capital da Argentina.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O meu vizinho Otávio fala alemão.\n2) O meu vizinho otávio fala alemão.\n3) O meu vizinho Otávio fala Alemão.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) O advogado é Chileno.\n2) O advogado é chileno.\n3) O Advogado é chileno.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Só ouço coreano no prédio desde setembro.\n2) Só ouço coreano no prédio desde Setembro.\n3) Só ouço Coreano no prédio desde setembro.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) Chove muito. O pedro levou a capa.\n2) Chove muito. O Pedro levou a capa.\n3) Chove muito. o Pedro levou a capa.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) A enfermeira volta na sexta.\n2) A Enfermeira volta na sexta.\n3) A enfermeira volta na Sexta.",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "1) A tia Rosa nasceu em assunção.\n2) A tia Rosa nasceu em Assunção.\n3) A tia rosa nasceu em Assunção.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "1) Comprei três coisas: Arroz, Sal e Café.\n2) Comprei três coisas: Arroz, sal e café.\n3) Comprei três coisas: arroz, sal e café.",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "1) O rio paraguai passa por Corumbá.\n2) O rio Paraguai passa por Corumbá.\n3) O rio Paraguai passa por corumbá.",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 392
+}
