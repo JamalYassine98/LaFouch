@@ -2206,7 +2206,7 @@
     agora: stChegou, controles: stCtlChegou,
     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
     caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); st.indice.forEach(function (x) { x.c = String(x.c || 'Diário'); }); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
-    material: function (d) { stS().material = { aulas: stLista(d && d.aulas), frases: d && d.frases || {} }; stPinta(); }
+    material: function (d) { stS().material = d && d.frases ? { aulas: stLista(d.aulas), frases: d.frases } : null; stPinta(); }   // sem a lista: sem notícia (não é folha vazia)
   };
   function stLiga() {
     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };
@@ -2460,7 +2460,7 @@
   // as linhas de lugar embaixo do caderno (›)
   function cdLugares(st) {
     var N = (st.notas || []).filter(function (x) { return x.v !== null; }), MA = stMat(), M = MA.aulas.filter(function (x) { return x.estado === 'ler'; }).length, Q = MA.aulas.length - M;
-    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : Q ? stNum(Q, 'aula na folha', 'aulas na folha') : 'Nada esperando', M]];
+    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : Q ? stNum(Q, 'aula na folha', 'aulas na folha') : st.material ? 'Nada esperando' : 'Esperando o PC', M]];
     return '<section class="nvLista cdLug">' + L.map(function (x) { return '<button type="button" class="nvL" data-act="view" data-id="' + x[0] + '"><span class="nvTx"><b>' + x[1] + '</b><small' + (x[3] ? ' class="cdAv"' : '') + '>' + x[2] + '</small></span><i aria-hidden="true">›</i></button>'; }).join('') + '</section>';
   }
   function cdTopo(t, s) { return '<div class="top"><div><h1>' + t + '</h1><p class="saNums">' + s + '</p></div></div>'; }
@@ -2495,7 +2495,8 @@
     fo.forEach(function (x) { (G[x.m] = G[x.m] || []).push(x); });
     var linha = function (x, av) { return '<button type="button" class="nvL" data-act="stAula" data-id="' + esc(x.id) + '"><span class="nvTx"><b>' + stTit(x.t) + '</b>' + (av ? '<small class="cdAv">' + av + '</small>' : '') + '</span><i aria-hidden="true">›</i></button>'; };
     h = cdTopo('Material de estudo', fo.length || nF ? stNum(fo.length, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' na folha' : 'o que ela prepara para estudar');
-    if (!M.aulas.length && !nF) h += lfVazioHtml(ICO_D.notif, 'Nada esperando', 'Ela já estudou tudo o que tinha. Peça uma aula para a Stella.');
+    if (!st.material) h += lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A lista aparece quando o PC contar o que está na folha.');
+    else if (!M.aulas.length && !nF) h += lfVazioHtml(ICO_D.notif, 'Nada esperando', 'Ela já estudou tudo o que tinha. Peça uma aula para a Stella.');
     else h += (ler.length ? '<section class="nvLista cdLug">' + ler.map(function (x) { return linha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
       '<section class="cdBol cdFo">' + Object.keys(G).map(function (m) { var agora = stFaz(st) && st.estudo && G[m].some(function (x) { return x.t === st.estudo.nome; });
         return '<details class="cdMt" data-m="' + esc(m) + '"><summary><span>' + esc(m) + (agora ? '<em class="cdAv">estudando agora</em>' : '') + '</span><small>' + stNum(G[m].length, 'aula', 'aulas') + '</small>' + dobraSeta() + '</summary><section class="nvLista cdLug">' + G[m].map(function (x) { return linha(x); }).join('') + '</section></details>'; }).join('') +
@@ -3621,9 +3622,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 785;
+  var APP_BUILD = 786;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.89'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.90'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

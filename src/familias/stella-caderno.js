@@ -170,7 +170,7 @@
   // as linhas de lugar embaixo do caderno (›)
   function cdLugares(st) {
     var N = (st.notas || []).filter(function (x) { return x.v !== null; }), MA = stMat(), M = MA.aulas.filter(function (x) { return x.estado === 'ler'; }).length, Q = MA.aulas.length - M;
-    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : Q ? stNum(Q, 'aula na folha', 'aulas na folha') : 'Nada esperando', M]];
+    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : Q ? stNum(Q, 'aula na folha', 'aulas na folha') : st.material ? 'Nada esperando' : 'Esperando o PC', M]];
     return '<section class="nvLista cdLug">' + L.map(function (x) { return '<button type="button" class="nvL" data-act="view" data-id="' + x[0] + '"><span class="nvTx"><b>' + x[1] + '</b><small' + (x[3] ? ' class="cdAv"' : '') + '>' + x[2] + '</small></span><i aria-hidden="true">›</i></button>'; }).join('') + '</section>';
   }
   function cdTopo(t, s) { return '<div class="top"><div><h1>' + t + '</h1><p class="saNums">' + s + '</p></div></div>'; }
@@ -205,7 +205,8 @@
     fo.forEach(function (x) { (G[x.m] = G[x.m] || []).push(x); });
     var linha = function (x, av) { return '<button type="button" class="nvL" data-act="stAula" data-id="' + esc(x.id) + '"><span class="nvTx"><b>' + stTit(x.t) + '</b>' + (av ? '<small class="cdAv">' + av + '</small>' : '') + '</span><i aria-hidden="true">›</i></button>'; };
     h = cdTopo('Material de estudo', fo.length || nF ? stNum(fo.length, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' na folha' : 'o que ela prepara para estudar');
-    if (!M.aulas.length && !nF) h += lfVazioHtml(ICO_D.notif, 'Nada esperando', 'Ela já estudou tudo o que tinha. Peça uma aula para a Stella.');
+    if (!st.material) h += lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A lista aparece quando o PC contar o que está na folha.');
+    else if (!M.aulas.length && !nF) h += lfVazioHtml(ICO_D.notif, 'Nada esperando', 'Ela já estudou tudo o que tinha. Peça uma aula para a Stella.');
     else h += (ler.length ? '<section class="nvLista cdLug">' + ler.map(function (x) { return linha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
       '<section class="cdBol cdFo">' + Object.keys(G).map(function (m) { var agora = stFaz(st) && st.estudo && G[m].some(function (x) { return x.t === st.estudo.nome; });
         return '<details class="cdMt" data-m="' + esc(m) + '"><summary><span>' + esc(m) + (agora ? '<em class="cdAv">estudando agora</em>' : '') + '</span><small>' + stNum(G[m].length, 'aula', 'aulas') + '</small>' + dobraSeta() + '</summary><section class="nvLista cdLug">' + G[m].map(function (x) { return linha(x); }).join('') + '</section></details>'; }).join('') +

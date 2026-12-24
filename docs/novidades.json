@@ -1,8 +1,7 @@
 {
- "nome": "5.86.89",
+ "nome": "5.86.90",
  "notas": [
-  "O Material de estudo mostra tudo o que espera a Stella: as aulas de cada matéria, para ler, e quantas conversas faltam.",
-  "O caderno da Stella não para mais no meio da prova quando a internet perde uma resposta."
+  "O Material de estudo diz quando ainda espera a lista do PC, em vez de dizer que a Stella já estudou tudo."
  ],
- "build": 785
+ "build": 786
 }
