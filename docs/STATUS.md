@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | aprovado 20:07: caderno com as perguntas espacadas (v787) e a logica da aula das ferramentas | src/familias/stella-caderno.js, www/style.css |
+| CLAUDINHO | mega aula: a 2a leva de aulas; e a prova da aula das ferramentas (5a volta) | work/stella/escola/intelecto/folha |
 
 ## Fila
 
