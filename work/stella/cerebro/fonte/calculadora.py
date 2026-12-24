@@ -62,9 +62,22 @@ def _anda(T, i, frase):
     v, j = soma(i); return v, j, ops[0]
 
 
+DIAS = ('segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo')
+_DIA = {**{d: i for i, d in enumerate(DIAS)}, 'terca': 1, 'sabado': 5, 'lunes': 0, 'martes': 1, 'miércoles': 2, 'miercoles': 2, 'jueves': 3, 'viernes': 4}
+_SEMANA = re.compile(r'\b(%s)(?:-feira)?\s*([-+−–])\s*(\d+)' % '|'.join(_DIA), re.I)
+
+
+def _semana(s):
+    """a conta de DIAS DA SEMANA ("quinta - 6 dias"): ela sabe de que dia parte e para que lado vai; contar para trás de cabeça ela errava em 1 de cada 4"""
+    m = _SEMANA.search(s)
+    return m and {'conta': s.strip(), 'valor': DIAS[(_DIA[m.group(1).lower()] + (1 if m.group(2) == '+' else -1) * int(m.group(3))) % 7], 'mil': False}
+
+
 def faz(conta, frase=''):
     """a conta escrita por ela → {'conta', 'valor', 'mil': o valor está em mil?}, ou None se não há conta para fazer. Com mais de uma ("400 x 15% = 60; 400 - 60"),
     vale a última: é a que responde."""
+    d = _semana(str(conta or ''))
+    if d: return d
     s = str(conta or '').translate(_TROCA); T, onde = [], 0; fim = None
     while onde < len(s):
         m = _TOKEN.match(s, onde)
@@ -83,6 +96,7 @@ def faz(conta, frase=''):
 
 def escreve(r):
     """o resultado como se diz: 150 mil · 1.200 mil · 110 · 7,5"""
+    if isinstance(r['valor'], str): return r['valor']
     n = '{:,}'.format(r['valor']).replace(',', '_').replace('.', ',').replace('_', '.'); return n + (' mil' if r['mil'] else '')
 
 

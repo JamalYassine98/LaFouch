@@ -99,8 +99,15 @@ def ocupado(CX):
         except Exception: continue
         if p.get('setor') in ('voz', 'gesto'): return 'a voz vem primeiro (pedido %s esperando)' % os.path.basename(a)
     pl = placa()
-    if pl and pl[1] >= PLACA_OCUPADA: return 'a placa está em uso (%d%%): o dono pode estar jogando ou vendo vídeo' % pl[1]
+    if pl and pl[1] >= PLACA_OCUPADA and not _e_ela(CX): return 'a placa está em uso (%d%%): o dono pode estar jogando ou vendo vídeo' % pl[1]
     return None
+
+
+def _e_ela(CX):
+    """a placa em uso é ELA fazendo uma prova (escola/aula_ao_vivo.a_vez)? Então não é o dono jogando: o pedido começa, e a prova dele espera a vez dela
+    (24/12 20:43: o material novo ficava na caixa até o estudo acabar, horas depois)"""
+    try: return time.time() - os.path.getmtime(os.path.join(CX, 'a-vez-da-prova')) < 60
+    except OSError: return False
 
 
 def rodando():

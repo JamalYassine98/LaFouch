@@ -366,7 +366,7 @@ def da_resposta(q, f, certo, pd=''):
     """uma pergunta respondida, como a página do caderno a mostra — a da prova ao vivo (Aula) e a guardada (caderno) → {de | p, f, e, r, fez, g, c}"""
     g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D
     corrige = _texto(q.get('o_que_olhar')) if dela and q.get('o_que_olhar') else do_gabarito(g, g)
-    return {**da_frase(q, pd), 'e': _texto(D.get('interpretacao') or (D.get('calculadora') and '%s = %s' % (D.get('conta'), D['calculadora']))), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
+    return {**da_frase(q, pd), 'e': _texto(D.get('interpretacao') or (D.get('calculadora') and '%s = %s' % (D.get('conta') or D.get('contagem'), D['calculadora']))), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
 
 
 class Aula:

@@ -12,7 +12,7 @@ def ok(nome, v, viu=''):
 ESCRITAS = [('10 x 85 - 810', 'al contado 810 mil; en 10 cuotas de 85 mil', '40 mil'), ('4 * 50000', 'son 4 cuotas de 50 mil', '200 mil'), ('1000000 / 10', 'um óculos de 1000 mil em 10 vezes', '100 mil'),
             ('380000 * 0.15 = 57000; 380000 - 57000 = 323000', 'si cuesta 380 mil y tiene 15%', '323 mil'), ('580 x 40 : 100', '40% numa peça de 580 mil', '232 mil'), ('660.000 / 6.000', '660 mil guaranis; com o dólar a 6 mil', '110'),
             ('460 * 15 / 100 = 69.  460 - 69 = 391', '15% em 460 mil', '391 mil'), ('240 mil - 10%', '240 mil com 10%', '216 mil'), ('3000 / 3', '3 mil em 3 vezes', '1 mil'), ('1200 * 0,95', 'uma peça de 1200 mil com 5%', '1.140 mil'),
-            ('180 / 6 * 14', '6 porções, 180 gramas; 14 porções', '420'), ('(125 mil + 90 mil) x 2', '', '430 mil'), ('5 / 0', '', None), ('não sei', '', None), ('7', '', None)]
+            ('180 / 6 * 14', '6 porções, 180 gramas; 14 porções', '420'), ('(125 mil + 90 mil) x 2', '', '430 mil'), ('quinta - 6 dias', '', 'sexta'), ('jueves - 5 = sábado', '', 'sábado'), ('segunda + 14', '', 'segunda'), ('sexta-feira + 3 dias', '', 'segunda'), ('5 / 0', '', None), ('não sei', '', None), ('7', '', None)]
 for c, f, v in ESCRITAS: r = C.faz(c, f); ok('%s → %s' % (c, v), (C.escreve(r) if r else None) == v, r)
 ok('falta um número: diz qual, não inventa', C.responde('quanto é 60 dólares em guaranis?', monta=lambda f: {'conta': '', 'falta': 'a cotação do dólar'}) == 'para fazer a conta falta saber: a cotação do dólar')
 ok('fala sem número nenhum: não é conta (nem chama o Intelecto)', C.responde('bom dia', monta=lambda f: 1 / 0) == '')

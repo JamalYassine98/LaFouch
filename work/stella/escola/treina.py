@@ -324,12 +324,12 @@ def _como_corrige(formulario, prova):
       formulário a obrigava a abrir aspas — três aulas de contas com quase zero).
     · O ACENTO só conta quando é ele que separa duas respostas da aula ("por que" e "por quê"): aí esquecê-lo é errar; nas outras, é só um tropeço.
     · O RESULTADO é da calculadora (dono 24/12 20:39): a aula que pede a conta e o número mede se ela a montou certo; quem a faz é o programa."""
-    C = {}
+    from fonte import calculadora; C = {}
     for q in prova:
         for k, v in q['gabarito'].items(): C.setdefault(k, []).append(v)
     P = {k: {'type': 'integer'} if v.get('type') == 'string' and not v.get('enum') and C.get(k) and all(re.fullmatch(r'\d+', str(x)) for x in C[k]) else v for k, v in (formulario.get('properties') or {}).items()}
     diz = {str(x).lower() for k, v in C.items() for y in v + list((P.get(k) or {}).get('enum') or []) for x in (y if isinstance(y, list) else [y])}
-    return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz), [k for k, v in P.items() if v.get('type') == 'integer'] if 'conta' in P else []
+    return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz), [k for k, v in P.items() if v.get('type') == 'integer' or v.get('enum') == list(calculadora.DIAS)] if 'conta' in P or 'contagem' in P else []
 
 
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
@@ -409,7 +409,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
             if materia == 'montar-frase': f = ferramentas.conclui(f)
             if da_conta and isinstance(f, dict):
-                r = calculadora.faz(f.get('conta'), q['frase'])
+                r = calculadora.faz(f.get('conta') or f.get('contagem'), q['frase'])
                 if r: f.update({k: r['valor'] for k in da_conta}, calculadora=calculadora.escreve(r))
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
                 f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
