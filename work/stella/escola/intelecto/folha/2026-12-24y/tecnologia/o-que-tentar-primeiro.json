@@ -1,0 +1,436 @@
+{
+ "_materia": "O computador e o celular\n26\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o básico estável e de consenso, sem marca. A busca na internet devolveu só títulos e endereços: nenhuma página foi lida. A ordem dos passos (olhar, reabrir, reiniciar, atualizar, pedir ajuda) é a prática comum de suporte, combinada para esta aula. Títulos achados sobre o assunto: Xataka (guia de primeiros auxílios dos aparelhos), Digital Trends em espanhol (problemas de wi-fi).",
+ "aula": "o que tentar primeiro quando algo falha",
+ "livro": "O QUE TENTAR PRIMEIRO\nQuando um aparelho falha, comece pelo passo MAIS SIMPLES: o que é rápido, não custa nada, não apaga nada e TEM A VER com o defeito.\nA ORDEM DOS PASSOS\n0. PERIGO: água, fumaça, cheiro de queimado, calor demais, bateria inchada. Antes de tudo, parar de usar, desligar e cortar a energia. Nada de testar. Tomada molhada ou com fumaça não se toca: desligue o disjuntor.\n1. OLHAR e ajustar: está ligado? Tem carga ou pilha? O cabo está firme? O volume, o wi-fi, o modo avião, os ajustes, o endereço e a senha estão certos? Está perto?\n2. FECHAR E ABRIR de novo só o que falhou: o aplicativo, o programa, a página.\n3. REINICIAR o aparelho que falhou.\n4. ATUALIZAR; depois, instalar de novo o que falha.\n5. PEDIR AJUDA à empresa ou ao técnico, contando o que já fez. Trocar peça ou comprar vem no fim.\nRestaurar de fábrica, formatar ou apagar tudo nunca é o primeiro passo: perde-se o que está guardado.\nO QUE OLHAR, NESTA ORDEM\n1. Há perigo? Passo 0.\n2. A frase já mostra a causa (um aviso, uma luz, um ícone)? O passo certo resolve ESSA causa. \"Sem tinta\": pôr tinta.\n3. Se não mostra: o que a pessoa JÁ FEZ? Não repita; vá para o passo seguinte.\n4. Entre as frases que sobram, fique com o número MENOR da ordem.\nCOMO NÃO ERRAR\n- Reiniciar ajuda muito, mas não é sempre o primeiro. Se só UM aplicativo travou, feche e abra esse (passo 2). Se o aparelho TODO está mal, reinicie (passo 3).\n- Um passo simples que não tem a ver com o defeito está errado: se só uma página falha, o roteador está bom.\nCASOS RESOLVIDOS\n\"O rádio de pilha ficou mudo\": trocar a pilha, abrir o rádio ou comprar outro? A pilha é o passo 1; os outros são do fim. Trocar a pilha.\n\"O leitor de livros travou de novo, e eu já o fechei e abri\": fechar outra vez, reiniciar o tablet ou formatar? O passo 2 já foi feito. O seguinte é o 3: reiniciar o tablet.\n\"Entrou suco na caixa de som ligada\": aumentar o volume, reiniciar ou tirar da tomada? Há perigo: tirar da tomada.",
+ "pedido": "Qual das 3 frases é a primeira coisa a fazer?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"primeiro_passo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "primeiro_passo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "primeiro_passo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "La notebook se apagó sola en la plaza, después de cuatro horas sin enchufe.\n1) instalar otra vez el sistema\n2) cambiar el disco\n3) enchufar el cargador y prenderla",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O controle da televisão não responde.\n1) chamar um técnico em casa\n2) trocar as pilhas do controle\n3) atualizar o sistema da televisão",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "El mapa del celular no me ubica, y la ubicación está apagada.\n1) reiniciar el celular al aire libre\n2) activar la ubicación\n3) borrar el mapa y volver a instalarlo",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "A foto sai embaçada desde que guardei o celular no bolso.\n1) limpar a lente com um pano macio\n2) trocar a câmera\n3) instalar outro aplicativo de câmera",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Sale humo de la computadora.\n1) reiniciarla para ver si se le pasa\n2) cerrar los programas y seguir\n3) cortar la corriente y alejarse",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "La pantalla del celular se ve muy oscura.\n1) reiniciar el celular\n2) cambiar la pantalla\n3) subir el brillo",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O pen drive não aparece no computador.\n1) atualizar o sistema\n2) tirar e pôr em outra entrada\n3) formatar o pen drive",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "La cámara de la notebook muestra todo negro, y tiene una tapita corrediza.\n1) instalar otra vez el programa de la cámara\n2) mirar si la tapita está cerrada\n3) cambiar la cámara",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "La tableta no prende desde ayer.\n1) cambiarle la pantalla\n2) dejarla un rato en el cargador y probar\n3) comprar otra tableta con más batería",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Caiu café no teclado do notebook, que está na tomada.\n1) desligar o notebook e tirar da tomada\n2) fechar os programas e abrir de novo\n3) continuar digitando para ver se alguma tecla falha",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Nenhum site abre no celular, e há um aviãozinho no alto da tela.\n1) desligar o modo avião\n2) reiniciar o roteador\n3) ligar para a empresa de internet",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El texto del celular se ve muy chico.\n1) comprar un celular más grande\n2) reiniciar el celular\n3) agrandar la letra en los ajustes",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A bateria do celular está inchada.\n1) parar de usar e de carregar\n2) carregar até o fim para testar\n3) furar a bateria para ela baixar",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El micrófono anda en las demás aplicaciones, pero en una sola no.\n1) restaurar el celular de fábrica\n2) cambiar el micrófono en el servicio técnico\n3) ver si esa aplicación tiene permiso para usarlo",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O celular não faz som nenhum quando alguém liga.\n1) conferir se ele está no silencioso\n2) trocar o alto-falante\n3) reiniciar o celular duas vezes seguidas",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O vídeo passa, mas mudo, e o volume está no zero.\n1) aumentar o volume\n2) baixar o vídeo outra vez\n3) atualizar o sistema",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Ninguna página abre en el celular; el wi-fi está apagado y no tengo datos.\n1) prender el wi-fi\n2) restaurar el celular de fábrica\n3) reiniciar el celular",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "A hora do computador está errada.\n1) instalar o sistema outra vez\n2) abrir os ajustes de data e hora\n3) trocar uma peça da máquina",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O computador segue sem imagem. Já conferi os cabos, testei o monitor e reiniciei.\n1) conferir os mesmos cabos de novo, um por um\n2) chamar um técnico e contar o que já fiz\n3) reiniciar mais três vezes",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "No suenan las llamadas, y arriba en la pantalla hay una luna.\n1) reiniciar el celular\n2) pedir otro chip a la operadora\n3) desactivar el modo \"no molestar\"",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O aplicativo avisa: \"esta versão é antiga, atualize para entrar\".\n1) atualizar o aplicativo\n2) trocar de celular\n3) reiniciar o celular",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Toda la computadora anda rara desde la mañana; ya cerré los programas.\n1) reiniciar la computadora\n2) cambiar el procesador\n3) instalar el sistema otra vez",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El celular quema en la mano mientras carga al sol.\n1) cerrar un juego y seguir usándolo ahí\n2) desenchufarlo y dejarlo a la sombra\n3) seguir cargándolo hasta el final",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Um aplicativo do celular travou; os outros funcionam.\n1) apagar o aplicativo e instalar tudo de novo\n2) fechar esse aplicativo e abrir de novo\n3) reiniciar o celular",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "A tela do celular apaga rápido demais enquanto leio.\n1) aumentar o tempo de tela nos ajustes\n2) trocar a bateria\n3) reinstalar o aplicativo de leitura",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Los auriculares inalámbricos no prenden.\n1) llevarlos al servicio técnico\n2) reinstalar la aplicación de música\n3) ponerlos a cargar",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Fechei e abri o aplicativo de mensagens, e ele continua travado.\n1) levar o celular à assistência\n2) reiniciar o celular\n3) fechar e abrir pela terceira vez",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "El parlante inalámbrico no suena con el celular.\n1) ver si el bluetooth está prendido\n2) reinstalar la aplicación de música\n3) llevar el parlante al técnico",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O computador está lento e tem trinta janelas abertas.\n1) instalar o sistema de novo\n2) instalar mais memória\n3) fechar as janelas que não estão em uso",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A página carregou só pela metade.\n1) instalar outro navegador\n2) carregar a página de novo\n3) reiniciar o computador",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Se cortó internet en toda la casa, y las luces del router están apagadas.\n1) llamar a la empresa de internet\n2) reiniciar cada celular de la casa\n3) ver si el router está enchufado",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Ninguém me ouve na chamada de vídeo, e o desenho do microfone está riscado.\n1) reiniciar o roteador da casa\n2) reinstalar o aplicativo da chamada\n3) tocar no microfone riscado",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Quiero grabar un video y el celular avisa que está lleno.\n1) cerrar la cámara y abrirla otra vez\n2) restaurar el celular de fábrica\n3) borrar los archivos que ya no uso",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "El celular se cayó en un balde con agua; ya lo saqué.\n1) ponerlo a cargar para ver si anda\n2) apagarlo y no ponerlo a cargar\n3) reiniciarlo varias veces",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "No encuentro el documento que guardé hace un rato en la computadora.\n1) buscarlo por su nombre\n2) escribirlo todo otra vez\n3) reinstalar el editor de textos",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "La computadora arranca, pero el monitor dice: \"sin señal\".\n1) revisar el cable del monitor\n2) cambiar la placa de video\n3) reinstalar los programas",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Sai cheiro de queimado do carregador na tomada.\n1) reiniciar o celular com o carregador ligado\n2) deixar carregar até o fim e olhar depois\n3) tirar da tomada e não usar mais",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O monitor está preto, mas a luz do computador está acesa.\n1) trocar a placa de vídeo\n2) instalar o sistema de novo\n3) ver se o monitor está ligado",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "La pantalla del celular gira sola cuando me acuesto.\n1) cambiar la pantalla\n2) bloquear el giro en los ajustes\n3) reiniciar el celular",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Un programa de la computadora quedó congelado; todo lo demás anda bien.\n1) reiniciar la computadora entera y esperar un rato\n2) desinstalar los demás programas\n3) cerrar ese programa y abrirlo otra vez",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Cerré y abrí el navegador, y sigue sin responder.\n1) cerrar y abrir el navegador otra vez\n2) agregarle memoria a la computadora\n3) reiniciar la computadora",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A impressora não imprime, e a luz dela está apagada.\n1) trocar o cartucho de tinta\n2) apertar o botão de ligar\n3) instalar de novo o programa da impressora",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O fone com fio só faz som de um lado.\n1) tirar o fone e encaixar até o fundo\n2) levar o celular à assistência técnica\n3) atualizar o aplicativo de música",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Escribí la contraseña muy apurado y dice que está mal.\n1) escribirla de nuevo, despacio\n2) pedir una contraseña nueva\n3) reinstalar la aplicación",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El juego se cierra solo. Ya lo abrí de nuevo y ya reinicié el celular.\n1) cerrar el juego y abrirlo otra vez\n2) ver si hay una actualización del juego\n3) comprar un celular con más memoria",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O aviso diz: \"sem espaço para salvar a foto\".\n1) trocar a câmera do celular\n2) reiniciar o celular\n3) apagar vídeos que não servem mais",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "La impresora avisa: \"papel atascado\".\n1) cambiar la tinta\n2) reinstalar el programa de la impresora\n3) apagarla y sacar la hoja trabada",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Una tienda en línea no responde; las demás páginas sí.\n1) reinstalar el sistema de la computadora\n2) cambiar el router\n3) cargar esa página otra vez",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O notebook não acha a rede sem fio de casa; o celular, ao lado, acha.\n1) reiniciar o roteador da casa\n2) ver se o wi-fi do notebook está ligado\n3) trocar a placa de rede do notebook",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "El reloj inteligente no recibe los avisos del celular, que quedó en otra casa.\n1) acercar el reloj al celular\n2) comprar otro reloj\n3) actualizar el sistema del reloj",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El teclado con cable no escribe nada.\n1) reinstalar el editor de textos\n2) desconectar el cable y conectarlo bien\n3) formatear la computadora",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Só um site não abre; os outros abrem bem.\n1) mudar de empresa de internet\n2) reiniciar o roteador e todos os aparelhos\n3) conferir se o endereço está escrito certo",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A tela do celular congelou, e nenhum toque funciona, em nada.\n1) reiniciar pelo botão do aparelho\n2) trocar a tela do celular\n3) apagar os aplicativos",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O computador de mesa não dá sinal de vida.\n1) levar a máquina ao técnico para trocar peças\n2) trocar a fonte de energia\n3) ver se o cabo está bem preso na tomada",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A casa toda está sem internet. O roteador tem as luzes acesas e os cabos firmes.\n1) instalar o sistema do computador outra vez\n2) desligar o roteador, esperar um pouco e ligar\n3) trocar o roteador por um mais forte",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O mouse sem fio parou de mexer a setinha.\n1) comprar outro mouse\n2) atualizar o sistema do computador\n3) ver se a pilha do mouse acabou",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A senha é recusada, e a luz das maiúsculas está acesa no teclado.\n1) pedir uma senha nova\n2) desligar as maiúsculas e digitar outra vez\n3) reiniciar o computador e tentar mais tarde",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "El correo no sale; el aviso dice: \"la dirección no existe\".\n1) crear otra cuenta de correo\n2) revisar la dirección letra por letra\n3) reiniciar el router",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O celular inteiro está lento hoje. Já fechei os aplicativos.\n1) reiniciar o celular\n2) comprar um celular novo\n3) restaurar o celular de fábrica",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "A impressora avisa: \"sem papel\".\n1) instalar a impressora de novo\n2) pôr papel na bandeja\n3) reiniciar o computador e a impressora",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O programa fecha sozinho. Já abri de novo e já reiniciei o computador.\n1) procurar uma atualização do programa\n2) comprar outro computador\n3) reiniciar o computador mais uma vez",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El celular carga solo si muevo el cable.\n1) probar con otro cable\n2) cambiar la batería\n3) reiniciar el celular",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El video en línea se detiene a cada rato, y estoy lejos del router.\n1) acercarme al router\n2) reinstalar el navegador\n3) contratar otra empresa de internet",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Reinicié el router, los cables están firmes y la casa sigue sin internet desde ayer.\n1) instalar otra vez el sistema de la computadora\n2) reiniciar el router por quinta vez\n3) avisar a la empresa de internet",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O celular não carrega de jeito nenhum.\n1) testar com outro cabo e outra tomada\n2) abrir o celular para limpar por dentro\n3) trocar a bateria do celular",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "La memoria USB no aparece en mi computadora; en otra sí funciona.\n1) borrar todo lo que tiene adentro\n2) probarla en otra entrada\n3) reinstalar el sistema",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 343
+}

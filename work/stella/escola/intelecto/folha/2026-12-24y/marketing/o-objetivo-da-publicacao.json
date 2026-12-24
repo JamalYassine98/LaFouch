@@ -1,0 +1,436 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. A separação em três objetivos é a da casa, para a aula.",
+ "aula": "o objetivo da publicação",
+ "livro": "O OBJETIVO DA PUBLICAÇÃO\nPublicação é o que uma loja mostra ao público: um post, um vídeo, um cartaz. Cada uma tem um objetivo principal. Aqui são três.\n- atrair: fazer quem passa parar, gostar e conhecer a página. Ensina, diverte, conta uma história ou faz uma pergunta leve. Não oferece nada para comprar. \"Como tirar mancha de vinho da toalha.\"\n- vender: pôr algo à venda. Fala de oferta, preço, novidade que chegou, vaga, reserva, encomenda. \"Chegaram as sandálias. Peça a sua.\"\n- cuidar: atender quem JÁ comprou. Ensina a usar o que a pessoa levou, lembra a revisão, pergunta se está tudo bem, agradece ao cliente. \"Levou a sandália? Limpe o couro com pano seco.\"\nO QUE OLHAR, NESTA ORDEM\n1. Oferece algo para comprar, reservar ou encomendar? É vender, mesmo quando fala com cliente antigo.\n2. Se não oferece: fala com quem já comprou, sobre o que levou, ou agradece aos clientes? É cuidar.\n3. Se não é nenhum dos dois: é atrair.\nCOMO NÃO ERRAR\n- Dica pode ser atrair ou cuidar. Dica para qualquer pessoa é atrair. Dica para quem levou o produto da loja é cuidar. Procure \"você que levou\", \"comprou com a gente\", \"si compraste acá\", \"tu pedido\".\n- \"Já é cliente?\" não decide sozinho. Se depois vem uma oferta, é vender.\n- Falar de um produto não é vender. Uma curiosidade sobre sapatos, sem oferta, é atrair.\n- Conserto ou ajuste sem custo do que a pessoa já levou é cuidar: não há nada a comprar.\nCASOS RESOLVIDOS\n- \"Por que o tênis branco fica amarelo? Veja no vídeo.\" Oferta? Não. Fala com quem já comprou? Não, serve para todos. É atrair.\n- \"Seu tênis veio da nossa loja? Lave só com escova macia.\" Oferta? Não. Fala com quem já comprou? Sim. É cuidar.\n- \"Seu tênis veio da nossa loja? O segundo par tem desconto.\" Oferta? Sim. Pare aqui: é vender.",
+ "pedido": "Leia a publicação. Qual é o objetivo principal dela?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"objetivo\": escreva UMA destas opções, igual está aqui: atrair · vender · cuidar.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "objetivo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "objetivo": {
+    "type": "string",
+    "enum": [
+     "atrair",
+     "vender",
+     "cuidar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Sobraram seis ingressos para o teatro de sexta. Compre antes que a cortina abra.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "A quienes ya tienen nuestra mochila: el cierre se cuida con un poco de jabón seco.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Dica do dia: largar os óculos com a lente virada para a mesa é o jeito mais rápido de riscar.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Rosto redondo ou rosto quadrado? Aprenda a descobrir o seu na frente do espelho.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Frete grátis nas compras de hoje. Monte o seu carrinho.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "A nuestros clientes de siempre: el abono anual ya está a la venta, con una cuota de regalo.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Quedan pocas tortas para Navidad. Encargá la tuya hoy.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "La guitarra que nos compraste cumple seis meses. Te enseñamos a cambiarle las cuerdas.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Te armamos la canasta para el desayuno sorpresa. Elegí el tamaño y hacé tu pedido.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "E o sofá novo, chegou direitinho? Se alguma perna ficou bamba, conte para nós.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Si compraste tus anteojos acá y se te aflojó una patilla, vení: te la ajustamos sin cobrarte.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Así suena nuestro taller a las siete de la mañana. Subí el volumen.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Faz um ano que você levou os seus óculos? Passe aqui para apertar os parafusos, sem custo.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "A sua bicicleta saiu daqui em março. Já é hora de olhar os freios: a revisão está incluída.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Error común: guardar el pan en la heladera. Se pone duro más rápido, y te mostramos por qué.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "¿Sabías que los primeros anteojos no tenían patillas? Se sostenían con la mano o sobre la nariz.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Esta semana, dos lentes de sol al precio de uno.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Por que a faca cega corta mais dedo do que a afiada? A explicação surpreende.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Você que adotou uma muda na nossa feira: agora no frio, regue só uma vez por semana.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Hoy, corte y peinado en promoción. Reservá tu turno.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Gracias por elegirnos para tu casamiento. Las fotos del álbum ya se pueden descargar.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Un truco para que las flores cortadas duren: cambiar el agua y cortar el tallo en diagonal.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Só neste sábado, o segundo pastel sai pela metade do preço.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Kit de jardinagem com pá, luva e regador, tudo por um preço só. Disponível na loja.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Para los que se llevaron el rosal en primavera: este mes toca podarlo. Así se hace.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Obrigado a cada pessoa que levou um pão nosso para casa este ano.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Segunda-feira, versão gato: deitado em cima do teclado. Marque aquele colega que é igualzinho.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "A coleção de armações de madeira está na vitrine. Venha experimentar e leve a sua.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Nuevo en el menú: empanada de choclo. Pedila por mensaje y te la llevamos.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Se vende bicicleta infantil, casi nueva, con rueditas. Consultá el precio.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Don Eusebio lleva cuarenta años afinando guitarras. Hoy nos cuenta cómo empezó.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Levou a lente nova e estranhou o chão nos primeiros dias? Conte para a gente como está indo.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Si tu lunes fuera un animal, ¿cuál sería? El nuestro, una tortuga con sueño.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Aviso a quem comprou o ventilador azul: o manual trocou duas páginas. Aqui está o certo.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "¿Qué forma de marco va con una cara alargada? Mirá la comparación, foto por foto.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "¿Ya tenés tu mochila con nosotros? Sumá la cartuchera con un veinte por ciento menos.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Um passeio de um minuto pela oficina onde o couro vira bolsa.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Si te llevaste la cámara, guardá este video: explica cada botón.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Você sabia que o girassol novo acompanha o sol durante o dia? Contamos o porquê no vídeo de hoje.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Chegaram as botas de inverno, do 34 ao 44. Peça a sua pelo direct.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Quem comprou a cafeteira com a gente ganha preço especial nas cápsulas. Aproveite e peça as suas.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Para quem fez o curso conosco: a apostila corrigida já está na sua pasta.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Hoy brindamos por ustedes, los que nos compran desde el primer día.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "La historia de la esquina donde trabajamos: antes fue una estación de carretas.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Cinco plantas que aguantan un departamento con poca luz. Guardá esta lista.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Seu vestido de festa veio daqui? Nunca torça: seque na sombra, deitado na toalha.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Três jeitos de amarrar um lenço no pescoço. Qual é o seu preferido?",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Nossos clientes completaram dez mil consertos com a gente. Esta foto é uma homenagem a vocês.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Já é nosso cliente? Leve o segundo par com desconto até o fim do mês.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Recibiste tu pedido ayer. ¿Llegó todo sano? Respondé y lo resolvemos.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "¿Cómo le quedó el uniforme a tu hijo? Si le aprieta, todavía podés cambiarlo.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Liquidamos los sombreros de verano: todo el perchero, a mitad de precio.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Cómo doblar una sábana con elástico sin pelearte con ella: video de treinta segundos.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Dia das Mães chegando: temos cestas prontas para levar. Escolha a dela.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Comprou a frigideira de ferro com a gente? Veja como curar antes do primeiro uso.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Entraron las camperas livianas. Escribinos tu talle y te separamos una.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "¿Mate dulce o amargo? Los comentarios están que arden.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Bastidores: a Neide abre a massa às quatro da manhã, com o rádio ligado e a rua ainda escura.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Encomendas de panetone abertas! Escolha o sabor e reserve o seu.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "El colchón que te llevaste ya tiene tres meses: es momento de girarlo.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Últimas quatro vagas para a turma de violão. Garanta a sua matrícula.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "Bolo que murcha no meio quase sempre foi tirado cedo do forno. Siga a página para mais segredos da cozinha.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Quem foi que inventou o guarda-chuva? Uma historinha para o seu café.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  },
+  {
+   "frase": "Abrimos la preventa del curso de cerámica. Inscribite y pagá en cuotas.",
+   "gabarito": {
+    "objetivo": "vender"
+   }
+  },
+  {
+   "frase": "¿Ya usaste la olla que te llevaste? Contanos si la tapa cierra bien.",
+   "gabarito": {
+    "objetivo": "cuidar"
+   }
+  },
+  {
+   "frase": "Enquete: praia ou montanha? Vote e veja o que o bairro escolheu.",
+   "gabarito": {
+    "objetivo": "atrair"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 190
+}

@@ -1,0 +1,400 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. ",
+ "aula": "o começo que prende",
+ "livro": "O COMEÇO QUE PRENDE\nQuem passa o dedo na tela decide muito depressa se para ou segue. Por isso a primeira frase é a mais importante. O começo que prende põe a pessoa DENTRO do assunto logo na primeira frase.\nO QUE OLHAR, NESTA ORDEM\n1. É do assunto? A frase já entra no assunto do post, e não numa conversa que serviria para qualquer post.\n2. A pessoa se reconhece ou descobre algo? A boa abertura traz uma destas coisas:\n- uma cena que ela já viveu: \"Você senta e a calça abre.\" (assunto: costura)\n- um problema dela, em pergunta: \"Sua torneira pinga à noite?\"\n- um fato concreto que ela talvez não saiba: \"Limão na pele mancha no sol.\"\nOS COMEÇOS FRACOS\n- O cumprimento: \"Oi, gente, tudo bem?\" Gasta a primeira frase sem dizer nada.\n- A loja falando de si: \"Somos uma empresa séria.\" A pessoa quer saber dela, não da loja.\n- A verdade geral, que todos já sabem: \"Costurar é útil.\" É do assunto, mas não traz cena, problema nem descoberta.\n- O suspense vazio: \"Você não vai acreditar!\" Faz barulho e não diz de que se trata.\nCOMO NÃO ERRAR\n- Pergunta não é sempre boa. \"Você já segue a nossa página?\" é pergunta, mas fala da loja.\n- Frase curta não é sempre boa, nem a comprida. Olhe o que ela diz, não o tamanho.\n- Ponto de exclamação não prende ninguém sozinho.\nCASOS RESOLVIDOS\n- Assunto: meia que some. \"Oi, amigos!\" é cumprimento. \"Meias aquecem os pés\" é verdade geral. \"Entraram duas meias na máquina e saiu uma\" é cena vivida: esta prende.\n- Assunto: guarda-chuva quebrado. \"Vem coisa boa aí!\" é suspense vazio. \"Vendemos guarda-chuvas desde sempre\" é a loja falando de si. \"Bateu um vento e o seu guarda-chuva virou do avesso\" é cena vivida: esta prende.",
+ "pedido": "O post é sobre o assunto dito. Qual das três é a primeira frase que mais prende?\nEm \"o_que_tem\": escreva em poucas palavras o que decide a resposta.\nEm \"abertura\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_que_tem",
+   "abertura",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_que_tem": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "abertura": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "assunto: como tirar o embaçado dos óculos no frio\n1) Olá, pessoal! Tudo bem com vocês?\n2) O inverno é uma das quatro estações do ano.\n3) Você entra no ônibus e, de repente, não enxerga mais nada.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: janela que faz barulho com o vento\n1) Somos especialistas em janelas e portas, com atendimento de segunda a sábado.\n2) O vento é o ar em movimento, e em alguns dias sopra mais forte.\n3) Vento de madrugada, janela batendo, e lá se foi o seu sono.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: como ler a etiqueta da roupa\n1) Aquele triângulo da etiqueta salva a sua camisa.\n2) Olha só que coisa incrível preparamos para você neste vídeo!\n3) Roupas precisam ser lavadas de vez em quando.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: cómo prender el carbón para el asado\n1) Lo que vas a ver ahora te va a volar la cabeza, te lo aseguro.\n2) El asado es una costumbre muy querida.\n3) Todos con hambre y el carbón que no prende.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cachorro com medo de fogos\n1) Somos o pet shop mais simpático da região, com banho, tosa e muito mais.\n2) Na primeira explosão, ele já está tremendo embaixo da cama.\n3) Os animais merecem respeito e carinho em todos os dias do ano.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como dobrar o papel de presente\n1) Sobrou papel de um lado e faltou do outro?\n2) Nossa loja de presentes tem o prazer de cumprimentar você.\n3) Embrulhos podem ter várias cores, como azul, verde e amarelo.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: como medir o próprio dedo para um anel\n1) Um barbante e uma régua: é só disso que você precisa.\n2) A nossa joalheria tem a honra de apresentar mais um vídeo para o público.\n3) Os anéis existem há muito tempo e são usados em vários países.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: como cortar cebola sem chorar\n1) A cebola está em muitas receitas.\n2) Duas fatias de cebola e você já está chorando na pia.\n3) Você vai ficar de boca aberta!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: cómo empezar a correr\n1) El primer día corriste dos cuadras y viste estrellas.\n2) El gimnasio quiere agradecer a los profes por su dedicación de siempre.\n3) Correr es una actividad física que practica mucha gente.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: por qué se marchita la albahaca\n1) Compraste la albahaca el lunes. El jueves ya estaba triste.\n2) Las plantas aromáticas tienen aroma y se usan en la cocina.\n3) Hoy queremos saludarlos.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: lápis que quebra a ponta à toa\n1) Escrever é uma habilidade que se aprende na escola.\n2) A papelaria agradece a visita de todos os amigos e clientes.\n3) Você aponta, escreve duas letras e a ponta cai.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo elegir una bicicleta por tu altura\n1) Somos una bicicletería familiar que abrió sus puertas hace varios años en el centro.\n2) Hacer deporte es bueno para la salud y para el ánimo de las personas.\n3) Si las rodillas te tocan el manubrio, la bici te queda chica.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo elegir una almohada\n1) ¡Hola a todos! ¿Cómo están?\n2) Te despertás con el cuello duro y le echás la culpa al frío.\n3) El descanso es fundamental para todas las personas.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: cómo hacer que los chicos coman verduras\n1) Feliz martes para toda nuestra comunidad.\n2) El brócoli volvió intacto a la cocina. Otra vez.\n3) Las verduras son alimentos que vienen de la tierra.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: mochilas escolares muy pesadas\n1) La mochila de tu hijo pesa más que el perro.\n2) La escuela es un lugar donde los niños aprenden.\n3) Nuestra librería les desea un feliz regreso a clases.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: cómo elegir una sandía dulce\n1) Esto no lo sabe casi nadie.\n2) El verano trae frutas ricas.\n3) El golpecito que le das a la sandía, ¿sabés qué te dice?",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo elegir el tamaño de un televisor\n1) Los televisores tienen pantalla.\n2) En la tienda tenemos muchas marcas y vendedores muy amables.\n3) ¿Ves el partido o contás los puntitos de la pantalla?",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo hablar mejor por teléfono\n1) ¡Se viene algo grande, muy grande!\n2) Cortás la llamada y te acordás de lo que tenías que decir.\n3) La comunicación es la base de todo en este mundo.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como escolher óculos para presente\n1) Você quer dar óculos de presente e não sabe o tamanho do rosto dela.\n2) Nossa vitrine foi renovada com carinho.\n3) Dar presentes é um gesto bonito que existe em muitos lugares.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: cómo quitar una mancha de tinta\n1) ¿Ya conocés nuestra tintorería, la de la puerta verde?\n2) ¿Una lapicera explotó en tu bolsillo?\n3) La ropa limpia da una buena impresión en cualquier lugar.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como escolher um colchão\n1) Se você acorda mais cansado do que foi dormir, olhe para baixo.\n2) Dormir é muito importante.\n3) Vem aí uma novidade que vai mudar tudo!",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: como conservar o pão\n1) O pão é feito com farinha, água, sal e fermento.\n2) Pão de ontem com cara de pedra?\n3) Que alegria ter você aqui mais uma vez, amigo da padaria!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como comer melhor na estrada\n1) As estradas ligam uma cidade à outra.\n2) Quatro horas de viagem e só salgadinho no banco do lado.\n3) Oi, gente! Sentiram saudade da nossa página?",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: zapatos nuevos que aprietan\n1) Los zapatos protegen los pies de las personas que caminan.\n2) Zapatos nuevos, fiesta larga y dos ampollas.\n3) ¡Llegó el video que todos esperaban!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como cuidar do violão na chuva\n1) A música é a arte de combinar os sons.\n2) E aí, galera da música? Tudo certo por aí hoje?\n3) A umidade desafina o violão mesmo dentro da capa.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: por que o bolo murcha\n1) Bolo é uma coisa que quase todo mundo gosta de comer.\n2) O bolo cresceu lindo e murchou na mesa?\n3) Nossa confeitaria trabalha com amor todos os dias.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como guardar cabos sem nó\n1) Somos uma loja de eletrônicos com muita variedade.\n2) Você não vai acreditar no que temos para mostrar hoje!\n3) Cinco minutos para desatar um fone: quem nunca?",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: chave que não gira na fechadura\n1) Conheça a história do nosso chaveiro.\n2) A segurança é um assunto sério.\n3) Chuva, sacolas na mão e a chave não gira.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: criança que não quer usar óculos\n1) \"Mãe, eu não vou de óculos para a escola.\"\n2) Queremos mostrar a vocês um pouco do trabalho da nossa equipe.\n3) As crianças são o futuro.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: como tirar cheiro de tênis\n1) Seu tênis está dormindo do lado de fora?\n2) O tênis é um calçado.\n3) Pare tudo o que você está fazendo e preste atenção!",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: el ventilador que hace ruido\n1) Un ventilador mueve el aire.\n2) Este consejo vale oro.\n3) Tac, tac, tac: el ventilador no te deja dormir.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: pneu de bicicleta murcho\n1) A oficina do bairro deseja a todos um ótimo começo de semana.\n2) Andar de bicicleta é bom.\n3) A bicicleta passou o mês parada e o pneu arriou sozinho.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: a hora certa de regar as plantas\n1) Boa tarde, seguidores queridos da nossa floricultura!\n2) Regar ao meio-dia pode ser jogar água fora.\n3) As plantas fazem parte da natureza e deixam o mundo mais bonito.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: dibujos infantiles en la pared\n1) El arte es una forma de expresión.\n2) Tres años, un crayón rojo y tu pared recién pintada.\n3) La pinturería de la avenida les manda un abrazo enorme a todos.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: mancha branca de copo na mesa de madeira\n1) A visita foi embora; a rodela do copo ficou.\n2) A madeira vem das árvores.\n3) Hoje tem dica, e a dica de hoje está boa demais!",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: hormigas en la cocina\n1) Una miga en la mesada y, a la hora, un desfile.\n2) Las hormigas son insectos muy trabajadores y viven en grupo.\n3) Nuestra empresa ofrece un servicio serio, responsable y de confianza.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: como dormir no calor\n1) O verão costuma ter dias mais quentes do que o inverno.\n2) Virar o travesseiro para o lado frio só ajuda por um minuto.\n3) Atenção, atenção: post novo na página!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: cómo elegir el marco de un cuadro\n1) Los cuadros se cuelgan en la pared.\n2) La mueblería presenta hoy el tercer video de su serie sobre decoración.\n3) Compraste el cuadro hace un año y sigue apoyado en el piso.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: leer la carta del restaurante con poca luz\n1) ¿Usás la linterna del celular para leer la carta?\n2) ¿Nos seguís desde hace mucho o recién llegaste a la página?\n3) Leer es un hábito que nos hace crecer.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "assunto: el celular que se descarga rápido\n1) La tecnología avanza cada día más.\n2) Buenas, buenas. Acá estamos otra vez, con ganas de charlar un ratito.\n3) Son las once de la mañana y ya estás buscando un enchufe.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: el sillón que se hunde\n1) ¿Quién dijo que los videos de muebles eran aburridos?\n2) Un hogar es más que cuatro paredes y un techo.\n3) ¿Tu sillón ya tiene la forma de tu cuerpo?",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo sacar una astilla\n1) Es más chica que un grano de arroz y no te deja ni apoyar el dedo.\n2) La salud es lo primero.\n3) ¡Buen día, buen día, buen día!",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: gavetas emperradas\n1) Móveis são importantes para guardar coisas.\n2) Uma vela velha resolve a sua gaveta emperrada.\n3) Prepare-se para a maior revelação do ano!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como tirar foto nítida com o celular\n1) Hoje em dia, muita gente tem celular e usa para várias coisas.\n2) Estamos no mercado de fotografia com uma equipe pronta para receber você.\n3) A foto da festa saiu tremida, e a festa não volta.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: mascotas en el auto\n1) A la segunda curva, el perro ya está en tu falda.\n2) Las mascotas son parte de la familia y las queremos mucho.\n3) Volvimos con todo.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: cómo ahorrar agua en la cocina\n1) Mientras se calienta el agua, ¿cuánta se va por el caño?\n2) Nuestro equipo de plomeros se presenta con mucho gusto.\n3) El agua es vida.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: óculos que escorregam no nariz\n1) Óculos são objetos usados por muitas pessoas no mundo.\n2) Quantos posts nossos você já curtiu nesta semana?\n3) Quantas vezes hoje você já empurrou os óculos para cima?",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: puertas que chirrían\n1) Una puerta sirve para entrar y salir de un lugar.\n2) Mirá hasta el final, que hay sorpresa.\n3) Esa puerta despierta al bebé cada noche.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo servir café sin derramar\n1) La gota que cae por la jarra siempre termina en el mantel blanco.\n2) Les damos la bienvenida a nuestro espacio de contenidos.\n3) El café se toma en muchos países.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: cómo cuidar los lentes en la playa\n1) La playa es linda.\n2) Arena, sal y protector: tres enemigos de tus lentes.\n3) ¡Hola, hola! ¿Listos para otro video de su óptica amiga?",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: por qué se corta la mayonesa\n1) La mayonesa es una salsa que acompaña muchos platos distintos.\n2) En nuestra rotisería preparamos comidas ricas para toda la familia.\n3) Iba perfecta, hasta que echaste el aceite de golpe.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: cómo ordenar los papeles de la casa\n1) El orden es bueno para la vida.\n2) La factura que buscás está en \"ese cajón\".\n3) ¿Preparados? ¿Listos? ¡Arrancamos con un nuevo capítulo!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: como fazer a mala para três dias\n1) Viajar é bom demais, não é mesmo, gente?\n2) A nossa loja de malas fica perto do terminal e abre cedo.\n3) Três dias fora, e a mala não fecha.",
+   "gabarito": {
+    "abertura": "3"
+   }
+  },
+  {
+   "frase": "assunto: dor nas costas ao trabalhar sentado\n1) O trabalho ocupa boa parte da vida das pessoas adultas.\n2) São quatro da tarde e você já mudou de posição vinte vezes.\n3) Oi, oi, oi! Chegamos!",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: erros ao pintar uma parede\n1) Hoje a nossa equipe preparou um conteúdo especial.\n2) A parede secou e apareceram as marcas do rolo.\n3) Pintar é uma atividade que muda os ambientes de uma casa.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: arroz que gruda\n1) O fundo da panela conta tudo: seu arroz grudou de novo.\n2) A alimentação é uma parte essencial da vida.\n3) O que será que vem por aí?",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: café aguado\n1) Seu café ficou com gosto de água? O culpado pode ser o moedor.\n2) O café é uma bebida quente muito consumida.\n3) Bom dia! Mais um dia, mais um post da nossa cafeteria!",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: lentes rayados por limpiarlos mal\n1) La remera con la que limpiás los lentes los está rayando.\n2) ¡Atención! ¡No te pierdas esto!\n3) Los lentes son un invento que ayudó mucho a la humanidad.",
+   "gabarito": {
+    "abertura": "1"
+   }
+  },
+  {
+   "frase": "assunto: la primera entrevista de trabajo\n1) Hoy les traemos un tema que nos pidieron muchísimo por mensaje.\n2) Te preguntan \"contame de vos\" y se te borra todo.\n3) Conseguir trabajo es importante para muchas personas.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  },
+  {
+   "frase": "assunto: cómo guardar la ropa de invierno\n1) Cada temporada tiene su ropa, sus colores y su clima.\n2) Abrís la caja en mayo y tu suéter tiene un agujero.\n3) Gracias por estar del otro lado.",
+   "gabarito": {
+    "abertura": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 191
+}

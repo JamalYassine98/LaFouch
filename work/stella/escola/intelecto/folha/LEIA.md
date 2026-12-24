@@ -23,3 +23,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24v: a 2a leva: portugues 8, espanhol 6, atendimento 6 e pensar 6 aulas
 - 2026-12-24w: a 2a leva: frase elaborada 6, trabalho 5, ciencias 6, portugues e espanhol 5 e leitura 5 aulas
 - 2026-12-24x: a 2a leva: sentimentos e convivencia 5 aulas
+- 2026-12-24y: a 2a leva: computador e celular 5 e marketing 6 aulas
