@@ -1,0 +1,436 @@
+{
+ "_materia": "Depois da compra\n29\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 sem consulta (a busca só devolve títulos). As compras, os dias e os motivos das perguntas são inventados para a aula: não são prazos nem regras da loja. A separação é pelo que a frase diz, não pela intenção de quem fala.",
+ "aula": "prometido ou estimado",
+ "livro": "PROMETIDO OU ESTIMADO\nO cliente guarda o que ouviu. Se ouviu \"é\", ele se organiza por aquilo. Por isso é preciso saber se uma frase compromete ou só calcula.\nAS TRÊS RESPOSTAS\n- promessa: quem fala dá como CERTA uma coisa que ainda vai acontecer, ou diz que ele mesmo vai fazer. Não há nenhuma palavra de dúvida. \"Domingo eu levo a caixa.\" Não precisa do verbo prometer: basta dizer o futuro como certo.\n- estimativa: quem fala faz um CÁLCULO do que vai acontecer e deixa uma folga. \"Chega em uns oito dias.\"\n- nem um nem outro: a frase não diz o que vai acontecer. É pergunta, pedido, desejo, coisa que já passou, coisa que é assim agora, ou quem fala avisa que não sabe.\nO QUE OLHAR, NESTA ORDEM\n1. A frase afirma alguma coisa sobre o FUTURO? Não afirma: nem um nem outro.\n2. Procure a FOLGA. São palavras de folga: deve, acho, calculo, talvez, provavelmente, o mais provável, quase, a previsão é, uns, mais ou menos, aproximadamente, entre tal e tal dia, se tudo der certo. Em espanhol: debería, creo, puede que, a lo mejor, unos, más o menos, se estima. Achou uma: estimativa.\n3. Não achou folga: promessa.\nCOMO NÃO ERRAR\n- As palavras \"prometer\", \"garantir\" e \"previsão\" não decidem sozinhas. \"Ela prometeu e faltou\" conta o passado. \"Você promete?\" é pergunta. \"Não garanto\" é avisar que não sabe. As três são nem um nem outro.\n- O \"se\" tem dois usos. \"Se o tempo ajudar, chega cedo\": o futuro depende da sorte, é estimativa. \"Se a peça falhar, eu conserto\": o que EU faço está certo, é promessa.\n- Dia e hora exatos não fazem uma promessa. \"Acho que às 9h15\" continua sendo estimativa.\n- \"Preciso para hoje\" é necessidade de quem pede, não é promessa de ninguém.\nCASOS RESOLVIDOS\n1. \"Na terça de manhã o seu estojo está aí.\" É futuro? Sim. Tem folga? Não. Promessa.\n2. \"Chuto que na terça de manhã o estojo esteja aí.\" É futuro. \"Chuto\" é folga. Estimativa.\n3. \"Garantiram a caixa para abril, e nada.\" É passado. Nem um nem outro.\n4. \"Se a haste abrir de novo, eu refaço o ajuste.\" O que eu faço está certo. Promessa.",
+ "pedido": "Alguém disse isto numa conversa sobre uma compra. A frase é uma promessa, uma estimativa ou nem um nem outro?\nNesta aula, \"a pista\" é dizer se a frase fala do futuro e qual é a palavra de folga, se houver.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"promessa_ou_calculo\": escreva UMA destas opções, igual está aqui: promessa · estimativa · nem um nem outro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "promessa_ou_calculo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "promessa_ou_calculo": {
+    "type": "string",
+    "enum": [
+     "promessa",
+     "estimativa",
+     "nem um nem outro"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "No te puedo asegurar nada por ahora.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Calculo que falte uma hora para terminar.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "A previsão da semana passada estava errada.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Fique tranquila, o conserto não vai custar nada.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Esse modelo é feito de metal.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Amanhã às dez eu ligo para a senhora, sem falta.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Pode contar comigo: sábado os óculos estão na sua porta.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "A lente nova demora entre dois e cinco dias.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Assim que o pacote aparecer, eu aviso.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Se tudo correr bem, sábado você está com eles.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Quando chegam os meus óculos?",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Deve chegar lá pela quinta.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Mais ou menos às três o entregador está na sua rua.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Ojalá me lo entreguen hoy.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Calculamos unos tres días para el armado.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Avisame cuando esté listo.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Entrego na quinta, antes do almoço.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Se a lente vier riscada, nós fazemos outra.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Puede que el modelo gris vuelva en marzo.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "El arreglo va a estar listo el miércoles a las cuatro.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Talvez na segunda eu já tenha a resposta da fábrica.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Todavía no sabemos la fecha.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Vou guardar o azul para você até sexta.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Tu compra tiene dos lentes y un estuche.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Faltarán unas dos horas, según cómo esté el tránsito.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Aproximadamente a las cinco termino de ajustarlo.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Necesito los lentes para el lunes.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Tomara que fique pronto antes da festa.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Nos comprometemos a responderte antes de las seis.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Si no llueve, el repartidor pasa hoy.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Provavelmente o vinho volta na semana que vem.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Você me garante que chega na quinta?",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "A previsão é que o pacote passe por aí na terça.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Ya le dimos la caja al correo.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "¿Me prometés que llega antes del sábado?",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Mañana a primera hora paso a buscar la caja.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Ayer calcularon tres días y fueron siete.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Seu pedido sai daqui ainda hoje, eu mesmo vou levar ao correio.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Garanto que o parafuso fica pronto até as cinco.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Creo que para el viernes ya está.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "A entrega leva uns quatro dias.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Dou a minha palavra de que ninguém mais vai ver a sua foto.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "La semana que viene te devolvemos el importe completo.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "El lunes te mando la foto, te lo aseguro.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Não posso prometer um dia.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Tu paquete debería llegar el jueves.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "¿Cuánto tarda, más o menos?",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "A lente foi trocada na sexta passada.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Nunca vamos passar o seu telefone a outra pessoa.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Me avisa quando sair, por favor.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "O outro vendedor prometeu para segunda e não cumpriu.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Tu pedido llega mañana, quedate tranquilo.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "O seu pedido está na cidade vizinha.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Acho que o conserto fica pronto amanhã.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "É quase certo que a lente saia hoje.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "El repartidor pasó a las nueve y no había nadie.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  },
+  {
+   "frase": "Te llamo apenas abra el local.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Contá con eso: el viernes lo tenés en tu casa.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Te prometo que no lo vendo hasta que vengas.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Va a tardar una semana, más o menos.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Lo más probable es que salga mañana temprano.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Si no te queda bien, te lo ajusto gratis.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "A lo mejor el lunes ya lo tenemos.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "Reviso tu compra ahora mismo y te escribo en diez minutos.",
+   "gabarito": {
+    "promessa_ou_calculo": "promessa"
+   }
+  },
+  {
+   "frase": "Se estima que el envío demore de dos a cuatro días.",
+   "gabarito": {
+    "promessa_ou_calculo": "estimativa"
+   }
+  },
+  {
+   "frase": "O pacote saiu ontem às duas.",
+   "gabarito": {
+    "promessa_ou_calculo": "nem um nem outro"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 372
+}

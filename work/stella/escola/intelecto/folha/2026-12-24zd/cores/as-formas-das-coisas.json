@@ -1,0 +1,439 @@
+{
+ "_materia": "Cores e formas\n31\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet: só o que é consenso no ensino escolar de cores e formas. Vale o contorno que se vê de frente ou de cima, com as palavras do dia a dia (o celular de cantos arredondados é \"retangular\").",
+ "aula": "as formas das coisas",
+ "livro": "AS FORMAS DAS COISAS\nA forma é o CONTORNO: a linha que você faria com o lápis em volta da coisa, vista de frente ou de cima.\nSEM CANTOS (só curva)\n- REDONDO: a mesma medida para todos os lados. \"Um botão de camisa.\"\n- OVAL: sem cantos, mas alongado: mais comprido num sentido do que no outro. Em espanhol, ovalado. \"Uma melancia comprida, vista de lado.\"\nCOM CANTOS\n- TRIANGULAR: três lados e três pontas. \"Uma fatia de torta.\"\n- QUADRADO: quatro cantos retos e os quatro lados IGUAIS. \"Uma tecla de letra do computador.\"\n- RETANGULAR: quatro cantos retos, mas mais comprido num sentido do que no outro. \"Um envelope de carta.\"\n- HEXAGONAL: seis lados e seis cantos. \"Um ladrilho de seis cantos.\"\nO QUE OLHAR, NESTA ORDEM\n1. De qual coisa a frase pergunta a forma? Às vezes há duas: a caixa e o que vem dentro.\n2. Tem cantos (pontas, quinas, esquinas)? Se não tem: medidas iguais, redondo; medidas diferentes, oval.\n3. Se tem, CONTE: três, triangular; seis, hexagonal; quatro, vá ao passo 4.\n4. Quatro cantos: compare as medidas. Iguais (25 por 25): quadrado. Diferentes (25 por 40): retangular.\nCOMO NÃO ERRAR\n- Girar não muda a forma: um quadrado pendurado de ponta para baixo continua quadrado.\n- Cantinho arredondado ainda é canto: um cartão de banco é retangular.\n- Dobrar e cortar MUDA a forma. O quadrado dobrado borda com borda vira retângulo; dobrado ou cortado de um canto até o canto oposto, vira triângulo. O retângulo que tem o comprimento igual a duas larguras, cortado ao meio, vira dois quadrados.\nCASOS RESOLVIDOS\n\"Uma lente sem cantos, 48 de largura e 36 de altura.\" Sem cantos, medidas diferentes: oval.\n\"O prato é redondo, e a toalhinha embaixo dele mede 30 por 45, com quatro cantos: a toalhinha.\" Quatro cantos, medidas diferentes: retangular.\n\"Um bolo quadrado, partido de um canto até o canto oposto: cada pedaço.\" Cada pedaço tem três pontas: triangular.",
+ "pedido": "Que forma tem a coisa de que esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"forma_da_coisa\": escreva UMA destas opções, igual está aqui: redondo · oval · quadrado · retangular · triangular · hexagonal.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "forma_da_coisa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forma_da_coisa": {
+    "type": "string",
+    "enum": [
+     "redondo",
+     "oval",
+     "quadrado",
+     "retangular",
+     "triangular",
+     "hexagonal"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A porta da sala, com dois metros de altura.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "O quadrinho tem quatro lados do mesmo tamanho e cantos retos, mas o prego afrouxou e ele ficou torto na parede.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "A marca que o fundo do copo molhado deixou na mesa.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "La mesa del patio es para seis: un lado recto para cada persona.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "A caixa do queijo tem uma tampa que se abre girando, sem nenhuma quina: a tampa.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "Un marco con seis esquinas.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "A nota de dinheiro.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "El agujero del tornillo, donde entra una llave de seis caras.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "La boca de la olla.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "O espelho não tem cantos e é mais alto do que largo.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "El reloj es redondo, pero su marco tiene cuatro esquinas y mide 50 por 30: el marco.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "A lente não tem nenhum canto e mede 45 de largura e 45 de altura.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "La caja es cuadrada, pero la pizza entera que viene adentro, no: la pizza.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "O bolo redondo veio numa caixa de 30 por 30, com quatro cantos: a caixa.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "A travessa sem quinas, comprida, onde cabe o peixe inteiro.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "El aro por donde pasa la pelota de básquet.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "O lenço quadrado, dobrado de uma ponta até a ponta oposta.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "La percha de la ropa, sin contar el gancho.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "Meio sanduíche de pão de forma, desses cortados em diagonal.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "La cara de una pirámide que se ve de frente.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "Una foto de 10 por 10, con sus cuatro esquinas.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "Um círculo esticado para os dois lados.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "A pedra do jardim tem seis lados iguais e encaixa nas vizinhas.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "O telhado do desenho tem uma ponta em cima e duas embaixo.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "Una ventana tan alta como ancha, de esquinas rectas.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "La mesa no tiene puntas; mide dos metros de largo y uno de ancho.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "Las piezas blancas de la pelota de fútbol clásica, cada una con seis lados.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "Un banderín de tres puntas.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "Un papel cuadrado, doblado al medio, borde con borde.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "La baldosa tiene los cuatro lados de 30 centímetros y las esquinas rectas.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "O celular, com os cantinhos arredondados.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "A lente tem quatro cantos e é bem mais larga do que alta.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "Rodeé un punto con seis líneas rectas iguales, sin dejar huecos: la figura.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "La cama de una plaza, vista desde arriba.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "Una mesa sin esquinas que mide igual de lado a lado, en cualquier dirección.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "O azulejo mede 20 por 20 e tem quatro cantos retos.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "O ovo da galinha, deitado na mesa.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "O esquadro da aula de geometria.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "Cada cara de un cubo.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "A lente sem pontas, com 50 de largura e 35 de altura.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "La aceituna, vista de costado.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "O buraquinho do favo de mel.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A placa tem três lados e três pontas.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "La vela del barquito, de tres lados.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "El marco curvo, sin ángulos, más ancho que alto.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "A casa do tabuleiro de xadrez.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "O campo de futebol, visto de cima.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "A roda da bicicleta.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "Un anillo aplastado: sin esquinas, pero más largo que ancho.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "El medallón es curvo todo alrededor, y más alto que ancho.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "O guardanapo aberto tem quatro cantos retos, e a largura é igual à altura.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "Cada celda del panal de las abejas.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "O relógio da estação: do centro até a borda, a distância é igual para todo lado.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "A moeda que caiu no chão.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "A porca do parafuso mais comum, vista de cima: conte seis lados.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "Una hoja de cuaderno.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "El almohadón tiene cuatro puntas y mide 45 por 45.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "Uma folha de 40 por 20, cortada ao meio no lado comprido: cada pedaço.",
+   "gabarito": {
+    "forma_da_coisa": "quadrado"
+   }
+  },
+  {
+   "frase": "Corté un cuadrado en diagonal: cada mitad.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "A lente da moda, com seis cantos.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  },
+  {
+   "frase": "La luna llena.",
+   "gabarito": {
+    "forma_da_coisa": "redondo"
+   }
+  },
+  {
+   "frase": "Un ladrillo común, visto de frente.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "La pista de atletismo, vista desde el cielo.",
+   "gabarito": {
+    "forma_da_coisa": "oval"
+   }
+  },
+  {
+   "frase": "El cartel mide 60 de ancho por 30 de alto, con cuatro esquinas rectas.",
+   "gabarito": {
+    "forma_da_coisa": "retangular"
+   }
+  },
+  {
+   "frase": "A pizza inteira é um círculo, mas a fatia, não: a fatia.",
+   "gabarito": {
+    "forma_da_coisa": "triangular"
+   }
+  },
+  {
+   "frase": "O lápis que não rola na mesa tem seis faces: a ponta de trás, vista de frente.",
+   "gabarito": {
+    "forma_da_coisa": "hexagonal"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 423
+}

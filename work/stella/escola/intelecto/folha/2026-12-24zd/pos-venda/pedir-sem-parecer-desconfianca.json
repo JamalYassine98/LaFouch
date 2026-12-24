@@ -1,0 +1,400 @@
+{
+ "_materia": "Depois da compra\n29\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 sem consulta (a busca só devolve títulos). As compras, os dias e os motivos das perguntas são inventados para a aula: não são prazos nem regras da loja. ",
+ "aula": "pedir uma foto ou um dado sem parecer desconfiança",
+ "livro": "PEDIR UMA FOTO OU UM DADO SEM PARECER DESCONFIANÇA\nMuitas vezes falta uma informação para resolver. Quem já está com um problema pode ouvir o pedido como \"não acredito em você\". O jeito de pedir muda tudo.\nO PEDIDO CERTO tem três qualidades:\n1. É EXATO: diz qual foto ou qual dado, e só o que falta. \"Uma foto da ponta quebrada\", \"o número da nota\".\n2. DIZ PARA QUE SERVE: mostra que a informação vai ajudar a pessoa. \"Com ela eu escolho o encaixe.\"\n3. NÃO PÕE A PESSOA EM DÚVIDA: aceita o que ela contou.\nOS PEDIDOS ERRADOS\n- DESCONFIA: pede como prova, duvida, insinua que a culpa é dela ou que ela mente. \"Mostre, para eu ver se é verdade.\" Também são sinais: \"se é que\", \"tem certeza?\", \"todo mundo diz isso\", \"nunca aconteceu aqui\".\n- É VAGO: não diz o que mandar. \"Preciso de mais detalhes.\" \"Mande os dados.\"\n- PEDE DEMAIS: quer o que não serve para o caso, ou o que nunca se pede: senha, código do cartão, a rotina da casa.\nCOMO NÃO ERRAR\n- \"Por favor\", \"claro\" e \"que pena\" não salvam um pedido vago nem uma suspeita. Olhe o que vem depois.\n- Muitas vezes o pedido errado também pede a foto certa. O que estraga é a outra parte da frase.\n- Explicar o motivo é bom quando o motivo AJUDA a pessoa. \"Para saber se foi você\" é motivo, mas é suspeita.\n- Um pedido longo pode ser certo, e um curto também. \"Me mande\" e \"Me manda?\" servem os dois: o que decide é o resto da frase.\nA ORDEM DE PENSAR\n1. O que falta? Está escrito na segunda linha.\n2. Risque o pedido que não diz isso com clareza.\n3. Risque o que pede mais do que isso.\n4. Risque o que duvida ou culpa.\nCASOS RESOLVIDOS\n1. \"O zíper da bolsinha emperrou.\" Falta: uma foto do zíper. a) \"Uma foto do zíper? Vejo se dá para soltar.\" b) \"Forçou, né? Foto do zíper.\" c) \"Explique melhor.\" O segundo culpa. O terceiro é vago. É o primeiro.\n2. \"Quero nota em nome da empresa.\" Falta: o nome da empresa. a) \"Mande os dados.\" b) \"Nome, senha e telefone de todos.\" c) \"Qual é o nome dela? Vai escrito na nota.\" O primeiro é vago. O segundo pede demais. É o terceiro.",
+ "pedido": "O cliente disse a primeira linha. A segunda linha é a informação que falta para ajudar. Qual dos três jeitos de pedir é exato, diz para que serve e não mostra desconfiança?\nNesta aula, \"a pista\" é dizer o que estraga os dois pedidos errados: desconfia, é vago ou pede demais.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"melhor_pedido\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "melhor_pedido",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "melhor_pedido": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o cliente disse: No me anda el cupón.\no que falta: una captura de la pantalla\n1) Lo reviso. ¿Qué fue lo que pasó?\n2) Lo reviso con vos. Mandame una captura de la pantalla. El mensaje dice por qué lo rechaza.\n3) Lo reviso. ¿Me mandás una captura de la pantalla? Hay gente que inventa cupones y después viene a decir que no andan. Sin eso no sigo.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Comprei aí e não acho o meu pedido.\no que falta: o número do recibo\n1) Eu procuro para você. Qual é o número que está no recibo? Com ele o pedido aparece na hora.\n2) Tem certeza de que comprou aqui? Qual é o número?\n3) Eu procuro. Me passe o número do recibo, o seu documento, a data de nascimento e o endereço de casa, pode ser? O do trabalho também.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quero saber se o meu conserto já ficou pronto.\no que falta: o nome que está na etiqueta\n1) Já olho para você. Em que nome ficou a etiqueta do conserto? Os consertos ficam guardados por nome.\n2) Já olho. Me diga os dados, por favor, que sem os dados fica difícil.\n3) O conserto é seu mesmo? Então me diga o nome da etiqueta.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: El tornillo no aprieta.\no que falta: una foto del tornillo, de cerca\n1) Bueno, para poder ayudarte necesito que me cuentes bien la cosa, porque así como está no llego a entenderla.\n2) Mandame una foto de cerca. Veo si se gastó la rosca.\n3) ¿Me mandás una foto de cerca? Lo habrás apretado con un cuchillo, como hacen todos.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quiero ponerle cristales nuevos a un marco viejo.\no que falta: una foto del marco por dentro\n1) Muchas veces se puede. Pasame las características, dale.\n2) Muchas veces se puede. ¿Ese marco es nuestro o de otro lado? Una foto y vemos.\n3) Muchas veces se puede. Mandame una foto del marco por dentro. Ahí veo la ranura donde apoya el cristal y si aguanta uno nuevo.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Hace una semana que espero el arreglo.\no que falta: el nombre con que lo dejó\n1) ¿Una semana? No puede ser tanto. ¿Con qué nombre lo dejaste?\n2) Tenés razón en preguntar. ¿Con qué nombre lo dejaste? Busco la bolsita y te digo en qué paso está el arreglo.\n3) Tenés razón en preguntar. Dame una pista y lo voy viendo.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: O entregador disse que não achou a minha casa.\no que falta: um ponto de referência\n1) O que fica perto da casa? Com isso ele acha.\n2) Estranho, ele conhece bem o bairro e nunca erra. Tem certeza de que esse endereço existe? Diga o que fica perto.\n3) Peço desculpas por isso. Preciso que você complete o cadastro com o que estiver faltando, por gentileza.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: A caixa chegou amassada, mas ainda não abri.\no que falta: uma foto da caixa fechada\n1) Fez bem em avisar. Quando puder, mande o material para a análise.\n2) Fez bem em avisar. Me manda uma foto da caixa fechada? Sem ela ninguém vai acreditar.\n3) Fez bem em avisar. Antes de abrir, pode tirar uma foto da caixa fechada? Ela me ajuda a reclamar com o entregador.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: A dobradiça está dura.\no que falta: um vídeo curto abrindo e fechando a haste\n1) Faz um vídeo curto abrindo e fechando a haste? Mostra onde ela prende.\n2) Entendi. Então me envie os arquivos necessários para que o seu caso possa ser avaliado da melhor maneira.\n3) Faz um vídeo abrindo e fechando a haste? Você deve ter deixado cair água nela, é o que sempre acontece.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Meus óculos estão apertando muito.\no que falta: uma foto de frente, com os óculos no rosto\n1) Vamos ver isso. Se quiser, me mande uma foto de frente com os óculos no rosto: por ela dá para notar onde estão pegando.\n2) Vamos ver isso. Me mande alguma coisa para eu poder entender melhor.\n3) Apertando, já? Você não mexeu na haste? Mande uma foto de frente com eles.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Veo una raya cuando manejo de noche.\no que falta: si la raya se ve también sin los lentes\n1) Vamos a descubrir de dónde viene. Describime todo, por favor.\n2) ¿No será el parabrisas sucio? Sacate los lentes y fijate antes de reclamar.\n3) Vamos a descubrir de dónde viene. ¿La raya aparece también cuando te sacás los lentes? Eso me dice si hay que mirar el cristal.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Mi bebé masticó el estuche, quiero otro igual.\no que falta: una foto del estuche\n1) ¡Pasa en las mejores familias! ¿Cómo sería?\n2) ¡Pasa en las mejores familias! ¿Me mandás una foto del estuche? Hay varios y así busco el mismo.\n3) ¡Pasa en las mejores familias! Aunque un bebé no rompe un estuche así nomás. Mandame una foto y vemos si fue el bebé o si ya venía gastado de antes.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Los lentes quedaron torcidos.\no que falta: una foto de frente, sobre una mesa\n1) Mandame una foto de frente, sobre la mesa. Ahí se ve la curva.\n2) Entiendo. Mandame fotos tuyas con los lentes puestos en la calle, en tu casa, en el trabajo y con tu familia.\n3) ¿Me mandás una foto de frente, sobre la mesa? Torcidos no salen de acá, algo les hiciste.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quiero saber dónde está mi paquete.\no que falta: el número de pedido\n1) Lo busco ya mismo. Pasame el número de pedido. Con ese número veo por dónde va.\n2) Lo busco. ¿Me das algún dato?\n3) Lo busco ya mismo. Pasame el número de pedido, la clave de tu correo, tu fecha de nacimiento y el nombre de alguien de tu familia, por favor.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Olvidé mis lentes en el local.\no que falta: cómo es el estuche\n1) ¿Cómo es el estuche? Lo busco entre los guardados.\n2) Los objetos olvidados se guardan. Vas a tener que identificar el tuyo con los datos que correspondan.\n3) ¿Seguro que fue acá? La gente los pierde en el colectivo y viene a buscarlos al local. ¿Cómo es el estuche?",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Paguei por transferência ontem à noite.\no que falta: o comprovante\n1) Obrigado. Me manda o comprovante? Muita gente diz que pagou e não pagou, e sem ele, para nós, esse pagamento não existe.\n2) Obrigado! E a senha do banco, qual é?\n3) Obrigado! Me mande o comprovante, por favor. Com ele encontro o seu pagamento mais rápido.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Preciso de uma lente nova, a minha quebrou.\no que falta: uma foto da receita\n1) Dá para fazer outra. Me manda uma foto da receita, outra do cartão com que vai pagar, dos dois lados, e o comprovante de onde você mora.\n2) Dá para fazer outra. Me mande uma foto da receita: a lente nova sai com o grau que está nela.\n3) Dá para fazer outra. Tem algum papel aí?",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: A lente soltou da armação.\no que falta: uma foto da borda do aro\n1) Me manda uma foto da borda do aro? Se você forçou, a foto vai mostrar.\n2) Dá para olhar isso já. Só me explique um pouco melhor a situação.\n3) Dá para olhar isso já. Me mande uma foto da borda do aro, bem de perto. Se ela não abriu, talvez seja só encaixar.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: A lente chegou riscada.\no que falta: uma foto do risco\n1) Lamento muito por isso. Mande o que você tiver aí sobre o caso, que depois a nossa equipe olha.\n2) Me mande uma foto do risco. Com ela peço outra lente.\n3) Quase todo mundo que risca a lente diz que ela já chegou assim. Me manda uma foto? Aí eu acredito.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Queria um igual ao da minha tia.\no que falta: uma foto dos óculos dela\n1) Boa ideia! Me ajude a entender do que se trata, então.\n2) Boa ideia! Consegue uma foto dos óculos dela, só dos óculos mesmo? Pela forma eu acho o modelo ou um bem parecido.\n3) Boa ideia! Me passe o nome completo, o telefone e o endereço da sua tia.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: El color no es el de la página.\no que falta: una foto al lado de la ventana\n1) Puede ser la pantalla o puede ser un error nuestro. Mandame una foto al lado de la ventana. Con luz natural lo comparo mejor.\n2) Puede ser la pantalla. ¿Me pasás alguna cosa para que yo lo pueda ver?\n3) ¿Me mandás una foto al lado de la ventana? Es el mismo color, lo ves mal vos.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Veio a cor errada.\no que falta: uma foto da etiqueta da caixa\n1) Me manda uma foto da etiqueta da caixa? Aqui nós conferimos tudo duas vezes, então isso é impossível.\n2) Me mande uma foto da etiqueta da caixa: ela diz onde erramos.\n3) Desculpe por isso! Me manda uma foto da caixa, uma do seu rosto, uma do seu documento e uma da sua rua?",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: O nome no meu pedido está errado.\no que falta: o nome certo, escrito como deve ficar\n1) Eu corrijo. O que devo mudar aí?\n2) Eu corrijo agora. Como o nome deve ficar? Escreva letra por letra, para eu não errar de novo.\n3) Eu corrijo. Como o nome deve ficar? Foi você quem digitou, então preste atenção desta vez e escreva direito, para não dar mais trabalho.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: No sé si esta receta sirve.\no que falta: la fecha de la receta\n1) Eso lo tendrías que saber vos, que fuiste a la consulta. Decime qué fecha tiene, y que sea la verdadera.\n2) Depende de muchas cosas. Mandame lo que te dieron, lo que tengas de antes y todo lo que te parezca importante.\n3) ¿Qué fecha tiene? Por la fecha vemos si conviene otra.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Cambié de teléfono y no recibo sus avisos.\no que falta: el número nuevo\n1) Gracias por contarlo. ¿Cuál es el número nuevo? Lo cambio en tu pedido, y los avisos te empiezan a llegar ahí.\n2) Gracias por contarlo. ¿Y qué pasó con el otro número? ¿Por qué lo cambiaste?\n3) Gracias por contarlo. Actualizá tus cosas y nos avisás, ¿dale?",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Pedí cambiar la hora de entrega y no me contestaron.\no que falta: la hora que le queda bien\n1) Perdón por el silencio. ¿Qué necesitás?\n2) Perdón por el silencio. ¿Qué hora te queda bien? Se la paso al repartidor antes de que salga.\n3) Perdón por el silencio. ¿Qué hora te queda bien? Y decime también a qué hora salís, a qué hora volvés y cuándo queda la casa sola, así nos organizamos.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Compré un paño y suelta pelusa.\no que falta: una foto de la etiqueta del paño\n1) Mandame una foto de la etiqueta. Dice de qué tela es.\n2) Lo lavaste con otra ropa, ¿no? Es lo que pasa siempre. Mandame una foto de la etiqueta, a ver.\n3) Gracias por avisar. Vamos a necesitar más elementos para poder avanzar con tu consulta de la mejor manera.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quero que entreguem em outro lugar.\no que falta: o endereço novo\n1) Claro. Me passe os dados novos.\n2) Claro. Qual é o endereço novo? Assim eu corrijo antes de o pacote sair.\n3) Claro. Mas por que mudou? Preciso saber o motivo da mudança e quem mora nessa casa, porque isso de trocar de endereço é meio estranho.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: A cor desbotou.\no que falta: uma foto na luz do dia\n1) Desbotou ou já era assim e só agora você reparou? Me manda uma foto na luz do dia, que eu tiro a dúvida.\n2) Puxa, que situação! Me mande tudo o que puder ajudar, no formato que achar melhor, e aguarde o nosso contato.\n3) Me mande uma foto na luz do dia. A cor aparece melhor.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Vou aí buscar, mas quem vai é o meu filho.\no que falta: o nome do filho\n1) E como vou saber que é seu filho mesmo? Me diga o nome dele, que na hora a gente confere se é verdade.\n2) Me diga o nome dele, a escola onde estuda, a idade, o telefone e a que horas ele costuma sair de casa.\n3) Me diga o nome dele. Deixo anotado para entregarem.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Não consigo pagar pela página.\no que falta: uma foto da tela com o erro\n1) Me mande uma foto da tela. O aviso de erro diz a causa.\n2) Me manda o número do cartão, a validade e o código de trás, que eu mesmo tento pagar daqui por você.\n3) Me manda uma foto da tela? A página está funcionando para todos os outros, deve ser alguma coisa que você fez.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Compré ayer y no recuerdo qué modelo era.\no que falta: la hora aproximada de la compra\n1) ¿Fue ayer y ya no te acordás? ¿A qué hora viniste, supuestamente?\n2) No hay problema, lo buscamos. ¿Qué me podés decir de eso?\n3) No hay problema, lo buscamos en las ventas de ayer. ¿Más o menos a qué hora viniste? Con eso quedan pocas para mirar.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quiero que mi hermana retire mis lentes.\no que falta: el nombre de la hermana\n1) Sí, puede ella. Mandame lo que haga falta.\n2) Sí, puede ella. Pasame su nombre, su dirección, su correo, su estado civil, en qué trabaja y una foto de su cara, así la reconocemos bien.\n3) Sí, puede ella. ¿Cómo se llama? Lo anoto en tu pedido y se los damos sin demora.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Minha receita está difícil de ler.\no que falta: uma foto mais nítida da receita\n1) Letra de receita é difícil mesmo. Tira outra foto, com mais luz? Essa parece até rabiscada por outra pessoa, e assim, do jeito que está, eu não aceito.\n2) Letra de receita é difícil mesmo. Tire outra foto, com mais luz, por favor. Não quero errar um número do seu grau.\n3) Letra de receita é difícil. Como resolvemos?",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Me falta un cristal del pedido.\no que falta: una foto de lo que vino en la caja\n1) Entiendo tu molestia. Hacenos llegar un reclamo con todo lo necesario y lo vamos a tener en cuenta.\n2) ¿Me mandás una foto de lo que vino? El pedido salió completo, eso lo controlamos siempre.\n3) Mandame una foto de lo que vino. Veo qué falta y lo pido.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: El lente vino con una burbuja.\no que falta: una foto de la burbuja\n1) ¿Me mandás una foto de la burbuja, si es que se ve? Qué raro, nadie más se quejó de esa partida de lentes.\n2) Uy, perdón por eso. Enviame por favor la documentación del caso para que podamos empezar con la revisión.\n3) Mandame una foto de la burbuja. La adjunto para pedir otro.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quero o mesmo modelo que comprei antes.\no que falta: o código escrito na haste\n1) Me passe o código da haste, o seu nome completo, o número do cartão usado e o dia do seu aniversário, por favor.\n2) Que código está na haste? Ele me diz o modelo exato.\n3) Os modelos são muitos e eu não tenho como adivinhar. Procure saber direito qual é o seu e depois volte aqui.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Ganhei de presente e quero ver se dá para trocar.\no que falta: o dia em que ganhou\n1) Que presente bonito! Em que dia você ganhou? Pela data eu vejo se a troca ainda vale e já separo umas opções.\n2) Que presente bonito! Me passe as informações do presente.\n3) Que presente bonito! Ganhou mesmo, ou comprou e se arrependeu? Diga o dia.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quiero la factura de mi compra.\no que falta: el correo al que se la mandan\n1) Pasame tu correo y también la contraseña, así entro yo, te la dejo guardada y no tenés que hacer nada.\n2) ¿Y para qué la querés, si ya pasó tanto tiempo? Bueno, pasame un correo y veo si te la puedo mandar.\n3) ¿A qué correo te la mando? Sale directo de acá.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o cliente disse: Quero trocar por um tamanho maior.\no que falta: os números escritos dentro da haste\n1) Vamos achar o seu. Qual é a informação dele?\n2) Vamos achar o seu. Que números estão escritos dentro da haste? Eles são a medida, e parto dela.\n3) Vamos achar o seu. Me mande os números da haste e também o seu peso, a sua altura, a sua idade e uma foto de corpo inteiro, de pé.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: La página me pide registrarme otra vez.\no que falta: el correo con que se registró\n1) Miro qué pasó. ¿Vos quién sos?\n2) Miro qué pasó. ¿Con qué correo te registraste la primera vez? Por el correo encuentro tu cuenta.\n3) Miro qué pasó. Pasame el correo y la contraseña que usabas, y también la de tu correo, así entro yo mismo y te lo dejo todo solucionado en un rato.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Se me rompió una patilla.\no que falta: una foto de la parte rota\n1) Qué macana, vamos a arreglarlo. Contame un poco más de todo eso.\n2) Qué macana, vamos a arreglarlo. Mandame una foto de la parte rota. Según dónde se partió, sé si alcanza con cambiar la pieza.\n3) Qué macana. ¿Me mandás una foto de la parte rota? A ver si es tan grave como decís.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Me mandaron el talle equivocado.\no que falta: la medida que figura en la patilla\n1) Perdón por la confusión. ¿Me ampliás un poquito lo que pasó con eso?\n2) ¿No será que lo pediste mal? Fijate qué medida figura en la patilla.\n3) Perdón por la confusión. ¿Qué medida figura en la patilla, del lado de adentro? La comparo con tu pedido y busco el talle correcto.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: A haste soltou do nada!\no que falta: uma foto da haste\n1) Que chato. Preciso que você me mande mais informações.\n2) Me manda uma foto da haste? Quero ver se soltou mesmo do nada.\n3) Que chato, vamos resolver. Me mande uma foto da haste, de perto. Assim já vejo que peça precisa ser trocada.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Uno de los lentes se ve más oscuro.\no que falta: una foto sobre un papel blanco\n1) ¿Me mandás una foto sobre un papel blanco? Yo creo que es idea tuya, porque salen todos iguales.\n2) Gracias por escribir. Mandame por favor las imágenes que correspondan, según lo que se ve en cada caso.\n3) Mandame una foto sobre un papel blanco. Ahí se nota.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Me cobraram um valor diferente.\no que falta: o valor que apareceu na cobrança\n1) Vou conferir. Como foi essa cobrança?\n2) Vou conferir agora. Que valor apareceu na cobrança? Comparo com o do pedido e vejo a diferença.\n3) Vou conferir. Que valor apareceu na cobrança? Olhe de novo com calma antes de reclamar, porque o sistema não erra valor.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: A plaqueta caiu e sumiu.\no que falta: uma foto do lado que ficou sem plaqueta\n1) Que pena. Me dê mais detalhes, por favor.\n2) Me manda uma foto do lado que ficou sem ela? Uma foto de verdade, tirada agora, porque já recebemos foto de internet aqui.\n3) Me manda uma foto do lado que ficou sem ela? Existem vários encaixes, e assim separo o certo.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: El paquete vino abierto.\no que falta: una foto de la cinta de la caja\n1) Mandame una foto de la cinta. Se la muestro al correo.\n2) ¿Abierto, o lo abrió alguien de tu casa? Mandame una foto de la cinta de la caja y después hablamos.\n3) Qué mal rato, disculpanos. Vas a tener que juntar las pruebas y presentarlas para que tomemos una decisión.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: El arreglo me duró dos días.\no que falta: una foto del lugar arreglado\n1) Eso no está bien. ¿Hay algo para ver?\n2) Eso no está bien, perdón. ¿Me mandás una foto del lugar arreglado? Quiero que esta vez se refuerce ahí.\n3) Eso no está bien, si es que fueron dos días. ¿Me mandás una foto del lugar arreglado? Y contame con sinceridad qué estabas haciendo cuando se volvió a soltar.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Comprei dois e veio um.\no que falta: uma foto da nota que veio na caixa\n1) Olhou bem dentro da caixa? Muita gente joga fora sem ver e depois reclama. Me manda uma foto da nota.\n2) Vamos ver. Descreva para mim o que aconteceu, desde o começo, com o máximo de informações possíveis.\n3) Me mande uma foto da nota. Ela mostra se saiu um ou dois.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Perdi o recibo, e agora?\no que falta: o dia da compra\n1) Não tem problema, dá para achar sem ele. Você lembra em que dia comprou? Eu procuro nas vendas desse dia.\n2) Sem recibo não temos como saber se você comprou. Em que dia foi isso?\n3) Não tem problema. Me conte tudo o que você lembrar, então.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Os óculos novos vieram com uma mancha.\no que falta: uma foto da lente contra a luz\n1) Pode me mandar uma foto da lente contra a luz? Assim vejo se a mancha está dentro ou fora.\n2) Pode me mandar algo que mostre isso?\n3) Pode me mandar uma foto da lente contra a luz? É só para confirmar essa história da mancha, porque isso nunca aconteceu com ninguém aqui.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Transferí hace un rato, ¿les llegó?\no que falta: la hora de la transferencia\n1) Miro la cuenta. ¿Tenés más datos?\n2) Miro la cuenta ahora. ¿A qué hora la hiciste? Así la distingo de las otras de hoy.\n3) Miro la cuenta ahora. ¿A qué hora la hiciste, si es que la hiciste? Te lo pregunto porque hay gente que manda ese mensaje sin haber transferido nada.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Se me cayeron los lentes y no cierran.\no que falta: una foto con las patillas cerradas\n1) A cualquiera se le caen. ¿Me mandás una foto con las patillas cerradas hasta donde lleguen? Veo si se dobló la bisagra o el marco.\n2) A cualquiera se le caen. Mostrame de alguna forma cómo quedaron.\n3) A cualquiera se le caen, aunque un poco de cuidado no viene mal. Mandame la foto.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Quiero graduar los de sol.\no que falta: una foto de la receta\n1) Se puede con muchos modelos. Mandame lo tuyo y lo vamos viendo.\n2) Se puede con muchos modelos. Mandame una foto de la receta. Según el número, veo si tu marco de sol admite ese cristal.\n3) Se puede con muchos modelos. ¿La receta es tuya o de otro? Mandame una foto.",
+   "gabarito": {
+    "melhor_pedido": "2"
+   }
+  },
+  {
+   "frase": "o cliente disse: Se despegó el adorno del marco.\no que falta: una foto del adorno y del lugar donde iba\n1) ¿Me mandás una foto del adorno y del lugar donde iba? Así elegimos el pegamento que no mancha.\n2) ¿Me mandás una foto del adorno y del lugar donde iba? Quiero ver si se despegó solo o si alguien lo arrancó, porque no es lo mismo una cosa que la otra.\n3) ¿Me mandás algo del adorno, por favor?",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: Um lado da armação ficou mais alto.\no que falta: uma foto com os óculos em cima da mesa\n1) Me manda uma foto deles em cima da mesa? Isso é de quem dorme com os óculos no rosto, vamos ver.\n2) Certo. Tire umas fotos aí, de qualquer jeito, e vá mandando. Uma hora a gente acha o que está errado com eles.\n3) Me mande uma foto deles na mesa. Mostra qual lado subiu.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: Meu pedido não chegou, e no sistema diz que chegou.\no que falta: quem costuma receber as entregas na casa\n1) Vamos procurar juntos. Quem costuma receber as entregas aí: a portaria, um vizinho, alguém da casa? Às vezes ficou guardado com essa pessoa.\n2) Se o sistema diz que chegou, chegou. Alguém da sua casa pegou e não contou. Quem recebe as entregas?\n3) Vamos procurar juntos. Me fale um pouco mais desse assunto.",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  },
+  {
+   "frase": "o cliente disse: O parafuso caiu e não sei qual comprar.\no que falta: uma foto do parafuso do outro lado\n1) O do outro lado é igual. Me manda uma foto dele? E desta vez cuide melhor.\n2) Existem muitos parafusos, viu? Preciso saber mais sobre o seu.\n3) O do outro lado é igual ao que caiu. Me manda uma foto dele, junto de uma moeda? Pelo tamanho eu separo um.",
+   "gabarito": {
+    "melhor_pedido": "3"
+   }
+  },
+  {
+   "frase": "o cliente disse: La funda huele raro.\no que falta: cuándo la recibió\n1) Qué desagradable, disculpá. ¿Cuándo te llegó? Si fue hace poco, reviso las otras de la misma caja.\n2) Qué desagradable. ¿Cuándo te llegó? Porque si la guardaste en un lugar húmedo, la culpa no es nuestra, y eso me lo tenés que decir antes de seguir.\n3) Qué desagradable. ¿Raro cómo, qué, cuándo?",
+   "gabarito": {
+    "melhor_pedido": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 374
+}

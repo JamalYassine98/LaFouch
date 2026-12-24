@@ -1,0 +1,425 @@
+{
+ "_materia": "Cores e formas\n31\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet: só o que é consenso no ensino escolar de cores e formas. \"Desbotar\" ficou de fora: a cor que desbota fica mais clara e mais apagada ao mesmo tempo.",
+ "aula": "claro e escuro, vivo e apagado",
+ "livro": "CLARO E ESCURO, VIVO E APAGADO\nO mesmo azul pode ter muitas caras. Duas perguntas separam todas elas.\nPERGUNTA 1: ESTÁ PERTO DO BRANCO OU DO PRETO?\n- CLARA: perto do branco, como se tivesse branco na mistura. São claros os tons pastel, o creme, o marfim, o rosa-bebê, o lilás, o celeste. \"Um verde pastel.\"\n- ESCURA: perto do preto, como se tivesse preto na mistura. São escuros o azul-marinho, o bordô, a cor de vinho, o verde-garrafa, a cor de chumbo e a de carvão. \"Um sapato bordô.\"\nPERGUNTA 2: TEM FORÇA OU PERDEU A FORÇA?\n- VIVA: cor pura e forte, sem cinza. São vivos o neon, o rosa-choque, o azul-elétrico, a cor berrante. Em espanhol: intenso, chillón, fluorescente, flúor. \"Um boné verde-neon.\"\n- APAGADA: sem força, como se tivesse CINZA na mistura ou poeira por cima. Em espanhol: grisáceo, agrisado, sin vida. \"Um azul acinzentado.\"\nO QUE OLHAR, NESTA ORDEM\n1. A frase fala de branco, de quase branco, de preto ou de quase preto? É clara ou escura.\n2. A frase fala de força, de cor pura, de cinza misturado, de poeira ou de falta de vida? É viva ou apagada.\n3. Se há um antes e um depois, responda como a cor está DEPOIS. Se há duas coisas, responda sobre a que a frase pergunta.\nCOMO NÃO ERRAR\n- Pôr PRETO escurece. Pôr CINZA apaga. Pôr BRANCO clareia. Usar a tinta pura deixa viva.\n- Escura não é apagada: a escura vai para o preto; a apagada vai para o cinza.\n- Clara não é viva: o rosa-bebê é claro e suave; o rosa-choque é vivo.\n- \"Queria um tom, mas veio outro\": vale o que veio.\nCASOS RESOLVIDOS\n\"O vermelho ganhou um pingo de preto.\" Preto na mistura: escura.\n\"O vermelho ganhou um pingo de cinza e murchou.\" Cinza e perda de força: apagada.\n\"Era bordô, agora é cor de creme.\" Vale o depois, perto do branco: clara.\n\"Um roxo que parece aceso.\" Força: viva.",
+ "pedido": "Como é (ou como ficou) a cor de que esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"como_e_a_cor\": escreva UMA destas opções, igual está aqui: clara · escura · viva · apagada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "como_e_a_cor",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "como_e_a_cor": {
+    "type": "string",
+    "enum": [
+     "clara",
+     "escura",
+     "viva",
+     "apagada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O laranja do cartaz perdeu a vida, como se eu o visse através da poeira.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Precisa chegar perto para ver que a calça é roxa, e não preta.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Es un naranja chillón.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Este verde não tem nem um pingo de cinza: é pura cor.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "O azul do pano parece coberto de pó.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Quería una alfombra color carbón, pero le trajeron una color crema.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Al naranja puro le agregué gris: no quedó ni más claro ni más oscuro, pero sí sin fuerza.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "O amarelo dela não chama a atenção: é murcho, puxado para o cinza.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "A blusa é lilás, com muito branco na mistura.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Antes el techo era gris plomo; ahora es casi como la tiza blanca.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Rosa-choque, daqueles que se veem do outro lado da rua.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Un fucsia intenso que se roba todas las miradas.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Un rojo que parece visto detrás de un vidrio lleno de polvo gris.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "El azul eléctrico de la campera.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "El verde de la remera perdió intensidad y ahora tira a gris.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "O azul do céu numa noite sem lua.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Não chega nem perto do preto: esta armação é quase da cor do leite.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "La foto se veía gris; le subí la intensidad, y el rojo ahora salta a la vista.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "O azul estava pesado demais, então fui pondo branco até ficar como o céu da manhã.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "El gris perla está mucho más cerca del blanco que del negro.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Un amarillo como el de la manteca, mezclado con mucho blanco.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "É um amarelo berrante.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "O quadro estava acinzentado de pó; limpei, e o azul voltou com toda a força.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Quería el celeste, pero se llevó el azul noche.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "O uniforme é azul-marinho.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Entre o cinza-chumbo e o cinza-pérola, o chumbo é o mais…",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "A televisão velha mostra as cores sem vida, quase tudo puxado para o cinza.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Eligió un amarillo tirando a gris, nada intenso.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Un rojo con bastante negro en la mezcla.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Le fui echando negro al morado, gota a gota.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Este marrom é quase preto, como café sem leite.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "O quarto foi pintado de um amarelo quase branco.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Le sumé blanco al verde hasta que quedó verde agua.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Entre a cor do creme de leite e a do café, a do creme é a mais…",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "El morado de la berenjena, cercano al negro.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Un celeste suave, casi blanco.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "O colete neon do ciclista.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Um verde acinzentado, sem força.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Vermelho puro, direto do tubo, sem misturar nada.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Las paredes eran blancas; ahora son color carbón.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Misturei cinza no vermelho, e ele perdeu a graça.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Um roxo com cinza na mistura, nada forte.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Eu queria um vermelho em tom pastel, mas me deram bordô.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Um laranja tão forte que parece ter luz própria.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El marco parece negro, pero a la luz se ve que es azul.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "A parede antiga era bordô; a nova é cor de marfim. A nova é…",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "El rojo puro y brillante del camión de bomberos.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Un rosa grisáceo, como el de una flor seca.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Los colores de la foto vieja se ven sin vida, agrisados.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Era um rosa-choque; pus cinza, e ele perdeu a força.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Un azul sin fuerza, mezclado con gris.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "Quería un rosa grisáceo, pero le dieron uno flúor.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Un verde fluorescente.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "El verde de los pinos al anochecer, casi negro.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "A cortina cor de vinho tinto.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Al lado del color crema, el del chocolate amargo es más…",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  },
+  {
+   "frase": "Comparado con el azul marino, el celeste es más…",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Este verde tem nove partes de branco e uma de cor.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Abrí el frasco y usé el amarillo tal como viene, con toda su fuerza.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Pus branco no vermelho até ele virar rosa-bebê.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "Esperaba un turquesa intenso, pero este está como cansado, agrisado.",
+   "gabarito": {
+    "como_e_a_cor": "apagada"
+   }
+  },
+  {
+   "frase": "La tela tiene color hueso, apenas distinto del blanco.",
+   "gabarito": {
+    "como_e_a_cor": "clara"
+   }
+  },
+  {
+   "frase": "As cores das bandeirinhas são puras e fortes.",
+   "gabarito": {
+    "como_e_a_cor": "viva"
+   }
+  },
+  {
+   "frase": "Pinguei preto no verde, e ele virou verde-garrafa.",
+   "gabarito": {
+    "como_e_a_cor": "escura"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 422
+}

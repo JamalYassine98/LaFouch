@@ -1,0 +1,436 @@
+{
+ "_materia": "Cores e formas\n31\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet: só o que é consenso no ensino escolar de cores e formas. Só o consenso: cor viva chama, cor neutra ou suave não chama, e letra e fundo parecidos no claro-escuro não se leem. Não ensina gosto.",
+ "aula": "combinar cores: discreto, chamativo ou sem contraste para ler",
+ "livro": "COMBINAR CORES: DISCRETO, CHAMATIVO OU SEM CONTRASTE PARA LER\nNão se trata de bonito ou feio: isso é gosto. Aqui se olha o EFEITO.\n- SEM CONTRASTE PARA LER: há letras ou números, e eles se perdem no fundo, porque os dois são CLAROS ou os dois são ESCUROS. \"Letra creme em papel branco.\" \"Letra preta em pano azul-marinho.\"\n- CHAMATIVO: puxa o olho de longe, porque há cor VIVA: pura, forte, neon, elétrica. Duas cores vivas juntas chamam mais ainda. \"Boné rosa-choque com aba verde-neon.\"\n- DISCRETO: não puxa o olho. Só cores neutras (branco, preto, cinza, bege), tons escuros, suaves ou apagados, sem nenhuma cor viva. \"Casaco cinza e cachecol branco.\"\nO QUE OLHAR, NESTA ORDEM\n1. Há algo para LER? Se há, compare a letra com o fundo. Claro com claro, ou escuro com escuro: sem contraste para ler. Pare aqui.\n2. Se não há nada para ler, ou se a letra se lê bem (claro com escuro), procure a cor VIVA. Tem? Chamativo.\n3. Não tem cor viva nenhuma? Discreto.\nQUEM É CLARO E QUEM É ESCURO\nClaros: branco, creme, marfim, bege, cinza-claro, celeste, rosa-bebê e o AMARELO, mesmo o vivo. Escuros: preto, azul-marinho, vinho, verde-garrafa, marrom-escuro, cinza-chumbo.\nCOMO NÃO ERRAR\n- Amarelo forte sobre BRANCO: a cor é viva, mas os dois são claros. A letra some: sem contraste para ler. Amarelo forte sobre PRETO: lê-se bem e puxa o olho: chamativo.\n- Roupa ou parede em tons parecidos, sem nada escrito, não é \"sem contraste para ler\". É discreto.\n- Preto e branco têm muito contraste, mas nenhuma cor viva: discreto.\n- Uma peça viva no meio de neutras já puxa o olho: chamativo.\nCASOS RESOLVIDOS\n\"Calça creme e camisa bege.\" Nada para ler, nenhuma cor viva: discreto.\n\"Aviso bege em parede creme.\" Há o que ler; claro com claro: sem contraste para ler.\n\"Número branco em porta vermelho-vivo.\" Lê-se bem; o vermelho é vivo: chamativo.",
+ "pedido": "Qual é o efeito desta combinação de cores?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"efeito_das_cores\": escreva UMA destas opções, igual está aqui: discreto · chamativo · sem contraste para ler.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "efeito_das_cores",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "efeito_das_cores": {
+    "type": "string",
+    "enum": [
+     "discreto",
+     "chamativo",
+     "sem contraste para ler"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Letras blancas sobre un cartel gris muy oscuro.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "O aviso está em amarelo-neon sobre branco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Números negros en un teclado gris carbón.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "O convite tem letra preta em papel branco.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "El auto es verde neón con franjas negras.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "A legenda branca por cima da foto de uma nuvem clara.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Zapatos negros con pantalón gris oscuro.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Placa cinza-clara com letras pretas e finas.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Una bufanda beige sobre un abrigo color crema.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "El título en blanco sobre una página color marfil.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "La pared del fondo es violeta intenso, y el sofá, amarillo intenso.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Um colete laranja fluorescente por cima da roupa cinza.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "El menú tiene letras negras sobre papel color marfil.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "El nombre, en blanco, sobre un azul eléctrico.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Una remera negra, sin dibujo, con un pantalón negro.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Paredes blancas, cortinas beige y alfombra gris.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Letras de um amarelo vivo sobre fundo preto.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Letra amarela sobre papel branco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Un sombrero fucsia con plumas de un turquesa intenso.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Texto celeste muy claro sobre fondo blanco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "A capa do caderno é rosa-choque, com o nome em preto.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "El menú escrito en violeta muy oscuro sobre cartón negro.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Calça cinza e blusa branca.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "A barraca da feira tem listras vermelhas e amarelas, bem fortes.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "A colcha é rosa-bebê, e o lençol é branco.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Todo el conjunto en tonos apagados de azul.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "O nome em rosa-bebê, na etiqueta branca.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "A placa verde-garrafa tem letras pretas.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Medias naranja fluorescente con un traje gris.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Botão cinza-claro com o texto em branco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Título azul-marinho em fundo preto.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Cartão de visita azul-marinho, com o nome em branco.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Letras marrom-escuras numa madeira quase preta.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Um vestido vermelho puro, bem forte, da gola até a barra.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "A fantasia mistura roxo vivo, laranja vivo e verde vivo.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "La invitación tiene letras beige sobre papel blanco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Una campera de un rosado fosforescente.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Terno preto, camisa branca e gravata cinza.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Las instrucciones en gris muy oscuro sobre una caja negra.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Tênis verde-neon com cadarço laranja-neon.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "A faixa tem fundo vermelho forte e letras brancas enormes.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Un marco gris con patillas negras.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Uma blusa azul-clarinha, suave, com uma calça azul-marinho.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "O muro ganhou listras de azul vivo e de laranja vivo.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "O telefone escrito em cinza-claro num cartaz branco.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Letras crema en una pared amarillo pálido.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Afiche negro con el título en verde flúor.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Pantalón amarillo chillón y camisa azul eléctrico.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Letras cor de vinho sobre fundo preto.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Números de un amarillo brillante sobre una camiseta azul marino.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "O caderno tem capa creme e título marrom-escuro.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Un marco rojo vivo con patillas amarillas.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "El folleto tiene fondo blanco y texto azul marino.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Bege e creme na sala inteira, dos móveis às cortinas.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Una etiqueta beige con el nombre en negro.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Almofadas de um azul acinzentado junto de outras de um verde acinzentado.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "El nombre en amarillo fuerte sobre una tarjeta blanca.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Blusa vermelho-viva com calça amarelo-viva.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "Letras verde agua, clarísimas, sobre un fondo celeste pálido.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "La firma en blanco sobre la arena clara de la foto.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "O horário em bege, num aviso creme.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  },
+  {
+   "frase": "Vestido celeste suave con zapatos blancos.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Armação preta e roupa cinza-chumbo.",
+   "gabarito": {
+    "efeito_das_cores": "discreto"
+   }
+  },
+  {
+   "frase": "Placa de um amarelo forte com letras pretas.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "La piñata tiene rojo, verde y amarillo, todos puros.",
+   "gabarito": {
+    "efeito_das_cores": "chamativo"
+   }
+  },
+  {
+   "frase": "La fecha en azul noche, impresa sobre un marrón casi negro.",
+   "gabarito": {
+    "efeito_das_cores": "sem contraste para ler"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 424
+}
