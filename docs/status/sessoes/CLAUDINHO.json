@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Escola da Stella: a folha corrigida esta estudando no PC; o caderno que nao abre no app",
- "arquivos": [
-  "work/stella/escola/aula_ao_vivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798120554.3726459,
+   "r": "Escola da Stella: 27 das 32 situacoes que tinham voltado entraram, com o verbo em portugues e o adjetivo em espanhol; v778 o caderno abre; v779 a pagina do exercicio com a aula e a pergunta. NAO testado no celular (v779)."
+  },
   {
    "t": 1798107577.3784478,
    "r": "Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app."
@@ -40,10 +42,6 @@
   {
    "t": 1798073328.8220277,
    "r": "Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono"
-  },
-  {
-   "t": 1798071306.6272476,
-   "r": "Stella: caminhar e correr na Oficina, esperando o olho do dono"
   }
  ],
  "bateria": {
