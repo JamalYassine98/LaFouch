@@ -609,7 +609,7 @@ if __name__ == '__main__':
         # O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o código novo e os pedidos do Claudinho (pelo main) são
         # buscados quando o GitHub avisa (aviso-main.yml → presenca.mjs → ponte_stella.AVISO) — e na 1ª volta; no lugar dos 30 s, 5 min e 1 min
         av_ = getattr(sys.modules.get('ponte_stella'), 'AVISO', None); main_ = av_['main'] if av_ else None
-        do_main = main_ != visto_main[0]
+        do_main = main_ != visto_main[0] or getattr(atualiza_argus, 'pendente', False) and not (E.rodando() or T._RODANDO)   # o código novo que esperava um trabalho acabar entra assim que ele acaba, antes do pedido seguinte (24/12: com pedidos um atrás do outro, esperava o próximo envio)
         if do_main:
             visto_main[0] = main_
             try: atualiza_argus()
