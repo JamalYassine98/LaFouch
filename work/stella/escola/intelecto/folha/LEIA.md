@@ -18,3 +18,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24o: situações: estados de ânimo, gentileza, ciência simples, lugares e povos, contas do dia a dia, brincadeiras, lembranças e compras.
 - 2026-12-24p: situações: burocracia, cuidado no dia a dia, arte, aparência, festas, erro e recomeço, namoro leve.
 - 2026-12-24q: situações: perguntas de opinião, divulgação, conquistas, trabalho em equipe, compromissos, mãos à obra.
+- 2026-12-24r: três aulas de reforço nas matérias em que ela mais erra (o dono, 24/12 17:40): arrumar sem trocar as palavras, a fala curta, o pedido por trás da fala.

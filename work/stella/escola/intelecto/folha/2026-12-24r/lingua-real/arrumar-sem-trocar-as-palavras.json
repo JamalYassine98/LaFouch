@@ -1,0 +1,430 @@
+{
+ "_sobre": "Regra da casa: consertar a escrita e guardar as palavras, a língua e a gramática da pessoa. As abreviações, os acentos que mudam o verbo e o voseo são de consenso, escritos de memória pelo professor em 24/12. A busca só devolveu títulos (há páginas da RAE sobre a tilde, da Universidad de Piura sobre o acento no voseo, do Dicio sobre siglas da internet e da Toda Matéria sobre o acento diferencial), e nenhuma foi aberta. As falas são inventadas.",
+ "aula": "arrumar sem trocar as palavras",
+ "livro": "ARRUMAR SEM TROCAR AS PALAVRAS\nConsertar é só escrever direito o que a pessoa disse. Mudam as letras, os acentos e a pontuação. Não mudam as palavras, a língua nem o sentido.\nO QUE SE CONSERTA\n- ABREVIAÇÃO vira a palavra inteira. Português: vc você, n não, q que, tb também, hj hoje, dps depois, qdo quando, qnto quanto, msm mesmo, mt muito, td todo, agr agora, ngm ninguém, kd cadê, sla sei lá, blz beleza, eh é, to estou, c com, d de, p/ para, pfv por favor. Espanhol: q que, x por, xq porque, x q por qué, tmb también, mñn mañana, dsps después, mxo mucho, grax gracias.\n- LETRA trocada, comida ou esticada: \"caza\" é \"casa\", \"holaaa\" é \"hola\", \"ablo\" é \"hablo\".\n- ACENTO, ponto e letra maiúscula que faltam.\nO ACENTO QUE MUDA O VERBO\nO resto da frase decide. \"Ontem\", \"ayer\", \"anoche\" pedem passado.\n- Espanhol: \"ayer compre pan\" é \"compré\" (eu, passado). \"Ella canto anoche\" é \"cantó\" (ela, passado). \"Canto\" sem acento é hoje ou costume: \"todos los días canto\".\n- Português: \"ontem eu trai\" é \"traí\". \"Pôde\" é passado, \"pode\" é hoje. \"É\" é do verbo ser; \"e\" junta. \"Dá\" e \"dê\" são do verbo dar. \"Nós\" é a gente; \"nos\" é outra palavra.\n- Só o acento muda. \"Oyó\" não vira \"oye\"; \"caíram\" (já foi) não vira \"cairão\" (ainda vai ser).\nO QUE NÃO SE TOCA\n1. A LÍNGUA. Não traduza a frase nem uma palavra dela. Quem mistura continua misturando: \"gracias, ficou ótimo\" fica assim.\n2. VOS. \"Vos cantás\" não vira \"tú cantas\". Tenés, podés, sos, decí, contame ficam.\n3. A PALAVRA. Sinônimo é troca: \"lindo\" não vira \"bonito\". Palavra pequena também: \"por\" não vira \"con\". Nada entra e nada sai.\n4. O JEITO DO VERBO. \"Espera\" não vira \"espere\".\n5. A GRAMÁTICA da pessoa. \"Nós vai\" fica \"nós vai\". O erro é dela; o seu trabalho é a escrita.\n6. O JEITO DE FALAR. \"Peraí\" não é abreviação: só ganha o acento. \"Cadê\" e \"nomás\" também ficam.\nA ORDEM DE PENSAR\nAs três versões são quase iguais. Ache a palavra em que elas diferem e olhe essa palavra na fala. É a mesma, só escrita direito? Serve. É outra palavra, outra língua, outro tempo ou falta o acento? Corte. Não escolha a mais bonita: escolha a mais fiel.",
+ "pedido": "A fala foi escrita depressa. Qual das três versões conserta só a escrita e guarda as palavras, a língua e o sentido da pessoa?\nEm \"versao_fiel\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "versao_fiel",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "versao_fiel": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Fala: a mi me gustan cuadrados y no tan grandez\n1) A mí me gustan cuadrados y no tan grandes.\n2) A mí me gustan cuadrados y más chicos.\n3) Eu gosto de quadrados e não tão grandes.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: sera q da p/ trocar a lente e deixar a armacao\n1) Será que dá para trocar a lente e deixar a armação?\n2) Será que é possível trocar a lente e deixar a armação?\n3) Será que da para trocar a lente e deixar a armação?",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: vos preferis el negro o el marron\n1) ¿Vos preferís el negro o el marrón?\n2) ¿Tú prefieres el negro o el marrón?\n3) ¿Vos preferís el negro o el café?",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: el no oyo el timbre xq dormia\n1) Él no escuchó el timbre porque dormía.\n2) Él no oye el timbre porque dormía.\n3) Él no oyó el timbre porque dormía.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: me de uma ajuda aki pfv\n1) Dê-me uma ajuda aqui, por favor.\n2) Me de uma ajuda aqui, por favor.\n3) Me dê uma ajuda aqui, por favor.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: olha a foto q te mandei e me fala o preco\n1) Olha a foto que te mandei e me diz o preço.\n2) Olha a foto que te mandei e me fala o preço.\n3) Olhe a foto que te mandei e me fala o preço.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: deci nomas cuanto es y te transfiero\n1) Di nomás cuánto es y te transfiero.\n2) Decí nomás cuánto es y te transfiero.\n3) Decí nomás cuánto cuesta y te transfiero.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi hermano trabajo anoche hasta tarde\n1) Mi hermano trabajó anoche hasta tarde.\n2) Mi hermano trabajo anoche hasta tarde.\n3) Mi hermano trabajó anoche hasta muy tarde.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: minha tia adora joia, msm sem usar\n1) Minha tia ama joia, mesmo sem usar.\n2) Minha tia adora joia, mesmo sem usar.\n3) Minha tia adora joia, até sem usar.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: yo page todo la semana pasada\n1) Yo pague todo la semana pasada.\n2) Yo ya pagué todo la semana pasada.\n3) Yo pagué todo la semana pasada.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: aca hubieron muchos clientes el sabado\n1) Acá hubieron muchos clientes el sábado.\n2) Aquí hubieron muchos clientes el sábado.\n3) Acá hubo muchos clientes el sábado.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: x q tardan tanto en responder\n1) ¿Por qué tardan tanto en contestar?\n2) ¿Por qué tardan tanto en responder?\n3) ¿Por qué demoran tanto en responder?",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: a gente vamos ai amanha de manha\n1) Nós vamos aí amanhã de manhã.\n2) A gente vai aí amanhã de manhã.\n3) A gente vamos aí amanhã de manhã.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: kd a nota fiscal q vcs iam mandar\n1) Onde está a nota fiscal que vocês iam mandar?\n2) Cadê a nota fiscal que vocês vão mandar?\n3) Cadê a nota fiscal que vocês iam mandar?",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: fazem dois anos q eu uso esse oculos\n1) Faz dois anos que eu uso esse óculos.\n2) Fazem dois anos que eu uso esses óculos.\n3) Fazem dois anos que eu uso esse óculos.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: qdo chega meu pedido\n1) Quando chega minha encomenda?\n2) Quando vai chegar meu pedido?\n3) Quando chega meu pedido?",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: meu avô gostou mt da armacao dele\n1) Meu avô gostou muito da armação dele.\n2) Meu avô adorou a armação dele.\n3) A mi abuelo le gustó mucho su armazón.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: podes mandarme la ubicasion\n1) ¿Podés enviarme la ubicación?\n2) ¿Podés mandarme la ubicación?\n3) ¿Puedes mandarme la ubicación?",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: tmb busco unos aros para mi sobriina\n1) Também procuro uns brincos para minha sobrinha.\n2) También quiero unos aros para mi sobrina.\n3) También busco unos aros para mi sobrina.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: ahorita no puedo ablar, escribime dsps\n1) Ahora no puedo hablar, escribime después.\n2) Ahorita no puedo hablar, escribime después.\n3) Ahorita no puedo hablar, escríbeme después.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: essa armacao eh mais melhor q a outra\n1) Essa armação é melhor que a outra.\n2) Essa armação é mais bonita que a outra.\n3) Essa armação é mais melhor que a outra.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: grax x todo, sos muy amable\n1) Gracias por todo, sos muy amable.\n2) Gracias por todo, eres muy amable.\n3) Gracias por todo, sos muy gentil.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: ngm me avisou q ia atrasar\n1) Ninguém me avisou que ia atrasar.\n2) Ninguém me falou que ia atrasar.\n3) Ninguém me avisou que iria atrasar.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: vos sos la q me atendio el otro dia\n1) Tú eres la que me atendió el otro día.\n2) Vos sos la que me ayudó el otro día.\n3) Vos sos la que me atendió el otro día.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: blz, dps eu passo ai e pego\n1) Beleza, depois eu passo aí e pego.\n2) Está bem, depois eu passo aí e pego.\n3) Beleza, depois eu passo aí e busco.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: hj n posso, to c mta dor d cabeca\n1) Hoy no puedo, estoy con mucho dolor de cabeza.\n2) Hoje não vou, estou com muita dor de cabeça.\n3) Hoje não posso, estou com muita dor de cabeça.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: eu prefiro o preto do q o marrom\n1) Eu prefiro o preto ao marrom.\n2) Eu prefiro o preto do que o marrom.\n3) Eu prefiro mais o preto do que o marrom.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi hijo rompio otra ves los lentes el savado\n1) Mi hijo rompe otra vez los lentes el sábado.\n2) Mi hijo rompió de nuevo los lentes el sábado.\n3) Mi hijo rompió otra vez los lentes el sábado.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: a loja e longe do centro, vou d onibus\n1) A loja fica longe do centro, vou de ônibus.\n2) A loja é longe do centro, vou de ônibus.\n3) A loja e longe do centro, vou de ônibus.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: oi, esses oculos sao para mi hijo, ele eh pekeno\n1) Oi, esses óculos são para mi hijo, ele é pequeno.\n2) Oi, esses óculos são para meu filho, ele é pequeno.\n3) Oi, esses óculos são para mi hijo, ele é criança.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: tenes algo mas finito, este me pesa mxo\n1) ¿Tenés algo más finito? Este me pesa mucho.\n2) ¿Tenés algo más fino? Este me pesa mucho.\n3) ¿Tienes algo más finito? Este me pesa mucho.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: eu cai da escada semana passada e quebrei a haste\n1) Eu cai da escada semana passada e quebrei a haste.\n2) Eu caí da escada semana passada e quebrei a haste.\n3) Eu caí da escada na semana passada e quebrei a haste.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: prefiero comensar x los mas baratos\n1) Prefiero comenzar por los más baratos.\n2) Prefiero comenzar con los más baratos.\n3) Prefiero comenzar por los más económicos.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: hola, kero ver os oculos redondos\n1) Hola, quero ver os óculos redondos.\n2) Olá, quero ver os óculos redondos.\n3) Hola, quiero ver los lentes redondos.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: perai q eu ja volto c a receita\n1) Espera aí que eu já volto com a receita.\n2) Peraí que eu logo volto com a receita.\n3) Peraí que eu já volto com a receita.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: no se si me va a gustar tan grande\n1) No se si me va a gustar tan grande.\n2) No sé si me gustará tan grande.\n3) No sé si me va a gustar tan grande.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: kiero uno igual al tullo\n1) Quiero uno igual al tuyo.\n2) Quero um igual ao teu.\n3) Quiero uno parecido al tuyo.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: ele nao pode vir ontem, vem hj\n1) Ele não conseguiu vir ontem, vem hoje.\n2) Ele não pôde vir ontem, vem hoje.\n3) Ele não pode vir ontem, vem hoje.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: manda logo a foto q eu to esperandooo\n1) Mande logo a foto que eu estou esperando.\n2) Manda logo a foto que eu estou esperando.\n3) Envia logo a foto que eu estou esperando.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: nos chegamos antes da loja abrir e ficamos na calcada\n1) Nós chegamos antes da loja abrir e esperamos na calçada.\n2) Nós chegamos antes da loja abrir e ficamos na calçada.\n3) Nos chegamos antes da loja abrir e ficamos na calçada.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: sao muito lindos, pero no tengo plata aora\n1) São muito lindos, pero no tengo dinero ahora.\n2) São muito lindos, pero no tengo plata ahora.\n3) Son muy lindos, pero no tengo plata ahora.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: vc n sabe qnto eu procurei esse modelo\n1) Você não sabe quando eu procurei esse modelo.\n2) Você não sabe quanto eu procurei esse modelo.\n3) Você não imagina quanto eu procurei esse modelo.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi abuela se cayo ayer y se le rompieron los lentes\n1) Mi abuela se cae ayer y se le rompieron los lentes.\n2) Mi abuela se cayó ayer y se le quebraron los lentes.\n3) Mi abuela se cayó ayer y se le rompieron los lentes.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: deixa eu ver c meu marido e amanha te respondo\n1) Deixe eu ver com meu marido e amanhã te respondo.\n2) Deixa eu ver com meu marido e amanhã te respondo.\n3) Deixa eu falar com meu marido e amanhã te respondo.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: muchas gracias, adorei o atendimento d vcs\n1) Muchas gracias, adorei o atendimento de vocês.\n2) Muito obrigado, adorei o atendimento de vocês.\n3) Muchas gracias, gostei do atendimento de vocês.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Fala: esta mañana me olvide la receta en el auto\n1) Esta mañana me olvide la receta en el auto.\n2) Esta mañana me olvidé la receta en el coche.\n3) Esta mañana me olvidé la receta en el auto.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: bom dia, bengo a retirar mi pedido\n1) Bom dia, vengo a buscar mi pedido.\n2) Buen día, vengo a retirar mi pedido.\n3) Bom dia, vengo a retirar mi pedido.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: vou levar esse p/ mim usar no trabalhoo\n1) Vou levar esse para eu usar no trabalho.\n2) Vou levar esse para mim usar no serviço.\n3) Vou levar esse para mim usar no trabalho.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: vou esperar ate sabado, agr to sem tempo\n1) Vou esperar até sábado, agora estou sem tempo.\n2) Vou aguardar até sábado, agora estou sem tempo.\n3) Voy a esperar hasta el sábado, ahora estoy sin tiempo.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: habian tres personas adelante mio\n1) Habían tres personas delante de mí.\n2) Había tres personas adelante mío.\n3) Habían tres personas adelante mío.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: c certeza eh esse msm q eu quero\n1) Com certeza é esse mesmo que eu quero.\n2) Certamente é esse mesmo que eu quero.\n3) Com certeza é esse modelo que eu quero.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: si queres te mando la foto aora\n1) Si quieres te mando la foto ahora.\n2) Si querés te mando la foto ahora.\n3) Si querés te envío la foto ahora.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: la caja vino avierta y sin el pañito\n1) A caixa veio aberta e sem o paninho.\n2) La caja vino abierta y sin el pañito.\n3) La caja llegó abierta y sin el pañito.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: as lentes cairam e eu nao axei o parafuso\n1) As lentes caíram e eu não achei o parafuso.\n2) As lentes cairão e eu não achei o parafuso.\n3) As lentes caíram e eu não encontrei o parafuso.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: muito obrigada, me gusto el regalo q me dieron\n1) Muchas gracias, me gustó el regalo que me dieron.\n2) Muito obrigada, me gustó el regalo que me dieron.\n3) Muito obrigada, me encantó el regalo que me dieron.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: el tecnico arreglo la patilla ayer en un ratito\n1) El técnico arregló la patilla ayer en un momento.\n2) El técnico arregló la patilla ayer en un ratito.\n3) El técnico arreglo la patilla ayer en un ratito.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: sienpre q llego a ksa prendo la lus\n1) Siempre que llego a casa prendo la luz.\n2) Siempre que llegó a casa prendo la luz.\n3) Siempre que llego a casa enciendo la luz.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: un ratito q ya salgo del trabajooo\n1) Un ratito que ya salgo del trabajo.\n2) Um pouquinho que já saio do trabalho.\n3) Un momento que ya salgo del trabajo.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: yo y mi mama vamos a pasar el lunez\n1) Yo y mi mamá vamos a pasar el lunes.\n2) Yo y mi mamá vamos a ir el lunes.\n3) Mi mamá y yo vamos a pasar el lunes.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: sla, acho q o dourado fica melhor\n1) Não sei, acho que o dourado fica melhor.\n2) Sei lá, acho que o dourado fica melhor.\n3) Sei lá, creio que o dourado fica melhor.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: minha irma tb ker um igual, so q azul\n1) Minha irmã também quer um igual, mas azul.\n2) Mi hermana también quiere uno igual, solo que azul.\n3) Minha irmã também quer um igual, só que azul.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: td mundo la em ksa usa oculos\n1) Todo mundo lá em casa usa lentes.\n2) Todos lá em casa usam óculos.\n3) Todo mundo lá em casa usa óculos.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: ayer llame tres veces y nadie contesto\n1) Ayer llamé tres veces y nadie respondió.\n2) Ayer llame tres veces y nadie contestó.\n3) Ayer llamé tres veces y nadie contestó.",
+   "gabarito": {
+    "versao_fiel": "3"
+   }
+  },
+  {
+   "frase": "Fala: vos veni cuando kieras, yo espero\n1) Vos vení cuando puedas, yo espero.\n2) Vos vení cuando quieras, yo espero.\n3) Tú ven cuando quieras, yo espero.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  },
+  {
+   "frase": "Fala: eu sai cedo de casa ontem e esqeci os oculos\n1) Eu saí cedo de casa ontem e esqueci os óculos.\n2) Eu saí cedo de casa ontem e deixei os óculos.\n3) Eu sai cedo de casa ontem e esqueci os óculos.",
+   "gabarito": {
+    "versao_fiel": "1"
+   }
+  },
+  {
+   "frase": "Fala: mñn te aviso si boy o no\n1) Mañana te digo si voy o no.\n2) Mañana te aviso si voy o no.\n3) Amanhã te aviso se vou ou não.",
+   "gabarito": {
+    "versao_fiel": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 2
+}
