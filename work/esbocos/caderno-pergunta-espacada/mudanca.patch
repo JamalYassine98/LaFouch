@@ -1,0 +1,58 @@
+--- a/src/familias/stella-caderno.js
++++ b/src/familias/stella-caderno.js
+@@ -16,10 +16,17 @@
+     var k = Math.max(0, Math.min(t.length, n - de));
+     return '<p class="' + cls + '"><span>' + esc(t.slice(0, k)) + (k > 0 && k < t.length ? '<b class="stPonta"></b>' : '') + '</span>' + (k < t.length ? '<span class="cdIn">' + esc(t.slice(k)) + '</span>' : '') + '</p>';
+   }
++  // A PERGUNTA ARRUMADA (dono 24/12 19:14: "Algumas perguntas podiam ficar melhores espaçadas"): cada linha do exercício na sua linha, as opções uma embaixo da
++  // outra (na página pequena da Central não cabem: seguem lado a lado), e uma linha em branco entre o que se pede, a frase, as opções e a resposta (--v). A página comprida ganha linha mais fina, depois perde as
++  // brancas e só então a letra desce (cdPronto)
++  function cdLinhas(q) {
++    var op = /^(\[\d\]|\d\)) /; q = stLista(q);
++    return q.length ? '<p class="cdQ">' + q.map(function (l, i) { return '<span' + (op.test(l) ? ' class="op' + (i && !op.test(q[i - 1]) ? ' cdV' : '') + '"' : '') + '>' + esc(l) + '</span>'; }).join(' ') + '</p>' : '';
++  }
+   function cdFolha(d, n) {
+     if (n === undefined) n = Infinity;
+     var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
+-    return '<div class="cdPg" data-act="cdGrande" data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
++    return '<div class="cdPg" data-act="cdGrande" data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
+       (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
+   }
+   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
+@@ -57,7 +64,7 @@
+   }
+   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
+   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
+-  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
++  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.de ? [u.f] : String(u.f || '').split(' · '), lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
+   function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
+   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
+@@ -114,7 +121,7 @@
+   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
+   function cdPronto(el, antes) {
+     var L = el.querySelector('.cdL'); if (!L) return;
+-    var pg = L.querySelector('.cdPg'), tx = pg.firstChild, cabe = function () { var k = 1; pg.style.removeProperty('--k'); while (tx.scrollHeight > tx.clientHeight + 1 && k > .6) { k -= .04; pg.style.setProperty('--k', k); } };
++    var pg = L.querySelector('.cdPg'), tx = pg.firstChild, cabe = function () { var k = 1, cheia = function () { return tx.scrollHeight > tx.clientHeight + 1; }; pg.style.removeProperty('--k'); pg.classList.remove('cdFina', 'cdCheia'); ['cdFina', 'cdCheia'].forEach(function (c) { pg.classList.toggle(c, cheia()); }); while (cheia() && k > .6) { k -= .04; pg.style.setProperty('--k', k); } };
+     cabe(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(cabe);   // a letra dela ainda carrega: mede de novo com ela
+     if (!antes || antes.dataset.k === pg.dataset.k) return;
+     var volta = +antes.dataset.n > +pg.dataset.n, v = volta ? pg : antes; if (!volta) L.insertBefore(antes, L.querySelector('.cdPe'));
+--- a/www/style.css
++++ b/www/style.css
+@@ -3508,13 +3508,14 @@
+ .cdCapa{position:absolute;inset:-4px -6px -8px;border-radius:7px 10px 10px 7px;background:linear-gradient(160deg,transparent 20%,rgba(0,0,0,.42)),var(--capa,#6d5138);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .cdLado{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#d8c9a6,#efe3c6 55%,#a8956d);border-radius:4px 0 0 4px}
+ .cdFl,.cdPg{border-radius:1px 7px 7px 1px}.cdFl{position:absolute;left:14px;right:0;top:0;bottom:0;background:#dccfae;border-right:1px solid #b7a67f;border-bottom:1px solid #b7a67f}.cdFl.a{transform:translate(3px,4px)}.cdFl.b{transform:translate(1.5px,2px)}
+-.cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 29px,rgba(92,112,150,.15) 29px 30px),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden}.cdIn{visibility:hidden}
++.cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),rgba(92,112,150,.15) calc(var(--ln) - 1px) var(--ln)),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden}.cdIn{visibility:hidden}
+ .cdPe{position:absolute;z-index:3;left:14px;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#75623b;font-variant-numeric:tabular-nums}.cdPe button{min-width:56px;height:44px;background:none;border:0;padding:0;font:inherit;font-size:24px;color:#75623b;cursor:pointer}.cdPe button:disabled{opacity:.25}.cdPe .cdIr{font-size:13px;min-width:140px}.cdDs{display:block;width:100%;height:auto;margin-top:4px}.cdIrJn .nvLista{max-height:60vh;overflow-y:auto}.cdPe .cdVivo{font-size:13.5px;font-weight:600;color:#1d2b57}
+ .cdPg p{margin:0}.cdPg small{display:block;font-size:12.5px;line-height:16px;font-weight:600;color:#75623b}
+ .cdGr{top:0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));--k:1.1}.cdGr .ljPuxa{display:none}.cdGr .nvVs{display:inline-flex;margin:0}.cdGr .ljCorpo{flex:1;min-height:0;overflow:visible;display:flex;align-items:center;justify-content:center}
+-.cdGr .cdL{margin:0;height:auto;aspect-ratio:148/210;width:min(100%,560px,calc((100dvh - 132px)*.7048))}.cdGr .cdPg{padding:30px 16px 56px 24px;background-position:0 0,0 0,0 -7px,0 0}.cdGr .cdPg p,.cdGr .cdPg small{line-height:30px;padding-top:0}.cdGr .cdPg p.cdFz{display:table;line-height:20px;margin:2px 0!important;padding:2px 12px}.cdGr .cdPe{height:52px}
++.cdGr .cdL{margin:0;height:auto;aspect-ratio:148/210;width:min(100%,560px,calc((100dvh - 132px)*.7048))}.cdGr .cdPg{padding:30px 16px 56px 24px;background-position:0 0,0 0,0 -7px,0 0}.cdGr .cdPg p,.cdGr .cdPg small{line-height:var(--ln);padding-top:0}.cdGr .cdPg p.cdFz{display:table;line-height:20px;margin:2px 0!important;padding:2px 12px}.cdGr .cdPe{height:52px}
+ .cdPq{font-size:calc(14.5px*var(--k,1));line-height:calc(20px*var(--k,1));color:#4d4636;padding-top:2px}
+ .cdQ{font-size:calc(17px*var(--k,1));line-height:calc(22px*var(--k,1));font-weight:600;color:#26262f;padding-top:4px}
++.cdPg{--v:8px;--ln:30px}.cdGr .cdPg{--v:var(--ln)}.cdPg.cdCheia,.cdGr .cdPg.cdCheia{--v:0px}.cdGr .cdPg.cdFina{--ln:24px;background-position:0 0,0 0,0 1px,0 0}.cdGr .cdPg.cdFina p.cdFz{margin:1px 0!important;padding-block:0}.cdQ .cdV,.cdPg .cdPq+.cdQ,.cdPg .cdQ+.cdLp,.cdPg .cdQ+.cdTt{margin-top:var(--v)}.cdQ span+span::before{content:"· "}.cdGr .cdQ span+span::before{content:none}.cdGr .cdQ span{display:block}.cdGr .cdQ .op{padding-left:1.15em;text-indent:-1.15em}
+ .cdLp{font:500 calc(21px*var(--k,1))/calc(23px*var(--k,1)) "Lápis da Stella",cursive;color:#6b6659;padding-top:8px}
+ .cdTt{font:700 calc(26px*var(--k,1))/calc(28px*var(--k,1)) "Tinta da Stella",cursive;color:#1d2b57;padding-top:8px}
+ .cdTt.x span:first-child{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px;opacity:.6}
