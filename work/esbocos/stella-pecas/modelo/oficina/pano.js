@@ -27,7 +27,7 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
   /* ela anda e a câmera vai junto: o ar passa por ela ao contrário, e quem acelera deixa o pano para trás */
   vento(x, z) { const { v, w, ar } = this, a = x - ar[0], b = z - ar[1]; for (let k = 0; k < this.n; k++) if (w[k]) { v[3 * k] += a; v[3 * k + 2] += b } this.ar = [x, z] }
   passo(dt, freio = this.freia) {
-    const { p, q, v, w, n, fa, fb, fc, alvo } = this, nf = fa.length, S = 10, h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, [arx, arz] = this.ar;
+    const { p, q, v, w, n, fa, fb, fc, alvo } = this, nf = fa.length, S = Math.max(1, Math.round(dt * 600)), h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, [arx, arz] = this.ar;
     for (let s = 1; s <= S; s++) {
       const f = s / S, c = this.cint = { x: ant.x + (at.x - ant.x) * f, y: ant.y + (at.y - ant.y) * f, z: ant.z + (at.z - ant.z) * f, a: ant.a + (at.a - ant.a) * f, tomba: ant.tomba + (at.tomba - ant.tomba) * f };
       const d = Math.exp(-freio * h), sa = Math.sin(c.a), ca = Math.cos(c.a), st = Math.sin(c.tomba), ct = Math.cos(c.tomba);
