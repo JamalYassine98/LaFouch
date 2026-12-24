@@ -655,14 +655,21 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         if not img['arqs']: img['de'] = 'sem_tela:%s' % str(q.get('erro') or 'o celular não respondeu')[:120]   # não veio: o cérebro sabe POR QUÊ (dono 14/12: "precisa do app novo" não chegava a ele)
         log('conversa: a tela do dono → %s' % img['de'])
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
-    # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…"
-    ult = [0.0]
+    # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…". A escrita vai por fora da
+    # conversa (não a prende) e em ordem, a mais nova (24/12); t vazio = o que se escreveu não vai sair: vai um espaço, e o app limpa o balão
+    ult, esc, vez_e = [0.0], {'t': '', 'foi': ''}, threading.Lock()
+    def escreve_():
+        with vez_e:
+            x = esc['t']
+            if x == esc['foi']: return
+            esc['foi'] = x
+            try: andamento(doc, x, tok or cracha(robo), 'escrevendo')
+            except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
         if degrau == 'para': return conta([p.lower() for p in t])   # a leitura: a linha "para" do Intelecto (maior._entende) e, no fim dela, quem responde (vigia.atende) — os nomes da mesa, como a ponte os escreve
-        if time.time() - ult[0] < 0.5 or doc['_junta']['trocada']: return   # juntada numa mensagem nova: para de escrever
-        ult[0] = time.time()
-        try: andamento(doc, t, tok or cracha(robo), 'escrevendo')
-        except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
+        if doc['_junta']['trocada'] or (not t and not esc['t']): return   # juntada numa mensagem nova: para de escrever · nada escrito a tirar
+        if t and time.time() - ult[0] < 0.5: return
+        ult[0] = time.time(); esc['t'] = t or ' '; threading.Thread(target=escreve_, daemon=True).start()
     # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
     # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
     # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)

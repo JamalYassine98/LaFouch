@@ -356,6 +356,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), **({'chama': sobe} if sobe else {}), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         if not dono_ and not (pr and pr.get('resposta')): pensa = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['sem o carimbo de dono: só a memória responde (nem a escada nem a cabeça)']}   # (pr: só existe com a memória ligada)
+        if ap and not com_foto and ouve_ and not (pr and pr.get('resposta')): ouve_('Memória', '')   # a fala que ele começou a escrever não é a que sai (prometia, ou sobe): o balão a tira (24/12)
         marca('resposta pronta')
         # A TELA SÓ QUANDO ALGUÉM A USA (dono 21/12 00:05–00:11: "não faz sentido a mesa fazer ele mais lento só por que tá aberta" · "isso é por
         # lógica né? … o intelecto entende perfeitamente o que tô pedindo, não precisa de comandos"): até aqui ele olhava a tela do aparelho dele

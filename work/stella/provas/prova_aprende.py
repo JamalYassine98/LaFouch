@@ -292,11 +292,10 @@ _f1 = _mm.forca(_r1, 'mais_proxima', r'\d')
 _r2 = {'completion_probabilities': _r1['completion_probabilities'] * 2}   # o formulário com duas conferências escreve o campo duas vezes
 v(len(_f1) == 1 and abs(_f1[0][0] - 0.3) < 0.01 and dict(_f1[0][1]).get('0', 0) > 0.59 and _mm.forca({}, 'mais_proxima', r'\d') == [] and _mm.forca(_r1, 'bate', '[sn]') == [] and len(_mm.forca(_r2, 'mais_proxima', r'\d')) == 2, 'a força do pedaço lida da resposta do servidor, uma de cada vez que o campo foi escrito (e nada quando ela não veio) (%s)' % (_f1,))
 _cands = [('situacao-a', 'a'), ('situacao-b', 'b'), ('situacao-c', 'c')]
-def _leu(forca_=None, bate='sim', n='1', estado=(0.0, 0.0)):
+def _leu(forca_=None, bate='sim', n='1'):
     f = {'interpretacao': 'x', 'mais_proxima': n, 'bate': bate}
     if forca_: f['_forca'] = {'mais_proxima': [forca_]}
-    if estado: f['_estado'] = [list(estado)]
-    _mm._entende = lambda frase, cands, quem_responde, porta: (f, 1.0); _mm._ULT.clear()
+    _mm._entende = lambda *a: (f, 1.0); _mm._ULT.clear()
     return _mm.gaveta('uma frase qualquer %s' % id(f), _cands, quem='dono')
 _mm.vivo = lambda *a, **k: True
 os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(_tf.mkdtemp(), 'maior', 'leituras.jsonl')   # o cérebro desta prova (as leituras guardadas não vão ao do PC)
@@ -306,7 +305,7 @@ v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None and 'a
 v(_leu() == 0 and _mm.hesitou() is None and 'sem a certeza' in _mm._ULT['ultima'], 'a resposta veio SEM as forças (o caminho pelo chat): a escolha vale como veio, e fica dito')
 v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'ele pesou mais "nenhuma" do que a ficha que escreveu: DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou (%s)' % (_mm.hesitou(),))
 v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is False and _mm.hesitou() == (0, 1), 'ele pesou mais OUTRA ficha: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
-v(_leu((0.99, [('1', 0.99), ('2', 0.01)]), estado=(1.0, 0.0)) == 0 and _leu((0.60, [('1', 0.60), ('0', 0.3)]), estado=None) == 0, 'nenhuma nota de fora desfaz o que ele leu com certeza: o estado de dentro só fica guardado')
+v(_leu((0.99, [('1', 0.99), ('2', 0.01)])) == 0 and _leu((0.60, [('1', 0.60), ('0', 0.3)])) == 0, 'nada de fora desfaz o que ele leu com certeza')
 v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is False and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não bate" dele continua "nenhuma" (não é dúvida)')
 _leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
 v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida com certeza, não a herda')

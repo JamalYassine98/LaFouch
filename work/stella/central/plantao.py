@@ -551,10 +551,10 @@ def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também qua
     def diz(k, texto):   # cada novidade uma vez
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
     if maior.vivo(prazo=2):
-        if maior.DE_PE['camadas'] is None: maior.DE_PE.update(camadas=maior.camadas(), estado=maior.entrega_estado())   # como o que está de pé foi ligado (lido uma vez)
-        c = sorted(maior.carregados()); antigo = [x for x in (c and 'ainda carrega o LoRA de %s' % ', '.join(c), maior.DE_PE['estado'] is False and 'não entrega o estado de dentro, que o juiz olha') if x]
-        # O QUE ESTÁ DE PÉ LIGADO DE UM JEITO DE ANTES é religado como a conversa precisa (maior.liga: puro — dono 17–18/12, "tira o lora" — e
-        # entregando o estado de dentro — 18/12, o juiz dentro do Intelecto), com ninguém a usá-lo, nunca no meio de uma conversa
+        if maior.DE_PE['camadas'] is None: maior.DE_PE.update(camadas=maior.camadas())   # como o que está de pé foi ligado (lido uma vez)
+        c = sorted(maior.carregados()); antigo = ['ainda carrega o LoRA de %s' % ', '.join(c)] if c else []
+        # O QUE ESTÁ DE PÉ LIGADO DE UM JEITO DE ANTES é religado como a conversa precisa (maior.liga: puro — dono 17–18/12, "tira o lora"),
+        # com ninguém a usá-lo, nunca no meio de uma conversa
         if antigo and MAIOR.get('trocou') != antigo and not (P.pausado() or E.rodando() or T._RODANDO or conversa_em_curso()):
             MAIOR['trocou'] = antigo; diz('troca', 'o Intelecto maior ligado %s: desligo e ligo de novo' % ' e '.join(antigo))
             _desliga_maior(maior); return False
@@ -572,7 +572,7 @@ def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também qua
     treinando = estudo_pede_a_placa()
     if P.pausado() or (E.rodando() and not treinando): return False   # com outro estudo rodando não liga (a aula que achar a porta vazia liga o dela); com o treino do LoRA, liga fora da placa
     quer = camadas_do_maior(maior, treinando, maior.usado())
-    MAIOR['proc'], _ = maior.liga(camadas=quer); maior.DE_PE.update(camadas=quer, estado=True); MAIOR['desde'] = time.time()
+    MAIOR['proc'], _ = maior.liga(camadas=quer); maior.DE_PE.update(camadas=quer); MAIOR['desde'] = time.time()
     diz('ligando %d' % quer, 'ligando o Intelecto maior%s · a placa antes: %s MiB' % (' FORA DA PLACA (roda no processador)' if quer == maior.FORA else '', maior.placa()))
     return False
 

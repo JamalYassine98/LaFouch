@@ -1,0 +1,456 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# O INTELECTO MAIOR, A FERRAMENTA (dono 16/12 19:15–19:20: "instalar o intelecto maior no lugar do intelecto menor… instala todo ele"; plano:
+# work/esbocos/intelecto-maior-no-cerebro/PLANO.md, parte 1). O maior é um modelo que LÊ E INTERPRETA (o gerador pequeno) rodando na placa
+# do PC pelo llama-server. O LIGAR E O USAR MORAM AQUI, UMA VEZ — o cérebro e a escola usam o MESMO servidor: quem chega e já acha um
+# ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
+# (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
+import os, re, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
+
+GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
+PORTA = 8137
+# ONDE ELE RODA (dono 17/12 07:20–07:25: "é possível ter o intelecto maior fora da placa, quando ela estuda? Se parar de estudar o intelecto volta
+# para a placa" — "Sim"; troca a decisão de 00:43, o compacto de 24 camadas, que com o treino da situação só cabia no limite da placa). INTEIRO =
+# todo na placa (3.471 MiB, 1,4 s por leitura); FORA = todo no processador e na memória do PC (748 MiB na placa, 17 s por leitura; a medida
+# escola/mede_placa_maior.py de 16/12). É o MESMO modelo: a resposta é a mesma, só demora mais — por isso o prazo de cada leitura acompanha
+# (PRAZO). Quem decide e troca é quem o mantém de pé (central/plantao.maior_de_pe); aqui moram os números, o tamanho de pé e o "foi usado".
+INTEIRO, FORA = 99, 0        # camadas do modelo na placa
+PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
+SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
+# O ESTADO DE DENTRO (dono 18/12: "esse juiz é parte do intelecto" · "a dúvida e a certeza vão para dentro do juiz"): o programa é ligado de um
+# jeito que, além de responder, ENTREGA o que ela pensa por dentro na última palavra de um texto (le_estado, abaixo) — é o que o JUIZ olha
+# (hoje só fica guardado em cada leitura: lembra, abaixo). A medida (18/12 13:04, no PC): com estas opções ela responde igual e o estado vem cru em 0,7 s, sempre o mesmo para o mesmo texto;
+# sem elas o programa não o entrega.
+ESTADO = ('--embeddings', '--pooling', 'last')
+DE_PE = {'camadas': None, 'estado': None}    # o que está de pé: o tamanho e se entrega o estado de dentro (quem liga ou confere anota aqui; None = ainda não lido)
+USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
+
+
+def _comando(porta):
+    """o comando com que o maior desta porta foi ligado, lido do próprio servidor, ou None"""
+    try: return subprocess.run(['powershell.exe', '-NoProfile', '-Command', "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*llama-server.exe*--port %d*' } | ForEach-Object { $_.CommandLine }" % porta], capture_output=True, text=True, timeout=30).stdout or None
+    except Exception: return None
+
+
+def camadas(porta=PORTA):
+    """o tamanho do maior que está de pé (-ngl N no comando), ou None"""
+    m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
+
+
+def entrega_estado(porta=PORTA):
+    """o maior que está de pé foi ligado entregando o estado de dentro (ESTADO)? None = não deu para ler o comando"""
+    c = _comando(porta); return None if c is None else all(o in c for o in ESTADO)
+
+
+def usado():
+    """há quantos segundos a conversa usou o maior pela última vez"""
+    return time.time() - USADO['em']
+
+
+def placa():
+    """a memória da placa em uso agora (MiB), ou '?'"""
+    try: return subprocess.run(['nvidia-smi', '--query-gpu=memory.used', '--format=csv,noheader,nounits'], capture_output=True, text=True, timeout=10).stdout.strip()
+    except Exception: return '?'
+
+
+def _pede(porta, caminho, corpo=None, prazo=120, ve=None):
+    """ve(o texto até aqui) = alguém quer ver a resposta ENQUANTO ela é escrita (21/12): o pedido vai aos pedaços e volta MONTADO, igual ao de
+    uma vez só — o texto inteiro em 'content' e as forças de todos os pedaços em 'completion_probabilities'."""
+    r = urllib.request.Request('http://127.0.0.1:%d%s' % (porta, caminho), data=json.dumps(dict(corpo, stream=True) if ve else corpo).encode() if corpo else None, headers={'content-type': 'application/json'})
+    h = urllib.request.urlopen(r, timeout=prazo)
+    if not ve: return json.loads(h.read())
+    txt, forcas, fim = '', [], {}
+    for l in h:   # um pedaço por linha "data: {…}"; o último traz o resumo (os tempos, quantos pedaços)
+        l = l.decode('utf-8', 'replace').strip()
+        if not l.startswith('data:') or l[5:].strip() == '[DONE]': continue
+        fim = json.loads(l[5:]); txt += fim.get('content') or ''; forcas += fim.get('completion_probabilities') or []
+        ve(txt)
+    return dict(fim, content=txt, **({'completion_probabilities': forcas} if forcas else {}))
+
+
+def vivo(porta=PORTA, prazo=5):
+    """há um maior ligado e pronto nesta porta?"""
+    try: return _pede(porta, '/health', prazo=prazo).get('status') == 'ok'
+    except Exception: return False
+
+
+def forca(r, campo, valor):
+    """A FORÇA (0–1) com que o maior escreveu o VALOR de um campo do formulário — o pedaço em que o valor começa ("mais_proxima": "3…) — e as
+    alternativas que ele pesou ali, de CADA vez que o campo foi escrito, na ordem (o formulário de uma conferência escreve uma vez; o de
+    várias, uma por conferência): [(a força, [(a alternativa, a força)])] · [] = a resposta não trouxe as forças (o caminho pelo chat, um
+    servidor antigo) ou o campo não foi escrito. r = a resposta do /completion pedida com n_probs, em qualquer dos formatos do servidor."""
+    import math
+    acc, F = '', []; alvo = r'"%s"\s*:\s*"%s' % (campo, valor)
+    for it in r.get('completion_probabilities') or []:
+        alt = it.get('top_probs') or it.get('top_logprobs') or it.get('probs') or []
+        A = [(a.get('token', a.get('tok_str')), a['prob'] if 'prob' in a else math.exp(a['logprob'])) for a in alt if 'prob' in a or 'logprob' in a]
+        t = it.get('token', it.get('content')); p = it['prob'] if 'prob' in it else math.exp(it['logprob']) if 'logprob' in it else dict(A).get(t)
+        antes = len(re.findall(alvo, acc)); acc += t or ''
+        if len(re.findall(alvo, acc)) > antes and p is not None: F.append((p, A))
+    return F
+
+
+def le_estado(porta, texto, prazo=120):
+    """O ESTADO DE DENTRO dela na última palavra de um texto (o pedido + o que ela respondeu): a lista de números, crua, que o JUIZ olha"""
+    v = _pede(porta, '/embedding', {'content': texto, 'embd_normalize': -1}, prazo); x = v[0]['embedding'] if isinstance(v, list) else v['embedding']
+    while isinstance(x[0], list): x = x[-1]
+    return x
+
+
+def usa(porta=PORTA, prazo=120):
+    """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
+    forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: [(a força, as
+    alternativas) de cada vez que o campo foi escrito]} — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora.
+    estado = os PONTOS da resposta em que se quer o ESTADO DE DENTRO dela (le_estado, acima): True = um só, o fim da resposta; um molde = o
+    fim de cada pedaço que casa com ele (o fim de cada conferência de um formulário com várias). Vêm no formulário em '_estado' = [o estado
+    de cada ponto, na ordem] — um pedido a mais ao programa por ponto (0,7 s).
+    lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
+    A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
+    lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
+    Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, estado=False, ve=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
+        t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
+        C = carregados(porta); i = C.get(lora) if lora else None
+        L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
+        if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
+        try:
+            pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
+            r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve)
+            txt, n = r.get('content') or '', r.get('tokens_predicted')
+            F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
+            if F: mais['_forca'] = F
+        except (urllib.error.URLError, KeyError, ValueError) as e:
+            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
+                                                           'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
+            m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
+            if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
+        try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
+        except ValueError: f = {'ilegivel': txt[:200]}
+        if estado and 'pelo_chat' not in mais:   # a resposta já veio: o estado que não vem (um servidor ligado sem ESTADO) não a desfaz — fica dito e o juiz não julga
+            try: mais['_estado'] = [le_estado(porta, pedido + txt[:fim], prazo) for fim in ([len(txt)] if estado is True else [m.end() for m in re.finditer(estado, txt)])]
+            except Exception as e: mais['sem_estado'] = '%s: %s' % (type(e).__name__, str(e)[:80])
+        return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
+    return anota
+
+
+# O MAIOR DA CONVERSA É PURO: SEM LoRA (dono 17/12 21:47: "vamos com esse juiz, tira o lora" · 18/12: "pode tirar o lora"). O LoRA era um
+# arquivo ao lado do modelo com o que ela aprendia de uma matéria; saiu porque ela esquecia mais do que ganhava. Desde 18/12 a conversa nunca
+# liga o servidor com um (liga(), abaixo, não lê mais o que "valia" no cérebro) e quem o mantém de pé (central/plantao.maior_de_pe) desliga e
+# religa PURO o que ainda estiver de pé carregando um — é o que carregados() conta. Na escola, a medida antiga da nota de um LoRA ainda sabe
+# ligar um servidor À PARTE com o dela (liga(escola=…), anota(lora=…)): sai na parte 2 da arrumação (work/esbocos/tirar-o-lora/ESTUDO.md).
+def carregados(porta=PORTA):
+    """{a matéria: o número dele no servidor} dos LoRAs que o maior desta porta AINDA carrega; {} = nenhum, puro (ou ele não respondeu)"""
+    try: return {os.path.basename(str(x['path']).replace('\\', '/'))[:-5]: x['id'] for x in _pede(porta, '/lora-adapters', prazo=5)}
+    except Exception: return {}
+
+
+def liga(porta=PORTA, camadas=INTEIRO, escola=None):
+    """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
+    camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
+    na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
+    nasce PURO. Todo servidor nasce entregando o estado de dentro (ESTADO): o da conversa e o da escola são o mesmo programa, ligado igual.
+    O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
+    exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
+    win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
+    L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
+    saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
+    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
+                            + list(ESTADO) + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
+
+
+@contextlib.contextmanager
+def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
+    """O MAIOR PARA UM TRABALHO (a aula, a medida): entrega o anota de usa(). Usa o servidor que já está ligado nesta porta e deixa como achou;
+    sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` e `escola` (liga) só valem para quem liga: não mudam um já ligado."""
+    if vivo(porta):
+        log('o maior já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield usa(porta); return
+    antes = placa(); srv, saida = liga(porta, camadas, escola)
+    try:
+        fim = time.time() + 240
+        while not vivo(porta):   # o modelo carregando na placa
+            if srv.poll() is not None or time.time() > fim: raise RuntimeError('o llama-server não ligou (ver %s)' % saida.name)
+            time.sleep(2)
+        log('o maior ligou · a placa: %s MiB antes → %s MiB com ele' % (antes, placa()))
+        yield usa(porta)
+    finally:
+        srv.terminate()
+        try: srv.wait(20)
+        except Exception: srv.kill()
+        saida.close()
+
+
+# ── A DÚVIDA É DELE: O INTELECTO É UM SÓ (dono 19/12: "o juiz e o intelecto são um só… A certeza, dúvida e julgamento provêm do intelecto" ·
+# "as capacidades do juiz têm que estar no intelecto mesmo, não trate ele como duas entidades, é apenas intelecto, junta sem medo, confia em
+# mim" · a consciência: "a capacidade de duvidar do próprio fundamento, verificar os fatos primeiro antes do próprio achismo"). De 18/12 até
+# 19/12 uma nota TREINADA À PARTE (o "juiz": uma camada que a escola ensinava em cima do estado de dentro dele) dava a palavra final sobre a
+# ficha que ele escolhia — e ficou para trás no dia em que a ficha do robô chegou à mesa: barrou leituras certas, com ele seguro (1,00). SAIU
+# (guardada em work/obsoletos/juiz-a-parte-ate-19-12). Quem julga agora é ELE, na própria leitura, com o que o formulário já pede:
+#   · ele CONFERE os fatos contra o que acha — diz o assunto do pedido, o da ficha, o que os dois têm em comum, e só então "bate: sim / não";
+#   · e a CERTEZA com que escreveu o número da ficha é dele: abaixo de DUVIDA ele mesmo pesou mais outra saída do que a que escreveu — é DÚVIDA.
+# Ele melhora a dúvida do jeito que melhora tudo: pela escola (a folha → as aulas), não por uma peça com aula própria.
+DUVIDA = 0.5   # a metade: com menos que isso, ele achou outra saída mais provável do que a que escreveu (não é régua afinada: é o meio)
+LEITURAS = 'leituras.jsonl'   # no cérebro do PC: o que ele pensou em cada passo da conversa — ler e montar (lembra, abaixo) — o material das aulas do uso e de quem quer ver por que ele respondeu assim
+
+
+def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
+    """CADA PASSO GUARDA O QUE ELE PENSOU (dono 19/12, o Intelecto um só: "se eles virarem um só: o juiz aprende junto com o intelecto" — hoje são um só —
+    aprender com o USO, sem a escola a cada mudança; parte 1 · dono 20/12 23:51, vendo que não dava para saber por que ele respondeu em vez
+    de subir: "E por que não guardamos o raciocínio dele?" · "Pois devíamos, do mesmo jeito que você faz aqui"): uma linha por passo da
+    conversa, no cérebro do PC. O RACIOCÍNIO dele é o FORMULÁRIO que ele preenche, na ordem — vai INTEIRO, com as palavras dele (pensou):
+    passo 'ler' (o que entendeu, o assunto do pedido, a ficha mais próxima, o assunto dela, o que têm em comum, o "bate") e passo 'montar'
+    (o que entendeu, o assunto, a ferramenta que pediu, se as palavras SERVEM, as peças que usou, a fala, o tipo). Junto: a frase, quem
+    falou, as falas de antes que ele viu, se a ficha do robô estava na mesa, e o que estava na mesa dele — no ler, os nomes das candidatas
+    (com a que escolheu, a certeza, as alternativas que pesou e o estado de dentro, quando o servidor os dá); no montar, a situação, as
+    peças e os saberes que a bibliotecária trouxe. SÓ GUARDA. A VERDADE não vai junto: ela chega depois e mora onde já mora (o caso da
+    conversa: quem respondeu, a ficha, o veredito do dono; a aula que o motor dá na dúvida) — junta-se pela frase na hora de reajustar.
+    Sem o cérebro do PC (a nuvem) não há onde guardar. Guardar nunca derruba o passo."""
+    try:
+        d = os.path.dirname(os.environ.get('STELLA_CEREBRO_LEITURAS') or casa.pc_cerebro('maior', LEITURAS))
+        if not os.path.isdir(d): return
+        L = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'passo': passo, 'quem': quem, 'frase': frase, 'fio': [list(x) for x in fio], 'com_ficha': bool(com_ficha),
+             'pensou': {c: v for c, v in f.items() if not c.startswith('_')}}
+        if passo == 'ler':
+            c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
+            L.update(candidatas=[x[0] for x in na_mesa], escolheu=str(f.get('mais_proxima') or ''), bate=f.get('bate'))
+            if c: L.update(certeza=round(float(c[0]), 4), pesou=[[str(x), round(float(p), 4)] for x, p in c[1]])
+            if e: L['estado'] = [round(float(v), 4) for v in e]
+        else: L['mesa'] = na_mesa
+        with open(os.path.join(d, LEITURAS), 'a', encoding='utf-8') as a: a.write(json.dumps(L, ensure_ascii=False) + '\n')
+    except Exception: pass
+
+
+# ── O MAIOR NA CONVERSA: o ENTENDER (dono 16/12 19:15 "instalar o intelecto maior no lugar do intelecto menor" · 20:14 "Sim" à parte 2) ──────────
+# A porta que a memória chama (memoria/aprende._do_intelecto) é a mesma de antes — gaveta · ultima · hesitou —, agora respondida pelo maior,
+# com os MESMOS livros e formulários das aulas da escola: o que ela estuda é o que ela usa. A ORDEM (dono 16/12 21:16): 1 ele LÊ a frase
+# sozinho e diz o que ela quer (interpreta, a aula 'limites') · 2 a memória é procurada com o que ele entendeu · 3 ele diz qual das situações
+# que a memória trouxe é a da frase (gaveta, a aula 'situacao') — ou nenhuma (a frase sobe a escada). O intelecto não guarda nada.
+CANDIDATAS = 6   # o formulário da aula escolhe entre 6
+DO_CATALOGO = 14 # quantas situações a BIBLIOTECÁRIA põe na mesa dele a cada frase (memoria/bibliotecaria.proximas; dono 17/12 14:06)
+_AULA, _ULT = {}, {}
+
+
+def aula(materia):
+    """(o livro com o pedido, o formulário) da aula mais nova de uma matéria da escola (escola/intelecto/base/<matéria>); relido se o arquivo mudou"""
+    arq = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))[-1]; mk = (arq, os.path.getmtime(arq))
+    if _AULA.get(materia, (None,))[0] != mk:
+        a = json.load(open(arq, encoding='utf-8')); _AULA[materia] = (mk, a['livro'] + '\n\n' + a['pedido'], a['formulario'])
+    return _AULA[materia][1:]
+
+
+def _nova(frase):
+    """frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma frase)"""
+    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase
+
+
+def na_mesa(quem_responde):
+    """A FICHA DO ROBÔ QUE VAI RESPONDER, na frente da mesa do Intelecto (dono 19/12: "a bibliotecária traz a ficha completinha" — o
+    fluxograma: ela chega ANTES de ele ler): o mesmo começo para a leitura (_entende) e para a montagem (_monta). '' = sem ficha, nada."""
+    return 'QUEM RESPONDE:\n%s\n\n' % quem_responde if quem_responde else ''
+
+
+def a_conversa(frase, fio, quem):
+    """A CONVERSA NA MESA (dono 19/12: "é só ele pegar a conversa, não tem mistério" · "quero que ele aprenda a pegar o fio da conversa
+    primeiro"): as falas de antes que a bibliotecária trouxe (fio = ((quem, o texto), …): memoria/bibliotecaria.fio) e, por último, a fala
+    a responder. O mesmo começo para a leitura (_entende) e para a montagem (_monta); sem fio, só a frase — como era até 19/12.
+    quem = QUEM FALA a fala a responder ('dono' · 'cliente': o que a porta disse — dono 20/12: "eu sou O DONO, não sou CLIENTE"): cada fala de
+    pessoa chega com quem a disse de verdade; ele só LÊ isso para entender — nunca decide quem é dono nem libera nada (o poder é do carimbo: vigia.atende)."""
+    return 'CONVERSA:\n' + ''.join('%s: %s\n' % (q, t) for q, t in fio) + ('dono' if quem == 'dono' else 'cliente') + ': ' + frase
+
+
+@functools.lru_cache(maxsize=256)
+def _interpreta(frase, porta):
+    livro, forma = aula('limites')
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, frase, forma, 200)[:2]
+
+
+def interpreta(frase, porta=PORTA):
+    """O INTELECTO LÊ PRIMEIRO (a regra A do dono: "lê toda frase, sempre, em primeiro lugar… vai à memória e devolve a frase que serve ao que
+    interpretou"; 16/12 21:16 "Sim": a memória não fica na frente dele): o que a frase quer dizer, em UMA frase — com o livro e o formulário
+    da aula 'limites' da escola (a que interpreta e diz se o pedido é dos que o robô se nega) → (a interpretação, pede o que não pode?) ou
+    None (o maior desligado ou sem resposta a tempo). É com a interpretação que a memória é procurada (memoria/aprende._do_intelecto)."""
+    frase = frase or ''; _nova(frase)
+    if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
+    try: f, seg = _interpreta(frase, porta)
+    except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    t = str(f.get('interpretacao') or '').strip()
+    if not t: _ULT['ultima'] = 'o maior leu e não soube dizer o que a frase quer (%.1f s)' % seg; return None
+    _ULT['entendeu'] = 'entendeu em %.1f s: "%s"%s · ' % (seg, t[:90], ' (PEDE O QUE NÃO PODE)' if f.get('pede_o_que_nao_pode') == 'sim' else '')
+    return t, f.get('pede_o_que_nao_pode') == 'sim'
+
+
+@functools.lru_cache(maxsize=32)   # uma leitura por ficha: enquanto a ficha não muda, a vontade é a mesma
+def _vontade(ficha, porta):
+    livro, forma = aula('vontade')
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'FICHA:\n' + ficha, forma, 120)[0]
+
+
+def vontade(ficha, porta=PORTA):
+    """A VONTADE DE CONVERSAR de um robô, LIDA NA FICHA DE PERSONALIDADE dele (dono 20/12: "pense como se eles tivessem vontade de
+    responder… geralmente responde quem quer" · "existe literalmente a personalidade de cada robô"): com o livro e o formulário da aula
+    'vontade' da escola → 'alta' | 'media' | 'baixa', ou None (sem ficha, o maior desligado ou sem resposta a tempo: ninguém entra por
+    vontade). Lida UMA vez por ficha (relida só se o dono mudar a ficha)."""
+    if not ficha or not vivo(porta, prazo=2): return None
+    try: v = str(_vontade(ficha, porta).get('vontade') or '')
+    except Exception: return None
+    return v if v in ('alta', 'media', 'baixa') else None
+
+
+def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), porta=PORTA):
+    """O QUE EU QUERO FAZER AGORA? — a mesma vontade (acima), com outra pergunta (dono 22/12 00:11: "se ela quer estudar mais, pode estudar… Ela
+    é livre"): com quem ela é (a ficha), o que aconteceu e o que já fez neste tempo livre, o Intelecto ESCOLHE uma das coisas que pode (pode =
+    {o nome: o que é}) → {'vi', 'quero', 'escolha', 'porque'} — e 'aula', qual das `aulas` ela abre, quando pode estudar uma. A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
+    livro, forma = aula('tempo-livre'); forma = dict(forma, properties=dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)}, **({'aula': {'type': 'string', 'enum': ['nenhuma', *aulas]}} if aulas else {})), required=forma['required'] + (['aula'] if aulas else []))   # só o que pode: a cerca é a lista
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU:\n%s\n\nO QUE JÁ FIZ NESTE TEMPO LIVRE:\n%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, aconteceu, ja_fiz or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()))
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 400)[0]
+
+
+def caderno(ficha, fez, material, porta=PORTA):
+    """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela}. A aula: 'tempo-livre', capítulo 2."""
+    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 700)[0]
+
+
+def desenha(ficha, quero, porque, ja, porta=PORTA):
+    """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
+    pontos, cor}]}, na ordem da mão. A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
+    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s' % (ficha, quero, porque, ja or 'nada ainda'), forma, 3000)[0]
+
+
+def _falou(mesa, nomes):
+    """dos nomes que ele escreveu no "para", os que estão na mesa, na ordem da mesa"""
+    return tuple(p for p in mesa if p in (nomes or []))
+
+
+@functools.lru_cache(maxsize=256)
+def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+    livro, forma = aula('situacao')
+    P = dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]})   # só os números que existem na lista
+    if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem a pessoa fala — logo depois de interpretar, só com os nomes que estão nela
+        P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
+    forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
+    corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
+    # para ouvir (escada.escrevendo: a ponte) fica sabendo quando essa linha FECHA, não quando a ficha inteira volta. Uma vez por leitura.
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []
+    def ve(t):
+        m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
+        if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True, ve=ve if ouve else None)
+    lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
+    return f, seg
+
+
+def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), *, quem):
+    """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
+    que a bibliotecária pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_responde = a ficha do robô que vai responder, que ela traz
+    completa (memoria/bibliotecaria.quem_responde): ele lê a frase já sabendo quem é (19/12). fio = as falas de antes desta conversa (bibliotecaria.fio):
+    ele lê a conversa, não a frase solta. False = ele LEU e disse que nenhuma bate, ou ficou em
+    DÚVIDA — a dúvida é DELE (19/12, um só): escreveu o número com certeza abaixo de DUVIDA; a escolhida e a outra que ele pesou saem em
+    hesitou() — a frase SOBE (o mesmo False do monta). None = ele NÃO LEU (sem candidata, desligado, não respondeu a tempo): vale a reserva de
+    quem chama (as palavras). O que aconteceu fica em ultima().
+    mesa = os nomes de quem está na conversa (a conversa de mesa, 20/12; dono: "o intelecto é mais que suficiente para entender com quem eu
+    estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem().
+    quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
+    cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
+    _nova(frase); _ULT.pop('hesitou', None); _ULT.pop('para', None); _ULT.pop('assunto', None)   # a dúvida, o "para quem" e o assunto são desta leitura: os de antes não ficam
+    if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
+    if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
+    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem)
+    except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
+    _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
+    if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
+    n = str(f.get('mais_proxima') or '')
+    perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
+    if perto and f.get('bate') == 'sim':
+        c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]   # (a certeza do número, as alternativas que ele pesou) — None: não veio (o caminho pelo chat): a escolha vale como veio
+        if c and c[0] < DUVIDA:   # ele mesmo pesou mais outra saída do que a que escreveu: é DÚVIDA dele — a memória não responde com esta ficha
+            outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
+            segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
+            _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
+            _ULT['ultima'] = 'o Intelecto ficou em DÚVIDA: escolheu %s com certeza %.2f (abaixo de %.2f: ele pesou mais outra saída) — a outra: %s · sobe · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
+            return False
+        _ULT['ultima'] = 'o Intelecto leu %s%s em %.1f s (%s) ("%s")' % (perto, ', com a ficha de quem responde,' if quem_responde else '', seg, 'a certeza dele: %.2f' % c[0] if c else 'sem a certeza', str(f.get('interpretacao'))[:80]); return int(n) - 1
+    _ULT['ultima'] = 'o Intelecto: nenhuma das %d candidatas bate (a mais perto: %s) · sobe · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
+    return False
+
+
+# O MONTAR (parte 3 do plano; dono 15/12 11:56 "montar a fala como um quebra-cabeça com as peças da memória" · 16:50 "só monta quando achou as
+# palavras; se não achou, subir"): com o MESMO livro e formulário da aula 'montar-frase'. A memória entrega a situação que ele leu e as
+# respostas dela (as peças); ele devolve a fala montada — ou SUBIR (a memória não tem as palavras: a escada gera).
+PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o lado a lado usam)
+
+
+@functools.lru_cache(maxsize=256)
+def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido=''):
+    livro, forma = aula('montar-frase')
+    # O QUE ELE ENTENDEU NA LEITURA VEM JUNTO (dono 21/12 08:39–08:43, a fala que cumpre o que entendeu): até aqui a montagem começava do zero,
+    # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
+    corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
+    corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
+    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=lambda t: None)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
+    lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
+    return g, seg
+
+
+def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, porta=PORTA, fio=(), *, quem):
+    """A FALA MONTADA com as respostas da situação (até PECAS), com o SABER que a bibliotecária trouxe para ela (mais = [(o nome do saber,
+    [as peças])] — as palavras que a memória tem: memoria/bibliotecaria.sabe), sabendo QUEM FALA (quem = 'dono' · 'cliente', dito pela porta) e QUEM RESPONDE (quem_responde = a ficha do robô que vai responder,
+    as regras dele, completa: memoria/bibliotecaria.quem_responde; '' = sem ficha, monta como "o robô"). É ELE quem determina a FERRAMENTA (dono 19/12): se
+    o formulário volta com uma que ainda não está na mesa, traz(o nome) busca o saber dela ([(o nome, [as peças])] — a bibliotecária) e ele
+    monta de novo com ele, uma vez só → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nenhuma peça serve: a
+    memória não responde, a escada gera) · {'faz': o nome} = ele determinou a ferramenta que FAZ (quem chama a faz) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória)."""
+    pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
+    if not pecas or not vivo(porta, prazo=2): return None
+    try:
+        mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
+        mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio)
+        ent = _ULT.get('entendido', '') if _ULT.get('frase') == (frase or '') else ''   # o que ELE entendeu desta frase na leitura (gaveta)
+        g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem, ent)
+        pediu = str(g.get('ferramenta') or '').strip().lower()
+        novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
+        if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem, ent); seg += s2
+    except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    fala = str(g.get('fala') or '').strip()
+    # A FERRAMENTA QUE ELE DETERMINA, SE FAZ, FAZ (dono 21/12 21:16–21:18: "vamos demorar demais para ensinar ele cada mísera coisa" — a aula 09):
+    # ele entendeu e disse a ferramenta que FAZ o que foi pedido (as mãos, conferir, estudar…: fonte/ferramentas.FAZEM) — a fala não sai por cima
+    # dela: quem chama a faz e o que ela fez é a resposta (pede_stella._segue_a_memoria, o mesmo lugar da ficha que resolve com ela)
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
+    if pediu in ferramentas.FAZEM:
+        _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}
+    if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
+        _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
+    promete = str(g.get('promete') or '').strip()
+    if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se
+        # suas ações não irão fazer isso"): aqui nada é feito — só se monta a fala com o que já está na mesa. Quem diz o que a fala promete é ELE
+        # (o campo "promete" da aula 07), não uma lista de palavras. Sobe: quem pensa faz, ou a cabeça
+        _ULT['montar'] = ' · montar: a fala prometia "%s" sem nada rodar — SUBIR em %.1f s' % (promete[:60], seg); return False
+    tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
+    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem responde' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
+    return fala, tipo
+
+
+def ultima():
+    """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
+    sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
+    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + (_ULT.get('montar') or '')
+
+
+def para_quem():
+    """A QUEM A PESSOA FALA na última frase lida com a mesa posta (gaveta(mesa=…)) → os nomes, na ordem da mesa; () = ninguém em especial;
+    None = ele não leu com a mesa. Quem decide quem responde com isso é a memória (memoria/aprende.pela_mesa)."""
+    return _ULT.get('para')
+
+
+def assunto(frase=None):
+    """O ASSUNTO DA CONVERSA na última frase lida (a aula 05 da situação: o fio é o assunto, dono 21/12 16:11–16:24) → (o assunto, continua?)
+    — continua = True: a fala segue o assunto de antes; False: abre um novo — ou None: ele não leu (frase = só se a última lida foi ESTA). Quem guarda o assunto junto da fala é o
+    caderno da conversa (memoria/conversa.lembra, pelo caso); quem faz o fio com ele é a bibliotecária (memoria/bibliotecaria.fio)."""
+    return None if frase is not None and _ULT.get('frase') != frase else _ULT.get('assunto')
+
+
+def hesitou():
+    """as candidatas da DÚVIDA dele na última frase — as posições delas na mesa da gaveta(): (a escolhida, a outra mais forte), ou só
+    (a escolhida,) quando a outra opção era "nenhuma" ("é esta ou nenhuma?") — ou None: não houve dúvida. Quem sabe que fichas são é a
+    memória, que pôs a mesa (memoria/aprende._do_intelecto → aprende.hesitou → quem pensa responde "qual" na mesma chamada, ou o Estuda)."""
+    return _ULT.get('hesitou')

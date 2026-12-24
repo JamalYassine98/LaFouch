@@ -16,12 +16,7 @@ PORTA = 8137
 INTEIRO, FORA = 99, 0        # camadas do modelo na placa
 PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
 SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
-# O ESTADO DE DENTRO (dono 18/12: "esse juiz é parte do intelecto" · "a dúvida e a certeza vão para dentro do juiz"): o programa é ligado de um
-# jeito que, além de responder, ENTREGA o que ela pensa por dentro na última palavra de um texto (le_estado, abaixo) — é o que o JUIZ olha
-# (hoje só fica guardado em cada leitura: lembra, abaixo). A medida (18/12 13:04, no PC): com estas opções ela responde igual e o estado vem cru em 0,7 s, sempre o mesmo para o mesmo texto;
-# sem elas o programa não o entrega.
-ESTADO = ('--embeddings', '--pooling', 'last')
-DE_PE = {'camadas': None, 'estado': None}    # o que está de pé: o tamanho e se entrega o estado de dentro (quem liga ou confere anota aqui; None = ainda não lido)
+DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
 USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
 
 
@@ -34,11 +29,6 @@ def _comando(porta):
 def camadas(porta=PORTA):
     """o tamanho do maior que está de pé (-ngl N no comando), ou None"""
     m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
-
-
-def entrega_estado(porta=PORTA):
-    """o maior que está de pé foi ligado entregando o estado de dentro (ESTADO)? None = não deu para ler o comando"""
-    c = _comando(porta); return None if c is None else all(o in c for o in ESTADO)
 
 
 def usado():
@@ -89,25 +79,15 @@ def forca(r, campo, valor):
     return F
 
 
-def le_estado(porta, texto, prazo=120):
-    """O ESTADO DE DENTRO dela na última palavra de um texto (o pedido + o que ela respondeu): a lista de números, crua, que o JUIZ olha"""
-    v = _pede(porta, '/embedding', {'content': texto, 'embd_normalize': -1}, prazo); x = v[0]['embedding'] if isinstance(v, list) else v['embedding']
-    while isinstance(x[0], list): x = x[-1]
-    return x
-
-
 def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
     forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: [(a força, as
     alternativas) de cada vez que o campo foi escrito]} — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora.
-    estado = os PONTOS da resposta em que se quer o ESTADO DE DENTRO dela (le_estado, acima): True = um só, o fim da resposta; um molde = o
-    fim de cada pedaço que casa com ele (o fim de cada conferência de um formulário com várias). Vêm no formulário em '_estado' = [o estado
-    de cada ponto, na ordem] — um pedido a mais ao programa por ponto (0,7 s).
     lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, estado=False, ve=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, ve=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         C = carregados(porta); i = C.get(lora) if lora else None
         L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
@@ -125,9 +105,6 @@ def usa(porta=PORTA, prazo=120):
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
         except ValueError: f = {'ilegivel': txt[:200]}
-        if estado and 'pelo_chat' not in mais:   # a resposta já veio: o estado que não vem (um servidor ligado sem ESTADO) não a desfaz — fica dito e o juiz não julga
-            try: mais['_estado'] = [le_estado(porta, pedido + txt[:fim], prazo) for fim in ([len(txt)] if estado is True else [m.end() for m in re.finditer(estado, txt)])]
-            except Exception as e: mais['sem_estado'] = '%s: %s' % (type(e).__name__, str(e)[:80])
         return dict(f, **mais), round(time.time() - t0, 3), n, r.get('timings') or {}
     return anota
 
@@ -147,14 +124,14 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
     na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
-    nasce PURO. Todo servidor nasce entregando o estado de dentro (ESTADO): o da conversa e o da escola são o mesmo programa, ligado igual.
+    nasce PURO.
     O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
     return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
-                            + list(ESTADO) + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
+                            + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
 @contextlib.contextmanager
@@ -199,7 +176,7 @@ def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
     passo 'ler' (o que entendeu, o assunto do pedido, a ficha mais próxima, o assunto dela, o que têm em comum, o "bate") e passo 'montar'
     (o que entendeu, o assunto, a ferramenta que pediu, se as palavras SERVEM, as peças que usou, a fala, o tipo). Junto: a frase, quem
     falou, as falas de antes que ele viu, se a ficha do robô estava na mesa, e o que estava na mesa dele — no ler, os nomes das candidatas
-    (com a que escolheu, a certeza, as alternativas que pesou e o estado de dentro, quando o servidor os dá); no montar, a situação, as
+    (com a que escolheu, a certeza e as alternativas que pesou, quando o servidor as dá); no montar, a situação, as
     peças e os saberes que a bibliotecária trouxe. SÓ GUARDA. A VERDADE não vai junto: ela chega depois e mora onde já mora (o caso da
     conversa: quem respondeu, a ficha, o veredito do dono; a aula que o motor dá na dúvida) — junta-se pela frase na hora de reajustar.
     Sem o cérebro do PC (a nuvem) não há onde guardar. Guardar nunca derruba o passo."""
@@ -209,10 +186,9 @@ def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
         L = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'passo': passo, 'quem': quem, 'frase': frase, 'fio': [list(x) for x in fio], 'com_ficha': bool(com_ficha),
              'pensou': {c: v for c, v in f.items() if not c.startswith('_')}}
         if passo == 'ler':
-            c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]; e = (f.get('_estado') or [None])[0]
+            c = ((f.get('_forca') or {}).get('mais_proxima') or [None])[0]
             L.update(candidatas=[x[0] for x in na_mesa], escolheu=str(f.get('mais_proxima') or ''), bate=f.get('bate'))
             if c: L.update(certeza=round(float(c[0]), 4), pesou=[[str(x), round(float(p), 4)] for x, p in c[1]])
-            if e: L['estado'] = [round(float(v), 4) for v in e]
         else: L['mesa'] = na_mesa
         with open(os.path.join(d, LEITURAS), 'a', encoding='utf-8') as a: a.write(json.dumps(L, ensure_ascii=False) + '\n')
     except Exception: pass
@@ -335,7 +311,7 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma f
     def ve(t):
         m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
         if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
-    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, estado=True, ve=ve if ouve else None)
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 300, forcas={'mais_proxima': r'\d'}, ve=ve if ouve else None)
     lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
@@ -381,6 +357,11 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
 PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o lado a lado usam)
 
 
+def _fazem():
+    """os nomes das ferramentas que FAZEM (a lista de sempre: fonte/ferramentas)"""
+    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas.FAZEM
+
+
 @functools.lru_cache(maxsize=256)
 def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido=''):
     livro, forma = aula('montar-frase')
@@ -388,7 +369,16 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
     corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
-    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=lambda t: None)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
+    # A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir
+    # (escada.escrevendo) recebe a fala letra a letra. Só a que vale: serve, sem ferramenta que FAZ e sem saber que ainda falta trazer (ele monta de
+    # novo); até a 1ª {lacuna}, que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None; tem = [n for n, _ in mais]
+    def ve(t):
+        fer = re.search(r'"ferramenta"\s*:\s*"([^"]*)"', t); fer = fer.group(1).strip().lower() if fer else ''
+        if not ouve or re.search(r'"serve"\s*:\s*"não"', t) or (fer and (fer not in tem or fer in _fazem())): return
+        dito = e_._parcial(t, 'fala').split('{')[0]
+        if dito.strip(): ouve('Memória', dito)
+    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=ve)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
     lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
     return g, seg
 
@@ -415,8 +405,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     # A FERRAMENTA QUE ELE DETERMINA, SE FAZ, FAZ (dono 21/12 21:16–21:18: "vamos demorar demais para ensinar ele cada mísera coisa" — a aula 09):
     # ele entendeu e disse a ferramenta que FAZ o que foi pedido (as mãos, conferir, estudar…: fonte/ferramentas.FAZEM) — a fala não sai por cima
     # dela: quem chama a faz e o que ela fez é a resposta (pede_stella._segue_a_memoria, o mesmo lugar da ficha que resolve com ela)
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
-    if pediu in ferramentas.FAZEM:
+    if pediu in _fazem():
         _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
         _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False

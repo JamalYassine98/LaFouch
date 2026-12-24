@@ -220,9 +220,9 @@ def ouvinte():
     return getattr(_OUVE, 'f', None)
 
 
-def _parcial(t):
-    """o valor de "resposta" no JSON que o motor ainda está escrevendo (o pedaço até aqui, já sem as barras de escape). '' = ainda não chegou."""
-    i = t.find('"resposta"')
+def _parcial(t, campo='resposta'):
+    """o valor de um campo ("resposta"; a "fala" do Intelecto: maior._monta) no JSON que o motor ainda está escrevendo (o pedaço até aqui, já sem as barras de escape). '' = ainda não chegou."""
+    i = t.find('"%s"' % campo)
     if i < 0: return ''
     i = t.find('"', t.find(':', i) + 1)
     if i < 0: return ''
