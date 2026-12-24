@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a cena de prova (sentar, pernas embaixo da mesa, levantar) com movimento humano | work/esbocos/stella-pecas |
 
 ## Fila
 
