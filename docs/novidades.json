@@ -1,7 +1,7 @@
 {
- "nome": "5.86.82",
+ "nome": "5.86.83",
  "notas": [
-  "O caderno da Stella abre: as páginas ficavam paradas em “Abrindo a página…”."
+  "Caderno da Stella: a página do exercício mostra a aula, a pergunta e se ela acertou."
  ],
- "build": 778
+ "build": 779
 }

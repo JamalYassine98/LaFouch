@@ -19,7 +19,7 @@
   function cdFolha(d, n) {
     if (n === undefined) n = Infinity;
     var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
-    return '<div class="cdPg" data-k="' + d.k + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
+    return '<div class="cdPg" data-k="' + d.k + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
       (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
   }
   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
@@ -56,7 +56,9 @@
       '<div class="cdPe">' + b(-1, 'Página anterior', i > 0) + (vivo ? '<button type="button" class="cdVivo" data-act="cdVivo">voltar para agora</button>' : '<button type="button" class="cdIr" data-act="cdIr" aria-label="Ir para outra parte do caderno">' + (d.conta || 'página ' + (i + 1) + ' de ' + total) + ' ⌄</button>') + b(1, 'Próxima página', i < total - 1) + '</div></div>';
   }
   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
-  function cdDaProva(u, num, i) { return { k: 'p' + i, n: i, conta: 'pergunta ' + num, topo: (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu', q: u.f, lapis: u.e, tinta: u.r, fez: u.fez, mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+  // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
+  function cdDaProva(u, num, i, aula) { return { k: 'p' + i, n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+  function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
   function cdDoLivre(p, i) { return { k: 'l' + i, n: i, topo: ST_QUIS[p.faz] + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
   function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
@@ -81,9 +83,9 @@
   function cdCaderno(st) {
     var T = cdTem(st), e = cdProvaAgora(st), agora = cdAgora(st), total = e ? T + e.ix + 1 : T, i = st.ver === undefined || st.ver === null ? agora : Math.min(st.ver, total - 1), vivo = i !== agora && (!!e || st.mao !== undefined);
     if (total < 1) return '';
-    if (i >= T) return cdLivro(cdDaProva(e.pags[i - T], e.pags[i - T].i + 1, i), i === agora ? e.letras : undefined, i, total, vivo);
+    if (i >= T) return cdLivro(cdDaProva(e.pags[i - T], e.pags[i - T].i + 1, i, cdNome(e.nome || e.aula)), i === agora ? e.letras : undefined, i, total, vivo);
     var a = cdAcha(st, i); if (!a.p) return cdLivro({ k: 'v' + i, n: i, topo: 'Abrindo a página…' }, undefined, i, total, vivo);
-    return cdLivro(a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i) : cdDoLivre(a.p, i), i === agora ? st.mao : undefined, i, total, vivo);
+    return cdLivro(a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i), i === agora ? st.mao : undefined, i, total, vivo);
   }
   function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
