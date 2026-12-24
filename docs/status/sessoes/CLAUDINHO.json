@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço: Material de estudo mostra o que espera na folha (dono 24/12 17:05)",
- "arquivos": [
-  "work/esbocos/material-na-folha"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798143942.5134964,
+   "r": "v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho"
+  },
   {
    "t": 1798136564.1772516,
    "r": "motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado"
@@ -40,10 +42,6 @@
   {
    "t": 1798084038.0799515,
    "r": "Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D"
-  },
-  {
-   "t": 1798080305.1227903,
-   "r": "Stella na Oficina: velocidade, rosto, saia, lapis e cadeira; parado para ouvir o dono"
   }
  ],
  "bateria": {
