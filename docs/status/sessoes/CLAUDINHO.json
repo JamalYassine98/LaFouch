@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Stella conta o que vive (o caderno dela na conversa), pede algo ao dono, o livro aberto e o conserto do esquece",
- "arquivos": [
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798128947.643774,
+   "r": "a Stella conta o que viveu, pode pedir algo ao dono, o conserto do esquece e o livro aberto; a ficha curta está em prova na escola"
+  },
   {
    "t": 1798126640.3215342,
    "r": "a biblioteca da Stella (v782 no Teste), o caderno grande e a página que fica no lugar (v781); a Stella religada a pedido do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798076948.3301208,
    "r": "Stella: seis ações no quarto e ela vivendo sozinha; na Oficina, esperando o dono"
-  },
-  {
-   "t": 1798075996.7610462,
-   "r": "Stella: viva dentro do quarto, pontas dos pés, saia mais calma; na Oficina, esperando o dono"
   }
  ],
  "bateria": {
