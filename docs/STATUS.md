@@ -12,8 +12,9 @@
 
 ## Em andamento
 
-| Sessão | Agora | Arquivos marcados |
+| Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a aula 12 das ferramentas e o material da folha | work/stella/escola/intelecto |
 
 ## Fila
 
@@ -329,13 +330,10 @@
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — FAZENDO (ESBOCO) — dono 07/12: a RÉGUA ATÉ O FIM (1 Brasil×Portugal ✓ com 'dúvida' · 2 neutro×regional · 3 entonação · 4 espanhol PY × rio da Prata × Espanha) e DEPOIS o Argus com a conferência inteligente para as sessões usarem
 
-## Recados esperando
-
-
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
-## Últimas mudanças (todas as sessões, mais nova em cima)
+## Últimas mudanças (a mais nova em cima)
 
 - 24/12 17:25 — CLAUDINHO: v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho
 - 24/12 15:22 — CLAUDINHO: motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado
