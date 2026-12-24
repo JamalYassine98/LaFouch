@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: a cabeça em volume (crânio, mandíbula, bochecha) | work/esbocos/stella-pecas |
 
 ## Fila
 
