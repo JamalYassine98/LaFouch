@@ -199,7 +199,7 @@ def material(CX):
         try: a = json.load(open(f, encoding='utf-8')); m = a.get('material')
         except (OSError, ValueError): continue
         if not m or (a.get('estado') == 'aprovada' and m['arquivo'] not in F): continue
-        try: novo = json.load(open(m['arquivo'], encoding='utf-8')); velho = json.load(open(entrada._aulas(m['materia'])[-1], encoding='utf-8'))
+        try: novo = json.load(open(m['arquivo'], encoding='utf-8')); A = entrada._aulas(m['materia']); velho = json.load(open(A[-1], encoding='utf-8')) if A else {'livro': ''}
         except (OSError, ValueError, IndexError): continue
         Q = list(novo.get('prova') or []) + list(novo.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velho.get(k) or []}
         try: nome = open(os.path.join(casa.escola('intelecto', 'base', m['materia']), 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()

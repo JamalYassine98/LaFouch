@@ -11,12 +11,14 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   4 · CONTRA A SORTE DO MOTOR: o caso que mudou de certo para errado é perguntado mais 2 vezes (2 de 3 decide). Confirmado, a regra que
 #       passou a ir naquele caso VOLTA AO PROFESSOR com o que ela errou; as outras entram.
 # (Até 19/12: cada lição rodava a prova inteira da área antes e depois — 2 × 21 conversas pelo plano — e a nota somada balançava sozinha
-# de 16 a 19 em 21.) Passam por aqui a REGRA e, desde 21/12, a AULA (o material escolar: prova_aula); a FRASE entra na parte seguinte.
+# de 16 a 19 em 21.) Passam por aqui a REGRA, desde 21/12 a AULA (o material escolar: prova_aula) e, desde 24/12, a FRASE (a situação de
+# conversa: prova_frases — a caixa "para frase" do desenho, que faltava).
 # Roda no PC (precisa do cérebro de verdade):  python3 entrada.py [--so-ver]      Prova: work/stella/provas/prova_entrada.py
 import os, json, time, zlib, shutil, tempfile, contextlib
 sys.path[:0] = [casa.memoria(), casa.escola(), casa.provas(), casa.base()]
 import aprende, estudo, placar
 
+DOMINA = 0.9   # a aula de um conceito novo entra com esta parte das perguntas certas
 REPETE = 2   # o caso que mudou de certo para errado: mais estas perguntas (com a 1ª, 2 de 3 decide)
 
 
@@ -115,6 +117,96 @@ def prova(linhas, responde=responde, log=print):
     finally: shutil.rmtree(os.path.dirname(pasta), ignore_errors=True)
 
 
+GUARDADOS = 3    # de cada situação nova, estes jeitos ficam FORA do ensaio: são as perguntas da prova dela (frases que ela não viu)
+VIZINHAS = 2     # de cada situação nova, as fichas de hoje mais perto dela: uma pergunta de cada uma, para ver se a nova não rouba a frase da velha
+
+
+def _le_a_mesa(frase, fichas, robo, quem):
+    """o Intelecto lê a frase com estas fichas na mesa, como na conversa (aprende._do_intelecto) → a ficha que ele escolheu, ou None (nenhuma, ou dúvida)"""
+    import bibliotecaria; from intelecto import maior
+    i = maior.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=maior.DO_CATALOGO, quem=quem)
+    if i is None: raise RuntimeError('o Intelecto não leu (%s)' % maior.ultima())
+    return None if i is False else fichas[i]
+
+
+def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
+    """A PROVA DA FRASE (o desenho do dono, 19/12; feita 24/12): uma situação de conversa só entra se ela a RECONHECE. O ensaio aqui é o ÍNDICE da
+    bibliotecária com as situações novas dentro (só nesta conta: nem a memória nem o índice de verdade são tocados).
+      · A PROVA DO NOVO: GUARDADOS jeitos de cada uma ficam fora do ensaio; cada um é lido com a mesa que a conversa montaria, em ordem
+        sorteada — ela tem de escolher a situação nova na maioria.
+      · A PROVA DE TUDO = só o que o novo toca: as VIZINHAS fichas de hoje mais perto de cada nova. Se a nova foi à mesa de uma frase da velha
+        que ela acertava, e agora ela escolhe a nova, a nova VOLTA à folha com a frase que roubou.
+    → {'entram': [os itens no lugar deles], 'voltam': {id: [{'caso', 'disse'}]}, 'perguntas': n}, ou None se mandaram parar. le = a prova troca."""
+    import random, numpy as np, bibliotecaria as B
+    L = B.ligado()
+    if not L: raise RuntimeError('sem a bibliotecária nesta máquina: a frase espera')
+    M = aprende._mapa_fichas(); chave = aprende._chave; novas = {}; n = 0
+    for it in linhas:
+        x = B.guarda_frase(dict({k: v for k, v in it.items() if k != 'novo'}, colhido=it['novo']['colhido']), it['novo'].get('guarda'))
+        J = [j for j in map(aprende._jeito, x['colhido'].get('jeitos') or []) if j]; bons = [j for j in J if len(j.split()) >= 3]
+        prova_ = bons[::max(1, len(bons) // GUARDADOS)][:GUARDADOS]; nome = aprende._nome_colhido(x); velha = M['chave'].get(chave(nome))
+        f = {'assunto': nome, 'oficio': x['area'], 'nomes': sorted({*(velha or {}).get('nomes', ()), *(j for j in J if j not in prova_)}), **{c: x[c] for c in aprende.DA_COLHEITA if x.get(c)}}
+        novas[it['id']] = {'item': it, 'ficha': f, 'prova': prova_, 'robo': x['area'] if x['area'] in casa.ROBOS else casa.ROBOS[0], 'quem': 'cliente' if x.get('para') == 'cliente' else 'dono', 'errou': [], 'certas': 0}
+    lidas = {}   # língua → (o índice de hoje, o do ensaio, as novas nele)
+    for lg in {v['ficha'].get('lingua') or 'pt' for v in novas.values()}:
+        do_lg = [v for v in novas.values() if (v['ficha'].get('lingua') or 'pt') == lg]; H = L['gavetas'][lg]
+        N = B.gavetas(L['m'], {v['ficha']['assunto']: ({'oficio': v['ficha']['oficio'], 'para': v['ficha'].get('para') or '', 'situacao': str(v['ficha'].get('situacao') or '').replace('-', ' '), 'assunto': v['ficha'].get('em_palavras'),
+                                                        'respostas': (v['item']['novo']['colhido'].get('respostas') or [])[:2]}, v['ficha']['nomes']) for v in do_lg})
+        fica = ~np.isin(H['nomes'], N['nomes'])
+        lidas[lg] = H, {k: np.concatenate([H[k][fica], np.asarray(N[k], dtype=H[k].dtype if H[k].dtype.kind == 'f' else None)]) for k in ('nomes', 'oficio', 'para', 'centro', 'contexto')}, N
+    ensaio_ = dict(M['chave'], **{chave(v['ficha']['assunto']): v['ficha'] for v in novas.values()}); sorteia = random.Random(24)
+    def mesa(frase, V, C, robo, quem, trabalho):
+        from intelecto import maior
+        s = B.notas(V, L['m'].encode([B.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem)
+        F = [C.get(chave(str(V['nomes'][i]))) for i in np.argsort(-s)[:2 * maior.DO_CATALOGO] if s[i] > -9]
+        F = [f for f in F if f and (trabalho or aprende._le_o_maior(f)) and aprende._de_quem(f, robo) and aprende._para(f, quem)][:maior.DO_CATALOGO]
+        sorteia.shuffle(F); return F
+    vistas = {}
+    for v in novas.values():
+        f = v['ficha']; lg = f.get('lingua') or 'pt'; H, V, N = lidas[lg]; trab = not aprende._le_o_maior(f)
+        for j in v['prova']:
+            if para and para(): return None
+            g = le(j, mesa(j, V, ensaio_, v['robo'], v['quem'], trab), v['robo'], v['quem']); n += 1
+            if g is f: v['certas'] += 1
+            else: v['errou'].append({'caso': j, 'disse': g['assunto'] if g else 'nenhuma'})
+        c = N['centro'][list(N['nomes']).index(f['assunto'])]; k = 0
+        for i in np.argsort(-(H['centro'] @ c)):
+            if k >= VIZINHAS: break
+            w = M['chave'].get(chave(str(H['nomes'][i])))
+            if not w or w['assunto'] == f['assunto'] or w['assunto'] in vistas or not (aprende._de_quem(w, v['robo']) and aprende._para(w, v['quem'])) or (not trab and not aprende._le_o_maior(w)): continue
+            k += 1; vistas[w['assunto']] = 1; j = next((a for a in sorted(w.get('nomes') or [], key=len, reverse=True) if len(a.split()) >= 3), None)
+            if not j: continue
+            D = mesa(j, V, ensaio_, v['robo'], v['quem'], trab)
+            if not any(d is y['ficha'] for d in D for y in novas.values()): continue   # nenhuma nova foi à mesa desta frase: nada mudou para ela
+            if para and para(): return None
+            g = le(j, D, v['robo'], v['quem']); n += 1
+            ladra = next((y for y in novas.values() if g is y['ficha']), None)
+            if ladra is None: continue
+            antes = le(j, mesa(j, H, M['chave'], v['robo'], v['quem'], trab), v['robo'], v['quem']); n += 1
+            if antes and antes['assunto'] == w['assunto']: ladra['roubou'] = True; ladra['errou'].append({'caso': j, 'disse': 'era de "%s" e ela escolheu a nova' % w['assunto']})
+    R = {'entram': [], 'voltam': {}, 'perguntas': n, 'certas': sum(v['certas'] for v in novas.values()), 'de': sum(len(v['prova']) for v in novas.values())}
+    for i, v in novas.items():
+        if v['prova'] and 2 * v['certas'] > len(v['prova']) and not v.get('roubou'): R['entram'].append(v['item'])
+        else: R['voltam'][i] = v['errou'] or [{'caso': 'a prova', 'disse': 'nenhum jeito de 3 palavras para perguntar'}]
+    log('a prova das frases: %d de %d perguntas certas · %d situações passaram · %d voltam · %d leituras' % (R['certas'], R['de'], len(R['entram']), len(R['voltam']), n)); return R
+
+
+def _entram_frases(linhas, le, para, log):
+    """as situações da folha: a prova → as que passaram entram JUNTAS na memória (estudo.entra_frases: uma gravação só) e saem da folha; as outras ficam com o que ela errou"""
+    from intelecto import maior
+    with maior.ligado(log) if le is _le_a_mesa else contextlib.nullcontext(): p = prova_frases(linhas, le, para, log)
+    if p is None: return None
+    r = estudo.entra_frases(p['entram']) if p['entram'] else {}
+    passou = {x['id'] for x in p['entram']}
+    def muda(F):
+        for x in F:
+            if x.get('estado') != 'folha': continue
+            if x.get('id') in passou: x['estado'], x['onde_parou'], x['quando'] = 'feito', 'na memória: passou na prova da frase', time.time(); x.pop('novo', None)
+            elif x.get('id') in p['voltam']: E = p['voltam'][x['id']]; x['onde_parou'] = 'a escola: não reconheceu — %s' % E[0]['disse'][:120]; x['quando'] = time.time(); x['novo'] = dict({k: v for k, v in x['novo'].items() if k != 'lido'}, errou=E)
+        return F
+    estudo.muda(muda); return {'linhas': len(linhas), 'entram': len(passou), 'voltam': len(p['voltam']), 'certas': p['certas'], 'de': p['de'], 'perguntas': p['perguntas'], **{k: r.get(k) for k in ('fichas', 'licoes') if r.get(k) is not None}}
+
+
 def _fala(q): return q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n')[-1][:160]   # a última fala da pergunta: o que se conta a quem lê
 
 
@@ -122,19 +214,24 @@ def prova_aula(novo, faz=None, para=None, log=print):
     """4 · A PROVA DA AULA (o passo 4 do desenho do dono, para o material escolar): a escola já sabe dar e corrigir uma aula (treina.aula) — aqui ela
     responde as MESMAS perguntas (as duas provas que vêm na aula) com o livro de HOJE e com o NOVO. A prova do novo = as perguntas que o de hoje não
     tem: tem de acertar mais do que antes (ou todas). A prova de tudo = as que o de hoje já tinha: nenhuma pode piorar.
+    CONCEITO NOVO (24/12: o formulário pede o que a aula de hoje não pede, ou a matéria ainda não tem aula): não há "antes" com que comparar —
+    o livro de hoje nem responde àquilo, e "mais do que zero" não provaria nada. A nota tem de ser DOMINA (90%) nas perguntas todas.
     → {'passou', 'certas', 'antes', 'total', 'errou': [{'caso', 'disse'}], 'piorou': n}, ou None se mandaram parar. faz = a prova troca."""
     if faz is None: import treina; faz = lambda **k: treina.aula(novo['materia'], log=log, **k)
-    nova = json.load(open(novo['arquivo'], encoding='utf-8')); arq = _aulas(novo['materia'])[-1]; velha = json.load(open(arq, encoding='utf-8'))
+    nova = json.load(open(novo['arquivo'], encoding='utf-8')); A = _aulas(novo['materia']); arq = A[-1] if A else ''; velha = json.load(open(arq, encoding='utf-8')) if A else {'formulario': {}}
+    conceito = set(nova['formulario'].get('properties') or {}) != set(velha['formulario'].get('properties') or {})
     Q = list(nova['prova']) + list(nova.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velha.get(k) or []}
     R = {}
     for quem, a, nome in (('antes', velha, os.path.basename(arq)[:-5] + ' (antes).json'), ('nova', nova, novo['nome'] + '.json')):
+        if quem == 'antes' and conceito: R['antes'] = [False] * len(Q); continue
         r = faz(dada={'aula': a, 'arquivo': nome, 'prova': Q, 'para': para, 'conta': {'nome': novo.get('titulo') or nome[:-5].replace('-', ' '), 'rodada': 1 if quem == 'antes' else 2, 'antes': R.get('antes')}})
         if r is None: return None
         R[quem] = [all(l['certo'].values()) for l in r['linhas']]; linhas = r['linhas']
     novas = [i for i, q in enumerate(Q) if q['frase'] not in ja]; n0, n1 = (sum(R[k][i] for i in novas) for k in ('antes', 'nova'))
     piorou = [i for i, q in enumerate(Q) if q['frase'] in ja and R['antes'][i] and not R['nova'][i]]
+    if conceito: piorou = []
     disse = lambda l: ' · '.join('%s: %s' % (k, (l.get('resposta') or {}).get(k) or 'nenhuma') for k in l['gabarito'])
-    return {'passou': not piorou and (n1 > n0 or n1 == len(novas)), 'certas': sum(R['nova']), 'antes': sum(R['antes']), 'total': len(Q), 'piorou': len(piorou),
+    return {'passou': n1 >= DOMINA * len(Q) if conceito else not piorou and (n1 > n0 or n1 == len(novas)), 'certas': sum(R['nova']), 'antes': sum(R['antes']), 'total': len(Q), 'piorou': len(piorou),
             'errou': [{'caso': _fala(q), 'disse': disse(linhas[i])} for i, q in enumerate(Q) if not R['nova'][i]]}
 
 
@@ -156,22 +253,28 @@ def guarda_aula(novo):
         g('clone', '-q', '--depth', '20', '--branch', 'main', '--filter=blob:none', '--sparse', g('remote', 'get-url', 'origin', onde=casa.raiz()), d)
         rel = os.path.relpath(casa.escola('intelecto', 'base', novo['materia']), casa.raiz()).replace(os.sep, '/')
         g('sparse-checkout', 'set', 'tools', rel); g('config', 'user.name', 'Argus PC'); g('config', 'user.email', 'argus-pc@lafouch')
-        pasta = os.path.join(d, *rel.split('/')); tem = sorted(x for x in os.listdir(pasta) if x.endswith('.json'))
+        pasta = os.path.join(d, *rel.split('/')); nasce = not os.path.isdir(pasta); os.makedirs(pasta, exist_ok=True)   # a matéria nova nasce com a primeira aula (e o MATERIA.txt que veio com ela)
+        if nasce: open(os.path.join(pasta, 'MATERIA.txt'), 'w', encoding='utf-8', newline='\n').write(json.loads(nova).get('_materia') or novo['materia'].replace('-', ' ').capitalize() + '\n')
+        tem = sorted(x for x in os.listdir(pasta) if x.endswith('.json'))
         igual = next((x for x in tem if x[3:-5] == novo['nome']), None)
-        nome = igual or '%02d-%s.json' % (int(tem[-1][:2]) + 1, novo['nome'])
+        nome = igual or '%02d-%s.json' % (int(tem[-1][:2]) + 1 if tem else 1, novo['nome'])
         if igual and open(os.path.join(pasta, nome), encoding='utf-8').read() == nova: return nome[:-5]
         open(os.path.join(pasta, nome), 'w', encoding='utf-8', newline='\n').write(nova)
-        r = subprocess.run([sys.executable, 'tools/envia.py', 'A ESCOLA: a aula "%s" passou na prova e entrou em %s (material da Stella, aprovado pelo dono)' % (novo['titulo'], novo['materia']), rel + '/' + nome], cwd=d, capture_output=True, text=True)
+        r = subprocess.run([sys.executable, 'tools/envia.py', 'A ESCOLA: a aula "%s" passou na prova e entrou em %s (material da Stella, aprovado pelo dono)' % (novo['titulo'], novo['materia']), rel + '/' + nome] + ([rel + '/MATERIA.txt'] if nasce else []), cwd=d, capture_output=True, text=True)
         if r.returncode: raise RuntimeError((r.stderr or r.stdout).strip()[:300])
         return nome[:-5]
     finally: shutil.rmtree(d, ignore_errors=True)
 
 
-def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None):
+def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=_le_a_mesa):
     """A FOLHA LIDA PELO PROFESSOR → a prova → A MEMÓRIA. Passou: entra (pelo mesmo estudo.entra do ensaio) e sai da folha. Não passou:
     fica na folha, com o que ela errou, esperando o professor de novo. so_ver = só conta, não grava nada."""
     linhas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'regra']
     aulas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'aula']
+    frases = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'frase']
+    if frases and not so_ver:
+        r = _entram_frases(frases, le, para, log)
+        return {'frases': r} if r is None else dict(entrada(responde, log, faz=faz, para=para, le=le) if linhas or aulas else {'linhas': 0}, frases=r)
     if not linhas and not aulas: return {'linhas': 0}
     if aulas and not so_ver:
         r = {'aulas': [_entra_aula(it, faz, para, log) for it in aulas]}

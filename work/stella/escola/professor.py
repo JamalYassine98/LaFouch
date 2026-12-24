@@ -37,7 +37,7 @@ def orientacoes():
 def _material(v):
     """o material escolar como o professor o lê: o que o livro ganhou (as linhas que a aula de hoje não tem) e as perguntas novas com a resposta certa"""
     import entrada
-    a = json.load(open(v['arquivo'], encoding='utf-8')); h = json.load(open(entrada._aulas(v['materia'])[-1], encoding='utf-8'))
+    a = json.load(open(v['arquivo'], encoding='utf-8')); A = entrada._aulas(v['materia']); h = json.load(open(A[-1], encoding='utf-8')) if A else {'livro': ''}
     tinha = set(h['livro'].split('\n')); ja = {q['frase'] for k in ('prova', 'paralela') for q in h.get(k) or []}
     return '"%s", para a matéria %s. O QUE ENSINA DE NOVO:\n%s\nAS PERGUNTAS NOVAS:\n%s' % (v.get('titulo'), v['materia'], '\n'.join(l for l in a['livro'].split('\n') if l not in tinha),
         '\n'.join('- %s → certo: %s (%s)' % (' / '.join(q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n')), json.dumps(q['gabarito'], ensure_ascii=False), q.get('o_que_olhar') or '') for k in ('prova', 'paralela') for q in a.get(k) or [] if q['frase'] not in ja))
@@ -50,6 +50,7 @@ def _conta(r):
         if not a: continue
         T.append('a aula "%s": %s, com %d de %d certas (com o livro de antes eram %d)%s%s' % (a['titulo'], 'passou na prova e entrou na escola' if a['passou'] and not a.get('preso') else a['onde'] if a.get('preso') else 'não passou e voltou à folha',
                  a['certas'], a['total'], a['antes'], '; %d que ela acertava pioraram' % a['piorou'] if a['piorou'] else '', '; errou: ' + ' · '.join('"%s" (disse %s)' % (x['caso'], x['disse']) for x in a['errou'][:8]) if a['errou'] else ''))
+    if E.get('frases'): T.append('%d situações novas de conversa: %d passaram na prova e entraram na memória, %d voltaram à folha (acertou %d de %d frases que nunca tinha visto)' % tuple(E['frases'][k] for k in ('linhas', 'entram', 'voltam', 'certas', 'de')))
     if E.get('linhas'): T.append('%d regras provadas, %d entraram' % (E['linhas'], E.get('entram', 0)))
     if r.get('nao_servem'): T.append('o professor leu e não aceitou: ' + '; '.join('"%s" (%s)' % (x.get('pergunta'), x.get('onde_parou')) for x in estudo.le() if x.get('id') in r.get('recusou', ())))
     return '; '.join(T) or r.get('fim') or 'nada para estudar'
@@ -101,7 +102,7 @@ def estuda(para=lambda: False, log=print, pensa=None):
         r['servem'] += n[0]; r['nao_servem'] += n[1]; r.setdefault('recusou', []).extend(x['id'] for x in F[i:i + estudo.CHEIA] if x['id'] not in {y['id'] for y in estudo.folha(lidas=True)}); log('o professor leu: %d servem, %d não servem' % n)
     if para(): return dict(r, fim='parou antes da prova')
     import entrada; r['escola'] = entrada.entrada(log=log, para=para)
-    r['fim'] = 'parou no meio da prova' if None in (r['escola'].get('aulas') or []) else 'pronto'
+    r['fim'] = 'parou no meio da prova' if None in (r['escola'].get('aulas') or []) or r['escola'].get('frases', 0) is None else 'pronto'
     return dict(r, conta=_conta(r))
 
 

@@ -23,7 +23,7 @@ flowchart TD
 
   F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase, regra ou MATERIAL ESCOLAR, com o carimbo<br/><i>21/12: o material que ela prepara e o dono aprova entra aqui; e o Estuda</i>"]]:::folha
 
-  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::parado
+  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>da frase sai o que a memória já tem (24/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::parado
   N{"<b>encheu?</b><br/>100 linhas<br/><i>montado 19/12</i>"}:::parado
   BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>o lado do PC: montado 19/12</i><br/><i>falta: a regra da nuvem e a tela do app</i>"]:::novo
   P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/><i>montado 19/12: o plantão o liga</i>"]:::parado
@@ -34,7 +34,8 @@ flowchart TD
     E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?<br/><i>existe para REGRA</i>"]:::parado
     E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/><i>existe para REGRA</i>"]:::parado
     EA["<b>PARA O MATERIAL ESCOLAR</b> (21/12)<br/>as provas que vêm na aula,<br/>com o livro de hoje e com o novo:<br/>acerta mais no novo, não piora no resto<br/><i>montado 21/12, ainda não visto no PC</i>"]:::parado
-    EF["<b>PARA FRASE E ESCOLHA DE FICHA</b><br/>ainda não há prova:<br/>ficam na folha sem caminho"]:::falta
+    EF["<b>PARA A FRASE</b> (24/12)<br/>três jeitos ficam fora do ensaio:<br/>ela reconhece a situação nova?<br/>e não rouba a frase das vizinhas?<br/><i>montado 24/12, ainda não visto no PC</i>"]:::parado
+    EG["<b>PARA A ESCOLHA DE FICHA</b><br/>ainda não há prova:<br/>fica na folha sem caminho"]:::falta
     E1 --> E2 --> E3
   end
 
@@ -50,11 +51,12 @@ flowchart TD
   D -.->|"conversa"| ST
   ST ==>|"o material que ela prepara,<br/>aprovado por ele"| F
   P -->|"serve"| EA --> Q
+  P -->|"serve"| EF --> Q
   ST -.->|"as orientações<br/>(o lugar existe, vazio:<br/>falta ela escrever nele)"| P
   S --> K
   E --> K
   C -.-> K
-  K -.->|"hoje"| HOJE
+  K -.->|"a colheita de antes de 24/12"| HOJE
   K --> F
   F --> R --> N
   N -->|"ainda não"| F

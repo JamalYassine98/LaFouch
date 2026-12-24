@@ -333,22 +333,48 @@ def leu(ids, serve=True, guarda=None):
 CHEIA = 100   # A FOLHA ENCHEU (dono 19/12: "você prepara a escola, e espera a folha encher 100"): com estas linhas esperando a leitura, o professor lê tudo de uma vez
 
 
+NOVO = 4   # a situação de conversa só é nova se trouxer pelo menos estes jeitos e estas respostas que a memória não tem
+
+
+def _so_letras(t): return casa.sem_acento(' '.join(re.findall(r'\w+', re.sub(r'\{robo\}', ' ', t or '').lower())))   # a mesma frase, com outra vírgula ou sem o acento, é a mesma
+
+
+def _ja_tem():
+    """o que a memória já diz → ({(a língua, um jeito)}, {(a língua, uma resposta)}), de todas as fichas"""
+    import aprende
+    A = aprende.fichas(); lg = {aprende._chave(a['assunto']): a.get('lingua') for a in A}
+    return ({(a.get('lingua'), _so_letras(j)) for a in A for j in a.get('nomes') or []},
+            {(lg.get(aprende._chave(l.get('assunto'))), _so_letras(l['resposta'])) for l in aprende._le('licoes.jsonl') if l.get('resposta')})
+
+
 def limpa():
     """A LIMPEZA AUTOMÁTICA DA FOLHA, antes de o professor ler: O REPETIDO SAI — duas linhas que ainda esperam a leitura, do mesmo tipo e da
     mesma área, dizendo a mesma coisa: fica a primeira; a outra sai da folha ('recusada': fica guardada, não entra). O fato inventado já
     não chega aqui: quem escreve na folha o barra ao escrever (faz: o trecho tem de estar nas fontes · faz_frase: aprende.cortesia).
+    A FRASE (24/12, dono: "se certificar de não ter coisa REPETIDA na memória"): da situação nova sai o jeito e a resposta que a MEMÓRIA já tem
+    (em qualquer ficha da mesma língua) ou que outra linha da folha já traz; sobrou pouco (menos de NOVO jeitos ou respostas) = não é nova: sai.
     → quantas saíram"""
-    n = [0]
+    n = [0]; tem = _ja_tem() if any(x['novo'].get('tipo') == 'frase' for x in folha(lidas=False)) else None
     def diz(v): return v.get('texto') if v.get('tipo') == 'regra' else '%s = %s' % (v.get('jeito'), v.get('certa')) if v.get('tipo') == 'gaveta' else None
     def tira(F):
-        n[0] = 0; vistas = []
+        n[0] = 0; vistas = []; mexeu = False; ja = tuple(set(c) for c in tem or ((), ()))
         for x in folha(F, lidas=False):
+            if x['novo'].get('tipo') == 'frase':
+                C = x['novo']['colhido']; D = {}
+                for c, S in zip(('jeitos', 'respostas'), ja):
+                    D[c] = []
+                    for t in C.get(c) or []:
+                        k_ = (x.get('lingua'), _so_letras(t))
+                        if k_[1] and k_ not in S: S.add(k_); D[c].append(t)
+                if D != {c: C.get(c) for c in D}: x['novo'] = dict(x['novo'], colhido=dict(C, **D)); mexeu = True
+                if min(map(len, D.values())) < NOVO: x['estado'] = 'recusada'; x['onde_parou'] = 'a limpeza da folha: a memória já tem quase tudo isto'; x.pop('novo'); n[0] += 1
+                continue
             k, d = (x['novo'].get('tipo'), x.get('area')), diz(x['novo'])
             if not d: continue
             if any(k == k2 and (d == d2 or (k[0] == 'regra' and mesma_coisa(d, d2))) for k2, d2 in vistas):
                 x['estado'] = 'recusada'; x['onde_parou'] = 'a limpeza da folha: repetida'; n[0] += 1
             else: vistas.append((k, d))
-        return F if n[0] else None
+        return F if n[0] or mexeu else None
     muda(tira); return n[0]
 
 
@@ -395,10 +421,9 @@ def entra(item, estado='provada'):
     if novo.get('tipo') == 'aula':      # o material escolar: o lugar dele é a pasta da matéria na escola — é de lá que a conversa e as provas o leem
         sys.path.insert(0, casa.escola()); import entrada
         return {'estado': 'feito', 'onde_parou': 'na escola: %s' % entrada.guarda_aula(novo)}
-    if novo.get('tipo') == 'frase':     # a situação de conversa: pela entrada única da frase (aprende.colhe), no lugar que a bibliotecária deu; o que ela não decide vira dúvida do Estuda
-        x = bibliotecaria.guarda_frase(dict({k: v for k, v in item.items() if k != 'novo'}, colhido=novo['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S')), novo.get('guarda'))
-        r = junta_colhido([x])
-        return {'estado': 'feito', 'onde_parou': 'na memória%s: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (' (%s › %s)' % (x['categoria'], x['grupo']) if x.get('grupo') else '', len(novo['colhido'].get('jeitos') or []), r['licoes'])}
+    if novo.get('tipo') == 'frase':     # a situação de conversa (uma; a escola entra com várias de uma vez: entra_frases)
+        r = entra_frases([item])
+        return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(novo['colhido'].get('jeitos') or []), r['licoes'])}
     if novo.get('tipo') == 'gaveta':    # a dúvida respondida: a aula ao intelecto (a frase É da certa e NÃO É das outras)
         n = aprende.ensina_gaveta(novo['jeito'], novo.get('certa'), list(novo.get('nao') or []), de=novo['de'])
         return {'estado': 'feito', 'onde_parou': '%s — %d aula(s) ao intelecto' % ('é "%s"' % novo['certa'] if novo.get('certa') else 'nenhuma delas', n)}
@@ -412,6 +437,33 @@ def entra(item, estado='provada'):
     nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=list(novo.get('toca') or []), item=item['id'], estado=estado, **mais)
     aprende._grava('licoes.jsonl', L)
     return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': ('pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola') + ' · ' + porque}
+
+
+def entra_frases(itens):
+    """AS SITUAÇÕES DE CONVERSA DA FOLHA ENTRAM NA MEMÓRIA, todas numa gravação só (24/12: os cadernos têm dezenas de MB — uma gravação por
+    situação levaria horas): pela entrada única da frase (aprende.colhe), cada uma no lugar que a bibliotecária deu; o que ela não decide
+    vira dúvida do Estuda. → o que o colhe contou ({'fichas', 'licoes', 'duvidas', 'estudo'})"""
+    import bibliotecaria
+    return junta_colhido([bibliotecaria.guarda_frase(dict({k: v for k, v in it.items() if k != 'novo'}, colhido=it['novo']['colhido'], de_onde='estudo', em=time.strftime('%Y-%m-%dT%H:%M:%S')), it['novo'].get('guarda')) for it in itens])
+
+
+def poe_frases(linhas, de='colheita'):
+    """A COLHEITA ESPERA NA FOLHA (o desenho do dono: "as sessões, a colheita em quantidade" → o carimbo → A FOLHA; até 24/12 ela entrava direto).
+    linhas = as situações no formato da colheita {oficio, lingua, para, categoria, grupo, situacao, assunto, jeitos, respostas}. A mesma
+    situação (ofício · língua · para quem · nome) não espera duas vezes. → quantas ficaram na folha"""
+    n = [0]
+    def poe_(F):
+        n[0] = 0; tem = {x.get('id') for x in F if x.get('estado') == 'folha' or (x.get('estado') == 'feito' and str(x.get('id')).startswith('frase-'))}
+        for x in linhas:
+            if x.get('oficio') not in AREAS or not x.get('respostas') or not x.get('jeitos'): continue
+            i = 'frase-%d' % (zlib.crc32(('%s|%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('para'), x.get('situacao'))).encode()) % 10 ** 9)
+            if i in tem: continue
+            tem.add(i); F[:] = [y for y in F if y.get('id') != i]
+            F.append({'id': i, 'area': x['oficio'], 'pergunta': x.get('assunto') or x['situacao'], 'assunto': x.get('assunto') or '', 'tipo': 'frase', 'dificuldade': 'medio', 'prioridade': 3, 'de': de,
+                      'em_palavras': (x.get('assunto') or '').strip()[:120] or None, **{c: x.get(c) for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao')}, 'estado': 'folha', 'tentativas': 0,
+                      'onde_parou': 'na folha: espera a escola', 'quando': time.time(), 'novo': {'tipo': 'frase', 'de': de, 'colhido': {'jeitos': x['jeitos'], 'respostas': x['respostas']}}}); n[0] += 1
+        return F if n[0] else None
+    muda(poe_); return n[0]
 
 
 # ---- O MOLDE 1c–1d · a FRASE estudada e a COLHEITA NA MEMÓRIA (dono 12/12 05:32 "Sim"; a memória: 12/12, "colocar a colheita na memória
@@ -520,4 +572,17 @@ if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda n
     if sys.argv[1:2] == ['limpa-fila'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2]), ensure_ascii=False))
     elif sys.argv[1:2] == ['tira-fichas'] and len(sys.argv) > 2:   # as fichas COLHIDAS de nome <…> saem da memória, com cópia antes (aprende.tira_colhida)
         import aprende; print(json.dumps(aprende.tira_colhida(sys.argv[2:]), ensure_ascii=False))
+    elif sys.argv[1:2] == ['para-a-folha'] and len(sys.argv) > 2:   # a colheita (*.jsonl) e as aulas (<matéria>/<nome>.json) de uma pasta do projeto vão para a FOLHA, com cópia da memória antes; "estuda" no fim = o dono mandou estudar já (o mesmo estado do botão INICIAR)
+        import glob, shutil, aprende
+        de = casa.raiz() + '/' + sys.argv[2]; guardou = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-antes-da-folha')); r = {'copia': guardou, 'frases': 0, 'aulas': []}
+        le(); aprende.fichas(); aprende._le('licoes.jsonl')   # a cópia desta máquina em dia com a nuvem
+        if not os.path.isdir(guardou):
+            os.makedirs(guardou)
+            for f_ in ('assuntos.jsonl', 'licoes.jsonl', 'estudo.jsonl'): shutil.copy2(os.path.join(os.path.dirname(_arq()), f_), guardou)
+        for p in sorted(glob.glob(de) if '*' in de or de.endswith('.jsonl') else glob.glob(de + '/*.jsonl')): r['frases'] += poe_frases([json.loads(l) for l in open(p, encoding='utf-8') if l.strip()])
+        for p in sorted(glob.glob(de + '/*/*.json')):
+            m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; arq = casa.pc_central('aulas', 'material', '%s-%s.json' % (m, nome)); os.makedirs(os.path.dirname(arq), exist_ok=True); shutil.copy2(p, arq); arq = re.sub(r'^([A-Za-z]):', lambda d: '/mnt/' + d[1].lower(), arq).replace('\\', '/')   # quem lê é o professor, no Ubuntu do PC
+            r['aulas'].append((m, nome, poe_aula('claude-%s-%s-%08x' % (m, nome, zlib.crc32(open(p, 'rb').read())), json.load(open(p, encoding='utf-8'))['aula'], {'materia': m, 'nome': nome, 'arquivo': arq}, de='stella')))
+        if sys.argv[3:4] == ['estuda']: sys.path.insert(0, casa.central()); import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado'); casa.acorda()
+        r['folha'] = len(folha()); print(json.dumps(r, ensure_ascii=False))
     else: print('uso: estudo.py limpa-fila "o porquê"  |  estudo.py tira-fichas "<o nome inteiro da ficha>" …')
