@@ -476,7 +476,7 @@ def presenca():
                              " && newData.child('fase').val().matches(/^(pergunta|resposta|passo|fim)$/)"
                              " && newData.child('total').isNumber() && newData.child('feitas').isNumber() && (!newData.child('certas').exists() || newData.child('certas').isNumber())"
                              " && newData.child('em').isNumber() && newData.child('em').val() <= now",
-                **{k: {'.validate': 'newData.isString() && newData.val().length <= 400'} for k in ('aula', 'materia', 'fase', 'nome', 'f', 'e', 'r', 'fez', 'g')},   # os textos da pergunta e do caderno (22/12: a Central nova; aula_ao_vivo.TETO)
+                **{k: {'.validate': 'newData.isString() && newData.val().length <= 400'} for k in ('aula', 'materia', 'fase', 'nome', 'p', 'f', 'e', 'r', 'fez', 'g')},   # os textos da pergunta e do caderno (22/12: a Central nova; aula_ao_vivo.TETO)
                 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
                 **{k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('s', 'rodada', 'antes')},
                 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'},
@@ -517,7 +517,7 @@ def presenca():
                 '$id': {
                     '.write': DO_PC, '.validate': '$id.matches(/^[lp]-[0-9]{14}$/)',
                     '$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['faz', 'h'])", 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'}, 'h': TX(5),
-                           **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'f', 'e', 'r', 'fez', 'g')}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
+                           **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'p', 'f', 'e', 'r', 'fez', 'g')}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
                            'c': {'.validate': 'newData.isBoolean()'}, 's': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
                            'desenho': {'nome': TX(60), 'partes': {'$k': {'.validate': N2.replace('$i', '$k') + " && newData.hasChildren(['forma', 'cor', 'pontos'])", 'forma': {'.validate': 'newData.isString() && newData.val().matches(/^(contorno|redondo|circulo|linha)$/)'},
                                        'cor': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{3,10}$/)'}, 'pontos': {'.validate': 'newData.isString() && newData.val().matches(/^[0-9]{1,3},[0-9]{1,3}( [0-9]{1,3},[0-9]{1,3}){1,11}$/)'}, '$outro': {'.validate': False}}}, '$outro': {'.validate': False}},

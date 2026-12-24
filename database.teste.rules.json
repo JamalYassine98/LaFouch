@@ -47,6 +47,9 @@
         "nome": {
           ".validate": "newData.isString() && newData.val().length <= 400"
         },
+        "p": {
+          ".validate": "newData.isString() && newData.val().length <= 400"
+        },
         "f": {
           ".validate": "newData.isString() && newData.val().length <= 400"
         },
@@ -190,6 +193,9 @@
               ".validate": "newData.isString() && newData.val().length <= 400"
             },
             "tinta": {
+              ".validate": "newData.isString() && newData.val().length <= 400"
+            },
+            "p": {
               ".validate": "newData.isString() && newData.val().length <= 400"
             },
             "f": {
