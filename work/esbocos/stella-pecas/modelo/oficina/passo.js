@@ -10,7 +10,7 @@ class Passos {
     this.pe = [1, -1].map(l => ({ l, chao: true, s: 0, dur: .34, ...this.casa(l, 0, 0, 0) }));
   }
   /* o lugar do pé l com o corpo em (u, d), apontando para a, z à frente do descanso */
-  casa(l, u, d, a, z = 0) { const c = this.F.chao, X = l * c[0], Z = c[2] + z, s = Math.sin(a), o = Math.cos(a); return { u: u + X * o - Z * s, d: d + X * s + Z * o, a } }
+  casa(l, u, d, a, z = 0) { const c = this.F.chao, X = l * (c[0] - .016 * (this.junta || 0)), Z = c[2] + z + (this.adiante || 0), s = Math.sin(a), o = Math.cos(a); return { u: u + X * o - Z * s, d: d + X * s + Z * o, a } }
   /* o tornozelo de um pé apoiado em W com a sola inclinada: gira no calcanhar ou na ponta */
   apoia(W, sola) { const [y, z] = this.F.apoio(sola); return { u: W.u - Math.sin(W.a) * z, d: W.d + Math.cos(W.a) * z, y } }
   curva(q, i, t) { const { anda, corre } = this.d; return mistura(le(anda[q][i], t), le(corre[q][i], t), this.w) }
@@ -40,7 +40,7 @@ class Passos {
     const poe = x => { const r1 = F.apoio(x), dy = p.chao ? r1[0] - r0[0] : 0, dz = p.chao ? r1[1] - r0[1] : 0, du = q.u - Math.sin(q.a) * dz - this.u, dd = q.d + Math.cos(q.a) * dz - this.d_; T = [l * (du * o + dd * s - vaivem), F.alto + q.y + dy + desce, -du * s + dd * o]; return Math.hypot(T[0] - H[0], T[1] - H[1], T[2] - H[2]) < this.L - .001 };
     if (!poe(sola) && p.chao && !voa && T[2] < H[2]) { let a = sola, b = sola; while (b > -1.35 && !poe(b)) { a = b; b -= .12 } for (let n = 0; n < 6; n++) { const m = (a + b) / 2; if (poe(m)) b = m; else a = m } sola = b; poe(sola) }   /* a perna de trás não alcança? O calcanhar sobe o que falta, e a ponta fica no mesmo lugar */
     if (p.chao && !voa) { const r1 = F.apoio(sola), dz = r1[1] - r0[1]; p.real = { u: q.u - Math.sin(q.a) * dz, d: q.d + Math.cos(q.a) * dz, y: q.y + r1[0] - r0[0], sola, dedos: q.dedos, a: q.a } }   /* de onde ele vai sair voando */
-    return F.alcanca(T, sola, Math.max(q.dedos, p.chao ? Math.min(.75, -(sola - q.sola * (1 - voa)) * (1 - voa) + q.dedos) : 0), -l * (q.a - this.a), .010 * (this.forca || 0)) }
+    const g = F.alcanca(T, sola, Math.max(q.dedos, p.chao ? Math.min(.75, -(sola - q.sola * (1 - voa)) * (1 - voa) + q.dedos) : 0), -l * (q.a - this.a), .010 * (this.forca || 0)); g.fecha = .075 * (this.junta || 0); return g }
 }
 R.Passos = Passos;
 })(typeof window !== "undefined" ? window : globalThis);

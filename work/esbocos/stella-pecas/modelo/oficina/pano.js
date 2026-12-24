@@ -27,13 +27,14 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
   /* ela anda e a câmera vai junto: o ar passa por ela ao contrário, e quem acelera deixa o pano para trás */
   vento(x, z) { const { v, w, ar } = this, a = x - ar[0], b = z - ar[1]; for (let k = 0; k < this.n; k++) if (w[k]) { v[3 * k] += a; v[3 * k + 2] += b } this.ar = [x, z] }
   passo(dt, freio = this.freia) {
+    const sen = this.senta || 0;   /* sentada, a saia vai com as coxas: dobra na altura do quadril */
     const { p, q, v, w, n, fa, fb, fc, alvo } = this, nf = fa.length, S = Math.max(1, Math.round(dt * 600)), h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, [arx, arz] = this.ar;
     const sx = (at.x - ant.x) / S * (1 - this.sente), sy = (at.y - ant.y) / S * (1 - this.sente);   /* sente: quanto do balanço do corpo sacode o pano; o resto ele acompanha junto (dono 23/12 22:28: "Diminui a sensibilidade da saía") */
     for (let s = 1; s <= S; s++) {
       const f = s / S, c = this.cint = { x: ant.x + (at.x - ant.x) * f, y: ant.y + (at.y - ant.y) * f, z: ant.z + (at.z - ant.z) * f, a: ant.a + (at.a - ant.a) * f, tomba: ant.tomba + (at.tomba - ant.tomba) * f };
       if (sx || sy) for (let k = 0; k < n; k++) if (w[k]) { p[3 * k] += sx; p[3 * k + 1] += sy }
       const d = Math.exp(-freio * h), sa = Math.sin(c.a), ca = Math.cos(c.a), st = Math.sin(c.tomba), ct = Math.cos(c.tomba);
-      for (let k = 0; k < n; k++) { const i = 3 * k, K = KK[k], y1 = alvo[i + 1] * ct - alvo[i + 2] * st, z1 = alvo[i + 1] * st + alvo[i + 2] * ct, m0 = alvo[i] * ca - z1 * sa + c.x, m1 = y1 + c.y, m2 = alvo[i] * sa + z1 * ca + c.z; q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
+      for (let k = 0; k < n; k++) { const i = 3 * k, K = KK[k]; let ay = alvo[i + 1], az = alvo[i + 2]; if (sen) { let g = Math.max(0, Math.min(1, (ay - 100) / 130)); g = sen * g * g * (3 - 2 * g); const gs = Math.sin(g), gc = Math.cos(g), cai = Math.max(0, ay - 330) * Math.max(0, Math.min(1, az / 60 + .5)) * Math.min(1, sen), Y = ay - 174 - cai, meio = az > 0 ? Math.max(0, 1 - (alvo[i] / 90) ** 2) * Math.max(0, Math.min(1, (ay - 230) / 90)) * Math.min(1, sen) * 62 : 0; ay = 174 + Y * gc - az * gs * .82 + cai * 1.25 + meio; az = Y * gs + az * gc }   /* cai: a barra da frente dobra por cima das coxas e fecha entre elas */ const y1 = ay * ct - az * st, z1 = ay * st + az * ct, m0 = alvo[i] * ca - z1 * sa + c.x, m1 = y1 + c.y, m2 = alvo[i] * sa + z1 * ca + c.z; q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
         if (!w[k]) { p[i] = m0; p[i + 1] = m1; p[i + 2] = m2; continue }
         v[i] = (v[i] + (m0 - p[i]) * K * h - arx) * d + arx; v[i + 1] = (v[i + 1] + this.g * h + (m1 - p[i + 1]) * K * h) * d; v[i + 2] = (v[i + 2] + (m2 - p[i + 2]) * K * h - arz) * d + arz; p[i] += v[i] * h; p[i + 1] += v[i + 1] * h; p[i + 2] += v[i + 2] * h }
       for (let k = 0; k < 2; k++) for (let u = 0; u < nf; u++) { const a = fa[u], b = fb[u], i = 3 * a, j = 3 * b, mn = fc[4 * u], mx = fc[4 * u + 1]; let x = p[j] - p[i], y = p[j + 1] - p[i + 1], z = p[j + 2] - p[i + 2]; const l2 = x * x + y * y + z * z; if (l2 >= mn * mn && l2 <= mx * mx) continue; const l = Math.sqrt(l2) || 1e-6, e = l < mn ? l - mn : l - mx, t = e / l / (fc[4 * u + 3] + fc[4 * u + 2] / h / h); x *= t; y *= t; z *= t; p[i] += x * w[a]; p[i + 1] += y * w[a]; p[i + 2] += z * w[a]; p[j] -= x * w[b]; p[j + 1] -= y * w[b]; p[j + 2] -= z * w[b] }
@@ -42,7 +43,7 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
     this.cint = at; this.ant = at;
   }
   bate() {   /* a hitbox de dentro: bolas achatadas [x, y, z, rx, ry, rz, giro] e capsulas [x, y, z, x, y, z, r, r] */
-    const { p, w, n, r } = this, { bolas, caps, pernas } = this.o.corpo(this), sa = Math.sin(this.cint.a), ca = Math.cos(this.cint.a);
+    const { p, w, n, r } = this, { bolas, caps: outras, pernas: retas } = this.o.corpo(this), deitada = this.senta > .5, caps = deitada ? [...outras, ...retas] : outras, pernas = deitada ? [] : retas   /* coxa deitada: o pano sai por cima dela, como em qualquer corpo */, sa = Math.sin(this.cint.a), ca = Math.cos(this.cint.a);
     const O6 = bolas.map(O => [...O.slice(0, 6), Math.sin(O[6]), Math.cos(O[6])]), G = caps.map(g => { const a = [g[3] - g[0], g[4] - g[1], g[5] - g[2]]; const r = Math.max(g[6], g[7]); return [...g, ...a, a[0] * a[0] + a[1] * a[1] + a[2] * a[2], ...[0, 1, 2].flatMap(e => [Math.min(g[e], g[e + 3]) - r, Math.max(g[e], g[e + 3]) + r])] });   /* no fim, a caixa em volta: longe dela nem se faz a conta */
     const Q = pernas.map(g => { const a = [g[3] - g[0], g[4] - g[1], g[5] - g[2]]; return [...g, ...a, a[0] * a[0] + a[1] * a[1] + a[2] * a[2]] });
     for (let k = 0; k < n; k++) { if (!w[k]) continue; const i = 3 * k;

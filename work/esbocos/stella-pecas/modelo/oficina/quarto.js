@@ -1,7 +1,7 @@
 /* O QUARTO DELA (dono 23/12 22:16: "vamos experimentar tudo dentro do quarto dela?"). O quarto é o que já existe (isola/sala.py → quarto_dados.py): a pintura, a câmera medida nela, a hitbox de cada móvel e a luz da janela (isola/luz.py).
    Ela não muda nada: é a mesma da folha cinza, no lugar e no tamanho que a câmera do quarto manda. O chão dela é o chão pintado; o móvel que está entre ela e a câmera passa na frente. Medidas do quarto: x, z no chão; u, v na pintura. */
 (R => {
-const { suave } = R.J3, CAI = .874, RAIO = .062, PASSO = .014;
+const { suave } = R.J3, CAI = .874, RAIO = .062, PASSO = .014, ENCOSTO = [[1012, 764], [1127, 706], [1137, 720], [1106, 860], [1096, 904], [980, 904], [1003, 800]];   /* o encosto da cadeira, na pintura: com ela sentada, só ele passa na frente */
 const entre = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [e, f] = P[j]; if (b > z !== f > z && x < (e - a) * (z - b) / (f - b) + a) c = !c } return c };
 const perto = (P, x, z) => { let m = [9, 0, 0]; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], [e, f] = P[i], u = e - a, v = f - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v))), p = a + u * t, q = b + v * t, d = Math.hypot(x - p, z - q); if (d < m[0]) m = [d, p, q] } return m };
 class Quarto {
@@ -43,7 +43,8 @@ class Quarto {
     k.save(); k.beginPath(); k.rect(vx, vy, vw, vh); d.tapete.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)); k.closePath(); k.clip('evenodd'); k.globalAlpha = .13; k.transform(1, 0, 0, -.8, Q.u, Q.v); k.drawImage(c, -wp / 2, -hp * .95, wp, hp); k.restore();
     for (const p of pes) { const g = k.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(6,8,16,${p.f})`); g.addColorStop(1, 'rgba(6,8,16,0)'); k.save(); k.translate(p.u, p.v); k.scale(1, Q.deita); k.rotate(p.a); k.scale(p.s * Q.m, p.r * Q.m); k.fillStyle = g; k.beginPath(); k.arc(0, 0, 1, 0, 7); k.fill(); k.restore() } }
   /* o que está entre ela e a câmera */
-  frente(k, vis, e, Q, caixa) { const { d } = this, [vx, vy] = vis; k.setTransform(e, 0, 0, e, -vx * e, -vy * e); k.imageSmoothingQuality = e / this.E > .6 ? 'low' : 'medium'; for (const n of ['planta', 'cama', 'mesa', 'cadeira']) if (this.naFrente(n, Q.x, Q.z)) { const [x, y, w, h] = d.moveis[n]; k.drawImage(this.moveis[n], x, y, w, h) }
+  frente(k, vis, e, Q, caixa, quais) {   /* quais: a ordem que a ação pede; sem ela, a câmera decide */
+    const { d } = this, [vx, vy] = vis, encosto = quais && quais.includes('encosto'); k.save(); k.setTransform(e, 0, 0, e, -vx * e, -vy * e); if (encosto) { k.beginPath(); ENCOSTO.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)); k.clip() } k.imageSmoothingQuality = e / this.E > .6 ? 'low' : 'medium'; for (const n of ['planta', 'cama', 'mesa', 'cadeira']) if (quais ? quais.includes(n) || encosto && n === 'cadeira' : this.naFrente(n, Q.x, Q.z)) { const [x, y, w, h] = d.moveis[n]; k.drawImage(this.moveis[n], x, y, w, h) } k.restore(); k.setTransform(e, 0, 0, e, -vx * e, -vy * e);
     if (caixa) { k.lineWidth = 1.6; for (const n in d.pisa) { k.strokeStyle = '#ffb347'; k.fillStyle = 'rgba(255,179,71,.22)'; k.beginPath(); d.pisa[n].forEach((p, i) => { const t = this.tela(p[0], 0, p[1]); i ? k.lineTo(...t) : k.moveTo(...t) }); k.closePath(); k.fill(); k.stroke() } } }
   /* a luz em cima dela, na própria placa: o ar escuro do quarto, o raio da janela onde ele cruza o corpo, e o chão que devolve a cor dele perto dos pés */
   luz(g, programa, vis, Q) {

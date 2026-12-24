@@ -20,7 +20,7 @@ class Montada {
     this.F = new Perna(partes.perna); this.pele_ = tx(partes.pele).x; this.mPe = this.so_.malha({ v: Float32Array.from(vp, x => x / 2e5), n: Float32Array.from(dado(pe.n, Int8Array)), t: tp, o: op, w: Float32Array.from(wp, (x, i) => { const j = i - i % 3; return x / (wp[j] + wp[j + 1] + wp[j + 2]) }), f: dado(pe.f, Uint16Array) }); this.perna_ = {}; for (const l of [1, -1]) { const q = this.F.malha(); this.perna_[l] = { q, m: this.so_.malha(q) } }
     this.passo = { E: null, D: null }; this.pose = { E: null, D: null }; this.corpo = { x: 0, y: 0, a: 0, t: 0, pende: 0 };   /* t: quanto os ombros torcem em cima do quadril; pende: a inclinação para a frente */
   }
-  tem(p) { return !this.so || this.so === p }   /* o encaixador olha uma peça de cada vez */
+  tem(p) { return (!this.so || this.so === p) && !(this.fora && this.fora.includes(p)) }   /* o encaixador olha uma peça de cada vez */
   pt(X, Y, Z, c) { const s = Math.sin(c.a), o = Math.cos(c.a), z = X * s + Z * o; return [(X * o - Z * s) * M + c.x, (ALTO - Y + z * INC) * M + c.y, z * M] }
   /* uma foto da folha: n, presa em (x, y), com a largura vezes lx; z = [no eixo, por ponto para o lado]; s = a elipse [largura, fundura] */
   poe(nome, n, x, y, lx, tam, z, s) { const { g, U, d } = this, f = d[nome], P = this.fo[nome], por = P.length > 1 ? 60 : 1e9, i = Math.floor(n / por), m = n % por; g.bindTexture(g.TEXTURE_2D, P[i].x); g.uniform4f(U.A, 1, 0, x, y); g.uniform2f(U.P, f.x, f.y); g.uniform4f(U.L, f.w, f.h, M / d.PX * tam, lx); g.uniform4f(U.F, m % f.col, Math.floor(m / f.col), f.w / P[i].W, f.h / P[i].H); g.uniform3f(U.z, z[0], z[1], 0); g.uniform4f(U.s, s[0], 0, s[1], 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4) }
