@@ -1,0 +1,397 @@
+{
+ "_materia": "Óptica\n12\n",
+ "_sobre": "Lido em 24/12 nos trechos que a busca devolveu (não as páginas inteiras): National Eye Institute (NIH): Types of Refractive Errors, Refractive Errors, Retinal Detachment; Mayo Clinic: Retinal detachment. A regra de não dar diagnóstico é da loja.",
+ "aula": "os problemas da vista",
+ "livro": "OS PROBLEMAS DA VISTA\nPara ver bem, a luz que entra no olho tem de se juntar certinho no fundo dele, na retina. Quando a forma do olho não deixa, a imagem fica borrada. São quatro problemas comuns, e os óculos corrigem os quatro.\n- MIOPIA: o LONGE fica borrado e o perto fica bom. Costuma começar na infância, entre os seis e os catorze anos. \"Leio o livro bem, mas não enxergo o quadro da escola\": miopia.\n- HIPERMETROPIA: o PERTO custa mais que o longe. Em geral a pessoa já nasce com ela, então aparece também em criança e em gente jovem. \"Minha menina de oito anos vê longe, mas cansa para desenhar\": hipermetropia.\n- ASTIGMATISMO: a imagem sai torta, esticada ou com sombra, de longe E de perto. A frente do olho tem uma curva diferente, e a luz se dobra desigual. Pode vir junto com miopia ou hipermetropia. \"As linhas retas parecem tortas em qualquer distância\": astigmatismo.\n- VISTA CANSADA (presbiopia; em espanhol, vista cansada ou presbicia): o PERTO fica difícil COM A IDADE, por volta dos quarenta e cinco anos. \"Sempre vi bem; fiz cinquenta e agora estico o braço para ler o cardápio\": vista cansada.\nCOMO SEPARAR HIPERMETROPIA DE VISTA CANSADA: as duas atrapalham o perto. Olhe a IDADE e DESDE QUANDO. Desde pequeno, ou em gente jovem: hipermetropia. Apareceu com os anos: vista cansada.\nMÉDICO HOJE: há sinais que não são de óculos e não esperam. Um monte de pontinhos ou fios escuros que aparecem DE REPENTE, clarões de luz, uma sombra ou cortina tapando a vista, perder a visão de repente. Isso pode ser a retina se soltando do lugar: é emergência, mesmo sem dor. A pessoa deve ir ao oftalmologista ou ao pronto-socorro no mesmo dia. \"Do nada surgiu uma cortina preta no canto do olho\": médico hoje.\nO QUE VOCÊ NUNCA FAZ: dizer à pessoa que ela TEM o problema. Você sabe o nome do assunto e explica; quem diz o que ela tem é o exame com o oftalmologista.\nCOMO RESPONDER: primeiro veja se há sinal de repente (médico hoje). Depois: borra de longe, de perto ou nos dois? Se é de perto, olhe a idade.",
+ "pedido": "De qual assunto esta pessoa está falando?\nEm \"escolha\": escreva UMA destas opções, igual está aqui: miopia · hipermetropia · astigmatismo · vista cansada · médico hoje.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "escolha",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "escolha": {
+    "type": "string",
+    "enum": [
+     "miopia",
+     "hipermetropia",
+     "astigmatismo",
+     "vista cansada",
+     "médico hoje"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "sou jovem, enxergo a montanha, mas o caderno embaça",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "nunca usei óculos, mas aos cinquenta e dois a letra miúda sumiu",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "o médico falou que a curva da frente do meu olho é irregular",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "las líneas derechas las veo torcidas, cerca y lejos",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "con los años me quedó corto el brazo para leer el diario",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "depois dos quarenta e cinco o perto ficou difícil",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "me aparecieron de golpe un montón de manchitas que flotan",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "veo los números con una sombra pegada, de cerca y de lejos",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "perto ou longe, enxergo com uma sombrinha em volta",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "para costurar eu enxergo bem, para dirigir não",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "fiz quarenta e oito e agora afasto o celular para ler",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "de repente apareceram muitos pontinhos pretos na minha vista",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "uma sombra escura está tapando metade do que eu vejo",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "desde chica me cuesta enfocar lo que está cerca, tengo veinticinco",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "a professora disse que minha filha de nove anos evita ler porque o perto embaça",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "mi hija no alcanza a ver el pizarrón",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "meu pai enxergava tudo, com a idade começou a pedir ajuda para ler a conta",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "reconheço as pessoas só quando elas chegam perto",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "perdi a visão de um lado hoje cedo, não dói nada",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "não consigo ler o letreiro do ônibus até ele chegar perto",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "no cinema eu preciso sentar nas primeiras fileiras",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "desde la escuela veo mal de lejos",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "estou vendo clarões no canto do olho desde ontem à noite",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "la imagen me sale estirada, no importa si está cerca o lejos",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "os círculos me parecem ovais",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "de niño ya me dolía la cabeza al leer, de lejos nunca tuve problema",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "minha irmã de quinze sempre teve o perto difícil e o longe bom",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "de un momento a otro dejé de ver bien por un ojo",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "desde que nací veo mejor lo lejano que lo cercano",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "envelheci e agora preciso de óculos só para o jornal",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "minha vista entorta as linhas do caderno e também os postes",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "desde los cincuenta ya no leo la etiqueta de cerca",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "meu filho se senta na frente da tv porque de longe não vê",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "do nada, uma chuva de fios escuros começou a passar na minha frente",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "cumplí cuarenta y siete y tengo que alejar el libro",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "meu menino nasceu assim: longe ótimo, perto borrado",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "mi hijo de siete años ve bien de lejos pero le cuesta leer de cerca",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "de lejos veo borroso, de cerca veo perfecto",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "as letras têm uma sombra do lado, de longe e de perto",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "desde esta mañana veo destellos de luz en un ojo",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "aos dezoito anos já preciso afastar o livro, sempre foi assim",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "sempre, desde bebê, o longe foi melhor que o perto para mim",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "parece que desceu uma cortina no meu olho esquerdo",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "siempre vi perfecto, pero con la edad me cuesta el menú",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "o rosto de quem está do outro lado da rua é um borrão",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "el nene de seis años ve el avión en el cielo pero no el dibujo en la hoja",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  },
+  {
+   "frase": "siento que una cortina negra me cubre un costado de la visión",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "me dijeron que mi córnea tiene una forma distinta y veo deformado",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "tudo sai deformado, tanto o celular quanto a rua",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "de perto vejo tudo, mas as placas da rua ficam embaçadas",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "leo el celular sin problema, pero los carteles lejanos no",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "mi abuelo necesita lentes para leer desde que llegó a los cincuenta",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "se me apagó la vista de un ojo de golpe",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "minha mãe tem sessenta e só lê o remédio de braço esticado",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "me estoy poniendo grande y ya no enhebro la aguja",
+   "gabarito": {
+    "escolha": "vista cansada"
+   }
+  },
+  {
+   "frase": "los subtítulos de la tele los veo solo si me acerco",
+   "gabarito": {
+    "escolha": "miopia"
+   }
+  },
+  {
+   "frase": "veo las letras como dobladas a cualquier distancia",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "vejo as coisas meio esticadas em qualquer distância",
+   "gabarito": {
+    "escolha": "astigmatismo"
+   }
+  },
+  {
+   "frase": "veo como relámpagos aunque cierre los ojos, empezó hoy",
+   "gabarito": {
+    "escolha": "médico hoje"
+   }
+  },
+  {
+   "frase": "tenho vinte anos e desde criança ler de perto me cansa, longe vejo bem",
+   "gabarito": {
+    "escolha": "hipermetropia"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 40
+}

@@ -1,0 +1,399 @@
+{
+ "_materia": "Óptica\n12\n",
+ "_sobre": "Lido em 24/12 nos trechos que a busca devolveu (não as páginas inteiras): Cleveland Clinic: How to Read Your Eye Prescription; NCOA: How to Read an Eye Prescription; Even Realities: guia da receita (ESF, CIL, eixo, adição, distância pupilar).",
+ "aula": "a receita dos óculos",
+ "livro": "A RECEITA DOS ÓCULOS\nA receita é uma tabela curta: uma linha para cada olho e uma coluna para cada medida. Cada sigla tem um nome só.\n- OLHO DIREITO: OD. É a sigla do latim, e serve igual em português e em espanhol (ojo derecho).\n- OLHO ESQUERDO: OE em português, OI em espanhol (ojo izquierdo), OS no latim. São a mesma coisa.\n- ESFÉRICO (ESF, SPH, esfera): a força principal da lente, o \"grau\". O sinal diz o assunto: MENOS (−) corrige a dificuldade de longe, a miopia; MAIS (+) corrige a dificuldade de perto, a hipermetropia. \"Primeiro número, menos três\": esférico.\n- CILÍNDRICO (CIL, CYL): quanto da lente corrige o astigmatismo. Coluna vazia ou zerada: não há astigmatismo para corrigir.\n- EIXO (EJE, AXIS): a DIREÇÃO do astigmatismo, um número em graus de ângulo, até 180. Ele não é força: só diz para que lado. Anda sempre junto com o cilíndrico.\n- ADIÇÃO (AD, ADD, adición): a força A MAIS para perto, na parte de baixo da lente de quem precisa de longe e perto nos mesmos óculos. Quase sempre é um número com mais (+).\n- DISTÂNCIA PUPILAR (DP, DNP, PD): a medida entre o centro de uma pupila e o da outra, em milímetros. Serve para centrar a lente no olho.\nO QUE CONFUNDE\n- 180 na coluna do eixo não é um grau enorme: é uma direção.\n- \"Grau\", na conversa, quase sempre é o esférico.\n- Adição não é o grau de longe: é o que se SOMA para ler.\nO QUE VOCÊ NUNCA FAZ: mudar, adivinhar ou completar um número da receita. Número que não dá para ler se confirma com quem a escreveu.\nCOMO RESPONDER: ache a sigla ou o que o número faz (olho, força, astigmatismo, direção, perto, medida em milímetros) e diga o nome.",
+ "pedido": "De qual parte da receita esta pessoa está falando?\nEm \"escolha\": escreva UMA destas opções, igual está aqui: olho direito · olho esquerdo · esférico · cilíndrico · eixo · adição · distância pupilar.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "escolha",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "escolha": {
+    "type": "string",
+    "enum": [
+     "olho direito",
+     "olho esquerdo",
+     "esférico",
+     "cilíndrico",
+     "eixo",
+     "adição",
+     "distância pupilar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el segundo renglón empieza con OI, no entiendo",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "tengo más dos en la primera columna porque veo mal de cerca desde chico",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "por que aparece um número de ângulo junto do cilíndrico?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "el doctor escribió OD arriba de todo, ¿qué es?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "dice cilindro menos uno, ¿qué corrige?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "no papel tem OD e OE, o segundo é de que olho?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "qual coluna mostra quanto eu tenho de astigmatismo?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "minha receita veio de fora e está escrito OS",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "qual é o número que se soma para enxergar de perto na multifocal?",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "que número é esse em milímetros que fala dos dois olhos?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "me asusté: dice EJE 175, ¿tan mal veo?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "la columna CIL está vacía, ¿qué quiere decir?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "está escrito ESF menos dois, o que é isso?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "¿cuál es la fuerza extra que ayuda a leer en los multifocales?",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "DP 60 é o tamanho do quê?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "¿qué significa ADD en la receta de mi mamá?",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "¿cómo se llama la distancia de una pupila a la otra?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "o que é a coluna da esfera?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "ADD só apareceu na receita nova, depois que comecei a usar progressiva",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "o que é CIL menos zero setenta e cinco?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "o que quer dizer OD na primeira linha?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "tem um 180 na receita, meu grau é tudo isso?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "e esse OE embaixo, é o quê?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "mi receta dice adición más uno setenta y cinco",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "¿cuál es el número que corrige el astigmatismo?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "qual número da receita diz o quanto eu sou míope?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "el número con signo menos que corrige mi miopía, ¿cómo se llama?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "¿para qué sirve ese número que llega hasta 180?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "¿qué es la DP que me piden?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "en la fila OD dice menos uno, ¿de qué ojo habla?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "¿OD es el ojo de qué lado?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "o que é DNP?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "PD 62, ¿eso qué mide?",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "o número que mostra a força principal da minha lente é qual?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "el eje cambió de 80 a 85, ¿qué es eso?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "el doctor agregó un número para la parte de abajo del lente",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "tem um OD e depois um monte de número, OD é o quê?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "AXIS 90, o que é?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "¿qué quiere decir OI en la segunda línea?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿qué significa OD en mi receta?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "no fim da receita tem um número a mais só para leitura",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "o que quer dizer adição na minha receita?",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "o que significa a linha OE?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "¿qué es SPH en la receta?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "o que é AD mais dois?",
+   "gabarito": {
+    "escolha": "adição"
+   }
+  },
+  {
+   "frase": "não entendi as letras OD do lado dos números",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "o meu CIL veio zerado, está faltando alguma coisa?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "¿OS es lo mismo que OI?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "ESF más uno y medio, ¿qué significa?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  },
+  {
+   "frase": "la fila que dice OI, ¿a qué ojo corresponde?",
+   "gabarito": {
+    "escolha": "olho esquerdo"
+   }
+  },
+  {
+   "frase": "não sei o que é esse cilindro na receita",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "a linha que começa com OD é de qual lado?",
+   "gabarito": {
+    "escolha": "olho direito"
+   }
+  },
+  {
+   "frase": "a ótica disse que falta a medida para centrar a lente",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "aparece 45 depois do CIL, que medida é essa?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "me falta el dato de cuánto separa un ojo del otro",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "¿qué es el eje noventa?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "¿qué significa CYL en mi receta?",
+   "gabarito": {
+    "escolha": "cilíndrico"
+   }
+  },
+  {
+   "frase": "o número que diz a direção do astigmatismo é qual?",
+   "gabarito": {
+    "escolha": "eixo"
+   }
+  },
+  {
+   "frase": "pediram a medida entre as minhas pupilas",
+   "gabarito": {
+    "escolha": "distância pupilar"
+   }
+  },
+  {
+   "frase": "meu grau principal é menos quatro, em que coluna ele fica?",
+   "gabarito": {
+    "escolha": "esférico"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 41
+}
