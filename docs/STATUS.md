@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: as acoes no quarto (janela, painel, planta, livros, cadeira, cama) | work/esbocos/stella-pecas/modelo/oficina/viva.js |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 22:49 — CLAUDINHO: Stella: seis ações no quarto e ela vivendo sozinha; na Oficina, esperando o dono
 - 23/12 22:33 — CLAUDINHO: Stella: viva dentro do quarto, pontas dos pés, saia mais calma; na Oficina, esperando o dono
 - 23/12 22:19 — CLAUDINHO: Stella: tremor do cabelo parado resolvido
 - 23/12 21:48 — CLAUDINHO: Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 19:45 — CLAUDINHO: Stella: aprovada da cintura para cima (dono 19:43); saia mais firme na Oficina; depois, pernas e pés
 - 23/12 19:36 — CLAUDINHO: Stella: ombros e hitbox de cada fio na Oficina (esperando o olho do dono)
 - 23/12 19:17 — CLAUDINHO: Stella: cabelo colado, ombro e hitbox do cabelo na Oficina (esperando o olho do dono)
-- 23/12 19:10 — CLAUDINHO: Stella: hitbox na forma dela e pose em T na Oficina (esperando o olho do dono)
