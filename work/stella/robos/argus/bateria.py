@@ -66,6 +66,23 @@ def leitura(arq, tarefas=None):
 def passos(arq): return leitura(arq)[0]
 
 
+def por_fala(arq):
+    """os passos que uma fala COMUM do dono gasta nesta conversa: a do meio (a mediana), sem a 1ª — que é o nascer. None = só há o nascer (nada a dizer).
+    (dono 24/12 15:17, work/esbocos/motor-demora: até aqui era a média com o nascer e os trabalhos grandes dentro — previa 73 passos para uma fala que gasta de 1 a 4,
+    e a conversa nascia outra vez logo depois de nascer.) Um passo = uma resposta do motor (o registro repete a mesma em várias linhas: conta uma vez, pelo id)."""
+    import statistics
+    F, vistos = [], set()
+    for l in open(arq, encoding='utf-8', errors='ignore'):
+        try: x = json.loads(l)
+        except ValueError: continue
+        m = x.get('message') if isinstance(x, dict) and not x.get('isSidechain') and not x.get('isMeta') else None
+        if not isinstance(m, dict): continue
+        c = m.get('content')
+        if x.get('type') == 'user' and (isinstance(c, str) or (isinstance(c, list) and any(isinstance(k, dict) and k.get('type') == 'text' for k in c))): F.append(0)
+        elif m.get('usage') and F and m.get('id') not in vistos: vistos.add(m.get('id')); F[-1] += 1
+    return statistics.median(F[1:]) if F[1:] else None
+
+
 def pausa(arq):
     """quanto a conversa ficou PARADA antes da última mensagem do dono (s): a hora dela − a hora da linha anterior. Sem horas = 0."""
     import datetime

@@ -39,10 +39,11 @@ faz('1-hoje', 'HOJE', ('Quando a Stella precisa do motor', 'Medido em 11 convers
     dict(n='Se nasce outra', s='~80 s a mais', cor=VERM, t='Ela nasce com a ordem de procurar na memória antes de responder, até em conversa simples: 16 a 56 passos.', selo='✗ uma correção de frase virou obra: 16 min'),
     dict(n='Ela pensa e responde', s='8 a 21 s', t='A parte que é pensar de verdade. A resposta volta ao chat.'),
 ], [('Conversa que continua', '25 a 38 s'), ('Quando nasce outra', 'cerca de 2 min'), ('O pior caso de hoje', '16 min')])
-faz('2-proposta', 'PROPOSTA', ('O mesmo caminho, sem peça nova:', 'conserto três passos que já existem'), C.VERDE, [
+# 24/12 15:17 — o dono: "concordo com o 1 e 2": o 3º conserto (nascer leve) ficou de fora, porque muda a instrução dela, e o motor de hoje "está perfeito em termos de funcionalidade".
+faz('2-proposta', 'APROVADO', ('Só o 1 e o 2 (24/12 15:17).', 'O jeito de ela pensar não muda.'), C.VERDE, [
     SOBE,
-    dict(n='A pasta já está pronta', s='~1 s', cor=C.VERDE, t='A pasta fica montada. A cada fala troca só o que mudou desde a última vez.', selo='✓ medi na nuvem: de 12,5 s para 0,2 s'),
-    dict(n='A bateria conta certo', cor=C.VERDE, t='Olha só quantos passos uma fala comum gasta, sem contar o nascer. Nasce outra só depois de 1 hora parada ou quando a conversa pesar.', selo='✓ não nasce mais à toa'),
-    dict(n='Se nasce, nasce leve', cor=C.VERDE, t='Conversa: responde primeiro, com a ficha dela e as falas de antes, que já vão junto. Procura só se faltar um fato. Estuda as regras e mexe em código só quando é uma ordem sua.', selo='✓ uma correção sua não vira obra'),
+    dict(n='A pasta já está pronta', s='~1 s', cor=C.VERDE, t='A pasta fica montada. A cada fala troca só o que mudou e limpa o que sobrou.', selo='✓ conserto 1'),
+    dict(n='A bateria conta certo', cor=C.VERDE, t='Olha quantos passos uma fala comum gasta, sem contar o nascer. Nasce outra só depois de 1 hora parada ou quando a conversa pesar.', selo='✓ conserto 2: não nasce mais à toa'),
+    dict(n='Se nasce outra', s='~80 s a mais', t='Igual a hoje: ela procura na memória o que o senhor já decidiu, e só então responde.'),
     dict(n='Ela pensa e responde', s='8 a 21 s', t='Igual a hoje: aqui eu não mexo.'),
-], [('Conversa que continua', '~10 a 25 s'), ('Quando nasce outra', '~30 a 45 s'), ('São estimativas:', 'medir no PC')])
+], [('Conversa que continua', '~10 a 25 s'), ('Depois de 1 h parada', '~1 min e meio'), ('São estimativas:', 'medir no PC')])

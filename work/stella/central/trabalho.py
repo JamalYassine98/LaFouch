@@ -141,7 +141,7 @@ def continua(pasta_sessoes=SESSOES):
     if not arq: return None, 'a conversa de antes não está nesta máquina'
     sys.path.insert(0, casa.robo('argus')); import bateria   # a bateria é do ARGUS (dono 13/12 13:54: só ele e as sessões dele renascem)
     tam = bateria.passos(arq)
-    m = bateria.mede(tam, None, parada=bateria.pausa(arq), faltam=len(tam) / max(1, int(s.get('vezes') or 1)))   # faltam = a média de passos por vez
+    m = bateria.mede(tam, None, parada=bateria.pausa(arq), faltam=bateria.por_fala(arq))   # faltam = os passos de uma fala COMUM (sem o nascer)
     if m and m['renascer']: return None, 'a bateria mandou renascer: ' + m['motivo']
     return s['id'], 'continua (%d vezes nesta conversa)' % int(s.get('vezes') or 1)
 
@@ -165,6 +165,20 @@ def _pasta(p, pasta_sessoes=SESSOES):
     usadas = {e['pasta'] for q, e in _RODANDO.items() if q != p['id']}
     base = os.path.join(pasta_sessoes, p['papel'].lower())
     return next(c for c in [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)] if c not in usadas)
+
+
+def _monta(raiz, pasta, local, de):
+    """A PASTA DO TRABALHO no ramo `local`, a partir de `de`, limpa (o que sobrou da vez anterior sai). A PASTA FICA PRONTA (dono 24/12 15:17: "concordo com
+    o 1 e 2"; work/esbocos/motor-demora): a que já existe só troca o que mudou — até aqui ela era apagada e copiada inteira a cada fala (14 mil arquivos, 2,9 GB: ~16 s
+    antes de a cabeça começar). Só se monta do zero a que não existe ou não serve (uma trava deixada, uma junção pela metade)."""
+    if os.path.exists(os.path.join(pasta, '.git')):
+        meio = _g(pasta, 'rev-parse', '--git-path', 'rebase-merge', '--git-path', 'rebase-apply').stdout.split('\n')
+        if not any(m and os.path.exists(os.path.join(pasta, m)) for m in meio):
+            r = _g(pasta, 'checkout', '-q', '-f', '-B', local, de)
+            if r.returncode == 0 and _g(pasta, 'clean', '-ffdxq').returncode == 0: return r
+    if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
+    _g(raiz, 'worktree', 'prune')
+    return _g(raiz, 'worktree', 'add', '-q', '-f', '-B', local, pasta, de)
 
 
 def valida(p):
@@ -420,9 +434,7 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
     pasta = _pasta(p, pasta_sessoes)
     info = {'id': p['id'], 'papel': p['papel'], 'quem': p.get('quem'), 'commit': p['commit'], 'ramo': ramo(p), 'pedido_em': p.get('em'), 'comeco': _agora(),
             'onde': os.environ.get('STELLA_ONDE') or 'pc', 'argus': [x['id'] for x in P]}   # 'argus' = os pedidos que acordaram juntos
-    if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
-    _g(raiz, 'worktree', 'prune')
-    r = _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, p['commit'])
+    r = _monta(raiz, pasta, 'lf-' + ramo(p), p['commit'])
     if r.returncode: raise ValueError('não montei o commit %s: %s' % (p['commit'][:12], r.stderr[-200:]))
     if not claude:
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
@@ -737,9 +749,7 @@ def resumos(falas):
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
-    pasta = _pasta(p, pasta_sessoes)
-    if os.path.isdir(pasta): _g(raiz, 'worktree', 'remove', '--force', pasta); shutil.rmtree(pasta, ignore_errors=True)
-    _g(raiz, 'worktree', 'prune'); _g(raiz, 'worktree', 'add', '-q', '-f', '-B', 'lf-' + ramo(p), pasta, guardado(raiz, p))
+    pasta = _pasta(p, pasta_sessoes); _monta(raiz, pasta, 'lf-' + ramo(p), guardado(raiz, p))
     _conta(pasta, p, dict(r, estado='erro', motivo='o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)', fim=_agora()))
 
 
