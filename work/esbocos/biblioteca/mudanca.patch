@@ -1,0 +1,306 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index 4b4470730..00e6d3deb 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -80,6 +80,7 @@
+     ['mesa', 'Stella'],
+     ['robo', 'Escritório'],
+     ['central', 'Central Stella'],
++    ['stbib', 'Biblioteca'],
+     ['stbol', 'Boletim'],
+     ['stmat', 'Material de estudo'],
+     ['caso', 'Caso'],
+@@ -97,7 +98,7 @@
+   var AO_ABRIR = {}, AO_SAIR = {};
+   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
+   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
+-  function semBarra(v) { return ['mesa', 'central', 'stbol', 'stmat', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
++  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stbol', 'stmat', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
+   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
+   // Uma lista só, lida pela navegação (99c, nvDesenha)
+   function voltaInicio(v) { return semBarra(v); }
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index 3e5853444..b21e65399 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -55,6 +55,7 @@
+     renderMesa();
+     renderRobo();
+     renderCentral();
++    renderStBib();
+     renderStBol();
+     renderStMat();
+     renderCaso();
+diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
+index 68123f0f1..00f0bd0d4 100644
+--- a/src/familias/stella-agora.js
++++ b/src/familias/stella-agora.js
+@@ -14,7 +14,7 @@
+   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
+   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
+     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
+-  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
++  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
+   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
+   function stCena(st) {
+@@ -40,11 +40,11 @@
+       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + (e.rodada === 2 ? 'com a aula nova' : e.rodada === 1 ? 'antes da aula' : ST_FAZ[f][1]) + '</small></div>' +
+         '<div class="stConta"><span class="ok"><b>' + e.certas + '</b> ' + (e.certas === 1 ? 'certa' : 'certas') + '</span><button type="button" class="mau" data-act="cdErradas"' + (mau ? '' : ' disabled') + '><b>' + mau + '</b> ' + (mau === 1 ? 'errada' : 'erradas') + '</button><span>' + e.feitas + ' de ' + e.total + '</span></div>' +
+         '<span class="stBar"><i class="ok" style="width:' + 100 * e.certas / (e.total || 1) + '%"></i><i class="mau" style="width:' + 100 * mau / (e.total || 1) + '%"></i></span>' +
+-        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdCaderno(st);
++        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdCaderno(cdMesa());
+     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
+-      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(st);
+-    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(st);
+-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(st);
++      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(cdMesa());
++    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(cdMesa());
++    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
+     return h + cdLugares(st);
+   }
+   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
+@@ -66,14 +66,16 @@
+     }
+     if (v.readyState >= 2) troca(); else v.addEventListener('loadeddata', troca, { once: true });
+   }
++  function stPoe(el, h) { if (el._h !== h) { var a = cdPagina(el); el.innerHTML = h; el._h = h; cdPronto(el, a); } }
+   function stDesenha() {
++    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da Biblioteca
+     var z = document.querySelector('#v-central .stTela');
+     if (!z || S.view !== 'central') return;
+     var st = stS(), cena = st.pc === null ? '' : stCena(st);
+     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
+     if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
+     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
+-    [[z.querySelector('.stVidro'), stPainel(st, cena)], [z.querySelector('.stInfo'), stInfo(st, cena)]].concat(CD_GR ? [[CD_GR.corpo, cdCaderno(st)]] : []).forEach(function (x) { var el = x[0]; if (el._h !== x[1]) { var a = cdPagina(el); el.innerHTML = x[1]; el._h = x[1]; cdPronto(el, a); } });
++    stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
+   }
+   // A CANETA ANDA NO TEMPO DELA (dono 22/12 00:32: "ela escreve muito rápido, tem que acompanhar"; antes, 40 ms por letra e o tempo de ler: o
+   // quadro ficava para trás e pulava perguntas). O PC conta quanto ela levou em cada pergunta (s, os segundos medidos) e a página é escrita
+@@ -85,7 +87,7 @@
+     if (ST_VIVO.letra) return;
+     ST_VIVO.letra = setInterval(function () {
+       var e = stS().estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
+-      if (S.view !== 'central') return para();
++      if (S.view !== 'central' && !CD_GR) return para();
+       if (!stFaz(stS())) return stLivre(para);
+       if (!u || !u.pronta) return para();   // sem resposta ainda: a pergunta espera na página
+       var alvo = stAlvo(u), atras = e.pags.length - 1 - e.ix, agora = Date.now();
+@@ -114,7 +116,7 @@
+     if (!d || !d.aula) { stDesenha(); return; }
+     if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; }
+     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
+-    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
++    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.c = String(d.cad || 'Diário'); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
+     if (d.fase === 'fim') { stDesenha(); return; }
+     if (d.fase !== 'pergunta' && d.fase !== 'resposta') { stDesenha(); return; }   // sem pergunta nem resposta (o treino): só a conta
+     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
+@@ -124,12 +126,12 @@
+     stEscreve(); stDesenha();
+   }
+   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
+-  function stPinta() { stDesenha(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
++  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+   // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
+   var ST_CHEGA = {
+     agora: stChegou, controles: stCtlChegou,
+     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
+-    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
++    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); st.indice.forEach(function (x) { x.c = String(x.c || 'Diário'); }); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+     material: function (d) { stS().material = stLista(d); stPinta(); }
+   };
+   function stLiga() {
+diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
+index de671f4fd..f8274767b 100644
+--- a/src/familias/stella-caderno.js
++++ b/src/familias/stella-caderno.js
+@@ -2,7 +2,7 @@
+   // Tudo o que ela escreveu e desenhou, em ordem: as provas, os erros revistos, os desenhos, o descanso — e, no fim, a prova que ela faz AGORA. O que
+   // se mostra é o que ela escreveu: nenhuma frase daqui é nossa. O PC conta o ÍNDICE (escola/caderno: as partes, da mais velha para a mais nova) e as
+   // páginas de cada parte (escola/paginas/<id>); o app busca só a parte que está à vista.
+-  // S.stella.indice = [{id, t: o título, d: quando, n: quantas páginas}] · .pags = {id: [as páginas]} · .ver = a página que o dono olha (null = onde ela está):
++  // S.stella.indice = [{id, c: o caderno dela (a matéria, Desenhos ou Diário: quem diz é o PC), t: o título, d: quando, n: quantas páginas}] · .pags = {id: [as páginas]} · .ver = a página que o dono olha (null = onde ela está):
+   // marcada pelo que ela é, {x: a parte, k: a página dentro dela} ou {e: a prova, k: a pergunta}, nunca pelo número: o caderno cresce e a página fica (dono 24/12 12:03) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
+   // .notas = [{n, v, d, aulas: [[nome, nota, dia]]}] (v null = ainda sem prova) · .material = [{id, t, m, estado: 'ler' | 'folha', diz, regras: [{c:
+   // capítulo} | {t: a regra, x: o que diz}], prova: [as perguntas novas], n}] — tudo contado por work/stella/escola/aula_ao_vivo.conta_tela.
+@@ -50,10 +50,10 @@
+     });
+     return '<svg class="cdDs" viewBox="0 0 300 168" role="img" aria-label="' + esc(D.nome || 'Desenho') + '"><g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82">' + cor + '</g><g fill="none" stroke="#4d4a44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + lapis + '</g></svg>';
+   }
+-  function cdLivro(d, n, i, total, vivo) {   // a página i (de total) à vista; vivo = ela escreve noutra e o dono olha esta
++  function cdLivro(d, n, i, total, vivo, cor) {   // a página i (de total) à vista; vivo = ela escreve noutra e o dono olha esta
+     var b = function (v, t, ok) { return '<button type="button" data-act="cdVira" data-id="' + v + '" aria-label="' + t + '"' + (ok ? '' : ' disabled') + '>' + (v < 0 ? '‹' : '›') + '</button>'; };
+-    return '<div class="cdL"><i class="cdCapa"></i><i class="cdLado"></i><i class="cdFl a"></i><i class="cdFl b"></i>' + cdFolha(d, n) +
+-      '<div class="cdPe">' + b(-1, 'Página anterior', i > 0) + (vivo ? '<button type="button" class="cdVivo" data-act="cdVivo">voltar para agora</button>' : '<button type="button" class="cdIr" data-act="cdIr" aria-label="Ir para outra parte do caderno">' + (d.conta || 'página ' + (i + 1) + ' de ' + total) + ' ⌄</button>') + b(1, 'Próxima página', i < total - 1) + '</div></div>';
++    return '<div class="cdL" style="--capa:' + cor + '"><i class="cdCapa"></i><i class="cdLado"></i><i class="cdFl a"></i><i class="cdFl b"></i>' + cdFolha(d, n) +
++      '<div class="cdPe">' + b(-1, 'Página anterior', d.antes || i > 0) + (vivo ? '<button type="button" class="cdVivo" data-act="cdVivo">voltar para agora</button>' : '<button type="button" class="cdIr" data-act="cdIr" aria-label="Ir para outra parte do caderno">' + (d.conta || 'página ' + (i + 1) + ' de ' + total) + ' ⌄</button>') + b(1, 'Próxima página', d.depois || i < total - 1) + '</div></div>';
+   }
+   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
+   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
+@@ -70,6 +70,25 @@
+     if (v.e) return v.e === cdProvaAgora(st) ? T + v.k : T - 1 + (v.k + 1) / (v.e.pags.length + 1);
+     while (m < I.length && I[m].id !== v.x.id) { de += I[m].n; m++; } return I[m] ? de + v.k : 0;
+   }
++  // A BIBLIOTECA (dono 24/12 12:09: "A bibliotequinha dela, em vários cadernos"): cada caderno é o MESMO estado, só com as partes dele: o índice é o dele, e a
++  // prova e a caneta só aparecem nele quando ela está escrevendo nele. A página que o dono olha (ver) é de cada caderno.
++  var CD_CADS = {}, CD_MESA = null;
++  function cdCad(nome) {
++    var b = stS(), o = CD_CADS[nome]; if (o && Object.getPrototypeOf(o) === b) return o;
++    var meu = function () { return cdOndeEla(b) === nome; }, le = function (f) { return { get: f }; };
++    return (CD_CADS[nome] = Object.create(b, { nome: { value: nome }, ver: { value: null, writable: true },
++      indice: le(function () { return (b.indice || []).filter(function (x) { return x.c === nome; }); }),
++      estudo: le(function () { return meu() ? b.estudo : null; }), mao: le(function () { return meu() ? b.mao : undefined; }),
++      ix: le(function () { var a = meu() && !cdProvaAgora(b) && b.ix !== undefined && cdParte(b, b.ix); return a ? cdConta(this, a) : undefined; }) }));
++  }
++  function cdOndeEla(b) { var e = cdProvaAgora(b), a = e ? null : cdParte(b, cdAgora(b)); return e ? e.c : a ? a.x.c : ''; }   // o caderno em que ela está
++  function cdMesa() { return CD_MESA && CD_MESA.ver && cdCad(CD_MESA.nome) === CD_MESA ? CD_MESA : (CD_MESA = cdCad(cdOndeEla(stS()))); }   // o da Central: o que ela usa agora; o que o dono revisa fica na mesa
++  function cdLonge(st) { return st === CD_MESA && cdOndeEla(stS()) !== st.nome; }   // o dono revisa na mesa um caderno e ela já escreve em outro
++  function cdSt() { return CD_GR && CD_GR.nome ? cdCad(CD_GR.nome) : cdMesa(); }   // o que está à vista
++  function cdNomes(b) { var N = []; (b.indice || []).forEach(function (x) { if (N.indexOf(x.c) < 0) N.push(x.c); }); return N.sort(function (x, y) { var a = CD_ORDEM.indexOf(x), z = CD_ORDEM.indexOf(y); return (a < 0 ? 5.5 : a) - (z < 0 ? 5.5 : z); }); }   // a matéria nova entra antes de Desenhos e Diário
++  var CD_ORDEM = ['Português', 'Espanhol', 'Palavras', 'Óptica', 'Conversa', '', 'Desenhos', 'Diário'];
++  var CD_CAPA = { 'Português': '#7a2f3d', 'Espanhol': '#b06a2c', 'Palavras': '#5d4a80', 'Óptica': '#25527d', 'Conversa': '#2f6650', 'Desenhos': '#a34f5f', 'Diário': '#6d5138' };   // o couro de cada um; a matéria nova pega um dos de reserva
++  function cdCor(n) { var R = ['#3f6f73', '#7b6a2b', '#4c5a78', '#8a4a36'], s = 0; for (var i = 0; i < n.length; i++) s += n.charCodeAt(i); return CD_CAPA[n] || R[s % R.length]; }
+   var CD_BUSCA = {};   // as partes que estão vindo da nuvem: a escuta fecha quando a parte chega inteira
+   function cdBusca(id) {
+     if (CD_BUSCA[id]) return;
+@@ -84,12 +103,12 @@
+   function cdAgora(st) { var T = cdTem(st), e = cdProvaAgora(st); return e ? T + e.ix : Math.min(st.ix === undefined ? T - 1 : st.ix, T - 1); }   // onde a caneta dela está
+   function cdHoje(st) { var a = cdAcha(st, cdAgora(st)); return cdProvaAgora(st) ? null : a && a.p || null; }   // a última página dela, no tempo livre: a cena e a frase da tela saem daqui
+   function cdCaderno(st) {
+-    var v = st.ver, T = cdTem(st), e = cdProvaAgora(st), i = cdOnde(st), total = e ? T + e.ix + 1 : T, vivo = !!v && i !== cdAgora(st) && (!!e || !!v.e || st.mao !== undefined), P = v ? v.e : e, a, d;
++    var v = st.ver, T = cdTem(st), e = cdProvaAgora(st), i = cdOnde(st), total = e ? T + e.ix + 1 : T, vivo = !!v && i !== cdAgora(st) && (!!e || !!v.e || st.mao !== undefined) || !!v && cdLonge(st), P = v ? v.e : e, cor = cdCor(st.nome), a, d;
+     if (total < 1 && !v) return '';
+-    if (P) { a = P.pags[v ? v.k : P.ix]; d = cdDaProva(a, a.i + 1, i, cdNome(P.nome || P.aula)); d.k = P.aula + '.' + a.i; return cdLivro(d, v ? undefined : e.letras, i, total, vivo); }
++    if (P) { a = P.pags[v ? v.k : P.ix]; d = cdDaProva(a, a.i + 1, i, cdNome(P.nome || P.aula)); d.k = P.aula + '.' + a.i; d.antes = v && v.k > 0; d.depois = !!v; return cdLivro(d, v ? undefined : e.letras, i, total, vivo, cor); }
+     a = v ? { x: v.x, k: v.k, p: cdPag(st, v.x, v.k) } : cdAcha(st, i);
+     d = !a.p ? { n: i, topo: 'Abrindo a página…' } : a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t); d.k = a.x.id + '.' + a.k;
+-    return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo);
++    return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo, cor);
+   }
+   function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
+   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
+@@ -110,20 +129,20 @@
+   function cdPagina(el) { var p = el.querySelector('.cdPg'); if (p) p = p.cloneNode(true); return p; }
+   function cdOnde(st) { return st.ver ? cdConta(st, st.ver) : cdAgora(st); }
+   function cdMuda(i) {   // olhar a página i (null = onde ela está)
+-    var st = stS(), T = cdTem(st), e = cdProvaAgora(st); if (i !== null) i = Math.max(0, i);
+-    st.ver = i === null || (i >= cdAgora(st) && (e || st.mao !== undefined || i >= T - 1)) ? null : i >= T ? { e: e, k: i - T } : cdParte(st, i); stDesenha();
++    var st = cdSt(), T = cdTem(st), e = cdProvaAgora(st); if (i !== null) i = Math.max(0, i);
++    st.ver = i === null || (i >= (cdLonge(st) ? T : cdAgora(st)) && (e || st.mao !== undefined || i >= T - 1)) ? null : i >= T ? { e: e, k: i - T } : cdParte(st, i); stDesenha();
+   }
+   function cdPassa(n) {   // a página do lado (1 ou -1); na prova que já passou, as perguntas dela, e nas pontas o guardado ou o agora
+-    var st = stS(), v = st.ver, k = v && v.k + n; if (!v || !v.e || v.e === cdProvaAgora(st)) return cdMuda(cdOnde(st) + n);
++    var st = cdSt(), v = st.ver, k = v && v.k + n; if (!v || !v.e || v.e === cdProvaAgora(st)) return cdMuda(cdOnde(st) + n);
+     if (v.e.pags[k]) { st.ver = { e: v.e, k: k }; stDesenha(); } else cdMuda(k < 0 ? cdTem(st) - 1 : null);
+   }
+   document.addEventListener('DOMContentLoaded', function () {
+     ACT.cdVira = function (v) { cdPassa(+v); };
+     ACT.cdVivo = function () { cdMuda(null); };
+-    ACT.cdGrande = function () {
++    ACT.cdGrande = function (nome) {   // da Central, o que está na mesa; da Biblioteca, o caderno tocado (nome)
+       if (CD_GR) return CD_GR.fecha();
+-      var de = document.querySelector('.stInfo .cdL').getBoundingClientRect(), j = CD_GR = lfJanela({ cls: 'cdGr', aoFechar: function () { CD_GR = null; } }), L;
+-      j.corpo.insertAdjacentHTML('beforebegin', '<button type="button" class="nvVs" data-act="cdGrande" aria-label="Voltar para a Central Stella"><i aria-hidden="true">‹</i>Central Stella</button>'); stDesenha(); L = j.corpo.firstChild;
++      var de = (nome ? document.querySelector('#v-stbib [data-id="' + nome + '"] .bbC') : document.querySelector('.stInfo .cdL')).getBoundingClientRect(), volta = nome ? 'Biblioteca' : 'Central Stella', j = CD_GR = lfJanela({ cls: 'cdGr', aoFechar: function () { CD_GR = null; if (nome) renderStBib(); } }), L; j.nome = nome;
++      j.corpo.insertAdjacentHTML('beforebegin', '<button type="button" class="nvVs" data-act="cdGrande" aria-label="Voltar para a ' + volta + '"><i aria-hidden="true">‹</i>' + volta + '</button>'); stDesenha(); L = j.corpo.firstChild;
+       if (REDUCED || !L) return;
+       j.jn.style.transitionDuration = '0s'; L.style.visibility = 'hidden';   // não sobe de baixo: cresce do lugar em que estava
+       requestAnimationFrame(function () { requestAnimationFrame(function () {
+@@ -132,14 +151,15 @@
+       }); });
+     };
+     ACT.cdIr = function () {   // O ÍNDICE: as partes do caderno, da mais nova para a mais velha (uma prova tem 64 páginas); tocar abre a 1ª página dela
+-      var de = 0, L = (stS().indice || []).map(function (x) { var y = { x: x, i: de }; de += x.n; return y; }).reverse();
++      var de = 0, L = (cdSt().indice || []).map(function (x) { var y = { x: x, i: de }; de += x.n; return y; }).reverse();
+       lfJanela({ titulo: 'Ir para', cls: 'cdIrJn', monta: function (c, api) {
+         api.corpo.innerHTML = '<section class="nvLista">' + L.map(function (y) { return '<button type="button" class="nvL" data-i="' + y.i + '"><span class="nvTx"><b>' + esc(y.x.t) + '</b><small>' + esc(y.x.d) + '</small></span></button>'; }).join('') + '</section>';
+         [].forEach.call(api.corpo.querySelectorAll('.nvL'), function (b) { b.onclick = function () { api.fecha(true); cdMuda(+b.dataset.i); }; });
+       } });
+     };
+     ACT.cdErradas = function () {   // tocar em "erradas": a errada anterior à página que está à vista (depois da primeira, volta à última)
+-      var st = stS(), e = cdProvaAgora(st), T = cdTem(st), i = cdOnde(st); if (!e) return;
++      if (cdSt().nome !== cdOndeEla(stS())) cdMuda(null);   // o da mesa era outro: volta ao que ela usa
++      var st = cdSt(), e = cdProvaAgora(st), T = cdTem(st), i = cdOnde(st); if (!e) return;
+       var M = e.pags.map(function (u, k) { return u.pronta && !u.c && k < e.ix ? T + k : -1; }).filter(function (k) { return k >= 0; }), a = M.filter(function (k) { return k < i; });
+       if (M.length) cdMuda(a.length ? a[a.length - 1] : M[M.length - 1]);
+     };
+@@ -150,10 +170,20 @@
+   // as linhas de lugar embaixo do caderno (›)
+   function cdLugares(st) {
+     var N = (st.notas || []).filter(function (x) { return x.v !== null; }), M = (st.material || []).filter(function (x) { return x.estado === 'ler'; }).length;
+-    var L = [['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : 'Nada para ler agora', M]];
++    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : 'Nada para ler agora', M]];
+     return '<section class="nvLista cdLug">' + L.map(function (x) { return '<button type="button" class="nvL" data-act="view" data-id="' + x[0] + '"><span class="nvTx"><b>' + x[1] + '</b><small' + (x[3] ? ' class="cdAv"' : '') + '>' + x[2] + '</small></span><i aria-hidden="true">›</i></button>'; }).join('') + '</section>';
+   }
+   function cdTopo(t, s) { return '<div class="top"><div><h1>' + t + '</h1><p class="saNums">' + s + '</p></div></div>'; }
++  // A BIBLIOTECA: a estante com os cadernos dela. O que ela usa agora tem a fita à vista; a grossura é a das páginas. Tocar abre o caderno grande
++  function renderStBib() {
++    var el = $('v-stbib'); if (!el || S.view !== 'stbib') return;
++    var st = stS(), N = cdNomes(st), ela = st.pc ? cdOndeEla(st) : '', fila = [], h;
++    for (var i = 0; i < N.length; i += 3) fila.push(N.slice(i, i + 3));
++    h = cdTopo('Biblioteca', 'os cadernos da Stella') + (!N.length ? lfVazioHtml(ICO_D.notif, 'Ainda sem caderno', 'Eles aparecem quando a Stella estudar.') : '<section class="bbEst">' + fila.map(function (F) {
++      return '<div class="bbPr">' + F.map(function (n) { var p = cdTem(cdCad(n)), agora = n === ela;
++        return '<button type="button" class="bbL" data-act="cdGrande" data-id="' + esc(n) + '" style="--capa:' + cdCor(n) + ';--g:' + Math.max(3, Math.min(12, Math.round(p / 60) + 3)) + 'px"><span class="bbC">' + (agora ? '<i class="bbF"></i>' : '') + '<b>' + esc(n) + '</b></span><small' + (agora ? ' class="cdAv"' : '') + '>' + (agora ? 'usando agora' : p.toLocaleString('pt-BR') + (p === 1 ? ' página' : ' páginas')) + '</small></button>'; }).join('') + '</div>'; }).join('') + '</section>');
++    if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; }
++  }
+   // BOLETIM: todas as matérias; a nota é a da ÚLTIMA prova, com o dia. Tocar abre as aulas ali mesmo (⌄)
+   function renderStBol() {
+     var el = $('v-stbol'); if (!el || S.view !== 'stbol') return;
+diff --git a/www/index.html b/www/index.html
+index 940c6d086..3344d3022 100644
+--- a/www/index.html
++++ b/www/index.html
+@@ -156,6 +156,7 @@
+   <div id="v-mesa" class="view" hidden></div>
+   <div id="v-robo" class="view" hidden></div>
+   <div id="v-central" class="view" hidden></div>
++  <div id="v-stbib" class="view" hidden></div>
+   <div id="v-stbol" class="view" hidden></div>
+   <div id="v-stmat" class="view" hidden></div>
+   <div id="v-caso" class="view" hidden></div>
+diff --git a/www/style.css b/www/style.css
+index 6db57c425..51698a8f9 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3145,13 +3145,13 @@ p.cpE{margin:0 0 8px;font-size:14px}
+ 
+ /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
+    laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
+-html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
+-html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbol] body body,html[data-view=stmat] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
++html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
++html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbib] body body,html[data-view=stbol] body body,html[data-view=stmat] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body{background:var(--bg)}
+ /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
+ html.semBarra .top.logo-top,html.semBarra #mainnav{display:none}
+ html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima da cena (o globo e a mesa da Stella são uma camada só embaixo) */   /* a lista é semBarra() (40-formatos-venda) */
+ html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
+-html[data-view=central],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
++html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stmat],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
+ .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
+ .ctLados{display:flex;gap:8px;margin:16px 0 8px}
+ /* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
+@@ -3505,7 +3505,7 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .stBar{display:flex;height:3px;margin:8px 0 0;background:var(--line);border-radius:2px;overflow:hidden}.stBar i{display:block;height:100%}.stBar .ok{background:var(--ok)}.stBar .mau{background:var(--bad)}
+ .stAntes{margin:8px 0 0;font-size:13.5px;line-height:20px;color:var(--mute)}
+ .cdL{position:relative;margin:16px 4px 24px;height:clamp(224px,calc(100dvh - 582px),420px);display:flex;perspective:1500px;touch-action:pan-y}
+-.cdCapa{position:absolute;inset:-4px -6px -8px;border-radius:7px 10px 10px 7px;background:linear-gradient(160deg,#7a5636,#4b321e);box-shadow:0 14px 34px rgba(0,0,0,.55)}
++.cdCapa{position:absolute;inset:-4px -6px -8px;border-radius:7px 10px 10px 7px;background:linear-gradient(160deg,transparent 20%,rgba(0,0,0,.42)),var(--capa,#6d5138);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .cdLado{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#d8c9a6,#efe3c6 55%,#a8956d);border-radius:4px 0 0 4px}
+ .cdFl,.cdPg{border-radius:1px 7px 7px 1px}.cdFl{position:absolute;left:14px;right:0;top:0;bottom:0;background:#dccfae;border-right:1px solid #b7a67f;border-bottom:1px solid #b7a67f}.cdFl.a{transform:translate(3px,4px)}.cdFl.b{transform:translate(1.5px,2px)}
+ .cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 29px,rgba(92,112,150,.15) 29px 30px),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden}.cdIn{visibility:hidden}
+@@ -3522,6 +3522,14 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .cdCt{font:700 calc(24px*var(--k,1))/calc(26px*var(--k,1)) "Tinta da Stella",cursive;color:#17633b;padding-top:8px}
+ .stPonta{position:absolute;margin-top:4px;width:3px;height:18px;margin-left:2px;border-radius:2px;background:#94683a;transform:rotate(24deg)}
+ .cdLug .nvL{min-height:56px;padding:8px 0}.cdAv{color:var(--accent)!important}
++.bbEst{margin-top:24px}.bbPr{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:0 0 60px 12px;margin-bottom:8px}
++.bbPr::after{content:"";position:absolute;left:-4px;right:-4px;bottom:44px;height:16px;border-radius:2px;background:linear-gradient(#8d6440 0 2px,#6b4729 3px 9px,#3a2514);box-shadow:0 12px 20px -6px rgba(0,0,0,.7)}
++.bbL{position:relative;z-index:1;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.bbL:active .bbC{transform:translateY(-6px)}
++.bbC{position:relative;display:flex;align-items:flex-start;justify-content:center;aspect-ratio:148/210;margin-right:12px;padding:26% 5px 0 16px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.38) 0 1px,rgba(255,255,255,.1) 2px,rgba(0,0,0,.04) 9px,rgba(0,0,0,.34) 11px,transparent 15px),linear-gradient(155deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3)),var(--capa);transition:transform .2s}
++.bbC::before{content:"";position:absolute;left:100%;top:3px;bottom:2px;width:var(--g);border-radius:0 2px 2px 0;background:repeating-linear-gradient(90deg,#efe3c6 0 1px,#c9b88f 1px 2px)}
++.bbC b{width:100%;padding:6px 0;border-radius:2px;background:#f1e6cb;box-shadow:0 1px 3px rgba(0,0,0,.4);font:700 15.5px/20px "Tinta da Stella",cursive;color:#1d2b57;text-align:center}
++.bbF{position:absolute;right:14%;top:-6px;width:10px;height:34%;background:#e6b84d;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);box-shadow:0 0 8px rgba(230,184,77,.6)}.bbF+b{margin-top:14px}
++.bbL small{position:absolute;left:0;right:12px;top:calc(100% + 24px);font-size:12.5px;line-height:20px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+ .cdMt{border-bottom:1px solid var(--line)}.cdMt summary,.cdMt.vz{display:flex;align-items:center;gap:12px;min-height:56px;list-style:none;cursor:pointer}.cdMt summary::-webkit-details-marker{display:none}
+ .cdMt summary>span:first-child,.cdMt.vz span{flex:1;min-width:0;font-size:16px}.cdMt .dbSt{flex:none;margin:0}.cdMt em{display:block;font-style:normal;font-size:13px;line-height:18px;color:var(--mute)}.cdMt small{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}.cdMt summary b{min-width:40px;text-align:right;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}.cdMt .ok{color:var(--ok)}.cdMt .mau{color:var(--warn)}.cdMt.vz{cursor:default}.cdMt.vz span{color:var(--mute)}
+ .cdMt>div{display:flex;align-items:baseline;gap:12px;padding:8px 32px 8px 16px}.cdMt>div span{flex:1;min-width:0;font-size:14.5px;line-height:20px;color:var(--mute)}.cdMt>div b{min-width:40px;text-align:right;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.cdMt[open]{padding-bottom:8px}
