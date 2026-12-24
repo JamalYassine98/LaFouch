@@ -1,0 +1,394 @@
+{
+ "_sobre": "Lido em 24/12 pela ferramenta que abre a página e devolve um resumo dela (não o texto inteiro): Universidad de Piura, Castellano Actual, \"Una reflexión sobre los actos de habla indirectos\" (o pedido que não tem forma de pedido, usado por cortesia, e que se entende pela situação); Toda Matéria, \"Ironia\" (palavras com o sentido oposto ao que se quer dizer; reconhece-se comparando a frase com a situação). As cenas da prova são inventadas.",
+ "aula": "ler nas entrelinhas",
+ "livro": "LER NAS ENTRELINHAS\nÀs vezes a pessoa diz uma coisa e quer dizer outra. Ler nas entrelinhas é descobrir o que ela QUIS dizer, juntando a frase com a SITUAÇÃO. São cinco casos.\n- IRONIA: a pessoa diz o CONTRÁRIO do que pensa, quase sempre para reclamar ou brincar. O sinal: um elogio num momento ruim. O pneu furou na estrada e ele diz \"Que viagem perfeita!\". Quis dizer: a viagem está péssima.\n- PEDIDO INDIRETO: a pessoa não pede; conta um problema ou faz uma pergunta, e espera que alguém ajude. É um jeito educado. O sinal: há algo que quem ouve pode fazer. \"Que calor nesta sala\", diz ela, olhando para a janela fechada. Quis dizer: abra a janela, por favor.\n- QUEIXA DISFARÇADA: a pessoa exagera ou brinca para mostrar que algo a incomoda. O sinal: algo demora, falta ou se repete, e a frase, ao pé da letra, seria absurda. \"Já criei raiz nesta cadeira\", diz quem espera há muito tempo. Quis dizer: estão demorando.\n- RECUSA EDUCADA: em vez de dizer \"não\", a pessoa dá um motivo. O sinal: alguém convidou ou ofereceu, e a resposta é um impedimento. \"Quer ir à praia?\" \"Estou com febre.\" Quis dizer: não vou. Também se foge da opinião ruim elogiando outra coisa: \"Gostou do filme?\" \"A pipoca estava boa.\" Quis dizer: do filme, não gostei.\n- AO PÉ DA LETRA: a pessoa quis dizer só o que disse. O sinal: a frase COMBINA com a situação. Ganhou o prêmio e gritou \"Que alegria!\": é alegria mesmo.\nCOMO NÃO ERRAR\n1. A mesma frase muda com a cena. \"Que alegria!\" com o prêmio na mão é sincero; com o carro batido, é ironia. Olhe o que aconteceu antes da fala.\n2. Não veja ironia em tudo. Se a cena é boa e a frase é boa, ou se é só uma pergunta de informação, fique com o que foi dito.\n3. Não fique preso às palavras. No pedido \"que calor nesta sala\", o assunto não é a temperatura: é a janela.\n4. Não invente outra história. O sentido escondido nasce da cena; se nada na cena fala daquilo, está errado.\nA ORDEM DE PENSAR\nPrimeiro: o que está acontecendo? Depois: a frase combina com a cena? Se combina, é ao pé da letra. Se é um elogio que não combina, é ironia: vire ao contrário. Se é um exagero absurdo, é queixa: ache o que incomoda. Se conta um problema a quem pode ajudar, é pedido. Se responde a um convite com um impedimento, é recusa.",
+ "pedido": "Leia a cena. O que a pessoa quis dizer com a fala entre aspas?\nEm \"quis_dizer\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quis_dizer",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quis_dizer": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Con el primer vientito, el paraguas se dio vuelta. Olga dijo: \"Fuertísimo, el paraguas.\"\n1) el paraguas no aguanta ni un poco de viento\n2) quiere regalarle el paraguas a alguien\n3) el paraguas resiste cualquier viento",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Un cliente muestra el recibo y dice: \"Ayer pagué la última cuota.\"\n1) ya pagó todo y no debe ninguna cuota más\n2) quiere pagar en más cuotas\n3) quiere que le devuelvan el dinero",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Choveu o dia inteiro na única folga da Carla. Ela olhou pela janela e suspirou: \"Que sorte a minha.\"\n1) ela se sente uma pessoa de sorte\n2) ela gosta de folgar em dia de chuva\n3) ela lamenta a chuva na folga",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "O caderno estava cheio de garranchos. O professor disse: \"Que letra linda, quase dá para ler.\"\n1) a letra está difícil de entender\n2) a letra dele é a mais bonita da turma\n3) o aluno escreveu um texto curto demais",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Raquel abrió la caja, abrazó a su marido y dijo: \"¡Es justo lo que quería!\"\n1) el regalo le gustó de verdad\n2) el regalo la decepcionó\n3) quiere cambiar el regalo por otro",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "A avó diz à neta, que nunca liga: \"O telefone desta casa deve estar quebrado, faz um mês que não toca.\"\n1) ela sente falta das ligações da neta\n2) ela precisa de um técnico para o telefone\n3) ela quer comprar um telefone novo",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "El jefe entra a la oficina con las persianas bajas y todo a oscuras: \"¿Son murciélagos ustedes?\"\n1) teme que haya animales en la oficina\n2) quiere que todos se vayan a su casa\n3) quiere que dejen entrar la luz",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "La sopa llegó helada. La clienta probó una cucharada y dijo: \"Por lo menos no me quemé la lengua.\"\n1) se quemó con la primera cucharada de sopa\n2) se queja de que la sopa está fría\n3) agradece que le sirvieran la sopa helada",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Tu compañero mira tu plato de papas fritas y dice: \"Uy, qué buena pinta tienen.\"\n1) quiere que comas más despacio\n2) te avisa que las papas están crudas\n3) quiere que le convides",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Una turista pregunta en la recepción del hotel: \"¿A qué hora sirven el desayuno?\"\n1) quiere que le cambien la habitación\n2) quiere saber el horario del desayuno\n3) se queja de que el desayuno es malo",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Sol, mar calmo e água de coco. A Rita respirou fundo e disse: \"Que dia maravilhoso!\"\n1) ela está aproveitando muito o dia de praia\n2) ela preferia ter ficado em casa\n3) ela está irritada com o calor da praia",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "O mecânico limpou as mãos, entregou a chave e disse: \"Está pronto, pode levar.\"\n1) ele está com pressa de fechar a oficina\n2) o carro não tem mais conserto\n3) o carro está consertado e o dono pode levar",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "O aluno tirou dez. A professora deu um abraço nele e disse: \"Você arrasou!\"\n1) ela está zombando da nota do aluno\n2) ela está feliz com a nota do aluno\n3) ela acha que o aluno estragou a prova",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Se cortó la luz justo en el último minuto del partido. El tío dijo: \"Qué oportuno.\"\n1) a él le vino bien el corte de luz\n2) quiere saber a qué hora es el partido\n3) la luz se cortó en el peor momento",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "\"Mais um pedaço de torta?\" A visita põe a mão na barriga: \"Nossa, não cabe mais nem um grão de arroz.\"\n1) ela está satisfeita e não quer mais torta\n2) ela quer um pedaço de torta maior\n3) ela prefere comer arroz com feijão",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Um cliente leu o horário na porta e disse: \"Fecha às seis? Então venho às cinco.\"\n1) ele desistiu de voltar nesse dia\n2) ele pretende voltar antes de fechar\n3) ele está reclamando do horário da loja",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "El pedido lleva dos horas de atraso. La clienta escribe: \"¿Lo están trayendo a pie?\"\n1) quiere ir caminando a buscar el pedido\n2) se queja de que el pedido demora demasiado\n3) quiere saber cómo se llama el repartidor",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "O colar está na vitrine trancada. A cliente pergunta: \"Dá para ver mais de perto?\"\n1) ela pede que tirem o colar da vitrine\n2) ela pede um colar de tamanho maior\n3) ela pergunta se a própria vista está boa",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "El guía del museo señaló un cartel y dijo al grupo: \"Aquí no se pueden sacar fotos.\"\n1) le robaron la cámara en el museo\n2) quiere que el grupo le saque una foto\n3) en ese lugar está prohibido sacar fotos",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "O celular novo pifou no segundo dia. O dono mostrou ao amigo: \"Coisa de primeira, viu?\"\n1) ele foi o primeiro a comprar esse modelo\n2) ele está decepcionado com a qualidade do celular\n3) o celular é excelente e vale a pena",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "O vizinho ligou o som alto à meia-noite, de novo. A mulher disse ao marido: \"Que amor de vizinho.\"\n1) ela quer convidar o vizinho para uma festa\n2) ela está incomodada com o barulho do vizinho\n3) ela gosta muito do vizinho",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "La vecina toca el timbre con una taza vacía: \"Me puse a hacer un bizcochuelo y me quedé sin azúcar.\"\n1) quiere que le den un poco de azúcar para la masa\n2) invita a comer bizcochuelo en su casa\n3) viene a devolver una taza prestada",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "La pared quedó llena de manchas. El dueño miró al pintor y dijo: \"Una obra de arte, de verdad.\"\n1) le encantó cómo quedó la pared\n2) quiere colgar un cuadro en la pared\n3) la pared quedó mal pintada",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "O vendedor insiste num relógio enorme. O cliente diz: \"Bonito ele é... mas o meu pulso é fininho.\"\n1) ele quer um relógio maior que esse\n2) ele não quer o relógio, grande demais para ele\n3) ele vai levar o relógio para usar hoje",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Na mesa do almoço, o avô diz ao neto: \"Essa salada parece boa, mas está tão longe de mim.\"\n1) ele quer que o neto passe a salada\n2) ele não quer comer salada\n3) ele acha a mesa bonita demais para a salada",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Le ofrecen a Martín un puesto en otra ciudad. Él dice: \"Mis hijos recién empezaron la escuela aquí.\"\n1) no quiere mudarse, por la escuela de sus hijos\n2) quiere empezar mañana en el puesto nuevo\n3) busca un maestro para sus hijos",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Depois de uma hora na fila, o homem falou para a mulher: \"Nossa, que rapidez, hein?\"\n1) ele gostou da rapidez do atendimento\n2) ele está reclamando da demora na fila\n3) ele quer saber a que horas fecha",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "O bolo saiu preto do forno. A irmã olhou e comentou: \"Parabéns, chef, que beleza.\"\n1) ela achou o bolo muito bonito\n2) ela quer aprender a receita do bolo\n3) o bolo queimou e ficou feio",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Vas a la cocina. Tu hermano, tirado en el sofá, te dice: \"Ya que estás de pie... hay jugo en la heladera.\"\n1) quiere que le lleves un vaso de jugo al sofá\n2) quiere que te sientes a descansar\n3) te avisa que el jugo está vencido",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "La panadera le dice a un cliente: \"De ese pan ya no queda; mañana horneo más.\"\n1) ese pan no se va a hacer nunca más\n2) hoy ya no hay de ese pan, pero mañana sí\n3) está enojada con el cliente",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "\"¿Te quedas a cenar?\" La amiga mira la hora: \"Uy, mi último colectivo pasa en diez minutos.\"\n1) quiere cenar arriba del colectivo\n2) no puede quedarse a cenar\n3) está esperando a alguien que viene en colectivo",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "O colega fala sem parar há meia hora na reunião. O chefe olha o relógio: \"O tempo voa, não é?\"\n1) ele acabou de ganhar um relógio e quer mostrar\n2) ele quer que o colega fale mais um pouco\n3) ele quer que o colega termine",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "\"¿Qué tal mi poema?\" El primo duda un rato y dice: \"Mira... la hoja es muy linda.\"\n1) quiere saber dónde compró la hoja\n2) le pareció un poema excelente\n3) el poema no le gustó",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Um turista para o guarda na rua: \"O senhor sabe me dizer onde fica a rodoviária?\"\n1) ele quer que o guarda carregue as malas\n2) ele duvida que o guarda conheça a cidade\n3) ele quer saber o caminho da rodoviária",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "A Teresa provou o casaco, sorriu para o espelho e disse à filha: \"Ficou perfeito, vou levar.\"\n1) ela gostou do casaco e vai comprar\n2) ela quer pensar melhor antes de comprar\n3) ela achou o casaco feio",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "La vendedora muestra un anillo enorme. La clienta dice: \"Yo soy más de cosas chiquitas.\"\n1) pide el anillo más grande de la tienda\n2) prefiere un anillo más discreto\n3) cuenta que es baja de estatura",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "El médico miró la radiografía del brazo y dijo: \"No hay ningún hueso roto.\"\n1) el paciente se rompió el brazo\n2) la radiografía salió borrosa\n3) los huesos del brazo están enteros",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "El nieto no suelta el celular en toda la comida. La abuela dice: \"Qué linda charla estamos teniendo.\"\n1) quiere que el nieto le preste el celular\n2) está contenta con la conversación\n3) le molesta que el nieto no converse",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "En la fila del cajero, una señora con bastón le dice al de adelante: \"Estar parada tanto rato me mata.\"\n1) quiere que le enseñen a usar el cajero\n2) le gustaría que la dejaran pasar\n3) quiere que le compren un bastón nuevo",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El mapa del teléfono los hizo dar tres vueltas a la misma plaza. El chofer dijo: \"Este aparato es un genio.\"\n1) el aparato los está guiando mal\n2) confía mucho en el aparato\n3) le gusta dar vueltas por la plaza",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "A louça de três dias está na pia. A mãe pergunta ao filho: \"Será que ela se lava sozinha?\"\n1) ela não sabe como se lava a louça\n2) ela quer que o filho lave a louça\n3) ela quer comprar pratos novos",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Un cliente se prueba unos lentes, mira alrededor y dice: \"No veo ningún espejo por acá.\"\n1) quiere un espejo para verse con los lentes\n2) los lentes no le sirven para ver de lejos\n3) quiere comprar un espejo para su casa",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "No ônibus lotado, a grávida diz ao passageiro sentado: \"Minhas pernas não aguentam mais.\"\n1) ela pede o lugar para se sentar\n2) ela pergunta se falta muito para chegar\n3) ela quer descer e seguir a pé",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "La pasajera le dice al taxista: \"Mi vuelo sale en una hora y todavía estamos lejos.\"\n1) quiere pasear por la ciudad\n2) quiere que el taxista vaya más rápido\n3) quiere que la lleve de vuelta a casa",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Na terceira ligação da semana sobre o mesmo problema, a mulher diz: \"Já sei cantar até a musiquinha da espera.\"\n1) ela ligou para elogiar a música da espera\n2) ela quer saber quem canta a música da espera\n3) ela está cansada de ligar sem resolver",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Carregado de malas diante da porta fechada, o rapaz diz a quem está ao lado: \"Estou sem mão nenhuma.\"\n1) ele quer vender uma das malas\n2) ele gostaria que alguém abrisse a porta\n3) ele machucou as duas mãos",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "El amigo prometió la torta y las bebidas, y llegó sin nada. La dueña de la fiesta dijo: \"Contigo no falta nada.\"\n1) el amigo llevó más de lo que prometió\n2) el amigo no cumplió lo que prometió\n3) ella no quería torta ni bebidas",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Hay una gotera en el techo desde hace un mes. El inquilino le dice al dueño: \"Ya me puedo bañar en la sala.\"\n1) reclama que arreglen la gotera\n2) le gusta bañarse en la sala de la casa\n3) pide permiso para poner otra ducha",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Un amigo habla a los gritos. El papá señala la cuna: \"Se durmió recién, después de dos horas.\"\n1) quiere que el amigo cargue al bebé\n2) pide que el amigo hable más bajo\n3) cuenta que él tiene ganas de dormir",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Había ropa tirada por toda la pieza. La madre le dijo al hijo: \"Qué ordenado me saliste.\"\n1) le molesta el desorden que dejó su hijo\n2) quiere regalarle ropa nueva al hijo\n3) está orgullosa del orden de su hijo",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "Ao telefone, o filho diz: \"Pai, o último ônibus é às dez, e a festa só acaba à meia-noite.\"\n1) ele quer saber o preço da passagem de ônibus\n2) ele quer que o pai vá buscá-lo\n3) ele quer que a festa mude de dia",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "Convidado para jogar bola no domingo, o Edu respondeu: \"Domingo é o aniversário da minha filha.\"\n1) ele não vai jogar, porque tem a festa da filha\n2) ele quer que a filha jogue também\n3) ele prefere jogar bola num campo maior",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "A colega sobe a escada com uma pilha de caixas, olha para você e diz: \"Essas caixas não acabam nunca...\"\n1) ela queria ter mais caixas para levar\n2) ela esqueceu quantas caixas havia\n3) ela gostaria de uma ajuda",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Com a receita do remédio na mão, a mãe pergunta ao filho: \"Você vai passar perto da farmácia?\"\n1) ela acha que o filho está doente\n2) ela quer saber onde fica a farmácia\n3) ela quer que ele compre o remédio",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "O amigo pede dinheiro emprestado. A Flávia responde: \"Este mês eu mesma estou contando moeda.\"\n1) ela coleciona moedas antigas\n2) ela não pode emprestar, porque está sem dinheiro\n3) ela vai emprestar, mas tudo em moedas",
+   "gabarito": {
+    "quis_dizer": "2"
+   }
+  },
+  {
+   "frase": "O rapaz chegou às dez para uma reunião das oito. A chefe disse: \"Que bom que você madrugou.\"\n1) ele chegou muito atrasado para a reunião\n2) ele chegou cedo demais\n3) ele deveria dormir mais horas",
+   "gabarito": {
+    "quis_dizer": "1"
+   }
+  },
+  {
+   "frase": "A vendedora pergunta: \"Posso embrulhar?\" O senhor diz: \"Vou dar mais uma voltinha antes.\"\n1) ele pede que levem o pacote até o carro\n2) ele quer um embrulho mais caprichado\n3) ele ainda não decidiu comprar",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "Frente a la heladería, el nene le dice a la tía: \"Hoy es un día para helado, ¿no?\"\n1) quiere saber qué día de la semana es\n2) quiere volver a casa porque hace calor\n3) quiere que la tía le compre un helado",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "\"¿Vienes al cine esta noche?\" Leo contesta: \"Mañana tengo el examen más difícil del año.\"\n1) quiere ver una película difícil de entender\n2) quiere que el cine sea mañana a la noche\n3) no va al cine, porque tiene que estudiar",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  },
+  {
+   "frase": "A visita esfrega os braços e diz à dona da casa: \"Aqui dentro está mais gelado que lá fora.\"\n1) ela veio de um lugar muito quente\n2) ela quer beber alguma coisa gelada\n3) ela gostaria que esquentassem a sala",
+   "gabarito": {
+    "quis_dizer": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 67
+}

@@ -1,0 +1,448 @@
+{
+ "_sobre": "Listas escritas pelo professor, de memória. A busca de 24/12 devolveu só títulos e endereços, sem o texto das páginas: nada foi lido por dentro. Listas achadas que tratam do assunto, por conferir: InfoEscola, \"Vocábulos que apresentam variação no gênero\"; Prepara Enem, \"Heterogenéricos e heterotônicos em Espanhol\"; Só Espanhol, \"Substantivos\". Ficaram de fora os nomes que aceitam dois gêneros em espanhol (lente, armazón, mar, azúcar, sartén, maratón, radio).",
+ "aula": "o gênero que muda",
+ "livro": "O GÊNERO QUE MUDA\nTodo nome de coisa é masculino (o, el) ou feminino (a, la). Quase sempre o gênero é igual nas duas línguas: \"a porta\", \"la puerta\". Mas alguns nomes trocam. Quem copia o artigo da outra língua erra.\n1. FEMININO EM PORTUGUÊS, MASCULINO EM ESPANHOL (a → el)\n- Quase tudo o que termina em -agem: em espanhol é -aje e masculino. \"A coragem\", \"el coraje\". Assim também: viagem, mensagem, garagem, passagem, paisagem, massagem, bagagem (el equipaje).\n- Os dias de segunda a sexta: \"a sexta\", \"el viernes\". (Sábado e domingo são masculinos nas duas.)\n- a ponte, el puente · a árvore, el árbol · a cor, el color · a dor, el dolor · a equipe, el equipo · a análise, el análisis · a estante, el estante · a estreia, el estreno\n2. MASCULINO EM PORTUGUÊS, FEMININO EM ESPANHOL (o → la)\n- o leite, la leche · o sal, la sal · o mel, la miel · o nariz, la nariz · o sangue, la sangre · o riso, la risa · o costume, la costumbre · o sinal, la señal · o creme, la crema · o alarme, la alarma · o protesto, la protesta · o pesadelo, la pesadilla\n- As letras: \"o jota\", \"la jota\".\n3. OS QUE NÃO MUDAM, MAS ASSUSTAM\n- Masculinos nas duas, mesmo com final -a: problema, mapa, clima, planeta, dia (el día), sofá.\n- Femininos nas duas: mão (la mano), foto, flor, vantagem (la ventaja: termina em -aja, não em -aje).\n4. O CASO DE \"EL AGUA\"\n\"Agua\" é feminina, mas leva \"el\", para não juntar dois sons de \"a\": \"el agua\". O resto continua feminino: \"el agua limpia\". Em português é \"a água\".\nCOMO NÃO ERRAR\n- Não copie o artigo da primeira frase: ela está em outra língua.\n- Só \"o\" e \"a\" servem em português. Só \"el\" e \"la\" servem em espanhol.\n- Não vá só pela última letra: \"leche\" e \"puente\" acabam em -e, e um é feminino e o outro é masculino.\nA ORDEM DE PENSAR\n1. Em que língua está a frase do espaço? 2. Qual é o nome logo depois do espaço? 3. Ele está nos que trocam (grupo 1 ou 2)? Então o gênero é o contrário do da outra frase. 4. Se não troca, o gênero é o mesmo (mas \"agua\", feminina, leva \"el\").",
+ "pedido": "A mesma frase está nas duas línguas. Que artigo cabe no espaço ___?\nPrimeiro escreva em \"nome\" a palavra que vem depois do espaço e se ela é masculina ou feminina nessa língua.\nEm \"nome\": escreva em poucas palavras o que decide a resposta.\nEm \"artigo_certo\": escreva UMA destas opções, igual está aqui: el · la · o · a.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "nome",
+   "artigo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "nome": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "artigo_certo": {
+    "type": "string",
+    "enum": [
+     "el",
+     "la",
+     "o",
+     "a"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "português: O riso do bebê contagia.\nespanhol: ___ risa del bebé contagia.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: A viagem durou nove horas.\nespanhol: ___ viaje duró nueve horas.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: El planeta gira alrededor del sol.\nportuguês: ___ planeta gira em torno do sol.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Perdí la costumbre de leer de noche.\nportuguês: Perdi ___ costume de ler à noite.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: O sinal do telefone sumiu.\nespanhol: ___ señal del teléfono desapareció.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: Abra o mapa em cima da mesa.\nespanhol: Abrí ___ mapa sobre la mesa.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: La risa de Tomás se oye desde la calle.\nportuguês: ___ riso do Tomás se ouve da rua.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: A estreia será em junho.\nespanhol: ___ estreno será en junio.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: Esperá la señal para cruzar.\nportuguês: Espere ___ sinal para atravessar.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: El agua de la pileta está tibia.\nportuguês: ___ água da piscina está morna.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: Meu nome começa com o eme.\nespanhol: Mi nombre empieza con ___ eme.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: Apagá la alarma, ya me levanté.\nportuguês: Desligue ___ alarme, já levantei.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Hirvió la leche y se volcó.\nportuguês: Ferveu ___ leite e derramou.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: Passe o creme antes de dormir.\nespanhol: Ponete ___ crema antes de dormir.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: O dia amanheceu nublado.\nespanhol: ___ día amaneció nublado.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: Qual é a cor da parede?\nespanhol: ¿Cuál es ___ color de la pared?",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: O mel escorreu do pote.\nespanhol: ___ miel se derramó del frasco.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: ¿Dónde guardás la sal?\nportuguês: Onde você guarda ___ sal?",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: El viaje a la sierra fue corto.\nportuguês: ___ viagem para a serra foi curta.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: El dolor de muela no me deja dormir.\nportuguês: ___ dor de dente não me deixa dormir.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: Tenho o costume de caminhar cedo.\nespanhol: Tengo ___ costumbre de caminar temprano.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: A água do rio subiu.\nespanhol: ___ agua del río subió.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: Nos perdimos el estreno de la obra.\nportuguês: Perdemos ___ estreia da peça.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: Se me durmió la mano.\nportuguês: Fiquei com ___ mão dormente.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: No me gusta el color de esa puerta.\nportuguês: Não me agrada ___ cor dessa porta.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: El equipo ganó en el último minuto.\nportuguês: ___ equipe ganhou no último minuto.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: La miel viene del campo.\nportuguês: ___ mel vem do campo.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Subieron el equipaje al avión.\nportuguês: Puseram ___ bagagem no avião.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: Falta la erre en ese cartel.\nportuguês: Falta ___ erre nesse cartaz.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: El miércoles trabajo hasta tarde.\nportuguês: ___ quarta é o dia em que trabalho até tarde.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: A vantagem é o tamanho.\nespanhol: ___ ventaja es el tamaño.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: O alarme tocou de madrugada.\nespanhol: ___ alarma sonó de madrugada.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: Reguei a flor do vaso.\nespanhol: Regué ___ flor de la maceta.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: O sangue circula pelo corpo.\nespanhol: ___ sangre circula por el cuerpo.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: A equipe treina às terças.\nespanhol: ___ equipo entrena los martes.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: O problema é o barulho.\nespanhol: ___ problema es el ruido.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: A dor passou de madrugada.\nespanhol: ___ dolor pasó de madrugada.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: Perdi a passagem do ônibus.\nespanhol: Perdí ___ pasaje del colectivo.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: La pesadilla me despertó.\nportuguês: ___ pesadelo me acordou.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Me pica la nariz.\nportuguês: Está coçando ___ nariz.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: El estante se dobló por el peso.\nportuguês: ___ estante entortou com o peso.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: A ponte balança com o vento.\nespanhol: ___ puente se mueve con el viento.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: El paisaje desde la ventana es verde.\nportuguês: ___ paisagem da janela é verde.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: A mão dele está inchada.\nespanhol: ___ mano se le hinchó.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "espanhol: El clima cambió esta semana.\nportuguês: ___ clima mudou esta semana.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Mañana entregan el análisis del agua.\nportuguês: Amanhã entregam ___ análise da água.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: El sofá no pasa por la puerta.\nportuguês: ___ sofá não passa pela porta.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Vivir cerca tiene la ventaja de ahorrar tiempo.\nportuguês: Morar perto tem ___ vantagem de poupar tempo.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: La protesta terminó sin problemas.\nportuguês: ___ protesto terminou sem problemas.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: A análise ficou para depois.\nespanhol: ___ análisis quedó para después.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: Apaguei a mensagem sem ler.\nespanhol: Borré ___ mensaje sin leer.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: A segunda é dia de feira.\nespanhol: ___ lunes es día de feria.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: O leite azedou.\nespanhol: ___ leche se cortó.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: Nadie resolvió el problema de la puerta.\nportuguês: Ninguém resolveu ___ problema da porta.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: A foto saiu tremida.\nespanhol: ___ foto salió movida.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: Colgué la foto en el pasillo.\nportuguês: Pendurei ___ foto no corredor.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "espanhol: La crema para manos se terminó.\nportuguês: ___ creme para mãos acabou.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "espanhol: Cruzamos el puente a pie.\nportuguês: Atravessamos ___ ponte a pé.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: O protesto parou a avenida.\nespanhol: ___ protesta paró la avenida.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: Limpe a estante de cima.\nespanhol: Limpiá ___ estante de arriba.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: O nariz do palhaço caiu.\nespanhol: ___ nariz del payaso se cayó.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: La sangre manchó el pañuelo.\nportuguês: ___ sangue manchou o lenço.",
+   "gabarito": {
+    "artigo_certo": "o"
+   }
+  },
+  {
+   "frase": "português: Me passa o sal, por favor.\nespanhol: Pasame ___ sal, por favor.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "português: A garagem fica nos fundos.\nespanhol: ___ garaje queda atrás.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "português: A árvore do vizinho dá sombra.\nespanhol: ___ árbol del vecino da sombra.",
+   "gabarito": {
+    "artigo_certo": "el"
+   }
+  },
+  {
+   "frase": "espanhol: El árbol perdió las hojas.\nportuguês: ___ árvore perdeu as folhas.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  },
+  {
+   "frase": "português: Contei o pesadelo para minha mãe.\nespanhol: Le conté ___ pesadilla a mi mamá.",
+   "gabarito": {
+    "artigo_certo": "la"
+   }
+  },
+  {
+   "frase": "espanhol: El masaje le alivió la espalda.\nportuguês: ___ massagem aliviou as costas dela.",
+   "gabarito": {
+    "artigo_certo": "a"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 76
+}
