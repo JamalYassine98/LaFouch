@@ -2093,7 +2093,7 @@
     if (!st.pc) return 'dormindo';
     if (f) return ST_FAZ[f][0];
     var p = cdHoje(st);   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta; acabou a prova e ainda não quis nada = as estrelas
-    return p ? { rever: 'olhando', reler: 'lendo', perguntar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
+    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
   }
   function stPainel(st, cena) {
     var e = st.estudo, u = e && e.q;
@@ -2115,7 +2115,7 @@
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(st);
     } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(st);
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(st);
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(st);
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -2291,7 +2291,7 @@
   // caderno inteiro (null = onde ela está) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
   // .notas = [{n, v, d, aulas: [[nome, nota, dia]]}] (v null = ainda sem prova) · .material = [{id, t, m, estado: 'ler' | 'folha', diz, regras: [{c:
   // capítulo} | {t: a regra, x: o que diz}], prova: [as perguntas novas], n}] — tudo contado por work/stella/escola/aula_ao_vivo.conta_tela.
-  var ST_QUIS = { rever: 'Reviu um erro da prova', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', descansar: 'Descansou', desenhar: 'Desenhou' };
+  var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', descansar: 'Descansou', desenhar: 'Desenhou' };
   var CD_COR = { vermelho: '#cf4a3c', laranja: '#e08a3c', amarelo: '#eebf3f', verde: '#5da05a', azul: '#4d83bd', roxo: '#8a63b0', rosa: '#e08aa8', marrom: '#8d5b36', cinza: '#97938a', preto: '#3a3835' };   // os lápis de cor dela
   // UMA PÁGINA POR VEZ, SEMPRE INTEIRA (dono 22/12 00:32: "por que o caderno parece cortado? … parece cobrindo até o chat?"): o caderno acaba
   // acima da conversa; o texto comprido diminui a letra da página (cdCabe). O que ela ainda não escreveu já ocupa o seu lugar, escondido: a
@@ -2344,7 +2344,7 @@
   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
   function cdDaProva(u, num, i, aula) { return { k: 'p' + i, n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
-  function cdDoLivre(p, i) { return { k: 'l' + i, n: i, topo: ST_QUIS[p.faz] + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
+  function cdDoLivre(p, i, t) { return { k: 'l' + i, n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
   function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
   function cdAcha(st, i) {   // a página i do que está guardado → {x: a parte, k: a página dentro dela, p: a página, ou undefined enquanto não chega}
@@ -2370,7 +2370,7 @@
     if (total < 1) return '';
     if (i >= T) return cdLivro(cdDaProva(e.pags[i - T], e.pags[i - T].i + 1, i, cdNome(e.nome || e.aula)), i === agora ? e.letras : undefined, i, total, vivo);
     var a = cdAcha(st, i); if (!a.p) return cdLivro({ k: 'v' + i, n: i, topo: 'Abrindo a página…' }, undefined, i, total, vivo);
-    return cdLivro(a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i), i === agora ? st.mao : undefined, i, total, vivo);
+    return cdLivro(a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t), i === agora ? st.mao : undefined, i, total, vivo);
   }
   function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
@@ -3539,9 +3539,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 779;
+  var APP_BUILD = 780;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.83'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.84'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
