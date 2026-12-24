@@ -5,10 +5,10 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # novo, até querer descansar. A CERCA: só o que está em PODE, e tudo o que está lá só LÊ; o que ela escreve é o caderno, e ele não entra na memória
 # nem na escola (aula nova segue o caminho de sempre: rascunho → o dono aprova → a folha → a escola prova). Só o Intelecto, no PC: não gasta plano
 # nem créditos. O DONO FALOU, ou um estudo começou: ela para entre um passo e o outro.
-# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta | desenho, s: os segundos que levou}. Quem o conta ao dono:
+# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta | desenho, s: os segundos que levou} e, no estudo, {aula, perguntas, certas, total}. Quem o conta ao dono:
 # fonte/ferramentas._andamento. A Bíblia entra aqui quando o texto existir no projeto.
 import glob, json, os, re, time
-sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
+sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 
 
 def _arq(CX): return os.path.join(CX, 'caderno.jsonl')
@@ -30,25 +30,77 @@ def _simples(campo, v):
         return 'usar a ferramenta "%s"%s' % (v, ', que serve para: ' + serve if serve else ', que não existe')
     if campo == 'tipo': return {'subir': 'dizer que não tem como fazer ou responder sozinha e passar o pedido ao motor, que pensa e faz', 'pergunta': 'fazer uma pergunta à pessoa',
                                 'resposta': 'dar uma resposta, sem perguntar nada'}.get(v, str(v))
-    return '%s: %s' % (campo.replace('_', ' '), v if v not in ('', None) else 'nada')
+    if isinstance(v, list): v = ', '.join(map(str, v)) or 'nenhuma'
+    return '%s: %s' % (campo.replace('_', ' '), 'escrever alguma coisa' if v == '*' else v if v not in ('', None) else 'nada')
+
+
+def _aula_de(materia, arquivo):
+    """a aula que está na escola, pelo resultado de uma prova dela → o que está no arquivo da aula, ou {} (ainda não entrou)"""
+    from aula_ao_vivo import nome_da_aula
+    for f in glob.glob(casa.escola('intelecto', 'base', str(materia), '*.json')):
+        if nome_da_aula(f) == nome_da_aula(arquivo): return json.load(open(f, encoding='utf-8'))
+    return {}
+
+
+LIVRO = 6000   # quanto do livro da aula cabe na leitura dela
+
+
+def _corrigida(q):
+    """uma pergunta de prova com a resposta dela, em palavras → (a pergunta, o que ela respondeu, o certo)"""
+    R, g = q.get('resposta') or {}, q.get('gabarito') or {}; E = [k for k, v in q['certo'].items() if not v] or list(g)
+    return q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].strip(), ' · '.join([_simples(k, R.get(k)) for k in E] + ([R['fala']] if R.get('fala') else [])), ' · '.join(_simples(k, g.get(k)) for k in E) + (' — ' + q['o_que_olhar'] if q.get('o_que_olhar') else '')
 
 
 def _erros(P):
-    """o que ela errou na última prova e ainda não reviu → (o nome para não repetir, o material), ou None"""
-    F = [f for f in glob.glob(casa.pc_escola('candidatos', '*', 'aula-*.json', materia='intelecto'))]
-    for f in sorted(F, key=os.path.getmtime, reverse=True)[:4]:
+    """o que ela errou na última prova e ainda não reviu → (o nome para não repetir, o material), ou None. O material leva O QUE A AULA PERGUNTA e o que ela
+    ENSINA (dono 24/12 11:02): até aqui vinha só a frase, e ela escrevia "não entendi o que ela pedia"."""
+    from aula_ao_vivo import dela, pedido
+    for f in sorted(glob.glob(casa.pc_escola('candidatos', '*', 'aula-*.json', materia='intelecto')), key=os.path.getmtime, reverse=True)[:12]:
         try: r = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
-        if '(antes)' in str(r.get('arquivo')): continue   # a rodada com o livro velho não é a nota dela
+        if not dela(r.get('arquivo')): continue
         ja = {p.get('sobre') for p in P}
         for q in r.get('linhas') or []:
-            fala = q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].strip(); nome = 'erro: ' + fala[-120:]
+            fala, disse, certo = _corrigida(q); nome = 'erro: ' + fala[-120:]
             if all(q['certo'].values()) or nome in ja: continue
-            R, g = q.get('resposta') or {}, q.get('gabarito') or {}; E = [k for k, v in q['certo'].items() if not v]
-            return nome, 'A PERGUNTA DA PROVA:\n%s\n\nO QUE VOCÊ ENTENDEU: %s\nO QUE VOCÊ RESPONDEU: %s\n\nO CERTO: %s%s' % (
-                fala, R.get('interpretacao') or '-', ' · '.join([_simples(k, R.get(k)) for k in E] + ([R['fala']] if R.get('fala') else [])), ' · '.join(_simples(k, g.get(k)) for k in E), ' — ' + q['o_que_olhar'] if q.get('o_que_olhar') else '')
+            a = _aula_de(r.get('materia'), r.get('arquivo')); livro = a.get('livro') or ''
+            return nome, 'O QUE A PROVA PERGUNTAVA: %s\nA FRASE DA PROVA:\n%s\n\nO QUE VOCÊ ENTENDEU: %s\nO QUE VOCÊ RESPONDEU: %s\n\nO CERTO: %s%s' % (
+                r.get('pedido') or pedido(a) or '-', fala, (q.get('resposta') or {}).get('interpretacao') or '-', disse, certo, '\n\nO QUE A AULA ENSINA:\n' + livro if 0 < len(livro) <= LIVRO else '')
         return None
     return None
+
+
+VEZ = 6   # quantas perguntas ela refaz cada vez que abre uma aula
+
+
+def _aulas(P):
+    """AS AULAS QUE ELA PODE ABRIR (dono 24/12 11:02, "Concordo": ela queria focar no pronome e só podia desenhar): as da escola, com prova feita →
+    {o título: {materia, arquivo, aula, perguntas: as que ainda não refez desde a última prova, as erradas primeiro, erros, total}}, ou None"""
+    from aula_ao_vivo import provas, nome_da_aula, dela
+    A, ja = {}, set()
+    for m, arq, _nota, cam in provas():
+        k = (m, nome_da_aula(arq))
+        if not dela(arq) or k in ja: continue
+        ja.add(k); a = _aula_de(m, arq); Q = list(a.get('prova') or []) + list(a.get('paralela') or [])
+        if not Q: continue
+        t = a['aula'] if a['aula'] not in A else '%s (%s)' % (a['aula'], k[1].replace('-', ' '))
+        fez = {n for p in P if p.get('aula') == t and time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')) > os.path.getmtime(cam) for n in p.get('perguntas') or []}
+        errou = {q['frase'] for q in json.load(open(cam, encoding='utf-8'))['linhas'] if not all(q['certo'].values())}
+        F = sorted((n for n in range(len(Q)) if n not in fez), key=lambda n: Q[n]['frase'] not in errou)
+        if F: A[t] = {'materia': m, 'arquivo': k[1], 'aula': a, 'perguntas': F, 'erros': len(errou), 'total': len(Q)}
+    return A or None
+
+
+def _estuda(t, x, para, log):
+    """ELA ESTUDA UMA AULA: lê o livro dela e refaz VEZ perguntas, com o livro aberto, pela prova da escola (treina.aula: a mesma que faz e corrige) → (o que
+    fica na página, o material para ela escrever), ou None (mandaram parar). Só lê e se corrige: a nota da aula é a da prova, e nada entra na memória."""
+    import treina
+    a = x['aula']; Q = list(a.get('prova') or []) + list(a.get('paralela') or []); N = x['perguntas'][:VEZ]
+    r = treina.aula(x['materia'], log=log, dada={'aula': a, 'arquivo': x['arquivo'] + ' (refeita).json', 'prova': [Q[n] for n in N], 'para': para, 'conta': {'nome': 'Estudando: ' + t}})
+    if r is None: return None
+    C = [all(q['certo'].values()) for q in r['linhas']]
+    return {'sobre': 'estudo: ' + t, 'aula': t, 'perguntas': N, 'certas': sum(C), 'total': len(C)}, 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\nAS PERGUNTAS QUE VOCÊ REFEZ:\n%s' % (
+        t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO], '\n'.join('- "%s" → você respondeu: %s. %s' % (f, d, 'Certo.' if c else 'O certo: %s.' % g) for c, (f, d, g) in zip(C, map(_corrigida, r['linhas']))))
 
 
 def _conversa(P):
@@ -73,6 +125,7 @@ def _desenho(P):
 
 
 PODE = {'rever': ('olhar de novo uma pergunta que errei na prova e entender o que confundi', _erros),
+        'estudar': ('abrir uma aula, ler o que ela ensina e refazer perguntas dela', _aulas),
         'reler': ('reler a última conversa com o senhor', _conversa),
         'perguntar': ('escrever uma pergunta para o senhor', _duvida),
         'desenhar': ('desenhar no caderno alguma coisa que eu quiser, a lápis, e colorir', _desenho),
@@ -116,8 +169,9 @@ def vive(CX=None, log=print, I=None):
         except Exception as x: log('o caderno na tela (segue): %s' % str(x)[:120])
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
-        dá = {k: f(P) if f else None for k, (_, f) in PODE.items()}; pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}
-        q = I.quer(ficha, diz, '\n'.join('- %s: %s' % (p['escolha'], p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode); e = q.get('escolha')
+        dá = {k: f(P) if f else None for k, (_, f) in PODE.items()}; pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
+        if A: pode['estudar'] += '. As aulas: ' + ' · '.join('%s (na prova errei %d de %d)' % (t, x['erros'], x['total']) for t, x in A.items())
+        q = I.quer(ficha, diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A)); e = q.get('escolha')
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'quero': q.get('quero'), 'porque': q.get('porque')}
         if dá[e]:
@@ -127,6 +181,10 @@ def vive(CX=None, log=print, I=None):
                 c = I.desenha(ficha, p['quero'], p['porque'], dá[e][1])
                 if not c.get('partes'): raise RuntimeError('o desenho dela não veio')
                 p.update(sobre=dá[e][0], desenho={k: c[k] for k in ('nome', 'partes')})
+            elif e == 'estudar':
+                t_ = q.get('aula') if q.get('aula') in A else max(A, key=lambda k: A[k]['erros']); r = _estuda(t_, A[t_], lambda: not livre(), log)   # não disse qual: a que ela mais errou
+                if r is None: fim = 'parou: o senhor falou, ou um estudo começou'; break
+                c = I.caderno(ficha, 'estudar: abri a aula "%s", li e refiz %d perguntas' % (t_, r[0]['total']), r[1]); p.update(r[0], lapis=c.get('lapis'), tinta=c.get('tinta'))
             else: c = I.caderno(ficha, PODE[e][0], dá[e][1]); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'))
             p['s'] = round(time.time() - t, 1)
         with open(_arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(p, ensure_ascii=False) + '\n')
@@ -138,4 +196,4 @@ def vive(CX=None, log=print, I=None):
 def conta(CX=None):
     """o que ela fez no último tempo livre, para quem o dono pergunta (ferramentas._andamento) → [uma frase por coisa]"""
     P = paginas(CX); P = [p for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []
-    return ['no tempo livre, às %s, a Stella quis %s porque "%s"%s' % (p['em'][11:16], {'rever': 'rever um erro da prova', 'reler': 'reler a conversa com o dono', 'perguntar': 'deixar uma pergunta para o dono', 'desenhar': 'desenhar'}.get(p['escolha'], p['escolha']), p.get('porque'), ' e escreveu no caderno: "%s"' % p['tinta'] if p.get('tinta') else ' e desenhou no caderno: %s' % p['desenho']['nome'] if p.get('desenho') else '') for p in P]
+    return ['no tempo livre, às %s, a Stella quis %s porque "%s"%s' % (p['em'][11:16], {'rever': 'rever um erro da prova', 'reler': 'reler a conversa com o dono', 'perguntar': 'deixar uma pergunta para o dono', 'desenhar': 'desenhar', 'estudar': 'estudar a aula "%s" (refez %s perguntas, acertou %s)' % (p.get('aula'), p.get('total'), p.get('certas'))}.get(p['escolha'], p['escolha']), p.get('porque'), ' e escreveu no caderno: "%s"' % p['tinta'] if p.get('tinta') else ' e desenhou no caderno: %s' % p['desenho']['nome'] if p.get('desenho') else '') for p in P]

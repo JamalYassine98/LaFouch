@@ -100,6 +100,11 @@ def provas(pasta=None):
         if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: yield d['materia'], d['arquivo'], d['tudo_certo_%'], a
 
 
+def dela(arq):
+    """a prova é DELA, com a aula? Não: a rodada com o livro de antes, a sem o livro (só medem) e a que ela refez no tempo livre (cerebro/livre._estuda)"""
+    return not re.search(r'\((antes|sem o livro|refeita)\)', str(arq or ''))
+
+
 def nome_da_aula(arq):
     """o nome da aula sem o número e sem a marca da rodada: a prova da folha grava "o-que-foi-mandado.json" (a aula ainda não tem número) e na pasta ela é
     "10-o-que-foi-mandado.json" — até 22/12 as duas não se achavam e a nota dela não entrava no boletim (Montar a frase: 99 do dia 16, com a última em 72)."""
@@ -128,7 +133,7 @@ def boletim(pasta=None, aulas=None):
 
 
 DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))   # as provas entram no caderno a partir da aula 10, a primeira que ela preparou (dono 22/12 01:21)
-FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
+FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
 
 
 def caderno(CX):
@@ -143,10 +148,12 @@ def caderno(CX):
             lim = lambda v, m: max(0, min(m, int(v)))
             pg['desenho'] = {'nome': _texto(p['desenho'].get('nome'))[:60], 'partes': [{'forma': x['forma'], 'cor': x['cor'], 'pontos': ' '.join('%d,%d' % (lim(a, 300), lim(b, 165)) for a, b in x['pontos'])} for x in p['desenho']['partes']]}
         u = C[-1] if C else None
-        if u and u['chave'] == (p.get('motivo'), p['escolha']) and not p.get('desenho'): u['paginas'].append(pg); u['em'] = e; continue
+        if p.get('aula'): pg['t'] = 'Estudou: %s · %d de %d' % (_texto(p['aula'])[:48], p['certas'], p['total'])
+        if u and u['chave'] == (p.get('motivo'), p['escolha']) and not p.get('desenho') and not p.get('aula'): u['paginas'].append(pg); u['em'] = e; continue
         C.append({'chave': (p.get('motivo'), p['escolha']), 'id': 'l-' + re.sub(r'\D', '', p['em']), 'em': e, 'd': quando(e), 'paginas': [pg]})
     for x in C: um, varios = FAZ_LIVRE.get(x['chave'][1], (x['chave'][1],) * 2); n = len(x['paginas']); x['t'] = um if n == 1 else varios % n if '%d' in varios else varios
     for x in C:
+        x['t'] = x['paginas'][0].pop('t', x['t'])
         if x['paginas'][0].get('desenho'): x['t'] = 'Desenhou: ' + x['paginas'][0]['desenho']['nome']
     PD = {}   # a pergunta das provas de antes de 24/12 (o resultado ainda não a guardava): a da aula que está na escola
     for f in glob.glob(casa.escola('intelecto', 'base', '*', '*.json')):
@@ -158,7 +165,7 @@ def caderno(CX):
         try: r = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
         L = r.get('linhas') or []
-        if re.search(r'\((antes|sem o livro)\)', str(r.get('arquivo'))) or len(L) < 10: continue   # a rodada com o livro velho, ou sem ele, não é a prova dela; menos de 10 perguntas é ensaio
+        if not dela(r.get('arquivo')) or len(L) < 10: continue   # menos de 10 perguntas é ensaio
         nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L)
         C.append({'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
                   'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), r.get('pedido') or PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))))) for q in L]})
@@ -169,7 +176,8 @@ def fora(CX):
     """em uma linha, o que ela fez no último tempo livre"""
     sys.path.insert(0, casa.cerebro()); import livre; P = livre.paginas(CX)
     U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; n = U.count('rever')
-    f = [x for x in ('reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '') if x]
+    A = list(dict.fromkeys(p['aula'] for p in P if p.get('aula') and p.get('motivo') == P[-1].get('motivo')))
+    f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '') if x]
     return ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
 
 
