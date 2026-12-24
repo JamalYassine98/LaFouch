@@ -77,26 +77,33 @@
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
     stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
   }
-  // A CANETA ANDA NO TEMPO DELA (dono 22/12 00:32: "ela escreve muito rápido, tem que acompanhar"; antes, 40 ms por letra e o tempo de ler: o
-  // quadro ficava para trás e pulava perguntas). O PC conta quanto ela levou em cada pergunta (s, os segundos medidos) e a página é escrita
-  // nesse tempo; acabou, vira para a seguinte. NENHUMA é pulada: cada pergunta é uma página (e.pags) e o dono volta quando quiser (st.ver).
+  // CADA PÁGINA INTEIRA (dono 24/12 20:36: "ate chegar o ponto se ela acertou ou não e dali passar a próxima pagina"): a pergunta à vista, a caneta escreve a
+  // resposta, o acertou ou errou aparece e FICA à vista — só então vira. Ela responde em meio segundo e a página leva uns três: ao virar, a caneta vai
+  // para a pergunta em que ela está AGORA. As que passaram nesse tempo ficam no caderno (e.pags) e o dono volta quando quiser (st.ver).
+  // A prova que acabou, ou a seguinte que já começou, esperam a página da vez terminar (e.acabou, st.segue).
   // No tempo livre é a mesma caneta: a página que chega com a Central aberta (a escrita ou o desenho) é feita à vista, no tempo que ela levou (st.mao).
-  // Chegou mais de uma enquanto escrevia (a internet juntou): a caneta anda mais depressa até alcançar.
+  var ST_LE = 700, ST_LETRA = 55, ST_FICA = 1100, ST_FICA_MAU = 1900;   // ms: a pergunta à vista antes de a caneta andar · cada letra · o acertou à vista · o errou com o certo à vista
   function stAlvo(u) { return u.pronta ? u.e.length + u.r.length + (u.c ? 0 : u.g.length) : 0; }   // quantas letras ela escreve nesta página
   function stEscreve() {
     if (ST_VIVO.letra) return;
     ST_VIVO.letra = setInterval(function () {
-      var e = stS().estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
+      var st = stS(), e = st.estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
       if (S.view !== 'central' && !CD_GR) return para();
-      if (!stFaz(stS())) return stLivre(para);
-      var atras = e.pags.length - 1 - e.ix, vira = function () { e.ix++; e.q = e.pags[e.ix]; e.letras = 0; e.t0 = 0; stDesenha(); };
-      if (!u || !u.pronta && atras < 1) return para();   // sem resposta ainda: a pergunta espera na página
-      if (!u.pronta) return vira();   // a resposta se perdeu no caminho (a internet caiu) e ela já está adiante: a caneta não espera o que não vem mais (dono 24/12 17:18) — a página inteira fica no caderno, quando a prova acaba
-      var alvo = stAlvo(u), agora = Date.now();
-      if (!e.t0) e.t0 = agora;
-      e.letras = Math.min(alvo, Math.round(alvo * (agora - e.t0) * Math.max(1, atras) / (1000 * (u.s || 1.6))));
-      if (e.letras < alvo || atras < 1) { stDesenha(); if (e.letras >= alvo) para(); return; }
-      vira();
+      if (!stFaz(st)) return stLivre(para);
+      var ult = e.pags.length - 1, vira = function () {
+        if (st.segue) { st.estudo = st.segue; st.segue = null; } else if (e.ix < ult) { e.ix = ult; e.q = e.pags[ult]; e.letras = e.t0 = e.a0 = e.fim = 0; } else if (e.acabou) e.fase = 'fim';
+        else return; stDesenha();
+      };
+      if (!u) return st.segue || e.acabou ? vira() : para();
+      if (!e.t0) e.t0 = Date.now();   // a página apareceu
+      if (!u.pronta) return e.ix < ult || st.segue || e.acabou ? vira() : para();   // sem resposta ainda: a pergunta espera na página · a que se perdeu no caminho (ela já está adiante): a caneta não espera o que não vem mais (dono 24/12 17:18)
+      var alvo = stAlvo(u), agora = Date.now(), n;
+      if (!e.a0) e.a0 = Math.max(agora, e.t0 + ST_LE);   // a resposta chegou: a caneta começa agora, ou depois de a pergunta ser lida
+      n = Math.min(alvo, Math.max(0, Math.floor((agora - e.a0) / Math.min(ST_LETRA, 1500 / alvo))));
+      if (e.letras !== n) { e.letras = n; stDesenha(); }
+      if (n < alvo) return;
+      if (!e.fim) { e.fim = agora; stDesenha(); }
+      if (agora - e.fim >= (u.c ? ST_FICA : ST_FICA_MAU)) { if (e.ix < ult || st.segue || e.acabou) vira(); else para(); }
     }, 33);
   }
   function stLivre(para) {   // a caneta no tempo livre: as páginas novas, uma a uma; a pronta fica à vista antes de virar para a seguinte
@@ -114,12 +121,12 @@
   // O PASSO DA AULA CHEGOU (escola/agora): a mesma aula continua; outra aula (ou a mesma recomeçada) começa de novo. A pergunta da vez
   // tem o número dela (i): o canal repete o último passo ao religar, e o repetido só reescreve a mesma pergunta.
   function stChegou(d) {
-    var st = stS(), e = st.estudo;
+    var st = stS(), e = st.segue || st.estudo, ve = (S.view === 'central' || CD_GR) && stFaz(st) && st.estudo.pags.length;   // ve = há uma página à vista: a prova nova espera ela terminar
     if (!d || !d.aula) { stDesenha(); return; }
-    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; }
+    if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; if (ve) { st.segue = e; stEscreve(); } else { st.estudo = e; st.segue = null; } }
     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
-    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.c = String(d.cad || 'Diário'); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
-    if (d.fase === 'fim') { stDesenha(); return; }
+    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; if (d.fase === 'fim' && ve && e.pags.length) e.acabou = true; else e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.c = String(d.cad || 'Diário'); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
+    if (d.fase === 'fim') { if (e.acabou) stEscreve(); stDesenha(); return; }
     if (d.fase !== 'pergunta' && d.fase !== 'resposta') { stDesenha(); return; }   // sem pergunta nem resposta (o treino): só a conta
     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
     if (!de) { de = { i: i, f: String(d.f || ''), de: String(d.de || ''), p: String(d.p || ''), e: '', r: '', g: '', fez: '', c: false, s: 0, pronta: false }; e.pags.push(de); e.q = e.pags[e.ix]; }
