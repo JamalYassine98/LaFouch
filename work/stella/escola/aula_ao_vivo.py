@@ -133,6 +133,18 @@ DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))   # as provas entram no
 FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'pedir': ('Fez um pedido ao senhor',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
 
 
+def diz_a_materia(materia, arquivo=''):
+    """o MATERIA.txt de uma matéria (o nome na 1ª linha). A que ainda não nasceu: o que a aula dela traz ("_materia") ou o que traz outra aula dela na folha —
+    só a primeira da leva o trazia, e a tela mostrava a mesma matéria com dois nomes (dono 24/12 20:13)."""
+    try: return open(casa.escola('intelecto', 'base', materia, 'MATERIA.txt'), encoding='utf-8').read()
+    except OSError: pass
+    for f in [arquivo] * bool(arquivo) + sorted(glob.glob(casa.escola('intelecto', 'folha', '*', materia, '*.json'))):
+        try: x = json.load(open(f, encoding='utf-8')).get('_materia')
+        except (OSError, ValueError): continue
+        if x: return x
+    return materia.replace('-', ' ').capitalize() + '\n'
+
+
 def caderno_de(materia):
     """A BIBLIOTECA (dono 24/12 12:09: "A bibliotequinha dela, em vários cadernos"; work/esbocos/biblioteca): em qual caderno fica uma matéria → o que o MATERIA.txt diz
     ("caderno: Conversa"); sem essa linha, a matéria tem o caderno dela, com o nome dela. Matéria nova ganha caderno sozinha."""
@@ -258,8 +270,7 @@ def material(CX):
         try: a, n = _aula_lida(arquivo, materia, titulo)
         except (OSError, ValueError, KeyError): return False
         if not a['regras']: return False   # não ensina nada que a escola já não tenha (a aula já entrou): não há o que ler, e a nuvem recusa a página vazia
-        try: nome = open(casa.escola('intelecto', 'base', materia, 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()
-        except OSError: nome = str(json.load(open(arquivo, encoding='utf-8')).get('_materia') or materia.replace('-', ' ').capitalize()).split('\n')[0]   # a matéria que ainda vai nascer com esta aula
+        nome = diz_a_materia(materia, arquivo).split('\n')[0].strip()
         M.append({'id': id_, 't': titulo[:80], 'm': nome[:40], 'estado': estado, 'de': de, 'n': n}); P['aula-' + id_] = [dict(a, diz=diz)]; return True
     dela = set()
     for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):   # as que ela escreveu: o rascunho mais novo é o que vale (os de antes ele já refez)
