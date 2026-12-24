@@ -308,19 +308,19 @@ def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=
     return resumo
 
 
-def sem_o_livro(pasta, faz=None, log=print):
+def sem_o_livro(pasta, faz=None, log=print, livro=False):
     """O QUE ELA JÁ SABIA (24/12): as perguntas de cada aula de <pasta>/<matéria>/<nome>.json respondidas SEM o livro — para comparar com a nota da
-    aula. Só mede: não grava nada na memória nem na escola. → {matéria/aula: 'certas/total'}"""
+    aula. livro=True: com o livro de cada uma (comparar duas versões da mesma aula). Só mede: não grava nada na memória nem na escola. → {matéria/aula: 'certas/total'}"""
     import glob
     if faz is None: import treina; faz = lambda m, **k: treina.aula(m, log=lambda t: None, **k)
     R = {}
     for p in sorted(glob.glob(os.path.join(pasta, '*', '*.json'))):
         m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; a = json.load(open(p, encoding='utf-8')); Q = list(a['prova']) + list(a.get('paralela') or [])
-        r = faz(m, dada={'aula': dict(a, livro='', respondido=[]), 'arquivo': nome + ' (sem o livro).json', 'prova': Q, 'para': None, 'conta': {'nome': a['aula'] + ' (sem o livro)', 'rodada': 1}})
-        R[m + '/' + nome] = '%d/%d' % (sum(all(l['certo'].values()) for l in r['linhas']), len(Q)); log('%s/%s: %s' % (m, nome, R[m + '/' + nome]))
+        r = faz(m, dada={'aula': a if livro else dict(a, livro='', respondido=[]), 'arquivo': nome + (' (antes)' if livro else ' (sem o livro)') + '.json', 'prova': Q, 'para': None, 'conta': {'nome': a['aula'] + ('' if livro else ' (sem o livro)'), 'rodada': 1}})
+        R[m + '/' + nome] = '%d/%d em %.2f s cada' % (sum(all(l['certo'].values()) for l in r['linhas']), len(Q), (r.get('segundos_por_frase') or {}).get('mediana') or 0); log('%s/%s: %s' % (m, nome, R[m + '/' + nome]))
     return R
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['sem-o-livro']: print(json.dumps(sem_o_livro(os.path.join(casa.raiz(), sys.argv[2])), ensure_ascii=False)); sys.exit()
+    if sys.argv[1:2] in (['sem-o-livro'], ['compara']): print(json.dumps(sem_o_livro(os.path.join(casa.raiz(), sys.argv[2]), livro=sys.argv[1] == 'compara'), ensure_ascii=False)); sys.exit()   # compara = as versões de uma aula, cada uma com o seu livro
     print(json.dumps(entrada(so_ver='--so-ver' in sys.argv), ensure_ascii=False))
