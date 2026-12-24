@@ -1,0 +1,58 @@
+/* O QUARTO DELA (dono 23/12 22:16: "vamos experimentar tudo dentro do quarto dela?"). O quarto é o que já existe (isola/sala.py → quarto_dados.py): a pintura, a câmera medida nela, a hitbox de cada móvel e a luz da janela (isola/luz.py).
+   Ela não muda nada: é a mesma da folha cinza, no lugar e no tamanho que a câmera do quarto manda. O chão dela é o chão pintado; o móvel que está entre ela e a câmera passa na frente. Medidas do quarto: x, z no chão; u, v na pintura. */
+(R => {
+const { suave } = R.J3, CAI = .874, RAIO = .062, PASSO = .014;
+const entre = (P, x, z) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[i], [e, f] = P[j]; if (b > z !== f > z && x < (e - a) * (z - b) / (f - b) + a) c = !c } return c };
+const perto = (P, x, z) => { let m = [9, 0, 0]; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], [e, f] = P[i], u = e - a, v = f - b, t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v))), p = a + u * t, q = b + v * t, d = Math.hypot(x - p, z - q); if (d < m[0]) m = [d, p, q] } return m };
+class Quarto {
+  constructor(d, fundo, moveis) {   /* moveis: quanto cada um tapa; a cor é a da própria pintura */
+    this.d = d; this.fundo = fundo; this.moveis = {}; const E = this.E = fundo.width / d.W;
+    for (const n in d.moveis) { const [x, y, w, h] = d.moveis[n], c = document.createElement('canvas'), k = c.getContext('2d'); c.width = w * E; c.height = h * E; k.drawImage(fundo, x * E, y * E, w * E, h * E, 0, 0, w * E, h * E); k.globalCompositeOperation = 'destination-in'; k.imageSmoothingQuality = 'high'; k.drawImage(moveis[n], 0, 0, w * E, h * E); this.moveis[n] = c }
+    this.malha();
+  }
+  /* a câmera: de um ponto do quarto para a pintura, e da pintura para o chão */
+  tela(x, y, z) { const { M, f, C } = this.d, Y = y - 1, a = M[0][0] * x + M[1][0] * Y + M[2][0] * z, b = M[0][1] * x + M[1][1] * Y + M[2][1] * z, c = -(M[0][2] * x + M[1][2] * Y + M[2][2] * z); return [C[0] + f * a / c, C[1] - f * b / c] }
+  chao(u, v) { const { M, f, C } = this.d, a = (u - C[0]) / f, b = (C[1] - v) / f, r = M.map(l => l[0] * a + l[1] * b - l[2]); return [-r[0] / r[1], -r[2] / r[1]] }
+  /* o tamanho dela ali: quantos pontos da pintura vale um metro, e quanto o chão se deita */
+  regua(u, v) { const [x, z] = this.chao(u, v), m = (v - this.tela(x, this.d.ela, z)[1]) / 1.45, n = Math.hypot(x, z), e = .01 * this.d.ela / 1.45, a = this.tela(x - x / n * e, 0, z - z / n * e), b = this.tela(x + x / n * e, 0, z + z / n * e); return { m, deita: (a[1] - b[1]) / .02 / m, x, z } }
+  /* quanto falta para encostar em alguma coisa (negativo: está dentro) */
+  folga(x, z) { let m = perto(this.d.chao, x, z)[0] * (entre(this.d.chao, x, z) ? 1 : -1) - RAIO * .6; for (const n in this.d.pisa) { const P = this.d.pisa[n]; m = Math.min(m, perto(P, x, z)[0] * (entre(P, x, z) ? -1 : 1) - RAIO) } return m }
+  /* o lugar livre mais perto */
+  livre(x, z) { if (this.folga(x, z) >= 0) return [x, z]; for (let r = .006; r < 1.5; r += .006) for (let i = 0, n = 40; i < n; i++) { const a = i / n * 2 * Math.PI, p = x + r * Math.cos(a), q = z + r * Math.sin(a); if (this.folga(p, q) >= .002) return [p, q] } return this.meio }
+  malha() { const q = this.d.chao, xs = q.map(p => p[0]), zs = q.map(p => p[1]); this.x0 = Math.min(...xs); this.z0 = Math.min(...zs); this.nx = Math.ceil((Math.max(...xs) - this.x0) / PASSO) + 1; this.nz = Math.ceil((Math.max(...zs) - this.z0) / PASSO) + 1; const L = this.L = new Float32Array(this.nx * this.nz); for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) L[j * this.nx + i] = this.folga(this.x0 + i * PASSO, this.z0 + j * PASSO);
+    this.livres = []; const v = new Uint8Array(L.length), s = [this.no(...(this.meio = [.66, -1.2]))]; v[s[0]] = 1; while (s.length) { const k = s.pop(); this.livres.push(k); for (const o of [1, -1, this.nx, -this.nx]) if (L[k + o] > 0 && !v[k + o]) { v[k + o] = 1; s.push(k + o) } } this.ligado = v }
+  no(x, z) { return Math.round((z - this.z0) / PASSO) * this.nx + Math.round((x - this.x0) / PASSO) } onde(k) { return [this.x0 + (k % this.nx) * PASSO, this.z0 + Math.floor(k / this.nx) * PASSO] }
+  passeio() { return this.onde(this.livres[Math.floor(Math.random() * this.livres.length)]) }
+  reto(a, b) { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .008); for (let i = 1; i < n; i++) if (this.folga(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) < -.001) return false; return true }
+  ligadoPerto(x, z) { let m = [9, 0]; for (const k of this.livres) { const [a, b] = this.onde(k), d = Math.hypot(a - x, b - z); if (d < m[0]) m = [d, k] } return m[1] }
+  /* o caminho até lá, contornando os móveis: a lista de pontos onde ela vira */
+  caminho(a, b) { if (this.folga(...b) >= 0 && this.reto(a, b)) return [b]; const { L, nx, ligado } = this, s = this.ligadoPerto(...a), t = this.ligadoPerto(...b), T = this.onde(t), g = new Map([[s, 0]]), de = new Map(), fila = [[0, s]], feito = new Set();
+    while (fila.length) { let i = 0; for (let k = 1; k < fila.length; k++) if (fila[k][0] < fila[i][0]) i = k; const k = fila[i][1]; fila[i] = fila[fila.length - 1]; fila.pop(); if (k === t) break; if (feito.has(k)) continue; feito.add(k); for (const [o, c] of [[1, 1], [-1, 1], [nx, 1], [-nx, 1], [nx + 1, 1.414], [nx - 1, 1.414], [1 - nx, 1.414], [-1 - nx, 1.414]]) { const q = k + o; if (!ligado[q] || feito.has(q)) continue; const w = g.get(k) + c * PASSO * (1 + 1.2 * Math.max(0, 1 - L[q] / .05)); if (w < (g.get(q) ?? 1e9)) { g.set(q, w); de.set(q, k); const p = this.onde(q); fila.push([w + Math.hypot(p[0] - T[0], p[1] - T[1]), q]) } } }
+    const C = []; for (let k = t; k !== undefined; k = de.get(k)) C.unshift(this.onde(k)); if (this.folga(...b) >= 0 && this.reto(C[C.length - 1], b)) C.push(b); const O = []; let q = a, i = 0; while (i < C.length) { let j = C.length - 1; while (j > i && !this.reto(q, C[j])) j--; O.push(q = C[j]); i = j + 1 } return O }
+  /* este móvel passa na frente dela? Se alguma beirada dele tem ela e a câmera do mesmo lado de fora, não */
+  naFrente(n, x, z) { const P = this.d.pisa[n]; let g = 0; for (let i = 0; i < P.length; i++) { const [a, b] = P[i], [e, f] = P[(i + 1) % P.length]; g += a * f - e * b } for (let i = 0; i < P.length; i++) { const [a, b] = P[i], [e, f] = P[(i + 1) % P.length], lado = (p, q) => ((e - a) * (q - b) - (f - b) * (p - a)) * Math.sign(g); if (lado(0, 0) < 0 && lado(x, z) < 0) return false } return true }
+  /* quanto da luz da janela chega neste ponto, com as madeiras do vidro no meio (as contas de isola/luz.py) */
+  raio(x, h, z) { const f = (v, a, b, m) => suave(v, a - m, a + m) * (1 - suave(v, b - m, b + m)), c = x - CAI * h; return f(z, -1.115, -.80, .028) * f(c, .60, 1.224, .014) * (1 - .75 * f(z, -.985, -.955, .008)) * (1 - .75 * f(c, .925, .952, .008)) }
+  /* atrás dela: a pintura, e no chão a sombra que a janela faz, o reflexo no piso e o escuro embaixo do pé. ela = a tela em que foi desenhada */
+  pinta(k, vis, e, ela, Q, pes) {
+    const { d, E } = this, [vx, vy, vw, vh] = vis; k.setTransform(1, 0, 0, 1, 0, 0); k.imageSmoothingQuality = e / E > .6 ? 'low' : 'medium'; k.drawImage(this.fundo, vx * E, vy * E, vw * E, vh * E, 0, 0, vw * e, vh * e);
+    const c = this.vulto || (this.vulto = document.createElement('canvas')), q = c.getContext('2d'), hp = Q.m * 1.62, wp = Q.m * 1.3, N = 150; if (!c.width || c.height !== N) { c.height = N; c.width = Math.round(N * wp / hp) } const so = this.so || (this.so = document.createElement('canvas')), qs = so.getContext('2d'); if (so.width !== c.width) { so.width = c.width; so.height = N }
+    q.clearRect(0, 0, c.width, N); q.drawImage(ela, (Q.u - wp / 2 - vx) * e, (Q.v - hp * .95 - vy) * e, wp * e, hp * e, 0, 0, c.width, N); qs.globalCompositeOperation = 'copy'; qs.drawImage(c, 0, 0); qs.globalCompositeOperation = 'source-in'; qs.fillStyle = '#0a0d18'; qs.fillRect(0, 0, c.width, N); qs.globalCompositeOperation = 'source-over';
+    k.setTransform(e, 0, 0, e, -vx * e, -vy * e); const alto = .5, topo = this.tela(Q.x - CAI * alto, 0, Q.z), sx = (topo[0] - Q.u) / (alto / d.ela * Q.m * 1.45), sy = (topo[1] - Q.v) / (alto / d.ela * Q.m * 1.45);   /* a sombra cai para onde a luz vai */
+    for (const [o, a] of [[0, .16], [1.6, .10], [-1.6, .10]]) { k.save(); k.globalAlpha = a; k.transform(1, 0, -sx, -sy, Q.u + o, Q.v); k.drawImage(so, -wp / 2, -hp * .95, wp, hp); k.restore() }
+    k.save(); k.beginPath(); k.rect(vx, vy, vw, vh); d.tapete.forEach((p, i) => i ? k.lineTo(...p) : k.moveTo(...p)); k.closePath(); k.clip('evenodd'); k.globalAlpha = .13; k.transform(1, 0, 0, -.8, Q.u, Q.v); k.drawImage(c, -wp / 2, -hp * .95, wp, hp); k.restore();
+    for (const p of pes) { const g = k.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(6,8,16,${p.f})`); g.addColorStop(1, 'rgba(6,8,16,0)'); k.save(); k.translate(p.u, p.v); k.scale(1, Q.deita); k.rotate(p.a); k.scale(p.s * Q.m, p.r * Q.m); k.fillStyle = g; k.beginPath(); k.arc(0, 0, 1, 0, 7); k.fill(); k.restore() } }
+  /* o que está entre ela e a câmera */
+  frente(k, vis, e, Q, caixa) { const { d } = this, [vx, vy] = vis; k.setTransform(e, 0, 0, e, -vx * e, -vy * e); k.imageSmoothingQuality = e / this.E > .6 ? 'low' : 'medium'; for (const n of ['planta', 'cama', 'mesa', 'cadeira']) if (this.naFrente(n, Q.x, Q.z)) { const [x, y, w, h] = d.moveis[n]; k.drawImage(this.moveis[n], x, y, w, h) }
+    if (caixa) { k.lineWidth = 1.6; for (const n in d.pisa) { k.strokeStyle = '#ffb347'; k.fillStyle = 'rgba(255,179,71,.22)'; k.beginPath(); d.pisa[n].forEach((p, i) => { const t = this.tela(p[0], 0, p[1]); i ? k.lineTo(...t) : k.moveTo(...t) }); k.closePath(); k.fill(); k.stroke() } } }
+  /* a luz em cima dela, na própria placa: o ar escuro do quarto, o raio da janela onde ele cruza o corpo, e o chão que devolve a cor dele perto dos pés */
+  luz(g, programa, vis, Q) {
+    if (!this.pl) { const { INCLINA } = R, p = programa(`#version 300 es
+in vec2 q;out vec2 s;void main(){s=q;gl_Position=vec4(q.x*2.-1.,1.-q.y*2.,0.,1.);}`, `#version 300 es
+precision highp float;in vec2 s;out vec4 o;uniform vec4 V,P,D;uniform vec3 K;float f(float v,float a,float b,float m){return smoothstep(a-m,a+m,v)*(1.-smoothstep(b-m,b+m,v));}
+void main(){vec2 p=V.xy+s*V.zw;float h=max(0.,P.w-p.y)/K.x*${this.d.ela.toFixed(3)},l=(p.x-P.z)/K.y;float x=P.x+D.x*l,z=P.y+D.y*l,c=x-${CAI}*h;float r=f(z,-1.115,-.80,.028)*f(c,.60,1.224,.014)*(1.-.75*f(z,-.985,-.955,.008))*(1.-.75*f(c,.925,.952,.008));
+float v=.86+.14*smoothstep(0.,.42,h);vec3 cor=vec3(.90,.905,.935)*mix(1.,v,.75)+r*vec3(.22,.16,.08)+vec3(.075,.05,.028)*clamp(.75-h/.42,0.,1.);o=vec4(cor*.5,1.);}`); this.pl = p.p; this.va = g.createVertexArray(); g.bindVertexArray(this.va); const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), g.STATIC_DRAW); const i = g.getAttribLocation(this.pl, 'q'); g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 2, g.FLOAT, false, 0, 0) }
+    const { M } = this.d, u = n => g.getUniformLocation(this.pl, n); g.useProgram(this.pl); g.bindVertexArray(this.va); g.disable(g.DEPTH_TEST); g.enable(g.BLEND); g.blendFuncSeparate(g.DST_COLOR, g.SRC_COLOR, g.ZERO, g.ONE); g.uniform4f(u('V'), ...vis); g.uniform4f(u('P'), Q.x, Q.z, Q.u, Q.v); g.uniform4f(u('D'), M[0][0], M[2][0], 0, 0); g.uniform3f(u('K'), Q.m * 1.45, Q.m * 1.45 / this.d.ela, 0); g.drawArrays(g.TRIANGLE_STRIP, 0, 4); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.bindVertexArray(null) }
+}
+R.Quarto = Quarto;
+})(typeof window !== "undefined" ? window : globalThis);

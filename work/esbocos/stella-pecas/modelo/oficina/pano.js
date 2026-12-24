@@ -8,7 +8,7 @@ const DEITA = .978;
 const pega = (h, xs, ys) => { let i = 0; while (i < xs.length - 2 && h > xs[i + 1]) i++; const f = Math.max(0, Math.min(1, (h - xs[i]) / (xs[i + 1] - xs[i]))); return ys[i] * (1 - f) + ys[i + 1] * f };
 class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), o que esta preso (w), os fios e a hitbox de dentro */
   constructor(d, o) {
-    Object.assign(this, { d, L: o.L, C: o.C, fecha: o.fecha, freia: o.freia, g: 9.81 * o.metro, sobe: o.sobe }); const { L, C } = this, n = this.n = L * C;
+    Object.assign(this, { d, L: o.L, C: o.C, fecha: o.fecha, freia: o.freia, sente: o.sente, g: 9.81 * o.metro, sobe: o.sobe }); const { L, C } = this, n = this.n = L * C;
     for (const k of ['r', 'p', 'q', 'v', 'alvo']) this[k] = new Float32Array(n * 3); this.w = new Float32Array(n); this.K = new Float32Array(n);
     for (let i = 0; i < L; i++) for (let j = 0; j < C; j++) { const k = i * C + j; this.r.set(o.ponto(i, j), 3 * k); this.w[k] = i < o.presas ? 0 : 1; this.K[k] = o.memoria(i) }
     this.p.set(this.r); this.q.set(this.r); this.alvo.set(this.r);
@@ -28,8 +28,10 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
   vento(x, z) { const { v, w, ar } = this, a = x - ar[0], b = z - ar[1]; for (let k = 0; k < this.n; k++) if (w[k]) { v[3 * k] += a; v[3 * k + 2] += b } this.ar = [x, z] }
   passo(dt, freio = this.freia) {
     const { p, q, v, w, n, fa, fb, fc, alvo } = this, nf = fa.length, S = Math.max(1, Math.round(dt * 600)), h = dt / S, ant = this.ant || { ...this.cint }, at = { ...this.cint }, KK = this.K, [arx, arz] = this.ar;
+    const sx = (at.x - ant.x) / S * (1 - this.sente), sy = (at.y - ant.y) / S * (1 - this.sente);   /* sente: quanto do balanço do corpo sacode o pano; o resto ele acompanha junto (dono 23/12 22:28: "Diminui a sensibilidade da saía") */
     for (let s = 1; s <= S; s++) {
       const f = s / S, c = this.cint = { x: ant.x + (at.x - ant.x) * f, y: ant.y + (at.y - ant.y) * f, z: ant.z + (at.z - ant.z) * f, a: ant.a + (at.a - ant.a) * f, tomba: ant.tomba + (at.tomba - ant.tomba) * f };
+      if (sx || sy) for (let k = 0; k < n; k++) if (w[k]) { p[3 * k] += sx; p[3 * k + 1] += sy }
       const d = Math.exp(-freio * h), sa = Math.sin(c.a), ca = Math.cos(c.a), st = Math.sin(c.tomba), ct = Math.cos(c.tomba);
       for (let k = 0; k < n; k++) { const i = 3 * k, K = KK[k], y1 = alvo[i + 1] * ct - alvo[i + 2] * st, z1 = alvo[i + 1] * st + alvo[i + 2] * ct, m0 = alvo[i] * ca - z1 * sa + c.x, m1 = y1 + c.y, m2 = alvo[i] * sa + z1 * ca + c.z; q[i] = p[i]; q[i + 1] = p[i + 1]; q[i + 2] = p[i + 2];
         if (!w[k]) { p[i] = m0; p[i + 1] = m1; p[i + 2] = m2; continue }
@@ -53,7 +55,7 @@ class Pano {   /* o tecido: L fileiras x C colunas. Quem veste diz a forma (r), 
 }
 /* A SAIA */
 const saia = d => { const V0 = 25, H = (d.alto - 22 - V0 - .21 * 180) / DEITA, L = 15, C = 60, de = (a, h) => { const t = Math.max(.06, Math.min(.93, (V0 + h * DEITA) / d.alto)) * (a.length - 1), i = Math.floor(t), f = t - i; return a[i] * (1 - f) + a[Math.min(i + 1, a.length - 1)] * f };   /* a barra e da forma, nao da pintura: por isso ela nunca se rasga ao girar */
-  return { L, C, fecha: true, freia: 1.4, metro: 1342, sobe: .21, deita: DEITA, V0, presas: 2, memoria: i => 230 - 90 * i / (L - 1), fios: { pe: [.995, 1.004, 0], cruz: [.82, 1.16, 2e-7], lado: [.72, 1.22, 1e-7], lado2: [.80, 1.3, 6e-7], pe2: [.965, 1.01, 5e-7] },
+  return { L, C, fecha: true, freia: 2.2, sente: .5, metro: 1342, sobe: .21, deita: DEITA, V0, presas: 2, memoria: i => 330 - 90 * i / (L - 1), fios: { pe: [.995, 1.004, 0], cruz: [.82, 1.16, 2e-7], lado: [.72, 1.22, 1e-7], lado2: [.80, 1.3, 6e-7], pe2: [.965, 1.01, 5e-7] },
     ponto(i, j) { const h = i < 2 ? i * 42 : 42 + (H - 42) * (i - 1) / (L - 2), f = j / C * 2 * Math.PI, s = Math.cos(f); return [Math.sin(f) * de(d.a, h) * .985, h - (i === L - 1 ? (j % 3) * 5 : 0), s * de(s > 0 ? d.frente : d.atras, h) * .985] },
     corpo(P) { const pernas = P.pernas || d.pernas.flatMap(([A, B, ra, rb]) => [1, -1].map(l => [...P.mundo(l * A[0], A[1], A[2]), ...P.mundo(l * B[0], B[1], B[2]), ra, rb])), O = P.mundo(0, 105, 4);   /* as pernas de verdade (perna.js); paradas, as guardadas em saia.json */
       return { bolas: [[...O, 150, 120, 112, P.cint.a]], caps: P.bracos || [], pernas } } } };
