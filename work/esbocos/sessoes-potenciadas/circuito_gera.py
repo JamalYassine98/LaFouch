@@ -199,7 +199,7 @@ ROBO_COR = {'SEMP': '#e8a0b4', 'TITAN': '#b8913a', 'LULINET': '#e9e4da', 'LAULIN
 a(f'<rect width="{W}" height="{H}" fill="url(#bg)"/><rect width="{W}" height="{H}" fill="url(#grid)"/>')
 a('<text x="40" y="56" class="h" font-size="30" letter-spacing="3">O CIRCUITO DA STELLA</text>')
 a('<text x="40" y="82" class="s" font-size="14">UM ARGUS SÓ: a nuvem é a casa e tudo funciona nela · o PC ligado faz o mesmo, mais rápido · '
-  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 22/12/2026</text>')
+  'o CÉREBRO, um sistema: ouvido · visão · intelecto · memória · escada · fonte · voz e mãos · escola · linha cheia = hoje · tracejada = a fazer · atualizado em 24/12/2026</text>')
 
 # ---------- regiões ----------
 regiao(20, 110, 232, 1150, 'AS PESSOAS E OS LUGARES')
@@ -334,7 +334,7 @@ chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte e o plantã
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13, dentro='corpo')
 chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814', dentro='cabeca')
 chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
-chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a resposta volta pelo ramo (o resultado)', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
+chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('uma pasta e um ramo de cada pedido', 'a conversa fica só no PC (24/12) · o trabalho volta pelo ramo', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
 # faixas repetiam o intelecto, a memória e os motores). O caminho de uma frase para TODOS os robôs, cada peça uma vez só: 1 o intelecto → 2 a
@@ -467,7 +467,10 @@ DENTRO = {
         ('a memória não sabe (ou a ficha diz: sobe)', 'pede_stella._segue_a_memoria', 'feito'),
         ('o pedido vai à pasta do PC com o fio da conversa e o plano do assunto', 'ponte_stella → trabalho.pede_local', 'feito'),
         ('o pedido acorda o plantão na hora', 'trabalho.olha', 'feito'),
+        ('a pasta de trabalho é montada de novo, com o projeto inteiro, no código mais novo', 'trabalho.comeca', 'feito'),
+        ('a bateria decide: a conversa dela continua ou nasce outra, que lê as regras e procura na memória', 'trabalho.continua · bateria.mede', 'feito'),
         ('a sessão do Claude Code (o plano primeiro) pensa e faz; os olhos ajudam e usam o corpo', 'trabalho.instrucao', 'feito'),
+        ('o que se disse fica num arquivo só do PC; não vai ao GitHub (24/12)', 'trabalho._conta', 'feito'),
         ('devolve a fala + AULA{o que dizer e o como fez} + ARQUIVO{…}', 'aula_da_fala · arquivo_da_fala', 'feito'),
         ('a resposta volta ao chat: o balão, o arquivo, o cartão da aula', 'fecha_pendentes', 'feito'),
         ('o senhor aprova o cartão → da próxima vez a memória faz sozinha', 'aprova_aula → a ficha', 'feito')]),
