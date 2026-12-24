@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "aprovado 20:07: caderno com as perguntas espacadas (v787) e a logica da aula das ferramentas",
+ "arquivos": [
+  "src/familias/stella-caderno.js",
+  "www/style.css"
+ ],
  "ultimas": [
   {
    "t": 1798151472.0234628,
