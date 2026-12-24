@@ -1,0 +1,461 @@
+{
+ "_sobre": "Livro reescrito em 24/12 (a escola confundia causa com consequência). Lido na 1ª versão por ferramenta de leitura (resumo das páginas): Toda Matéria, \"Conjunção\"; Lingoda, \"Conectores en español\". Decisões do professor: explicativas ficam com causais, conclusivas com consequência e concessivas com contraste, porque a aula pergunta o sentido, não o nome gramatical; as duas perguntas e a regra \"soma é a última\" são da aula, para haver uma resposta só.",
+ "aula": "a palavra que liga as ideias",
+ "livro": "A PALAVRA QUE LIGA AS IDEIAS\nUma frase elaborada junta duas ideias com uma palavra de ligação. Para saber qual ligação cabe no espaço ___, faça duas perguntas.\nPERGUNTA 1: A LIGAÇÃO ESTÁ COLADA EM QUAL DAS DUAS IDEIAS?\nEla está sempre colada na ideia que vem LOGO DEPOIS do espaço. A outra ideia é a que sobra.\n- Espaço no meio: a colada vai do espaço até o fim. \"Dormi cedo ___ [estava exausto].\"\n- Espaço no começo da frase inteira: a colada vai do espaço até a vírgula. \"___ [estava exausto], dormi cedo.\"\n- Espaço depois de um ponto: a colada é a segunda frase. \"Estava exausto. ___, [dormi cedo].\"\nPERGUNTA 2: O QUE A IDEIA COLADA É PARA A OUTRA? (nesta ordem)\n1. Ainda é dúvida, exigência ou imaginação? CONDIÇÃO: se, caso, desde que; si, en caso de que, siempre que.\n2. Ela se choca com a outra, é o que não se esperava? CONTRASTE: mas, porém, embora; pero, sin embargo, aunque.\n3. Uma provocou a outra? Pergunte: O QUE ACONTECEU PRIMEIRO?\n- A COLADA aconteceu primeiro: ela é o motivo. CAUSA: porque, já que, como; porque, ya que, como.\n- A COLADA veio depois: ela é o resultado. CONSEQUÊNCIA: por isso, então; por eso, así que.\n4. Nada disso, só mais uma informação do mesmo lado? SOMA: e, além disso, nem; y, además, ni.\nCOMO NÃO ERRAR\n- Causa e consequência contam os mesmos dois fatos. Não decida pelo assunto: decida pela colada.\n- Espaço no começo da frase não quer dizer consequência. Leia só até a vírgula e pergunte se aquilo aconteceu primeiro.\n- Soma é a última. Em \"tropeçou ___ caiu\" caberia \"e\", mas a queda é o resultado do tropeço: consequência.\n- \"Não veio um ___ outro\" (nem, ni) é soma.\nCASOS RESOLVIDOS\nCaso 1. \"O leite azedou ___ ficou fora da geladeira.\" Colada: ficou fora da geladeira. Primeiro ficou fora, depois azedou. A colada foi a primeira: causa.\nCaso 2. \"___ o leite ficou fora da geladeira, ele azedou.\" Colada, até a vírgula: ficou fora. Foi a primeira: causa outra vez, mesmo no começo.\nCaso 3. \"O leite ficou fora da geladeira. ___, azedou.\" Colada: azedou. Veio depois: consequência.\nCaso 4. \"Le puse hielo al jugo, ___ sigue tibio.\" Colada: sigue tibio. Com gelo, esperava-se frio: contraste.",
+ "pedido": "Que ligação cabe no espaço ___ desta frase?\nPrimeiro diga na \"pista\" qual é a ideia colada no espaço e se ela aconteceu primeiro ou depois (ou se é dúvida, choque ou mais uma informação).\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"ligacao\": escreva UMA destas opções, igual está aqui: causa · consequência · contraste · condição · soma.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "ligacao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "ligacao": {
+    "type": "string",
+    "enum": [
+     "causa",
+     "consequência",
+     "contraste",
+     "condição",
+     "soma"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A Bia esqueceu o sorvete em cima da mesa, ___ ele virou sopa.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "Você pode ficar com a minha furadeira, ___ você a devolva no domingo.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "El ventilador hace ruido y gasta mucho; ___, tiene una pata rota.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "A torneira ficou aberta a noite inteira, ___ a cozinha amanheceu alagada.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "Le puse tres cucharadas de azúcar al café, ___ sigue amargo.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "La doctora te puede atender hoy, ___ llegues antes de las cinco.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "Mi abuela teje bufandas ___ borda manteles.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Mi hermana está contenta ___ aprobó el examen de manejo.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "Só vou à festa ___ a minha irmã também for.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "A sala amanheceu gelada ___ alguém deixou a janela aberta.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "A armação é linda, ___ aperta atrás das minhas orelhas.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "___ hacía un frío terrible, los chicos se metieron al agua.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "A mochila tem bolso para garrafa; ___, vem com capa de chuva.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Te ayudo con la mudanza el sábado, ___ me avises con tiempo.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "___ mañana amanece despejado, vamos al río; todavía no lo sabemos.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "Você pode levar o cachorro, ___ ele fique na coleira.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "O elevador está parado, ___ vamos ter de subir a pé.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "O porteiro recebe as cartas ___ cuida do jardim.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "___ le dolía la rodilla, don Ramón terminó la carrera.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "Ya no quedan entradas para hoy, ___ vamos a ir el viernes.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "O cachorro latiu a noite toda ___ havia um gato no muro.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "El albañil dejó el cemento fresco. ___, nadie puede pisar la vereda.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "A confeitaria vendeu tudo antes das nove. ___, ficamos sem bolo.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "O carteiro não deixou a caixa ___ o portão estava trancado.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "El barco lleva pasajeros ___ transporta autos.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Se me rayó un lente, ___ veo una línea en el medio.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "A Rita canta no coral ___ toca violão na praça.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Llamame al trabajo ___ el bebé llega a tener fiebre.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "El sillón es viejo y feo, ___ es el más cómodo de la casa.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "___ yo hablara guaraní, conversaría más con mi suegra.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "___ ontem o ônibus quebrou no caminho, a Júlia perdeu a aula.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "___ o despertador não tocou, meu pai chegou tarde ao trabalho.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "___ a farinha acabou, o padeiro não fez pão hoje.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "El perro parece bravo, ___ nunca mordió a nadie.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "Estudei a semana inteira ___ fui mal na prova.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "El mozo trajo el agua ___ la panera.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "O voo foi cancelado, ___ tivemos de dormir no aeroporto.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "Não veio o pai ___ a mãe: as duas cadeiras ficaram vazias.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "___ fizer sol amanhã, o piquenique será no parque.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "___ la panadería ya había cerrado, cenamos sin pan.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "Ninguém regou a horta em janeiro. ___, as alfaces secaram.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "Fomos embora mais cedo ___ a bateria do som acabou.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "___ estivesse caindo de sono, meu filho não quis ir para a cama ontem.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "Saí com uma hora de folga, ___ cheguei atrasado.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "No vinieron Marcos ___ Elena: hubo que jugar con dos menos.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "___ se te pierda el ticket, avisá en la recepción.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "Se me pinchó una rueda en la ruta, ___ llegué dos horas tarde.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "___ eu ganhasse na loteria, compraria uma casa na serra.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "___ anoche se cortó la luz, el helado se derritió.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "___ nos equivocamos de calle, llegamos con la película empezada.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "Al abuelo le duele la espalda ___ ayer cargó bolsas de cemento.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "O hotel tem piscina; ___, oferece café da manhã.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Dejé el pan demasiado tiempo en el horno, ___ se quemó.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "¿Qué harías ___ te ofrecieran trabajo en otra ciudad?",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "O xarope é amargo, ___ a minha filha toma sorrindo.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "Mi cuñado corta el pasto ___ poda los árboles.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "___ a febre voltar, ligue para a médica.",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "A minha madrinha fala francês ___ dá aula de costura.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Llevé los zapatos a arreglar ___ se les despegó la suela.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "El partido se suspendió ___ la cancha estaba inundada.",
+   "gabarito": {
+    "ligacao": "causa"
+   }
+  },
+  {
+   "frase": "Este mes casi no prendimos el aire, ___ la cuenta vino más alta.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "El río creció de golpe. ___, cerraron el puente.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "Meu celular descarregou, ___ não vi a sua mensagem.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "___ tivesse chovido forte, o quintal estava seco de manhã.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "Este quarto é barulhento e apertado; ___, a cama é dura.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "Otra persona se llevó el último par, ___ tuve que elegir otro modelo.",
+   "gabarito": {
+    "ligacao": "consequência"
+   }
+  },
+  {
+   "frase": "___ nadie le enseñó, la nena ya sabe leer.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  },
+  {
+   "frase": "O que você faria ___ encontrasse uma carteira na rua?",
+   "gabarito": {
+    "ligacao": "condição"
+   }
+  },
+  {
+   "frase": "La casa tiene dos patios; ___, queda a una cuadra de la escuela.",
+   "gabarito": {
+    "ligacao": "soma"
+   }
+  },
+  {
+   "frase": "O mapa dizia dez minutos, ___ andamos quase duas horas.",
+   "gabarito": {
+    "ligacao": "contraste"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 60
+}

@@ -1,0 +1,439 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Toda Matéria (Partes da planta), InfoEscola (Partes das plantas). Fora da prova: os casos que confundem até os livros (cebola, morango, caju, milho, arroz).",
+ "aula": "as partes da planta",
+ "livro": "AS PARTES DA PLANTA\nCada parte tem um trabalho. Procure o TRABALHO na frase, não só o lugar.\n- RAIZ: prende a planta no chão e absorve água e sais minerais da terra. Algumas engrossam e guardam alimento: a cenoura, a beterraba, o rabanete, a mandioca, a batata-doce.\n- CAULE (em espanhol, tallo): sustenta a planta e leva a água e o alimento de uma parte a outra. O tronco da árvore é um caule, e dele vem a madeira. Alguns guardam água ou alimento: o cacto, a cana-de-açúcar. A batata comum e o gengibre são caules que crescem debaixo da terra: têm brotos.\n- FOLHA: faz o alimento da planta com a luz do Sol, a água e o gás carbônico do ar, e solta oxigênio. É a FOTOSSÍNTESE. Por ela a planta também perde água. Comemos a alface, a couve, o espinafre; temperamos com salsa (perejil) e louro (laurel).\n- FLOR: serve à REPRODUÇÃO. Tem pétalas, pólen e muitas vezes néctar e perfume, que atraem abelhas e beija-flores. Levar o pólen de uma flor a outra é a polinização. A couve-flor e o brócolis são flores ainda fechadas.\n- FRUTO: forma-se da flor e PROTEGE AS SEMENTES, que ficam dentro. A manga, a laranja, o mamão, a melancia; também o tomate, o pepino, a abóbora e a berinjela.\n- SEMENTE: GERMINA e vira uma planta nova. Traz o embrião e uma reserva de alimento. O feijão, a lentilha, o grão-de-bico, o caroço da melancia.\nO QUE OLHAR, NESTA ORDEM\n1. A frase diz o que a parte FAZ? Puxa água da terra ou prende: raiz. Sustenta ou transporta: caule. Usa a luz: folha. Atrai abelha, tem pólen: flor. Guarda sementes: fruto. Brota: semente.\n2. Se é uma comida, ache-a nas listas de cima.\nCOMO NÃO ERRAR\n- Debaixo da terra não é sempre raiz. Mandioca é raiz; batata comum é caule.\n- Raiz e caule lidam com a água: a raiz a ABSORVE da terra; o caule a TRANSPORTA.\n- Fruto não precisa ser doce. Se veio da flor e tem sementes dentro, é fruto.\n- Fruto e semente: o fruto é a parte de fora, que envolve; a semente é o que está dentro e brota.\nCASOS RESOLVIDOS\n\"O pimentão estava cheio de sementinhas.\" O pimentão é a parte que as envolve: fruto.\n\"A batata-doce assada.\" Está na lista das raízes que engrossam: raiz.\n\"A abelha voltou coberta de pó amarelo.\" O pó é o pólen, e ele vem da flor.",
+ "pedido": "De qual parte da planta esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"parte_da_planta\": escreva UMA destas opções, igual está aqui: raiz · caule · folha · flor · fruto · semente.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "parte_da_planta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "parte_da_planta": {
+    "type": "string",
+    "enum": [
+     "raiz",
+     "caule",
+     "folha",
+     "flor",
+     "fruto",
+     "semente"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "No cacto, é a parte verde e gorda que guarda água.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "A lentilha da sopa é esta parte, e brota se for plantada.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "La abeja se llevó el polen de aquí a otra planta.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "El girasol abrió sus pétalos amarillos.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "Era dura y seca; le di agua, se abrió y de adentro salió una plantita.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "Sustenta os galhos e as folhas no alto.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "Plantei no algodão molhado, e em poucos dias nasceu um brotinho.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "Arranqué la planta y debajo salieron unos hilos largos llenos de tierra.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "Sujeta el árbol a la tierra.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "Lleva el agua y el alimento de un lado al otro de la planta, como una cañería.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "A batata comum cresce enterrada, mas tem brotos: não é raiz.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "El jengibre crece bajo la tierra, pero es esta parte, porque tiene brotes.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "Antes de haver laranja, o pé ficou cheio delas, brancas e perfumadas.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "El bambú de la cerca es esta parte: larga, hueca, la que sostiene las hojas.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "É verde e fina, e é por ela que sai a maior parte da água que a planta perde para o ar.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "El pepino de la ensalada tiene las semillas en el medio.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "O pássaro comeu a parte doce e carnuda e levou as sementes para longe.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "A cenoura que ralei na salada guardava comida para a planta, embaixo da terra.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "Del perejil pico esta parte, verde y plana, para la sopa.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "O beija-flor pôs o bico nela para tomar o néctar.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "Reguei a terra, e foi esta parte que recolheu a água.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "O caroço preto que cuspi da melancia.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "A água que entrou por baixo sobe por aqui até as folhas.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "Absorbe el agua y los minerales del suelo.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "Los pétalos están en esta parte de la planta.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "As cores e o cheiro dela atraem as abelhas.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "La flor se secó y en su lugar creció esta parte, con las semillas adentro.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "La oruga se comió la parte verde y plana, y la planta quedó casi sin fabricar alimento.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "Depois que a flor murcha, ele cresce e guarda as sementes lá dentro.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "A couve picada do almoço é esta parte da planta.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "A beterraba do almoço é esta parte da planta.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "A melancia que abrimos no domingo.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "Usa luz, água e gás carbônico e solta oxigênio.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "O tomate, que muita gente chama de verdura, é esta parte: tem as sementes dentro.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "El laurel que perfuma el guiso es esta parte, seca.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "Las pepitas de la naranja son esta parte.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "El rábano que comemos es esta parte, gruesa y enterrada.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "El garbanzo que dejé en remojo empezó a brotar.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "Traz uma reserva de alimento para a plantinha que ainda vai nascer.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "A couve-flor é esta parte, ainda fechada.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "Es la cocina de la planta: ahí se hace la fotosíntesis.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "La sandía es dulce y jugosa, y envuelve sus semillas negras.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Fica debaixo da terra e puxa a água para a planta inteira.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "La mandioca que hervimos crece bajo tierra y es esta parte de la planta.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "A alface do sanduíche é esta parte.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "Dentro dela há uma planta minúscula, à espera de água para nascer.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "La vara verde y larga de la rosa, la que meto en el agua del florero.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "El viento la lleva lejos y, donde cae, puede crecer otra planta igual.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "La papaya abierta mostró un montón de semillitas en el centro.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "Ela levantou a calçada: crescia por baixo do cimento e segurava a árvore.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "O vento forte não derrubou a árvore, porque ela está bem presa ao chão por esta parte.",
+   "gabarito": {
+    "parte_da_planta": "raiz"
+   }
+  },
+  {
+   "frase": "Es la parte que germina.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "O feijão seco do pacote é esta parte.",
+   "gabarito": {
+    "parte_da_planta": "semente"
+   }
+  },
+  {
+   "frase": "El brócoli que comemos es esta parte, antes de abrirse.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "A cana-de-açúcar que se espreme para fazer garapa.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "É a parte da reprodução: depois da polinização, dela nasce o fruto.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "Faz o alimento da planta usando a luz do Sol.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "La espinaca de la tarta es esta parte de la planta.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "El mango maduro se cayó del árbol, con el carozo adentro.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "A abóbora cortada ao meio estava cheia de sementes.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  },
+  {
+   "frase": "No outono, muitas árvores ficam peladas porque perdem esta parte.",
+   "gabarito": {
+    "parte_da_planta": "folha"
+   }
+  },
+  {
+   "frase": "Le regalé un ramo de rosas rojas: esta es la parte que todos miran.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "De esta parte del árbol se saca la madera para las mesas.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "O tronco da mangueira do quintal é esta parte.",
+   "gabarito": {
+    "parte_da_planta": "caule"
+   }
+  },
+  {
+   "frase": "O pólen é produzido aqui.",
+   "gabarito": {
+    "parte_da_planta": "flor"
+   }
+  },
+  {
+   "frase": "A berinjela parece legume, mas veio da flor e guarda as sementes.",
+   "gabarito": {
+    "parte_da_planta": "fruto"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 233
+}

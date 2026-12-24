@@ -1,0 +1,435 @@
+{
+ "_sobre": "Mensagens e versões escritas pelo professor. Páginas achadas: Quero Bolsa, \"Erros ao falar espanhol\"; Berlitz, \"Como evitar confundir espanhol com portunhol\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: NENHUM texto foi lido por dentro. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Regra de atendimento: passar a mensagem inteira, sem acrescentar nem tirar nada. Decisão do professor: espanhol da América do Sul, com \"vos\" ou \"usted\"; em cada pergunta uma só versão passa nos três exames.",
+ "aula": "a mensagem do cliente, em bom espanhol e em bom português",
+ "livro": "A MENSAGEM DO CLIENTE NA OUTRA LÍNGUA\nO cliente escreve com pressa, às vezes misturando as duas línguas. A sua tarefa é achar a versão boa na língua pedida. A versão boa passa em TRÊS EXAMES, nesta ordem:\n1. DIZ TUDO, E SÓ ISSO. O mesmo quem, o mesmo o quê, a mesma quantidade, o mesmo quando, o mesmo sim ou não, e pergunta continua pergunta. \"Mi hermana quiere dos\" não é \"eu quero dois\".\n2. É SÓ A LÍNGUA PEDIDA. Uma palavra intrusa reprova: \"quiero ver los óculos\" (óculos é anteojos), \"me mostra a funda\" (funda é capa).\n3. ESTÁ BEM MONTADA. Em espanhol: \"me gusta\", \"voy A pagar\", \"tengo frío\", \"vi A tu tío\". Em português: \"eu gosto DE\", \"vou pagar\", \"estou COM frio\", \"vi seu tio\".\nO QUE OLHAR PRIMEIRO\nSublinhe na mensagem: quem, o quê, quantos, quando, sim ou não. Depois compare cada um com a versão. É aí que mora a troca escondida.\nPALAVRAS QUE AJUDAM (português, espanhol)\nóculos, anteojos · óculos de sol, anteojos de sol · armação, armazón · perna dos óculos, patilla · parafuso, tornillo · caixa, estojo, estuche · conserto, arreglo · loja, tienda · preço, precio · troco, vuelto · dinheiro, plata, efectivo · cartão, tarjeta · leve, liviano · perto, cerca · longe, lejos · ainda, todavía · até, hasta · cedo, temprano · criança, nene · filha, hija · sobrinho, sobrino · vermelho, rojo · preto, negro · torto, torcido · emprestar, prestar.\nCOMO NÃO ERRAR\n- A versão mais comprida pode ter inventado um detalhe; a mais curta pode ter perdido um.\n- A versão mais bonita pode dizer outra coisa.\n- Cliente que mistura não erra de propósito: entenda a ideia e procure a versão limpa.\n- Falso amigo reprova no exame 1: \"el apellido\" não é \"o apelido\".\nCASOS RESOLVIDOS\n- Mensagem: \"meu avô não quer cordão\". Versões: \"mi abuelo quiere cordón\" (perdeu o \"não\"), \"mi abuelo no quiere cordón\", \"mi avô no quiere cordón\" (avô é intruso). Certa: a segunda.\n- Mensagem: \"tengo frío, ¿puedo entrar?\". Versões: \"estou com frio, vou entrar\" (não pergunta), \"estou com frío, puedo entrar?\" (duas palavras intrusas), \"estou com frio, posso entrar?\". Certa: a terceira.\n- Mensagem: \"minha tia vem na quinta\". Versões: \"mi tía viene el jueves\", \"voy con mi tía el jueves\" (mudou quem vem), \"mi tía viene el viernes\" (mudou o dia). Certa: a primeira.",
+ "pedido": "O cliente mandou a mensagem. Qual das 3 é a versão boa dela na língua pedida?\nEm \"o_que_decide\": escreva em poucas palavras o que decide a resposta.\nEm \"mensagem_boa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_que_decide",
+   "mensagem_boa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_que_decide": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "mensagem_boa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "(em espanhol) hola, tem estacionamento perto? vou de carro\n1) Hola, ¿tiene estacionamiento perto? Voy de carro.\n2) Hola, ¿el estacionamiento queda lejos? Voy a pie.\n3) Hola, ¿hay estacionamiento cerca? Voy en auto.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) me equivoqué de talle, quiero el más grande\n1) Errei o tamanho, quero o menor.\n2) Errei o tamanho, quero o maior.\n3) Me equivoquei de talhe, quero o más grande.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) el armazón me queda chico, me aprieta atrás de la oreja\n1) A armação me queda chica, me aperta atrás da orelha.\n2) A armação ficou pequena em mim, aperta atrás da orelha.\n3) A armação ficou grande em mim, escorrega da orelha.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) perdí el papel, pero tengo una foto en el celular\n1) Perdi o papel, pero tenho uma foto no celular.\n2) Perdi o papel, mas tenho uma foto no celular.\n3) Perdi o celular, mas tenho uma foto no papel.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) no me llamen, escríbanme por acá nomás\n1) Não me escrevam, liguem só à tarde.\n2) Não me llamem, escrevam só por aqui.\n3) Não me liguem, escrevam só por aqui.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) oi, vcs abrem no domingo?\n1) Hola, ¿abrieron el domingo?\n2) Hola, ¿ustedes abrem el domingo?\n3) Hola, ¿abren el domingo?",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) minha filha perdeu a caixinha, vocês vendem só a caixinha?\n1) Mi hija perdió el estuche, ¿venden solo el estuche?\n2) Mi hija perdió la caixinha, ¿venden solo la caixinha?\n3) Perdí el estuche de mi hija, ¿venden solo el estuche?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) comprei aí faz três meses e nunca deu problema\n1) Compré ahí hace tres meses y nunca tuve problemas.\n2) Compré ahí hacen tres meses y nunca deu problema.\n3) Compré ahí hace tres meses y siempre tuve problemas.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) esqueci meu guarda-chuva aí, alguém viu?\n1) Encontré un paraguas ahí, ¿alguien lo perdió?\n2) Olvidé mi paraguas ahí, ¿alguien lo vio?\n3) Esquecí mi paraguas ahí, ¿alguien lo vio?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) los anteojos llegaron bien, muchas gracias\n1) Os óculos llegaram bem, muitas gracias.\n2) Os óculos ainda não chegaram, mas obrigado.\n3) Os óculos chegaram bem, muito obrigado.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) procuro óculos de sol para criança de cinco anos\n1) Busco cinco anteojos de sol para mi nene.\n2) Procuro anteojos de sol para un nene de cinco años.\n3) Busco anteojos de sol para un nene de cinco años.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) espéreme diez minutos, ya estoy llegando\n1) Me espere dez minutos, já estou chegando.\n2) Me espere diez minutos, já estou llegando.\n3) Me espere duas horas, já estou saindo.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) tengo sueño cuando leo con estos anteojos, ¿es normal?\n1) Fico com dor quando leio com estes óculos, é normal?\n2) Fico com sono quando leio com estes óculos, é normal?\n3) Tenho sonho quando leio com estes óculos, é normal?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) vou passar aí amanhã cedo\n1) Voy pasar por ahí mañana temprano.\n2) Voy a pasar por ahí mañana a última hora.\n3) Voy a pasar por ahí mañana temprano.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) o sinal que eu paguei foi no nome da Clara\n1) El sinal que pagué está a nombre de Clara.\n2) La seña que pagó Clara está a mi nombre.\n3) La seña que pagué está a nombre de Clara.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) ayer pagué con tarjeta y hoy me falta el comprobante\n1) Ontem paguei com cartão e hoje me falta o comprovante.\n2) Ayer paguei com cartão e hoje me falta o comprovante.\n3) Hoje paguei com cartão e ontem me faltava o comprovante.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) minha irmã vai retirar por mim, pode?\n1) Voy a retirar por mi hermana, ¿se puede?\n2) Mi hermana va a retirar por mí, ¿se puede?\n3) Mi hermana vai retirar por mim, ¿se puede?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) quiero cambiar el color, el modelo está bien\n1) Quero trocar o modelo, a cor está boa.\n2) Quero cambiar a cor, o modelo está bom.\n3) Quero trocar a cor, o modelo está bom.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) mi suegra vio uno verde en la foto, ¿todavía está?\n1) Minha sogra viu um verde na foto, ainda tem?\n2) Minha sogra comprou um verde pela foto, já chegou?\n3) Minha sogra viu um verde na foto, todavia está?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) preciso trocar o parafuso dos meus óculos\n1) Necesito cambiar la patilla de mis anteojos.\n2) Necesito cambiar el tornillo de mis anteojos.\n3) Necesito cambiar el parafuso de mis anteojos.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) soy zurda, ¿hay tijeras para mí en el estuche de costura?\n1) Sou canhota, tem tesoura para mim no estojo de costura?\n2) Sou surda, tem tesoura para mim no estojo de costura?\n3) Sou canhota, tem tijeras para mim no estojo de costura?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) minha esposa gosta dos redondos\n1) A mi esposa no le gustan los redondos.\n2) Mi esposa gusta de los redondos.\n3) A mi esposa le gustan los redondos.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) não precisa embrulhar, é para mim mesmo\n1) No precisa embrulharlo, es para mí.\n2) No hace falta envolverlo, es para mí.\n3) Envuélvalo, por favor, es para un regalo.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) la patilla izquierda está rota, la derecha no\n1) A perna esquerda está quebrada, a direita não.\n2) A perna esquerda está rota, a derecha não.\n3) A perna direita está quebrada, a esquerda não.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) meu sobrinho quebrou a armação, a lente está boa\n1) Mi sobrino rompió el lente, el armazón está bien.\n2) Mi sobrino rompió el armazón, el lente está bien.\n3) Mi sobrinho quebró el armazón, el lente está bien.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) eu gostei do modelo preto mas é caro\n1) Me gustó el modelo negro, y es barato.\n2) Me gustó el modelo negro, pero es caro.\n3) Yo gosté del modelo negro, pero es caro.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) desculpa a demora, estava trabalhando\n1) Perdón por la demora, estaba trabajando.\n2) Desculpa la demora, estaba trabajando.\n3) Perdón por la demora, estoy trabajando hasta tarde.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) não recebi a mensagem de vcs\n1) No recibí el mensaje de ustedes.\n2) No recebí la mensaje de ustedes.\n3) Ya recibí el mensaje de ustedes.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) pode falar mais devagar? não entendi o preço\n1) ¿Puede falar más devagar? No entendí el precio.\n2) ¿Puede hablar más despacio? No entendí el precio.\n3) ¿Puede hablar más fuerte? No escuché el precio.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) necesito uno para leer y otro para manejar\n1) Preciso de um para ler e outro para manejar o auto.\n2) Preciso de um só, para ler e para dirigir.\n3) Preciso de um para ler e outro para dirigir.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) ainda não decidi, me manda mais fotos\n1) Ya me decidí, no me mandes más fotos.\n2) Todavía no me decidí, mandame más fotos.\n3) Ainda no me decidí, mandame más fotos.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) sentei em cima dos óculos e entortou a perna, tem conserto?\n1) Me senté sobre los anteojos y se perdió la patilla, ¿tienen otra igual?\n2) Me senté sobre los óculos y se torció la patilla, ¿tiene conserto?\n3) Me senté sobre los anteojos y se torció la patilla, ¿tiene arreglo?",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) el apellido está mal escrito, es con zeta\n1) O sobrenome está escrito errado, não é com zê.\n2) O sobrenome está escrito errado, é com zê.\n3) O apelido está escrito errado, é com zê.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) no encuentro la calle, ¿está cerca de la plaza?\n1) Não acho a rua, fica longe da praça?\n2) Não encontro a calle, está cerca da praça?\n3) Não acho a rua, fica perto da praça?",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) só quero limpar as lentes, não quero trocar\n1) Solo quiero limpiar los lentes, no quiero cambiarlos.\n2) Solo quiero limpiar las lentes, no quiero trocar.\n3) Quiero limpiar los lentes y también cambiarlos.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) no es urgente, contésteme cuando pueda\n1) Não é urgente, me responda quando puder.\n2) É urgente, me responda assim que puder.\n3) Não é urgente, contesteme quando pueda.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) hace un año que uso el mismo armazón\n1) Faz um mês que uso a mesma armação.\n2) Hace um ano que uso a mesma armação.\n3) Faz um ano que uso a mesma armação.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) estou com dor de cabeça com esses óculos novos\n1) Me duelen los ojos con estos anteojos nuevos.\n2) Me duele la cabeza con estos anteojos nuevos.\n3) Estoy con dor de cabeza con estos anteojos nuevos.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) ¿puedo ir el martes a la tarde?\n1) Posso ir na terça à tarde?\n2) Posso ir o martes à tarde?\n3) Posso ir na quarta à tarde?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) busco algo parecido, pero más barato\n1) Procuro algo parecido, mas mais barato.\n2) Procuro algo parecido, pero más barato.\n3) Procuro algo diferente, mas mais barato.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) llevo tres, pero uno es para regalo\n1) Levo três, mas um é para presente.\n2) Levo três, e os três são para presente.\n3) Levo três, mas um é para regalo.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) mi hija va a cumplir quince, quiere unos dorados\n1) Minha filha vai fazer cinco anos, quer uns dourados.\n2) Minha filha vai cumplir quinze, quer uns dourados.\n3) Minha filha vai fazer quinze anos, quer uns dourados.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) meu nome é Davi, com i no final\n1) Me chamo Davi, con i en el final.\n2) Me llamo Davi, con i al final.\n3) Me llamo Davi, sin i al final.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) el nene se sacó los anteojos y los tiró a la basura\n1) O menino tirou os óculos do lixo.\n2) O menino se sacou os óculos e tirou no lixo.\n3) O menino tirou os óculos e jogou no lixo.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) vi a armação na vitrine mas não sei o nome\n1) Vi el armazón en la vidriera, pero no sé el nombre.\n2) Vi la armação en la vidriera, pero no sé el nombre.\n3) Vi el armazón en la vidriera y ya sé el nombre.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "(em português) hola, ¿tienen patillas sueltas? se me rompió una\n1) Oi, vocês têm pernas avulsas? As minhas duas quebraram.\n2) Oi, vocês têm pernas avulsas? Uma das minhas quebrou.\n3) Oi, vocês têm patilhas soltas? Se me rompeu uma.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) me gustan los dos, no sé cuál elegir\n1) Gosto dos dois, não sei qual escolher.\n2) Me gostam os dois, não sei qual escolher.\n3) Não gosto de nenhum dos dois, quero outro.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) voy a buscar el pedido de mi marido\n1) Meu marido vai buscar o meu pedido.\n2) Vou a buscar o pedido de meu marido.\n3) Vou buscar o pedido do meu marido.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) ¿me lo pueden guardar hasta el sábado?\n1) Vocês podem guardar para mim até sábado?\n2) Me lo podem guardar hasta sábado?\n3) Vocês podem entregar para mim no sábado?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) son para mi abuela, le gustan los colores claros\n1) São da minha avó, ela não gosta de cores claras.\n2) São para minha avó, ela gosta de cores claras.\n3) São para minha avó, le gostam as cores claras.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) quiero o vermelho, no el azul\n1) Quiero el rojo, no el azul.\n2) Quiero el azul, no el rojo.\n3) Quiero el vermello, no el azul.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) tenho medo de arranhar, tem alguma capa?\n1) Estoy con medo de rayarlos, ¿hay alguna funda?\n2) Tengo miedo de rayarlos, ¿hay alguna funda?\n3) Ya se me rayaron, ¿hay alguna solución?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) o cartão não passou, vou pagar em dinheiro\n1) No tengo efectivo, voy a pagar con tarjeta.\n2) El cartón no pasó, voy a pagar en dinero vivo mañana.\n3) La tarjeta no pasó, voy a pagar en efectivo.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) dá pra pagar metade agora e metade na sexta?\n1) ¿Puedo pagar la mitad ahora y la mitad el viernes?\n2) ¿Puedo pagar la mitad ahora y la mitad el jueves?\n3) ¿Puedo pagar la metade ahora y la metade el viernes?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) meu pai tem 80 anos e não enxerga de perto\n1) Mi papá tiene ochenta años y no enxerga de cerca.\n2) Mi papá tiene ochenta años y no ve de lejos.\n3) Mi papá tiene ochenta años y no ve de cerca.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) ¿el arreglo tarda mucho? viajo el lunes\n1) O conserto custa muito? Viajo na segunda.\n2) O conserto demora muito? Viajo na segunda.\n3) O arreglo tarda muito? Viajo o lunes.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) quero um mais leve, este pesa no nariz\n1) Quiero uno más liviano, este me pesa en la nariz.\n2) Quiero um más leve, este me pesa en el nariz.\n3) Quiero uno más grande, este me aprieta en la nariz.",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) quiero probarme el largo de la fila de arriba\n1) Quero provar-me o comprido da fila de arriba.\n2) Quero experimentar o largo da fileira de cima.\n3) Quero experimentar o comprido da fileira de cima.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) minha mãe quer dois iguais ao da foto\n1) Mi mamá quiere uno igual al de la foto.\n2) Mi mamá quiere dois iguales al de la foto.\n3) Mi mamá quiere dos iguales al de la foto.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em espanhol) o rapaz que me atendeu ontem está hoje?\n1) ¿El muchacho que me atendió ayer está hoy?\n2) ¿El muchacho que me atendió hoy va a estar mañana?\n3) ¿El rapaz que me atendió ontem está hoy?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em português) mi vecina me recomendó la tienda, ¿dónde queda?\n1) Recomendei a loja à minha vizinha, onde ela fica?\n2) Minha vizinha me recomendou a loja, onde fica?\n3) Minha vizinha me recomendou a tenda, onde queda?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) disculpe, ¿habló usted con mi hermano?\n1) Desculpe, habló você com meu irmão?\n2) Desculpe, você falou com meu irmão?\n3) Desculpe, você vai falar com meu irmão?",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em português) no me acuerdo si dejé el teléfono de mi casa\n1) Não me acordo se deixei o telefone da minha casa.\n2) Não lembro se deixei o telefone da minha casa.\n3) Não lembro onde deixei o meu telefone de casa.",
+   "gabarito": {
+    "mensagem_boa": "2"
+   }
+  },
+  {
+   "frase": "(em espanhol) as duas pernas estão frouxas, dá pra apertar?\n1) Las dos patillas están flojas, ¿se pueden ajustar?\n2) Una patilla está floja, ¿se puede ajustar?\n3) Las duas patillas están frouxas, ¿se pueden ajustar?",
+   "gabarito": {
+    "mensagem_boa": "1"
+   }
+  },
+  {
+   "frase": "(em espanhol) cheguei e está fechado, que horas voltam?\n1) Cheguei y está cerrado, ¿a qué hora vuelven?\n2) Llegué y está abierto, ¿a qué hora cierran?\n3) Llegué y está cerrado, ¿a qué hora vuelven?",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  },
+  {
+   "frase": "(em português) mi hijo no quiere usar los anteojos en la escuela\n1) Meu filho não quer usar os anteojos na escola.\n2) Meu filho quer usar os óculos só na escola.\n3) Meu filho não quer usar os óculos na escola.",
+   "gabarito": {
+    "mensagem_boa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 274
+}

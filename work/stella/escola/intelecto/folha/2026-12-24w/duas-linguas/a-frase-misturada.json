@@ -1,0 +1,435 @@
+{
+ "_sobre": "Critério e frases escritos pelo professor. Páginas achadas: Berlitz, \"Como evitar confundir espanhol com portunhol\"; Exame, \"2 dicas simples para não dar vexame ao falar espanhol\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: NENHUM texto foi lido por dentro. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Decisão do professor: nome de pessoa, de lugar, de comida típica e palavra em inglês não contam como mistura; abreviação conta como a palavra inteira.",
+ "aula": "a frase misturada",
+ "livro": "A FRASE MISTURADA\nUma frase pode estar em português, em espanhol ou misturada.\n- português: todas as palavras servem em português. Exemplo: \"A chave ficou no carro\".\n- espanhol: todas as palavras servem em espanhol. Exemplo: \"La llave quedó en el auto\".\n- misturada: há pelo menos UMA palavra que só existe em português e pelo menos UMA que só existe em espanhol. Exemplo: \"La chave quedó en el carro\": \"chave\" só é português, \"quedó\" só é espanhol. Basta uma palavra estranha para misturar.\nO QUE OLHAR\n1. As palavras pequenas entregam a língua:\n- só português: um, uma, em, do, na, ao, eu, você, meu, minha, com, não, muito, mais, é, hoje, ontem.\n- só espanhol: el, los, las, un, una, en, del, al, yo, mi, con, y, muy, más, es, hoy, ayer.\n2. As letras também:\n- só português: ã, õ, ç, ss. Exemplos: \"pão\", \"moça\", \"massa\". E quase sempre lh e nh: \"folha\", \"ninho\".\n- só espanhol: ñ, ¿ e ¡, e ll no começo. Exemplos: \"año\", \"llave\". E muitas vezes ue e ie: \"puerta\", \"tierra\".\nCOMO NÃO ERRAR\n- Palavra que existe nas duas não decide nada: a, da, de, que, se, me, para, casa, mesa, sal, hora. (\"Da\" em espanhol é do verbo dar: me da miedo.) Muda o sentido, mas também existe nas duas: vaso, polvo, largo, cachorro, oficina.\n- \"No\" existe nas duas: em português é \"em + o\" (no carro); em espanhol é \"não\" (no quiero). \"O\" também: em português acompanha o nome (o carro); em espanhol é \"ou\" (té o café).\n- Nome de pessoa, de cidade, de comida típica e palavra em inglês não contam. \"João come chipa\" pode ser português ou espanhol: decidem as outras palavras.\n- Abreviação conta como a palavra inteira: \"vc\" é você, \"tô\" é estou, \"xq\" é porque em espanhol.\n- Frase parecida com a outra língua não é mistura. Só é mistura se você consegue apontar a palavra intrusa.\nA ORDEM DE PENSAR\n1. Ache uma palavra que só existe em português. 2. Ache uma que só existe em espanhol. 3. Achou as duas? Misturada. Achou só a de português? Português. Só a de espanhol? Espanhol.\nCASOS RESOLVIDOS\n- \"El vizinho tiene dos perros\": \"vizinho\" (nh) é português; \"el\", \"tiene\", \"perros\" são espanhol. Misturada.\n- \"O Ramón viajou no domingo\": \"viajou\" é português; \"o\" acompanha o nome; Ramón é nome; \"no\" é em + o. Nada só de espanhol. Português.\n- \"Thiago no quiere arroz\": \"quiere\" é espanhol; Thiago é nome; \"arroz\" é das duas. Espanhol.",
+ "pedido": "Em que língua está a frase? Leia todas as palavras, até a última.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"mistura\": escreva UMA destas opções, igual está aqui: português · espanhol · misturada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "mistura",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "mistura": {
+    "type": "string",
+    "enum": [
+     "português",
+     "espanhol",
+     "misturada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "La bebé tiene los ojos de su abuela",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "A Guadalupe trouxe chipa para todo mundo",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "A janela quedó abierta",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Esqueci de avisar a Soledad",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "El cachorro duerme en una caja",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Necesito una cadeira más alta",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "No encuentro las llaves del auto",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "O Juan mora em Encarnación desde pequeno",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Comimos feijoada en la casa de Paulo",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Meu pai conserta relógios antigos",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "No sé onde deixei la llave",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Qué lindo te queda ese color",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Le puse mucha sal al arroz",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "As crianças dormem no quarto de cima",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "O cachorro comió la torta inteira",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "João y Conceição viven en Curitiba",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Un jugo de naranja, nomás",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "A reunião é a las cuatro",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Está frio lá fora, leve um casaco",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "¿Me puede trazer la cuenta?",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "El vaso se cayó de la mesa",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Tomei tereré com os primos no quintal",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Esse sofá é muito largo para a sala",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Um café sem açúcar, por favor",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Essa calle não tem saída",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Mi mamá está com dor de cabeza",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Anoche soñé con mi perro",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Quem deixou a luz acesa?",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "O vaso quebrou, mas as flores estão bem",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Quiero saber se você tem horário para hoy",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Ya te mandé la foto",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Los chicos están jugando en la vereda",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Mi oficina queda en el segundo piso",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Mi primo es muy alto",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Põe mais sal na sopa",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Estou esperando la lluvia parar",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Choveu a noite inteira",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Meu hermano chega amanhã",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Los meninos ya almorzaron",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Vc viu meu chinelo?",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Minha irmã perdeu o ônibus de novo",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Hoy no trabajo, es feriado",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Voy a chamar a mi jefe",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Ayer compré um vestido azul",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "El jantar está en la mesa",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Vou a salir más temprano",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Hoje eu pago o lanche",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "O gato da Dolores subiu no telhado",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "¿A qué hora abre la panadería?",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Ontem llovió todo el día",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Não encontrei vaga perto do shopping",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Tengo saudade de la playa",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Mi abuela faz un dulce riquísimo",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "No tengo cambio, perdón",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "A Carmen e o Diego vão casar em maio",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Cadê o controle da televisão?",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Eu gosto mucho de esa canción",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "Hoje no puedo, mejor el jueves",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "El colectivo pasa cada veinte minutos",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Ese sillón es muy largo para el living",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "O polvo tem oito braços",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Tô sem internet desde cedo",
+   "gabarito": {
+    "mistura": "português"
+   }
+  },
+  {
+   "frase": "Se me rompió el paraguas",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Perdí meu guarda-chuva en el cine",
+   "gabarito": {
+    "mistura": "misturada"
+   }
+  },
+  {
+   "frase": "xq no viniste ayer?",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  },
+  {
+   "frase": "Hace frío, ponete la campera",
+   "gabarito": {
+    "mistura": "espanhol"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 270
+}

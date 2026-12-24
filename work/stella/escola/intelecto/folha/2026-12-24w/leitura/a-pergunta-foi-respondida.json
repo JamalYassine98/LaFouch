@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. O critério (contar o que foi pedido e ver o que a resposta deixou sem dizer) é a regra de atendimento desta escola. \"Não sei\" conta como não respondida: quem perguntou continua sem a informação. Fora da prova, por ser discutível: resposta vaga (\"mais ou menos\", \"logo\") a uma pergunta só.",
+ "aula": "a pergunta foi respondida?",
+ "livro": "A PERGUNTA FOI RESPONDIDA?\nQuem pergunta quer saber uma coisa, ou mais de uma. A pergunta foi respondida quando, depois da resposta, a pessoa FICOU SABENDO o que pediu.\nAS TRÊS RESPOSTAS POSSÍVEIS\n- SIM: ficou sabendo tudo o que pediu. \"Quem é o dono do barco?\" \"É do Anselmo.\"\n- EM PARTE: pediu duas ou três coisas e ficou sabendo de alguma, mas não de todas. \"Qual é a altura e a largura do quadro?\" \"De altura tem um metro.\" Falta a largura.\n- NÃO: não ficou sabendo nada do que pediu. \"Qual é a altura do quadro?\" \"Foi um pintor famoso que fez.\"\nO QUE OLHAR, NESTA ORDEM\n1. CONTE o que foi pedido: uma coisa, duas ou três? Procure o \"e\", a vírgula e o segundo ponto de interrogação. Escolher entre dois (\"de dia ou de noite?\") é UMA coisa só.\n2. Para cada coisa, pergunte: agora eu sei?\n3. Sei todas: SIM. Sei só alguma: EM PARTE. Não sei nenhuma: NÃO.\nCOMO NÃO ERRAR\n- A resposta pode vir SEM a palavra \"sim\" ou \"não\" e mesmo assim responder. \"Você foi ao baile?\" \"Fiquei em casa vendo novela.\" Agora sei: não foi. É SIM, respondida.\n- Uma resposta ruim ou um \"não tem\" também responde. O que importa é ficar sabendo, não gostar.\n- \"Só\", em \"só tem de madeira\", responde sobre os outros materiais: não tem.\n- Uma frase pode responder duas coisas de uma vez: \"nós dois\", \"de tudo cuido eu\".\n- Falar do MESMO ASSUNTO não é responder. Perguntaram a altura e contaram do pintor: não.\n- \"Não sei\", \"vou ver\", \"depois eu falo\" e devolver outra pergunta: a pessoa continua sem saber. É NÃO.\n- Se uma parte foi dita e da outra disseram \"não sei\", é EM PARTE.\n- Simpatia e detalhe a mais não completam o que faltou.\n- Quem pediu UMA coisa só nunca recebe \"em parte\": ou sabe, ou não sabe.\nCASOS RESOLVIDOS\n\"¿Cuánto dura la película y dónde la dan?\" \"Dura dos horas, ¡es buenísima!\" Pediu duas: a duração e o lugar. Sei a duração, não sei o lugar. Em parte.\n\"Você tem irmãos?\" \"Sou filha única.\" Pediu uma. Agora sei: não tem. Sim.\n\"¿Cuánto dura la película?\" \"Trabaja mi actor favorito.\" Pediu uma. Continuo sem saber. Não.\n\"Quem lava e quem seca a louça?\" \"Eu lavo, você seca.\" Pediu duas, sei as duas. Sim.",
+ "pedido": "Leia a pergunta e a resposta. A pergunta foi respondida?\nEm \"pediu\": escreva em poucas palavras o que decide a resposta.\nEm \"respondida\": escreva UMA destas opções, igual está aqui: sim · em parte · não.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pediu",
+   "respondida",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pediu": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "respondida": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "em parte",
+     "não"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Pergunta: Dá para lavar esse casaco na máquina?\nResposta: Se você fizer isso, estraga o forro.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Que dia você volta, e com quem?\nResposta: Domingo, eu e a minha mãe.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Venís al ensayo? ¿Traés la guitarra?\nRespuesta: Voy, claro que voy.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿El camino tiene peaje? ¿Está asfaltado?\nRespuesta: Manejá con cuidado y avisame cuando llegues.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuánto mide la ventana?\nRespuesta: Mañana la mido y te aviso.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: Decime el nombre de la calle, el número y el piso.\nRespuesta: Calle Los Ceibos, número 340.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Quién trae el hielo y quién la música?\nRespuesta: De las dos cosas me encargo yo.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Onde você guardou a tesoura?\nResposta: Segunda gaveta, embaixo dos panos.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: O bolo leva ovo e leite?\nResposta: Ovo, sim. Leite, não.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: A Júlia vem jantar?\nResposta: Coitada, está com quarenta de febre, hoje não sai da cama.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Qué estudia tu hermana y en qué año está?\nRespuesta: Estudia para veterinaria, le encantan los bichos.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Preciso saber três coisas: a cor, o tamanho e o dia da entrega. Pode me dizer?\nResposta: Verde, tamanho médio.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Dónde compraste esa lámpara y cuánto pagaste?\nRespuesta: En la feria de los domingos, en el último puesto.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Te quedó corto el pantalón?\nRespuesta: No me pasa de la rodilla, parece de mi hermanito.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuánto pesa la caja, y entra por la puerta?\nRespuesta: Por la puerta entra justo; del peso, ni idea.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cómo se llama tu gata y cuántos años tiene?\nRespuesta: Se llama Canela, y es más mala que las arañas.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Tem essa bolsa em vermelho?\nResposta: Só sobrou a preta.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: A mesa é de que madeira, e que medida tem?\nResposta: É de cedro, herança da minha avó, uma beleza.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Tu hijo sabe nadar?\nRespuesta: Se tira de cabeza y cruza la pileta solo.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Qual é o endereço da sua tia?\nResposta: É uma casa linda, com varanda e um pé de jasmim.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuándo es tu examen, y de qué materia?\nRespuesta: El jueves me toca química.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: A reunião é na sala azul?\nResposta: Vou confirmar e já te falo.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Quién rompió el vidrio?\nRespuesta: El vidrio se cambia mañana, ya hablé con el señor.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Quantas pessoas cabem no seu carro e a que horas você passa aqui?\nResposta: Cabem seis. Passo às nove.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Vocês abrem no feriado?\nResposta: Nesse dia a gente descansa. Voltamos na terça.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Quem vai dirigir e por qual estrada vocês vão?\nResposta: O Mauro dirige. A estrada a gente ainda está discutindo.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Ya llegaste a tu casa?\nRespuesta: Recién me saqué los zapatos y estoy en mi sillón.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Está lejos la terminal?\nRespuesta: No soy de acá, disculpe.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Qual é o seu sobrenome e o seu telefone?\nResposta: É Pires, com \"s\" no final.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Dónde dejaste las llaves del depósito?\nRespuesta: Siempre me preguntás a mí, como si yo fuera el guardia.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿A qué hora sale el tren y de qué andén?\nRespuesta: Sale a las cinco menos diez, puntual.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Me prestás la escalera el sábado?\nRespuesta: ¿Para qué la necesitás?",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Ya regaste las plantas y sacaste la basura?\nRespuesta: La basura ya está en la vereda.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Que cor o senhor escolheu para a parede?\nResposta: E a senhora, qual escolheria?",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Você quer chá ou café?\nResposta: Chá me dá enjoo. Me vê o outro.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿A qué hora cierra la panadería?\nRespuesta: El pan de ahí es el mejor del barrio.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Vino alguien a buscarme?\nRespuesta: Ni un alma en toda la tarde.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Você comprou o pão e pagou a luz?\nResposta: O pão está na mesa, quentinho.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Qué número de zapato usás y qué color querés?\nRespuesta: Ay, los zapatos son mi debilidad.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuántos años cumple Tito?\nRespuesta: ¡Qué rápido crecen los chicos!",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿La torta tiene nueces? ¿Y miel?\nRespuesta: Nueces tiene un montón, me las regaló mi vecina.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: O cachorro já tomou banho e já comeu?\nResposta: Comeu tudo e ainda pediu mais.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Te gustó el regalo?\nRespuesta: Perdón, me están llamando, después hablamos.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Quando você me devolve a furadeira?\nResposta: Fica tranquilo, eu cuido dela como se fosse minha.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Você viu a minha carteira?\nResposta: Toda semana você perde alguma coisa!",
+   "gabarito": {
+    "respondida": "não"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Pergunta: Quantos convidados vêm, e algum deles não come carne?\nResposta: Quarenta e dois, contando as crianças.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Que horas começa a festa e o que eu levo?\nResposta: Começa às oito. Vai ser ótimo te ver!",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Quem quebrou o vaso?\nResposta: Fui eu, nem adianta procurar outro culpado.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Podemos usar la piscina hoy?\nRespuesta: La vaciaron ayer para pintarla.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Lo querés con azúcar o sin azúcar?\nRespuesta: Amargo, como siempre.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Quando chega o seu irmão, e ele vai dormir aqui?\nResposta: Chega na sexta, no ônibus das seis.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Vocês têm capa para violão? De que tamanhos?\nResposta: Temos, sim, pode vir ver!",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuándo vas a pintar la pieza?\nRespuesta: La pieza está hecha un desastre, no se puede ni entrar.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Foi você que comeu o último pedaço de torta?\nResposta: Nossa, olha a hora! Preciso correr.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuánto falta para llegar?\nRespuesta: Dos pueblos más, media hora.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Tienen mesa para seis esta noche?\nRespuesta: Para hoy está todo lleno, disculpe.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿De qué color es tu auto y dónde lo dejaste?\nRespuesta: Es gris, está frente a la farmacia.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  },
+  {
+   "frase": "Pergunta: Onde fica a oficina e até que horas funciona?\nResposta: Na rua de trás da igreja, portão verde, não tem erro.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Quanto custa consertar o portão?\nResposta: É o meu primo que faz, ele é muito caprichoso.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Que horas você sai do trabalho?\nResposta: Hoje o dia está uma correria, você nem imagina.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Cuándo te mudás y a qué barrio?\nRespuesta: Al barrio del puerto, ¡por fin voy a ver el río!",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: A prova foi fácil? Você acabou a tempo?\nResposta: Depois te conto tudo, estou entrando no ônibus.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Quantos ovos vão na massa?\nResposta: A massa fica uma delícia, todo mundo repete.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pergunta: Que ônibus vai para o centro, e onde ele para?\nResposta: Boa pergunta, eu só ando de bicicleta.",
+   "gabarito": {
+    "respondida": "não"
+   }
+  },
+  {
+   "frase": "Pregunta: ¿Quién ganó y cómo salió el partido?\nRespuesta: Ganaron los de azul. El resultado no lo escuché.",
+   "gabarito": {
+    "respondida": "em parte"
+   }
+  },
+  {
+   "frase": "Pergunta: Quanto tempo levou o conserto do pneu, e quem fez?\nResposta: Uma hora. Foi o borracheiro da ponte.",
+   "gabarito": {
+    "respondida": "sim"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 252
+}

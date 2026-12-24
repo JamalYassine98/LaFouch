@@ -1,0 +1,413 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Toda Matéria (Movimentos da Terra), Nova Escola, Descomplica.",
+ "aula": "o céu: a Terra, o Sol, a Lua e os planetas",
+ "livro": "O CÉU: A TERRA, O SOL, A LUA E OS PLANETAS\nQuase tudo se explica por TRÊS MOVIMENTOS. Pergunte primeiro: quanto tempo leva?\n- UM DIA (24 horas): a Terra GIRA SOBRE SI MESMA. Isso faz o dia e a noite. O lado virado para o Sol está claro; o lado oposto, escuro. O Sol parece andar de leste a oeste, mas quem gira é a Terra.\n- UM MÊS: a LUA dá a volta na TERRA. Isso faz as fases, que se repetem a cada 29 dias e meio.\n- UM ANO (365 dias e quase 6 horas): a TERRA dá a volta no SOL. As horas que sobram viram um dia a mais a cada quatro anos, em geral: o ano bissexto.\nAS ESTAÇÕES\nA causa é o EIXO INCLINADO da Terra, enquanto ela dá a volta no Sol. O lado inclinado para o Sol recebe luz mais direta e tem dias mais longos que as noites: verão. NÃO é a distância até o Sol.\nO norte e o sul têm estações contrárias. No SUL (Paraguai, Brasil, Argentina, Uruguai): verão começa em dezembro, outono em março, inverno em junho, primavera em setembro. No NORTE (Europa, Estados Unidos): verão em junho, inverno em dezembro.\nA LUA\nÉ o único satélite natural da Terra. Não tem luz própria: reflete a do Sol. Está sempre inteira; muda a parte iluminada que vemos. NOVA: não se vê. CRESCENTE: aumenta. CHEIA: redonda. MINGUANTE: diminui.\nECLIPSE: do SOL, a Lua fica no meio e tapa o Sol. Da LUA, a Terra fica no meio e faz sombra na Lua.\nESTRELAS E PLANETAS\nA estrela tem luz própria. O Sol é uma estrela, a mais próxima; por isso parece maior. De dia as outras continuam no céu, mas a claridade as esconde. O planeta não tem luz própria e gira em volta do Sol.\nSão oito, do mais perto ao mais longe: Mercúrio, Vênus, Terra, Marte, Júpiter, Saturno, Urano, Netuno. Mercúrio é o menor; Júpiter, o maior, e Saturno vem depois. Marte é o vermelho. Saturno tem os anéis mais visíveis. Marte, Vênus e Mercúrio são menores que a Terra.\nCASOS RESOLVIDOS\n\"É agosto. Que estação há no Chile?\" Fica no sul. O inverno começou em junho e vai até setembro: inverno.\n\"O que acontece uma vez por dia?\" Um dia é o giro da Terra sobre si: a noite e a manhã.\n\"Júpiter está antes ou depois de Marte?\" Siga a lista a partir do Sol: Marte, Júpiter. Depois.",
+ "pedido": "Qual das três respostas é a certa?\nEm \"resposta_do_ceu\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "resposta_do_ceu",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "resposta_do_ceu": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em dezembro, começa o verão no Paraguai. E na Europa, o que começa?\n1) o verão também\n2) a primavera\n3) o inverno",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Por que o dia vira noite?\n1) porque a Lua cobre o Sol toda tarde\n2) porque o Sol se apaga até de manhã\n3) porque a Terra gira em torno de si mesma",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "¿Alrededor de qué giran los planetas del Sistema Solar?\n1) de la Luna\n2) del Sol\n3) de la Tierra",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Viajo en julio de Asunción a España. ¿Qué estación encuentro allá?\n1) verano\n2) invierno\n3) otoño",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Por qué amanece todos los días?\n1) porque la Tierra gira sobre sí misma\n2) porque el Sol da una vuelta alrededor de la Tierra\n3) porque el Sol se enciende cada mañana",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "No verão, como são os dias?\n1) mais longos que as noites\n2) sempre de doze horas certas\n3) mais curtos que as noites",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Hoje só vejo uma lasca fina da Lua. Onde está o resto dela?\n1) atrás do horizonte\n2) no mesmo lugar, na parte escura\n3) dentro da sombra da Terra",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Quantos planetas tem o Sistema Solar?\n1) sete\n2) doze\n3) oito",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Num eclipse da Lua, o que escurece a Lua?\n1) a sombra da Terra\n2) a sombra do Sol\n3) a sombra de Vênus",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Por que o calendário tem ano bissexto?\n1) a Lua atrasa um dia a cada quatro anos\n2) a volta no Sol leva quase seis horas a mais que 365 dias\n3) a Terra para de girar por um dia",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Qué astro brilla con luz propia?\n1) el Sol\n2) Venus\n3) la Luna",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "São sete da manhã aqui e já é tarde do outro lado do mar. Por quê?\n1) existem dois sóis, um para cada lado do mar\n2) a Lua leva a luz de um país para o outro\n3) a Terra gira, e o Sol ilumina cada lugar na sua hora",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es el planeta más pequeño del Sistema Solar?\n1) la Tierra\n2) Mercurio\n3) Marte",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos planetas es más grande que la Tierra?\n1) Mercurio\n2) Marte\n3) Saturno",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "En marzo, ¿qué estación empieza en Paraguay?\n1) la primavera\n2) el otoño\n3) el verano",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Qual planeta é conhecido como o planeta vermelho?\n1) Marte\n2) Vênus\n3) Netuno",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Qué planeta viene justo después de la Tierra, alejándose del Sol?\n1) Marte\n2) Saturno\n3) Venus",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Num eclipse do Sol, quem fica no meio?\n1) Marte\n2) a Lua\n3) a Terra",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Qué hace la Luna mientras la Tierra viaja alrededor del Sol?\n1) sigue girando alrededor de la Tierra\n2) gira alrededor de Marte\n3) se queda quieta en el espacio",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Qué astro calienta e ilumina a la Tierra?\n1) Júpiter\n2) la Luna\n3) el Sol",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Mi hija cumple nueve años. ¿Cuántas vueltas al Sol dio la Tierra desde que nació?\n1) nueve\n2) ciento ocho\n3) ninguna",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos es un planeta?\n1) la Luna\n2) el Sol\n3) Urano",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "En invierno, ¿qué es más largo?\n1) los dos son iguales\n2) la noche\n3) el día",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "O que é a Lua?\n1) uma estrela fria\n2) um planeta pequeno\n3) um satélite natural",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Por que não vemos as estrelas ao meio-dia?\n1) elas vão para o outro lado da Lua\n2) elas se apagam de dia\n3) a luz do Sol clareia o céu e as esconde",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Cuando es invierno en el hemisferio norte, ¿qué estación hay en el sur?\n1) invierno\n2) verano\n3) otoño",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Por que existem as quatro estações?\n1) porque o eixo da Terra é inclinado e ela dá a volta no Sol\n2) porque a Lua esfria a Terra durante uma parte do ano\n3) porque a Terra chega mais perto do Sol e toda ela esquenta",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Cuánto tarda la Luna en repetir todas sus fases?\n1) cerca de un día\n2) cerca de un mes\n3) cerca de un año",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Se ve la Luna redonda y entera. ¿Qué fase es?\n1) luna llena\n2) luna nueva\n3) cuarto menguante",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Em qual mês começa o inverno no Uruguai?\n1) março\n2) dezembro\n3) junho",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Después de la luna nueva, la parte que vemos aumenta cada noche. ¿Cómo está la Luna?\n1) menguante\n2) creciente\n3) llena",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "De manhã o Sol aparece a leste e à tarde some a oeste. O que está se movendo para isso?\n1) a Lua, que empurra o Sol\n2) a Terra, que gira\n3) o Sol, que dá a volta na Terra",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "En el sur, el 10 de enero los días son largos y hace calor. ¿Qué estación es?\n1) invierno\n2) primavera\n3) verano",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Después de la luna llena, la parte iluminada que vemos se achica. ¿Cómo está la Luna?\n1) nueva\n2) creciente\n3) menguante",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "¿Por qué el Sol parece más grande que las otras estrellas?\n1) porque es la única estrella\n2) porque las otras son planetas\n3) porque está mucho más cerca",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "La Tierra tarda unas 24 horas en hacer algo. ¿Qué es?\n1) dar la vuelta al Sol\n2) girar sobre sí misma\n3) dar la vuelta a la Luna",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Cuántos satélites naturales tiene la Tierra?\n1) uno\n2) dos\n3) ninguno",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "La Tierra queda justo entre el Sol y la Luna. ¿Qué puede pasar?\n1) una luna nueva\n2) un eclipse de Sol\n3) un eclipse de Luna",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Quanto tempo a Terra leva para dar uma volta em torno de si mesma?\n1) cerca de um dia\n2) cerca de um ano\n3) cerca de um mês",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "O que dá a volta em torno da Terra?\n1) Marte\n2) a Lua\n3) o Sol",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Qual planeta é famoso pelos anéis grandes e brilhantes?\n1) Saturno\n2) Mercúrio\n3) Terra",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál va en el orden correcto, desde el Sol?\n1) Venus, Tierra, Mercurio\n2) Mercurio, Venus, Tierra\n3) Tierra, Marte, Venus",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Um amigo disse: \"faz frio em julho no Brasil porque a Terra está longe do Sol\". Qual é o motivo certo?\n1) a Lua: ela tapa o Sol durante o inverno\n2) a inclinação do eixo: o sul recebe luz menos direta\n3) a distância: o sul está mais longe que o norte",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "A Lua está cheia hoje. Mais ou menos quando ela estará cheia de novo?\n1) daqui a uma semana\n2) daqui a um ano\n3) daqui a um mês",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Qual é o maior planeta do Sistema Solar?\n1) Terra\n2) Saturno\n3) Júpiter",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Por que a Lua parece mudar de forma ao longo do mês?\n1) vemos partes diferentes do seu lado iluminado\n2) ela perde pedaços e depois os recupera\n3) as nuvens tapam uma parte dela",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "La Luna se pone entre el Sol y la Tierra y se hace de noche por unos minutos. ¿Qué es?\n1) un eclipse de Sol\n2) un eclipse de Luna\n3) una luna llena",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿En qué mes empieza el verano en Argentina?\n1) junio\n2) septiembre\n3) diciembre",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "O que diferencia uma estrela de um planeta?\n1) a estrela é sempre menor\n2) a estrela gira em volta de um planeta\n3) a estrela tem luz própria",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "¿Qué movimiento de la Tierra dura unos 365 días?\n1) la vuelta alrededor del Sol\n2) la vuelta alrededor de la Luna\n3) el giro sobre sí misma",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "¿Qué planeta está entre Mercurio y la Tierra?\n1) Venus\n2) Marte\n3) Urano",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Qual destes planetas está mais longe do Sol?\n1) Netuno\n2) Terra\n3) Saturno",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Vi en el cielo una luna finita, y mi hermano dice que se rompió. ¿Qué le explico?\n1) que se rompió y crece de nuevo cada mes\n2) que está entera, pero vemos poca parte iluminada\n3) que el Sol la derritió con su calor",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Entre quais dois planetas a Terra está?\n1) entre Mercúrio e Vênus\n2) entre Vênus e Marte\n3) entre Marte e Júpiter",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Hoy no se ve la Luna porque su lado iluminado no mira hacia nosotros. ¿Qué fase es?\n1) luna llena\n2) cuarto creciente\n3) luna nueva",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Em setembro, qual estação começa no hemisfério sul?\n1) a primavera\n2) o outono\n3) o inverno",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "De onde vem a luz da Lua?\n1) de dentro dela\n2) do Sol\n3) das estrelas mais próximas",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la causa de las estaciones?\n1) la distancia entre la Luna y la Tierra\n2) los cambios de tamaño del Sol durante el año\n3) la inclinación de la Tierra en su viaje alrededor del Sol",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  },
+  {
+   "frase": "Qual planeta fica mais perto do Sol?\n1) Marte\n2) Mercúrio\n3) Júpiter",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "¿Dónde está el Sol durante la noche?\n1) apagado hasta la mañana\n2) iluminando el otro lado de la Tierra\n3) escondido detrás de la Luna",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "Quanto tempo a Terra leva para dar uma volta em torno do Sol?\n1) cerca de uma semana\n2) cerca de um ano\n3) cerca de um mês",
+   "gabarito": {
+    "resposta_do_ceu": "2"
+   }
+  },
+  {
+   "frase": "O que é o Sol?\n1) uma estrela\n2) um planeta de fogo\n3) um satélite da Terra",
+   "gabarito": {
+    "resposta_do_ceu": "1"
+   }
+  },
+  {
+   "frase": "Quando é meio-dia aqui, como está o lado oposto da Terra?\n1) sem dia e sem noite\n2) também no meio do dia\n3) no escuro, de noite",
+   "gabarito": {
+    "resposta_do_ceu": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 232
+}

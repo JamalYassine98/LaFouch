@@ -1,0 +1,463 @@
+{
+ "_sobre": "Páginas achadas: Toda Matéria, \"Preposições em espanhol\"; Prepara Enem, \"El verbo gustar\"; Descomplica, \"A pessoal em espanhol\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: NENHUM texto foi lido por dentro. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Ficaram fora da prova os casos em que as duas formas são aceitas: necesitar (de) + nome, miedo a/de, cuidar a/de, quedar en/de, escribir con/a lápiz, encontrarse (a/con), e em português chegar a/em, assistir (a), gostaria (de).",
+ "aula": "a preposição que muda",
+ "livro": "A PREPOSIÇÃO QUE MUDA\nPreposição é a palavra pequena que liga duas outras: a, de, em, com. Cada língua escolhe a sua. Às vezes não vai nenhuma: aí a resposta é \"nada\".\nPRIMEIRO: A LÍNGUA DA FRASE\n\"em\" e \"com\" só existem em português. \"en\" e \"con\" só existem em espanhol. \"a\" e \"de\" existem nas duas.\nO QUE MUDA (português → espanhol)\n- gostar DE → gustar, nada antes da coisa: \"gosto de sopa\", \"me gusta la sopa\". Me gustaría também: nada.\n- Quem gosta leva A em espanhol: \"a Luis le gusta la sopa\".\n- O transporte: DE em português, EN em espanhol: \"de trem\", \"en tren\". Também andar de, andar en. A pé: \"a\" nas duas.\n- ir + verbo: nada em português, A em espanhol: \"vou comer\", \"voy a comer\".\n- Ver, conhecer, chamar uma PESSOA: nada em português, A em espanhol: \"vi seu tio\", \"vi a tu tío\". Se é uma COISA, nada nas duas.\n- brincar DE → jugar A.\n- parecer-se COM → parecerse A.\n- Estar COM fome, sono, medo → tener hambre, sueño, miedo: nada.\n- tentar + verbo: nada → tratar DE + verbo.\n- O dia da semana em espanhol: nada: \"viene el lunes\".\nO QUE NÃO MUDA\n- pensar, acreditar (creer), confiar, insistir, morar (vivir), o mês, a cidade, cortar em pedaços: EM, EN.\n- sonhar, casar, contar, conversar, brigar; o instrumento, a companhia e o modo: COM, CON.\n- começar, aprender, voltar + verbo; cheirar: A.\n- lembrar-se (acordarse), deixar um hábito (dejar): DE.\n- Só em português: precisar DE uma coisa. Só em espanhol: enamorarse DE, tardar EN, fijarse EN.\n- Juntas com o artigo elas mudam de cara: do = de + o, no = em + o, al = a + el.\nCOMO NÃO ERRAR\nNão traduza a preposição: olhe o VERBO e a língua. O mesmo verbo pede coisas diferentes nas duas.\nA ORDEM DE PENSAR\n1. A frase é português ou espanhol? 2. Qual é o verbo antes do espaço? 3. O que vem depois: pessoa, coisa ou outro verbo? 4. Veja a lista. A frase já está completa? Então é \"nada\".\nCASOS RESOLVIDOS\n- \"me gusta ___ la lluvia\": espanhol, gustar, vem uma coisa. nada.\n- \"vimos ___ tus primas\": espanhol, ver, vêm pessoas. a.\n- \"vieram ___ trem\": português, transporte. de.\n- \"vinieron ___ tren\": espanhol, transporte. en.",
+ "pedido": "Que palavra cabe no lugar de ___ ? Escreva \"nada\" se a frase já está certa sem palavra nenhuma ali.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"preposicao_certa\": escreva UMA destas opções, igual está aqui: a · de · em · en · com · con · nada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "preposicao_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "preposicao_certa": {
+    "type": "string",
+    "enum": [
+     "a",
+     "de",
+     "em",
+     "en",
+     "com",
+     "con",
+     "nada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cuento ___ vos para la fiesta",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "as meninas brincam ___ boneca",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "Marcos se enamoró ___ su vecina",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "minha avó gosta ___ novela",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "conversei ___ meu chefe hoje cedo",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "você acredita ___ fantasmas?",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "vi ___ meu irmão na rua",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "tengo ___ hambre, ¿comemos?",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "soñé ___ un río enorme",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "me casé ___ mi vecino",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "você se parece muito ___ sua mãe",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "pode confiar ___ mim",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "la puerta se abre ___ esta llave",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "compartí el postre ___ mi hijo",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "me quedé charlando ___ el portero",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "aprendi ___ nadar com doze anos",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "siempre pienso ___ vos",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "nos vemos ___ el jueves",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "fomos ___ pé até a praça",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "meu irmão trabalha ___ um banco",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "vou ___ sair mais tarde",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "limpiá la mesa ___ un trapo húmedo",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "me gusta ___ el olor del pan",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "minha tia casou ___ um dentista",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "eu gosto ___ você",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "tardó media hora ___ contestar",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "começou ___ chover de repente",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "estou ___ fome, vamos comer?",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "conte ___ a gente para a mudança",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "hoje vim ___ ônibus",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "ele insiste ___ pagar tudo sozinho",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "¿ya conociste ___ mi novio?",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "o bebê está ___ sono",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "mi papá dejó ___ fumar hace un año",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "me gustaría ___ conocer el mar",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "cortá el pan ___ rodajas",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "voy al trabajo ___ colectivo",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "anoche llamé ___ mi madre",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "moro ___ Curitiba há dez anos",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "mis tíos viajaron ___ avión",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "los chicos juegan ___ las escondidas",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "mi hijo nació ___ agosto",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "el nene se parece ___ su padrino",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "a turma ficou ___ silêncio",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "aprendió a andar ___ bicicleta a los seis",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "ontem conheci ___ seus pais",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "corte o papel ___ esta tesoura",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "tratá ___ dormir un poco",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "cortei o bolo ___ oito pedaços",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "el café ___ leche se enfrió",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "busco ___ mis anteojos por toda la casa",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "vivimos ___ Luque desde enero",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "Julia se peleó ___ su hermano",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "___ mi hermana le gusta bailar",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "no creo ___ brujas",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "abra a lata ___ cuidado",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "tentei ___ abrir a janela",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  },
+  {
+   "frase": "manejá ___ cuidado, que llueve",
+   "gabarito": {
+    "preposicao_certa": "con"
+   }
+  },
+  {
+   "frase": "fijate ___ los detalles del dibujo",
+   "gabarito": {
+    "preposicao_certa": "en"
+   }
+  },
+  {
+   "frase": "penso ___ você todo dia",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "mañana vamos ___ pintar la cocina",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "o menino ficou ___ medo do trovão",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "chove muito aqui ___ janeiro",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "hoje a família toda está ___ casa",
+   "gabarito": {
+    "preposicao_certa": "em"
+   }
+  },
+  {
+   "frase": "esta noite sonhei ___ você",
+   "gabarito": {
+    "preposicao_certa": "com"
+   }
+  },
+  {
+   "frase": "este quarto cheira ___ tinta fresca",
+   "gabarito": {
+    "preposicao_certa": "a"
+   }
+  },
+  {
+   "frase": "meu tio anda ___ bicicleta todo dia",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "preciso ___ ajuda com esta mala",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "acordate ___ apagar el horno",
+   "gabarito": {
+    "preposicao_certa": "de"
+   }
+  },
+  {
+   "frase": "amanhã vamos ___ jantar fora",
+   "gabarito": {
+    "preposicao_certa": "nada"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 271
+}

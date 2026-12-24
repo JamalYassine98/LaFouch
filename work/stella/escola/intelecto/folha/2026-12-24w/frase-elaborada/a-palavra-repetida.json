@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de escrita. A busca de 24/12 devolveu só os títulos das páginas, não o texto: o conteúdo foi escrito de memória pelo professor. Páginas achadas que tratam do assunto, por conferir: Toda Matéria, \"Coesão referencial\"; Educa Mais Brasil, \"Coesão referencial\"; TJMG, \"Ambiguidade II\". Decisão do professor, para haver uma resposta só: quando dois nomes de antes combinam com o pronome (ou com o verbo sem dono), a frase conta como de dois sentidos, mesmo que o bom senso indique um deles.",
+ "aula": "a palavra repetida",
+ "livro": "A PALAVRA REPETIDA\nRepetir a mesma palavra cansa: \"Peguei a caixa e abri a caixa.\" Mas tirar a repetição não pode deixar a frase com dois sentidos. A frase boa não repete, diz a mesma coisa e só pode ser entendida de um jeito.\nQUATRO JEITOS DE NÃO REPETIR\n- TIRAR, quando quem faz é o mesmo: \"A Lia chegou e a Lia sentou\" → \"A Lia chegou e sentou.\"\n- TROCAR por o, a, ele, ela, lhe, lá (lo, la, le, ahí): \"Peguei a caixa e a abri.\"\n- LIGAR com \"que\", colado no nome certo: \"Chamei o Ivo, que veio logo.\" O \"que\" depois da vírgula fala do nome que está logo antes dele.\n- VIRAR A FRASE: começar pela outra pessoa: \"O Ivo estava longe, e o Raul o chamou.\"\nOS TRÊS DEFEITOS (risque)\n1. MUDOU: diz outra coisa. Trocou quem fez, trocou a ordem ou pôs outro objeto.\n2. REPETE: a palavra ainda aparece duas vezes, mesmo longe uma da outra ou com \"esse\" na frente.\n3. DOIS SENTIDOS: \"ele\", \"ela\", \"seu\", \"dele\" (él, ella, su), ou um verbo sem dono, podem ser de duas pessoas ou de duas coisas.\nO TESTE DO \"QUEM?\"\nPergunte \"ele quem?\". Conte os nomes de antes que combinam com a palavra (homem com \"ele\", mulher com \"ela\", coisa masculina com \"o\"). Se só UM combina, está clara. Se DOIS combinam, tem dois sentidos: risque, mesmo que você adivinhe quem é.\nCOMO NÃO ERRAR\n- \"Ele\" não é sempre defeito. \"A Lia viu o Ivo, e ele acenou\": só o Ivo é homem, então está clara.\n- Leia a frase original e guarde quem fez o quê. A versão mais bonita pode ter trocado as pessoas.\n- Não conte quem faz a ação daquele verbo: em \"o Raul o chamou\", o \"o\" não pode ser o Raul.\n- \"O próprio\" fala de quem faz a ação: \"A Lia levou a prima no próprio carro\" é o carro da Lia.\nA ORDEM DE PENSAR\n1. Quem fez o quê na original? 2. Risque a que mudou. 3. Risque a que ainda repete. 4. Nas que sobram, faça o teste do \"quem?\".\nCASOS RESOLVIDOS\nCaso 1. Original: \"O Raul esperou o Ivo porque o Ivo estava sem chave.\"\na) \"O Raul esperou o Ivo porque ele estava sem chave.\" Ele quem? Raul e Ivo combinam: dois sentidos.\nb) \"O Ivo estava sem chave, e o Raul o esperou.\" Uma leitura só, e o mesmo sentido: é a certa.\nc) \"O Raul estava sem chave, e o Ivo o esperou.\" Trocou as pessoas: mudou.\nCaso 2. Original: \"Doblé la sábana y guardé la sábana.\"\na) \"Doblé la sábana y guardé esa sábana.\" Repete.\nb) \"Doblé la sábana y la guardé.\" La qué? Só \"sábana\" combina: é a certa.\nc) \"Doblé la sábana y guardé la manta.\" Mudou.",
+ "pedido": "Qual das três diz o mesmo que a frase original, sem repetir palavra e com um sentido só?\nPrimeiro diga na \"pista\" o defeito das outras duas.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"sem_repetir\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "sem_repetir",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "sem_repetir": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Original: \"A lente é fina, e por ser fina a lente pesa pouco.\"\n1) A lente é fina e, por isso, pesa pouco.\n2) A lente fina é pesada.\n3) A lente é fina, e uma lente fina pesa pouco.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Me gusta el armazón fino, pero el armazón fino se dobla.\"\n1) Me gusta el armazón fino, pero se dobla.\n2) Me gusta el armazón fino porque no se dobla.\n3) Me gusta el armazón fino, pero ese armazón se dobla.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A costureira mediu a noiva e disse à noiva que faltava pano.\"\n1) A noiva disse à costureira que faltava pano.\n2) A costureira mediu a noiva e disse para a noiva que faltava pano.\n3) A costureira mediu a noiva e lhe disse que faltava pano.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Fui à feira, e na feira encontrei o meu primo.\"\n1) Fui à feira e, nessa mesma feira, encontrei o meu primo.\n2) Encontrei o meu primo em casa.\n3) Fui à feira e lá encontrei o meu primo.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Pedro vio a Hugo cuando Hugo cruzaba la calle.\"\n1) Hugo cruzaba la calle en el momento en que Pedro lo vio.\n2) Pedro cruzaba la calle cuando Hugo lo vio.\n3) Pedro vio a Hugo cuando cruzaba la calle.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"La moto chocó contra la camioneta, y la camioneta terminó en la vereda.\"\n1) La camioneta chocó contra la moto, que terminó en la vereda.\n2) La moto chocó contra la camioneta, y terminó en la vereda.\n3) La moto chocó contra la camioneta, que terminó en la vereda.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"La directora llamó a la maestra, y la maestra llegó corriendo.\"\n1) La directora llamó a la maestra, y ella llegó corriendo.\n2) La directora llamó a la maestra, que llegó corriendo.\n3) La directora llegó corriendo a llamar a la maestra.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"La enfermera ayudó a la anciana cuando la anciana se cayó.\"\n1) La enfermera ayudó a la anciana cuando se cayó.\n2) La enfermera se cayó, y la anciana la ayudó.\n3) La anciana se cayó, y fue la enfermera quien la ayudó.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Lucas le contó a Bruno que Bruno había aprobado.\"\n1) Lucas había aprobado, y fue Bruno quien se lo contó.\n2) Lucas le contó a Bruno que había aprobado.\n3) Bruno había aprobado, y fue Lucas quien se lo contó.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Perdí el paraguas rojo y encontré el paraguas negro.\"\n1) Perdí el paraguas rojo, pero el paraguas negro lo encontré.\n2) Perdí el paraguas rojo y encontré el negro.\n3) Perdí los dos paraguas.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"A gerente avisou a vendedora de que a vendedora ganhou o prêmio.\"\n1) A gerente avisou a vendedora de que ela ganhou o prêmio.\n2) A vendedora ganhou o prêmio, e foi a gerente quem a avisou disso.\n3) A gerente ganhou o prêmio e avisou a vendedora.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"El juez escuchó al abogado, y después el juez salió de la sala.\"\n1) Después de escuchar al juez, el abogado salió de la sala.\n2) Después de escuchar al abogado, el juez salió de la sala.\n3) El juez escuchó al abogado, y después él salió de la sala.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Busco un lente claro porque el lente oscuro me cansa.\"\n1) Busco un lente claro porque un lente que es oscuro me cansa.\n2) Busco un lente oscuro porque el claro me cansa.\n3) Busco un lente claro porque el oscuro me cansa.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"El tren salió tarde porque el tren tenía una falla.\"\n1) El tren salió tarde porque tenía una falla.\n2) El tren con fallas no salió.\n3) El tren tenía una falla, y por la falla el tren salió tarde.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Abrí la carta y leí la carta en voz alta.\"\n1) Abrí la carta y la leí en voz alta.\n2) Abrí la carta y, en voz alta, leí esa carta.\n3) Abrí la carta y la rompí.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Marta llamó a Elena porque Elena tenía el auto.\"\n1) Marta llamó a Elena porque ella tenía el auto.\n2) Elena tenía el auto, y por esa razón Marta la llamó.\n3) Marta tenía el auto, así que Elena la llamó.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"As alunas abraçaram as professoras porque as professoras vão se aposentar.\"\n1) As alunas vão se aposentar, por isso as professoras as abraçaram.\n2) As professoras vão se aposentar, por isso as alunas as abraçaram.\n3) As alunas abraçaram as professoras porque elas vão se aposentar.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Vendí el sillón y con la plata del sillón compré una silla.\"\n1) Vendí la silla y con esa plata compré un sillón.\n2) Vendí el sillón y con esa plata compré una silla.\n3) Vendí el sillón y con lo que me dieron por el sillón compré una silla.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Colgué el cuadro en la pared, y la pared se rajó.\"\n1) Se rajó la pared en la que colgué el cuadro.\n2) Se rajó el cuadro que colgué en la pared.\n3) Colgué el cuadro en la pared, y se rajó.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Fuimos al río, y en el río nadamos hasta la noche.\"\n1) Fuimos al río, y en ese río nadamos hasta la noche.\n2) Nadie nadó en el río.\n3) Fuimos al río, y ahí nadamos hasta la noche.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"O livro que comprei é um livro muito engraçado.\"\n1) O livro que comprei é um livro que faz rir demais.\n2) O livro que comprei é muito engraçado.\n3) O livro que comprei é triste.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"El nene rompió la taza y escondió la taza.\"\n1) El nene rompió la taza y se escondió.\n2) El nene rompió la taza y después escondió esa misma taza.\n3) El nene rompió la taza y la escondió.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Corté el pan y puse el pan en la canasta.\"\n1) Corté el pan y, en la canasta, puse el pan.\n2) Corté el pan y puse la canasta en la mesa.\n3) Corté el pan y lo puse en la canasta.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Cerré la puerta y pinté la puerta de blanco.\"\n1) Cerré la puerta y la pinté de blanco.\n2) Pinté la ventana de blanco.\n3) Cerré la puerta y pinté de blanco la misma puerta.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"La sopa está caliente y la sopa está salada.\"\n1) La sopa está caliente, y además la sopa está salada.\n2) La sopa está caliente y salada.\n3) La sopa está fría.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Uso um pano para a lente e outro pano para a tela.\"\n1) Uso um pano para a lente e, para a tela, um pano diferente.\n2) Uso um pano para a lente e outro para a tela.\n3) Uso um pano só para tudo.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Compré una camisa blanca y una camisa gris.\"\n1) Compré una camisa blanca y otra gris.\n2) Compré una camisa blanca y, además, una camisa de color gris.\n3) Compré una camisa gris.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Lavei os pratos, sequei os pratos e guardei os pratos.\"\n1) Lavei e guardei os copos.\n2) Lavei os pratos e, depois de secar os pratos, guardei tudo.\n3) Lavei, sequei e guardei os pratos.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"O médico falou com o paciente, e o paciente ficou aliviado.\"\n1) O médico falou com o paciente, e ele ficou aliviado.\n2) O médico falou com o paciente, que ficou aliviado.\n3) O paciente falou com o médico, que ficou aliviado.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Diego encontró a Andrés en la casa de Andrés.\"\n1) Diego encontró a Andrés en su casa.\n2) Diego estaba en su propia casa cuando Andrés lo encontró.\n3) Andrés estaba en su propia casa cuando Diego lo encontró.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Lavé la remera, pero la remera sigue manchada.\"\n1) Lavé la remera, pero sigue manchada.\n2) Aunque lavé la remera, la remera sigue manchada.\n3) La remera quedó limpia.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Meu filho ganhou um coelho, e o coelho fugiu no dia seguinte.\"\n1) Meu filho ganhou um coelho, que fugiu no dia seguinte.\n2) Meu filho ganhou um coelho, e ele fugiu no dia seguinte.\n3) Meu filho ganhou um coelho e, no dia seguinte, ganhou outro.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"O gato subiu no telhado porque o gato viu um passarinho.\"\n1) O gato subiu no telhado porque viu um passarinho.\n2) O gato, quando o gato viu um passarinho, subiu no telhado.\n3) O gato caiu do telhado.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"O ônibus bateu no caminhão, e o caminhão ficou amassado.\"\n1) O ônibus bateu no caminhão, que ficou amassado.\n2) O caminhão bateu no ônibus, que ficou amassado.\n3) O ônibus bateu no caminhão, e ele ficou amassado.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"El nieto le leyó el diario al abuelo mientras el abuelo tomaba mate.\"\n1) El abuelo le leyó el diario al nieto mientras tomaba mate.\n2) El abuelo tomaba mate mientras el nieto le leía el diario.\n3) El nieto le leyó el diario al abuelo mientras él tomaba mate.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"O Caio emprestou a bicicleta ao Davi, e o Davi quebrou a bicicleta.\"\n1) O Caio emprestou a bicicleta ao Davi, e ele a quebrou.\n2) O Caio emprestou a bicicleta ao Davi, que a quebrou.\n3) O Caio quebrou a bicicleta que o Davi lhe emprestou.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Comprei uma mochila e dei a mochila ao meu irmão.\"\n1) Comprei uma mochila com o meu irmão.\n2) Comprei uma mochila, e essa mochila eu dei ao meu irmão.\n3) Comprei uma mochila e a dei ao meu irmão.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"O rádio toca de manhã e o rádio fica mudo à tarde.\"\n1) O rádio toca de manhã e fica mudo à tarde.\n2) O rádio só toca à tarde.\n3) O rádio toca de manhã, e à tarde esse rádio fica mudo.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A Sílvia levou a Marta para a casa da Sílvia.\"\n1) A Sílvia levou a Marta para a casa dela.\n2) A Marta levou a Sílvia para a própria casa.\n3) A Sílvia levou a Marta para a própria casa.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Gosto de café forte, mas o meu marido gosta de café fraco.\"\n1) Gosto de café forte, mas o meu marido, do fraco.\n2) Meu marido e eu tomamos café forte.\n3) Gosto de café forte, mas o meu marido toma café fraco.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A caneca caiu e a caneca quebrou.\"\n1) A caneca caiu, e a caneca, na queda, quebrou.\n2) A caneca não caiu.\n3) A caneca caiu e quebrou.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Este modelo es más ancho que el modelo de la foto.\"\n1) Este modelo es un modelo más ancho que el de la foto.\n2) Este modelo es más angosto.\n3) Este modelo es más ancho que el de la foto.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Mi hermano arregla relojes y mi hermano vende relojes.\"\n1) Mi hermano arregla relojes, y también vende relojes.\n2) Mi hermano arregla y vende relojes.\n3) Mi hermano compra relojes.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"O chefe elogiou o Marcos porque o Marcos terminou cedo.\"\n1) O Marcos terminou cedo, e foi por isso que o chefe o elogiou.\n2) O chefe elogiou o Marcos porque ele terminou cedo.\n3) O chefe terminou cedo, e o Marcos o elogiou.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A Júlia brigou com a prima porque a prima perdeu o guarda-chuva.\"\n1) A Júlia brigou com a prima porque ela perdeu o guarda-chuva.\n2) A prima perdeu o guarda-chuva, e por causa disso a Júlia brigou com ela.\n3) A Júlia perdeu o guarda-chuva, e a prima brigou com ela.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Original: \"La abuela peinó a la nieta, y la nieta se durmió.\"\n1) La abuela peinó a la nieta, y ella se durmió.\n2) La abuela peinó a la nieta, que se durmió.\n3) La nieta peinó a la abuela, que se durmió.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"O João viu o Rui na moto do Rui.\"\n1) O João estava na própria moto quando o Rui o viu.\n2) O Rui estava na própria moto quando o João o viu.\n3) O João viu o Rui na sua moto.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Tirei o copo da mesa e limpei a mesa.\"\n1) Tirei o copo da mesa e a limpei.\n2) Tirei o copo da mesa e depois, com calma, limpei a mesa.\n3) Tirei o copo da mesa e o limpei.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A Carla mora com a mãe, e a mãe cozinha muito bem.\"\n1) A Carla mora com a mãe, que cozinha muito bem.\n2) A Carla, que cozinha muito bem, mora com a mãe.\n3) A Carla mora com a mãe, e ela cozinha muito bem.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"O cachorro da vizinha fugiu, e a vizinha procurou o cachorro a noite toda.\"\n1) O cachorro da vizinha fugiu, e a vizinha o procurou a noite toda.\n2) A vizinha fugiu, e o cachorro a procurou a noite toda.\n3) O cachorro da vizinha fugiu, e ela o procurou a noite toda.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Mi tía tiene un loro, y el loro canta cuando mi tía cocina.\"\n1) Mi tía tiene un loro que canta cuando ella cocina.\n2) Mi tía tiene un loro, y ese loro canta cuando ella cocina.\n3) Mi tía tiene un loro y le canta cuando cocina.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"O Paulo encontrou o Beto quando o Beto saía da farmácia.\"\n1) O Beto saía da farmácia no momento em que o Paulo o encontrou.\n2) O Paulo saía da farmácia quando encontrou o Beto.\n3) O Paulo encontrou o Beto quando ele saía da farmácia.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Pus a blusa na gaveta e fechei a gaveta.\"\n1) Pus a blusa na gaveta e a fechei.\n2) Pus a blusa na gaveta, mas esqueci de fechar.\n3) Pus a blusa na gaveta, que fechei logo depois.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"El pintor usa una escalera alta, y el electricista usa una escalera baja.\"\n1) El pintor usa una escalera alta, y el electricista, una baja.\n2) El pintor usa una escalera alta, y el electricista, otra escalera, que es baja.\n3) El pintor y el electricista usan una escalera baja.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A armação azul é mais leve que a armação preta.\"\n1) A armação azul é mais leve que a preta.\n2) A armação preta é a mais leve.\n3) A armação azul é uma armação mais leve que a preta.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"Las llaves del auto están con las llaves de la casa.\"\n1) Las llaves del auto están en casa.\n2) Las llaves del auto están con las de la casa.\n3) Las llaves del auto están con las otras llaves, las de la casa.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"Quebrei o vaso da minha avó, e a minha avó ficou triste.\"\n1) Quebrei o vaso da minha avó, e a minha avó, coitada, ficou triste.\n2) Quebrei o vaso da minha avó, e ela ficou triste.\n3) Quebrei o vaso da minha avó, e eu fiquei triste.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"O porteiro entregou a carta ao síndico, e o síndico rasgou a carta.\"\n1) O porteiro rasgou a carta do síndico.\n2) O porteiro entregou a carta ao síndico, e ele a rasgou.\n3) O porteiro entregou a carta ao síndico, que a rasgou.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"Rosa visitó a su suegro y llevó flores a su suegro.\"\n1) Rosa visitó a su suegro, que le regaló flores.\n2) Rosa visitó a su suegro y le llevó flores.\n3) Rosa visitó a su suegro y llevó flores para su suegro.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"El vendedor llamó al cliente porque el cliente olvidó la billetera.\"\n1) El vendedor olvidó la billetera, y por eso el cliente lo llamó.\n2) El vendedor llamó al cliente porque olvidó la billetera.\n3) El cliente olvidó la billetera, y por eso el vendedor lo llamó.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"El mozo saludó al cocinero, y el cocinero no contestó.\"\n1) El cocinero saludó al mozo, que no contestó.\n2) El mozo saludó al cocinero, y él no contestó.\n3) El mozo saludó al cocinero, que no contestó.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"As meninas juntaram as bolas e guardaram as bolas no armário.\"\n1) As meninas se esconderam no armário.\n2) As meninas juntaram as bolas e guardaram todas aquelas bolas no armário.\n3) As meninas juntaram as bolas e as guardaram no armário.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  },
+  {
+   "frase": "Original: \"O professor chamou o aluno, e o aluno respondeu de longe.\"\n1) O professor chamou o aluno, e ele respondeu de longe.\n2) O professor chamou o aluno, que respondeu de longe.\n3) O professor respondeu de longe ao aluno que o chamou.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"El profesor felicitó al alumno porque el alumno ganó la carrera.\"\n1) El alumno ganó la carrera, y por ese motivo el profesor lo felicitó.\n2) El profesor felicitó al alumno porque ganó la carrera.\n3) El profesor ganó la carrera, y el alumno lo felicitó.",
+   "gabarito": {
+    "sem_repetir": "1"
+   }
+  },
+  {
+   "frase": "Original: \"A Ana ligou para a Rita porque a Rita estava doente.\"\n1) Como a Ana estava doente, a Rita ligou para ela.\n2) A Rita estava doente, e foi por isso que a Ana ligou para ela.\n3) A Ana ligou para a Rita porque ela estava doente.",
+   "gabarito": {
+    "sem_repetir": "2"
+   }
+  },
+  {
+   "frase": "Original: \"A padaria abre cedo e a padaria fecha tarde.\"\n1) A padaria abre tarde.\n2) A padaria abre cedo, e essa padaria fecha tarde.\n3) A padaria abre cedo e fecha tarde.",
+   "gabarito": {
+    "sem_repetir": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 264
+}

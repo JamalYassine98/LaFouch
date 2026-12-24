@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento (da casa): não abrir a fala como as duas anteriores. Os oito tipos de abertura são uma divisão do professor, para haver uma resposta só; \"assunto\" inclui começar pelo dado pedido. Continua a aula \"variar sem repetir\", que olha só uma fala de antes.",
+ "aula": "começar de outro jeito",
+ "livro": "COMEÇAR DE OUTRO JEITO\nQuem abre toda fala com \"Claro!\" parece uma gravação. A ABERTURA são as primeiras palavras, até o primeiro sinal (vírgula, ponto, \"!\", \"?\"). Antes de falar, olhe como começaram as suas DUAS falas de antes e comece de um jeito que não seja nenhum dos dois.\nOS OITO TIPOS DE ABERTURA (português e espanhol)\n- SAUDAÇÃO: oi, olá, bom dia; hola, buenas.\n- SIM: claro, com certeza, sim, isso, pode sim, dá sim; por supuesto, sí, dale.\n- ELOGIO OU FESTA: que lindo, boa escolha, ótima ideia, parabéns, que alegria; qué lindo, buena elección, felicidades.\n- OBRIGADO: obrigado, agradeço; gracias, muy amable.\n- DESCULPA: desculpe, perdão, sinto muito, lamento; disculpe, perdón, lo siento.\n- ENTENDI: entendi, compreendo, certo, anotado; entiendo, ya veo, entendido.\n- PERGUNTA: a fala já começa perguntando. \"Quantos são?\"\n- ASSUNTO: a fala já começa pela coisa de que se trata ou pelo dado pedido. \"A piscina abre às dez.\" \"Às dez.\"\nA REGRA\nDuas aberturas são REPETIDAS quando têm a mesma palavra OU quando são do mesmo TIPO. \"Claro!\" e \"Com certeza!\" são palavras diferentes, mas o tipo é um só: SIM. Trocar uma pela outra é repetir.\nCOMO NÃO ERRAR\n- Olhe só a abertura. O resto da fala pode ser igual nas três opções, e não decide nada.\n- Olhe as DUAS falas de antes, não só a última. A opção que imita a primeira também está repetida.\n- \"Que lindo!\" e \"Ótima ideia!\" são do mesmo tipo: ELOGIO.\n- Uma pergunta no meio da fala não faz dela uma abertura de PERGUNTA. \"Obrigado! Qual é a rua?\" abre com OBRIGADO.\nA ORDEM DE PENSAR\n1. Diga o tipo da abertura da 1ª fala. 2. Diga o tipo da 2ª. 3. Diga o tipo de cada opção. 4. Risque as que são do tipo da 1ª ou da 2ª. A que sobrou é a certa.\nCASOS RESOLVIDOS\nCaso 1. 1ª fala: \"Claro! Eu ajudo.\" 2ª fala: \"Que casa linda!\" cliente: \"a pia está pingando\"\na) \"Com certeza! Pinga muito?\" Tipo SIM, como a 1ª: risca.\nb) \"Que pia bonita! Pinga muito?\" Tipo ELOGIO, como a 2ª: risca.\nc) \"Entendi. Pinga muito?\" Tipo ENTENDI: novo, é a certa.\nCaso 2. 1ª fala: \"¿Cuántos huevos hay?\" 2ª fala: \"Perdón, conté mal.\" cliente: \"son seis\"\na) \"Gracias. Alcanzan para la torta.\" Tipo OBRIGADO: novo, é a certa.\nb) \"Disculpame. Alcanzan para la torta.\" DESCULPA, como a 2ª: risca.\nc) \"¿Seis? Alcanzan para la torta.\" PERGUNTA, como a 1ª: risca.",
+ "pedido": "Estas são as duas últimas falas do robô e o que o cliente disse depois. Qual das três respostas começa de um jeito que não repete nenhuma das duas aberturas?\nPrimeiro diga na \"pista\" o tipo da 1ª e o tipo da 2ª.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"abertura_nova\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "abertura_nova",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "abertura_nova": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1ª fala: \"Anotado, dos entradas.\"\n2ª fala: \"¿En qué fila las quieren?\"\ncliente: \"¿cuál es la que está más cerca?\"\n1) Entendido. La fila dos, justo en el medio.\n2) ¿En cuál se sentaron la otra vez?\n3) La fila dos, justo en el medio.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Obrigado pela foto! O rosto é oval.\"\n2ª fala: \"Sim, combina com quadrada.\"\ncliente: \"então quero aquela quadrada azul\"\n1) Agradeço! Vou separar a azul.\n2) Com certeza! Vou separar a azul.\n3) Ótima escolha! Vou separar a azul.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"El arroz lleva dos tazas de agua.\"\n2ª fala: \"Sí, con la olla tapada.\"\ncliente: \"se me pega siempre\"\n1) Claro, eso pasa con fuego fuerte.\n2) El arroz se pega con fuego fuerte.\n3) ¿Usás fuego fuerte o bajo?",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Claro, te cuento.\"\n2ª fala: \"Entiendo, es para un regalo.\"\ncliente: \"sí, mi hijo se recibe de médico\"\n1) ¡Por supuesto! ¿Le gusta lo clásico?\n2) ¡Felicitaciones! ¿Le gusta lo clásico?\n3) Ya veo. ¿Le gusta lo clásico?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Claro! Temos redondas.\"\n2ª fala: \"Que bom gosto! E a cor?\"\ncliente: \"preta\"\n1) É para usar todo dia?\n2) Com certeza! É para usar todo dia?\n3) Que bela escolha! É para usar todo dia?",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Entiendo, tenés la cara angosta.\"\n2ª fala: \"¡Buena elección, el ovalado!\"\ncliente: \"¿se puede ajustar la patilla?\"\n1) ¡Qué buena pregunta! Se ajusta en un ratito.\n2) Ya veo, se ajusta en un ratito.\n3) Sí, se ajusta en un ratito.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Quantos degraus tem a escada?\"\n2ª fala: \"O corrimão precisa de dois apoios.\"\ncliente: \"a escada é curva, não reta\"\n1) Entendi, curva. Isso muda a medida.\n2) Qual é a largura dela?\n3) O corrimão muda de medida, então.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Sí, lo llevamos hasta la puerta.\"\n2ª fala: \"El sofá pesa ochenta kilos.\"\ncliente: \"me rayaron el piso al entrar\"\n1) Lo siento mucho. ¿Me muestra la raya?\n2) Por supuesto. ¿Me muestra la raya?\n3) El sofá tenía una pata sin goma.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Perdón, se cortó la llamada.\"\n2ª fala: \"El portón abre a las siete.\"\ncliente: \"te paso el código: 88\"\n1) Gracias, ya lo anoto.\n2) Disculpá otra vez, ya lo anoto.\n3) El portón abre con ese código, entonces.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Desculpe a demora! Qual é o pedido?\"\n2ª fala: \"Entendi. Tem a foto do recibo?\"\ncliente: \"mandei agora\"\n1) Perdão pela demora! Vou conferir.\n2) Compreendo. Vou conferir.\n3) Obrigado! Vou conferir.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Qual modelo a senhora viu?\"\n2ª fala: \"Que memória boa! É o 214.\"\ncliente: \"não, eu disse 241\"\n1) Desculpe, li errado. Vou procurar o 241.\n2) Onde a senhora viu o 241?\n3) Que atenção boa! Vou procurar o 241.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Las llaves están en la recepción.\"\n2ª fala: \"¡Qué rápido llegaste!\"\ncliente: \"te dejé unas empanadas para la merienda\"\n1) ¡Muchas gracias! Las pruebo ahora.\n2) ¡Qué rico! Las pruebo ahora.\n3) Las empanadas quedan en la recepción, entonces.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Disculpe, hablé muy rápido.\"\n2ª fala: \"Sí, se lo repito.\"\ncliente: \"es que uso audífono y acá hay ruido\"\n1) Entiendo. Se lo escribo, así es más fácil.\n2) Claro. Se lo escribo, así es más fácil.\n3) Perdón. Se lo escribo, así es más fácil.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Isso mesmo, é no segundo andar.\"\n2ª fala: \"Que horas você chega?\"\ncliente: \"já estou aqui e a porta está trancada!\"\n1) Desculpe, esqueci de abrir. Vou descer.\n2) Com certeza! Vou descer.\n3) Tem mais alguém aí com você?",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Gracias por esperar.\"\n2ª fala: \"Entiendo, el ascensor no anda.\"\ncliente: \"estoy en el octavo piso con dos valijas\"\n1) Muy amable por avisar. ¿Subo a ayudarte?\n2) ¿Necesitás que suba a ayudarte?\n3) Ya veo. ¿Subo a ayudarte?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Compreendo, o quarto é pequeno.\"\n2ª fala: \"Sim, a cama cabe.\"\ncliente: \"e o armário?\"\n1) Claro, mas só cabe sem as portas.\n2) O armário só cabe sem as portas.\n3) Entendi. Só cabe sem as portas.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¡Muy buena idea!\"\n2ª fala: \"Entiendo, la querés sin cebolla.\"\ncliente: \"sí, pero esta vino con cebolla\"\n1) Disculpá, te la cambio ya.\n2) Entendido, te la cambio ya.\n3) ¡Qué buen ojo! Te la cambio ya.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"O dentista atende às terças.\"\n2ª fala: \"Obrigada pelo aviso.\"\ncliente: \"terça não posso, trabalho o dia todo\"\n1) O dentista tem outro dia, vou ver.\n2) Entendo, terça é difícil. Vou ver outro dia.\n3) Agradeço por dizer. Vou ver outro dia.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Entiendo, es su primer día.\"\n2ª fala: \"El uniforme está en el armario.\"\ncliente: \"ya me lo puse, ¿cómo me queda?\"\n1) Entendido. Pase por acá.\n2) ¡Qué elegante! Pase por acá.\n3) El uniforme le queda bien. Pase por acá.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Que nome lindo! É para ela?\"\n2ª fala: \"Quantos anos ela tem?\"\ncliente: \"cinco\"\n1) Que fofa! Armação leve ajuda.\n2) Aos cinco anos, armação leve ajuda.\n3) Qual cor ela prefere?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Que coragem!\"\n2ª fala: \"Entendi, foi a sua primeira corrida.\"\ncliente: \"foi, e a foto é um presente para vocês\"\n1) Que foto boa! Vai para o mural.\n2) Certo! Vai para o mural.\n3) Obrigada pela foto! Vai para o mural.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Boa tarde! Procura algo?\"\n2ª fala: \"É para você ou para presente?\"\ncliente: \"presente para o meu avô, ele faz 90\"\n1) Que idade bonita! Ele usa óculos para ler?\n2) Olá! Ele usa óculos para ler?\n3) Ele usa óculos para ler?",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Obrigado pelo convite!\"\n2ª fala: \"O bolo fica por minha conta.\"\ncliente: \"ótimo, somos doze\"\n1) Muito obrigado! De chocolate ou de frutas?\n2) O bolo vai ser de chocolate.\n3) Prefere de chocolate ou de frutas?",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"La lámpara va a dos metros.\"\n2ª fala: \"Perdón, medí mal.\"\ncliente: \"no pasa nada, medimos otra vez\"\n1) Disculpá. ¿Me alcanzás la cinta?\n2) ¿Me alcanzás la cinta?\n3) La lámpara va más abajo.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¿Cómo te fue?\"\n2ª fala: \"Gracias por contarme.\"\ncliente: \"¡y además me dieron la beca!\"\n1) ¡Gracias por la noticia! Te la ganaste.\n2) ¿Cuándo empezás?\n3) ¡Felicidades! Te la ganaste.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"El perro ya está bañado.\"\n2ª fala: \"Gracias por la toalla.\"\ncliente: \"lo paso a buscar en un rato\"\n1) ¿A qué hora viene?\n2) Muchas gracias. ¿A qué hora viene?\n3) El perro lo espera en la entrada.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¿Cuántos son?\"\n2ª fala: \"Sí, hay lugar afuera.\"\ncliente: \"¿y si llueve?\"\n1) ¿Prefieren sentarse adentro?\n2) El patio tiene techo.\n3) Claro, el patio tiene techo.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Hola, ¿todo bien?\"\n2ª fala: \"Ya veo, es la pila del control.\"\ncliente: \"¿qué pila lleva?\"\n1) Buenas, lleva una redonda.\n2) Entiendo, lleva una redonda.\n3) Una redonda, de las chiquitas.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Bom dia! Posso ajudar?\"\n2ª fala: \"Claro! Qual é o problema?\"\ncliente: \"a haste abriu demais\"\n1) Sim! Consegue mandar uma foto?\n2) Entendi. Consegue mandar uma foto?\n3) Olá! Consegue mandar uma foto?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Pode sim, sem problema.\"\n2ª fala: \"Obrigado por esperar!\"\ncliente: \"esperei meia hora e me atenderam mal\"\n1) Claro, isso não devia acontecer.\n2) Agradeço por contar. Isso não devia acontecer.\n3) Sinto muito, isso não devia acontecer.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Entendi, é para dirigir.\"\n2ª fala: \"O polarizado corta o reflexo da pista.\"\ncliente: \"dá para pôr o meu grau nele?\"\n1) Dá sim, ele aceita grau.\n2) O polarizado aceita grau.\n3) Certo, ele aceita grau.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Gracias por venir.\"\n2ª fala: \"¿Qué talle usás?\"\ncliente: \"el 40. ¿me puedo probar los dos?\"\n1) Muy amable, el probador está libre.\n2) ¿Cuál te probás primero?\n3) Por supuesto, el probador está libre.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Desculpe, não ouvi bem.\"\n2ª fala: \"Isso, é na esquina.\"\ncliente: \"quero ir amanhã\"\n1) Sim! De manhã ou à tarde?\n2) Prefere ir de manhã ou à tarde?\n3) Perdão! De manhã ou à tarde?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Que receita boa!\"\n2ª fala: \"Obrigado pela dica.\"\ncliente: \"ficou sem sal, né?\"\n1) Agradeço o aviso. Eu ponho o sal no final.\n2) Que paladar bom! Eu ponho o sal no final.\n3) O sal eu ponho no final.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Com certeza, eu espero.\"\n2ª fala: \"A caixa tem quatro parafusos.\"\ncliente: \"contei de novo e te mandei o número certo\"\n1) A caixa tem outro número, vou corrigir.\n2) Claro! Vou corrigir aqui.\n3) Muito obrigado! Vou corrigir aqui.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Buenas tardes, soy el plomero.\"\n2ª fala: \"Disculpe el ruido.\"\ncliente: \"¿ya puedo abrir la canilla?\"\n1) Perdón, ábrala despacio.\n2) Sí, ábrala despacio.\n3) Hola, ábrala despacio.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¿Dónde lo compraste?\"\n2ª fala: \"Perdón, no conozco ese queso.\"\ncliente: \"es del mercado. ¿querés que te traiga uno?\"\n1) ¿Cuándo vas de nuevo?\n2) Dale, traeme uno chico.\n3) Disculpá la molestia. Traeme uno chico.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"A lente fina pesa menos.\"\n2ª fala: \"Boa pergunta! Depende do grau.\"\ncliente: \"o meu é alto, uns seis\"\n1) A lente fina ajuda bastante nesse caso.\n2) Compreendo. Nesse caso, a fina ajuda bastante.\n3) Ótima informação! A fina ajuda bastante.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Certo, é para a sua mãe.\"\n2ª fala: \"Qual é o nome dela?\"\ncliente: \"Dalva, com v\"\n1) Entendi! Escrevi Dalva.\n2) Obrigado! Escrevi Dalva.\n3) Como se escreve o sobrenome?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"O vestido azul é de linho.\"\n2ª fala: \"Claro, ele pode ser lavado à mão.\"\ncliente: \"levo! vai ser o meu vestido de formatura\"\n1) O vestido amassa: passe no dia.\n2) Parabéns! Linho amassa: passe no dia.\n3) Com certeza! Linho amassa: passe no dia.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Que viagem boa!\"\n2ª fala: \"O boné protege menos que o chapéu.\"\ncliente: \"posso levar os dois?\"\n1) Claro, leve os dois.\n2) Ótima ideia! Leve os dois.\n3) O boné vai na mala com o chapéu.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Qual cor você quer na parede?\"\n2ª fala: \"Claro, verde bem suave.\"\ncliente: \"e o teto branco, para dar luz\"\n1) Bela combinação! Começo pelo teto.\n2) Por onde você quer que eu comece?\n3) Com certeza! Começo pelo teto.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¿Cómo salió la torta?\"\n2ª fala: \"El relleno era de dulce de leche.\"\ncliente: \"¡la comieron toda y pidieron otra!\"\n1) ¿Quién pidió otra?\n2) El relleno fue lo mejor, seguro.\n3) ¡Qué alegría! La próxima la hago más grande.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Entendo a sua pressa.\"\n2ª fala: \"Desculpe, faltou a foto.\"\ncliente: \"achei a foto, é esta, do casamento\"\n1) Que foto linda! A armação aparece bem.\n2) Entendi! A armação aparece bem.\n3) Perdão! A armação aparece bem.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Gracias por la invitación.\"\n2ª fala: \"Sí, llevo la ensalada.\"\ncliente: \"vení temprano, así ves mi huerta nueva\"\n1) ¡Claro! Llego a las once.\n2) ¡Muchas gracias! Llego a las once.\n3) ¡Qué linda idea! Llego a las once.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1ª fala: \"Anotado: martes.\"\n2ª fala: \"Gracias por confirmar.\"\ncliente: \"¿qué tengo que llevar?\"\n1) Los lentes viejos y la receta.\n2) Entendido. Lleve los lentes viejos y la receta.\n3) Muy amable. Lleve los lentes viejos y la receta.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Por supuesto, lo busco.\"\n2ª fala: \"Gracias por la foto.\"\ncliente: \"hace una semana que me dicen lo mismo\"\n1) Lo siento, tiene razón en quejarse.\n2) Claro, tiene razón en quejarse.\n3) Muy amable por decirlo. Tiene razón en quejarse.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Claro, eu procuro.\"\n2ª fala: \"Sinto muito, esse acabou.\"\ncliente: \"queria algo parecido, sem aro\"\n1) Com certeza! Vou ver os parecidos.\n2) Anotado: sem aro. Vou ver os parecidos.\n3) Lamento! Vou ver os parecidos.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¡Qué bien dibuja su hijo!\"\n2ª fala: \"Gracias por mostrarme.\"\ncliente: \"usted le dijo Mateo, pero se llama Matías\"\n1) Gracias por corregirme. Me confundí de nombre.\n2) ¡Lindo nombre! Me confundí.\n3) Perdón, me confundí de nombre.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Obrigado por avisar!\"\n2ª fala: \"Perdão pelo engano.\"\ncliente: \"tudo bem. quando passa o caminhão?\"\n1) Desculpe mais uma vez! Passa às três.\n2) Agradeço a paciência! Passa às três.\n3) O caminhão passa às três.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¡Qué buena noticia!\"\n2ª fala: \"Por supuesto, yo les aviso.\"\ncliente: \"vos siempre tan atento\"\n1) ¡Claro! Para eso estamos.\n2) ¡Qué lindo! Para eso estamos.\n3) ¡Gracias! Para eso estamos.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Lamento la demora.\"\n2ª fala: \"Entiendo, el bebé duerme.\"\ncliente: \"¿pueden subir sin tocar timbre?\"\n1) Disculpen. Subimos en silencio.\n2) Dale, subimos en silencio.\n3) Entendido. Subimos en silencio.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Sí, queda abierto.\"\n2ª fala: \"¡Muy buen ojo!\"\ncliente: \"¿y el marrón de qué material es?\"\n1) El marrón es de acetato.\n2) ¡Buena pregunta! Es de acetato.\n3) Claro, es de acetato.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Lo siento, se agotó.\"\n2ª fala: \"¡Qué bien le queda el gris!\"\ncliente: \"sí, pero me aprieta la sien\"\n1) ¡Qué buen dato! Le busco uno más ancho.\n2) Ya veo. Le busco uno más ancho.\n3) Disculpe. Le busco uno más ancho.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Onde você mora?\"\n2ª fala: \"Entendi, é longe.\"\ncliente: \"dá para ir de ônibus?\"\n1) Sim, o ônibus para na porta.\n2) Qual ônibus passa aí perto?\n3) Certo. O ônibus para na porta.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Claro, contame.\"\n2ª fala: \"¿Desde cuándo te duele el cuello?\"\ncliente: \"desde que cambié la almohada\"\n1) Ya veo. Probá una semana con la vieja.\n2) Por supuesto. Probá una semana con la vieja.\n3) ¿Cuántas almohadas usás?",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Dale, te espero.\"\n2ª fala: \"Lo siento, hoy no hay pan casero.\"\ncliente: \"no importa, te traje uno yo\"\n1) ¡Perdón! Pongo la mesa.\n2) ¡Gracias! Pongo la mesa.\n3) ¡Claro! Pongo la mesa.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Que jardim bonito!\"\n2ª fala: \"Sinto muito pela roseira.\"\ncliente: \"será que ela brota de novo?\"\n1) Lamento muito. Só se a raiz estiver viva.\n2) Boa pergunta! Se a raiz estiver viva.\n3) Sim, se a raiz estiver viva.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Obrigada por responder.\"\n2ª fala: \"Certo, duas cadeiras.\"\ncliente: \"isso, e uma mesa\"\n1) Qual é o tamanho da mesa?\n2) Entendido. Qual é o tamanho da mesa?\n3) Agradeço! Qual é o tamanho da mesa?",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Perdão, confundi as datas.\"\n2ª fala: \"Que paciência a sua!\"\ncliente: \"imagina. então qual é o dia certo?\"\n1) Desculpe de novo! Dia quinze.\n2) Dia quinze, uma sexta-feira.\n3) Que gentileza! Dia quinze.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Oi! Vi a sua mensagem.\"\n2ª fala: \"Que cachorro fofo!\"\ncliente: \"é uma gata kkk\"\n1) Olá, gatinha! Como ela se chama?\n2) Perdão, me enganei! Como ela se chama?\n3) Que gata linda! Como ela se chama?",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"A massa descansa uma hora.\"\n2ª fala: \"Entendi, o seu forno é pequeno.\"\ncliente: \"é, só cabe uma forma\"\n1) A massa pode ser dividida em duas.\n2) Compreendo. Quantos pães você quer fazer?\n3) Quantos pães você quer fazer?",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Lamento o susto.\"\n2ª fala: \"Quem estava em casa?\"\ncliente: \"só eu. posso trocar a fechadura hoje?\"\n1) Sinto muito! Troque, é o mais seguro.\n2) Quem vai trocar para você?\n3) Pode sim, é o mais seguro.",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  },
+  {
+   "frase": "1ª fala: \"Gracias por escribir.\"\n2ª fala: \"Disculpe la espera.\"\ncliente: \"necesito la mesa antes del sábado\"\n1) Entiendo, antes del sábado. Lo consulto ahora.\n2) Perdón. Lo consulto ahora.\n3) Muy amable por avisar. Lo consulto ahora.",
+   "gabarito": {
+    "abertura_nova": "1"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¡Qué linda familia!\"\n2ª fala: \"¿Quién es el más alto?\"\ncliente: \"mi hijo, pero no le gusta salir en fotos\"\n1) ¿Cuántos años tiene?\n2) Ya veo, es tímido. Lo ponemos atrás.\n3) ¡Qué simpático! Lo ponemos atrás.",
+   "gabarito": {
+    "abertura_nova": "2"
+   }
+  },
+  {
+   "frase": "1ª fala: \"¡Hola! ¿En qué te ayudo?\"\n2ª fala: \"¡Qué lindo color!\"\ncliente: \"es bordó, como mi auto\"\n1) ¡Buena elección! ¿Lo querés brillante o mate?\n2) ¡Buenas! ¿Lo querés brillante o mate?\n3) ¿Lo querés brillante o mate?",
+   "gabarito": {
+    "abertura_nova": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 263
+}

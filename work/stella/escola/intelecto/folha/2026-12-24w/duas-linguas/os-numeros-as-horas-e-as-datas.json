@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: RAE, Ortografía, \"La expresión de la hora\" e \"Ortografía de los numerales cardinales\"; RAE, Diccionario panhispánico de dudas, \"hora\" e \"cardinales\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: NENHUM texto foi lido por dentro. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Fora da prova, por aceitarem duas formas: el uno/el primero de mes, septiembre/setiembre, \"un cuarto para las tres\", catorze/quatorze, treinta y uno/treintaiuno.",
+ "aula": "os números, as horas e as datas nas duas línguas",
+ "livro": "OS NÚMEROS, AS HORAS E AS DATAS\nTraduzir número é manter a MESMA quantidade, a MESMA hora e o MESMO dia, escritos do jeito da outra língua.\nOS NÚMEROS (português, espanhol)\n- 16 a 19: dezesseis, dieciséis · dezessete, diecisiete · dezoito, dieciocho · dezenove, diecinueve.\n- 21 a 29: em espanhol, uma palavra só: \"vinte e três\", \"veintitrés\".\n- 60 sessenta, sesenta · 70 setenta, setenta. Destes dois, só \"sessenta\" tem ss.\n- 500 quinhentos, quinientos · 700 setecentos, setecientos · 900 novecentos, novecientos.\n- O \"e\": em português liga centena, dezena e unidade: \"cento e quarenta e seis\"; e vem depois de mil antes de centena redonda: \"mil e trezentos\" (mil trescientos). Em espanhol, o \"y\" só fica entre a dezena e a unidade: \"ciento cuarenta y seis\".\n- 100 sozinho, ou antes de mil e de milhões: cem, cien. Antes de dezena ou unidade: cento, ciento.\n- Antes de nome feminino: duas, duzentas · doscientas. \"Dos\" não muda.\n- Um bilhão = mil millones.\nAS HORAS\n- 1 é singular: é uma, es la una. De 2 em diante, plural: são, son. O espanhol põe sempre \"la\" ou \"las\".\n- 5:30 cinco e meia, las cinco y media · 5:15 cinco e quinze, las cinco y cuarto.\n- 4:45 quinze para as cinco, las cinco menos cuarto. \"Menos\" e \"para as\" tiram minutos: ainda não são cinco.\n- Meia-noite: las doce de la noche.\nOS DIAS\nsegunda, lunes · terça, martes · quarta, miércoles · quinta, jueves · sexta, viernes.\n\"Na segunda\" é \"el lunes\"; \"às segundas\" é \"los lunes\".\n- anteontem, anteayer · depois de amanhã, pasado mañana · amanhã de manhã, mañana por la mañana.\n- que vem, que viene · passado, pasado. Faz (hace) um mês, faz dois meses: nunca \"fazem\".\n- quinzena, quincena: quinze dias.\nAS DATAS\n- \"dois de abril\", \"el dos de abril\". Dia 1: primeiro, el primero.\n- janeiro, enero · fevereiro, febrero · março, marzo · maio, mayo · junho, junio · julho, julio · setembro, septiembre · outubro, octubre · novembro, noviembre · dezembro, diciembre.\nCOMO NÃO ERRAR\n- \"Quarta\" não é \"cuatro\" nem \"cuarto\": é miércoles. Conte nos dedos: segunda, terça, quarta; lunes, martes, miércoles.\n- Uma opção pode ter a hora certa e estar mal escrita; outra, bem escrita, com a hora errada. Corte as duas.\nA ORDEM DE PENSAR\n1. Que número, hora ou dia é? 2. Corte as que dizem outro. 3. Corte a mal escrita.\nCASOS RESOLVIDOS\n- \"las doce menos cuarto\": faltam 15 para as 12. \"Doze e quinze\" diz outra hora. Certa: \"quinze para as doze\".\n- \"cento e trinta e nove\": \"ciento y treinta y nueve\" tem \"y\" demais. Certa: \"ciento treinta y nueve\".",
+ "pedido": "Qual das 3 diz a mesma coisa na outra língua, sem erro?\nEm \"numero_ou_dia\": escreva em poucas palavras o que decide a resposta.\nEm \"hora_data_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "numero_ou_dia",
+   "hora_data_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "numero_ou_dia": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "hora_data_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Viajo em treze de dezembro.\n1) Viajo el tres de diciembre.\n2) Viajo el trece de deciembre.\n3) Viajo el trece de diciembre.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Às segundas ele descansa.\n1) Los lunes él descansa.\n2) Los martes él descansa.\n3) En las segundas él descansa.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Anteontem choveu.\n1) Ayer llovió.\n2) Pasado mañana llueve.\n3) Anteayer llovió.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Nació el tres de enero.\n1) Nasceu no dia treze de janeiro.\n2) Nasceu no dia três de junho.\n3) Nasceu no dia três de janeiro.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "La panadería cierra a las siete.\n1) A padaria fecha às seis.\n2) A padaria fecha às sete.\n3) A padaria fecha à sete.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Almorzamos al mediodía.\n1) Almoçamos ao meio-dia.\n2) Almoçamos à meia-noite.\n3) Almoçamos no meio da tarde.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Julio tiene treinta y un días.\n1) Julho tem trinta um dias.\n2) Julho tem trinta e um dias.\n3) Junho tem trinta e um dias.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "O jogo é na quarta.\n1) El partido es el miércoles.\n2) El partido es a las cuatro.\n3) El partido es el jueves.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Mi tía vino el lunes pasado.\n1) Minha tia veio na segunda passada.\n2) Minha tia veio na terça passada.\n3) Minha tia vem na segunda que vem.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Son las cuatro y media.\n1) São quatro e meia.\n2) É quatro e meia.\n3) São quinze para as quatro.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Es la una.\n1) São uma hora.\n2) São onze horas.\n3) É uma hora.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Empiezo el primero de marzo.\n1) Começo em primeiro de maio.\n2) Começo em primeiro de março.\n3) Começo em três de março.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Depois de amanhã eu descanso.\n1) Pasado mañana descanso.\n2) Después de la mañana descanso.\n3) Mañana por la mañana descanso.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "São cinco para as onze.\n1) Son las once menos cinco.\n2) Son las cinco menos once.\n3) Son las once y cinco.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Alugaram duzentas cadeiras.\n1) Alquilaron doscientos sillas.\n2) Alquilaron doce sillas.\n3) Alquilaron doscientas sillas.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Estuve afuera dos semanas.\n1) Fiquei fora dois semanas.\n2) Fiquei fora duas semanas.\n3) Fiquei fora doze semanas.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Chego amanhã de manhã.\n1) Llego pasado mañana.\n2) Llego mañana por la mañana.\n3) Llego mañana de noche.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Andei mil e duzentos passos.\n1) Caminé mil y doscientos pasos.\n2) Caminé dos mil pasos.\n3) Caminé mil doscientos pasos.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Trabalho na quinta.\n1) Trabajo el martes.\n2) Trabajo el viernes.\n3) Trabajo el jueves.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Empieza a las ocho en punto.\n1) Começa a oito em ponto.\n2) Começa um pouco antes das oito.\n3) Começa às oito em ponto.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Es el nueve de septiembre.\n1) É dia dezenove de setembro.\n2) É dia nove de setembro.\n3) É dia nove de novembro.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Faltan dieciséis días.\n1) Faltam dezesseis dias.\n2) Faltam dezessete dias.\n3) Faltam dez e seis dias.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "A prova é na sexta.\n1) El examen es en la sexta.\n2) El examen es el jueves.\n3) El examen es el viernes.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Corri setecentos metros.\n1) Corrí setecientos metros.\n2) Corrí seiscientos metros.\n3) Corrí sietecientos metros.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Es la una y veinte.\n1) São uma e vinte.\n2) São vinte para a uma.\n3) É uma e vinte.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Son novecientos metros.\n1) São novecentos metros.\n2) São novescentos metros.\n3) São setecentos metros.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Hoje é primeiro de novembro.\n1) Hoy es primero de noviembre.\n2) Hoy es primero de septiembre.\n3) Hoy es once de noviembre.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Já é uma e meia.\n1) Ya son la una y media.\n2) Ya es la una y media.\n3) Ya son las once y media.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Sobraram quinhentos parafusos.\n1) Sobraron cincuenta tornillos.\n2) Sobraron cincocientos tornillos.\n3) Sobraron quinientos tornillos.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Volto na terça.\n1) Vuelvo el jueves.\n2) Vuelvo el martes.\n3) Vuelvo en la tercera.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Vuelvo el jueves.\n1) Volto na quinta.\n2) Volto na terça.\n3) Volto na sexta.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Comprei sessenta ovos.\n1) Compré sessenta huevos.\n2) Compré setenta huevos.\n3) Compré sesenta huevos.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Riego el cactus cada quince días.\n1) Rego o cacto de cinco em cinco dias.\n2) Reguei o cacto faz quinze dias.\n3) Rego o cacto de quinze em quinze dias.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "O álbum tem setenta fotos.\n1) El álbum tiene siete fotos.\n2) El álbum tiene setenta fotos.\n3) El álbum tiene sesenta fotos.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "São duas horas de viagem.\n1) Son dos horas de viaje.\n2) Son doce horas de viaje.\n3) Son duas horas de viaje.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "El martes trabajo.\n1) Na quinta eu trabalho.\n2) Na quarta eu trabalho.\n3) Na terça eu trabalho.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "A feira é dia dez de outubro.\n1) La feria es el diez de agosto.\n2) La feria es el diez de octubre.\n3) La feria es el dos de octubre.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Pesa cento e dez quilos.\n1) Pesa ciento y diez kilos.\n2) Pesa ciento diez kilos.\n3) Pesa cien y diez kilos.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "La fiesta fue anteayer.\n1) A festa foi ontem à noite.\n2) A festa é depois de amanhã.\n3) A festa foi anteontem.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Te llamo mañana por la mañana.\n1) Ligo para você depois de amanhã.\n2) Ligo para você amanhã de manhã.\n3) Ligo para você amanhã à noite.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Ele chega na semana que vem.\n1) Llegó la semana pasada.\n2) Llega la semana que viene.\n3) Llega esta semana.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Somos quarenta e dois alunos.\n1) Somos cuarenta y dos alumnos.\n2) Somos cuatrocientos dos alumnos.\n3) Somos cuarenta dos alumnos.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Nos vemos el viernes.\n1) A gente se vê na quarta.\n2) A gente se vê na sexta.\n3) A gente se vê na quinta.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "É meia-noite e dez.\n1) Son las doce y diez de la noche.\n2) Son las diez de la noche.\n3) Son las doce menos diez de la noche.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Hace tres días que llueve.\n1) Faz treze dias que chove.\n2) Faz três dias que chove.\n3) Fazem três dias que chove.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "São três e meia.\n1) Son tres y media.\n2) Son las tres menos cuarto.\n3) Son las tres y media.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "El cuaderno tiene setenta hojas.\n1) O caderno tem settenta folhas.\n2) O caderno tem setenta folhas.\n3) O caderno tem sessenta folhas.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Faltam cem guardanapos.\n1) Faltan cien servilletas.\n2) Faltan ciento servilletas.\n3) Faltan cinco servilletas.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "O bolo tem vinte e cinco velas.\n1) La torta tiene cincuenta y dos velas.\n2) La torta tiene veinticinco velas.\n3) La torta tiene veinte cinco velas.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Faltan sesenta sillas.\n1) Faltam sessenta cadeiras.\n2) Faltam sesenta cadeiras.\n3) Faltam setenta cadeiras.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Mis primos llegan pasado mañana.\n1) Meus primos chegam depois de amanhã.\n2) Meus primos chegam amanhã de manhã.\n3) Meus primos chegaram anteontem.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "El curso dura una quincena.\n1) O curso dura cinquenta dias.\n2) O curso dura cinco dias.\n3) O curso dura quinze dias.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "La clase es el miércoles.\n1) A aula é na segunda.\n2) A aula é na quarta.\n3) A aula é na quinta.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Imprimí doscientas hojas.\n1) Imprimi doze folhas.\n2) Imprimi duzentos folhas.\n3) Imprimi duzentas folhas.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Vinieron ciento veinte personas.\n1) Vieram cento vinte pessoas.\n2) Vieram cem e vinte pessoas.\n3) Vieram cento e vinte pessoas.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Hay mil millones de estrellas.\n1) Há um bilhão de estrelas.\n2) Há um milhão de estrelas.\n3) Há dez milhões de estrelas.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Pesa quinientos gramos.\n1) Pesa quinhentos gramas.\n2) Pesa cinquenta gramas.\n3) Pesa cincocentos gramas.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "Fecham às onze em ponto.\n1) Cierran a las doce en punto.\n2) Cierran a las once en punto.\n3) Cierran a once en punto.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "São quinze para as nove.\n1) Son las nueve menos cuarto.\n2) Son las ocho menos cuarto.\n3) Son las nueve y cuarto.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  },
+  {
+   "frase": "São dez e quinze.\n1) Son las diez menos cuarto.\n2) Son las diez y cuarto.\n3) Son diez y cuarto.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Meu primo tem dezoito anos.\n1) Mi primo tiene dieciséis años.\n2) Mi primo tiene dieciocho años.\n3) Mi primo tiene dezocho años.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "Son las diez menos diez.\n1) São dez e dez.\n2) São dez menos dez horas.\n3) São dez para as dez.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Gastam um bilhão de litros.\n1) Gastan un millón de litros.\n2) Gastan mil litros.\n3) Gastan mil millones de litros.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Meu aniversário é em fevereiro.\n1) Mi cumpleaños es en fevrero.\n2) Mi cumpleaños es en enero.\n3) Mi cumpleaños es en febrero.",
+   "gabarito": {
+    "hora_data_certa": "3"
+   }
+  },
+  {
+   "frase": "Son las dos menos cuarto.\n1) São duas e quinze.\n2) São quinze para as duas.\n3) São duas menos quarto.",
+   "gabarito": {
+    "hora_data_certa": "2"
+   }
+  },
+  {
+   "frase": "El tren sale a las seis y cuarto.\n1) O trem sai às seis e quinze.\n2) O trem sai às seis e quatro.\n3) O trem sai às quinze para as seis.",
+   "gabarito": {
+    "hora_data_certa": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 272
+}

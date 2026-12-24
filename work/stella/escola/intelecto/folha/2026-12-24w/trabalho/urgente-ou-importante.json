@@ -1,0 +1,425 @@
+{
+ "_materia": "Trabalho organizado\n25\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É a separação clássica entre urgência (o prazo) e importância (a consequência), conhecida como matriz de Eisenhower. A busca de 24/12 devolveu só títulos (Todoist, Atlassian, QuillBot), sem texto: nenhuma página foi lida. A régua para decidir (\"acaba hoje\" e \"prejuízo sério\") é regra de trabalho da casa.",
+ "aula": "urgente ou importante",
+ "livro": "URGENTE OU IMPORTANTE\nSão duas perguntas diferentes. Uma fala do RELÓGIO, a outra fala do PREJUÍZO.\n- URGENTE: o tempo acaba hoje, ou a coisa está acontecendo agora. Deixar para amanhã já não serve.\n- IMPORTANTE: se não for feito, alguém tem um prejuízo sério: na saúde, na segurança, no dinheiro de verdade, no trabalho, no estudo, na casa, na família.\nUma tarefa pode ser as duas coisas, só uma, ou nenhuma.\nAS QUATRO RESPOSTAS\n- as duas: acaba hoje (ou é agora) E o prejuízo é sério. \"O forno está soltando fumaça preta.\" Faça já.\n- só urgente: acaba hoje, mas perder não faz mal a ninguém. \"A loja de doces dá um pirulito só até o meio-dia.\" Perdeu? Perdeu um pirulito.\n- só importante: o prejuízo é sério, mas há tempo: semanas, meses, anos. \"Consultar o dentista neste semestre, para não perder os dentes.\" Marque um dia, senão nunca é feito.\n- nenhuma: não tem pressa e não faz falta. \"Escolher uma capa nova para o caderno de receitas.\" Fica por último.\nO QUE OLHAR, NESTA ORDEM\n1. O RELÓGIO: a frase diz \"agora\", \"hoje\", \"em minutos\", \"já\"? Então é urgente. Diz \"um dia\", \"sem pressa\", \"no ano que vem\", \"aos poucos\", ou não fala de prazo nenhum? Não é urgente.\n2. O PREJUÍZO: imagine que ninguém fez. Alguém se machuca, adoece, perde dinheiro, emprego, estudo ou uma relação? Então é importante. Só perdeu uma brincadeira, um brinde ou um enfeite? Não é importante.\n3. Junte as duas respostas.\nCOMO NÃO ERRAR\n- Pressa não é importância. \"Corre!\", \"último minuto\", \"só até hoje\" falam só do relógio. Pergunte sempre o que se perde.\n- Calma não é falta de importância. A saúde e o estudo quase sempre são só importantes, até o dia em que o prazo chega.\n- A mesma coisa muda com o prazo. Pagar o aluguel que vence no mês que vem: só importante. Pagar o aluguel no último dia, com multa alta amanhã: as duas.\nA ORDEM DE FAZER: primeiro as duas; depois a só importante, com dia marcado; a só urgente, se sobrar tempo; nenhuma, por último.\nCASOS RESOLVIDOS\n\"A promoção de adesivos coloridos termina em meia hora.\" Relógio: meia hora, urgente. Prejuízo: ficar sem adesivo, nada sério. Resposta: só urgente.\n\"Revisar os freios do carro no mês que vem, antes da viagem longa.\" Relógio: mês que vem, não é urgente. Prejuízo: um acidente, sério. Resposta: só importante.\n\"O vizinho caiu da escada e não consegue levantar.\" Relógio: é agora. Prejuízo: a saúde dele. Resposta: as duas.\n\"Inventar um apelido para a bicicleta.\" Sem prazo e sem prejuízo. Resposta: nenhuma.",
+ "pedido": "Esta tarefa ou situação é urgente, é importante, é as duas coisas ou nenhuma?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"pressa_e_peso\": escreva UMA destas opções, igual está aqui: as duas · só urgente · só importante · nenhuma.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "pressa_e_peso",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pressa_e_peso": {
+    "type": "string",
+    "enum": [
+     "as duas",
+     "só urgente",
+     "só importante",
+     "nenhuma"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "El capítulo repetido de la comedia empieza ahora mismo.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Cambiar el color de las carpetas en la pantalla, cuando no haya nada que hacer.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Vacunar al perro contra la rabia el mes que viene, cuando le toca.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "O filtro engraçado do aplicativo de fotos só fica no ar até hoje à noite.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Ordenar de a poco los contratos del trabajo: si dentro de seis meses falta uno, se pierde al cliente.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "O último dia para pagar a conta de luz sem cortarem é hoje.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Elegir un seguro para la casa; el que tenemos cubre hasta fin de año.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "O voo da entrevista de emprego sai em duas horas e ele ainda está em casa.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Enseñarle a nadar a mi hijo antes del verano que viene, para que no corra peligro en el río.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Decidir algún día cuál es mi letra favorita del abecedario.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Escolher outro toque para o celular, quando der vontade.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Se está quemando la cortina de la sala.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "La puerta del negocio quedó abierta y ya es de noche.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Fazer o exame de rotina do coração, com data livre até o fim do ano.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Tem cheiro forte de gás na cozinha agora.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Hoy a la medianoche vence el plazo para inscribirse en la universidad.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "O sorteio de um chaveiro no rádio termina daqui a dez minutos.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Ya empieza a sonar en la radio la canción que me hace reír.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Buscar un dibujo gracioso para la foto del grupo de amigos.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Arrumar os lápis da gaveta por cor, um dia desses.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Fazer o testamento, sem data marcada, para os filhos não brigarem depois.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Contar quantos passos tem do portão até a padaria, qualquer hora.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "El imán de regalo de la panadería es solo hasta las cuatro de hoy.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Dar um nome para o cacto da janela.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Ahorrar de a poco para comprar la casa propia.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "A figurinha brilhante do álbum só é trocada na praça até as seis de hoje.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "El remedio del corazón de la abuela se terminó y la próxima dosis es en una hora.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Trocar o papel de parede do computador por uma foto de praia, sem pressa.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Consertar o corrimão da casa de praia antes do verão que vem, para ninguém cair da escada.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Descobrir quem cantava aquela música antiga do comercial.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "O prazo para entregar os papéis da bolsa de estudos acaba hoje às cinco.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "A novela começa em cinco minutos e ninguém ligou a televisão.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Pôr os ímãs da geladeira em ordem alfabética, algum dia.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "O pôr do sol bonito de hoje dura só mais uns minutinhos, corre para ver.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "La espuma del café se baja en un minuto, si la querés ver bonita apurate.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Faltam quinze minutos para fechar a votação da música mais tocada da festa.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "El juez espera los documentos del caso hoy antes de las doce.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Cuidar da alimentação para não adoecer daqui a alguns anos.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Ordenar las tazas por tamaño algún fin de semana.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "A bebê engoliu uma moeda e está tossindo sem parar.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Juntar dinheiro todo mês para a velhice.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "A geladeira das vacinas do posto parou de funcionar faz meia hora.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Reparar la amistad con mi hermano, sin apuro, porque me duele estar peleados.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "O carrinho de pipoca vai embora daqui a pouco, se quiser é agora.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El banco avisa que alguien está sacando dinero de mi cuenta en este momento.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Juntar tapitas de botella para hacer una pulsera, sin fecha.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Probar si la moneda gira más tiempo en el piso o en la mesa.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Estudiar inglés con constancia para conseguir un empleo mejor en unos años.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "El globo del cumpleaños se está desinflando, hay que sacar la foto ya.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "El chico se cortó la mano y no para de sangrar.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Hoy es el último día para votar por el nombre del loro del parque.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "O meu avô está com dor no peito desde agorinha.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "En diez minutos termina el juego de adivinanzas de la radio.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "O sorvete grátis de amostra acaba às três, e já são duas e meia.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Guardar uma cópia dos documentos da família; pode ser em qualquer semana deste semestre.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Hacer ejercicio cada semana para llegar sano a viejo.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Escolher com calma a escola em que a menina vai estudar no ano que vem.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Ponerle un moño al florero de la entrada, cualquier día.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "O cano estourou e a água está chegando perto das caixas de mercadoria.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  },
+  {
+   "frase": "Aprender a ler melhor, um pouco por dia, para um dia mudar de profissão.",
+   "gabarito": {
+    "pressa_e_peso": "só importante"
+   }
+  },
+  {
+   "frase": "Averiguar cuántas hojas tiene la planta del pasillo.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "El trencito de paseo de la plaza da su última vuelta del verano en cinco minutos.",
+   "gabarito": {
+    "pressa_e_peso": "só urgente"
+   }
+  },
+  {
+   "frase": "Ver de novo aquele vídeo do gato que toca piano.",
+   "gabarito": {
+    "pressa_e_peso": "nenhuma"
+   }
+  },
+  {
+   "frase": "Hay un cable pelado soltando chispas al lado de la cuna.",
+   "gabarito": {
+    "pressa_e_peso": "as duas"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 330
+}

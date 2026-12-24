@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de escrita e de atendimento. A busca de 24/12 devolveu só os títulos das páginas, não o texto: o conteúdo foi escrito de memória pelo professor. Páginas achadas que tratam do assunto, por conferir: Correio Braziliense, Blog da Dad, \"A sétima maravilha da escrita\" (a pirâmide invertida); Toda Matéria, \"Texto jornalístico\"; Wikipedia, \"Inverted pyramid (journalism)\". O perigo antes da resposta é regra desta aula (e a emergência da vista segue a aula de óptica 01).",
+ "aula": "a ordem das informações",
+ "livro": "A ORDEM DAS INFORMAÇÕES\nMuita gente lê só o começo da mensagem. Por isso, o que importa mais vem PRIMEIRO; o motivo e os detalhes vêm depois. Todas as informações podem ser verdadeiras. A pergunta é: qual delas a pessoa não pode deixar de ler?\nO QUE VEM PRIMEIRO (procure nesta ordem)\n1. O PERIGO. Se alguma informação avisa de algo que pode machucar alguém ou estragar uma coisa AGORA, ela abre a mensagem, mesmo que a pessoa tenha perguntado outra coisa. Exemplo: \"o fogão ficou aceso\" vem antes de \"o almoço é ao meio-dia\".\n2. A RESPOSTA. Não há perigo e a pessoa fez uma pergunta? Comece pela resposta exata dela. Perguntou \"sim ou não\"? Abra com o sim ou o não. Perguntou \"quem\"? Abra com o nome. Perguntou \"quando\"? Abra com o dia ou a hora. Perguntou \"por quê\"? Abra com o motivo.\n3. A NOTÍCIA QUE MUDA O QUE ELA VAI FAZER. Não há perigo nem pergunta? Comece pelo que faz a pessoa agir diferente: o dia que mudou, o lugar novo, o que foi cancelado, o que ela tem de levar.\nO QUE VEM DEPOIS\n- O MOTIVO: por que aconteceu. (Só vem primeiro quando a pergunta foi \"por quê\".)\n- O DETALHE: a cor, o material, a história, quem fez.\n- A GENTILEZA: agradecer, desejar boa viagem.\nCOMO NÃO ERRAR\n- O motivo aconteceu antes, mas não se conta antes. \"Choveu muito\" veio antes de \"a festa foi cancelada\"; na mensagem, o cancelamento abre.\n- Um detalhe do mesmo assunto não é a resposta. Perguntaram \"a ponte está aberta?\": \"a ponte é de ferro\" fala da ponte, mas não responde.\n- Faça o teste do corte: se a pessoa ler só esta informação, ela já sabe o que precisa? Se sim, é a primeira.\nCASOS RESOLVIDOS\nCaso 1. O Beto perguntou: \"tem café?\" · a) o café está na garrafa verde · b) a garrafa está rachada e vaza café fervendo · c) tem café. Há perigo de queimar: b vem primeiro, antes da resposta.\nCaso 2. A Clara perguntou: \"quem fez este bolo?\" · a) o bolo leva coco · b) foi o Júlio · c) ele saiu do forno às dez. Não há perigo. Perguntou \"quem\": b.\nCaso 3. Aviso à turma da dança · a) o professor machucou o pé · b) o professor manda um abraço · c) hoje não tem ensaio. Não há perigo para quem lê, nem pergunta. O que muda o dia da turma é c; a é o motivo; b é gentileza.",
+ "pedido": "Você vai escrever a mensagem. As três informações são verdadeiras. Qual delas vem PRIMEIRO?\nPrimeiro diga na \"pista\" se há perigo, pergunta ou notícia.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"vem_primeiro\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "vem_primeiro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "vem_primeiro": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Aviso a los lectores de la biblioteca\n1) hay que devolver los libros antes del jueves\n2) la biblioteca cumple cuarenta años\n3) el jueves se cuentan todos los libros",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para a moça que vai dar o lanche à menina\n1) a menina gosta de comer na varanda, olhando os gatos\n2) a menina tem alergia grave a amendoim\n3) as bananas estão na fruteira",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Tu tía preguntó: \"¿el nene ya comió?\"\n1) la sopa tenía zapallo\n2) sí, ya comió\n3) ahora el nene está dibujando",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para o vizinho que vai cuidar do cachorro\n1) o cachorro se chama Trovão\n2) o cachorro morde quem pega no prato dele\n3) a ração fica na lavanderia",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Aviso aos pais dos alunos\n1) a escola agradece a paciência de todos\n2) amanhã não haverá aula\n3) a caixa-d'água da escola precisa de conserto",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Un cliente preguntó: \"¿cuánto mide de ancho el armazón?\"\n1) es uno de los modelos más nuevos\n2) mide 138 milímetros\n3) es de un metal muy liviano",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para os convidados do almoço\n1) a família está animada com a festa\n2) cada um deve trazer uma cadeira\n3) a casa só tem quatro cadeiras, e duas são da cozinha",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para o colega que vai viajar com você\n1) as poltronas do ônibus são novas\n2) o ônibus sai uma hora mais cedo\n3) a estrada está em obras perto da serra",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Um cliente escreveu: \"do nada, uma cortina preta tapou a minha vista. vocês têm modelo redondo?\"\n1) ele deve ir agora mesmo a um médico de olhos\n2) os redondos são de metal ou de acetato\n3) há modelos redondos na vitrine da frente, perto do espelho grande",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para los chicos que juegan en la calle\n1) la pelota es de Joaquín\n2) la merienda es a las cinco\n3) viene un camión marcha atrás",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para os rapazes do futebol\n1) o técnico elogiou o último treino\n2) o jogo de sábado foi cancelado\n3) o campo está alagado",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Aviso a los socios del club\n1) están cambiando el piso, que estaba lleno de pozos\n2) el piso viejo tenía quince años\n3) esta semana no se puede usar la cancha",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para quien va a subir por la escalera\n1) la escalera se guarda detrás de la puerta\n2) la escalera es de madera de pino\n3) el tercer escalón está roto",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "A avó perguntou: \"quem ganhou o jogo?\"\n1) o time da nossa cidade\n2) o estádio estava cheio\n3) choveu no segundo tempo",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Seu vizinho está no trabalho e perguntou: \"a que horas você chega?\"\n1) está saindo fumaça da cozinha dele\n2) o ônibus hoje está cheio\n3) você chega às sete",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "A síndica perguntou: \"quando o pintor vem?\"\n1) na quarta de manhã\n2) ele vai usar tinta branca\n3) ele já pintou o prédio ao lado",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para el que va a cortar el pasto\n1) hay un cable con corriente tirado entre las plantas\n2) la última vez lo cortó un muchacho del barrio, en enero\n3) la máquina está en el galpón",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Tu hermano preguntó: \"¿me prestás el auto?\"\n1) el tanque está por la mitad\n2) al auto no le andan los frenos\n3) se lo prestás hasta la noche",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "A professora perguntou: \"por que a Nina faltou?\"\n1) ela já copiou a lição\n2) ela volta à escola amanhã\n3) ela estava com febre",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Aviso a los que viajan en tren\n1) falta un maquinista\n2) el tren de las ocho no sale\n3) ese tren es el más viejo de la línea",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Tu prima salió recién y preguntó: \"¿a qué hora cenamos?\"\n1) se cena a las nueve\n2) hay empanadas de carne\n3) ella dejó la plancha prendida sobre la ropa",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para a amiga que vai encontrar você no cinema\n1) o filme ganhou um prêmio\n2) o encontro agora é na porta do teatro\n3) o cinema fechou para trocar as poltronas velhas",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para la paciente que venía hoy al dentista\n1) el consultorio está recién pintado\n2) la atienden el viernes, no hoy\n3) el dentista está en cama con una gripe fuerte",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Tu madrina preguntó: \"¿te gustó el regalo?\"\n1) te encantó\n2) el papel tenía estrellas\n3) lo abriste apenas llegó",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Aviso a quem vem à reunião de hoje\n1) o café será servido no fim\n2) a diretora ficou presa no trânsito perto da ponte\n3) a reunião passou para as quatro",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Uma moça perguntou: \"a farmácia abre no domingo?\"\n1) no domingo ela não abre\n2) os funcionários descansam no fim de semana\n3) a farmácia fica ao lado do correio",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Una señora preguntó: \"¿llegó mi paquete?\"\n1) el correo trabaja hasta las cinco\n2) los paquetes grandes van al depósito\n3) todavía no llegó",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para quem vai mexer a sopa\n1) a sopa é de abóbora\n2) a concha está na segunda gaveta\n3) o cabo da panela está pelando",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Tu vecino juntó hongos y preguntó: \"¿se cocinan con ajo?\"\n1) mucha gente cocina los hongos con ajo y perejil\n2) los hongos crecen después de la lluvia\n3) esos hongos son venenosos",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para el señor que viene a buscar el sillón\n1) hay que entrar por la calle de atrás\n2) la puerta principal está trabada desde la tormenta\n3) el sillón era de tu abuelo",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Aviso a los vecinos\n1) mañana no pasa el camión de la basura\n2) el camión nuevo es de color verde y hace menos ruido\n3) los choferes están de paro",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Aviso aos moradores da rua\n1) vai faltar água das nove às seis: encham os baldes\n2) a equipe do conserto tem cinco homens\n3) um cano estourou na esquina",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "La maestra preguntó: \"¿quién trajo las flores?\"\n1) las trajo Martín\n2) llegaron a las diez de la mañana\n3) son jazmines",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para tu hermana, que está por comprar la torta\n1) tu mamá pasó temprano por la panadería de la avenida\n2) la torta que hay es de chocolate\n3) ella no tiene que comprarla: ya hay una",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "A cliente perguntou: \"os meus óculos ficaram prontos?\"\n1) a lente foi montada ontem à tarde\n2) o estojo que ela escolheu é o azul\n3) sim, ficaram prontos",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Sua tia vem de carro e perguntou: \"qual é o número da casa?\"\n1) a casa tem um portão verde\n2) o número é 340\n3) a ponte do caminho dela desabou",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para la señora que espera el colectivo\n1) el techo de la parada es nuevo\n2) el colectivo viene con demora\n3) a su lado hay un cable caído que echa chispas",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Aviso a quem vai entrar na sala\n1) a sala foi lavada com sabão de coco\n2) o chão está molhado e escorrega muito\n3) a limpeza terminou às nove, um pouco antes do previsto",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Um amigo perguntou: \"dá para ir a pé até a praia?\"\n1) a areia da praia é bem clara\n2) muita gente prefere ir de bicicleta\n3) dá, são dez minutos de caminhada",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Una turista preguntó: \"¿el sendero es largo?\"\n1) hay víboras venenosas a los costados del sendero\n2) el sendero tiene tres kilómetros\n3) desde arriba se ve todo el valle",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Uma colega perguntou: \"posso usar a furadeira?\"\n1) a furadeira está livre até as cinco\n2) quem comprou a furadeira foi o Raul\n3) o fio da furadeira está descascado e dá choque",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Un joven preguntó: \"¿cuándo empieza el curso de cocina?\"\n1) empieza el 3 de agosto\n2) las clases son en el club\n3) lo da una cocinera con mucha experiencia",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "O garçom perguntou: \"a senhora quer o suco com gelo?\"\n1) ela quer sem gelo\n2) o suco é de maracujá\n3) ela está com a garganta ruim",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Un compañero preguntó: \"¿cuál es la clave de la puerta?\"\n1) la puerta es la de vidrio\n2) la clave es 4071\n3) la clave se cambió el lunes",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para el papá que va a bañar al bebé\n1) la toalla está en la silla\n2) el agua de la bañera está hirviendo\n3) al bebé le gusta el pato amarillo",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Aviso aos alunos da natação\n1) a partir de amanhã, só entra na água quem estiver de touca\n2) a piscina foi construída há dez anos\n3) os cabelos entopem o filtro da piscina",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para la compañera que te iba a reemplazar\n1) ya no hace falta que venga\n2) tu viaje se suspendió\n3) le agradecés mucho el favor",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para los invitados al casamiento\n1) los novios están muy felices\n2) el salón tiene otro evento más tarde, un cumpleaños\n3) la fiesta empieza a las seis, no a las ocho",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "O ajudante novo perguntou: \"onde ficam os produtos de limpeza?\"\n1) eles ficam no armário de baixo\n2) o frasco azul é o maior\n3) misturar os dois frascos solta um gás que faz mal",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para o primo que quer entrar no rio\n1) a correnteza está forte e puxa para o fundo\n2) há sombra para deixar as mochilas\n3) a água está limpa",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Un cliente escribió: \"me saltó pegamento al ojo. ¿de qué color son los armazones nuevos?\"\n1) los nuevos son de acetato\n2) tiene que lavarse el ojo con agua e ir ya a urgencias\n3) los hay negros y marrones",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para la abuela, sobre el remedio nuevo\n1) el remedio tiene gusto a frutilla y viene con una cucharita\n2) no se puede tomar junto con el que ella ya toma\n3) la caja es blanca y verde",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Tu amiga preguntó: \"¿dónde nos juntamos?\"\n1) van a ser seis personas\n2) en la esquina de la plaza\n3) Carla lleva el mate",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para tu amigo, que está saliendo para tu casa\n1) vos estás en lo de tu hermana: que vaya para allá\n2) hace mucho que ustedes no se ven\n3) tu hermana cocinó pastas",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Tu primo preguntó: \"¿te quedó pan de ayer?\"\n1) el pan casero es más pesado\n2) pan no quedó\n3) el de ayer era de la panadería nueva",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Los que bailaban preguntaron: \"¿por qué se cortó la música?\"\n1) la canción era muy conocida\n2) la música vuelve en media hora\n3) se quemó el parlante",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Un señor preguntó: \"¿se puede entrar con mascotas?\"\n1) con mascotas no se puede\n2) el salón tiene alfombra\n3) la encargada también tiene un perro",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Aviso aos passageiros\n1) a empresa deseja a todos uma boa viagem\n2) a porta do portão 8 está com defeito\n3) o embarque mudou para o portão 3",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Para o grupo do prédio\n1) o porteiro já ligou para a empresa de gás\n2) há cheiro forte de gás no térreo: não acendam fogo\n3) a reunião de terça continua marcada, no salão de festas",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "O pai perguntou: \"você passou na prova?\"\n1) você estudou com o Davi a semana inteira\n2) você passou\n3) a prova tinha trinta questões",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para a noiva que vem buscar o vestido hoje\n1) a costureira tem médico à tarde\n2) a costureira só atende até o meio-dia\n3) o vestido ficou lindo",
+   "gabarito": {
+    "vem_primeiro": "2"
+   }
+  },
+  {
+   "frase": "Para o rapaz que vem ver a bicicleta à venda\n1) a bicicleta foi pintada no mês passado\n2) outro comprador passou cedo\n3) a bicicleta já foi vendida",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "Um cliente perguntou: \"este modelo tem em verde?\"\n1) em verde não tem\n2) o modelo é feito de metal\n3) muita gente leva o preto",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "O chefe perguntou: \"quantas caixas chegaram?\"\n1) chegaram doze\n2) o caminhão pegou chuva na estrada\n3) as caixas são de papelão grosso",
+   "gabarito": {
+    "vem_primeiro": "1"
+   }
+  },
+  {
+   "frase": "Para los que van a la excursión\n1) el guía conoce la zona desde chico\n2) la lluvia dejó barro en el camino\n3) hay que llevar botas",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  },
+  {
+   "frase": "A Bia perguntou: \"onde você deixou a chave?\"\n1) a chave é a de cabeça redonda\n2) você saiu de casa às oito\n3) embaixo do vaso da entrada",
+   "gabarito": {
+    "vem_primeiro": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 261
+}

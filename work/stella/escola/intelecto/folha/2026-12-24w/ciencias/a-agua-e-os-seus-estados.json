@@ -1,0 +1,432 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Toda Matéria (Estados físicos da água; Mudanças de estado físico), InfoEscola. Fora da prova: passar direto de gelo a vapor e a geada.",
+ "aula": "a água e os seus estados",
+ "livro": "A ÁGUA E OS SEUS ESTADOS\nA água aparece de três jeitos: SÓLIDA (gelo, neve), LÍQUIDA (rio, copo) e VAPOR (um gás que não se vê, misturado no ar). O calor e o frio fazem a água mudar de um jeito para outro. A água é sempre a mesma.\n- DERRETER: de sólida para líquida. Precisa de calor. \"O gelo do refrigerante sumiu.\"\n- CONGELAR: de líquida para sólida. Precisa de frio: a água pura congela a 0 °C. \"A água do pote virou uma pedra no freezer.\"\n- EVAPORAR: de líquida para vapor, DEVAGAR, sem bolhas, só pela superfície. Não precisa de fogo: acontece em qualquer temperatura. Calor e vento apressam. \"O pano de prato secou pendurado.\"\n- FERVER: de líquida para vapor, DEPRESSA, com BOLHAS que sobem do fundo. Ao nível do mar, a água pura ferve a 100 °C. \"A água do café borbulha no fogo.\"\n- CONDENSAR: de vapor para líquida. O vapor do ar encontra uma coisa fria e vira gotinhas. \"A janela fria ficou molhada por dentro.\"\nO QUE OLHAR, NESTA ORDEM\n1. Como a água estava ANTES e como ficou DEPOIS?\n2. Antes era gelo ou neve: DERRETER.\n3. Depois ficou dura, sólida: CONGELAR.\n4. Apareceram gotas ou embaçado num lugar que ninguém molhou: CONDENSAR.\n5. A água sumiu no ar: com bolhas, FERVER; sem bolhas, aos poucos, EVAPORAR.\nCOMO NÃO ERRAR\n- Secar é EVAPORAR: a água não acabou, foi para o ar.\n- A água das gotas no copo gelado NÃO atravessou o vidro. Ela veio do ar: CONDENSAR.\n- Evaporar e condensar são contrários. Um tira a água da superfície; o outro põe.\n- Derreter e congelar são contrários. Olhe quem veio primeiro, o sólido ou o líquido.\n- Banho quente: a água sai do chuveiro sem bolhas. O embaçado que fica no vidro é condensação.\nCASOS RESOLVIDOS\n\"A rua molhada ficou seca ao meio-dia.\" Antes líquida, depois no ar. Sem bolhas: evaporar.\n\"Abri o forno e a lente da câmera fria embaçou.\" Apareceu água onde não havia: condensar.\n\"A água da sopa está pulando no fogo.\" Bolhas e fogo: ferver.",
+ "pedido": "O que aconteceu com a água nesta frase?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"mudanca_da_agua\": escreva UMA destas opções, igual está aqui: derreter · congelar · ferver · evaporar · condensar.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "mudanca_da_agua",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "mudanca_da_agua": {
+    "type": "string",
+    "enum": [
+     "derreter",
+     "congelar",
+     "ferver",
+     "evaporar",
+     "condensar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Levantei a tampa da panela quente, e ela pingava água por dentro.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "El agua de la olla hace burbujas grandes por todos lados.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A poça da calçada foi sumindo devagar com o calor da tarde.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Puse la bolsa de hielo en la rodilla y al rato era una bolsa de agua.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "A água virou vapor depressa, com bolhas grandes subindo do fundo.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "Deixei a garrafa de água no freezer e ela ficou dura.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "El balde del patio amaneció con una capa dura encima, con dos grados bajo cero.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "La nieve del techo empezó a gotear con el calor del mediodía.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "A água líquida virou sólida.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "El agua de la botella olvidada en el freezer se volvió sólida y se hinchó.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "Echa los fideos cuando veas muchas burbujas en el agua.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "Bajé el fuego porque el agua saltaba y burbujeaba fuera de la olla.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A roupa secou no varal numa tarde de sol.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Lavé la vereda y al rato ya estaba seca por el sol.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "O espelho do banheiro embaçou durante o banho quente.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "Respiré cerca del vidrio frío y se empañó.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "No alto e no frio, o vapor do ar vira as gotinhas da nuvem.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "Los cubitos del jugo desaparecieron y el vaso quedó más aguado.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "Para esterilizar el frasco, lo dejé en agua a cien grados, con burbujas, sobre el fuego.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "Dentro del auto, las ventanas se empañaron en la noche fría.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "Meus óculos embaçaram quando saí do ar-condicionado para o calor úmido.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "El agua llegó a cien grados al nivel del mar y burbujea.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "El vapor de la ducha dejó los azulejos fríos llenos de gotas.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "El agua sólida pasó a líquida.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "Pus os ovos na panela quando a água começou a borbulhar forte.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "De manhã a grama tinha gotas de orvalho, e não choveu.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "O suco de fruta virou picolé dentro do freezer.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "El bloque de hielo del pescadero se fue haciendo agua sobre la mesa.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "O granizo que caiu no quintal sumiu e deixou o chão molhado.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "Metí el agua en el congelador y ahora puedo sacar cubitos.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "El agua se volvió vapor de a poco, a temperatura ambiente.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Passei pano no piso e em dez minutos ele estava seco, sem eu enxugar.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Tirei a forminha do congelador e os cubos viraram água na pia.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "A água do macarrão está a 100 °C, borbulhando na panela.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "El plato del perro tenía agua el lunes; el viernes, sin que nadie tomara, quedaba la mitad.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Na primavera, a neve da montanha enche os rios.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "El charco del patio desapareció sin que nadie lo barriera.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Para la fiesta llené bolsitas con agua y las puse en el freezer hasta que se endurecieron.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "O sol bateu no boneco de neve e ele foi virando uma poça.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "La botella que saqué de la heladera se cubrió de gotas por fuera.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "Para o chá, esperei a água da chaleira borbulhar com força.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A poça da rua amanheceu dura numa madrugada abaixo de zero.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "El sol calienta el mar y parte del agua sube al aire sin burbujear.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "La toalla mojada se secó colgada en la ventana.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Enchi a forminha, guardei no congelador e à noite já havia cubos.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A água no fogo se encheu de bolhas, do fundo até em cima.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A energia acabou, e o gelo do congelador pingou no chão da cozinha.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "El agua se vuelve vapor rápido, con burbujas que suben desde el fondo.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "El vapor tocó la tapa fría y se hizo gotitas.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "O suor da testa secou com o vento.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "El vapor de agua volvió a ser líquido.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "O copo de água esquecido na estante foi baixando ao longo das semanas.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "Hizo tanto frío que la fuente de la plaza quedó inmóvil, sólida.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "Esqueci o gelo dentro da caixa de isopor aberta; de tarde só havia água.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "O copo gelado ficou cheio de gotinhas do lado de fora.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "El lago helado volvió a ser líquido cuando llegó el calor.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "A chaleira apitou, e a água lá dentro pulava em bolhas.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A água virou vapor aos poucos, sem nenhuma bolha.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "La pava eléctrica se apagó sola cuando el agua burbujeó con fuerza.",
+   "gabarito": {
+    "mudanca_da_agua": "ferver"
+   }
+  },
+  {
+   "frase": "A água do cano ficou sólida com o frio e o cano rachou.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "Bajó de cero grados y el charco se puso duro como una piedra.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  },
+  {
+   "frase": "A pedra de gelo na palma da minha mão ficou cada vez menor e escorreu.",
+   "gabarito": {
+    "mudanca_da_agua": "derreter"
+   }
+  },
+  {
+   "frase": "O cabelo molhado secou sozinho, sem toalha nem secador.",
+   "gabarito": {
+    "mudanca_da_agua": "evaporar"
+   }
+  },
+  {
+   "frase": "La lata fría mojó la mesa, y no estaba rota.",
+   "gabarito": {
+    "mudanca_da_agua": "condensar"
+   }
+  },
+  {
+   "frase": "No inverno muito frio, o lago fica sólido por cima e dá para patinar.",
+   "gabarito": {
+    "mudanca_da_agua": "congelar"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 231
+}

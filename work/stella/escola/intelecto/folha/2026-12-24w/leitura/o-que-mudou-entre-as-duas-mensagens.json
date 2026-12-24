@@ -1,0 +1,438 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. É regra de atendimento desta escola: comparar informação por informação antes de aceitar uma mudança. Em cada par muda uma coisa só, ou nenhuma.",
+ "aula": "o que mudou entre as duas mensagens",
+ "livro": "O QUE MUDOU ENTRE AS DUAS MENSAGENS\nA pessoa pede uma coisa e depois escreve de novo. Às vezes mudou uma informação; às vezes só disse o mesmo com outras palavras. Quem não compara, entrega errado.\nO QUE PODE MUDAR\n- A COR: a cor ou o tom. \"Fita bege\" e depois \"fita coral\". De clara para escura também é mudar a cor.\n- A QUANTIDADE: quantos são, ou quanto é. \"Oito copos\" e depois \"nove copos\". Quantas pessoas vêm também é quantidade.\n- O PRAZO: para quando é. O dia, a data, a hora, a parte do dia, o mês. \"Terça\" e depois \"quinta\".\n- O ENDEREÇO: onde é. A rua, o número da casa, o andar, o bloco, a cidade, o lugar do encontro.\n- A PESSOA: quem recebe, quem busca, para quem é, em nome de quem.\n- NADA: as informações são as mesmas; só a ordem ou as palavras são outras.\nO QUE OLHAR, NESTA ORDEM\n1. Pegue cada informação da 1ª mensagem, uma por uma: cor, quantidade, prazo, endereço, pessoa.\n2. Procure a mesma informação na 2ª. Ela pode estar em outro lugar da frase.\n3. Achou uma diferente? É essa a resposta. Todas iguais? NADA.\nCOMO NÃO ERRAR\n- A ORDEM trocada não é mudança. \"Vaso, terça\" e \"terça, vaso\" é igual.\n- NÚMERO NÃO É SEMPRE QUANTIDADE. Pergunte: número de quê? De casa ou de andar é endereço. De dia ou de hora é prazo. De coisas, quilos ou pessoas é quantidade.\n- O MESMO VALOR dito de outro jeito é NADA: uma dúzia = 12; um par = 2; meio quilo = 500 gramas; duas da tarde = 14h; meio-dia = 12h.\n- \"Mas\", \"pero\", \"mejor\" e \"al final\" costumam avisar a mudança, mas nem sempre aparecem.\n- NOME QUE PARECE COR: Rosa, Violeta e Celeste podem ser pessoas. Rua das Rosas é endereço.\nCASOS RESOLVIDOS\n\"Leve o fogão ao terceiro andar, dia 10.\" / \"Dia 10, fogão, quarto andar.\" O dia é igual. O número que mudou é de andar. O endereço.\n\"Un par de botas para Lucas, a las 14.\" / \"A las dos de la tarde, dos botas: son de Lucas.\" Un par = dos; 14 = dos de la tarde; Lucas igual. Nada.\n\"Sete taças para a Celeste.\" / \"Sete taças para a Inês.\" Celeste aqui é gente. A pessoa.\n\"Tres kilos de harina para el 6.\" / \"Para el 6, cuatro kilos de harina.\" O dia é igual; mudaram os quilos. A quantidade.",
+ "pedido": "A mesma pessoa mandou estas duas mensagens. O que mudou da 1ª para a 2ª?\nEm \"comparei\": escreva em poucas palavras o que decide a resposta.\nEm \"mudou\": escreva UMA destas opções, igual está aqui: a cor · a quantidade · o prazo · o endereço · a pessoa · nada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "comparei",
+   "mudou",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "comparei": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "mudou": {
+    "type": "string",
+    "enum": [
+     "a cor",
+     "a quantidade",
+     "o prazo",
+     "o endereço",
+     "a pessoa",
+     "nada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1ª mensagem: Nos vemos el lunes a las tres en el café de la esquina.\n2ª mensagem: El lunes a las tres, pero en la puerta del correo.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Entregue a cesta na rua das Flores, 14, no sábado.\n2ª mensagem: No sábado, a cesta vai para a rua das Flores, 41.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Reserve a mesa do canto para amanhã em nome de Paulo.\n2ª mensagem: Amanhã, a mesa do canto, em nome de Vera.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mándeme cien tornillos a la calle Quinta 60.\n2ª mensagem: Calle Quinta 60: doscientos tornillos.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Preciso de uma dúzia de velas brancas até domingo.\n2ª mensagem: Até domingo, doze velas, e que sejam amarelas.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quiero un marco de madera oscura para mañana.\n2ª mensagem: Mañana necesito el marco, de madera clara.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Entregue as duas chaves ao porteiro, às sete.\n2ª mensagem: Às sete, entregue as duas chaves à síndica.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Escreva \"Feliz aniversário, Nina\" no bolo branco, para domingo.\n2ª mensagem: Bolo branco para domingo, com \"Feliz aniversário, Nanda\".",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: O Davi recebe a geladeira na avenida do Porto, às nove.\n2ª mensagem: Às nove o Davi recebe a geladeira na avenida do Mercado.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Somos cuatro el domingo, a las 13.\n2ª mensagem: El domingo, a la una de la tarde, somos cuatro.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Separe três camisas azul-claras para o Ivo.\n2ª mensagem: Para o Ivo, três camisas azul-escuras, por favor.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: El pantalón gris lo retira mi mamá a las 18.\n2ª mensagem: A las seis de la tarde va mi mamá por el pantalón gris.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Três bolos às quatro, na rua Norte, 5.\n2ª mensagem: Rua Norte, 5: três bolos, às seis.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Duas toalhas brancas, rua do Sol, 9, segunda-feira.\n2ª mensagem: Segunda, na rua do Sol, número 9: o par de toalhas brancas.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Cinco globos plateados para el sábado.\n2ª mensagem: Para el sábado, cinco globos dorados.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quero a mochila verde para sexta, na casa da Bete.\n2ª mensagem: Na casa da Bete, sexta, mas a mochila vai ser cinza.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: O presente é para o meu pai, com embrulho azul.\n2ª mensagem: Embrulho azul: o presente é para o meu sogro.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Seis sillas rojas para el salón de la calle Mora.\n2ª mensagem: Las seis sillas rojas van al salón de la calle Luna.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Necesito el saco negro para el 3 de mayo.\n2ª mensagem: El saco negro lo necesito para el 30 de mayo.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: O Fábio busca a mala roxa às três da tarde.\n2ª mensagem: Quem busca a mala roxa é o Fábio, às 15h.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Cuatro sillas a Laureles 19, el miércoles.\n2ª mensagem: A Laureles 19, el lunes, las cuatro sillas.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quero o caderno azul, só um, para segunda.\n2ª mensagem: Na segunda eu preciso de dois daqueles cadernos azuis.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Un kilo de café molido antes de las diez.\n2ª mensagem: Antes de las once, un kilo de café molido.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Haga la factura de las tres lámparas a nombre de Ortiz.\n2ª mensagem: Las tres lámparas, con factura a nombre de Benítez.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Traiga dos garrafas a la casa 12.\n2ª mensagem: Las dos garrafas, a la casa 21.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Una docena de empanadas a Palma 210.\n2ª mensagem: A Palma 210, media docena de empanadas.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: A Rosa busca o tapete bege às cinco.\n2ª mensagem: Às cinco a Rosa passa para buscar o tapete marrom.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Necesito la mesa el 1 de junio, en Rivera 52.\n2ª mensagem: En Rivera 52, el primero de junio: ahí va la mesa.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mándeme dos docenas de huevos el jueves.\n2ª mensagem: El jueves espero los 24 huevos.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: A Carla passa no dia 12 pela encomenda.\n2ª mensagem: Quem passa pela encomenda é a Carla, no dia 21.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quiero un ramo amarillo para mañana.\n2ª mensagem: El ramo amarillo lo necesito hoy mismo.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quero a estante branca montada esta semana.\n2ª mensagem: A estante branca pode ser montada na semana que vem.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Marta busca seis macetas marrones.\n2ª mensagem: Las macetas marrones las busca Marta, pero ocho.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Entregue a bicicleta amarela na casa da minha irmã, amanhã cedo.\n2ª mensagem: Amanhã cedo, leve a bicicleta amarela para a casa da minha irmã.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Faça o cartaz com letras pretas para o dia 15.\n2ª mensagem: O cartaz é para o dia 15 mesmo, só que com letras vermelhas.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: O Beto leva quatro caixas para o depósito.\n2ª mensagem: Quem leva para o depósito é o Beto: duas caixas.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: El traje negro se lo prueba el novio el día 5.\n2ª mensagem: El 5, el traje negro se lo prueba el padrino.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Hoy paso por los dos estuches negros.\n2ª mensagem: Hoy paso, pero llevo un estuche negro nomás.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: A Lúcia vai buscar o anel dourado na sexta.\n2ª mensagem: Na sexta, quem busca o anel dourado é o Renato.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: A cortina verde vai para o quinto andar.\n2ª mensagem: Leve a cortina verde ao sexto andar.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Reservame una mesa para cinco el viernes a las nueve.\n2ª mensagem: El viernes a las nueve vamos a ser siete en la mesa.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mande os três livros para o meu trabalho na terça.\n2ª mensagem: Na terça, os três livros, lá na minha casa.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1ª mensagem: Julia retira el pastel en la sucursal del centro.\n2ª mensagem: El pastel lo retira Julia en la sucursal del puerto.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Traga um quilo de uva verde para a Nádia.\n2ª mensagem: Para a Nádia, meio quilo de uva verde.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Que vengan dos pintores en marzo.\n2ª mensagem: Los dos pintores, que vengan en abril.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Dez cadeiras na rua Aurora, 33, às duas.\n2ª mensagem: Às duas, na rua Aurora, 33: doze cadeiras.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Quero uma dúzia de rosas vermelhas no sábado.\n2ª mensagem: No sábado, doze rosas vermelhas, tá?",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mi hermano retira el horno al mediodía.\n2ª mensagem: El horno lo retira mi hermano a las ocho de la noche.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Faça vinte convites cor-de-rosa até o dia 9.\n2ª mensagem: Até o dia 9, os convites cor-de-rosa: faça trinta.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Preciso do vestido lilás na quinta.\n2ª mensagem: O vestido lilás pode ficar para sábado.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Às oito, café para quinze pessoas no salão.\n2ª mensagem: No salão, às oito, café para cinquenta pessoas.",
+   "gabarito": {
+    "mudou": "a quantidade"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mándeme el reloj a Sauces 300 el jueves.\n2ª mensagem: El jueves, el reloj, a Sauces 330.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: La bufanda violeta la retira mi tío el lunes.\n2ª mensagem: El lunes va mi tío a buscar la bufanda, la naranja.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Rosa pasa a las once por las flores blancas.\n2ª mensagem: Por las flores blancas pasa Violeta, a las once.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: El martes recibe el paquete mi esposa, en Cedros 77.\n2ª mensagem: En Cedros 77, el martes, lo recibe mi cuñado.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Passo ao meio-dia para pegar o terno preto.\n2ª mensagem: O terno preto eu pego às 12 horas.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Entregue os dois quadros de manhã no escritório.\n2ª mensagem: No escritório, dois quadros, à tarde.",
+   "gabarito": {
+    "mudou": "o prazo"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Los diez cuadernos son para la maestra, en la escuela.\n2ª mensagem: En la escuela, diez cuadernos: son para la directora.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Duas almofadas cor de vinho, entrega na rua Sete, 120.\n2ª mensagem: Rua Sete, 120: duas almofadas cor de creme.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Duas pizzas no bloco B, apartamento 7.\n2ª mensagem: Apartamento 7, duas pizzas, mas no bloco D.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: La cama va a la casa de la playa el día 8.\n2ª mensagem: El día 8, la cama, a la casa del campo.",
+   "gabarito": {
+    "mudou": "o endereço"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Leve meio quilo de queijo à dona Ivone.\n2ª mensagem: A dona Ivone vai receber 500 gramas de queijo.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Pinten la puerta de blanco antes del jueves, en Lomas 8.\n2ª mensagem: Lomas 8, antes del jueves: la puerta va en celeste.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Los patines verdes son para mi sobrina.\n2ª mensagem: Los patines verdes, al final, son para mi ahijado.",
+   "gabarito": {
+    "mudou": "a pessoa"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Mándeme el mantel rojo a Olmos 45.\n2ª mensagem: A Olmos 45, el mantel, pero en negro.",
+   "gabarito": {
+    "mudou": "a cor"
+   }
+  },
+  {
+   "frase": "1ª mensagem: Una caja de lápices azules para Tomás.\n2ª mensagem: Tomás es quien recibe la caja de lápices azules, una sola.",
+   "gabarito": {
+    "mudou": "nada"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 254
+}
