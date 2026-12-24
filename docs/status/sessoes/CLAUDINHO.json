@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Escola da Stella: a materia Optica estudando no PC",
- "arquivos": [
-  "work/stella/escola/intelecto/folha"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798122497.1252165,
+   "r": "Escola da Stella: materia Optica (os problemas da vista 54/60 com a aula, 33 sem; as lentes 63/63, 58 sem) e 11 situacoes entraram; a receita corrigida esta estudando. No tempo livre ela ja escolhe estudar. NAO testado no app pelo dono."
+  },
   {
    "t": 1798120554.3726459,
    "r": "Escola da Stella: 27 das 32 situacoes que tinham voltado entraram, com o verbo em portugues e o adjetivo em espanhol; v778 o caderno abre; v779 a pagina do exercicio com a aula e a pergunta. NAO testado no celular (v779)."
@@ -40,10 +42,6 @@
   {
    "t": 1798075152.3959923,
    "r": "Stella: tremor do cabelo parado resolvido"
-  },
-  {
-   "t": 1798073328.8220277,
-   "r": "Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono"
   }
  ],
  "bateria": {

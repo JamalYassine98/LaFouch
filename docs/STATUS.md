@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Escola da Stella: a materia Optica estudando no PC | work/stella/escola/intelecto/folha |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 11:28 — CLAUDINHO: Escola da Stella: materia Optica (os problemas da vista 54/60 com a aula, 33 sem; as lentes 63/63, 58 sem) e 11 situacoes entraram; a receita corrigida esta estudando. No tempo livre ela ja escolhe estudar. NAO testado no app pelo dono.
 - 24/12 10:55 — CLAUDINHO: Escola da Stella: 27 das 32 situacoes que tinham voltado entraram, com o verbo em portugues e o adjetivo em espanhol; v778 o caderno abre; v779 a pagina do exercicio com a aula e a pergunta. NAO testado no celular (v779).
 - 24/12 07:19 — CLAUDINHO: Escola da Stella: 564 situacoes novas e as aulas que passaram na prova entraram na memoria; falta a ultima ida (adjetivo e adverbio em espanhol). Nada testado no app.
 - 24/12 00:47 — CLAUDINHO: Stella: pescoço, coluna e ombros medidos no desenho do Flow, no ar na Oficina; mesa e cadeira em 3D
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 22:49 — CLAUDINHO: Stella: seis ações no quarto e ela vivendo sozinha; na Oficina, esperando o dono
 - 23/12 22:33 — CLAUDINHO: Stella: viva dentro do quarto, pontas dos pés, saia mais calma; na Oficina, esperando o dono
 - 23/12 22:19 — CLAUDINHO: Stella: tremor do cabelo parado resolvido
-- 23/12 21:48 — CLAUDINHO: Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono
