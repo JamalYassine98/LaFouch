@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Escola da Stella: a materia Optica estudando no PC | work/stella/escola/intelecto/folha |
 
 ## Fila
 
