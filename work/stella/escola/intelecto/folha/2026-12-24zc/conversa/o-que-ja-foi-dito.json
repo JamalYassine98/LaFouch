@@ -1,0 +1,400 @@
+{
+ "_materia": "Acompanhar a conversa\n30\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, sem consulta à internet. Não é fato de livro: é leitura de conversa, com o sentido comum das palavras. Regra de atendimento da casa: não perguntar de novo o que a pessoa já contou.",
+ "aula": "o que já foi dito: a pergunta que não se repete",
+ "livro": "O QUE JÁ FOI DITO\nQuando a pessoa já contou uma coisa, perguntar de novo mostra que ninguém a escutou. Antes de perguntar, veja se a resposta JÁ ESTÁ na conversa.\nJÁ FOI RESPONDIDA a pergunta cuja resposta sai da conversa, de um destes jeitos:\n- COM AS MESMAS PALAVRAS: \"Tenho dois filhos.\" Já respondeu \"Quantos filhos você tem?\".\n- COM OUTRAS PALAVRAS: \"Moro só eu e o papagaio.\" Já respondeu \"Você mora com outra pessoa?\".\n- POR CONSEQUÊNCIA CLARA: \"Meu marido não come nada do mar.\" Já respondeu \"Ele quer camarão?\".\n- DE PASSAGEM: a pessoa contou sem ninguém perguntar, no meio de outra coisa.\nAINDA NÃO FOI RESPONDIDA quando:\n- a conversa nem tocou no assunto;\n- a conversa tocou no assunto, mas não naquele ponto. \"Tenho dois filhos\" não diz a idade deles;\n- a resposta que você imagina é só provável. A pessoa não disse.\nO QUE OLHAR, NESTA ORDEM\n1. Leia tudo o que A disse, até a palavra solta no fim da frase.\n2. Pegue a primeira pergunta. Tente respondê-la só com a conversa, sem adivinhar.\n3. Conseguiu? Essa é a que NÃO se faz. Não conseguiu? Passe para a próxima.\n4. Confira: as outras duas têm de ficar sem resposta.\nCOMO NÃO ERRAR\n- A resposta da prova é a pergunta que sobra, a repetida; não é a melhor pergunta.\n- Palavra igual engana. \"Meu cachorro é velho\" fala do cachorro, mas não responde \"Ele é bravo?\".\n- Uma suposição não vale como resposta. Quem compra uma boia talvez não saiba nadar, mas não disse isso.\n- Pergunta boba não é pergunta repetida. Só conta se A já respondeu.\nCASOS RESOLVIDOS\nA: Quero uma mesa para a varanda, que pega chuva.\n\"A mesa vai ficar em lugar coberto?\" Pega chuva: já respondeu. Não se faz.\n\"Redonda ou quadrada?\" Nada na conversa diz. Pode perguntar.\nA: Vengo a buscar a mi hija, la de trenzas. Se quedó sin almorzar.\n\"¿Su hija ya almorzó?\" Se quedó sin almorzar: já respondeu. Não se faz.\n\"¿Cómo se llama su hija?\" Falou da filha, mas não do nome. Pode perguntar.",
+ "pedido": "Leia a conversa. B vai falar agora. Qual das 3 perguntas já foi respondida e por isso não se deve fazer?\nEm \"onde_ja_disse\": escreva em poucas palavras o que decide a resposta.\nEm \"ja_respondida\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "onde_ja_disse",
+   "ja_respondida",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "onde_ja_disse": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "ja_respondida": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A: Quero mandar flores para a minha sogra.\nB: Que gentileza! Rosas?\nA: Rosas não, ela tem alergia ao perfume. Algo sem cheiro.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Posso mandar flores bem perfumadas?\n2) Em que endereço da sua sogra eu entrego?\n3) Quer escrever um cartão?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Preciso de um terno emprestado, vou ser padrinho.\nB: Que honra! De quem é o casamento?\nA: Do meu melhor amigo, na serra.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Você vai ao casamento como convidado ou como padrinho?\n2) Que tamanho você usa?\n3) O casamento do seu amigo é de dia ou de noite?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Busco a alguien que cuide a mi papá por las tardes.\nB: ¿Él camina?\nA: Sí, camina solo, pero se olvida de los remedios.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿A qué hora toma su papá los remedios?\n2) ¿Necesita ayuda para caminar?\n3) ¿Qué días sería?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Queria trocar o piso da cozinha.\nB: De que tamanho ela é?\nA: Três metros por quatro. Tem de ser um piso que não escorregue, por causa da minha mãe.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) A senhora já comprou o cimento?\n2) Qual é a medida da cozinha?\n3) De que cor a senhora quer?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Quiero regalarle un libro a mi sobrino.\nB: ¿Qué edad tiene?\nA: Nueve. Le encantan los dinosaurios y ya leyó todos los de piratas.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Le gustan los libros con muchos dibujos?\n2) ¿Lo envuelvo para regalo?\n3) ¿Leyó libros de piratas?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Vamos ao zoológico amanhã?\nB: Vamos! Quem mais vai?\nA: Só nós e as crianças. Eu levo o lanche.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quer que eu prepare o lanche?\n2) A que horas a gente sai amanhã?\n3) Vamos de carro ou de ônibus?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Quiero hacer un curso de cocina.\nB: ¿Sabe cocinar algo?\nA: Solo huevos fritos. No como carne, eso sí.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Quiere aprender platos dulces también?\n2) ¿Come carne?\n3) ¿Viene solo?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Se me cayó un diente postizo.\nB: ¿Lo tiene guardado?\nA: Sí, en una cajita. No me duele, pero mañana tengo una entrevista.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿A qué hora de mañana es la entrevista?\n2) ¿Perdió el diente o lo guardó?\n3) ¿Es la primera vez que se le cae?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Queria marcar um corte.\nB: Curto ou só as pontas?\nA: Só as pontas. Pode ser com qualquer pessoa, menos na quinta.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Prefere de manhã ou à tarde?\n2) Vai querer lavar antes?\n3) Quer cortar bem curto?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Quero fazer um bolo sem ovo.\nB: Por alergia?\nA: Não, é que acabaram. Farinha e leite eu tenho.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Vai querer cobertura?\n2) Tem uma banana madura?\n3) Você tem leite em casa?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Queremos adoptar un gato.\nB: ¡Qué alegría! ¿Tienen otros animales?\nA: Una perra vieja, muy tranquila. Vivimos en un departamento con balcón.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Hay algún otro animal en la casa?\n2) ¿El balcón tiene red?\n3) ¿La perra vieja ya vivió antes con algún gato?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Pedí dos entradas y me mandaron una.\nB: Disculpe. ¿Me dice su apellido?\nA: Benítez. Las compré por teléfono el lunes.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Las compró por teléfono o en la boletería?\n2) ¿Para qué función eran las dos entradas?\n3) ¿A qué correo se la mandaron?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Me voy de viaje y no sé qué ropa llevar.\nB: ¿A dónde vas?\nA: A la montaña, una semana. Dicen que va a nevar.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Vas en avión?\n2) ¿Tenés botas para caminar por la montaña?\n3) ¿Hace frío allá en esta época?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Mi loro se escapó.\nB: ¡Ay! ¿Cuándo?\nA: Esta mañana, dejé la jaula abierta. Es verde y repite \"buen día\".\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Por qué barrio vive usted?\n2) ¿Cómo se escapó?\n3) ¿El loro tiene un anillo en la pata?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Vou dar uma festa e queria alugar mesas.\nB: Para quantos convidados?\nA: Quarenta. É no quintal, então a mesa pode ser de plástico.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Precisa também de toalhas para as mesas?\n2) A festa é em lugar aberto ou fechado?\n3) Que dia vai ser a festa?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Bom dia! Queria uma torta para o aniversário da minha filha.\nB: Claro! Para quando?\nA: Para sábado. Ela faz sete anos e adora morango.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quantas pessoas vão comer?\n2) Quantos anos ela faz?\n3) A que horas o senhor vem buscar?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Meu tio vai operar o joelho.\nB: Quando?\nA: Mês que vem. Eu fico com ele no hospital.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) É o joelho direito?\n2) Quantos dias o seu tio vai ficar no hospital?\n3) Quem vai ficar com o seu tio no hospital?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Quero aprender a costurar.\nB: Já tem máquina?\nA: Herdei uma da minha tia. É elétrica, quase nova.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Que dia você tem livre?\n2) A máquina é elétrica ou de pedal?\n3) O que você quer costurar primeiro na máquina?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Oi, vi o anúncio do sofá. Ainda tem?\nB: Tem sim!\nA: Que bom. Moro no segundo andar, sem elevador, e só posso receber depois das seis.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) O seu prédio tem elevador?\n2) A escada até o segundo andar é larga para um sofá?\n3) Em que bairro você mora?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: ¿Me ayudás con la tarea?\nB: ¿De qué es?\nA: De historia. Tengo que escribir una página sobre los barcos antiguos, y es para mañana.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Para cuándo la tenés que entregar?\n2) ¿Ya buscaste algún libro?\n3) ¿La página de historia se escribe a mano?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Hola, quiero encargar un pastel de papas.\nB: ¡Cómo no! ¿Para cuántos?\nA: Para diez. Uno de los chicos no puede comer queso.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Le pongo aceitunas al pastel de papas?\n2) ¿Alguien tiene problema con algún alimento?\n3) ¿Para qué día lo necesita?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Vim buscar um casaco que deixei para lavar.\nB: Está com o recibo?\nA: Perdi. Está no nome de Selma, e é um casaco de lã cinza.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Pagou quando deixou?\n2) Em que dia a senhora deixou o casaco aqui?\n3) Em que nome está?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Preciso de alguém para cuidar do jardim.\nB: Toda semana?\nA: Uma vez por mês basta. É só grama e duas palmeiras.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quantas vezes por mês o senhor quer?\n2) O senhor tem cortador?\n3) Qual é o tamanho da grama?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Quiero imprimir unas invitaciones.\nB: ¿Ya tiene el diseño?\nA: Sí, lo hizo mi hija. Son cien, en papel blanco.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿De qué tamaño son?\n2) ¿Las cien invitaciones las quiere con sobre?\n3) ¿El diseño lo hacemos nosotros o ya lo tiene?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Mi vecino quiere poner una reja.\nB: ¿En la ventana?\nA: En las tres del frente. Las midió él mismo, tengo acá el papel.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Cuándo puedo pasar a verlas?\n2) ¿Cuántas ventanas son?\n3) ¿De qué color quiere las rejas su vecino?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Comprei um armário e não consigo montar.\nB: Falta peça?\nA: Não, conferi todas. É que o manual está em chinês.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quantas portas tem o armário que o senhor comprou?\n2) O senhor tem parafusadeira?\n3) As peças vieram completas?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Che, ¿armamos un partido?\nB: ¡Sale! ¿Cuándo?\nA: El miércoles a la noche. Ya somos nueve y reservé la cancha.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Hay que reservar la cancha?\n2) ¿Quién sería el décimo?\n3) ¿Quién lleva las pelotas?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Meu ventilador parou.\nB: De teto ou de mesa?\nA: De teto. Liguei ontem, fez um estalo e não girou mais.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Ele é de que marca?\n2) Há quantos anos o senhor tem esse ventilador de teto?\n3) Ele fez algum barulho antes de parar?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Necesito arreglar un paraguas.\nB: ¿Qué le pasó?\nA: El viento le dobló dos varillas. La tela está sana.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Lo trajo con usted?\n2) ¿Es de los que se pliegan?\n3) ¿La tela se rompió?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Quiero aprender portugués.\nB: ¿Para viajar?\nA: Para el trabajo. Entiendo bastante, pero no me animo a hablar.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Qué le cuesta más, entender o hablar?\n2) ¿Cuántas horas tiene por semana?\n3) ¿Prefiere clases en grupo?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Estoy buscando un maestro de guitarra que venga a casa.\nB: ¿Es para un niño?\nA: Para mí, tengo sesenta años y mucho tiempo libre.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Qué música le gusta?\n2) ¿Ya tiene guitarra?\n3) ¿La clase es para usted?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Quiero celebrar el cumple de mi abuelo con música.\nB: ¡Qué buena idea! ¿Qué le gusta?\nA: Los boleros. Cumple ochenta y no escucha muy bien.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Qué tipo de música prefiere él?\n2) ¿La fiesta es en su casa?\n3) ¿Cuántos músicos quiere?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Quiero poner una hamaca en el patio.\nB: ¿Tiene dos árboles?\nA: Uno solo. Del otro lado hay una pared de ladrillo.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿De qué es la pared?\n2) ¿Cuántos metros hay entre el árbol y la pared?\n3) ¿La van a usar adultos también?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: ¿Tienen lugar en el hotel para el viernes?\nB: Sí. ¿Cuántas noches?\nA: Dos. Vamos mi marido, yo y un perrito.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Van a querer desayuno?\n2) ¿Viajan con alguna mascota?\n3) ¿A qué hora piensan llegar?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Quero levar minha turma para visitar a fazenda.\nB: Será um prazer! Quantos são?\nA: Vinte e dois alunos e duas professoras. Todos levam o próprio almoço.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Vocês vêm de ônibus?\n2) Vocês vão querer almoçar aqui na fazenda?\n3) Qual é a idade dos alunos?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Se me inundó el baño.\nB: ¿Cerró la llave de paso?\nA: Sí, ya la cerré. El agua sale de abajo del lavatorio.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿En qué dirección está?\n2) ¿Hay alguien en la casa ahora?\n3) ¿De dónde sale el agua?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Doctora, me salió una mancha en el brazo.\nB: ¿Le pica?\nA: No me pica ni me duele. La vi hace tres días.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Cambió de jabón?\n2) ¿Desde cuándo la tiene?\n3) ¿Tomó mucho sol?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Vocês dão aula de violão?\nB: Damos. É para você?\nA: É para o meu neto. Ele nunca pegou num violão.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Ele prefere de manhã?\n2) Quantos anos ele tem?\n3) Ele já toca alguma coisa no violão?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Minha gata não come desde ontem.\nB: Ela bebe água?\nA: Bebe. Mas passa o dia dormindo.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Ela parou de beber água?\n2) Ela dorme sempre no mesmo lugar?\n3) Ela comeu algo diferente nestes dias?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A: Trouxe este relógio de parede para arrumar.\nB: O que ele tem?\nA: Adianta meia hora por dia. A pilha é nova, troquei ontem.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Já experimentou trocar a pilha?\n2) Ele caiu alguma vez?\n3) É de estimação?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Hola, dejé un vestido para achicar.\nB: ¿A nombre de quién?\nA: De Rosana. Es el rojo largo, lo necesito el jueves sin falta.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Se lo quiere probar?\n2) ¿Le achicamos también las mangas?\n3) ¿Para qué día lo necesita?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: ¿Hacen mudanzas los domingos?\nB: Sí. ¿Es una casa grande?\nA: Chica, dos ambientes. Voy a la otra punta de la ciudad, y piano no tengo.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Hay escaleras en la casa nueva?\n2) ¿Necesita cajas?\n3) ¿Hay algún piano para llevar?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Mi moto pierde aceite.\nB: ¿Mucho?\nA: Unas gotas cada noche. El mes pasado le cambiaron el filtro.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Le cambiaron el filtro hace poco?\n2) ¿Qué aceite usa?\n3) ¿La puede traer andando?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Achei um cachorro na rua.\nB: Tem coleira?\nA: Tem, mas sem nome. É um machinho marrom, bem manso.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) É macho ou fêmea?\n2) Em que rua o senhor achou?\n3) Ele está machucado?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Quero fazer uma tatuagem pequena no pulso.\nB: Já tem alguma?\nA: Nenhuma, vai ser a primeira. Quero uma andorinha.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Prefere só o contorno?\n2) É a sua primeira tatuagem?\n3) Você tem alergia a alguma tinta?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Meu filho quer entrar no time de vôlei.\nB: Que legal! Quantos anos ele tem?\nA: Doze. Só não pode às terças, que tem inglês.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Terça-feira é um bom dia para ele?\n2) A que horas acaba o inglês dele?\n3) Ele já jogou antes?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Consegue afinar um piano?\nB: Consigo. Está desafinado há muito tempo?\nA: Uns dez anos. Ele fica na sala, no terceiro andar.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) O elevador do prédio é grande para um piano?\n2) Alguma tecla está quebrada?\n3) Em que andar o piano está?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Vendo mi cámara de fotos. ¿Te interesa?\nB: Puede ser. ¿Funciona todo?\nA: Todo menos el flash. Viene con estuche.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Cuántos años tiene?\n2) ¿El estuche trae también el cargador?\n3) ¿El flash anda bien?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Meu carro não pega.\nB: O painel acende?\nA: Acende fraquinho e apaga. Ontem dormiu com o farol ligado.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) O senhor tem cabo de bateria?\n2) Quantos anos tem a bateria do seu carro?\n3) O farol ficou ligado durante a noite?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Vou pintar a fachada. Quantos litros de tinta levo?\nB: Depende. Quantos metros tem a parede?\nA: Uns trinta. O fundo é escuro e eu quero branco.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) A parede da fachada tem alguma rachadura?\n2) De que cor vai ficar?\n3) O senhor já lixou a parede?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Minha avó vem morar comigo e quero adaptar o banheiro.\nB: Que bom! Ela anda bem?\nA: Anda de bengala. Já pus a barra perto do vaso.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Falta colocar a barra perto do vaso?\n2) Ela toma banho sentada?\n3) O chão do banheiro escorrega?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Queremos casarnos en su quinta.\nB: ¡Felicidades! ¿Ya tienen fecha?\nA: Todavía no, pero va a ser en primavera, y con poca gente: cincuenta.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Prefieren de día o de noche?\n2) ¿Cuántos invitados van a ser?\n3) ¿Van a traer su propia música?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: La heladera hace un ruido raro.\nB: ¿Enfría?\nA: Enfría bien, pero vibra tanto que se caen los imanes. La compré usada.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿Cuántos años tenía la heladera cuando la compró?\n2) ¿Dejó de enfriar?\n3) ¿Qué modelo es?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Preciso mandar uma caixa para o meu irmão.\nB: Para onde?\nA: Para o litoral. São livros, uns oito quilos.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) O senhor sabe o endereço completo?\n2) O que vai dentro da caixa?\n3) Vai com seguro?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Estou procurando um quarto para alugar.\nB: Para quanto tempo?\nA: Uns seis meses. Venho sozinho, por causa de um curso.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quando o senhor chega?\n2) Precisa de garagem?\n3) Quantas pessoas vão morar no quarto?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Perdi uma mochila no ônibus de ontem.\nB: Como ela é?\nA: Verde, com um chaveiro de sapo. Tinha só um caderno dentro.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) A que horas foi isso?\n2) O que havia dentro dela?\n3) Em que linha de ônibus o senhor estava ontem?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  },
+  {
+   "frase": "A: Mi mamá quiere tejer una manta.\nB: ¿Qué lana busca?\nA: Algo suave, es para un bebé que nace en mayo.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿De qué color la quiere?\n2) ¿Teje con agujas o con ganchillo?\n3) ¿Para quién es la manta?",
+   "gabarito": {
+    "ja_respondida": "3"
+   }
+  },
+  {
+   "frase": "A: Busco un disfraz para mi hermano.\nB: ¿Para una fiesta?\nA: Para el acto de la escuela. Hace de árbol.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿De qué se tiene que disfrazar?\n2) ¿Cuándo es el acto?\n3) ¿Qué talle usa?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Quiero cambiar la cerradura.\nB: ¿Se rompió?\nA: No, perdí las llaves. La puerta es de hierro.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) ¿La puerta es de madera o de hierro?\n2) ¿La casa tiene otra puerta de entrada?\n3) ¿Cuántas copias de la llave quiere?",
+   "gabarito": {
+    "ja_respondida": "1"
+   }
+  },
+  {
+   "frase": "A: Queria uma foto para documento.\nB: Pode ser agora.\nA: Ótimo. É para passaporte, e preciso de duas cópias.\nB vai falar. Qual pergunta B NÃO deve fazer, porque A já respondeu?\n1) Quer receber também por e-mail?\n2) São quantas cópias?\n3) Quer tirar os brincos antes?",
+   "gabarito": {
+    "ja_respondida": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 413
+}

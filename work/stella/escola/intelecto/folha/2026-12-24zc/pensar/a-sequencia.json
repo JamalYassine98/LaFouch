@@ -1,0 +1,471 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet. Cada resposta foi calculada por programa a partir da regra da sequência.",
+ "aula": "a sequência: o que vem depois",
+ "livro": "A SEQUÊNCIA: O QUE VEM DEPOIS\nUma sequência é uma fila feita com UMA regra. Achou a regra, achou o próximo. A regra tem de servir para a fila TODA, do primeiro ao último, e não só para os dois do fim.\nO QUE OLHAR, NESTA ORDEM\n1. São números? Escreva o PASSO entre cada um e o seguinte (quanto soma ou quanto tira).\n2. O passo é sempre igual? Repita esse passo. \"6, 11, 16, 21\": passo +5. Vem 26.\n3. O passo não é igual? Veja qual destes casos é:\n- DOBRO OU TRIPLO: cada número é o anterior vezes 2, ou vezes 3. \"9, 18, 36, 72\": vem 144. Não some 36 de novo.\n- METADE OU TERÇA PARTE: cada número é o anterior dividido por 2, ou por 3. \"80, 40, 20\": vem 10.\n- PASSO QUE CRESCE: +1, +2, +3, +4… ou +2, +4, +6… O próximo passo também cresce. \"20, 21, 23, 26\": os passos foram +1, +2, +3; agora é +4. Vem 30. Também pode descer: -1, -2, -3.\n- DOIS PASSOS QUE SE REVEZAM: \"1, 7, 5, 11, 9\": +6, -2, +6, -2; agora é +6. Vem 15.\n4. São palavras? Veja se é uma volta que se REPETE (sol, lua, estrela, sol, lua: vem estrela) ou uma lista conhecida, como os dias, os meses e as letras. Na lista conhecida, conte quantos ela pula e para que lado anda.\nAS LISTAS, ESCRITAS PARA VOCÊ APONTAR COM O DEDO\nsegunda, terça, quarta, quinta, sexta, sábado, domingo, segunda, terça, quarta, quinta, sexta, sábado, domingo.\njaneiro, fevereiro, março, abril, maio, junho, julho, agosto, setembro, outubro, novembro, dezembro, janeiro, fevereiro, março.\nA B C D E F G H I J K L M N O P Q R S T U V W X Y Z.\nDepois do último, a lista de dias ou de meses começa de novo.\nCOMO NÃO ERRAR\n- Veja se a fila SOBE ou DESCE. Se desce, o próximo é menor.\n- Na volta que se repete, ache onde a volta recomeça. Uma palavra pode aparecer duas vezes dentro da mesma volta: \"pão, pão, queijo, pão, pão\": vem queijo.\n- Letra e número juntos (H1, I2, J3): olhe um de cada vez. A letra anda uma, o número anda um: K4.\n- Horário: 60 minutos fazem uma hora. Depois de 4:45, mais 15 minutos é 5:00.\nCASOS RESOLVIDOS\n\"70, 64, 58, 52, …\" Passos: -6, -6, -6. Desce sempre 6. 52 menos 6: 46.\n\"9, 10, 12, 15, 19, …\" Passos: +1, +2, +3, +4. O próximo é +5. Vem 24.\n\"quarta, sexta, domingo, terça, …\" Pula um dia de cada vez. Depois de terça, pula quarta: quinta.\n\"25, 50, 100, 200, …\" Os passos são +25, +50, +100: não são iguais. Cada um é o dobro. Vem 400.",
+ "pedido": "Qual das três opções vem logo depois, seguindo a mesma regra da fila toda?\nEm \"regra_da_fila\": escreva em poucas palavras o que decide a resposta.\nEm \"vem_depois\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "regra_da_fila",
+   "vem_depois",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "regra_da_fila": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "vem_depois": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Las letras de los pasillos del mercado: B, D, F, H, …\n1) K\n2) J\n3) I",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los gramos de harina, taza a taza: 200, 225, 250, 275, …\n1) 300\n2) 550\n3) 325",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "As fileiras do teatro que estão reservadas: A, C, E, G, …\n1) J\n2) I\n3) H",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Las velas que siguen encendidas: 80, 72, 64, 56, …\n1) 50\n2) 55\n3) 48",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Folhas que restam no bloco no fim de cada dia: 100, 93, 86, 79, …\n1) 73\n2) 78\n3) 72",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Los kilómetros de cada cartel: 26, 37, 48, 59, …\n1) 71\n2) 69\n3) 70",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Las hojas de la planta, mes a mes: 4, 8, 16, 32, …\n1) 48\n2) 64\n3) 40",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "A saída do ônibus de manhã: 6:15, 6:30, 6:45, 7:00, …\n1) 7:30\n2) 7:10\n3) 7:15",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Pontos do jogador no fim de cada fase: 3, 5, 9, 15, 23, …\n1) 33\n2) 31\n3) 32",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "As etiquetas das caixas: A1, B2, C3, D4, …\n1) D5\n2) E5\n3) E4",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los meses en que revisan el ascensor: enero, abril, julio, octubre, …\n1) noviembre\n2) diciembre\n3) enero",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "La temperatura del horno de barro, medida a cada rato: 40, 30, 35, 25, 30, …\n1) 20\n2) 35\n3) 25",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Las fechas que Mora anotó en una hoja, sin el mes: 3, 10, 17, …\n1) 26\n2) 24\n3) 25",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los meses del informe, del más nuevo al más viejo: octubre, agosto, junio, abril, …\n1) febrero\n2) enero\n3) marzo",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Os andares em que o carteiro parou: primeiro, terceiro, quinto, sétimo, …\n1) oitavo\n2) décimo\n3) nono",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Los pasos del baile: derecha, izquierda, vuelta, derecha, izquierda, vuelta, derecha, …\n1) vuelta\n2) izquierda\n3) derecha",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los litros que quedan en el tanque cada semana: 1000, 900, 800, 700, …\n1) 600\n2) 650\n3) 690",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Las letras que se van borrando de la lista: L, K, J, I, …\n1) H\n2) G\n3) J",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Pedaços de papel, cortando todos ao meio outra vez: 5, 10, 20, 40, …\n1) 50\n2) 60\n3) 80",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "A senha do painel, na ordem em que chama: 10, 15, 13, 18, 16, …\n1) 14\n2) 19\n3) 21",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Coelhos do sítio, ano a ano: 2, 6, 18, 54, …\n1) 108\n2) 162\n3) 216",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os dias em que a Neusa molha as plantas: segunda, quarta, sexta, domingo, …\n1) segunda\n2) terça\n3) quarta",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "As placas de velocidade da estrada, uma depois da outra: 45, 50, 55, 60, …\n1) 70\n2) 65\n3) 75",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los puntos de Delia en cada ronda: 5, 6, 8, 11, 15, …\n1) 20\n2) 21\n3) 19",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los días en que pasa el camión del agua: viernes, lunes, jueves, domingo, …\n1) martes\n2) lunes\n3) miércoles",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "As folhas do calendário, viradas para trás: dezembro, novembro, outubro, setembro, …\n1) julho\n2) outubro\n3) agosto",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "As contas do colar: vermelha, vermelha, preta, branca, vermelha, vermelha, …\n1) branca\n2) vermelha\n3) preta",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Las figuritas que le faltan a Joaquín: 71, 66, 61, 56, …\n1) 51\n2) 46\n3) 50",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los números de los asientos junto a la ventana: 5, 11, 17, 23, …\n1) 27\n2) 28\n3) 29",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "A contagem do elevador que desce: 90, 80, 70, 60, …\n1) 55\n2) 50\n3) 59",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los códigos de los estantes: A10, B20, C30, D40, …\n1) D50\n2) E50\n3) E40",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os números das casas deste lado da rua: 31, 33, 35, 37, …\n1) 39\n2) 40\n3) 41",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Ovos na mesa, conforme abro as caixas: 12, 24, 36, 48, …\n1) 60\n2) 64\n3) 72",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los días en que Ramón corre: martes, jueves, sábado, lunes, …\n1) miércoles\n2) martes\n3) jueves",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "A cor do sinal da esquina, a cada troca: verde, amarelo, vermelho, verde, amarelo, vermelho, …\n1) vermelho\n2) verde\n3) amarelo",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Quem lava a louça, noite após noite: Ana, Léo, Bia, Ana, Léo, Bia, Ana, …\n1) Léo\n2) Bia\n3) Ana",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Quantos vasos a Rute já tinha regado a cada parada: 7, 10, 13, 16, 19, …\n1) 20\n2) 21\n3) 22",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Os lugares da fileira que ainda estão vazios: 64, 60, 56, 52, …\n1) 51\n2) 48\n3) 50",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Las ramas de un dibujo que crece: 1, 3, 9, 27, …\n1) 81\n2) 45\n3) 54",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Las páginas que marcó con un papelito: 14, 18, 22, 26, …\n1) 32\n2) 30\n3) 28",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os meses em que trocam o filtro da água: fevereiro, maio, agosto, novembro, …\n1) fevereiro\n2) janeiro\n3) dezembro",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los días contados hacia atrás: domingo, sábado, viernes, jueves, …\n1) martes\n2) viernes\n3) miércoles",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Os meses em que o grupo se reúne: janeiro, março, maio, julho, …\n1) agosto\n2) setembro\n3) outubro",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os horários da sessão de fotos: 8:00, 8:30, 9:00, 9:30, …\n1) 10:00\n2) 10:30\n3) 9:45",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Quantas moedas há no pote, dia após dia: 1, 2, 4, 7, 11, …\n1) 15\n2) 16\n3) 22",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los minutos de caminata, sumados: 150, 165, 180, 195, …\n1) 210\n2) 205\n3) 200",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los ladrillos de la pared al final de cada hora: 2, 5, 9, 14, 20, …\n1) 25\n2) 26\n3) 27",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Los mensajes que recibió el grupo cada hora: 7, 14, 28, 56, …\n1) 70\n2) 84\n3) 112",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Los caramelos que quedan en el frasco: 33, 30, 27, 24, …\n1) 23\n2) 21\n3) 20",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Lo que ahorró Elsa, en miles: 10, 20, 40, 80, …\n1) 120\n2) 100\n3) 160",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Los globos que quedan en la fiesta: 50, 49, 47, 44, 40, …\n1) 34\n2) 35\n3) 36",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los números que dijo el abuelo en el juego: 8, 12, 11, 15, 14, …\n1) 17\n2) 13\n3) 18",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "O calendário lido de trás para a frente: sexta, quinta, quarta, terça, …\n1) domingo\n2) quinta\n3) segunda",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Los sabores que se sirven en la prueba: dulce, salado, amargo, dulce, salado, …\n1) amargo\n2) dulce\n3) salado",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "As bandeirinhas da festa: verde, amarela, branca, verde, amarela, …\n1) amarela\n2) branca\n3) verde",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "As gavetas do arquivo, da última para a primeira: Z, Y, X, W, …\n1) V\n2) X\n3) U",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Quién saca la basura cada noche: Inés, Raúl, Olga, Tito, Inés, Raúl, …\n1) Tito\n2) Olga\n3) Inés",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los metros de hilo, cortando siempre por la mitad: 400, 200, 100, 50, …\n1) 0\n2) 25\n3) 30",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os metros que ela nadou em cada treino: 250, 300, 350, 400, …\n1) 450\n2) 800\n3) 500",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los meses en que sale la revista: febrero, abril, junio, agosto, …\n1) noviembre\n2) octubre\n3) septiembre",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Gramas de sal que restam depois de cada passo da receita: 160, 80, 40, 20, …\n1) 18\n2) 15\n3) 10",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Times que continuam no torneio: 96, 48, 24, 12, …\n1) 6\n2) 8\n3) 11",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los azulejos del baño: rojo, rojo, azul, verde, rojo, rojo, …\n1) rojo\n2) verde\n3) azul",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Pessoas que já ouviram a novidade, a cada hora: 3, 6, 12, 24, …\n1) 30\n2) 48\n3) 36",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Os números que o Ivo pintou na régua: 2, 5, 6, 9, 10, …\n1) 13\n2) 11\n3) 14",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "A altura da pilha de livros, em centímetros: 10, 11, 13, 16, 20, …\n1) 24\n2) 26\n3) 25",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Os dias de plantão do Célio: segunda, quinta, domingo, quarta, …\n1) sábado\n2) quinta\n3) sexta",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los puestos que ganaron un premio: segundo, cuarto, sexto, octavo, …\n1) décimo\n2) séptimo\n3) noveno",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Los jugadores que siguen en la competencia: 243, 81, 27, 9, …\n1) 0\n2) 3\n3) 6",
+   "gabarito": {
+    "vem_depois": "2"
+   }
+  },
+  {
+   "frase": "Los horarios de la lancha: 10:20, 10:40, 11:00, 11:20, …\n1) 12:00\n2) 11:30\n3) 11:40",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  },
+  {
+   "frase": "Os degraus em que o menino pisou: 1, 5, 9, 13, …\n1) 17\n2) 16\n3) 15",
+   "gabarito": {
+    "vem_depois": "1"
+   }
+  },
+  {
+   "frase": "Garrafas prontas a cada volta da máquina: 18, 24, 30, 36, …\n1) 44\n2) 40\n3) 42",
+   "gabarito": {
+    "vem_depois": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 380
+}

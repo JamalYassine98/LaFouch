@@ -1,0 +1,425 @@
+{
+ "_materia": "Acompanhar a conversa\n30\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, sem consulta à internet. Não é fato de livro: é leitura de conversa, com o sentido comum das palavras. Regra de atendimento da casa: pendente = perguntado ou pedido, e sem resposta no fim da conversa; o que já foi combinado conta como resolvido.",
+ "aula": "o que ficou pendente",
+ "livro": "O QUE FICOU PENDENTE\nPENDENTE é o que alguém perguntou ou pediu e que, no FIM da conversa, continua sem resposta. Quem acompanha bem uma conversa nota o que faltou.\nESTÁ RESOLVIDO quando:\n- veio a resposta: \"Tem gelo? — Tem\";\n- o pedido foi aceito ou feito: \"Me busca às nove? — Busco\";\n- a pessoa escolheu ou desistiu: \"Quer chantili? — Não quero\".\nESTÁ PENDENTE quando:\n- a pergunta foi pulada: \"Tem gelo? E copo? — Gelo tem.\" O copo ficou sem resposta;\n- a resposta foi adiada: \"vou ver\", \"depois te digo\", \"vou perguntar\", \"não sei ainda\". Em espanhol: \"después te digo\", \"tengo que ver\", \"te aviso\". Isso é promessa de resposta, não é resposta;\n- a pessoa respondeu outra coisa ou mudou de assunto.\nO QUE OLHAR, NESTA ORDEM\n1. Faça a lista de tudo o que foi perguntado ou pedido, uma coisa por vez. Uma fala pode ter DUAS perguntas.\n2. Para cada uma, desça até o fim procurando a resposta. Achou? Risque.\n3. Sobrou uma? É a pendente. Não sobrou nenhuma? Nada ficou pendente.\nCOMO NÃO ERRAR\n- Responder a UMA de duas perguntas não resolve a outra.\n- \"Obrigada\", \"perfeito\", \"combinado\" no fim não provam nada: a conversa pode acabar bem e ter um buraco.\n- O contrário também acontece: alguém diz \"vou ver\" e, duas falas depois, traz a resposta. Então está resolvido. Leia até o fim.\n- Uma coisa combinada para amanhã já está resolvida na conversa. O que falta é fazer, não é responder.\n- \"Não quero\" e \"não precisa\" são respostas.\nCASOS RESOLVIDOS\nA: Você traz o violão e a caixa de som? B: O violão está no carro. A: Ótimo!\nLista: violão, caixa de som. O violão tem resposta. A caixa, não. Pendente: a caixa de som.\nA: ¿Pintás el banco? B: Sí. ¿De verde? A: Le pregunto a mi mamá. B: Avisame. A: Dice que verde está bien.\nLista: pintar, a cor. A cor foi adiada, mas a resposta chegou no fim. Nada ficou pendente.\nA: Que horas é a missa? B: Às seis. A: E o coral canta? B: Nossa, que chuva!\nLista: a hora, o coral. B falou da chuva e não respondeu do coral. Pendente: se o coral canta.",
+ "pedido": "Leia a conversa entre A e B até o fim. O que foi perguntado ou pedido e ficou sem resposta?\nEm \"perguntas\": escreva em poucas palavras o que decide a resposta.\nEm \"pendente\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3 · 4.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "perguntas",
+   "pendente",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "perguntas": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pendente": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A: Qual é o tamanho da cortina?\nB: Dois metros por um e meio.\nA: E a cor?\nB: Ainda estava em dúvida, mas fico com a cinza.\nA: Cinza, então.\nO que ficou pendente?\n1) a largura da cortina\n2) a cor da cortina\n3) a altura da cortina\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Seu Lauro, o portão fica pronto quando?\nB: Quarta. Mando pintar de preto?\nA: De preto. E a fechadura, é nova?\nB: Preto e quarta-feira, está anotado.\nO que ficou pendente?\n1) a cor do portão\n2) o dia em que o portão fica pronto\n3) se a fechadura é nova\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Já marcou o corte do cachorro?\nB: Marquei, terça às dez.\nA: Quem leva ele até lá?\nB: Eu trabalho... Depois a gente vê isso.\nA: Está bem.\nO que ficou pendente?\n1) o dia do corte\n2) a hora do corte\n3) quem leva o cachorro\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Se me rompió el pantalón. ¿Lo podés coser?\nB: Sí, dejámelo. ¿Lo querés más corto también?\nA: Primero me lo pruebo y te digo.\nB: Dale.\nO que ficou pendente?\n1) si hay que acortarlo\n2) qué prenda se rompió\n3) quién va a coser el pantalón\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Me ajuda na mudança?\nB: Ajudo. Que dia?\nA: Sábado cedo. Você conhece alguém com caminhão?\nB: Conheço um rapaz, vou falar com ele.\nA: Obrigado, você me salvou.\nO que ficou pendente?\n1) quem ajuda na mudança\n2) o dia da mudança\n3) quem vem com o caminhão\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: O bolo é para quantas pessoas?\nB: Trinta.\nA: Com ou sem nozes?\nB: Sem. E a senhora escreve o nome dele em cima?\nA: Trinta pessoas e sem nozes, anotado.\nO que ficou pendente?\n1) se o bolo leva nozes\n2) o número de pessoas\n3) se vai o nome no bolo\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: O chuveiro queimou. Você sabe trocar?\nB: Sei. Você tem a peça nova?\nA: Tenho, comprei agora.\nB: Então troco hoje à noite.\nA: Combinado.\nO que ficou pendente?\n1) a compra da peça\n2) quem faz a troca\n3) o dia da troca\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: El plomero viene mañana.\nB: ¿A qué hora?\nA: A las diez. ¿Vas a estar?\nB: Tengo que ver si salgo antes del trabajo.\nA: Bueno.\nO que ficou pendente?\n1) el día de la visita\n2) si B va a estar en la casa\n3) la hora en que viene el plomero\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Você vem jantar?\nB: Vou. Levo a Carla?\nA: Claro! Ela come carne?\nB: Não come.\nA: Faço uma torta de legumes, então.\nO que ficou pendente?\n1) se a Carla pode ir\n2) o que servir à Carla\n3) se ele vai ao jantar\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: ¿Abriste la ventana?\nB: Sí, un rato.\nA: ¿Y le diste de comer al canario?\nB: No, me olvidé.\nA: Yo le doy ahora... Ya está, comió todo.\nO que ficou pendente?\n1) la comida del canario\n2) quién le da de comer\n3) si se abrió la ventana\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: O Ivo pediu sua receita de pamonha.\nB: Eu passo. Ele tem milho?\nA: Tem um saco cheio.\nB: E panela grande?\nA: Isso eu não sei, pergunto a ele amanhã.\nO que ficou pendente?\n1) se o Ivo tem milho\n2) quem passa a receita\n3) se o Ivo tem panela grande\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: A professora pediu cartolina e cola.\nB: Cola nós temos. A cartolina é de que cor?\nA: Branca. E o trabalho é para quando?\nB: Não anotei, vou perguntar a um colega.\nO que ficou pendente?\n1) se há cola em casa\n2) a data de entrega do trabalho\n3) a cor da cartolina\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: ¿Me cuidás las plantas en enero?\nB: Sí, ¿cada cuánto las riego?\nA: Día por medio.\nB: ¿Y la llave?\nA: Te la dejo el lunes en tu buzón.\nB: Listo.\nO que ficou pendente?\n1) cada cuánto regar\n2) en qué mes las cuida\n3) cómo recibe la llave\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: ¿Compraste el pasaje?\nB: Sí, ventana.\nA: ¿Y el seguro?\nB: Lo pensé, pero al final no lo quiero.\nA: Bueno, entonces ya está todo.\nO que ficou pendente?\n1) el seguro del viaje\n2) la compra del pasaje\n3) el tipo de asiento\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: O jardineiro cortou a grama?\nB: Cortou.\nA: E podou a roseira?\nB: Podou, ficou linda.\nA: E que remédio ele vai usar nas formigas?\nB: Ficou de pesquisar e ligar.\nO que ficou pendente?\n1) a poda da roseira\n2) o remédio das formigas\n3) o corte da grama\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Me falta la llave del galpón.\nB: La tiene Pedro.\nA: ¿Y él está?\nB: Está, y dice que te la alcanza ahora.\nA: ¡Ahí viene!\nO que ficou pendente?\n1) quién se la alcanza a A\n2) dónde está la llave\n3) si Pedro está\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Alugamos a casa da praia de sexta a domingo.\nB: Quantas camas tem?\nA: Quatro.\nB: E a praia, fica a quantos minutos a pé?\nA: Isso o dono ficou de me responder.\nO que ficou pendente?\n1) os dias do aluguel\n2) a distância até a praia\n3) o número de camas\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: ¿Quién abre el local mañana?\nB: Yo. ¿Quién cierra?\nA: Cierro yo.\nB: ¿Y el depósito, quién lo ordena?\nA: Yo cierro a las ocho, no te preocupes.\nO que ficou pendente?\n1) quién abre\n2) quién ordena el depósito\n3) quién cierra\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Você leva a sobremesa no domingo? E quem busca a vovó?\nB: Levo um pudim.\nA: Ótimo, então me avise se couber na sua geladeira.\nB: Cabe, já medi.\nO que ficou pendente?\n1) quem leva a sobremesa\n2) quem busca a vovó\n3) se o pudim cabe na geladeira\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Preciso da sua altura e do número do seu calçado para o uniforme.\nB: Tenho um metro e setenta.\nA: Prefere camisa ou camiseta?\nB: Camiseta.\nO que ficou pendente?\n1) o número do calçado\n2) a altura\n3) a escolha entre camisa e camiseta\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: ¿Jugás el domingo?\nB: Juego. ¿Dónde?\nA: En la cancha del puente.\nB: ¿Quién lleva la pelota?\nA: La del puente tiene pasto nuevo, te va a encantar.\nO que ficou pendente?\n1) quién lleva la pelota\n2) si B juega el domingo\n3) en qué cancha juegan\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Posso deixar a mala na sua casa?\nB: Pode. Até quando?\nA: Até quinta. Tem lugar no armário?\nB: Tem.\nA: E o travesseiro, posso deixar também?\nB: Quinta eu estou em casa o dia todo.\nO que ficou pendente?\n1) o dia de buscar a mala\n2) o travesseiro\n3) a mala\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Você troca as pilhas do relógio e lava o tapete?\nB: As pilhas eu já troquei.\nA: Que beleza! O relógio está certo?\nB: Está, acertei pelo rádio.\nO que ficou pendente?\n1) a lavagem do tapete\n2) a hora do relógio\n3) a troca das pilhas\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Necesito leche, huevos y una vela.\nB: Leche y huevos hay.\nA: ¿Los huevos son frescos?\nB: De ayer.\nA: Con eso ya empiezo la torta.\nO que ficou pendente?\n1) la leche\n2) los huevos frescos\n3) la vela\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: ¿Quién lleva la guitarra al asado?\nB: Yo. ¿Y el carbón?\nA: El carbón ya lo compré.\nB: Genial. ¿Invitaste a los primos?\nA: ¡Uy, mirá la hora! Se me va el tren.\nO que ficou pendente?\n1) la compra del carbón\n2) quién lleva la guitarra\n3) si invitó a los primos\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Posso passar aí às cinco?\nB: Pode. Traz o bolo?\nA: Levo. Precisa de velas?\nB: Não, já tenho.\nO que ficou pendente?\n1) as velas\n2) quem leva o bolo\n3) o horário da visita\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Quem apresenta primeiro, eu ou você?\nB: Você.\nA: E quem leva o cartaz?\nB: Eu levo. Precisa de fita?\nA: Precisa.\nB: Será que a escola tem?\nA: Tomara, estou nervosa!\nO que ficou pendente?\n1) se a escola tem fita\n2) quem leva o cartaz\n3) quem apresenta primeiro\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Preciso do seu nome completo e da data.\nB: Olga Prado, dia seis.\nA: E o horário?\nB: Às três.\nA: Está marcado, dona Olga.\nO que ficou pendente?\n1) a data\n2) o nome completo\n3) o horário\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Decime tu correo y tu teléfono, así te mando las fotos.\nB: El correo es el de siempre, ya lo tenés.\nA: Cierto. ¿Te mando todas?\nB: Todas, por favor.\nO que ficou pendente?\n1) el teléfono\n2) el correo\n3) cuántas fotos le manda\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: ¿Hacemos empanadas?\nB: Dale. ¿De carne?\nA: De carne y de queso.\nB: ¿Tenés horno grande?\nA: No, pero le pido el suyo a mi suegra, a ver qué dice.\nO que ficou pendente?\n1) el horno\n2) el relleno de las empanadas\n3) qué van a cocinar\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: El colectivo sale a las siete.\nB: ¿De qué andén?\nA: Lo anuncian recién media hora antes.\nB: ¿Los asientos van juntos?\nA: Sí, el cinco y el seis.\nO que ficou pendente?\n1) los asientos\n2) la hora de salida\n3) el andén\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Compre arroz, sabão e pilhas.\nB: Pilha grande ou pequena?\nA: Depois eu olho no controle e te falo.\nB: Certo, já estou no caminho.\nO que ficou pendente?\n1) o tamanho das pilhas\n2) que produtos comprar\n3) quem vai fazer as compras\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: ¿De qué sabor hago el helado?\nB: De frutilla.\nA: ¿Con pedacitos?\nB: Sí. ¿Alcanza para ocho?\nA: Alcanza y sobra.\nO que ficou pendente?\n1) el sabor\n2) si alcanza para todos\n3) si lleva pedacitos de fruta\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Tu tía quiere saber si vamos a la boda.\nB: Vamos, claro.\nA: ¿Y dónde dormimos?\nB: Déjame mirar los hoteles esta noche.\nA: Yo ya tengo el vestido.\nO que ficou pendente?\n1) dónde van a dormir\n2) el vestido de A\n3) si van a la boda\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: La silla cojea. ¿La arreglás?\nB: Sí. ¿Tenés cola?\nA: No.\nB: No importa, traigo la mía mañana temprano.\nA: Te espero con café.\nO que ficou pendente?\n1) cuándo la arregla\n2) si la puede arreglar\n3) quién trae la cola\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: El dentista me cambió el turno para el lunes.\nB: ¿Quién se queda con el nene?\nA: Mi hermana.\nB: ¿Y cuánto dura la consulta, así la paso a buscar?\nA: Ni idea, llamo y te aviso.\nO que ficou pendente?\n1) el nuevo día del turno\n2) cuánto dura la consulta\n3) con quién se queda el nene\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: ¿Cómo se llama el perrito?\nB: No me acuerdo, le pregunto a mi hija.\nA: ¿Es macho?\nB: Macho, y ya tiene las vacunas.\nA: ¡Qué lindo es!\nO que ficou pendente?\n1) las vacunas\n2) el nombre del perrito\n3) si es macho o hembra\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Chegaram as fotos do batizado?\nB: Chegaram, mandei para você.\nA: Vi, lindas! E o vídeo, sai quando?\nB: Vou perguntar ao rapaz da filmagem.\nA: Então espero.\nO que ficou pendente?\n1) quando sai o vídeo\n2) quem manda as fotos\n3) as fotos do batizado\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Se cayó el cerco del fondo.\nB: Lo levanto el sábado. ¿Hay madera?\nA: Hay de sobra.\nB: ¿Y clavos?\nA: Tengo que buscar en el galpón.\nB: Bueno, el sábado voy.\nO que ficou pendente?\n1) si hay madera\n2) el día del arreglo\n3) si hay clavos\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Para la obra necesito un sombrero y una capa.\nB: Sombrero tengo uno negro.\nA: Ese sirve.\nB: ¡Qué nervios, salir a escena!\nA: Va a salir lindo.\nO que ficou pendente?\n1) la capa\n2) el sombrero\n3) el color del sombrero\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Vamos pintar o muro? Eu compro a tinta.\nB: Vamos. De que cor?\nA: Bege. Você tem rolo?\nB: Tenho dois. Começamos sábado ou domingo?\nA: Olhe, o vizinho pintou o dele de roxo!\nO que ficou pendente?\n1) quem compra a tinta\n2) o dia de começar\n3) a cor do muro\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Que dia é a apresentação da Bruna?\nB: Dia doze, no teatro.\nA: E dá para levar o bebê?\nB: Boa pergunta, vou perguntar na escola.\nO que ficou pendente?\n1) o lugar da apresentação\n2) o dia da apresentação\n3) se o bebê pode ir\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Vou aí consertar o chuveiro. Às nove está bom?\nB: Está. Precisa de escada?\nA: Preciso, a minha quebrou.\nB: Vou ver se o porteiro empresta uma e te digo.\nO que ficou pendente?\n1) qual aparelho vai ser consertado\n2) o horário do conserto\n3) a escada para o conserto\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Mandame la dirección y el piso.\nB: Avenida del Lago 40.\nA: ¿Hay ascensor?\nB: Hay, pero hace ruido.\nA: No importa, ya salgo.\nO que ficou pendente?\n1) si hay ascensor\n2) en qué piso es\n3) la calle y el número\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A: ¿Dónde nos vemos?\nB: En la fuente de la plaza.\nA: ¿A qué hora?\nB: A las seis.\nA: Perfecto, llevo el mate.\nO que ficou pendente?\n1) la hora\n2) el lugar del encuentro\n3) quién lleva el mate\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Vamos comprar o presente juntos?\nB: Vamos. Um relógio?\nA: Relógio ele já tem. Um cinto?\nB: Boa, cinto. De couro marrom.\nA: E qual é o número da cintura dele?\nO que ficou pendente?\n1) a cor do cinto\n2) o tamanho do cinto\n3) o que dar de presente\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Você devolveu a furadeira do Zeca?\nB: Devolvi ontem.\nA: E a extensão dele, estava com você também?\nB: Falando no Zeca, ele vai mudar de casa!\nA: Sério? Que surpresa!\nO que ficou pendente?\n1) a extensão do Zeca\n2) a devolução da furadeira\n3) de quem é a furadeira\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Quiero cortar el árbol seco.\nB: ¿Pediste permiso?\nA: Sí, me lo dieron.\nB: ¿Y quién lo corta?\nA: Hablé con dos personas y ninguna me contestó todavía.\nO que ficou pendente?\n1) el permiso para cortarlo\n2) quién corta el árbol\n3) qué árbol se corta\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: A Lívia quer ir ao parque. Você leva?\nB: Levo. Ela já almoçou?\nA: Já. Leve um casaco para ela.\nB: Está na mochila.\nO que ficou pendente?\n1) quem leva a Lívia ao parque\n2) o casaco da Lívia\n3) se a Lívia almoçou\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: ¿Qué hacemos con las cajas viejas?\nB: Las tiramos.\nA: ¿Y con los libros?\nB: Los regalamos a la biblioteca. ¿Y la cuna?\nA: No sé, tengo que hablarlo con mi mujer.\nO que ficou pendente?\n1) qué hacer con los libros viejos\n2) qué hacer con las cajas\n3) qué hacer con la cuna\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: ¿Tu gato come pollo?\nB: Come de todo.\nA: ¿Y toma algún remedio, para cuidarlo bien el fin de semana?\nB: Sí, uno. Te mando después el nombre y la hora.\nA: Quedamos así.\nO que ficou pendente?\n1) si cuida al gato el fin de semana\n2) qué come el gato\n3) el remedio del gato\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Anotame para el viaje al lago.\nB: Anotado. ¿Vas sola?\nA: Con mi hija.\nB: ¿Las dos comen de todo?\nA: Yo sí.\nB: Perfecto, son dos lugares.\nO que ficou pendente?\n1) cuántas personas viajan\n2) qué come la hija\n3) qué come ella misma\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Vendo la bici. ¿La querés?\nB: Sí. ¿Tiene luces?\nA: Tiene. ¿Me la pagás en dos veces?\nB: Mejor toda junta. ¿Me la traés a casa?\nA: Toda junta me sirve, gracias.\nO que ficou pendente?\n1) si se la lleva a la casa\n2) la forma de pago\n3) si la bici tiene luces\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Faltam cadeiras para a reunião.\nB: Quantas?\nA: Seis.\nB: A igreja empresta.\nA: E mesa, você consegue uma?\nB: As seis cadeiras eu trago hoje.\nO que ficou pendente?\n1) a mesa\n2) quem traz as cadeiras\n3) o número de cadeiras que faltam\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Mi reloj atrasa.\nB: Traémelo, lo miro.\nA: ¿El martes?\nB: El martes. ¿Tiene la tapa original?\nA: No me fijé, lo miro cuando llegue a casa.\nO que ficou pendente?\n1) si la tapa es la original\n2) cuál es el problema del reloj\n3) el día en que lleva el reloj\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: Você achou meus brincos?\nB: Achei um, estava no sofá.\nA: E o outro?\nB: Vou olhar embaixo da cama quando chegar.\nA: Obrigada, amor.\nO que ficou pendente?\n1) onde estava o primeiro brinco\n2) o brinco que estava no sofá\n3) o segundo brinco\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: ¿Trajiste los platos?\nB: Sí, veinte.\nA: ¿Y los vasos?\nB: Me los olvidé, pero mi vecino ya nos prestó los suyos.\nA: Entonces estamos listos.\nO que ficou pendente?\n1) los vasos\n2) la cantidad de platos\n3) quién trajo los platos\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Reservé una mesa para el viernes.\nB: ¿Para cuántos?\nA: Para seis.\nB: ¿Tienen lugar para estacionar?\nA: Mañana llamo y pregunto.\nO que ficou pendente?\n1) para cuántos es la mesa\n2) el día de la reserva\n3) si se puede estacionar\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Vou fazer um chá para você. Camomila ou hortelã?\nB: Camomila.\nA: Quer com mel? E trago um pão?\nB: Mel, não.\nA: Então espere aí que a água já ferveu.\nO que ficou pendente?\n1) se o chá leva mel\n2) se quer pão\n3) o tipo de chá\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: O quadro ficou pronto. Quer que eu embrulhe?\nB: Quero. E posso pagar na sexta?\nA: Embrulho em papel pardo, então.\nB: Perfeito, obrigada.\nO que ficou pendente?\n1) se pode pagar na sexta\n2) se o quadro ficou pronto\n3) o embrulho do quadro\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "1"
+   }
+  },
+  {
+   "frase": "A: ¿Me prestás la carpa y la linterna?\nB: La carpa, sí, pasá a buscarla.\nA: ¿Hoy a las ocho?\nB: A las ocho estoy.\nO que ficou pendente?\n1) la hora de pasar por la carpa\n2) si le presta la linterna\n3) si le presta la carpa\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "2"
+   }
+  },
+  {
+   "frase": "A: Quem fica com o cachorro no feriado?\nB: Minha mãe.\nA: Ela sabe a hora do remédio?\nB: Sabe, deixei escrito na geladeira.\nA: E a ração?\nB: Já comprei.\nO que ficou pendente?\n1) a hora do remédio\n2) com quem fica o cachorro\n3) a ração do cachorro\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  },
+  {
+   "frase": "A: Para la foto, vení de blanco.\nB: ¿Zapatos también?\nA: También blancos.\nB: ¿Y llevo a los chicos?\nA: Dejame consultarlo con el fotógrafo.\nB: Bueno, espero.\nO que ficou pendente?\n1) el color de los zapatos\n2) de qué color ir vestida\n3) si van los chicos\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "3"
+   }
+  },
+  {
+   "frase": "A: Vai ter música na festa?\nB: Vai, meu tio toca sanfona.\nA: E se chover?\nB: Vou ver com o salão... Aliás, já me responderam: a gente muda para dentro.\nA: Que alívio.\nO que ficou pendente?\n1) quem vai tocar\n2) o que fazer se chover\n3) se vai ter música\n4) nada ficou pendente",
+   "gabarito": {
+    "pendente": "4"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 412
+}

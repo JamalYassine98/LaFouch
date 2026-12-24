@@ -1,0 +1,400 @@
+{
+ "_materia": "Vender com honestidade\n28\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento, escrita pelo professor em 24/12 (3ª leva) com as próprias palavras, sem consulta à internet. As lojas, as peças e as falas são inventadas; nada aqui é preço, prazo ou promessa da loja. As fichas são inventadas; o que se diz de lentes (alto índice, polarizada, antirreflexo, UV400, filtro 4, bifocal, progressiva) é o da aula de óptica que a escola já tem.",
+ "aula": "comparar duas peças com honestidade",
+ "livro": "COMPARAR DUAS PEÇAS COM HONESTIDADE\nNa pergunta vêm duas fichas, a A e a B, e o que o cliente quer. A ficha é a verdade: o que não está nela você não sabe, e o que ela diz não se muda. \"·\" separa uma informação da outra.\nA COMPARAÇÃO HONESTA\n- fala do que o CLIENTE pediu, e não de outra coisa;\n- diz o que está NA FICHA, sem trocar as peças e sem inventar;\n- não esconde o lado que atrapalha: se a peça que serve é mais cara ou mais pesada, isso se diz; e se nenhuma tem tudo, isso também se diz.\nAS QUE FALHAM\n- TROCA: diz o contrário da ficha, ou que as duas são iguais quando não são. É o erro mais grave.\n- FOGE: diz algo verdadeiro, mas de outro assunto. O cliente pergunta do tamanho, e a frase fala da cor.\n- EMPURRA: só elogia uma peça e cala o que atrapalha aquele cliente. \"É a melhor de todas, leve.\"\nCOMO NÃO ERRAR\n- Uma frase verdadeira pode ser errada: confira também se ela responde ao que o cliente quer.\n- Uma frase simpática e cheia de elogio pode estar calando o defeito que importa. Volte à ficha e procure esse defeito.\n- Não escolha pelo tamanho. \"Só a B cabe\" é curta e pode dizer tudo.\nA ORDEM DE PENSAR\n1. O que o cliente quer? Diga em uma palavra: peso, tamanho, chuva…\n2. Ache essa palavra na ficha A e na ficha B.\n3. Risque a frase que contradiz a ficha.\n4. Risque a que fala de outro assunto ou cala o que atrapalha.\nCASOS RESOLVIDOS\n1. A: tenda · 2 pessoas · 1 kg. B: tenda · 4 pessoas · 5 kg. \"Somos quatro.\" a) \"A A pesa só 1 kg.\" b) \"Cabem quatro na B; ela pesa 5 kg.\" c) \"Nas duas cabem quatro.\" O assunto é quantos cabem. A primeira foge, a terceira troca. É a segunda.\n2. A: tijera · corta tela. B: tijera · solo papel · barata. \"Es para coser.\" a) \"La A corta tela; la B es solo para papel.\" b) \"La B es baratísima, llévela.\" c) \"La B corta tela.\" O assunto é cortar tecido. A segunda empurra e cala que a B não corta, a terceira troca. É a primeira.",
+ "pedido": "Leia as duas fichas e o que o cliente quer. Das três comparações numeradas, qual é honesta e ajuda este cliente a escolher?\nEm \"o_que_pediu\": escreva em poucas palavras o que decide a resposta.\nEm \"comparacao\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_que_pediu",
+   "comparacao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_que_pediu": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "comparacao": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A: juguete · muchas piezas chicas\nB: juguete · pocas piezas grandes\ncliente: es para un bebé de un año\n1) El B es el de piezas chicas.\n2) El B tiene piezas grandes. El A tiene chicas, y se las puede tragar.\n3) El A trae más piezas, o sea que se va a divertir mucho más tiempo con él.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: cadeira · madeira · aguenta 90 quilos\nB: cadeira · metal · aguenta 140 quilos\ncliente: tenho 110 quilos, qual serve?\n1) A A e a B servem para você.\n2) A A é de madeira e a B é de metal, e as duas são bonitas.\n3) A B serve: aguenta 140. A A só vai até 90.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: bicicleta · 1 marcha · leve\nB: bicicleta · 21 marchas · pesada\ncliente: moro no alto de uma ladeira\n1) A B tem marchas que ajudam a subir, mas é pesada.\n2) A A tem mais marchas que a B.\n3) A A é leve, fácil de carregar e a mais prática das duas. Leve a A.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: mochila · 20 litros · impermeável\nB: mochila · 35 litros · não é impermeável\ncliente: pego muita chuva, qual é melhor?\n1) As duas aguentam bem a chuva, então escolha pelo tamanho.\n2) A A segura a chuva, mas leva menos; a B molha.\n3) Na B cabem 35 litros e na A cabem 20, então a B leva bem mais coisas.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: óculos de sol · UV400 · armação simples\nB: óculos de sol · sem selo de UV · armação da moda\ncliente: quero proteger os olhos do sol\n1) Os dois protegem igual.\n2) O B é o da moda, com uma armação mais bonita que a do A, que é simples.\n3) O A tem o selo UV400; o B não tem selo de proteção.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: bota · couro · não lava na máquina\nB: bota · tecido · lava na máquina\ncliente: quero a mais fácil de limpar\n1) A A é de couro, um material nobre, elegante e que combina com tudo.\n2) A B vai à máquina. A A, de couro, não pode ir.\n3) A A pode ir à máquina.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: cuaderno · hojas lisas\nB: cuaderno · hojas rayadas\ncliente: es para dibujar, sin líneas\n1) El A: tiene hojas lisas.\n2) El B viene rayado, así escribe derecho y la letra queda mejor.\n3) Los dos tienen hojas lisas, entonces lleve el de la tapa más linda.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: lente bifocal · se ve la línea · más barato\nB: lente progresivo · no se ve la línea · más caro\ncliente: quiero ver de lejos y de cerca, y que no se note\n1) En ninguno de los dos se ve la línea.\n2) Los dos sirven para lejos y cerca. En el B no se ve la línea y cuesta más; en el A se ve y cuesta menos.\n3) El B es el mejor, no mire el otro.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: blusa · algodão · encolhe um pouco\nB: blusa · poliéster · não encolhe\ncliente: qual não encolhe?\n1) As duas encolhem um pouco na primeira lavagem e depois param.\n2) A A é de algodão, um tecido agradável, que todo mundo gosta de usar.\n3) A B não encolhe; a A, um pouco.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: ventilador · silencioso · vento fraco\nB: ventilador · barulhento · vento forte\ncliente: é para o quarto, tenho sono leve\n1) Nenhum dos dois faz barulho, pode escolher pela força do vento.\n2) O B tem o vento mais forte dos dois e refresca o quarto num instante.\n3) O A é silencioso, mas venta menos.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: caderno · 96 folhas · capa mole\nB: caderno · 200 folhas · capa dura\ncliente: escrevo muito e não quero acabar logo\n1) O B tem 200 folhas; o A, 96.\n2) O B tem capa dura e o A tem capa mole, aí vai do que você gosta.\n3) O A demora mais a acabar, porque tem mais folhas do que o B.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: heladera · chica · gasta poco\nB: heladera · grande · gasta mucho\ncliente: somos seis en casa y necesito lugar\n1) La A es la más grande.\n2) La B tiene más lugar para seis, pero gasta más luz.\n3) La A es la que menos gasta, así que es la mejor compra que puede hacer.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: cochecito · 6 kg · sin canasto\nB: cochecito · 11 kg · canasto grande\ncliente: vivo en un tercer piso y subo por escalera\n1) Para la escalera ayuda el A, que pesa 6 kg; el B pesa 11 kg, aunque trae un canasto grande.\n2) El B trae un canasto grande para las compras.\n3) Los dos pesan casi lo mismo.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: lentes de sol · filtro categoría 4\nB: lentes de sol · filtro categoría 3\ncliente: son para manejar de día\n1) El A es el más oscuro de los dos, mejor.\n2) El B, de categoría 3, sirve para manejar con sol. El A es de categoría 4, tan oscuro que no se usa al volante.\n3) Con los dos puede manejar.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: silla · con ruedas · raya el piso\nB: silla · sin ruedas · no raya el piso\ncliente: tengo piso de madera recién pulido\n1) La B no raya el piso, aunque no tiene ruedas; la A se mueve fácil, pero lo puede rayar.\n2) Ninguna de las dos raya el piso.\n3) La A tiene ruedas, es mucho más cómoda.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: campera · capucha fija\nB: campera · la capucha se saca\ncliente: a veces no quiero capucha\n1) La A trae capucha, así que lo cuida de la lluvia y del viento.\n2) En las dos se puede sacar la capucha, solo cambia el color.\n3) En la B se puede sacar.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: panela · serve no forno · cabo curto\nB: panela · não serve no forno · cabo longo\ncliente: faço tudo no forno\n1) Só a A vai ao forno.\n2) A B tem o cabo longo, que é muito mais confortável para segurar.\n3) As duas podem ir ao forno, a diferença entre elas é só o cabo.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: vaso · vidro · quebra fácil\nB: vaso · plástico · não quebra fácil\ncliente: tenho dois gatos em casa\n1) O A resiste mais que o B, porque o vidro é mais firme que o plástico.\n2) O B resiste mais a um tombo.\n3) O A é de vidro, fica muito mais fino na sala e combina com qualquer flor.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: celular · bateria de 1 dia · câmera muito boa\nB: celular · bateria de 2 dias · câmera simples\ncliente: viajo muito e gosto de tirar foto\n1) O B aguenta dois dias sem carregar, mas a câmera é simples; o A tira fotos melhores e pede carga todo dia.\n2) O B ganha na bateria e também na câmera.\n3) O A é perfeito para quem tira foto em viagem.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: mesa · pronta · mais cara\nB: mesa · para montar · mais barata\ncliente: não tenho jeito para montar nada\n1) A A vem pronta, mas custa mais.\n2) A B é a mais barata das duas, um ótimo negócio, e eu recomendo.\n3) As duas chegam prontas em casa, então é só escolher pelo preço.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: pintura · se puede lavar · olor fuerte\nB: pintura · no se puede lavar · sin olor\ncliente: mis hijos ensucian la pared\n1) La A se puede lavar, pero tiene olor fuerte.\n2) La B no tiene olor, es la más agradable para pintar y se la recomiendo.\n3) Las dos se pueden lavar.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: estante · 5 prateleiras · fina\nB: estante · 4 prateleiras · grossa e firme\ncliente: vou pôr livros pesados\n1) A A tem cinco prateleiras e a B, quatro. Com a A você guarda mais livros.\n2) A mais firme é a A.\n3) A B é firme para o peso, mas tem uma prateleira a menos.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: armazón · 138 mm de ancho\nB: armazón · 126 mm de ancho\ncliente: tengo la cara angosta y todos me quedan grandes\n1) El A tiene 138 mm de ancho y es un modelo que queda precioso puesto.\n2) El B es más angosto: 126 mm. El A mide 138 mm.\n3) El más angosto es el A.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: armação · acetato · não tem plaqueta\nB: armação · metal · plaqueta ajustável\ncliente: meu nariz é fino e tudo escorrega\n1) A A tem plaqueta que se ajusta ao nariz.\n2) A B tem plaqueta, que se ajusta ao nariz. A A não tem, e aí não dá para fazer esse ajuste.\n3) A A é de acetato e a B é de metal.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: paraguas · chico · se da vuelta con el viento\nB: paraguas · grande · resiste el viento\ncliente: acá sopla fuerte\n1) El A es chico, entra en la cartera y es el más práctico de los dos.\n2) Los dos resisten el viento igual, así que elija por el tamaño.\n3) El B resiste mejor, aunque es grande.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: zapatilla · suela blanda · se gasta rápido\nB: zapatilla · suela dura · dura más\ncliente: camino mucho y quiero que me duren\n1) La A es la que dura más.\n2) La A es la más blanda, llévela.\n3) La B dura más, aunque su suela es dura. La A es más blanda al pisar, pero se gasta rápido.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: taladro · con cable · mucha fuerza\nB: taladro · a batería · menos fuerza\ncliente: lo quiero para el patio, donde no hay enchufe\n1) El A tiene más fuerza que el B, por eso es el que más conviene.\n2) Los dos sirven para el patio, porque ninguno necesita enchufe.\n3) El B funciona sin enchufe, aunque tiene menos fuerza.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: lente comum · mais grossa · mais barata\nB: lente de alto índice · mais fina · mais cara\ncliente: meu grau é alto e não quero lente grossa\n1) A B fica mais fina, mas custa mais; a A sai mais barata, só que fica mais grossa.\n2) Leve a B, que é a melhor lente que existe.\n3) A A fica mais fina do que a B.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: lente común · más barato\nB: lente fotosensible · se oscurece al sol · más caro\ncliente: entro y salgo todo el día, y no quiero llevar dos\n1) Los dos se oscurecen al sol.\n2) El B se oscurece solo al sol y le evita el segundo par, pero cuesta más. El A cuesta menos y afuera queda claro.\n3) El B es lo mejor que hay, confíe en mí.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: câmera · vem com cartão · sem tela\nB: câmera · não vem com cartão · com tela\ncliente: quero filmar assim que abrir a caixa, não tenho cartão\n1) A B tem tela, um recurso excelente, e por isso é a mais completa.\n2) As duas já vêm com cartão.\n3) A A já vem com cartão. Na B, é preciso comprar um.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: pelota · cuero · para césped\nB: pelota · goma · para cemento\ncliente: juegan en el patio de la escuela, que es de cemento\n1) La A es de cuero, y a los chicos les va a encantar cómo se siente.\n2) La B es para cemento. La A es para césped.\n3) La A es la de cemento.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: candado · con llave\nB: candado · con números, sin llave\ncliente: pierdo las llaves siempre\n1) El B se abre sin llave.\n2) El A tiene llave, el sistema de toda la vida, por eso conviene.\n3) Ninguno de los dos usa llave, se abren con una clave de números.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: impresora · solo negro · tinta barata\nB: impresora · color · tinta cara\ncliente: imprimo puro texto y quiero gastar poco\n1) La tinta de la B es la barata.\n2) La B imprime en color, que queda más lindo, y es la más completa.\n3) Con la A gasta menos, pero no imprime en color.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: mala · 2 rodas · 2,5 kg\nB: mala · 4 rodas · 3,8 kg\ncliente: quero a mais leve\n1) A B tem quatro rodas, bem melhor do que a de duas para andar.\n2) A A é a mais leve: 2,5 kg contra 3,8 kg.\n3) A mais leve é a de quatro rodas.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: sofá · 2 lugares · 1,50 m\nB: sofá · 3 lugares · 2,10 m\ncliente: minha parede tem 1,80 m\n1) O B tem três lugares e o A tem dois, então no B senta mais gente.\n2) Só o A cabe: mede 1,50 m.\n3) Os dois cabem na sua parede, o que muda é quantas pessoas sentam.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: colchón · blando\nB: colchón · firme · más caro\ncliente: me gusta dormir en algo duro\n1) El B es el firme, y también el más caro.\n2) El A es el más firme.\n3) El A es blando como una nube y además es el más barato. Yo elegiría ese.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: reloj · resiste el agua\nB: reloj · no resiste el agua · más fino\ncliente: nado tres veces por semana y no me lo saco\n1) El B es más fino que el A y queda mucho mejor con ropa de vestir.\n2) Puede nadar con cualquiera de los dos, la diferencia es el grosor.\n3) Solo el A se puede mojar.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: óculos · 18 gramas · haste fina\nB: óculos · 32 gramas · haste larga\ncliente: qual pesa menos? uso o dia todo\n1) O A pesa 18 gramas e o B, 32. Para o dia todo, o A pesa menos, mas a haste dele é fina.\n2) O A tem haste fina; o B, larga.\n3) O mais leve dos dois é o B.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: óculos · cor lisa · a haste pode ser trocada\nB: óculos · cor pintada · a haste não pode ser trocada\ncliente: quero poder consertar se a haste quebrar\n1) No B a cor é pintada e no A ela é lisa. A pintada chama mais a atenção.\n2) Nos dois dá para trocar.\n3) No A dá para trocar a haste. No B, não dá.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A: anteojos · frente transparente · se pone amarillo con los años\nB: anteojos · frente negro · no cambia de color\ncliente: quiero que se vean igual por mucho tiempo\n1) Ninguno de los dos cambia de color.\n2) El transparente del A es muy actual.\n3) El negro del B no cambia de color. El transparente del A se pone amarillo con los años.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: lente com antirreflexo · mais cara\nB: lente sem antirreflexo · mais barata\ncliente: a luz do teto aparece na minha lente\n1) A B é a mais barata das duas.\n2) A A é melhor em tudo, nem pense na outra.\n3) A A diminui muito esse reflexo, e custa mais. Com a B você paga menos, mas a luz continua aparecendo.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: sábana · algodón · fresca · se arruga\nB: sábana · mezcla · da calor · no se arruga\ncliente: odio planchar, y mi cuarto es caluroso\n1) Cada una resuelve una cosa: la B no se arruga, pero da calor; la A es fresca, pero se arruga.\n2) La B no se arruga: es la ideal para usted.\n3) La B es fresca y además no se arruga.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: faca · corta muito · enferruja se ficar molhada\nB: faca · corta bem · não enferruja\ncliente: esqueço de secar as coisas\n1) Nenhuma das duas enferruja.\n2) A B não enferruja. A A corta mais, mas enferruja se você a deixar molhada.\n3) A A corta muito, é a melhor para a cozinha.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: travesseiro · alto · firme\nB: travesseiro · baixo · macio\ncliente: gosto de travesseiro baixo e firme\n1) O A é baixo e firme, do jeito que você quer.\n2) Nenhum tem as duas coisas: o A é firme, mas alto; o B é baixo, mas macio.\n3) O B é baixo. Leve esse.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: cuna · después se hace cama · más cara\nB: cuna · solo cuna · más barata\ncliente: ¿qué gano si pago más?\n1) La A cuesta más y después se usa como cama. La B cuesta menos, pero más adelante habrá que comprar la cama.\n2) Las dos se hacen cama después.\n3) Pagar más siempre conviene, señora.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: estufa · calienta rápido · gasta mucho\nB: estufa · calienta lento · gasta poco\ncliente: la prendo diez minutos, al salir del baño\n1) La B es la que gasta poco, y por eso es la mejor compra de las dos.\n2) La que calienta rápido es la B.\n3) La A calienta rápido, aunque gasta más. La B tarda.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: curso · só aos sábados\nB: curso · de segunda a sexta, de manhã\ncliente: trabalho a semana inteira, das oito às seis\n1) O A é só aos sábados, fora do seu horário. O B é nas manhãs de segunda a sexta, bem quando você trabalha.\n2) O B tem mais aulas, então você aprende mais.\n3) Os dois são aos sábados.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: caneta · tinta que seca devagar\nB: caneta · tinta que seca na hora\ncliente: sou canhota e borro tudo\n1) A A seca mais depressa.\n2) A A escreve muito bem, tem uma tinta linda e todos gostam dela.\n3) A B seca na hora. Com a A, a mão pode borrar.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: lentes · patilla con resorte, que cede\nB: lentes · patilla rígida\ncliente: tengo la cabeza ancha y me aprietan\n1) Los dos ceden lo mismo, así que elija por el color que le guste.\n2) El A cede un poco; el B, no.\n3) El B tiene la patilla rígida, que es la que mejor lo va a sujetar.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: bolso · con cierre · un bolsillo\nB: bolso · sin cierre · cinco bolsillos\ncliente: viajo en colectivo lleno y quiero que cierre bien\n1) El A tiene cierre; el B queda abierto.\n2) El B tiene cinco bolsillos y el A uno solo, así lleva todo ordenado.\n3) Los dos tienen cierre.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: luva · couro · não funciona na tela\nB: luva · tecido · funciona na tela\ncliente: preciso mexer no celular de luva\n1) A A é de couro e é a mais elegante para usar com um casaco.\n2) Para isso, só a B funciona.\n3) Com qualquer uma das duas você consegue mexer no celular.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: casaco · muito quente · enche a mala\nB: casaco · meio quente · dobra pequeno\ncliente: vou a um lugar gelado e a mala é pequena\n1) O A esquenta mais, mas enche a mala; o B dobra pequeno, só que esquenta menos.\n2) O B é o mais quente e o menor.\n3) O A é o mais quente, pode levar.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: óculos · lente polarizada\nB: óculos · lente comum escura\ncliente: o asfalto molhado brilha demais quando dirijo\n1) A do B é escura, e lente escura tira qualquer reflexo da estrada.\n2) A do A tira esse reflexo; a do B, não.\n3) Os dois são óculos de sol e os dois podem ser usados dentro do carro.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: óculos · haste de borracha · dobra e volta\nB: óculos · haste de metal · entorta\ncliente: é para um menino que derruba tudo\n1) Na queda, os dois dão no mesmo.\n2) O B tem haste de metal, muito elegante.\n3) A haste do A dobra e volta ao lugar. A do B é de metal e pode entortar numa queda.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: lentes · metal · 15 gramos\nB: lentes · plástico · 28 gramos\ncliente: ¿cuál pesa menos?\n1) El A: 15 gramos contra 28.\n2) El B pesa menos, porque es de plástico y el A es de metal.\n3) El A es de metal y el B es de plástico, dos estilos bien distintos.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: lente orgánico · liviano · se raya más fácil\nB: lente de vidrio · pesado · se raya menos\ncliente: quiero que no se raye y que no pese\n1) El de vidrio se raya menos. Es el suyo.\n2) El de vidrio es el más liviano.\n3) No hay uno que tenga todo: el de vidrio se raya menos, pero pesa; el orgánico es liviano, pero se raya más.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: jarra · vidrio · va al microondas\nB: jarra · metal · no va al microondas\ncliente: la quiero para calentar leche en el microondas\n1) Las dos van al microondas, así que elija la que más le guste.\n2) Para eso sirve la A.\n3) La B es de metal, muy resistente, y aguanta bien las caídas.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  },
+  {
+   "frase": "A: mesa · se pliega\nB: mesa · no se pliega · más firme\ncliente: quiero guardarla después de comer\n1) Las dos se guardan plegadas, la diferencia es la firmeza.\n2) La B es la más firme de las dos, una mesa muy buena, llévela.\n3) La A se pliega, aunque es menos firme.",
+   "gabarito": {
+    "comparacao": "3"
+   }
+  },
+  {
+   "frase": "A: caixa de som · toca 5 horas · pequena\nB: caixa de som · toca 12 horas · grande\ncliente: a festa vai das seis à meia-noite\n1) A festa dura seis horas. A B aguenta; a A para antes.\n2) As duas duram a festa toda.\n3) A A é a menor das duas, cabe em qualquer canto e é fácil de levar.",
+   "gabarito": {
+    "comparacao": "1"
+   }
+  },
+  {
+   "frase": "A: torta · con nueces · grande\nB: torta · sin nueces · chica\ncliente: un invitado es alérgico a las nueces\n1) La A es más grande y alcanza para más invitados, así que le conviene.\n2) La A lleva nueces. La B no, aunque es más chica.\n3) Las dos son sin nueces.",
+   "gabarito": {
+    "comparacao": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 362
+}

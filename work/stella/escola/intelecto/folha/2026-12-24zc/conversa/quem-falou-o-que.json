@@ -1,0 +1,400 @@
+{
+ "_materia": "Acompanhar a conversa\n30\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, sem consulta à internet. Não é fato de livro: é leitura de conversa, com o sentido comum das palavras. Completa \"quem fez o quê\" (leitura): aqui são três pessoas falando, uma de cada vez. Os nomes são inventados.",
+ "aula": "quem falou o quê, numa conversa de três",
+ "livro": "QUEM FALOU O QUÊ\nNum grupo de três pessoas, cada fala tem um DONO. O nome antes dos dois-pontos é de quem está FALANDO. Os nomes dentro da fala são de quem ouve ou de quem se fala.\n\"Pina: Túlio, a porta abriu.\" Quem fala é a Pina. O Túlio só foi chamado.\nO QUE CADA SINAL MOSTRA\n- \"EU\", \"MEU\", \"MINHA\", \"FUI EU\" (yo, mi): a pessoa que fala. Troque pelo nome antes dos dois-pontos.\n- \"VOCÊ\", \"SEU\", \"VOS\", \"TU\": a pessoa com quem se fala. Procure o nome chamado na fala; se não houver, é quase sempre quem falou logo antes.\n- \"O FULANO DISSE QUE…\": quem conta é um; quem teria dito é o outro. E o outro pode corrigir na fala seguinte.\n- \"TAMBÉM\", \"CONCORDO\": junta quem fala com a opinião de alguém. Veja de quem.\n- \"EU NÃO\", \"A MÍ NO\": separa quem fala dos outros.\nO QUE OLHAR, NESTA ORDEM\n1. A pergunta quer o quê: quem DISSE, quem FEZ, quem VAI FAZER, de quem É?\n2. Ache a fala que trata disso.\n3. Olhe quem é o dono da fala e troque \"eu\", \"meu\", \"você\" pelos nomes.\n4. Leia até o fim: alguém pode corrigir, recusar ou tomar a tarefa para si. Vale o que ficou no fim.\nCOMO NÃO ERRAR\n- Quem PERGUNTA \"quem leva?\" não é quem leva. Quem PEDE não é quem faz.\n- O nome mais repetido não é, só por isso, a resposta. Às vezes ele é apenas chamado por todos.\n- Quem SUGERE o nome de alguém não decide por ele. Veja se a pessoa aceitou.\n- Se um acusa e o outro nega, procure a terceira fala: costuma ser ela que resolve.\nCASOS RESOLVIDOS\nRuth: Abra a janela, Enzo. Enzo: Está emperrada. Quico: Dê licença, eu abro.\nQuem vai abrir? A Ruth pediu, o Enzo não conseguiu. \"Eu abro\" é da fala do Quico. Resposta: Quico.\nLola: Gaspar dice que el té está frío. Gaspar: ¿Yo? Lo dijo Mirna. Mirna: Sí, está helado.\n¿Quién se quejó del té? A Lola contou, o Gaspar negou, a Mirna confirmou. Resposta: Mirna.\nTomé: Esse chapéu é seu, Alba? Alba: É do meu pai. Rui: Fica bem em você, Alba!\nQuem elogiou? O nome Alba aparece muito, mas ela só foi chamada. A fala é do Rui. Resposta: Rui.",
+ "pedido": "Leia a conversa entre três pessoas e responda à pergunta do fim.\nEm \"fala_que_mostra\": escreva em poucas palavras o que decide a resposta.\nEm \"quem_foi\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "fala_que_mostra",
+   "quem_foi",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "fala_que_mostra": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem_foi": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Hugo: Preciso de alguém que segure a escada.\nNina: Eu tenho medo de escada, Hugo.\nPaulo: Eu seguro.\nQuem precisa de ajuda?\n1) Paulo\n2) Hugo\n3) Nina",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Emilio: El perro de Fabián mordió mi zapato.\nFabián: Perdón, te compro otro.\nGisela: No es nada, Fabián, ese zapato ya tenía mil años.\n¿Quién pidió disculpas?\n1) Fabián\n2) Emilio\n3) Gisela",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Mauro: Fico com a cama de cima.\nDuda: Não é justo, você ficou da outra vez!\nLara: Deixe, Duda, eu também prefiro embaixo.\nQuem reclamou da escolha?\n1) Mauro\n2) Duda\n3) Lara",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Yamila: Pedí pizza para todos.\nAldana: Yo no como queso.\nBautista: Tranquila, Aldana, le dije a Yamila que pidiera una sin queso.\n¿Quién no come queso?\n1) Aldana\n2) Bautista\n3) Yamila",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Víctor: Yo hago las cuentas.\nWanda: ¿Y yo qué hago?\nYolanda: Vos, Wanda, atendé la puerta. Yo cocino.\n¿Quién va a atender la puerta?\n1) Wanda\n2) Yolanda\n3) Víctor",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Nilo: Sônia, você gritou?\nSônia: Eu não, foi a Kátia.\nKátia: Tinha uma aranha no meu sapato!\nQuem gritou?\n1) Nilo\n2) Kátia\n3) Sônia",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Gloria: ¿Pinto la silla de rojo?\nHéctor: De rojo no, por favor.\nIrene: Hacé lo que te guste, Gloria, es tuya.\n¿De quién es la silla?\n1) Irene\n2) Gloria\n3) Héctor",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Violeta: Me duele la cabeza.\nWalter: Es por el sol. Yo te dije que llevaras sombrero.\nXimena: Yo le ofrecí el mío y no quiso.\n¿Quién ofreció un sombrero?\n1) Violeta\n2) Ximena\n3) Walter",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Ana: ¿Quién riega el jardín hoy?\nBruno: Le toca a Celia.\nCelia: No, Bruno, yo regué ayer. Te toca a vos.\n¿Quién regó ayer?\n1) Ana\n2) Celia\n3) Bruno",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Bárbara: César, ¿te gustó el postre?\nCésar: Estaba muy dulce.\nDébora: ¡Lo hice yo, César!\n¿A quién le pareció demasiado dulce el postre?\n1) Débora\n2) Bárbara\n3) César",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Horacio: Ivana, no traje el dinero.\nIvana: Yo tampoco.\nJoel: Pago yo y después me lo devuelven.\n¿Quién avisó primero que estaba sin dinero?\n1) Ivana\n2) Horacio\n3) Joel",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Ramiro: ¿Me prestás tu paraguas, Sofía?\nSofía: Se lo di a Tadeo.\nTadeo: Y yo lo dejé en el trabajo.\n¿Quién tuvo el paraguas por último?\n1) Tadeo\n2) Ramiro\n3) Sofía",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Susana: Teo, bajá de ahí.\nTeo: Uno más, un salto más.\nVicente: Hacele caso a tu mamá, Teo.\n¿Quién es la madre de Teo?\n1) Teo\n2) Susana\n3) Vicente",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Quim: Meninas, a cerca caiu.\nAda: Foi o vento de ontem.\nFlora: Foi o boi, Ada, eu vi.\nQuem viu a cerca ser derrubada?\n1) Quim\n2) Ada\n3) Flora",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Pablo: ¿Vamos al río?\nQueta: Yo no sé nadar.\nRaúl: Yo te enseño, Queta.\n¿Quién propuso el paseo?\n1) Queta\n2) Raúl\n3) Pablo",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Valeria: Yo manejo hasta la mitad.\nZulma: Y yo la otra mitad.\nAdrián: Yo duermo atrás, avísenme al llegar.\n¿Quién no va a manejar?\n1) Zulma\n2) Adrián\n3) Valeria",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Zoe: Abel, tu hermana me contó que te mudás.\nAbel: Todavía no es seguro.\nBerta: ¡Yo te lo conté en secreto, Zoe!\n¿Quién quizá cambie de casa?\n1) Berta\n2) Zoe\n3) Abel",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Irma: Julio, tu taza está en la mesa.\nJulio: Esa es de Leticia.\nLeticia: La mía es azul. Esa es de mi abuela, no la usen.\n¿Quién creyó que la taza era de Julio?\n1) Leticia\n2) Julio\n3) Irma",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Zilda: Alguém fala espanhol aqui?\nMarcos: A Joana morou no Chile.\nJoana: Morei, mas esqueci quase tudo.\nQuem contou que a Joana morou fora?\n1) Joana\n2) Zilda\n3) Marcos",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Glória: O Samuel vai levar as crianças.\nSamuel: Eu? Combinei com o Elias que era ele!\nElias: É verdade, levo eu.\nQuem vai levar as crianças?\n1) Glória\n2) Samuel\n3) Elias",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Nair: Quem comeu o último pastel?\nTito: Não olhe para mim, Nair.\nGil: Fui eu, estava com fome.\nQuem quer saber o que houve com o pastel?\n1) Nair\n2) Gil\n3) Tito",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Diego: Traje empanadas.\nElsa: ¡Qué bien! ¿Son de verdura?\nFito: Ojalá que no, Elsa. Yo las quiero de carne.\n¿Quién trajo la comida?\n1) Elsa\n2) Fito\n3) Diego",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Vitor: Eu pago o lanche.\nLúcia: De jeito nenhum, Vitor, você pagou ontem.\nMário: Então pago eu, e não se discute.\nQuem pagou o lanche de ontem?\n1) Lúcia\n2) Vitor\n3) Mário",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Otto: A Marli falou que a sopa está fria.\nMarli: Fria, não. Falei que está sem sal.\nBento: Para mim está boa.\nQuem reclamou da falta de sal?\n1) Otto\n2) Bento\n3) Marli",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Décio: Quem me empresta uma caneta?\nRute: A minha falhou.\nAldo: Tome a minha, Décio, mas devolva!\nDe quem é a caneta que não escreve?\n1) Rute\n2) Aldo\n3) Décio",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Marta: Eu queria a parede azul.\nBreno: Eu, verde.\nLívia: Breno, verde fica lindo. Desculpe, Marta.\nQuem ficou sem apoio na escolha da cor?\n1) Marta\n2) Breno\n3) Lívia",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Carlos: La reunión es el martes.\nDelia: Yo tenía anotado el jueves.\nEma: Es el martes, Delia, Carlos tiene razón.\n¿Quién tenía mal el día?\n1) Delia\n2) Carlos\n3) Ema",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Júlio: Não vou poder ir amanhã.\nTânia: Eu aviso o professor.\nRamon: Tânia, eu falo com ele, vou passar lá hoje.\nQuem vai faltar amanhã?\n1) Júlio\n2) Tânia\n3) Ramon",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Oscar: Já posso abrir o forno?\nHelena: Espere dez minutos.\nJorge: Helena, melhor vinte, o meu sempre murcha.\nQuem aconselhou esperar mais tempo?\n1) Jorge\n2) Helena\n3) Oscar",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Edu: Vamos de trem.\nVera: Eu prefiro ônibus.\nSaulo: Concordo com o Edu, é mais bonito.\nQuem não quer ir de trem?\n1) Vera\n2) Saulo\n3) Edu",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Darío: Mi tío cocina mejor que nadie.\nElisa: Mejor que el mío, seguro.\nFausto: Porque no probaron los ñoquis de mi tío.\n¿Quién reconoce que su tío no es el mejor cocinero?\n1) Fausto\n2) Darío\n3) Elisa",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Lena: Rui, sua mãe ligou.\nRui: O que ela queria?\nZeca: Fui eu que atendi. Ela só queria saber se você chegou.\nQuem falou com a mãe do Rui?\n1) Rui\n2) Lena\n3) Zeca",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Sara: Este quadro está torto.\nLuís: Tortos estão os seus óculos, Sara.\nOlga: Ela tem razão, Luís, olhe a ponta.\nQuem acha que o quadro está reto?\n1) Sara\n2) Olga\n3) Luís",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Noel: Vou cantar no casamento.\nEva: Você, Noel? Na frente de todo mundo?\nCida: Ele canta bem, Eva. Já ouvi.\nQuem duvidou do Noel?\n1) Noel\n2) Eva\n3) Cida",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Anita: Pedro, a chave é essa?\nPedro: Não, a minha é a dourada.\nFábio: Essa é minha, obrigado, Anita.\nDe quem é a chave que a Anita mostrou?\n1) Fábio\n2) Anita\n3) Pedro",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Lidia: ¿Te acordás de nuestra maestra?\nMiguel: Claro, me ponía en el rincón.\nNélida: Por charlatán, Miguel. Yo me sentaba con vos.\n¿A quién castigaba la maestra?\n1) Nélida\n2) Lidia\n3) Miguel",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Alicia: Benito, ¿ya llegó Camila?\nBenito: No la vi.\nCamila: Estoy acá atrás hace media hora, Benito.\n¿Quién estaba esperando atrás?\n1) Camila\n2) Alicia\n3) Benito",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Rosa: Beto, você traz o gelo?\nBeto: Trago. Dora, e os copos?\nDora: Já estão no carro.\nQuem vai trazer o gelo?\n1) Rosa\n2) Beto\n3) Dora",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Paula: Diga ao Renato que o almoço saiu.\nVítor: Renato, a Paula está chamando!\nRenato: Já ouvi, já vou.\nQuem levou o recado?\n1) Renato\n2) Vítor\n3) Paula",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Mateo: Quedé tercero en la carrera.\nNora: ¡Bravo! Yo llegué última.\nOmar: Al menos corriste, Nora. Yo me quedé mirando.\n¿Quién corrió y terminó en el último lugar?\n1) Nora\n2) Omar\n3) Mateo",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Ivone: O Tadeu quer vender a rede.\nTadeu: Quero trocar, não vender.\nCarla: Eu troco pelo meu banco!\nQuem entendeu errado o que o Tadeu queria?\n1) Carla\n2) Ivone\n3) Tadeu",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Caio: O filme é às oito ou às nove?\nLia: Às nove, Ivo me disse.\nIvo: Eu disse às oito, Lia!\nQuem achava que o filme era às nove?\n1) Caio\n2) Ivo\n3) Lia",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Sergio: Teresa, ¿te ayudo con la valija?\nTeresa: Gracias, puedo sola.\nÚrsula: ¡A mí ayudame, Sergio, pesa una tonelada!\n¿Quién no aceptó la ayuda?\n1) Úrsula\n2) Teresa\n3) Sergio",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Ester: Que cachorro lindo, Raul!\nRaul: É da Mila, eu só passeio com ele.\nMila: E ele adora o Raul.\nDe quem é o cachorro?\n1) Mila\n2) Raul\n3) Ester",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Silvia: Tomás, ¿vos rompiste el jarrón?\nTomás: Fue la pelota de Uriel.\nUriel: La pelota es mía, pero la pateó Tomás.\n¿De quién es la pelota?\n1) Tomás\n2) Uriel\n3) Silvia",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Norma: Hoy cumplo cuarenta.\nOsvaldo: ¡Felicidades! Yo los cumplo en mayo.\nPatricia: Yo ya pasé los cincuenta, disfruten.\n¿Quién es la mayor de los tres?\n1) Patricia\n2) Osvaldo\n3) Norma",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Beatriz: Sílvio, quantos ovos vão no bolo?\nSílvio: A receita é da Neusa.\nNeusa: Três. Mas o forno do Sílvio queima tudo.\nQuem perguntou dos ovos?\n1) Sílvio\n2) Neusa\n3) Beatriz",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Félix: ¿Alguien tiene frío?\nGreta: Yo estoy bien.\nHomero: Yo estoy temblando, Félix. Cerrá la ventana.\n¿Quién pidió que cerraran la ventana?\n1) Greta\n2) Homero\n3) Félix",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Joaquín: El gato está arriba del árbol.\nKarina: Llamemos a los bomberos.\nLucio: Esperá, Karina. Baja solo cuando tiene hambre.\n¿Quién propuso pedir ayuda?\n1) Karina\n2) Lucio\n3) Joaquín",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Alda: Meu voo atrasou, chego às dez.\nDavi: Eu busco você.\nIara: Davi, seu carro está na oficina! Deixe que eu vou.\nQuem está com o carro na oficina?\n1) Alda\n2) Davi\n3) Iara",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Ciro: Eu lavo e o Nando enxuga.\nNando: Hoje não posso.\nBia: Então enxugo eu.\nQuem vai enxugar a louça?\n1) Ciro\n2) Bia\n3) Nando",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Téo: A Rita disse que vai chover.\nRita: Ouvi no rádio.\nJoel: Eu não acredito em rádio, vou estender a roupa.\nQuem ouviu a notícia no rádio?\n1) Joel\n2) Téo\n3) Rita",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Célia: Jonas, a Tina já sabe da festa?\nJonas: Não contei nada.\nTina: Que festa? Agora eu quero saber!\nQuem não sabia da festa?\n1) Tina\n2) Jonas\n3) Célia",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Gina: Hernán, ¿me pasás la escoba?\nHernán: La tiene Inés.\nInés: Tomá, Gina, ya terminé.\n¿Quién quería la escoba?\n1) Gina\n2) Hernán\n3) Inés",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Pilar: Le pedí a Quique que comprara pilas.\nQuique: Y yo se lo pedí a Rita.\nRita: Acá están, son cuatro.\n¿Quién fue la primera persona que pidió las pilas?\n1) Rita\n2) Quique\n3) Pilar",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Rosane: Passei! Passei na prova!\nIgor: Parabéns! E você, Clara?\nClara: Ainda não vi a lista, Igor.\nQuem deu os parabéns?\n1) Rosane\n2) Clara\n3) Igor",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Olegario: Yo digo que ganan los verdes.\nPerla: Yo también.\nRogelio: Van a perder, y me voy a reír de los dos.\n¿Quién cree que los verdes no ganan?\n1) Perla\n2) Olegario\n3) Rogelio",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  },
+  {
+   "frase": "Mora: Néstor dice que la obra es aburrida.\nNéstor: Dije que es larga, Mora.\nOlivia: A mí me encantó.\n¿A quién le gustó mucho la obra?\n1) Néstor\n2) Olivia\n3) Mora",
+   "gabarito": {
+    "quem_foi": "2"
+   }
+  },
+  {
+   "frase": "Vânia: Alguém viu minha agulha?\nDirceu: Pergunte ao Leo.\nLeo: Eu guardei na caixinha, para ninguém se furar.\nQuem perdeu a agulha?\n1) Vânia\n2) Dirceu\n3) Leo",
+   "gabarito": {
+    "quem_foi": "1"
+   }
+  },
+  {
+   "frase": "Jaime: Laura, decile a Manuel que apague la radio.\nLaura: Manuel, apagá la radio.\nManuel: ¡Si la prendió Jaime!\n¿Quién prendió la radio, según Manuel?\n1) Manuel\n2) Laura\n3) Jaime",
+   "gabarito": {
+    "quem_foi": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 414
+}

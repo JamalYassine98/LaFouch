@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet. Todas as tabelas são inventadas para a aula; nenhum número é da loja. Cada resposta foi calculada por programa a partir da própria tabela.",
+ "aula": "ler uma tabela pequena",
+ "livro": "LER UMA TABELA PEQUENA\nUma tabela guarda informação em linhas e colunas. Aqui, cada linha do texto é uma linha da tabela, e o risco em pé \"|\" separa as colunas.\n- A PRIMEIRA LINHA é o título das colunas: diz o que cada número ou palavra quer dizer.\n- CADA LINHA DEPOIS fala de uma coisa só. O nome dela vem no começo.\n- Para ler uma casa, cruze: ache a linha da coisa e ande até a coluna pedida.\nO EXEMPLO DO LIVRO\nBarco | lugares | motor\nGarça | 12 | sim\nTainha | 30 | não\nSiri | 8 | sim\n\"12\" está na linha da Garça e na coluna \"lugares\": a Garça leva 12 pessoas.\nO QUE OLHAR, NESTA ORDEM\n1. O que a pergunta quer: um NOME, um NÚMERO da tabela, ou QUANTOS são?\n2. Que COLUNA fala disso? Leia os títulos. Se nenhuma coluna fala, ou se falta a linha, a tabela não diz.\n3. Há uma CONDIÇÃO (\"dos que têm motor\", \"pelo menos 10 lugares\")? Primeiro risque as linhas que não cumprem. Só depois compare.\n4. Compare os números da coluna certa, um por um, até a última linha.\nCOMO NÃO ERRAR\n- COLUNA TROCADA é o erro mais comum. \"Mais lugares\" se olha em \"lugares\", e não em outra coluna de números.\n- O MAIOR DE TODOS pode não cumprir a condição. Entre os barcos com motor, o maior é a Garça, e não a Tainha, que não tem motor.\n- DUAS CONDIÇÕES: a linha tem de cumprir as duas ao mesmo tempo.\n- QUANTOS: conte as linhas que servem, sem contar a linha dos títulos.\n- MAIS CEDO é a hora menor; mais tarde é a hora maior.\n- A TABELA NÃO DIZ: não complete com o que parece provável. O barco maior não é por força o mais rápido. Se não há coluna de velocidade, a tabela não diz. Em espanhol, \"la tabla no lo dice\". Mas olhe todas as colunas antes de escolher essa opção.\nCASOS RESOLVIDOS (com a tabela dos barcos)\n\"Preciso levar 10 pessoas num barco com motor. Qual?\" Com motor: Garça e Siri. Com 10 lugares ou mais: só a Garça. Garça.\n\"¿Cuántos barcos tienen motor?\" Coluna \"motor\": sim, não, sim. São 2.\n\"Qual barco é o mais antigo?\" Nenhuma coluna fala de idade. A tabela não diz.",
+ "pedido": "Olhando só a tabela, qual das três opções responde à pergunta?\nEm \"linha_e_coluna\": escreva em poucas palavras o que decide a resposta.\nEm \"na_tabela\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "linha_e_coluna",
+   "na_tabela",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "linha_e_coluna": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "na_tabela": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Vuelo | hora | puerta\nQuito | 9:40 | 7\nBogotá | 11:05 | 3\nSantiago | 12:30 | 5\nLima | 10:15 | 3\n¿Qué vuelo sale primero?\n1) Lima\n2) Bogotá\n3) Quito",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Botella | litros | color\nmediana | 2 | azul\ngrande | 5 | verde\nbidón | 20 | blanco\nchica | 1 | verde\n¿De qué color es la botella de dos litros?\n1) azul\n2) verde\n3) la tabla no lo dice",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Planta | altura em cm | água\nSamambaia | 40 | todo dia\nCacto | 15 | uma vez por mês\nHortelã | 25 | todo dia\nJiboia | 60 | uma vez por semana\nQual planta pede água menos vezes?\n1) Jiboia\n2) Hortelã\n3) Cacto",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Película | sala | empieza\nEl faro | 1 | 18:00\nLa isla | 2 | 19:30\nDos trenes | 1 | 20:15\nEl puente | 3 | 17:45\n¿En qué sala dan La isla?\n1) la tabla no lo dice\n2) sala 1\n3) sala 2",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Vuelo | hora | puerta\nQuito | 9:40 | 7\nBogotá | 11:05 | 3\nSantiago | 12:30 | 5\nLima | 10:15 | 3\n¿De qué puerta sale el vuelo a Santiago?\n1) la tabla no lo dice\n2) puerta 5\n3) puerta 3",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Perro | edad | peso en kg\nToby | 3 | 12\nLuna | 9 | 7\nRocky | 5 | 30\nMota | 1 | 4\n¿Qué perro pesa más?\n1) Toby\n2) Luna\n3) Rocky",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Sala | cadeiras | projetor\nbranca | 20 | sim\ncinza | 50 | não\nazul | 30 | sim\nverde | 45 | não\nQual sala tem mais cadeiras?\n1) verde\n2) a tabela não diz\n3) cinza",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Livro | páginas | está com\nContos | 120 | Rute\nViagens | 310 | ninguém\nJardins | 95 | Ivo\nEstrelas | 210 | ninguém\nQue livro está com o Ivo?\n1) a tabela não diz\n2) Contos\n3) Jardins",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Mes | visitas | ventas\nfebrero | 250 | 35\nmarzo | 410 | 28\nabril | 180 | 15\nenero | 300 | 20\n¿En qué mes hubo menos visitas?\n1) enero\n2) abril\n3) febrero",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Trilha | distância em km | dificuldade\nLagoa | 8 | fácil\nGruta | 4 | fácil\nCachoeira | 6 | média\nMirante | 3 | difícil\nDas trilhas fáceis, qual é a mais curta?\n1) Mirante\n2) Lagoa\n3) Gruta",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Dia | chuva em mm | máxima em graus\nsegunda | 0 | 31\nterça | 12 | 27\nquarta | 30 | 22\nquinta | 0 | 29\nEntre os dias sem chuva, qual foi o mais quente?\n1) quinta\n2) terça\n3) segunda",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Produto | na prateleira | vendidos\nBoné | 10 | 25\nCinto | 32 | 8\nLuva | 5 | 14\nMeia | 18 | 40\nQual produto é o mais caro?\n1) Cinto\n2) a tabela não diz\n3) Meia",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Pessoa | idade | bairro\nAbel | 34 | Centro\nCora | 28 | Porto\nDavi | 41 | Centro\nElis | 19 | Centro\nQuem é a pessoa mais nova?\n1) Abel\n2) Elis\n3) Cora",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Pessoa | idade | bairro\nAbel | 34 | Centro\nCora | 28 | Porto\nDavi | 41 | Centro\nElis | 19 | Centro\nQuantas pessoas moram no Centro?\n1) 1 pessoa\n2) 2 pessoas\n3) 3 pessoas",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Sala | cadeiras | projetor\nbranca | 20 | sim\ncinza | 50 | não\nazul | 30 | sim\nverde | 45 | não\nQuantas cadeiras há na sala verde?\n1) 45\n2) 20\n3) 30",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Planta | altura em cm | água\nSamambaia | 40 | todo dia\nCacto | 15 | uma vez por mês\nHortelã | 25 | todo dia\nJiboia | 60 | uma vez por semana\nQuantas plantas passam de 20 cm?\n1) 3 plantas\n2) 2 plantas\n3) 1 planta",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Planta | altura em cm | água\nSamambaia | 40 | todo dia\nCacto | 15 | uma vez por mês\nHortelã | 25 | todo dia\nJiboia | 60 | uma vez por semana\nQual é a planta mais alta?\n1) a tabela não diz\n2) Jiboia\n3) Samambaia",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Voluntário | manhã | tarde\nHugo | sim | não\nÍris | sim | sim\nJoca | não | sim\nLena | não | não\nQuem não pode vir em nenhum dos dois horários?\n1) Hugo\n2) Lena\n3) Joca",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Tarefa | quem faz | situação\nPintar a porta | Nilo | pronta\nTrocar o vidro | Sara | atrasada\nLimpar a calha | Nilo | em andamento\nMedir a sala | Tom | pronta\nQuem trabalhou mais horas?\n1) Nilo\n2) Tom\n3) a tabela não diz",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Huerta de | tomates | lechugas\nMarina | 40 | 12\nIgnacio | 25 | 30\nSonia | 10 | 50\nLucho | 33 | 8\n¿Quién cosechó más de 20 tomates y también más de 20 lechugas?\n1) Marina\n2) Sonia\n3) Ignacio",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Postre | precio | porciones\nFlan | 9000 | 4\nBudín | 12000 | 8\nGelatina | 6000 | 6\nTarta | 20000 | 10\nSomos siete y queremos una porción cada uno, de un solo postre. ¿Cuál es el más barato que alcanza?\n1) Tarta\n2) Budín\n3) Gelatina",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Alumno | lengua | matemática\nCirila | 7 | 7\nDarío | 9 | 4\nAdela | 8 | 6\nBautista | 5 | 9\n¿Quién sacó la mejor nota en historia?\n1) Darío\n2) la tabla no lo dice\n3) Bautista",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Invitado | ¿viene? | trae\nBerta | sí | pan\nCamilo | no | nada\nElena | sí | jugo\nGonzalo | no contestó | hielo\n¿Cuántos ya dijeron que vienen?\n1) 2 invitados\n2) 1 invitado\n3) 3 invitados",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Livro | páginas | está com\nContos | 120 | Rute\nViagens | 310 | ninguém\nJardins | 95 | Ivo\nEstrelas | 210 | ninguém\nDos livros que não estão emprestados, qual tem menos páginas?\n1) Viagens\n2) Estrelas\n3) Jardins",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Postre | precio | porciones\nFlan | 9000 | 4\nBudín | 12000 | 8\nGelatina | 6000 | 6\nTarta | 20000 | 10\n¿Cuántas porciones trae la tarta?\n1) 10\n2) 6\n3) 8",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Tarefa | quem faz | situação\nPintar a porta | Nilo | pronta\nTrocar o vidro | Sara | atrasada\nLimpar a calha | Nilo | em andamento\nMedir a sala | Tom | pronta\nQuantas tarefas são do Nilo?\n1) 2 tarefas\n2) 3 tarefas\n3) 4 tarefas",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Livro | páginas | está com\nContos | 120 | Rute\nViagens | 310 | ninguém\nJardins | 95 | Ivo\nEstrelas | 210 | ninguém\nQuantos livros estão emprestados?\n1) 2 livros\n2) 4 livros\n3) 3 livros",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Receita | ovos | minutos\nPanqueca | 2 | 20\nOmelete | 3 | 10\nTorta | 1 | 45\nPudim | 4 | 60\nTenho só 2 ovos e 30 minutos. O que dá para fazer?\n1) Panqueca\n2) Torta\n3) Omelete",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Mes | visitas | ventas\nfebrero | 250 | 35\nmarzo | 410 | 28\nabril | 180 | 15\nenero | 300 | 20\n¿En qué mes hubo más ventas?\n1) febrero\n2) marzo\n3) enero",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Ônibus | sai | chega\nlinha B | 7:20 | 7:45\nlinha C | 7:30 | 8:20\nlinha A | 7:00 | 7:50\nQual é a passagem mais barata?\n1) linha B\n2) linha A\n3) a tabela não diz",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Trilha | distância em km | dificuldade\nLagoa | 8 | fácil\nGruta | 4 | fácil\nCachoeira | 6 | média\nMirante | 3 | difícil\nQual das trilhas é a mais comprida?\n1) a tabela não diz\n2) Lagoa\n3) Cachoeira",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Trilha | distância em km | dificuldade\nLagoa | 8 | fácil\nGruta | 4 | fácil\nCachoeira | 6 | média\nMirante | 3 | difícil\nQuantos quilômetros tem a trilha difícil?\n1) 3 km\n2) 6 km\n3) 4 km",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Cancha | lunes | martes\neste | libre | libre\noeste | ocupada | ocupada\nnorte | libre | ocupada\nsur | ocupada | libre\n¿Qué cancha está libre los dos días?\n1) norte\n2) este\n3) la tabla no lo dice",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Perro | edad | peso en kg\nToby | 3 | 12\nLuna | 9 | 7\nRocky | 5 | 30\nMota | 1 | 4\n¿Qué perro come más?\n1) la tabla no lo dice\n2) Rocky\n3) Toby",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Botella | litros | color\nmediana | 2 | azul\ngrande | 5 | verde\nbidón | 20 | blanco\nchica | 1 | verde\n¿Cuántas botellas llevan menos de seis litros?\n1) 1 botella\n2) 3 botellas\n3) 2 botellas",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Sala | cadeiras | projetor\nbranca | 20 | sim\ncinza | 50 | não\nazul | 30 | sim\nverde | 45 | não\nPreciso de projetor e de pelo menos 25 cadeiras. Que sala serve?\n1) cinza\n2) azul\n3) branca",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Voluntário | manhã | tarde\nHugo | sim | não\nÍris | sim | sim\nJoca | não | sim\nLena | não | não\nQuem pode vir de manhã e também de tarde?\n1) Joca\n2) Hugo\n3) Íris",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Alumno | lengua | matemática\nCirila | 7 | 7\nDarío | 9 | 4\nAdela | 8 | 6\nBautista | 5 | 9\n¿Quién sacó la misma nota en las dos materias?\n1) Adela\n2) Bautista\n3) Cirila",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Ônibus | sai | chega\nlinha B | 7:20 | 7:45\nlinha C | 7:30 | 8:20\nlinha A | 7:00 | 7:50\nQual linha chega primeiro?\n1) linha B\n2) a tabela não diz\n3) linha A",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Invitado | ¿viene? | trae\nBerta | sí | pan\nCamilo | no | nada\nElena | sí | jugo\nGonzalo | no contestó | hielo\n¿Quién avisó que no viene?\n1) Elena\n2) Gonzalo\n3) Camilo",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Pieza | largo en cm | material\ntubo | 20 | hierro\nregla | 30 | madera\nbarra | 50 | hierro\nlistón | 45 | madera\n¿Cuál es la pieza más pesada?\n1) la tabla no lo dice\n2) barra\n3) listón",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Produto | na prateleira | vendidos\nBoné | 10 | 25\nCinto | 32 | 8\nLuva | 5 | 14\nMeia | 18 | 40\nQual foi o produto mais vendido?\n1) Meia\n2) Cinto\n3) Boné",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Pieza | largo en cm | material\ntubo | 20 | hierro\nregla | 30 | madera\nbarra | 50 | hierro\nlistón | 45 | madera\n¿Cuál es la pieza más corta de todas?\n1) la tabla no lo dice\n2) tubo\n3) regla",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Invitado | ¿viene? | trae\nBerta | sí | pan\nCamilo | no | nada\nElena | sí | jugo\nGonzalo | no contestó | hielo\n¿Quién va a llegar primero?\n1) Elena\n2) la tabla no lo dice\n3) Berta",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Voluntário | manhã | tarde\nHugo | sim | não\nÍris | sim | sim\nJoca | não | sim\nLena | não | não\nQuantos podem vir em pelo menos um horário?\n1) 3 pessoas\n2) 4 pessoas\n3) 2 pessoas",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Película | sala | empieza\nEl faro | 1 | 18:00\nLa isla | 2 | 19:30\nDos trenes | 1 | 20:15\nEl puente | 3 | 17:45\nLlego a las 19:00 y solo quiero ir a la sala 1. ¿Cuál puedo ver desde el principio?\n1) Dos trenes\n2) La isla\n3) El faro",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Dia | chuva em mm | máxima em graus\nsegunda | 0 | 31\nterça | 12 | 27\nquarta | 30 | 22\nquinta | 0 | 29\nEm que dia ventou mais?\n1) terça\n2) a tabela não diz\n3) quarta",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Pieza | largo en cm | material\ntubo | 20 | hierro\nregla | 30 | madera\nbarra | 50 | hierro\nlistón | 45 | madera\nDe las piezas de madera, ¿cuál es la más larga?\n1) barra\n2) regla\n3) listón",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Pessoa | idade | bairro\nAbel | 34 | Centro\nCora | 28 | Porto\nDavi | 41 | Centro\nElis | 19 | Centro\nEm que bairro mora a Cora?\n1) Porto\n2) Centro\n3) a tabela não diz",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Ônibus | sai | chega\nlinha B | 7:20 | 7:45\nlinha C | 7:30 | 8:20\nlinha A | 7:00 | 7:50\nA que horas sai a linha C?\n1) 7:20\n2) 7:30\n3) 8:20",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Produto | na prateleira | vendidos\nBoné | 10 | 25\nCinto | 32 | 8\nLuva | 5 | 14\nMeia | 18 | 40\nDe qual produto sobraram menos unidades na prateleira?\n1) Cinto\n2) Boné\n3) Luva",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Huerta de | tomates | lechugas\nMarina | 40 | 12\nIgnacio | 25 | 30\nSonia | 10 | 50\nLucho | 33 | 8\n¿Quién cosechó más lechugas?\n1) Sonia\n2) Marina\n3) Ignacio",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Receita | ovos | minutos\nPanqueca | 2 | 20\nOmelete | 3 | 10\nTorta | 1 | 45\nPudim | 4 | 60\nQual receita fica pronta mais rápido?\n1) Torta\n2) Omelete\n3) Panqueca",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Huerta de | tomates | lechugas\nMarina | 40 | 12\nIgnacio | 25 | 30\nSonia | 10 | 50\nLucho | 33 | 8\n¿Cuántos tomates cosechó Ignacio?\n1) 30\n2) 25\n3) la tabla no lo dice",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Tarefa | quem faz | situação\nPintar a porta | Nilo | pronta\nTrocar o vidro | Sara | atrasada\nLimpar a calha | Nilo | em andamento\nMedir a sala | Tom | pronta\nQuem está com uma tarefa atrasada?\n1) a tabela não diz\n2) Sara\n3) Nilo",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Botella | litros | color\nmediana | 2 | azul\ngrande | 5 | verde\nbidón | 20 | blanco\nchica | 1 | verde\nDe las botellas verdes, ¿en cuál entra más?\n1) chica\n2) bidón\n3) grande",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Mes | visitas | ventas\nfebrero | 250 | 35\nmarzo | 410 | 28\nabril | 180 | 15\nenero | 300 | 20\n¿Cuántas ventas hubo en mayo?\n1) 15\n2) 28\n3) la tabla no lo dice",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Vuelo | hora | puerta\nQuito | 9:40 | 7\nBogotá | 11:05 | 3\nSantiago | 12:30 | 5\nLima | 10:15 | 3\n¿Cuántos vuelos salen de la puerta 3?\n1) 2 vuelos\n2) 3 vuelos\n3) 4 vuelos",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Postre | precio | porciones\nFlan | 9000 | 4\nBudín | 12000 | 8\nGelatina | 6000 | 6\nTarta | 20000 | 10\n¿Qué postre es el más barato?\n1) Flan\n2) la tabla no lo dice\n3) Gelatina",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Película | sala | empieza\nEl faro | 1 | 18:00\nLa isla | 2 | 19:30\nDos trenes | 1 | 20:15\nEl puente | 3 | 17:45\n¿Qué película empieza más temprano?\n1) La isla\n2) El puente\n3) El faro",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Dia | chuva em mm | máxima em graus\nsegunda | 0 | 31\nterça | 12 | 27\nquarta | 30 | 22\nquinta | 0 | 29\nEm que dia choveu mais?\n1) quarta\n2) segunda\n3) terça",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Cancha | lunes | martes\neste | libre | libre\noeste | ocupada | ocupada\nnorte | libre | ocupada\nsur | ocupada | libre\n¿Cuántas canchas están ocupadas los dos días?\n1) 1 cancha\n2) 3 canchas\n3) 2 canchas",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  },
+  {
+   "frase": "Cancha | lunes | martes\neste | libre | libre\noeste | ocupada | ocupada\nnorte | libre | ocupada\nsur | ocupada | libre\n¿Qué cancha está libre solamente el martes?\n1) este\n2) norte\n3) sur",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Perro | edad | peso en kg\nToby | 3 | 12\nLuna | 9 | 7\nRocky | 5 | 30\nMota | 1 | 4\n¿Cuál es el perro más viejo?\n1) la tabla no lo dice\n2) Luna\n3) Rocky",
+   "gabarito": {
+    "na_tabela": "2"
+   }
+  },
+  {
+   "frase": "Receita | ovos | minutos\nPanqueca | 2 | 20\nOmelete | 3 | 10\nTorta | 1 | 45\nPudim | 4 | 60\nQual receita leva mais açúcar?\n1) Pudim\n2) Torta\n3) a tabela não diz",
+   "gabarito": {
+    "na_tabela": "3"
+   }
+  },
+  {
+   "frase": "Alumno | lengua | matemática\nCirila | 7 | 7\nDarío | 9 | 4\nAdela | 8 | 6\nBautista | 5 | 9\n¿Quién tiene la nota más alta en matemática?\n1) Bautista\n2) Darío\n3) Adela",
+   "gabarito": {
+    "na_tabela": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 384
+}

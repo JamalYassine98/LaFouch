@@ -1,0 +1,471 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet. Aqui \"alguns\" quer dizer uma parte (pelo menos um sim e pelo menos um não); em lógica pura \"alguns\" pode incluir todos, e o livro avisa qual sentido usa.",
+ "aula": "todos, alguns, nenhum",
+ "livro": "TODOS, ALGUNS, NENHUM\nUm texto fala de um grupo. Depois vem uma parte para você contar: \"xícaras lascadas\", \"portas trancadas\". A pergunta é: quantas coisas do grupo são assim?\n- TODOS: são assim todas, sem faltar uma. \"Conferi as três portas, e as três estavam trancadas.\"\n- ALGUNS: uma parte é e outra parte não é. Vale para uma só, para a metade e para quase todas. \"Uma das vinte xícaras está lascada\": alguns.\n- NENHUM: são zero. \"As vinte xícaras estão perfeitas\": xícaras lascadas, nenhum.\nA opção é sempre escrita \"todos\", \"alguns\" ou \"nenhum\", mesmo que o grupo seja feminino ou o texto esteja em espanhol.\nO QUE OLHAR, NESTA ORDEM\n1. Leia bem o que está escrito depois de \"Conte\". É isso que você conta, e não a primeira palavra do texto.\n2. O texto deixa alguma coisa do grupo DE FORA? Se não deixa, a resposta é \"todos\".\n3. O texto deixa TUDO de fora? A resposta é \"nenhum\".\n4. Um pouco para cada lado? \"Alguns\".\nCOMO NÃO ERRAR\n- A PALAVRA DO TEXTO PODE ENGANAR. \"Todas as portas estão trancadas\", e é para contar \"portas destrancadas\": a resposta é nenhum.\n- NENHUM + SEM = TODOS. \"Nenhuma xícara está sem pires\": cada uma tem o seu. A falta da falta é um sim. Em espanhol também: \"no hay taza que no tenga plato\" é todas com prato. Mas \"não veio nenhum\" e \"no vino ninguno\" são um não só, dito com força: nenhum.\n- QUASE nunca é tudo. \"Quase todos\" deixa alguém de fora: alguns. \"Quase nenhum\" deixa um ou outro dentro: alguns. Em espanhol, \"casi todos\" e \"casi ninguno\".\n- MENOS, TIRANDO, EXCETO, SALVO: se alguém ficou de fora, já não são todos. É alguns.\n- SÓ, ÚNICAMENTE: \"o cofre só tem moedas\" quer dizer que tudo o que está lá é moeda (todos), e que notas não há (nenhum). Já \"só duas das cinco portas abrem\" é uma parte: alguns.\n- CADA, QUALQUER, INTEIRO, SEM EXCEÇÃO: são jeitos de dizer todos.\n- COM NÚMEROS, compare a parte com o total. Se são iguais, todos. Se a parte é menor, alguns. Se é zero, nenhum. Quando o texto divide o grupo em dois, some as partes.\nCASOS RESOLVIDOS\n\"Das vinte xícaras, dezenove têm pires. Conte: xícaras com pires.\" Falta uma. Alguns.\n\"No hay taza sin asa. Conte: tazas con asa.\" Nenhuma sem: cada uma tem. Todos.\n\"As portas são cinco: três de ferro e duas de vidro. Conte: portas de madeira.\" Três mais duas já são as cinco. De madeira, zero. Nenhum.\n\"O coral inteiro cantou, exceto a Rute. Conte: cantores do coral que cantaram.\" A Rute ficou de fora. Alguns.",
+ "pedido": "Do grupo de que o texto fala, quantos são como diz a linha \"Conte\": todos, alguns ou nenhum?\nEm \"quem_fica_de_fora\": escreva em poucas palavras o que decide a resposta.\nEm \"quantos_sao\": escreva UMA destas opções, igual está aqui: todos · alguns · nenhum.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quem_fica_de_fora",
+   "quantos_sao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quem_fica_de_fora": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quantos_sao": {
+    "type": "string",
+    "enum": [
+     "todos",
+     "alguns",
+     "nenhum"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "De mis cuatro tíos, tres viven en Luque y el otro vive en Areguá.\nConte: tíos que viven en Encarnación",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Los nueve lápices están sin punta.\nConte: lápices con punta",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Pregunté uno por uno a los diez del curso si tenían hermanos, y los diez dijeron la verdad: que no.\nConte: alumnos del curso con hermanos",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "O pomar só tem laranjeiras.\nConte: árvores do pomar que são laranjeiras",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Los primos de Delfina, del mayor al menor, hablan guaraní.\nConte: primos que hablan guaraní",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Nenhum convidado ficou sem cadeira.\nConte: convidados com cadeira",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "En la caja hay diez tornillos. Los oxidados son diez.\nConte: tornillos oxidados",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "No todos los panes salieron quemados: cuatro sí y ocho no.\nConte: panes quemados",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Lavei cinco camisas. Três já secaram, as outras ainda estão molhadas.\nConte: camisas secas",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Na prateleira há seis canecas. Contei as azuis: seis.\nConte: canecas azuis",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Tenho quatro casacos: dois pretos e dois cinza.\nConte: casacos vermelhos",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Das dez luzes do palco, acenderam nove. A décima falhou.\nConte: luzes acesas",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "El equipo completo viajó, salvo dos jugadores lesionados.\nConte: jugadores que viajaron",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Dos nove bilhetes, vendemos quatro de manhã e cinco à tarde.\nConte: bilhetes vendidos",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Todas as bananas do cacho ainda estão verdes.\nConte: bananas maduras",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Una parte de los invitados llegó en bus y la otra parte vino a pie.\nConte: invitados que llegaron en bus",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Abri as oito cartas e as oito eram contas. Eu esperava um convite.\nConte: cartas que eram convite",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Não há uma só janela da casa sem tela.\nConte: janelas com tela",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Ningún vecino faltó a la reunión.\nConte: vecinos que fueron a la reunión",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Todas as salas do segundo andar estão sem luz.\nConte: salas do segundo andar com luz",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Qualquer aluno desta escola tem a carteirinha.\nConte: alunos com carteirinha",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Plantamos veinte semillas y brotaron las veinte.\nConte: semillas que brotaron",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Jamás un perro de Iris mordió a alguien.\nConte: perros de Iris que mordieron",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Cada botella del cajón está vacía.\nConte: botellas con agua",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Não existe gaveta neste armário que não tenha chave.\nConte: gavetas com chave",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "O time inteiro treinou, menos o goleiro.\nConte: jogadores que treinaram",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Había siete empanadas. Mateo comió tres y su papá comió las otras cuatro.\nConte: empanadas comidas",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Revisé las cuatro ruedas buscando una floja, y no encontré ninguna: están firmes.\nConte: ruedas firmes",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Seis de las siete puertas estaban cerradas con llave, y la otra no.\nConte: puertas cerradas con llave",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Todos los zapatos de la vidriera son de cuero negro.\nConte: zapatos blancos en la vidriera",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Este estante tiene únicamente novelas.\nConte: libros del estante que son novelas",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "No vino ni uno de los músicos.\nConte: músicos que vinieron",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "A maioria dos quartos tem varanda, e os do fundo não têm.\nConte: quartos com varanda",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Cada um dos cinco pneus está vazio.\nConte: pneus cheios",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Não apareceu um só cliente durante o temporal.\nConte: clientes que vieram durante o temporal",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Ni un solo pasajero llevaba valija.\nConte: pasajeros con valija",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Solo Norma y Teo, de los ocho del grupo, saben manejar.\nConte: personas del grupo que saben manejar",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Nem todo mundo do ônibus desceu na praça, mas vários desceram.\nConte: passageiros que desceram na praça",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Entre las cartas de hoy hay una sola que viene de otro país; el resto es de acá.\nConte: cartas que vienen de otro país",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "No hay cuarto en este hotel que no tenga ventana.\nConte: cuartos con ventana",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "La mitad de las velas se apagó con el viento.\nConte: velas apagadas",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Todo el que entra al taller se pone casco.\nConte: personas del taller con casco",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Nunca um aluno meu chegou atrasado.\nConte: alunos meus que já chegaram atrasados",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "De los quince cuadernos, catorce son nuevos y uno es usado.\nConte: cuadernos nuevos",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Un tercio de los asientos del teatro está reservado y lo demás está libre.\nConte: asientos reservados",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Quase todos os vizinhos assinaram a lista.\nConte: vizinhos que assinaram",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Casi todas las tazas tienen el borde dorado; dos no lo tienen.\nConte: tazas con borde dorado",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Todas las tiendas del pasillo cerraron a las seis, y son las siete.\nConte: tiendas del pasillo abiertas a las siete",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A turma toda esqueceu a tarefa em casa.\nConte: alunos que trouxeram a tarefa",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Casi ningún local de la cuadra abrió hoy: apenas la farmacia.\nConte: locales que abrieron hoy",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Dos doze ovos da caixa, onze estão inteiros.\nConte: ovos inteiros",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Quase nenhum aluno acertou a última questão: foram dois.\nConte: alunos que acertaram a última",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Los tres hermanos usan lentes: Aldo, Pía y también Rocco.\nConte: hermanos que usan lentes",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Das sete torneiras, as sete estão secas.\nConte: torneiras com água",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "No quedó ni un plato sin lavar.\nConte: platos lavados",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Tirando a Lúcia, que é vegetariana, o pessoal da mesa comeu carne.\nConte: pessoas da mesa que comeram carne",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Hay gatos blancos y gatos negros en el patio de Emma.\nConte: gatos negros",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Nem o Ciro, nem a Dalva, nem o Edson, que são os três sócios, foram à reunião.\nConte: sócios que foram à reunião",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "A família inteira do Breno sabe nadar.\nConte: pessoas da família que sabem nadar",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Só entram adultos nesta piscina, e a regra foi cumprida.\nConte: crianças na piscina",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Procurei uma lâmpada queimada no corredor e não achei: estão as cinco acesas.\nConte: lâmpadas acesas",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Cada criança da turma levou uma fruta para o passeio.\nConte: crianças que levaram fruta",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Las seis manzanas de la canasta tienen gusanos.\nConte: manzanas sin gusanos",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Quem veio ao ensaio trouxe o caderno, sem exceção.\nConte: pessoas do ensaio com caderno",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "El grupo entero se quedó en casa el sábado.\nConte: personas del grupo que salieron el sábado",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Se rompieron los doce vasos del juego.\nConte: vasos sanos",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Os onze ingressos já têm dono.\nConte: ingressos ainda livres",
+   "gabarito": {
+    "quantos_sao": "nenhum"
+   }
+  },
+  {
+   "frase": "Cada uno de los corredores recibió agua.\nConte: corredores que recibieron agua",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Há bancos ocupados e bancos livres na praça.\nConte: bancos ocupados",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Metade das plantas do vaso secou.\nConte: plantas secas",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  },
+  {
+   "frase": "Comprei oito pilhas e testei as oito. Nenhuma falhou.\nConte: pilhas que funcionam",
+   "gabarito": {
+    "quantos_sao": "todos"
+   }
+  },
+  {
+   "frase": "Só uma das nove cadeiras está quebrada.\nConte: cadeiras quebradas",
+   "gabarito": {
+    "quantos_sao": "alguns"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 382
+}

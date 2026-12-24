@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet. Um programa resolveu cada problema testando todas as combinações: sempre sobra uma só resposta.",
+ "aula": "quem é quem: três pessoas e as dicas",
+ "livro": "QUEM É QUEM\nHá três pessoas (ou três coisas) e três lugares para encaixar. Cada uma fica com UM, e ninguém repete. As dicas dizem um pouco; o resto você descobre por eliminação.\nO QUE OLHAR, NESTA ORDEM\n1. As dicas dão uma coisa para cada pessoa, ou comparam as pessoas (mais alto, mais caro, antes, depois)? São dois jeitos diferentes de resolver.\nQUANDO É UMA COISA PARA CADA PESSOA\n2. Comece pela dica que diz SIM (\"a Teca ficou com o mapa\"). Essa coisa sai das outras duas pessoas.\n3. Depois use as dicas que dizem NÃO. Cada \"não\" risca uma possibilidade.\n4. Quem ficou com duas riscadas só pode ter a que sobrou. Se uma coisa foi riscada em duas pessoas, ela é da terceira.\n5. A última coisa é da última pessoa, mesmo que nenhuma dica fale dela.\nQUANDO É UMA COMPARAÇÃO\n2. Ponha os três em fila, do primeiro ao último. \"O Noel chegou antes da Pia\" é: Noel, Pia.\n3. Encaixe o terceiro no lugar que a outra dica manda: na frente, no meio ou atrás. Se são dias ou meses, dê o mais cedo ao primeiro da fila e o mais tarde ao último.\n4. Só então leia a pergunta: ela quer o primeiro, o do meio ou o último? O mais leve ou o mais pesado?\nCOMO NÃO ERRAR\n- NEM X NEM Y vale para os dois: risque os dois.\n- PRIMO, VIZINHO, IRMÃO, SENTADO ENTRE: \"quem tem o mapa é primo da Teca\" quer dizer que a Teca NÃO tem o mapa. Ninguém é primo de si mesmo.\n- \"Mais novo\", \"mais baixo\" e \"mais barato\" andam ao contrário de \"mais velho\", \"mais alto\" e \"mais caro\". Vire a dica antes de pôr na fila: \"a Pia é mais baixa que o Noel\" é o mesmo que \"o Noel é mais alto que a Pia\".\n- A pessoa de quem nenhuma dica fala também tem a sua coisa: é a que sobrar. Não escolha um nome só porque ele aparece perto da palavra da pergunta: ali pode haver um \"não\".\n- No fim, confira: cada um com uma coisa, sem repetir, e nenhuma dica desmentida.\nCASOS RESOLVIDOS\n\"Teca, Noel e Pia levaram mapa, corda e lanterna. A Teca levou a corda. O Noel não levou o mapa. Quem levou o mapa?\" Corda é da Teca. Sobram mapa e lanterna. O Noel não levou o mapa, então levou a lanterna. O mapa é da Pia.\n\"Teca, Noel e Pia. Nem a Teca nem a Pia levaram a lanterna. A Pia não levou o mapa. O que a Teca levou?\" Lanterna: Noel. A Pia fica sem lanterna e sem mapa: corda. Sobra o mapa para a Teca.\n\"El tren rojo es más lento que el azul. El verde es más lento que el rojo. ¿Cuál es el más rápido?\" Do mais rápido ao mais lento: azul, rojo, verde. É o azul.",
+ "pedido": "Lendo todas as dicas juntas, qual das três opções é a resposta certa?\nEm \"eliminei\": escreva em poucas palavras o que decide a resposta.\nEm \"quem_e\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "eliminei",
+   "quem_e",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "eliminei": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem_e": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Nora vive más arriba que Óscar. Pilar vive más abajo que Óscar.\n¿Quién vive más abajo de los tres?\n1) Óscar\n2) Nora\n3) Pilar",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Célia, Dário e Eva fazem aniversário em março, junho e outubro, um mês cada. A Célia faz aniversário antes do Dário e depois da Eva.\nEm que mês é o aniversário da Célia?\n1) março\n2) junho\n3) outubro",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "O boné custou mais que o cinto. A luva custou menos que o cinto.\nQual custou mais?\n1) boné\n2) luva\n3) cinto",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Dora, Caio e Enzo trabalham um com pão, um com tinta e um com madeira. O Enzo não trabalha com tinta nem com madeira. A Dora não trabalha com tinta.\nQuem trabalha com madeira?\n1) Dora\n2) Caio\n3) Enzo",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Amparo, Benito y Clara vieron cosas distintas: una comedia, un documental y un concierto. Amparo no vio la comedia ni el documental. Benito no vio la comedia.\n¿Qué vio Benito?\n1) documental\n2) comedia\n3) concierto",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Tadeo, Úrsula y Víctor rinden examen el lunes, el miércoles y el viernes, uno cada día. Tadeo rinde antes que Úrsula. Víctor rinde después que Úrsula.\n¿Qué día rinde Víctor?\n1) lunes\n2) viernes\n3) miércoles",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Felipe, Gala y Hilda enseñan inglés, italiano y alemán, un idioma cada uno. Felipe enseña italiano. Gala no enseña alemán.\n¿Qué enseña Hilda?\n1) alemán\n2) inglés\n3) italiano",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Xande, Vânia e Wilson pediram pudim, sorvete e torta, uma sobremesa cada. O Wilson pediu pudim. A Vânia não pediu sorvete.\nQuem pediu sorvete?\n1) Xande\n2) Wilson\n3) Vânia",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Dante sacó mejor nota que Emilia. Emilia sacó mejor nota que Flor.\n¿Quién sacó la nota más alta?\n1) Flor\n2) Dante\n3) Emilia",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Guto, Ilda e Helô têm um cacto, uma samambaia e uma roseira, uma planta cada. A planta da Helô não é a samambaia nem a roseira. A do Guto não é a roseira.\nQuem tem a roseira?\n1) Ilda\n2) Helô\n3) Guto",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Elisa, Fabio y Gloria tienen un loro, una tortuga y un perro, un animal cada uno. Elisa no tiene el loro ni el perro. Fabio no tiene el loro.\n¿Qué animal tiene Fabio?\n1) loro\n2) perro\n3) tortuga",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "A Edite é mais velha que a Carla. O Nuno é mais novo que a Carla.\nPela idade, quem fica no meio?\n1) Edite\n2) Carla\n3) Nuno",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Lidia, Marcos y Nelly cumplen años en enero, mayo y agosto, un mes cada uno. Lidia cumple después que Marcos. Nelly cumple después que Lidia.\n¿En qué mes cumple Nelly?\n1) agosto\n2) mayo\n3) enero",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Bruno llegó después que Celia. Celia llegó después que Darío.\n¿Quién llegó primero?\n1) Darío\n2) Celia\n3) Bruno",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Rita, Pedro e Saulo vieram de jeitos diferentes: de ônibus, de bicicleta e a pé. O Saulo veio de bicicleta. O Pedro não veio de ônibus.\nQuem veio a pé?\n1) Rita\n2) Saulo\n3) Pedro",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "A Nina é mais alta que a Rosa. A Rosa é mais alta que a Bete.\nQuem é a mais alta das três?\n1) Bete\n2) Nina\n3) Rosa",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Três meninos apostaram corrida. O Téo chegou antes do Ugo. O Ivo chegou antes do Téo.\nQuem chegou por último?\n1) Ugo\n2) Ivo\n3) Téo",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Selva, Tobías y Uriel duermen en tres cuartos: uno grande, uno mediano y uno chico. Ni Selva ni Tobías duermen en el grande. Tobías no duerme en el chico.\n¿En qué cuarto duerme Selva?\n1) grande\n2) mediano\n3) chico",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Damián es mayor que Estela. Franco es menor que Estela.\nPor edad, ¿quién queda en el medio?\n1) Estela\n2) Franco\n3) Damián",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "El plato costó menos que el vaso. La jarra costó más que el vaso.\n¿Qué cosa fue la más barata?\n1) plato\n2) vaso\n3) jarra",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Gael, Héctor e Inés tomaron mate, leche y jugo, una bebida cada uno. Quien tomó mate es la única mujer. Gael no tomó leche.\n¿Qué tomó Héctor?\n1) mate\n2) jugo\n3) leche",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Rafa, Suzi e Telma fazem natação, vôlei e judô, um esporte cada. Quem faz judô é irmão da Suzi e primo da Telma. A Suzi não faz natação.\nQuem faz natação?\n1) Suzi\n2) Rafa\n3) Telma",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Nair, Paula e Quim dividiram a casa: um varreu, um cozinhou e um lavou a roupa. O Quim cozinhou. A Nair não varreu.\nQuem lavou a roupa?\n1) Paula\n2) Nair\n3) Quim",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Para la fiesta, Paloma, Orlando y Ramiro llevaron la torta, los vasos y la música, una cosa cada uno. Paloma llevó los vasos. Orlando no llevó la torta.\n¿Quién llevó la música?\n1) Paloma\n2) Orlando\n3) Ramiro",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Karina, Leo y Mónica tienen paraguas de distinto color: rojo, negro y gris. El de Karina es gris. El de Leo no es negro.\n¿De quién es el rojo?\n1) Leo\n2) Mónica\n3) Karina",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Lino, Tânia e Breno estudam francês, inglês e japonês, uma língua cada. Quem estuda francês é a Tânia. O Lino não estuda inglês.\nO que o Lino estuda?\n1) francês\n2) japonês\n3) inglês",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Llegaron tres cartas: una del banco, una del club y una del colegio. La amarilla es la del club. La blanca no es la del banco. La tercera es celeste.\n¿De dónde es la carta celeste?\n1) banco\n2) colegio\n3) club",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Ada, Blas y Cora viajaron en tren, en avión y en barco, cada uno en uno. Ada no viajó en avión ni en barco. Blas no viajó en barco.\n¿Quién viajó en barco?\n1) Ada\n2) Cora\n3) Blas",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Jade, Kiko e Lauro foram um de bota, um de tênis e um de sandália. Nem a Jade nem o Kiko foram de bota. A Jade não foi de tênis.\nO que o Kiko calçou?\n1) sandália\n2) tênis\n3) bota",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Três chaves abrem três portas: a da sala, a da cozinha e a da garagem. A chave pequena não abre a cozinha nem a garagem. A chave média não abre a garagem. A terceira é a grande.\nQue porta a chave média abre?\n1) sala\n2) garagem\n3) cozinha",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Numa fila de três pessoas, a Mara está logo atrás do Joel. A Cida está na frente do Joel.\nQuem está em primeiro na fila?\n1) Mara\n2) Cida\n3) Joel",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Ana, Beto e Caio pediram café, chá e suco, um cada. O Beto pediu chá. A Ana não pediu café.\nQuem pediu suco?\n1) Beto\n2) Caio\n3) Ana",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Jonas, Iara e Kátia escolheram armações diferentes: redonda, quadrada e oval. O Jonas não quis a redonda nem a oval. A Kátia não quis a oval.\nQuem ficou com a oval?\n1) Kátia\n2) Jonas\n3) Iara",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Tania, Ulises y Vicente pidieron sopa, ensalada y pescado, un plato cada uno. El que pidió la sopa está sentado entre Tania y Ulises. Tania no pidió la ensalada.\n¿Qué pidió Tania?\n1) sopa\n2) pescado\n3) ensalada",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Un mueble tiene tres cajones, con medias, guantes y gorros, una cosa en cada uno. En el de arriba no están los guantes ni los gorros. En el de abajo no están los guantes.\n¿En qué cajón están los guantes?\n1) arriba\n2) medio\n3) abajo",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "A Gina, Homero e Ivana les tocó una taza, una bufanda y una lámpara, un regalo a cada uno. A Homero le tocó la bufanda. A Gina no le tocó la taza.\n¿Qué le tocó a Gina?\n1) bufanda\n2) taza\n3) lámpara",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Zélia, Raí e Tito ganharam um livro, uma bola e um relógio, um presente cada. A Zélia não ganhou o livro. O Raí não ganhou o livro nem a bola.\nO que a Zélia ganhou?\n1) bola\n2) relógio\n3) livro",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Abel, Wanda y Berta se repartieron la casa: uno barrió, uno planchó y uno cocinó. Wanda planchó. Abel no cocinó.\n¿Quién barrió?\n1) Wanda\n2) Abel\n3) Berta",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Desde mi casa, la plaza queda más lejos que la escuela. El puerto queda más lejos que la plaza.\n¿Qué queda más cerca de mi casa?\n1) puerto\n2) plaza\n3) escuela",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Ciro, Delfina y Elías eligieron lentes distintos: negros, dorados y transparentes. Ciro no eligió los dorados. Delfina no eligió los dorados ni los negros.\n¿Cuáles eligió Ciro?\n1) dorados\n2) transparentes\n3) negros",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Quique, Rosa y Saúl tienen trabajos distintos: uno vende flores, uno arregla relojes y uno corta el pelo. Rosa arregla relojes. Quique no vende flores.\n¿Con qué trabaja Saúl?\n1) pelo\n2) relojes\n3) flores",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Bruno, Clara e Sofia comeram banana, manga e uva, uma fruta cada. Quem comeu manga foi o menino. A Clara não comeu uva.\nQue fruta a Sofia comeu?\n1) uva\n2) manga\n3) banana",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Zeca, Alba e Mirna nasceram em lugares diferentes: no litoral, na serra e no sertão. Nenhuma das duas mulheres nasceu no litoral. A Alba não nasceu na serra.\nOnde a Mirna nasceu?\n1) sertão\n2) litoral\n3) serra",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Matías, Noelia y Olivia viajan en la misma fila: ventana, medio y pasillo. Matías va en el medio. Noelia no va en la ventana.\n¿Quién va en el pasillo?\n1) Olivia\n2) Matías\n3) Noelia",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Isidro se fue antes que Jacinta y después que Karen.\n¿Quién se fue último de los tres?\n1) Karen\n2) Isidro\n3) Jacinta",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Há três caixas: uma tem pregos, uma tem botões e uma tem moedas. A caixa branca não tem moedas nem pregos. A caixa azul não tem pregos. A terceira caixa é cinza.\nO que há na caixa cinza?\n1) moedas\n2) botões\n3) pregos",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Valeria, Walter y Yolanda trabajan en turnos distintos: mañana, tarde y noche. Valeria no trabaja de mañana ni de noche. Walter no trabaja de mañana.\n¿Quién trabaja de mañana?\n1) Valeria\n2) Yolanda\n3) Walter",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Marta, Nico y Ofelia compraron pan, queso y jamón, una cosa cada uno. Nico no compró pan ni queso. Marta no compró pan.\n¿Quién compró queso?\n1) Ofelia\n2) Nico\n3) Marta",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Lúcia, Mauro e Gil folgam na mesma semana: segunda, quarta e sexta, um dia cada. O Gil folga antes do Mauro. A Lúcia folga depois do Mauro.\nEm que dia o Mauro folga?\n1) sexta\n2) quarta\n3) segunda",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Olga, Paulo e Vera moram no mesmo prédio: um no térreo, um no primeiro andar e um no segundo. A Olga mora no primeiro andar. O Paulo não mora no térreo.\nQuem mora no térreo?\n1) Paulo\n2) Olga\n3) Vera",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Norma, Osmar e Milton trabalham em turnos diferentes: manhã, tarde e noite. A Norma trabalha de tarde. O Milton não trabalha de noite.\nQuem trabalha de manhã?\n1) Milton\n2) Norma\n3) Osmar",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Hugo, Íris e Leila tocam violão, flauta e tambor, um instrumento cada. Quem toca tambor é vizinho da Íris e da Leila. A Leila não toca flauta.\nO que a Íris toca?\n1) violão\n2) flauta\n3) tambor",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Otto, Lena e Vítor têm carros de cores diferentes: branco, prata e preto. O carro da Lena é prata. O do Otto não é preto.\nDe que cor é o carro do Vítor?\n1) preto\n2) branco\n3) prata",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "La caja de los libros pesa más que la de la ropa. La de la ropa pesa más que la de los juguetes.\n¿Cuál de las cajas pesa menos?\n1) juguetes\n2) ropa\n3) libros",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Júlia, Marta e Sônia têm guarda-chuvas de cores diferentes: azul, preto e verde. A dona do verde é prima da Júlia. O da Marta não é verde nem preto.\nDe que cor é o da Júlia?\n1) preto\n2) verde\n3) azul",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Pablo, Silvio y Renata practican tenis, ajedrez y remo, uno cada uno. Pablo no practica ajedrez ni tenis. Renata no practica tenis.\n¿Quién practica ajedrez?\n1) Renata\n2) Pablo\n3) Silvio",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Saindo de casa, o mercado fica mais perto que o banco. O correio fica mais longe que o banco.\nQual fica mais longe?\n1) mercado\n2) banco\n3) correio",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "A mala vermelha é mais leve que a cinza. A mala marrom é mais pesada que a cinza.\nQual é a mala mais leve?\n1) cinza\n2) marrom\n3) vermelha",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Duda, Fábio e Gina pediram pastel, coxinha e empada, um salgado cada. O Fábio e a Gina não pediram coxinha. O Fábio também não pediu pastel.\nQuem pediu pastel?\n1) Duda\n2) Fábio\n3) Gina",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "Rui, Lia e Davi têm um gato, um cachorro e um peixe, um bicho cada. O bicho do Rui é o peixe. A Lia não tem cachorro.\nQuem tem o gato?\n1) Davi\n2) Lia\n3) Rui",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "O Dino saiu da festa depois da Elza. O Fred saiu antes da Elza.\nQuem ficou na festa até mais tarde?\n1) Dino\n2) Elza\n3) Fred",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Ximena, Yago y Zulma pidieron flan, helado y gelatina, un postre cada uno. Ni Ximena ni Yago pidieron flan. Yago tampoco pidió helado.\n¿Qué pidió Ximena?\n1) gelatina\n2) flan\n3) helado",
+   "gabarito": {
+    "quem_e": "3"
+   }
+  },
+  {
+   "frase": "La moto llegó antes que el camión. El auto llegó antes que la moto.\n¿Cuál llegó último?\n1) camión\n2) auto\n3) moto",
+   "gabarito": {
+    "quem_e": "1"
+   }
+  },
+  {
+   "frase": "Plínio, Quitéria e Renan viram filmes diferentes: uma comédia, um terror e um drama. A Quitéria viu a comédia. O Plínio não viu o terror.\nO que o Renan viu?\n1) drama\n2) terror\n3) comédia",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Jimena, Kevin y Lorena usan camisetas distintas: verde, azul y blanca. Jimena no usa la verde. Kevin no usa la verde ni la azul.\n¿Quién usa la azul?\n1) Lorena\n2) Jimena\n3) Kevin",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  },
+  {
+   "frase": "Hernán es más bajo que Irma. Julio es más alto que Irma.\n¿Quién es el más alto de los tres?\n1) Irma\n2) Julio\n3) Hernán",
+   "gabarito": {
+    "quem_e": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 381
+}

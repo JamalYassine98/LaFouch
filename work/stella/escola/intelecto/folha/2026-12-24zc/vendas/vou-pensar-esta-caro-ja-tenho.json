@@ -1,0 +1,400 @@
+{
+ "_materia": "Vender com honestidade\n28\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento, escrita pelo professor em 24/12 (3ª leva) com as próprias palavras, sem consulta à internet. As lojas, as peças e as falas são inventadas; nada aqui é preço, prazo ou promessa da loja. O que se diz de ajuste, grau e lente é conhecimento geral de óptica.",
+ "aula": "\"vou pensar\", \"está caro\", \"já tenho um\"",
+ "livro": "\"VOU PENSAR\", \"ESTÁ CARO\", \"JÁ TENHO UM\"\nEstas frases são um freio: a pessoa ainda não quer comprar e diz por quê. O freio merece respeito. Mas quem atende ainda pode ser útil.\nA BOA RESPOSTA FAZ DUAS COISAS\n1. RESPEITA: aceita o que a pessoa disse, sem discutir e sem apressar.\n2. ABRE UM CAMINHO: oferece uma ajuda pequena que a pessoa pode usar ou não. Pode ser um mais barato, uma foto, um nome anotado, um cuidado com o que ela já tem, ou uma pergunta sobre o que ela disse.\n\"É muito para mim agora.\" \"Tudo certo. Há um menor, quer ver?\" Aceitou e abriu.\nAS RESPOSTAS QUE FALHAM\n- INSISTE: discute, apressa, põe medo, fala mal do que a pessoa tem ou de outra loja. \"Depois acaba!\"\n- LARGA: aceita, e a conversa morre ali. \"Ok, então.\" É educada, mas não ajuda em nada.\n- PROMETE: garante desconto, oferta ou resultado que ninguém autorizou. \"Vai baixar amanhã, eu garanto.\"\nCOMO NÃO ERRAR\n- Falta uma das duas partes? A resposta não serve. Respeitar sem abrir é largar. Abrir sem respeitar é insistir.\n- Oferta \"generosa\" demais é armadilha: desconto inventado é promessa, não é ajuda.\n- Desejar sorte ou boa noite não é abrir caminho. Procure uma ajuda concreta ou uma pergunta sobre o que ela disse.\n- Não escolha pelo tamanho: \"Claro. Quer a medida por escrito?\" é curta e faz as duas coisas.\nA ORDEM DE PENSAR\n1. Risque a que discute, apressa ou põe medo.\n2. Risque a que promete o que não se sabe.\n3. Das que sobraram, qual deixa algo útil na mão da pessoa?\nCASOS RESOLVIDOS\n1. \"Este abajur está fora do meu orçamento.\" a) \"Orçamento se estica!\" b) \"Que pena.\" c) \"Certo. Vemos os menores?\" A primeira insiste. A segunda larga. A terceira aceita e abre: é ela.\n2. \"Ya tengo una bufanda.\" a) \"Qué bien. ¿Busca guantes que combinen con ella?\" b) \"Una es poco, lleve otra.\" c) \"Le consigo la mitad de descuento.\" A segunda insiste, a terceira promete. A primeira respeita e abre: é ela.",
+ "pedido": "O cliente pôs um freio na compra. Das três respostas numeradas, qual respeita o que ele disse e ainda abre um caminho?\nEm \"o_freio\": escreva em poucas palavras o que decide a resposta.\nEm \"resposta_que_abre\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_freio",
+   "resposta_que_abre",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_freio": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resposta_que_abre": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: na internet eu vi mais barato\n1) Internet é tudo golpe. Depois não venha reclamar aqui quando chegar quebrado.\n2) Pode ser. Veja se é o mesmo material e se aceitam troca.\n3) Então compre lá.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: todavía estoy pagando los otros\n1) Ah, si todavía los está pagando, entonces no hay nada que hablar. Hasta luego.\n2) Una cuota más no se nota. Total, ya está pagando, y sale de la tienda con dos pares.\n3) Sin apuro. Le anoto el modelo para más adelante.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: vou olhar em outras lojas\n1) Não vai achar nada melhor. Quem sai daqui para olhar sempre acaba voltando.\n2) Está certo, então é isso.\n3) Ótimo, compare mesmo. Olhe também a garantia de cada uma.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: me da miedo que después no me guste\n1) Le va a gustar, se lo prometo yo.\n2) Es normal. Pruébeselo con la ropa de todos los días y pídale a alguien de confianza que lo mire.\n3) Y... puede pasar.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: ¡uy, qué precio!\n1) Sí, es alto. ¿Le cuento qué incluye?\n2) Es lo que marca la etiqueta. Yo solamente informo, no tengo más para decirle.\n3) ¿Qué precio? ¡Si está regalado! Me extraña que una persona como usted lo diga.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: ahora no puedo, estoy manejando\n1) Maneje tranquilo, no me conteste ahora. Los precios quedan en este chat para cuando llegue.\n2) Un segundito: ¿negro o marrón?\n3) Ah, disculpe.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: después te escribo\n1) ¿Después cuándo? Decime una hora exacta, así te espero y lo cerramos hoy.\n2) Dale, cuando quieras. Te dejo el nombre del modelo: Luna.\n3) Dale.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: me parece caro\n1) A todos les parece caro, y sin embargo es lo que cuesta. No puedo hacer nada.\n2) Lo entiendo. ¿Le muestro uno más económico?\n3) Caro le va a salir no llevarlo. Después se va a acordar de mí cuando lo quiera.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: hoje eu só estou olhando\n1) Olhar não resolve nada. Diga logo um de que gostou e eu embrulho para você.\n2) Certo.\n3) Fique à vontade. As novidades estão na parede da esquerda.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: mi hija ya usa los de la hermana\n1) Qué práctico. Solo conviene confirmar que el aumento sea el de ella. Si no, se cambian nada más que los lentes.\n2) Entonces ya está resuelto.\n3) Pobre nena, siempre con lo usado. Cómprele uno.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: tengo que ver mis cuentas\n1) Las cuentas siempre cierran cuando uno quiere algo. Deme la tarjeta y lo vemos.\n2) Está bien, véalas.\n3) Claro. Le paso el total por escrito, así lo mira con calma.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: es mucho para mí\n1) Gracias por decírmelo. ¿Hasta cuánto buscamos?\n2) Comprendo. Es el precio que tiene y no depende de mí, así que lo dejamos acá.\n3) Usted se merece eso y mucho más. No se quede con las ganas por unos billetes.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: me regalaron uno hace poco\n1) Los regalos nunca quedan bien. Guárdelo en un cajón y elija uno a su gusto ahora.\n2) ¡Qué buen regalo! ¿Le quedó cómodo?\n3) Si se lo regalaron, entonces no tiene nada que hacer por acá. Que lo disfrute.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: não sei se vale o que custa\n1) Isso só você pode saber.\n2) Vale até mais! Confie em mim, que eu entendo disso.\n3) Dúvida justa. O que encarece é a dobradiça de metal. Se isso não pesa para você, há uma mais simples.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: já uso lente de contato\n1) Ah, certo. Até mais.\n2) Que bom que você se adaptou. Se um dia quiser óculos para as horas sem a lente, mostro uns leves.\n3) Lente de contato dá muito trabalho, troque já.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: ya le compré a otra tienda la vez pasada\n1) Qué lástima para nosotros.\n2) Esa tienda es malísima, lo engañaron.\n3) Muy bien. Si algo no le gustó de aquella compra, cuénteme, así le muestro otra cosa.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: acho que vou esperar baixar o preço\n1) Vai baixar na semana que vem, eu prometo. Pode deixar que eu guardo o seu.\n2) Espere, então.\n3) Pode esperar, claro. Se preferir, vemos um de valor menor.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: no me apures\n1) Tenés razón. Preguntame cuando quieras.\n2) Está bien, no digo más nada. Si no querés ayuda, no te la doy y listo.\n3) No te apuro, pero mirá que quedan dos y hay tres personas que me los pidieron.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: ya tengo uno\n1) Ah, entonces nada.\n2) Tener uno es como no tener ninguno. El día que se rompa va a venir corriendo.\n3) Perfecto. ¿Le va bien con ese o hay algo que le moleste?",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: no llego con la plata\n1) Siempre se llega cuando uno quiere de verdad. Pídale a un amigo y lo cerramos.\n2) Tranquilo, yo le bajo el precio a la mitad y después lo arreglo con el dueño.\n3) Está bien. ¿Vemos algo dentro de lo que tiene?",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: tengo que consultarlo con mi marido\n1) Claro que sí. Le mando una foto con las medidas, así lo ven juntos esta noche.\n2) Consúltelo, no hay problema.\n3) ¿Y desde cuándo hay que pedirle permiso?",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero que lo vea mi hijo primero\n1) Como prefiera, señora.\n2) Me parece bien. ¿Le armo un mensaje corto con foto, color y precio para reenviárselo?\n3) Los hijos no saben nada de esto, créame.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: vou ver e te aviso\n1) Me avise até as seis, senão passo o seu para a próxima pessoa da fila.\n2) Combinado. Guardo aqui os nomes dos que você separou.\n3) Ok.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: já comprei um parecido no ano passado\n1) Se ele vai bem, fique com ele. Se algo incomodou, me conte, e procuramos um diferente.\n2) Ah, que pena para nós.\n3) No ano passado? A moda já mudou inteira.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: en el mercado lo venden a mucho menos\n1) Es cierto. ¿Le muestro en qué se diferencian?\n2) Lo del mercado se rompe en dos días. Si quiere tirar la plata, vaya, yo ya le avisé.\n3) Sí, en el mercado hay de todo y a precios que acá no tenemos. Que le vaya muy bien.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: meu filho já tem dois pares\n1) Dois? Então está bom.\n2) Criança perde tudo, leve o terceiro agora.\n3) Então ele está bem servido. Quando o grau mudar, dá para ver se uma das armações aproveita.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: a mi cuñada le salió más barato\n1) Qué suerte tuvo ella.\n2) Quizás era otro material. ¿Tiene una foto del de ella?\n3) Su cuñada se habrá confundido. Acá el precio fue siempre el mismo para todos, créame.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: vou pensar\n1) Está bem, tchau.\n2) Claro, pense com calma. Deixo aqui a foto e as medidas dos dois que você viu.\n3) Pensar em quê? É só levar.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: meus óculos reserva já quebram o galho\n1) Ótimo ter reserva. Confira só se o grau ainda é o atual.\n2) Quebrar o galho é pouco para você! Aposente o reserva e leve dois novos hoje.\n3) Se quebram, tudo bem.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: tenho medo de gastar e não usar\n1) É um bom cuidado. Pense em quantos dias da semana você usaria: se forem poucos, o mais simples já resolve.\n2) Se tem medo, não compre.\n3) Medo de quê? Compre, e depois você se acostuma.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: voy a mirar en otro lado\n1) En otro lado le van a vender cualquier cosa. Lo bueno está acá, no pierda el tiempo.\n2) Hace bien en comparar. Pregunte también por el cambio.\n3) Bueno, mire.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: aqui é mais caro que na feira\n1) Feira é feira, não compare. Se você quer coisa ruim, o problema é todo seu.\n2) A feira tem os preços dela e nós temos os nossos. É assim, e não vai mudar.\n3) É, sim. Quer que eu mostre a diferença?",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: achei caro\n1) Entendo. Quer ver um parecido por menos?\n2) Caro é comprar ruim e ter de comprar de novo. Este vale cada centavo.\n3) Entendo. Infelizmente, o preço é esse mesmo e não há nada a fazer.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: me operé la vista y ya no uso lentes\n1) Igual le conviene tener uno, por las dudas.\n2) Ah, entonces nada. Adiós.\n3) ¡Qué buena noticia! Si algún día busca unos de sol, sin aumento, con gusto le muestro.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: tá salgado, hein\n1) Salgado nada! Barato assim você não encontra, e olha que eu conheço a rua toda.\n2) É verdade. Até quanto você pensava gastar?\n3) É o preço da etiqueta, não sou eu que decido. Não há o que fazer.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: meu vizinho pagou menos no dele\n1) Pode ter sido outro modelo. Sabe me dizer qual era?\n2) Seu vizinho está enganado, nunca vendemos por menos. Pergunte de novo a ele.\n3) Que bom para ele.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: minha irmã me deu um igualzinho\n1) Que sorte! Se quiser, vemos em outra cor.\n2) Igualzinho não é, garanto. O nosso é muito melhor, o dela deve ser imitação.\n3) Nesse caso não tenho mais nada para você. Obrigado por falar com a loja.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: cobro recién el viernes\n1) El viernes ya no va a estar, se lo digo desde ahora. Consiga una parte hoy y me la trae.\n2) Falta para el viernes.\n3) No se preocupe. Le anoto el modelo y lo retomamos cuando usted quiera.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: preciso falar com a minha esposa antes\n1) É você quem usa, por que perguntar a ela?\n2) Faz sentido, decidam juntos. Posso mandar as fotos para você mostrar a ela em casa?\n3) Tudo bem, fica para outra vez.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: é muito dinheiro para uma armação\n1) É um valor alto, sim. Quer saber o que muda da mais simples?\n2) Muito dinheiro? A vista não tem preço! Quem gosta dos próprios olhos não faz essa conta.\n3) Cada um sabe quanto pode gastar. Se não dá, não dá, e aí não há o que conversar.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: no sé si lo voy a usar tanto\n1) Es buena pregunta. Si es para una o dos veces al mes, uno sencillo le alcanza.\n2) Lo va a usar todos los días, se lo aseguro.\n3) Eso depende de cada uno.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: vou juntar dinheiro primeiro\n1) Boa decisão. Anoto o nome da peça para você não perder.\n2) Sem dinheiro, não dá mesmo.\n3) Juntar demora muito. Peça emprestado a alguém e leve agora, que é mais negócio.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: o meu antigo ainda serve\n1) Antigo é antigo, já passou da hora de trocar.\n2) Então não posso ajudar.\n3) Se serve, não há pressa. Podemos ver se ele só precisa de um ajuste para durar mais.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: lo consulto con la almohada\n1) La almohada no sabe de lentes y yo sí. Escúcheme a mí y se lo lleva puesto.\n2) Como quiera. Yo ya le mostré todo lo que había, así que de mi parte no hay más.\n3) Muy bien. Mañana sigue acá toda la información.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: espero a que haya oferta\n1) Está bien esperar. Si quiere, hoy miramos los de menor precio.\n2) Bueno, espere.\n3) La semana próxima seguro que hay una, se lo garantizo. Se lo va a llevar a mitad de precio.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero dormir com essa ideia\n1) Durma, sim. Amanhã eu respondo o que faltar.\n2) Se você prefere assim, eu não digo mais nada. Boa noite para você também.\n3) Quem dorme perde. Já vi muita gente voltar no dia seguinte e não achar mais.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: estoy mirando nomás\n1) Ah, bueno.\n2) Adelante, mire tranquila. Si no ve algún precio, se lo digo.\n3) Mirando nomás no se lleva nada a casa. Pruébese este, que es el último que me queda.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: me gusta, pero se pasa de lo que pensaba\n1) Qué macana, justo le mostré ese porque pensé que era para usted. Otra vez será.\n2) Gracias por avisarme. ¿Cuánto pensaba gastar?\n3) Si le gusta, no lo suelte. La plata va y viene, y el gusto se lo lleva puesto.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: con los que tengo me arreglo\n1) Perfecto, hasta luego.\n2) Arreglarse no es vivir bien. Con estos va a ver el mundo de otra manera, se lo juro.\n3) Me alegro. Si quiere, le explico cómo cuidarlos para que duren.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: lo voy a pensar\n1) Por supuesto, tómese su tiempo. Le dejo anotados los dos que más le gustaron.\n2) Bueno, chau.\n3) No lo piense tanto, llévelo ya.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: los míos todavía aguantan\n1) Bien, entonces no.\n2) ¿Aguantan? Se ven viejísimos, hágame caso.\n3) Entonces úselos tranquilo. Si se aflojan, un ajuste puede alargarles la vida.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: não gosto de decidir na hora\n1) Eu também não gosto. Cada um tem o seu jeito de resolver as coisas da vida.\n2) Decidir na hora é qualidade de gente segura. Vamos, eu conto até três e você escolhe.\n3) Faz bem. Mando um resumo para você ler depois.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: não cabe no meu bolso este mês\n1) Tudo bem. Anoto o modelo para quando der?\n2) Se você deixar para depois, vai se arrepender. Sempre dá para apertar um pouco.\n3) Eu falo com o dono e consigo metade do preço, pode ficar tranquilo.",
+   "gabarito": {
+    "resposta_que_abre": "1"
+   }
+  },
+  {
+   "frase": "cliente: gostei, mas está acima do que eu separei\n1) Separe um pouco mais, então. O que é um jantar a menos perto de uma peça linda?\n2) Certo. Quanto você separou?\n3) Que pena, porque era justamente esse o que eu tinha para lhe mostrar hoje.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: já tenho óculos de sol\n1) Um só não chega. Hoje em dia, todo mundo precisa de pelo menos três para variar.\n2) Ah, então não precisa.\n3) Que bom. Se um dia a lente riscar, vemos só a troca dela.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: agora não, estou no trabalho\n1) É rapidinho, só me diga qual dos dois você quer.\n2) Então não dá.\n3) Sem problema, bom trabalho. A conversa fica aqui, e você continua quando tiver um tempo.",
+   "gabarito": {
+    "resposta_que_abre": "3"
+   }
+  },
+  {
+   "frase": "cliente: en otra tienda está más barato\n1) Vaya ahí, entonces.\n2) Puede ser. ¿Es el mismo modelo? Así comparamos bien.\n3) Nadie lo tiene más barato. Le habrán mostrado una copia y usted ni se dio cuenta.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: deixa eu fazer as contas\n1) Está bem, faça.\n2) Faça, sim. Eu passo o valor de cada peça separado.\n3) Que contas? São só uns trocados por dia, você nem vai sentir. Fechamos?",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: meus óculos velhos são de estimação\n1) Óculos velho vai para a gaveta e dá lugar ao novo. Escolha um destes, vai lhe fazer bem.\n2) Que bonito. Podemos ver uma lente nova para eles.\n3) Nesse caso, fique com os seus. Eu só trabalho com os novos, então não consigo ajudar.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero a opinião do meu pai, ele entende disso\n1) Certo, fale com ele.\n2) Boa ideia. Mando o nome do modelo e o material, que é o que ele deve perguntar primeiro.\n3) Pai sempre acha tudo caro, nem pergunte.",
+   "gabarito": {
+    "resposta_que_abre": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 361
+}

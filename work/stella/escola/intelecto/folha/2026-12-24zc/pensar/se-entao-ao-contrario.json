@@ -1,0 +1,471 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet. Um programa montou a tabela de verdade de cada par de frases e deu a resposta. O assunto é o da lógica escolar: a recíproca, a contrária e a contrapositiva, sem usar esses nomes no livro.",
+ "aula": "se… então: vale ao contrário?",
+ "livro": "SE… ENTÃO: VALE AO CONTRÁRIO?\nUma regra tem duas partes: \"SE isto, ENTÃO aquilo\". Chamemos a primeira de PARTE 1 e a segunda de PARTE 2. A regra é sempre verdadeira. Depois vem OUTRA FRASE, feita com as mesmas partes, viradas ou negadas. Você diz se ela também vale:\n- SIM: vale sempre, sem falhar.\n- NÃO: nunca vale, porque bate de frente com a regra.\n- ÀS VEZES: pode dar certo e pode dar errado. A regra não garante.\nA REGRA DO EXEMPLO: \"Se é sapo, pula.\"\n- Virar: \"Se pula, é sapo.\" ÀS VEZES. Pode ser sapo, pode ser grilo.\n- Negar as duas sem virar: \"Se não é sapo, não pula.\" ÀS VEZES. O grilo não é sapo e pula.\n- Virar E negar as duas: \"Se não pula, não é sapo.\" SIM. Todo sapo pula; se não pulou, sapo não pode ser.\n- Juntar a parte 1 com a falta da parte 2: \"Se é sapo, não pula\", \"Se não pula, é sapo\". NÃO. A regra proíbe sapo que não pula.\n- Juntar a parte 2 com a falta da parte 1: \"Se não é sapo, pula\", \"Se pula, não é sapo\". ÀS VEZES. O grilo pula, e a regra não o proíbe.\nA REGRA DE MÃO DUPLA\nAlgumas regras valem nos dois sentidos. Você reconhece assim:\n- Ela diz \"e só nesse caso\", \"e só assim\", \"y solo entonces\".\n- Ou as duas partes são o mesmo fato dito de dois jeitos: \"Se ontem foi terça, hoje é quarta.\"\nNa mão dupla, virar dá SIM, e negar as duas dá SIM.\nO QUE OLHAR, NESTA ORDEM\n1. A outra frase junta a parte 1 com a FALTA da parte 2 (a primeira acontece e a segunda não)? A regra proíbe: NÃO.\n2. A regra é de mão dupla? Então as duas partes andam juntas: as duas acontecem ou as duas faltam. Se a frase diz isso, SIM. Se separa uma da outra, NÃO.\n3. É de mão única, e a frase começa pela falta da parte 2 e chega à falta da parte 1? SIM.\n4. É de mão única, e a frase começa pela parte 2, ou pela falta da parte 1? ÀS VEZES: há outros motivos possíveis.\nCOMO NÃO ERRAR\n- Procure OUTRO MOTIVO para a parte 2. Achou um? Então virar só vale às vezes.\n- A negação pode vir escondida numa palavra: \"aberto\" é a falta de \"fechado\"; \"ficou quieto\" é a falta de \"falou\".\n- \"Às vezes\" não é \"não\". \"Não\" é só para o que a regra torna impossível.\nCASOS RESOLVIDOS\n\"Regra: se o alarme quebra, o Noel se atrasa. Outra frase: se o Noel se atrasou, o alarme quebrou.\" Começa pela parte 2. Outro motivo: o pneu furou. Às vezes.\n\"Regra: si la leche está cortada, la tiro. Outra frase: si no tiré la leche, no estaba cortada.\" Falta a parte 2, então falta a parte 1. Sim.\n\"Regra: o cinema enche se tem estreia, e só nesse caso. Outra frase: se o cinema encheu, não tem estreia.\" Mão dupla: as duas andam juntas, e a frase separa. Não.",
+ "pedido": "A regra é verdadeira. A outra frase também vale: sim (sempre), não (nunca) ou só às vezes?\nEm \"outro_motivo\": escreva em poucas palavras o que decide a resposta.\nEm \"vale_ao_contrario\": escreva UMA destas opções, igual está aqui: sim · não · às vezes.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "outro_motivo",
+   "vale_ao_contrario",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "outro_motivo": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "vale_ao_contrario": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não",
+     "às vezes"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Regra: Se entrega el premio si el equipo gana, y solo si gana.\nOutra frase: Si el equipo pierde, se entrega el premio.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se o Beto está gripado, ele falta ao trabalho.\nOutra frase: Se o Beto faltou ao trabalho, ele está gripado.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si Paula es hija única, no tiene hermanos.\nOutra frase: Si Paula es hija única, tiene un hermano.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: O cofre abre se a senha está certa, e só assim.\nOutra frase: Se o cofre abriu, a senha estava certa.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: A máquina liga se a tampa está fechada, e só assim.\nOutra frase: Se a tampa está aberta, a máquina não liga.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si el horno está frío, el pan no se cocina.\nOutra frase: Si el pan se cocinó, el horno estaba frío.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si gana el premio, Tere hace un asado.\nOutra frase: Si no gana el premio, Tere hace un asado.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a Sílvia pega o ônibus das sete, ela chega na hora.\nOutra frase: Se a Sílvia não pega o ônibus das sete, ela não chega na hora.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si Clara trabaja, deja el celular apagado.\nOutra frase: Si Clara tiene el celular prendido, no está trabajando.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si el niño come muchos dulces, le duele la panza.\nOutra frase: Si al niño le duele la panza, comió muchos dulces.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a torneira está aberta, sai água.\nOutra frase: Se não sai água, a torneira está fechada.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si el auto no tiene nafta, no arranca.\nOutra frase: Si el auto no arranca, no tiene nafta.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se o número termina em zero, ele é par.\nOutra frase: Se o número não termina em zero, ele não é par.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a caneca cai no chão de pedra, ela quebra.\nOutra frase: Se a caneca quebrou, ela caiu no chão de pedra.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se o bolo leva ovo, a Nara não come.\nOutra frase: Se a Nara comeu o bolo, ele não leva ovo.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si la figura es un triángulo, tiene tres lados.\nOutra frase: Si la figura no tiene tres lados, es un triángulo.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si Julia toma café de noche, duerme mal.\nOutra frase: Si Julia no toma café de noche, no duerme mal.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se é dezembro, não é inverno no Paraguai.\nOutra frase: Se é inverno no Paraguai, é dezembro.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si el animal es un pez, vive en el agua.\nOutra frase: Si el animal no vive en el agua, no es un pez.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si es una rosa, es una flor.\nOutra frase: Si es una flor, es una rosa.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: La alarma suena si abren la ventana, y solo en ese caso.\nOutra frase: Si la alarma suena, abrieron la ventana.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si la sopa hierve, sale vapor.\nOutra frase: Si no sale vapor, la sopa no está hirviendo.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se chove, a calçada fica molhada.\nOutra frase: Se a calçada está molhada, choveu.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a Lia está de férias, ela não atende o telefone do trabalho.\nOutra frase: Se a Lia está de férias, ela atende o telefone do trabalho.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se o Lauro é mais velho que a Gema, a Gema é mais nova que o Lauro.\nOutra frase: Se a Gema é mais nova que o Lauro, o Lauro é mais velho que ela.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se hoje é sexta, amanhã é sábado.\nOutra frase: Se amanhã é sábado, hoje é sexta.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: A luz verde acende se a bateria está cheia, e só nesse caso.\nOutra frase: Se a luz verde acendeu, a bateria não está cheia.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si el bebé duerme, la casa está en silencio.\nOutra frase: Si hay ruido en la casa, el bebé duerme.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si es lunes, el museo no abre.\nOutra frase: Si es lunes, el museo abre.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: El perro ladra si pasa el cartero, y solo entonces.\nOutra frase: Si el perro ladra, está pasando el cartero.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o Davi estuda, ele passa na prova.\nOutra frase: Se o Davi não estuda, ele passa na prova.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si hay luna llena, el patio se ve claro.\nOutra frase: Si el patio se ve claro, no hay luna llena.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si el papel se moja, la tinta se corre.\nOutra frase: Si la tinta no se corrió, el papel se mojó.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si Marcela está contenta, canta.\nOutra frase: Si Marcela canta, está contenta.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si el tren se atrasa, Lorenzo llega tarde.\nOutra frase: Si Lorenzo llegó tarde, el tren se atrasó.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si este mes es marzo, el que viene es abril.\nOutra frase: Si el mes que viene es abril, este mes es marzo.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: O robô anda se a bateria tem carga, e só assim.\nOutra frase: Se a bateria está sem carga, o robô anda.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si Ernesto maneja, no habla por teléfono.\nOutra frase: Si Ernesto está hablando por teléfono, está manejando.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se a Rita come camarão, ela passa mal.\nOutra frase: Se a Rita não passou mal, ela comeu camarão.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si Raquel viaja, le deja el gato a su hermana.\nOutra frase: Si el gato no está con la hermana, Raquel no está de viaje.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: El ascensor sube si la puerta está cerrada, y solo así.\nOutra frase: Si la puerta está abierta, el ascensor no sube.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si Elvira es la esposa de Mario, Mario es el esposo de Elvira.\nOutra frase: Si Mario es el esposo de Elvira, Elvira es la esposa de Mario.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o animal é uma galinha, ele tem penas.\nOutra frase: Se o animal tem penas, ele é uma galinha.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: A campainha toca se alguém aperta o botão, e só nesse caso.\nOutra frase: Se a campainha toca, alguém apertou o botão.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o Téo tem prova, ele estuda na véspera.\nOutra frase: Se o Téo não estudou na véspera, ele tem prova.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se acaba a energia, a televisão apaga.\nOutra frase: Se a televisão apagou, acabou a energia.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a cortina está fechada, o quarto fica escuro.\nOutra frase: Se a cortina está fechada, o quarto fica claro.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si la pila está gastada, el reloj se para.\nOutra frase: Si el reloj anda, la pila está gastada.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Regra: Si el vaso es de oro, brilla.\nOutra frase: Si el vaso brilla, es de oro.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se o número é par, dá para dividir por dois sem sobrar nada.\nOutra frase: Se dá para dividir por dois sem sobrar nada, o número é par.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se a pessoa mora em Assunção, ela mora no Paraguai.\nOutra frase: Se a pessoa mora no Paraguai, ela mora em Assunção.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si es sábado, Oscar se levanta tarde.\nOutra frase: Si no es sábado, Oscar no se levanta tarde.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se o portão está trancado, ninguém entra.\nOutra frase: Se alguém entrou, o portão estava trancado.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se a fruta é um limão, ela é azeda.\nOutra frase: Se a fruta é azeda, ela é um limão.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se a peça é de madeira, ela boia neste tanque.\nOutra frase: Se a peça afundou neste tanque, ela é de madeira.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se faz sol, a Inês vai à feira.\nOutra frase: Se a Inês foi à feira, não fazia sol.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Si la camisa es de seda, se lava a mano.\nOutra frase: Si la camisa no es de seda, no se lava a mano.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se tem festa na rua, o trânsito para.\nOutra frase: Se não tem festa na rua, o trânsito não para.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: El baúl se abre si usan la llave azul, y solo con esa.\nOutra frase: Si el baúl se abrió, no usaron la llave azul.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se é feriado, a escola fecha.\nOutra frase: Se a escola está aberta, não é feriado.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Hay postre si es domingo, y solo los domingos.\nOutra frase: Si no es domingo, no hay postre.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o leite azeda, o cheiro dele muda.\nOutra frase: Se o cheiro do leite não mudou, ele não azedou.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si ayer fue 31 de diciembre, hoy es el primer día del año.\nOutra frase: Si hoy es el primer día del año, ayer fue 31 de diciembre.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o Cadu está em casa, a bicicleta está na garagem.\nOutra frase: Se a bicicleta não está na garagem, o Cadu não está em casa.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: A entrada é grátis se é terça, e só nesse dia.\nOutra frase: Se não é terça, a entrada não é grátis.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Se o jogo empata, ninguém leva a taça.\nOutra frase: Se o jogo empata, o time da casa leva a taça.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Se o número é maior que dez, ele é maior que cinco.\nOutra frase: Se o número não é maior que cinco, ele é maior que dez.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si el paquete pesa más de diez kilos, no entra en la moto.\nOutra frase: Si el paquete entró en la moto, pesa más de diez kilos.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si una persona es médica, estudió en la universidad.\nOutra frase: Si una persona estudió en la universidad, es médica.",
+   "gabarito": {
+    "vale_ao_contrario": "às vezes"
+   }
+  },
+  {
+   "frase": "Regra: Se o pão está congelado, ele fica duro.\nOutra frase: Se o pão está mole, ele está congelado.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  },
+  {
+   "frase": "Regra: Si la caja lleva vidrio, tiene una etiqueta roja.\nOutra frase: Si la caja no tiene etiqueta roja, no lleva vidrio.",
+   "gabarito": {
+    "vale_ao_contrario": "sim"
+   }
+  },
+  {
+   "frase": "Regra: Si nieva, la ruta se cierra.\nOutra frase: Si la ruta está abierta, está nevando.",
+   "gabarito": {
+    "vale_ao_contrario": "não"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 383
+}

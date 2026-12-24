@@ -1,0 +1,400 @@
+{
+ "_materia": "Acompanhar a conversa\n30\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, sem consulta à internet. Não é fato de livro: é leitura de conversa, com o sentido comum das palavras. Completa \"quem fez o quê\" (leitura): aqui a palavra curta aparece no meio de uma conversa. Fora da prova: a conversa em que duas coisas servem.",
+ "aula": "a que se refere: ele, esse, lá, isso",
+ "livro": "A QUE SE REFERE\nNuma conversa, ninguém repete tudo. A pessoa troca a coisa por uma palavra curta: \"ele\", \"esse\", \"lá\", \"isso\". Essa palavra SE REFERE a algo que já foi dito. A sua tarefa é achar o quê.\nO QUE CADA PALAVRA PEDE\n- ELE, ELA, O, A (él, ella, lo, la): uma pessoa, um animal ou uma coisa. \"Achei a carteira. Ela estava no sofá\": a carteira.\n- ESSE, ESSA (ese, esa): a coisa de que se acabou de falar ou que foi escolhida. \"Tem chá de hortelã. — Quero esse\": o chá.\n- O OUTRO, A OUTRA (el otro, la otra): eram dois. Tire o que já foi tratado; é o que SOBROU.\n- LÁ, ALI (allá, allí): um lugar. \"Fui à feira. Lá tinha manga\": a feira.\n- ISSO, NISSO (eso): uma ação ou um acontecimento inteiro. \"Ele dorme de meia. — Eu odeio isso\": dormir de meia.\n- NESSE DIA, NAQUELA NOITE (ese mes, esa época): um momento já citado.\nO QUE OLHAR, NESTA ORDEM\n1. O que a palavra pede: pessoa ou coisa, lugar, momento ou ação?\n2. Masculino ou feminino, um ou vários? Corte o que não combina.\n3. O resto da fala: o que se diz ali só serve para um. Quem mia é a gata, não a janela.\n4. Ponha a sua resposta no lugar da palavra e releia a conversa toda. Tem de fazer sentido.\nCOMO NÃO ERRAR\n- NÃO é sempre a última coisa citada. Muitas vezes está duas ou três falas acima.\n- Pode estar na fala da OUTRA pessoa.\n- Se a fala já diz o nome de um e depois usa \"ele\", quase sempre \"ele\" é o OUTRO: \"O Ivo saiu, mas ele ficou\": quem ficou não é o Ivo.\n- Repare no que já se descartou. O que foi recusado não é \"esse\".\nCASOS RESOLVIDOS\nA: Pus a rede perto da mangueira. B: Está firme? A: Está. Ela aguenta dois adultos.\n\"Ela\" pede coisa feminina: rede ou mangueira. O que aguenta duas pessoas deitadas é a rede. Resposta: a rede.\nA: Meu avô ligou para o dentista. B: E aí? A: O dentista viajou, e ele ficou com dor.\nO dentista já tem nome na fala; \"ele\" é o outro, e quem tem dor é quem procurou. Resposta: o avô.\nA: ¿Querés jugar a las cartas o al dominó? B: A las cartas no sé. A: Entonces lo otro.\nEram dois; as cartas saíram. Resposta: jogar dominó.",
+ "pedido": "Leia a conversa entre A e B. A que se refere a palavra que está entre aspas na pergunta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"refere_se\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "refere_se",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "refere_se": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A: Nos mudamos en marzo y en julio nació la nena.\nB: ¡Qué año!\nA: Sí. Ese mes no dormí nada, entre pañales y llantos.\nNa última fala, \"ese mes\" é:\n1) diciembre\n2) marzo\n3) julio",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Qual você vai levar, a mala de rodinha ou a mochila?\nB: Lá tem muita escada.\nA: Então a mochila.\nB: É, com ela fico com as mãos livres.\nNa última fala, \"ela\" é:\n1) a escada de lá\n2) a mochila\n3) a mala de rodinha",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: O Téo quer um cachorro, mas moro em apartamento.\nB: Um cachorro pequeno não serve?\nA: Late do mesmo jeito.\nB: E um peixe? Ele não faz barulho.\nNa última fala, \"ele\" é:\n1) o cachorro pequeno\n2) o Téo\n3) o peixe",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Guardei a chave na gaveta da cozinha.\nB: Procurei e não achei.\nA: Olhe de novo. Ela tem uma fita vermelha amarrada.\nNa última fala, \"ela\" é:\n1) a chave guardada por A\n2) a gaveta\n3) a cozinha",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Mi nena quiere una guitarra, pero tiene los dedos chiquitos.\nB: ¿Probó con el piano?\nA: No entra en casa.\nB: ¿Y un tambor? Con eso se va a divertir.\nNa última fala, \"eso\" é:\n1) la guitarra para dedos chiquitos\n2) el piano\n3) el tambor",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Mi jefa me contó que cierran la calle por una obra.\nB: ¿Mucho tiempo?\nA: Dos semanas.\nB: Qué suerte que ella te avisó.\nNa última fala, \"ella\" é:\n1) la calle\n2) la obra de la calle\n3) la jefa de A",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Rompí el espejo del baño.\nB: ¿Te cortaste?\nA: No, pero mi abuela dice que eso trae mala suerte.\nNa última fala, \"eso\" é:\n1) romper un espejo\n2) cortarse con un vidrio\n3) mirarse en el espejo del baño",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Comprei dois livros: um de receitas e um de plantas.\nB: Me empresta um?\nA: O de plantas ainda estou lendo. Leve o outro.\nNa última fala, \"o outro\" é:\n1) o livro de receitas\n2) o livro de plantas\n3) um livro que é de B",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Me ofrecieron trabajo en el mercado y en el puerto.\nB: ¿Y qué elegiste?\nA: El mercado queda a dos cuadras.\nB: Entonces allá no vas a ir nunca, queda lejísimos.\nNa última fala, \"allá\" é:\n1) el mercado\n2) la casa de A\n3) el puerto",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Você conhece a praia do farol?\nB: Só a da vila.\nA: Pois vá conhecer no domingo. Lá dá para ver os golfinhos.\nNa última fala, \"lá\" é:\n1) a praia do farol\n2) a praia da vila\n3) a casa de A",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: A torneira não fecha e a pia encheu.\nB: Chamou o encanador?\nA: Chamei. Ele disse que ela está gasta e por isso não para de pingar.\nNa última fala, \"ela\" é:\n1) a água da pia\n2) a pia\n3) a torneira",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Meu irmão vendeu o carro para o Nando.\nB: Aquele vermelho?\nA: Esse mesmo. E o Nando já bateu com ele no portão.\nNa última fala, \"ele\" é:\n1) o carro vermelho\n2) o portão\n3) o irmão de A",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: La directora habló con la cocinera nueva.\nB: ¿Sobre qué?\nA: Sobre la sal. Es que ella le pone demasiada a todo.\nNa última fala, \"ella\" é:\n1) la cocinera nueva\n2) la directora\n3) la sal",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Mi hermana aprendió a coser y a tejer.\nB: ¿Qué hace mejor?\nA: Coser. Lo otro le sale lleno de agujeros.\nNa última fala, \"lo otro\" é:\n1) hacer agujeros con la aguja\n2) tejer\n3) coser",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Cambié el sillón y la lámpara.\nB: ¿Quedó lindo?\nA: El sillón, sí. La lámpara da poca luz.\nB: Entonces volvé a poner la vieja.\nNa última fala, \"la vieja\" é:\n1) la lámpara nueva\n2) la mesa que tenía antes\n3) la lámpara que tenía antes",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: ¿Vas en colectivo o en tren?\nB: El colectivo para en todas las esquinas.\nA: Entonces en tren.\nB: Claro, con él llego en media hora.\nNa última fala, \"él\" é:\n1) el colectivo\n2) el tren\n3) el chofer del colectivo",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Fiz um curso de pão e, depois, um de sorvete.\nB: Qual foi melhor?\nA: O primeiro, sem dúvida. No outro eu quase dormi.\nNa última fala, \"no outro\" é:\n1) o sorvete de pão\n2) o curso de sorvete\n3) o curso de pão",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Deixei o bolo em cima do fogão.\nB: Com cobertura?\nA: Sim, de coco. Cubra com um pano, senão ele resseca.\nNa última fala, \"ele\" é:\n1) o fogão\n2) o bolo de coco\n3) o pano",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: O médico mandou meu avô caminhar.\nB: E ele obedece?\nA: Todo dia, e ainda leva o cachorro.\nB: O médico deve estar contente com ele.\nNa última fala, \"ele\" é:\n1) o avô de A\n2) o cachorro\n3) o médico",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: El entrenador retó al arquero delante de todos.\nB: ¿Y el capitán?\nA: El capitán lo defendió.\nB: Hizo bien, él no tenía la culpa del gol.\nNa última fala, \"él\" é:\n1) el entrenador\n2) el capitán del equipo\n3) el arquero",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Lavei os tênis, as meias e as toalhas.\nB: Saiu tudo branco?\nA: Os tênis e as toalhas, sim. Já elas saíram cinza.\nNa última fala, \"elas\" é:\n1) os tênis e as toalhas\n2) as toalhas\n3) as meias",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Estudié en la capital, pero vivo en el pueblo de mi esposo.\nB: ¿Extrañás la universidad?\nA: Mucho, tengo amigos allá. Voy una vez por año.\nNa última fala, \"allá\" é:\n1) la capital\n2) la casa del esposo de A\n3) el pueblo",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Vou pintar a porta de azul.\nB: E a janela?\nA: Essa está boa, fica branca.\nB: Faz bem, porque ela está toda descascada.\nNa última fala, \"ela\" é:\n1) a tinta azul\n2) a porta\n3) a janela branca",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: El perro enterró un zapato en el patio.\nB: ¿El tuyo?\nA: No, uno de mi marido. Cuando se entere, lo va a buscar con la pala.\nNa última fala, \"lo\" é:\n1) el zapato de su marido\n2) el patio\n3) el perro",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Me cuesta levantarme temprano.\nB: ¿Y acostarte tarde?\nA: Eso me sale solo, nunca tengo sueño.\nNa última fala, \"eso\" é:\n1) acostarse tarde\n2) levantarse temprano\n3) tener mucho sueño",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Un nene le gritó al heladero en la plaza.\nB: ¿Por qué?\nA: El heladero atendió primero a otro chico que se coló.\nB: Entonces él tenía razón en gritar.\nNa última fala, \"él\" é:\n1) el chico que se coló\n2) el nene que gritó\n3) el heladero",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Se trabó la puerta y rompí la llave.\nB: ¿Llamaste a alguien?\nA: A un cerrajero. Mañana la lija, porque está hinchada de tanta lluvia.\nNa última fala, \"la\" é:\n1) la llave\n2) la humedad de la casa\n3) la puerta",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Compré tazas, vasos y cucharas para el local.\nB: ¿Llegó todo sano?\nA: Los vasos y las cucharas, sí. Las otras llegaron todas sin asa.\nNa última fala, \"las otras\" é:\n1) las tazas\n2) las cucharas\n3) las tazas y las cucharas",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Não gosto de dirigir na chuva.\nB: E na estrada de terra?\nA: Isso eu até acho divertido.\nNa última fala, \"isso\" é:\n1) dirigir na chuva\n2) andar a pé na chuva\n3) dirigir na estrada de terra",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: El sábado fuimos al río y el domingo al museo.\nB: ¿Qué les gustó más?\nA: El río, lejos. Allí los chicos se rieron todo el día.\nNa última fala, \"allí\" é:\n1) el río\n2) la casa de los chicos\n3) el museo",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Mi primo le prestó la moto al cartero.\nB: ¿Y se la devolvió?\nA: Sí, pero sin nafta. Mi primo ya no le presta nada a él.\nNa última fala, \"él\" é:\n1) el primo de A\n2) el dueño de la nafta\n3) el cartero",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Vi uma moça discutindo com o motorista.\nB: Por quê?\nA: Ele não esperou uma senhora de bengala subir.\nB: Então ela fez bem em discutir.\nNa última fala, \"ela\" é:\n1) a esposa do motorista\n2) a moça\n3) a senhora de bengala",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: O vizinho avisou que amanhã vai faltar luz.\nB: O dia inteiro?\nA: Das oito ao meio-dia.\nB: Ainda bem que ele contou, assim carrego o celular hoje.\nNa última fala, \"ele\" é:\n1) o dia sem luz\n2) o vizinho que avisou\n3) o celular",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: A professora pediu silêncio três vezes.\nB: E os alunos?\nA: Continuaram rindo. Aí ela apagou a luz.\nB: E isso funcionou?\nNa última fala, \"isso\" é:\n1) continuar rindo\n2) apagar a luz da sala\n3) pedir silêncio três vezes",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Tengo una silla de madera y otra de plástico.\nB: Dejame la de madera, que me duele la espalda.\nA: Bueno, entonces yo me siento en la otra.\nNa última fala, \"la otra\" é:\n1) la cama\n2) la silla de plástico\n3) la silla de madera",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Dejé la torta en la mesa, cerca de la ventana.\nB: ¿Ya está fría?\nA: Casi.\nB: Entonces la corto en ocho.\nNa última fala, \"la\" é:\n1) la mesa\n2) la torta\n3) la ventana",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Chegou uma carta para a Lia e uma caixa para o Beto.\nB: A Lia já abriu?\nA: Abriu e saiu pulando.\nB: Então vinha escrita nela alguma coisa boa.\nNa última fala, \"nela\" é:\n1) a carta da Lia\n2) a própria Lia\n3) a caixa do Beto",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Minha tia trouxe a vizinha para o almoço.\nB: A casa ficou cheia?\nA: Ficou. A vizinha comeu pouco e saiu cedo, mas ela ficou até a noite.\nNa última fala, \"ela\" é:\n1) a casa\n2) a vizinha\n3) a tia",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Minha filha não quer mais tocar violão.\nB: Que pena! E a flauta?\nA: Toca todo dia, até antes da escola.\nB: Pelo menos nisso ela insiste.\nNa última fala, \"nisso\" é:\n1) ir à escola\n2) tocar flauta\n3) tocar violão",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A: Levei a blusa e o casaco à costureira.\nB: Ficaram prontos?\nA: A blusa, sim. O outro, só na quinta.\nNa última fala, \"o outro\" é:\n1) o dia de quinta\n2) a blusa\n3) o casaco",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Hice dos tartas: una de queso y una de choclo.\nB: ¿Cuál se quemó?\nA: La de queso.\nB: Bueno, entonces comemos la que quedó bien.\nNa última fala, \"la que quedó bien\" é:\n1) una tarta comprada\n2) la tarta de queso\n3) la tarta de choclo",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: O pedreiro mandou o ajudante buscar areia no depósito.\nB: Faz tempo?\nA: Uma hora. O pedreiro está parado, esperando por ele.\nNa última fala, \"ele\" é:\n1) o ajudante do pedreiro\n2) o pedreiro\n3) o depósito",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Troquei o tapete e a cortina do quarto.\nB: Ficou bom?\nA: O tapete, sim. A cortina ficou curta, vou devolver.\nB: Então ponha de volta a antiga.\nNa última fala, \"a antiga\" é:\n1) a cortina de antes\n2) a cortina curta\n3) o tapete de antes",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Você rende mais à noite ou de manhã?\nB: De manhã, bem cedo.\nA: Eu não. Nesse horário ainda estou dormindo em pé.\nNa última fala, \"nesse horário\" é:\n1) de manhã\n2) à noite\n3) na hora do almoço",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Esqueci o guarda-chuva no ônibus e o casaco no trabalho.\nB: O casaco você pega amanhã.\nA: E o guarda-chuva?\nB: Ligue para a empresa de ônibus, às vezes eles guardam.\nNa última fala, \"eles\" é:\n1) os colegas de trabalho de A\n2) o casaco e o guarda-chuva\n3) as pessoas da empresa de ônibus",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Mi vecina pintó un cuadro de su gato.\nB: ¿Se parece?\nA: Igualito. Lo colgó en la entrada, y el gato le pasa por abajo.\nNa última fala, \"lo\" é:\n1) el cuadro del gato\n2) el vecino\n3) el gato de la vecina",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Tem refrigerante e tem suco.\nB: O suco é de quê?\nA: De uva.\nB: Então quero esse.\nNa última fala, \"esse\" é:\n1) o copo de água\n2) o suco\n3) o refrigerante",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Convidei o Rui, a Marta e as gêmeas.\nB: Vêm todos?\nA: O Rui vem com a Marta. Elas estão viajando.\nNa última fala, \"elas\" é:\n1) a Marta e uma amiga\n2) a Marta e as gêmeas\n3) as gêmeas",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Meu pai nasceu no sítio e foi criado na cidade, perto do porto.\nB: Ele tem saudade de onde nasceu?\nA: Muita. Todo feriado volta para lá.\nNa última fala, \"lá\" é:\n1) a cidade\n2) o sítio\n3) o porto",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Llamé al colegio y después al club.\nB: ¿Te atendieron?\nA: En el colegio, sí. En el club, nadie.\nB: Seguro que ellos estaban en el partido.\nNa última fala, \"ellos\" é:\n1) los vecinos de A\n2) los del club\n3) los del colegio",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: Casamos em 2012, mas nos conhecemos num baile em 2010.\nB: Foi amor à primeira vista?\nA: Que nada! Naquela noite eu só reparei no sapato dele.\nNa última fala, \"naquela noite\" é:\n1) a noite de ontem\n2) a do casamento\n3) a do baile",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Vinieron Clara, Omar y los mellizos.\nB: ¿Quién rompió el florero?\nA: Clara y Omar estaban afuera conmigo. Así que fueron ellos.\nNa última fala, \"ellos\" é:\n1) los mellizos\n2) Clara y Omar\n3) Omar y los mellizos",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: O Davi passou no concurso e vai mudar de cidade.\nB: E a mãe dele?\nA: Chorou de alegria quando soube disso.\nNa última fala, \"disso\" é:\n1) as novidades do Davi\n2) a cidade para onde o Davi vai\n3) o choro da mãe do Davi",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: La abuela me dejó una caja y un reloj.\nB: ¿El reloj anda?\nA: Atrasa un poco.\nB: ¿Y qué había adentro de ella?\nNa última fala, \"ella\" é:\n1) la abuela\n2) la caja\n3) la pulsera",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: ¿Preferís el invierno o el verano?\nB: El invierno, por el chocolate caliente.\nA: Yo no. En esa época me la paso resfriado.\nNa última fala, \"esa época\" é:\n1) el verano\n2) el invierno\n3) la época de los exámenes",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: A gata fugiu do quintal e subiu no telhado.\nB: Já desceu?\nA: Nada. Está miando lá em cima faz uma hora.\nNa última fala, \"lá em cima\" é:\n1) o quintal da casa\n2) a gata que fugiu\n3) o telhado",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  },
+  {
+   "frase": "A: Mi hijo se escondió en el ropero durante la fiesta.\nB: ¿Y el payaso?\nA: Se fue enseguida. Cuando el payaso se fue, él salió corriendo a comer.\nNa última fala, \"él\" é:\n1) el payaso\n2) el hijo de A\n3) el dueño de la fiesta",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: El bebé no se dormía.\nB: ¿Le cantaste?\nA: Sí, y nada. Después lo paseé en el auto y se durmió.\nB: Mi mamá también hacía eso conmigo.\nNa última fala, \"eso\" é:\n1) pasear al bebé en auto\n2) dormirse en el auto\n3) cantarle al bebé",
+   "gabarito": {
+    "refere_se": "1"
+   }
+  },
+  {
+   "frase": "A: Encontré dos anteojos: unos negros y unos dorados.\nB: Los dorados son de mi tía.\nA: ¿Y los otros?\nNa última fala, \"los otros\" é:\n1) los anteojos dorados\n2) los anteojos negros\n3) los anteojos de la tía de B",
+   "gabarito": {
+    "refere_se": "2"
+   }
+  },
+  {
+   "frase": "A: ¿Llevo la sopa o la ensalada?\nB: Hace mucho calor.\nA: Entonces la ensalada.\nB: Sí, y a esa ponele limón.\nNa última fala, \"esa\" é:\n1) la jarra de limonada\n2) la sopa\n3) la ensalada",
+   "gabarito": {
+    "refere_se": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 410
+}

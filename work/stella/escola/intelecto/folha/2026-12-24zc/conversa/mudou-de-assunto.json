@@ -1,0 +1,436 @@
+{
+ "_materia": "Acompanhar a conversa\n30\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, sem consulta à internet. Não é fato de livro: é leitura de conversa, com o sentido comum das palavras. Assunto = a coisa ou o acontecimento de que se fala. Fora da prova: a última fala que toca em dois assuntos ao mesmo tempo.",
+ "aula": "mudou de assunto?",
+ "livro": "MUDOU DE ASSUNTO?\nOlhe só para a ÚLTIMA fala e compare com as de cima. O ASSUNTO é a coisa ou o acontecimento de que se fala: o portão, a festa, a dor nas costas.\n- CONTINUA: a última fala trata do mesmo assunto da fala logo ANTES dela. Pode ser resposta, pergunta, conselho, detalhe ou brincadeira. \"A: Comprei uma geladeira. B: Coube na cozinha?\" A geladeira continua.\n- MUDOU: a última fala traz um assunto que NINGUÉM tinha tocado nesta conversa. \"A: A geladeira chegou. B: Que bom. A: Meu tio foi pescar.\" O tio é novo.\n- VOLTOU: a conversa começou num assunto, passou para outro, e a última fala pega de novo o PRIMEIRO. \"A: A geladeira chegou. B: Que bom. A: Meu tio foi pescar. B: Onde? A: No lago. B: E a geladeira gela bem?\" Voltou à geladeira.\nO QUE OLHAR, NESTA ORDEM\n1. Diga em uma palavra o assunto da última fala.\n2. Diga em uma palavra o assunto da fala logo antes. É o mesmo? CONTINUA. Pare aqui.\n3. Não é o mesmo? Suba até a primeira fala. O assunto da última já apareceu lá em cima? VOLTOU. Não apareceu? MUDOU.\nCOMO NÃO ERRAR\n- A conversa pode mudar no MEIO e a última fala só continuar o assunto novo. Então é CONTINUA: o que vale é a última fala.\n- \"Mudando de assunto\", \"falando nisso\", \"aliás\", \"a propósito\" (em espanhol, \"cambiando de tema\", \"a propósito\") não decidem nada. Muita gente diz \"falando nisso\" e traz coisa nova, ou diz \"aliás\" e continua igual. Olhe o assunto.\n- Palavra igual não é assunto igual. O \"banco\" da praça e o \"banco\" do dinheiro são dois assuntos. A manga da árvore e a manga da camisa também.\n- Quem volta nem sempre repete o nome da coisa. \"A: Vou viajar para a neve. (…) A: Será que preciso de bota?\" A bota é para a neve.\n- Resposta curta a uma pergunta da fala anterior sempre CONTINUA.\nCASOS RESOLVIDOS\nA: O relógio parou. B: É a pilha. A: Sua prima ligou. B: O que ela queria?\nÚltima: a prima. Antes dela: a prima. Continua, mesmo com o relógio lá em cima.\nA: Fiz pão. B: Cheira bem! A: Leva mel. B: Aliás, roubaram a placa da rua.\nÚltima: a placa. Antes: o pão. Lá em cima não há placa. Mudou.\nA: Se inundó el sótano. B: ¡Uy! A: ¿Tenés hambre? B: Un poco. A: Ya saqué casi toda el agua con un balde.\nÚltima: a água do porão. Antes: a fome. A água é da primeira fala. Voltou.",
+ "pedido": "Leia a conversa entre A e B. Na ÚLTIMA fala, o assunto continua, mudou para um novo ou voltou a um de antes?\nEm \"assuntos\": escreva em poucas palavras o que decide a resposta.\nEm \"assunto\": escreva UMA destas opções, igual está aqui: continua · mudou · voltou.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "assuntos",
+   "assunto",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "assuntos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "assunto": {
+    "type": "string",
+    "enum": [
+     "continua",
+     "mudou",
+     "voltou"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A: La carta estaba en el buzón.\nB: ¿De quién era?\nA: De mi madrina, que está bien.\nB: Hay que cambiarle el agua al pez.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Vamos ao circo sábado?\nB: Vamos!\nA: Compro as entradas hoje.\nB: Compre cinco.\nA: Falando nisso, tem ingresso para bebê?\nB: Até dois anos não paga.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: O carro está fazendo barulho.\nB: Leve ao mecânico.\nA: Minha mãe chega hoje.\nB: Que bom! Fica até quando?\nA: Até domingo.\nB: E o barulho é na frente ou atrás?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Meu irmão brigou com o chefe.\nB: Nossa! Espere, está pingando água do teto.\nA: Ponha um balde.\nB: E ele perdeu o emprego?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: La sopa está salada.\nB: Ponele una papa.\nA: ¿Y eso sirve?\nB: A mi mamá le funciona.\nA: El sábado hay feria de libros en la plaza.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: O vizinho está reformando a casa.\nB: Que barulheira!\nA: Chegou uma encomenda para você.\nB: Deve ser o meu livro.\nA: A obra dele só termina em março.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Quero adotar um cachorro.\nB: Grande ou pequeno?\nA: Tanto faz.\nB: O elevador parou de novo.\nA: Subi oito andares a pé!\nB: No abrigo nasceu uma ninhada, vá ver.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: A prova foi difícil?\nB: Bastante. Tem pastel?\nA: Tem, na geladeira.\nB: Acho que errei a questão três.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Mi abuela cumple noventa.\nB: ¡Qué lindo! ¿Hacen fiesta?\nA: Un almuerzo con toda la familia.\nB: Se cortó internet otra vez.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Están arreglando la ruta.\nB: Hay unas colas enormes.\nA: ¿Cenaste?\nB: Comí una empanada.\nA: Por eso hoy tardé dos horas en llegar.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Comprei uma rede para a varanda.\nB: Que bom. Meu pé está inchado.\nA: Ponha para cima um pouco.\nB: Os ganchos da varanda aguentam?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: La fiesta salió hermosa.\nB: ¿Viste cuánto bailaron?\nA: Hasta las tres.\nB: Y la torta, riquísima.\nA: Cambiando de tema, ¿me prestás tu taladro?\nB: Claro, ¿con qué mecha?",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: O bolo ficou ótimo.\nB: Usei a receita da minha avó.\nA: Senti gosto de laranja.\nB: Você sabe que horas fecha o correio?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: O gato não quer a ração nova.\nB: Misturou com a antiga?\nA: Misturei. Ele separa grão por grão.\nB: Que bicho esperto!",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Troquei a lâmpada da varanda.\nB: Agora ficou claro.\nA: Pus uma mais forte.\nB: Você já sabe para onde vai nas férias?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Tu camisa tiene una mancha.\nB: Es de tinta.\nA: Con leche sale.\nB: Voy a probar.\nA: ¿Viste qué grande está la luna?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: El dentista me dio turno.\nB: ¿Para qué día?\nA: El jueves.\nB: El auto quedó sucio de barro.\nA: Lo lavo yo.\nB: ¿Y te van a poner anestesia?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Tu hermano canta muy bien.\nB: Ensaya todos los días.\nA: Hoy hay que sacar la basura.\nB: Ya la saqué antes de cenar.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Mi vuelo sale a las seis.\nB: Qué temprano. Che, ¡lindos zapatos!\nA: Son de mi hermana.\nB: Pedí el taxi para las cuatro, así llegás bien.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: O filme começa às nove.\nB: Dá tempo de jantar.\nA: Pizza?\nB: Pode ser.\nA: Ah, chegou a conta do telefone.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Estou aprendendo a nadar.\nB: Já boia?\nA: Mais ou menos.\nB: Que cheiro é esse?\nA: Queimei o arroz.\nB: Mudando de assunto, boiar é o mais difícil para mim.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: As crianças dormiram?\nB: Dormiram, finalmente.\nA: Amanhã passa o caminhão do lixo.\nB: Já separei as garrafas.\nA: Ótimo, o vidro vai à parte.\nB: Onde você guardou a furadeira?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Se rompió el ventilador.\nB: ¿No gira?\nA: Ni hace ruido.\nB: ¿Tiene garantía?\nA: Creo que venció.\nB: Fijate en la caja, ahí está la fecha.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: O bebê já anda?\nB: Anda e já corre.\nA: Que rápido!\nB: Pois é.\nA: Preciso trocar o pneu do carro.\nB: O da frente ou o de trás?",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Perdi o ônibus das seis.\nB: E como você veio?\nA: De carona com o padeiro.\nB: Ele dirige bem?\nA: Muito bem, e ainda me deu um pão quentinho.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: El perro ladró toda la noche.\nB: Seguro vio un gato.\nA: Los vecinos se quejaron.\nB: Yo también me quejaría.\nA: ¿Ya elegiste el regalo para tu suegra?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Encontré la receta.\nB: ¿La del flan?\nA: Esa. Lleva seis huevos.\nB: A propósito, el lunes empiezo a nadar.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Que sono!\nB: Dormiu tarde?\nA: À uma.\nB: Consertei a cadeira.\nA: Ficou firme, parabéns.\nB: Falando nisso, amanhã é aniversário da Ivone.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Se perdió el gato de Nora.\nB: ¡Pobre! ¿Mañana hay clases?\nA: No, es feriado.\nB: Lo vieron cerca del mercado, al gato.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: El partido fue aburrido.\nB: Yo me dormí.\nA: Tu tía mandó dulce de higo.\nB: ¡Qué rico!\nA: Guardale el frasco.\nB: Oye, ¿tienes el número del electricista?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Quiero cambiar de trabajo.\nB: ¿Qué te gustaría hacer?\nA: Algo con animales.\nB: Pasame la sal.\nA: Tomá.\nB: En la veterinaria de la avenida buscan gente.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Você viu o preço do tomate?\nB: Vi, um absurdo.\nA: Vou plantar em casa.\nB: Boa ideia. E o seu irmão, sarou da gripe?\nA: Sarou, mas ainda tosse à noite.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: ¿Regaste las plantas?\nB: Sí, todas.\nA: ¿El cactus también?\nB: Ese no, pobre.\nA: Che, ¿a qué hora sale el tren?\nB: A las cuatro, del andén dos.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Se durmió la nena.\nB: Por fin.\nA: Mañana pinto la cocina.\nB: ¿De qué color?\nA: Amarillo clarito.\nB: A propósito, ese color se ensucia rápido.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Gostei desse seu corte de cabelo.\nB: Cortei ontem.\nA: Ficou leve.\nB: Obrigada.\nA: Deixe sempre assim.\nB: O cachorro da vizinha teve sete filhotes!",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Vou pintar o quarto.\nB: De que cor?\nA: Ainda não sei.\nB: Viu que abriu uma padaria na esquina?\nA: Vi, o pão é bom.\nB: Já pensou em verde-claro para o quarto?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Tem café?\nB: Acabei de passar.\nA: Com açúcar?\nB: Sem.\nA: Aliás, o encanador disse que não vem mais hoje.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Estoy leyendo sobre volcanes.\nB: Qué interesante.\nA: ¿Cerraste con llave?\nB: Sí, dos vueltas.\nA: Algunos duermen mil años antes de entrar en erupción.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Que calor!\nB: Nem me fale, dormi no chão da sala.\nA: Eu pus uma bacia de gelo na frente do ventilador.\nB: E adiantou alguma coisa?\nA: Por meia hora, depois o gelo derreteu.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Meu time perdeu.\nB: O meu nem jogou.\nA: Levei o relógio para arrumar.\nB: Era a pilha?\nA: Era.\nB: Alguém tocou a campainha, você está esperando visita?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Terminé la novela que me prestaste.\nB: ¿Y el final?\nA: No me lo esperaba.\nB: Yo lloré con la carta de la última página.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Aprendí a hacer jabón.\nB: ¡Qué bueno! El nene pide agua.\nA: Ya le llevo.\nB: ¿Y a los tuyos les pones perfume?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: A reunião do prédio é hoje?\nB: É, às sete.\nA: Mudando de assunto, você achou o meu guarda-chuva?\nB: Achei, estava atrás da porta.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: O jornal chegou molhado.\nB: Seque no varal.\nA: Vou fazer lasanha no domingo.\nB: Quantos vêm?\nA: Uns doze.\nB: Aliás, essa sua forma é pequena para doze.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Mi hija quiere el pelo azul.\nB: ¿Y la dejaste?\nA: Le dije que en las vacaciones.\nB: La mía se lo tiñó y le duró dos semanas.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A: Meu primo comprou um barco.\nB: Ele sabe navegar?\nA: Nada, está aprendendo pela internet.\nB: E já saiu com ele?\nA: Já, até a ilha, sozinho.\nB: Que perigo, alguém tem que ir junto.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Esse chá está frio.\nB: Eu esquento.\nA: Comecei um curso de desenho.\nB: Está gostando?\nA: Muito. Só me falta um lápis bom.\nB: Tenho um estojo parado, é seu.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Preciso cortar o cabelo.\nB: Está comprido mesmo.\nA: O portão está rangendo de novo.\nB: Passou óleo?\nA: Passei ontem.\nB: Então pode ser a dobradiça de baixo.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Choveu a noite toda.\nB: Aqui também, entrou água na garagem.\nA: Molhou o tapete?\nB: Minha sobrinha vai casar!",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Este sillón es comodísimo.\nB: Era de mi tío.\nA: Se nota que lo cuidás.\nB: ¿Quién lleva mañana a los chicos a la escuela?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Me duele la rodilla.\nB: ¿Desde cuándo?\nA: Desde que jugué al fútbol.\nB: ¿Te pusiste hielo?",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Me anoté en guitarra.\nB: ¿Vas a la tarde?\nA: Los martes.\nB: Mirá, salió el sol.\nA: Por fin, después de tanta lluvia.\nB: Te cuento otra cosa: vendimos la casa del campo.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: El profe faltó otra vez.\nB: ¿Está enfermo?\nA: Dicen que sí.\nB: ¿Quién lo reemplazó?\nA: Nadie, jugamos a las cartas.\nB: ¡Con razón volviste tan contento!",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: Ya planté los tomates.\nB: ¿Al sol?\nA: Sí, contra la pared.\nB: Se me pinchó una rueda viniendo para acá.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: La película me encantó.\nB: A mí me pareció larga.\nA: Se está nublando.\nB: Entro la ropa.\nA: A propósito, el actor es el mismo de la serie que vimos.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: O banco da praça quebrou.\nB: Já avisaram a prefeitura?\nA: Avisei hoje.\nB: Preciso ir ao banco sacar dinheiro.",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Hagamos una huerta al fondo.\nB: ¡Dale! Ah, llamó tu tía.\nA: ¿Qué quería?\nB: Saludar nomás.\nA: Yo empezaría con lechuga.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Vamos à serra no feriado?\nB: Vamos.\nA: O leite acabou.\nB: Compro na volta do trabalho.\nA: Lá faz frio, leve casaco.",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Perdi meu brinco na rua.\nB: Que pena! Olhe, chegou o carteiro.\nA: Pegue as cartas, por favor.\nB: Será que o brinco caiu perto da padaria?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: ¿Compraste pan?\nB: Compré dos bolsas.\nA: Perfecto.\nB: El vecino vende su bicicleta.\nA: ¿La verde, la que usa los domingos?",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: La profesora se jubila.\nB: ¿Le hacen despedida?\nA: El viernes.\nB: Tenés hojas en el pelo.\nA: Es que podé el árbol.\nB: ¿Y qué le regalamos a la profe?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Mi hijo no come verduras.\nB: El mío tampoco comía.\nA: Ese reloj atrasa.\nB: Le falta pila.\nA: ¿Y cómo hiciste para que las comiera?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Vamos a acampar en enero.\nB: ¿Tienen carpa?\nA: Una vieja, con un agujero.\nB: Eso se arregla con un parche.\nA: Mejor pido prestada la de mi cuñado.",
+   "gabarito": {
+    "assunto": "continua"
+   }
+  },
+  {
+   "frase": "A: A manga deste ano está doce.\nB: A do quintal?\nA: É, já caíram umas trinta.\nB: Você rasgou a manga da camisa!",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  },
+  {
+   "frase": "A: Hoje tem ensaio do coral.\nB: A que horas?\nA: Às oito.\nB: Seu casaco está descosturado.\nA: Eu sei, vou levar à costureira.\nB: Quem vai cantar a primeira música?",
+   "gabarito": {
+    "assunto": "voltou"
+   }
+  },
+  {
+   "frase": "A: Hoy cociné lentejas.\nB: ¿Con chorizo?\nA: Con verduras.\nB: ¿Quedaron?\nA: Un plato, es tuyo.\nB: ¿Sabías que Rubén se compró una moto?",
+   "gabarito": {
+    "assunto": "mudou"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 411
+}
