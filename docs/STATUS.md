@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: rollback no andar e cabelo no ombro | work/esbocos/stella-pecas/ESBOCO.md |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 23/12 21:48 — CLAUDINHO: Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono
 - 23/12 21:15 — CLAUDINHO: Stella: caminhar e correr na Oficina, esperando o olho do dono
 - 23/12 20:51 — CLAUDINHO: Stella: pernas e pés na Oficina, esperando o olho do dono
 - 23/12 20:03 — CLAUDINHO: Stella: hitbox do cabelo e da saia na Oficina; próximo: pernas e pés
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 23/12 19:10 — CLAUDINHO: Stella: hitbox na forma dela e pose em T na Oficina (esperando o olho do dono)
 - 23/12 18:58 — CLAUDINHO: Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)
 - 23/12 18:41 — CLAUDINHO: Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)
-- 23/12 13:30 — CLAUDINHO: Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados

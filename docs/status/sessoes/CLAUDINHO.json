@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: rollback no andar e cabelo no ombro",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798073328.8220277,
+   "r": "Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono"
+  },
   {
    "t": 1798071306.6272476,
    "r": "Stella: caminhar e correr na Oficina, esperando o olho do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798062070.2354524,
    "r": "Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)"
-  },
-  {
-   "t": 1798043403.2741868,
-   "r": "Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados"
   }
  ],
  "bateria": {
