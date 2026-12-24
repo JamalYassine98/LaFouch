@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a cabeça em volume (crânio, mandíbula, bochecha) | work/esbocos/stella-pecas |
+| CLAUDINHO | Escola da Stella: colheita, folha, prova das frases e materias novas | work/stella/escola/entrada.py, work/stella/memoria/estudo.py, work/stella/escola/intelecto |
 
 ## Fila
 

@@ -1,8 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a cabeça em volume (crânio, mandíbula, bochecha)",
+ "agora": "Escola da Stella: colheita, folha, prova das frases e materias novas",
  "arquivos": [
-  "work/esbocos/stella-pecas"
+  "work/stella/escola/entrada.py",
+  "work/stella/memoria/estudo.py",
+  "work/stella/escola/intelecto"
  ],
  "ultimas": [
   {
