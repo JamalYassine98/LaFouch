@@ -14,7 +14,7 @@
   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
-  var ST_TELAS = ['central', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stCena(st) {
@@ -40,11 +40,11 @@
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + (e.rodada === 2 ? 'com a aula nova' : e.rodada === 1 ? 'antes da aula' : ST_FAZ[f][1]) + '</small></div>' +
         '<div class="stConta"><span class="ok"><b>' + e.certas + '</b> ' + (e.certas === 1 ? 'certa' : 'certas') + '</span><button type="button" class="mau" data-act="cdErradas"' + (mau ? '' : ' disabled') + '><b>' + mau + '</b> ' + (mau === 1 ? 'errada' : 'erradas') + '</button><span>' + e.feitas + ' de ' + e.total + '</span></div>' +
         '<span class="stBar"><i class="ok" style="width:' + 100 * e.certas / (e.total || 1) + '%"></i><i class="mau" style="width:' + 100 * mau / (e.total || 1) + '%"></i></span>' +
-        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdCaderno(st);
+        (e.rodada === 2 && e.antes !== undefined ? '<p class="stAntes">Nestas mesmas ' + e.feitas + ', antes da aula: ' + e.antes + (e.antes === 1 ? ' certa' : ' certas') + '</p>' : '') + cdCaderno(cdMesa());
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
-      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(st);
-    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(st);
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(st);
+      h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(cdMesa());
+    } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(cdMesa());
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -66,14 +66,16 @@
     }
     if (v.readyState >= 2) troca(); else v.addEventListener('loadeddata', troca, { once: true });
   }
+  function stPoe(el, h) { if (el._h !== h) { var a = cdPagina(el); el.innerHTML = h; el._h = h; cdPronto(el, a); } }
   function stDesenha() {
+    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da Biblioteca
     var z = document.querySelector('#v-central .stTela');
     if (!z || S.view !== 'central') return;
     var st = stS(), cena = st.pc === null ? '' : stCena(st);
     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
     if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
-    [[z.querySelector('.stVidro'), stPainel(st, cena)], [z.querySelector('.stInfo'), stInfo(st, cena)]].concat(CD_GR ? [[CD_GR.corpo, cdCaderno(st)]] : []).forEach(function (x) { var el = x[0]; if (el._h !== x[1]) { var a = cdPagina(el); el.innerHTML = x[1]; el._h = x[1]; cdPronto(el, a); } });
+    stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
   }
   // A CANETA ANDA NO TEMPO DELA (dono 22/12 00:32: "ela escreve muito rápido, tem que acompanhar"; antes, 40 ms por letra e o tempo de ler: o
   // quadro ficava para trás e pulava perguntas). O PC conta quanto ela levou em cada pergunta (s, os segundos medidos) e a página é escrita
@@ -85,7 +87,7 @@
     if (ST_VIVO.letra) return;
     ST_VIVO.letra = setInterval(function () {
       var e = stS().estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
-      if (S.view !== 'central') return para();
+      if (S.view !== 'central' && !CD_GR) return para();
       if (!stFaz(stS())) return stLivre(para);
       if (!u || !u.pronta) return para();   // sem resposta ainda: a pergunta espera na página
       var alvo = stAlvo(u), atras = e.pags.length - 1 - e.ix, agora = Date.now();
@@ -114,7 +116,7 @@
     if (!d || !d.aula) { stDesenha(); return; }
     if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = st.estudo = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; }
     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
-    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
+    e.aula = String(d.aula); e.faz = String(d.faz || ''); e.total = +d.total || 0; e.feitas = +d.feitas || 0; e.certas = d.certas === undefined ? null : +d.certas || 0; e.fase = String(d.fase || ''); e.nome = String(d.nome || ''); e.c = String(d.cad || 'Diário'); e.rodada = +d.rodada || 0; e.antes = d.antes === undefined ? undefined : +d.antes || 0;
     if (d.fase === 'fim') { stDesenha(); return; }
     if (d.fase !== 'pergunta' && d.fase !== 'resposta') { stDesenha(); return; }   // sem pergunta nem resposta (o treino): só a conta
     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
@@ -124,12 +126,12 @@
     stEscreve(); stDesenha();
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
-  function stPinta() { stDesenha(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
+  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); }   // chegou notícia: só a tela aberta se redesenha
   // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
   var ST_CHEGA = {
     agora: stChegou, controles: stCtlChegou,
     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
-    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+    caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); st.indice.forEach(function (x) { x.c = String(x.c || 'Diário'); }); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
     material: function (d) { stS().material = stLista(d); stPinta(); }
   };
   function stLiga() {

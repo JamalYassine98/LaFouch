@@ -55,6 +55,7 @@
     renderMesa();
     renderRobo();
     renderCentral();
+    renderStBib();
     renderStBol();
     renderStMat();
     renderCaso();
