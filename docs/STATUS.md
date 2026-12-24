@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Stella: quarto inteiro na placa (fps), rosto, saia, lapis, cadeira na mao | work/esbocos/stella-pecas |
 
 ## Fila
 
