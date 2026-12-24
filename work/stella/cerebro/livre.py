@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # novo, até querer descansar. A CERCA: só o que está em PODE, e tudo o que está lá só LÊ; o que ela escreve é o caderno, e ele não entra na memória
 # nem na escola (aula nova segue o caminho de sempre: rascunho → o dono aprova → a folha → a escola prova). Só o Intelecto, no PC: não gasta plano
 # nem créditos. O DONO FALOU, ou um estudo começou: ela para entre um passo e o outro.
-# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta | desenho, s: os segundos que levou} e, no estudo, {aula, perguntas, certas, total}. Quem o conta ao dono:
+# O caderno: <caixa>/caderno.jsonl, uma linha por coisa feita: {em, motivo, escolha, quero, porque, sobre, lapis, tinta | desenho, s: os segundos que levou} e, no estudo, {aula, materia, perguntas, certas, total}. Quem o conta ao dono:
 # fonte/ferramentas._andamento. A Bíblia entra aqui quando o texto existir no projeto.
 import glob, json, os, re, time
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
@@ -51,6 +51,9 @@ def _corrigida(q):
     return q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].strip(), ' · '.join([_simples(k, R.get(k)) for k in E] + ([R['fala']] if R.get('fala') else [])), ' · '.join(_simples(k, g.get(k)) for k in E) + (' — ' + q['o_que_olhar'] if q.get('o_que_olhar') else '')
 
 
+def nome_do_erro(q): return 'erro: ' + _corrigida(q)[0][-120:]   # o nome de um erro no caderno (o mesmo para ela não repetir e para a biblioteca achar a matéria)
+
+
 def _erros(P):
     """o que ela errou na última prova e ainda não reviu → (o nome para não repetir, o material), ou None. O material leva O QUE A AULA PERGUNTA e o que ela
     ENSINA (dono 24/12 11:02): até aqui vinha só a frase, e ela escrevia "não entendi o que ela pedia"."""
@@ -61,7 +64,7 @@ def _erros(P):
         if not dela(r.get('arquivo')): continue
         ja = {p.get('sobre') for p in P}
         for q in r.get('linhas') or []:
-            fala, disse, certo = _corrigida(q); nome = 'erro: ' + fala[-120:]
+            fala, disse, certo = _corrigida(q); nome = nome_do_erro(q)
             if all(q['certo'].values()) or nome in ja: continue
             a = _aula_de(r.get('materia'), r.get('arquivo')); livro = a.get('livro') or ''
             return nome, 'O QUE A PROVA PERGUNTAVA: %s\nA FRASE DA PROVA:\n%s\n\nO QUE VOCÊ ENTENDEU: %s\nO QUE VOCÊ RESPONDEU: %s\n\nO CERTO: %s%s' % (
@@ -99,7 +102,7 @@ def _estuda(t, x, para, log):
     r = treina.aula(x['materia'], log=log, dada={'aula': a, 'arquivo': x['arquivo'] + ' (refeita).json', 'prova': [Q[n] for n in N], 'para': para, 'conta': {'nome': 'Estudando: ' + t}})
     if r is None: return None
     C = [all(q['certo'].values()) for q in r['linhas']]
-    return {'sobre': 'estudo: ' + t, 'aula': t, 'perguntas': N, 'certas': sum(C), 'total': len(C)}, 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\nAS PERGUNTAS QUE VOCÊ REFEZ:\n%s' % (
+    return {'sobre': 'estudo: ' + t, 'aula': t, 'materia': x['materia'], 'perguntas': N, 'certas': sum(C), 'total': len(C)}, 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\nAS PERGUNTAS QUE VOCÊ REFEZ:\n%s' % (
         t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO], '\n'.join('- "%s" → você respondeu: %s. %s' % (f, d, 'Certo.' if c else 'O certo: %s.' % g) for c, (f, d, g) in zip(C, map(_corrigida, r['linhas']))))
 
 

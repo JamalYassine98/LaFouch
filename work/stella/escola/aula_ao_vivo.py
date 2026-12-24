@@ -6,7 +6,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # A ESCOLA CONTA A AULA AO VIVO (dono 16/12 18:38–18:54; estudo: work/esbocos/mapa-unico/stella-estudando/tela/DADOS-AO-VIVO.md).
 # A tela "Central Stella" do app mostra a Stella estudando: para o painel escrever a aula de VERDADE, a aula (treina.aula) conta aqui cada
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
-# (o mesmo da presença): escola/agora = {aula, faz, materia, total, feitas, certas, fase, de, f, e, r, fez, g, c, s, nome, rodada, antes, em}.
+# (o mesmo da presença): escola/agora = {aula, faz, materia, cad: o caderno, total, feitas, certas, fase, de, f, e, r, fez, g, c, s, nome, rodada, antes, em}.
 # UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
 # (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
 # O COMEÇO E O FIM SÃO DE QUEM LIGA (dono 18/12: "pq não é automático?"): o plantão conta que um estudo começou (central/estuda.conta_o_comeco) e que
@@ -136,12 +136,35 @@ DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))   # as provas entram no
 FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
 
 
+def caderno_de(materia):
+    """A BIBLIOTECA (dono 24/12 12:09: "A bibliotequinha dela, em vários cadernos"; work/esbocos/biblioteca): em qual caderno fica uma matéria → o que o MATERIA.txt diz
+    ("caderno: Conversa"); sem essa linha, a matéria tem o caderno dela, com o nome dela. Matéria nova ganha caderno sozinha."""
+    m = str(materia or '')
+    try: L = [l.strip() for l in open(casa.escola('intelecto', 'base', m, 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
+    except OSError: L = []
+    return ([l[8:].strip() for l in L if l.startswith('caderno:')] + L[:1] + [m.replace('-', ' ').capitalize()])[0][:40] or DIARIO
+
+
+DIARIO, DESENHOS = 'Diário', 'Desenhos'   # os dois que não são de matéria: o que ela fez sem aula, e o que desenhou
+
+
+def _da_aula(p, T={}):
+    """a matéria de uma página de estudo: a que ela guarda (desde 24/12, a biblioteca) ou, nas de antes, a da aula com esse título"""
+    if p.get('materia'): return p['materia']
+    if not T:
+        for f in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json')), key=lambda f: 'espanhol' in f):   # o mesmo título nas duas línguas: o português é o primeiro
+            try: t = json.load(open(f, encoding='utf-8')).get('aula')
+            except (OSError, ValueError): continue
+            m = os.path.basename(os.path.dirname(f)); T.setdefault(t, m); T['%s (%s)' % (t, nome_da_aula(f).replace('-', ' '))] = m
+    return T.get(p.get('aula'))
+
+
 def caderno(CX):
-    """O CADERNO DELA, UM SÓ (aprovado 22/12 01:21: work/esbocos/caderno-unico), em ordem, da parte mais velha para a mais nova → [{id, t: o título, d:
-    quando, n: quantas páginas, em, paginas}]. É a LEITURA do que já está guardado, sem outra cópia: o tempo livre (cerebro/livre.py: caderno.jsonl; as
+    """O QUE ELA ESCREVEU (aprovado 22/12 01:21: work/esbocos/caderno-unico), em ordem, da parte mais velha para a mais nova → [{id, c: em qual caderno da
+    biblioteca, t: o título, d: quando, n: quantas páginas, em, paginas}]. É a LEITURA do que já está guardado, sem outra cópia: o tempo livre (cerebro/livre.py: caderno.jsonl; as
     coisas iguais seguidas são uma parte só) e as provas que ela fez (o resultado de cada uma, na escola do PC)."""
     sys.path.insert(0, casa.cerebro()); import livre
-    quando = lambda e: time.strftime('%d/%m, %H:%M', time.localtime(e)); C = []
+    quando = lambda e: time.strftime('%d/%m, %H:%M', time.localtime(e)); C = []; ERROU = {}   # a pergunta errada → a matéria da prova: o erro revisto fica no caderno dela
     for p in livre.paginas(CX):
         e = time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')); pg = dict({'faz': p['escolha'], 'h': p['em'][11:16]}, **{k: _texto(p.get(k)) for k in ('quero', 'porque', 'lapis', 'tinta') if p.get(k)}, **({'s': p['s']} if p.get('s') else {}))
         if p.get('desenho'):
@@ -150,7 +173,7 @@ def caderno(CX):
         u = C[-1] if C else None
         if p.get('aula'): pg['t'] = 'Estudou: %s · %d de %d' % (_texto(p['aula'])[:48], p['certas'], p['total'])
         if u and u['chave'] == (p.get('motivo'), p['escolha']) and not p.get('desenho') and not p.get('aula'): u['paginas'].append(pg); u['em'] = e; continue
-        C.append({'chave': (p.get('motivo'), p['escolha']), 'id': 'l-' + re.sub(r'\D', '', p['em']), 'em': e, 'd': quando(e), 'paginas': [pg]})
+        C.append({'chave': (p.get('motivo'), p['escolha']), 'id': 'l-' + re.sub(r'\D', '', p['em']), 'em': e, 'd': quando(e), 'paginas': [pg], 'p': p})
     for x in C: um, varios = FAZ_LIVRE.get(x['chave'][1], (x['chave'][1],) * 2); n = len(x['paginas']); x['t'] = um if n == 1 else varios % n if '%d' in varios else varios
     for x in C:
         x['t'] = x['paginas'][0].pop('t', x['t'])
@@ -165,11 +188,15 @@ def caderno(CX):
         try: r = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
         L = r.get('linhas') or []
+        if dela(r.get('arquivo')): ERROU.update({livre.nome_do_erro(q): r.get('materia') for q in L if not all(q['certo'].values())})
         if not dela(r.get('arquivo')) or len(L) < 10: continue   # menos de 10 perguntas é ensaio
         nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L)
-        C.append({'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
+        C.append({'c': caderno_de(r.get('materia')), 'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
                   'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), r.get('pedido') or PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))))) for q in L]})
-    return [{'id': x['id'], 't': x['t'][:80], 'd': x['d'], 'n': len(x['paginas']), 'em': x['em'], 'paginas': x['paginas']} for x in sorted(C, key=lambda x: x['em'])]
+    for x in C:
+        p = x.get('p')
+        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = DESENHOS if p['escolha'] == 'desenhar' else caderno_de(m) if m else DIARIO
+    return [{'id': x['id'], 'c': x['c'], 't': x['t'][:80], 'd': x['d'], 'n': len(x['paginas']), 'em': x['em'], 'paginas': x['paginas']} for x in sorted(C, key=lambda x: x['em'])]
 
 
 def fora(CX):
@@ -190,7 +217,7 @@ def conta_caderno(CX, poe):
     for x in C:
         m = '%08x' % zlib.crc32(json.dumps(x['paginas'], ensure_ascii=False, sort_keys=True).encode())
         if ja.get(x['id']) != m: poe(PAGINAS + x['id'], x['paginas']); ja[x['id']] = m; json.dump(ja, open(arq, 'w', encoding='utf-8'))
-    poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 't', 'd', 'n')} for x in C[-1000:]]})
+    poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 'c', 't', 'd', 'n')} for x in C[-1000:]]})
 
 
 def _regras(velho, novo):
@@ -253,7 +280,7 @@ def fecha(log=print, grava=_grava):
     try: v = json.load(open(_agora(), encoding='utf-8'))
     except (OSError, ValueError): return False
     if v.get('fase') == 'fim': return False
-    try: grava(dict({k: x for k, x in v.items() if k in ('aula', 'faz', 'materia', 'total', 'feitas', 'certas')}, fase='fim', em={'.sv': 'timestamp'})); return True
+    try: grava(dict({k: x for k, x in v.items() if k in ('aula', 'faz', 'materia', 'cad', 'total', 'feitas', 'certas')}, fase='fim', em={'.sv': 'timestamp'})); return True
     except Exception as x: log('ao vivo: não consegui contar o fim ao app (%s)' % str(x)[:120]); return False
 
 
@@ -275,7 +302,7 @@ class Aula:
     correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
 
     def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {pedido: o que a aula pergunta, nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
-        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
+        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'cad': caderno_de(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
         self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
