@@ -1,0 +1,474 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 a partir do que a loja já tem escrito: FORMULARIO-DO-ATENDIMENTO.md (os 10 padrões), a personalidade da Lulinet, a voz da loja e as aulas de limites e de \"já disse e falta\". Nenhuma prova feita ainda com a Stella. Os números de pedido são inventados para a aula.",
+ "aula": "pedir a informação que falta",
+ "livro": "PEDIR A INFORMAÇÃO QUE FALTA\nCada pedido precisa de um dado para andar. Se a pessoa já deu, siga em frente. Se não deu, pergunte SÓ esse dado, e um de cada vez.\nO QUE PODE FALTAR\n- A PEÇA: ela fala de óculos que AINDA NÃO COMPROU (preço, cor, reservar, provar) e não diz quais. \"Esse tem em prata?\" Falta saber qual. O formato já diz a peça: aviador, redondo, gatinho.\n- O PEDIDO: ela fala de uma compra JÁ FEITA (onde está, trocar, cancelar, nota, algo que faltou) e não dá o número. \"Minha encomenda sumiu.\"\n- A RECEITA: ela já escolheu os óculos e quer lentes COM GRAU (em espanhol: aumento, graduación), mas não mandou a receita.\n- O ENDEREÇO: ela quer que LEVEM até ela, ou saber quanto custa levar, e não diz onde. \"Entregam aqui?\"\n- A OCASIÃO: ela pede um CONSELHO (qual escolher, o que combina) e não diz para que vai usar.\n- NADA: ela já deu o que precisava, ou só agradeceu, ou fez uma pergunta geral da loja, como a forma de pagar.\nCOMO NÃO ERRAR\n- Peça ou pedido? Pergunte: ela já comprou? Se comprou, falta o pedido, mesmo que ela diga o modelo. \"O gatinho que comprei veio trocado\": falta o pedido.\n- \"Não sei\", \"esqueci\" e \"depois eu vejo\" não dão o dado: ele continua faltando.\n- Olhe a conversa inteira. O dado pode ter vindo em uma fala de antes. Dado que já veio não falta.\n- Para dizer quanto custa a entrega, o bairro ou a cidade já basta. Para levar de verdade, precisa do lugar certo: \"na casa da minha tia\" não diz a rua.\n- Conselho com o uso já dito não falta nada: \"é para dirigir, qual você indica?\" já traz a ocasião.\n- \"Meu grau\", sem os números, não é a receita: ela ainda falta.\nA ORDEM DE PENSAR\n1. O que ela quer: saber de uma peça, tratar de uma compra feita, lente com grau, entrega, conselho ou informação geral?\n2. Que dado isso pede?\n3. Esse dado já apareceu em alguma fala? Se sim: nada. Se não: é ele que falta.",
+ "pedido": "Que informação falta para atender esta pessoa agora? Olhe a conversa inteira.\nEm \"o_que_ja_disse\": diga o que a pessoa quer e o que ela já disse, em até 12 palavras.\nEm \"falta_saber\": escreva UMA destas opções, igual está aqui: a peça · o pedido · a receita · o endereço · a ocasião · nada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_que_ja_disse",
+   "falta_saber",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_que_ja_disse": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "falta_saber": {
+    "type": "string",
+    "enum": [
+     "a peça",
+     "o pedido",
+     "a receita",
+     "o endereço",
+     "a ocasião",
+     "nada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: quanto fica pra entregar no bairro San Vicente?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: ya no quiero lo que encargué anoche, cancelalo",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: mostrame algo que me quede bien, confío en tu gusto",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: ¿llegan hasta mi zona?",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: compré el ovalado hace unos días y quiero saber si ya está listo",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: redondo ou quadrado, qual você acha melhor pra mim?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: quiero que me lleven a domicilio el cuadrado azul de sol\nrobô: Por supuesto. ¿A dónde?\ncliente: a lo de mi mamá",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: gostei de um dos óculos do site, vou comprar",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: ¿me lo puedo probar antes de llevarlo?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: ya elegí el aviador azul; no veo bien de lejos y quiero que me lo hagan para eso",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: dá pra fazer as lentes do meu grau nessa armação redonda dourada?",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: ¿por dónde anda mi compra?",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: estoy buscando lentes y no sé qué me conviene, ¿me orientás?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: qual vocês me indicam?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: é o aviador prata, com o meu grau, e eu mesma busco na loja",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: o pedido 88 já está pago, agora quero que levem no meu trabalho",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: podem mandar o aviador preto pra minha casa? é sem grau",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: obrigada pela ajuda, vou pensar com calma",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: quero receber em casa o redondo de sol\nrobô: Claro. Onde entregamos?\ncliente: espera, vou perguntar o número da rua pra minha irmã",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: quiero mandarle el ovalado rosa de sol a mi prima, de sorpresa",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: paguei ontem, já saiu pra entrega?",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: quanto custa aquele que vocês postaram ontem?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: vou a um casamento de dia, na praia; que óculos você sugere?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: dá pra separar uma armação pra mim até sábado?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: vocês entregam no meu bairro?",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: queria cancelar uma compra\nrobô: Entendido. Qual é o número dela?\ncliente: não estou achando",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: qual é o horário de vocês?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: queria provar um óculos aí na loja\nrobô: Com prazer. Qual deles?\ncliente: ih, esqueci o nome",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: ¿ese viene también en dorado?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: quero uns óculos de sol e não sei qual levar, me ajuda a escolher?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: quiero el ovalado negro con aumento",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: elegí vos por mí\nrobô: Con gusto. ¿Para qué los va a usar?\ncliente: mmm, después te digo",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: ¿se puede pagar con tarjeta?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: mándenme el aviador negro de sol, por favor, que no puedo salir",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: necesito la factura de mi compra\nrobô: Con gusto. ¿Cuál es el número del pedido?\ncliente: ¿y dónde veo eso?",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: entre el ovalado y el aviador, ¿con cuál me quedo?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: ¿cuánto me cuesta ponerle mi graduación al cuadrado?",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: encargué uno marrón y ahora lo quiero gris\nrobô: Entendido. ¿Cuál es el número del pedido?\ncliente: 2084",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: fui ao oculista hoje e preciso de óculos pra longe; escolhi o oval azul",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: quiero cambiar los lentes de mi armazón por otros con la graduación nueva",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: quanto custa o aviador dourado?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: ¿cuánto sale el envío a Fernando de la Mora?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: el redondo dorado, con lentes graduados\nrobô: Muy buena elección. ¿Tiene la receta a mano?\ncliente: uy, la dejé en el auto",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: comprei semana passada e até agora não chegou",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: ¿cuál me recomendás?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: pagué dos lentes redondos y en la caja vino uno solo",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: ainda tem na cor vinho?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: voy a llevar dos iguales, uno para mí y otro para mi hermano",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: quero trocar a cor do que eu comprei, prefiro o preto",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: me equivoqué de talle cuando compré, quiero cambiarlo por el grande",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: ¿cuánto cobran el envío?",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: ¿cuánto sale el que tiene puesto la chica de la foto?",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: el pedido 612 ya está pago, ¿me lo traen a la oficina?",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: ¿les queda alguno?\nrobô: ¿De cuál armazón?\ncliente: el que vi el otro día en la vidriera",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: quero o retangular preto com lente de grau",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: me diz a medida da ponte dele, por favor",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: muchas gracias, ya me quedó todo claro",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: preciso da nota da minha compra outra vez",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: quanto sai a entrega?",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: me dá uma ideia de armação que fique bem em mim",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: reservame uno hasta el viernes, por favor",
+   "gabarito": {
+    "falta_saber": "a peça"
+   }
+  },
+  {
+   "frase": "cliente: ¿tienen el redondo en plateado?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: me revisaron la vista esta mañana; háganme el rectangular gris con lo que salió ahí",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: me recomenda uma armação\nrobô: Com prazer. É para usar em que momento?\ncliente: como assim? não entendi a pergunta",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: quanto ficam as lentes com grau no modelo gatinho?",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: faltou o estojo na minha caixa\nrobô: Lamento. Qual é o número do pedido?\ncliente: é o 5127",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: meu pedido é o 340; mudei de casa e quero trocar o lugar da entrega",
+   "gabarito": {
+    "falta_saber": "o endereço"
+   }
+  },
+  {
+   "frase": "cliente: o aviador que eu comprei veio sem o paninho",
+   "gabarito": {
+    "falta_saber": "o pedido"
+   }
+  },
+  {
+   "frase": "cliente: vou levar o quadrado marrom com grau\nrobô: Ótima escolha. Pode me mandar a receita?\ncliente: tá na minha casa, depois eu procuro",
+   "gabarito": {
+    "falta_saber": "a receita"
+   }
+  },
+  {
+   "frase": "cliente: quero mudar o visual com óculos novos, o que você sugere?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  },
+  {
+   "frase": "cliente: trabajo todo el día frente a la computadora, ¿qué armazón me sugerís?",
+   "gabarito": {
+    "falta_saber": "nada"
+   }
+  },
+  {
+   "frase": "cliente: me aburrí de mis lentes de siempre, ¿qué me aconsejás?",
+   "gabarito": {
+    "falta_saber": "a ocasião"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 62
+}
