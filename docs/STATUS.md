@@ -12,9 +12,9 @@
 
 ## Em andamento
 
-| Sessão | Agora | Arquivos |
+| Sessão | Agora | Arquivos marcados |
 |---|---|---|
-| CLAUDINHO | aula das ferramentas da Stella e a adaptação às ferramentas novas (dono 24/12 16:40) | work/stella/cerebro/fonte/ferramentas.py |
+| CLAUDINHO | esboço: Material de estudo mostra o que espera na folha (dono 24/12 17:05) | work/esbocos/material-na-folha |
 
 ## Fila
 
@@ -330,10 +330,13 @@
 - **v3-sessoes-no-pc** — FAZENDO (ESBOCO + PC) — aprovado pelo dono 07/12 00:49: o aparelho de cada sessão no PC, filmado (vídeo ao vivo para todos)
 - **voz-motor-quente** — FAZENDO (ESBOCO) — dono 07/12: a RÉGUA ATÉ O FIM (1 Brasil×Portugal ✓ com 'dúvida' · 2 neutro×regional · 3 entonação · 4 espanhol PY × rio da Prata × Espanha) e DEPOIS o Argus com a conferência inteligente para as sessões usarem
 
+## Recados esperando
+
+
 Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 
-## Últimas mudanças (a mais nova em cima)
+## Últimas mudanças (todas as sessões, mais nova em cima)
 
 - 24/12 15:22 — CLAUDINHO: motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado
 - 24/12 15:16 — CLAUDINHO: a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono
