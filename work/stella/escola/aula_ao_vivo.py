@@ -37,8 +37,8 @@ def _texto(v):
 
 
 def fala(frase):
-    """a fala que vai ao caderno e ao quadro → (quem escreveu: 'dono' | 'cliente', a fala): a linha 'Fala:'; senão a última da CONVERSA; sem elas, a
-    primeira linha da pergunta. (Até 22/12 procurava só 'cliente:': nas perguntas do dono o quadro mostrava "QUEM RESPONDE:".)"""
+    """a fala que vai ao caderno e ao quadro → (quem escreveu: 'dono' | 'cliente' | '' = ninguém: é a frase de um EXERCÍCIO, a fala): a linha 'Fala:'; senão a
+    última da CONVERSA; sem elas, a pergunta inteira (dono 24/12 10:45: a frase do exercício aparecia como "O cliente escreveu"). (Até 22/12 procurava só 'cliente:': nas perguntas do dono o quadro mostrava "QUEM RESPONDE:".)"""
     t = str(frase or ''); L = [l.strip() for l in t.split('\n') if l.strip()]
     for l in reversed(L):
         if l.startswith('Fala:'): return 'cliente', _texto(l[5:])
@@ -46,7 +46,12 @@ def fala(frase):
     for l in reversed(c.split('\n')):
         m = re.match(r'\s*(dono|cliente): (.*)', l)
         if m: return m.group(1), _texto(m.group(2))
-    return 'cliente', _texto(L[0] if L else '')
+    return '', _texto(' · '.join(L))
+
+
+def pedido(a):
+    """o que a aula PERGUNTA, em uma linha: a 1ª do pedido dela (dono 24/12 10:50: a página do caderno tem de ter a pergunta e a aula)"""
+    return _texto(str((a or {}).get('pedido') or '').strip().split('\n')[0])
 
 
 FEZ = {'estudar': 'Foi estudar', 'parar_estudos': 'Parou os estudos', 'memoria': 'Consultou a memória', 'maos': 'Mexeu no celular', 'tela': 'Olhou o que foi aprovado',
@@ -62,7 +67,8 @@ def fez(f):
 
 def do_gabarito(gabarito, de):
     """os campos que o gabarito corrige, lidos em `de` (a resposta dela ou o próprio gabarito); o '*' (basta dizer algo) não é um certo a mostrar."""
-    return _texto(' · '.join(_texto(de.get(k)) for k, v in (gabarito or {}).items() if v != '*' and isinstance(de, dict)))
+    T = [_texto(de.get(k)) for k, v in (gabarito or {}).items() if v != '*' and isinstance(de, dict)]
+    return _texto(' · '.join(t for t in T if t)) or ('nenhuma' if any(isinstance(v, list) for v in (gabarito or {}).values()) else '')   # a lista vazia é resposta: nenhuma palavra
 
 
 def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o último passo contado, no PC
@@ -142,16 +148,20 @@ def caderno(CX):
     for x in C: um, varios = FAZ_LIVRE.get(x['chave'][1], (x['chave'][1],) * 2); n = len(x['paginas']); x['t'] = um if n == 1 else varios % n if '%d' in varios else varios
     for x in C:
         if x['paginas'][0].get('desenho'): x['t'] = 'Desenhou: ' + x['paginas'][0]['desenho']['nome']
+    PD = {}   # a pergunta das provas de antes de 24/12 (o resultado ainda não a guardava): a da aula que está na escola
+    for f in glob.glob(casa.escola('intelecto', 'base', '*', '*.json')):
+        try: PD[os.path.basename(os.path.dirname(f)), nome_da_aula(f)] = pedido(json.load(open(f, encoding='utf-8')))
+        except (OSError, ValueError): pass
     for f in glob.glob(os.path.join(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json')):
         e = os.path.getmtime(f)
         if e < DESDE: continue
         try: r = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
         L = r.get('linhas') or []
-        if '(antes)' in str(r.get('arquivo')) or len(L) < 10: continue   # a rodada com o livro velho não é a prova dela; menos de 10 perguntas é ensaio
+        if re.search(r'\((antes|sem o livro)\)', str(r.get('arquivo'))) or len(L) < 10: continue   # a rodada com o livro velho, ou sem ele, não é a prova dela; menos de 10 perguntas é ensaio
         nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L)
         C.append({'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
-                  'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()))) for q in L]})
+                  'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), r.get('pedido') or PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))))) for q in L]})
     return [{'id': x['id'], 't': x['t'][:80], 'd': x['d'], 'n': len(x['paginas']), 'em': x['em'], 'paginas': x['paginas']} for x in sorted(C, key=lambda x: x['em'])]
 
 
@@ -239,11 +249,16 @@ def fecha(log=print, grava=_grava):
     except Exception as x: log('ao vivo: não consegui contar o fim ao app (%s)' % str(x)[:120]); return False
 
 
-def da_resposta(q, f, certo):
-    """uma pergunta respondida, como a página do caderno a mostra — a da prova ao vivo (Aula) e a guardada (caderno) → {de, f, e, r, fez, g, c}"""
-    g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D; de, t = fala(q.get('frase'))
+def da_frase(q, pd=''):
+    """de quem é a frase, a frase e — só no exercício — a pergunta da aula → {f, de} | {f, p}"""
+    de, t = fala(q.get('frase')); return dict({'f': t}, **({'de': de} if de else {'p': pd} if pd else {}))
+
+
+def da_resposta(q, f, certo, pd=''):
+    """uma pergunta respondida, como a página do caderno a mostra — a da prova ao vivo (Aula) e a guardada (caderno) → {de | p, f, e, r, fez, g, c}"""
+    g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D
     corrige = _texto(q.get('o_que_olhar')) if dela and q.get('o_que_olhar') else do_gabarito(g, g)
-    return {'de': de, 'f': t, 'e': _texto(D.get('interpretacao')), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
+    return {**da_frase(q, pd), 'e': _texto(D.get('interpretacao')), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
 
 
 class Aula:
@@ -251,8 +266,8 @@ class Aula:
     de corrigir — o quadro escreve a pergunta de verdade (dono 17/12 16:34: na prova "o quadro não atualiza"); na AULA, errou = ela lê a
     correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
 
-    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
-        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes')
+    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {pedido: o que a aula pergunta, nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
+        self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
         self.log = log; self.grava = grava; self.calou = False
         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
 
@@ -269,7 +284,7 @@ class Aula:
     def _conta(self, fase, **mais):
         self.fila.put(dict(self.e, fase=fase, em={'.sv': 'timestamp'}, **mais))
 
-    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); de, f = fala(q.get('frase')); self._conta('pergunta', de=de, f=f)
+    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', **da_frase(q, self.pd))
 
     def passo(self, feitas): self.e['feitas'] = int(feitas); self._conta('passo')
 
@@ -277,7 +292,7 @@ class Aula:
         self.e['feitas'] += 1; self.e['certas'] = self.e.get('certas', 0) + bool(certo)
         self.e['faz'] = 'correcao' if self.faz == 'aula' and not certo else self.faz   # na aula, errou: ela lê a correção (dono 16/12 22:26)
         if self.antes: self.e['antes'] = sum(map(bool, self.antes[:self.e['feitas']]))
-        self._conta('resposta', **da_resposta(q, f, certo), **({'s': round(float(s), 2)} if s else {}))
+        self._conta('resposta', **da_resposta(q, f, certo, self.pd), **({'s': round(float(s), 2)} if s else {}))
 
     def fim(self):
         self._conta('fim'); self.fila.put(None)
