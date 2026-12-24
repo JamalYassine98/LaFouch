@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | corrigindo a aula das ferramentas (4a volta) e a prova dela no PC, a pedido do dono 19:10 | work/esbocos/aula-ferramentas |
 
 ## Fila
 
