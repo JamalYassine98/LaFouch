@@ -106,6 +106,17 @@ def _copia(arq):
         return None
 
 
+def _troca(novo, arq, prazo=20):
+    """o rascunho entra no lugar do arquivo, de uma vez. No Windows ninguém troca um arquivo que OUTRO PROGRAMA está lendo naquele instante (24/12
+    03:09: o plantão lia a fila do estudo quando a colheita ia gravá-la — "Acesso negado", e ficava um .novo órfão ao lado): espera ele soltar."""
+    fim = time.time() + prazo
+    while True:
+        try: return os.replace(novo, arq)
+        except PermissionError:
+            if time.time() > fim: os.remove(novo); raise
+            time.sleep(0.2)
+
+
 def _guarda_copia(arq, linhas, por_mandar, nuvem=None):
     """a cópia desta máquina. nuvem = o que a nuvem tem destas linhas (_NA_NUVEM): as horas de cada página vão junto (<arq>.horas), com a
     conta de cada página — quem nasce depois (o vigia que religou) pergunta só as horas e não baixa o caderno inteiro de novo."""
@@ -113,7 +124,7 @@ def _guarda_copia(arq, linhas, por_mandar, nuvem=None):
     with open(t, 'w', encoding='utf-8') as o:
         for x in linhas: o.write(json.dumps(x, ensure_ascii=False) + '\n')
         o.flush(); os.fsync(o.fileno())   # no disco ANTES de trocar: a máquina que cai no meio não deixa um arquivo de zeros no lugar da cópia
-    os.replace(t, arq)
+    _troca(t, arq)
     if por_mandar: open(arq + '.por-mandar', 'w').write(str(time.time()))
     elif os.path.exists(arq + '.por-mandar'): os.remove(arq + '.por-mandar')
     if nuvem and nuvem[2] and not por_mandar:
