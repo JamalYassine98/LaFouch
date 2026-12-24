@@ -205,15 +205,20 @@ def fora(CX):
     return ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
 
 
+def _paginas(CX, poe, P):
+    """manda ao app as páginas que mudaram: {id: [as páginas]}"""
+    arq = os.path.join(CX, 'caderno-na-tela.json')
+    try: ja = json.load(open(arq, encoding='utf-8'))
+    except (OSError, ValueError): ja = {}
+    for i, p in P.items():
+        m = '%08x' % zlib.crc32(json.dumps(p, ensure_ascii=False, sort_keys=True).encode())
+        if ja.get(i) != m: poe(PAGINAS + i, p); ja[i] = m; json.dump(ja, open(arq, 'w', encoding='utf-8'))
+
+
 def conta_caderno(CX, poe):
     """as páginas das partes que mudaram, e depois o índice (assim o app nunca pede uma página que ainda não chegou). O que já foi fica anotado na caixa
     (caderno-na-tela.json): religar não reenvia o caderno inteiro."""
-    arq = os.path.join(CX, 'caderno-na-tela.json'); C = caderno(CX)
-    try: ja = json.load(open(arq, encoding='utf-8'))
-    except (OSError, ValueError): ja = {}
-    for x in C:
-        m = '%08x' % zlib.crc32(json.dumps(x['paginas'], ensure_ascii=False, sort_keys=True).encode())
-        if ja.get(x['id']) != m: poe(PAGINAS + x['id'], x['paginas']); ja[x['id']] = m; json.dump(ja, open(arq, 'w', encoding='utf-8'))
+    C = caderno(CX); _paginas(CX, poe, {x['id']: x['paginas'] for x in C})
     poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 'c', 't', 'd', 'n')} for x in C[-1000:]]})
 
 
@@ -232,24 +237,46 @@ def _regras(velho, novo):
     return R[:60]
 
 
+def _aula_lida(arquivo, materia, titulo):
+    """o que a aula ensina, para ler → (a página da tela: {regras, prova: as perguntas que a aula de hoje da matéria não tem}, quantas perguntas a prova tem)"""
+    import entrada
+    novo = json.load(open(arquivo, encoding='utf-8')); A = entrada._aulas(materia); velho = json.load(open(A[-1], encoding='utf-8')) if A else {}
+    Q = list(novo.get('prova') or []) + list(novo.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velho.get(k) or []}
+    R = _regras(velho.get('livro'), novo['livro'])
+    if R and R[0].get('c', '').lower() == titulo.lower(): R[0] = {'x': R[0]['x']}   # o título já está em cima
+    return {'regras': [r for r in R if len(r) > 1 or r['x']], 'prova': [fala(q['frase'])[1][:200] for q in Q if q['frase'] not in ja][:80]}, len(Q)
+
+
 def material(CX):
-    """o MATERIAL ESCOLAR à espera, para o dono ler ANTES de ela estudar (22/12 00:41): o rascunho ('ler') e o aprovado que ainda está na folha ('folha')"""
-    sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]; import ciclo, estudo, entrada; M = []
-    try: F = {(x.get('novo') or {}).get('arquivo') for x in estudo.folha(ciclo._copia()) if (x.get('novo') or {}).get('tipo') == 'aula'}
-    except Exception: F = set()
-    for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):
-        try: a = json.load(open(f, encoding='utf-8')); m = a.get('material')
-        except (OSError, ValueError): continue
-        if not m or (a.get('estado') == 'aprovada' and m['arquivo'] not in F): continue
-        try: novo = json.load(open(m['arquivo'], encoding='utf-8')); A = entrada._aulas(m['materia']); velho = json.load(open(A[-1], encoding='utf-8')) if A else {'livro': ''}
-        except (OSError, ValueError, IndexError): continue
-        Q = list(novo.get('prova') or []) + list(novo.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velho.get(k) or []}
-        try: nome = open(os.path.join(casa.escola('intelecto', 'base', m['materia']), 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()
-        except OSError: nome = m['materia']
-        M.append({'id': a['id'], 't': a['titulo'][:80], 'm': nome[:40], 'estado': 'folha' if a.get('estado') == 'aprovada' else 'ler', 'diz': _texto(' '.join(a.get('ensina') or [])), 'regras': _regras(velho.get('livro'), novo['livro']),
-                  'prova': [fala(q['frase'])[1][:200] for q in Q if q['frase'] not in ja][:80], 'n': len(Q)})
-        if a.get('estado') != 'aprovada': break   # o rascunho mais novo é o que vale: os de antes ele já refez
-    return M[:4]
+    """O MATERIAL DE ESTUDO (22/12 00:41; a folha inteira, 24/12 17:12: work/esbocos/material-na-folha) → (o que a tela lista, as páginas: {id: [a aula]}).
+    A lista = {aulas: [{id, t, m: a matéria, estado: 'ler' (o rascunho dela, que o dono lê antes) | 'folha', de: 'stella' | 'professor', n: as perguntas da
+    prova}], frases: {cliente, dono: quantas conversas esperam}}. O texto da aula vai à parte: o app só o busca quando ela é aberta."""
+    sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]; import ciclo, estudo; M, P = [], {}
+    try: F = estudo.folha(ciclo._copia())
+    except Exception: F = []
+    def poe(id_, titulo, materia, arquivo, estado, de, diz=''):
+        try: a, n = _aula_lida(arquivo, materia, titulo)
+        except (OSError, ValueError, KeyError): return False
+        try: nome = open(casa.escola('intelecto', 'base', materia, 'MATERIA.txt'), encoding='utf-8').read().split('\n')[0].strip()
+        except OSError: nome = str(json.load(open(arquivo, encoding='utf-8')).get('_materia') or materia.replace('-', ' ').capitalize()).split('\n')[0]   # a matéria que ainda vai nascer com esta aula
+        M.append({'id': id_, 't': titulo[:80], 'm': nome[:40], 'estado': estado, 'de': de, 'n': n}); P['aula-' + id_] = [dict(a, diz=diz)]; return True
+    dela = set()
+    for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):   # as que ela escreveu: o rascunho mais novo é o que vale (os de antes ele já refez)
+        try: a = json.load(open(f, encoding='utf-8')); m = a['material']
+        except (OSError, ValueError, KeyError): continue
+        if not m: continue
+        dela.add(m['arquivo'])
+        if a.get('estado') != 'aprovada' and not any(x['estado'] == 'ler' for x in M): poe(a['id'], a['titulo'], m['materia'], m['arquivo'], 'ler', 'stella', _texto(' '.join(a.get('ensina') or [])))
+    for x in F:
+        n = x.get('novo') or {}
+        if n.get('tipo') == 'aula': poe(x['id'], n.get('titulo') or x['pergunta'], n['materia'], n['arquivo'], 'folha', 'stella' if n['arquivo'] in dela else 'professor')
+    C = [x.get('para') for x in F if (x.get('novo') or {}).get('tipo') == 'frase']; nc = C.count('cliente')
+    return {'aulas': M, 'frases': {'cliente': nc, 'dono': len(C) - nc}}, P
+
+
+def conta_material(CX, poe):
+    """os textos das aulas que mudaram, e depois a lista (como o caderno: o app nunca pede uma página que ainda não chegou)"""
+    lista, P = material(CX); _paginas(CX, poe, P); poe(MATERIAL, lista)
 
 
 _CONTOU = globals().get('_CONTOU') or {}   # o que já foi à tela (o código recarregado não reconta o mesmo)
@@ -262,10 +289,10 @@ def conta_tela(CX=None, log=print, poe=_poe):
     sys.path.insert(0, casa.memoria())
     try: import estudo; folha = os.path.getmtime(estudo._arq())
     except Exception: folha = 0
-    for lugar, marca, monta in ((BOLETIM, (q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json'), q(casa.escola('intelecto', 'base'), '*', '*')), boletim),
-                                (CADERNO, (q(CX, 'caderno.jsonl'), q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json')), None), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: material(CX))):
+    for lugar, marca, conta in ((BOLETIM, (q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json'), q(casa.escola('intelecto', 'base'), '*', '*')), lambda: poe(BOLETIM, boletim())),
+                                (CADERNO, (q(CX, 'caderno.jsonl'), q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json')), lambda: conta_caderno(CX, poe)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: conta_material(CX, poe))):
         if _CONTOU.get(lugar) == marca: continue
-        try: poe(lugar, monta()) if monta else conta_caderno(CX, poe); _CONTOU[lugar] = marca; foi.append(lugar)
+        try: conta(); _CONTOU[lugar] = marca; foi.append(lugar)
         except Exception as x:   # não deu: tenta de novo quando a ponte acordar; o mesmo erro não se repete no registro
             if _CONTOU.get('erro ' + lugar) != str(x)[:120]: _CONTOU['erro ' + lugar] = str(x)[:120]; log('ao vivo: não consegui contar %s ao app (%s)' % (lugar, str(x)[:120]))
     return foi
