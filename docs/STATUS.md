@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Escola da Stella: encher a folha e as materias (12 horas) | — |
 
 ## Fila
 
