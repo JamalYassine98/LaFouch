@@ -264,6 +264,9 @@ def proximas(frase, robo, quem, n=14):
     return list(N)
 
 
+VIDA, DA_VIDA = 'minha_vida', ('gostos e vida pessoal', 'trabalho e descanso')   # a ferramenta que conta o que a Stella viveu, e os grupos da estante "sobre o robô" em que é dela que se fala
+
+
 def sabe(frase, f, robo, nome=None):
     """O QUE A MEMÓRIA SABE ALÉM DAS RESPOSTAS DA FICHA (dono 19/12: "por que você não pega algo que tá na própria memória?"): a ficha diz
     qual SABER a completa (aprende.resolve_de: a consulta da Fonte que ela aponta — hoje as gírias; amanhã o prazo, o frete) e ela o leva à
@@ -273,6 +276,7 @@ def sabe(frase, f, robo, nome=None):
     → [(o nome do saber, [as peças])] ou []."""
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende; from fonte import ferramentas
     nome = str(nome).strip().lower() if nome else aprende.resolve_de(f)[1]
+    if not nome and robo == casa.STELLA and f.get('grupo') in DA_VIDA: nome = VIDA   # o que ela gosta, faz no descanso, quer: está no caderno dela (dono 24/12 13:09: "eu vi que você costuma desenhar, não?" — e ela: "folga é para quem cansa")
     if not nome or nome in ferramentas.FAZEM or ferramentas.da_sessao(nome): return []
     t = ferramentas.viva(nome, robo, frase)
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []

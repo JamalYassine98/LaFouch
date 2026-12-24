@@ -374,7 +374,7 @@ def exemplos(robo, pergunta, n=3):
 
 
 # ── parte 2 · "aprende" e "esquece" ────────────────────────────────────────────────────────────────────────────────────────────
-ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(aprende|aprenda|esquece|esqueça|esqueca)\s*[:,\-–]?\s*(.+)$', re.I | re.S)
+ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(aprende|aprenda|esquece|esqueça|esqueca)\s*[:\-–]\s*(.+)$', re.I | re.S)   # com os dois-pontos, como o "mudou": "esquece o trabalho por enquanto" é conversa (dono 24/12 13:08)
 
 
 MUDOU = re.compile(r'^\s*(?:argus[\s,:]+)?mudou\s*[:\-–]\s*(.+)$', re.I | re.S)   # com os dois-pontos: "o que mudou hoje?" é conversa
@@ -695,7 +695,9 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem):
     quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: maior.a_conversa)"""
     try:
         import intelecto, bibliotecaria; ficha = bibliotecaria.quem_responde(robo)
-        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], [l['resposta'] for l in licoes], mais=bibliotecaria.sabe(pergunta, f, robo), quem_responde=ficha,
+        R, mais = [l['resposta'] for l in licoes], bibliotecaria.sabe(pergunta, f, robo)
+        if mais and mais[0][0] == bibliotecaria.VIDA: R, mais = mais[0][1], []   # perguntam da vida DELA: as peças são o que ela viveu, e não as frases feitas para os robôs ("folga é para quem cansa")
+        return intelecto.monta(pergunta, f.get('situacao') or f['assunto'], R, mais=mais, quem_responde=ficha,
                                traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha else None, fio=bibliotecaria.fio(robo, pergunta), quem=quem)
     except Exception: return None
 

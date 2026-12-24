@@ -291,6 +291,10 @@ def _estudos(faz):
     return f
 
 
+def _minha_vida(busca, robo):   # o caderno dela (cerebro/livre.py): só quando é ela quem responde
+    sys.path.insert(0, casa.cerebro()); import livre; return ' | '.join(livre.vida()) if robo == casa.STELLA else ''
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -308,6 +312,7 @@ FERRAMENTAS = {
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
     'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando, como terminaram os últimos (terminou, parou com erro, foi parado) e O ESTUDO da folha (se está estudando; a nota da prova e o que errou) — e O TEMPO LIVRE da Stella (o que ela quis fazer, por quê e o que escreveu no caderno) — é o que responde "como foi a prova?", "o que você fez no tempo livre?", "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
+    'minha_vida': ('o que a STELLA viveu no tempo livre dela, do próprio caderno: o que mais escolhe fazer, os desenhos que fez, o que estudou, o que pediu ao senhor — é o que responde "o que você gosta de fazer?", "o que faz quando descansa?", "tem algum hobby?"', _minha_vida, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'minha_vida'),
     'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
