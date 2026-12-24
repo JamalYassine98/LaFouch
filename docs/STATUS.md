@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a aula 12 das ferramentas e o material da folha | work/stella/escola/intelecto |
+| CLAUDINHO | a aula 12 das ferramentas e 3 aulas de reforço (dono 24/12 17:40) | work/stella/escola/intelecto |
 
 ## Fila
 
