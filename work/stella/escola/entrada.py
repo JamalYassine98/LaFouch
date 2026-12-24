@@ -224,8 +224,8 @@ def prova_aula(novo, faz=None, para=None, log=print):
     """4 · A PROVA DA AULA (o passo 4 do desenho do dono, para o material escolar): a escola já sabe dar e corrigir uma aula (treina.aula) — aqui ela
     responde as MESMAS perguntas (as duas provas que vêm na aula) com o livro de HOJE e com o NOVO. A prova do novo = as perguntas que o de hoje não
     tem: tem de acertar mais do que antes (ou todas). A prova de tudo = as que o de hoje já tinha: nenhuma pode piorar.
-    CONCEITO NOVO (24/12: o formulário pede o que a aula de hoje não pede, ou a matéria ainda não tem aula): não há "antes" com que comparar —
-    o livro de hoje nem responde àquilo, e "mais do que zero" não provaria nada. A nota tem de ser DOMINA (90%) nas perguntas todas.
+    CONCEITO NOVO (24/12: o formulário pede o que a aula de hoje não pede, ou a matéria ainda não tem aula): o "antes" é ela respondendo às mesmas
+    perguntas SEM O LIVRO — o que já sabia. A nota tem de ser DOMINA (90%) nas perguntas todas, e o livro não pode piorar o que ela já sabia.
     → {'passou', 'certas', 'antes', 'total', 'errou': [{'caso', 'disse'}], 'piorou': n}, ou None se mandaram parar. faz = a prova troca."""
     if faz is None: import treina; faz = lambda **k: treina.aula(novo['materia'], log=log, **k)
     nova = json.load(open(novo['arquivo'], encoding='utf-8')); A = _aulas(novo['materia']); arq = A[-1] if A else ''; velha = json.load(open(arq, encoding='utf-8')) if A else {'formulario': {}}
@@ -233,7 +233,7 @@ def prova_aula(novo, faz=None, para=None, log=print):
     Q = list(nova['prova']) + list(nova.get('paralela') or []); ja = {q['frase'] for k in ('prova', 'paralela') for q in velha.get(k) or []}
     R = {}
     for quem, a, nome in (('antes', velha, os.path.basename(arq)[:-5] + ' (antes).json'), ('nova', nova, novo['nome'] + '.json')):
-        if quem == 'antes' and conceito: R['antes'] = [False] * len(Q); continue
+        if quem == 'antes' and conceito: a, nome = dict(nova, livro='', respondido=[]), novo['nome'] + ' (sem o livro).json'
         r = faz(dada={'aula': a, 'arquivo': nome, 'prova': Q, 'para': para, 'conta': {'nome': novo.get('titulo') or nome[:-5].replace('-', ' '), 'rodada': 1 if quem == 'antes' else 2, 'antes': R.get('antes')}})
         if r is None: return None
         R[quem] = [all(l['certo'].values()) for l in r['linhas']]; linhas = r['linhas']
@@ -241,7 +241,7 @@ def prova_aula(novo, faz=None, para=None, log=print):
     piorou = [i for i, q in enumerate(Q) if q['frase'] in ja and R['antes'][i] and not R['nova'][i]]
     if conceito: piorou = []
     disse = lambda l: ' · '.join('%s: %s' % (k, (l.get('resposta') or {}).get(k) or 'nenhuma') for k in l['gabarito'])
-    return {'passou': n1 >= DOMINA * len(Q) if conceito else not piorou and (n1 > n0 or n1 == len(novas)), 'certas': sum(R['nova']), 'antes': sum(R['antes']), 'total': len(Q), 'piorou': len(piorou),
+    return {'passou': sum(R['nova']) >= max(DOMINA * len(Q), sum(R['antes'])) if conceito else not piorou and (n1 > n0 or n1 == len(novas)), 'certas': sum(R['nova']), 'antes': sum(R['antes']), 'total': len(Q), 'piorou': len(piorou),
             'errou': [{'caso': _fala(q), 'disse': disse(linhas[i])} for i, q in enumerate(Q) if not R['nova'][i]]}
 
 
@@ -308,5 +308,19 @@ def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=
     return resumo
 
 
+def sem_o_livro(pasta, faz=None, log=print):
+    """O QUE ELA JÁ SABIA (24/12): as perguntas de cada aula de <pasta>/<matéria>/<nome>.json respondidas SEM o livro — para comparar com a nota da
+    aula. Só mede: não grava nada na memória nem na escola. → {matéria/aula: 'certas/total'}"""
+    import glob
+    if faz is None: import treina; faz = lambda m, **k: treina.aula(m, log=lambda t: None, **k)
+    R = {}
+    for p in sorted(glob.glob(os.path.join(pasta, '*', '*.json'))):
+        m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; a = json.load(open(p, encoding='utf-8')); Q = list(a['prova']) + list(a.get('paralela') or [])
+        r = faz(m, dada={'aula': dict(a, livro='', respondido=[]), 'arquivo': nome + ' (sem o livro).json', 'prova': Q, 'para': None, 'conta': {'nome': a['aula'] + ' (sem o livro)', 'rodada': 1}})
+        R[m + '/' + nome] = '%d/%d' % (sum(all(l['certo'].values()) for l in r['linhas']), len(Q)); log('%s/%s: %s' % (m, nome, R[m + '/' + nome]))
+    return R
+
+
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['sem-o-livro']: print(json.dumps(sem_o_livro(os.path.join(casa.raiz(), sys.argv[2])), ensure_ascii=False)); sys.exit()
     print(json.dumps(entrada(so_ver='--so-ver' in sys.argv), ensure_ascii=False))

@@ -108,4 +108,4 @@ def estuda(para=lambda: False, log=print, pensa=None):
 
 if __name__ == '__main__':   # quem roda é o plantão do PC (central/plantao.estudo_da_folha); para quando o estado deixa de ser 'estudando'
     sys.path.insert(0, casa.central()); import estuda as central
-    print(json.dumps(estuda(para=lambda: central.folha(casa.pc_central()).get('estado') != 'estudando'), ensure_ascii=False, default=str), flush=True)
+    print(json.dumps(estuda(para=lambda: central.folha(casa.pc_central()).get('estado') != 'estudando', log=lambda t: print(t, flush=True)), ensure_ascii=False, default=str), flush=True)

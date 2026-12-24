@@ -1,0 +1,549 @@
+{
+ "_sobre": "RASCUNHO escrito pelo professor na noite de 24/12: nenhuma prova feita ainda. FONTE escolhida: RAE/ASALE, Glosario de términos gramaticales (GTG) e Nueva gramática. FOI LIDO: nada do texto. A busca desta noite só devolveu títulos e endereços (nem resumo); as páginas não foram abertas. Ela só confirma que o verbete existe: https://www.rae.es/gtg/adverbio, https://www.rae.es/gtg/palabra-invariable e https://www.rae.es/gtg/adverbio-adjetival. A definição foi escrita com palavras próprias, do conhecimento do professor: CONFERIR no verbete antes de valer. DECIDIDO PELO PROFESSOR: \"no\", \"sí\", \"también\", \"tampoco\", \"ya\" e \"casi\" contam como advérbio. FORA das provas: mucho/poco/bastante/demasiado/menos, adjetivos usados como advérbio (hablar alto, correr rápido), solo, hasta, cuando/donde/como, \"qué\" exclamativo, \"tal vez\" e outras expressões de duas palavras, e \"cerca de\"/\"antes de\". VOLTOU da prova de 24/12 05:00: ganhou os casos em que ela errou e uma prova paralela nova. Quando a frase não tem nenhuma palavra da classe, conta só a lista vazia: ela acertava a lista e perdia o ponto por não escrever \"não encontrei\".",
+ "aula": "o advérbio (espanhol)",
+ "livro": "EL ADVERBIO\nEl adverbio es la palabra que no cambia de forma y que dice cuándo, dónde, de qué manera o cuánto, o que afirma, niega o duda.\nNo tiene femenino ni plural. Compare: el adjetivo \"lento\" cambia (lenta, lentos, lentas); el adverbio \"despacio\" es siempre \"despacio\".\nAcompaña sobre todo a la palabra que dice lo que alguien hace (\"canta bien\"), y también a un adjetivo (\"muy alto\") o a otro adverbio (\"muy bien\").\nVea cada tipo en una frase:\n- tiempo (cuándo): \"el tren sale hoy\": el adverbio es \"hoy\". También ayer, mañana, ahora, antes, después, luego, temprano, tarde, pronto, ya, todavía, aún, siempre, nunca, jamás, recién.\n- lugar (dónde): \"la escuela está allí\": \"allí\". También aquí, acá, ahí, allá, cerca, lejos, arriba, abajo, adentro, afuera.\n- modo (de qué manera): \"el bebé duerme bien\": \"bien\". También mal, así, despacio y muchas en -mente: \"cerró suavemente\": \"suavemente\".\n- cantidad (cuánto): \"la torre es muy alta\": \"muy\" (refuerza \"alta\", que es adjetivo). \"el tanque está casi lleno\": \"casi\". \"este río es más hondo\": \"más\".\n- negación: \"no hay pan\": \"no\". También tampoco.\n- afirmación: \"sí, voy\": \"sí\". También \"también\".\n- duda: \"quizá llueva\": \"quizá\". También quizás.\n- varios en la misma frase: \"anoche soñé mal y ahora descanso\": son tres, \"anoche\", \"mal\" y \"ahora\". Escriba todos, en orden. Pueden ir seguidos: \"canta muy bien\": \"muy\" y \"bien\".\n- ninguno: \"el pescador arregló la red\": nadie dice cuándo, dónde ni cómo. \"Pedro, cerrá el portón\": tampoco.\nQUÉ NO ES ADVERBIO\n- El adjetivo dice cómo es el sustantivo y cambia con él: en \"la red nueva\", \"nueva\" es adjetivo.\n- \"Mañana\" y \"tarde\" son sustantivos cuando llevan artículo: \"la tarde fue linda\". Sin artículo y diciendo cuándo, son adverbios: \"vuelvo tarde\".\n- \"en la plaza\", \"de noche\", \"con cuidado\": dicen dónde, cuándo o cómo, pero \"en\", \"de\" y \"con\" solo unen y lo que sigue es un sustantivo. No son adverbios.\n- La palabra que dice lo que alguien hace (duerme, cerró) no es adverbio; los números tampoco.\n- Mucho, poco y otras parecidas a veces son adverbios y a veces no: si una lo deja en duda, escríbala en \"duvida\".\nMÉTODO\nLea hasta el final. Por cada palabra sola pregunte: ¿dice cuándo, dónde, cómo, cuánto, sí, no o quizás? ¿Es siempre igual, sin femenino ni plural? Si las dos respuestas son sí, es adverbio. No se olvide del \"no\".\n\nATENCIÓN A ESTOS CASOS\n- \"no\" delante del verbo SIEMPRE es adverbio, aunque la frase tenga otro: escríbalo. \"no quiero sopa\": \"no\". \"hoy no llueve\": \"hoy\" y \"no\". \"no canto bien\": \"no\" y \"bien\".\n- En \"duvida\" no copie pedazos de la frase; en la lista escriba solo la palabra.",
+ "pedido": "¿Qué palabras de esta frase son adverbios?\nEn \"adverbios\": escriba solo las palabras que están escritas en la frase y son adverbios, en el orden en que aparecen.\nSi la frase no tiene ningún adverbio: deje \"adverbios\" vacía y escriba en \"duvida\": no encontré adverbio.\nSi no sabe decir si una palabra de la frase es adverbio: escriba esa palabra en \"duvida\".\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "adverbios",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "adverbios": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el pedido llega mañana",
+   "gabarito": {
+    "adverbios": [
+     "mañana"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la funda está acá",
+   "gabarito": {
+    "adverbios": [
+     "acá"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no tengo la receta",
+   "gabarito": {
+    "adverbios": [
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el armazón es muy liviano",
+   "gabarito": {
+    "adverbios": [
+     "muy"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella siempre compra en la óptica",
+   "gabarito": {
+    "adverbios": [
+     "siempre"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el técnico trabaja bien",
+   "gabarito": {
+    "adverbios": [
+     "bien"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el señor eligió el marco negro",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "ayer vendimos diez fundas",
+   "gabarito": {
+    "adverbios": [
+     "ayer"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quizás pase la clienta",
+   "gabarito": {
+    "adverbios": [
+     "quizás"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos nunca llegás tarde",
+   "gabarito": {
+    "adverbios": [
+     "nunca",
+     "tarde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la óptica queda lejos",
+   "gabarito": {
+    "adverbios": [
+     "lejos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "caminá despacio",
+   "gabarito": {
+    "adverbios": [
+     "despacio"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el estuche es de cuero",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "la lente quedó mal",
+   "gabarito": {
+    "adverbios": [
+     "mal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "todavía espero la respuesta",
+   "gabarito": {
+    "adverbios": [
+     "todavía"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el depósito está arriba",
+   "gabarito": {
+    "adverbios": [
+     "arriba"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ahora reviso el pago",
+   "gabarito": {
+    "adverbios": [
+     "ahora"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el médico explicó todo claramente",
+   "gabarito": {
+    "adverbios": [
+     "claramente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Argus, abrí la lista de pedidos",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "mi hermana también usa anteojos",
+   "gabarito": {
+    "adverbios": [
+     "también"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la promo termina hoy",
+   "gabarito": {
+    "adverbios": [
+     "hoy"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ya salió el paquete",
+   "gabarito": {
+    "adverbios": [
+     "ya"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "dejé la caja ahí",
+   "gabarito": {
+    "adverbios": [
+     "ahí"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el estuche está casi vacío",
+   "gabarito": {
+    "adverbios": [
+     "casi"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la vendedora guardó las llaves",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "nos vemos después",
+   "gabarito": {
+    "adverbios": [
+     "después"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los chicos juegan afuera",
+   "gabarito": {
+    "adverbios": [
+     "afuera"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el cristal se rayó fácilmente",
+   "gabarito": {
+    "adverbios": [
+     "fácilmente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "jamás vi esa marca",
+   "gabarito": {
+    "adverbios": [
+     "jamás"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "abrimos temprano y cerramos tarde",
+   "gabarito": {
+    "adverbios": [
+     "temprano",
+     "tarde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el perro duerme en la vereda",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "no veo bien",
+   "gabarito": {
+    "adverbios": [
+     "no",
+     "bien"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vengo luego con la receta",
+   "gabarito": {
+    "adverbios": [
+     "luego"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ese modelo es más caro",
+   "gabarito": {
+    "adverbios": [
+     "más"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la reserva vence pronto",
+   "gabarito": {
+    "adverbios": [
+     "pronto"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tampoco sirve la patilla",
+   "gabarito": {
+    "adverbios": [
+     "tampoco"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "un cliente pidió factura",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "allá venden repuestos",
+   "gabarito": {
+    "adverbios": [
+     "allá"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "recién abrió la caja",
+   "gabarito": {
+    "adverbios": [
+     "recién"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Semp publicó la foto del armazón",
+   "gabarito": {
+    "adverbios": []
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "no encuentro la llave",
+   "gabarito": {
+    "adverbios": [
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mañana no abrimos",
+   "gabarito": {
+    "adverbios": [
+     "mañana",
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no duermo mal",
+   "gabarito": {
+    "adverbios": [
+     "no",
+     "mal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la vecina plantó un rosal",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "aquí no hay señal",
+   "gabarito": {
+    "adverbios": [
+     "aquí",
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el tren llegó tarde",
+   "gabarito": {
+    "adverbios": [
+     "tarde"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "siempre camino despacio",
+   "gabarito": {
+    "adverbios": [
+     "siempre",
+     "despacio"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mi padre pintó la pared",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "la sopa está muy salada",
+   "gabarito": {
+    "adverbios": [
+     "muy"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "no volvió jamás",
+   "gabarito": {
+    "adverbios": [
+     "no",
+     "jamás"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ayer no comí",
+   "gabarito": {
+    "adverbios": [
+     "ayer",
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el gerente firmó el contrato",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "quizás llueva mañana",
+   "gabarito": {
+    "adverbios": [
+     "quizás",
+     "mañana"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los niños duermen arriba",
+   "gabarito": {
+    "adverbios": [
+     "arriba"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella también canta",
+   "gabarito": {
+    "adverbios": [
+     "también"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el florero es de vidrio",
+   "gabarito": {
+    "adverbios": []
+   }
+  },
+  {
+   "frase": "habló tranquilamente",
+   "gabarito": {
+    "adverbios": [
+     "tranquilamente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "todavía no terminó",
+   "gabarito": {
+    "adverbios": [
+     "todavía",
+     "no"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el correo pasa temprano",
+   "gabarito": {
+    "adverbios": [
+     "temprano"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compré pan y queso",
+   "gabarito": {
+    "adverbios": []
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 25
+}
