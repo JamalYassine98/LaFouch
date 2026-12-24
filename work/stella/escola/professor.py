@@ -108,4 +108,5 @@ def estuda(para=lambda: False, log=print, pensa=None):
 
 if __name__ == '__main__':   # quem roda é o plantão do PC (central/plantao.estudo_da_folha); para quando o estado deixa de ser 'estudando'
     sys.path.insert(0, casa.central()); import estuda as central
+    import entrada, treina, supergerar, aula_ao_vivo; from fonte import ferramentas   # O PROGRAMA DO ESTUDO É O DO COMEÇO: ele dura horas e a pasta do projeto se atualiza embaixo dele; carregado pela metade, o novo e o velho se desencontravam (24/12 16:46: parou no meio)
     print(json.dumps(estuda(para=lambda: central.folha(casa.pc_central()).get('estado') != 'estudando', log=lambda t: print(t, flush=True)), ensure_ascii=False, default=str), flush=True)

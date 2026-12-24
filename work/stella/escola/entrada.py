@@ -282,13 +282,14 @@ def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=
     linhas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'regra']
     aulas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'aula']
     frases = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'frase']
-    if frases and not so_ver:
-        r = _entram_frases(frases, le, para, log)
-        return {'frases': r} if r is None else dict(entrada(responde, log, faz=faz, para=para, le=le) if linhas or aulas else {'linhas': 0}, frases=r)
-    if not linhas and not aulas: return {'linhas': 0}
+    F = {}   # as AULAS primeiro (24/12): são poucas, e as conversas levam horas; depois as frases e, por fim, as regras. None em alguma = mandaram parar ali
     if aulas and not so_ver:
-        r = {'aulas': [_entra_aula(it, faz, para, log) for it in aulas]}
-        return dict(entrada(responde, log), **r) if linhas and None not in r['aulas'] else r
+        F['aulas'] = [_entra_aula(it, faz, para, log) for it in aulas]
+        if None in F['aulas']: return F
+    if frases and not so_ver:
+        F['frases'] = _entram_frases(frases, le, para, log)
+        if F['frases'] is None: return F
+    if not linhas: return dict({'linhas': 0}, **F)
     r = prova(linhas, responde, log)   # (até 19/12 passava por aqui o motor que juntava a regra nova com a parecida: quem guarda agora é a bibliotecária, sem motor)
     resumo = {'linhas': len(linhas), 'entram': len(r['entram']), 'voltam': len(r['voltam']), 'ficam': len(r['ficam']), 'tocados': r['tocados'], 'perguntas': r['perguntas']}
     if so_ver: return resumo
@@ -305,7 +306,7 @@ def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=
             else: x.pop('novo', None)                                                           # entrou (ou é do dono): a linha sai da folha
         return F
     estudo.muda(muda)
-    return resumo
+    return dict(resumo, **F)
 
 
 def sem_o_livro(pasta, faz=None, log=print, livro=False):

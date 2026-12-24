@@ -380,6 +380,14 @@ def da_sessao(nome):
     f = FERRAMENTAS.get(str(nome or '').strip().lower()); return bool(f) and f[1] is None
 
 
+def conclui(g):
+    """o que o Intelecto disse tem CONSEQUÊNCIA (aula 12, 24/12): se ele mesmo leu que a pessoa só comentou ou deu uma ideia, nada foi pedido — nenhuma
+    ferramenta roda. Um lugar só, para a conversa (intelecto/maior._monta) e para a prova da escola (treina.aula). A aula que não pergunta isso (o
+    campo "ele") segue como antes."""
+    if isinstance(g, dict) and g.get('ele') in ('comentou', 'deu uma ideia'): g['ferramenta'] = ''
+    return g
+
+
 def para_sessao(pedido, mensagem):
     """o pedido à sessão do Argus quando a conversa pede uma ferramenta que é dela: qual, para quê e as palavras do dono (o comando ela
     lê nesta lista: ferramentas.py) — curto: cabe no pedido"""
