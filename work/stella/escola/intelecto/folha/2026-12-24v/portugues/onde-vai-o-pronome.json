@@ -1,0 +1,435 @@
+{
+ "_sobre": "Colocação pronominal na escrita cuidada do Brasil. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: Toda Matéria (Colocação pronominal em locuções verbais), TRF da 3ª Região (Colocação pronominal III, mesóclise e ênclise), Educa Mais Brasil. O livro avisa que na conversa \"me diga\" é natural. FORA da prova, por valerem dos dois jeitos: depois de um sujeito comum (\"a Ana me ligou / ligou-me\"), \"vou lhe dizer / vou dizer-lhe\" e \"para me ver / para ver-me\".",
+ "aula": "onde vai o pronome",
+ "livro": "ONDE VAI O PRONOME\nOs pronomes me, te, se, nos, lhe, o, a ficam colados ao verbo: antes (\"não me diga\") ou depois (\"diga-me\"). ANTES, vão soltos, sem hífen. DEPOIS, vão sempre com hífen. Esta aula é da escrita cuidada (carta, documento). Na conversa do Brasil, \"me diga\" é natural.\nOLHE NESTA ORDEM\n1. O VERBO ABRE A FRASE, ou vem logo depois de uma vírgula? O pronome não pode ficar na frente dele: vai DEPOIS. \"Diga-me.\" \"Se puder, ligue-me.\" Se o verbo está no futuro, vá ao 4; se são dois verbos, vá ao 5.\n2. ANTES DO VERBO HÁ UMA PALAVRA QUE PUXA? O pronome vai ANTES.\n- Negação: não, nunca, jamais, nem, nada, ninguém.\n- Palavra que liga ou pergunta: que, quem, quando, se, porque, por que, como, onde, quanto, embora.\n- Já, sempre, ainda, também, só, talvez, aqui, sem vírgula depois.\n- Tudo, todos, alguém, poucos.\n3. O VERBO TERMINA EM -ADO OU -IDO, com ter ou haver? O pronome nunca vai depois dele: \"tinha me visto\", \"tinham se perdido\".\n4. O VERBO ESTÁ NO FUTURO (direi, contará)? O pronome nunca vai depois dele. \"Ela me dirá\", \"não te direi\". Se a frase começa ali, ele entra no MEIO: \"Dar-te-ei um livro.\"\n5. DOIS VERBOS, como em \"vou dizer\"? Pode ficar entre os dois, solto: \"Vou lhe pedir.\" Mas não no começo da frase.\nCOMO NÃO ERRAR\n- Risque a frase que começa com o pronome me, te, se, nos ou lhe. Mas o \"se\" de condição (\"se chover\") não é pronome: esse pode começar.\n- Risque o pronome depois do verbo sem hífen: \"diga me\".\n- Risque o hífen quando ele vem antes: \"não me-diga\".\nCASOS RESOLVIDOS\n1. \"Dê-me\", \"Me dê\" ou \"Dê me\" a mão? A frase começa ali: depois, com hífen. DÊ-ME.\n2. \"Não viu-me\" ou \"Não me viu\"? \"Não\" puxa. NÃO ME VIU.\n3. \"Tinha ajudado-me\" ou \"tinha me ajudado\"? Termina em -ado: TINHA ME AJUDADO.\n4. \"Se vier, traga-me pão\" ou \"Se vier, me traga pão\"? Veio uma vírgula antes: TRAGA-ME.",
+ "pedido": "A mesma frase está escrita de três jeitos. Qual está certa na escrita cuidada?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"pronome_no_lugar\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "pronome_no_lugar",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pronome_no_lugar": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) Ela tinha me avisado do atraso.\n2) Ela tinha avisado-me do atraso.\n3) Ela tinha avisado me do atraso.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Quanto lhe devo pelo café?\n2) Quanto lhe-devo pelo café?\n3) Quanto devo-lhe pelo café?",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Quando veremos-nos outra vez?\n2) Quando nos veremos outra vez?\n3) Quando nos-veremos outra vez?",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Foi ele quem me-ensinou a nadar.\n2) Foi ele quem ensinou-me a nadar.\n3) Foi ele quem me ensinou a nadar.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Alguém me-chamou lá embaixo?\n2) Alguém chamou-me lá embaixo?\n3) Alguém me chamou lá embaixo?",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Sempre se atrasam no inverno.\n2) Sempre se-atrasam no inverno.\n3) Sempre atrasam-se no inverno.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Eles haviam se perdido na mata.\n2) Eles haviam perdido-se na mata.\n3) Eles haviam perdido se na mata.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) A rua onde se-encontraram mudou muito.\n2) A rua onde se encontraram mudou muito.\n3) A rua onde encontraram-se mudou muito.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Contou-nos uma história comprida.\n2) Contou nos uma história comprida.\n3) Nos contou uma história comprida.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Nada o-assusta naquela floresta.\n2) Nada o assusta naquela floresta.\n3) Nada assusta-o naquela floresta.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Sei como se faz esse nó.\n2) Sei como se-faz esse nó.\n3) Sei como faz-se esse nó.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Ela nos contará o segredo.\n2) Ela contará-nos o segredo.\n3) Ela contará nos o segredo.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Se sente aqui perto da janela.\n2) Sente se aqui perto da janela.\n3) Sente-se aqui perto da janela.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Poucos se lembram daquela loja.\n2) Poucos se-lembram daquela loja.\n3) Poucos lembram-se daquela loja.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Não nos convidaram para o baile.\n2) Não convidaram-nos para o baile.\n3) Não nos-convidaram para o baile.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Lhe direi tudo amanhã.\n2) Direi-lhe tudo amanhã.\n3) Dir-lhe-ei tudo amanhã.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Ninguém me-avisou da mudança.\n2) Ninguém me avisou da mudança.\n3) Ninguém avisou-me da mudança.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) O menino não penteia-se sozinho.\n2) O menino não se penteia sozinho.\n3) O menino não se-penteia sozinho.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Onde se-compra esse tecido?\n2) Onde compra-se esse tecido?\n3) Onde se compra esse tecido?",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Me entregaram a chave errada.\n2) Entregaram-me a chave errada.\n3) Entregaram me a chave errada.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Talvez se-mudem em março.\n2) Talvez mudem-se em março.\n3) Talvez se mudem em março.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Aqui se-vende mel.\n2) Aqui vende-se mel.\n3) Aqui se vende mel.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Eu lembrarei me desta tarde.\n2) Eu lembrarei-me desta tarde.\n3) Eu me lembrarei desta tarde.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Posso me sentar ao seu lado?\n2) Posso sentar me ao seu lado?\n3) Me posso sentar ao seu lado?",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) O porteiro tinha entregado lhe a carta.\n2) O porteiro tinha lhe entregado a carta.\n3) O porteiro tinha entregado-lhe a carta.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Não lhe-direi nada disso.\n2) Não lhe direi nada disso.\n3) Não direi-lhe nada disso.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Quando o bebê dormir, me chame.\n2) Quando o bebê dormir, chame me.\n3) Quando o bebê dormir, chame-me.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Espero que se-divirtam no passeio.\n2) Espero que divirtam-se no passeio.\n3) Espero que se divirtam no passeio.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Parece me que vai nevar.\n2) Me parece que vai nevar.\n3) Parece-me que vai nevar.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) O livro que emprestei-lhe é raro.\n2) O livro que lhe-emprestei é raro.\n3) O livro que lhe emprestei é raro.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Quem contou-te essa novidade?\n2) Quem te contou essa novidade?\n3) Quem te-contou essa novidade?",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Nem me olharam quando entrei.\n2) Nem olharam-me quando entrei.\n3) Nem me-olharam quando entrei.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Ninguém se-machucou na queda.\n2) Ninguém machucou-se na queda.\n3) Ninguém se machucou na queda.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Ela não lembra-se do meu nome.\n2) Ela não se lembra do meu nome.\n3) Ela não se-lembra do meu nome.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Faz-me falta um bom travesseiro.\n2) Faz me falta um bom travesseiro.\n3) Me faz falta um bom travesseiro.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Como se chama o seu cachorro?\n2) Como se-chama o seu cachorro?\n3) Como chama-se o seu cachorro?",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Já me-acostumei com o barulho.\n2) Já me acostumei com o barulho.\n3) Já acostumei-me com o barulho.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Por favor, avise me quando chegar.\n2) Por favor, me avise quando chegar.\n3) Por favor, avise-me quando chegar.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Eu já havia deitado me.\n2) Eu já havia me deitado.\n3) Eu já havia deitado-me.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Boa tarde, ajude me com esta mala.\n2) Boa tarde, ajude-me com esta mala.\n3) Boa tarde, me ajude com esta mala.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) O vizinho disse que se-mudou ontem.\n2) O vizinho disse que se mudou ontem.\n3) O vizinho disse que mudou-se ontem.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Diga-me a verdade, por favor.\n2) Me diga a verdade, por favor.\n3) Diga me a verdade, por favor.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Não conte-me o fim do filme.\n2) Não me conte o fim do filme.\n3) Não me-conte o fim do filme.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) A moça que me-atendeu foi gentil.\n2) A moça que atendeu-me foi gentil.\n3) A moça que me atendeu foi gentil.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Ainda me dói o braço.\n2) Ainda dói-me o braço.\n3) Ainda me-dói o braço.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) Tudo me parece novo nesta casa.\n2) Tudo me-parece novo nesta casa.\n3) Tudo parece-me novo nesta casa.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Mostre nos o caminho da estação.\n2) Nos mostre o caminho da estação.\n3) Mostre-nos o caminho da estação.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Acho que te-esperam lá fora.\n2) Acho que esperam-te lá fora.\n3) Acho que te esperam lá fora.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Quero te mostrar uma foto.\n2) Quero mostrar te uma foto.\n3) Te quero mostrar uma foto.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Saí cedo porque sentia-me mal.\n2) Saí cedo porque me-sentia mal.\n3) Saí cedo porque me sentia mal.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Lembro me bem daquela casa.\n2) Lembro-me bem daquela casa.\n3) Me lembro bem daquela casa.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Quando me viu, ela sorriu.\n2) Quando viu-me, ela sorriu.\n3) Quando me-viu, ela sorriu.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Lhe disseram que a aula acabou.\n2) Disseram-lhe que a aula acabou.\n3) Disseram lhe que a aula acabou.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Nunca te vi tão contente.\n2) Nunca te-vi tão contente.\n3) Nunca vi-te tão contente.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Esqueci me do aniversário dela.\n2) Esqueci-me do aniversário dela.\n3) Me esqueci do aniversário dela.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Jamais lhe pedi dinheiro.\n2) Jamais pedi-lhe dinheiro.\n3) Jamais lhe-pedi dinheiro.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Todos levantaram-se ao mesmo tempo.\n2) Todos se-levantaram ao mesmo tempo.\n3) Todos se levantaram ao mesmo tempo.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Por que lhe deram o prêmio?\n2) Por que deram-lhe o prêmio?\n3) Por que lhe-deram o prêmio?",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Também me-interessa esse curso.\n2) Também interessa-me esse curso.\n3) Também me interessa esse curso.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Se chover, me telefone.\n2) Se chover, telefone-me.\n3) Se chover, telefone me.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Se me-chamarem, eu vou.\n2) Se me chamarem, eu vou.\n3) Se chamarem-me, eu vou.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Lhe vou dizer um segredo.\n2) Vou dizer lhe um segredo.\n3) Vou lhe dizer um segredo.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) A tia tem visitado-nos todo mês.\n2) A tia tem visitado nos todo mês.\n3) A tia tem nos visitado todo mês.",
+   "gabarito": {
+    "pronome_no_lugar": "3"
+   }
+  },
+  {
+   "frase": "1) Embora conheçam-se, não se falam.\n2) Embora se conheçam, não se falam.\n3) Embora se-conheçam, não se falam.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  },
+  {
+   "frase": "1) Só nos falta o sal.\n2) Só falta-nos o sal.\n3) Só nos-falta o sal.",
+   "gabarito": {
+    "pronome_no_lugar": "1"
+   }
+  },
+  {
+   "frase": "1) Se chama Rita a nova vizinha.\n2) Chama-se Rita a nova vizinha.\n3) Chama se Rita a nova vizinha.",
+   "gabarito": {
+    "pronome_no_lugar": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 285
+}

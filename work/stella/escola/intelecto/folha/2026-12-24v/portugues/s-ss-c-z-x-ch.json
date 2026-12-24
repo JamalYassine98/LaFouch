@@ -1,0 +1,453 @@
+{
+ "_sobre": "Ortografia vigente (Acordo de 1990, uso do Brasil). HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: Toda Matéria (Uso do S e do Z; Ortografia), InfoEscola (e ou i, g ou j, s ou z, x ou ch, ss ou ç), Descomplica (quando usar c, s, ss, z e x). As erradas quebram uma regra do livro ou são de palavra da lista \"de decorar\".",
+ "aula": "s, ss, ç, z, x, ch: como se escreve",
+ "livro": "S, SS, Ç, Z, X, CH: COMO SE ESCREVE\nO ouvido não basta. Olhe a letra de antes, a letra de depois e a família da palavra.\nSOM DE \"S\"\n- Entre duas vogais, um S só soa Z: \"rosa\". Para o som de S, ali, use SS (\"massa\") ou Ç (\"poço\"), nunca um S só.\n- Depois de N, L ou R, nunca SS. Pode ser um S só (\"manso\", \"curso\") ou Ç (\"lança\", \"calça\").\n- Ç só antes de A, O, U: \"poço\". Antes de E e I, é C: \"cidade\". C sem cedilha antes de A, O, U soa K. Nenhuma palavra começa com Ç nem com SS.\n- Pela família: -NDER dá -NSÃO (distender, distensão). -MITIR dá -MISSÃO (omitir, omissão). Os filhos do verbo TER dão -TENÇÃO (reter, retenção).\nSOM DE \"Z\"\n- -OSO, -OSA: com S (\"famoso\").\n- -EZA, -EZ: com Z, quando vem de uma qualidade: belo, beleza; surdo, surdez.\n- -ÊS, -ESA: com S, para povo ou título: chinês, chinesa, duquesa.\n- -ISAR ou -IZAR? A palavra de origem já tem S no fim? S: friso, frisar. Não tem? Z: real, realizar.\n- Pôr e querer: sempre S: \"pusemos\", \"quisemos\".\n- Diminutivo: a palavra já tem S? S: \"vaso, vasinho\". Não tem? Z: \"mãe, mãezinha\".\nX OU CH\n- Depois de duas vogais juntas numa sílaba (AI, EI, OU), quase sempre X: \"feixe\".\n- Depois de EN, quase sempre X: \"enxame\". Mas a família de \"cheio\" fica com CH: enchido.\n- Depois de ME, quase sempre X: \"mexicano\".\n- De decorar com X: xícara, xarope, bruxa, lixo, puxar.\n- De decorar com CH: mochila, salsicha, flecha, bochecha.\nE lembre: no som de EM ou EN no meio da palavra, M só antes de P e B. Antes de X e CH é N.\nCASOS RESOLVIDOS\n1. \"certeza ou certesa?\" Vem de certo, uma qualidade: Z. CERTEZA.\n2. \"paralisar ou paralizar?\" Paralisia já tem S: PARALISAR.\n3. \"queixo ou queicho?\" Antes há o ditongo EI: X. QUEIXO.",
+ "pedido": "Qual palavra cabe no lugar de ___, escrita como manda a regra?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"escrita_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "escrita_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "escrita_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "esse bolo está ___\n1) gostoso\n2) gostozo\n3) gostosso",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "piquei a ___ e chorei\n1) cebola\n2) ssebola\n3) çebola",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "fizemos um ___ de barco no lago\n1) passeio\n2) paseio\n3) pazeio",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "o ___ nada no aquário\n1) pexe\n2) peiche\n3) peixe",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "o avô capina a horta com a ___\n1) enchada\n2) enxada\n3) emxada",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "use este pano para ___ os pratos\n1) enxugar\n2) emxugar\n3) enchugar",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "cheguei ___ da caminhada\n1) canzado\n2) canssado\n3) cansado",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "eles não ___ esperar pela sobremesa\n1) quizeram\n2) quisseram\n3) quiseram",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "a ___ do rio alagou a ponte\n1) emchente\n2) enxente\n3) enchente",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "a ___ seca é boa para o intestino\n1) ameicha\n2) amexa\n3) ameixa",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "a ___ do documento levou um mês\n1) obtenssão\n2) obtenção\n3) obtensão",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "tomo café numa ___ azul\n1) xícara\n2) shícara\n3) chícara",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "a avó deu um beijo na ___ do neto\n1) bochecha\n2) boshecha\n3) boxexa",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "construíram uma ___ na árvore\n1) cassinha\n2) cazinha\n3) casinha",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "ontem eu ___ as cartas na gaveta\n1) puss\n2) puz\n3) pus",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "leve o ___ para fora\n1) licho\n2) lixo\n3) lisho",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "não esqueça de me ___ quando chegar\n1) avissar\n2) avisar\n3) avizar",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "não sei ___ essa máquina\n1) utilisar\n2) utilissar\n3) utilizar",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "o nó ficou ___ e soltou\n1) froxo\n2) froucho\n3) frouxo",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "ele não ___ entrar\n1) quis\n2) quiss\n3) quiz",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "o mel aliviou a ___ do menino\n1) toze\n2) tosse\n3) tose",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "ponha menos ___ no café\n1) azúcar\n2) acúcar\n3) açúcar",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "a ___ da cozinha é feita à noite\n1) limpeza\n2) limpessa\n3) limpesa",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "pus ___ no molho\n1) salsicha\n2) salsixa\n3) salsisha",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "o laboratório vai ___ a água do poço\n1) analisar\n2) analissar\n3) analizar",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "ela usa o ferro para ___ a camisa\n1) alisar\n2) alissar\n3) alizar",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "guardei os sapatos numa ___\n1) caicha\n2) caxa\n3) caixa",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "o menino usou o ___ até o toco\n1) lapissinho\n2) lapizinho\n3) lapisinho",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "eles ___ a mesa para o jantar\n1) puseram\n2) puzeram\n3) pusseram",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "o cachorro enterrou o ___ no jardim\n1) ozo\n2) osso\n3) oso",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "tome uma colher de ___\n1) charope\n2) xarope\n3) sharope",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "a ___ da escola pesa muito\n1) moxila\n2) mochila\n3) moshila",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "obrigado pela sua ___\n1) compreensão\n2) compreenssão\n3) compreenção",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "quero ___ os livros por assunto\n1) organissar\n2) organisar\n3) organizar",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "não pare de ___ o mingau\n1) mexer\n2) mecher\n3) mesher",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "ela é ___, nasceu em Londres\n1) inglessa\n2) inglesa\n3) ingleza",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "ela pendurou a ___ no ombro\n1) bolssa\n2) bolsa\n3) bolza",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "fale mais ___, o bebê dorme\n1) baicho\n2) baixo\n3) baxo",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "essa flor é muito ___\n1) cheiroza\n2) cheirosa\n3) cheirossa",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "a ___ do jogo caiu no segundo tempo\n1) transmição\n2) transmissão\n3) transmisão",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "o clube decidiu pela ___ do jogador por dois jogos\n1) suspenção\n2) suspenssão\n3) suspensão",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "o ___ maduro cai do pé\n1) pêssego\n2) pêsego\n3) pêzego",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "preciso ___ a corda com força\n1) pushar\n2) puchar\n3) puxar",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "peça ___ antes de entrar\n1) permição\n2) permissão\n3) permisão",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "aquela mina trouxe ___ para a cidade\n1) riquesa\n2) riqueza\n3) riquessa",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "varra a sala com a ___ nova\n1) vassoura\n2) vasoura\n3) vazoura",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "perdi o ___ do filme\n1) comeco\n2) comezo\n3) começo",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "descasquei uma ___ bem doce\n1) mecherica\n2) mexerica\n3) mesherica",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "a ___ dorme no berço\n1) criança\n2) crianca\n3) crianza",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "na história, a ___ mora na floresta\n1) bruxa\n2) brucha\n3) brusha",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "esse chá ficou muito ___\n1) doze\n2) doçe\n3) doce",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "falta ___ a garrafa de água\n1) emcher\n2) encher\n3) enxer",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "por ___, ele não cantou em público\n1) timidêz\n2) timidês\n3) timidez",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "quero um ___ com manteiga\n1) pãosinho\n2) pãossinho\n3) pãozinho",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "o queijo ___ veio de Paris\n1) franceiz\n2) francêz\n3) francês",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "antes de comprar, é bom ___ os preços\n1) pesquissar\n2) pesquisar\n3) pesquizar",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "um ___ cantou na janela\n1) pássaro\n2) pásaro\n3) pázaro",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "bati a ___ na porta do armário\n1) cabeza\n2) cabeça\n3) cabeca",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "senti ___ quando o circo foi embora\n1) tristesa\n2) tristeza\n3) tristessa",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "a nossa ___ durou a tarde toda\n1) converssa\n2) conversa\n3) converza",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "ela descobriu a ___ no terceiro mês\n1) gravidez\n2) gravidêz\n3) gravidês",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "a cantora ___ veio de Tóquio\n1) japonessa\n2) japonesa\n3) japoneza",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "ela pôs uma ___ no cabelo\n1) florzinha\n2) florsinha\n3) florssinha",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "o arqueiro atirou uma ___\n1) flecha\n2) flexa\n3) flesha",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "aquela curva da estrada é ___\n1) perigoza\n2) perigosa\n3) perigossa",
+   "gabarito": {
+    "escrita_certa": "2"
+   }
+  },
+  {
+   "frase": "o ___ sai ao meio-dia\n1) almozo\n2) almoco\n3) almoço",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "ligue o ferro numa ___, a tomada está longe\n1) extensão\n2) extenção\n3) extenssão",
+   "gabarito": {
+    "escrita_certa": "1"
+   }
+  },
+  {
+   "frase": "a luz forte piora a minha ___\n1) emxaqueca\n2) enchaqueca\n3) enxaqueca",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  },
+  {
+   "frase": "eu e ___ somos vizinhos\n1) vosê\n2) voçê\n3) você",
+   "gabarito": {
+    "escrita_certa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 283
+}

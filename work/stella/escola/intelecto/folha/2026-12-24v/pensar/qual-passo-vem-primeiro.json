@@ -1,0 +1,400 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Regra de bom senso: primeiro a segurança, depois entender, depois o passo de que os outros dependem. Na busca, os guias de primeiros socorros (Junta de Castilla y León, Universidade de Granada e outros) apareceram só como títulos. A aula não ensina primeiros socorros.",
+ "aula": "qual passo vem primeiro",
+ "livro": "QUAL PASSO VEM PRIMEIRO\nVocê recebe uma situação e três passos. Os três podem ser bons, mas só um tem de vir ANTES dos outros dois. Os passos vêm misturados: a ordem em que estão escritos não ajuda.\nO QUE OLHAR, NESTA ORDEM\n1. HÁ PERIGO AGORA? Gente que pode se machucar, fogo, corrente elétrica, água jorrando. O primeiro passo é parar o perigo ou tirar as pessoas de perto. Limpar, consertar e comprar outro vêm depois. \"O ferro de passar caiu ligado no tapete\": primeiro tirar da tomada; depois ver o tapete.\n2. FALTA SABER ALGUMA COISA? Se o pedido não diz o quê, qual, quem ou onde, ou se ninguém sabe a causa do defeito, o primeiro passo é perguntar, olhar, ler ou medir. Agir sem saber é adivinhar. \"Leve isto para o Zeca\", e há dois Zecas: primeiro perguntar qual.\n3. DE QUEM OS OUTROS DEPENDEM? Se não há perigo e já se sabe tudo, procure o passo sem o qual os outros não podem ser feitos. \"Lavar o arroz, cozinhar o arroz, servir o arroz\": ninguém serve o que não cozinhou.\nCOMO NÃO ERRAR\n- O passo mais importante ou mais bonito costuma ser o ÚLTIMO: entregar, comemorar, usar, pendurar. O primeiro costuma ser simples: medir, abrir, perguntar, desligar.\n- Faça a prova com cada passo: \"dá para fazer este AGORA, do jeito que as coisas estão?\" Se ele precisa de algo que ainda não existe, não é o primeiro.\n- Repare nas palavras que entregam a ordem: \"já\", \"de novo\", \"segunda\", \"de volta\", \"consertado\". Elas falam de um passo que vem depois de outro.\n- Com cliente é igual: antes de separar, enviar ou dar o preço, saiba do que ele fala.\nCASOS RESOLVIDOS\n\"Trocar a corda do violão\": afinar a corda nova · tirar a corda velha · tocar uma música. Não há perigo, já se sabe tudo. Sem tirar a velha, a nova não entra. Primeiro: tirar a corda velha.\n\"A panela de pressão está chiando muito forte\": lavar a tampa · apagar o fogo · servir o feijão. Há perigo. Primeiro: apagar o fogo.\n\"Una vecina pide: tráigame lo mío\": llevar el paquete · preguntarle qué es · pedirle que firme. Não se sabe o que é. Primeiro: preguntarle qué es.",
+ "pedido": "Qual destes três passos tem de vir primeiro? Escreva o número dele.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"primeiro_passo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "primeiro_passo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "primeiro_passo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A família quer viajar em julho, mas ninguém combinou nada ainda.\n1) escolher para onde ir\n2) comprar as passagens\n3) fazer as malas",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Hay olor a quemado en un enchufe con un aparato prendido.\n1) cortar la electricidad de la casa\n2) volver a enchufar el aparato\n3) cambiar el enchufe por uno nuevo",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Quiero sembrar pasto donde ahora hay escombros.\n1) esparcir las semillas\n2) sacar los escombros\n3) cortar el pasto crecido",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "La puerta no abre, y tengo un manojo con diez llaves.\n1) ver cuál de las llaves es la de esa puerta\n2) girar la llave correcta\n3) entrar y dejar las llaves en la mesa",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Vou lavar um casaco de lã que ganhei.\n1) estender o casaco na sombra\n2) pôr o casaco de molho com sabão\n3) ler a etiqueta para ver como se lava",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Tengo que devolver un libro y no recuerdo de quién es.\n1) ir a la casa del dueño\n2) agradecerle al dueño por el préstamo\n3) averiguar quién me lo prestó",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Quero aprender a nadar e ainda não achei onde.\n1) fazer a primeira aula com o professor\n2) procurar uma piscina que dê aulas\n3) treinar em casa o que o professor ensinou",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Vou pintar o quarto de azul no sábado.\n1) passar a segunda demão de tinta\n2) cobrir os móveis e o chão\n3) pendurar os quadros de volta",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Tengo que cortar un árbol seco al lado del patio donde juegan los niños.\n1) apilar la leña en el galpón\n2) cortar las ramas más altas\n3) llevar a los niños a otro lado",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Vou estender a roupa, mas ela ainda está suja no cesto.\n1) pôr a roupa para lavar\n2) passar a roupa a ferro\n3) prender a roupa no varal",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El agua de la olla tiene que hervir para los fideos, y la olla está vacía.\n1) llenar la olla de agua de la canilla\n2) colar los fideos\n3) echar los fideos",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "A cliente escreveu só \"quero trocar\".\n1) separar o produto novo para ela\n2) perguntar o que ela quer trocar\n3) avisar que a troca está pronta",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Achei uma carteira no banco da praça e quero devolver.\n1) ligar para o dono da carteira\n2) ver se dentro há o nome do dono\n3) combinar o lugar da entrega",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Quiero hacer una torta para un amigo, pero no sé si es alérgico a algo.\n1) preguntarle qué no puede comer\n2) comprar los ingredientes que puede comer\n3) decorar la torta con su nombre",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "El niño dice que le duele, pero no dice dónde.\n1) contarle al padre dónde le duele\n2) preguntarle qué parte le duele\n3) mirar la parte que él señaló",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Mi abuela quiere una foto familiar con todos los nietos.\n1) acomodar a los nietos para la foto\n2) poner la foto en un marco\n3) acordar un día en que todos puedan",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Hay que mudar la heladera al otro cuarto.\n1) volver a llenarla de comida allá\n2) desenchufarla de la pared\n3) empujarla hasta el otro cuarto",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Voy a tomar un tren a una ciudad que no conozco.\n1) buscar la salida de la estación de llegada\n2) subir al vagón\n3) mirar a qué hora sale el tren",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Dos vecinas discuten a los gritos, y me piden que diga quién tiene razón.\n1) decir quién tiene razón\n2) explicarles por qué decidí así\n3) escuchar lo que cuenta cada una",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Preciso dividir a conta do jantar entre os amigos.\n1) somar tudo o que foi gasto\n2) dizer a cada um a sua parte\n3) conferir se todos já pagaram a sua parte",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Un señor pide un arreglo, pero dejó el paraguas roto en su casa.\n1) devolverle el paraguas arreglado\n2) revisar qué varilla está rota\n3) pedirle que traiga el paraguas",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A Sílvia vai fazer uma cortina e ainda não tem o tecido.\n1) medir a largura e a altura da janela\n2) costurar a barra do tecido cortado\n3) cortar o tecido no tamanho da janela",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Faltam duas horas para a festa, e a sala está cheia de caixas.\n1) arrumar as cadeiras no espaço livre\n2) tirar as caixas da sala\n3) receber os convidados na porta",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O Renan quer consertar o relógio de parede que parou.\n1) pendurar o relógio consertado\n2) abrir o relógio e ver por que ele parou\n3) trocar a peça que está com defeito",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Vou assar um frango, e o forno está frio.\n1) cortar o frango assado em pedaços\n2) tirar o frango do forno\n3) temperar o frango cru",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Hay que cambiar la rueda pinchada en la banquina.\n1) apretar las tuercas de la rueda nueva\n2) sacar la rueda pinchada con el auto levantado\n3) dejar el auto quieto con el freno puesto",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O cano da pia estourou e a água está cobrindo o chão.\n1) fechar o registro da água\n2) passar o pano no chão\n3) trocar o cano por um novo",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Se soltó un cable de luz y está tirado en la vereda.\n1) barrer la vereda\n2) alejar a todos del cable\n3) arreglar el poste",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Voy a grabar un saludo en video y el teléfono no tiene espacio.\n1) grabar el saludo\n2) borrar algo para hacer lugar\n3) mandar el video del saludo",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Vamos montar um guarda-roupa que veio desmontado.\n1) encaixar as portas nas dobradiças\n2) guardar as roupas nas gavetas\n3) conferir se todas as peças vieram na caixa",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Se cayó una botella de aceite en el pasillo, y viene gente caminando.\n1) avisar a la gente que no pase\n2) fregar el piso con jabón\n3) reponer la botella en el estante",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Quero pôr uma prateleira na parede da sala.\n1) arrumar os livros em cima dela\n2) apertar os parafusos no suporte\n3) medir o lugar onde ela vai ficar",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "La señora pide que le reserven \"el de siempre\", y la vendedora es nueva.\n1) averiguar cuál es el de siempre\n2) guardar la pieza con el nombre de ella\n3) avisarle que la pieza está guardada",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Vamos a hacer un muñeco de tela para la feria.\n1) rellenarlo y cerrar la costura\n2) cortar la tela según el dibujo\n3) dibujar cómo va a ser",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "A lâmpada do teto queimou, e a nova já está na minha mão.\n1) desenroscar a lâmpada queimada\n2) enroscar a lâmpada nova\n3) desligar o interruptor",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Vamos a pintar la reja, que está llena de óxido.\n1) lijar el óxido de la reja\n2) sacar el cartel de \"pintura fresca\"\n3) dar la segunda mano de pintura",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Me pidieron traducir un mensaje largo que todavía no leí.\n1) comparar la traducción con el mensaje\n2) leer el mensaje entero\n3) escribir la traducción",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "O chefe pediu um relatório, mas não disse sobre o quê.\n1) perguntar qual é o assunto do relatório\n2) entregar o relatório ao chefe\n3) escrever a conclusão do relatório",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Voy a cocinar porotos secos, y siguen duros en el paquete.\n1) servirlos en los platos\n2) dejarlos en remojo\n3) calentar lo que sobró de ayer de esos porotos",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Uma senhora entrou na loja e está olhando em volta, sem dizer nada.\n1) perguntar como ela prefere pagar\n2) cumprimentar e perguntar se ela quer ajuda\n3) embrulhar uma peça para ela levar",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Quero escrever uma carta para agradecer a uma professora.\n1) passar o texto a limpo\n2) fechar o envelope com a carta dentro\n3) pensar no que eu quero agradecer",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Un cliente escribió nada más que \"¿cuánto sale?\".\n1) preguntarle a qué nombre va el recibo\n2) decirle el precio del producto\n3) preguntarle por cuál producto pregunta",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "El equipo va a preparar una obra de teatro.\n1) elegir qué obra van a hacer\n2) ensayar con el vestuario puesto\n3) repartir los papeles de la obra",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O envelope chegou fechado e tem uma carta dentro.\n1) abrir o envelope com cuidado\n2) responder à carta\n3) ler a carta",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Um rapaz diz que o pedido dele veio errado.\n1) perguntar o que veio e o que ele pediu\n2) perguntar se o produto novo agradou\n3) enviar a ele o produto certo",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O carro parou no meio da avenida, com outros carros vindo atrás.\n1) abrir o capô para achar o defeito\n2) pagar o conserto na oficina\n3) ligar o pisca-alerta",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Preciso mandar uma encomenda para a minha irmã.\n1) avisar a ela que a caixa já foi entregue\n2) colar a etiqueta com o endereço na caixa\n3) confirmar com ela o endereço certo",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Um copo de vidro se espatifou na cozinha, e há uma criança descalça ali.\n1) tirar a criança de perto dos cacos\n2) varrer os cacos para a pá\n3) comprar outro copo igual",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "O óleo da frigideira pegou fogo.\n1) limpar a parede suja de fumaça\n2) fritar as batatas em outra panela\n3) desligar o fogão sem mexer na panela",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "Vou emprestar a furadeira ao vizinho, mas não sei onde ela está.\n1) levar a furadeira até ele\n2) procurar a furadeira em casa\n3) pedir a furadeira de volta",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Me regalaron un juego de mesa que nadie conoce.\n1) jugar la primera partida\n2) anotar quién ganó la partida\n3) leer juntos las reglas",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "El dibujo se tiene que imprimir, y la impresora está apagada.\n1) encender la impresora\n2) mandar el dibujo a la impresora\n3) recoger la hoja impresa",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Quiero ordenar el ropero, que está repleto de cosas mezcladas.\n1) doblar lo que decidí guardar\n2) sacar todo y ver qué hay\n3) cerrar el ropero ya ordenado",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Quiero colgar un cuadro en el comedor.\n1) enderezar el cuadro ya colgado\n2) elegir en qué lugar de la pared va\n3) clavar el clavo en la pared",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Quiero regalarle zapatos a mi suegra y no sé su número.\n1) averiguar qué número calza\n2) elegir un par en ese número\n3) envolver la caja para regalo",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Quero plantar tomate num vaso vazio.\n1) encher o vaso de terra\n2) cobrir as sementes com um pouco de terra\n3) colher os tomates maduros",
+   "gabarito": {
+    "primeiro_passo": "1"
+   }
+  },
+  {
+   "frase": "Vou fazer um bolo com a receita da minha tia.\n1) cobrir o bolo com o chocolate\n2) conferir se tenho os ingredientes\n3) misturar os ovos com a farinha",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Quiero congelar la sopa que acaba de hervir.\n1) descongelar la sopa para la cena\n2) dejar que la sopa se enfríe\n3) meter en el congelador la sopa ya fría",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  },
+  {
+   "frase": "Uma pessoa pede: \"me manda aquele de novo\".\n1) perguntar se ela gostou da foto enviada\n2) enviar a foto que ela pediu\n3) perguntar de qual ela está falando",
+   "gabarito": {
+    "primeiro_passo": "3"
+   }
+  },
+  {
+   "frase": "O computador travou enquanto eu arrumava uma foto, e não sei o que houve.\n1) levar o aparelho para o conserto\n2) olhar a mensagem que aparece na tela\n3) jogar o computador fora e comprar outro",
+   "gabarito": {
+    "primeiro_passo": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 223
+}

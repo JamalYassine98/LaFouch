@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da norma escrita: o futuro do subjuntivo e o infinitivo. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: TRF da 3ª Região (Quando eu ver ou quando eu vir?), Dicio (quando ele vier ou quando ele vir), Correio Braziliense/Dad Squarisi (Verbos pecadores 6: ver e vir), Toda Matéria (Futuro do subjuntivo).",
+ "aula": "ver e vir, ter e pôr depois de \"se\" e \"quando\"",
+ "livro": "VER E VIR, TER E PÔR DEPOIS DE \"SE\" E \"QUANDO\"\nEstes quatro verbos mudam de forma quando falamos de uma coisa que ainda pode acontecer. O nome do verbo vem entre parênteses na pergunta.\nPASSO 1. OLHE O QUE VEM ANTES DO VERBO.\n- Vem \"se\", \"quando\", \"assim que\", \"enquanto\", \"sempre que\", \"quem\", \"onde\" ou \"o que\", e a coisa ainda não aconteceu? Use a FORMA DO FUTURO (passo 2).\n- Vem \"vou\", \"vai\", \"pode\", \"quero\", \"precisa\", \"é bom\", \"é melhor\", \"é preciso\", ou \"para\", \"de\", \"sem\", \"antes de\"? Use o verbo no JEITO COMUM: ver, vir, ter, pôr. \"Vou ver\", \"sem ter\". Com várias pessoas, ele pode ganhar -mos ou -em: \"para eles verem\", \"antes de virmos\".\nPASSO 2. A FORMA DO FUTURO. Diga o que \"eles\" fizeram ontem e tire o -AM do fim.\n- VER: eles viram → VIR. \"Se eu vir a Ana, aviso.\" Nós: virmos. Eles: virem.\n- VIR: eles vieram → VIER. \"Se ela vier, aviso.\" Nós: viermos. Eles: vierem.\n- TER: eles tiveram → TIVER. Nós: tivermos. Eles: tiverem.\n- PÔR: eles puseram → PUSER, com S. Nós: pusermos. Eles: puserem.\nOS FILHOS SEGUEM O PAI. Manter e conter vão com ter: \"se mantiver\". Propor e compor vão com pôr: \"se propuser\". Rever vai com ver: \"se revir\". Intervir vai com vir: \"se intervier\".\nCOMO NÃO ERRAR\n- \"Se eu ver\" está errado na escrita. Quem VÊ usa VIR; quem VEM usa VIER.\n- \"Vou vim\" não existe: é \"vou vir\". \"Vim\" é o que eu fiz ontem.\n- \"Ponhar\", \"vinher\" e \"puzer\" não existem.\nCASOS RESOLVIDOS\n1. \"Se a Lia ___ (ver) o bilhete, ela responde.\" Antes há \"se\", ainda não aconteceu. Eles viram, tira -AM: VIR.\n2. \"Se a Lia ___ (vir) à tarde, ela almoça aqui.\" Há \"se\". Eles vieram: VIER.\n3. \"A Lia prometeu ___ (vir) à tarde.\" Não há \"se\" nem \"quando\": jeito comum. VIR.\n4. \"Quando os pintores ___ (pôr) a massa, saia.\" Há \"quando\", e são vários. Eles puseram: PUSEREM.",
+ "pedido": "Qual forma do verbo entre parênteses cabe no lugar de ___, na escrita correta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"forma_do_verbo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "forma_do_verbo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forma_do_verbo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "se nós ___ (vir) amanhã, trazemos o bolo\n1) virmos\n2) viermos\n3) vinhermos",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "quem ___ (ver) o gato primeiro ganha um doce\n1) vir\n2) ver\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "se eu ___ (ver) o seu guarda-chuva, eu guardo\n1) vier\n2) ver\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se a caixa ___ (conter) vidro, cuidado\n1) contiver\n2) conteria\n3) conter",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quando vocês ___ (propor) uma data, eu confirmo\n1) proporem\n2) propuzerem\n3) propuserem",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se a senhora ___ (ver) que está apertado, troque\n1) vier\n2) vir\n3) ver",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se ele ___ (vir) de ônibus, chega mais tarde\n1) vinher\n2) vier\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "traga a caixa quando você ___ (vir)\n1) vier\n2) vir\n3) vinher",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quem ___ (vir) cedo pega os melhores lugares\n1) vier\n2) vinher\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quando vocês ___ (vir) aqui, tragam o violão\n1) vinherem\n2) vierem\n3) virem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "me chame se você ___ (ver) o carteiro\n1) ver\n2) vier\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "antes de ___ (vir) para cá, nós jantamos\n1) viermos\n2) vermos\n3) virmos",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "assim que a encomenda ___ (vir), eu te aviso\n1) vier\n2) vinher\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "assim que o sol se ___ (pôr), voltamos\n1) puser\n2) pôr\n3) puzer",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quando nós ___ (ter) dinheiro, trocamos o sofá\n1) tivermos\n2) teríamos\n3) termos",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "sempre que eu ___ (ver) essa foto, vou me lembrar de hoje\n1) ver\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se a diretora ___ (intervir), a briga acaba\n1) intervim\n2) intervir\n3) intervier",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "abri a janela para as crianças ___ (ver) a neve\n1) virem\n2) verem\n3) vierem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "assim que eu ___ (ter) notícia, te ligo\n1) teria\n2) ter\n3) tiver",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vou ___ (pôr) o lixo na rua\n1) ponhar\n2) pôr\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "é melhor ___ (pôr) gelo no joelho\n1) pôr\n2) ponhar\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "se os parentes ___ (vir) no domingo, faço mais arroz\n1) vinherem\n2) vierem\n3) virem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "enquanto eu não ___ (ver) o quarto pronto, não sossego\n1) ver\n2) vier\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se ele ___ (manter) a calma, passa na prova\n1) manteria\n2) mantiver\n3) manter",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se vocês ___ (ter) dúvida, perguntem\n1) teriam\n2) tiverem\n3) terem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se eu ___ (ter) tempo, passo no mercado\n1) tiver\n2) ter\n3) teria",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "para ___ (ter) paz, ele desligou o telefone\n1) teria\n2) tiver\n3) ter",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "não precisa ___ (vir) de terno\n1) vier\n2) vim\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "quando ele ___ (compor) outra música, eu canto\n1) compor\n2) compuser\n3) compuzer",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "quando você ___ (ver) a Marta, dê um abraço nela\n1) ver\n2) vier\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "quando as meninas ___ (ter) sono, apague a luz\n1) tiverem\n2) teriam\n3) terem",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quem ___ (pôr) o dedo na tinta vai manchar a roupa\n1) pôr\n2) puser\n3) puzer",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "quando ela ___ (ver) o preço, vai mudar de ideia\n1) ver\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "ela desistiu de ___ (vir) por causa do frio\n1) vier\n2) vim\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se você ___ (pôr) o celular na água, ele queima\n1) puser\n2) puzer\n3) pôr",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "leve o casaco se você ___ (ter) frio\n1) ter\n2) tiver\n3) teria",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se ninguém ___ (vir) até as dez, vou dormir\n1) vier\n2) vir\n3) vinher",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "pedi aos meus tios para ___ (vir) mais cedo\n1) vierem\n2) verem\n3) virem",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "quando você ___ (pôr) a mesa, me chame\n1) puzer\n2) pôr\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "onde a senhora ___ (pôr) o vaso, vai ficar bonito\n1) pôr\n2) puzer\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "ele saiu sem ___ (ver) o recado na porta\n1) vier\n2) ver\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "esqueci de ___ (pôr) o açúcar no bolo\n1) pôr\n2) ponhar\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "é preciso ___ (manter) a porta fechada\n1) manter\n2) mantiver\n3) mantenha",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "quem ___ (ter) troco, por favor, separe\n1) teria\n2) ter\n3) tiver",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "vou ___ (ver) o jogo na casa do meu primo\n1) ver\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "quando o frio ___ (vir), a gente acende a lareira\n1) vier\n2) vir\n3) vinher",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "você pode ___ (vir) mais perto, eu não ouvi\n1) vir\n2) vier\n3) vim",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "enquanto ele ___ (ter) febre, fica em casa\n1) tiver\n2) ter\n3) teria",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "é bom ___ (ter) uma lanterna em casa\n1) tiver\n2) ter\n3) tenha",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se eu ___ (pôr) mais sal, estraga\n1) pôr\n2) puzer\n3) puser",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se nós ___ (ver) algum erro, avisamos\n1) vermos\n2) viermos\n3) virmos",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "assim que eles ___ (ver) a surpresa, vão gritar\n1) vierem\n2) verem\n3) virem",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "quando eles ___ (pôr) o telhado, a casa fica pronta\n1) porem\n2) puserem\n3) puzerem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se nós ___ (pôr) a estante ali, sobra espaço\n1) pusermos\n2) pormos\n3) puzermos",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "ele vai ___ (vir) de bicicleta\n1) vim\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "o rapaz saiu de casa sem ___ (ter) tomado café\n1) tiver\n2) ter\n3) tido",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se vocês ___ (ver) fumaça, liguem para os bombeiros\n1) verem\n2) virem\n3) vierem",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "o que ___ (vir) primeiro a gente resolve\n1) vinher\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "você pode ___ (ver) se a luz ficou acesa?\n1) ver\n2) vier\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "ela parou para ___ (pôr) gasolina no carro\n1) pôr\n2) puser\n3) ponhar",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  },
+  {
+   "frase": "ela comprou óculos para ___ (ver) de longe\n1) vier\n2) ver\n3) vir",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "se a chuva ___ (vir) forte, feche tudo\n1) vinher\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "se eu ___ (rever) o texto hoje, mando à noite\n1) rever\n2) revir\n3) revier",
+   "gabarito": {
+    "forma_do_verbo": "2"
+   }
+  },
+  {
+   "frase": "ela vai ___ (rever) as fotos da viagem\n1) revir\n2) revier\n3) rever",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "ela vai ___ (ter) um bebê em maio\n1) teve\n2) tiver\n3) ter",
+   "gabarito": {
+    "forma_do_verbo": "3"
+   }
+  },
+  {
+   "frase": "quero ___ (ver) o mar antes do fim do ano\n1) ver\n2) vir\n3) vier",
+   "gabarito": {
+    "forma_do_verbo": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 281
+}

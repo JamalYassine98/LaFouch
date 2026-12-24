@@ -1,0 +1,461 @@
+{
+ "_sobre": "Páginas achadas: RAE, Diccionario panhispánico de dudas, \"haber\"; RAE, Español al día, \"a ver / haber\"; Universidad de Piura, Castellano Actual, \"Va a haber / Va a ver\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. ",
+ "aula": "haber, a ver, hay, ahí, ay (espanhol)",
+ "livro": "HABER, A VER, HAY, AHÍ, AY\nSoam parecido e querem dizer coisas diferentes.\n- HABER é o verbo (existir, ou ter feito), sem conjugar. \"Va a haber fiesta\" (vai haver festa). \"Lamento haber gritado\" (lamento ter gritado).\n- A VER são duas palavras: \"a\" e \"ver\", olhar. \"Voy a ver el mar\" (vou ver o mar). No começo da frase ou depois de uma vírgula quer dizer \"vejamos\": \"a ver, contame\".\n- HAY quer dizer \"existe\", \"tem\". \"Hay sopa\" (tem sopa). \"Hay que\" é \"é preciso\": \"hay que esperar\". Não muda no plural: \"hay tres gatos\".\n- AHÍ é o lugar: aí, ali. \"Tu gorra está ahí\". Também \"por ahí\", \"de ahí\".\n- AY é o grito de dor, de susto ou de pena: \"¡Ay, mi dedo!\". Também \"¡ay de mí!\".\nO QUE OLHAR, NESTA ORDEM\n1. É um grito solto de dor, susto ou pena? AY. O sinal ¡ ! sozinho não decide: \"¡ahí está!\", \"¡hay fuego!\", \"¡a ver!\" também levam.\n2. Troque por \"nesse lugar\". Deu certo? AHÍ.\n3. Troque por \"existe\" ou por \"é preciso\" (com \"que\" logo depois). Deu certo? HAY.\n4. Sobraram HABER e A VER. Troque por \"olhar\" ou \"vejamos\". Deu certo? A VER. Quer dizer \"existir\" ou \"ter feito\"? HABER.\nCOMO NÃO ERRAR\n- HAY ou HABER: os dois falam de existir. Olhe a palavra ANTES. Se antes vem outro verbo (puede, debe, tiene que, va a), é HABER. Sem outro verbo antes, é HAY: \"hay ruido\", \"puede haber ruido\".\n- HABER também vem antes de -ado, -ido ou de visto, hecho, dicho, escrito: \"sin haber comido\".\n- \"VA A ___\": o \"a\" já está escrito, então falta só o verbo: \"va a haber lluvia\". Em \"fue ___ un partido\" falta o \"a\": \"fue a ver un partido\".\n- A VER vem muito antes de si, quién, qué, cuánto: \"a ver si llega\".\n- AHÍ ou HAY: \"ahí está\" (naquele lugar está), \"hay uno\" (existe um). Perto de está, viene ou anda, é AHÍ.\nCASOS RESOLVIDOS\n- \"debe ___ ratones\": existir, e \"debe\" vem antes. HABER.\n- \"corrió ___ los fuegos artificiales\": correu para olhar. A VER.\n- \"___ ratones en el altillo\": existem ratos, sem verbo antes. HAY.\n- \"___ duermen los ratones\": nesse lugar dormem. AHÍ.",
+ "pedido": "Qual destas palavras completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"palavra_que_cabe\": escreva UMA destas opções, igual está aqui: haber · a ver · hay · ahí · ay.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "palavra_que_cabe",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "palavra_que_cabe": {
+    "type": "string",
+    "enum": [
+     "haber",
+     "a ver",
+     "hay",
+     "ahí",
+     "ay"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "perdón por ___ llegado tarde",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "justo ___ se posó el pájaro, en esa rama",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "el gato duerme ___, arriba del ropero",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "¡___, qué tristeza, se secó el rosal de la abuela!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "arriba ___ dos camas libres",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡qué asco, acá ___ un olor raro!",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "vino ___ el partido con nosotros",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¿ves esa caja? ___ guardo los tornillos",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "llevé a mi sobrina ___ las jirafas",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¡___, me mordió una hormiga!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "¡___, se me cayó la torta!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "esa silla está libre, sentate ___",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "___ si me explicás qué pasó",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "no tendría que ___ tantos cables en el piso",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "¿quién anda ___ afuera?",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "no ___ que correr cerca de la pileta",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "el domingo va a ___ títeres en la plaza",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "¡___, cómo me duele esta muela!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "volvió ___ la misma película",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¡ya no ___ entradas para el concierto!",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡no pises ___, está mojado!",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "¿qué ___ de postre?",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¿podrá ___ asado si llueve?",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "siempre ___ alguien en la portería",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "después de ___ dormido la siesta, salió a correr",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "se mudó a otra ciudad y ___ abrió su panadería",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "debería ___ más bancos en la parada",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "¡___, la espalda! no puedo ni agacharme",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "¡___, no, perdí el último colectivo!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "___ que regar las plantas hoy",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡vamos ___ cuánto mide esta pared!",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "puede ___ demora por la tormenta",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "quedate ___ sentada, ya bajo",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "probá la salsa, ___ si le falta sal",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¡___, me dejé la billetera en casa!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "___ días en que no quiero cocinar",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡___, me pinché con la aguja!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "se fue sin ___ terminado el café",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "pasé por ___ esta mañana",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "___, abrí la boca y sacá la lengua",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "en la heladera ___ jugo de naranja",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡___ de mí, otra vez me olvidé la llave!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "salió al balcón ___ la luna",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¡cuidado, mañana va a ___ viento fuerte!",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "entró al cuarto ___ si el nene dormía",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "suele ___ poca gente en el cine los martes",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "—me saqué una foto con el perro. —¿___? mostrame",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¡___ está tu hermana, saludala!",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "¡no ___ luz en toda la cuadra!",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡___, qué susto me diste!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "¡___ viene el colectivo, corré!",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "apretá este botón, ___ qué pasa",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¿cuántos días ___ en febrero?",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "desde ___ no se escucha nada",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "¡___, me quemé la lengua con la sopa!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "¡___ quién llega primero a la esquina!",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "¿___ lugar para uno más?",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "¡___, pobrecito, cómo llora!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "¿ya empezaste ___ la serie que te recomendé?",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "el sábado fuimos ___ a los abuelos",
+   "gabarito": {
+    "palavra_que_cabe": "a ver"
+   }
+  },
+  {
+   "frase": "creo ___ visto esa película",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "tiene que ___ un error en la cuenta",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "tiene que ___ otra salida en este edificio",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "¡___, me pisaste el pie!",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  },
+  {
+   "frase": "de ___ se ve todo el valle",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "todavía ___ tiempo, no te apures",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "dejá la valija ___, al lado de la puerta",
+   "gabarito": {
+    "palavra_que_cabe": "ahí"
+   }
+  },
+  {
+   "frase": "¡cómo me alegra ___ venido!",
+   "gabarito": {
+    "palavra_que_cabe": "haber"
+   }
+  },
+  {
+   "frase": "cerca del puente ___ un kiosco",
+   "gabarito": {
+    "palavra_que_cabe": "hay"
+   }
+  },
+  {
+   "frase": "se golpeó la rodilla y gritó: \"¡___!\"",
+   "gabarito": {
+    "palavra_que_cabe": "ay"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 291
+}

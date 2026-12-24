@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra da norma escrita, no uso do Brasil. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: Dicio (plural das palavras terminadas em -ão; plural das palavras compostas), Toda Matéria (Plural dos substantivos compostos; Flexões de número), InfoEscola, Correio Braziliense (pôr do sol; guarda-chuva). FORA da prova, por terem mais de um plural aceito: verão, vulcão, corrimão, anão, ancião, vilão, aldeão, sacristão, projétil, couve-flor, guarda-marinha e outras assim. As palavras não repetem as da aula \"o gênero e o plural difíceis\".",
+ "aula": "o plural: -ão, -l, -m e palavras compostas",
+ "livro": "O PLURAL: -ÃO, -L, -M E PALAVRAS COMPOSTAS\nOlhe primeiro: é uma palavra só, ou são duas ou mais unidas? Depois olhe como termina.\nTERMINA EM -ÃO\n- Quase todas: -ÕES. \"Balão, balões.\"\n- Poucas, de decorar, com -ÃES: pão, cão, alemão, catalão, capitão, escrivão, tabelião.\n- Algumas, de decorar, com -ÃOS: mão, irmão, grão, chão, pagão, cristão, cidadão. E todas as que têm o ÃO fraco: órgão, órfão, sótão, bênção.\nTERMINA EM -L\n- -AL, -EL, -OL: sai o L, entra IS. \"Canal, canais\", \"anel, anéis\", \"lençol, lençóis\".\n- -IL forte: -IS (\"barril, barris\"). -IL fraco: -EIS (\"réptil, répteis\").\n- Fogem da regra: mal, males; cônsul, cônsules.\nTERMINA EM -M: vira -NS. \"Homem, homens.\"\nPALAVRAS COMPOSTAS. Tem DE, DO ou DA no meio? Só a PRIMEIRA muda, seja qual for: \"fim de semana, fins de semana\". Não tem? Que tipo de palavra é a PRIMEIRA?\n- VERBO (guarda, para, porta, quebra, arranha, lava): só a segunda muda. \"Guarda-chuva, guarda-chuvas.\"\n- Palavra que não varia ou um pedacinho (vice, recém, alto, abaixo): só a última muda. \"Ex-aluno, ex-alunos.\"\n- NOME com uma QUALIDADE ou um NÚMERO, em qualquer ordem: as DUAS mudam. \"Obra-prima, obras-primas\", \"terça-feira, terças-feiras\".\nCOMO NÃO ERRAR\n- \"Guarda\" pode ser verbo (guarda a chuva) ou pessoa (o guarda). Pessoa muda: \"guarda-florestal, guardas-florestais\".\n- \"Alto\" em \"alto-falante\" quer dizer \"com voz alta\": não muda.\n- Troca de M por NS conserva o G: \"margem, margens\".\nCASOS RESOLVIDOS\n1. \"limão\": não está nas listas de -ães nem de -ãos. LIMÕES.\n2. \"lava-louça\": lava é verbo, não muda. LAVA-LOUÇAS.\n3. \"água de coco\": tem DE. ÁGUAS DE COCO.\n4. \"obra-prima\": nome e qualidade. OBRAS-PRIMAS.",
+ "pedido": "A palavra entre parênteses vai para o plural no lugar de ___. Qual é a forma certa?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"plural_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "plural_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "plural_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "os prédios têm dois ___ (guarda-noturno), que se revezam\n1) guardas-noturno\n2) guarda-noturnos\n3) guardas-noturnos",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (cônsul) jantaram juntos\n1) cônsules\n2) cônsuis\n3) cônsuls",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "ela canta ___ (canção) de ninar\n1) canções\n2) cançãos\n3) cançães",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "moeram os ___ (grão) de café\n1) grões\n2) grães\n3) grãos",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (arranha-céu) brilham à noite\n1) arranhas-céu\n2) arranha-céus\n3) arranhas-céus",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "levamos dois ___ (guarda-sol) para a praia\n1) guardas-sóis\n2) guardas-sol\n3) guarda-sóis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (avião) pousaram atrasados\n1) aviães\n2) aviões\n3) aviãos",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "montamos dois ___ (quebra-cabeça)\n1) quebras-cabeças\n2) quebra-cabeças\n3) quebras-cabeça",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "os ___ (tabelião) assinaram a escritura\n1) tabeliões\n2) tabeliães\n3) tabeliãos",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "o céu tem poucas ___ (nuvem)\n1) nuvens\n2) nuvems\n3) nuveis",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "nossas ___ (viagem) são sempre de carro\n1) viajens\n2) viagens\n3) viagems",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "comi dois ___ (pé de moleque)\n1) pés de moleque\n2) pés de moleques\n3) pé de moleques",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "comprei dois ___ (melão) na feira\n1) melãos\n2) melães\n3) melões",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os meninos ___ (órfão) ganharam um lar\n1) órfões\n2) órfãos\n3) órfães",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "o jardim tem muitos ___ (amor-perfeito)\n1) amores-perfeitos\n2) amores-perfeito\n3) amor-perfeitos",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "li três ___ (jornal) hoje cedo\n1) jornales\n2) jornais\n3) jornals",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "as casas antigas têm ___ (sótão)\n1) sótãos\n2) sótães\n3) sótões",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "comprei dois ___ (porta-retrato)\n1) portas-retrato\n2) portas-retratos\n3) porta-retratos",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "a praça tem quatro ___ (alto-falante)\n1) alto-falantes\n2) altos-falante\n3) altos-falantes",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "o berçário recebeu dois ___ (recém-nascido)\n1) recém-nascidos\n2) recéns-nascidos\n3) recéns-nascido",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "o susto acelerou os ___ (coração)\n1) coraçãos\n2) corações\n3) coraçães",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "os dias foram ___ (ruim) e chuvosos\n1) ruíis\n2) ruins\n3) ruims",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "as festas ___ (infantil) são à tarde\n1) infanteis\n2) infantils\n3) infantis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os vizinhos fizeram dois ___ (abaixo-assinado)\n1) abaixo-assinados\n2) abaixos-assinado\n3) abaixos-assinados",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "comprei ___ (móvel) de madeira\n1) móvels\n2) móveis\n3) movis",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "soprei os ___ (dente-de-leão) do gramado\n1) dente-de-leões\n2) dentes-de-leões\n3) dentes-de-leão",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (armazém) do porto estão vazios\n1) armazéms\n2) armazéis\n3) armazéns",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "dos ___ (mal), escolha o menor\n1) mais\n2) males\n3) mals",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "o hospital tem três ___ (garagem)\n1) garajens\n2) garagems\n3) garagens",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (farol) do carro queimaram\n1) faroles\n2) farols\n3) faróis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "apaguei os ___ (papel) velhos da mesa\n1) papéus\n2) papels\n3) papéis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "visitei os ___ (jardim) do palácio\n1) jardins\n2) jardims\n3) jardinhes",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "os ___ (funil) estão na cozinha\n1) funis\n2) funils\n3) funeis",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "troquei os ___ (cartão) de visita\n1) cartães\n2) cartões\n3) cartãos",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "ela trouxe ___ (bombom) de licor\n1) bombons\n2) bombões\n3) bomboms",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "a estrada passa por três ___ (túnel)\n1) túnels\n2) túnis\n3) túneis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "o cuidador escovou os ___ (animal)\n1) animals\n2) animales\n3) animais",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (trem) param aqui\n1) trens\n2) trems\n3) treis",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "vários ___ (casal) dançavam\n1) casals\n2) casales\n3) casais",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "o carro perdeu os dois ___ (para-choque)\n1) paras-choques\n2) paras-choque\n3) para-choques",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "o festival premia ___ (curta-metragem)\n1) curtas-metragens\n2) curtas-metragem\n3) curta-metragens",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "esses nomes são ___ (comum) no sul\n1) comums\n2) comuns\n3) comuis",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "seus conselhos foram ___ (útil)\n1) útis\n2) úteis\n3) útils",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "as praias têm muitos ___ (hotel)\n1) hotéus\n2) hotéis\n3) hotels",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "achamos dois ___ (fóssil) na pedreira\n1) fósseis\n2) fóssis\n3) fóssils",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "as duas provas foram ___ (difícil)\n1) difíceis\n2) difícis\n3) difícils",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "a loja vende ___ (fogão) usados\n1) fogãos\n2) fogões\n3) fogães",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "mandei cinco ___ (cartão-postal)\n1) cartões-postais\n2) cartões-postal\n3) cartão-postais",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "os ___ (primeiro-ministro) se reuniram\n1) primeiros-ministro\n2) primeiro-ministros\n3) primeiros-ministros",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "vi duas ___ (estrela-do-mar) na areia\n1) estrela-do-mares\n2) estrelas-do-mar\n3) estrelas-do-mares",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "são os dois ___ (vice-presidente) do clube\n1) vices-presidentes\n2) vices-presidente\n3) vice-presidentes",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "há ___ (leão) nesse zoológico\n1) leões\n2) leãos\n3) leães",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "os antigos ___ (cristão) faziam jejum\n1) cristães\n2) cristões\n3) cristãos",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "lavei os dois ___ (pincel)\n1) pincéis\n2) pincels\n3) pincéus",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "guardei as fotos em três ___ (álbum)\n1) álbums\n2) álbuis\n3) álbuns",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "os ___ (caracol) comeram a alface\n1) caracols\n2) caracoles\n3) caracóis",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "pedi três ___ (cachorro-quente)\n1) cachorros-quente\n2) cachorros-quentes\n3) cachorro-quentes",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "os ___ (escrivão) do cartório saíram\n1) escrivães\n2) escrivãos\n3) escrivões",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "plantei dez ___ (girassol)\n1) girassóis\n2) girassols\n3) girassoles",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "encomendei três ___ (pão de ló)\n1) pães de lós\n2) pães de ló\n3) pão de lós",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "esses rapazes são muito ___ (gentil)\n1) gentils\n2) gentis\n3) genteis",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "a oficina troca ___ (para-brisa)\n1) para-brisas\n2) paras-brisa\n3) paras-brisas",
+   "gabarito": {
+    "plural_certo": "1"
+   }
+  },
+  {
+   "frase": "as duas ___ (bênção) da avó\n1) bênções\n2) bênçãos\n3) bênçães",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "o museu não abre às ___ (quinta-feira)\n1) quinta-feiras\n2) quintas-feiras\n3) quintas-feira",
+   "gabarito": {
+    "plural_certo": "2"
+   }
+  },
+  {
+   "frase": "os dois turistas são ___ (catalão), de Barcelona\n1) catalões\n2) catalãos\n3) catalães",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  },
+  {
+   "frase": "vimos lindos ___ (pôr do sol) no lago\n1) pôr do sóis\n2) pores dos sóis\n3) pores do sol",
+   "gabarito": {
+    "plural_certo": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 284
+}

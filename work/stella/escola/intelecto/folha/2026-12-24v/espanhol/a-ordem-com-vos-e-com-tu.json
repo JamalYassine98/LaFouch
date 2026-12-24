@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: RAE, Diccionario panhispánico de dudas, \"voseo\"; RAE, El buen uso del español, \"El voseo\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Na ordem negativa com vos existem duas formas (no muestres / no mostrés): o livro avisa, a casa escreve a primeira, e a segunda nunca aparece como opção errada na prova. Ver (ordem \"ve\" nos dois tratos) e ser ficam fora.",
+ "aula": "a ordem com vos e com tú (espanhol)",
+ "livro": "A ORDEM COM VOS E COM TÚ\nDar uma ordem ou fazer um pedido muda o verbo. Olhe primeiro se há \"não\" e depois com quem se fala. \"Vos\" e \"tú\" são os dois \"você\": no Paraguai se usa vos; em outros países, tú.\n1. ORDEM COM VOS (sem \"no\")\nTire o R do verbo e ponha acento no fim. O meio não muda.\n- mostrar: mostrá. beber: bebé. subir: subí. decir: decí.\n- Ir é o único que foge: andá.\n- Com me ou te colado, o acento some: mostrame, fijate.\n2. ORDEM COM TÚ (sem \"no\")\nUse a forma de \"ele, ela\" no presente. A força fica no meio, e a vogal do meio pode mudar.\n- mostrar: muestra. beber: bebe. subir: sube. pedir: pide.\n- Oito são curtas: di (decir), haz (hacer), pon (poner), sal (salir), ten (tener), ven (venir), ve (ir), sé (ser).\n- Com me ou te colado, em geral há acento: muéstrame, fíjate.\n3. ORDEM COM \"NO\"\nO verbo troca a vogal do fim:\n- verbo em -ar termina em -es: no muestres, no cantes.\n- verbo em -er ou -ir termina em -as: no bebas, no subas.\n- digo, hago, pongo, tengo, salgo, vengo, traigo guardam o G: no digas, no hagas, no pongas. De ir: no vayas.\n- me, te, le vêm ANTES e separados: no me muestres. Nunca \"no muéstrame\" nem \"no mostrame\".\nServe para vos e para tú. Com vos também se ouve \"no mostrés\": entenda, mas escreva \"no muestres\".\nCOMO NÃO ERRAR\n- \"Muestre, beba, diga, fíjese\" são de USTED (o senhor, a senhora). Não servem com vos nem com tú.\n- A ordem sem \"no\" nunca se usa depois de \"no\": \"no mostrá\" e \"no muestra\" não são ordens.\n- O acento separa: \"cantá\" é com vos; \"canta\" é com tú.\nORDEM PARA PENSAR\n1. Tem \"no\"? Escolha -es (de -ar) ou -as (de -er, -ir).\n2. Não tem \"no\" e é com vos? Sem R, com força no fim.\n3. Não tem \"no\" e é com tú? Forma de \"ele\", ou uma das oito curtas.\nCASOS RESOLVIDOS\n- Com vos, traer: \"traé / trae / traiga\". Sem R, acento no fim: traé.\n- Com tú, traer: a forma de \"ele\": trae.\n- Com tú, \"no ___ el gato\": tem \"no\", verbo em -er: no traigas.",
+ "pedido": "A frase diz com quem se fala: vos ou tú. Qual das três é a forma certa da ordem no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"ordem_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "ordem_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "ordem_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "con vos: ___ a mi lado\n1) sentate\n2) siéntese\n3) siéntate",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ la ropa en el cajón\n1) guarde\n2) guarda\n3) guardá",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___ un momento, ya termino\n1) espere\n2) esperá\n3) espera",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ a ver este nido\n1) vení\n2) venga\n3) ven",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: no ___ tarde al examen\n1) llegá\n2) llegues\n3) llega",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___ a buscar a tu primo\n1) ve\n2) andá\n3) vaya",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ en la oficina de al lado\n1) preguntá\n2) pregunta\n3) pregunte",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: no ___ el jugo tan frío\n1) tomes\n2) tomá\n3) toma",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ una lista con lo que falta\n1) hacé\n2) haz\n3) haga",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ a casa cuando quieras\n1) vení\n2) venga\n3) ven",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ en ese banco, está recién pintado\n1) no siéntate\n2) no sentate\n3) no te sientes",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ paciencia, ya falta poco\n1) tenga\n2) tené\n3) ten",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ dos cuadras y doblá a la derecha\n1) camine\n2) caminá\n3) camina",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___, ya son las siete\n1) levántate\n2) levántese\n3) levantate",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ la radio, empieza el partido\n1) encienda\n2) encendé\n3) enciende",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: no ___ los codos en la mesa\n1) pon\n2) pongas\n3) poné",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___ por la otra puerta\n1) salga\n2) sal\n3) salí",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ del agua, estás temblando\n1) sal\n2) salí\n3) salga",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___ el paraguas, va a llover\n1) no olvida\n2) no olvidá\n3) no olvides",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ con tu hermanita un rato\n1) jugá\n2) juegue\n3) juega",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ esta mermelada, la hice yo\n1) probá\n2) prueba\n3) pruebe",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ mañana, hoy no puedo hablar\n1) llamame\n2) llámeme\n3) llámame",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ las manos antes de comer\n1) lavate\n2) lávate\n3) lávese",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: no ___ esa carta, no es para ti\n1) leé\n2) lee\n3) leas",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ cuidado con el escalón\n1) ten\n2) tené\n3) tenga",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ la mochila en el piso\n1) ponga\n2) poné\n3) pon",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: no ___ miedo, el perro es manso\n1) ten\n2) tené\n3) tengas",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: no ___ sin abrigo\n1) salgas\n2) salí\n3) sal",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ el abrigo, hace frío\n1) ponte\n2) ponete\n3) póngase",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: no ___ sin avisarme antes\n1) vengas\n2) vení\n3) ven",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ en un número del uno al diez\n1) pensá\n2) piense\n3) piensa",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ a empezar, estaba mal\n1) vuelva\n2) vuelve\n3) volvé",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ la ventana, entra tierra\n1) cierre\n2) cierra\n3) cerrá",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ acá hasta que pare la lluvia\n1) quédate\n2) quedate\n3) quédese",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ más despacio, no te entiendo\n1) habla\n2) hablá\n3) hable",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: no ___ el vaso en el borde\n1) dejes\n2) dejá\n3) deja",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ al kiosco y comprá pan\n1) ve\n2) vaya\n3) andá",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: no ___ tan fuerte\n1) grites\n2) grita\n3) gritá",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ por eso, ya pasó\n1) no te preocupes\n2) no preocúpate\n3) no preocupate",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ cuánto pesa esta bolsa\n1) adiviná\n2) adivina\n3) adivine",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ hasta veinte en voz alta\n1) contá\n2) cuenta\n3) cuente",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ la puerta despacio\n1) abra\n2) abre\n3) abrí",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ un rato más, es feriado\n1) dormí\n2) duerme\n3) duerma",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: ___ qué te pasa\n1) dime\n2) decime\n3) dígame",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ los platos en la mesa\n1) pon\n2) ponga\n3) poné",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "con tú: ___ nada a Luis todavía\n1) no contale\n2) no le cuentes\n3) no cuéntale",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: no ___ descalzo, hay vidrios\n1) camina\n2) camines\n3) caminá",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: no ___ eso, es mentira\n1) digas\n2) decí\n3) di",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: no ___ la calle mirando el celular\n1) cruzá\n2) cruces\n3) cruza",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ temprano, hay que madrugar\n1) acostate\n2) acuéstate\n3) acuéstese",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ tu nombre en este papel\n1) escribe\n2) escribí\n3) escriba",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: no ___ por esa calle, está cortada\n1) andá\n2) vayas\n3) ve",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: no ___ esa caja, es una sorpresa\n1) abrí\n2) abre\n3) abras",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: no ___ ruido, el bebé duerme\n1) hacé\n2) haz\n3) hagas",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: ___ la fruta primero\n1) come\n2) comé\n3) coma",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con vos: ___ un vaso de agua, te va a hacer bien\n1) tome\n2) toma\n3) tomá",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ la cuenta al mozo\n1) pide\n2) pida\n3) pedí",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ la tarea antes de cenar\n1) haga\n2) hacé\n3) haz",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con vos: ___ la verdad\n1) decí\n2) di\n3) diga",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___ por la escalera, el ascensor no anda\n1) subí\n2) suba\n3) sube",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con tú: no ___ los papeles en la vereda\n1) tira\n2) tires\n3) tirá",
+   "gabarito": {
+    "ordem_certa": "2"
+   }
+  },
+  {
+   "frase": "con tú: no ___ tan rápido, te va a caer mal\n1) comas\n2) come\n3) comé",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: no ___ en la pared\n1) escribe\n2) escribí\n3) escribas",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ la luz del pasillo\n1) prende\n2) prenda\n3) prendé",
+   "gabarito": {
+    "ordem_certa": "3"
+   }
+  },
+  {
+   "frase": "con vos: ___ este cuento, te va a gustar\n1) leé\n2) lee\n3) lea",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  },
+  {
+   "frase": "con tú: ___, que perdemos el tren\n1) corre\n2) corra\n3) corré",
+   "gabarito": {
+    "ordem_certa": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 292
+}

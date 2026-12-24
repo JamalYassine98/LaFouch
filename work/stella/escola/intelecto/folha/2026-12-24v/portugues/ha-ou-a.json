@@ -1,0 +1,431 @@
+{
+ "_sobre": "Regra da norma escrita. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: TRF da 3ª Região (Acerca de, cerca de), Dicio, Infopédia, Toda Matéria e Correio Braziliense (Dad Squarisi), sobre \"há ou a\" e \"acerca, a cerca, há cerca\". FORA da prova: \"havia\" no lugar de \"há\" quando a história toda está no passado, e \"à cerca\".",
+ "aula": "há ou a; acerca, a cerca, há cerca",
+ "livro": "HÁ OU A · ACERCA, A CERCA, HÁ CERCA\nFalados, são quase iguais. Escritos, dizem coisas diferentes. Olhe a frase nesta ordem.\nPASSO 1. DEPOIS DO ESPAÇO VEM \"DE\", \"DO\", \"DA\", \"DESSE\"?\nSe NÃO vem, a escolha costuma ser entre HÁ e A.\nSe VEM, a escolha é entre ACERCA, A CERCA e HÁ CERCA.\nPASSO 2, SEM \"DE\": HÁ OU A?\n- HÁ: tempo que JÁ PASSOU. Troque por \"faz\": \"voltei há dois dias\" (faz dois dias). Também quer dizer \"existe\": \"há pão na mesa\".\n- A: tempo que AINDA FALTA ou DISTÂNCIA. \"Faz\" não cabe: \"volto daqui a dois dias\", \"moro a duas ruas do rio\".\nPASSO 2, COM \"DE\": QUAL DOS TRÊS?\n\"Cerca de\" quer dizer \"mais ou menos\".\n- HÁ CERCA: tempo que já passou, mais ou menos: \"voltei há cerca de dois meses\" (faz mais ou menos dois meses). Ou existem mais ou menos: \"há cerca de nove pães na cesta\".\n- A CERCA: tempo que falta ou distância, mais ou menos: \"volto daqui a cerca de dois meses\", \"moro a cerca de um quilômetro do rio\". Também é a cerca de verdade, a que fecha um terreno: \"consertei a cerca do pasto\".\n- ACERCA: numa palavra só, quer dizer \"sobre\", o assunto. \"Falamos acerca do tempo\" (sobre o tempo).\nCOMO NÃO ERRAR\n- \"Daqui\" contando o tempo que falta ou a distância pede A: \"daqui a três noites\". Mas se a coisa já aconteceu, \"faz\" cabe e é HÁ: \"ele saiu daqui há três noites\".\n- Verbo no passado com número de dias, meses ou anos quase sempre pede HÁ: \"nasceu há um mês\".\n- ACERCA fala de assunto; não se conta nem se mede.\nCASOS RESOLVIDOS\n1. \"O correio fechou ___ uma hora.\" Não vem \"de\". \"Faz uma hora\": coube. HÁ.\n2. \"O correio abre daqui ___ uma hora.\" Não vem \"de\". Ainda falta. A.\n3. \"O correio fica ___ de um quilômetro da ponte.\" Vem \"de\". É distância, mais ou menos. A CERCA.\n4. \"Ele deu um aviso ___ do correio.\" Vem \"do\". É o assunto: \"sobre o correio\". ACERCA.",
+ "pedido": "Qual destas formas cabe no lugar de ___, na escrita correta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tempo_ou_assunto\": escreva UMA destas opções, igual está aqui: há · a · acerca · a cerca · há cerca.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tempo_ou_assunto",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tempo_ou_assunto": {
+    "type": "string",
+    "enum": [
+     "há",
+     "a",
+     "acerca",
+     "a cerca",
+     "há cerca"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "plantei essa árvore ___ de sete anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "___ de cem pessoas na fila",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "não chove ___ quarenta dias",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "o barco estava ___ de vinte metros da margem",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "parei de fumar ___ de um ano",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "o ônibus passou ___ de cinco minutos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "___ de trinta cadeiras no salão",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "não como carne ___ meses",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "tenho dúvidas ___ desse contrato",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "o menino pulou ___ do quintal",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "o aeroporto fica ___ quinze minutos do centro",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "___ pouco ele ligou perguntando por você",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "a palestra é ___ de economia em casa",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "conheci o meu marido ___ onze anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "a criança parou ___ um passo da piscina",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "daqui ___ pouco eu sirvo o jantar",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "o mercado está ___ de dois quilômetros da ponte",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "estamos ___ de quinze dias das férias",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "ela saiu ___ dez minutos, por pouco você não a encontra",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "os vizinhos discutiram ___ do barulho",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "o professor falou ___ dos rios do país",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "li um artigo ___ de abelhas",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "eles pensam diferente ___ da educação dos filhos",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "___ muito tempo que eu não vejo o mar",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "a chuva parou ___ de uma hora",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "___ uma goteira no corredor",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "a escola fica ___ de dez minutos daqui",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "moramos nesta casa ___ seis anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "o casamento é daqui ___ dois meses",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "o posto mais próximo está ___ meia hora de carro",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "a vaca derrubou ___ do sítio outra vez",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "estamos ___ cinco dias da viagem",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "o sítio fica ___ oitenta quilômetros da capital",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "o médico deu conselhos ___ do sono",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "pintei ___ de branco no domingo",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "o hotel fica ___ de trezentos metros do mar",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "daqui ___ alguns anos essa árvore dará sombra",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "ela escreveu um livro ___ da vida no campo",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "o gato dormia ___ dois metros do cachorro",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "não sei nada ___ daquele assunto",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "a loja da esquina fechou ___ poucos dias",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "mudei de bairro ___ de quatro anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "eles se casaram ___ de dez anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "as aulas voltam daqui ___ de dez dias",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "___ de vinte livros em cada prateleira",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "___ de arame enferrujou com a chuva",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "o filme começou ___ de meia hora",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "ela trabalha aqui ___ de oito anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "a obra termina daqui ___ de três meses",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "a sorveteria abriu ___ de dois meses",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "a formatura é de hoje ___ uma semana",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "a fazenda fica ___ de uma hora da cidade",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "o trem chega daqui ___ vinte minutos",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "fizemos uma reunião ___ do novo horário",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "ninguém perguntou nada ___ do preço",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "o padeiro se aposentou ___ dois anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "o relógio parou ___ três semanas",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "a farmácia fica ___ três quadras da praça",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  },
+  {
+   "frase": "a guia contou histórias ___ da cidade antiga",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "___ dois degraus quebrados na escada",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "ainda ___ lugar na primeira fila",
+   "gabarito": {
+    "tempo_ou_assunto": "há"
+   }
+  },
+  {
+   "frase": "conversamos ___ da reforma da cozinha",
+   "gabarito": {
+    "tempo_ou_assunto": "acerca"
+   }
+  },
+  {
+   "frase": "a ponte foi construída ___ de cinquenta anos",
+   "gabarito": {
+    "tempo_ou_assunto": "há cerca"
+   }
+  },
+  {
+   "frase": "daqui ___ de uma hora o bolo fica pronto",
+   "gabarito": {
+    "tempo_ou_assunto": "a cerca"
+   }
+  },
+  {
+   "frase": "estou ___ uma página do fim do livro",
+   "gabarito": {
+    "tempo_ou_assunto": "a"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 280
+}

@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: RAE, Diccionario panhispánico de dudas, \"si\"; RAE, Glosario de términos gramaticales, \"prótasis\", \"condicional simple\"; Universidad de Piura, Castellano Actual, \"yo tendría o yo tuviera\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Fora da prova: \"hubiera ido / habría ido\" na consequência (valem os dois, e por isso \"hubiera\" nunca aparece como opção errada ali), a forma em -se (tuviese) e o \"si\" de dúvida (\"no sé si vendrá\").",
+ "aula": "si tengo, si tuviera, tendría (espanhol)",
+ "livro": "SI TENGO, SI TUVIERA, TENDRÍA\nUma frase com \"si\" tem dois lados: o lado do SI, que é a condição, e o OUTRO lado, que é a consequência. A ordem dos lados pode mudar; o que conta é em qual lado está o espaço.\n1. PODE ACONTECER\n- Lado do SI: presente. Outro lado: presente, futuro ou ordem.\n- \"Si nieva, me quedo\", \"si nieva, me quedaré\", \"si nieva, quedate\".\n2. É IMAGINAÇÃO, agora não é assim\n- Lado do SI: forma em -ra (tuviera, fuera, cantara). Outro lado: forma em -ría (tendría, sería, cantaría).\n- \"Si tuviera un barco, daría la vuelta al mundo.\"\n3. JÁ PASSOU, não dá para mudar\n- Lado do SI: hubiera + -ado ou -ido. Outro lado: habría + -ado ou -ido.\n- \"Si hubieras corrido, habrías ganado.\" No outro lado também é certo \"hubieras ganado\"; aqui usamos habrías.\n4. COMO SI (como se)\n- Sempre a forma em -ra: \"gritaba como si tuviera un megáfono\".\nA REGRA DE OURO\nColado no SI nunca vai -ría, nem \"habría\", nem futuro. \"Si tendría\" e \"si tendré\" estão errados. Isto vale para o SI de condição. O \"si\" de dúvida é outro e aceita futuro: \"no sé si vendrá\" (não sei se virá).\nEm português se diz \"se tiver, se vier, se quiser\". Em espanhol isso é o presente: \"si tengo, si viene, si quiere\". Também não se usa \"si tenga\".\nO QUE OLHAR, NESTA ORDEM\n1. O espaço está no lado do SI ou no outro?\n2. No lado do SI, olhe o verbo do OUTRO lado:\n- presente, futuro ou ordem: ponha o presente.\n- termina em -ría: ponha a forma em -ra.\n- habría + -ado ou -ido: ponha hubiera + -ado ou -ido.\n3. No outro lado, olhe o verbo do SI:\n- presente: ponha presente ou futuro.\n- termina em -ra: ponha a forma em -ría.\n- hubiera + -ado ou -ido: ponha habría + -ado ou -ido.\n4. É \"como si\"? Forma em -ra, sem olhar mais nada.\nCASOS RESOLVIDOS\n- \"Si ___ pan, haría tostadas\": lado do si; \"haría\" é -ría. Então tuviera, não tendría.\n- \"Si ___ pan, hacé tostadas\": lado do si; \"hacé\" é ordem. Então tenés, não tendrás.\n- \"Si tuviera pan, ___ tostadas\": outro lado; \"tuviera\" é -ra. Então haría.",
+ "pedido": "Qual das três formas completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"forma_com_si\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "forma_com_si",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forma_com_si": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Si ___ el número, la llamaría ya mismo\n1) recordara\n2) recordaría\n3) recuerde",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ cocinar, abriría un restaurante\n1) supiera\n2) sabría\n3) sepa",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Habríamos perdido si el arquero no ___\n1) se hubiera tirado\n2) se haya tirado\n3) se habría tirado",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si me ayudás, ___ más rápido\n1) termináramos\n2) terminamos\n3) terminemos",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si me ___, te cuento el final\n1) esperás\n2) esperes\n3) esperarás",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si tuviera un jardín grande, ___ tomates\n1) planté\n2) plante\n3) plantaría",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Habla como si ___ el dueño de la casa\n1) es\n2) fuera\n3) sería",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si lo hubiéramos sabido, ___ más comida\n1) habríamos comprado\n2) compraremos\n3) hayamos comprado",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Anda por ahí como si ___ de vacaciones\n1) estaría\n2) está\n3) estuviera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Camina como si le ___ los pies\n1) duelen\n2) dolerían\n3) dolieran",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Corre como si lo ___ un toro\n1) persigue\n2) perseguiría\n3) persiguiera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si te ___ la cabeza, acostate un rato\n1) duele\n2) dolerá\n3) duela",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ hambre, hay fruta en la cocina\n1) tendrías\n2) tendrás\n3) tenés",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si ___ antes, habríamos visto el comienzo\n1) habríamos llegado\n2) hubiéramos llegado\n3) hayamos llegado",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ el mapa, no nos habríamos perdido\n1) hubiéramos llevado\n2) habríamos llevado\n3) hemos llevado",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ elegir, me quedaría con la azul\n1) pueda\n2) podría\n3) pudiera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si no ___ tanto ruido, se escucharía la música\n1) habría\n2) hubiera\n3) haya",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Lloraba como si se ___ el mundo\n1) acabaría\n2) acabara\n3) acaba",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Me saludó como si ___ amigos de toda la vida\n1) fuéramos\n2) somos\n3) seríamos",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ más harina, el pan habría salido mejor\n1) hayamos usado\n2) hubiéramos usado\n3) habríamos usado",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ temprano, vamos al río\n1) terminamos\n2) terminaremos\n3) terminemos",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si fueras más alto, ___ el estante de arriba\n1) alcanzaste\n2) alcances\n3) alcanzarías",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si me ___, te habría ido a buscar\n1) habrías avisado\n2) hayas avisado\n3) hubieras avisado",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si ___ rápido, llegaremos a tiempo\n1) caminaremos\n2) caminemos\n3) caminamos",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si vivieras en el campo, ___ a los gallos cada mañana\n1) escuches\n2) escuchaste\n3) escucharías",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si los gatos ___, contarían muchos secretos\n1) hablen\n2) hablaran\n3) hablarían",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ más cerca, te visitaría todos los días\n1) viviría\n2) viva\n3) viviera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si el pasaje ___ menos, iríamos en avión\n1) cueste\n2) costaría\n3) costara",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Avisame si el bebé ___\n1) se despierta\n2) se despierte\n3) se despertaría",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Se viste como si ___ mucho frío\n1) hiciera\n2) hace\n3) haría",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si supiera la respuesta, te la ___\n1) diga\n2) diría\n3) dije",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si el auto fuera mío, lo ___ de rojo\n1) pintaría\n2) pinte\n3) pinté",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si llueve mucho en la sierra, el arroyo ___\n1) crezca\n2) crece\n3) creciera",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ la lotería, compraría una casa en el campo\n1) ganaría\n2) gane\n3) ganara",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si hubieras venido a la fiesta, ___ a mi primo\n1) conocerás\n2) habrías conocido\n3) hayas conocido",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si hubiera una pileta acá, ___ todos los días\n1) nadaríamos\n2) nademos\n3) hemos nadado",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ más horas, estaría menos cansado\n1) durmiera\n2) duerma\n3) dormiría",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si perdés la entrada, no te ___ la plata\n1) devuelvan\n2) devolvieran\n3) devuelven",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si no ___ la dirección, preguntá en la esquina\n1) encontrarás\n2) encontrás\n3) encuentres",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ menos, tendríamos más plata a fin de mes\n1) gastaríamos\n2) gastáramos\n3) gastemos",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Come como si no ___ mañana\n1) hay\n2) hubiera\n3) habría",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si hubiera visto el pozo, no ___\n1) me caeré\n2) me haya caído\n3) me habría caído",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si ___ el despertador, no habría perdido el avión\n1) habría puesto\n2) hubiera puesto\n3) haya puesto",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si hoy ___ domingo, estaría en la cama\n1) fuera\n2) sea\n3) sería",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Tratá ese vaso como si ___ de oro\n1) sería\n2) fuera\n3) es",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Viajaría por todo el continente si ___ rico\n1) sea\n2) fuera\n3) sería",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ un perro, lo llamaría Canela\n1) adoptara\n2) adoptaría\n3) adopte",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ la verdad, nadie se habría enojado\n1) hubieras dicho\n2) hayas dicho\n3) habrías dicho",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si el semáforo está en rojo, los autos ___\n1) paran\n2) pararan\n3) paren",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Me mira como si no me ___\n1) conociera\n2) conoce\n3) conocería",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ mañana, suspendemos el asado\n1) lloverá\n2) llueve\n3) llueva",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si estudiás un poco cada día, ___ el examen\n1) vas a aprobar\n2) aprobaras\n3) hubieras aprobado",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si ___ alas, volaría hasta el mar\n1) tendría\n2) tenga\n3) tuviera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si ___ el último, apagá la luz\n1) sos\n2) serás\n3) serías",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Si no ___ ahora, perdemos el colectivo\n1) saldremos\n2) salgamos\n3) salimos",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si no ___ tanto, la cancha habría estado seca\n1) haya llovido\n2) habría llovido\n3) hubiera llovido",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Aprobarías sin problema si ___ más\n1) estudies\n2) estudiaras\n3) estudiarías",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ a Julia, dale saludos\n1) verás\n2) ves\n3) veas",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Gasta como si la plata ___ del cielo\n1) caería\n2) cae\n3) cayera",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si no trabajara mañana, me ___ hasta tarde\n1) quedé\n2) quedaría\n3) quede",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ___ frío, cerrá la ventana\n1) hará\n2) haga\n3) hace",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si ___ tu tía, decile que ya vuelvo\n1) llame\n2) llama\n3) llamará",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Si ayer hubiera hecho calor, ___ al río\n1) iremos\n2) hayamos ido\n3) habríamos ido",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  },
+  {
+   "frase": "Si el perro ___, abrile la puerta\n1) ladrará\n2) ladra\n3) ladre",
+   "gabarito": {
+    "forma_com_si": "2"
+   }
+  },
+  {
+   "frase": "Canta como si nadie la ___\n1) escuchara\n2) escucharía\n3) escucha",
+   "gabarito": {
+    "forma_com_si": "1"
+   }
+  },
+  {
+   "frase": "Te enseño a nadar si ___\n1) quieras\n2) querrás\n3) querés",
+   "gabarito": {
+    "forma_com_si": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 294
+}

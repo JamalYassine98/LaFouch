@@ -20,3 +20,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24q: situações: perguntas de opinião, divulgação, conquistas, trabalho em equipe, compromissos, mãos à obra.
 - 2026-12-24r: três aulas de reforço nas matérias em que ela mais erra (o dono, 24/12 17:40): arrumar sem trocar as palavras, a fala curta, o pedido por trás da fala.
 - 2026-12-24u: a 2a leva de contas (7 aulas)
+- 2026-12-24v: a 2a leva: portugues 8, espanhol 6, atendimento 6 e pensar 6 aulas

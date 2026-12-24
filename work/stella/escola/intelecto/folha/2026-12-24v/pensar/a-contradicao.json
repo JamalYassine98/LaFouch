@@ -1,0 +1,400 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Regra de leitura cuidadosa. Em toda pergunta, a frase que sobra bate de frente com CADA uma das outras duas, e as outras duas cabem juntas: assim a resposta é uma só.",
+ "aula": "a contradição",
+ "livro": "A CONTRADIÇÃO\nDuas frases se contradizem quando NÃO PODEM ser verdade ao mesmo tempo. Se uma é verdade, a outra é falsa. \"O poço está cheio\" e \"o poço está seco\": não cabem juntas.\nVocê recebe três frases sobre o mesmo assunto. Duas combinam entre si. Uma briga com as outras duas. Diga o número da que NÃO combina.\nCombinar não é dizer a mesma coisa. \"O bolo é de coco\" e \"o bolo é grande\" falam de coisas diferentes e cabem juntas.\nO QUE OLHAR, NESTA ORDEM\n1. Diga em uma palavra o ponto da briga: a hora, a cor, o tamanho, a quantidade, se aconteceu ou não.\n2. Compare as frases duas a duas: a 1 com a 2, a 1 com a 3, a 2 com a 3. Em cada par, pergunte: as duas podem ser verdade no MESMO momento?\n3. Um par vai caber junto. A frase que ficou FORA desse par é a resposta.\nCOMO NÃO ERRAR\n- Não pare no primeiro par que briga: ele mostra que uma das duas está errada, mas não diz qual. Quem decide é a terceira frase: ela fica do lado de uma delas, e a outra sobra.\n- A frase que sobra não é a mais estranha nem a que tem \"não\". Às vezes a que tem \"não\" combina muito bem com outra.\n- A briga pode estar escondida, sem palavras contrárias. \"Dançou a festa inteira\" briga com \"nem foi à festa\".\n- \"NUNCA\", \"NENHUM\", \"TODOS\", \"SÓ\", \"SOZINHO\" são fortes: um único caso contrário já briga com elas.\n- Não julgue qual frase é verdade na vida. Só veja qual não cabe com as outras.\nCASOS RESOLVIDOS\n\"1) o sítio não tem luz elétrica · 2) à noite, no sítio, só usam velas · 3) a televisão do sítio fica ligada na tomada o dia todo\". O ponto é a eletricidade. A 1 e a 2 cabem juntas. A 3 briga com as duas. Resposta: 3.\n\"1) Elvira llegó en marzo · 2) Elvira todavía no llegó · 3) Elvira ya desarmó las valijas en su cuarto nuevo\". O ponto é se ela chegou. A 1 e a 3 cabem juntas. Resposta: 2.\n\"1) o tapete é mais largo que a sala · 2) o tapete cabe na sala e sobra espaço dos lados · 3) tive de dobrar a ponta do tapete para ele caber\". O ponto é a largura. A 1 e a 3 cabem juntas. Resposta: 2.",
+ "pedido": "Duas destas frases combinam entre si. Qual é o número da que não combina com as outras duas?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"nao_combina\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "nao_combina",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "nao_combina": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Sobre a prova de ontem:\n1) metade da turma terminou a prova\n2) ninguém conseguiu terminar a prova\n3) a Tati terminou a prova em meia hora",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el gato de Rita:\n1) es completamente blanco\n2) de noche no se lo ve, por su pelo negro\n3) es negro de la cabeza a la cola",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre el libro azul:\n1) tiene solo palabras, ninguna imagen\n2) trae fotos en cada página\n3) la foto de la página diez es de un puente",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre a blusa:\n1) ela não tem botão nenhum\n2) um dos botões dela é dourado\n3) ela fecha só com zíper, sem botões",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el jardín:\n1) las flores rojas del fondo ya abrieron\n2) hay solo pasto y piedras, sin flores\n3) no tiene ni una sola flor",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o cinema do bairro:\n1) ele fechou as portas de vez no ano passado\n2) faz meses que ele não passa nenhum filme\n3) ele funciona todas as noites",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a Marina:\n1) quando ela chegou, a sala ainda esperava todos os outros\n2) ela chegou por último, depois de todos\n3) ela foi a primeira a chegar",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre o Hélio:\n1) ele dirige um caminhão todos os dias\n2) ele não sabe dirigir\n3) ele nunca pegou num volante",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre el lápiz:\n1) está gastado hasta la mitad de tanto escribir\n2) lo uso desde hace meses\n3) es nuevo, nadie lo usó todavía",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a Lúcia:\n1) o irmão dela mora em Santos\n2) ela é filha única\n3) ela não tem nenhum irmão",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre la tienda de telas:\n1) hoy no entró ningún cliente\n2) hoy hubo cola de clientes adentro\n3) hoy no vendió nada, porque no vino nadie",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre don Ramiro:\n1) nunca fue padre\n2) su hija mayor es maestra\n3) no tiene hijos",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre o caderno:\n1) todas as folhas dele estão em branco\n2) há um desenho na primeira folha\n3) ninguém escreveu nem desenhou nada nele",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el taller de costura:\n1) es solo para principiantes que nunca cosieron\n2) es un taller para costureras con experiencia\n3) piden saber coser para entrar",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o jantar de hoje:\n1) não vai ter carne nenhuma\n2) vai ter só legumes e arroz\n3) o prato principal é bife",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre la radio de la cocina:\n1) hoy la escuché dar las noticias\n2) está apagada desde ayer\n3) suena desde temprano hoy",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre la torre:\n1) se ve desde todos lados por su altura\n2) no hay nada más alto en el pueblo\n3) es la construcción más baja del pueblo",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre o cachorro da Neide:\n1) ele é um filhote de dois meses\n2) ele está com a família há dez anos\n3) ele já tem onze anos",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o apartamento:\n1) ele fica no térreo\n2) da janela dele se veem os telhados lá embaixo\n3) ele fica no nono andar",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre las ventanas de la oficina:\n1) abrimos dos ventanas hoy a la mañana\n2) todas se abren con una manija\n3) ninguna se puede abrir",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a padaria:\n1) às oito da manhã já há fila no balcão\n2) ela só funciona depois do almoço\n3) ela abre às seis da manhã",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el café de Irma:\n1) lo toma siempre amargo, sin nada\n2) le pone dos cucharadas de azúcar\n3) lo toma siempre bien dulce",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre el examen de Pablo:\n1) nadie de la clase sacó más nota que él, y muchos sacaron menos\n2) sacó la nota más baja de la clase\n3) sacó la mejor nota de la clase",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre a Dona Alba:\n1) ela divide a casa com a neta\n2) ela mora sozinha\n3) ninguém mais mora na casa dela",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o relógio do meu avô:\n1) ele nunca atrasou um minuto e segue andando\n2) ele está quebrado e não anda\n3) ele marca a hora certa",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre o quarto:\n1) ele foi pintado inteiro de uma cor clara\n2) a parede dele é branca\n3) a parede dele é toda preta",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre la mesa del comedor:\n1) es redonda, sin ninguna esquina\n2) es cuadrada\n3) me golpeé con una de sus esquinas",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o bolo da festa:\n1) ele tinha recheio de chocolate\n2) ele era de limão, sem nada de chocolate\n3) ele era de chocolate por dentro e por fora",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre Celeste:\n1) no habla ni una palabra de inglés\n2) da clases de inglés\n3) no entiende nada cuando le hablan en inglés",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre la botella:\n1) está llena hasta el borde\n2) no tiene ni una gota\n3) se la tomaron toda y nadie la volvió a llenar",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre a reunião:\n1) ela foi cancelada e não aconteceu\n2) ninguém chegou a se reunir\n3) ela durou duas horas",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre o Mauro no sábado:\n1) ele foi à praia no sábado de manhã\n2) ele tomou banho de mar no sábado\n3) ele passou o sábado inteiro em casa",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a rua da escola:\n1) ela está cheia de gente agora\n2) há crianças brincando nela agora\n3) ela está deserta agora, sem uma pessoa",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre la señora Olga:\n1) no sale nunca de su casa\n2) no pisa la calle desde hace un año\n3) camina en la plaza todas las tardes",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre la noche del viernes:\n1) la noche estuvo seca y con estrellas\n2) no cayó ni una gota\n3) llovió sin parar toda la noche",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a mala da Jô:\n1) dois homens fizeram força para levantá-la\n2) ela pesa trinta quilos\n3) ela é tão leve que uma criança a levanta com um dedo",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre el bus de las siete:\n1) hoy no salió\n2) hoy llevó a cuarenta pasajeros\n3) hoy se quedó todo el día en el garaje",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el almuerzo del lunes:\n1) Tito no comió nada ese mediodía\n2) Tito repitió el guiso ese mediodía\n3) Tito comió dos platos ese mediodía",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre la casa de la esquina:\n1) no vive nadie ahí\n2) está abandonada\n3) vive ahí una familia con mellizos",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Sobre la llave:\n1) está colgada al lado de la puerta\n2) está perdida, nadie sabe dónde\n3) todos saben dónde está",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre o time da escola:\n1) ele perdeu todas as partidas deste ano\n2) ele venceu a partida de abril deste ano\n3) ele ainda não ganhou nenhuma vez este ano",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre a neve:\n1) naquela cidade nunca nevou\n2) naquela cidade nevou em julho\n3) as crianças de lá já fizeram boneco de neve na rua",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o lago:\n1) a água dele está congelada de ponta a ponta\n2) há patos nadando nele agora\n3) um barco cruza a água dele agora",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o pacote:\n1) o que havia no pacote já está em cima da mesa\n2) o Ciro abriu o pacote ontem\n3) ele continua fechado, como veio",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre el pan:\n1) está duro como una piedra\n2) está blandito\n3) se aplasta con dos dedos",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre Joaquín:\n1) le lleva una cabeza a su padre\n2) es el más bajo de la familia\n3) es más alto que todos sus hermanos y sus padres",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre a viagem do Rui:\n1) ele fez o caminho inteiro de carro\n2) ele dirigiu a noite toda até chegar lá\n3) ele foi de avião, do começo ao fim",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre el concierto:\n1) el público aplaudió de pie\n2) la sala estaba repleta\n3) no fue nadie, ni un solo asiento se ocupó",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre o Otávio:\n1) ele não conhece as letras\n2) ele lê o jornal todas as manhãs\n3) ele nunca aprendeu a ler",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el vestido de la novia:\n1) arrastra por el suelo\n2) le llega hasta los pies\n3) es corto, por encima de la rodilla",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre el camino al pueblo:\n1) da vueltas alrededor del cerro\n2) es una sola línea recta\n3) tiene más de veinte curvas",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre el partido:\n1) terminó cero a cero\n2) no hubo ningún gol\n3) ganó el equipo rojo por dos a uno",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a geladeira:\n1) há leite na porta dela\n2) as prateleiras dela estão vazias, e a porta também\n3) ela está sem nada dentro",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre el hermano de Nora:\n1) nació antes que Nora\n2) le lleva cuatro años a Nora\n3) es menor que ella",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre a sopa:\n1) ela acabou de sair do fogo fervendo\n2) ela queima a língua\n3) ela está gelada",
+   "gabarito": {
+    "nao_combina": "3"
+   }
+  },
+  {
+   "frase": "Sobre el ascensor:\n1) hoy todos subieron por la escalera, porque él no andaba\n2) hoy me llevó al sexto piso\n3) no se movió en todo el día",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  },
+  {
+   "frase": "Sobre a carta:\n1) ela foi escrita à máquina, sem nada à mão\n2) ela foi toda escrita à mão\n3) a letra dela é a da minha mãe, à caneta",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre o hotel:\n1) todos os quartos dele estão ocupados\n2) ele tem quarto vago para hoje\n3) ainda há três quartos livres nele",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre el río aquel lunes:\n1) estaba seco, se veía el fondo de tierra\n2) tenía más agua que nunca\n3) se desbordó y tapó el puente",
+   "gabarito": {
+    "nao_combina": "1"
+   }
+  },
+  {
+   "frase": "Sobre a Fabi:\n1) ela nunca toma leite\n2) ela toma um copo de leite por dia\n3) ela não toca em leite desde criança",
+   "gabarito": {
+    "nao_combina": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 225
+}

@@ -1,0 +1,402 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 (2ª leva), na mesma voz das aulas de atendimento que já existem. A ordem das cinco perguntas (quem, uso, gosto, valor, data) foi escolhida pelo professor para a aula. Os valores nas falas são inventados: é o que o cliente diz que quer gastar, não é preço da loja.",
+ "aula": "o presente: o que perguntar",
+ "livro": "O PRESENTE: O QUE PERGUNTAR\nQuem compra um presente escolhe por outra pessoa. Para ajudar, você precisa de CINCO informações. Pergunte uma por vez, sempre nesta ordem:\n1. PARA QUEM É: mãe, amigo, chefe, um menino de sete anos, ou ela mesma. \"Alguém que eu adoro\" não diz quem é.\n2. O USO: para que a pessoa vai usar: sol, leitura, grau, dirigir, computador, esporte.\n3. O GOSTO: uma cor, uma forma ou um jeito, dito de quem ganha ou dos óculos: \"laranja\", \"oval\", \"coisa vistosa\".\n4. O VALOR: quanto quer gastar. Vale um número, \"pouco\" ou \"não importa\".\n5. A DATA: para quando precisa. Vale um dia, \"hoje\" ou \"sem pressa\".\nA REGRA: marque o que a pessoa já disse, em qualquer ordem. A pergunta certa é a PRIMEIRA da lista que ficou sem marca. Se as cinco têm marca, não falta nada.\nCOMO NÃO ERRAR\n- A FESTA NÃO É O USO. \"É pela formatura\" diz por que ela dá o presente, não para que servem os óculos.\n- A festa só é data quando diz o dia. \"Domingo ele faz anos\" tem data. \"Vem aí o aniversário\" não tem. Natal tem dia certo: é data.\n- \"Não sei do que ele gosta\" vale como resposta. No presente, quem compra pode não saber, e insistir não ajuda: marque o gosto e siga para a próxima.\n- A pessoa pode ter dito a 4 e a 5 e não ter dito a 2. Pergunte a 2. Não olhe a última coisa dita: olhe a lista desde o começo.\n- Idade, profissão e parentesco dizem quem é. Não dizem o gosto.\nA ORDEM DE PENSAR\nQuem? Uso? Gosto? Valor? Data? Pare no primeiro \"não disse\".\nCASOS RESOLVIDOS\n1. \"Para o meu vizinho, quero gastar pouco, é para terça.\" Quem: vizinho. Uso: não disse. Pare. Falta o uso, mesmo com valor e data ditos.\n2. \"Óculos de natação para a minha neta, no aniversário.\" Quem: neta. Uso: natação. Gosto: não disse. Falta o gosto.\n3. \"De sol, para o meu genro, ele é fechado, nem sei do que gosta.\" Quem: genro. Uso: sol. Gosto: não sabe, conta como dito. Valor: não disse. Falta o valor.\n4. \"Leitura, para a minha nora, tudo lilás, até setenta mil, dia nove.\" As cinco têm marca. Não falta nada.",
+ "pedido": "Uma pessoa quer comprar óculos de presente e disse isto. Pela ordem da lista, qual é a primeira informação que falta perguntar?\nEm \"a_lista\": passar pela lista (quem, uso, gosto, valor, data) e parar na primeira que falta, em até 12 palavras.\nEm \"falta_no_presente\": escreva UMA destas opções, igual está aqui: para quem é · o uso · o gosto · o valor · a data · nada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "a_lista",
+   "falta_no_presente",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "a_lista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "falta_no_presente": {
+    "type": "string",
+    "enum": [
+     "para quem é",
+     "o uso",
+     "o gosto",
+     "o valor",
+     "a data",
+     "nada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "pra minha mãe, de sol, ela gosta de dourado, até duzentos e cinquenta mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "meu pai faz sessenta anos no domingo, quero gastar até trezentos mil",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "meu sobrinho precisa de uns pra andar de bicicleta, gosta de verde e eu quero gastar pouco",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "es para mi profesor, para la computadora, no sé su gusto, y junté ochenta mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "vou dar pra minha filha de nove anos usar na praia",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "quiero regalar uno cuadrado, marrón, de lectura",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "quero dar óculos de sol pro meu irmão, até cento e cinquenta mil",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "para alguien especial, que usa todo en negro y maneja mucho",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "é pra mim mesma! de sol, grandes, baratinhos, e sem pressa",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "meu marido dirige ônibus o dia todo, queria dar uns bons pra isso no domingo",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "aniversário do meu cunhado: uns de sol, quadrados, no máximo cem mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "para mi papá, de lectura, clásico, hasta noventa mil, para el sábado",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "é pro meu filho usar no sol, mas não faço ideia do que ele gosta",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "é pra minha sogra, ela gosta de coisa discreta",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "quiero hacerle un regalo a la maestra de mi nene, sin apuro",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "é pra uma pessoa muito querida, que adora azul",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "mi novia cumple el ocho: de sol, le gustan los redondos, y no me fijo en el precio",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "lentes de sol para mi novia, gasto hasta doscientos mil",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "óculos de sol de presente pra minha prima, ela ama rosa",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "queria algo redondo e dourado, de leitura, sem pressa nenhuma. é pra dar de presente",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "es para mi hija, le encanta el violeta y cumple años el lunes",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "pro meu filho ler na escola: não sei de que cor ele gosta, posso gastar cento e vinte mil e é pra segunda",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "mi abuela los quiere para tejer, de color claro; el precio no importa, se los regalo yo",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "minha irmã faz anos dia três. ela usa pra dirigir, gosta de marrom, e o preço não importa",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "de sol, para mi tío; no sé qué le gusta, nunca me dice nada",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "presente pra minha esposa, com o grau dela, e o preço não é problema",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "para mi hijo, que se recibe pronto: de sol, modernos, unos doscientos mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "mi suegro pesca los domingos, quiero regalarle unos para eso, sin apuro",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "le regalo a mi amiga un armazón para su aumento; le encantan los grandes",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "quero dar uns óculos de sol pretos, coisa de até duzentos mil, pra sexta",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "pro meu marido, de sol, ele gosta de preto, até duzentos mil, e preciso na sexta",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "regalo para mi esposo, de sol, le gustan los de aviador",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "mi mamá quiere unos para leer y se los voy a regalar yo",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "mi hermano se casa el sábado y le quiero regalar unos lentes",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "presente pro meu afilhado, que se forma no dia vinte",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "minha irmã corre de manhã e adora cor viva; quero dar uns pra isso no aniversário dela, dia cinco",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "es para mi mamá, para manejar, en marrón, y lo quiero para el viernes",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "para mi abuelo, por Navidad, que le gusta lo clásico",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "presente de aniversário, a festa já é sábado, me ajuda?",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "regalo para mi madrina el día quince: para tejer, armazón fino, hasta ciento diez mil",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "es un regalo sorpresa de parte de toda la oficina, juntamos cien mil",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "é de leitura, pra minha chefe, preto e simples, e o preço tanto faz",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "pro meu avô ler o jornal; ele gosta de armação fina e tem que ser até quarta",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "pro meu pai dirigir; o gosto dele eu não sei, e posso gastar até trezentos mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "regalo para mi hermana, de lectura, le gusta lo colorido, algo barato",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "es para mi compañero de trabajo, para la computadora, un regalo de todos",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "presente pra minha madrinha: de leitura, redondo, bem discreto",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "busco algo lindo para regalar, no importa cuánto cueste",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "quiero regalarle a mi sobrina unos para leer; le gusta lo moderno",
+   "gabarito": {
+    "falta_no_presente": "o valor"
+   }
+  },
+  {
+   "frase": "para mi novio, de sol, negro mate, hasta ciento ochenta mil",
+   "gabarito": {
+    "falta_no_presente": "a data"
+   }
+  },
+  {
+   "frase": "minha tia só usa óculos pra ler; é presente pro dia dez",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "quero dar pra minha avó no Natal: de leitura, vermelhos, que ela ama; gasto até cem mil",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "sin apuro, algo económico para mi sobrina, que lo usa en la playa y adora el celeste",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "oi, preciso de um presente!",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  },
+  {
+   "frase": "é pro meu namorado, o aniversário dele tá chegando",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "para hoy mismo: de sol, para mi cuñado, no sé qué le gusta, ciento cincuenta mil como mucho",
+   "gabarito": {
+    "falta_no_presente": "nada"
+   }
+  },
+  {
+   "frase": "regalo para mi primo, que los usa en la moto; lo necesito el jueves",
+   "gabarito": {
+    "falta_no_presente": "o gosto"
+   }
+  },
+  {
+   "frase": "un regalito para mi jefa, algo económico",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "resolvi me dar um presente! adoro vermelho e quero pra hoje",
+   "gabarito": {
+    "falta_no_presente": "o uso"
+   }
+  },
+  {
+   "frase": "necesito un regalo para mañana, unos lentes de sol",
+   "gabarito": {
+    "falta_no_presente": "para quem é"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 243
+}

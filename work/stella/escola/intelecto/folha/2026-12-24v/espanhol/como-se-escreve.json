@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: RAE, Ortografía, \"Las reglas ortográficas\"; RAE, Libro de estilo, \"Palabras con b y v\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Fora da prova, por aceitarem duas formas: hierba/yerba, armonía/harmonía, garaje/garage.",
+ "aula": "b ou v, g ou j, c, s ou z, h (espanhol)",
+ "livro": "B OU V, G OU J, C, S OU Z, H\nEm espanhol, B e V soam igual. Na América, S, Z e o C de \"ce, ci\" também. O ouvido não decide: decide a regra. Não existe Ç nem SS.\nB\n- Depois de M: \"sombra\".\n- No passado em -aba e em \"iba\": \"pintaba\".\n- Verbos em -bir: \"subir\". Só têm V: hervir, servir, vivir e os que nascem deles (convivir).\n- De memória, porque o português tem V ou VR: palabra, caballo, libro, escribir, deber, haber. Não é regra: \"vaca\", \"nuevo\", \"verde\" têm V nas duas línguas.\nV\n- Depois de N: \"convidar\".\n- No adjetivo em -ivo, -ave e -eve: \"positivo\", \"grave\", \"leve\".\n- No passado de tener, estar e andar: \"anduvo\".\nG antes de E, I\n- Verbos em -ger e -gir: \"recoger\", \"corregir\". Fora: tejer, crujir.\n- No fim -gen e -gión: \"origen\", \"región\".\nJ\n- No fim -aje e -jero: \"paisaje\", \"cajero\". Fora: ligero. O \"-agem\" do português quase sempre vira \"-aje\"; \"imagen\" não, fica com -gen.\n- No passado de decir, traer e verbos em -ducir: \"dijiste\", \"trajimos\", \"produjo\".\nZ OU C\n- Z antes de A, O, U e no fim. Antes de E, I, vira C: \"cruz, cruces\", \"rezo, recé\".\n- O Ç do português muitas vezes vira Z (\"taza\"), mas -ção vira -ción (\"lección\") e -ço pode virar -cio (\"precio\"). O Z antes de E, I vira C: \"trece\", \"cocina\".\n- A qualidade em -eza leva Z: \"tristeza\".\nS\n- No adjetivo em -oso e no fim -ísimo: \"famoso\", \"carísimo\".\n- -ción, se é -ación e vem de verbo em -ar: \"invitar, invitación\", \"conversar, conversación\". Nos outros, -sión se a família tem S: \"extenso, extensión\".\nH\n- No começo hue-, hie-: \"hueco\", \"hielo\".\n- Em hacer, haber, hablar e na família deles.\n- De memória: hermano, hombro, húmedo, zanahoria, almohada.\nPALAVRAS QUE SOAM IGUAL: o sentido decide\ntuvo (de tener), tubo (cano) · hola (saúda), ola (do mar) · hecho (de hacer), echo (de echar, pôr) · casa (onde se mora), caza (de caçar) · coser (com agulha), cocer (no fogo) · votar (escolher), botar (jogar fora).\nORDEM PARA PENSAR\n1. A palavra soa igual a outra? Decida pelo sentido.\n2. Veja a letra em que as opções diferem e procure a regra dela.\n3. Corte a que tem Ç, SS ou jeito de português.\nCASOS RESOLVIDOS\n- \"cruzé / crucé / crusé\": Z antes de E vira C. Certa: crucé.\n- \"corage / corajem / coraje\": fim -aje. Certa: coraje.\n- \"pensava / pensaba\": passado em -aba. Certa: pensaba.",
+ "pedido": "Qual das três é a palavra bem escrita em espanhol, com o sentido que cabe no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"letra_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "letra_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "letra_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "¿qué te ___ el médico ayer?\n1) dijo\n2) digo\n3) dixo",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "el plomero cambió el ___ de la pileta\n1) tuve\n2) tuvo\n3) tubo",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "el agua tiene que ___ cinco minutos\n1) hervir\n2) ervir\n3) herbir",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "ya vi esa película tres ___\n1) veses\n2) veces\n3) vezes",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "en la playa, una ___ enorme volcó el bote\n1) hola\n2) olla\n3) ola",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "la señora ___ la carta al guaraní\n1) tradujo\n2) tradugo\n3) traduziu",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "la ___ de la pantalla se ve borrosa\n1) imajen\n2) imagen\n3) imagem",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "las ___ del coro suenan bien juntas\n1) vozes\n2) vosses\n3) voces",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "queremos ___ cerca del mar\n1) vivir\n2) viver\n3) vibir",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "la sopa quedó ___\n1) sabrosa\n2) sabrossa\n3) sabroza",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "¿me ayudás a ___ un color para la pared?\n1) eleguir\n2) elejir\n3) elegir",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "el mozo vino a ___ la cena\n1) serbir\n2) servir\n3) cervir",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "esa valija es ___, la levanto con una mano\n1) lijera\n2) ligeira\n3) ligera",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "el portón es de ___ y pesa mucho\n1) ierro\n2) hierro\n3) jierro",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "el puente nuevo es ___\n1) larguízimo\n2) larguísimo\n3) larguíssimo",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "¡___! ¿cómo te va?\n1) hola\n2) olla\n3) ola",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "me duele el ___ de cargar la mochila\n1) ombro\n2) hombre\n3) hombro",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "anoche ella ___ fiebre y no durmió\n1) tubo\n2) tuvo\n3) tuvió",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "¿quién va a ___ el premio?\n1) recivir\n2) receber\n3) recibir",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "hoy ___ temprano y ya tengo hambre otra vez\n1) almorsé\n2) almorzé\n3) almorcé",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "no puedo dormir sin mi ___ de plumas\n1) almofada\n2) almohada\n3) almoada",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "el ___ de al lado toca el piano\n1) vecino\n2) vizinho\n3) vezino",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "mi tía aprendió a ___ bufandas de lana\n1) tecer\n2) tejer\n3) teger",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "en el ómnibus no entra ni un ___ más\n1) pasagero\n2) passageiro\n3) pasajero",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "te dejé un ___ en el teléfono\n1) mensagem\n2) mensaje\n3) mensage",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "se cayó y se quebró el ___ derecho\n1) braso\n2) braço\n3) brazo",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "mi abuelo es muy ___, camina una hora por día\n1) actibo\n2) ativo\n3) activo",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "en ___ amanece más tarde\n1) invierno\n2) inbierno\n3) imbierno",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "yo siempre le ___ poca sal al arroz\n1) echo\n2) hechó\n3) hecho",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "no pienso ___ esta caja a la basura, todavía sirve\n1) botar\n2) botir\n3) votar",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "ella ___ enferma toda la semana pasada\n1) esteve\n2) estubo\n3) estuvo",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "la lámpara da una luz muy ___\n1) suave\n2) suabe\n3) çuave",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "la gallina puso un ___\n1) huebo\n2) huevo\n3) uevo",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "la ensalada lleva ___ rallada\n1) zanahoria\n2) sanahoria\n3) zanaoria",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "voy a ___ la encomienda por correo\n1) embiar\n2) enviar\n3) enbiar",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "me duele la ___ desde anoche\n1) cabesa\n2) cabeza\n3) cabeça",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "pintaron toda la ___ de blanco, hasta el techo\n1) caza\n2) caça\n3) casa",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "yo ___ estudiar más para ese examen\n1) devo\n2) debo\n3) debbo",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "los ___ de la pecera comen poco\n1) peces\n2) pesses\n3) pezes",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "los chicos juegan en la ___ del barrio\n1) plaza\n2) plaça\n3) plasa",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "los sábados yo ___ a la feria con mi abuelo\n1) hiba\n2) iva\n3) iba",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "la ropa sigue ___, no la guardes\n1) húmeda\n2) úmeda\n3) úmida",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "¿pesa mucho tu ___?\n1) equipagem\n2) equipage\n3) equipaje",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "de chico, yo ___ al fútbol en la calle\n1) jugava\n2) jugaba\n3) jujaba",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "el curso va a ___ para elegir delegado\n1) votir\n2) votar\n3) botar",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿me ___ un favor?\n1) acés\n2) hacés\n3) hazés",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "el casco sirve para ___ la cabeza\n1) proteger\n2) proteguer\n3) protejer",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "hubo una ___ con los turnos y vinieron dos juntos\n1) confusión\n2) confución\n3) confussión",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "mi ___ mayor vive en Concepción\n1) hermaño\n2) ermano\n3) hermano",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "el puma vive de la ___ de venados\n1) casa\n2) caza\n3) caça",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "en el paquete quedan ___ galletitas, una docena justa\n1) doce\n2) dose\n3) doze",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "hay que ___ los porotos una hora\n1) cocer\n2) coser\n3) cozer",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "¿cuál es tu ___ completo?\n1) nonbre\n2) nomvre\n3) nombre",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "quiero ___ una carta a mi madrina\n1) escrivir\n2) escrever\n3) escribir",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "ayer ellos ___ las sillas del patio\n1) trageron\n2) trouxeron\n3) trajeron",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "la ___ duró hasta la madrugada\n1) celebraçión\n2) celebrasión\n3) celebración",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "no encuentro la ___ justa para decirlo\n1) palabra\n2) palavra\n3) palabbra",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "hicimos un ___ largo en tren\n1) viaje\n2) viage\n3) biaje",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "el ___ no quiso saltar la cerca\n1) cavalo\n2) caballo\n3) cavallo",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "la ___ de los vidrios lleva una hora\n1) limpiesa\n2) limpieça\n3) limpieza",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "una caja de ___ de colores\n1) lápices\n2) lápises\n3) lápizes",
+   "gabarito": {
+    "letra_certa": "1"
+   }
+  },
+  {
+   "frase": "todos admiran la ___ del lago\n1) belleça\n2) belleza\n3) bellesa",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "este pan fue ___ por mi abuela\n1) echo\n2) hecho\n3) hechó",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "con aguja e hilo aprendí a ___ botones\n1) cocer\n2) cozer\n3) coser",
+   "gabarito": {
+    "letra_certa": "3"
+   }
+  },
+  {
+   "frase": "ayer ___ a estudiar inglés\n1) empezé\n2) empecé\n3) empesé",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  },
+  {
+   "frase": "anotalo en el ___ de la hoja\n1) marjen\n2) margen\n3) margem",
+   "gabarito": {
+    "letra_certa": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 290
+}

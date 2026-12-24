@@ -1,0 +1,399 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 (2ª leva), na mesma voz das aulas de atendimento que já existem. O que se diz das lentes (polarizada, fotossensível, alto índice) é o da aula de óptica que a escola já tem; os modelos e cores das perguntas são inventados.",
+ "aula": "o cliente indeciso",
+ "livro": "O CLIENTE INDECISO\nQuem está indeciso não quer que decidam por ele, e também não quer ficar sozinho com a dúvida. A boa resposta deixa a escolha MENOR e mais fácil, e quem escolhe continua sendo a pessoa.\nA RESPOSTA QUE AJUDA faz uma destas coisas:\n- mostra a DIFERENÇA que importa para aquela pessoa: \"O fino some no rosto; o grosso aparece.\";\n- faz UMA pergunta que separa as opções: \"Vai usar mais de dia ou de noite?\";\n- dá UM passo que resolve a dúvida: provar, medir, comparar os dois, tirar um da lista.\nE ela sempre fala da dúvida que a pessoa contou.\nA RESPOSTA QUE NÃO AJUDA\n- EMPURRA: manda levar, apressa, garante que vai ficar perfeito, manda comprar mais do que a pessoa pediu, despreza o medo dela. \"Leve hoje, amanhã acaba!\"\n- SOLTA: é simpática, mas a dúvida fica do mesmo tamanho. \"São todos bonitos.\" \"É difícil mesmo.\"\n- ENCHE: traz mais opções a quem já tem demais.\nCOMO NÃO ERRAR\n- Simpatia não é ajuda. Tire o elogio da frase: sobrou alguma diferença, pergunta que separa ou passo? Se não sobrou, ela solta.\n- Dar uma razão não é empurrar. \"Para ler, este pesa menos\" é razão. \"Este, e não se fala mais nisso\" é empurrão.\n- Nem toda pergunta ajuda. \"Vai pagar como?\" é empurrão disfarçado.\n- Não escolha pelo tamanho: a certa pode ser curta.\nA ORDEM DE PENSAR\n1. Qual é a dúvida da pessoa?\n2. Risque a resposta que manda, apressa, garante ou aumenta a compra.\n3. Das que sobraram, qual deixa a dúvida menor?\nCASOS RESOLVIDOS\n1. \"Lilás ou bege? É para o meu casamento.\" a) \"Lilás, já embrulho!\" b) \"Que alegria, parabéns!\" c) \"O bege some na foto; o lilás aparece.\" A dúvida é a cor. A primeira empurra. A segunda só festeja. A terceira dá a diferença: é ela.\n2. \"Estou perdida entre cinco.\" a) \"Vou lhe mostrar outros.\" b) \"Separe os que não apertam.\" c) \"Todos são ótimos.\" A primeira enche, a terceira solta. A segunda dá um passo: é ela.",
+ "pedido": "Uma pessoa está indecisa. Das três respostas numeradas, qual ajuda a decidir sem empurrar?\nEm \"a_duvida\": diga qual é a dúvida da pessoa e o que há de errado nas outras duas, em até 12 palavras.\nEm \"ajuda_a_decidir\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "a_duvida",
+   "ajuda_a_decidir",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "a_duvida": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "ajuda_a_decidir": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: mi mamá tiene ochenta años y no sabe cuál elegir\n1) Para ella, busque los livianos y fáciles de poner. Con eso quedan pocos, y entre esos elige ella.\n2) A esa edad elija usted por ella y no le pregunte nada, que se marea. Este mismo está perfecto, se lo envuelvo con un moño y listo.\n3) Ochenta años, qué maravilla. Dele un abrazo grande de nuestra parte.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: são iguais, só que um é brilhante e o outro é fosco. me ajuda?\n1) O brilhante chama mais a atenção e o fosco é mais discreto. Qual dos dois jeitos é mais o seu?\n2) O brilhante, claro! O fosco ninguém quer, fica parado meses na prateleira. Leve o brilhante e não se fala mais nisso.\n3) Se são iguais, tanto faz.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: tenho que decidir pela foto, não consigo ir aí\n1) Que pena, pessoalmente é sempre melhor.\n2) Pela foto já dá para ver que fica perfeito em você. Confie em mim e feche hoje.\n3) Meça a largura dos óculos que você usa hoje e compare com a medida na página. Se for parecida, é um bom sinal.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: tengo mucho aumento, ¿lente común o de alto índice?\n1) Los dos son lentes, los dos llevan aumento y los dos tienen su público.\n2) El de alto índice, que es lo que más se vende este año. ¿Efectivo o tarjeta?\n3) El de alto índice queda más fino y pesa menos.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: mi novia quiere que lleve el cuadrado y yo no estoy seguro\n1) Las parejas opinan mucho, a veces de más y a veces de menos.\n2) ¿Qué no le convence del cuadrado? Si es el tamaño, hay uno más angosto.\n3) La novia manda, amigo. Cuadrado y a la caja, así queda bien con ella.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: me encantan los dos, no puedo elegir\n1) ¡Qué lindo problema! Ojalá todos los problemas fueran así, ¿no le parece?\n2) Entonces no elija: se lleva los dos y listo. Uno para la semana, otro para el domingo, y problema resuelto.\n3) Póngase uno, mírese un rato, y después el otro. ¿Con cuál se vio más usted?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: me gusta, pero me parece muy serio\n1) ¿Serio? Para nada, le queda divino. Lléveselo con confianza y no dé más vueltas.\n2) ¿Lo serio está en el color o en la forma? Si es el color, viene también en azul.\n3) Y sí, es un poco serio.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: esse é lindo, mas achei pesado\n1) Ele é lindo mesmo, um dos nossos preferidos aqui da loja.\n2) O de metal fino tem a mesma forma e pesa menos. Prove e compare.\n3) Com o tempo você acostuma. Leve esse, que beleza assim não se deixa passar.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: me da vergüenza usar algo llamativo\n1) La vergüenza se quita usando el rojo grande. ¡Anímese y llévelo ya!\n2) Mucha gente es tímida, no se preocupe por eso.\n3) Un tono parecido al de su pelo se nota poco. ¿Le muestro uno así junto al que estaba mirando?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: acho que vou deixar pra depois\n1) Depois quando? Amanhã, sábado, semana que vem?\n2) Claro, sem pressa. Se ajudar, anoto os dois de que você gostou, para não começar do zero.\n3) Depois pode não ter mais! Decida agora, eu espero aqui.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: o dourado é mais caro que o prateado, vale a pena?\n1) Isso é muito pessoal. Tem gente que acha que vale e tem gente que acha que não.\n2) Claro que vale, o que é bom custa. Se levar o prateado, você vai se arrepender depois.\n3) Entre esses dois só muda a cor do acabamento. Se a cor não pesa para você, o prateado resolve igual.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: não sei se escolho pela beleza ou pelo conforto\n1) Comece pelo conforto: separe os que não apertam. Entre esses, fique com o mais bonito.\n2) Tenho a coleção inteira para mostrar, são mais de cem. Vamos ver um por um, desde o começo?\n3) Boa pergunta! Muita gente que passa por aqui tem essa mesma dúvida.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero uma coisa diferente, mas não muito\n1) Então leve o mais chamativo de uma vez, sem medo de ser feliz!\n2) Diferente, mas não muito. Entendi.\n3) Dá para mudar uma coisa só: forma clássica com cor nova, ou forma nova com cor clássica. Por qual você começa?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: será que óculos grande fica bom em mim? meu rosto é pequeno\n1) Grande está na moda, todo mundo está levando e ninguém se arrepende. Não fique de fora, leve o seu ainda hoje, vai ser um sucesso.\n2) Olhe a largura: o ideal é a armação não passar muito dos lados do rosto. Prove um grande e um médio e compare isso.\n3) Rosto pequeno, rosto grande, tudo tem o seu encanto.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: esperame que le pregunto a mi hermana\n1) Por supuesto. Le mando las dos fotos juntas, así ella compara mejor.\n2) Pregúntele a ella, a sus amigas, a su jefe, a la vecina. Cuantas más opiniones, mejor.\n3) No le pregunte a nadie, que las hermanas siempre complican. Decida usted, ahora.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: minha filha diz que o vermelho fica melhor, eu prefiro o marrom\n1) Sua filha tem razão, gente jovem entende de moda. Fique com o vermelho e pronto, assunto resolvido.\n2) Que bom que a sua filha veio ajudar, família unida é tudo.\n3) Quem vai usar é você. Com qual dos dois você sairia de casa amanhã?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: tô olhando faz uma hora e já nem sei o que eu quero\n1) Uma hora? Então já está na hora de fechar. Vá no primeiro que você viu e pronto.\n2) Vamos pelo mais simples: é para o sol ou para ler?\n3) Veja também a página de lançamentos, a de clássicos, a infantil e a de esportes.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: ¿negro otra vez? siempre compro negro\n1) El negro es un clásico.\n2) Si el negro le funciona, no hace falta cambiar. Si quiere un cambio chico, el marrón oscuro es el paso más corto.\n3) ¡Basta de negro! Hoy se lleva el amarillo, no acepto otra respuesta.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: tô entre três e não saio do lugar\n1) Vamos tirar um de cada vez. Qual dos três você menos usaria?\n2) Acontece com todo mundo, viu? Escolher óculos dá mesmo esse nó na cabeça.\n3) Olhe mais estes oito que chegaram ontem, de repente é um deles.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: esse verde é a minha cara, só não sei se dá pra reunião séria\n1) Quem liga para reunião? Leve o verde claro e seja feliz, a vida é uma só.\n2) Verde é a cor da natureza e da esperança, traz uma energia muito boa para o dia.\n3) Há esse mesmo modelo em verde bem escuro: continua verde e fica mais sério. Compare com o claro.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: anoche estaba decidido por el azul y hoy ya no\n1) ¿Qué cambió: el color o la forma? Si es el color, miramos el mismo en otro tono.\n2) La noche es mala consejera, dicen. O buena, según a quién le pregunte.\n3) Lo de anoche vale: usted ya dijo azul, así que cerramos con el azul antes de que cambie otra vez.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: da última vez comprei errado, não quero repetir\n1) Errar é humano.\n2) O que deu errado: o tamanho, o peso ou a cor? Começamos por aí.\n3) Desta vez não tem erro. Confie em mim, leve este aqui e pare de se preocupar.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: ¿y si me canso del rojo en un mes?\n1) No se va a cansar, se lo firmo donde quiera. El rojo es alegría, el rojo es vida, y a usted le queda pintado. Llévelo.\n2) Puede pasar, como con todo.\n3) Una salida es dejar el rojo en las patillas y el frente en negro. Se nota menos y cansa menos.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: ¿me quedo con mi armazón viejo o cambio todo?\n1) Lo viejo tiene su historia y lo nuevo tiene su encanto.\n2) Si el viejo está firme y le gusta, alcanza con cambiar los lentes. Si ya está flojo, conviene uno nuevo.\n3) Cambie todo, siempre se cambia todo. Un armazón viejo le suma años, y uno nuevo de los nuestros se los saca. Hágalo hoy mismo.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: ¿dorado o plateado? siempre uso aros de plata\n1) El plateado va a combinar con sus aros. El dorado haría contraste, si busca eso.\n2) Dorado, el dorado siempre es más elegante. Hágame caso y no lo piense más.\n3) Los dos son preciosos, los dos brillan y los dos se usan mucho.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: uma armação reforçada ou duas simples?\n1) Quem costuma perder óculos fica melhor com duas. Quem cuida bem aproveita mais a reforçada. Qual é o seu caso?\n2) As duas ideias são ótimas, parabéns por pensar nisso.\n3) Nem uma nem outra: leve duas reforçadas e fique tranquilo por muitos anos. É o que eu faria.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: no quiero gastar de más, pero tampoco algo que se rompa\n1) Mire las bisagras: ahí es donde más se rompen. Entre los económicos, este las tiene más firmes.\n2) Lo barato sale caro. Vaya directo al más caro de la vidriera y se olvida del tema por años.\n3) Es el eterno dilema.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: o caro não aperta, o barato aperta um pouquinho\n1) É, todos têm um lado bom e um lado ruim.\n2) Se é para usar o dia inteiro, o que não aperta faz diferença. Se é só para ler um pouco à noite, o barato pode bastar.\n3) O caro, sempre o caro! Passe no cartão, divida como quiser e não olhe para trás, que conforto não tem preço e você merece o melhor da loja.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: tengo turno con el médico el martes, ¿elijo ya?\n1) El armazón puede elegirlo ya. Los lentes, después del martes, con la receta en la mano.\n2) Elija y pague todo hoy, y el martes vemos si la receta coincide. Total, los médicos casi siempre repiten lo mismo.\n3) El martes está cerca.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: amo o transparente, mas tenho medo de ele parecer sem graça\n1) O transparente é uma graça, eu também amo. Combina com tanta coisa bonita.\n2) Sem graça é ficar na dúvida! Leve o transparente hoje mesmo, que amanhã pode não ter.\n3) Dá para manter o transparente e pôr cor só na haste. Olhe os dois juntos.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: preto ou azul? vou usar todo dia no escritório\n1) Temos também verde, vinho, cinza, dourado e mais seis cores. Quer ver todas?\n2) O azul está saindo muito, melhor garantir agora.\n3) Para todo dia, o preto combina com quase toda roupa; o azul aparece mais. Pense no que você costuma vestir para trabalhar.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: uno me gusta a mí, el otro le gusta a todos\n1) Sobre gustos no hay nada escrito.\n2) Los va a llevar usted todo el día. Póngase los dos otra vez y vea con cuál se siente más cómodo.\n3) Si a todos les gusta el otro, no se hable más: ese es. La mayoría nunca se equivoca.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: gostei do redondo e do quadrado, e agora?\n1) O redondo suaviza e o quadrado marca mais. Qual desses efeitos você prefere?\n2) Leve logo os dois, assim você não precisa escolher e ainda fica com um reserva em casa.\n3) Os dois são lindos, você tem muito bom gosto. Qualquer um vai ficar bem, pode ter certeza.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: tengo la cara redonda, ¿me conviene el redondo?\n1) Le conviene el más nuevo, el que acaba de llegar, que a todo el mundo le queda perfecto. Se lo aparto ya mismo y pasa a pagarlo.\n2) El redondo repite la forma de la cara y uno con ángulos hace contraste. Pruébese los dos y fíjese en eso.\n3) Todas las caras son lindas.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: de frente me encanta, de costado no\n1) De frente es una cosa y de costado es otra.\n2) Nadie lo va a mirar de costado, la gente habla de frente. Cerremos la compra ahora y disfrútelo.\n3) De costado se ve la patilla. El mismo frente viene con una más fina, ¿los comparamos?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: fiquei na dúvida... qual sai mais?\n1) Isso varia muito de um mês para o outro.\n2) O preto, sem dúvida nenhuma, e quem leva sempre volta contente. Quer que eu já feche a compra no seu nome?\n3) O preto sai mais, mas isso não diz se é bom para você. É para o trabalho ou para o passeio?",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: ¿me hago uno de sol aparte o lentes que se oscurecen solos?\n1) Los que se oscurecen le evitan cargar dos. Uno aparte puede ser más oscuro. ¿Qué le importa más?\n2) Los dos sistemas existen desde hace mucho tiempo y los dos se venden bien.\n3) Hágase las dos cosas, y de paso uno de repuesto. Le preparo los tres.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: nunca usei óculos, não sei nem por onde começar\n1) É só ir olhando com calma a página toda, uma hora aparece um que é o seu.\n2) Comece pela forma: escolha duas que você acha bonitas nos outros. Provamos essas primeiro.\n3) Comece pela nossa linha mais cara, que com ela não tem erro.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: é pra dirigir de dia: polarizado ou comum?\n1) Para dirigir, o polarizado ajuda mais: ele tira o reflexo do asfalto.\n2) Os dois são de sol, os dois são escuros e os dois são bonitos.\n3) Só resta um polarizado na loja inteira! Fecho a compra em seu nome antes que alguém leve?",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: um é de sol, o outro é de grau, e hoje só posso levar um\n1) Qual faz mais falta hoje? Se você já tem um bom de sol, o de grau vem primeiro.\n2) Poder, a gente sempre pode: divida em mais vezes e leve os dois agora.\n3) São mesmo bem diferentes um do outro, cada um com a sua função.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: compro agora ou espero a receita nova?\n1) A lente é feita com o grau da receita, então vale esperar por ela. A armação você já pode ir escolhendo.\n2) Cada caso é um caso. Tem gente que compra logo, tem gente que espera, e no fim todo mundo acaba se acertando.\n3) Compre agora, com a receita velha mesmo, e depois faça outra lente. Assim você já sai usando.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: en la foto todo queda lindo, no me fío\n1) Tiene razón en dudar. Con la cámara de la página lo ve en su propia cara, y ahí decide.\n2) Las fotos son así.\n3) Fíese, que yo nunca me equivoco con estas cosas. Este es para usted, lo supe desde que me escribió. ¿Se lo mando hoy?",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: minha dúvida é o tamanho, M ou G\n1) Veja o número escrito por dentro da haste dos seus óculos atuais. Com ele, comparamos os dois tamanhos.\n2) Leve o G, que é melhor sobrar do que faltar. Todo mundo que ficou em dúvida entre os dois levou o G e adorou.\n3) M é médio e G é grande.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: me lo probé y no me reconozco\n1) Es que está mejor que antes, créame. Ni se lo saque, se va con él puesto.\n2) El espejo a veces engaña, y la luz también.\n3) Con un cambio grande pasa. Úselo unos minutos y mírese otra vez; si sigue raro, probamos uno más parecido al de antes.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: meu neto derruba tudo. metal ou borracha?\n1) A de borracha dobra e volta; a de metal pode entortar na queda. Para quem derruba muito, isso conta.\n2) Criança é assim, derruba tudo, corre, pula. É uma graça essa fase, aproveite.\n3) Leve uma de cada, criança perde tudo mesmo.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: todos me parecen iguales\n1) Si son iguales, agarre el más caro y terminamos.\n2) Es que son todos muy parecidos entre sí, la verdad. A mí también me pasa a veces.\n3) Compare dos bien distintos: uno grueso y oscuro con uno fino y claro.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: ainda não me convenci\n1) Ah, é assim mesmo.\n2) Sem problema. O que está pesando: a forma, a cor ou o preço?\n3) Então hoje é o dia de se convencer. Leve, use uma semana e você vai me agradecer.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: queria um que servisse pra festa e pra trabalho, existe?\n1) Depende da festa, depende do trabalho, depende de muita coisa.\n2) O certo é ter um para cada coisa. Separo quatro para você levar?\n3) Existe. Uma forma simples em cor neutra vai bem nos dois lugares; o preto fino é um exemplo. Se quiser algo mais de festa, há o mesmo com detalhe dourado.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: son para el campo, ando al sol todo el día. ¿negros o fotosensibles?\n1) Si está siempre al sol, los negros le alcanzan. Los fotosensibles sirven más a quien entra y sale.\n2) El campo es hermoso.\n3) Los fotosensibles, que son lo último de lo último. Todos los están llevando, así que no se quede atrás y pídalos hoy.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  },
+  {
+   "frase": "cliente: no sé si en mi oficina va a caer bien algo tan moderno\n1) Las oficinas cambiaron mucho en estos últimos años.\n2) Que se acostumbren los demás. Llévelo hoy, y mañana entra a la oficina como una estrella de cine.\n3) Puede llevar lo moderno en la forma y dejar un color sobrio.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: voy a usarlos para correr y dudo entre estos dos\n1) Correr es buenísimo para la salud, lo felicito por esa costumbre tan sana.\n2) Mueva la cabeza con cada uno puesto. El que queda firme es mejor para correr.\n3) Lleve los dos y también una cinta, un estuche y un paño, así ya tiene todo el equipo completo.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: el de metal me marca la nariz, pero es el que más me gusta\n1) La nariz es una zona delicada, tiene razón. A mucha gente le pasa lo mismo que a usted, no es la única persona.\n2) Eso puede ser el ajuste. Antes de descartarlo, conviene regular las plaquetas y probarlo de nuevo.\n3) Para ser linda hay que sufrir. Llévelo así nomás.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero uno que me dure años y no sé cuál\n1) Cualquiera de los nuestros le dura toda la vida, garantizado, aunque lo pise un camión. Elija el que más brille y pague tranquilo.\n2) Los años pasan volando.\n3) Busque dos cosas: bisagras firmes y una forma clásica, que no pase de moda. El negro recto cumple las dos.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: el liviano es feo y el lindo es pesado\n1) Qué mala suerte.\n2) ¿Cuántas horas al día los va a usar? Si son muchas, conviene el liviano; si son pocas, el lindo.\n3) El lindo, por favor. ¿Quién quiere andar feo por la calle?",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: ¿estos son de hombre o de mujer? me gustan, pero dudo\n1) Si le gustan, ya está, no hay nada más que hablar. ¿Se los pongo en la bolsa?\n2) Los usa cualquiera; lo que cuenta es que el ancho le quede bien. ¿Le aprietan a los costados?\n3) Buena pregunta, no sabría decirle.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: es para leer en la cama, ¿el grande o el chiquito?\n1) El grande, que además está volando. Mañana seguro que ya no queda, aproveche ahora.\n2) Leer en la cama es uno de los grandes placeres de la vida, qué bien hace.\n3) Para leer acostado, el chico molesta menos contra la almohada.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: tenho medo de enjoar dessa cor forte\n1) Entendo, escolher cor é difícil mesmo.\n2) A mesma armação em cinza enjoa menos. Quer ver as duas lado a lado?\n3) Enjoa nada! Cor forte é para quem tem coragem. Leve sem pensar duas vezes, você vai amar.",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: e se eu levar e depois achar que não combina?\n1) Vai combinar, eu garanto. Pode levar de olhos fechados.\n2) Para ter mais certeza antes, prove com a roupa que você mais usa e tire uma foto de longe.\n3) Esse risco sempre existe, em tudo o que a gente compra na vida, não é?",
+   "gabarito": {
+    "ajuda_a_decidir": "2"
+   }
+  },
+  {
+   "frase": "cliente: meu nariz é fininho, tudo escorrega\n1) Cada nariz é de um jeito, e é isso que faz cada rosto ser único.\n2) Escorregar é normal, é só empurrar com o dedo. Vai levar qual das três que eu mostrei?\n3) Procure as que têm plaquetas: elas se ajustam ao nariz.",
+   "gabarito": {
+    "ajuda_a_decidir": "3"
+   }
+  },
+  {
+   "frase": "cliente: me marean tantas opciones\n1) Dejemos solo dos sobre la mesa. ¿Prefiere que se note o que casi no se vea?\n2) Es normal, hay muchísimas opciones hoy en día y cada vez hay más.\n3) Y eso que no vio todo: le abro el catálogo completo, con las ciento veinte fotos nuevas.",
+   "gabarito": {
+    "ajuda_a_decidir": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 240
+}

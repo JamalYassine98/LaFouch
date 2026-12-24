@@ -1,0 +1,461 @@
+{
+ "_sobre": "Páginas achadas: RAE, Diccionario panhispánico de dudas, \"pronombres personales átonos\", \"leísmo\", \"laísmo\", \"loísmo\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Fora da prova: homem visto ou conhecido (\"lo vi / le vi\"), porque o leísmo de pessoa masculina no singular é admitido e se ouve no Paraguai; e os verbos que variam (ayudar, llamar, molestar).",
+ "aula": "lo, la, le, se lo (espanhol)",
+ "livro": "LO, LA, LE, SE LO\nSão palavrinhas que ficam no lugar de um nome já dito. Em espanhol elas não podem faltar: \"¿Y el pan? Lo compré\" (em português se diz só \"comprei\").\nLO e LA: a coisa (ou a pessoa) que recebe a ação direta. É o que eu vejo, compro, perco, conserto.\n- LO, se é masculina: \"el reloj lo perdí\". Também vale para \"isso\": \"eso lo entendí\".\n- LA, se é feminina: \"la olla la lavé\". Também para mulher: \"a Elsa la saludé\".\nLE: a pessoa (ou o objeto, a planta) PARA QUEM ou EM QUEM a coisa acontece, homem ou mulher. A coisa está escrita na mesma parte da frase, ou o verbo é gustar, doler, faltar, encantar.\n- \"a Elsa le compré un reloj\", \"a Elsa le gusta el mate\", \"a la olla le falta la tapa\".\nSE LO, SE LA: as duas de uma vez, a pessoa que recebe e a coisa que já foi dita. \"Le lo\" e \"le la\" não existem: o LE vira SE.\n- \"el reloj es lindo; a Elsa se lo regalé\": se = para Elsa, lo = o relógio.\n- \"la olla es nueva; a Elsa se la regalé\": se = para Elsa, la = a panela.\n- LO ou LA combina com a COISA, nunca com a pessoa. O SE vale para um ou para vários.\nPara vários há também los, las e les (\"los lavé\", \"a los chicos les di pan\"); aqui a resposta nunca é uma dessas três.\nO QUE OLHAR, NESTA ORDEM\n1. Há na frase alguém ou algo que RECEBE (a Elsa, al vecino, a la olla)? Se não há, é LO ou LA: veja se a coisa é masculina ou feminina.\n2. Há alguém que recebe. A coisa está escrita ali, junto do verbo (\"un reloj\", \"que venga\", \"la garganta\")? É LE.\n3. Há alguém que recebe, e a coisa ficou na parte de antes? É SE LO ou SE LA. O gênero é o da coisa.\nCOMO NÃO ERRAR\n- \"A Elsa\" nem sempre recebe. \"A Elsa la vi\": ela é quem foi vista, a ação é direta: LA. \"A Elsa le di un reloj\": ela recebe: LE.\n- Mulher não pede LA sempre: \"a Elsa le duele el pie\", nunca \"la duele\".\n- O gênero é o do espanhol: \"la leche\", \"la sal\", \"el viaje\".\n- No Paraguai se ouve muito \"a Elsa le vi\": entenda, mas escreva \"a Elsa la vi\".\nCASOS RESOLVIDOS\n- \"el sobre llegó; a don Pío ___ di\": don Pío recebe; o sobre ficou antes; masculino. SE LO.\n- \"la carpa ___ armé solo\": ninguém recebe; feminina. LA.\n- \"a Irma ___ mandé un ramo\": Irma recebe; \"un ramo\" está ali. LE.",
+ "pedido": "Qual destas palavras completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"no_lugar_do_nome\": escreva UMA destas opções, igual está aqui: lo · la · le · se lo · se la.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "no_lugar_do_nome",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "no_lugar_do_nome": {
+    "type": "string",
+    "enum": [
+     "lo",
+     "la",
+     "le",
+     "se lo",
+     "se la"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el anillo era de la bisabuela; a Laura ___ dieron en su casamiento",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "perdí la gorra y no ___ encontré nunca más",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "el horno ___ apagué hace un rato",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "ese vestido es de Ana; a ella ___ cosió su tía",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "a mi tía ___ robaron la cartera",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "la moto era mía, pero a mi primo ___ vendí",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "encontré el documento de un señor y a él mismo ___ di en la mano",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "el vaso está sucio, ya ___ lavo",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "a mi prima ___ abracé fuerte en el aeropuerto",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "terminé el cuadro y a mi mamá ___ regalé",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "saqué una foto linda y a mis padres ___ mandé anoche",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "a la planta ___ saqué las hojas secas",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "eso ya ___ sabía desde ayer",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "el zapato quedó mordido; a mi papá todavía no ___ mostramos",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "¿el tren de las ocho? ___ perdimos por un minuto",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la mesa ___ pintamos de verde",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "a la nena ___ da miedo la oscuridad",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "el uniforme nuevo llegó: a Sofía ___ probamos esta tarde",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "la ropa ___ colgué hace una hora",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "la película da miedo; a los chicos no ___ mostramos",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "esa canción ___ canto todos los días",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "a Marta ___ conocí en un curso de baile",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "el café ___ tomo sin azúcar",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la carta era para Elías; a él ___ mandé por correo",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "el sillón viejo ___ vendimos por poco",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la medicina es amarga: al nene ___ doy con jugo",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "a mi hermana ___ duele la garganta",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "el partido ___ vimos en la casa de Tito",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la lámpara no anda, mañana ___ arreglo",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "___ conté un cuento a mi sobrina",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "la leche ___ guardo siempre en la heladera",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "¿el remedio? a los abuelos ___ compró un vecino",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "encontré la billetera de un señor y a él ___ devolví enseguida",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "la pregunta era difícil; a la profesora ___ hicimos después de clase",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "a mi suegra ___ encantan los tangos",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "el trofeo era para Inés: a ella ___ pusieron en las manos",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "esta novela ___ leí dos veces",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "hice un dibujo, pero ___ rompí",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "el café ya está hecho; a la abuela ___ endulzo con miel",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "___ presté mi campera a Nico",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "al auto ___ cambiaron las ruedas",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "la vacuna no duele; al bebé ___ pusieron esta mañana",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "___ pregunté a la maestra cuándo es el examen",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "tu consejo ___ voy a pensar esta noche",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la noticia era buena y a todos ___ dimos juntos",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "el piso ___ barrí dos veces hoy",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "el informe está listo; al director ___ entrego mañana",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "¿la bicicleta? ___ dejé en el garaje",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "buscaban a la nena y ___ encontraron dormida en el sofá",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "el perro ladraba y ___ saqué al patio",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la ensalada ___ hice sin cebolla",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "el cuento del oso es el preferido; a la nena ___ repito cada noche",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "¿viste mi cuaderno? no ___ encuentro",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "la llave del depósito no la tengo; a Marcos ___ entregué hace una hora",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "___ escribí una carta a mi madrina",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "a Rosa ___ dije que me esperara",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "el diploma ya está firmado; a don Luis ___ damos el viernes",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "a tu hermana ___ vi ayer en la feria",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "la puerta estaba abierta y ___ cerré",
+   "gabarito": {
+    "no_lugar_do_nome": "la"
+   }
+  },
+  {
+   "frase": "la receta es de mi tía; a Carlos ___ pasé ayer",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "esa guitarra no es de Hugo, a él ___ prestaron",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "tejí una bufanda y a mi abuelo ___ regalé en invierno",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "el libro era de Tomás; a él ___ devolví el lunes",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "al guiso ___ falta sal",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "¿qué ___ compraste a tu mamá para su cumpleaños?",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  },
+  {
+   "frase": "hay una sola manzana; a Lucas ___ guardo para la merienda",
+   "gabarito": {
+    "no_lugar_do_nome": "se la"
+   }
+  },
+  {
+   "frase": "ese barrio ___ conozco bien",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "el martillo no está acá: a Raúl ___ presté ayer",
+   "gabarito": {
+    "no_lugar_do_nome": "se lo"
+   }
+  },
+  {
+   "frase": "compré helado y ___ guardé en el congelador",
+   "gabarito": {
+    "no_lugar_do_nome": "lo"
+   }
+  },
+  {
+   "frase": "a Julia ___ dieron un premio en la escuela",
+   "gabarito": {
+    "no_lugar_do_nome": "le"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 293
+}

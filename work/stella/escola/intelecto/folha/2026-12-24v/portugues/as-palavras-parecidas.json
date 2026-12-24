@@ -1,0 +1,435 @@
+{
+ "_sobre": "Sentido e grafia de parônimos e homônimos, no uso do Brasil. HONESTO: a busca na web de 24/12 devolveu só títulos e endereços, sem texto: NENHUMA página foi lida. As regras foram escritas pela gramática normativa, de memória, e só com o que é consenso; conferir na fonte indicada. Títulos achados: Toda Matéria (Homônimos e parônimos), Significados, Educa Mais Brasil (sessão, secção, seção ou cessão), Portal São Francisco. FORA da prova: \"secção\" (forma também aceita de \"seção\") e \"desapercebido\", discutido.",
+ "aula": "as palavras parecidas",
+ "livro": "AS PALAVRAS PARECIDAS\nSoam quase igual e querem dizer coisas diferentes. Quem escolhe é o SENTIDO da frase.\nMEDIR, FALAR, SENTAR\n- comprimento: medida (de comprido). cumprimento: saudação.\n- descrição: dizer como algo é (de descrever). discrição: ser discreto.\n- acento: sinal da escrita. assento: lugar de sentar.\n- cavaleiro: anda a cavalo. cavalheiro: homem educado.\nTRÊS QUE CONFUNDEM\n- sessão: o tempo de um filme, reunião ou tratamento. seção: parte, setor. cessão: o ato de ceder.\n- sexta: o dia. cesta: o objeto de carregar. sesta: o sono depois do almoço.\nNA CASA E NA RUA\n- conserto: arrumar o que quebrou. concerto: música.\n- cozer: no fogo. coser: com agulha.\n- acender: luz, fogo. ascender: subir.\n- cela: do preso. sela: do cavalo.\n- soar: fazer som. suar: ter suor.\n- tráfego: trânsito. tráfico: comércio ilegal.\n- cheque: do banco. xeque: do xadrez.\n- taxa: o que se paga. tacha: preguinho.\n- cem: o número. sem: falta.\n- caçar: perseguir animal. cassar: anular um direito.\nNOS PAPÉIS E NAS NOTÍCIAS\n- retificar: corrigir. ratificar: confirmar.\n- iminente: vai acontecer já. eminente: importante, respeitado.\n- emigrar: sair do seu país. imigrar: entrar em outro.\n- infringir: desobedecer à lei. infligir: aplicar um castigo.\n- mandato: o tempo de um cargo. mandado: a ordem do juiz.\nCOMO NÃO ERRAR: ache na frase a palavra que dá a pista (metro, música, juiz, cavalo). Depois procure nesta lista. Se uma das opções não está na lista, risque: ou é escrita errada, ou é outra palavra, que não tem a ver com a frase.\nCASOS RESOLVIDOS\n1. \"A ___ do dentista demorou meia hora.\" Pista: demorou, é um tempo. SESSÃO.\n2. \"O mecânico fez o ___ do freio.\" Pista: mecânico, algo quebrado. CONSERTO.\n3. \"O cartório trocou o meu nome e teve de ___ o erro.\" Pista: erro, corrigir. RETIFICAR.",
+ "pedido": "Qual palavra cabe no lugar de ___, pelo sentido da frase?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"palavra_parecida\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "palavra_parecida",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "palavra_parecida": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o hospital convidou um ___ cirurgião, respeitado no mundo todo\n1) eminente\n2) iminente\n3) eminante",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "encheu a ___ de frutas\n1) sesta\n2) sexta\n3) cesta",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "faça uma ___ do homem que você viu\n1) discrição\n2) descreção\n3) descrição",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "ele assinou a ___ do terreno ao irmão\n1) cessão\n2) sessão\n3) seção",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "falta um ___ nessa sílaba\n1) assento\n2) asento\n3) acento",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "os talheres ficam na ___ de cozinha da loja\n1) sessão\n2) seção\n3) cessão",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o policial mostrou o ___ antes de entrar na casa\n1) mandacto\n2) mandado\n3) mandato",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o alarme começou a ___ de madrugada\n1) soar\n2) suar\n3) zuar",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o ___ do prefeito dura quatro anos\n1) mandato\n2) mandado\n3) mandacto",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "comprei ingresso para o ___ de violinos\n1) concerto\n2) conserto\n3) conçerto",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "a ___ do produto diz que ele é de madeira\n1) descreção\n2) discrição\n3) descrição",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "saiu de casa ___ guarda-chuva\n1) sem\n2) cen\n3) cem",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "estacionar na calçada é ___ a lei\n1) inflingir\n2) infringir\n3) infligir",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o banco do ônibus é velho e o ___ está rasgado\n1) acento\n2) assento\n3) asento",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "a polícia combate o ___ de animais silvestres\n1) tráfego\n2) tráfico\n3) tráfigo",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "depois do almoço, meu avô tira uma ___ na rede\n1) sexta\n2) cesta\n3) sesta",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a orquestra deu um ___ na praça\n1) conserto\n2) conçerto\n3) concerto",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "conte com a minha ___: não falo disso com ninguém\n1) descreção\n2) discrição\n3) descrição",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o balão começou a ___ devagar no céu\n1) ascender\n2) acender\n3) assender",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "está tudo certo: só falta o diretor ___ a decisão\n1) ratificar\n2) retificar\n3) reitificar",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "meça o ___ da corda antes de cortar\n1) comprimento\n2) cumprimento\n3) cunprimento",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o ___ da torneira ficou pronto\n1) concerto\n2) conçerto\n3) conserto",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "havia um número trocado; foi preciso ___ o documento\n1) ratificar\n2) reitificar\n3) retificar",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "vou ___ a luz da varanda\n1) acender\n2) ascender\n3) assender",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "pague a ___ de lixo no banco\n1) taxa\n2) tacha\n3) tasha",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o motorista perdeu o direito de dirigir: vão ___ a carteira dele\n1) casar\n2) caçar\n3) cassar",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "o ___ da mesa é de dois metros\n1) cumprimento\n2) comprimento\n3) cunprimento",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "a escola tem ___ alunos: contei um por um\n1) sem\n2) cen\n3) cem",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "não esqueça de ___ a vela\n1) ascender\n2) acender\n3) assender",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "ele foi um ___: abriu a porta e cedeu a vez\n1) cavaleiro\n2) cavalheiro\n3) cavalhero",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o céu escureceu: a tempestade é ___\n1) iminente\n2) eminente\n3) eminante",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "é preciso ___ o feijão por uma hora\n1) cocer\n2) coser\n3) cozer",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "o sino vai ___ ao meio-dia\n1) suar\n2) soar\n3) zuar",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "leia a ___ de esportes do jornal\n1) seção\n2) cessão\n3) sessão",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "ele pagou com um ___ do banco\n1) xeque\n2) cheque\n3) cheke",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "esse calor me faz ___ muito\n1) suar\n2) soar\n3) zuar",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "meus avós tiveram de ___ da Itália, deixando tudo para trás\n1) himigrar\n2) imigrar\n3) emigrar",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "ela trabalhou muito para ___ ao cargo de diretora\n1) acender\n2) ascender\n3) assender",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "ponha a ___ no cavalo\n1) zela\n2) sela\n3) cela",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "ceda o seu ___ à senhora idosa\n1) asento\n2) assento\n3) acento",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "quem ___ as regras do condomínio paga multa\n1) inflige\n2) inflinge\n3) infringe",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a rainha deixou o rei adversário em ___, no tabuleiro\n1) xeque\n2) cheque\n3) cheke",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "a palavra “café” leva ___ no final\n1) asento\n2) assento\n3) acento",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "o jornal errou a data e vai ___ a notícia amanhã\n1) reitificar\n2) ratificar\n3) retificar",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "os dois países já aceitaram o texto e agora vão ___ o acordo\n1) retificar\n2) ratificar\n3) reitificar",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "ela se veste com ___, sem chamar atenção\n1) descreção\n2) discrição\n3) descrição",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o árbitro vai ___ uma punição ao time\n1) infligir\n2) inflingir\n3) infringir",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o contrato trata da ___ dos direitos da música à gravadora\n1) cessão\n2) sessão\n3) seção",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "ela respondeu ao meu ___ com um sorriso\n1) cumprimento\n2) comprimento\n3) cunprimento",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "a ___ de fisioterapia dura uma hora\n1) cessão\n2) seção\n3) sessão",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a obra desviou o ___ para a outra rua\n1) tráfigo\n2) tráfego\n3) tráfico",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o carteiro vem na ___ de manhã\n1) cesta\n2) sexta\n3) sesta",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "a avó vai ___ o botão da camisa\n1) cocer\n2) cozer\n3) coser",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "muitos estrangeiros querem ___ para cá e viver entre nós\n1) emigrar\n2) himigrar\n3) imigrar",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "o ___ montou e saiu a galope\n1) cavalheiro\n2) cavalhero\n3) cavaleiro",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a bicicleta não tem mais ___\n1) conçerto\n2) conserto\n3) concerto",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o muro rachou e a queda é ___\n1) iminente\n2) eminente\n3) eminante",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o garoto acenou, num ___ de longe\n1) comprimento\n2) cunprimento\n3) cumprimento",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "agulha e linha servem para ___\n1) cozer\n2) coser\n3) cocer",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o gato saiu para ___ ratos\n1) caçar\n2) cassar\n3) casar",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o preso voltou para a ___\n1) cela\n2) sela\n3) zela",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "o juiz assinou um ___ de busca\n1) mandato\n2) mandacto\n3) mandado",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a última ___ do cinema começa às dez\n1) sessão\n2) seção\n3) cessão",
+   "gabarito": {
+    "palavra_parecida": "1"
+   }
+  },
+  {
+   "frase": "prendi o papel na parede com uma ___\n1) tasha\n2) tacha\n3) taxa",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  },
+  {
+   "frase": "o ___ de carros estava lento na avenida\n1) tráfigo\n2) tráfico\n3) tráfego",
+   "gabarito": {
+    "palavra_parecida": "3"
+   }
+  },
+  {
+   "frase": "a prefeitura pode ___ a licença do bar\n1) casar\n2) cassar\n3) caçar",
+   "gabarito": {
+    "palavra_parecida": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 282
+}

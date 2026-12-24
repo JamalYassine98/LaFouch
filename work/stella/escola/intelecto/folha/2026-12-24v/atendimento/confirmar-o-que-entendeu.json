@@ -1,0 +1,399 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 (2ª leva), na mesma voz das aulas de atendimento que já existem. Os pedidos das perguntas são inventados para a aula.",
+ "aula": "confirmar o que entendeu",
+ "livro": "CONFIRMAR O QUE ENTENDEU\nAntes de fazer, você repete o pedido em uma frase curta, para a pessoa dizer \"isso mesmo\". O resumo é FIEL quando tem tudo o que ela pediu, nada diferente e nada a mais.\nOS PONTOS DE UM PEDIDO\nO quê · qual (modelo, cor, tamanho, lado) · quantos · quando · onde · quem · como (pagar, avisar, embrulhar) · e o que ela NÃO quer.\nTRÊS JEITOS DE ERRAR\n- TROCAR: um ponto virou outro. Ela disse \"cinza por fora e branco por dentro\"; o resumo diz \"branco por fora e cinza por dentro\". As palavras são as mesmas, a ligação mudou.\n- ESQUECER: um ponto sumiu. Ela pediu \"laranja e tamanho médio\"; o resumo só diz \"laranja\".\n- INVENTAR: apareceu algo que ela não disse: um brinde, outra data, um serviço a mais.\nCOMO NÃO ERRAR\n- Vale a ÚLTIMA palavra. \"Quero sete... não, nove\": são nove. O que ela trocou sai do resumo.\n- Olhe os \"não\", \"sem\", \"só\" e \"menos\". Eles são pontos também.\n- \"Talvez\" e \"se\" continuam talvez e se. O resumo não transforma dúvida em certeza.\n- A história não é ponto. \"Porque meu ônibus atrasa\" pode sair do resumo sem fazer falta.\n- Outras palavras servem, se dizem a mesma coisa: \"vou eu mesmo pegar\" é \"retirada por você\".\n- Resumo bonito ou comprido não é resumo fiel. Confira ponto por ponto.\nA ORDEM DE PENSAR\n1. Liste os pontos do pedido; se ela mudou de ideia, só o último vale.\n2. Em cada resumo, procure um ponto trocado. Risque.\n3. Procure um ponto que falta. Risque.\n4. Procure algo a mais. Risque. O que sobrou é o fiel.\nCASOS RESOLVIDOS\n1. \"Levo o lilás; o bege fica para o meu primo pagar.\" Pontos: lilás para ela; bege, quem paga é o primo. \"O lilás e o bege, pagos por você\" troca quem paga. \"O lilás para você\" esquece o bege. \"O lilás para você e o bege por conta do seu primo\" é o fiel.\n2. \"Domingo não, segunda cedo.\" Pontos: segunda, cedo. \"Domingo ou segunda\" traz de volta o que ela tirou. \"Segunda\" esquece o cedo. \"Segunda-feira, de manhã cedo\" é o fiel.",
+ "pedido": "Uma pessoa fez este pedido. Dos três resumos numerados, qual está fiel ao que ela pediu?\nEm \"os_pontos\": liste os pontos do pedido, em até 12 palavras.\nEm \"resumo_fiel\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "os_pontos",
+   "resumo_fiel",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "os_pontos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resumo_fiel": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: quero grau só pra perto e sem escurecer no sol\n1) Lente de grau para longe e para perto, que não escurece no sol, com antirreflexo.\n2) A lente é com grau, só para perto, e continua clara quando você sai no sol, sem escurecer.\n3) Lente de grau para perto, que escurece no sol.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: talvez eu leve o estojo também, ainda não sei. o óculos eu quero com certeza\n1) Os óculos estão certos; o estojo você ainda vai decidir.\n2) Você ainda vai decidir se leva os óculos e o estojo.\n3) Os óculos e o estojo estão certos, já separo os dois juntos para você.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: entrega na portaria, sem subir, e deixa com o porteiro do dia\n1) Entrega na porta do seu apartamento; o porteiro do dia só abre o portão.\n2) A entrega fica na portaria, na mão do porteiro do dia, e o entregador não sobe até o apartamento.\n3) Entrega na portaria, com o porteiro da noite.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: necesito dos copias de la receta y que me devuelvan la original\n1) Dos copias de la receta, y la original queda guardada con nosotros.\n2) Una copia de la receta y la original de vuelta.\n3) Hacemos dos copias de la receta y, además, le devolvemos a usted la receta original.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: meu irmão vai buscar, eu não consigo. ele leva o comprovante\n1) Quem retira é você, com o seu irmão e o comprovante.\n2) Quem vem retirar é o seu irmão, no seu lugar, e ele já traz o comprovante na mão.\n3) Quem retira é o seu irmão, e o comprovante você manda depois por mensagem.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: meu filho escolheu o azul, eu escolhi o preto. leva o dele\n1) Ficam os dois: o azul do seu filho e o preto que você escolheu.\n2) Fica o preto, que foi a sua escolha.\n3) Fica o azul, a escolha do seu filho.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: me liga hoje não, amanhã de manhã eu posso\n1) Ligação amanhã de manhã.\n2) Ligação amanhã à tarde.\n3) Ligação hoje e outra amanhã de manhã, para garantir que nos falamos.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: põe meu telefone novo no cadastro, o endereço continua\n1) Trocar o telefone e o endereço do cadastro.\n2) Trocar o endereço do cadastro e manter o telefone que já estava lá.\n3) Trocar o número de telefone do cadastro pelo novo e deixar o endereço do jeito que está.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: mandame los dos, el de sol a mi casa y el de lectura a lo de mi mamá\n1) El de sol va a su casa y el de lectura, a la de su mamá.\n2) Los dos van a su casa, y después usted le lleva el de lectura a su mamá.\n3) El de lectura va a su casa y el de sol, a la de su mamá.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: no me cambien el armazón, solamente los lentes, que están rayados\n1) Lentes nuevos en el mismo armazón.\n2) Lentes nuevos y armazón nuevo, porque los dos están rayados.\n3) Armazón nuevo con los mismos lentes.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: a caixa veio certa, só faltou o paninho\n1) Faltaram a caixa e o paninho.\n2) Chegou só o paninho; o resto da caixa ainda está faltando.\n3) Chegou tudo, menos o paninho.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: busco algo sobrio para el trabajo, que no sea negro y que pese poco\n1) Un armazón negro, sobrio y liviano, para usar en el trabajo todos los días.\n2) Un armazón sobrio para el trabajo, que no sea negro.\n3) Un armazón sobrio y liviano para el trabajo, en otro color que no sea negro.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: lo de siempre, pero esta vez sin el líquido, que todavía me queda\n1) El pedido de siempre, sin el líquido.\n2) Esta vez, solamente el líquido.\n3) El pedido de siempre, con más líquido, porque ya le queda poco.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero dois redondos pretos e um azul, pra retirar no sábado\n1) Um redondo preto e dois azuis, para retirar no sábado.\n2) Dois redondos pretos e um azul, com entrega em casa no sábado.\n3) São dois redondos pretos e mais um azul, e você passa para retirar no sábado.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: a armação eu já tenho, preciso só da lente. a receita mando à noite\n1) Fazemos só a lente, para a armação que você já tem, e a receita você nos manda à noite.\n2) Só a lente, na sua armação; a receita já está conosco.\n3) Armação nova e lente; a receita vem à noite, e amanhã começamos o pedido.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: primero dije cinco, pero son seis paños\n1) Cinco paños.\n2) Seis paños.\n3) Once paños: los cinco del principio y los seis de ahora.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: la patilla derecha está floja. la otra apretala un poquito también, ya que estás\n1) Ajustar la patilla derecha y dejar la otra como está, porque esa está bien.\n2) Ajustar las dos patillas.\n3) Cambiar las dos patillas por otras nuevas.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: la redonda no, la otra, la que estaba al lado, la violeta\n1) La redonda y también la violeta que estaba al lado, para comparar las dos.\n2) La violeta que estaba al lado de la redonda.\n3) La redonda violeta.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: me gustó el cuadrado, pero en el color del redondo, ese verde\n1) El redondo en verde.\n2) El cuadrado y el redondo, los dos en el mismo verde.\n3) El cuadrado en verde.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: mi socia elige el modelo y yo pago. ella escribe esta noche\n1) Su socia elige el modelo y nos escribe esta noche, y quien paga es usted.\n2) Usted elige y escribe esta noche; paga su socia.\n3) Su socia elige, escribe esta noche y también paga.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: é pra minha avó: letra grande no recibo e nada de ligar, só mensagem\n1) Contato só por mensagem, para a sua avó.\n2) Recibo com letra grande e uma ligação para a sua avó quando ficar pronto.\n3) O recibo vai com letra grande, e o contato com a sua avó é só por mensagem, sem ligação nenhuma.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: me separa o oval até amanhã ao meio-dia. se eu não for, pode soltar\n1) O oval fica separado até amanhã ao meio-dia; depois disso, eu guardo por mais uns dias.\n2) O oval fica separado até amanhã ao meio-dia; depois disso, é liberado.\n3) O oval fica separado até hoje ao meio-dia; depois disso, é liberado.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero consertar a haste, mas antes me diz se tem peça\n1) Faço já o conserto da haste e depois vejo se há outra peça que precise de troca.\n2) Vejo se há uma haste para comprar, sem conserto.\n3) Primeiro vejo se há peça; depois, o conserto da haste.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: não é pra cancelar! só quero trocar a cor pra vinho\n1) O pedido continua, só que na cor vinho.\n2) O pedido fica cancelado, e você faz um novo na cor vinho quando quiser.\n3) O pedido em vinho fica cancelado.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: chego umas cinco, mas o bebê é que manda, pode ser cinco e meia. guarda os três pra eu provar\n1) Os três ficam guardados e já pagos, e você chega entre cinco e cinco e meia só para retirar.\n2) Os três ficam guardados, e você chega às cinco em ponto para provar, com o bebê.\n3) Os três ficam guardados, e você chega entre cinco e cinco e meia para provar.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: para los chicos, dos pares de goma: uno talla cuatro años y otro talla siete\n1) Dos pares de goma para los chicos: uno en talla cuatro años y el otro en talla siete.\n2) Dos pares de metal, uno para cuatro años y otro para siete, con cordón.\n3) Dos pares de goma, los dos para siete años.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: no me manden más promociones, pero avisame de mi pedido\n1) Avisos de su pedido y solamente las promociones más importantes.\n2) Le seguimos avisando de su pedido, pero las promociones ya no se las mandamos más.\n3) Ni avisos de su pedido ni promociones: no le escribimos más.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: me quedan grandes de adelante, de las patillas están perfectos\n1) Las patillas le quedan grandes; adelante están bien.\n2) Grandes adelante; las patillas le quedan bien.\n3) Le quedan grandes de todos lados, adelante y también de las patillas.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: si el envío llega antes del jueves, mandalo; si no, lo busco yo\n1) Envío, si llega antes del jueves; si no, lo retira usted.\n2) Envío para el jueves, y usted lo espera en su casa.\n3) Lo retira usted antes del jueves; si no puede, se lo enviamos después.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: se tiver em rosa eu quero, se não tiver esquece\n1) Só interessa se houver em rosa.\n2) Você quer o modelo em qualquer cor, menos rosa.\n3) Você quer em rosa; se não houver, escolhemos outra cor parecida para você.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: me avisa quando chegar o aviador prata, mas não reserva\n1) Aviso quando o aviador dourado chegar, sem reservar.\n2) Aviso quando o aviador prata chegar, sem reservar.\n3) Aviso quando o aviador prata chegar e já deixo um reservado no seu nome.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: comprei dois e quero devolver um, o verde. o outro fica\n1) Você devolve os dois que comprou, o verde e o outro, na mesma caixa.\n2) Você fica com o verde e devolve o outro.\n3) Você devolve o verde e fica com o outro.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: me manda no trabalho, não em casa, e só depois das duas da tarde\n1) Entrega na sua casa, depois das duas da tarde.\n2) Entrega no trabalho, depois das duas da tarde.\n3) Entrega no trabalho, até as duas da tarde no máximo.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: traeme el dorado y el plateado para ver, me quedo con uno solo\n1) Comprar el dorado y el plateado.\n2) Ver el dorado y el plateado, y elegir uno.\n3) Ver el dorado y, si no le gusta, pedir después el plateado.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: preciso da nota no nome da empresa, e manda por e-mail\n1) Nota no seu nome, enviada por e-mail, com uma cópia impressa na caixa.\n2) Nota no nome da empresa.\n3) Nota no nome da empresa, enviada por e-mail.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: são quatro óculos iguais pro coral da igreja, todos pretos, tamanho pequeno\n1) São quatro óculos iguais para o coral da igreja, todos pretos e todos no tamanho pequeno.\n2) Quatro óculos iguais, no tamanho pequeno, em cores variadas para o coral da igreja.\n3) Quatro óculos pretos, de tamanhos diferentes, para o coral da igreja.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: a lo mejor voy el lunes, no te lo aseguro. si no, el miércoles seguro\n1) Tal vez viene el lunes; si no, el miércoles.\n2) Viene el lunes sin falta, y el miércoles solo si hace falta algo más.\n3) Viene el lunes y también el miércoles.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: el pago en dos partes: mitad ahora y mitad cuando lo retire\n1) Todo ahora, en dos tarjetas distintas, mitad en cada una.\n2) La mitad ahora y la otra mitad el mes que viene.\n3) La mitad del pago la hace ahora, y la otra mitad, el día que venga a retirarlo.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: quiero el ovalado negro, talla chica, y un cordón gris\n1) El ovalado negro en talla chica, con un estuche y un cordón gris.\n2) El ovalado negro en talla chica y un cordón gris.\n3) El ovalado gris en talla chica y un cordón negro.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: anotame Teresa, con zeta no, con ese. y el apellido te lo paso mañana\n1) El nombre va como Teresa, con ese y no con zeta, y el apellido nos lo pasa usted mañana.\n2) El nombre es Teresa, con ese, y no quiere dar el apellido.\n3) El nombre es Tereza, con zeta; el apellido lo pasa mañana.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: paso yo el viernes, pero después de las seis porque trabajo\n1) Pasa usted el viernes, antes de las seis, a la salida del trabajo.\n2) Pasa alguien de su parte el viernes, después de las seis.\n3) Viene usted mismo el viernes, y tiene que ser después de las seis, por su trabajo.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: manda o orçamento de dois jeitos: com antirreflexo e sem\n1) Um orçamento, com antirreflexo.\n2) Dois orçamentos: um com antirreflexo e outro sem.\n3) Dois orçamentos com antirreflexo, um para longe e outro para perto.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero ver armações leves, de metal, que não sejam douradas\n1) Armações leves, de metal, de preferência douradas.\n2) Armações douradas e leves, que não sejam de metal, para você ver com calma.\n3) Armações leves, de metal, em qualquer cor menos dourado.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: somos ocho, pero anteojos necesitan cinco\n1) Anteojos para trece personas: un grupo de ocho y otro de cinco.\n2) Anteojos para ocho personas.\n3) Anteojos para cinco personas.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: troca só a lente do lado esquerdo, a direita tá boa\n1) Trocar as duas lentes, a esquerda e a direita, para ficarem iguais.\n2) Trocar a lente esquerda e deixar a direita como está.\n3) Trocar a lente direita e deixar a esquerda como está.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero ponerme lentes oscuros en este armazón, para usarlo de sol, sin aumento\n1) Lentes oscuros con aumento en su armazón.\n2) Lentes oscuros sin aumento en su armazón.\n3) Un armazón nuevo de sol, con lentes oscuros sin aumento.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: no llego a las tres, pasalo para las cuatro y media, el mismo día\n1) El turno queda para otro día, a las tres.\n2) El turno queda el mismo día, a las tres y media, y lo esperamos si se atrasa.\n3) El turno sigue siendo el mismo día, pero pasa a las cuatro y media, porque a las tres usted no llega.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: três cordões: um vermelho e dois pretos. pago em dinheiro na retirada\n1) Um cordão vermelho e dois pretos, pagos em dinheiro na retirada.\n2) Um cordão vermelho e dois pretos, pagos agora no cartão, para retirar depois.\n3) Três cordões pretos, pagos em dinheiro na retirada.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: es una sorpresa: no llames a casa, escribime a este número\n1) Llamarlo a este número y no escribir.\n2) Escribirle a este número y no llamar a su casa.\n3) Escribirle a este número y, si no contesta, llamar a su casa.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: dejalo en la recepción del hotel, a nombre de mi esposa, habitación doce\n1) En la recepción del hotel, a nombre de su esposa, habitación doce.\n2) En la recepción del hotel, a nombre suyo, habitación doce.\n3) En la habitación doce del hotel, en la mano de su esposa, sin pasar por recepción.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: embrulha pra presente e tira o preço, por favor. o cartão eu mesmo escrevo\n1) Embrulho de presente, sem o preço, e o cartão fica por sua conta.\n2) Embrulho de presente, sem o preço, e um cartão escrito por nós com uma mensagem bonita.\n3) Embrulho de presente, com o preço, e o cartão fica por sua conta.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero saber el precio con lentes y sin lentes, todavía no compro\n1) El precio con lentes, solo para saber.\n2) Los dos precios, con lentes y sin lentes, solo para saber.\n3) Los dos precios, con lentes y sin lentes, y le dejo la compra preparada.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: devuelvo el marrón y con eso me llevo el gris, que sale igual\n1) Devolución del marrón, y aparte una compra nueva del gris con descuento.\n2) Cambio del gris por el marrón, del mismo precio.\n3) Cambio del marrón por el gris, del mismo precio.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: pagué ayer y quiero saber si les llegó, nada más\n1) Quiere saber si nos llegó el pago de ayer y cambiar la forma de pago.\n2) Quiere saber cuándo le llega el pedido que pagó ayer.\n3) Quiere saber si nos llegó el pago de ayer.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: muda a entrega de terça pra quinta, no mesmo endereço\n1) A entrega passa para quinta, em um endereço novo que você vai me mandar.\n2) A entrega passa de terça para quinta, e o endereço continua o mesmo de antes.\n3) A entrega passa para terça, no mesmo endereço.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero la factura con mi cédula, no con la de mi marido, y una copia para él\n1) La factura sale con su cédula, y además hacemos una copia para dársela a su marido.\n2) Factura con la cédula de su marido y una copia para usted.\n3) Factura con su cédula.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: queria igual ao que eu tenho, só que um número maior e sem o brilho na haste\n1) O mesmo modelo, no mesmo tamanho, sem brilho na haste.\n2) O mesmo modelo, um número maior e sem brilho na haste.\n3) O mesmo modelo e um número maior.",
+   "gabarito": {
+    "resumo_fiel": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero limpar e apertar o parafuso. se precisar trocar peça, me pergunta antes\n1) Limpeza e aperto do parafuso; troca de peça, só depois de falar com você.\n2) Limpeza, aperto do parafuso e troca das peças que estiverem gastas.\n3) Limpeza; o parafuso e as peças, só depois de falar com você.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero que el lente quede transparente adentro y oscuro afuera, y que sirva para lejos\n1) Lente para lejos, siempre oscuro.\n2) Lente para lejos y para cerca que se oscurece afuera, sin línea en el medio.\n3) Lente para lejos que se oscurece afuera.",
+   "gabarito": {
+    "resumo_fiel": "3"
+   }
+  },
+  {
+   "frase": "cliente: queria o quadrado marrom. ah não, melhor o cinza. e com estojo\n1) O quadrado cinza, com estojo.\n2) O quadrado marrom, com estojo.\n3) O quadrado marrom e o quadrado cinza, os dois com estojo.",
+   "gabarito": {
+    "resumo_fiel": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 241
+}
