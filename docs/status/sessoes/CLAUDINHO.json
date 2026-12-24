@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: cabelo tremendo parada",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/oficina/peruca.js",
-  "work/esbocos/stella-pecas/modelo/oficina/viva.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798075152.3959923,
+   "r": "Stella: tremor do cabelo parado resolvido"
+  },
   {
    "t": 1798073328.8220277,
    "r": "Stella: rollback do caminhar (3 causas) e cabelo no ombro/rosto; na Oficina, esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1798063109.7032406,
    "r": "Stella: braço das 6 dobras, ombro e cabelo x braço na Oficina (esperando o olho do dono)"
-  },
-  {
-   "t": 1798062070.2354524,
-   "r": "Stella: nitidez e lag da Oficina (esperando o olho do dono no celular)"
   }
  ],
  "bateria": {
