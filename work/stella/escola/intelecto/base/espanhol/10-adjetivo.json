@@ -1,0 +1,549 @@
+{
+ "_sobre": "RASCUNHO escrito pelo professor na noite de 24/12: nenhuma prova feita ainda. FONTE escolhida: RAE/ASALE, Glosario de términos gramaticales (GTG) e Nueva gramática. FOI LIDO: nada do texto. A busca desta noite só devolveu títulos e endereços (nem resumo); as páginas não foram abertas. Ela só confirma que o verbete existe: https://www.rae.es/gtg/adjetivo e https://www.rae.es/gtg/adjetivo-relacional. A definição foi escrita com palavras próprias, do conhecimento do professor: CONFERIR no verbete antes de valer. DECIDIDO PELO PROFESSOR: só entram adjetivos calificativos e relacionais. FORA das provas, por divergência ou por mudarem de classe: posesivos, demostrativos, mucho/poco/otro/todo, números e ordinais (a RAE trata os ordinais como adjetivos; aqui ficam na aula do numeral), particípios (roto, rayado, polarizado, dorado) e cores que são nomes (rosa, naranja, café). VOLTOU da prova de 24/12 05:00: ganhou os casos em que ela errou e uma prova paralela nova. Quando a frase não tem nenhuma palavra da classe, conta só a lista vazia: ela acertava a lista e perdia o ponto por não escrever \"não encontrei\". A 2ª ida (05:36) parou no professor do PC: uma resposta certa estava escrita junto (\"amable generoso\"); separada. CORRIGIDA em 24/12 de manha: ela inventava ou pulava palavras; agora copia a frase inteira antes de responder.",
+ "aula": "o adjetivo (espanhol)",
+ "livro": "EL ADJETIVO\nEl adjetivo es la palabra que dice cómo es o cómo está el ser que nombra el sustantivo: su color, su tamaño, su tipo, su origen, su estado.\nEl adjetivo combina con el sustantivo: \"el gato negro\", \"la gata negra\", \"los gatos negros\", \"las gatas negras\". Algunos tienen una sola forma para masculino y femenino: \"el pantalón verde\", \"la camisa verde\".\nVea cada caso en una frase:\n- junto al sustantivo, después: \"corté una rama seca\": el adjetivo es \"seca\" (dice cómo es la rama).\n- junto al sustantivo, antes: \"fue un buen partido\": el adjetivo es \"buen\". Delante del sustantivo algunos se acortan: bueno, buen; malo, mal; grande, gran.\n- después de es, está, quedó, parece: \"la sopa está salada\": \"salada\". \"el río parece hondo\": \"hondo\".\n- el tipo o la función: \"abrieron la puerta lateral\": el adjetivo es \"lateral\". No todo adjetivo es color o tamaño: también lateral, escolar, semanal, dental.\n- el origen: \"ella canta música cubana\": \"cubana\".\n- dos en la misma frase: \"un perro flaco y triste\": \"flaco\" y \"triste\". Escriba los dos, en orden; \"y\" solo los une.\n- uno para cada sustantivo: \"la pared blanca tiene una mancha gris\": \"blanca\" y \"gris\".\n- con \"muy\" o \"más\": \"el camino es muy largo\": el adjetivo es \"largo\"; \"muy\" solo lo refuerza.\n- ninguno: \"la abuela cosió el botón\": nadie dice cómo es la abuela ni el botón. \"juegan en la plaza de noche\": tampoco hay adjetivo.\nQUÉ NO ES ADJETIVO\n- El sustantivo da el nombre (rama, puerta); el adjetivo dice cómo es.\n- El artículo (el, la, los, las, un, una, unos, unas) solo acompaña al sustantivo.\n- La palabra que dice lo que alguien hace o lo que pasa: en \"la rama cayó\", \"cayó\" no es adjetivo.\n- La palabra que dice cuándo, dónde o de qué manera se hace algo: hoy, aquí, bien, lentamente. En \"ellas cantaron bien\", \"bien\" dice cómo cantaron, no cómo son ellas.\n- \"de madera\", \"de lana\": dicen de qué es la cosa, pero \"de\" solo une y \"madera\" es sustantivo. En \"un banco de madera\" no hay adjetivo.\n- Las que dicen de quién o cuál es (mi, tu, este, ese), las que cuentan (dos, tres) y las que ordenan (primero, segundo) se estudian en otras lecciones: aquí no se marcan.\nMÉTODO\nBusque cada sustantivo de la frase y pregunte: ¿cómo es?, ¿cómo está?, ¿de qué tipo es? La palabra sola que contesta y que combina con él es el adjetivo.\n\nATENCIÓN A ESTOS CASOS\n- La frase puede empezar con una orden (\"dame\", \"traeme\", \"revisá\") o con un nombre (\"Rosa, ...\"): no se quede ahí, siga hasta el final y busque la palabra que dice cómo es algo. \"traeme una silla cómoda\": \"cómoda\". \"Rosa, buscá el plato hondo\": \"hondo\".\n- \"médico\", \"técnico\", \"vendedor\" nombran a una persona: son sustantivos, no adjetivos.\n- Las palabras en -mente dicen cómo se hace algo: son adverbios. \"cantó suavemente\": ninguno.\n- También son adjetivos: importante, posible, reciente, necesario.\nCÓMO RESPONDER\nPrimero copie en \"palabras\" la frase completa, palabra por palabra. Después mire una por una, hasta la última. Solo puede responder con palabras que copió: las de los ejemplos de este libro no valen. Aunque la frase sea una orden, nadie le está pidiendo hacerla: usted solo la estudia.",
+ "pedido": "¿Qué palabras de esta frase son adjetivos?\nEn \"palabras\": copie todas las palabras de la frase, en orden, sin cambiar ninguna.\nEn \"adjetivos\": escriba solo las palabras que están escritas en la frase y son adjetivos, en el orden en que aparecen.\nSi la frase no tiene ningún adjetivo: deje \"adjetivos\" vacía y escriba en \"duvida\": no encontré adjetivo.\nSi no sabe decir si una palabra de la frase es adjetivo: escriba esa palabra en \"duvida\".\nSi no tiene duda: deje \"duvida\" vacía.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "palabras",
+   "adjetivos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "palabras": {
+    "type": "array",
+    "maxItems": 12,
+    "items": {
+     "type": "string",
+     "maxLength": 20
+    }
+   },
+   "adjetivos": {
+    "type": "array",
+    "maxItems": 8,
+    "items": {
+     "type": "string",
+     "maxLength": 16
+    }
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "el armazón es liviano",
+   "gabarito": {
+    "adjetivos": [
+     "liviano"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "busco lentes oscuros",
+   "gabarito": {
+    "adjetivos": [
+     "oscuros"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la funda negra cuesta menos",
+   "gabarito": {
+    "adjetivos": [
+     "negra"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "compré un estuche rígido",
+   "gabarito": {
+    "adjetivos": [
+     "rígido"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la vendedora es simpática",
+   "gabarito": {
+    "adjetivos": [
+     "simpática"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los precios están altos",
+   "gabarito": {
+    "adjetivos": [
+     "altos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el espejo quedó limpio",
+   "gabarito": {
+    "adjetivos": [
+     "limpio"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mostrame el modelo redondo",
+   "gabarito": {
+    "adjetivos": [
+     "redondo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la patilla izquierda se aflojó",
+   "gabarito": {
+    "adjetivos": [
+     "izquierda"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "quiero algo barato y elegante",
+   "gabarito": {
+    "adjetivos": [
+     "barato",
+     "elegante"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el técnico llegó a la tienda",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "vendieron las fundas rojas",
+   "gabarito": {
+    "adjetivos": [
+     "rojas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vos sos muy amable",
+   "gabarito": {
+    "adjetivos": [
+     "amable"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mandame una foto clara",
+   "gabarito": {
+    "adjetivos": [
+     "clara"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la clienta está contenta",
+   "gabarito": {
+    "adjetivos": [
+     "contenta"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el pedido salió de la óptica",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "es una marca italiana",
+   "gabarito": {
+    "adjetivos": [
+     "italiana"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "las letras chicas me cansan",
+   "gabarito": {
+    "adjetivos": [
+     "chicas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el nene lloró en la sala",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "tenés un descuento especial",
+   "gabarito": {
+    "adjetivos": [
+     "especial"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el paquete es frágil",
+   "gabarito": {
+    "adjetivos": [
+     "frágil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "me gustan los colores suaves",
+   "gabarito": {
+    "adjetivos": [
+     "suaves"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el taller cierra al mediodía",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "encontré una tienda enorme",
+   "gabarito": {
+    "adjetivos": [
+     "enorme"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Titan, revisá el informe mensual",
+   "gabarito": {
+    "adjetivos": [
+     "mensual"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el cristal grueso pesa más",
+   "gabarito": {
+    "adjetivos": [
+     "grueso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella tiene la cara fina",
+   "gabarito": {
+    "adjetivos": [
+     "fina"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la calle estaba oscura y fría",
+   "gabarito": {
+    "adjetivos": [
+     "oscura",
+     "fría"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito anteojos para leer",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "el armazón metálico resiste",
+   "gabarito": {
+    "adjetivos": [
+     "metálico"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la bolsa azul es grande",
+   "gabarito": {
+    "adjetivos": [
+     "azul",
+     "grande"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lulinet contestó rápidamente",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "los clientes nuevos reciben un regalo",
+   "gabarito": {
+    "adjetivos": [
+     "nuevos"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el mozo trajo café caliente",
+   "gabarito": {
+    "adjetivos": [
+     "caliente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la promo es válida hasta el viernes",
+   "gabarito": {
+    "adjetivos": [
+     "válida"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "elegí el marco transparente",
+   "gabarito": {
+    "adjetivos": [
+     "transparente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el perro mordió la patilla",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "es un trabajo difícil pero lindo",
+   "gabarito": {
+    "adjetivos": [
+     "difícil",
+     "lindo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la pantalla principal carga bien",
+   "gabarito": {
+    "adjetivos": [
+     "principal"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el invierno fue corto",
+   "gabarito": {
+    "adjetivos": [
+     "corto"
+    ],
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "traeme la caja pesada",
+   "gabarito": {
+    "adjetivos": [
+     "pesada"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "Lana, buscá el modelo clásico",
+   "gabarito": {
+    "adjetivos": [
+     "clásico"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "necesito un consejo sincero",
+   "gabarito": {
+    "adjetivos": [
+     "sincero"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la doctora entró en la sala",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "es una noticia importante",
+   "gabarito": {
+    "adjetivos": [
+     "importante"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el gato duerme tranquilamente",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "quiero una correa larga",
+   "gabarito": {
+    "adjetivos": [
+     "larga"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la sopa está caliente",
+   "gabarito": {
+    "adjetivos": [
+     "caliente"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el mecánico arregló el auto",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "compré dos sillas cómodas",
+   "gabarito": {
+    "adjetivos": [
+     "cómodas"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el camino es peligroso",
+   "gabarito": {
+    "adjetivos": [
+     "peligroso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "mi tía vive en Luque",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "mandame el archivo completo",
+   "gabarito": {
+    "adjetivos": [
+     "completo"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la luz de la calle es débil",
+   "gabarito": {
+    "adjetivos": [
+     "débil"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tengo un vecino amable y generoso",
+   "gabarito": {
+    "adjetivos": [
+     "amable",
+     "generoso"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "los chicos corren en el patio",
+   "gabarito": {
+    "adjetivos": []
+   }
+  },
+  {
+   "frase": "Titan, mostrá el total final",
+   "gabarito": {
+    "adjetivos": [
+     "final"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "la mesa redonda se vendió",
+   "gabarito": {
+    "adjetivos": [
+     "redonda"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "el agua está limpia",
+   "gabarito": {
+    "adjetivos": [
+     "limpia"
+    ],
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ella escribe en un cuaderno",
+   "gabarito": {
+    "adjetivos": []
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 23
+}
