@@ -1,7 +1,7 @@
 {
- "nome": "5.86.90",
+ "nome": "5.86.91",
  "notas": [
-  "O Material de estudo diz quando ainda espera a lista do PC, em vez de dizer que a Stella já estudou tudo."
+  "No caderno da Stella, cada opção da pergunta fica na sua linha, com espaço entre a pergunta, as opções e a resposta."
  ],
- "build": 786
+ "build": 787
 }

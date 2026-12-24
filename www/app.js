@@ -2306,10 +2306,17 @@
     var k = Math.max(0, Math.min(t.length, n - de));
     return '<p class="' + cls + '"><span>' + esc(t.slice(0, k)) + (k > 0 && k < t.length ? '<b class="stPonta"></b>' : '') + '</span>' + (k < t.length ? '<span class="cdIn">' + esc(t.slice(k)) + '</span>' : '') + '</p>';
   }
+  // A PERGUNTA ARRUMADA (dono 24/12 19:14: "Algumas perguntas podiam ficar melhores espaçadas"): cada linha do exercício na sua linha, as opções uma embaixo da
+  // outra (na página pequena da Central não cabem: seguem lado a lado), e uma linha em branco entre o que se pede, a frase, as opções e a resposta (--v). A página comprida ganha linha mais fina, depois perde as
+  // brancas e só então a letra desce (cdPronto)
+  function cdLinhas(q) {
+    var op = /^(\[\d\]|\d\)) /; q = stLista(q);
+    return q.length ? '<p class="cdQ">' + q.map(function (l, i) { return '<span' + (op.test(l) ? ' class="op' + (i && !op.test(q[i - 1]) ? ' cdV' : '') + '"' : '') + '>' + esc(l) + '</span>'; }).join(' ') + '</p>' : '';
+  }
   function cdFolha(d, n) {
     if (n === undefined) n = Infinity;
     var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
-    return '<div class="cdPg" data-act="cdGrande" data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + (d.q ? '<p class="cdQ">' + esc(d.q) + '</p>' : '') + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
+    return '<div class="cdPg" data-act="cdGrande" data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
       (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
   }
   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
@@ -2347,7 +2354,7 @@
   }
   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
-  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.f, lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.de ? [u.f] : String(u.f || '').split(' · '), lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
   function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
@@ -2404,7 +2411,7 @@
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
   function cdPronto(el, antes) {
     var L = el.querySelector('.cdL'); if (!L) return;
-    var pg = L.querySelector('.cdPg'), tx = pg.firstChild, cabe = function () { var k = 1; pg.style.removeProperty('--k'); while (tx.scrollHeight > tx.clientHeight + 1 && k > .6) { k -= .04; pg.style.setProperty('--k', k); } };
+    var pg = L.querySelector('.cdPg'), tx = pg.firstChild, cabe = function () { var k = 1, cheia = function () { return tx.scrollHeight > tx.clientHeight + 1; }; pg.style.removeProperty('--k'); pg.classList.remove('cdFina', 'cdCheia'); ['cdFina', 'cdCheia'].forEach(function (c) { pg.classList.toggle(c, cheia()); }); while (cheia() && k > .6) { k -= .04; pg.style.setProperty('--k', k); } };
     cabe(); if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(cabe);   // a letra dela ainda carrega: mede de novo com ela
     if (!antes || antes.dataset.k === pg.dataset.k) return;
     var volta = +antes.dataset.n > +pg.dataset.n, v = volta ? pg : antes; if (!volta) L.insertBefore(antes, L.querySelector('.cdPe'));
@@ -3622,9 +3629,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 786;
+  var APP_BUILD = 787;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.90'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.91'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
