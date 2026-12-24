@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: caminhar e correr",
- "arquivos": [
-  "work/esbocos/stella-pecas/ESBOCO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798071306.6272476,
+   "r": "Stella: caminhar e correr na Oficina, esperando o olho do dono"
+  },
   {
    "t": 1798069860.6333997,
    "r": "Stella: pernas e pés na Oficina, esperando o olho do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798043403.2741868,
    "r": "Stella: fisica do cabelo por mechas na Oficina, 16 lados do rosto, cotovelo e joelho guardados"
-  },
-  {
-   "t": 1798036187.384682,
-   "r": "Stella: esqueleto e hitbox tirados dos 8 lados, no MuJoCo; em pe sozinha; espera o dono"
   }
  ],
  "bateria": {
