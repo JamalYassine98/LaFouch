@@ -381,10 +381,13 @@ def da_sessao(nome):
 
 
 def conclui(g):
-    """o que o Intelecto disse tem CONSEQUÊNCIA (aula 12, 24/12): se ele mesmo leu que a pessoa só comentou ou deu uma ideia, nada foi pedido — nenhuma
-    ferramenta roda. Um lugar só, para a conversa (intelecto/maior._monta) e para a prova da escola (treina.aula). A aula que não pergunta isso (o
-    campo "ele") segue como antes."""
-    if isinstance(g, dict) and g.get('ele') in ('comentou', 'deu uma ideia'): g['ferramenta'] = ''
+    """o que o Intelecto disse tem CONSEQUÊNCIA (aula 12, 24/12): deu uma ideia = nada foi pedido, nenhuma ferramenta roda · só comentou = nenhuma que MEXE
+    ou CRIA · quer que se CRIE ou mude algo ("que_acao") = nenhuma que só olha ou mexe (consultar não escreve o resumo, tocar não conserta: sobe a quem
+    faz). O tipo de cada ferramenta é do registro dela (ensino: "acao"). Um lugar só, para a conversa (intelecto/maior._monta) e para a prova da escola
+    (treina.aula). A aula que não pergunta isso segue como antes."""
+    if not isinstance(g, dict): return g
+    tipo = ensino(str(g.get('ferramenta') or '')).get('acao'); ele = g.get('ele')
+    if ele == 'deu uma ideia' or (ele == 'comentou' and tipo in ('mexe', 'cria')) or (g.get('que_acao') == 'criar' and tipo in ('olha', 'mexe')): g['ferramenta'] = ''
     return g
 
 

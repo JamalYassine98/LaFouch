@@ -2,7 +2,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # O PROFESSOR LÊ A FOLHA (dono 18–19/12: "ele encher até certo ponto, e dali você faz" · "você prepara a escola, e espera a folha encher 100" ·
 # o plano mestre: "quem atende é A MEMÓRIA… claude do plano da semana para ensinar a memória"). Desenho: work/esbocos/colheita-fila-de-entrada.
 #   A FOLHA (memoria/estudo.folha) → A LIMPEZA (estudo.limpa) → O PROFESSOR (aqui: o Claude do plano da semana, pela escada — uso 'estudo
-#   difícil' — lê TUDO DE UMA VEZ, seguindo as orientações do dono, e diz de cada linha se SERVE e ONDE entra: o que a bibliotecária precisa
+#   difícil' — lê uma folha cheia de cada vez, seguindo as orientações do dono, e diz de cada linha se SERVE e ONDE entra: o que a bibliotecária precisa
 #   de quem lê, estudo.leu) → A ESCOLA (escola/entrada.entrada: o ensaio, a prova do novo, a prova de tudo) → A MEMÓRIA.
 # Aqui não se guarda nem se prova nada: só a LEITURA. Cada passo fica marcado na própria folha — parar no meio e continuar segue dali.
 # Roda como programa ao lado do plantão (a prova da escola troca a memória pela de ensaio enquanto dura: dentro do plantão a conversa leria o
@@ -88,22 +88,50 @@ def le(linhas, pensa=None, para=lambda: False):
     return (estudo.leu(serve, True, guarda) if serve else 0), (estudo.leu(nao, False, porque) if nao else 0)
 
 
-def estuda(para=lambda: False, log=print, pensa=None):
+def _tipo(x): return x['novo'].get('tipo')
+
+
+def _junta(T, r):
+    """a conta de uma volta somada à das outras: as aulas em fila, os números somados"""
+    for k, v in (r or {}).items():
+        if k == 'aulas': T.setdefault(k, []).extend(v)
+        elif isinstance(v, dict): _junta(T.setdefault(k, {}), v)
+        elif isinstance(v, (int, float)) and not isinstance(v, bool): T[k] = T.get(k, 0) + v
+        else: T[k] = v
+    return T
+
+
+def estuda(para=lambda: False, log=print, pensa=None, prova=None):
     """O ESTUDO DA FOLHA, do começo ao fim → {'fim': como acabou, 'repetidas', 'servem', 'nao_servem', 'escola': o resumo da entrada}.
-    para() = mandaram parar (o dono pausou ou cancelou): para entre um passo e o outro."""
+    para() = mandaram parar (o dono pausou ou cancelou): para entre um passo e o outro.
+    EM VOLTAS (24/12, dono: "esta estudando mas estranhamente não ta fazendo nenhum exercicio" — o professor lia a folha inteira, 45 minutos, antes do
+    1º): cada volta o professor lê UMA folha cheia (as aulas primeiro) e ela faz os exercícios do que já foi lido — as aulas, depois uma leva das
+    conversas, por fim as regras. O que chega à folha no meio entra na volta seguinte. Cada linha, uma leitura e uma prova por estudo."""
     pode, motivo = estudo.aberto()
     if not pode: return {'fim': 'a folha espera: ' + motivo}
-    r = {'repetidas': estudo.limpa(), 'servem': 0, 'nao_servem': 0}
-    F = estudo.folha(lidas=False); log('a folha: %d linhas esperam a leitura do professor (%d repetidas saíram)' % (len(F), r['repetidas']))
-    for i in range(0, len(F), estudo.CHEIA):
+    if prova is None: import entrada; prova = lambda so: entrada.entrada(log=log, para=para, so=so)
+    r = {'repetidas': 0, 'servem': 0, 'nao_servem': 0}; viu, fez = set(), set()
+    while True:
+        F = [x for x in estudo.folha(lidas=False) if x['id'] not in viu | fez]
+        if F:
+            r['repetidas'] += estudo.limpa(); F = sorted((x for x in estudo.folha(lidas=False) if x['id'] not in viu | fez), key=lambda x: _tipo(x) != 'aula')
+            log('a folha: %d linhas esperam a leitura do professor' % len(F))
         if para(): return dict(r, fim='parou antes de ler tudo')
-        n = le(F[i:i + estudo.CHEIA], pensa, para)
-        if n is None: return dict(r, fim='parou enquanto o professor lia' if para() else 'o professor não respondeu: a folha espera')
-        r['servem'] += n[0]; r['nao_servem'] += n[1]; r.setdefault('recusou', []).extend(x['id'] for x in F[i:i + estudo.CHEIA] if x['id'] not in {y['id'] for y in estudo.folha(lidas=True)}); log('o professor leu: %d servem, %d não servem' % n)
-    if para(): return dict(r, fim='parou antes da prova')
-    import entrada; r['escola'] = entrada.entrada(log=log, para=para)
-    r['fim'] = 'parou no meio da prova' if None in (r['escola'].get('aulas') or []) or r['escola'].get('frases', 0) is None else 'pronto'
-    return dict(r, conta=_conta(r))
+        if F:
+            F = F[:estudo.CHEIA]; n = le(F, pensa, para)
+            if n is None: return dict(r, fim='parou enquanto o professor lia' if para() else 'o professor não respondeu: a folha espera')
+            viu |= {x['id'] for x in F}; lidas = {x['id'] for x in estudo.folha(lidas=True)}
+            r['servem'] += n[0]; r['nao_servem'] += n[1]; r.setdefault('recusou', []).extend(x['id'] for x in F if x['id'] not in lidas); log('o professor leu: %d servem, %d não servem' % n)
+        L = [x for x in estudo.folha(lidas=True) if x['id'] not in fez]
+        L = [x for x in L if _tipo(x) == 'aula'] or [x for x in L if _tipo(x) == 'frase'][:estudo.CHEIA] or ([] if F else L)   # as regras, no fim: a prova de tudo delas é comprida
+        if not L:
+            if F: continue
+            break
+        if para(): return dict(r, fim='parou antes da prova')
+        so = {x['id'] for x in L}; fez |= so; e = prova(so); parou = None in (e.get('aulas') or []) or e.get('frases', 0) is None
+        r['escola'] = _junta(r.get('escola') or {}, e)
+        if parou: return dict(r, fim='parou no meio da prova')
+    return dict(r, fim='pronto', conta=_conta(r))
 
 
 if __name__ == '__main__':   # quem roda é o plantão do PC (central/plantao.estudo_da_folha); para quando o estado deixa de ser 'estudando'

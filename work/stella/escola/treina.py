@@ -318,6 +318,19 @@ def livro_da_lingua(livro, frase):
     return '\n'.join(l[5:] if l.startswith('[%s] ' % lg) else l for l in livro.split('\n') if not l.startswith('[%s] ' % ('es' if lg == 'pt' else 'pt')))
 
 
+def _como_corrige(formulario, prova):
+    """como se pergunta e se corrige esta aula, pelo que as respostas certas dela são → (o formulário, se o ACENTO conta).
+    · O NÚMERO se pede como número (24/12: "4 x 40" certo na conta e o valor saía "}, {": o campo era de texto, ela ia escrever o número e o
+      formulário a obrigava a abrir aspas — três aulas de contas com quase zero).
+    · O ACENTO só conta quando é ele que separa duas respostas da aula ("por que" e "por quê"): aí esquecê-lo é errar; nas outras, é só um tropeço."""
+    C = {}
+    for q in prova:
+        for k, v in q['gabarito'].items(): C.setdefault(k, []).append(v)
+    P = {k: {'type': 'integer'} if v.get('type') == 'string' and not v.get('enum') and C.get(k) and all(re.fullmatch(r'\d+', str(x)) for x in C[k]) else v for k, v in (formulario.get('properties') or {}).items()}
+    diz = {str(x).lower() for k, v in C.items() for y in v + list((P.get(k) or {}).get('enum') or []) for x in (y if isinstance(y, list) else [y])}
+    return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz)
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -336,7 +349,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     L = [dada['aula']] if dada else [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
-    limpa = lambda x: casa.sem_acento(str(x or '').lower()).strip(' .,!?¿¡"')
+    limpa = lambda x: str('' if x is None else x).lower().strip(' .,!?¿¡"')   # se o acento conta ou não, quem diz é a prova: _como_corrige, abaixo
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
                           else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa
     if dada: prova = [dict(q, lingua=lg) for q in dada['prova']]
@@ -371,6 +384,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     else: prova = [dict(q, lingua=lg) for q in next(x for x in reversed(L) if (paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova') in x)[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # a prova pedida é a da aula mais nova que a tem: um teste grande (ex.: paralela400) mora numa aula só e vale para o livro de qualquer aula depois dela   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
     import supergerar; from fonte import ferramentas; hoje = ferramentas.lista('\n', nao=True)   # a lista de ferramentas de HOJE entra na mesa na hora da prova (24/12: a que estava colada nas perguntas já era outra)
     prova = [dict(q, frase=q['frase'].replace(supergerar.LISTA_DE_HOJE, hoje)) for q in prova]
+    forma, conta_acento = _como_corrige(a['formulario'], prova); limpa_ = limpa; limpa = limpa_ if conta_acento else lambda x: casa.sem_acento(limpa_(x))
     R = []
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
@@ -381,7 +395,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
             vivo.pergunta(q)
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], a["formulario"], 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 300)   # a dada: o tamanho da conversa (maior._monta)
+            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 300)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
                     cand = re.search(r'^\[%s\] (.*)$' % re.escape(str(f.get('mais_proxima'))), q['frase'], flags=re.M); fala = re.search(r'cliente: (.*)', q['frase'])

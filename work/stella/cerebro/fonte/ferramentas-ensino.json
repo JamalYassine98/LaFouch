@@ -1,7 +1,8 @@
 {
- "_sobre": "O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: ferramenta nova, ela já vai se adaptando). A lista é a de ferramentas.py; aqui, por ferramenta: \"nao\" = o que ela NÃO faz (vai na linha que a Stella lê em toda conversa) · \"usa\" = falas que a pedem · \"nao_usa\" = falas parecidas que não, com o certo: \"falar\" (só responder), \"subir\" (nenhuma faz: quem pensa faz) ou o nome de outra · \"fez\" = como a Central conta. A prova das ferramentas sai daqui (escola/entrada.py ferramentas); as falas da prova nunca vão ao livro. Ferramenta nova sem estes quatro não passa na prova do código (provas/prova_ferramentas.py).",
+ "_sobre": "O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: ferramenta nova, ela já vai se adaptando). A lista é a de ferramentas.py; aqui, por ferramenta: \"nao\" = o que ela NÃO faz (vai na linha que a Stella lê em toda conversa) · \"usa\" = falas que a pedem · \"nao_usa\" = falas parecidas que não, com o certo: \"falar\" (só responder), \"subir\" (nenhuma faz: quem pensa faz) ou o nome de outra · \"fez\" = como a Central conta · \"acao\" = o tipo dela: \"olha\" (consulta ou confere), \"mexe\" (toca, vai, começa, para) ou \"cria\" (faz, muda ou entrega uma coisa nova): pedido de criar não passa por uma que só olha ou mexe (ferramentas.conclui). A prova das ferramentas sai daqui (escola/entrada.py ferramentas); as falas da prova nunca vão ao livro. Ferramenta nova sem estes cinco não passa na prova do código (provas/prova_ferramentas.py).",
  "onde_estou": {
   "fez": "Viu onde está",
+  "acao": "olha",
   "nao": "o que você está fazendo (andamento) nem o que mudou no projeto (mudou_hoje)",
   "usa": [
    "você tá no PC ou na nuvem agora?",
@@ -26,6 +27,7 @@
  },
  "memoria": {
   "fez": "Consultou a memória",
+  "acao": "olha",
   "nao": "escreve, resume, junta nem faz lista nova: só ACHA o que já está escrito; o que o PC fez é de andamento, e o que uma tela aprovada tem é de tela",
   "usa": [
    "o que eu decidi sobre a cor do botão principal?",
@@ -50,6 +52,7 @@
  },
  "girias": {
   "fez": "Olhou as gírias",
+  "acao": "olha",
   "nao": "cria gíria, traduz texto nem ensina gramática",
   "usa": [
    "o que quer dizer tmj?",
@@ -74,6 +77,7 @@
  },
  "casos": {
   "fez": "Olhou o que já deu certo",
+  "acao": "olha",
   "nao": "resolve o caso de agora nem abre chamado: só conta os parecidos que já passaram",
   "usa": [
    "já aconteceu um problema parecido com esse antes?",
@@ -97,6 +101,7 @@
  },
  "andamento": {
   "fez": "Olhou o andamento",
+  "acao": "olha",
   "nao": "começa, acelera nem cancela trabalho: só conta o que o PC está rodando e como terminou; o que o Claudinho faz ou mudou no projeto é de mudou_hoje",
   "usa": [
    "ainda falta muito para acabar o que está rodando?",
@@ -121,6 +126,7 @@
  },
  "minha_vida": {
   "fez": "Leu o próprio caderno",
+  "acao": "olha",
   "nao": "muda o caderno nem escolhe o que fazer agora: conta o que já foi vivido nele",
   "usa": [
    "o que você mais gosta de desenhar?",
@@ -145,6 +151,7 @@
  },
  "mudou_hoje": {
   "fez": "Viu o que mudou hoje",
+  "acao": "olha",
   "nao": "publica nem desfaz; o que o PC está rodando é de andamento",
   "usa": [
    "o que mudou no projeto hoje?",
@@ -169,6 +176,7 @@
  },
  "tela": {
   "fez": "Olhou o que foi aprovado",
+  "acao": "olha",
   "nao": "abre a tela (é de maos), confere a de agora (é de confere_tela) nem muda a tela: conta o que ficou aprovado, botões e textos",
   "usa": [
    "quais botões a tela de Câmbio tem no que eu aprovei?",
@@ -193,6 +201,7 @@
  },
  "botao": {
   "fez": "Olhou o que o botão faz",
+  "acao": "olha",
   "nao": "aperta o botão (maos) nem muda o botão",
   "usa": [
    "para que serve o botão Registrar troca?",
@@ -217,6 +226,7 @@
  },
  "maos": {
   "fez": "Mexeu no celular",
+  "acao": "mexe",
   "nao": "muda, conserta, desenha, recorta nem apaga: não mexe no que a tela É, só abre, toca e fotografa",
   "usa": [
    "vai na tela de Clientes",
@@ -246,6 +256,7 @@
  },
  "estudar": {
   "fez": "Foi estudar",
+  "acao": "mexe",
   "nao": "prepara, escreve nem separa material, nem muda o jeito de estudar; e uma ideia sobre estudo não é ordem",
   "usa": [
    "pode ir estudar o que está na folha",
@@ -274,6 +285,7 @@
  },
  "parar_estudos": {
   "fez": "Parou os estudos",
+  "acao": "mexe",
   "nao": "apaga o que foi estudado nem tira aula da escola",
   "usa": [
    "pode parar os estudos por enquanto",
@@ -297,6 +309,7 @@
  },
  "confere_tela": {
   "fez": "Conferiu a tela",
+  "acao": "olha",
   "nao": "conserta o que achou diferente nem escreve relatório; e saber como a tela foi aprovada é da ferramenta tela",
   "usa": [
    "vê se a tela de Peças está igual à que eu aprovei",
@@ -321,6 +334,7 @@
  },
  "confere_app": {
   "fez": "Foi conferir o app",
+  "acao": "cria",
   "nao": "conserta nem publica o app; uma tela só é da confere_tela",
   "usa": [
    "confere o app inteiro e me dá o selo",
@@ -339,6 +353,7 @@
  },
  "confere_site": {
   "fez": "Foi conferir o site",
+  "acao": "cria",
   "nao": "muda nem publica o site",
   "usa": [
    "confere o site todo e dá o selo",
@@ -357,6 +372,7 @@
  },
  "esboco_montavel": {
   "fez": "Foi fazer um esboço",
+  "acao": "cria",
   "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela",
   "usa": [
    "faz um esboço da tela de Clientes com a busca em cima",
@@ -375,6 +391,7 @@
  },
  "olho_com_motor": {
   "fez": "Passou a um olho",
+  "acao": "cria",
   "nao": "conversa nem dá opinião",
   "usa": [
    "manda um olho trocar o texto do rodapé do site",
@@ -389,6 +406,7 @@
  },
  "confere_parte": {
   "fez": "Conferiu a parte",
+  "acao": "olha",
   "nao": "faz a parte",
   "usa": [
    "confere o que o olho Obra te devolveu"
@@ -402,6 +420,7 @@
  },
  "status": {
   "fez": "Marcou no status",
+  "acao": "cria",
   "nao": "diz o que mudou hoje (mudou_hoje)",
   "usa": [
    "põe esse conserto na Fila",
@@ -416,6 +435,7 @@
  },
  "bateria": {
   "fez": "Mediu a bateria",
+  "acao": "olha",
   "nao": "mede a bateria do celular",
   "usa": [
    "mede o peso da conversa da sua sessão e renasce se precisar"

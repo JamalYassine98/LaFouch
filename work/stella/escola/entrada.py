@@ -276,12 +276,11 @@ def guarda_aula(novo):
     finally: shutil.rmtree(d, ignore_errors=True)
 
 
-def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=_le_a_mesa):
+def entrada(responde=responde, log=print, so_ver=False, faz=None, para=None, le=_le_a_mesa, so=None):
     """A FOLHA LIDA PELO PROFESSOR → a prova → A MEMÓRIA. Passou: entra (pelo mesmo estudo.entra do ensaio) e sai da folha. Não passou:
-    fica na folha, com o que ela errou, esperando o professor de novo. so_ver = só conta, não grava nada."""
-    linhas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'regra']
-    aulas = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'aula']
-    frases = [x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == 'frase']
+    fica na folha, com o que ela errou, esperando o professor de novo. so_ver = só conta, não grava nada.
+    so = só as linhas com estes ids (a volta de agora do professor)."""
+    linhas, aulas, frases = ([x for x in estudo.folha(lidas=True) if x['novo'].get('tipo') == t and (so is None or x['id'] in so)] for t in ('regra', 'aula', 'frase'))
     F = {}   # as AULAS primeiro (24/12): são poucas, e as conversas levam horas; depois as frases e, por fim, as regras. None em alguma = mandaram parar ali
     if aulas and not so_ver:
         F['aulas'] = [_entra_aula(it, faz, para, log) for it in aulas]
