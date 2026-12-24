@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: o quarto montavel, com hitbox e memoria, na Oficina",
- "arquivos": [
-  "work/esbocos/stella-pecas/modelo/quarto_dados.py",
-  "work/esbocos/stella-pecas/modelo/oficina/quarto.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798078617.606117,
+   "r": "Stella na Oficina: quarto montavel com hitbox e memoria, ela vista pelo angulo do quarto, luz da janela, sombras, a cama afunda"
+  },
   {
    "t": 1798076948.3301208,
    "r": "Stella: seis ações no quarto e ela vivendo sozinha; na Oficina, esperando o dono"
@@ -41,10 +42,6 @@
   {
    "t": 1798065419.4638104,
    "r": "Stella: ombros e hitbox de cada fio na Oficina (esperando o olho do dono)"
-  },
-  {
-   "t": 1798064237.481507,
-   "r": "Stella: cabelo colado, ombro e hitbox do cabelo na Oficina (esperando o olho do dono)"
   }
  ],
  "bateria": {
