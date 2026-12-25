@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Elia: as conversas que voltaram, o aviso da aula, o circuito e a pagina das aulas | work/stella/robos/elia, work/esbocos/elia, functions |
+| CLAUDINHO | a Elia: a conferencia da conversa com a memoria nova | work/stella/robos/elia |
 
 ## Fila
 

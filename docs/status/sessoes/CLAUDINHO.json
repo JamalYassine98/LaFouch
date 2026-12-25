@@ -1,10 +1,8 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Elia: as conversas que voltaram, o aviso da aula, o circuito e a pagina das aulas",
+ "agora": "a Elia: a conferencia da conversa com a memoria nova",
  "arquivos": [
-  "work/stella/robos/elia",
-  "work/esbocos/elia",
-  "functions"
+  "work/stella/robos/elia"
  ],
  "ultimas": [
   {
