@@ -1,0 +1,81 @@
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -99,7 +99,7 @@
+   var AO_ABRIR = {}, AO_SAIR = {};
+   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
+   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
+-  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stcad', 'stbol', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
++  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stcad', 'stbol', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0 || v === 'robo' && S.rbK === 'elia'; }
+   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
+   // Uma lista só, lida pela navegação (99c, nvDesenha)
+   function voltaInicio(v) { return semBarra(v); }
+--- a/src/89-notificacoes.js
++++ b/src/89-notificacoes.js
+@@ -181,6 +181,7 @@
+   function renderRobo() {
+     var el = $('v-robo');
+     if (!el || S.view !== 'robo') return;
++    if (S.rbK === 'elia') { el.innerHTML = eliaTela(); return; }
+     var k = S.rbK || 'semp', r = MESA.filter(function (x) { return x[0] === k; })[0], pend = itensMesa()[k];
+     var h = '<div class="top"><div><h1>' + r[1] + '</h1></div></div>' +
+       '<div class="rbCab"><img class="rbFoto" src="' + FOTO[k] + '" alt="' + r[1] + '"><div><b>' + r[2].charAt(0).toUpperCase() + r[2].slice(1) + '</b><small>' + (k === 'argus' ? 'só informa' : 'aprende com o senhor') + '</small></div></div>';
+--- a/src/nucleo/conversa.js
++++ b/src/nucleo/conversa.js
+@@ -167,7 +167,7 @@
+         '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
+         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
+         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
+-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
++        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
+     };
+     api.desenha = function (lista) {
+--- a/www/style.css
++++ b/www/style.css
+@@ -3546,3 +3546,16 @@
+ .cdMat h2{font-size:22px;line-height:28px;margin:16px 0 8px}.cdMat p{margin:0;font-size:15px;line-height:22px;color:var(--mute)}
+ .cdMat h3{font-size:17px;line-height:24px;margin:24px 0 4px}.cdMat p+p{margin-top:8px}.cdRg{display:flex;gap:16px;padding-top:16px}.cdRg i{flex:none;width:20px;font-style:normal;font-size:20px;line-height:24px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}.cdRg b{display:block;font-size:16px;line-height:24px}
+ .stCtl>.hint+.stCtlX{margin-top:16px}.cdMat .cdMt{margin-top:16px}.cdMat .hint{margin-top:16px}.cdMat .go{margin-top:16px}
++
++/* A ELIA (esboço 25/12): o ouro claro dela é o da frase da fé (.stLema) */
++.elCam{position:relative;margin:-16px -16px 0;aspect-ratio:16/8.4;overflow:hidden}.elCam img{width:100%;height:100%;object-fit:cover;object-position:62% 62%;-webkit-mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%);mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%)}
++.elOi{margin:8px 0 16px;font-size:15px;line-height:24px;color:var(--mute)}
++.elV{display:block;padding:0 0 0 16px;border-left:2px solid #e6c98a;white-space:normal}.elVt{display:block;font:400 22px/32px var(--display),Georgia,serif;color:var(--fg);text-wrap:pretty}.elVr{display:block;margin-top:8px;font-size:13px;line-height:16px;color:#e6c98a}
++.tvB .elV{margin:8px 0;padding-left:12px}.tvB .elVt{font-size:18px;line-height:26px}
++.elAc{display:flex;align-items:center;gap:8px;margin-top:16px}.elB{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600}.elB.ou{border-color:#e6c98a;padding-left:12px}.elB.ou svg{color:#e6c98a}.elLk{margin-left:auto;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:14px}
++.elLb{margin:24px 0 0}.elBar{display:block;height:3px;margin-top:8px;border-radius:2px;background:var(--line);overflow:hidden}.elBar i{display:block;height:100%;background:#e6c98a}
++.elCap{margin-top:16px}.elCap p{margin:0 0 16px;font:400 20px/32px var(--display),Georgia,serif;color:var(--mute);opacity:.8;text-wrap:pretty}.elCap p.on{color:var(--fg);opacity:1}.elCap sup{margin-right:8px;font-family:var(--sans,system-ui),sans-serif;font-size:12px;font-weight:600;line-height:1;vertical-align:6px;color:#e6c98a}
++.elToca{position:fixed;left:16px;right:16px;bottom:16px;display:flex;align-items:center;gap:12px;padding:12px;border-radius:16px;background:var(--panel2);border:1px solid var(--line)}.elToca img{width:44px;height:44px;border-radius:50%}.elToca span{flex:1;min-width:0}.elToca b{display:block;font-size:15px}.elToca small{display:block;margin-top:2px;font-size:12px;line-height:16px;color:var(--mute)}.elPara{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:0;background:#e6c98a;color:#1a1509}
++
++.elPs{display:flex;gap:8px;margin:16px 0 24px}.elPs span{flex:1;padding-top:8px;border-top:3px solid var(--line);font-size:13px;color:var(--mute)}.elPs .foi{border-color:#e6c98a}.elPs .on{border-color:#e6c98a;color:var(--fg);font-weight:600}
++.elEx{display:flex;gap:12px;margin-top:24px;padding-bottom:104px}.elEx>img{flex:none;width:32px;height:32px;border-radius:50%}.elEx p{margin:0 0 16px;font-size:16px;line-height:24px;color:var(--mute);text-wrap:pretty}.elEx p b{display:block;margin-bottom:4px;font-size:13px;line-height:16px;font-weight:600;color:#e6c98a}.elEx p.on{color:var(--fg)}
+--- /dev/null
++++ b/src/familias/elia.js
+@@ -0,0 +1,27 @@
++  // A ELIA (esboço aprovado 25/12/2026 05:11: work/esbocos/elia): só do dono. A página dela (o versículo de hoje e a leitura dos dois), ela LENDO o
++  // capítulo, e a conversa em que ela mostra o versículo antes de explicar. O texto é o da Bíblia Livre, palavra por palavra, sempre com o livro, o capítulo e o versículo.
++  var EL_HOJE = { r: 'Romanos 3:31', t: 'Por acaso anulamos a Lei pela fé? De maneira nenhuma. Pelo contrário, confirmamos a Lei.' };
++  var EL_CAP = [[27, 'Onde, pois, está o orgulho? Este é excluído. Por qual lei? A das obras? Não, mas sim, pela Lei da fé.'], [28, 'Concluímos, portanto, que o ser humano é justificado pela fé, independentemente das obras da Lei.'],
++    [29, 'Por acaso Deus é somente dos judeus, e não também dos gentios? Certamente que dos gentios também;'], [30, 'já que há um só Deus, que justificará pela fé os circuncisos, e por meio da fé os incircuncisos.'],
++    [31, 'Por acaso anulamos a Lei pela fé? De maneira nenhuma. Pelo contrário, confirmamos a Lei.']];
++  var EL_ICO = function (d, cheio) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="' + (cheio ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
++  function elVers(x) { return '<span class="elV"><span class="elVt">' + esc(x.t) + '</span><span class="elVr">' + esc(x.r) + ' · Bíblia Livre</span></span>'; }
++  function elLinha(t, s, seta, bar) { return '<button type="button" class="nvL"><span class="nvTx"><b>' + t + '</b><small>' + s + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span>' + seta + '</button>'; }
++  // A AULA: ler · entender · conversar. Ela explica por partes, com a voz, e termina com UMA pergunta
++  var EL_PARTES = [['Quem fala', 'Paulo, numa carta aos cristãos de Roma.'], ['O que acontecia', 'Uns achavam que Deus só aceita quem cumpre toda a Lei de Moisés. Paulo respondeu que é pela fé.'], ['O que ele quer dizer', 'Então a Lei não vale mais? Vale. A fé não a joga fora: dá a ela o lugar certo.']];
++  function eliaAula() {
++    var passo = ['Ler', 'Entender', 'Conversar'];
++    return '<div class="top"><div><h1>Romanos 3</h1><p class="msSub stLema">A aula de hoje · cerca de 5 minutos</p></div></div><div class="elPs">' + passo.map(function (p, i) { return '<span class="' + (i < 1 ? 'foi' : i === 1 ? 'on' : '') + '">' + p + '</span>'; }).join('') + '</div>' + elVers(EL_HOJE) +
++      '<div class="elEx"><img src="' + FOTO.elia + '" alt=""><div>' + EL_PARTES.map(function (x, i) { return '<p' + (i === 1 ? ' class="on"' : '') + '><b>' + x[0] + '</b>' + x[1] + '</p>'; }).join('') + '</div></div>' +
++      '<div class="elToca"><img src="' + FOTO.elia + '" alt=""><span><b>A Elia está explicando</b><small>pode interromper e perguntar, a qualquer hora</small></span><button type="button" class="elPara" aria-label="Pausar">' + EL_ICO('M9 6v12M15 6v12') + '</button></div>';
++  }
++  function eliaTela() {
++    var sai = '<i aria-hidden="true">›</i>';
++    if (S.elAula) return eliaAula();
++    if (S.elLer) return '<div class="top"><div><h1>Romanos 3</h1><p class="msSub stLema">Bíblia Livre</p></div></div><div class="elCap">' + EL_CAP.map(function (v) { return '<p' + (v[0] === S.elLer ? ' class="on"' : '') + '><sup>' + v[0] + '</sup>' + esc(v[1]) + '</p>'; }).join('') + '</div>' +
++      '<div class="elToca"><img src="' + FOTO.elia + '" alt=""><span><b>A Elia está lendo</b><small>versículo ' + S.elLer + ' · toque num deles para ela explicar</small></span><button type="button" class="elPara" aria-label="Pausar">' + EL_ICO('M9 6v12M15 6v12') + '</button></div>';
++    return '<div class="top"><div><h1>Elia</h1><p class="msSub stLema">Eterno Legado de Inspiração e Amor</p></div></div><div class="elCam"><img src="img/stella/elia-169.jpg" alt="A Elia lendo a Bíblia"></div>' +
++      '<p class="elOi">Bom dia, senhor. A aula de hoje é sobre este.</p>' + elVers(EL_HOJE) +
++      '<div class="elAc"><button type="button" class="elB ou">' + EL_ICO('M8 5.5v13l10.5-6.5z', 1) + 'Começar a aula</button><button type="button" class="elLk">Ver na NVI ›</button></div>' +
++      '<div class="lbl elLb">Onde estamos</div><section class="nvLista">' + elLinha('Romanos', 'Capítulo 3 de 16', sai, 19) + elLinha('O meu caderno', 'O que eu já entendi, com as minhas palavras', sai) + elLinha('Me chamar para a aula', 'Todo dia, às 7:00', sai) + '</section>';
++  }
