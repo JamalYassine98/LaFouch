@@ -399,7 +399,8 @@ def situacoes(a):
     foi resposta é o Intelecto, e não o app. Certa, errada ou curta, resposta é resposta."""
     return [{'assunto': n, 'oficio': 'elia', 'da_aula': q, 'em_palavras': t} for n, q, t in (
         ('responde-a-pergunta-da-aula', 'resposta', 'o dono responde, com as palavras dele, à pergunta da aula: "%s" (certo, errado ou curto)' % a['pergunta']),
-        ('pede-ajuda-com-a-pergunta-da-aula', 'ajuda', 'o dono não entendeu, não sabe responder ou pede ajuda com a pergunta da aula'))]
+        ('pede-ajuda-com-a-pergunta-da-aula', 'ajuda', 'o dono não entendeu, não sabe responder ou pede ajuda com a pergunta da aula'),
+        ('faz-outra-pergunta-sobre-a-aula', 'pergunta', 'em vez de responder, o dono faz outra pergunta sobre o texto ou o assunto da aula'))]
 
 
 def continua(a, so_marca=False):
@@ -416,6 +417,9 @@ def _da_aula(a):
 def _parecidas(a, b):
     """duas frases curtas dizem a mesma coisa? (todas as palavras de uma estão na outra, na ordem)"""
     return max((x[0] for p, q in ((a, b), (b, a)) for x in _Indice([('', p)]).acha(q, 1, minimo=1)), default=0) >= CERTO
+
+
+def _esperada(a, frase): return next((x for x in a.get('mais') or () if _parecidas(x['se'], frase)), None)   # a pergunta que a aula já espera ("quem errou muito também pode?")
 
 
 def _resposta_da_aula(a, lida):
@@ -439,6 +443,7 @@ _DESTE = re.compile(r'\b(?:versiculo|verso|trecho|texto|passagem|pasaje|biblic[o
 _EXPLICA = re.compile(r'\b(?:expli|entend|entiend|signific|quer(?:em)? dizer|quiere decir|por ?que|como assim|compar)')
 _SEGUE = re.compile(r'\b(?:depois|seguinte|proxim|continu|segui|segue|siga|adiante|despues|siguiente)|\b(antes|anterior)')
 _DE_NOVO = re.compile(r'\b(?:de novo|outra vez|otra vez|de nuevo|repet\w+|repit\w+)\b')
+_MOSTRA_DE_NOVO = re.compile(r'^\W*(?:(?:me |pode |puede )*(?:mostra\w*|muestra\w*|ver|veja|le|leia|lee|ler|leer|poe|pon)\b.{0,24})?\b(?:de novo|outra vez|otra vez|de nuevo|repet\w+|repit\w+)\b(?:\W+por favor)?\W*$')   # só isso, sem dizer o quê: é o que ela acabou de mostrar
 _NAO_SABE = re.compile(r'\bn(?:ao|o) (?:sab|entend|entiend|conseg|compreend|comprend)|\bpede ajuda\b')
 _ORA = re.compile(r'\b(?:ora(?:r|cao|coes|mos|ndo|(?= (?:comigo|conmigo|com|con|por|pel[ao]s?|para|pra)\b))|ore(?:mos)?|reza\w*|oracion(?:es)?)\b')
 
@@ -446,13 +451,14 @@ _ORA = re.compile(r'\b(?:ora(?:r|cao|coes|mos|ndo|(?= (?:comigo|conmigo|com|con|
 def pecas(frase, fio=(), a=None, entendeu='', lida=None):
     """O QUE A ELIA TEM PARA RESPONDER, pronto para a mesa do Intelecto (memoria/bibliotecaria.para_montar) → Mesa · None = ele pede o que a fonte não tem (uma
     explicação que ninguém escreveu, um texto que a busca não achou): sobe a quem pensa. frase = a fala dele · fio = a conversa até aqui · a = a aula aberta ·
-    entendeu = o que o Intelecto leu na frase, sabendo a conversa ("Quero" → "ele quer ver o que vem depois") · lida = o que ele achou que ela é: 'resposta' ou
-    'ajuda' (situacoes) · 'conversa' (uma ficha da memória) · None (nenhuma, ou ninguém leu)."""
+    entendeu = o que o Intelecto leu na frase, sabendo a conversa ("Quero" → "ele quer ver o que vem depois") · lida = o que ele achou que ela é: 'resposta',
+    'ajuda' ou 'pergunta' (situacoes) · 'conversa' (uma ficha da memória) · None (nenhuma, ou ninguém leu)."""
     no_ar = pergunta_no_ar(a)
     if no_ar and lida is None and _NAO_SABE.search(casa.sem_acento(entendeu or '').lower()): lida = 'ajuda'   # em dúvida entre duas fichas, mas ele escreveu o que entendeu: "não sabe responder"
-    if no_ar and lida == 'resposta': m = _resposta_da_aula(a, lida)
+    if no_ar and lida == 'resposta' and not _esperada(a, frase): m = _resposta_da_aula(a, lida)
     else:
-        m = _da_fonte(frase, fio, a, entendeu, lida)
+        m = _da_fonte(frase, fio, a, entendeu, None if lida == 'pergunta' else lida)
+        if lida == 'pergunta' and not (m and m.falas): return None   # uma pergunta da aula que a fonte não tem pronta: quem pensa responde, com a aula na mesa dele
         if m and m.falas and no_ar: m = m._replace(falas=[re.sub(r'\s*Quer [^.?!]*\?$', '', f) + continua(a, m.situacao in (ORAR, EXPLICAR)) for f in m.falas])   # uma pergunta só por fala: a oferta de seguir dá lugar à da aula
         elif no_ar and lida in ('ajuda', None) and (m or lida): m = _resposta_da_aula(a, lida)._replace(saber=_resposta_da_aula(a, lida).saber + (m or NADA).saber)
     if m and m.falas and not lingua(frase) and lingua_de(frase, *_dele(fio)) == 'es': m = m._replace(situacao='%s (a fala inteira em espanhol)' % (m.situacao or 'responder'))   # "Juan 14:6": quem diz a língua é o nome do livro, ou a conversa
@@ -474,7 +480,7 @@ def de_qual(frase, fio=(), a=None, entendeu='', lida=None):
     if r: return enderecos(r), '%s de %s' % ('antes' if s.group(1) else 'depois', este)
     E = E or enderecos(entendeu, mostrado)
     if a and a.get('id') and not E and _DE_HOJE.search(disse): E = enderecos(a['hoje'])
-    if not E and mostrado and lida != 'ajuda' and n <= 10 and _DESTE.search(disse) and (_EXPLICA.search(dele) or _DE_NOVO.search(disse)): E = enderecos(mostrado)
+    if not E and mostrado and lida != 'ajuda' and n <= 10 and (_MOSTRA_DE_NOVO.search(dele) or _DESTE.search(disse) and (_EXPLICA.search(dele) or _DE_NOVO.search(disse))): E = enderecos(mostrado)
     return E, ''
 
 
@@ -488,7 +494,7 @@ def _da_fonte(frase, fio, a, entendeu, lida):
     outro = _outro_livro(frase) if re.search(r'\b(?:diz|dice|fala|habla|versiculo|biblia|livro|libro|onde|donde)\b', disse) else ''
     if outro: return Mesa('esse versículo não existe', ['Esse não existe: %s.' % outro], [], True)
     if a and a.get('id'):   # A AULA JÁ ESPERA ESSA PERGUNTA, ou é uma palavra do dia
-        x = next((x for x in a.get('mais') or () if _parecidas(x['se'], frase)), None)
+        x = _esperada(a, frase)
         if x: return Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True)
         w = set(lista(frase)) - _PEDE - {'dizer', 'aqui'}; x = next((x for x in a['palavras'] if w and w <= set(lista(x[0]))), None)
         if x: return Mesa('o que quer dizer ' + x[0], ['“%s” quer dizer %s, senhor.' % (x[0][:1].upper() + x[0][1:], x[1])], [], True)
@@ -620,9 +626,11 @@ def trava(fala, pergunta='', pronta='', a=None, resposta=None):
         m = re.search(r'\ue002(.*?)\ue003', t); resto = t[m.end():]; k = re.match(r'(?!\s+[A-ZÀ-Ú])[^.!?\n\ue002]*[.!?]?|', resto).end(); f = resto[:k].rstrip()
         t = t[:m.start()] + f + ('' if f[-1:] in ('.', '!', '?') else '.') + ' ' + m.group(1) + ' ' + resto[k:].lstrip(' ')
     for r in saiu: t = re.sub(r'(^|[.!?\n]\s*)%s\s*[:.—–-]*\s*(?=VERSICULO\{%s\})' % (re.escape(r), re.escape(r)), r'\1', t)   # só o endereço, e logo o cartão: o cartão já o mostra
-    t = re.sub(r'(VERSICULO\{[^{}]*\})(?:[\s.]*(?:(?:Ele|Ela|Él|O texto|El texto)\s+)?(?:diz|dice)\b)?\s*[:.]*(?=\s|$)', r'\1', t)   # "VERSICULO{…} diz:" copiado da mesa: o texto virou o cartão, e o "diz:" sobrava
+    t = re.sub(r'(VERSICULO\{[^{}]*\})[\s.]*(?:(?:Ele|Ela|Él|O texto|El texto|que)\s+)?(?:diz|dice)\s+que\b', lambda m: m.group(1) + (' Dice que' if es else ' Ele diz que'), t)   # depois do cartão começa outra frase
+    t = re.sub(r'(VERSICULO\{[^{}]*\})(?:[\s.]*(?:(?:Ele|Ela|Él|O texto|El texto|que)\s+)?(?:diz|dice)\b)?\s*[:.]*(?=\s|$)', r'\1', t)   # "VERSICULO{…} diz:" copiado da mesa: o texto virou o cartão, e o "diz:" sobrava
     leva = '' if MARCA.search(t) else marca(a['liga']) if resposta and pergunta_no_ar(a) else ' '.join(marca(r) for r in marcados(pronta))   # o versículo que a fonte achou vai junto: no alto, ou no fim quando é anunciado · e o que liga, sempre com a resposta acolhida
-    if leva: t = leva + ' ' + t if MARCA.match(pronta or '') else t + ' ' + leva
+    vao = leva and re.search(r':(?=\s+[¿¡A-ZÀ-Ý]|\s*$)', t)   # ela o anunciou ("… y dice:") e não pôs a marca: é ali
+    if leva: t = t[:vao.end()] + ' ' + leva + t[vao.end():] if vao else leva + ' ' + t if MARCA.match(pronta or '') else t + ' ' + leva
     if es: t = MARCA.sub(lambda m: marca(enderecos(m.group(1))[0]['r'], lg), t)   # a fala é em espanhol: o cartão também
     if pergunta_no_ar(a) and resposta is not True and not re.search(r'\bguard(?:ei|é)\b', t, re.I):   # (a que diz que guardou acolheu a resposta; a que só mostra o versículo que liga, também, se não trouxe a marca)
         fim = next(iter(re.findall(r'[^.!?\n]*\?', t)[-1:]), ''); de_novo = fim and any(_parecidas(fim, q) for q in re.findall(r'[^.!?…]+\?', a.get('ajuda', '')) + [a['pergunta']])   # ela terminou fazendo a pergunta outra vez

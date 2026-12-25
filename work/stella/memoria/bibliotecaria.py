@@ -27,7 +27,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # (vem junto com a melhoria do Intelecto maior e do juiz — dono 19/12).
 # SOBRA CONHECIDA (não mexida em 19/12): a RÉGUA DA DÚVIDA (regua.json), do tempo em que este leitor escolhia a ficha sozinho — ninguém a usa
 # na conversa, mas ligado() ainda a exige e a escola ainda a mede (treina.duvida); sai num passo próprio, com a escola.
-import os, json, glob, zlib, functools, importlib.util
+import os, re, json, glob, zlib, functools, importlib.util
 sys.path.insert(0, casa.cerebro()); from intelecto.porta import lingua   # a língua da frase: do Intelecto (a porta de ler), um lugar só
 
 
@@ -290,6 +290,7 @@ def sabe(frase, f, robo, nome=None):
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
+FORA, DA_LOJA = 'fora do limite', re.compile(r'\b(?:lojas?|tiendas?|estoque|stock|client[ea]s?|[óo]culos|lentes|lafouch|vendas?|ventas?|pedidos?)\b', re.I)   # a estante do que os robôs da loja não comentam (a fé é uma delas, e com a Elia é o assunto), e as falas que são da loja
 DELICADOS, PERIGO = ('momentos delicados', 'sentimento'), 'perigo, violência e vício'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · e o grupo em que é com gente, agora
 
 
@@ -316,7 +317,9 @@ def para_montar(frase, f, R, robo, aula=None):
     if dela and por == 'sessao': return None
     m = biblia.pecas(frase, fio(robo), aula, intelecto.entendeu(frase), None if da_fonte else f and (f.get('da_aula') or ('ajuda' if f.get('categoria') == 'nao entendi' else 'conversa')))
     if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
-    if m is None and not dela: return None   # ele falou do que está escrito e a fonte não tem: as falas prontas de todos os robôs não sabem disso
+    if not dela:   # a ficha é de todos os robôs
+        if m is None or f and f.get('categoria') == FORA: return None   # ele falou do que está escrito e a fonte não tem, ou de fé: as falas prontas de todos não sabem disso
+        R = [r for r in R if not DA_LOJA.search(r)]   # e as que falam da loja não são dela
     if R and not da_fonte: return sit, [r + biblia.continua(aula) for r in R] if biblia.pergunta_no_ar(aula) and not dela else R, m.saber if m else [], ''   # (as dela já sabem da aula: em "hoje não" a pergunta não se repete)
     return (m.saber[0][0], m.saber[0][1], m.saber[1:], '') if m and m.saber else None
 

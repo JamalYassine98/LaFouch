@@ -585,6 +585,8 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
         try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ()))
         except Exception: para = ()
     dono_ = f.get('oficio') if f and not aula else None
+    if robo in casa.SO_DO_DONO:   # O QUE ELE CONTA À ELIA NÃO VAI AOS OUTROS: falando com ela, só entra quem ele chama pelo NOME ("mostra de novo", lido como para a mesa inteira, foi aos três)
+        ditos = set(re.findall(r'\w+', casa.sem_acento(pergunta).lower())); para = tuple(n for n in para if n == robo or n in ditos); dono_ = None
     return (para or ((dono_ if dono_ in na_mesa else robo),)), para
 
 
@@ -601,7 +603,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar.
     A LEITURA É UMA SÓ POR FRASE (a conversa de mesa, 20/12): quando a mesa já leu esta frase (pela_mesa), quem responde usa a MESMA leitura.
     de = de quem são as fichas que vão à mesa dele (pela_mesa passa a mesa inteira); sem ele, as de quem responde.
-    aula = a da Elia, aberta na tela dele: com a pergunta de hoje no ar, vão à mesa também as duas situações dela (biblia.situacoes: ele respondeu · ele pede
+    aula = a da Elia, aberta na tela dele: com a pergunta de hoje no ar, vão à mesa também as três situações dela (biblia.situacoes: ele respondeu · ele faz outra pergunta · ele pede
     ajuda) — quem sabe se aquilo foi a resposta é ele, que lê."""
     L_ = _DA_MESA.get('leu')
     if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)): return a_dele(L_[2], robo)
@@ -729,7 +731,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
 def _trava(fala, pergunta, f, certa, aula):
     """a trava da Elia, com o que se sabe da fala dele: a ficha que o Intelecto leu (f) e a resposta que a fonte já tinha (certa) dizem se ela foi a RESPOSTA à pergunta da aula"""
     from fonte import biblia
-    return biblia.trava(fala, pergunta, certa, aula, True if f and f.get('da_aula') == 'resposta' else False if f or certa else None)
+    return biblia.trava(fala, pergunta, certa, aula, True if f and f.get('da_aula') == 'resposta' and not certa else False if f or certa else None)   # (certa: era uma pergunta que a aula já espera, e não a resposta)
 
 
 def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):

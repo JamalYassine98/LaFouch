@@ -274,6 +274,7 @@ Os outros já estavam pela metade no original deles, e o fim que faltava é o da
 | Atos 25:5 | com [igo] | comigo |
 | Romanos 4:3 | lhe foi lhe | lhe foi |
 | Romanos 5:1 | temos RP, TR, NA e SBL: temos paz | temos paz |
+| Romanos 7:2 | enquanto o ele viver | enquanto ele viver |
 | Romanos 8:36 | entreges | entregues |
 | Romanos 16:20 | Jesus} Cristo | Jesus Cristo |
 | 1 Coríntios 16:2 | à pate | à parte |

@@ -12,7 +12,7 @@ parte entra no lugar que já existe.
 - **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · o resto de Romanos (daria umas 45 aulas).
 
 ## O que já está pronto
-- O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as 229 correções de tecla no LEIA.md dali).
+- O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as correções de tecla, uma a uma, no LEIA.md dali).
 - As 50 aulas da Stella sobre a Bíblia, na folha dela desde 25/12 05:37: Conhecer a Bíblia (28) e O mapa da Bíblia (22: os 1.189 capítulos).
 - O esboço das telas, com a mudança montável (entra limpa na v793).
 - Para o dono ler: a ficha dela (`PERSONALIDADE-ELIA.md`) e as aulas prontas (`../../stella/robos/elia/aulas/romanos.json`, com as fontes em `FONTES.md`), juntos na página "As aulas da Elia" (`pagina.py`).
