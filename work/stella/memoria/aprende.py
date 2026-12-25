@@ -929,7 +929,7 @@ def colhe(itens):
             t = (x['area'], k, norma(r))
             if not r.strip() or t in tem: continue
             tem.add(t); nl += 1
-            L.append({'robo': x['area'], 'texto': r.strip()[:400], 'de': 'colheita', 'estado': 'colhida', 'assunto': f['assunto'], 'perguntas': [], 'resposta': r.strip()[:400], 'em': agora})
+            L.append({'robo': x['area'], 'texto': r.strip(), 'de': 'colheita', 'estado': 'colhida', 'assunto': f['assunto'], 'perguntas': [], 'resposta': r.strip(), 'em': agora})
     if nf or S: _grava('assuntos.jsonl', A)
     if nl: _grava('licoes.jsonl', L)
     return {'fichas': nf, 'licoes': nl, 'duvidas': duvidas}

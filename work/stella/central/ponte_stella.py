@@ -747,7 +747,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # PROPÕE a aula (a regra geral da conversa: trabalho.instrucao) — também quando a ficha já existe e manda subir: até aqui ela não pedia outra,
         # e a foto subia para sempre. A ficha que já existe vai com o NOME dela (a aula aprovada soma na mesma ficha: aprende.colhe), para a cabeça
         # dizer o COMO FEZ (as mãos com os passos, ou a conversa) no lugar do "sessão"
-        # À ELIA, NÃO (o que ele lhe diz é só dele): vai o que a fonte dela tem para esta fala — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
+        # À ELIA vai o que a fonte dela tem para esta fala (e ela também aprende: quando a pergunta serve para outro dia, a cabeça propõe a ficha — trabalho._pedidos_txt) — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
         # do pedido (8.000 letras: trabalho.valida)
         if eu in casa.SO_DO_DONO:
             try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_, intelecto.entendeu(texto)) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
@@ -989,11 +989,11 @@ def _material_da_fala(dito, j, pid, CX):
         'situacao': 'Material escolar. Aprovado, vai para a folha; ela estuda quando o senhor mandar.', 'jeitos': novas, 'respostas': ensina}
 
 
-def aula_da_fala(txt, pid, CX):
+def aula_da_fala(txt, pid, CX, de=None):
     """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
     (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
     PC como RASCUNHO (<caixa>/aulas/<id>.json) até o dono aprovar: é dali que ela entra na memória (atende 'controle' que 'aula'). O bloco
-    torto ou incompleto = não há cartão: a fala vai como veio."""
+    torto ou incompleto = não há cartão: a fala vai como veio. de = quem é só do dono (a Elia): a ficha é dela, e o versículo entra conferido."""
     m = re.search(r'AULA\s*(\{.*\})', txt or '', re.S)
     if not m: return txt, None
     try: j = json.loads(m.group(1))
@@ -1009,11 +1009,12 @@ def aula_da_fala(txt, pid, CX):
          'passos': _passos(j.get('passos'), porque) if j.get('resolve') in ('receita', 'maos') else None,   # A RECEITA (dono 21/12 21:29–21:35, "ensinar a pescar"): de onde tirar (os gestos
          'regra': ' '.join(str(j.get('regra') or '').split()) or None, 'forma': ' '.join(str(j.get('forma') or '').split()) or None}   # e as consultas, em ordem), o que fazer com o que veio, como entregar
     if a['resolve'] == 'receita' and not a['passos']: a['resolve'] = 'sessao'; a['porque'] = '; '.join(porque)[:200] or None; print('a receita não entrou: %s' % (a['porque'] or 'passos fora do combinado'), flush=True)   # sem de onde tirar (ou com um programa que muda coisas), não há o que seguir sozinho: fica com a cabeça
+    if de: B = _biblia(); a.update(de_quem=de, para='dono', resolve='conversa', passos=None, respostas=[r for r in map(B.trava, a['respostas']) if r])
     if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho seguindo a receita: ' + ' → '.join(_diz_passo(g) for g in a['passos']) + (' · a regra: ' + a['regra'] if a.get('regra') else '') + (' · entrega: ' + a['forma'] if a.get('forma') else '') if a['resolve'] == 'receita' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' + (' (%s)' % a['porque'] if a.get('porque') else '') if a['resolve'] else ''),
-              'jeitos': a['jeitos'], 'respostas': a['respostas']}
+              'jeitos': a['jeitos'], 'respostas': [B.MARCA.sub(r'(\1)', r) for r in a['respostas']] if de else a['respostas']}   # no cartão, só o endereço do versículo
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
 
@@ -1123,10 +1124,10 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         # O CARTÃO DA AULA SAI DA FALA INTEIRA, ANTES DE QUALQUER CORTE (dono 21/12 08:03, a print: o bloco AULA{…} apareceu CRU no balão do Argus —
         # a fala era cortada no tamanho do balão primeiro, o bloco ficava pela metade e não era mais reconhecido): o bloco é do sistema, não da
         # fala — sai dela aqui, de quem respondeu (o 1º trabalho), e o que se corta depois é só o que ele disse
-        cartao, dela = None, (c.get('fala') or {}).get('quem') in casa.SO_DO_DONO   # dela = a fala é da ELIA: é conversa, e não trabalho — sem aula a aprovar nem arquivo a conferir
+        cartao, dela = None, (c.get('fala') or {}).get('quem') in casa.SO_DO_DONO   # dela = a fala é da ELIA: é conversa, e não trabalho — sem arquivo a conferir
         try:
-            if R and R[0][1].get('estado') == 'pronto' and not dela:
-                import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX)
+            if R and R[0][1].get('estado') == 'pronto':
+                import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX, c['fala']['quem'] if dela else None)
                 if cartao: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         falas = []

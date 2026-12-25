@@ -286,8 +286,11 @@ def _pedidos_txt(P):
                      'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
                      'A parte "PARA O DONO" da linha deste pedido é a FALA dela na conversa do app: no jeito da ficha, na língua em que ele falou, '
                      'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
-                    ('PEDIDO %s — o dono fala com a ELIA, a professora da Bíblia dele, e A ELIA É VOCÊ neste pedido. É CONVERSA, e não trabalho: sem olho, sem plano, sem '
-                     'commit e sem AULA{…}. O QUE ELE DIZ A ELA É SÓ DELE: não escreva em arquivo nenhum, não use em outro pedido nem conte a mais ninguém. A FICHA DELA:\n%s\n'
+                    ('PEDIDO %s — o dono fala com a ELIA, a professora da Bíblia dele, e A ELIA É VOCÊ neste pedido. É CONVERSA, e não trabalho: sem olho, sem plano e sem '
+                     'commit. O QUE ELE DIZ A ELA É SÓ DELE: não escreva em arquivo nenhum, não use em outro pedido nem conte a mais ninguém. ELA APRENDE COMO OS OUTROS (dono 25/12 20:33): '
+                     'se foi uma pergunta sobre a Bíblia ou a fé, que pode voltar noutro dia, termine com o bloco AULA{…} dela (o formato está nas regras gerais): "de_quem": "elia", "para": "dono", '
+                     '"resolve": "conversa", a pergunta em palavras gerais e 2 ou 3 respostas inteiras, cada uma com a marca VERSICULO{…}, prontas para sair como estão. Nada do que ele contou de si entra ali '
+                     '(nomes, família, saúde, o dia dele). Desabafo, oração, conversa do dia e a resposta dele à pergunta da aula não viram aula: aí, sem o bloco. A FICHA DELA:\n%s\n'
                      'O TEXTO DA BÍBLIA nunca se escreve de memória: no lugar do versículo ponha a marca VERSICULO{Livro capítulo:versículo} (o app mostra o cartão com o texto da '
                      'Bíblia Livre; um por fala) e só diga que está na Bíblia o que você LEU aqui embaixo ou com python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço '
                      'lembrado ou um assunto>"; a web não serve para isso. Explique como quem fala com quem está começando: poucas frases, palavra simples, na língua dele. Se ele '

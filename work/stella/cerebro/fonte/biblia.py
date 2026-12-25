@@ -534,11 +534,22 @@ def _do_endereco(E, a, explica, lg):
     R = [e['r'] if e['de'] else _r(e['livro'], e['cap'], 1, 3) for e in E][:3]; cap = next((e['r'] for e in E if not e['de']), None)
     sobre = [x for e in E for c, x in _linhas().L if c == _r(e['livro'], e['cap'])]
     saber = [('o-texto', [diz(r, lg) for r in R]), ('os-versiculos-em-volta', [diz(v, lg) for v in (vizinho(R[0], -1), vizinho(R[-1], 1)) if v])] + ([('do-que-fala-esse-capitulo', sobre[:3])] if sobre else [])
-    if explica:
+    if explica:   # como está escrito em explica.txt; o trecho comprido, dentro da aula, tem a explicação dela; o resto, quem pensa
+        x = explicacao(R[0])
+        if x: return Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), x)], saber, True)
         dentro = a and a.get('id') and {r for r, _ in _trecho(R[0])} <= {r for r, _ in _trecho(a['trecho'])}
-        return Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), a['explica'][-1][1])], saber, True) if dentro else None
+        return Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), a['explica'][-1][1])], saber, False) if dentro else None
     if cap: return Mesa('ler ' + cap, ['Assim começa %s, senhor: %s Quer que eu continue?' % (cap, marca(R[0]))], saber, True)
     return Mesa('mostrar o versículo', [' '.join(marca(r) for r in R) + (' Quer ver o que vem depois?' if len(R) == 1 else '')], saber, True)
+
+
+@functools.lru_cache(maxsize=1)
+def _explicados(): return dict(l.rstrip('\n').split('\t', 1) for l in open(casa.robo('elia', 'biblia', 'explica.txt'), encoding='utf-8') if '\t' in l)
+def explicacao(r):
+    """O QUE UM VERSÍCULO QUER DIZER, nas palavras dela (robos/elia/biblia/explica.txt: o endereço e a explicação) → o texto, ou None (ninguém o escreveu ainda). De um
+    trecho de dois ou três, a de cada um, com o número"""
+    X = _explicados(); V = [v for v, t in _trecho(r) if t]
+    return X.get(r) or (' '.join(X[v] if len(V) == 1 else '%s: %s' % (v.split(':')[1], X[v]) for v in V) if V and len(V) <= 3 and all(v in X for v in V) else None)
 
 
 def _segue(r, passo):
@@ -648,9 +659,11 @@ def trava(fala, pergunta='', pronta='', a=None, segue=False):
 
 _EM_ESPANHOL = {'Quer ver o que vem depois?': '¿Quiere ver lo que sigue?', 'Este, senhor: Quer outro?': '¿Quiere otro?'}   # as ofertas que acompanham um cartão
 def sozinha(certa, frase, fio=(), sem_quem_monte=False):
-    """a resposta que a fonte já tem escrita e inteira, como sai sem ninguém a escrever de novo. Ela escreve em português; em espanhol, só o que mostra um versículo sai
-    assim ('' = havia mais o que dizer: o Intelecto monta) — e, sem quem monte, fica o cartão"""
-    if lingua_de(frase, *_dele(fio)) == 'pt': return certa
+    """a resposta que a fonte já tem escrita e inteira, como sai sem ninguém a escrever de novo. A da Bíblia e a da aula estão em português: em espanhol, só o que mostra um
+    versículo sai assim ('' = havia mais o que dizer: o Intelecto monta) — e, sem quem monte, fica o cartão. A ficha em espanhol já é a fala, com o cartão na língua dela"""
+    lg = lingua_de(frase, *_dele(fio))
+    if lg == 'pt': return certa
+    if lingua(MARCA.sub(' ', certa)) == lg: return MARCA.sub(lambda m: ' '.join(marca(e['r'], lg) for e in enderecos(m.group(1))[:1]), certa)
     diz_ = ' '.join(MARCA.sub('', certa).split()); oferta = _EM_ESPANHOL.get(diz_, '')
     return ' '.join([marca(r, 'es') for r in marcados(certa)] + [oferta]).strip() if oferta or not diz_ or sem_quem_monte else ''
 
