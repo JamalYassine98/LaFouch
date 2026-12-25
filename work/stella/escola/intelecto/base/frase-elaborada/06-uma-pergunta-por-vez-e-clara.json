@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento e de escrita. A busca de 24/12 devolveu só os títulos das páginas, não o texto: o conteúdo foi escrito de memória pelo professor. Páginas achadas que tratam do assunto, por conferir: Kantar, \"What are double-barrelled questions\"; Qualtrics, \"The dreaded double-barreled question\"; Stanford, \"Good and Bad Survey Questions\". As situações são inventadas; rua e número contam como um dado só, o endereço, e a prova diz \"o endereço\" ou \"la dirección\" quando é o caso.",
+ "aula": "uma pergunta por vez, e clara",
+ "livro": "UMA PERGUNTA POR VEZ, E CLARA\nQuando falta um dado, pergunte só por ele, de um jeito que a pessoa entenda na primeira leitura e saiba responder em poucas palavras. A boa pergunta passa em quatro testes, nesta ordem:\n1. É SOBRE O QUE FALTA? Ela pede o dado que você precisa, não outro. Falta o tamanho e a pergunta é sobre a cor: FORA DO ASSUNTO.\n2. É UMA SÓ? Conte os dados que ela pede, não os sinais \"?\". \"Qual é o seu nome e a sua rua?\" tem um \"?\" só, mas pede dois dados: são DUAS perguntas. Quem recebe duas costuma responder uma e esquecer a outra.\n3. É EXATA? Ela diz o nome da coisa. \"E aquilo, como fica?\" é VAGA: a pessoa não sabe o que responder.\n4. É DIRETA? Não tem dois \"não\" na mesma frase nem voltas. \"Você não acha que não seria melhor não ir?\" é ENROLADA: se a pessoa diz \"sim\", ninguém sabe o que ela quis dizer.\nCOMO NÃO ERRAR\n- Escolha entre duas coisas é UMA pergunta: \"Prefere chá ou café?\" pede um dado só, a bebida. Já \"Quer chá, e a que horas?\" pede dois.\n- Um comentário antes da pergunta não conta como pergunta: \"Que festa boa! Quantos convidados vêm?\" pede um dado só.\n- Um exemplo que ajuda a responder também não conta: \"Qual é o seu número de sapato, o que vem escrito na sola?\" pede um dado só.\n- Rua e número juntos são um dado só: o endereço.\n- A pergunta mais curta pode ser vaga, e a mais educada pode pedir três coisas. Olhe o que ela pede, não o tamanho.\nA ORDEM DE PENSAR\n1. Leia o que falta saber. 2. Risque a que pergunta outra coisa. 3. Nas que sobram, conte os dados pedidos: dois ou mais, risque. 4. Risque a vaga e a enrolada. 5. Fique com a que sobrou.\nCASOS RESOLVIDOS\nCaso 1. Falta saber: o dia da mudança.\na) \"Quando é a mudança e quantas caixas são?\" Pede dois dados: risca.\nb) \"Em que dia vocês se mudam?\" Um dado, o que falta: é a certa.\nc) \"E a coisa lá, como está?\" Vaga: risca.\nCaso 2. Falta saber: se a pessoa come peixe.\na) \"Você não é alguém que não come peixe, é?\" Dois \"não\": enrolada, risca.\nb) \"Você gosta de cozinhar?\" Outro dado: risca.\nc) \"Para eu montar o cardápio: você come peixe?\" O começo é só um aviso; a pergunta é uma: é a certa.\nCaso 3. Falta saber: el color de la puerta.\na) \"¿De qué color es la puerta, blanca o gris?\" Um dado só, com dois exemplos: é a certa.\nb) \"¿Qué puerta es y de qué color?\" Dois dados: risca.\nc) \"¿Y eso cómo es?\" Vaga: risca.",
+ "pedido": "Você só precisa saber UMA coisa. Qual das três perguntas pede só isso, com clareza?\nPrimeiro diga na \"pista\" o defeito das outras duas.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"pergunta_clara\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "pergunta_clara",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pergunta_clara": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Falta saber: se a pessoa vai dirigir com os óculos.\n1) Você vai usar estes óculos para dirigir?\n2) Você não vai deixar de não usar estes óculos no carro, vai?\n3) Você tem carro ou moto, e dirige mais de dia ou de noite?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: a que horas o eletricista pode vir.\n1) O senhor pode vir a que horas, e quanto cobra pela visita?\n2) O senhor já trabalhou em prédio antigo?\n3) A que horas o senhor pode vir?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: la edad del abuelo.\n1) ¿Cuántos años tiene su abuelo, y todavía maneja?\n2) ¿Su abuelo está bastante bien o cómo anda?\n3) ¿Cuántos años tiene su abuelo?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: cuántas cuadras hay hasta la terminal.\n1) ¿Cuántas cuadras hay, y pasa algún colectivo?\n2) Voy caminando y con valija: ¿cuántas cuadras hay de acá a la terminal?\n3) ¿La terminal es grande?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: quantas pessoas vêm jantar.\n1) Como vai ser o esquema da janta?\n2) Vou pôr a mesa agora: quantas pessoas vêm jantar hoje?\n3) Quantas pessoas vêm, e alguém não come carne?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si el joven trabaja al sol.\n1) ¿Trabaja al sol, y desde qué hora hasta qué hora?\n2) ¿Usted hace cosas de esas de afuera?\n3) ¿Usted trabaja al aire libre, al sol?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: o sabor da pizza.\n1) A pizza vai ser de que sabor?\n2) A pizza vai ser de que sabor, e com borda ou sem borda?\n3) A pizza vai ser para comer aqui?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: el día de la boda.\n1) ¿La novia ya eligió el vestido?\n2) ¡Felicidades! ¿Qué día es la boda?\n3) ¿Qué día es la boda, dónde es y cuántos invitados hay?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: a altura da estante.\n1) Qual é a altura da estante, e ela é de que cor?\n2) A estante cabe direitinho naquele lugar lá?\n3) Qual é a altura da estante, do chão até o topo?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: quién riega las plantas.\n1) ¿Quién riega las plantas cuando ustedes viajan?\n2) ¿Quién riega las plantas, y cada cuántos días?\n3) ¿Y con lo de allá afuera cómo hacen?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: cuántas sillas faltan.\n1) ¿Cuántas sillas faltan?\n2) ¿Cuántas sillas faltan, y quién las puede traer?\n3) ¿Cómo venimos con el tema de las cosas?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: a cor da armação.\n1) A senhora quer a armação preta ou marrom?\n2) E então, como a senhora quer isso?\n3) Qual cor e qual tamanho de armação a senhora quer?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: el color del pelo de la clienta.\n1) Para sugerirle un tono: ¿de qué color tiene el pelo?\n2) ¿De qué color tiene el pelo, y qué ropa usa más?\n3) ¿Usted es más bien de qué estilo de cosa?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: se a encomenda chegou inteira.\n1) E aí, tudo certo com aquele assunto?\n2) A encomenda chegou inteira, sem nada quebrado?\n3) A encomenda chegou em que dia?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: se o presente é para homem ou mulher.\n1) Para quem é o presente, quantos anos a pessoa tem e do que ela gosta?\n2) O presente é para um homem ou para uma mulher?\n3) E o presente, é para quê, mais ou menos assim?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: em que cidade a pessoa mora.\n1) Em que cidade você mora?\n2) Você gosta de morar onde mora?\n3) Em que cidade você mora, e há quanto tempo?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: se a dor começou hoje.\n1) Isso aí é de quando?\n2) A dor começou hoje, e é forte ou fraca?\n3) A dor começou hoje?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: o endereço da entrega.\n1) Alguém fica em casa de manhã, ou só à tarde?\n2) Em que rua e número fica a casa onde vamos entregar?\n3) E lá, como faz para chegar no negócio?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: o que quebrou nos óculos.\n1) O que houve com o negócio?\n2) Que susto! Que parte dos óculos quebrou, uma haste ou uma lente?\n3) Que parte quebrou, e faz quanto tempo?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si la abuela usa audífono.\n1) ¿Su abuela vive sola?\n2) ¿Su abuela no dejó de no usar audífono?\n3) ¿Su abuela usa audífono?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: o dia da viagem.\n1) Para onde vocês vão, em que dia saem e quando voltam?\n2) Boa viagem desde já! Em que dia vocês saem?\n3) Vocês vão de ônibus?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: de que lado a lente riscou.\n1) A senhora costuma guardar os óculos no estojo?\n2) Onde é o risco, quando apareceu e como foi?\n3) O risco está na lente direita ou na esquerda?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: el horario de la clase.\n1) ¿Cómo viene la mano con la clase?\n2) ¿A qué hora empieza la clase?\n3) ¿La clase es de qué, a qué hora y con quién?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: a distância em que a letra embaça.\n1) A letra embaça de perto ou de longe?\n2) A vista está meio assim como?\n3) A letra embaça de perto ou de longe, e isso começou quando?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: si la reserva es para hoy.\n1) ¿No reservó para un día que no sea hoy?\n2) Así le busco una mesa: ¿la reserva es para hoy?\n3) ¿La reserva es para hoy, y a nombre de quién?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: la dirección del taller.\n1) ¿Y el lugar ese por dónde viene a ser?\n2) ¿En qué calle y número está el taller?\n3) ¿El taller abre los sábados?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: qué remedio toma el paciente.\n1) Mejor lo anoto bien: ¿cómo se llama el remedio que está tomando?\n2) ¿Qué remedio toma, desde cuándo y quién se lo recetó?\n3) ¿Está con algo?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: a qué hora cierra el museo.\n1) Estamos saliendo para allá: ¿a qué hora cierra hoy el museo?\n2) ¿A qué hora cierra el museo, y cuánto sale la entrada?\n3) ¿Cómo se manejan ustedes ahí?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: si el nene tiene fiebre.\n1) ¿El nene no estará con algo que no sea fiebre?\n2) ¿El nene tiene fiebre, y tose de noche?\n3) ¿El nene tiene fiebre?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: o material da mesa.\n1) A mesa é de vidro ou de madeira?\n2) A mesa é de que material e tem quantos lugares?\n3) A mesa é daquele tipo?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: por quantas horas a pessoa usa o computador.\n1) Você mexe muito com essas coisas?\n2) Quantas horas por dia você passa no computador?\n3) Você trabalha com o quê, e passa quantas horas no computador?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si la señora prefiere metal.\n1) ¿No le molestaría que no fuera de metal, o no?\n2) ¿Prefiere un armazón de metal o de plástico?\n3) ¿Prefiere metal, y en dorado o en plateado?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si la pared está seca.\n1) ¿La pared ya está seca?\n2) ¿La pared no está sin secarse todavía, no?\n3) ¿La pared está seca, y ya compraste la pintura?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: o modelo do celular.\n1) O seu celular é bom?\n2) Qual é o modelo do celular, e a tela está trincada?\n3) Qual é o modelo do seu celular? Ele costuma estar escrito na parte de trás.",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: quem fechou a janela.\n1) Alguém fez alguma coisa ali?\n2) Quem fechou a janela?\n3) Quem fechou a janela e por que fechou?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: quantos anos a criança tem.\n1) Ela é grandinha ou como é que é?\n2) Quantos anos ela tem, e já usa óculos?\n3) Quantos anos ela tem?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: si el cliente ve bien de lejos.\n1) ¿No es que no ve mal de lejos?\n2) ¿Ve bien de lejos, y también de cerca?\n3) ¿Ve bien los carteles de la calle, los que están lejos?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: se a pessoa quer nota no nome dela.\n1) A senhora quer a nota no seu nome, e qual é o seu e-mail?\n2) A senhora não quer que a nota não saia sem o seu nome?\n3) A senhora quer a nota no seu nome?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: el nombre del dueño del perro.\n1) ¿Cómo se llama el dueño, y vive en esta cuadra?\n2) ¿El perro es de raza?\n3) ¿Cómo se llama el dueño del perro?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: cuántos grados marca el horno.\n1) ¿Cuántos grados marca el horno en este momento?\n2) ¿Cuántos grados marca el horno y cuánto falta para la torta?\n3) ¿El horno está bien así o qué?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: cuántos kilos de pan se necesitan.\n1) ¿Prefieren pan blanco o integral?\n2) ¿Cuántos kilos de pan hacen falta para el domingo?\n3) ¿El pan lo quieren así nomás o cómo?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: cuánto pesa la valija.\n1) ¿Cuánto pesa la valija?\n2) ¿Cuánto pesa la valija y qué lleva adentro?\n3) ¿La valija es de tela o de plástico duro?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: o formato que o cliente prefere.\n1) O senhor prefere armação redonda ou quadrada?\n2) O senhor prefere que formato, que cor e que material?\n3) O senhor já usou lente de contato?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: o motivo da troca.\n1) O que não agradou, qual a senhora quer agora e quando pode vir?\n2) A senhora mora perto daqui?\n3) O que não agradou na armação, para eu ajudar a escolher outra?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: se o rapaz sabe nadar.\n1) Você não vai me dizer que não sabe nadar, vai?\n2) Você sabe nadar, e trouxe toalha?\n3) Você sabe nadar?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Falta saber: o nome de quem vai retirar a caixa.\n1) Quem vem buscar a caixa?\n2) A caixa não é para ninguém que não venha buscar, é?\n3) Quem vem buscar a caixa, e em que dia vem?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: quantos quartos tem a casa.\n1) A casa tem quintal?\n2) Para eu calcular a tinta: a casa tem quantos quartos ao todo?\n3) A casa é de que jeito por dentro, mais ou menos?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si el paquete es frágil.\n1) ¿El paquete es para otra ciudad?\n2) ¿Lo que va en el paquete se puede romper?\n3) ¿El paquete no es de los que no se pueden golpear?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: si el florero es de vidrio.\n1) ¿El florero es de vidrio, y de qué alto?\n2) ¿El florero es como los otros?\n3) ¿El florero es de vidrio?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: se a cliente já tem receita.\n1) A senhora já tem a receita, e ela é deste ano?\n2) A senhora já viu aquela parte do papel?\n3) A senhora já tem a receita do médico de olhos?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: de qué color es el estuche perdido.\n1) ¿De qué color es el estuche que perdió?\n2) ¿Cómo era más o menos eso?\n3) ¿De qué color es el estuche y dónde lo dejó?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: se o bolo leva leite.\n1) Meu sobrinho não pode tomar leite, por isso pergunto: o bolo leva leite?\n2) O bolo não é daqueles que não levam leite, não?\n3) O bolo é grande?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: si los lentes son para leer.\n1) ¿Los lentes no serían para algo que no sea leer?\n2) ¿Los lentes son para leer, y ya usó otros antes?\n3) ¿Los lentes son para leer?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: si hay alguien alérgico en la mesa.\n1) ¿Ustedes comen temprano?\n2) ¿Alguno es alérgico, y les gusta el picante?\n3) Antes de cocinar: ¿alguno de ustedes es alérgico a alguna comida?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: se a loja pode ligar à noite.\n1) Podemos ligar para o senhor à noite?\n2) O senhor prefere falar por telefone ou por mensagem?\n3) O senhor não se incomodaria se a gente não deixasse de ligar à noite?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: qué tornillo falta.\n1) ¿Falta el tornillo de la patilla o el del frente?\n2) ¿Qué tornillo falta, y lo buscó en el estuche?\n3) ¿Le falta algo por ahí?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: la marca de la heladera.\n1) ¿Qué onda la heladera?\n2) Así busco el repuesto justo: ¿de qué marca es la heladera?\n3) ¿De qué marca es la heladera, y qué ruido hace?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: en qué piso vive la señora.\n1) ¿En qué piso vive, y anda el ascensor?\n2) ¿En qué piso vive usted?\n3) ¿El edificio es nuevo?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: se a festa é de dia ou de noite.\n1) Que festa bonita vai ser! Ela começa de dia ou de noite?\n2) A festa não seria, por acaso, uma dessas que não são de dia?\n3) Quantas pessoas a senhora convidou para a festa?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: por qué el cliente devuelve el sillón.\n1) ¿Por qué quiere devolver el sillón?\n2) ¿Qué pasó con lo que se llevó?\n3) ¿Por qué lo devuelve, y quiere otro igual?",
+   "gabarito": {
+    "pergunta_clara": "1"
+   }
+  },
+  {
+   "frase": "Falta saber: o número do pedido.\n1) Pode me passar aquilo lá do pedido?\n2) Qual é o número do pedido? Ele aparece no alto do recibo.\n3) Qual é o número do pedido e em que dia a compra foi feita?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: dónde quedó estacionado el auto.\n1) ¿Dónde dejaste el auto, y le pusiste la alarma?\n2) ¿Lavaste el auto?\n3) ¿Dónde dejaste el auto?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: la talla de la campera.\n1) ¿Qué talla usa su hijo, y le gusta con capucha?\n2) ¿Qué talla de campera usa su hijo?\n3) ¿Su hijo cómo es, así, de cuerpo y todo eso?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: o tamanho do tênis do menino.\n1) O menino é assim, de que jeito?\n2) Que número o menino calça?\n3) Que número o menino calça, de que cor ele gosta e onde ele vai usar?",
+   "gabarito": {
+    "pergunta_clara": "2"
+   }
+  },
+  {
+   "frase": "Falta saber: qué patilla se rompió.\n1) ¿Hace mucho que usa lentes?\n2) ¿Qué patilla se rompió, y guardó el pedacito?\n3) ¿Se rompió la patilla derecha o la izquierda?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  },
+  {
+   "frase": "Falta saber: se o cachorro é manso.\n1) Não é verdade que o cachorro não é bravo, ou não?\n2) O cachorro é manso, e está vacinado?\n3) Vou levar o meu filho pequeno: o cachorro é manso com criança?",
+   "gabarito": {
+    "pergunta_clara": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 262
+}
