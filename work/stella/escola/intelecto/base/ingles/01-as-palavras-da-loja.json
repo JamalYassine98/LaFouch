@@ -1,0 +1,431 @@
+{
+ "_materia": "Inglês básico\n35\ncaderno: Palavras\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "inglês: as palavras da loja",
+ "livro": "AS PALAVRAS DA LOJA, EM INGLÊS\nUm turista pode escrever em inglês. Estas são as palavras que mais aparecem.\nAS COISAS: glasses = óculos · sunglasses = óculos de sol · lens = lente · frame = armação · case = estojo · cloth = pano · box = caixa · mirror = espelho · receipt = recibo\nA COMPRA: price = preço · size = tamanho · color = cor · discount = desconto · payment = pagamento · cash = dinheiro vivo · card = cartão · order = pedido · delivery = entrega · address = endereço · store = loja · name = nome · phone = telefone\nO CORPO: face = rosto · eye = olho · nose = nariz · ear = orelha\nCOMO É: new = novo · old = velho · big = grande · small = pequeno · light = leve (ou luz) · heavy = pesado · cheap = barato · expensive = caro · round = redondo · square = quadrado · open = aberto · closed = fechado · broken = quebrado · lost = perdido · ready = pronto · wrong = errado · right = certo (ou direita) · left = esquerda · near = perto · far = longe\nAS CORES: black = preto · white = branco · red = vermelho · blue = azul · green = verde · brown = marrom · gold = dourado · silver = prateado\nQUANDO: today = hoje · tomorrow = amanhã · yesterday = ontem · now = agora · later = mais tarde · always = sempre · never = nunca\nO QUE SE FAZ: buy = comprar · pay = pagar · wait = esperar · wear = usar no corpo · try on = experimentar · choose = escolher · clean = limpar · need = precisar · help = ajudar · show = mostrar\nCOMO NÃO ERRAR: glasses, em inglês, está sempre no plural, como \"óculos\". Case não é casa: é estojo. Try on é experimentar no corpo; try sozinho é tentar.",
+ "pedido": "O que quer dizer esta palavra em inglês?\nEm \"quer_dizer\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quer_dizer",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quer_dizer": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "open\n1) aberto\n2) perdido\n3) barato",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "delivery\n1) entrega\n2) pagamento\n3) dinheiro vivo",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "to need\n1) pagar\n2) limpar\n3) precisar",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "payment\n1) loja\n2) pedido\n3) pagamento",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "expensive\n1) novo\n2) caro\n3) pronto",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "to pay\n1) escolher\n2) pagar\n3) comprar",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "receipt\n1) espelho\n2) lente\n3) recibo",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "price\n1) preço\n2) pedido\n3) endereço",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "phone\n1) cartão\n2) dinheiro vivo\n3) telefone",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "to clean\n1) experimentar\n2) limpar\n3) esperar",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "box\n1) caixa\n2) estojo\n3) pano",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "yesterday\n1) ontem\n2) mais tarde\n3) hoje",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "cheap\n1) pesado\n2) barato\n3) quebrado",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "silver\n1) vermelho\n2) prateado\n3) branco",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "blue\n1) marrom\n2) azul\n3) vermelho",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "case\n1) óculos de sol\n2) estojo\n3) lente",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "heavy\n1) pesado\n2) pronto\n3) quebrado",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "now\n1) amanhã\n2) agora\n3) ontem",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "brown\n1) marrom\n2) dourado\n3) azul",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "left\n1) pesado\n2) esquerda\n3) fechado",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "always\n1) mais tarde\n2) amanhã\n3) sempre",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "nose\n1) rosto\n2) olho\n3) nariz",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "cloth\n1) óculos de sol\n2) estojo\n3) pano",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "square\n1) quadrado\n2) fechado\n3) certo ou direita",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "right\n1) errado\n2) certo ou direita\n3) velho",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "ready\n1) longe\n2) pronto\n3) pequeno",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "big\n1) novo\n2) grande\n3) pronto",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "later\n1) hoje\n2) mais tarde\n3) nunca",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "to choose\n1) mostrar\n2) precisar\n3) escolher",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "color\n1) cor\n2) nome\n3) cartão",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "size\n1) endereço\n2) telefone\n3) tamanho",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "light\n1) pequeno\n2) certo ou direita\n3) leve ou luz",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "face\n1) olho\n2) nariz\n3) rosto",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "to buy\n1) escolher\n2) esperar\n3) comprar",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "wrong\n1) errado\n2) velho\n3) longe",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "ear\n1) orelha\n2) rosto\n3) nariz",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "to show\n1) mostrar\n2) limpar\n3) usar no corpo",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "lens\n1) lente\n2) recibo\n3) óculos",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "frame\n1) estojo\n2) caixa\n3) armação",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "address\n1) loja\n2) pagamento\n3) endereço",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "black\n1) vermelho\n2) azul\n3) preto",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "white\n1) branco\n2) preto\n3) vermelho",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "closed\n1) esquerda\n2) fechado\n3) leve ou luz",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "near\n1) perdido\n2) perto\n3) esquerda",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "never\n1) nunca\n2) mais tarde\n3) agora",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "discount\n1) pedido\n2) pagamento\n3) desconto",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "green\n1) vermelho\n2) verde\n3) azul",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "eye\n1) nariz\n2) rosto\n3) olho",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "tomorrow\n1) amanhã\n2) ontem\n3) mais tarde",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "new\n1) pesado\n2) longe\n3) novo",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "small\n1) certo ou direita\n2) pequeno\n3) barato",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "glasses\n1) óculos\n2) estojo\n3) recibo",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "to try on\n1) experimentar\n2) mostrar\n3) comprar",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "cash\n1) pedido\n2) pagamento\n3) dinheiro vivo",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "sunglasses\n1) óculos de sol\n2) espelho\n3) estojo",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "lost\n1) novo\n2) leve ou luz\n3) perdido",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "far\n1) leve ou luz\n2) certo ou direita\n3) longe",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "to help\n1) ajudar\n2) pagar\n3) comprar",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "card\n1) telefone\n2) cartão\n3) endereço",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "old\n1) quebrado\n2) velho\n3) pronto",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "today\n1) mais tarde\n2) hoje\n3) ontem",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "round\n1) quadrado\n2) redondo\n3) quebrado",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "broken\n1) velho\n2) quebrado\n3) certo ou direita",
+   "gabarito": {
+    "quer_dizer": "2"
+   }
+  },
+  {
+   "frase": "to wait\n1) limpar\n2) mostrar\n3) esperar",
+   "gabarito": {
+    "quer_dizer": "3"
+   }
+  },
+  {
+   "frase": "gold\n1) dourado\n2) preto\n3) azul",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  },
+  {
+   "frase": "to wear\n1) usar no corpo\n2) mostrar\n3) escolher",
+   "gabarito": {
+    "quer_dizer": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 470
+}
