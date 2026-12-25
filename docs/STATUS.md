@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a Stella chama: o pedido dela chega ao chat e avisa no celular (aprovado 25/12 04:22) | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/ponte_stella.py, functions/index.js, tools/regras-teste.py, src/97-push.js, src/nucleo/chat-unico.js |
 
 ## Fila
 
