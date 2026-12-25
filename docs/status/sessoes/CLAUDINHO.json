@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o circuito sem repetição: cada informação numa caixa só",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/stella/memoria/fluxograma_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798158815.7785485,
+   "r": "o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho"
+  },
   {
    "t": 1798158135.355742,
    "r": "um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele"
@@ -41,10 +42,6 @@
   {
    "t": 1798132896.7881556,
    "r": "privacidade: a conversa fica só no PC e o envio tem trava; cópia guardada e conferida; os 47 ramos antigos o dono apaga. Língua da pessoa escrita na montagem da fala"
-  },
-  {
-   "t": 1798128947.643774,
-   "r": "a Stella conta o que viveu, pode pedir algo ao dono, o conserto do esquece e o livro aberto; a ficha curta está em prova na escola"
   }
  ],
  "bateria": {
