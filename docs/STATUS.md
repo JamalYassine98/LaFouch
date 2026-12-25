@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o desejo da Stella: a vontade que fica (aprovado 25/12 04:03) | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

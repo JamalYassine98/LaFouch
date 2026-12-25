@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o desejo da Stella: a vontade que fica (aprovado 25/12 04:03)",
+ "arquivos": [
+  "work/stella/cerebro/livre.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798180957.4249527,
