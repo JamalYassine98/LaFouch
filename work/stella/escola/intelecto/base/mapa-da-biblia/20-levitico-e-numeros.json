@@ -1,0 +1,580 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Levítico e Números",
+ "livro": "O MAPA DA BÍBLIA: LEVÍTICO E NÚMEROS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nLEVÍTICO\n1. O holocausto: o animal todo queimado no altar.\n2. A oferta de farinha, com azeite e incenso.\n3. O sacrifício pacífico, com a gordura queimada.\n4. A oferta por quem pecou por erro, sem intenção.\n5. Quem pecou confessa e traz uma oferta; quem não pode, traz duas pombas ou farinha.\n6. Devolver o que se roubou, mais um quinto; o fogo do altar nunca se apaga.\n7. A parte dos sacerdotes; não comer gordura nem sangue.\n8. Moisés lava, veste e unge Arão e os filhos.\n9. Arão oferece os primeiros sacrifícios, e o fogo sai de diante do SENHOR.\n10. Nadabe e Abiú morrem por oferecer fogo estranho.\n11. Os animais limpos e os impuros.\n12. A purificação da mulher depois do parto.\n13. Como o sacerdote examina a praga da lepra na pele e na roupa.\n14. A purificação do leproso e da casa.\n15. Os fluxos do corpo, do homem e da mulher.\n16. O dia de fazer expiação por todo o povo; os dois bodes.\n17. A vida está no sangue; sacrificar só na porta do tabernáculo.\n18. As uniões proibidas entre parentes.\n19. Sede santos; amarás ao teu próximo como a ti mesmo; deixar espigas para o pobre.\n20. Os castigos de quem oferece filhos a Moloque e de outros pecados.\n21. As regras de vida dos sacerdotes.\n22. Quem pode comer das coisas santas; o animal sem defeito.\n23. As festas do ano: Páscoa, primícias, trombetas, expiação e tabernáculos.\n24. As lâmpadas e os doze pães; o homem que blasfemou o Nome.\n25. O descanso da terra no sétimo ano e o jubileu no quinquagésimo.\n26. As bênçãos de quem obedece e os castigos de quem não ouve.\n27. O valor dos votos; o dízimo.\n\nNÚMEROS\n1. A contagem dos homens de guerra, tribo por tribo.\n2. O lugar de cada tribo no acampamento, com a sua bandeira.\n3. Os levitas, contados no lugar dos primogênitos.\n4. O trabalho das famílias de Coate, Gérson e Merari ao carregar o tabernáculo.\n5. Os impuros fora do acampamento; a prova das águas amargas, nos ciúmes.\n6. O voto do nazireu; a bênção de Arão: \"O SENHOR te abençoe, e te guarde\".\n7. As ofertas dos doze príncipes, um por dia.\n8. As sete lâmpadas; a purificação dos levitas.\n9. A Páscoa no deserto; a nuvem que mostrava quando partir e quando parar.\n10. As duas trombetas de prata; a partida do Sinai.\n11. O povo chora por carne; os setenta anciãos; as codornizes.\n12. Miriã e Arão falam contra Moisés; Miriã fica leprosa.\n13. Os doze espias veem a terra, o cacho de uvas e os gigantes.\n14. O povo se recusa a entrar; quarenta anos no deserto.\n15. As ofertas na terra; o homem que apanhou lenha no sábado; as franjas da roupa.\n16. A revolta de Corá (ou Coré), Datã e Abirão; a terra se abre.\n17. A vara de Arão floresce e dá amêndoas.\n18. O que cabe aos sacerdotes e aos levitas: ofertas e dízimos.\n19. A novilha vermelha e a água da purificação.\n20. Morre Miriã; Moisés fere a rocha duas vezes; morre Arão.\n21. A serpente de bronze; as vitórias sobre Seom e Ogue.\n22. Balaque chama Balaão para amaldiçoar; a jumenta fala.\n23. Balaão abençoa Israel, em vez de amaldiçoar.\n24. Balaão vê a estrela que sairá de Jacó.\n25. O pecado com Baal-Peor; Fineias.\n26. A segunda contagem do povo, nas planícies de Moabe.\n27. As filhas de Zelofeade pedem herança; Josué é escolhido.\n28. As ofertas de cada dia, do sábado e do começo do mês.\n29. As ofertas do sétimo mês.\n30. As regras dos votos do homem e da mulher.\n31. A guerra contra os midianitas e a divisão do despojo.\n32. Rúben e Gade pedem a terra de Gileade, a leste do Jordão.\n33. A lista das paradas da viagem, desde o Egito.\n34. As fronteiras da terra de Canaã.\n35. As cidades dos levitas e as cidades de refúgio.\n36. O casamento das filhas que herdam, dentro da tribo.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Levítico 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Levítico 1",
+     "Levítico 2",
+     "Levítico 3",
+     "Levítico 4",
+     "Levítico 5",
+     "Levítico 6",
+     "Levítico 7",
+     "Levítico 8",
+     "Levítico 9",
+     "Levítico 10",
+     "Levítico 11",
+     "Levítico 12",
+     "Levítico 13",
+     "Levítico 14",
+     "Levítico 15",
+     "Levítico 16",
+     "Levítico 17",
+     "Levítico 18",
+     "Levítico 19",
+     "Levítico 20",
+     "Levítico 21",
+     "Levítico 22",
+     "Levítico 23",
+     "Levítico 24",
+     "Levítico 25",
+     "Levítico 26",
+     "Levítico 27",
+     "Números 1",
+     "Números 2",
+     "Números 3",
+     "Números 4",
+     "Números 5",
+     "Números 6",
+     "Números 7",
+     "Números 8",
+     "Números 9",
+     "Números 10",
+     "Números 11",
+     "Números 12",
+     "Números 13",
+     "Números 14",
+     "Números 15",
+     "Números 16",
+     "Números 17",
+     "Números 18",
+     "Números 19",
+     "Números 20",
+     "Números 21",
+     "Números 22",
+     "Números 23",
+     "Números 24",
+     "Números 25",
+     "Números 26",
+     "Números 27",
+     "Números 28",
+     "Números 29",
+     "Números 30",
+     "Números 31",
+     "Números 32",
+     "Números 33",
+     "Números 34",
+     "Números 35",
+     "Números 36"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E qualquer um que dormir com a mulher do irmão de seu pai, a nudez do irmão de seu pai descobriu; seu pecado levarão; morrerão sem filhos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 20"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que no dia seguinte veio Moisés ao tabernáculo do testemunho; e eis que a vara de Arão da casa de Levi havia brotado, e produzido flores, e lançado renovos, e produzido amêndoas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 17"
+   }
+  },
+  {
+   "frase": "\"E quando alguma pessoa oferecer uma oferta de alimentos ao SENHOR, sua oferta será boa farinha, sobre a qual lançará azeite, e porá sobre ela incenso\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 2"
+   }
+  },
+  {
+   "frase": "\"Logo tomou Moisés do azeite da unção, e do sangue que estava sobre o altar, e espargiu sobre Arão, e sobre suas vestiduras, sobre seus filhos, e sobre as vestiduras de seus filhos com ele; e santificou a Arão, e suas vestiduras, e a seus filhos, e as vestiduras de seus filhos com ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 8"
+   }
+  },
+  {
+   "frase": "\"E será que quando pecar em alguma destas coisas, confessará aquilo em que pecou\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 5"
+   }
+  },
+  {
+   "frase": "\"E de toda a oferta apresentará uma parte para oferta elevada ao SENHOR, e será do sacerdote que espargir o sangue das ofertas pacíficas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 7"
+   }
+  },
+  {
+   "frase": "\"Então Moisés falou ao povo, dizendo: Armai-vos alguns de vós para a guerra, e irão contra Midiã, e farão a vingança do SENHOR em Midiã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 31"
+   }
+  },
+  {
+   "frase": "\"E fará o sacerdote estar em pé à mulher diante do SENHOR, e descobrirá a cabeça da mulher, e porá sobre suas mãos a oferta da recordação, que é a oferta de ciúme; e o sacerdote terá na mão as águas amargas que trazem maldição.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 5"
+   }
+  },
+  {
+   "frase": "\"E da que padece seu costume, e acerca do que tiver fluxo, seja homem ou fêmea, e do homem que dormir com mulher impura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 15"
+   }
+  },
+  {
+   "frase": "\"E não o trouxer à porta do tabernáculo do testemunho, para oferecer oferta ao SENHOR diante do tabernáculo do SENHOR, sangue será imputado ao tal homem: sangue derramou; eliminado será o tal homem dentre seu povo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 17"
+   }
+  },
+  {
+   "frase": "\"Toma os levitas em lugar de todos os primogênitos dos filhos de Israel, e os animais dos levitas em lugar de seus animais; e os levitas serão meus: Eu sou o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 3"
+   }
+  },
+  {
+   "frase": "\"Logo irá o tabernáculo do testemunho, o acampamento dos levitas em meio dos exércitos: da maneira que assentam o acampamento, assim caminharão, cada um em seu lugar, junto a suas bandeiras.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 2"
+   }
+  },
+  {
+   "frase": "\"E que a chaga seja verde, ou vermelha, em roupa ou em pele, ou na urdidura, ou em trama, ou em qualquer obra de pele; é chaga de lepra, e deve ser mostrada ao sacerdote.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 13"
+   }
+  },
+  {
+   "frase": "\"E a nuvem se afastou da tenda; e eis que Miriã era leprosa como a neve; e Arão olhou para Miriã, e eis que estava leprosa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 12"
+   }
+  },
+  {
+   "frase": "\"Faze para ti duas trombetas de prata; de obra de martelo as farás, as quais te servirão para convocar a congregação, e para fazer mover o acampamento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 10"
+   }
+  },
+  {
+   "frase": "\"Logo oferecerá do sacrifício pacífico, por oferta acesa ao SENHOR, a gordura que cobre os intestinos, e toda a gordura que está sobre as entranhas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 3"
+   }
+  },
+  {
+   "frase": "\"Então levantou Moisés sua mão, e feriu a rocha com sua vara duas vezes: e saíram muitas águas, e bebeu a congregação, e seus animais.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 20"
+   }
+  },
+  {
+   "frase": "\"E quando sucedia que a nuvem estava sobre o tabernáculo poucos dias, ao dito do SENHOR alojavam, e ao dito do SENHOR partiam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 9"
+   }
+  },
+  {
+   "frase": "\"Porque aos levitas dei por herança os dízimos dos filhos de Israel, que oferecerão ao SENHOR em oferta; pelo qual lhes disse: Entre os filhos de Israel não possuirão herança.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 18"
+   }
+  },
+  {
+   "frase": "\"E disse-lhes Moisés: Se os filhos de Gade e os filhos de Rúben, passarem convosco o Jordão, todos armados para a guerra diante do SENHOR, logo que aquela terra for subjugada diante de vós, lhes dareis a terra de Gileade como propriedade\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 32"
+   }
+  },
+  {
+   "frase": "\"Bem dizem as filhas de Zelofeade: hás de dar-lhes possessão de herança entre os irmãos de seu pai; e passarás a herança de seu pai a elas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 27"
+   }
+  },
+  {
+   "frase": "\"E os filhos de Arão, Nadabe e Abiú, tomaram cada um seu incensário, e puseram fogo neles, sobre o qual puseram incenso, e ofereceram diante do SENHOR fogo estranho, que ele nunca lhes mandou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 10"
+   }
+  },
+  {
+   "frase": "\"E Moisés fez uma serpente de bronze, e a pôs sobre a haste, e foi, que quando alguma serpente mordia a algum, olhava à serpente de bronze, e vivia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 21"
+   }
+  },
+  {
+   "frase": "\"Este será o ofício das famílias de Gérson, para ministrar e para levar\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 4"
+   }
+  },
+  {
+   "frase": "\"Fala à congregação, dizendo: Apartai-vos de em derredor da tenda de Coré, Datã, e Abirão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 16"
+   }
+  },
+  {
+   "frase": "\"E vossos filhos andarão pastoreando no deserto quarenta anos, e eles levarão vossas infidelidades, até que vossos corpos sejam consumidos no deserto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 14"
+   }
+  },
+  {
+   "frase": "\"E chegaram ao ribeiro de Escol, e dali cortaram um ramo com um cacho de uvas, o qual dois homens trouxeram com uma vara, e também das romãs e dos figos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 13"
+   }
+  },
+  {
+   "frase": "\"De onde eu teria carne para dar a todo este povo? Porque choram a mim, dizendo: Dá-nos carne para comer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 11"
+   }
+  },
+  {
+   "frase": "\"Dos filhos de Simeão, por suas gerações, por suas famílias, pelas casas de seus pais, os contados deles conforme a conta dos nomes por suas cabeças, todos os homens de vinte anos acima, todos os que podiam sair à guerra\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 1"
+   }
+  },
+  {
+   "frase": "\"Das cidades, pois, que dareis, tereis seis cidades de refúgio.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 35"
+   }
+  },
+  {
+   "frase": "\"Esta é a lei do nazireu que fizer voto de sua oferta ao SENHOR por seu nazireado, a mais do que sua mão alcançar: segundo o voto que fizer, assim fará, conforme a lei de seu nazireado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 6"
+   }
+  },
+  {
+   "frase": "\"Não te vingarás, nem guardarás rancor aos filhos de teu povo: mas amarás a teu próximo como a ti mesmo: Eu sou o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 19"
+   }
+  },
+  {
+   "frase": "\"Não profanarão, pois, as coisas santas dos filhos de Israel, as quais separam para o SENHOR\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 22"
+   }
+  },
+  {
+   "frase": "\"Mas no sétimo ano a terra terá um sábado de descanso, sábado ao SENHOR; não semearás a tua terra, nem podarás a tua vinha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 25"
+   }
+  },
+  {
+   "frase": "\"Manda aos filhos de Israel, e dize-lhes: Quando houverdes entrado na terra de Canaã, a saber, a terra que vos há de cair em herança, a terra de Canaã segundo seus termos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 34"
+   }
+  },
+  {
+   "frase": "\"E lavará suas entranhas e suas pernas com água; e o sacerdote o oferecerá tudo, e o fará arder sobre o altar; holocausto é, oferta acesa de cheiro suave ao SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 1"
+   }
+  },
+  {
+   "frase": "\"O fogo deverá arder continuamente no altar; não se apagará.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 6"
+   }
+  },
+  {
+   "frase": "\"E estando os filhos de Israel no deserto, acharam um homem que recolhia lenha em dia de sábado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 15"
+   }
+  },
+  {
+   "frase": "\"Verei, mas não agora: O olharei, mas não de perto: Sairá estrela de Jacó, E se levantará cetro de Israel, E ferirá os cantos de Moabe, E destruirá a todos os filhos de Sete.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 24"
+   }
+  },
+  {
+   "frase": "\"E trouxeram suas ofertas diante do SENHOR, seis carros cobertos, e doze bois; por cada dois príncipes um carro, e cada um deles um boi; o qual ofereceram diante do tabernáculo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 7"
+   }
+  },
+  {
+   "frase": "\"Para fazer diferença entre impuro e limpo, e entre os animais que se podem comer e os animais que não se podem comer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 11"
+   }
+  },
+  {
+   "frase": "\"Esta é a ordenança da lei que o SENHOR prescreveu, dizendo: Dize aos filhos de Israel que te tragam uma novilha vermelha, sem defeito, que não tenha mancha, sobre a qual não se tenha posto jugo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 19"
+   }
+  },
+  {
+   "frase": "\"E Balaque disse a Balaão: Não enviei eu a ti a chamar-te? por que não vieste a mim? não posso eu te honrar?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 22"
+   }
+  },
+  {
+   "frase": "\"E o que blasfemar o nome do SENHOR será morto; toda a congregação o apedrejará; tanto o estrangeiro como o natural, se blasfemar o Nome, que morra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as regras dos votos do homem e da mulher?",
+   "gabarito": {
+    "capitulo": "Números 30"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a purificação do leproso e da casa. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 14"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Balaão abençoa Israel, em vez de amaldiçoar?",
+   "gabarito": {
+    "capitulo": "Números 23"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as festas do ano: Páscoa, primícias, trombetas, expiação e tabernáculos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 23"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a oferta por quem pecou por erro, sem intenção?",
+   "gabarito": {
+    "capitulo": "Levítico 4"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as ofertas de cada dia, do sábado e do começo do mês. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Números 28"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as regras de vida dos sacerdotes?",
+   "gabarito": {
+    "capitulo": "Levítico 21"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Arão oferece os primeiros sacrifícios, e o fogo sai de diante do SENHOR. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 9"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a lista das paradas da viagem, desde o Egito?",
+   "gabarito": {
+    "capitulo": "Números 33"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Qualquer um que tomar a sua irmã, filha de seu pai ou filha de sua mãe, e vir sua nudez, e ela vir a sua, coisa é execrável; portanto serão mortos à vista dos filhos de seu povo; revelou a nudez de sua irmã; levará consigo o seu pecado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 20"
+   }
+  },
+  {
+   "frase": "\"E será, que o homem que eu escolher, sua vara florescerá: e farei cessar de sobre mim as queixas dos filhos de Israel, com que murmuram contra vós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 17"
+   }
+  },
+  {
+   "frase": "\"E porás sobre ela azeite, e porás sobre ela incenso: é oferta de alimentos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 2"
+   }
+  },
+  {
+   "frase": "\"Fez chegar logo os filhos de Arão, e pôs Moisés do sangue sobre a ponta de suas orelhas direitas, e sobre os polegares de suas mãos direitas, e sobre os polegares de seus pés direitos: e espargiu Moisés o sangue sobre o altar em derredor\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 8"
+   }
+  },
+  {
+   "frase": "\"Qualquer um pessoa que comer algum sangue, a tal pessoa será eliminada de seus povos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 7"
+   }
+  },
+  {
+   "frase": "\"E o sacerdote a fará jurar, e lhe dirá: Se ninguém houver dormido contigo, e se não te afastaste de teu marido à imundícia, livre sejas destas águas amargas que trazem maldição\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 5"
+   }
+  },
+  {
+   "frase": "\"E quando a mulher tiver fluxo de sangue, e seu fluxo for em sua carne, sete dias estará separada; e qualquer um que tocar nela, será impuro até à tarde.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 15"
+   }
+  },
+  {
+   "frase": "\"Porque a alma de toda carne, sua vida, está em seu sangue: portanto disse aos filhos de Israel: Não comereis o sangue de nenhuma carne, porque a vida de toda carne é seu sangue; qualquer um que a comer será eliminado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 17"
+   }
+  },
+  {
+   "frase": "\"E tomarás os levitas para mim, eu o SENHOR, em lugar de todos os primogênitos dos filhos de Israel: e os animais dos levitas em lugar de todos os primogênitos dos animais dos filhos de Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 3"
+   }
+  },
+  {
+   "frase": "\"Estes acamparão ao levante, ao oriente: a bandeira do exército de Judá, por seus esquadrões; e o chefe dos filhos de Judá, Naassom filho de Aminadabe\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 2"
+   }
+  },
+  {
+   "frase": "\"E ao sétimo dia olhará a chaga: e se a chaga houver estendido na roupa, ou urdidura, ou na trama, ou em pele, ou em qualquer obra que se faz de peles, a chaga é lepra roedora; será impura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 13"
+   }
+  },
+  {
+   "frase": "\"E do sacrifício pacífico oferecerá por oferta acesa ao SENHOR, sua gordura, e a cauda inteira, a qual tirará a raiz do espinhaço, e a gordura que cobre os intestinos, e toda a gordura que está sobre as entranhas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 3"
+   }
+  },
+  {
+   "frase": "\"E juntaram Moisés e Arão a congregação diante da rocha, e disse-lhes: Ouvi agora, rebeldes: Faremos para vós sair águas desta rocha?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 20"
+   }
+  },
+  {
+   "frase": "\"À ordem do SENHOR os filhos de Israel se partiam: e à ordem do SENHOR assentavam o acampamento: todos os dias que a nuvem estava sobre o tabernáculo, eles estavam parados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 9"
+   }
+  },
+  {
+   "frase": "\"Assim também vós oferecereis uma oferta ao SENHOR de todos os vossos dízimos que receberdes dos filhos de Israel; e deles dareis a oferta do SENHOR ao sacerdote Arão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 18"
+   }
+  },
+  {
+   "frase": "\"E os filhos de Rúben e os filhos de Gade tinham uma muito grande abundância de gado; os quais vendo a terra de Jazer e de Gileade, pareceu-lhes a terra lugar de gado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 32"
+   }
+  },
+  {
+   "frase": "\"E se não tiver filha, dareis sua herança a seus irmãos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 27"
+   }
+  },
+  {
+   "frase": "\"E saiu fogo de diante do SENHOR que os queimou, e morreram diante do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Levítico 10"
+   }
+  },
+  {
+   "frase": "\"Estes foram os contados das famílias de Coate, todos os que ministram no tabernáculo do testemunho, os quais contaram Moisés e Arão, como o mandou o SENHOR por meio de Moisés.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 4"
+   }
+  },
+  {
+   "frase": "\"E apartaram-se das tendas de Coré, de Datã, e de Abirão em derredor: e Datã e Abirão saíram e puseram-se às portas de suas tendas, com suas mulheres, e seus filhos, e suas crianças.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 16"
+   }
+  },
+  {
+   "frase": "\"Conforme o número dos dias, dos quarenta dias em que reconhecestes a terra, levareis vossas iniquidades por quarenta anos, um ano para cada dia; e conhecereis meu castigo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 14"
+   }
+  },
+  {
+   "frase": "\"e como é o terreno, se é fértil ou fraco, se nele há ou não árvores; esforçai-vos, e colhei do fruto daquela terra.” E o tempo era o tempo das primeiras uvas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Números 13"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o dia de fazer expiação por todo o povo. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 16"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as uniões proibidas entre parentes?",
+   "gabarito": {
+    "capitulo": "Levítico 18"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a purificação da mulher depois do parto. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 12"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o pecado com Baal-Peor?",
+   "gabarito": {
+    "capitulo": "Números 25"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as bênçãos de quem obedece e os castigos de quem não ouve. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Levítico 26"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 533,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
