@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: ver junto ao vivo (a página conta a caixa aberta e acende a que eu aponto) | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html |
 
 ## Fila
 

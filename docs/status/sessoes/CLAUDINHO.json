@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito: ver junto ao vivo (a página conta a caixa aberta e acende a que eu aponto)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/esbocos/sessoes-potenciadas/circuito.html"
+ ],
  "ultimas": [
   {
    "t": 1798172808.619918,
