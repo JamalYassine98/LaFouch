@@ -1,0 +1,339 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "parábola ou fato: a história que Jesus contou e o que o evangelho conta",
+ "livro": "PARÁBOLA OU FATO?\nPARÁBOLA é uma história curta que Jesus INVENTOU para ensinar. As pessoas dela não têm nome: \"um homem\", \"um rei\", \"uma mulher\". Ela tem um ponto: procure qual é, e não procure um sentido escondido em cada detalhe.\nFATO CONTADO é o que o evangelho diz que Jesus fez, ou que aconteceu perto dele. Quase sempre tem lugar, e muitas vezes tem nome: Zaqueu em Jericó, Lázaro em Betânia.\nAS PARÁBOLAS MAIS CONHECIDAS: o semeador; o trigo e o joio; o grão de mostarda; o fermento; a pérola; o tesouro no campo; a rede; o servo que não perdoou; os trabalhadores da vinha; os dois filhos; os lavradores maus; as dez virgens; os talentos; o bom samaritano; o amigo da meia-noite; o rico dos celeiros; a figueira sem fruto; a ovelha, a moeda e o filho perdidos; o administrador esperto; a viúva e o juiz; o fariseu e o cobrador de impostos; as duas casas; o grande jantar.\nFATOS QUE CONFUNDEM: a viúva das duas moedinhas estava mesmo no templo; a figueira que SECOU é fato, e a que ganhou mais um ano é parábola; a samaritana do poço é fato, e o samaritano da estrada é parábola; os dez leprosos são fato, e as dez moças são parábola.\nPARA QUE SERVE: na parábola, pergunte \"o que Jesus quis ensinar, e a quem?\". No fato, pergunte \"o que ele fez, e o que isso mostra de quem ele é?\".",
+ "pedido": "É uma parábola ou um fato que o evangelho conta?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"o_que_e\": escreva UMA destas opções, igual está aqui: Parábola · Fato contado.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "o_que_e",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_e": {
+    "type": "string",
+    "enum": [
+     "Parábola",
+     "Fato contado"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A tempestade acalmada no lago: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "Os lavradores que mataram o filho do dono: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Zaqueu na árvore: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "Jesus lavando os pés dos discípulos. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O servo perdoado que não perdoou o colega. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O fermento na massa. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A água que virou vinho: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "Natanael debaixo da figueira: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A mulher que lavou os pés de Jesus com lágrimas: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O homem que vendeu tudo por uma pérola: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O centurião que pediu pelo seu servo: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O jovem rico que foi embora triste. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O pai que mandou os dois filhos trabalhar na vinha. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A cura do cego Bartimeu. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O homem da mão seca, num sábado. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A cura da sogra de Pedro: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O ladrão que pediu \"lembra-te de mim\". É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A viúva que insistiu com o juiz. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A moeda na boca do peixe: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A conversa com a samaritana no poço. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "Os dez leprosos curados: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "As dez moças com as lâmpadas. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Marta reclamando da irmã. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A casa na rocha e a casa na areia. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O administrador que diminuiu as dívidas dos outros: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A figueira que ganhou mais um ano: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O paralítico descido pelo telhado. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O samaritano que ajudou o homem ferido na estrada. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O rico que construiu celeiros maiores e morreu naquela noite. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A filha de Jairo: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O grão de mostarda que vira árvore: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A rede cheia de peixes bons e ruins: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Nicodemos chegando de noite: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "A viúva que deu as duas moedinhas no templo. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O amigo que bateu na porta à meia-noite: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O homem que semeou, e a semente caiu em quatro terrenos: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Lázaro saindo do sepulcro: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O pastor que deixou noventa e nove ovelhas para buscar uma. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Os servos que receberam talentos do patrão: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Os trabalhadores que receberam o mesmo salário: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O fariseu e o cobrador que foram orar: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Pedro andando sobre a água. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "Os convidados que deram desculpas para não ir ao jantar: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "Os cinco pães e os dois peixes. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O filho que gastou a herança e voltou para o pai. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A figueira que secou. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  },
+  {
+   "frase": "O trigo e o joio crescendo juntos. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O tesouro escondido num campo. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "A mulher que varreu a casa atrás de uma moeda: Jesus contou como história, ou aconteceu de verdade no evangelho?",
+   "gabarito": {
+    "o_que_e": "Parábola"
+   }
+  },
+  {
+   "frase": "O cego que lavou os olhos em Siloé. É parábola ou é um fato que o evangelho conta?",
+   "gabarito": {
+    "o_que_e": "Fato contado"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 516,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
