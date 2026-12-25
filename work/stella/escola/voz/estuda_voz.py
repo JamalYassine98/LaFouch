@@ -14,7 +14,7 @@
 #     palavras. O que ela ouviu × o que a pessoa disse vira a aula "ouvido" do Intelecto (escola/treina.materiais), agora com gente e não só com robô.
 #   python3 estuda_voz.py [--marca <a do ciclo>] [entonacao] [ouvir]        (sem nome: as duas)
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-import os, json, time, zlib, random, re
+import os, json, time, zlib, random, re, contextlib
 
 ESTUDOS = casa.escola('voz', 'estudos'); LINGUAS = {'pt': 'português', 'es': 'espanhol'}
 SOOU = ('uma afirmação', 'uma pergunta', 'uma exclamação')   # os três do gabarito (TIPOS), em palavras
@@ -41,19 +41,26 @@ def material():
     return '-'.join(str(t(p)) for p in (casa.escola('voz', 'gabarito_entonacao.json'), casa.pc_escola('professores-eleven', 'indice.json'), casa.pc_escola('melodia_lugar_es.jsonl'), casa.pc_escola('melodia_lugar_pt.jsonl')))
 
 
-def _conta(materia, n, nome, pedido, linhas):
-    """a prova contada ao vivo no caderno e guardada com as outras (o boletim e o caderno leem dali: aula_ao_vivo). linhas = [(a pergunta, o certo, a resposta dela, {campo: certo?})]"""
+@contextlib.contextmanager
+def _prova(materia, n, nome, pedido, total):
+    """A PROVA, CONTADA NA HORA EM QUE ELA ESCUTA (dono 24/12 23:10: ela reage "a cada resposta" — até ali as respostas só chegavam à tela no fim, todas de uma
+    vez): pergunta(a frase) antes de ela ouvir · resposta(a frase, o certo, o que ela disse, {campo: certo?}) depois. A vez é dela do começo ao fim (uma prova
+    de cada vez: a folha espera). No fim fica guardada com as outras: o boletim e o caderno leem dali (aula_ao_vivo)."""
     sys.path.insert(0, casa.escola()); import aula_ao_vivo as V
     cartao = next(f for f in sorted(os.listdir(casa.escola('voz', 'base', materia))) if f.startswith('%02d-' % n)); aula = json.load(open(casa.escola('voz', 'base', materia, cartao), encoding='utf-8'))['aula']
-    L = [{'frase': f, 'gabarito': g, 'resposta': r, 'certo': c} for f, g, r, c in linhas]
-    vivo = V.Aula(materia, aula, len(L), faz='prova', mais={'nome': nome, 'pedido': pedido})
+    class P:
+        L = []
+        def pergunta(s, frase): vivo.pergunta({'frase': frase})
+        def resposta(s, frase, gabarito, disse, certo, seg=None):
+            q = {'frase': frase, 'gabarito': gabarito, 'resposta': disse, 'certo': certo}; s.L.append(q); vivo.resposta(q, disse, all(certo.values()), seg)
     with V.a_vez():
-        for q in L: vivo.pergunta(q); vivo.resposta(q, q['resposta'], all(q['certo'].values()))
-        vivo.fim()
-    d = casa.pc_escola('candidatos', 'estuda_voz', materia='voz'); os.makedirs(d, exist_ok=True); certas = sum(all(q['certo'].values()) for q in L)
-    json.dump({'materia': materia, 'aula': aula, 'arquivo': cartao, 'nome': nome, 'pedido': pedido, 'perguntas': len(L), 'tudo_certo_%': round(100 * certas / max(1, len(L)), 1), 'linhas': L},
+        vivo = V.Aula(materia, aula, total, faz='prova', mais={'nome': nome, 'pedido': pedido}); p = P()
+        try: yield p
+        finally: vivo.fim()
+    d = casa.pc_escola('candidatos', 'estuda_voz', materia='voz'); os.makedirs(d, exist_ok=True); certas = sum(all(q['certo'].values()) for q in p.L)
+    json.dump({'materia': materia, 'aula': aula, 'arquivo': cartao, 'nome': nome, 'pedido': pedido, 'perguntas': len(p.L), 'tudo_certo_%': round(100 * certas / max(1, len(p.L)), 1), 'linhas': p.L},
               open(os.path.join(d, 'aula-%s-%02d-%s.json' % (materia, n, time.strftime('%Y%m%d-%H%M%S'))), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('%s: %d de %d' % (nome, certas, len(L)), flush=True); return certas
+    print('%s: %d de %d' % (nome, certas, len(p.L)), flush=True)
 
 
 class Ouvidos:
@@ -82,7 +89,7 @@ def _do_livro(lg):
 
 
 def entonacao(lg):
-    import numpy as np, pickle, librosa, contextlib, io
+    import numpy as np, pickle, librosa
     sys.path.insert(0, ESTUDOS); import estuda_gabarito as eg, prova_extra as pe
     ouvido = Ouvidos(); s = eg.LG == lg; ix = np.where(s)[0]
     junta = lambda m, w: np.concatenate([m, w]); X = np.zeros((len(eg.X), eg.X.shape[1] + 1536))
@@ -128,42 +135,46 @@ def entonacao(lg):
         print('   leva %d: %s %s' % (k // LEVA + 1, n, 'FICA' if L[0] in est['ficam'] else 'não ajudou'), flush=True)
     if BY and base[2] < zero[2]: print('   na reserva os do livro pioraram (%d → %d): nenhum fica' % (zero[2], base[2]), flush=True); est['ficam'], BX, BY = [], [], []
     # 4 · a prova inteira: cada frase sai do estudo e ela responde sem a ter ouvido
-    EX, EY = (np.array(FX + BX), np.array(FY + BY, dtype=int)) if FY or BY else (np.zeros((0, X.shape[1])), np.zeros(0, dtype=int)); cada = []
-    ok, n, trio, trios = pe.prova(eg, lg, X, EX, EY, C=pe.DOIS, cada=cada); print('%s: %d de %d · a mesma frase de 2 ou 3 jeitos: %d de %d' % (lg, ok, n, trio, trios), flush=True)
-    # 5 · o ponto de dúvida
-    O = sorted(((float(p.max()), k == eg.Y[i]) for i, k, p in cada), reverse=True); corte, certas, responde = None, 0, 0
-    for j, (p, c) in enumerate(O, 1):
-        certas += c
-        if certas / j >= CERTEZA: corte, responde = p, j
+    EX, EY = (np.array(FX + BX), np.array(FY + BY, dtype=int)) if FY or BY else (np.zeros((0, X.shape[1])), np.zeros(0, dtype=int))
+    texto = lambda i: '“%s”' % re.sub(r'\s+', ' ', eg.D[i].split(' · "')[-1].rstrip('"'))
+    with _prova('entonacao', 1 if lg == 'pt' else 2, 'Entonação em ' + LINGUAS[lg], 'Escutei um pedaço de fala, sem ver a pontuação. Soou como o quê?', len(ix)) as na_tela:
+        class Cada(list):
+            def append(s, x): i, k, _ = x; list.append(s, x); na_tela.pergunta(texto(i)); na_tela.resposta(texto(i), {'soou': SOOU[eg.Y[i]]}, {'soou': SOOU[k]}, {'soou': bool(k == eg.Y[i])})
+        cada = Cada(); ok, n, trio, trios = pe.prova(eg, lg, X, EX, EY, C=pe.DOIS, cada=cada); print('%s: %d de %d · a mesma frase de 2 ou 3 jeitos: %d de %d' % (lg, ok, n, trio, trios), flush=True)
+        # 5 · o ponto de dúvida
+        O = sorted(((float(p.max()), k == eg.Y[i]) for i, k, p in cada), reverse=True); corte, certas, responde = None, 0, 0
+        for j, (p, c) in enumerate(O, 1):
+            certas += c
+            if certas / j >= CERTEZA: corte, responde = p, j
+        for q, (_, _, p) in zip(na_tela.L, cada): q['resposta']['duvida'] = '' if p.max() >= (corte or 1.01) else 'não tenho certeza'
     ativo = responde >= RESPONDE * len(O); print('%s: com certeza ≥ %.2f ela responde %d de %d e acerta 99%% → %s' % (lg, corte or 1, responde, len(O), 'vale no estúdio' if ativo else 'ainda não vale no estúdio'), flush=True)
     if est.get('nota') is None or ok >= est['nota']:   # a trava: não cai
         pickle.dump({'ouvido': pe.nova(pe.DOIS).fit(np.vstack([X[s], EX]), np.concatenate([eg.Y[s], EY])), 'corte': corte, 'ativo': bool(ativo), 'tipos': list(eg.TIPOS)}, open(_daqui('entonacao-%s.pkl' % lg), 'wb')); est.update(nota=int(ok), de=int(n), ativo=bool(ativo), responde=responde)
     else: print('%s: a nota cairia (%d → %d): fica o que ela já sabia' % (lg, est['nota'], ok), flush=True)
     _guarda('entonacao-%s.json' % lg, est)
-    texto = lambda i: re.sub(r'\s+', ' ', eg.D[i].split(' · "')[-1].rstrip('"')); corte_ = corte or 1.01
-    _conta('entonacao', 1 if lg == 'pt' else 2, 'Entonação em ' + LINGUAS[lg], 'Escutei um pedaço de fala, sem ver a pontuação. Soou como o quê?',
-           [('“%s”' % texto(i), {'soou': SOOU[eg.Y[i]]}, {'soou': SOOU[k], 'duvida': '' if p.max() >= corte_ else 'não tenho certeza'}, {'soou': bool(k == eg.Y[i])}) for i, k, p in cada])
 
 
 def ouvir():
     import csv
     sys.path[:0] = [casa.cerebro('voz')]; import lugares, dito, sons
-    csv.field_size_limit(10 ** 8); ja = _le('ouvir.json', {'ja': []}); vistos = set(ja['ja']); L, pares = [], []; dono = random.Random(len(vistos))
+    csv.field_size_limit(10 ** 8); ja = _le('ouvir.json', {'ja': []}); vistos = set(ja['ja']); pares = []; dono = random.Random(len(vistos))
+    F = {}   # as pessoas de cada língua, na ordem sorteada
     for lg in LINGUAS:
         P = {}
         for r in csv.reader(open(casa.pc_escola('entonacao', lg + '.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
             if len(r) > 3 and 3 <= len(r[2].split()) <= 9 and str(r[3]).isdigit() and int(r[3]) >= 2 and r[1] not in vistos: P.setdefault(r[0], []).append(r)   # frase curta que duas pessoas conferiram
-        G = sorted(P); dono.shuffle(G); n = 0
-        for g in G:
-            if n >= GENTE: break
-            r = dono.choice(P[g]); wav = casa.pc_escola('entonacao', lg, 'clips', r[1])
+        G = sorted(P); dono.shuffle(G); F[lg] = [r for r in (dono.choice(P[g]) for g in G[:GENTE * 3]) if os.path.exists(casa.pc_escola('entonacao', lg, 'clips', r[1]))][:GENTE]
+    fila = [(lg, r) for lg in F for r in F[lg]]; dono.shuffle(fila)   # as duas línguas misturadas: ela não sabe qual vem
+    with _prova('ouvir', 1, 'Entender gente', 'Escutei uma pessoa que eu nunca tinha ouvido. Que língua é, e o que ela disse?', len(fila)) as na_tela:
+        for lg, r in fila:
+            wav = casa.pc_escola('entonacao', lg, 'clips', r[1]); frase = 'Uma pessoa falou %d palavras' % len(r[2].split()); na_tela.pergunta(frase); t0 = time.time()
             try: soou = sons.lingua_ouvida(wav); _, disse, _ = sons.ouvir(wav, soou)
             except Exception as e: print('   (não ouvi %s: %s)' % (r[1], str(e)[:80]), flush=True); continue
-            nota = dito.texto_ok(r[2], disse); n += 1; ja['ja'].append(r[1]); pares.append({'lingua': lg, 'escrito': r[2], 'ouvido': disse, 'nota': round(nota, 2), 'de': 'gente'})
-            L.append(('Uma pessoa falou %d palavras' % len(r[2].split()), {'lingua': LINGUAS[lg], 'palavras': r[2]}, {'lingua': LINGUAS[soou], 'palavras': disse}, {'lingua': soou == lg, 'palavras': nota >= dito.NOTA_TEXTO}))
-            print('%s %.2f [%s→%s] %s → %s' % ('CERTO ' if all(L[-1][3].values()) else 'ERRADO', nota, lg, soou, r[2][:70], disse[:70]), flush=True)
+            nota = dito.texto_ok(r[2], disse); ja['ja'].append(r[1]); pares.append({'lingua': lg, 'escrito': r[2], 'ouvido': disse, 'nota': round(nota, 2), 'de': 'gente'}); certo = {'lingua': soou == lg, 'palavras': nota >= dito.NOTA_TEXTO}
+            na_tela.resposta(frase, {'lingua': LINGUAS[lg], 'palavras': r[2]}, {'lingua': LINGUAS[soou], 'palavras': disse}, certo, time.time() - t0)
+            print('%s %.2f [%s→%s] %s → %s' % ('CERTO ' if all(certo.values()) else 'ERRADO', nota, lg, soou, r[2][:70], disse[:70]), flush=True)
     with open(casa.pc_escola('ouvido.jsonl', materia='intelecto'), 'a', encoding='utf-8') as o: o.writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in pares)
-    _guarda('ouvir.json', ja); dono.shuffle(L); _conta('ouvir', 1, 'Entender gente', 'Escutei uma pessoa que eu nunca tinha ouvido. Que língua é, e o que ela disse?', L)
+    _guarda('ouvir.json', ja)
 
 
 def tem_novo():

@@ -8,7 +8,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # passo — a pergunta chegou · a resposta foi corrigida · a aula acabou — e este arquivo grava UM lugar no canal ao vivo do escritório
 # (o mesmo da presença): escola/agora = {aula, faz, materia, cad: o caderno, total, feitas, certas, fase, de, f, e, r, fez, g, c, s, nome, rodada, antes, em}.
 # UMA LÓGICA SÓ (dono 17/12 14:56, aprovado 15:08: "literalmente mostrar o que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ — `faz`
-# (aula · correcao · prova · treino · recuperacao · contas; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
+# (aula · correcao · prova · treino · recuperacao · contas · ouvir; a tabela da tela: src/familias/stella-agora.js ST_FAZ) — e a tela só mostra.
 # O COMEÇO E O FIM SÃO DE QUEM LIGA (dono 18/12: "pq não é automático?"): o plantão conta que um estudo começou (central/estuda.conta_o_comeco) e que
 # acabou (conta_o_fim) — TODO estudo aparece, sem o programa dele lembrar de nada; o programa que tem perguntas só acrescenta o detalhe (Aula).
 # O último passo fica também no PC (AGORA, abaixo): o plantão, que não lê a nuvem, diz o FIM do que parou ou caiu (fecha).
@@ -21,7 +21,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import contextlib, glob, json, os, queue, re, threading, time, urllib.request, zlib
 
 LUGAR = 'escola/agora'
-FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
+FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas', 'ouvir')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
 # O BOLETIM (dono 17/12 17:26–17:44; todas as matérias, 22/12 00:41): escola/boletim = [{n: a matéria, v: a nota da ÚLTIMA prova, d: o dia, aulas: [{n, v, d}]}].
 # Não é um caderno novo: é a LEITURA do que a escola já guarda — as matérias são as PASTAS dela (escola/intelecto/base/<matéria>/, cada uma com o
 # seu MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).

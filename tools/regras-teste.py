@@ -530,7 +530,7 @@ def presenca():
             'material': {
                 '.write': DO_PC,
                 'aulas': {'$i': {
-                    '.validate': N2 + " && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",
+                    '.validate': "$i.matches(/^[0-9]{1,4}$/) && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",   # até 9.999 (24/12: eram 99, e com 157 na folha a nuvem recusava a lista inteira)
                     'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,115}$/)'}, 't': TX(80), 'm': TX(40),
                     'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(stella|professor)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
                     '$outro': {'.validate': False}}},

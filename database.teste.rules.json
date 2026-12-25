@@ -288,7 +288,7 @@
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
         "aulas": {
           "$i": {
-            ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",
+            ".validate": "$i.matches(/^[0-9]{1,4}$/) && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",
             "id": {
               ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,115}$/)"
             },

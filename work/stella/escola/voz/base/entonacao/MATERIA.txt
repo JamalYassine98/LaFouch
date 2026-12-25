@@ -1,3 +1,4 @@
 Entonação
 14
 caderno: Voz e ouvido
+faz: ouvir
