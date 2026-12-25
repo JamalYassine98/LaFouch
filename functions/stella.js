@@ -20,6 +20,12 @@ const PRAZO_DIAS = { stellaEntrada: 90, stellaAvisos: 90, stellaEstudos: 30 };
 const CRACHA_HORAS = 12;
 const DIGITAL_MIN = 5;
 
+// QUEM CHAMA O DONO SEM ELE TER FALADO (aprovado 25/12/2026 04:22: a Stella pede no chat, e o celular avisa): a entrada (stellaEntrada) cujo ASSUNTO é o
+// NOME de quem fala — um dos robôs, ou a Stella, que mora na máquina do Argus (é o crachá dele que entrega) — é uma fala para o dono: vira aviso no
+// celular (index.js: avisarChamada) e entra no chat do app (chat-unico.js: chatEntrada) → { titulo, corpo }; as outras entradas não avisam (null)
+const VOZES = ROBOS.concat(['stella']);
+const chamada = (f) => (f && VOZES.includes(f.assunto) && f.texto ? { titulo: f.assunto[0].toUpperCase() + f.assunto.slice(1), corpo: String(f.texto) } : null);
+
 const pedeDigital = (acao) => MEXE.includes(acao);
 const uidRobo = (robo, onde) => 'robo-' + robo + '-' + onde; // um login por robô em cada máquina
 
@@ -55,4 +61,4 @@ async function passe(io, b, projeto, agora) {
   return { ok: true, token: await io.criaToken(uidRobo(robo, onde), { robo, onde, ate }), robo, onde, ate };
 }
 
-module.exports = { ROBOS, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };
+module.exports = { ROBOS, VOZES, chamada, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };

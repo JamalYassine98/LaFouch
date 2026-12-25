@@ -25,6 +25,8 @@ t('preço, cupom, publicar, dinheiro e apagar pedem a digital', ['preco', 'cupom
 t('as máquinas das regras = Stella.ONDES', /request\.auth\.token\.onde in \['pc', 'nuvem'\]/.test(regras) && igual(S.ONDES, ['pc', 'nuvem']));
 t('prazos: entrada 90 dias e estudos 30 dias nas regras', /match \/stellaEntrada\/\{d\}[\s\S]*?expiraEm\(90\)/.test(regras) && /match \/stellaEstudos\/\{d\}[\s\S]*?expiraEm\(30\)/.test(regras)
   && S.PRAZO_DIAS.stellaEntrada === 90 && S.PRAZO_DIAS.stellaEstudos === 30);
+t('quem chama o dono: só a entrada com o nome de quem fala no assunto avisa', S.chamada({ assunto: 'stella', texto: 'Senhor, posso pedir uma coisa?' }).titulo === 'Stella' && S.chamada({ assunto: 'argus', texto: 'x' }).titulo === 'Argus'
+  && !S.chamada({ assunto: 'conferencia:app:inicio', texto: 'x' }) && !S.chamada({ assunto: 'stella', texto: '' }) && !S.chamada(undefined));
 t('um login por robô em cada máquina', S.uidRobo('semp', 'pc') === 'robo-semp-pc' && S.uidRobo('argus', 'nuvem') === 'robo-argus-nuvem');
 t('stellaDigital e stellaAvisos: nenhum aparelho grava', !/match \/stellaDigital\//.test(regras) && /match \/stellaAvisos\/\{d\} \{\s*allow read: if dono\(\);\s*\}/.test(regras));
 

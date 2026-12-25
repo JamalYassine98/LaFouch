@@ -1071,6 +1071,16 @@ if (Ambiente.TESTE) {
     const r = await StellaMesa.atende(ioMesa(ev), p, Date.now());
     if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });
+  // ELA CHAMA O DONO (aprovado 25/12 04:22): a fala que chega à entrada sem ele ter perguntado (Stella.chamada) avisa o celular, com o app fechado também — o
+  // MESMO aviso dos pedidos do site. Tocar abre o chat (o app: 97-push.js). No silêncio que ele escolheu, e entre 22h e 8h, chega sem som nem vibração
+  exports.avisarChamada = onDocumentCreated({ document: 'stellaEntrada/{id}', region: REGIAO }, async (ev) => {
+    const c = Stella.chamada(ev.data && ev.data.data()); if (!c) return;
+    const m = agoraMin(), noite = m >= 22 * 60 || m < 8 * 60;
+    await avisaAparelhos(() => true, (dd) => ({
+      notification: { title: c.titulo, body: c.corpo }, data: { tipo: 'stella', id: String(ev.params.id) },
+      android: { priority: 'high', notification: { channelId: noite || quieto(dd) ? 'stella_noite' : 'stella', tag: 'chama-' + ev.params.id } },
+    }));
+  });
   // O GRAVADOR DE BORDO (parte 3, ligada 12/12): um relatório novo do app acorda o escritório do Argus (POR MOTIVO, não por relógio) —
   // a mesma decisão da conversa (PC ligado = a ponte dele; desligado = o escritório da nuvem, se a cota deixa); lá o Argus lê os casos
   // (work/stella/robos/argus/motor/casos.py ronda). Cota acabada: nada a responder (o relatório não é um pedido).

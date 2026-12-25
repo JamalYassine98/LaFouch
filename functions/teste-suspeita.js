@@ -63,7 +63,7 @@ const it = (q, ref, cor) => ({ ref: ref || 'KIT3C', cor: cor || 'preto', q });
     const src = require('fs').readFileSync(__dirname + '/index.js', 'utf8');
     assert.ok(/onDocumentCreated\(\{ document: 'suspeitas\/\{id\}'/.test(src));
     assert.ok(/avisaUrgente\(a\.titulo, a\.corpo, 'suspeita', ev\.params\.id\)/.test(src));
-    assert.strictEqual((src.match(/avisaAparelhos\(\(\) => true/g) || []).length, 1); // um só aviso que ignora o silêncio
+    assert.strictEqual((src.match(/avisaAparelhos\(\(\) => true(?![\s\S]{0,400}quieto\(dd\))/g) || []).length, 1); // um só aviso que ignora o silêncio (o da Stella, 25/12, vai a todos e o respeita: chega sem som)
   });
   await teste('TRAVA: a reserva chama a suspeita depois de reservar, sem derrubar a reserva', async () => {
     const fs = require('fs'), src = fs.readdirSync(__dirname).filter((f) => /^ind.*\.js$/.test(f)).map((f) => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('');
