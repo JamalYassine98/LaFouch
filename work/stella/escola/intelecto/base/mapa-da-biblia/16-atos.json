@@ -1,0 +1,419 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Atos",
+ "livro": "O MAPA DA BÍBLIA: ATOS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n1. Jesus é elevado ao céu; Matias no lugar de Judas.\n2. Pentecostes: línguas de fogo; Pedro fala; três mil; repartiam os bens.\n3. O coxo na porta Formosa.\n4. Pedro e João diante do conselho; os irmãos vendem bens; Barnabé.\n5. Ananias e Safira; o anjo abre o cárcere; o conselho de Gamaliel.\n6. Os sete escolhidos para servir às mesas; Estêvão é acusado.\n7. O discurso de Estêvão; ele é apedrejado.\n8. Saulo persegue; Filipe em Samaria; Simão, o mago; o etíope na carruagem.\n9. Saulo no caminho de Damasco; Ananias; Eneias e Dorcas.\n10. Cornélio e o lençol com os animais.\n11. Pedro explica o que fez; em Antioquia, pela primeira vez, cristãos.\n12. Tiago é morto; o anjo solta Pedro; Herodes morre.\n13. Barnabé e Saulo são separados; Chipre; Elimas; Antioquia da Pisídia.\n14. Em Listra pensam que são deuses; Paulo é apedrejado.\n15. A reunião em Jerusalém sobre a circuncisão; Paulo e Barnabé se separam.\n16. Timóteo; Lídia; Paulo e Silas na prisão; o carcereiro.\n17. Tessalônica; Bereia; Atenas e o deus desconhecido.\n18. Corinto; Áquila e Priscila; Gálio; Apolo.\n19. Éfeso; os livros de magia queimados; o tumulto por Diana.\n20. Êutico cai da janela; a despedida dos anciãos de Éfeso.\n21. A viagem a Jerusalém; Ágabo; Paulo é preso no templo.\n22. Paulo conta a sua história ao povo; é cidadão romano.\n23. Diante do conselho; quarenta juram matá-lo; levado a Félix.\n24. Paulo diante de Félix.\n25. Diante de Festo: \"Eu apelo a César\".\n26. Paulo diante do rei Agripa.\n27. A tempestade e o naufrágio.\n28. A víbora em Malta; Paulo em Roma, numa casa alugada.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": só o número do capítulo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E Pedro, voltando a si, disse: “Agora verdadeiramente sei que o Senhor enviou o seu anjo, e me livrou da mão de Herodes e de toda a expectativa do povo dos judeus”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"E Paulo ficou dois anos inteiros em sua própria casa alugada; e recebia a todos quantos vinham a ele\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"Então mandou parar a carruagem; e ambos desceram à água, tanto Filipe como o eunuco; e Filipe o batizou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "\"Mas ele enviou mensagem desde Mileto até Éfeso, chamando aos anciãos da igreja.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"E Ananias foi, e entrou na casa; e, impondo-lhe as mãos, disse: “Irmão Saulo, o Senhor Jesus, que apareceu a ti no caminho por onde tu vinhas, enviou-me para que tu voltes a ver, e sejas cheio do Espírito Santo”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "\"Homens irmãos, era necessário que se cumprisse a Escritura, que o Espírito Santo predisse pela boca de Davi, acerca de Judas, que foi o guia daqueles que prenderam Jesus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "\"Pareceu-nos bem, reunidos em concordância, escolher alguns homens, e enviá-los até vós, com os nossos amados Barnabé e Paulo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"E os doze, convocando a multidão dos discípulos, disseram: “Não é conveniente que nós deixemos a palavra de Deus para servirmos às mesas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "\"Então Paulo, tendo tomado consigo a aqueles homens, e purificando-se com eles no dia seguinte, entrou no Templo, anunciando que já estavam cumpridos dos dias da purificação, quando fosse oferecida por eles, cada um sua oferta.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "21"
+   }
+  },
+  {
+   "frase": "\"Também muitos dos que praticavam ocultismo trouxeram seus livros, e os queimaram na presença de todos; e calcularam o preço deles, e acharam que custavam cinquenta mil moedas de prata.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"E Agripa disse a Paulo: É permitido a ti falar por ti mesmo. Então Paulo, estendendo a mão, respondeu em sua defesa\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Porém, levantando-se no supremo conselho um certo fariseu, de nome Gamaliel, instrutor da Lei, honrado por todo o povo, mandou que levassem os apóstolos para fora por um pouco de tempo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"E tendo sido lhes dado muitos açoites, os lançaram na prisão, mandando ao carcereiro que os guardasse em segurança.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "\"E o reconheceram, que ele era o que se assentava por esmolas junto à porta Formosa do Templo; e ficaram cheios de admiração e espanto pelo que lhe havia acontecido.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"Mas quando os judeus de Tessalônica souberam que também em Bereia a palavra de Deus era anunciada por Paulo, vieram também para lá, e incitaram as multidões.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "\"e achando-o, trouxe-o a Antioquia. E sucedeu que um ano todo se congregaram naquela igreja, e ensinaram a muita gente; e em Antioquia os discípulos foram pela primeira vez chamados de cristãos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"E o comandante respondeu: Eu com muita soma de dinheiro obtive esta cidadania romana. E Paulo disse: E eu a tenho desde que nasci.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"E havia na igreja que estava em Antioquia alguns profetas e mestres: Barnabé e Simeão, chamado Níger, Lúcio cireneu, e Manaém, que tinha sido criado com Herodes o Tetrarca, e Saulo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"Mas vieram alguns judeus de Antioquia, e de Icônio, e persuadiram a multidão; e apedrejando a Paulo, arrastaram -no para fora da cidade, pensando que ele estivesse morto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"E apedrejaram Estêvão, que clamava, dizendo: “Senhor Jesus, recebe o meu espírito!”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "\"Mas Festo respondeu que Paulo estava guardado em Cesareia, e que ele logo estava indo para lá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "\"Porém Pedro e João, respondendo, disseram-lhes: “Julgai se é justo, diante de Deus, ouvir mais a vós do que a Deus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"E este começou a falar ousadamente na sinagoga; e Áquila e Priscila, ao o ouvirem, tomaram-no consigo, e explicaram mais detalhadamente o caminho de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"E lhes apareceram línguas repartidas, como de fogo, e pousaram sobre cada um deles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"Porém tu, não acredites neles; porque mais de quarenta homens deles estão lhe preparando cilada, os quais sob pena de maldição fizeram juramento para não comerem nem beberem enquanto não o tiverem matado; e eles já estão preparados, esperando de ti a promessa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a tempestade e o naufrágio?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Cornélio e o lençol com os animais. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Paulo conta a sua história ao povo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o anjo solta Pedro. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Atenas e o deus desconhecido?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os irmãos vendem bens. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Saulo no caminho de Damasco?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o conselho de Gamaliel. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Antioquia da Pisídia?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"E quando Herodes ia apresentá-lo, naquela mesma noite Pedro estava dormindo entre dois soldados, preso com duas correntes; e os guardas diante da porta guardavam a prisão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"E quando chegamos a Roma, o centurião entregou os prisioneiros ao chefe da guarda, mas a Paulo foi permitido morar por si mesmo à parte, junto com o soldado que o guardava.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"E o Espírito disse a Filipe: “Aproxima-te, e ajunta-te a essa carruagem”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "\"E estando um certo rapaz, de nome Êutico, sentado em uma janela, tendo sido tomado por um sono profundo, e, estando Paulo ainda falando por muito tempo, Êutico, derrubado pelo sono, caiu desde o terceiro andar abaixo; e foi levantado morto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"Mas Barnabé, tomando-o consigo, trouxe-o aos apóstolos, e contou-lhes como no caminho ele tinha visto o Senhor, que lhe havia falado, e como em Damasco tinha falado ousadamente no nome de Jesus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "\"Então, havendo não pequena resistência e confronto de Paulo e Barnabé contra eles, ordenaram que Paulo, Barnabé e alguns outros deles subissem aos apóstolos e aos anciãos a Jerusalém sobre esta questão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"E a palavra agradou a toda a multidão, e escolheram Estêvão, homem cheio de fé e do Espírito Santo, e Filipe, Prócoro, Nicanor, Timom, Pármenas e a Nicolau, o prosélito de Antioquia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "\"E Agripa disse a Paulo: Por pouco tu me convences a me tornar cristão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"E certo homem, chamado Ananias, com sua esposa Safira, vendeu uma propriedade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"E tendo pedido luzes, saltou para dentro, e tremendo muito, ele se prostrou diante de Paulo e Silas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "\"E era trazido um homem, que era aleijado desde o ventre de sua mãe. Todo dia o colocavam à porta do Templo, chamada Formosa, para pedir esmola aos que entravam no Templo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"Mas Pedro começou explicar-lhes em ordem, dizendo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"Então logo se afastaram dele aqueles que estavam para interrogá-lo; e até o comandante teve temor, ao entender que Paulo era romano, e que tinha o atado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"E eles, saindo de Perge, chegaram a Antioquia da Pisídia; e, entrando na sinagoga num dia de sábado, assentaram-se.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"E as multidões, vendo o que Paulo tinha feito, levantaram suas vozes, dizendo em língua licaônica: Os deuses se fizeram semelhantes a homens, e desceram até nós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"Então Festo, tendo entrado na província, subiu dali três dias depois de Cesareia a Jerusalém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "\"Então eles, vendo a ousadia de Pedro e de João, e informados de que eram homens sem instrução e ordinários, ficaram admirados; e sabiam que eles haviam estado com Jesus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"E achando a um certo judeu, de nome Áquila, natural de Ponto, que recentemente tinha vindo da Itália, e Priscila, sua mulher (porque Cláudio tinha mandado que todos os judeus saíssem de Roma), veio até eles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"E vendiam suas propriedades e bens, e as repartiam com todos, conforme cada um tinha necessidade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"E eram mais de quarenta os que fizeram este juramento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Matias no lugar de Judas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Paulo e Silas na prisão?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a despedida dos anciãos de Éfeso. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os sete escolhidos para servir às mesas?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o discurso de Estêvão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 549,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
