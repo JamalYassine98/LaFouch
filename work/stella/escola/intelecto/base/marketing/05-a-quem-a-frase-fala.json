@@ -1,0 +1,439 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. Os seis públicos são exemplos escolhidos para a aula.",
+ "aula": "a quem a frase fala",
+ "livro": "A QUEM A FRASE FALA\nTodo texto de marketing fala com um PÚBLICO: o tipo de pessoa que vai ler e pensar \"isto é comigo\". Quem tenta falar com todos costuma não tocar ninguém. Aqui são seis públicos:\n- pais de criança: o assunto é o filho pequeno ou o aluno. \"Sua filha perdeu os óculos na escola?\"\n- quem dá presente: a pessoa vai comprar para agradar outra. \"Dê ao seu avô no Natal.\"\n- quem trabalha na tela: passa o expediente no computador. \"Doze abas abertas e a vista ardendo?\"\n- quem faz esporte: corre, joga, pedala, treina. \"Seu treino na areia pede lente firme.\"\n- quem já não lê de perto: a vista cansada, comum depois dos quarenta. \"As letras miúdas sumiram?\"\n- quem nunca usou óculos: vai começar agora. \"Sua primeira armação, sem susto.\"\nO QUE OLHAR, NESTA ORDEM\n1. Ache o \"você\" (em espanhol, \"vos\", \"tu\", \"te\"). O público é quem LÊ, não quem é citado. \"Seu irmão joga vôlei: dê a ele uma tira\" cita um atleta, mas quem lê é quem dá presente.\n2. Fala em dar, surpreender, aniversário, embrulho, \"o que dar\"? É quem dá presente.\n3. Fala do filho, da escola, do recreio, da professora? É pais de criança, mesmo que a criança jogue bola, use o computador ou esteja nos primeiros óculos.\n4. Se a frase é sobre a própria pessoa, veja a situação dela: no monitor, no treino, com a letra pequena, ou começando a usar óculos.\nCOMO NÃO ERRAR\n- Tela do computador no trabalho é quem trabalha na tela. Não enxergar a letra do celular, vendo bem de longe, é quem já não lê de perto.\n- \"Pela primeira vez\", \"estreia\", \"começar\", \"receita na mão e agora?\" apontam quem nunca usou óculos.\nCASOS RESOLVIDOS\n- \"Seu caçula nada de óculos de grau?\" Quem lê é o pai ou a mãe. Não há presente. É pais de criança, não quem faz esporte.\n- \"Seu marido vive no computador: embrulhe um apoio de pés para ele.\" Quem lê vai embrulhar: é quem dá presente.\n- \"Você segura o rótulo longe do rosto?\" Fala da própria pessoa e da letra de perto: é quem já não lê de perto.",
+ "pedido": "A quem esta frase fala?\nEm \"quem_le\": escreva em poucas palavras o que decide a resposta.\nEm \"publico\": escreva UMA destas opções, igual está aqui: pais de criança · quem dá presente · quem trabalha na tela · quem faz esporte · quem já não lê de perto · quem nunca usou óculos.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quem_le",
+   "publico",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quem_le": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "publico": {
+    "type": "string",
+    "enum": [
+     "pais de criança",
+     "quem dá presente",
+     "quem trabalha na tela",
+     "quem faz esporte",
+     "quem já não lê de perto",
+     "quem nunca usou óculos"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Não sabe o tamanho do rosto dela? Traga uma foto, e a surpresa continua guardada.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Seu pai lê o jornal com o braço esticado. No aniversário dele, surpreenda.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "La abuela cumple ochenta. Una lupa con luz puede ser el mimo perfecto.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Sua trilha de domingo pede uma lente que aguente galho e queda.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Tu nena entrecierra los ojos para leer el pizarrón. No lo dejes pasar.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Te acaban de decir que necesitás anteojos y no sabés por dónde empezar.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Tu oficina es una silla, un café y dos monitores. Ponelos a la altura de tus ojos.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Tejías sin mirar y ahora se te escapan los puntos porque no los ves de cerca.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "Gimnasia rítmica a los seis años: que los lentes no se le caigan en la vuelta carnero.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Cargás facturas en el sistema toda la mañana. Cada hora, levantate cinco minutos.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Contestás correos desde las ocho. Al mediodía, mirá algo lejano un ratito.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "No quilômetro dez, a última coisa que você quer é ajeitar a armação.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Sua mãe trabalha o dia inteiro no computador. No dia dela, dê um descanso de mesa para o punho.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Passou dos quarenta e agora pede para o neto ler a bula? É comum, e tem solução.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "¿Necesitás más luz que antes para leer la misma novela?",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "¿Es la primera semana de tu vida con anteojos y te molestan detrás de las orejas? Se ajustan.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Você pedala contra o vento e chega com os olhos cheios de pó.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Seu expediente tem oito horas de notebook? Deixe o brilho parecido com o da sala.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Futebol na escola, óculos no rosto dele e o seu coração na mão?",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Sol baixo, bola alta: não perca o saque por causa da claridade.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Seu menino passa a tarde no computador fazendo a lição. Lembre-o de olhar pela janela.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Mami, papi: el cordón evita que los lentes terminen perdidos en el arenero.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Antes del pitazo inicial, revisá los tornillos de tus lentes deportivos.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Saiu do exame com uma receita na mão e nenhuma ideia do que fazer com ela?",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "¿Jugás al pádel con los lentes de la oficina? Un pelotazo te puede salir caro.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Armação, haste, ponte, plaqueta: o pequeno dicionário de quem acaba de entrar no mundo dos óculos.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Você aumentou a letra do celular três vezes neste ano para conseguir ler.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "A professora mandou bilhete: \"copia tudo errado do quadro\". Vale um exame.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Planilha, reunião, planilha. E os seus olhos, quando descansam?",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Tu novio es fanático del ciclismo: sorprendelo con unos lentes para la ruta.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Ela vive na corrida de rua. Que tal óculos esportivos embrulhados com laço?",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Você pisca menos quando olha para o monitor. Faça uma pausa curta a cada vinte minutos.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "¿Qué le regalo a mi jefe? Tres ideas discretas que no fallan.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Sua pequena já quebrou dois óculos no recreio. Conheça as hastes que dobram.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Tu primer par: cómo saber si el marco te queda bien, paso a paso.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Nadie en tu familia usa lentes y ahora te toca a vos. Tus dudas, respondidas.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Alejás el libro, lo acercás, lo volvés a alejar. ¿Te suena?",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "¿Terminás el turno frente a la compu con los ojos rojos?",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Você tem vergonha de aparecer de óculos no trabalho pela primeira vez? Leia isto.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "De lejos ves perfecto; la etiqueta del súper, ni con ganas.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "Suor escorrendo, e os óculos indo junto? Experimente uma tira atrás da cabeça.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Você enxerga a placa lá longe, mas a mensagem do celular virou um borrão.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Escalás, saltás, corrés. Tus lentes también tienen que seguirte el ritmo.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Programador, designer, atendente de chat: esta dica é para o seu olho seco das cinco da tarde.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Home office: subí la notebook sobre unos libros y tu cuello te lo va a agradecer.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Amigo secreto do escritório: um estojo bonito agrada até quem você mal conhece.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Lo envolvemos, le ponemos moño y, si no le gusta el color, él viene y lo cambia.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Seu filho senta colado na televisão? Pode ser sinal de que não está vendo bem.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Bienvenido al club: diez cosas que aprende todo el que se pone lentes por primera vez.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Entrenás para la maratón y los anteojos te rebotan en cada paso.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "No primeiro dia de óculos da sua vida, o chão parece torto. Calma: os olhos se acostumam.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Para tu próximo partido: marco liviano, bien sujeto y sin piezas de vidrio.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Primeiros óculos aos sete anos: deixe que ela mesma escolha a cor.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "Bodas de prata chegando. O que dar a quem já tem tudo?",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "¿Tu hijo dice que las letras \"bailan\" en el cuaderno? Escuchalo y pedí una consulta.",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  },
+  {
+   "frase": "O cardápio encolheu ou foi o seu braço que ficou curto?",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "Remás temprano, con el sol rebotando en el río. La lente polarizada te ayuda.",
+   "gabarito": {
+    "publico": "quem faz esporte"
+   }
+  },
+  {
+   "frase": "Seus óculos de leitura somem sempre? Um cordão no pescoço resolve.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "Editás videos toda la noche y ya ves doble el botón de guardar. Hora de parar.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "Até ontem você enxergava sem nada no rosto. Veja como escolher a estreia.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Le sacás una foto al prospecto para agrandarlo. No estás solo: a partir de los cuarenta pasa mucho.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "Nunca precisou limpar uma lente, e agora precisa? Comece com água e sabão neutro.",
+   "gabarito": {
+    "publico": "quem nunca usou óculos"
+   }
+  },
+  {
+   "frase": "Enfiar a linha na agulha virou uma batalha para você? Vamos falar da vista cansada.",
+   "gabarito": {
+    "publico": "quem já não lê de perto"
+   }
+  },
+  {
+   "frase": "A janela reflete no seu monitor o expediente inteiro? Vire a mesa de lado.",
+   "gabarito": {
+    "publico": "quem trabalha na tela"
+   }
+  },
+  {
+   "frase": "¿Se recibe tu hermana? Llevale algo que use todos los días y se acuerde de vos.",
+   "gabarito": {
+    "publico": "quem dá presente"
+   }
+  },
+  {
+   "frase": "Se saca los anteojos apenas la dejás en la puerta del cole. ¿Qué podés hacer?",
+   "gabarito": {
+    "publico": "pais de criança"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 194
+}
