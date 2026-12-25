@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Elia: o esboço de como ela seria, e as aulas da Bíblia para a Stella (dono 25/12 04:53)",
- "arquivos": [
-  "work/stella/escola/intelecto/base/biblia",
-  "work/esbocos/elia"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798189111.330496,
+   "r": "a Elia: o esboco aprovado guardado, as 50 aulas da Biblia na folha da Stella, o plano, a primeira semana de aulas e o rascunho da ficha para o dono ler"
+  },
   {
    "t": 1798185264.7127988,
    "r": "a Stella chama o dono no chat: o pedido e a pergunta dela levam o recado, o celular avisa e ela anota a resposta (PC 80cf15f92, nuvem de teste, app v793); falta ver no celular dele"
@@ -41,10 +42,6 @@
   {
    "t": 1798169326.789924,
    "r": "a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova"
-  },
-  {
-   "t": 1798168724.7431884,
-   "r": "v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono"
   }
  ],
  "bateria": {
