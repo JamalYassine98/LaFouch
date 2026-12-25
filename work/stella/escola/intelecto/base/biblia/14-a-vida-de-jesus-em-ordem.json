@@ -1,0 +1,342 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "a vida de Jesus, em ordem",
+ "livro": "A VIDA DE JESUS, EM CINCO PARTES\nNinguém conta tudo: cada evangelho escolhe e arruma do seu jeito. O fio é este:\n1. O NASCIMENTO E A INFÂNCIA: o anjo fala com Maria; ela visita Isabel. Jesus nasce em Belém, sem lugar na hospedaria. Vêm os pastores e, depois, os magos. Simeão o segura no templo. A família foge para o Egito e volta para Nazaré. Aos doze anos, fica no templo com os mestres. Dos doze aos trinta, os evangelhos quase não contam.\n2. O COMEÇO DA MISSÃO, com uns trinta anos: João o batiza no Jordão. Quarenta dias no deserto, tentado. Chama os primeiros discípulos: Pedro, André, Tiago, João, Natanael. Primeiro sinal: a água vira vinho em Caná. Em Nazaré, lê Isaías na sinagoga.\n3. OS ENSINOS E OS SINAIS, uns três anos, quase tudo na Galileia: o Sermão do Monte e o Pai-nosso, as parábolas; cura, acalma o mar, alimenta multidões, conversa com quem ninguém queria. Anda sobre a água, recebe as crianças, cura a mulher que tocou na roupa dele. Pedro diz quem ele é; ele brilha no monte. A caminho de Jerusalém: Zaqueu, Bartimeu, Lázaro.\n4. A ÚLTIMA SEMANA, em Jerusalém: entra num jumento; vira as mesas no templo; a viúva e as duas moedinhas; a última ceia e os pés lavados; o Getsêmani; o beijo de Judas; Pedro nega; Pilatos e Barrabás; a cruz, com Simão de Cirene; o véu rasgado; o sepulcro de José de Arimateia.\n5. A RESSURREIÇÃO E DEPOIS: no domingo, o sepulcro vazio. Aparece a Maria Madalena, aos dois de Emaús, aos discípulos de portas fechadas, a Tomé, na praia, onde pergunta a Pedro se ele o ama. Durante quarenta dias. Manda fazer discípulos de todas as nações e sobe ao céu.\nCOMO NÃO ERRAR: João conta as mesas viradas no começo; Mateus, Marcos e Lucas, na última semana.",
+ "pedido": "Em que parte da vida de Jesus isto acontece?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"parte\": escreva UMA destas opções, igual está aqui: O nascimento e a infância · O começo da missão · Os ensinos e os sinais · A última semana · A ressurreição e depois.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "parte",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "parte": {
+    "type": "string",
+    "enum": [
+     "O nascimento e a infância",
+     "O começo da missão",
+     "Os ensinos e os sinais",
+     "A última semana",
+     "A ressurreição e depois"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus prepara peixe na praia?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "Pedro nega três vezes. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Pedro diz: \"tu és o Cristo\"?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Jesus ressuscita Lázaro. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: dois discípulos andam com ele até Emaús?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "O anjo fala com Maria. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "A mulher toca na roupa dele e fica curada. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus anda sobre a água?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Jesus entra em Jerusalém num jumento. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "O véu do templo se rasga. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Os pastores vão ver o menino. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Jesus pergunta a Pedro: \"tu me amas?\". Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "A viúva dá as duas moedinhas. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Jesus sobe ao céu. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "A família foge para o Egito. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Jesus lê Isaías na sinagoga de Nazaré. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Jesus ora no Getsêmani. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: os discípulos se escondem com as portas fechadas, e ele aparece?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Pilatos lava as mãos?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus conta a parábola do semeador?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Jesus chama Pedro e André no lago. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Jesus lava os pés dos discípulos. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus recebe as crianças?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus cura o cego Bartimeu?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus vira as mesas dos cambistas, no evangelho de Marcos?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Jesus alimenta cinco mil homens. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: a última ceia?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: as mulheres encontram o sepulcro vazio?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "O menino de doze anos fica no templo com os mestres. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: João Batista aponta: \"eis o Cordeiro de Deus\"?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus jejua quarenta dias e é tentado?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Jesus ensina no monte. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus manda fazer discípulos de todas as nações?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "O povo escolhe Barrabás. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus ensina o Pai-nosso?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Judas o entrega com um beijo?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Tomé toca nas marcas. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "Jesus conversa com a samaritana. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: os magos trazem ouro, incenso e mirra?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Jesus acalma a tempestade?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Tiago e João deixam o barco e o pai. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Simeão segura o menino no templo?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Jesus brilha no monte, com Moisés e Elias. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: José de Arimateia dá o seu sepulcro?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: não havia lugar na hospedaria?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  },
+  {
+   "frase": "Maria Madalena o confunde com o jardineiro. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "A ressurreição e depois"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: a água vira vinho em Caná?",
+   "gabarito": {
+    "parte": "O começo da missão"
+   }
+  },
+  {
+   "frase": "Zaqueu desce da árvore. Em que parte da vida de Jesus?",
+   "gabarito": {
+    "parte": "Os ensinos e os sinais"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Simão de Cirene carrega a cruz?",
+   "gabarito": {
+    "parte": "A última semana"
+   }
+  },
+  {
+   "frase": "Quando foi que isto aconteceu: Maria visita Isabel?",
+   "gabarito": {
+    "parte": "O nascimento e a infância"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 515,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
