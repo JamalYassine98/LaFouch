@@ -850,14 +850,14 @@ ROBOS = dentro('☷ OS SEIS ROBÔS · um cérebro só, seis ofícios', ['1', '2'
   'deque': (1, '3', ROXO, 'de quem é o assunto?', ('a ficha lida diz',), 'mesa', dict(SE, w=250)),
   'semp': (2, '1', ROSA, 'SEMP · o marketing', ('posts, campanhas e a capa da loja', 'falta entrar na conversa'), 'semp', {}),
   'titan': (2, '3', OURO, 'TITAN · o tesoureiro', ('preço, margem, contas e câmbio', 'falta entrar na conversa'), 'titan', {}),
-  'elia': (2, '5', OURO, 'ELIA · a fé', ('só do senhor: a professora da Bíblia', 'a nascer'), 'elia', {'falta': True, 'fim': True}),
+  'elia': (2, '5', OURO, 'ELIA · a fé', ('a professora da Bíblia:', 'só do senhor'), 'elia', {'fim': True}),
   'lulinet': (4, '1', ROSA, 'LULINET · a secretária', ('a loja, os pedidos, as clientes', 'a nascer'), 'lulinet', {'falta': True}),
   'laulinet': (4, '3', ROSA, 'LAULINET · só presbiopia', ('a vista cansada: ler de perto', 'a nascer'), 'laulinet', {'falta': True}),
   'argus': (4, '5', CIANO, 'ARGUS · o fiscal da casa', ('confere o trabalho de todos,', 'e só informa ao senhor'), 'argus_ficha', {'fim': True}),
   'dono': (3, '2', OURO, '◉ O DONO VÊ', ('discordaram: quem decide é ele',), 'central', {'fim': True, 'h': 66}),
   'anota': (0, '5', OURO, 'CADA UM ANOTA', ('as ideias do senhor, na hora,', 'nos planos'), 'memoria', {'fim': True, 'onde': 'memoria/planos.py'}),
  }, [
-  ('fala', 'cerebro', '', SIM), ('cerebro', 'deque', '', SIM), ('cerebro', 'anota', '', SIM), ('deque', 'semp', '', SIM), ('deque', 'titan', '', SIM), ('deque', 'elia', '', FALTA), ('deque', 'lulinet', '', FALTA), ('deque', 'laulinet', '', FALTA), ('deque', 'argus', '', SIM),
+  ('fala', 'cerebro', '', SIM), ('cerebro', 'deque', '', SIM), ('cerebro', 'anota', '', SIM), ('deque', 'semp', '', SIM), ('deque', 'titan', '', SIM), ('deque', 'elia', '', SIM), ('deque', 'lulinet', '', FALTA), ('deque', 'laulinet', '', FALTA), ('deque', 'argus', '', SIM),
   ('semp', 'titan', 'a campanha', SIM), ('titan', 'semp', 'margem, estoque e câmbio', SIM), ('titan', 'lulinet', 'preços, cupons e regras', FALTA), ('lulinet', 'semp', 'o que procuram, sem nomes', FALTA), ('laulinet', 'lulinet', 'o grau e o formato', FALTA), ('laulinet', 'titan', 'os graus mais pedidos', FALTA), ('titan', 'laulinet', 'os graus em estoque', FALTA), ('laulinet', 'semp', 'só totais, sem nomes', FALTA), ('semp', 'dono', '', SIM), ('titan', 'dono', '', SIM),
  ], (), ('os seis conversam pela Central, e o senhor vê tudo  ·  nunca um dado de saúde com o nome da pessoa',))
 
@@ -954,32 +954,32 @@ LAULINET = dentro('LAULINET · só presbiopia (no site, a Lana)', ['1', '2', '3'
 
 ELIA = dentro('ELIA · a professora da Bíblia, só do senhor', ['1', '2', '3', '4', '5', '6'], {
   'hora': (0, '1', OURO, 'A HORA MARCADA', ('a que o senhor escolheu: o celular avisa',), 'nuvem', {'falta': True, 'comeco': True, 'h': 66}),
-  'pagina': (1, '1', OURO, 'A PÁGINA DELA', ('o versículo de hoje, onde paramos', 'e o seu caderno'), 'central', {'falta': True}),
-  'ler': (2, '1', OURO, '1 · LER', ('o trecho, com a voz dela', '(até a voz nascer, o senhor lê)'), 'voz', {'falta': True}),
-  'biblia': (3, '1', VERDE, '▤ A BÍBLIA INTEIRA', ('66 livros, palavra por palavra:', 'a Bíblia Livre, no projeto'), '', {'comeco': True, 'onde': 'robos/elia/biblia'}),
-  'caderno': (0, '2', OURO, 'O SEU CADERNO', ('o que o senhor entendeu, com as', 'suas palavras: só na sua conta'), 'casas', {'falta': True, 'fim': True}),
-  'conversar': (1, '2', OURO, '3 · CONVERSAR', ('UMA pergunta: o senhor responde,', 'ela corrige com carinho'), 'conversa', {'falta': True}),
-  'entender': (2, '2', OURO, '2 · ENTENDER', ('quem fala · o que acontecia ·', 'o que ele quer dizer'), '', {'falta': True}),
-  'aulas': (3, '2', OURO, '▤ AS SUAS AULAS', ('escritas antes pelo professor e', 'conferidas: a próxima já espera'), '', {'falta': True, 'comeco': True}),
+  'pagina': (1, '1', OURO, 'A PÁGINA DELA', ('Stella › Elia: o versículo de hoje,', 'onde paramos e o seu caderno'), 'central', {}),
+  'ler': (2, '1', OURO, '1 · LER', ('o trecho de hoje: tocar num versículo', 'pede a explicação dele'), '', {}),
+  'biblia': (3, '1', VERDE, '▤ A BÍBLIA INTEIRA', ('66 livros, palavra por palavra: a Bíblia', 'Livre e, em espanhol, a Reina-Valera'), '', {'comeco': True, 'onde': 'robos/elia/biblia'}),
+  'caderno': (0, '2', OURO, 'O SEU CADERNO', ('o que o senhor entendeu, com as', 'suas palavras: só na sua conta'), 'casas', {'fim': True}),
+  'conversar': (1, '2', OURO, '3 · CONVERSAR', ('UMA pergunta: o senhor responde,', 'ela corrige com carinho'), 'conversa', {}),
+  'entender': (2, '2', OURO, '2 · ENTENDER', ('quem fala · o que acontecia ·', 'o que ele quer dizer'), '', {}),
+  'aulas': (3, '2', OURO, '▤ AS SUAS AULAS', ('nove prontas, de Romanos 1 a 5,', 'conferidas uma por uma'), '', {'comeco': True, 'onde': 'robos/elia/aulas'}),
   'dono': (0, '3', OURO, '◉ O DONO FALA COM ELA', ('no meio da aula ou no chat',), 'conversa', {'comeco': True, 'h': 66}),
   'quem': (1, '3', VERDE, 'é o senhor?', (), 'privado', SE),
   'outro': (2, '3', CINZA, 'NÃO É COM ELA', ('ela é só do senhor',), '', {'fim': True, 'h': 66}),
   'cinquenta': (3, '3', CIANO, 'O QUE A STELLA ESTUDA', ('50 aulas da Bíblia: os livros, o mapa,', 'as palavras da fé, o contexto'), 'escola', {'comeco': True}),
-  'loja': (0, '4', CINZA, 'COISA DA LOJA', ('ela chama o colega certo',), 'robos', {'falta': True, 'fim': True, 'h': 66}),
+  'loja': (0, '4', CINZA, 'COISA DA LOJA', ('ela diz com quem é',), 'robos', {'fim': True, 'h': 66}),
   'que': (1, '4', OURO, 'o que o senhor quer?', ('o Intelecto lê a frase',), 'intelecto', dict(SE, w=270)),
-  'procura': (2, '4', CIANO, 'UMA DÚVIDA: ELA PROCURA', ('o versículo, o que vem antes e depois,', 'o mapa dos 1.189 capítulos'), 'fonte', {'falta': True}),
-  'cabeca': (3, '4', ROXO, 'NÃO SABE EXPLICAR?', ('a cabeça pensa, com o mesmo', 'trecho na mão'), 'cabeca', {'falta': True}),
-  'coracao': (1, '5', OURO, 'UM DIA DIFÍCIL: ELA OUVE', ('uma palavra de carinho, um versículo só;', 'na dor grande, chamar alguém de perto'), '', {'falta': True}),
-  'trava': (2, '5', VERDE, '⛨ A TRAVA DO VERSÍCULO', ('ela só diz o endereço: quem põe o texto', 'é o programa. Não existe? Não sai'), 'privado', {'falta': True}),
-  'ficha': (0, '6', CINZA, 'A FICHA DELA', ('escrever com o senhor: como fala,', 'o que diz e o que nunca diz'), '', {'falta': True, 'comeco': True}),
-  'jeitos': (1, '6', OURO, 'AS IGREJAS LEEM DIFERENTE?', ('conta os dois lados,', 'e não empurra nenhum'), '', {'falta': True}),
-  'fala': (2, '6', OURO, 'A FALA DELA', ('simples e calma, com o versículo', 'num cartão: endereço e tradução'), 'saida', {'falta': True, 'fim': True}),
+  'procura': (2, '4', CIANO, 'UMA DÚVIDA: ELA PROCURA', ('o versículo, o que vem antes e depois,', 'o mapa dos 1.189 capítulos'), 'fonte', {'onde': 'cerebro/fonte/biblia.py'}),
+  'cabeca': (3, '4', ROXO, 'NÃO SABE EXPLICAR?', ('a cabeça pensa, com o mesmo', 'trecho na mão'), 'cabeca', {}),
+  'coracao': (1, '5', OURO, 'UM DIA DIFÍCIL: ELA OUVE', ('uma palavra de carinho, um versículo só;', 'na dor grande, chamar alguém de perto'), '', {}),
+  'trava': (2, '5', VERDE, '⛨ A TRAVA DO VERSÍCULO', ('ela só diz o endereço: quem põe o texto', 'é o programa. Não existe? Não sai'), 'privado', {}),
+  'ficha': (0, '6', CINZA, 'A FICHA DELA', ('já vale: como fala, o que nunca faz.', 'Falta o senhor ler e mudar o que quiser'), '', {'falta': True, 'comeco': True}),
+  'jeitos': (1, '6', OURO, 'AS IGREJAS LEEM DIFERENTE?', ('conta os dois lados,', 'e não empurra nenhum'), '', {}),
+  'fala': (2, '6', OURO, 'A FALA DELA', ('simples e calma, com o versículo', 'num cartão: endereço e tradução'), 'saida', {'fim': True}),
   'voz': (3, '6', OURO, 'A VOZ DELA', ('a última parte: depois do ouvido', 'e do sistema de voz'), 'voz', {'falta': True, 'comeco': True}),
  }, [
-  ('hora', 'pagina', '', FALTA), ('pagina', 'ler', '', FALTA), ('biblia', 'ler', '', FALTA), ('ler', 'entender', '', FALTA), ('aulas', 'entender', '', FALTA), ('entender', 'conversar', '', FALTA), ('conversar', 'caderno', '', FALTA),
-  ('conversar', 'quem', 'e pode perguntar', FALTA), ('dono', 'quem', '', FALTA), ('quem', 'outro', 'não', FALTA), ('quem', 'que', 'sim', FALTA), ('que', 'loja', '', FALTA), ('que', 'procura', '', FALTA), ('que', 'coracao', '', FALTA), ('cinquenta', 'procura', '', FALTA),
-  ('procura', 'cabeca', '', FALTA), ('procura', 'trava', '', FALTA), ('cabeca', 'trava', '', FALTA), ('coracao', 'trava', '', FALTA), ('trava', 'fala', '', FALTA), ('ficha', 'jeitos', '', FALTA), ('jeitos', 'fala', '', FALTA), ('voz', 'fala', '', FALTA),
- ])
+  ('hora', 'pagina', '', FALTA), ('pagina', 'ler', '', SIM), ('biblia', 'ler', '', SIM), ('ler', 'entender', '', SIM), ('aulas', 'entender', '', SIM), ('entender', 'conversar', '', SIM), ('conversar', 'caderno', '', SIM),
+  ('conversar', 'quem', 'e pode perguntar', SIM), ('dono', 'quem', '', SIM), ('quem', 'outro', 'não', SIM), ('quem', 'que', 'sim', SIM), ('que', 'loja', '', SIM), ('que', 'procura', '', SIM), ('que', 'coracao', '', SIM), ('cinquenta', 'procura', '', SIM),
+  ('procura', 'cabeca', '', SIM), ('procura', 'trava', '', SIM), ('cabeca', 'trava', '', SIM), ('coracao', 'trava', '', SIM), ('trava', 'fala', '', SIM), ('ficha', 'jeitos', '', SIM), ('jeitos', 'fala', '', SIM), ('voz', 'fala', '', FALTA),
+ ], ficha=('elia', '680c63c0'))
 
 ARGUS_FICHA = dentro('ARGUS · como ele fala', ['1', '2', '3', '4', '5'], {
   'fala': (0, '1', OURO, 'ALGUÉM FALA COM ELE', (), 'conversa', {'comeco': True, 'h': 58}),
@@ -1358,8 +1358,8 @@ QUADROS.update(desejo=DESEJO)
 # PARA "O QUE AINDA FALTA" (circuito_gera.falta): de que parte é cada quadro · a peça que repete outra não conta duas vezes · a que espera uma palavra do senhor vai marcada
 GRUPOS = (('A CONVERSA', ('unico', 'conversa', 'mesa', 'intelecto', 'memoria', 'saida', 'motores', 'custo', 'cabeca', 'bateria', 'comofez', 'fonte', 'guardar')), ('A ESCOLA', ('escola', 'estuda', 'sabe', 'boletim', 'treino', 'placa')), ('A VOZ, O OUVIDO, A VISÃO', ('ouvido', 'voz', 'estudio', 'visao')),
           ('O PC, A NUVEM E O APP', ('plantao', 'nuvem', 'central', 'corpo', 'argus', 'porta', 'erros', 'claudinho', 'casas', 'privado', 'mudar')), ('OS CLIENTES E OS ROBÔS', ('clientes', 'robos', 'semp', 'titan', 'lulinet', 'laulinet', 'elia', 'argus_ficha')), ('A VIDA DELA', ('quem', 'figura', 'vontade', 'desejo')))
-JA_DITO = {'escola': ('cliente',), 'intelecto': ('elaborada', 'limites'), 'saida': ('voz',), 'casas': ('le',), 'robos': ('elia', 'lulinet', 'laulinet'), 'clientes': ('lulinet', 'laulinet', 'demorou', 'motor', 'zap', 'aprende'),
+JA_DITO = {'escola': ('cliente',), 'intelecto': ('elaborada', 'limites'), 'saida': ('voz',), 'casas': ('le',), 'robos': ('lulinet', 'laulinet'), 'clientes': ('lulinet', 'laulinet', 'demorou', 'motor', 'zap', 'aprende'),
            'desejo': ('constroi', 'lista', 'usa'), 'semp': ('procuram',), 'elia': ('voz',), 'sabe': ('pausado', 'esperam'), 'placa': ('treino',), 'treino': ('responde', 'corrige', 'divide', 'melhor', 'semlivro', 'para'),
            'mudar': ('quer', 'pedido', 'le', 'digital', 'nada', 'igual', 'recusa', 'aplica', 'registro', 'desfaz')}
-DECIDE = {'memoria': ('p6',), 'corpo': ('proprio', 'semcerca'), 'ouvido': ('boazinha',), 'nuvem': ('fraca',), 'central': ('caixa', 'oficial'), 'clientes': ('pergunta',), 'elia': ('ficha',), 'figura': ('rezando',),
+DECIDE = {'memoria': ('p6',), 'corpo': ('proprio', 'semcerca'), 'ouvido': ('boazinha',), 'nuvem': ('fraca',), 'central': ('caixa', 'oficial'), 'clientes': ('pergunta',), 'elia': ('ficha', 'hora'), 'figura': ('rezando',),
           'estuda': ('pausado', 'esperam'), 'intelecto': ('ideia',), 'mudar': ('ligar',)}
