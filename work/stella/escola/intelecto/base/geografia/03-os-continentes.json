@@ -1,0 +1,433 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "os continentes e os seus países",
+ "livro": "OS CONTINENTES\nContinente é uma grande porção de terra, com muitos países. Aqui a América vai dividida em duas partes.\n- AMÉRICA DO SUL: doze países: Brasil, Paraguai, Argentina, Uruguai, Chile, Bolívia, Peru, Equador, Colômbia, Venezuela, Guiana e Suriname.\n- AMÉRICA DO NORTE E CENTRAL: Canadá, Estados Unidos e México; a faixa estreita que vai da Guatemala ao Panamá (com Honduras, El Salvador, Nicarágua e Costa Rica); e as ilhas do Caribe, como Cuba, Jamaica e República Dominicana.\n- EUROPA: Portugal, Espanha, França, Itália, Alemanha, Suíça, Grécia, Polônia, Irlanda, e os do norte frio: Noruega, Suécia, Finlândia.\n- ÁFRICA: no norte, Marrocos, Argélia, Egito; no oeste, Senegal, Gana, Nigéria, Cabo Verde; no leste, Quênia, Etiópia; no sul, Angola, Moçambique, África do Sul.\n- ÁSIA: a maior e a de mais gente: China, Índia, Japão, Coreia do Sul, Tailândia, Vietnã, Indonésia, Filipinas, Paquistão, Líbano, Arábia Saudita.\n- OCEANIA: Austrália, Nova Zelândia, Papua-Nova Guiné e muitas ilhas do Pacífico: Fiji, Samoa, Tonga, Vanuatu, Kiribati, Tuvalu, Micronésia, Ilhas Salomão.\nCOMO NÃO ERRAR\n- A língua não diz o continente: fala-se português em Angola (África) e em Portugal (Europa).\n- México é da América do Norte. Panamá é Central, vizinho da Colômbia, que é do Sul.\n- Guiana e Suriname são da América do Sul.",
+ "pedido": "Em que continente fica este país?\nEm \"continente\": escreva UMA destas opções, igual está aqui: América do Sul · América do Norte e Central · Europa · África · Ásia · Oceania.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "continente",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "continente": {
+    "type": "string",
+    "enum": [
+     "América do Sul",
+     "América do Norte e Central",
+     "Europa",
+     "África",
+     "Ásia",
+     "Oceania"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A Micronésia",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "A Grécia",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "A Espanha",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "La Argentina",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "Angola",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "Polonia",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "A Irlanda",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "O Canadá",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A Austrália",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "Portugal",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "Fiji",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "Tonga",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "A Etiópia",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "Indonesia",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "Samoa",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "Vanuatu",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "O Uruguai",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "A Arábia Saudita",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "El Senegal",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "La República Dominicana",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A Noruega",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "A Nicarágua",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "Honduras",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A Costa Rica",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "O Paquistão",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "A Tailândia",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "A Nigéria",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "A Guiana",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "Corea del Sur",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "O Suriname",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "Cabo Verde",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "Sudáfrica",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "A Colômbia",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "O Japão",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "Panamá",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "Papúa Nueva Guinea",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "A Alemanha",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "O Marrocos",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "El Perú",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "O Vietnã",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "O Equador",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "A Guatemala",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A Jamaica",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A Suécia",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "O Quênia",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "Gana",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "El Líbano",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "Cuba",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A Nova Zelândia",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "O Chile",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "As Filipinas",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "Tuvalu",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "Moçambique",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "El Paraguay",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "Kiribati",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "A China",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "Los Estados Unidos",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  },
+  {
+   "frase": "A França",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "As Ilhas Salomão",
+   "gabarito": {
+    "continente": "Oceania"
+   }
+  },
+  {
+   "frase": "A Itália",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "A Índia",
+   "gabarito": {
+    "continente": "Ásia"
+   }
+  },
+  {
+   "frase": "La Suiza",
+   "gabarito": {
+    "continente": "Europa"
+   }
+  },
+  {
+   "frase": "Venezuela",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "A Bolívia",
+   "gabarito": {
+    "continente": "América do Sul"
+   }
+  },
+  {
+   "frase": "A Argélia",
+   "gabarito": {
+    "continente": "África"
+   }
+  },
+  {
+   "frase": "O México",
+   "gabarito": {
+    "continente": "América do Norte e Central"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 483
+}
