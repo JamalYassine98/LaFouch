@@ -1,0 +1,426 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os quatro evangelhos e Atos",
+ "livro": "OS QUATRO EVANGELHOS E ATOS\nEvangelho quer dizer boa notícia. Quatro livros contam a vida de Jesus, cada um do seu jeito. Atos continua a história. Os nomes dos autores vêm da tradição antiga da igreja.\n- MATEUS: escreve para quem conhecia o Antigo Testamento: \"para que se cumprisse\". Começa com a lista dos antepassados. Só ele conta os magos do Oriente, a fuga para o Egito e a guarda do sepulcro. Traz o Sermão do Monte inteiro (capítulos 5 a 7) e termina com \"ide, fazei discípulos\". Só nele: as dez virgens, os trabalhadores da vinha, as ovelhas separadas dos bodes, o sonho da mulher de Pilatos, os guardas pagos para mentir sobre o corpo.\n- MARCOS: o mais curto e o mais rápido: \"logo\", \"imediatamente\". Mostra mais o que Jesus fez do que o que disse. Começa já com João Batista, sem contar o nascimento. A tradição diz que ele escreveu o que ouviu de Pedro. Tem dezesseis capítulos. Só nele: a semente que cresce sozinha, o cego de Betsaida curado aos poucos, Tiago e João chamados de filhos do trovão.\n- LUCAS: médico e companheiro de Paulo; investigou tudo com cuidado. Conta o anjo que fala com Maria, os pastores e a manjedoura. Dá atenção aos pobres, às mulheres e aos de fora. Só nele: o bom samaritano, o filho que voltou para casa, Zaqueu, os dois no caminho de Emaús. Só nele também: Jesus aos doze anos, no templo.\n- JOÃO: diferente dos outros três. Começa com \"no princípio era a Palavra\". Conta poucos sinais e longas conversas: Nicodemos, a samaritana. Só nele: a água virada vinho em Caná, Lázaro, Jesus lavando os pés, \"eu sou o caminho\". Escreveu \"para que creiais\". Também nele: Deus amou o mundo; a mulher apanhada em adultério; o cego que se lava em Siloé; Tomé.\n- ATOS: a segunda obra de Lucas. Jesus sobe ao céu; o Espírito Santo vem em Pentecostes; a igreja nasce em Jerusalém. Estêvão é morto. Saulo encontra Jesus no caminho de Damasco e vira o apóstolo Paulo. As viagens dele levam a notícia até Roma. Também nele: Matias no lugar de Judas; Ananias e Safira; Cornélio; Lídia; Êutico, que dormiu e caiu da janela.\nCOMO NÃO ERRAR: os magos estão em Mateus; os pastores e a manjedoura, em Lucas. Lucas escreveu dois livros: Lucas e Atos.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Mateus · Marcos · Lucas · João · Atos.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Mateus",
+     "Marcos",
+     "Lucas",
+     "João",
+     "Atos"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Estou procurando a parábola do bom samaritano. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Pedro andando sobre a água?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a parábola do servo que não perdoou?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Em que livro está a parábola das dez virgens?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o surdo e gago curado com \"Efatá\"?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Em que livro está o filho que gastou tudo e voltou para casa?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Lázaro saindo do sepulcro?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Lídia, a vendedora de púrpura?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Estou procurando um evangelho que começa com a lista dos antepassados desde Abraão. Em que livro abro?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"tu me amas?\", três vezes, a Pedro?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Estou procurando o centurião Cornélio. Em que livro abro?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Estou procurando a mulher apanhada em adultério. Em que livro abro?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Em que livro está o sonho da mulher de Pilatos?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Em que livro está Tomé que só creria se visse as marcas?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Em que livro está um evangelho de dezesseis capítulos?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a semente que cresce sozinha enquanto o homem dorme?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o ladrão na cruz que pediu \"lembra-te de mim\"?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o naufrágio de Paulo a caminho de Roma?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Estou procurando o menino Jesus aos doze anos no templo. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"para que se cumprisse o que foi dito pelo profeta\", repetido muitas vezes?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"no princípio era a Palavra\"?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Em que livro está Marta e Maria, uma servindo e a outra ouvindo?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o dia de Pentecostes?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Estou procurando o anjo Gabriel falando com Maria. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Sermão do Monte inteiro, em três capítulos?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o evangelho mais curto?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Em que livro está o cobrador de impostos que virou discípulo e deu nome a um evangelho?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Estou procurando os trabalhadores da vinha, contratados em horas diferentes. Em que livro abro?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Estou procurando a moeda perdida e a mulher que varre a casa. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Zaqueu subindo na árvore?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Estou procurando os soldados pagos para dizer que roubaram o corpo. Em que livro abro?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Estou procurando a escolha de Matias no lugar de Judas. Em que livro abro?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os dez leprosos, e só um voltou para agradecer?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o evangelho escrito por um médico?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Em que livro está a primeira parte de uma obra dirigida a Teófilo?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Estou procurando \"eu sou o caminho, a verdade, e a vida\". Em que livro abro?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Estou procurando a conversa de noite com Nicodemos. Em que livro abro?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Estou procurando a morte de Estêvão, apedrejado. Em que livro abro?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Em que livro está o cego de nascença que lavou os olhos em Siloé?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a fuga de José e Maria com o menino para o Egito?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Em que livro está Saulo caindo no caminho de Damasco?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a água transformada em vinho em Caná?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as ovelhas e os bodes separados no fim?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as viagens de Paulo?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os irmãos chamados de \"filhos do trovão\"?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Estou procurando o cego de Betsaida, curado em duas vezes. Em que livro abro?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Em que livro está o rapaz que caiu da janela durante a pregação?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Em que livro está Paulo e Silas cantando na prisão?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Jesus subindo ao céu diante dos discípulos, no começo de um livro?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Em que livro está a mulher samaritana no poço?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Estou procurando um evangelho que começa com João Batista, sem contar o nascimento. Em que livro abro?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Em que livro está o autor que, pela tradição, escreveu as lembranças de Pedro?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"Deus amou o mundo de tal maneira\"?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Jesus lavando os pés dos discípulos?",
+   "gabarito": {
+    "livro": "João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a visão de Pedro com o lençol cheio de animais?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Estou procurando Ananias e Safira. Em que livro abro?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Em que livro está os magos que seguiram a estrela?",
+   "gabarito": {
+    "livro": "Mateus"
+   }
+  },
+  {
+   "frase": "Em que livro está os dois discípulos no caminho de Emaús?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o evangelho que usa muito a palavra \"logo\" e corre de um fato para outro?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os pastores no campo na noite em que Jesus nasceu?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o jovem que fugiu nu, deixando o lençol?",
+   "gabarito": {
+    "livro": "Marcos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o discurso em Atenas sobre o Deus desconhecido?",
+   "gabarito": {
+    "livro": "Atos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o canto de Maria, \"minha alma engrandece ao Senhor\"?",
+   "gabarito": {
+    "livro": "Lucas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o bom pastor que dá a vida pelas ovelhas?",
+   "gabarito": {
+    "livro": "João"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 509,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
