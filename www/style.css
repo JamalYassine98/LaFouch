@@ -3488,7 +3488,14 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .stCam{display:block;position:relative;width:100%;margin-top:8px;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#05070d;container-type:inline-size}
 .stPalco{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;transform:scale(tan(atan2(100cqw,1280px)))}
 .stPalco video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
-.stPalco video:not(.on){visibility:hidden}
+.stPalco video:not(.on){visibility:hidden;z-index:-1;transition:visibility 0s .17s}
+/* ela vira o rosto: a cena nova aparece por cima da que ainda está à vista (escutando ⇄ a reação; as outras cenas trocam de uma vez) */
+.stPalco video.on:is([data-cena=escutando],[data-cena=entendeu],[data-cena=duvida]){animation:stVira .17s linear}
+@keyframes stVira{from{opacity:0}}
+/* o som que ela escuta, no painel */
+.stOnda{display:flex;align-items:center;gap:8px;height:150px}.stOnda i{width:9px;height:100%;border-radius:5px;background:currentColor;box-shadow:0 0 10px rgba(120,220,250,.8);transform:scaleY(.12);animation:stOnda 1.15s ease-in-out infinite}
+.stOnda.para i{animation:none;transform:scaleY(calc(var(--a) * .6))}
+@keyframes stOnda{0%,100%{transform:scaleY(.12)}50%{transform:scaleY(var(--a,.8))}}
 .stHolo{position:absolute;left:0;top:0;width:560px;height:300px;transform-origin:0 0;transform:matrix3d(1.330033,-0.037891,0.000000,0.000649,0.327806,1.211916,0.000000,0.000524,0.000000,0.000000,1.000000,0.000000,233.194992,135.220001,0.000000,1.000000);display:flex;flex-direction:column;justify-content:center;color:#a9e6ff;opacity:.94;text-shadow:0 0 6px rgba(120,210,255,.9),0 0 18px rgba(90,190,255,.55);font-weight:300;letter-spacing:.03em}
 .stHolo small{display:block;font-size:19px;opacity:.7;margin-bottom:6px}.stHolo i{font-style:normal;font-size:40px;line-height:48px;display:block}
 .stHolo .ok{color:#9af0c0;text-shadow:0 0 6px rgba(110,235,170,.9),0 0 18px rgba(80,220,150,.5)}.stHolo .mau{color:#f3d58a;text-shadow:0 0 6px rgba(240,205,130,.9),0 0 18px rgba(235,190,100,.5)}.stHolo small.ok,.stHolo small.mau{margin-top:16px}
