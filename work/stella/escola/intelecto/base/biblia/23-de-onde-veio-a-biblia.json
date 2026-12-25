@@ -1,0 +1,225 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. A história do texto foi conferida em 25/12/2026 em: Jornal da USP (os manuscritos do Mar Morto), BBC News Brasil e Sociedade Bíblica do Brasil (Almeida, 1681 e 1753), Bible Gateway e Christian History Institute (capítulos e versículos); o resto é conhecimento geral, sem fonte lida.",
+ "aula": "de onde veio a Bíblia, e como chegou até nós",
+ "livro": "DE ONDE VEIO A BÍBLIA, E COMO CHEGOU ATÉ NÓS\nNão caiu pronta do céu. Pastores, reis, pescadores, um médico e muitos outros a escreveram, ao longo de mais de mil anos, em três línguas. Quem crê diz: gente escreveu, e Deus guiou.\n- hebraico: a língua de quase todo o Antigo Testamento.\n- aramaico: língua parecida com o hebraico; partes de Daniel e de Esdras; Jesus a falava no dia a dia.\n- grego: a língua de todo o Novo Testamento, a que todo o império entendia.\n- latim: a língua da Vulgata, a tradução de Jerônimo, que a igreja do Ocidente usou por mil anos.\n- Septuaginta: a tradução do Antigo Testamento para o grego, feita por judeus antes de Jesus. O nome quer dizer setenta.\n- Vulgata: a tradução para o latim feita por Jerônimo, por volta do ano 400.\n- Jerônimo: o tradutor da Vulgata.\n- Mar Morto: perto dele, em Qumran, acharam em 1947 rolos com mais de dois mil anos, um deles de Isaías quase inteiro.\n- copistas: escreviam tudo à mão, letra por letra, antes da imprensa.\n- Gutenberg: imprimiu a Bíblia na Europa, por volta de 1455: o primeiro grande livro da imprensa dele.\n- Lutero: traduziu para o alemão, no século 16, para o povo ler.\n- Casiodoro de Reina: publicou a primeira Bíblia inteira em espanhol traduzida das línguas originais, em 1569; Cipriano de Valera a revisou em 1602. Daí o nome Reina-Valera.\n- João Ferreira de Almeida: traduziu para o português; o Novo Testamento saiu em 1681, e a Bíblia completa em 1753, depois da morte dele.\n- Estêvão Langton: dividiu a Bíblia em capítulos, no começo do século 13.\n- Robert Estienne: numerou os versículos do Novo Testamento em 1551, e os da Bíblia toda poucos anos depois.\n- cânon: a lista dos livros aceitos como Escritura.\n- apócrifos ou deuterocanônicos: os sete livros a mais da Bíblia católica (e alguns trechos). Os evangélicos dizem apócrifos; os católicos, deuterocanônicos.\n- tradução de palavra por palavra: segue de perto a frase original, como a Almeida e a Bíblia Livre.\n- tradução de sentido: diz a ideia com as palavras de hoje, como a Nova Tradução na Linguagem de Hoje. A NVI fica no meio dos dois jeitos.\n- papiro e pergaminho: de planta e de couro: nisso se escrevia, em rolos.\nPOR QUE AS BÍBLIAS SÃO DIFERENTES UMAS DAS OUTRAS? Porque são traduções. A mesma frase grega pode ser dita de vários jeitos em português. O sentido quase sempre é o mesmo. Uns poucos versículos (como o fim de Marcos 16) não estão nas cópias mais antigas: as Bíblias avisam numa nota.\nUMA CÓPIA DE CÓPIA MUDOU TUDO? Os rolos achados perto do Mar Morto são uns mil anos mais velhos do que as cópias hebraicas que se tinham, e o texto é quase o mesmo.",
+ "pedido": "A que isto se refere?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"o_que_e\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "o_que_e",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_e": {
+    "type": "string",
+    "enum": [
+     "hebraico",
+     "aramaico",
+     "grego",
+     "latim",
+     "Septuaginta",
+     "Vulgata",
+     "Jerônimo",
+     "Mar Morto",
+     "copistas",
+     "Gutenberg",
+     "Lutero",
+     "Casiodoro de Reina",
+     "João Ferreira de Almeida",
+     "Estêvão Langton",
+     "Robert Estienne",
+     "cânon",
+     "apócrifos ou deuterocanônicos",
+     "tradução de palavra por palavra",
+     "tradução de sentido",
+     "papiro e pergaminho"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quem dividiu a Bíblia em capítulos, no século 13?",
+   "gabarito": {
+    "o_que_e": "Estêvão Langton"
+   }
+  },
+  {
+   "frase": "Perto de onde um pastor achou, em 1947, rolos da Bíblia com mais de dois mil anos?",
+   "gabarito": {
+    "o_que_e": "Mar Morto"
+   }
+  },
+  {
+   "frase": "Que impressor numerou os versículos, em 1551?",
+   "gabarito": {
+    "o_que_e": "Robert Estienne"
+   }
+  },
+  {
+   "frase": "Quem traduziu a Bíblia para o português, com o Novo Testamento em 1681?",
+   "gabarito": {
+    "o_que_e": "João Ferreira de Almeida"
+   }
+  },
+  {
+   "frase": "Quem imprimiu a Bíblia por volta de 1455?",
+   "gabarito": {
+    "o_que_e": "Gutenberg"
+   }
+  },
+  {
+   "frase": "Em que língua estão partes de Daniel e de Esdras?",
+   "gabarito": {
+    "o_que_e": "aramaico"
+   }
+  },
+  {
+   "frase": "Que nome se dá à lista dos livros aceitos na Bíblia?",
+   "gabarito": {
+    "o_que_e": "cânon"
+   }
+  },
+  {
+   "frase": "Em que materiais se escreviam os rolos?",
+   "gabarito": {
+    "o_que_e": "papiro e pergaminho"
+   }
+  },
+  {
+   "frase": "Quem é o Reina do nome Reina-Valera?",
+   "gabarito": {
+    "o_que_e": "Casiodoro de Reina"
+   }
+  },
+  {
+   "frase": "Em que língua está a Vulgata?",
+   "gabarito": {
+    "o_que_e": "latim"
+   }
+  },
+  {
+   "frase": "Como se chamam os livros que a Bíblia católica tem a mais?",
+   "gabarito": {
+    "o_que_e": "apócrifos ou deuterocanônicos"
+   }
+  },
+  {
+   "frase": "Dizer a ideia com as palavras de hoje, sem seguir a ordem da frase original. Que jeito de traduzir é?",
+   "gabarito": {
+    "o_que_e": "tradução de sentido"
+   }
+  },
+  {
+   "frase": "Quem copiava a Bíblia à mão, letra por letra, antes da imprensa?",
+   "gabarito": {
+    "o_que_e": "copistas"
+   }
+  },
+  {
+   "frase": "Em que língua foi escrito o Novo Testamento?",
+   "gabarito": {
+    "o_que_e": "grego"
+   }
+  },
+  {
+   "frase": "De quem é a Bíblia em espanhol de 1569, depois revisada por Valera?",
+   "gabarito": {
+    "o_que_e": "Casiodoro de Reina"
+   }
+  },
+  {
+   "frase": "Quem traduziu a Bíblia para o latim por volta do ano 400?",
+   "gabarito": {
+    "o_que_e": "Jerônimo"
+   }
+  },
+  {
+   "frase": "Onde ficam as cavernas de Qumran?",
+   "gabarito": {
+    "o_que_e": "Mar Morto"
+   }
+  },
+  {
+   "frase": "Que nome de tradução quer dizer setenta?",
+   "gabarito": {
+    "o_que_e": "Septuaginta"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Que tradução do Antigo para o grego já existia antes de Jesus?",
+   "gabarito": {
+    "o_que_e": "Septuaginta"
+   }
+  },
+  {
+   "frase": "Em que língua Paulo escreveu as cartas?",
+   "gabarito": {
+    "o_que_e": "grego"
+   }
+  },
+  {
+   "frase": "De quem é o nome Almeida das Bíblias em português?",
+   "gabarito": {
+    "o_que_e": "João Ferreira de Almeida"
+   }
+  },
+  {
+   "frase": "Quem traduziu a Bíblia para o alemão, para o povo ler?",
+   "gabarito": {
+    "o_que_e": "Lutero"
+   }
+  },
+  {
+   "frase": "A Almeida e a Bíblia Livre seguem de perto a frase original. Que jeito de traduzir é?",
+   "gabarito": {
+    "o_que_e": "tradução de palavra por palavra"
+   }
+  },
+  {
+   "frase": "Que língua Jesus falava em casa?",
+   "gabarito": {
+    "o_que_e": "aramaico"
+   }
+  },
+  {
+   "frase": "Que tradução Jerônimo fez?",
+   "gabarito": {
+    "o_que_e": "Vulgata"
+   }
+  },
+  {
+   "frase": "Em que língua foi escrito quase todo o Antigo Testamento?",
+   "gabarito": {
+    "o_que_e": "hebraico"
+   }
+  },
+  {
+   "frase": "Em que língua Moisés e Davi escreviam?",
+   "gabarito": {
+    "o_que_e": "hebraico"
+   }
+  },
+  {
+   "frase": "Que Bíblia em latim foi usada por mil anos?",
+   "gabarito": {
+    "o_que_e": "Vulgata"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 529,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
