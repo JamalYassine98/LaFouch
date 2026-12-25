@@ -1,0 +1,27 @@
+--- src/familias/stella-agora.js	2026-12-24 20:39:57.068818327 -0300
++++ /tmp/esc/src/familias/stella-agora.js	2026-12-24 21:53:58.799013776 -0300
+@@ -13,7 +13,7 @@
+   // S.stella = {pc: null (sem notícia) | true | false, notas, indice, pags, ver, ix, mao, fora, material (stella-caderno.js), estudo: {aula, nome, faz, rodada, antes, total, feitas, certas, fase, pags: as páginas, ix: a que ela escreve, letras, t0}}
+   // (as famílias carregam antes do estado S e das tabelas: o que liga e desliga nasce no DOMContentLoaded)
+   var ST_FAZ = { aula: ['anotando', 'anotando a aula'], correcao: ['olhando', 'lendo a correção'], prova: ['anotando', 'fazendo a prova'], treino: ['anotando', 'treinando'],
+-    recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'] };   // o que ela faz → [a cena, a frase]
++    recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'], ouvir: ['escutando', 'escutando'] };   // o que ela faz → [a cena, a frase]
+   var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
+   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
+@@ -29,6 +29,7 @@
+     if (cena === 'dormindo') return '';   // o PC desligado: o painel apagado
+     if (!stFaz(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
+     var fim = u.pronta && e.letras >= u.e.length + u.r.length, k = u.c ? 'ok' : 'mau';   // o quadro: a pergunta e o que ela fez; o que ela escreve mora no caderno (stella-caderno.js)
++    if (cena === 'escutando' && !fim) return '<span class="stHolo"><small>' + esc(u.p) + '</small><span class="stOnda">' + Array.from({length:27},function(_,k){return '<i style="--a:'+(.25+.7*Math.abs(Math.sin(k*1.7)*Math.cos(k*.45))).toFixed(2)+';animation-delay:-'+(k*37%115/100).toFixed(2)+'s"></i>';}).join('') + '</span></span>';   // ela escuta: o painel mostra o som; o que ela ouviu aparece quando ela responde
+     return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.f) + '</i>' +
+       (fim ? '<small class="' + k + '">' + (u.fez ? 'O que ela fez' : 'Ela respondeu') + '</small><i class="r ' + k + '">' + esc(u.fez || (u.c ? 'certo' : 'errou')) + (u.c ? ' ✓' : '') + '</i>' : '') + '</span>';
+   }
+--- www/style.css	2026-12-24 20:08:54.946235018 -0300
++++ /tmp/esc/www/style.css	2026-12-24 21:53:58.781350462 -0300
+@@ -3537,3 +3537,5 @@
+ .cdMat h2{font-size:22px;line-height:28px;margin:16px 0 8px}.cdMat p{margin:0;font-size:15px;line-height:22px;color:var(--mute)}
+ .cdMat h3{font-size:17px;line-height:24px;margin:24px 0 4px}.cdMat p+p{margin-top:8px}.cdRg{display:flex;gap:16px;padding-top:16px}.cdRg i{flex:none;width:20px;font-style:normal;font-size:20px;line-height:24px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}.cdRg b{display:block;font-size:16px;line-height:24px}
+ .stCtl>.hint+.stCtlX{margin-top:16px}.cdMat .cdMt{margin-top:16px}.cdMat .hint{margin-top:16px}.cdMat .go{margin-top:16px}
++.stOnda{display:flex;align-items:center;gap:8px;height:150px}.stOnda i{width:9px;height:100%;border-radius:5px;background:currentColor;box-shadow:0 0 10px rgba(120,220,250,.8);transform:scaleY(.12);animation:stOnda 1.15s ease-in-out infinite}
++@keyframes stOnda{0%,100%{transform:scaleY(.12)}50%{transform:scaleY(var(--a,.8))}}

@@ -1,0 +1,7 @@
+# A STELLA ESCUTANDO — a cena das matérias de ouvir (dono 24/12/2026 21:42: "o que podemos fazer é um esboço dela escutando que ficaria tão linda")
+ESBOÇO, esperando o dono. Nada no app.
+- `1-hoje-e-proposta.jpg`: a Central Stella de verdade (v788) com a matéria "Ouvir gente", hoje × proposta. `escutando.mp4`: a cena em movimento leve (cena.py). `cena-escutando.jpg`: a pintura.
+- A pintura: Google Flow (Nano Banana 3, 2k, 0 crédito, conta jamalaliyassine98, projeto Create Image), a partir de `stella-pecas/desenhos/original-anotando.png`: o mesmo quarto, câmera, traço, aro de seis luzes, roupa e tamanho; muda só o que ela faz. Escolhida a 2ª de duas.
+- FUNDAMENTO: a cena é sempre o que ela faz de verdade (dono 16/12 e 17/12) → escutando, não escrevendo · o fone se lê mesmo no tamanho do celular · olhos fechados e a mão no fone = atenção ao som · o som sai da caixinha e anda até ela, a luz do fone responde · no painel, a onda do som no lugar do texto: a pergunta aqui é um áudio.
+- COMO FAZER (mudanca.patch): `ST_FAZ.ouvir = ['escutando', 'escutando']`, a onda no painel enquanto ela não respondeu, a cena `escutando.mp4` na pasta das outras; no PC, a linha `faz: ouvir` no MATERIA.txt das duas matérias (escola/voz/base) e 'ouvir' em aula_ao_vivo.FAZ. O caderno e o resto da tela não mudam.
+- SE APROVADO: o vídeo de verdade sai do Flow a partir desta pintura (custa créditos de vídeo; conferir o saldo antes), ou fica este movimento leve.

@@ -459,7 +459,7 @@ a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" fo
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a(f'<text x="40" y="{LY + 44}" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 24/12 21:5x</text>')
+a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 24/12 22:0x</text>')
 
 # POR DENTRO (dono 21/12 19:13–19:14: "o fluxograma ter um fluxograma dentro… tocar, como uma coisa tecnológica"): tocar numa caixa abre o
 # fluxograma dela, aqui mesmo (um lugar só). Cada passo = (o que acontece, onde mora no código, 'feito' | 'afazer'). Lido no código em 21/12.
@@ -554,10 +554,13 @@ DENTRO = {
   ('a foto do chat vai junto à cabeça', 'ponte_stella.baixa_foto', 'feito')]),
  'ouvido': ('OUVIDO — a sua voz', ROXO, [
   ('a sua fala entra pelo microfone, e hoje quem ouve é o celular', 'o app', 'feito'),
-  ('o ouvido da Stella: entende o que escutou, só gente', 'cerebro/ouvido', 'afazer'),
+  ('MATÉRIA DA ESCOLA (24/12): todo dia ela escuta gente que nunca ouviu, nas duas línguas, e diz a língua e as palavras. O que ouviu errado vira lição do Intelecto', 'escola/voz/estuda_voz.ouvir', 'feito', 'escola'),
+  ('o ouvido dela no lugar do do celular: entender o que o senhor fala', 'cerebro/ouvido', 'afazer'),
   ('os dois ouvidos: o Intelecto julga, a voz confere as palavras (17/12)', 'cerebro/ouvido', 'afazer')]),
  'voz': ('VOZ — como ela fala', VERDE, [
   ('monta a voz no processador do PC e confere as palavras ao gerar', 'cerebro/voz', 'feito'),
+  ('MATÉRIA DA ESCOLA (24/12): a entonação. Ela estuda gente de verdade, escolhe os professores e só fica com o que melhora a nota', 'escola/voz/estuda_voz.entonacao', 'feito', 'escola'),
+  ('o que passou da trava de 99% confere a gravação: soou no tom errado, grava de novo', 'intelecto/voz/aprendido.soou', 'feito'),
   ('cada frase vai com a etiqueta dela ao banco de falas, na nuvem', 'ponte_stella.etiquetas', 'feito'),
   ('a voz já soa humana, mas demora: desligada desde 17/12', 'cerebro/voz', 'afazer')]),
  'placa': ('▦ A PLACA — o que roda na placa de vídeo do PC', VERDE, [
@@ -638,6 +641,7 @@ DENTRO = {
   ('uma semana nova: o Titan fecha a conta do que ela gastou', 'ciclo: semana', 'feito'),
   ('um livro, uma ficha ou a colheita mudou: ela relê só o que mudou', 'ciclo: livros · catálogo · colheita', 'feito'),
   ('a folha encheu, ou o senhor mandou estudar', 'ciclo: folha', 'feito', 'escola'),
+  ('um dia novo ou material novo: a aula de voz e ouvido', 'ciclo: voz', 'feito', 'voz'),
   ('acabou o que tinha para fazer: o tempo é dela', 'ciclo: tempo livre', 'feito', 'vontade'),
   ('versão nova do app no Teste', 'ciclo: mapa vivo', 'feito', 'argus'),
   ('código novo', 'plantao.atualiza_argus', 'feito', 'plantao')]),
@@ -679,6 +683,7 @@ DENTRO = {
   ('o senhor também ensina corrigindo: "você entendeu errado" ensina que a frase não é daquela situação', 'aprende.ensina_gaveta', 'feito'),
   ('e o seu "bom" ensina a fazer', 'toque: o como fez', 'feito', 'comofez'),
   ('uma prova de cada vez: a que chega espera a outra acabar (24/12)', 'aula_ao_vivo.a_vez', 'feito'),
+  ('as matérias que ela ESCUTA: a entonação e ouvir gente (24/12)', 'toque: a voz', 'feito', 'voz'),
   ('o senhor vê tudo ao vivo', 'toque: onde o senhor a vê', 'feito', 'telas'),
   ('A CONVERSA DA ÓPTICA, a primeira escrita para o senhor: 38 situações na folha, esperando a prova', 'folha/2026-12-24ze', 'afazer'),
   ('A CONVERSA DAS OUTRAS AULAS: português, espanhol e o sentido das palavras', 'escola/intelecto/base', 'afazer'),
