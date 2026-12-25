@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Elia, inteira: a ficha, a Biblia, a conversa e o app | work/stella/robos/elia |
+| CLAUDINHO | a Elia: ja no Teste (v794); a conferencia da conversa dela no PC | work/stella/robos/elia |
 
 ## Fila
 
