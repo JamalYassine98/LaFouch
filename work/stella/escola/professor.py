@@ -91,6 +91,12 @@ def le(linhas, pensa=None, para=lambda: False):
 def _tipo(x): return x['novo'].get('tipo')
 
 
+def _vez(x):
+    """A ORDEM DA FOLHA: a prioridade que a linha já traz (estudo: a aula e a conversa que veio de uma aula = 1 · a colheita = 3); no empate, a conversa antes da
+    aula seguinte (24/12: o que a aula ensinou chega à conversa antes de abrir outra). As regras e as dúvidas, no fim: a prova de tudo delas é comprida."""
+    return _tipo(x) not in ('aula', 'frase'), x.get('prioridade') or 3, _tipo(x) == 'aula'
+
+
 def _junta(T, r):
     """a conta de uma volta somada à das outras: as aulas em fila, os números somados"""
     for k, v in (r or {}).items():
@@ -114,7 +120,7 @@ def estuda(para=lambda: False, log=print, pensa=None, prova=None):
     while True:
         F = [x for x in estudo.folha(lidas=False) if x['id'] not in viu | fez]
         if F:
-            r['repetidas'] += estudo.limpa(); F = sorted((x for x in estudo.folha(lidas=False) if x['id'] not in viu | fez), key=lambda x: _tipo(x) != 'aula')
+            r['repetidas'] += estudo.limpa(); F = sorted((x for x in estudo.folha(lidas=False) if x['id'] not in viu | fez), key=_vez)
             log('a folha: %d linhas esperam a leitura do professor' % len(F))
         if para(): return dict(r, fim='parou antes de ler tudo')
         if F:
@@ -122,8 +128,8 @@ def estuda(para=lambda: False, log=print, pensa=None, prova=None):
             if n is None: return dict(r, fim='parou enquanto o professor lia' if para() else 'o professor não respondeu: a folha espera')
             viu |= {x['id'] for x in F}; lidas = {x['id'] for x in estudo.folha(lidas=True)}
             r['servem'] += n[0]; r['nao_servem'] += n[1]; r.setdefault('recusou', []).extend(x['id'] for x in F if x['id'] not in lidas); log('o professor leu: %d servem, %d não servem' % n)
-        L = [x for x in estudo.folha(lidas=True) if x['id'] not in fez]
-        L = [x for x in L if _tipo(x) == 'aula'] or [x for x in L if _tipo(x) == 'frase'][:estudo.CHEIA] or ([] if F else L)   # as regras, no fim: a prova de tudo delas é comprida
+        L = sorted((x for x in estudo.folha(lidas=True) if x['id'] not in fez), key=_vez)
+        L = [x for x in L if _vez(x) == _vez(L[0])][:estudo.CHEIA] if L and not _vez(L[0])[0] else [] if F else L   # uma leva da vez de agora; só regras e dúvidas: depois de lida a folha toda
         if not L:
             if F: continue
             break

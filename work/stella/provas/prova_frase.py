@@ -41,4 +41,7 @@ estudo.poe_frases([ladra]); estudo.leu([estudo.folha()[0]['id']])
 rouba = lambda j, D, robo, quem: next((x for x in D if 'ladra' in x['assunto']), None) or next((x for x in D if 'falar-da-chuva' in x['assunto']), None)
 r = entrada.entrada(le=rouba, log=lambda t: None)
 caso('6 a nova que ROUBA a frase de uma ficha de hoje não entra', r['frases']['entram'] == 0 and 'era de' in str(estudo.folha()[0]['novo']['errou']), r)
+estudo.grava([]); arq = os.path.join(T, 'aula.json'); json.dump({'conversa': [horta]}, open(arq, 'w', encoding='utf-8')); _g, entrada.guarda_aula = entrada.guarda_aula, lambda n: '01-x'
+r = estudo.entra({'id': 'a', 'area': 'stella', 'novo': {'tipo': 'aula', 'materia': 'x', 'nome': 'x', 'arquivo': arq, 'de': 'stella'}}); entrada.guarda_aula = _g; F = estudo.folha()
+caso('7 a aula que passou: as situações de conversa dela vão para a folha, para a bibliotecária (24/12)', r['estado'] == 'feito' and len(F) == 1 and F[0]['novo']['tipo'] == 'frase' and F[0]['novo']['de'] == 'stella' and F[0]['para'] == 'todos', (r, F))
 print('\n'.join(casos)); print('prova_frase: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

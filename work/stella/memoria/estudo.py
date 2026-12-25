@@ -418,9 +418,12 @@ def entra(item, estado='provada'):
     estado = 'provada' (a escola provou) ou 'pendente' (a área não tem prova: o dono olha)."""
     import aprende, bibliotecaria
     novo = item['novo']
-    if novo.get('tipo') == 'aula':      # o material escolar: o lugar dele é a pasta da matéria na escola — é de lá que a conversa e as provas o leem
+    if novo.get('tipo') == 'aula':      # o material escolar: a aula mora na pasta da matéria (as provas e o caderno a leem ali) E o que ela ensina entra na
+        # MEMÓRIA pelo caminho do desenho do dono (24/12 21:05): as situações de conversa que a aula traz ("conversa", no formato da colheita — o que ele
+        # pergunta sobre o assunto e o que se responde) vão para a FOLHA e, passando na prova da frase, a bibliotecária as guarda. Até aqui a aula parava na pasta
         sys.path.insert(0, casa.escola()); import entrada
-        return {'estado': 'feito', 'onde_parou': 'na escola: %s' % entrada.guarda_aula(novo)}
+        onde = entrada.guarda_aula(novo); n = poe_frases([dict(x, prioridade=1) for x in json.load(open(novo['arquivo'], encoding='utf-8')).get('conversa') or []], de=novo.get('de') or 'stella')
+        return {'estado': 'feito', 'onde_parou': 'na escola: %s%s' % (onde, ' · %d situações de conversa na folha' % n if n else '')}
     if novo.get('tipo') == 'frase':     # a situação de conversa (uma; a escola entra com várias de uma vez: entra_frases)
         r = entra_frases([item])
         return {'estado': 'feito', 'onde_parou': 'na memória: %d jeitos, %d respostas colhidas (só como resposta pronta)' % (len(novo['colhido'].get('jeitos') or []), r['licoes'])}
@@ -459,7 +462,7 @@ def poe_frases(linhas, de='colheita'):
             i = 'frase-%d' % (zlib.crc32(('%s|%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('para'), x.get('situacao'))).encode()) % 10 ** 9)
             if i in tem: continue
             tem.add(i); F[:] = [y for y in F if y.get('id') != i]
-            F.append({'id': i, 'area': x['oficio'], 'pergunta': x.get('assunto') or x['situacao'], 'assunto': x.get('assunto') or '', 'tipo': 'frase', 'dificuldade': 'medio', 'prioridade': 3, 'de': de,
+            F.append({'id': i, 'area': x['oficio'], 'pergunta': x.get('assunto') or x['situacao'], 'assunto': x.get('assunto') or '', 'tipo': 'frase', 'dificuldade': 'medio', 'prioridade': x.get('prioridade') or 3, 'de': de,
                       'em_palavras': (x.get('assunto') or '').strip()[:120] or None, **{c: x.get(c) for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao')}, 'estado': 'folha', 'tentativas': 0,
                       'onde_parou': 'na folha: espera a escola', 'quando': time.time(), 'novo': {'tipo': 'frase', 'de': de, 'colhido': {'jeitos': x['jeitos'], 'respostas': x['respostas']}}}); n[0] += 1
         return F if n[0] else None
