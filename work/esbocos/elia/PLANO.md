@@ -7,7 +7,18 @@ parte entra no lugar que já existe. **Nenhuma linha do app nem do PC mudou aind
 - O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as 229 correções de tecla no LEIA.md dali).
 - As 50 aulas da Stella sobre a Bíblia, na folha dela desde 25/12 05:37: Conhecer a Bíblia (28) e O mapa da Bíblia (22: os 1.189 capítulos).
 - O esboço das telas, com a mudança montável (entra limpa na v793).
-- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e a primeira semana de aulas (`PRIMEIRA-SEMANA.md`).
+- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e a primeira semana de aulas (`PRIMEIRA-SEMANA.md`), juntos na página "As aulas da Elia" (`pagina.py`).
+
+## O que já estava decidido, e onde entra
+| Decidido | Entra |
+|---|---|
+| 29/11 · é IA, só do dono, para conversar; o versículo do dia no texto exato; o lembrete na hora dele; ela lembra o caminho dele, só na conta dele | 2, 6, 7 e 8 |
+| 29/11 · mulher; serena, acolhedora, inspira; voz feminina, calma e baixa; a cor é o ouro claro | 3, 6 e 9 |
+| 29/11 · as cenas dela: lendo (feita) · levanta os olhos para o dono · oração de olhos fechados · sorriso sereno ao ler o versículo · vira a página | 6: entra a de ler; as quatro que faltam se fazem com ele |
+| 07/12 · ela lê e ajuda a entender; ensina desde o começo; Bíblia de 66 livros, em português; onde as tradições leem diferente, avisa e não empurra nenhuma | 5, e a aula "Que carta é esta?" antes da primeira |
+| 08/12 · as duas línguas: a Almeida (a Bíblia Livre é ela, atualizada) e a Reina-Valera | 1 |
+| 11/12 · ela entra depois dos outros, do jeito dela | a página e a aula são só dela; a conversa é a de todos |
+| 25/12 · professora, e não só leitora; primeiro o ouvido, depois a voz, depois a voz dela | o esboço, e a ordem da parte 9 |
 
 ## As peças: o que já existe e o que muda
 | Para | Já existe | Muda |
@@ -41,16 +52,17 @@ escreveu, confere o sentido e se há mais de um jeito de ler. Romanos inteiro d�
 
 **6 · O app** (as telas aprovadas). `src/familias/elia.js` + o bloco dela no CSS. O texto vai com o app, um arquivo por livro, feito do `livre.txt` na montagem (uma cópia só para
 cuidar); abre sem internet depois da primeira vez. Onde ele está, a hora e o caderno ficam no estado do app, com o backup que já existe. Perdeu dias? Ela retoma, sem cobrar
-e sem contar sequência.
+e sem contar sequência. O retrato lendo já existe como cena (`identidade/videos/parado.mp4`).
 
-**7 · Ela nasce na conversa.** A lista de quem conversa deixa de ser "quem tem corpo" (`casa.CORPOS`, lida hoje por `casa.mesa`,
-`ponte_stella`, `conversa`, `aprende` e `entrada`): ela conversa e não tem mãos. A nuvem passa a aceitar `com: 'elia'` e o trecho aberto (`dados.trecho`), para "não entendi" no meio da aula saber de qual versículo se fala. Só com o carimbo do dono; para outra pessoa, ela não responde.
+**7 · Ela nasce na conversa.** A lista de quem conversa deixa de ser "quem tem corpo" (`casa.CORPOS`, lida hoje por `casa.mesa`, `ponte_stella`, `conversa`, `aprende` e
+`entrada`): ela conversa e não tem mãos. A nuvem passa a aceitar `com: 'elia'` e o trecho aberto (`dados.trecho`), para "não entendi" no meio da aula saber de qual versículo se
+fala. Só com o carimbo do dono; para outra pessoa, ela não responde.
 
 **8 · A hora.** Escolheu a hora, ou terminou a aula: o app deixa marcado UM aviso, o próximo (Cloud Tasks: o primeiro milhão por mês é grátis). Nada olha de tempo em tempo, e
 funciona com o PC desligado. Entre 22h e 8h chega sem som, como hoje: se a hora dele for antes das 8, esse aviso toca.
 
 **9 · A voz** (a ordem é do dono: as aulas do ouvido → o sistema de voz → a voz da Elia). Três vozes para ele ouvir às cegas, falando o mesmo versículo; escolhida uma, o PC grava
-as aulas prontas antes, e na hora ninguém espera.
+as aulas prontas antes, e na hora ninguém espera. E dá para ouvir um capítulo inteiro, como um audiolivro.
 
 **10 · A prova, juntos, no celular dele** (regra 18b): uma aula inteira, uma dúvida no meio, um versículo inventado de propósito, o aviso na hora marcada, o PC desligado.
 
