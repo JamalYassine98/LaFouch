@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a Elia: o esboço de como ela seria, e as aulas da Bíblia para a Stella (dono 25/12 04:53) | work/stella/escola/intelecto/base/biblia, work/esbocos/elia |
 
 ## Fila
 
