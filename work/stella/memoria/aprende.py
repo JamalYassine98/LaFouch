@@ -544,9 +544,12 @@ def mesa(pergunta, robo, quem, M=None):
 
 
 def _gemea(f, oficio, M=None):
-    """a ficha da MESMA situação (o nome, a língua, para quem) noutro ofício, ou None (a chave não leva o nome do robô: quem diz de quem é ela é o ofício)"""
-    g = (M or _mapa_fichas())['chave'].get(_chave(_nome_colhido(dict(f, area=oficio)))) if f.get('situacao') else None
-    return g if g and g.get('oficio') == oficio else None
+    """a ficha da MESMA situação (o nome e a língua) noutro ofício, ou None (a chave não leva o nome do robô: quem diz de quem é ela é o ofício). Para quem pode
+    mudar: a de todos serve a qualquer um ("quem é você?"), e a de quem é só do dono é para ele"""
+    C = (M or _mapa_fichas())['chave']
+    for p in dict.fromkeys((f.get('para'), 'dono', 'todos')) if f.get('situacao') else ():
+        g = C.get(_chave(_nome_colhido(dict(f, area=oficio, para=p))))
+        if g and g.get('oficio') == oficio: return g
 
 
 def a_dele(f, robo):
