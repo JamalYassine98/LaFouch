@@ -1,0 +1,431 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os preços são inventados para a aula; não são os da loja.",
+ "aula": "o desconto em porcentagem",
+ "livro": "O DESCONTO EM PORCENTAGEM\nPorcentagem é \"de cada cem\". 20% de desconto quer dizer: de cada 100, a pessoa deixa de pagar 20.\nPASSO 1, ACHE O DESCONTO: preço vezes a porcentagem, dividido por 100. 20% de 700 mil: 700 x 20 : 100 = 140 mil.\nUm atalho: 10% é o preço sem o último zero (10% de 700 é 70). 20% é duas vezes isso. 5% é a metade. 50% é a metade do preço. 25% é a metade da metade.\nPASSO 2, SÓ SE PERGUNTAREM O PREÇO FINAL: tire o desconto do preço. 700 - 140 = 560 mil.\nDUAS PERGUNTAS DIFERENTES:\n- \"Fica por quanto?\", \"quanto paga?\", \"¿en cuánto queda?\": é o PREÇO FINAL. Faça os dois passos.\n- \"Quanto economiza?\", \"de quanto é o desconto?\", \"¿cuánto me ahorro?\", \"é quanto 20% de 700?\": é SÓ O DESCONTO. Pare no passo 1.\nO ERRO COMUM: responder o desconto quando pediram o preço final. Releia a pergunta antes de escrever.\nA STELLA NUNCA DÁ DESCONTO por conta própria: ela faz a conta do desconto que o senhor já decidiu.",
+ "pedido": "Leia a pergunta e faça a conta.\nEm \"conta\": escreva a conta, curta.\nEm \"quanto\": só o número, em mil guaranis, sem a palavra mil.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "quanto",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quanto": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "de quanto é o desconto de 40% numa peça de 300 mil?",
+   "gabarito": {
+    "quanto": "120"
+   }
+  },
+  {
+   "frase": "com o cupom de 15% numa compra de 460 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "391"
+   }
+  },
+  {
+   "frase": "el lente de sol de 560 mil está con 30% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "392"
+   }
+  },
+  {
+   "frase": "uma peça de 1200 mil com 5% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "1140"
+   }
+  },
+  {
+   "frase": "el lente de sol de 420 mil está con 40% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "252"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 10% numa peça de 220 mil?",
+   "gabarito": {
+    "quanto": "22"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 50% en una compra de 360 mil?",
+   "gabarito": {
+    "quanto": "180"
+   }
+  },
+  {
+   "frase": "si cuesta 160 mil y tiene 20% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "128"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 25% de desconto em 940 mil?",
+   "gabarito": {
+    "quanto": "235"
+   }
+  },
+  {
+   "frase": "si cuesta 1260 mil y tiene 50% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "630"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 15% numa peça de 780 mil?",
+   "gabarito": {
+    "quanto": "117"
+   }
+  },
+  {
+   "frase": "uma peça de 180 mil com 20% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "144"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 10% de desconto em 660 mil?",
+   "gabarito": {
+    "quanto": "66"
+   }
+  },
+  {
+   "frase": "1020 mil menos 30%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "714"
+   }
+  },
+  {
+   "frase": "com o cupom de 10% numa compra de 960 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "864"
+   }
+  },
+  {
+   "frase": "uma peça de 1260 mil com 30% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "882"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 30% numa peça de 260 mil?",
+   "gabarito": {
+    "quanto": "78"
+   }
+  },
+  {
+   "frase": "480 mil menos 10%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "432"
+   }
+  },
+  {
+   "frase": "si cuesta 380 mil y tiene 15% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "323"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 5% de desconto em 200 mil?",
+   "gabarito": {
+    "quanto": "10"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 20% en una compra de 540 mil?",
+   "gabarito": {
+    "quanto": "108"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 10% numa peça de 1180 mil?",
+   "gabarito": {
+    "quanto": "118"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 15% en una compra de 400 mil?",
+   "gabarito": {
+    "quanto": "60"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 30% de desconto em 920 mil?",
+   "gabarito": {
+    "quanto": "276"
+   }
+  },
+  {
+   "frase": "uma peça de 540 mil com 50% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "270"
+   }
+  },
+  {
+   "frase": "com o cupom de 10% numa compra de 1020 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "918"
+   }
+  },
+  {
+   "frase": "uma peça de 780 mil com 10% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "702"
+   }
+  },
+  {
+   "frase": "el lente de sol de 1020 mil está con 20% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "816"
+   }
+  },
+  {
+   "frase": "si cuesta 1140 mil y tiene 20% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "912"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 50% de desconto em 120 mil?",
+   "gabarito": {
+    "quanto": "60"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 30% de desconto em 400 mil?",
+   "gabarito": {
+    "quanto": "120"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 10% en una compra de 1220 mil?",
+   "gabarito": {
+    "quanto": "122"
+   }
+  },
+  {
+   "frase": "com o cupom de 50% numa compra de 240 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "120"
+   }
+  },
+  {
+   "frase": "10% de 1220 mil é quanto?",
+   "gabarito": {
+    "quanto": "122"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 10% en una compra de 1020 mil?",
+   "gabarito": {
+    "quanto": "102"
+   }
+  },
+  {
+   "frase": "1140 mil menos 20%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "912"
+   }
+  },
+  {
+   "frase": "el lente de sol de 1080 mil está con 10% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "972"
+   }
+  },
+  {
+   "frase": "com o cupom de 15% numa compra de 820 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "697"
+   }
+  },
+  {
+   "frase": "340 mil menos 20%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "272"
+   }
+  },
+  {
+   "frase": "si cuesta 440 mil y tiene 50% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "220"
+   }
+  },
+  {
+   "frase": "si cuesta 200 mil y tiene 30% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "140"
+   }
+  },
+  {
+   "frase": "15% de 860 mil é quanto?",
+   "gabarito": {
+    "quanto": "129"
+   }
+  },
+  {
+   "frase": "1140 mil menos 40%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "684"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 5% numa peça de 700 mil?",
+   "gabarito": {
+    "quanto": "35"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "si cuesta 1220 mil y tiene 40% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "732"
+   }
+  },
+  {
+   "frase": "com o cupom de 15% numa compra de 1160 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "986"
+   }
+  },
+  {
+   "frase": "de quanto é o desconto de 40% numa peça de 580 mil?",
+   "gabarito": {
+    "quanto": "232"
+   }
+  },
+  {
+   "frase": "25% de 1200 mil é quanto?",
+   "gabarito": {
+    "quanto": "300"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 30% en una compra de 960 mil?",
+   "gabarito": {
+    "quanto": "288"
+   }
+  },
+  {
+   "frase": "¿cuánto me ahorro con 20% en una compra de 280 mil?",
+   "gabarito": {
+    "quanto": "56"
+   }
+  },
+  {
+   "frase": "25% de 500 mil é quanto?",
+   "gabarito": {
+    "quanto": "125"
+   }
+  },
+  {
+   "frase": "el lente de sol de 820 mil está con 25% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "615"
+   }
+  },
+  {
+   "frase": "uma peça de 740 mil com 10% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "666"
+   }
+  },
+  {
+   "frase": "el lente de sol de 1060 mil está con 10% menos, ¿en cuánto queda?",
+   "gabarito": {
+    "quanto": "954"
+   }
+  },
+  {
+   "frase": "620 mil menos 40%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "372"
+   }
+  },
+  {
+   "frase": "quanto a pessoa economiza com 20% de desconto em 700 mil?",
+   "gabarito": {
+    "quanto": "140"
+   }
+  },
+  {
+   "frase": "com o cupom de 50% numa compra de 1040 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "520"
+   }
+  },
+  {
+   "frase": "10% de 1100 mil é quanto?",
+   "gabarito": {
+    "quanto": "110"
+   }
+  },
+  {
+   "frase": "uma peça de 600 mil com 50% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "300"
+   }
+  },
+  {
+   "frase": "com o cupom de 10% numa compra de 520 mil, quanto a cliente paga?",
+   "gabarito": {
+    "quanto": "468"
+   }
+  },
+  {
+   "frase": "720 mil menos 10%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "648"
+   }
+  },
+  {
+   "frase": "uma peça de 1080 mil com 30% de desconto fica por quanto?",
+   "gabarito": {
+    "quanto": "756"
+   }
+  },
+  {
+   "frase": "5% de 980 mil é quanto?",
+   "gabarito": {
+    "quanto": "49"
+   }
+  },
+  {
+   "frase": "15% de 640 mil é quanto?",
+   "gabarito": {
+    "quanto": "96"
+   }
+  },
+  {
+   "frase": "si cuesta 440 mil y tiene 15% de descuento, ¿cuánto pago?",
+   "gabarito": {
+    "quanto": "374"
+   }
+  },
+  {
+   "frase": "580 mil menos 10%: qual é o preço final?",
+   "gabarito": {
+    "quanto": "522"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 52
+}
