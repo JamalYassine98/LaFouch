@@ -1,5 +1,5 @@
-# AS AULAS DA ELIA, para o dono ler no celular: as aulas prontas e o rascunho da ficha, com a cara aprovada em 25/12 (mudanca.patch). Nada se escreve aqui: as aulas são as
-# de work/stella/robos/elia/aulas/romanos.json (as mesmas do app), a ficha é FICHA-rascunho.md, as fontes FONTES.md, e os versículos, os de ../biblia/livre.txt.   python3 pagina.py <onde gravar o .html>
+# AS AULAS DA ELIA, para o dono ler no celular: as aulas prontas e a ficha dela, com a cara aprovada em 25/12 (mudanca.patch). Nada se escreve aqui: as aulas são as de
+# work/stella/robos/elia/aulas/romanos.json (as mesmas do app), a ficha é a que ela lê para falar (identidade/PERSONALIDADE-ELIA.md), as fontes FONTES.md, e os versículos, os de ../biblia/livre.txt.   python3 pagina.py <onde gravar o .html>
 import base64, html, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); le = lambda *n: open(os.path.join(AQUI, *n), encoding='utf-8').read()
 T = dict(l.split('\t') for l in le('..', '..', 'stella', 'robos', 'elia', 'biblia', 'livre.txt').split('\n') if l)
@@ -29,15 +29,12 @@ def aula(x):
 
 
 def ficha():
-    out = ['<h2>A ficha dela</h2><p class="ou">Rascunho · o que está marcado é ideia minha: mude ou risque</p>']
-    for bloco in re.split(r'\n(?=##+ )', le('FICHA-rascunho.md').split('\n## ', 1)[1]):
+    out = ['<h2>A ficha dela</h2><p class="ou">É por ela que a Elia se guia em cada fala. Já vale no LaFouch Teste: o que o senhor quiser mudar, é só me dizer</p>']
+    for bloco in re.split(r'\n(?=##+ )', le('..', '..', 'stella', 'robos', 'elia', 'identidade', 'PERSONALIDADE-ELIA.md'))[1:]:
         L = bloco.split('\n'); t = L[0].lstrip('# ').split(' (')[0]; corpo = [x for x in L[1:] if x.strip()]
-        geral = '(proposta)' in L[0]
-        if t == 'Para falar': continue
-        out.append('<h3>%s</h3>' % html.escape('Três perguntas para o senhor' if t.startswith('Perguntas') else t))
-        for x in corpo:
-            p = geral or '(proposta)' in x; x = re.sub(r' \((?:proposta|[^)]*\d\d/\d\d[^)]*)\)', '', x)
-            out.append('<p class="li%s">%s</p>' % (' pr' if p and not t.startswith('Perguntas') else '', tx(re.sub(r'^(- |\d+\. )', '', x))))
+        if t in ('Para falar', 'Sem motor'): continue
+        out.append('<h3>%s</h3>' % html.escape(t))
+        out += ['<p class="li">%s</p>' % tx(re.sub(r'^- |,? ?(?:VERSICULO|PERGUNTA)\{…\},?|\(\d\d/\d\d\) ?', '', x)) for x in corpo]
     return ''.join(out)
 
 
@@ -46,7 +43,7 @@ fontes = ''.join('<p>%s</p>' % re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1
 V = [('aula-%s' % (n.lower()), n, h) for n, h in A] + [('ficha', 'A ficha', ficha())]
 PAG = '''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>As aulas da Elia</title>
-<meta name="claude:search" content="Nove aulas curtas sobre a carta aos Romanos, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, o rascunho de como a professora fala. Também chamada de plano de leitura ou estudo bíblico da semana.">
+<meta name="claude:search" content="Nove aulas curtas sobre a carta aos Romanos, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, a ficha da professora: como ela fala, o que faz e o que nunca faz. Também chamada de plano de leitura ou estudo bíblico da semana.">
 <style>:root{color-scheme:dark;--bg:#040a15;--pa:#0b1a30;--li:#16304d;--fg:#e6f0fb;--mu:#8fa5c1;--ou:#e6c98a}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:17px/27px 'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 main,header,nav,footer{max-width:600px;margin:0 auto;padding:0 20px}p{margin:0 0 16px;text-wrap:pretty}h1,h2{margin:0;font:400 34px/40px Georgia,'Times New Roman',serif;text-wrap:balance}h2{font-size:30px;line-height:37px}
@@ -60,7 +57,7 @@ details{border-top:1px solid var(--li)}details+details{margin-top:0}details:last
 .tr p{font:400 19px/30px Georgia,'Times New Roman',serif}.tr sup{margin-right:8px;font:600 12px/1 system-ui,sans-serif;color:var(--ou)}
 .ex{display:flex;gap:12px}.ex img{flex:none;width:32px;height:32px;border-radius:50%}.ex p b{display:block;margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:var(--ou)}
 .ba{margin-bottom:20px;padding:12px 16px;border-radius:12px;background:var(--pa)}.ba b{font-size:13px;line-height:18px;color:var(--mu)}.ba p{margin:2px 0 0;font-size:19px;line-height:28px}
-.li{padding-left:16px;border-left:2px solid var(--li)}.pr{border-color:var(--ou)}.pr::after{content:"ideia minha";display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--ou)}
+.li{padding-left:16px;border-left:2px solid var(--li)}
 .pe{display:flex;gap:12px;margin:48px 0 0}.pe a{flex:1;display:grid;place-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--li);border-radius:26px;color:var(--fg);text-align:center;text-decoration:none;font-size:15px;line-height:20px;font-weight:600}.pe a:last-child{border-color:var(--ou)}
 footer{margin-top:56px;padding-bottom:48px;font-size:14px;line-height:21px;color:var(--mu)}footer a{color:inherit;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:2px solid var(--ou);outline-offset:2px}section[hidden]{display:none}</style></head><body>
 <header><img src="RETRATO" alt="A Elia lendo a Bíblia"><h1>As aulas da Elia</h1><p class="ou">As nove primeiras, de Romanos 1 a 5 · as mesmas que estão no app</p></header>

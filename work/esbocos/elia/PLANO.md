@@ -1,13 +1,21 @@
-# O PLANO DA ELIA — do esboço aprovado até ela falar (25/12/2026; espera o dono ler)
+# O PLANO DA ELIA — do esboço aprovado até ela falar (25/12/2026; "pode implementar tudo" 14:53)
 
 O desenho: `ESBOCO.md`. O caminho em fluxograma: o circuito, quadro ELIA (`work/esbocos/sessoes-potenciadas/quadros.py`). Nada aqui cria peça ao lado de outra: cada
-parte entra no lugar que já existe. **Nenhuma linha do app nem do PC mudou ainda.**
+parte entra no lugar que já existe.
+
+## Onde está (25/12, 19h)
+- **Feitas, no LaFouch Teste (v794):** 1 a fonte (`cerebro/fonte/biblia.py`: a Bíblia Livre e, em espanhol, a Reina-Valera de 1909) · 2 a trava · 5 as nove primeiras aulas, Romanos 1 a 5 ·
+  6 as quatro telas · 7 ela na conversa, só para o dono.
+- **3 · A ficha** já vale (`robos/elia/identidade/PERSONALIDADE-ELIA.md`): falta o dono ler e mudar o que quiser (a página "As aulas da Elia", no fim).
+- **4 · As conversas:** `escola/intelecto/folha/2026-12-25b` e `-25c`; entram na memória as que passam na prova da escola.
+- **8 · A hora:** o app (v795) e a nuvem estão escritos; falta a permissão do dono para a nuvem de teste criar a fila de avisos (Cloud Tasks).
+- **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · o resto de Romanos (daria umas 45 aulas).
 
 ## O que já está pronto
 - O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as 229 correções de tecla no LEIA.md dali).
 - As 50 aulas da Stella sobre a Bíblia, na folha dela desde 25/12 05:37: Conhecer a Bíblia (28) e O mapa da Bíblia (22: os 1.189 capítulos).
 - O esboço das telas, com a mudança montável (entra limpa na v793).
-- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e as aulas prontas (`../../stella/robos/elia/aulas/romanos.json`, com as fontes em `FONTES.md`), juntos na página "As aulas da Elia" (`pagina.py`).
+- Para o dono ler: a ficha dela (`PERSONALIDADE-ELIA.md`) e as aulas prontas (`../../stella/robos/elia/aulas/romanos.json`, com as fontes em `FONTES.md`), juntos na página "As aulas da Elia" (`pagina.py`).
 
 ## O que já estava decidido, e onde entra
 | Decidido | Entra |
@@ -40,7 +48,7 @@ ferramentas, com o ensino dela (`ferramentas-ensino.json`). A Stella também gan
 **2 · A trava do versículo** (por dentro). O Intelecto e a cabeça nunca escrevem versículo: escrevem o endereço, e o programa põe o texto. Endereço que não existe não sai.
 Frase entre aspas que diz ser da Bíblia e não está no texto não sai. Prova: endereços inventados, trocados e certos.
 
-**3 · A ficha dela** (com o dono). O rascunho está pronto para ele riscar e mudar. Aprovada, vai para `robos/elia/identidade/PERSONALIDADE-ELIA.md`.
+**3 · A ficha dela** (com o dono): `robos/elia/identidade/PERSONALIDADE-ELIA.md`. É por ela que a Elia se guia em cada fala; ele risca e muda o que quiser.
 
 **4 · As conversas dela.** Umas 40 situações, em português e espanhol, escritas pela ficha: abrir a aula, continuar de onde parou, "o que é graça?", "onde está isso?",
 "as igrejas pensam igual?", um dia difícil, agradecer, "hoje não". Entram pela folha e pela prova, como as dos outros.
@@ -75,10 +83,10 @@ as aulas prontas antes, e na hora ninguém espera. E dá para ouvir um capítulo
 - **Onde as igrejas leem diferente**, ela diz que há mais de um jeito, conta os dois e não empurra nenhum (07/12).
 - **Num dia difícil** ela ouve antes, um versículo só, sem prometer que passa logo. Doença é com médico; perigo é com gente, na hora. Ela não toma o lugar de pessoas.
 - **O que o dono escreve é só dele:** fica na conta dele e no PC dele; nunca no projeto, que é público, nem nos exemplos das aulas da Stella.
-- **Espanhol:** se ele falar em espanhol, ela responde em espanhol; o texto é a Reina-Valera de domínio público (decisão de 08/12). A baixar na parte 1.
+- **Espanhol:** se ele falar em espanhol, ela responde em espanhol; o texto é a Reina-Valera de 1909, de domínio público (decisão de 08/12).
 
 ## O que só o dono decide (com a recomendação)
 1. Por onde começar: **pelo trecho do esboço, Romanos 3** (recomendado), ou pelo começo de um evangelho.
-2. A ficha: ler o rascunho e mudar o que quiser.
-3. A hora do aviso.
+2. A ficha: ler e mudar o que quiser.
+3. A hora do aviso, e a permissão para a nuvem de teste marcá-lo (uma vez só).
 4. A Stella estuda a Bíblia assim que acabar as aulas que já estavam na frente; se ele quiser antes, é Pausar e Continuar.
