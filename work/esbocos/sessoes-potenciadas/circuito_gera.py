@@ -146,7 +146,7 @@
 # em 16/12, a fazer. Fonte: planos.py ("mapa-de-navegacao", "as ferramentas que servem a todos os robôs") e work/esbocos/mapa-unico/PLANO.md.
 #   python3 circuito_gera.py [--png]
 import os, json, sys, html, pathlib
-sys.path[:0] = [str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'work/stella/casa.py').is_file()) / 'work/stella'), os.path.dirname(os.path.abspath(__file__))]; import casa, supremo   # supremo.py = o circuito único (25/12); aqui ficam as caixas por dentro, a página e o desenho antigo do que falta juntar
+sys.path[:0] = [str(next(q for q in pathlib.Path(__file__).resolve().parents if (q / 'work/stella/casa.py').is_file()) / 'work/stella'), os.path.dirname(os.path.abspath(__file__))]; import casa, quadro, quadros   # quadros.py = os fluxogramas (o circuito único e os de cada peça); quadro.py = como se desenha; aqui ficam a página, as caixas que ainda são lista e o desenho antigo do que falta juntar
 # OS OLHOS VÊM DA CASA (12/12: IDEIAS ainda aparecia aqui, escrita à mão): casa.OLHOS + o AJUDANTE (só olho–PC, trabalho.PAPEIS)
 OFICIO = {'TRACO': '1 · a proposta', 'OBRA': '2 · vira app', 'VITRINE': 'o site', 'COFRE': 'a nuvem', 'OFICINA': 'o PC', 'RETRATOS': '3 · confere', 'ARAUTO': 'a conversa', 'ATALHO': 'o simples'}
 OLHOS = [(n, OFICIO.get(i, i), i == 'ARAUTO') for i, n in casa.OLHOS_NOMES]   # (o nome que se vê, o ofício — 1·2·3 = o bastão de uma proposta —, ainda a fazer?)
@@ -579,27 +579,6 @@ DENTRO = {
   ('as conversas e 307 casos', 'central/memoria · casos', 'feito'),
   ('NA FOLHA, esperando a escola: 5.208 conversas e 133 aulas', 'aprendizado/estudo', 'feito', 'escola'),
   ('5.689 dúvidas que ela ainda não sabe, guardadas: o Estuda está pausado desde 19/12', 'aprendizado/estudo', 'afazer')]),
- 'escola': ('✎ A ESCOLA — por dentro', OURO, [
-  ('O CARIMBO: cada coisa que chega à folha diz de quem veio', 'memoria/estudo.py', 'feito'),
-  ('A FOLHA: conversa, regra ou aula, tudo espera nela. Até 24/12 a colheita entrava direto; os livros ainda entram', 'aprendizado/estudo', 'feito'),
-  ('A LIMPEZA: o repetido sai, da conversa sai o que a memória já tem, e o fato inventado é barrado ao escrever', 'estudo · 24/12', 'feito'),
-  ('parar o spam na folha', 'a limpeza', 'afazer'),
-  ('O PROFESSOR começa quando a folha enche ou quando o senhor manda. O que veio de uma aula vai primeiro', 'escola/professor.py', 'feito'),
-  ('as suas orientações ao professor: o lugar existe, vazio. Falta ela escrever nele', 'aprendizado/orientacoes', 'afazer'),
-  ('A PROVA DA AULA: as perguntas da aula, com o livro de hoje e com o novo. Entra se acerta mais e não piora no resto', 'entrada.prova_aula', 'feito'),
-  ('A PROVA DA CONVERSA: três jeitos ficam fora do ensaio. Ela reconhece a situação nova, sem roubar a frase das vizinhas?', 'escola/entrada.py · 24/12', 'feito'),
-  (['A PROVA DA REGRA, em três passos', '1 · o ensaio: uma cópia da memória com o novo; a de verdade não é tocada', '2 · a prova do novo: só as perguntas que ele toca', '3 · a prova de tudo: um banco fixo, só com o que mudou'], 'escola/entrada.py', 'feito'),
-  ('a escolha de ficha ainda não tem prova: fica na folha, sem caminho', 'a decidir', 'afazer'),
-  ('uma prova de cada vez: a que chega espera a outra acabar', 'aula_ao_vivo.a_vez', 'feito'),
-  ('NÃO PASSOU: volta à folha com o que ela errou. Corrigir a aula em cima do erro ainda é só quando o senhor manda', 'a volta ao Claudinho', 'afazer'),
-  ('A AULA APROVADA fica na escola, com a prova dela. A conversa da aula volta à folha e entra na memória pela bibliotecária', 'estudo.entra · 24/12', 'feito'),
-  ('ABERTAS EM TODA FALA: limites, situação e montar a frase. As outras só abrem na prova', 'maior.aula', 'feito'),
-  ('as matérias que ela ESCUTA: a entonação e ouvir gente', 'toque: a voz', 'feito', 'voz'),
-  ('o seu “bom” também ensina a fazer', 'toque: o como fez', 'feito', 'comofez'),
-  ('o senhor vê tudo ao vivo', 'toque: onde o senhor a vê', 'feito', 'telas'),
-  ('A CONVERSA DA ÓPTICA, a primeira escrita para o senhor: 38 situações na folha, esperando a prova', 'folha/2026-12-24ze', 'afazer'),
-  ('A CONVERSA DAS OUTRAS AULAS: português, espanhol e o sentido das palavras', 'escola/intelecto/base', 'afazer'),
-  ('as notas de cada matéria', 'toque: o boletim', 'feito', 'boletim')]),
  'boletim': ('✎ O BOLETIM — a última prova de cada matéria, em 24/12', OURO, [
   ('PORTUGUÊS · 14 aulas · 100 na última (verbo)', 'escola/intelecto/base/portugues', 'feito'),
   ('ÓPTICA · 3 aulas · 100 na última · problemas da vista: 90', 'base/optica', 'feito'),
@@ -664,7 +643,7 @@ def _falta():
     return P
 import re
 DENTRO['falta'] = ('☐ O QUE AINDA FALTA', CINZA, _falta())
-_X = [(k, x[3]) for k, v in DENTRO.items() for x in v[2] if len(x) > 3 and x[3] != 'unico' and x[3] not in DENTRO]
+_X = [(k, x[3]) for k, v in DENTRO.items() for x in v[2] if len(x) > 3 and x[3] not in DENTRO and x[3] not in quadros.QUADROS]
 assert not _X, 'passo que leva a uma caixa que não existe: %s' % _X
 
 
@@ -698,22 +677,23 @@ DEFS = f'''<svg width="0" height="0" style="position:absolute"><defs>
   <linearGradient id="argus" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#132a33"/><stop offset="1" stop-color="#0a161b"/></linearGradient>
   <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{FH}"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="glow2" filterUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{FH}"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  {''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c, i in supremo.SETA.items())}
+  {''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c, i in quadro.SETA.items())}
 </defs></svg>'''
 RESTO = f'<svg class="dentro-svg grande" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">' + chr(10).join(O) + '</svg>'
 le = lambda n: open(os.path.join(AQUI, n), encoding='utf-8').read()
-MIOLOS = json.dumps(dict({k: por_dentro(k) for k in DENTRO}, resto=RESTO), ensure_ascii=False).replace('</', '<\\/')
+EXISTE = set(DENTRO) | set(quadros.QUADROS)
+MIOLOS = json.dumps(dict({k: por_dentro(k) for k in DENTRO}, resto=RESTO, **{k: quadro.desenha(k, q, EXISTE) for k, q in quadros.QUADROS.items()}), ensure_ascii=False).replace('</', '<\\/')
 PAGINA = '''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>O circuito da Stella</title>
 <meta name="claude:search" content="Um mapa escuro, em estilo de placa de circuito, de como um sistema de robôs assistentes funciona: as pessoas, a memória, a escola, quem pensa e o caminho de uma frase, tudo ligado num desenho só, que se arrasta e se aproxima. Tocar numa peça abre o que ela faz por dentro, com o que já funciona e o que falta. Também chamado de diagrama de arquitetura ou mapa do sistema.">
-<style>''' + le('circuito.css') + '</style></head><body>' + DEFS + '<div id="mesa">' + supremo.desenha(set(DENTRO)) + '''</div>
-<div class="bot" id="falta"><button type="button" id="resto">O que falta juntar ›</button></div>
-<div class="bot" id="perto"><button type="button" data-f="0" aria-label="Ver inteiro">Inteiro</button><button type="button" data-f=".67" aria-label="Afastar">−</button><button type="button" data-f="1.5" aria-label="Aproximar">+</button></div>
+<style>''' + le('circuito.css') + '</style></head><body>' + DEFS + '''
+<div id="barra"><button type="button" id="volta" hidden>‹ O circuito</button><button type="button" id="resto">O que falta juntar ›</button></div>
+<div id="mesa"></div><div id="dentro"><div id="miolo"></div></div>
+<div class="bot" id="perto"><button type="button" data-f="0">Inteiro</button><button type="button" data-f=".67" aria-label="Afastar">−</button><button type="button" data-f="1.5" aria-label="Aproximar">+</button></div>
 <div id="junto" hidden>● vendo junto</div>
-<div id="dentro" role="dialog" aria-modal="true"><button type="button" id="volta">‹ O circuito</button><div id="miolo"></div></div>
 <script>
 var D = ''' + MIOLOS + ';\n' + le('circuito.js') + '''</script></body></html>'''
 open(os.path.join(AQUI, 'circuito.html'), 'w', encoding='utf-8').write(PAGINA)
-if '--png' in sys.argv:
+if '--png' in sys.argv:   # o circuito único inteiro, numa foto
     import subprocess
-    subprocess.run(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:%d,height:%d},deviceScaleFactor:1.5});await p.goto('file://%s');await p.addStyleTag({content:'.bot{display:none!important}'});await p.waitForTimeout(300);await p.screenshot({path:'%s'});await b.close();})()" % (supremo.W, supremo.H, os.path.join(AQUI, 'circuito.html'), os.path.join(AQUI, 'circuito.png'))], check=True)
+    subprocess.run(['node', '-e', "const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({deviceScaleFactor:1.5});await p.goto('file://%s');const v=await p.evaluate(()=>[LG,AL]);await p.setViewportSize({width:v[0],height:v[1]});await p.addStyleTag({content:'.bot,#barra{display:none!important} #mesa{inset:0!important}'});await p.evaluate(()=>inteiro());await p.waitForTimeout(300);await p.screenshot({path:'%s'});await b.close();})()" % (os.path.join(AQUI, 'circuito.html'), os.path.join(AQUI, 'circuito.png'))], check=True)
 print('ok')

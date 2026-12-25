@@ -2,14 +2,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080c;color-scheme:d
 .silk{fill:#7f8ea3;font-size:12px;letter-spacing:2px;font-weight:600} .h{fill:#f4f1e8;font-weight:700} .t{fill:#c9d3e0;font-size:14px} .s{fill:#9fb0c6;font-size:12px} .lbl{font-weight:600}
 .reg{fill:#8fa0b6;font-size:21px;letter-spacing:2.4px;font-weight:700} .fala{font-size:12px;font-weight:600;paint-order:stroke;stroke:#05080c;stroke-width:5px;stroke-linejoin:round}
 .num{font-size:13px;font-weight:800;fill:#05080c;text-anchor:middle;dominant-baseline:central} .lupa{fill:#9be7f2;font-size:11px;font-weight:700}
-.toca{cursor:pointer;-webkit-tap-highlight-color:rgba(63,208,230,.3);outline:none} .toca:hover rect,.toca:focus-visible rect{stroke-width:3.5}
-/* a mesa: o circuito único, para arrastar e aproximar */
-#mesa{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none} #mesa.puxa,#mesa.puxa .toca{cursor:grabbing} #unico{position:absolute;left:0;top:0;transform-origin:0 0;display:block}
-.fio path,.fala,.peca{transition:opacity .18s ease} #unico.foco .fio:not(.aceso){opacity:.1} #unico.foco .fala:not(.aceso){opacity:.08} #unico.foco .peca:not(.aceso){opacity:.3} #unico.foco .fio.aceso path:last-child{stroke-width:3.6}
-.bot{position:fixed;display:flex;gap:8px} .bot button{min-width:44px;height:44px;padding:0 14px;border:1px solid #2a3a4c;border-radius:12px;background:rgba(9,13,18,.9);color:#e9e4da;font-weight:600;font-size:15px;cursor:pointer} .bot button:hover{border-color:#d4a843}
-#perto{right:12px;bottom:12px} #falta{right:12px;top:12px}
-/* a caixa que abre por dentro */
-#dentro{position:fixed;inset:0;background:#05080c;display:none;overflow:auto;padding:16px} #dentro.ab{display:block} #dentro>button{font-weight:600;font-size:16px;color:#9be7f2;background:none;border:0;padding:12px 4px;cursor:pointer}
+.toca{cursor:pointer;-webkit-tap-highlight-color:rgba(63,208,230,.3);outline:none} .toca:hover .cx,.toca:focus-visible .cx,.toca:hover>rect{stroke-width:3.5}
+/* a barra de cima e a mesa: o quadro que está aberto, para arrastar e aproximar */
+#barra{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;box-sizing:border-box;border-bottom:1px solid #131c27;background:#070b10} #barra button{height:44px;padding:0 6px;border:0;background:none;color:#9be7f2;font-weight:600;font-size:15px;cursor:pointer} #barra button:hover{color:#f4f1e8} #barra #resto{margin-left:auto}
+#mesa{position:fixed;inset:52px 0 0;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none} #mesa.puxa,#mesa.puxa .toca{cursor:grabbing} .quadro{position:absolute;left:0;top:0;transform-origin:0 0;display:block} .peca{outline:none} [hidden]{display:none!important}
+.fio path,.fala,.peca{transition:opacity .18s ease} .foco .fio:not(.aceso){opacity:.1} .foco .fala:not(.aceso){opacity:.08} .foco .peca:not(.aceso){opacity:.3} .foco .fio.aceso path:last-child{stroke-width:3.6}
+.bot{position:fixed;display:flex;gap:8px;right:12px;bottom:12px} .bot button{min-width:44px;height:44px;padding:0 14px;border:1px solid #2a3a4c;border-radius:12px;background:rgba(9,13,18,.9);color:#e9e4da;font-weight:600;font-size:15px;cursor:pointer} .bot button:hover{border-color:#d4a843}
+/* as caixas que ainda são lista (viram fluxograma, uma por vez) */
+#dentro{position:fixed;inset:52px 0 0;background:#05080c;display:none;overflow:auto;padding:16px;box-sizing:border-box} #dentro.ab{display:block}
 .dentro-svg{width:100%;max-width:min(640px,calc(100vw - 32px));height:auto;display:block} .dentro-svg.grande{max-width:1500px;min-width:900px}
-.aponta rect{animation:acende .9s ease-in-out 7} @keyframes acende{50%{stroke:#fff;stroke-width:8}} @media (prefers-reduced-motion:reduce){.aponta rect{animation:none;stroke:#fff;stroke-width:6} #unico{transition:none!important}}
+.aponta .cx,.aponta>rect{animation:acende .9s ease-in-out 5} @keyframes acende{50%{stroke:#fff;stroke-width:8}} @media (prefers-reduced-motion:reduce){.aponta .cx,.aponta>rect{animation:none;stroke:#fff;stroke-width:6} .quadro{transition:none!important}}
 #junto{position:fixed;left:12px;bottom:12px;padding:6px 12px;border:1px solid #1f2a37;border-radius:999px;background:rgba(5,8,12,.88);color:#9be7f2;font:600 12px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}
