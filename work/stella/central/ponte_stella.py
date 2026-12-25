@@ -1014,7 +1014,7 @@ def aula_da_fala(txt, pid, CX, de=None):
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho seguindo a receita: ' + ' → '.join(_diz_passo(g) for g in a['passos']) + (' · a regra: ' + a['regra'] if a.get('regra') else '') + (' · entrega: ' + a['forma'] if a.get('forma') else '') if a['resolve'] == 'receita' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' + (' (%s)' % a['porque'] if a.get('porque') else '') if a['resolve'] else ''),
-              'jeitos': a['jeitos'], 'respostas': [B.MARCA.sub(r'(\1)', r) for r in a['respostas']] if de else a['respostas']}   # no cartão, só o endereço do versículo
+              'jeitos': a['jeitos'], 'respostas': a['respostas']}
     return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
 
@@ -1072,7 +1072,13 @@ def arquivo_da_fala(txt, pid, CX, ff, log=print):
         log('o arquivo da conversa (segue sem ele): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar o arquivo, senhor.)').strip(), None
 
 
-def aprova_aula(CX, pid):
+def _aprende_sozinha(CX, pid, log):
+    """a pergunta da Bíblia ou da fé que subiu à cabeça entra na memória da Elia na hora, sem cartão; da próxima vez quem responde é a memória"""
+    try: r = aprova_aula(CX, pid, 'a Elia aprendeu sozinha, com a cabeça'); log('a Elia aprendeu uma pergunta nova: %s fichas, %s respostas' % (r.get('fichas'), r.get('licoes')))
+    except Exception as e: log('a Elia não guardou a pergunta nova (segue): %s' % str(e)[:200])
+
+
+def aprova_aula(CX, pid, de_onde='aula da Stella, aprovada pelo dono'):
     """O DONO APROVOU A AULA no app (o botão "Aprovar aula"): o rascunho guardado entra na MEMÓRIA pela entrada única da frase
     (estudo.junta_colhido → aprende.colhe: a situação vira a ficha, as respostas viram lições colhidas), no lugar que a bibliotecária dá
     (guarda_frase: a estante pelas vizinhas) — é o fio "entra NA HORA" do fluxograma da escola: a palavra do dono, sem prova. → o resumo."""
@@ -1090,7 +1096,7 @@ def aprova_aula(CX, pid):
         return {'aula': 'aprovada', 'folha': True}
     x = {'id': 'aula-%d' % (zlib.crc32(('%s|%s|%s' % (a['de_quem'], a['lingua'], a['situacao'])).encode()) % 10 ** 9), 'area': a['de_quem'], 'pergunta': a['assunto'], 'assunto': a['assunto'],
          'situacao': a['situacao'], 'lingua': a['lingua'], 'para': a['para'], 'em_palavras': a['assunto'][:120], 'colhido': {'jeitos': a['jeitos'], 'respostas': a['respostas']},
-         'de': 'colheita', 'de_onde': 'aula da Stella, aprovada pelo dono em %s (pedido %s)' % (time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),
+         'de': 'colheita', 'de_onde': '%s em %s (pedido %s)' % (de_onde, time.strftime('%d/%m/%Y %H:%M'), pid), 'julgado': False, 'ao_dono': None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'),
          **({'resolve': {'por': a['resolve'], 'de': 'dono'}} if a.get('resolve') in ('sessao', 'conversa') else {'resolve': {'ferramenta': 'maos', 'passos': a['passos'], **{k: a[k] for k in ('regra', 'forma') if a.get(k)}, 'de': 'dono'}} if a.get('resolve') in ('receita', 'maos') and a.get('passos') else {})}   # quem segue a receita: ferramentas._maos (os passos) e o Intelecto monta com a regra e a forma (pede_stella._segue_a_memoria)
     r = estudo.junta_colhido([bibliotecaria.guarda_frase(x)])
     a['estado'] = 'aprovada'; a['aprovada_em'] = time.strftime('%Y-%m-%d %H:%M:%S'); json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False)
@@ -1129,6 +1135,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             if R and R[0][1].get('estado') == 'pronto':
                 import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX, c['fala']['quem'] if dela else None)
                 if cartao: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
+                if cartao and dela: threading.Thread(target=_aprende_sozinha, args=(CX, cartao['id'], log), daemon=True).start(); cartao = None   # a ELIA aprende sem cartão (dono 25/12 20:36: "gostaria que o aprendizado fosse mais autônomo")
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         falas = []
         for t, r in R:
