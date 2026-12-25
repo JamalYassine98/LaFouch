@@ -22,7 +22,9 @@
   function elAberta() { return elDe(EL.id) || elProxima() || elAulas()[0]; }
   function elDisse(a) { return elS().caderno.filter(function (x) { return x.a === a.id && x.em >= EL.desde; }).pop(); }   // o que ele respondeu desta vez
   function elCap(a) { return a.hoje.r.split(':')[0]; }   // "Romanos 3"
-  function elOnde() { var L = elAulas(); return +elCap(elProxima() || L[L.length - 1]).split(' ').pop(); }   // o capítulo em que os dois estão
+  function elOnde() {   // até que capítulo os dois já foram (o começo da carta ficou para o fim: ali o número não volta para trás)
+    var p = elProxima(); return Math.max.apply(null, elAulas().filter(function (a) { return a === p || elS().feitas[a.id]; }).map(function (a) { return +elCap(a).split(' ').pop(); }));
+  }
   // O VERSÍCULO: o texto exato, o endereço e o nome da tradução, sempre juntos (na tela e dentro do balão dela: conversa.js)
   function elVers(x) { return '<span class="elV"><span class="elVt">' + esc(x.t) + '</span><span class="elVr">' + esc(x.r + ' · ' + (x.de || 'Bíblia Livre')) + '</span></span>'; }
   function elLinha(t, s, act, id) {
