@@ -67,15 +67,23 @@ def mede(guarda_pct=GUARDA, log=print):
     return conta
 
 
-def le(frases, robo='argus', log=print):
-    """A CONFERÊNCIA RÁPIDA DA LEITURA (17/12, a busca pelo endereço): cada frase, dita pelo dono ao robô, lida pelo intelecto na memória DE
-    VERDADE (só lê: nada é guardado) → a ficha que ele leu (ou nenhuma) e o caminho que fez (intelecto.ultima). Uso: medir.py le "frase" "frase"…"""
-    import time, intelecto
-    for f in frases:
-        t = time.time(); x = aprende.lida(f, robo, quem='dono')
-        log('"%s" → %s · %.1f s\n     %s' % (f, x['assunto'] if x else 'NENHUMA (segue a reserva: as palavras, a escada)', time.time() - t, intelecto.ultima()))
+def le(frases, robo='argus', aula='', log=print):
+    """A CONFERÊNCIA RÁPIDA DA CONVERSA (17/12, a busca pelo endereço; 25/12: também a fala, e não só a leitura): as frases, ditas pelo dono ao robô uma
+    depois da outra, passam pela memória DE VERDADE → quem responde, a ficha que o Intelecto leu, o caminho dele (intelecto.ultima) e a fala que sairia.
+    SÓ LÊ: a conversa é a desta lista (nada vai ao caderno dele nem vem de lá) e nenhum uso se conta. aula = a da Elia aberta na tela ('rm-3-27').
+    "==" começa outra conversa; "rm-3-27| a frase" abre essa aula só para ela. Uso: medir.py le [robo=elia] [aula=rm-3-27] "frase" "frase"…"""
+    import re, time, intelecto, conversa; from fonte import biblia
+    C = []; conversa._arq, conversa._todas = (lambda r: __file__ if r == robo else ''), (lambda r: C if r == robo else [])
+    for i, f in enumerate(frases):
+        if f == '==': C.clear(); log('\n— outra conversa —'); continue
+        m = re.match(r'([a-z0-9]+-\d+-\d+)\|\s*(.*)', f); id_, f = m.groups() if m else (aula, f)
+        a = biblia.aula(id_, '', [x['texto'] for x in C if x['de'] == robo]) if id_ else None
+        t = time.time(); Q, _ = aprende.pela_mesa(f, robo, casa.mesa('dono'), quem='dono', aula=a); x = aprende.lida(f, Q[0], quem='dono', aula=a); d = intelecto.ultima()
+        r = aprende.pronta(Q[0], f, conta=False, quem='dono', aula=a); fala = (r or {}).get('resposta') or ''
+        log('\n"%s"%s → %s · %s · %.1f s\n     %s\n     %s' % (f, ' [%s]' % id_ if id_ else '', ' e '.join(Q).upper(), x['assunto'] if x else 'nenhuma ficha', time.time() - t, d, fala or 'SOBE à cabeça (%s)' % intelecto.ultima()[-160:]))
+        C += [{'em': '%06d' % (2 * i + k), 'lugar': 'sala', 'de': q, 'texto': tx, 'caso': {'quem': 'dono'}} for k, (q, tx) in enumerate((('dono', f), (robo, fala or 'Já volto com a resposta, senhor.')))]
 
 
 if __name__ == '__main__':
-    if sys.argv[1:2] == ['le']: le(sys.argv[2:])
+    if sys.argv[1:2] == ['le']: le([x for x in sys.argv[2:] if not x.startswith(('robo=', 'aula='))], **dict(x.split('=', 1) for x in sys.argv[2:] if x.startswith(('robo=', 'aula='))))
     else: mede()
