@@ -1,0 +1,589 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Ezequiel e Daniel",
+ "livro": "O MAPA DA BÍBLIA: EZEQUIEL E DANIEL\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nEZEQUIEL\n1. A visão dos quatro animais e das rodas cheias de olhos.\n2. Deus envia Ezequiel a uma casa rebelde; o rolo escrito dos dois lados.\n3. Ele come o rolo, doce como mel; vigia da casa de Israel.\n4. O tijolo com o desenho do cerco; deitado de lado, com pão medido.\n5. Os cabelos cortados, pesados e divididos em três partes.\n6. Contra os montes de Israel e os seus altares.\n7. \"O fim vem\": o dia da ira.\n8. As abominações dentro do templo: homens adorando o sol.\n9. O sinal na testa dos que gemem.\n10. As brasas entre os querubins; a glória se afasta do templo.\n11. A cidade é a panela; um coração de carne no lugar do de pedra.\n12. Ezequiel abre um buraco na parede e sai com a bagagem de exilado.\n13. Contra os falsos profetas e a parede de barro rebocada.\n14. Ídolos no coração; nem Noé, Daniel e Jó livrariam outros.\n15. A madeira da videira só serve para o fogo.\n16. Jerusalém, a criança abandonada no campo, que Deus criou e foi infiel.\n17. A parábola das duas águias e da videira.\n18. A alma que pecar, essa morrerá; o filho não paga pelo pai.\n19. O lamento da leoa e dos filhotes.\n20. A rebeldia de Israel desde o Egito e no deserto.\n21. A espada afiada e polida.\n22. Os pecados da cidade sanguinária; ninguém na brecha do muro.\n23. Oolá e Oolibá, as duas irmãs infiéis.\n24. A panela fervendo; morre a esposa de Ezequiel, e ele não pode chorar.\n25. Contra Amom, Moabe, Edom e os filisteus.\n26. Tiro será rocha lisa, lugar de estender redes.\n27. O lamento por Tiro, o navio perfeito que afunda.\n28. O príncipe de Tiro, que se achava um deus; contra Sidom.\n29. Faraó, o grande dragão no meio dos rios.\n30. O dia do Egito; o braço de Faraó quebrado.\n31. O cedro alto derrubado: Assíria e Faraó.\n32. O lamento por Faraó, que desce à cova com os outros.\n33. O vigia e a trombeta; chega a notícia: a cidade foi ferida.\n34. Ai dos pastores que só cuidam de si; Deus mesmo buscará as ovelhas.\n35. Contra o monte Seir.\n36. Um coração novo e um espírito novo.\n37. O vale dos ossos secos; as duas varas que viram uma.\n38. Gogue, da terra de Magogue, vem contra Israel.\n39. A derrota de Gogue; sete meses enterrando os mortos.\n40. O homem com a cana de medir mostra o novo templo.\n41. As medidas do santuário e do lugar santíssimo.\n42. As câmaras dos sacerdotes.\n43. A glória de Deus volta pela porta do oriente; as medidas do altar.\n44. A porta fechada; as regras dos sacerdotes filhos de Zadoque.\n45. A parte da terra que é do SENHOR; balanças justas; as festas.\n46. As ofertas do príncipe no sábado; as cozinhas do templo.\n47. As águas que saem do templo e viram rio.\n48. A parte de cada tribo; as doze portas; \"O SENHOR ESTÁ ALI\".\n\nDANIEL\n1. Daniel e os amigos não comem da comida do rei.\n2. O sonho da estátua: ouro, prata, bronze, ferro e barro.\n3. Sadraque, Mesaque e Abednego na fornalha.\n4. A árvore cortada: Nabucodonosor come erva como os bois.\n5. O banquete de Belsazar e a escrita na parede.\n6. Daniel na cova dos leões.\n7. Os quatro animais que sobem do mar; o Ancião de dias.\n8. O carneiro e o bode.\n9. A oração de confissão de Daniel; as setenta semanas.\n10. A visão junto ao rio Tigre; Miguel.\n11. Os reis do sul e do norte.\n12. O tempo de angústia; os que dormem no pó acordarão; o livro selado.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Ezequiel 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Ezequiel 1",
+     "Ezequiel 2",
+     "Ezequiel 3",
+     "Ezequiel 4",
+     "Ezequiel 5",
+     "Ezequiel 6",
+     "Ezequiel 7",
+     "Ezequiel 8",
+     "Ezequiel 9",
+     "Ezequiel 10",
+     "Ezequiel 11",
+     "Ezequiel 12",
+     "Ezequiel 13",
+     "Ezequiel 14",
+     "Ezequiel 15",
+     "Ezequiel 16",
+     "Ezequiel 17",
+     "Ezequiel 18",
+     "Ezequiel 19",
+     "Ezequiel 20",
+     "Ezequiel 21",
+     "Ezequiel 22",
+     "Ezequiel 23",
+     "Ezequiel 24",
+     "Ezequiel 25",
+     "Ezequiel 26",
+     "Ezequiel 27",
+     "Ezequiel 28",
+     "Ezequiel 29",
+     "Ezequiel 30",
+     "Ezequiel 31",
+     "Ezequiel 32",
+     "Ezequiel 33",
+     "Ezequiel 34",
+     "Ezequiel 35",
+     "Ezequiel 36",
+     "Ezequiel 37",
+     "Ezequiel 38",
+     "Ezequiel 39",
+     "Ezequiel 40",
+     "Ezequiel 41",
+     "Ezequiel 42",
+     "Ezequiel 43",
+     "Ezequiel 44",
+     "Ezequiel 45",
+     "Ezequiel 46",
+     "Ezequiel 47",
+     "Ezequiel 48",
+     "Daniel 1",
+     "Daniel 2",
+     "Daniel 3",
+     "Daniel 4",
+     "Daniel 5",
+     "Daniel 6",
+     "Daniel 7",
+     "Daniel 8",
+     "Daniel 9",
+     "Daniel 10",
+     "Daniel 11",
+     "Daniel 12"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Eu estive olhando até que foram postos tronos, e um Ancião de dias se sentou; sua veste era branca como a neve, e o cabelo de sua cabeça como lã limpa; seu trono era chamas de fogo, e suas rodas fogo ardente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 7"
+   }
+  },
+  {
+   "frase": "\"Então o rei mandou trazerem aqueles homens que tinham acusado a Daniel, e foram lançados na cova dos leões, eles, seus filhos, e suas mulheres; e nem sequer haviam chegado ao fundo da cova, quando os leões os tomaram, e quebraram todos os seus ossos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 6"
+   }
+  },
+  {
+   "frase": "\"Então sabereis que eu sou o SENHOR, quando seus mortos estiverem em meio de seus ídolos, ao redor de seus altares, em todo morro alto, em todos os cumes dos montes, debaixo de toda árvore verde, e debaixo de todo carvalho espesso, lugares onde ofereciam incenso de cheiro suave a todos os seus ídolos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 6"
+   }
+  },
+  {
+   "frase": "\"E eu fiz assim como me foi mandado; tirei minha bagagem de dia, como bagagem de partida, e à tarde cavei um buraco na parede com a mão; tirei-os de noite, e os levei sobre os ombros diante dos olhos deles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 12"
+   }
+  },
+  {
+   "frase": "\"Tal como te alegraste sobre a herança da casa de Israel, porque foi desolada, assim eu também farei a ti; o monte de Seir, e todo o Edom se tornarão em desolação; e saberão que eu sou o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 35"
+   }
+  },
+  {
+   "frase": "\"No primeiro ano de seu reinado, eu, Daniel, entendi pelos livros o número de anos, dos quais o SENHOR falara ao profeta Jeremias, que havia de acabar a assolação de Jerusalém, era setenta anos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 9"
+   }
+  },
+  {
+   "frase": "\"Por isso viste que do monte foi cortada uma pedra sem auxílio de mãos, a qual esmigalhou o ferro, o bronze, o barro, a prata, e o ouro. O grande Deus mostrou ao rei o que irá acontecer no futuro. O sonho é verdadeiro, e sua interpretação é fiel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 2"
+   }
+  },
+  {
+   "frase": "\"Eis que a Assíria era um cedro do Líbano, de belos ramos, com grande sombra de sua folhagem, e de alta estatura; seu topo estava entre ramos espessos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 31"
+   }
+  },
+  {
+   "frase": "\"E aconteceu no décimo segundo ano de nosso cativeiro, no décimo mês, aos cinco do mês, que veio a mim um que havia escapado de Jerusalém, dizendo: A cidade já foi ferida.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 33"
+   }
+  },
+  {
+   "frase": "\"E houve outra grande águia, de grandes asas e cheia de penas; e eis que esta videira juntou suas raízes para perto dela, e estendeu seus ramos para ela desde o lugar onde estava plantada, para que fosse regada.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 17"
+   }
+  },
+  {
+   "frase": "\"Tereis balanças justas, efa justo, e bato justo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 45"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR lhe disse: Passa por meio da cidade, por meio de Jerusalém; e põe uma sinal na testa dos homens que suspiram e que gemem por causa de todas as abominações que se cometem no meio dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 9"
+   }
+  },
+  {
+   "frase": "\"E a glória do SENHOR entrou no templo pelo caminho da porta que estava voltada para o oriente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 43"
+   }
+  },
+  {
+   "frase": "\"E te farei como uma rocha exposta; servirás para estender redes; e nunca mais serás reconstruída; porque eu, o SENHOR falei, diz o Senhor DEUS.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 26"
+   }
+  },
+  {
+   "frase": "\"Então o rei fez com que Sadraque, Mesaque, e Abednego fossem prósperos na província da Babilônia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 3"
+   }
+  },
+  {
+   "frase": "\"Então me disse: “Estas águas saem para a região do oriente, descem à planície, e entram no mar; e quando chegarem ao mar, tornarão saudáveis as águas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 47"
+   }
+  },
+  {
+   "frase": "\"E dize a Tiro, que habita nas entradas do mar, e faz comércio com dos povos em muitas terras costeiras: Assim diz o Senhor DEUS: Ó Tiro, tu dizes: Eu sou perfeita em beleza.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 27"
+   }
+  },
+  {
+   "frase": "\"E dize: Quem foi tua mãe? Uma leoa deitada entre os leões; entre os leõezinhos ela criou seus filhotes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 19"
+   }
+  },
+  {
+   "frase": "\"E seus nomes eram: Oolá, a maior, e Oolibá sua irmã; e elas foram minhas, e tiveram filhos e filhas. Estes eram seus nomes: Samaria é Oolá, e Jerusalém Oolibá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 23"
+   }
+  },
+  {
+   "frase": "\"E as portas da cidade serão conforme os nomes das tribos de Israel; três portas ao norte: uma porta de Rúben, uma porta de Judá, e uma porta de Levi.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 48"
+   }
+  },
+  {
+   "frase": "\"E naquele tempo se levantará Miguel, o grande príncipe que está a favor dos filhos de teu povo; e será tempo de angústia tal que nunca houve desde que as nações surgiram até aquele tempo; mas naquele tempo o teu povo será livrado, todo aquele os que se achar escrito no livro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 12"
+   }
+  },
+  {
+   "frase": "\"E durante sete meses a casa de Israel os enterrará para purificar a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 39"
+   }
+  },
+  {
+   "frase": "\"Então se vejam diante de ti nossos rostos, e os rostos dos rapazes que comem da porção de alimento da comida do rei; e faze com teus servos conforme o que vires.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 1"
+   }
+  },
+  {
+   "frase": "\"Mas os sacerdotes Levitas, filhos de Zadoque, que guardaram a guarda de meu santuário quando os filhos de Israel se desviaram de mim, eles se achegarão a mim para me servirem; e estarão diante de mim para me oferecerem a gordura e o sangue, diz o Senhor DEUS.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 44"
+   }
+  },
+  {
+   "frase": "\"O rei Belsazar fez um grande banquete a mil de seus maiorais, e bebeu vinho diante destes mil.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 5"
+   }
+  },
+  {
+   "frase": "\"E eis, um muro fora do templo ao redor; e na mão daquele homem uma cana de medir de seis côvados, cada côvado de um côvado e um palmo; e mediu a largura do edifício de uma cana, e a altura, de outra cana.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 40"
+   }
+  },
+  {
+   "frase": "\"Filho do homem, dirige teu rosto contra Gogue, da terra de Magogue, príncipe-chefe de Meseque e Tubal, e profetiza contra ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 38"
+   }
+  },
+  {
+   "frase": "\"Então a glória do SENHOR se levantou de sobre o querubim para a entrada da casa; e a casa se encheu de uma nuvem, e o pátio se encheu do resplendor da glória do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 10"
+   }
+  },
+  {
+   "frase": "\"Porque assim diz o Senhor DEUS: Eis que eu, eu mesmo, procurarei minhas ovelhas, e as buscarei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 34"
+   }
+  },
+  {
+   "frase": "\"E o holocausto que o príncipe oferecerá ao SENHOR no dia do sábado será seis cordeiros sem defeito e um carneiro sem defeito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 46"
+   }
+  },
+  {
+   "frase": "\"Portanto assim diz o Senhor DEUS: Tal como a madeira da videira entre as madeiras do bosque, a qual entreguei ao fogo para que seja consumida, assim entregarei os moradores de Jerusalém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 15"
+   }
+  },
+  {
+   "frase": "\"E ele a deu para polir, para usar dela com a mão; esta espada está afiada, e esta polida está, para a entregar na mão do matador.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 21"
+   }
+  },
+  {
+   "frase": "\"No meio dos mortos lhe puseram uma cama com toda a sua multidão; ao redor dele estão seus sepulcros: todos eles são incircuncisos, mortos pela espada, porque o terror deles se espalhou pela terra dos viventes, porém levaram sua vergonha com os que descem à cova; no meio dos mortos foi posto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 32"
+   }
+  },
+  {
+   "frase": "\"E busquei dentre eles um homem que tapasse o muro, e que se pusesse na brecha diante de mim pela terra, para que eu não a destruísse; porém a ninguém achei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 22"
+   }
+  },
+  {
+   "frase": "\"Fala, e dize: Assim diz o Senhor DEUS: Eis que eu sou contra ti, Faraó rei do Egito, o grande dragão que jaz no meio de seus rios, que diz: Meu rio é meu, eu o fiz para mim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 29"
+   }
+  },
+  {
+   "frase": "\"Então disse-me: Profetiza sobre estes ossos, e dize-lhes: Ossos secos, ouvi a palavra do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 37"
+   }
+  },
+  {
+   "frase": "\"Filho do homem, dize ao príncipe de Tiro: Assim diz o Senhor DEUS: Dado que teu coração se exalta, e dizes: Eu sou um deus; no trono de Deus me sento no meio dos mares (sendo tu homem e não Deus); e consideras teu coração como coração de Deus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 28"
+   }
+  },
+  {
+   "frase": "\"Os quais dizem: Não está perto o tempo de edificar casas; esta cidade é a caldeira, e nós a carne.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 11"
+   }
+  },
+  {
+   "frase": "\"Na mesma hora a palavra se cumpriu sobre Nabucodonosor, e foi lançado dentre os homens. Ele passou a comer erva como os bois, e seu corpo foi molhado com o orvalho do céu, até que seu pelo cresceu como as penas da águia, e suas unhas como as garras das aves.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 4"
+   }
+  },
+  {
+   "frase": "\"Portanto, assim diz o Senhor DEUS: Eis que sou contra Faraó, rei do Egito, e quebrarei seus braços, tanto o forte como o quebrado; e farei cair a espada de sua mão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 30"
+   }
+  },
+  {
+   "frase": "\"Portanto, por andarem enganando a meu povo, dizendo: Paz, sem que houvesse paz, e quando um edifica uma parede, eis que eles a rebocam com cal solta\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 13"
+   }
+  },
+  {
+   "frase": "\"E tu, filho do homem, toma para ti um tijolo, põe-o diante de ti, e desenha sobre ele a cidade de Jerusalém\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 4"
+   }
+  },
+  {
+   "frase": "\"E tu, filho do homem, não os temas, nem temas suas palavras, ainda que estejas entre sarças e espinheiros, e tu habites com escorpiões; não temas suas palavras, nem te espantes pela presença deles, ainda que sejam uma casa rebelde.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 2"
+   }
+  },
+  {
+   "frase": "\"Tal como entrei em juízo com vossos pais no deserto da terra do Egito, assim entrarei em juízo convosco, diz o Senhor DEUS.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 20"
+   }
+  },
+  {
+   "frase": "\"Para eu tomar a casa de Israel em seus corações, pois todos se tornaram estranhos de mim por causa de seus ídolos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 14"
+   }
+  },
+  {
+   "frase": "\"E disse-me: Filho do homem, faze com que teu ventre coma, e enche tuas entranhas deste rolo que eu te dou. Então o comi, e foi em minha boca doce como o mel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 3"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a visão junto ao rio Tigre?",
+   "gabarito": {
+    "capitulo": "Daniel 10"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as câmaras dos sacerdotes. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 42"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os reis do sul e do norte?",
+   "gabarito": {
+    "capitulo": "Daniel 11"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a visão dos quatro animais e das rodas cheias de olhos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os cabelos cortados, pesados e divididos em três partes?",
+   "gabarito": {
+    "capitulo": "Ezequiel 5"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as abominações dentro do templo: homens adorando o sol. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: um coração novo e um espírito novo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 36"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a alma que pecar, essa morrerá. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 18"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: contra Amom, Moabe, Edom e os filisteus?",
+   "gabarito": {
+    "capitulo": "Ezequiel 25"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Então ele me disse: As câmaras do norte e as câmaras do sul, que estão diante do lugar vazio, elas são câmaras santas, nas quais os sacerdotes que se achegam ao SENHOR comerão as coisas mais santas; ali porão as coisas mais santas, e as ofertas de alimento, e a expiação pelo pecado e a pela culpa; pois o lugar é santo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 42"
+   }
+  },
+  {
+   "frase": "\"E seus aros eram altos e espantosos; e seus aros estavam cheios de olhos ao redor das quatro rodas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 1"
+   }
+  },
+  {
+   "frase": "\"Eis que todas as almas são minhas; tanto a alma do pai como alma do filho são minhas; a alma que pecar, essa morrerá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 18"
+   }
+  },
+  {
+   "frase": "\"Eu estava vendo em minhas visões de noite, e eis que estava vindo nas nuvens do céu como um filho do homem; e ele chegou até o Ancião de dias, e o fizeram chegar diante dele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 7"
+   }
+  },
+  {
+   "frase": "\"Então o rei mandou trazerem a Daniel, e o lançaram na cova dos leões. E o rei falou a Daniel: O teu Deus, a quem tu serves continuamente, ele te livre.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 6"
+   }
+  },
+  {
+   "frase": "\"Diante de seus olhos cava um buraco na parede, e tira por ele a bagagem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 12"
+   }
+  },
+  {
+   "frase": "\"Filho do homem, dirige teu rosto contra o monte de Seir, e profetiza contra ele\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 35"
+   }
+  },
+  {
+   "frase": "\"Então foi juntamente esmigalhado o ferro, o barro, o bronze, a prata e o ouro, e se tornaram como o pó das eiras de verão; e o vento os levou, e nunca se achou algum lugar para eles. Mas a pedra que feriu a estátua, se tornou um grande monte, que encheu toda a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 2"
+   }
+  },
+  {
+   "frase": "\"Dize: Assim diz o Senhor DEUS: Por acaso a videira terá sucesso? Não arrancará a águia suas raízes, e cortará seu fruto, e se secará? Todas as folhas que dela brotavam se secarão; e nem é necessário um braço grande, nem muita gente, para a arrancar desde suas raízes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 17"
+   }
+  },
+  {
+   "frase": "\"Então ele me levou-me à porta; a porta que está voltada para oriente\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 43"
+   }
+  },
+  {
+   "frase": "\"Servirá para estender redes no meio do mar, porque assim eu falei, diz o Senhor DEUS; e será saqueada pelas nações.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 26"
+   }
+  },
+  {
+   "frase": "\"Então Nabucodonosor se aproximou da porta da fornalha de fogo ardente, e falou: Sadraque, Mesaque, e Abednego, servos do Deus altíssimo, saí e vinde! Então Sadraque, Mesaque, e Abednego saíram do meio do fogo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 3"
+   }
+  },
+  {
+   "frase": "\"E junto do rio, em suas margens de um lado e do outro, crescerá toda árvore de comer; sua folha nunca cairá, nem seu fruto faltará; em todos os seus meses produzirá frutos, porque suas águas saem do santuário; e seu fruto servirá de alimento, e sua folha de remédio.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 47"
+   }
+  },
+  {
+   "frase": "\"E levantarão lamentação sobre em seu pranto, e lamentarão sobre ti dizendo: Quem foi como Tiro, como a que agora está silenciada no meio do mar?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 27"
+   }
+  },
+  {
+   "frase": "\"E se deitaram com ela como quem se deita com mulher prostituta; assim se deitaram com Oolá e com Oolibá, mulheres indecentes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 23"
+   }
+  },
+  {
+   "frase": "\"E ele disse: Caminha, Daniel, pois estas palavras estão guardadas em segredo e seladas até o tempo do fim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 12"
+   }
+  },
+  {
+   "frase": "\"E separarão homens para que continuamente percorram a terra de Israel, e enterrem aos passantes que restaram sobre a face da terra, para que purifiquem; ao fim de sete meses completarão a busca.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 39"
+   }
+  },
+  {
+   "frase": "\"E disse o chefe dos eunucos a Daniel: Tenho medo de meu senhor o rei, que determinou vossa comida e vossa bebida; pois, e se ele perceber que vossos rostos estão com pior aparência que os dos rapazes que são semelhantes a vós? Assim poríeis minha cabeça em risco diante do rei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Daniel 1"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR me disse: Esta porta estará fechada; não se abrirá, nem ninguém entrará por ela, porque o SENHOR Deus de Israel entrou por ela; por isso estará fechada.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 44"
+   }
+  },
+  {
+   "frase": "\"E havendo me levado ali, eis um homem cuja aparência era como a aparência de bronze, e tinha um cordel de linho em sua mão, e uma cana de medir; e ele estava em pé à porta.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 40"
+   }
+  },
+  {
+   "frase": "\"Porém será naquele tempo, quando Gogue vier contra a terra de Israel, diz o Senhor DEUS, que minha fúria subirá ao meu rosto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 38"
+   }
+  },
+  {
+   "frase": "\"Então a glória do SENHOR saiu de sobre a entrada da casa, e se pôs sobre os querubins.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 10"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: morre a esposa de Ezequiel, e ele não pode chorar. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as medidas do santuário e do lugar santíssimo?",
+   "gabarito": {
+    "capitulo": "Ezequiel 41"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: jerusalém, a criança abandonada no campo, que Deus criou e foi infiel. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 16"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o carneiro e o bode?",
+   "gabarito": {
+    "capitulo": "Daniel 8"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o filho não paga pelo pai. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Ezequiel 18"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 545,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
