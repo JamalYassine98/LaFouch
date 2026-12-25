@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a voz e o ouvido como matérias da escola da Stella + esboço dela escutando | work/stella/escola |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
 - 24/12 21:33 — CLAUDINHO: o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho
 - 24/12 21:22 — CLAUDINHO: um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele
 - 24/12 21:14 — CLAUDINHO: a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 17:25 — CLAUDINHO: v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho
 - 24/12 15:22 — CLAUDINHO: motor mais rápido (pasta pronta, bateria) no PC, falta medir numa conversa; circuito da Stella por inteiro publicado
 - 24/12 15:16 — CLAUDINHO: a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono
-- 24/12 14:21 — CLAUDINHO: privacidade: a conversa fica só no PC e o envio tem trava; cópia guardada e conferida; os 47 ramos antigos o dono apaga. Língua da pessoa escrita na montagem da fala
