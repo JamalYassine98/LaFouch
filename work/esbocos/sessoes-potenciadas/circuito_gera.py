@@ -356,18 +356,6 @@ a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona h
 #   vontade = o tempo livre · telas = o que se vê no app · robos = quem conversa com quem e o que vale para os seis · falta = se monta sozinha, dos passos 'afazer' e 'proposto'.
 # estado: 'feito' | 'afazer' | 'proposto' | 'melhorar' (funciona, a nota pede mais aula) | 'nascer' (o robô que ainda não atende)
 DENTRO = {
- 'conversa': ('◉ O CAMINHO DA MENSAGEM — do seu celular ao PC, e de volta', OURO, [
-  ('o senhor escreve (ou fala) no chat único; o app só entrega a frase', 'src/nucleo/chat-unico.js', 'feito'),
-  ('ela vai à nuvem com o carimbo de quem fala', 'toque: a segurança', 'feito', 'privado'),
-  ('a ponte do PC acorda pelo SINAL e pega o pedido', 'ponte_stella.laco · sinal', 'feito'),
-  ('o cérebro lê, procura e monta a resposta', 'toque: o circuito', 'feito', 'unico'),
-  ('a resposta volta ao pedido; o app a lê pelo sinal', 'ponte_stella.responde', 'feito'),
-  ('com a mesa aberta, a fala para o Claudinho vai à mesa', 'vigia.ao_claudinho', 'feito', 'claudinho')]),
- 'fonte': ('A FONTE — onde ela procura', OURO, [
-  ('a ficha da situação diz o que resolve: uma consulta ou as mãos', 'aprende.resolve_de', 'feito'),
-  ('a consulta que já é a resposta sai na hora', 'pede_stella._segue_a_memoria', 'feito'),
-  ('a que só informa: o código procura antes, e o motor só diz o que ela achou', 'pede_stella.conversa', 'feito'),
-  ('tudo o que ela pode procurar', 'toque: o que ela faz', 'feito', 'faz')]),
  'faz': ('⚒ O QUE ELA FAZ — as ferramentas', CIANO, [
   ('NA HORA: diz onde está e a versão, o que o PC faz agora, o que mudou hoje e o que ela viveu', 'onde_estou · andamento · mudou_hoje · minha_vida', 'feito'),
   ('PROCURA: uma decisão do senhor, uma gíria, o que já deu certo ou errado, o que uma tela tem, o que um botão faz', 'memoria · girias · casos · tela · botao', 'feito'),
@@ -376,67 +364,6 @@ DENTRO = {
   ('MEXE no app do Teste: vai a uma tela, toca um botão, tira a foto', 'toque: o corpo', 'feito', 'corpo'),
   ('REFAZ sozinha o que já aprendeu a fazer', 'toque: o como fez', 'feito', 'comofez'),
   ('COM A CABEÇA: busca na web, monta esboços, mexe no projeto, prepara aulas, manda foto, vídeo ou documento no balão', 'toque: a cabeça', 'feito', 'cabeca')]),
- 'argus': ('ARGUS — o trabalho dele e os olhos', CIANO, [
-  ('o ofício: a CONFERÊNCIA do app e do site inteiros (o antes × o proposto × o que ficou) e o selo', 'robos/argus/setor_app/porta.py', 'feito'),
-  ('os olhos (Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Atalho) são os ajudantes da cabeça, cada um com o seu ofício', 'trabalho.instrucao', 'feito'),
-  ('o mapa vivo: versão nova no Teste, ele passeia pelo app e refaz o mapa', 'ciclo: mapa vivo', 'feito'),
-  ('o corpo que todos usam', 'toque: o corpo', 'feito', 'corpo'),
-  ('quem ele é, como fala e o que nunca faz', 'toque: a ficha dele', 'feito', 'argus_ficha'),
-  ('o Arauto: o olho da conversa', 'casa.OLHOS', 'afazer')]),
- 'corpo': ('☗ O CORPO DO ARGUS — um gesto, do pedido ao resultado', ROSA, [
-  ('quem pede um gesto: uma ficha, a conversa ou um olho', 'ferramentas._maos · olho.py', 'feito'),
-  ('um corpo só para todos: o gesto espera a vez na fila', 'aparelho.fila → na_mesa', 'feito'),
-  ('a ordem entra na sala (ARGUS-nnnn); a escuta ao vivo do PC a vê e marca o sinal', 'aparelho.no_comodo · presenca.mjs', 'feito'),
-  ('o app acorda pelo sinal e cumpre no cômodo do Argus — com a vez, na sua tela (o Pode é seu)', 'teste-ao-vivo.js (tvCumpre)', 'feito'),
-  ('o app responde na sala → a escuta avisa → a mão acorda, sem relógio', 'ponte_stella.MAOS', 'feito'),
-  ('volta o que aconteceu: "toquei…", a foto (vai no balão) ou "a sala acabou"', 'no_comodo · arquivo_da_fala', 'feito'),
-  ('só a conferência das telas usa o navegador do PC (filmado)', 'aparelho.confere', 'feito'),
-  ('conferir as telas no próprio corpo?', 'o senhor decide', 'afazer')]),
- 'visao': ('VISÃO — o que ela vê', ROXO, [
-  ('a tela, só quando a fala vai a quem toca ou confere (21/12)', 'vigia.atende', 'feito'),
-  ('a sua tela ao vivo: a foto sobe quando a tela muda', 'teste-ao-vivo.js', 'feito'),
-  ('o vídeo: os últimos 20 s → marca piscou, travou, apagou (sem IA)', 'cerebro/visao.py', 'feito'),
-  ('a foto do chat vai junto à cabeça', 'ponte_stella.baixa_foto', 'feito')]),
- 'ouvido': ('OUVIDO — a sua voz', ROXO, [
-  ('a sua fala entra pelo microfone, e hoje quem ouve é o celular', 'o app', 'feito'),
-  ('MATÉRIA DA ESCOLA (24/12): todo dia ela escuta gente que nunca ouviu, nas duas línguas, e diz a língua e as palavras. O que ouviu errado vira lição do Intelecto', 'escola/voz/estuda_voz.ouvir', 'feito', 'escola'),
-  ('o ouvido dela no lugar do do celular: entender o que o senhor fala', 'cerebro/ouvido', 'afazer'),
-  ('os dois ouvidos: o Intelecto julga, a voz confere as palavras (17/12)', 'cerebro/ouvido', 'afazer')]),
- 'voz': ('VOZ — como ela fala', VERDE, [
-  ('monta a voz no processador do PC e confere as palavras ao gerar', 'cerebro/voz', 'feito'),
-  ('MATÉRIA DA ESCOLA (24/12): a entonação. Ela estuda gente de verdade, escolhe os professores e só fica com o que melhora a nota', 'escola/voz/estuda_voz.entonacao', 'feito', 'escola'),
-  ('o que passou da trava de 99% confere a gravação: soou no tom errado, grava de novo', 'intelecto/voz/aprendido.soou', 'feito'),
-  ('cada frase vai com a etiqueta dela ao banco de falas, na nuvem', 'ponte_stella.etiquetas', 'feito'),
-  ('a voz já soa humana, mas demora: desligada desde 17/12', 'cerebro/voz', 'afazer')]),
- 'placa': ('▦ A PLACA — o que roda na placa de vídeo do PC', VERDE, [
-  ('o Intelecto, sempre ligado', 'cerebro/intelecto/maior.py', 'feito', 'intelecto'),
-  ('o gesto: as cenas e a boca certa', 'cerebro/voz', 'feito'),
-  ('o estudo divide a placa com ele: um ensinamento por vez, primeiro o entender, depois o som', 'plantao.py · escola/', 'feito', 'escola')]),
- 'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
-  ('a ponte dorme até um aviso: um pedido novo, a sala do corpo que acabou, a escuta que caiu, o plantão que acordou', 'ponte_stella.laco · ACORDA', 'feito'),
-  ('a escuta ao vivo ouve as respostas do corpo, as ordens e o fim da sala', 'presenca.mjs', 'feito'),
-  ('chegou código novo ou um pedido do Claudinho: o GitHub avisa, e o PC se atualiza quando ninguém está usando', 'aviso-main.yml → presenca.mjs → plantao.atualiza_argus', 'feito'),
-  ('o plantão dorme até um aviso: um pedido na caixa, um controle seu, a cabeça que falou ou acabou, um estudo ou o Intelecto que acabou', 'casa.acorda · plantao.py', 'feito'),
-  ('sem batida: o escudinho ouve a saída do plantão; saiu = religa', 'stella.pyw · plantao.bate', 'feito'),
-  ('travado: sem prazo — a Central mostra o que ele faz e desde quando; quem religa é o senhor', 'saude.py (dono 21/12 19:35)', 'feito'),
-  ('a voz e os motores sem os prazos de espera', 'plantao.motor · faz_voz', 'afazer')]),
- 'nuvem': ('☁ A NUVEM — quando o PC está desligado', CIANO, [
-  ('o escritório na nuvem atende a conversa, com a memória e a escada', 'functions/stellamesa.js · lugar.py', 'feito'),
-  ('sem corpo: ela não tem a escuta ao vivo (21/12)', 'lugar.py', 'feito'),
-  ('sem o Intelecto e sem a cabeça ela fica mais fraca: falta decidir como tê-los na nuvem', 'a decidir', 'afazer'),
-  ('o PC volta → o trabalho é dele de novo', 'lugar.py', 'feito')]),
- 'central': ('⇄ A CENTRAL — por onde tudo passa', ROSA, [
-  ('tudo passa por ela, e só o senhor a vê', 'a nuvem de teste', 'feito'),
-  ('as pendências, os avisos e as propostas', 'o app: a Central', 'feito'),
-  ('o crachá: cada robô prova quem é (stellaPasse)', 'ponte_stella.cracha', 'feito'),
-  ('a presença ao vivo: o PC ligado ou não', 'presenca.mjs', 'feito'),
-  ('a caixa única de pedidos: decidir onde ela mora', 'a decidir', 'afazer')]),
- 'claudinho': ('✦ O CLAUDINHO — a única sessão de fora', CIANO, [
-  ('esboça e faz (desde 20/12, uma sessão só)', 'CLAUDE.md', 'feito'),
-  ('marca o começo e o fim de cada pedido', 'tools/status.py', 'feito'),
-  ('envia ao GitHub só pelo robô', 'tools/envia.py', 'feito'),
-  ('a mesa aberta: só ele entra, com a chave do cofre', 'tools/mesa.py', 'feito'),
-  ('o trabalho pesado ele pede ao PC', 'toque: a cabeça', 'feito', 'cabeca')]),
  'clientes': ('☺ OS CLIENTES — quem não é o dono', ROSA, [
   ('a cliente fala pelo site ou pelo WhatsApp', 'o site · o WhatsApp', 'feito'),
   ('ela só recebe o que foi escrito para cliente, e o que é de cliente nunca vai na resposta ao senhor', 'casa.ve · bibliotecaria.notas', 'feito'),
