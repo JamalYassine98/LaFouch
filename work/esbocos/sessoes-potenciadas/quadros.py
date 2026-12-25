@@ -190,6 +190,7 @@ MEMORIA = dentro('▤ A MEMÓRIA E A BIBLIOTECÁRIA', ['1', '2', ('3', 110), '4'
   'monta': (5, '2', ROXO, 'O INTELECTO MONTA A FALA', ('com as respostas da ficha', 'e o saber que ela aponta'), 'intelecto', {}),
   # a biblioteca
   'indice': (1, '3', OURO, '▤ O ÍNDICE', ('o sentido de cada ficha', 'e a estante onde ela mora'), '', {'onde': 'gavetas-pt.npz · gavetas-es.npz'}),
+  'mapa': (0, '3', OURO, '▤ ONDE ESTÁ CADA PALAVRA', ('e as respostas de cada ficha: a frase', 'já lida não se lê de novo'), '', {'onde': 'aprende._mapa_fichas · _mapa_licoes · intelecto.palavras'}),
   'conversas': (3, '3', OURO, '▤ AS CONVERSAS E OS CASOS', ('o que se disse e o que se fez,', 'quem respondeu e o que ela entendeu'), 'comofez', {'onde': 'memoria/conversa.py'}),
   'planos': (4, '3', OURO, '▤ OS PLANOS', ('o que o senhor decidiu, por assunto', 'implementado, o plano fecha'), 'sabe', {'comeco': True, 'onde': 'memoria/planos.py'}),
   'respostas': (5, '3', OURO, '▤ AS RESPOSTAS', ('105 mil, várias para cada ficha:', 'sorteadas, nunca a mesma da última vez'), 'sabe', {'onde': 'aprendizado/licoes'}),
@@ -235,7 +236,7 @@ MEMORIA = dentro('▤ A MEMÓRIA E A BIBLIOTECÁRIA', ['1', '2', ('3', 110), '4'
   ('dono', 'julga', '', SIM), ('conversas', 'julga', 'o caso', SIM), ('julga', 'bom', 'bom', SIM), ('julga', 'ruim', 'errado', SIM), ('julga', 'davoz', 'da voz', SIM), ('bom', 'fichas', 'mais um jeito', SIM), ('bom', 'respostas', 'mais uma resposta', SIM), ('ruim', 'respostas', 'sai de uso', SIM), ('bom', 'escada', '', SIM),
   ('novo', 'vizinha', '', SIM), ('vizinha', 'separada', 'não', SIM), ('vizinha', 'qual', 'sim', SIM), ('qual', 'r1', '', SIM), ('qual', 'separada', '', SIM), ('qual', 'r3', '', SIM), ('qual', 'r4', '', SIM), ('qual', 'sua', '', SIM),
   ('separada', 'fichas', 'nasce', SIM), ('r3', 'fichas', 'cresce', SIM), ('r4', 'fichas', 'troca', SIM), ('sua', 'dono', 'ele decide', SIM),
-  ('fichas', 'mudou', '', SIM), ('mudou', 'indice', 'refaz', SIM), ('mudou', 'sem', '', SIM), ('sem', 'votam', 'sim', SIM), ('votam', 'concordam', '', SIM), ('concordam', 'estantes', 'sim: ganha a estante', SIM), ('concordam', 'fica', 'não', SIM),
+  ('fichas', 'mudou', '', SIM), ('mudou', 'indice', 'refaz', SIM), ('mudou', 'mapa', '', SIM), ('mapa', 'palavras', 'onde está', SIM), ('mudou', 'sem', '', SIM), ('sem', 'votam', 'sim', SIM), ('votam', 'concordam', '', SIM), ('concordam', 'estantes', 'sim: ganha a estante', SIM), ('concordam', 'fica', 'não', SIM),
   ('le', 'p1', '', FALTA), ('monta', 'p2', '', FALTA), ('conversas', 'p4', '', FALTA), ('regras', 'p5', '', FALTA), ('fichas', 'p6', '', FALTA), ('ruim', 'p3', '', FALTA),
   ('dono', 'ordens', 'com dois-pontos', SIM), ('ordens', 'regras', 'vale na hora', SIM), ('ordens', 'mudouisso', '', SIM),
  ], [('ELA TRAZ, na hora da conversa', 0, 5, '1', '2'), ('A BIBLIOTECA', 0, 5, '3', '4'), ('O SENHOR REAGIU: ela acerta', 0, 4, '5', '6'), ('O NOVO ENTRA: ela guarda, pelas 4 regras', 0, 4, '7', '8'), ('FORA DA CONVERSA: ela arruma', 0, 4, '9', '9')])
@@ -245,6 +246,7 @@ INTELECTO = dentro('O INTELECTO', ['1', '2', '3', ('4', 110), '5', '6', '7'], {
   'ligado': (1, '1', ROXO, 'ele está ligado?', ('na placa do PC',), '', dict(SE, onde='maior.vivo')),
   'mesa': (2, '1', OURO, 'A MESA DE LER', ('a ficha de quem vai responder', 'a conversa, com quem disse o quê', 'as 14 fichas que a bibliotecária trouxe', 'e o livro da aula Situação, aberto'), 'memoria', {'onde': 'maior._entende'}),
   'le': (3, '1', ROXO, 'ELE LÊ E ESCREVE, NESTA ORDEM', ('1 · o que a pessoa quis dizer', '2 · para quem ela fala', '3 · o assunto, e se continua o de antes', '4 · a ficha mais próxima, e o assunto dela', '5 · o que os dois têm em comum', '6 · bate, ou não bate'), '', {'onde': 'escola/intelecto/base/situacao · o formulário'}),
+  'relido': (2, '2', VERMELHO, 'O LIVRO, RELIDO A CADA FALA', ('uns 2,6 segundos por resposta', 'que ainda dá para tirar'), '', {'fim': True, 'onde': 'o servidor esvazia o lugar parado (visto em 25/12)'}),
   'pensou': (4, '1', OURO, '▤ O QUE ELE PENSOU', ('cada leitura e cada montagem', 'ficam guardadas inteiras,', 'com a certeza e a outra que pesou'), '', {'onde': 'cérebro do PC: leituras.jsonl'}),
   'palavras': (1, '2', CINZA, 'SEM ELE: AS PALAVRAS', ('na nuvem, ou com a placa', 'ocupada pelo treino'), 'memoria', {'onde': 'aprende._achados'}),
   'bate': (3, '2', ROXO, 'bate?', (), '', SE),
@@ -269,7 +271,7 @@ INTELECTO = dentro('O INTELECTO', ['1', '2', '3', ('4', 110), '5', '6', '7'], {
   'girias': (5, '2', ROXO, 'A GÍRIA VIRA PALAVRA INTEIRA', ('“kd vc” chega a quem pensa', 'como “cadê você”'), 'motores', {'fim': True, 'onde': 'intelecto.por_extenso'}),
   'ideia': (5, '6', CINZA, 'PEDIDO, IDEIA OU COMENTÁRIO?', ('uma ideia ou um comentário', 'não faz nenhuma ferramenta rodar'), 'escola', {'falta': True, 'fim': True, 'onde': 'ferramentas.conclui: pronto no código; espera a aula das ferramentas (203 de 226) e o seu sim'}),
  }, [
-  ('fala', 'ligado', '', SIM), ('ligado', 'mesa', 'sim', SIM), ('ligado', 'palavras', 'não', SIM), ('palavras', 'resolve', 'a ficha', SIM), ('mesa', 'le', '', SIM), ('le', 'pensou', '', SIM), ('pensou', 'aula', '', SIM), ('le', 'bate', '', SIM),
+  ('mesa', 'relido', '', FALTA), ('fala', 'ligado', '', SIM), ('ligado', 'mesa', 'sim', SIM), ('ligado', 'palavras', 'não', SIM), ('palavras', 'resolve', 'a ficha', SIM), ('mesa', 'le', '', SIM), ('le', 'pensou', '', SIM), ('pensou', 'aula', '', SIM), ('le', 'bate', '', SIM),
   ('bate', 'certeza', 'sim', SIM), ('bate', 'sobe', 'nenhuma serve', SIM), ('certeza', 'duvida', 'não', SIM), ('duvida', 'sobe', '', SIM), ('certeza', 'resolve', 'sim', SIM), ('resolve', 'cabeca', 'a sessão', SIM), ('resolve', 'faz', 'uma ferramenta', SIM), ('resolve', 'mesa2', 'a conversa', SIM),
   ('mesa2', 'monta', '', SIM), ('monta', 'pediu', '', SIM), ('monta', 'pensou', 'guarda também', SIM), ('pediu', 'busca', 'uma consulta', SIM), ('busca', 'monta', '', SIM), ('pediu', 'faz', 'uma que faz', SIM), ('pediu', 'servem', 'não', SIM), ('servem', 'sobe', 'não', SIM), ('servem', 'promete', 'sim', SIM),
   ('promete', 'sobe', 'sim: não sai', SIM), ('promete', 'sai', 'não', SIM), ('promete', 'cobriu', '', FALTA), ('cobriu', 'sai', '', FALTA), ('limites', 'mesa', 'devia estar aberto', FALTA), ('spam', 'mesa', '', FALTA), ('elaborada', 'mesa2', '', FALTA),
@@ -291,16 +293,17 @@ MESA = dentro('A CONVERSA DE MESA · quem responde', ['1', '2', '3', '4', '5', '
   'outra': (3, '4', ROXO, 'chegou outra fala para ele?', ('enquanto ele pensava',), '', dict(SE, w=280)),
   'junta': (4, '4', ROXO, 'AS DUAS VIRAM UMA SÓ', ('a primeira para onde está,', 'e ele lê as duas juntas'), '', {'onde': 'ponte_stella._conversa: junta · trocada'}),
   'responde': (3, '5', ROXO, 'ELE RESPONDE', ('pelo circuito inteiro:', 'a memória, a ferramenta ou a cabeça'), 'unico', {'onde': 'vigia.atende'}),
-  'balao': (2, '5', CINZA, 'O BALÃO DELE APARECE', ('na hora em que fica pronto',), 'saida', {'h': 66}),
-  'mais': (2, '6', ROXO, 'chamou mais alguém?', (), '', dict(SE, w=250)),
-  'conversa': (3, '6', ROXO, 'é conversa de todos?', ('respondida pela memória',), '', dict(SE, w=250, onde='vigia.DE_MESA')),
-  'vontade': (4, '6', ROXO, 'QUEM TEM VONTADE', ('a personalidade de cada um diz:', 'alta entra, média uma vez sim, outra não', 'trabalhando, fica quieto'), 'robos', {'onde': 'vigia.com_vontade'}),
+  'balao': (2, '5', CINZA, 'CADA BALÃO APARECE', ('na hora em que fica pronto',), 'saida', {'h': 66}),
+  'mais': (4, '5', ROXO, 'chamou mais alguém?', ('a leitura já disse',), '', dict(SE, w=250)),
+  'juntos': (3, '6', ROXO, 'OS OUTROS, AO MESMO TEMPO', ('só pela memória, e cada um pega', 'outras palavras da mesma ficha'), '', {'onde': 'ponte_stella._conversa: junta → vigia.tambem · aprende.pronta'}),
+  'conversa': (4, '6', ROXO, 'é conversa de todos?', ('respondida pela memória',), '', dict(SE, w=250, onde='vigia.DE_MESA')),
+  'vontade': (3, '7', ROXO, 'QUEM TEM VONTADE', ('a personalidade de cada um diz:', 'alta entra, média uma vez sim, outra não', 'trabalhando, fica quieto'), 'robos', {'onde': 'vigia.com_vontade'}),
   'calados': (4, '7', CINZA, 'NINGUÉM MAIS FALA', ('trabalho não se faz por vontade',), '', {'fim': True, 'h': 66}),
-  'umdecada': (2, '7', ROXO, 'UM DE CADA VEZ', ('só pela memória, sem gastar motor,', 'e cada um vendo o que o outro disse'), '', {'onde': 'vigia.tambem'}),
+  'umdecada': (2, '7', ROXO, 'UM DE CADA VEZ', ('entra para comentar: por isso ouve', 'antes o que os outros disseram'), '', {'onde': 'vigia.tambem'}),
  }, [
   ('dono', 'arrastou', '', SIM), ('arrastou', 'soele', 'sim', SIM), ('arrastou', 'le', 'não', SIM), ('le', 'falou', '', SIM), ('falou', 'chamado', 'sim', SIM), ('falou', 'assunto', 'com ninguém em especial', SIM), ('assunto', 'donodele', 'sim', SIM), ('assunto', 'falava', 'não', SIM),
   ('chamado', 'claudinho', '', SIM), ('claudinho', 'vaimesa', 'sim', SIM), ('claudinho', 'outra', 'não', SIM), ('donodele', 'outra', '', SIM), ('falava', 'outra', '', SIM), ('soele', 'outra', '', SIM), ('outra', 'junta', 'sim', SIM), ('junta', 'responde', '', SIM), ('outra', 'responde', 'não', SIM),
-  ('responde', 'balao', '', SIM), ('balao', 'dono', '', SIM), ('balao', 'mais', '', SIM), ('mais', 'umdecada', 'sim', SIM), ('mais', 'conversa', 'não', SIM), ('conversa', 'vontade', 'sim', SIM), ('conversa', 'calados', 'não', SIM), ('vontade', 'umdecada', '', SIM), ('umdecada', 'dono', 'mais um balão', SIM),
+  ('responde', 'balao', '', SIM), ('balao', 'dono', '', SIM), ('responde', 'mais', 'na mesma hora', SIM), ('mais', 'juntos', 'sim', SIM), ('juntos', 'balao', '', SIM), ('mais', 'conversa', 'não', SIM), ('conversa', 'vontade', 'sim', SIM), ('conversa', 'calados', 'não', SIM), ('vontade', 'umdecada', '', SIM), ('umdecada', 'dono', 'mais um balão', SIM),
  ])
 
 SAIDA = dentro('A SAÍDA · a fala que vai ao senhor', ['1', '2', '3', '4', '5'], {
@@ -573,7 +576,7 @@ VOZ = dentro('A VOZ · como ela fala', ['1', '2', '3', '4', ('5', 110), '6'], {
 
 PLACA = dentro('▦ A PLACA DE VÍDEO · quem usa, e a vez de cada um', ['1', '2', '3', '4', '5'], {
   'conversa': (0, '1', OURO, 'O SENHOR FALOU', ('a conversa vem sempre primeiro',), 'conversa', {'comeco': True, 'h': 66}),
-  'intelecto': (1, '1', ROXO, 'O INTELECTO', ('de pé o tempo todo: ele caiu,', 'o plantão o liga de novo'), 'intelecto', {'onde': 'plantao.maior_de_pe'}),
+  'intelecto': (1, '1', ROXO, 'O INTELECTO', ('de pé o tempo todo, e atende', 'quatro ao mesmo tempo'), 'intelecto', {'onde': 'plantao.maior_de_pe'}),
   'placa': (2, '1', CIANO, '▦ A PLACA · 8 GB', ('uma só para tudo',), '', {'h': 66, 'fim': True}),
   'aula': (0, '2', OURO, 'UMA PROVA DA ESCOLA', ('usa o mesmo Intelecto,', 'o que já está de pé'), 'escola', {'comeco': True}),
   'outra': (1, '2', OURO, 'há outra prova rodando?', (), '', dict(SE, w=280, onde='aula_ao_vivo.a_vez')),
