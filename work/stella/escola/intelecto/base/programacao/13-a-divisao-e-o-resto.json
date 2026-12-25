@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "a divisão inteira e o resto: // e %",
+ "livro": "A DIVISÃO INTEIRA E O RESTO\nRepartir 17 balas entre 5 crianças: cada uma leva 3 e sobram 2.\n- 17 // 5 dá 3: quantas vezes INTEIRAS o 5 cabe no 17. Joga fora a parte quebrada; não arredonda para cima.\n- 17 % 5 dá 2: o que SOBRA. No código, % não é porcentagem: é o resto.\nPARA QUE SERVE\n- n % 2 diz se é par: 0 = par, 1 = ímpar.\n- minutos // 60 dá as horas; minutos % 60 dá os minutos que sobram.\nCOMO NÃO ERRAR\n- O resto é sempre MENOR que o número de baixo. Se deu igual ou maior, ainda cabia mais uma vez.\n- 39 // 10 é 3, e não 4, mesmo faltando pouco.\n- Se a conta é exata, o resto é 0. 20 % 5 dá 0.\n- Se o de cima é menor que o de baixo, // dá 0 e o resto é o próprio número. 4 // 9 dá 0; 4 % 9 dá 4.\nA ORDEM DE PENSAR\n1. Conte de quanto em quanto até o maior que ainda cabe: de 5 em 5 até 15. 2. Quantos pulos? É o //. 3. Quanto falta de 15 até 17? É o %.\nCASOS RESOLVIDOS\nprint(38 // 7): 7, 14, 21, 28, 35. Cinco pulos. Aparece 5.\nprint(38 % 7): 38 menos 35. Aparece 3.\n\"n = 51\", \"print(n % 2)\": 51 é ímpar. Aparece 1.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"a_divisao\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "a_divisao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "a_divisao": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "print(52 % 7)",
+   "gabarito": {
+    "a_divisao": "3"
+   }
+  },
+  {
+   "frase": "libros = 59\nsuma = libros // 9\nprint(libros - suma * 9)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "suma = 41\npeso = suma // 4\nprint(suma - peso * 4)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "print(19 % 3)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "peso = 36\nfila = 4\nprint(peso // fila)",
+   "gabarito": {
+    "a_divisao": "9"
+   }
+  },
+  {
+   "frase": "fila = 45\nprint(fila % 2)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "pecas = 33\ncopos = 9\nprint(pecas // copos)",
+   "gabarito": {
+    "a_divisao": "3"
+   }
+  },
+  {
+   "frase": "fila = 39\npecas = fila // 2\nprint(fila - pecas * 2)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "print(36 // 5)",
+   "gabarito": {
+    "a_divisao": "7"
+   }
+  },
+  {
+   "frase": "print(20 % 8)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "vasos = 45\nsuma = vasos // 7\nprint(vasos - suma * 7)",
+   "gabarito": {
+    "a_divisao": "3"
+   }
+  },
+  {
+   "frase": "print(27 // 5)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "print(46 % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "piezas = 9\npuntos = piezas // 7\nprint(piezas - puntos * 7)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "print(41 // 4)",
+   "gabarito": {
+    "a_divisao": "10"
+   }
+  },
+  {
+   "frase": "livros = 51\npecas = 8\nprint(livros // pecas)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  },
+  {
+   "frase": "copos = 55\ncaixas = 6\nprint(copos // caixas)",
+   "gabarito": {
+    "a_divisao": "9"
+   }
+  },
+  {
+   "frase": "print(20 % 3)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "total = 30\nfila = 6\nprint(total // fila)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "print(60 % 7)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "piezas = 39\nlibros = 9\nprint(piezas // libros)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "fila = 7\nlibros = 9\nprint(fila // libros)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "livros = 29\npecas = 7\nprint(livros // pecas)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "livros = 51\ndias = 3\nprint(livros // dias)",
+   "gabarito": {
+    "a_divisao": "17"
+   }
+  },
+  {
+   "frase": "vasos = 14\nprint(vasos % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "print(57 // 9)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  },
+  {
+   "frase": "vasos = 20\nprint(vasos % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "print(23 % 8)",
+   "gabarito": {
+    "a_divisao": "7"
+   }
+  },
+  {
+   "frase": "print(17 // 6)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "print(35 // 3)",
+   "gabarito": {
+    "a_divisao": "11"
+   }
+  },
+  {
+   "frase": "dias = 30\ncajas = 5\nprint(dias // cajas)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  },
+  {
+   "frase": "puntos = 23\ncajas = puntos // 5\nprint(puntos - cajas * 5)",
+   "gabarito": {
+    "a_divisao": "3"
+   }
+  },
+  {
+   "frase": "print(38 % 8)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  },
+  {
+   "frase": "print(51 // 3)",
+   "gabarito": {
+    "a_divisao": "17"
+   }
+  },
+  {
+   "frase": "print(8 // 3)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "print(51 % 7)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "print(41 // 5)",
+   "gabarito": {
+    "a_divisao": "8"
+   }
+  },
+  {
+   "frase": "libros = 57\nprint(libros % 2)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "print(58 // 5)",
+   "gabarito": {
+    "a_divisao": "11"
+   }
+  },
+  {
+   "frase": "vasos = 28\ndias = 7\nprint(vasos // dias)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "print(15 % 8)",
+   "gabarito": {
+    "a_divisao": "7"
+   }
+  },
+  {
+   "frase": "vasos = 22\ndias = 5\nprint(vasos // dias)",
+   "gabarito": {
+    "a_divisao": "4"
+   }
+  },
+  {
+   "frase": "idade = 30\ncaixas = idade // 4\nprint(idade - caixas * 4)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "peso = 48\nedad = 8\nprint(peso // edad)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "fila = 16\nidade = 3\nprint(fila // idade)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "print(38 // 6)",
+   "gabarito": {
+    "a_divisao": "6"
+   }
+  },
+  {
+   "frase": "piezas = 56\nprint(piezas % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "print(60 // 7)",
+   "gabarito": {
+    "a_divisao": "8"
+   }
+  },
+  {
+   "frase": "print(11 // 5)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "fila = 29\npontos = fila // 2\nprint(fila - pontos * 2)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "print(49 % 3)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  },
+  {
+   "frase": "idade = 50\npontos = idade // 9\nprint(idade - pontos * 9)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "piezas = 21\nsuma = piezas // 7\nprint(piezas - suma * 7)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "total = 52\nlivros = 3\nprint(total // livros)",
+   "gabarito": {
+    "a_divisao": "17"
+   }
+  },
+  {
+   "frase": "print(59 // 7)",
+   "gabarito": {
+    "a_divisao": "8"
+   }
+  },
+  {
+   "frase": "puntos = 40\nvasos = 8\nprint(puntos // vasos)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "pecas = 32\ncopos = 3\nprint(pecas // copos)",
+   "gabarito": {
+    "a_divisao": "10"
+   }
+  },
+  {
+   "frase": "peso = 37\nsuma = 3\nprint(peso // suma)",
+   "gabarito": {
+    "a_divisao": "12"
+   }
+  },
+  {
+   "frase": "print(54 % 7)",
+   "gabarito": {
+    "a_divisao": "5"
+   }
+  },
+  {
+   "frase": "dias = 13\nvasos = 4\nprint(dias // vasos)",
+   "gabarito": {
+    "a_divisao": "3"
+   }
+  },
+  {
+   "frase": "edad = 54\npuntos = 4\nprint(edad // puntos)",
+   "gabarito": {
+    "a_divisao": "13"
+   }
+  },
+  {
+   "frase": "cajas = 24\nprint(cajas % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "fila = 26\nprint(fila % 2)",
+   "gabarito": {
+    "a_divisao": "0"
+   }
+  },
+  {
+   "frase": "print(58 % 7)",
+   "gabarito": {
+    "a_divisao": "2"
+   }
+  },
+  {
+   "frase": "print(19 // 2)",
+   "gabarito": {
+    "a_divisao": "9"
+   }
+  },
+  {
+   "frase": "idade = 17\nlivros = 9\nprint(idade // livros)",
+   "gabarito": {
+    "a_divisao": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 448
+}
