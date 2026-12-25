@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito único: o cérebro, a memória e a escola num desenho só, no mesmo padrão | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

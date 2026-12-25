@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito único: o cérebro, a memória e a escola num desenho só, no mesmo padrão",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1798173181.1601582,
