@@ -81,11 +81,34 @@ def _norm(t):
     return [w for w in re.findall(r"[a-z0-9]+", t)]
 
 
+# OS NÚMEROS EM PALAVRAS (dono 25/12 00:23: a pessoa disse "quatro ou três", o ouvido escreveu "4 ou 3", e a prova dava errado): até 19, as dezenas, as centenas
+_NUMEROS = {'pt': [x.split() for x in ('zero um dois tres quatro cinco seis sete oito nove dez onze doze treze quatorze quinze dezesseis dezessete dezoito dezenove',
+                                       'vinte trinta quarenta cinquenta sessenta setenta oitenta noventa', 'cento duzentos trezentos quatrocentos quinhentos seiscentos setecentos oitocentos novecentos')],
+            'es': [x.split() for x in ('cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve',
+                                       'veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa', 'ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos')]}
+
+
+def numero(n, lingua):
+    """um número como se diz, sem acento ("480" → "quatrocentos e oitenta"), até 999 milhões"""
+    ate19, dezenas, centenas = _NUMEROS[lingua]; pt = lingua == 'pt'; junta = lambda alto, e, resto: alto + (e + numero(resto, lingua) if resto else '')
+    if n < 20: return ate19[n]
+    if n < 100: return 'veinti' + ate19[n - 20] if 20 < n < 30 and not pt else junta(dezenas[n // 10 - 2], ' e ' if pt else ' y ', n % 10)
+    if n == 100: return 'cem' if pt else 'cien'
+    if n < 1000: return junta(centenas[n // 100 - 1], ' e ' if pt else ' ', n % 100)
+    if n < 10 ** 6: return junta((numero(n // 1000, lingua) + ' ' if n >= 2000 else '') + 'mil', ' ', n % 1000)
+    m = n // 10 ** 6; return junta(('um milhao' if pt else 'un millon') if m == 1 else numero(m, lingua) + (' milhoes' if pt else ' millones'), ' ', n % 10 ** 6)
+
+
+def _letras(t, lingua):
+    """as letras do que foi dito, com os números em palavras ("25.000" = "vinte e cinco mil")"""
+    t = re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))', '', t or '')
+    return ''.join(numero(int(w), lingua).replace(' ', '') if w.isdigit() and len(w) < 10 else w for w in _norm(t))
+
+
 def texto_ok(pedido, ouvido):
-    """Letra por letra (o Whisper junta palavras, 'seludado', e escreve números com algarismos, '12'): os algarismos
-    ouvidos saem da conta, e a nota é a parecença das letras."""
-    a = ''.join(_norm(pedido)); b = ''.join(w for w in _norm(ouvido) if not w.isdigit())
-    return difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    """Letra por letra, porque o Whisper junta palavras ('seludado'); e ele escreve os números com algarismos ('12'): dos dois lados eles viram palavras, em
+    português e em espanhol, e vale a língua que casa melhor. A nota é a parecença das letras."""
+    return max(difflib.SequenceMatcher(None, _letras(pedido, lg), _letras(ouvido, lg), autojunk=False).ratio() for lg in _NUMEROS)
 
 
 def marcas(rel):

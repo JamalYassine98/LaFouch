@@ -154,15 +154,24 @@ def entonacao(lg):
     _guarda('entonacao-%s.json' % lg, est)
 
 
+DE_FORA = re.compile(r'"|\b(?:the|and|of|is|are|you|your|my|with|this|that|what|who|how|why|where|love|don.?t|can.?t|i.?m|it.?s)\b', re.I)   # nome de música e de filme: vem entre aspas, ou com palavras que só o inglês tem
+
+
+def _da_lingua(frase, lg):
+    """a frase serve para a prova de ouvir: tem a marca da língua dela (intelecto/porta.lingua; sem marca nenhuma, nem gente saberia dizer qual é) e nada de fora
+    (o acervo em espanhol pede até "Will You Be There?"; dono 25/12 00:23)"""
+    from intelecto import lingua; return lingua(frase) == lg and not DE_FORA.search(frase)
+
+
 def ouvir():
     import csv
-    sys.path[:0] = [casa.cerebro('voz')]; import lugares, dito, sons
+    sys.path[:0] = [casa.cerebro(), casa.cerebro('voz')]; import lugares, dito, sons
     csv.field_size_limit(10 ** 8); ja = _le('ouvir.json', {'ja': []}); vistos = set(ja['ja']); pares = []; dono = random.Random(len(vistos))
     F = {}   # as pessoas de cada língua, na ordem sorteada
     for lg in LINGUAS:
         P = {}
         for r in csv.reader(open(casa.pc_escola('entonacao', lg + '.tsv'), encoding='utf-8'), delimiter='\t', quoting=csv.QUOTE_NONE):
-            if len(r) > 3 and 3 <= len(r[2].split()) <= 9 and str(r[3]).isdigit() and int(r[3]) >= 2 and r[1] not in vistos: P.setdefault(r[0], []).append(r)   # frase curta que duas pessoas conferiram
+            if len(r) > 3 and 3 <= len(r[2].split()) <= 9 and str(r[3]).isdigit() and int(r[3]) >= 2 and r[1] not in vistos and _da_lingua(r[2], lg): P.setdefault(r[0], []).append(r)   # frase curta, só da língua, que duas pessoas conferiram
         G = sorted(P); dono.shuffle(G); F[lg] = [r for r in (dono.choice(P[g]) for g in G[:GENTE * 3]) if os.path.exists(casa.pc_escola('entonacao', lg, 'clips', r[1]))][:GENTE]
     fila = [(lg, r) for lg in F for r in F[lg]]; dono.shuffle(fila)   # as duas línguas misturadas: ela não sabe qual vem
     with _prova('ouvir', 1, 'Entender gente', 'Escutei uma pessoa que eu nunca tinha ouvido. Que língua é, e o que ela disse?', len(fila)) as na_tela:

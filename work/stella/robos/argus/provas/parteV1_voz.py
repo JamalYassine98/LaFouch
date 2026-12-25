@@ -20,6 +20,10 @@ prova('sotaque recusado (v2) cai: "r" leve ficou forte', any('forte' in x for x 
 prova('Whisper junta palavras e escreve algarismos: texto ainda passa',
       dito.texto_ok('Conferido. Selo dado. Doze telas, zero diferenças.', 'Conferido, seludado, 12 telas, 0 diferenças.') >= dito.NOTA_TEXTO)
 prova('texto trocado não passa', dito.texto_ok('Conferido. Selo dado.', 'Falha encontrada no caixa.') < dito.NOTA_TEXTO)
+prova('número em algarismo vale o mesmo que por extenso, nas duas línguas (25/12)', dito.texto_ok('É uma mesa para quatro ou três?', 'É uma mesa para 4 ou 3?') == 1 and dito.texto_ok('Son veintitrés cajas.', 'Son 23 cajas.') == 1
+      and dito.texto_ok('Custa vinte e cinco mil.', 'Custa 25.000.') == 1 and dito.texto_ok('Três pessoas caminham ao longo da costa.', '3 pessoas comendo a onda costa.') < dito.NOTA_TEXTO)
+sys.path[:0] = [casa.escola('voz'), casa.cerebro()]; import estuda_voz
+prova('a prova de ouvir só pede frase da língua (25/12: pedia "Will You Be There?" em espanhol)', not estuda_voz._da_lingua('Will You Be There?', 'es') and not estuda_voz._da_lingua('Su álbum debut es "To Life!', 'es') and estuda_voz._da_lingua('de sus cosas, ¿ eh?', 'es') and estuda_voz._da_lingua('Onde estão as chaves?', 'pt'))
 dito.medir = lambda a, e, l, t=None: ('Conferido, selo dado, 12 telas, 0 diferenças.', [])
 P = os.path.join(casa.cerebro('voz'), 'provas'); T = 'Conferido. Selo dado. Doze telas, zero diferenças.'
 r = porta.confere({'arquivo': os.path.join(P, 'ruim-pausas-longas.wav'), 'texto': T, 'esperado': ''}, P)
