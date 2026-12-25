@@ -125,9 +125,21 @@ def _confere_tela(busca, robo, quem=None):   # quem: as mãos de quem pediu (a m
 _SO_LIGA = {'e', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'em', 'no', 'na', 'y', 'el', 'la', 'en'}
 
 
-def _rotulo(t):   # as palavras de um botão como o dono as diz: sem números e sem o valor ao lado ("Atualização 5.86.22" → ['atualizacao'])
+def _ditas(t):
+    """AS PALAVRAS QUE AS MÃOS COMPARAM — um lugar só, para a frase, o botão e a tela: sem acento e sem pontuação (25/12: "ajustes," não
+    achava Ajustes e a ordem ia para o motor)"""
     from fonte import caminhos
-    return [w for w in caminhos._n(t).split() if not re.search(r'\d', w)]
+    return re.findall(r'[a-z0-9]+', caminhos._n(t))
+
+
+def _rotulo(t):   # as palavras de um botão como o dono as diz: sem números e sem o valor ao lado ("Atualização 5.86.22" → ['atualizacao'])
+    return [w for w in _ditas(t) if not re.search(r'\d', w)]
+
+
+def _depois(resto, usou):
+    """o que vem DEPOIS do que já foi feito: o gesto seguinte não relê a tela ou o botão que já usou"""
+    i = next((i for i in range(len(resto) - len(usou) + 1) if resto[i:i + len(usou)] == usou), None)
+    return resto if i is None else resto[i + len(usou):]
 
 
 def _acha_botao(resto, textos):
@@ -147,9 +159,11 @@ def _acha_botao(resto, textos):
 
 
 def _tela_da_frase(resto, telas):
-    """a tela do mapa que a frase nomeia (o nome dela inteiro, seguido) → o item do mapa ou None"""
-    from fonte import caminhos
-    return next((v for v in telas if any(resto[i:i + len(caminhos._n(v['tela']).split())] == caminhos._n(v['tela']).split() for i in range(len(resto)))), None)
+    """a tela do mapa que a frase nomeia (o nome dela inteiro, seguido) → o item do mapa ou None. A que foi DITA PRIMEIRO (empate: o nome mais
+    comprido): em "vai no início e clique em marketing" o "vai" é o Início, não o nome mais comprido"""
+    achadas = [(i, -len(n), k) for k, v in enumerate(telas) for n in [_ditas(v['tela'])] if n
+               for i in [next((i for i in range(len(resto) - len(n) + 1) if resto[i:i + len(n)] == n), None)] if i is not None]
+    return telas[min(achadas)[2]] if achadas else None
 
 
 def _foto(r):
@@ -167,12 +181,13 @@ def _maos(busca, robo, quem=None, passos=None):
     if not quem: return ''
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
     from fonte import caminhos, programa
-    resto = caminhos._n(busca).split(); feitos = []
+    resto = _ditas(busca); feitos = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
     if passos:   # os passos, um de cada vez, conferidos (vigia.executa: o mesmo dos vários passos — para no primeiro que não deu e conta onde)
         import vigia; marcas, leu = [], []
         def um(g):
-            g = dict(g)
+            nonlocal resto
+            g = dict(g); usou = None
             if g.get('ferramenta') or g.get('programa'):   # LER (uma consulta da lista ou um programa que só lê): o que veio vai INTEIRO e não passa pelo "deu?" dos gestos — uma decisão que fala em "recusado" não é um passo que falhou
                 if g.get('programa'): ok, t = programa.roda(g, busca)
                 else: t = consulta({'onde': g['ferramenta'], 'busca': busca}, robo); ok = not t.startswith(('não achei', 'a ferramenta', 'consulta inválida', 'a consulta'))
@@ -181,11 +196,13 @@ def _maos(busca, robo, quem=None, passos=None):
             if g.get('faz') == 'vai' and g.get('tela') == '<frase>':
                 t = _tela_da_frase(resto, telas)
                 if not t: return 'não achei na frase qual tela'
-                g['tela'] = t['tela']
+                g['tela'] = t['tela']; usou = _ditas(t['tela'])
             if g.get('faz') == 'toca' and g.get('texto') == '<frase>':
                 o = aparelho.pede(quem, {'faz': 'olha'}); g['texto'] = _acha_botao(resto, o.get('textos', []) if isinstance(o, dict) else [])[0]
                 if not g['texto']: return 'não achei na tela o botão que a frase diz'
+                usou = _acha_botao(resto, [g['texto']])[1]
             r = aparelho.pede(quem, g)
+            if usou and str(r).startswith(('toquei', 'cheguei')): resto = _depois(resto, usou)
             if str(r).startswith('sem o meu corpo'): return 'não achei o meu corpo no celular agora'
             if isinstance(r, dict):   # o que o corpo VIU (a foto, a tela do dono): a imagem vai no balão; o resto é a frase do que fez
                 m = _foto(r if r.get('jpg') else {'jpg': r.get('ultimo')})
@@ -204,10 +221,10 @@ def _maos(busca, robo, quem=None, passos=None):
         else:
             t = _tela_da_frase(resto, telas)
             if not t: break
-            g, usou = {'faz': 'vai', 'tela': t['tela']}, caminhos._n(t['tela']).split()
+            g, usou = {'faz': 'vai', 'tela': t['tela']}, _ditas(t['tela'])
         r = str(aparelho.pede(quem, g)); feitos.append(r)
         if not (r.startswith('toquei') or r.startswith('cheguei')): break
-        i = next(i for i in range(len(resto) - len(usou) + 1) if resto[i:i + len(usou)] == usou); resto = resto[i + len(usou):]   # segue com o que vem DEPOIS
+        resto = _depois(resto, usou)
     return '; '.join(feitos)
 
 

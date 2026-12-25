@@ -177,9 +177,17 @@ def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
         mais = [('o-que-a-receita-trouxe', [veio])] + [(n, [r[n]]) for n in ('regra', 'forma') if r.get(n)]
         m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
                             fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
-        if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return m[0]
+        if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return _leva_o_dado(m[0], veio, caminho)
     except Exception as e: caminho.append('a receita: a montagem não saiu (%s) — vale o que os passos disseram' % str(e)[:80])
     return None
+
+
+def _leva_o_dado(fala, veio, caminho):
+    """A FALA NUNCA PERDE O QUE A RECEITA TROUXE (25/12: a lista veio, e a fala saiu só "Aqui está uma por uma"): o que veio tem números ou
+    frases entre aspas e a fala não tem nenhum deles = ela é só a abertura, e o que veio vai junto, inteiro."""
+    dados = [m.group(1) or m.group(0) for m in re.finditer(r'"([^"]+)"|\d+', veio or '')]
+    if not dados or any(d in fala for d in dados): return fala
+    caminho.append('a receita: a fala saiu sem o que foi lido — vai junto'); return fala.rstrip() + '\n' + veio.strip()
 
 
 def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS'):
