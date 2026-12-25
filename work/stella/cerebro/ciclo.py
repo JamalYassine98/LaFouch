@@ -32,6 +32,7 @@ def memoria_do_dia(agora=None, pensa=None):
 #   · O CATÁLOGO DA MEMÓRIA (17/12): as fichas mudaram → a bibliotecária lê de novo só as que mudaram (_catalogo);
 #   · O RESUMO de ontem: quando o DIA virou · O TITAN (a conferência da semana): quando a SEMANA virou;
 #   · O ESTUDO DO INTELECTO: quando ele JUNTA AULAS da conversa (o veredito do dono e as dúvidas respondidas — _estuda_intelecto);
+#   · A VOZ E O OUVIDO (24/12): um dia novo ou material novo → a aula deles (_estuda_voz);
 #   · O TEMPO LIVRE DA STELLA (22/12): acabou um estudo, virou o dia → ela escolhe, faz e escreve (livre.py);
 #   · O ESTUDO (passo): quando DÁ — há item na fila, o dono parou, a placa está livre e o plano da semana está livre (18/12).
 # O plantão chama motivos() a cada batida e ela só age se o estado mudou. O relógio ficou só no que é de fato sobre tempo: a virada
@@ -113,7 +114,7 @@ def _aulas(agora=None):
     import aprende; return aprende.aulas_pendentes() // AULAS_PARA_ESTUDAR
 
 
-def _pede_estudo(comeco, script, args, porque, CX=None):
+def _pede_estudo(comeco, script, args, porque, CX=None, materia='intelecto'):
     """um pedido 'estuda' na caixa do PC, no main de agora — um por vez: com um do mesmo começo já pedido ou rodando, espera ele terminar (None)"""
     import glob, json, subprocess
     CX = CX or casa.pc_central(); sys.path.insert(0, casa.central()); import estuda
@@ -125,7 +126,7 @@ def _pede_estudo(comeco, script, args, porque, CX=None):
     g = lambda *a: subprocess.run(['git', '-C', casa.raiz()] + list(a), capture_output=True, text=True)
     g('fetch', '-q', 'origin'); commit = g('rev-parse', 'origin/main').stdout.strip()
     if not commit: raise RuntimeError('sem o main de agora')
-    return estuda.pede(CX, {'commit': commit, 'materia': 'intelecto', 'script': script, 'args': args, 'quem': 'STELLA', 'porque': porque}, comeco + str(int(time.time())))
+    return estuda.pede(CX, {'commit': commit, 'materia': materia, 'script': script, 'args': args, 'quem': 'STELLA', 'porque': porque}, comeco + str(int(time.time())))
 
 
 def _estuda_intelecto(agora=None, CX=None):
@@ -136,6 +137,19 @@ def _estuda_intelecto(agora=None, CX=None):
     if aprende.aulas_pendentes() < AULAS_PARA_ESTUDAR: return None
     pid = _pede_estudo(APRENDE, 'work/stella/escola/treina.py', ['aprende'], '%d aulas da conversa para estudar' % aprende.aulas_pendentes(), CX)
     return pid and 'o Intelecto vai estudar (%s)' % pid
+
+
+def _marca_voz(agora=None):
+    sys.path.insert(0, casa.escola('voz')); import estuda_voz; return '%s·%s' % (datetime.date.fromtimestamp(agora or time.time()).isoformat(), estuda_voz.material())
+
+
+def _estuda_voz(agora=None, CX=None):
+    """A VOZ E O OUVIDO NA ESCOLA (dono 24/12 21:42: "é só colocar ele como parte da escola"): um dia novo, ou material novo → a aula de voz e ouvido
+    (escola/voz/estuda_voz.py), pelo mesmo pedido 'estuda' das outras. Já feita com a marca de hoje: nada."""
+    m = _marca_voz(agora); import estuda_voz
+    if estuda_voz._le('feita.json', {}).get('marca') == m: return None
+    pid = _pede_estudo('voz-aprende-', 'work/stella/escola/voz/estuda_voz.py', ['--marca', m] + estuda_voz.tem_novo(), 'a aula de voz e ouvido', CX, 'voz')
+    return pid and 'a aula de voz e ouvido (%s)' % pid
 
 
 def _marca_ferramentas(agora=None):
@@ -222,6 +236,7 @@ MOTIVOS = (('livros', _marca_livros, _livros),
            ('mapa vivo', _marca_mapa, _mapa_vivo),                                                         # a versão do Teste mudou (ou um passeio terminou)
            ('intelecto', _aulas, _estuda_intelecto),                                                       # juntou aulas da conversa: o Intelecto estuda
            ('ferramentas', _marca_ferramentas, _ferramentas),                                             # ferramenta nova, ou o ensino dela mudou: a prova das ferramentas
+           ('voz', _marca_voz, _estuda_voz),                                                               # um dia novo ou material novo: a aula de voz e ouvido
            ('folha', lambda agora: folha_cheia(), lambda agora: _liga_folha(agora)),                         # a folha encheu: o professor lê (o plantão estuda)
            ('tempo livre', _marca_livre, _livre))
 

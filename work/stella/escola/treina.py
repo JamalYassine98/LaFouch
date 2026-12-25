@@ -85,8 +85,11 @@ MATERIAIS = ('nomes-da-casa', 'antonimos', 'pontuacao', 'acentos', 'interpretaca
 
 
 def _le_material(nome):
-    try: return [x for x in (json.loads(l) for l in open(casa.escola('intelecto', nome + '.jsonl'), encoding='utf-8')) if '_sobre' not in x]
-    except OSError: return []
+    L = []
+    for arq in (casa.escola('intelecto', nome + '.jsonl'), casa.pc_escola(nome + '.jsonl', materia='intelecto')):   # o do projeto · o que nasce no PC (o "ouvido": gente de verdade, escola/voz/estuda_voz.ouvir)
+        try: L += [x for x in (json.loads(l) for l in open(arq, encoding='utf-8')) if '_sobre' not in x]
+        except OSError: pass
+    return L
 
 
 def do_claude(tr, lingua, rnd):

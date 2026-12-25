@@ -61,6 +61,22 @@ def treina(lingua='es'):
     return res
 
 
+def soou(arq, frase, lingua):
+    """A ENTONAÇÃO QUE A ESCOLA ENSINOU (escola/voz/estuda_voz.py, dono 24/12): a fala soou afirmação, pergunta ou exclamação? → (o que soou, o que a frase
+    pede), ou None: a matéria ainda não passou da trava (99% do que ela responde), a frase tem mais de um tipo, ou ela não tem certeza."""
+    import sys, pickle; casa = lugares.casa; f = casa.pc_escola('materia', 'entonacao-%s.pkl' % lingua, materia='voz')
+    if not os.path.exists(f): return None
+    d = pickle.load(open(f, 'rb'))
+    if not d['ativo']: return None
+    sys.path.insert(0, casa.escola('voz', 'estudos')); import librosa, entonacao_escola, entonacao_lugar, estudo_ouvidos_base
+    pede = entonacao_escola.tipo(frase)
+    if pede is None: return None
+    a = librosa.effects.trim(librosa.load(arq, sr=16000)[0], top_db=35)[0]; m = entonacao_lugar.melodia_lugar(frase, a, lingua=lingua)
+    if m is None: return None
+    p = d['ouvido'].predict_proba([np.concatenate([m, estudo_ouvidos_base.whisper(a, lingua)[0]])])[0]
+    return (d['tipos'][int(d['ouvido'].classes_[p.argmax()])], pede) if p.max() >= d['corte'] else None
+
+
 def julga(arq, texto, lingua):
     """as palavras que o Intelecto aprendeu a achar robóticas (vazio se ele ainda dorme)"""
     f = os.path.join(lugares.BANCO_PC, 'aprendido_%s.npz' % lingua)

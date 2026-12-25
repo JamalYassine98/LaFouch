@@ -120,12 +120,22 @@ def _grava(valor):
     _poe(LUGAR, valor)
 
 
+def pasta_da(materia):
+    """onde mora a pasta de uma matéria: as que ela lê (escola/intelecto/base) e as que ela escuta (escola/voz/base: a entonação e ouvir gente, dono 24/12 21:42)"""
+    return next((d for d in (casa.escola(x, 'base', str(materia)) for x in ('intelecto', 'voz')) if os.path.isdir(d)), casa.escola('intelecto', 'base', str(materia)))
+
+
+def materias(): return sorted(d for x in ('intelecto', 'voz') for d in glob.glob(casa.escola(x, 'base', '*')) if os.path.isdir(d))
+
+
+def feitas(): return [f for x in casa.MATERIAS for f in glob.glob(os.path.join(casa.pc_escola('candidatos', '*', materia=x), 'aula-*.json'))]   # o resultado de cada prova, na escola do PC
+
+
 def provas(pasta=None):
     """as PROVAS DE AULA FEITAS, da mais nova para a mais velha → (a matéria, o arquivo da aula, a nota, o caminho do resultado): só as de 50
     perguntas ou mais (o arquivo do resultado em `pasta`: os candidatos da escola do PC). Um lugar só: o boletim e a nota da prova pedida pela
     conversa (central/estuda.nota) leem por aqui."""
-    pasta = pasta or casa.pc_escola('candidatos', '*', materia='intelecto')
-    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')), key=os.path.getmtime, reverse=True):
+    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')) if pasta else feitas(), key=os.path.getmtime, reverse=True):
         try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
         except OSError: continue
         d = {k: (re.search(r'"%s": ("[^"]*"|[\d.]+)' % re.escape(k), c) or [None, 'null'])[1] for k in ('materia', 'arquivo', 'perguntas', 'tudo_certo_%')}
@@ -148,10 +158,10 @@ def nome_da_aula(arq):
 def boletim(pasta=None, aulas=None):
     """→ [{n, v, d, aulas: [{n, v, d}]}]: de cada matéria, a nota da ÚLTIMA prova (50 perguntas ou mais) das aulas que ela tem hoje, o dia, e as aulas com
     nota, da prova mais nova para a mais velha. Sem prova feita ainda: só o nome. A matéria que não tem prova (a 3ª linha do MATERIA.txt: "sem prova") fica de fora. A ordem: o lugar que a matéria diz (MATERIA.txt); sem ele, depois das outras."""
-    aulas = aulas or casa.escola('intelecto', 'base'); N = {}
+    N = {}
     for m, arq, nota_, cam in provas(pasta): N.setdefault((m, nome_da_aula(arq)), (nota_, os.path.getmtime(cam)))   # da mais nova para a mais velha: a primeira de cada aula vale
     B = []
-    for d in sorted(x for x in glob.glob(os.path.join(aulas, '*')) if os.path.isdir(x)):
+    for d in sorted(x for x in glob.glob(os.path.join(aulas, '*')) if os.path.isdir(x)) if aulas else materias():
         m = os.path.basename(d); T = {}
         for x in sorted(glob.glob(os.path.join(d, '*.json'))):
             try: T[nome_da_aula(x)] = str(json.load(open(x, encoding='utf-8')).get('aula') or '')
@@ -173,7 +183,7 @@ FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou 
 def diz_a_materia(materia, arquivo=''):
     """o MATERIA.txt de uma matéria (o nome na 1ª linha). A que ainda não nasceu: o que a aula dela traz ("_materia") ou o que traz outra aula dela na folha —
     só a primeira da leva o trazia, e a tela mostrava a mesma matéria com dois nomes (dono 24/12 20:13)."""
-    try: return open(casa.escola('intelecto', 'base', materia, 'MATERIA.txt'), encoding='utf-8').read()
+    try: return open(os.path.join(pasta_da(materia), 'MATERIA.txt'), encoding='utf-8').read()
     except OSError: pass
     for f in [arquivo] * bool(arquivo) + sorted(glob.glob(casa.escola('intelecto', 'folha', '*', materia, '*.json'))):
         try: x = json.load(open(f, encoding='utf-8')).get('_materia')
@@ -186,7 +196,7 @@ def caderno_de(materia):
     """A BIBLIOTECA (dono 24/12 12:09: "A bibliotequinha dela, em vários cadernos"; work/esbocos/biblioteca): em qual caderno fica uma matéria → o que o MATERIA.txt diz
     ("caderno: Conversa"); sem essa linha, a matéria tem o caderno dela, com o nome dela. Matéria nova ganha caderno sozinha."""
     m = str(materia or '')
-    try: L = [l.strip() for l in open(casa.escola('intelecto', 'base', m, 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
+    try: L = [l.strip() for l in open(os.path.join(pasta_da(m), 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
     except OSError: L = []
     return ([l[8:].strip() for l in L if l.startswith('caderno:')] + L[:1] + [m.replace('-', ' ').capitalize()])[0][:40] or DIARIO
 
@@ -228,7 +238,7 @@ def caderno(CX):
     for f in glob.glob(casa.escola('intelecto', 'base', '*', '*.json')):
         try: PD[os.path.basename(os.path.dirname(f)), nome_da_aula(f)] = pedido(json.load(open(f, encoding='utf-8')))
         except (OSError, ValueError): pass
-    for f in glob.glob(os.path.join(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json')):
+    for f in feitas():
         e = os.path.getmtime(f)
         if e < DESDE: continue
         try: r = json.load(open(f, encoding='utf-8'))
@@ -334,12 +344,12 @@ _CONTOU = globals().get('_CONTOU') or {}   # o que já foi à tela (o código re
 def conta_tela(CX=None, log=print, poe=_poe):
     """O QUE A CENTRAL MOSTRA E MUDA DEVAGAR — o boletim, o caderno, o material — contado quando o ARQUIVO de cada um mudou (sem relógio): quem chama é a
     ponte, a cada vez que acorda; o fim de um estudo (central/estuda.conta_o_fim); e o tempo livre, a cada página. → o que contou"""
-    CX = CX or casa.pc_central(); q = lambda *p: tuple((f, os.path.getmtime(f)) for f in sorted(glob.glob(os.path.join(*p)))); foi = []
+    CX = CX or casa.pc_central(); m = lambda F: tuple((f, os.path.getmtime(f)) for f in sorted(F)); q = lambda *p: m(glob.glob(os.path.join(*p))); foi = []
     sys.path.insert(0, casa.memoria())
     try: import estudo; folha = os.path.getmtime(estudo._arq())
     except Exception: folha = 0
-    for lugar, marca, conta in ((BOLETIM, (q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json'), q(casa.escola('intelecto', 'base'), '*', '*')), lambda: poe(BOLETIM, boletim())),
-                                (CADERNO, (q(CX, 'caderno.jsonl'), q(casa.pc_escola('candidatos', '*', materia='intelecto'), 'aula-*.json')), lambda: conta_caderno(CX, poe)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: conta_material(CX, poe))):
+    for lugar, marca, conta in ((BOLETIM, (m(feitas()), m(f for d in materias() for f in glob.glob(os.path.join(d, '*')))), lambda: poe(BOLETIM, boletim())),
+                                (CADERNO, (q(CX, 'caderno.jsonl'), m(feitas())), lambda: conta_caderno(CX, poe)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: conta_material(CX, poe))):
         if _CONTOU.get(lugar) == marca: continue
         try: conta(); _CONTOU[lugar] = marca; foi.append(lugar)
         except Exception as x:   # não deu: tenta de novo quando a ponte acordar; o mesmo erro não se repete no registro

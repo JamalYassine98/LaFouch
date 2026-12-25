@@ -10,8 +10,10 @@ espero ver isso no laboratório de testes"). Junta num pedido só o que em 10/12
   3. O DIRETOR confere as PALAVRAS (a própria Voz: o Ouvido escuta — sons.ouvir — e conferencia/dito.texto_ok dá a mesma nota de sempre): trocou
      palavra → grava de novo.
   4. Só a que passou vai ao ar: UMA fala (fala.wav), com o acabamento do perfil (pontas, volume, pico).
+  3b. O INTELECTO confere a ENTONAÇÃO que a escola ensinou (24/12: intelecto/voz/aprendido.soou; só fala quando a matéria passou da trava dela): era
+     pergunta e soou afirmação → grava de novo; se nenhuma tomada acertar o tom, vai a primeira com as palavras certas.
 Uma tomada por vez — a 2ª só existe se a 1ª não passar (em 10/12, 10 de 12 passaram de primeira). Quando a escola ensinar mais ao
-Intelecto (entonação, identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
+Intelecto (identidade, soar humano), eles entram no passo 3 e a escolha melhora sem mexer no resto.
 Pedido: {"setor": "voz", "id": "...", "fala": {"frase": "…", "lingua": "es", "robo": "argus", "tentativas": 3, "semente": 1}}
   ("modelo": "x.wav" na pasta do pedido troca o áudio-modelo; "exagero" e "cfg" = os do Chatterbox. O ESTÚDIO É O ÚNICO GERADOR no jeito de
   um modelo (13/12: o chatterbox_fala, de venv próprio que nunca se instalou, e o estudo gera_no_jeito, o atalho, foram para work/obsoletos;
@@ -91,7 +93,12 @@ def roda(pedido, saida, base='.'):
                 if f['soou'] != lg: f['problemas'].append('língua: pedi %s e soou %s' % (lg, f['soou']))
             except Exception as e: f['problemas'].append('não gravou: %s: %s' % (type(e).__name__, e))
             f['segundos'] = round(time.time() - t, 1); res['falas'].append(f)
-            if f['ok']: res['escolhida'] = arq; break
+            if f['ok']:
+                try: import aprendido; tom = aprendido.soou(cam, frase, lg)
+                except Exception as e: tom = None; f['tom'] = 'não julgou: %s: %s' % (type(e).__name__, str(e)[:120])
+                if tom: f['tom'] = 'soou %s; a frase pede %s' % tom
+                if not tom or tom[0] == tom[1]: res['escolhida'] = arq; break
+                res['escolhida'] = res['escolhida'] or arq   # as palavras estão certas, o tom não: guarda esta e tenta outra
     if res['escolhida']: shutil.copyfile(os.path.join(saida, res['escolhida']), os.path.join(saida, 'fala.wav'))
     res['estado'] = 'FALA PRONTA' if res['escolhida'] else 'SEM FALA BOA'; res['segundos'] = round(time.time() - t0, 1); res['minutos'] = round((time.time() - t0) / 60, 1)
     json.dump(res, open(os.path.join(saida, 'resultado.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
