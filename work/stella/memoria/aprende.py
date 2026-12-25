@@ -536,10 +536,23 @@ def mesa(pergunta, robo, quem, M=None):
     """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
     gerar_situacao): as fichas que a BIBLIOTECÁRIA traz, as mais próximas da frase pelo sentido (bibliotecaria.proximas), só as que vão à mesa
     do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
-    (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto."""
+    (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
+    não vai — vai a de todos, com o mesmo nome."""
     import intelecto, bibliotecaria; M = M or _mapa_fichas()
     return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
-            if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem)]
+            if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)]
+
+
+def _gemea(f, oficio, M=None):
+    """a ficha da MESMA situação (o nome, a língua, para quem) noutro ofício, ou None (a chave não leva o nome do robô: quem diz de quem é ela é o ofício)"""
+    g = (M or _mapa_fichas())['chave'].get(_chave(_nome_colhido(dict(f, area=oficio)))) if f.get('situacao') else None
+    return g if g and g.get('oficio') == oficio else None
+
+
+def a_dele(f, robo):
+    """A MESMA SITUAÇÃO, NAS PALAVRAS DE QUEM RESPONDE (25/12, a Elia: "você acredita em Deus?" para a professora da Bíblia não se responde com as palavras do
+    segurança): a ficha que o Intelecto leu é a de todos e quem responde tem a dele, com o mesmo nome → a dele; senão, a que ele leu"""
+    return (f.get('oficio') == TODOS and _gemea(f, robo) or f) if f else f
 
 
 def candidata(f):
@@ -588,7 +601,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     aula = a da Elia, aberta na tela dele: com a pergunta de hoje no ar, vão à mesa também as duas situações dela (biblia.situacoes: ele respondeu · ele pede
     ajuda) — quem sabe se aquilo foi a resposta é ele, que lê."""
     L_ = _DA_MESA.get('leu')
-    if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)): return L_[2]
+    if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)): return a_dele(L_[2], robo)
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
@@ -599,7 +612,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and robo not in casa.SO_DO_DONO: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
-    return i if i is None or i is False else C[i]
+    return i if i is None or i is False else C[i] if de else a_dele(C[i], robo)   # (a mesa inteira ouve: quem responde, com as palavras dele, só se sabe depois)
 
 
 def segue(robo, f, *, quem):

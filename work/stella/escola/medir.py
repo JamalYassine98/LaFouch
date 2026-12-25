@@ -81,7 +81,7 @@ def le(frases, robo='argus', aula='', log=print):
         t = time.time(); Q, _ = aprende.pela_mesa(f, robo, casa.mesa('dono'), quem='dono', aula=a); x = aprende.lida(f, Q[0], quem='dono', aula=a); d = intelecto.ultima()
         r = aprende.pronta(Q[0], f, conta=False, quem='dono', aula=a); fala = (r or {}).get('resposta') or ''
         log('\n"%s"%s → %s · %s · %.1f s\n     %s\n     %s' % (f, ' [%s]' % id_ if id_ else '', ' e '.join(Q).upper(), x['assunto'] if x else 'nenhuma ficha', time.time() - t, d, fala or 'SOBE à cabeça (%s)' % intelecto.ultima()[-160:]))
-        C += [{'em': '%06d' % (2 * i + k), 'lugar': 'sala', 'de': q, 'texto': tx, 'caso': {'quem': 'dono'}} for k, (q, tx) in enumerate((('dono', f), (robo, fala or 'Já volto com a resposta, senhor.')))]
+        C += [{'em': '%06d' % i, 'lugar': 'sala', 'de': q, 'texto': tx, 'caso': {'quem': 'dono'}} for q, tx in (('dono', f), (robo, fala or 'Já volto com a resposta, senhor.'))]
 
 
 if __name__ == '__main__':

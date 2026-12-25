@@ -73,7 +73,7 @@ Gênesis 3:16	E para a mulher disse: “Multiplicarei grandemente as tuas dores 
 Gênesis 3:17	E ao homem disse: “Porque deste ouvidos à voz de tua mulher, e comeste da árvore de que te mandei dizendo, ‘Não comerás dela’, maldita será a terra por causa de ti; com dor comerás dela todos os dias da tua vida;
 Gênesis 3:18	Espinhos e cardos te produzirá, e comerás erva do campo.
 Gênesis 3:19	No suor do teu rosto comerás o pão até que voltes à terra, porque dela foste tomado; porque pó és, e ao pó voltarás”.
-Gênesis 3:20	E chamou o homem o nome de sua mulher, Eva; porquanto ela era mãe de todos o viventes.
+Gênesis 3:20	E chamou o homem o nome de sua mulher, Eva; porquanto ela era mãe de todos os viventes.
 Gênesis 3:21	E o SENHOR Deus fez ao homem e à sua mulher túnicas de peles, e os vestiu.
 Gênesis 3:22	E disse o SENHOR Deus: Eis que o homem é como um de Nos sabendo o bem e o mal; agora, pois, para que não estenda sua mão, e tome também da árvore da vida, e coma, e viva para sempre:
 Gênesis 3:23	E tirou-o o SENHOR do jardim de Éden, para que lavrasse a terra de que foi tomado.
@@ -6489,7 +6489,7 @@ Josué 24:11	E passado o Jordão, viestes a Jericó; e os moradores de Jericó l
 Josué 24:12	E enviei vespas diante de vós, os quais os expulsaram de diante de vós, a saber, aos dois reis dos amorreus; não com tua espada, nem com teu arco.
 Josué 24:13	E vos dei a terra pela qual nada trabalhastes, e as cidades que não edificastes, nas quais morais; e das vinhas e olivais que não plantastes, comeis.
 Josué 24:14	Agora, pois, temei ao SENHOR, e servi-o com integridade e em verdade; e tirai do meio os deuses aos quais serviram vossos pais da outra parte do rio, e em Egito; e servi ao SENHOR.
-Josué 24:15	E se mal vos parece servir ao SENHOR, escolhei hoje a quem sirvais; se aos deuses a os quais serviram vossos pais, quando estiveram da outra parte do rio, ou aos deuses dos amorreus em cuja terra habitais: que eu e minha casa serviremos ao SENHOR.
+Josué 24:15	E se mal vos parece servir ao SENHOR, escolhei hoje a quem sirvais; se aos deuses aos quais serviram vossos pais, quando estiveram da outra parte do rio, ou aos deuses dos amorreus em cuja terra habitais: que eu e minha casa serviremos ao SENHOR.
 Josué 24:16	Então o povo respondeu, e disse: Nunca tal aconteça que deixemos ao SENHOR para servir a outros deuses:
 Josué 24:17	Porque o SENHOR nosso Deus é o que tirou a nós e a nossos pais da terra do Egito, da casa de escravidão; o qual diante de nossos olhos fez estas grandes sinais, e nos guardou por todo o caminho por onde andamos, e em todos os povos por entre os quais passamos.
 Josué 24:18	E o SENHOR expulsou de diante de nós a todos os povos, e aos amorreus que habitavam na terra: nós, pois, também serviremos ao SENHOR, porque ele é nosso Deus.
@@ -10800,7 +10800,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 15:8	Dos filhos de Elisafã, Semaías o principal, e seus irmãos, duzentos;
 1 Crônicas 15:9	Dos filhos de Hebrom, Eliel o principal, e seus irmãos, oitenta;
 1 Crônicas 15:10	Dos filhos de Uziel, Amidadabe o principal, e seus irmãos, cento e doze.
-1 Crônicas 15:11	E Davi chamou aos sacerdotes Zadoque e Abiatar, e a os levitas Uriel, Asaías, Joel, Semaías, Eliel, e Aminadabe;
+1 Crônicas 15:11	E Davi chamou aos sacerdotes Zadoque e Abiatar, e aos levitas Uriel, Asaías, Joel, Semaías, Eliel, e Aminadabe;
 1 Crônicas 15:12	E disse-lhes: Vós que sois os chefes das famílias entre os levitas, santificai-vos, vós e vossos irmãos, e fazei subir a arca do SENHOR, Deus de Israel, ao lugar que eu lhe preparei;
 1 Crônicas 15:13	Pois por não terdes feito assim vós da primeira vez, o SENHOR nosso Deus fez nos atingiu, porque não o buscamos conforme o mandamento.
 1 Crônicas 15:14	Assim os sacerdotes e os levitas se santificaram para trazerem a arca do SENHOR Deus de Israel.
@@ -10860,7 +10860,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 16:39	Assim a Zadoque o sacerdote, e a seus irmãos os sacerdotes, diante do tabernáculo do SENHOR no alto que estava em Gibeão,
 1 Crônicas 16:40	Para que sacrificassem continuamente, a manhã e tarde, holocaustos ao SENHOR no altar do holocausto, conforme a todo o que está escrito na lei do SENHOR, que ele prescreveu a Israel;
 1 Crônicas 16:41	E com eles a Hemã e a Jedutum, e os outros escolhidos declarados por seus nomes, para glorificar ao SENHOR, porque é eterna sua misericórdia;
-1 Crônicas 16:42	Com eles a Hemã e a Jedutum com trombetas e címbalos para tanger, e com outros instrumentos de música de Deus; e a os filhos de Jedutum, por porteiros.
+1 Crônicas 16:42	Com eles a Hemã e a Jedutum com trombetas e címbalos para tanger, e com outros instrumentos de música de Deus; e aos filhos de Jedutum, por porteiros.
 1 Crônicas 16:43	E todo o povo se foi cada um a sua casa; e Davi se voltou para abençoar sua casa.
 1 Crônicas 17:1	E aconteceu que, morando Davi em sua casa, Davi disse ao profeta Natã: Eis que eu habito em uma casa de cedro, mas a arca do pacto do SENHOR está debaixo de cortinas.
 1 Crônicas 17:2	E Natã disse a Davi: Faze tudo o que está em teu coração, porque Deus é contigo.
@@ -10983,11 +10983,11 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 22:18	Não é convosco o SENHOR vosso Deus, o qual vos há dado quietude de todas as partes? Porque ele entregou em minha mão os moradores da terra, e a terra há sido sujeitada diante do SENHOR, e diante de seu povo.
 1 Crônicas 22:19	Ponde, pois, agora vossos corações e vossos ânimos em buscar ao SENHOR vosso Deus; e levantai-vos, e edificai o santuário do Deus o SENHOR, para trazer a arca do pacto do SENHOR, e o santos vasos de Deus, à casa edificada ao nome do SENHOR.
 1 Crônicas 23:1	Sendo, pois, Davi já velho e farto de dias, fez a Salomão seu filho rei sobre Israel.
-1 Crônicas 23:2	E juntando a todos os principais de Israel, e a os sacerdotes e levitas,
+1 Crônicas 23:2	E juntando a todos os principais de Israel, e aos sacerdotes e levitas,
 1 Crônicas 23:3	Foram contados os levitas de trinta anos acima; e foi o número deles por suas cabeças, contados um a um, trinta e oito mil.
 1 Crônicas 23:4	Destes, vinte e quatro mil para dar pressa à obra da casa do SENHOR; e governadores e juízes, seis mil;
 1 Crônicas 23:5	Ademais quatro mil porteiros; e quatro mil para louvar ao SENHOR, disse Davi, com os instrumentos que fiz para render louvores.
-1 Crônicas 23:6	E repartiu-os Davi em ordens conforme a os filhos de Levi, Gérson e Coate e Merari.
+1 Crônicas 23:6	E repartiu-os Davi em ordens conforme aos filhos de Levi, Gérson e Coate e Merari.
 1 Crônicas 23:7	Os filhos de Gérson: Ladã, e Simei.
 1 Crônicas 23:8	Os filhos de Ladã, três: Jeiel o primeiro, depois Zetã e Joel.
 1 Crônicas 23:9	Os filhos de Simei, três: Selomote, Haziel, e Harã. Estes foram os príncipes das famílias de Ladã.
@@ -11045,7 +11045,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 24:29	Filho de Quis, Jerameel.
 1 Crônicas 24:30	Os filhos de Musi: Mali, Éder e Jeremote. Estes foram os filhos dos levitas conforme às casas de suas famílias.
 1 Crônicas 24:31	Estes também lançaram sortes, como seus irmãos os filhos de Arão, diante do rei Davi, e de Zadoque e de Aimeleque, e dos príncipes das famílias dos sacerdotes e levitas: o principal dos pais igualmente que o menor de seus irmãos.
-1 Crônicas 25:1	Assim Davi e os príncipes do exército apartaram para o ministério a os filhos de Asafe, e de Hemã, e de Jedutum, os quais profetizassem com harpas, saltérios, e címbalos: e o número deles foi, de homens idôneos para a obra de seu ministério:
+1 Crônicas 25:1	Assim Davi e os príncipes do exército apartaram para o ministério aos filhos de Asafe, e de Hemã, e de Jedutum, os quais profetizassem com harpas, saltérios, e címbalos: e o número deles foi, de homens idôneos para a obra de seu ministério:
 1 Crônicas 25:2	Dos filhos de Asafe: Zacur, José, Netanias, e Asarela, filhos de Asafe, sob a direção de Asafe, o qual profetizava à ordem do rei.
 1 Crônicas 25:3	De Jedutum: os filhos de Jedutum, Gedalias, Zeri, Jesaías, Hasabias, e Matitias, e Simei: seis, sob a mão de seu pai Jedutum, o qual profetizava com harpa, para celebrar e louvar ao SENHOR.
 1 Crônicas 25:4	De Hemã: os filhos de Hemã, Buquias, Matanias, Uziel, Sebuel, Jeremote, Hananias, Hanani, Eliata, Gidalti, Romanti-Ezer, Josbecasa, Maloti, Hotir, e Maaziote.
@@ -11096,7 +11096,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 26:18	Em a câmara dos vasos ao ocidente, quatro ao caminho, e dois na câmara.
 1 Crônicas 26:19	Estes são as repartições dos porteiros, filhos dos coraítas, e dos filhos de Merari.
 1 Crônicas 26:20	E dos levitas, Aías tinha cargo dos tesouros da casa de Deus, e dos tesouros das coisas santificadas.
-1 Crônicas 26:21	Quanto a os filhos de Ladã, filhos de Gérson: de Ladã, os príncipes das famílias de Ladã foram Gérson, e Jeieli.
+1 Crônicas 26:21	Quanto aos filhos de Ladã, filhos de Gérson: de Ladã, os príncipes das famílias de Ladã foram Gérson, e Jeieli.
 1 Crônicas 26:22	Os filhos de Jeieli, Zetã e Joel seu irmão, tiveram cargo dos tesouros da casa do SENHOR.
 1 Crônicas 26:23	Acerca dos anramitas, dos izaritas, dos hebronitas, e dos uzielitas,
 1 Crônicas 26:24	Sebuel filho de Gérson, filho de Moisés, era principal sobre os tesouros.
@@ -11187,7 +11187,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 29:22	E comeram e beberam diante do SENHOR aquele dia com grande alegria; e proclamaram rei pela segunda vez a Salomão filho de Davi, e ungiram-no ao SENHOR por príncipe, e a Zadoque por sacerdote.
 1 Crônicas 29:23	E sentou-se Salomão por rei no trono do SENHOR em lugar de Davi seu pai, e foi próspero; e obedeceu-lhe todo Israel.
 1 Crônicas 29:24	E todos os príncipes e poderosos, e todos os filhos do rei Davi, prestaram homenagem ao rei Salomão.
-1 Crônicas 29:25	E o SENHOR engrandeceu em extremo a Salomão a os olhos de todo Israel, e deu-lhe glória do reino, qual nenhum rei a teve antes dele em Israel.
+1 Crônicas 29:25	E o SENHOR engrandeceu em extremo a Salomão aos olhos de todo Israel, e deu-lhe glória do reino, qual nenhum rei a teve antes dele em Israel.
 1 Crônicas 29:26	Assim reinou Davi filho de Jessé sobre todo Israel.
 1 Crônicas 29:27	E o tempo que reinou sobre Israel foi quarenta anos. Sete anos reinou em Hebrom, e trinta e três reinou em Jerusalém.
 1 Crônicas 29:28	E morreu em boa velhice, cheio de dias, de riquezas, e de glória: e reinou em seu lugar Salomão seu filho.
@@ -18616,7 +18616,7 @@ Isaías 42:18	Surdos, ouvi; e vós cegos, olhai para que possais ver.
 Isaías 42:19	Quem é cego, senão o meu servo? Ou surdo, como o meu mensageiro, a quem envio? Quem é cego como o aliançado, e cego como o servo do SENHOR?
 Isaías 42:20	Tu vês muitas coisas, porém não as guardas; mesmo abrindo os ouvidos, contudo nada ouve.
 Isaías 42:21	O SENHOR se agradou, por causa de sua justiça, em engrandecer [sua] lei, e em fazê[-la] gloriosa.
-Isaías 42:22	Mas [este] é um povo roubado e saqueado; todos estão enlaçados em covas, e escondidos em cárceres; são postos como despojos, e ninguém há que os resgate; estão como [objetos] de roubo, e ninguém diz “Restitui[-os] ”.
+Isaías 42:22	Mas [este] é um povo roubado e saqueado; todos estão enlaçados em covas, e escondidos em cárceres; são postos como despojos, e ninguém há que os resgate; estão como [objetos] de roubo, e ninguém diz “Restitui[-os]”.
 Isaías 42:23	Quem dentre vós dá ouvidos a isto? [Quem] presta atenção e ouve o que há de ser no futuro?
 Isaías 42:24	Quem entregou a Jacó como roubo, e a Israel a ladrões? Por acaso não foi o SENHOR, aquele contra quem pecamos? Pois não queriam andar em seus caminhos, e não deram ouvidos à sua lei.
 Isaías 42:25	Por isso ele derramou sobre eles o furor de sua ira, e a força da guerra; e os pôs em labaredas ao redor; porém [ainda assim] não entenderam; e ele os pôs para queimar, porém [ainda assim] não puseram [nisso] o coração.
@@ -18897,7 +18897,7 @@ Isaías 57:14	E será dito: Aplanai! Aplanai! Preparai o caminho! Tirai os trope
 Isaías 57:15	Porque assim diz o Alto e Sublime, que habita na eternidade, e cujo nome é santo: Na altura e no lugar santo habito; e também com o contrito e abatido espírito, para vivificar o espírito dos abatidos, e para vivificar o coração dos contritos.
 Isaías 57:16	Pois não brigarei para sempre, nem ficarei continuamente indignado; pois perante mim se abateria o espírito, assim como as almas que eu criei.
 Isaías 57:17	Pela maldade de sua cobiça eu me indignei, e o feri; eu me escondi, e me indignei; porém ele se rebelou seguindo o caminho de seu coração.
-Isaías 57:18	Tenho visto seus caminhos; porém eu o sararei, e o guiarei, e voltarei a dar consolo, a ele a os que por ele lamentam.
+Isaías 57:18	Tenho visto seus caminhos; porém eu o sararei, e o guiarei, e voltarei a dar consolo, a ele e aos que por ele lamentam.
 Isaías 57:19	Eu crio os frutos dos lábios; paz, paz para os que estão longe e para os que estão perto, diz o SENHOR, e eu os sararei.
 Isaías 57:20	Mas os perversos são como o mar bravo, que não pode se aquietar, e as suas águas lançam de si lama e lodo.
 Isaías 57:21	Os perversos, (diz meu Deus), não tem paz.
@@ -23506,7 +23506,7 @@ Mateus 9:9	E Jesus, passando dali, viu um homem sentado na coletoria de impostos
 Mateus 9:10	E aconteceu que, estando [Jesus] sentado [à mesa] na casa, eis que muitos publicanos e pecadores vieram e se assentaram [à mesa] juntamente com Jesus e seus discípulos.
 Mateus 9:11	E os fariseus, vendo [isso], disseram aos seus discípulos: “Por que vosso Mestre come com publicanos e pecadores?”
 Mateus 9:12	Porém Jesus, ouvindo, respondeu -lhes: “Os que têm saúde não necessitam de médico, mas sim, os que estão doentes.
-Mateus 9:13	Mas ide e aprendei o que significa: ‘Quero misericórdia, e não sacrifício’. Porque eu não vim chamar os justos, mas sim, os pecadores, ao arrependimento ”.
+Mateus 9:13	Mas ide e aprendei o que significa: ‘Quero misericórdia, e não sacrifício’. Porque eu não vim chamar os justos, mas sim, os pecadores, ao arrependimento”.
 Mateus 9:14	Então os discípulos de João vieram a ele, dizendo: “Por que nós e os fariseus jejuamos muitas vezes, mas teus discípulos não jejuam?”
 Mateus 9:15	E Jesus lhes respondeu: “Podem, por acaso, os convidados do casamento andar tristes enquanto o noivo está com eles? Mas dias virão, quando o noivo lhes for tirado, e então jejuarão.
 Mateus 9:16	E ninguém põe remendo de pano novo em roupa velha; porque tal remendo rasga a roupa, e o rompimento se torna pior.
@@ -23592,7 +23592,7 @@ Mateus 11:15	Quem tem ouvidos para ouvir, ouça.
 Mateus 11:16	Mas com quem compararei esta geração? Semelhante é às crianças que se sentam nas praças, e chamam os seus colegas,
 Mateus 11:17	E dizem: ‘Tocamos flauta para vós, mas não dançastes; cantamos lamentações para vós, mas não chorastes’.
 Mateus 11:18	Porque veio João, não comendo nem bebendo, e dizem: ‘Tem demônio’.
-Mateus 11:19	Veio o Filho do homem, comendo e bebendo, e dizem: ‘Eis aqui um homem comilão e beberrão, amigo de publicanos e pecadores!’ Mas a sabedoria mostra-se justa por meio de seus filhos ”.
+Mateus 11:19	Veio o Filho do homem, comendo e bebendo, e dizem: ‘Eis aqui um homem comilão e beberrão, amigo de publicanos e pecadores!’ Mas a sabedoria mostra-se justa por meio de seus filhos”.
 Mateus 11:20	Então ele começou a repreender as cidades em que a maioria de seus milagres haviam sido feitos, por não terem se arrependido:
 Mateus 11:21	“Ai de ti, Corazim! Ai de ti, Betsaida! Porque se em Tiro e em Sidom tivessem sido feitos os milagres que em vós foram feitos, há muito tempo teriam se arrependido com saco e com cinza!
 Mateus 11:22	Porém eu vos digo que mais tolerável será para Tiro e Sidom, no dia do juízo, que para vós.
@@ -23704,7 +23704,7 @@ Mateus 13:47	Também o Reino dos céus é semelhante a uma rede lançada ao mar,
 Mateus 13:48	E, estando cheia, puxam-na à praia, e, assentando-se, colhem os bons em cestos, porém os ruins lançam fora.
 Mateus 13:49	Assim será no fim deste mundo; os anjos sairão e separarão os maus dentre os justos,
 Mateus 13:50	e os lançarão na fornalha de fogo. Ali haverá choro e ranger de dentes.
-Mateus 13:51	E disse-lhes Jesus: “Entendestes todas essas coisas?” Eles lhe responderam: “Sim, Senhor ”.
+Mateus 13:51	E disse-lhes Jesus: “Entendestes todas essas coisas?” Eles lhe responderam: “Sim, Senhor”.
 Mateus 13:52	E ele lhes disse: “Portanto todo escriba que se tornou discípulo no Reino dos céus é semelhante a um chefe de casa, que tira do seu tesouro coisas novas e velhas”.
 Mateus 13:53	E aconteceu que, havendo Jesus acabado essas parábolas, retirou-se dali.
 Mateus 13:54	E, chegando à sua região, ensinava-os na sinagoga deles, de tal maneira que se maravilhavam e diziam: “De onde lhe [vem] essa sabedoria e esses milagres?
@@ -23799,7 +23799,7 @@ Mateus 16:9	Vós não entendeis ainda, nem vos lembrais dos cinco pães aos cinc
 Mateus 16:10	Nem dos sete pães aos quatro mil, e quantos cestos vós levantastes?
 Mateus 16:11	Como vós não entendeis que não foi pelo pão que eu vos disse? Mas tomai cuidado com o fermento dos fariseus e saduceus”.
 Mateus 16:12	Então entenderam que não havia dito que tomassem cuidado com o fermento do pão, mas com a doutrina dos fariseus e saduceus.
-Mateus 16:13	E Jesus, chegando às partes da Cesareia de Filipe, perguntou a seus discípulos: “Quem as pessoas dizem que eu, o Filho do homem, sou ”?
+Mateus 16:13	E Jesus, chegando às partes da Cesareia de Filipe, perguntou a seus discípulos: “Quem as pessoas dizem que eu, o Filho do homem, sou”?
 Mateus 16:14	E eles disseram: “Alguns João Batista, outros Elias, e outros Jeremias ou algum dos profetas”.
 Mateus 16:15	Ele lhes disse: “E vós, quem dizeis que eu sou?”
 Mateus 16:16	E Simão Pedro, respondendo, disse: “Tu és o Cristo, o Filho do Deus vivo”.
@@ -23834,7 +23834,7 @@ Mateus 17:16	E o trouxe a teus discípulos, mas não puderam curá-lo”.
 Mateus 17:17	E Jesus, respondendo, disse: “Ó geração incrédula e perversa! Até quando estarei convosco? Até quando vos suportarei? Trazei-o a mim aqui”.
 Mateus 17:18	Então Jesus o repreendeu, e o demônio saiu dele; e o menino sarou desde aquela hora.
 Mateus 17:19	Então os discípulos, aproximando-se de Jesus em particular, disseram: “Por que não pudemos expulsá-lo?”
-Mateus 17:20	E Jesus lhes disse: “Por causa da vossa incredulidade; pois em verdade vos digo, que se vós tivésseis fé como um grão de mostarda, diríeis a este monte: ‘Passa daqui para lá’, E ele passaria. E nada vos seria impossível.
+Mateus 17:20	E Jesus lhes disse: “Por causa da vossa incredulidade; pois em verdade vos digo, que se vós tivésseis fé como um grão de mostarda, diríeis a este monte: ‘Passa daqui para lá’, e ele passaria. E nada vos seria impossível.
 Mateus 17:21	Mas este tipo [de demônio] não sai, senão por oração e jejum”.
 Mateus 17:22	E, estando eles na Galileia, Jesus lhes disse: “O Filho do homem será entregue nas mãos de homens.
 Mateus 17:23	E o matarão, e será ressuscitado ao terceiro dia”. E eles se entristeceram muito.
@@ -23876,7 +23876,7 @@ Mateus 18:31	Seus conservos, pois, vendo o que se passava, entristeceram-se muit
 Mateus 18:32	Então seu senhor, chamando-o à sua presença, disse-lhe: ‘Servo mau, toda aquela dívida te perdoei, porque tu me rogaste.
 Mateus 18:33	Não devias, também tu, ter misericórdia de teu conservo, como eu tive misericórdia de ti?’
 Mateus 18:34	E, indignado, seu senhor o entregou aos atormentadores, até que pagasse tudo o que lhe devia.
-Mateus 18:35	Assim, também, meu Pai celestial vos fará, se não perdoardes de coração cada um a seu irmão suas ofensas ”.
+Mateus 18:35	Assim, também, meu Pai celestial vos fará, se não perdoardes de coração cada um a seu irmão suas ofensas”.
 Mateus 19:1	E aconteceu que Jesus, concluindo essas palavras, saiu da Galileia, e veio para a região da Judeia, dalém do Jordão.
 Mateus 19:2	E muitas multidões o seguiram, e curou-as ali.
 Mateus 19:3	Então aproximaram-se dele os fariseus se e, provando-o, disseram -lhe: É lícito ao homem divorciar-se de sua esposa por qualquer causa?
@@ -23885,7 +23885,7 @@ Mateus 19:5	e disse: ‘Portanto o homem deixará pai e mãe, e se unirá a sua 
 Mateus 19:6	Assim não são mais dois, mas uma só carne; portanto, o que Deus juntou, que o ser humano não separe”.
 Mateus 19:7	Eles lhe disseram: “Então por que Moisés mandou dar[-lhe] carta de separação, e divorciar-se dela?”
 Mateus 19:8	Ele lhes disse: “Por causa da dureza de vossos corações Moisés vos permitiu divorciar-se de vossas mulheres; mas no princípio não foi assim.
-Mateus 19:9	Porém eu vos digo que quem se divorciar de sua mulher, não sendo por causa de pecado sexual, e se casar com outra, comete adultério; e o que se casar com a divorciada comete adultério ”.
+Mateus 19:9	Porém eu vos digo que quem se divorciar de sua mulher, não sendo por causa de pecado sexual, e se casar com outra, comete adultério; e o que se casar com a divorciada comete adultério”.
 Mateus 19:10	Os seus discípulos lhe disseram: “Se assim é a condição do homem com a mulher, não convém se casar”.
 Mateus 19:11	Porém ele lhes disse: “Nem todos são capazes de receber esta palavra, mas só aqueles a quem é dado;
 Mateus 19:12	Pois há eunucos que nasceram assim do ventre da mãe; e há eunucos que foram castrados pelos homens; e há eunucos que se fizeram eunucos por causa do Reino dos céus. Quem pode receber [isto], receba”.
@@ -23922,10 +23922,10 @@ Mateus 20:12	dizendo: ‘Estes últimos trabalharam só uma hora, e tu os iguala
 Mateus 20:13	Porém ele, respondendo, disse a um deles: ‘Amigo, nada de errado faço contigo. Tu não concordaste comigo por um denário?
 Mateus 20:14	Toma o que é teu, e vai; eu quero dar a este último tanto quanto a ti.
 Mateus 20:15	Ou não me é lícito fazer do que é meu o que eu quiser? Ou teu olho é mau, porque eu sou bom?’
-Mateus 20:16	Assim os últimos serão primeiros; e os primeiros, últimos; porque muitos são chamados, mas poucos escolhidos ”.
+Mateus 20:16	Assim os últimos serão primeiros; e os primeiros, últimos; porque muitos são chamados, mas poucos escolhidos”.
 Mateus 20:17	E, estando Jesus subindo a Jerusalém, tomou consigo os doze discípulos à parte no caminho, e disse-lhes:
 Mateus 20:18	“Eis que estamos subindo a Jerusalém, e o Filho do homem será entregue aos chefes dos sacerdotes e aos escribas, e o condenarão à morte.
-Mateus 20:19	E o entregarão aos gentios, para que escarneçam dele, e o açoitem, e crucifiquem; mas ao terceiro dia ressuscitará ”.
+Mateus 20:19	E o entregarão aos gentios, para que escarneçam dele, e o açoitem, e crucifiquem; mas ao terceiro dia ressuscitará”.
 Mateus 20:20	Então se aproximou dele a mãe dos filhos de Zebedeu, com seus filhos, adorando-o, e pedindo-lhe algo.
 Mateus 20:21	E ele lhe disse: “O que queres?” Ela lhe disse: “Dize que estes meus dois filhos se assentem, um à tua direita e outro à tua esquerda, no teu Reino”.
 Mateus 20:22	Porém Jesus, respondendo, disse: “Vós não sabeis o que pedis. Podeis vós beber o cálice que eu beberei, e ser batizados com o batismo com que eu sou batizado?” Eles lhe disseram: “Podemos”.
@@ -24207,7 +24207,7 @@ Mateus 26:35	Pedro lhe disse: “Ainda que eu tenha de morrer contigo, em nenhum
 Mateus 26:36	Então Jesus chegou com eles a um lugar chamado Getsêmani, e disse aos discípulos: “Assentai-vos aqui, enquanto vou ali para orar”.
 Mateus 26:37	E, levando consigo Pedro e os dois filhos de Zebedeu, começou a entristecer-se e a angustiar-se muito.
 Mateus 26:38	Então lhes disse: “Minha alma está cheia de tristeza até a morte. Ficai aqui, e vigiai comigo”.
-Mateus 26:39	E indo um pouco mais adiante, prostrou-se sobre seu rosto, orando, e dizendo: “Meu Pai, se é possível, passe de mim este cálice; porém, não [seja] como eu quero, mas sim, como tu [queres] ”.
+Mateus 26:39	E indo um pouco mais adiante, prostrou-se sobre seu rosto, orando, e dizendo: “Meu Pai, se é possível, passe de mim este cálice; porém, não [seja] como eu quero, mas sim, como tu [queres]”.
 Mateus 26:40	E voltou a seus discípulos, e os achou dormindo; e disse a Pedro: “Então, nem uma hora pudestes vigiar comigo?
 Mateus 26:41	Vigiai e orai, para que não entreis em tentação. Em verdade, o espírito [está] pronto, mas a carne [é] fraca”.
 Mateus 26:42	E indo pela segunda vez, orou, dizendo: “Meu Pai, se este cálice não pode passar de mim sem que eu o beba, faça-se tua vontade”.
@@ -24331,7 +24331,7 @@ Mateus 28:18	E Jesus, aproximando-se, falou-lhes: “Todo o poder me é dado no 
 Mateus 28:19	Portanto ide, fazei discípulos de todas as nações, batizando-os em nome do Pai, do Filho, e do Espírito Santo,
 Mateus 28:20	ensinando-lhes a guardar todas as coisas que eu vos tenho mandado. E eis que eu estou convosco todos os dias, até o fim dos tempos. Amém.
 Marcos 1:1	Princípio do Evangelho de Jesus Cristo, Filho de Deus.
-Marcos 1:2	Como está escrito nos profetas: “Eis que eu envio meu mensageiro diante de tua face, que preparará teu caminho diante de ti ”.
+Marcos 1:2	Como está escrito nos profetas: “Eis que eu envio meu mensageiro diante de tua face, que preparará teu caminho diante de ti”.
 Marcos 1:3	“Voz do que clama no deserto: ‘Preparai o caminho do Senhor, endireitai as veredas dele’”.
 Marcos 1:4	João estava batizando no deserto, e pregando o batismo de arrependimento, para remissão dos pecados.
 Marcos 1:5	E toda a província da Judeia e os de Jerusalém saíam até ele; e todos eram batizados por ele no rio Jordão, confessando seus pecados.
@@ -24449,7 +24449,7 @@ Marcos 4:8	E outra caiu em boa terra, e deu fruto, que subiu, e cresceu; e um de
 Marcos 4:9	E disse -lhes: “Quem tem ouvidos para ouvir, ouça”.
 Marcos 4:10	E quando esteve só, os que estavam junto dele, com os doze, perguntaram-lhe acerca da parábola.
 Marcos 4:11	E respondeu-lhes: “A vós é concedido saber o mistério do reino de Deus; mas aos de fora, todas estas coisas se dizem por de parábolas;
-Marcos 4:12	para que vendo, vejam, e não percebam; e ouvindo, ouçam, e não entendam; para não haver que se convertam, e sejam -lhes perdoados os pecados ”.
+Marcos 4:12	para que vendo, vejam, e não percebam; e ouvindo, ouçam, e não entendam; para não haver que se convertam, e sejam-lhes perdoados os pecados”.
 Marcos 4:13	E disse-lhes: “Vós não sabeis o significado desta parábola? Como, pois, entendereis todas as parábolas?
 Marcos 4:14	O semeador semeia a palavra.
 Marcos 4:15	E os que estão junto ao caminho são aqueles em quem a palavra é semeada; mas, havendo-a ouvido, logo Satanás vem e tira a palavra que foi semeada nos seus corações.
@@ -24537,7 +24537,7 @@ Marcos 6:12	E eles, saindo, pregaram que se arrependessem.
 Marcos 6:13	E expulsavam muitos demônios, e ungiam muitos enfermos com azeite, e os curavam.
 Marcos 6:14	E o rei Herodes ouviu falar [disso], porque o nome de [Jesus] já era notório; e dizia: “João Batista foi ressuscitado dos mortos, e por isso essas maravilhas operam nele”.
 Marcos 6:15	Outros diziam: “É Elias”; e outros diziam: “É profeta, ou como algum dos profetas”.
-Marcos 6:16	Porém Herodes, ouviu falar [disso], disse: “Esse é João, de quem mandei cortar a cabeça. Ele ressuscitou dos mortos ”.
+Marcos 6:16	Porém Herodes, ouviu falar [disso], disse: “Esse é João, de quem mandei cortar a cabeça. Ele ressuscitou dos mortos”.
 Marcos 6:17	Pois o mesmo Herodes havia mandado prender João, e acorrentá-lo na prisão, por causa de Herodias, mulher de Filipe, seu irmão, porque havia se casado com ela.
 Marcos 6:18	Porque João dizia a Herodes: “Não te é lícito possuir a mulher de teu irmão”.
 Marcos 6:19	E Herodias o odiava, e queria matá-lo, mas não podia,
@@ -24557,7 +24557,7 @@ Marcos 6:32	E foram num barco a um lugar deserto, à parte.
 Marcos 6:33	Mas as multidões os viram partir, e muitos o reconheceram. E correram para lá a pé de todas as cidades, e chegaram antes deles, e aproximaram-se dele.
 Marcos 6:34	E Jesus saindo [do barco], viu uma grande multidão, e teve compaixão deles, porque eram como ovelhas que não têm pastor. E começou a ensinar-lhes muitas coisas.
 Marcos 6:35	E quando já era tarde do dia, seus discípulos se aproximaram dele, e disseram: “O lugar é deserto, e já é tarde do dia.
-Marcos 6:36	Despede-os, para que vão aos campos e aldeias vizinhas, e comprem pão para si; pois não têm o que comer ”.
+Marcos 6:36	Despede-os, para que vão aos campos e aldeias vizinhas, e comprem pão para si; pois não têm o que comer”.
 Marcos 6:37	Porém ele, respondendo, disse: “Dai-lhes vós mesmos de comer”. E eles lhe disseram: “Acaso iremos, e compraremos duzentos denários de pão, e lhes daremos de comer?”
 Marcos 6:38	E ele lhes disse: “Quantos pães tendes? Ide ver”. E eles, quando souberam, disseram: “Cinco, e dois peixes”.
 Marcos 6:39	E mandou-lhes que fizessem assentar a todos em grupos sobre a relva verde.
@@ -24585,7 +24585,7 @@ Marcos 7:4	E, voltando da praça, se não se lavarem, não comem. E há muitas o
 Marcos 7:5	Depois os fariseus e os escribas lhe perguntaram: “Por que teus discípulos não andam conforme a tradição dos antigos, mas comem pão com as mãos sem lavar?”
 Marcos 7:6	Porém ele, respondendo, disse-lhes: “Isaías bem profetizou acerca de vós, hipócritas! Como está escrito: ‘Este povo me honra com os lábios, mas seu coração está longe de mim.
 Marcos 7:7	Porém eles me honram em vão, ensinando como doutrinas os mandamentos humanos’.
-Marcos 7:8	Pois vós, deixando o mandamento de Deus, vos apegais à tradição humana, [como] lavar os jarros e os copos; e fazeis muitas outras coisas semelhantes a essas ”.
+Marcos 7:8	Pois vós, deixando o mandamento de Deus, vos apegais à tradição humana, [como] lavar os jarros e os copos; e fazeis muitas outras coisas semelhantes a essas”.
 Marcos 7:9	E dizia-lhes: “Vós rejeitais o mandamento de Deus para guardardes vossa tradição;
 Marcos 7:10	porque Moisés disse: ‘Honra teu pai e tua mãe’. E ‘quem maldisser ao pai ou à mãe deverá morrer’.
 Marcos 7:11	Mas vós dizeis: ‘Se o homem disser ao pai ou à mãe: Tudo o que te puder aproveitar de mim é corbã (isto é, uma oferta),
@@ -24640,7 +24640,7 @@ Marcos 8:22	E chegou a Betsaida. E trouxeram-lhe um cego, e rogaram-lhe que o to
 Marcos 8:23	E ele, tomando o cego pela mão, levou-o para fora da aldeia. E, cuspindo-lhe nos olhos, e pondo as mãos sobre dele, perguntou-lhe se via alguma coisa.
 Marcos 8:24	E ele, levantando os olhos, disse: “Vejo as pessoas; pois vejo como árvores andando”.
 Marcos 8:25	Então [Jesus] voltou a pôr as mãos sobre os olhos dele, e os fez levantar. E ficou restabelecido, e via a todos claramente.
-Marcos 8:26	E o mandou para sua casa, dizendo: “Não entres na aldeia, nem contes a ninguém da aldeia ”.
+Marcos 8:26	E o mandou para sua casa, dizendo: “Não entres na aldeia, nem contes a ninguém da aldeia”.
 Marcos 8:27	E Jesus saiu com seus discípulos para as aldeias de Cesareia de Filipe; e no caminho perguntou a seus discípulos, dizendo-lhes: “Quem as pessoas dizem que eu sou?”
 Marcos 8:28	E eles responderam: “João Batista, e outros, Elias; e outros, algum dos profetas”.
 Marcos 8:29	E ele lhes disse: “Porém quem vos dizeis que eu sou?” E Pedro, respondendo, disse-lhe: “Tu és o Cristo”.
@@ -24681,7 +24681,7 @@ Marcos 9:25	E Jesus, vendo que a multidão se aglomerava, repreendeu o espírito
 Marcos 9:26	E ele, gritando, e agitando-o com violência, saiu. E [o menino] ficou como morto, de maneira que muitos diziam que estava morto.
 Marcos 9:27	Mas Jesus, tomando-o pela mão, ergueu-o; e ele se levantou.
 Marcos 9:28	E quando entrou em casa, seus discípulos lhe perguntaram à parte: “Por que nós não conseguimos expulsá-lo?”
-Marcos 9:29	E lhes respondeu: “Este tipo não pode sair por coisa alguma, senão com oração e jejum ”.
+Marcos 9:29	E lhes respondeu: “Este tipo não pode sair por coisa alguma, senão com oração e jejum”.
 Marcos 9:30	E, havendo eles partido dali, caminharam pela Galileia; e ele não queria que ninguém soubesse,
 Marcos 9:31	porque ensinava seus discípulos, e dizia-lhes: “O Filho do homem será entregue nas mãos dos homens, e o matarão; e ele, morto, ressuscitará ao terceiro dia”.
 Marcos 9:32	Mas eles não entendiam esta palavra, e temiam perguntar-lhe.
@@ -24913,7 +24913,7 @@ Marcos 14:41	E veio a terceira vez, e disse-lhes: Agora durmam e descansem. Bast
 Marcos 14:42	Levantai-vos, vamos; eis que o que me trai está perto.
 Marcos 14:43	E logo, estando ele ainda falando, veio Judas, que era um dos doze, e com ele uma grande multidão, com espadas e bastões, da parte dos chefes dos sacerdotes, dos escribas, e dos anciãos.
 Marcos 14:44	E o que o traía tinha-lhes dado um sinal, dizendo: “Aquele que eu beijar, é esse; prendei-o, e levai-o com segurança”.
-Marcos 14:45	E logo que chegou, aproximou-se dele, e disse-lhe: “Rabi, Rabi ”, e o beijou.
+Marcos 14:45	E logo que chegou, aproximou-se dele, e disse-lhe: “Rabi, Rabi”, e o beijou.
 Marcos 14:46	Então o agarraram e o prenderam.
 Marcos 14:47	E um dos que estavam ali presentes, puxando da espada, feriu o servo do sumo sacerdote, e cortou-lhe a orelha.
 Marcos 14:48	E Jesus, respondendo, disse-lhes: “Viestes me prender com espadas e bastões, como a um bandido?
@@ -25101,7 +25101,7 @@ Lucas 2:10	E o anjo lhes disse: “Não temais; pois eis que vos dou notícias d
 Lucas 2:11	que hoje, na cidade de Davi, vos nasceu o Salvador, que é Cristo, o Senhor.
 Lucas 2:12	E isto vos [será] por sinal: achareis o menino envolto em panos, deitado numa manjedoura”.
 Lucas 2:13	E, no mesmo instante, apareceu com o anjo uma multidão de exércitos celestiais, louvando a Deus, e dizendo:
-Lucas 2:14	“Glória nas alturas a Deus, paz na terra, [e] aos seres humanos, boa vontade ”.
+Lucas 2:14	“Glória nas alturas a Deus, paz na terra, [e] aos seres humanos, boa vontade”.
 Lucas 2:15	E aconteceu que, quando os anjos se ausentaram deles para o céu, os pastores disseram uns aos outros: “Vamos, pois, até Belém, e vejamos isso que aconteceu, e o Senhor nos notificou”.
 Lucas 2:16	Então foram apressadamente, e acharam Maria, José, e o menino deitado na manjedoura.
 Lucas 2:17	E, vendo- [o], contaram o que lhes havia sido dito acerca do menino.
@@ -25404,7 +25404,7 @@ Lucas 8:41	E eis que chegou um homem, cujo nome era Jairo, e era chefe da sinago
 Lucas 8:42	pois tinha uma filha única, de cerca de doze anos de idade, que estava a ponto de morrer. E enquanto Jesus ia, as multidões o apertavam.
 Lucas 8:43	E [havia] uma mulher que tinha um fluxo de sangue, havia doze anos, e já tinha gastado todos os seus pertences com médicos, e não pôde ser curada por nenhum.
 Lucas 8:44	Ela se aproximou por detrás [de Jesus], e tocou a borda de sua veste; e imediatamente o fluxo do seu sangue parou.
-Lucas 8:45	E Jesus disse: “Quem me tocou?” Como todos negavam, Pedro disse, com os que com ele estavam: “Mestre, as multidões te apertam e empurram, e dizes: ‘Quem me tocou?’ ”
+Lucas 8:45	E Jesus disse: “Quem me tocou?” Como todos negavam, Pedro disse, com os que com ele estavam: “Mestre, as multidões te apertam e empurram, e dizes: ‘Quem me tocou?’”
 Lucas 8:46	Mas Jesus disse: “Alguém me tocou, pois sei que poder saiu de mim”.
 Lucas 8:47	Então a mulher, vendo que não podia se esconder, veio tremendo e, prostrando-se diante dele, declarou-lhe diante de todo o povo a causa por que o havia tocado, e como imediatamente havia sido curada.
 Lucas 8:48	E ele lhe disse: “Tem bom ânimo, filha; a tua fé te salvou; vai em paz”.
@@ -25465,7 +25465,7 @@ Lucas 9:46	E surgiu entre eles uma discussão sobre qual deles seria o maior.
 Lucas 9:47	Mas Jesus, vendo o pensamento de seus corações, pegou uma criança, e a pôs junto a si,
 Lucas 9:48	e disse-lhes: “Quem receber esta criança em meu nome, recebe a mim; e quem receber a mim, recebe aquele que me enviou; pois aquele que entre todos vós for o menor, esse será grande”.
 Lucas 9:49	E João, respondendo, disse: “Mestre, vimos um que em teu nome expulsava os demônios, e nós o proibimos, porque não segue conosco”.
-Lucas 9:50	E Jesus lhe disse: “Não o proíbam, porque quem não é contra nós é por nós ”.
+Lucas 9:50	E Jesus lhe disse: “Não o proíbam, porque quem não é contra nós é por nós”.
 Lucas 9:51	E aconteceu que, completando-se os dias em que ele viria a ser recebido acima, ele decidiu firmemente ir a Jerusalém.
 Lucas 9:52	E mandou adiante dele mensageiros; e eles, indo, entraram numa aldeia de samaritanos, para lhe fazerem os preparativos.
 Lucas 9:53	Mas não o receberam, porque sua aparência era de quem ia para Jerusalém.
@@ -26008,7 +26008,7 @@ Lucas 22:26	Mas não [seja] assim entre vós; em vez disso, o maior de vós seja
 Lucas 22:27	Pois qual é maior? O que se assenta à mesa, ou o que serve? Acaso não é o que se assenta à mesa? Porém eu estou entre vós como aquele que serve.
 Lucas 22:28	E vós sois os que tendes permanecido comigo em minhas provações.
 Lucas 22:29	E eu vos disponho um Reino, assim como meu pai [o] dispôs a mim,
-Lucas 22:30	para que no meu Reino, vós comais e bebais à minha mesa; e vos assenteis sobre tronos, para julgar as doze tribos de Israel ”.
+Lucas 22:30	para que no meu Reino, vós comais e bebais à minha mesa; e vos assenteis sobre tronos, para julgar as doze tribos de Israel”.
 Lucas 22:31	O Senhor disse também: “Simão, Simão; eis que Satanás pediu para vos peneirar como o trigo.
 Lucas 22:32	Mas eu roguei por ti, para que tua fé não falte; e tu, quando te converteres, fortaleça os teus irmãos”.
 Lucas 22:33	E Pedro lhe disse: “Senhor, estou pronto para ir contigo até à prisão, e à morte”.
@@ -26226,7 +26226,7 @@ João 2:13	E estava perto a Páscoa dos judeus, e Jesus subiu a Jerusalém.
 João 2:14	E, no Templo, achou os que vendiam bois, ovelhas, e pombas, e os cambistas assentados.
 João 2:15	E tendo feito um açoite com cordas, expulsou todos do Templo, assim como as ovelhas, e os bois; e espalhou o dinheiro dos cambistas, e virou as mesas.
 João 2:16	E aos que vendiam pombas, ele disse: “Tirai isso daqui; e não façais da casa de meu Pai uma casa de comércio!”
-João 2:17	E seus discípulos se lembraram que está escrito: “O zelo da tua casa me consumiu ”.
+João 2:17	E seus discípulos se lembraram que está escrito: “O zelo da tua casa me consumiu”.
 João 2:18	Os Judeus responderam, pois, e disseram-lhe: “Que sinal tu nos mostras para fazeres estas coisas?”
 João 2:19	Jesus respondeu, e disse-lhes: “Derrubai este templo, e em três dias o levantarei”.
 João 2:20	Os judeus disseram, pois: “Este Templo foi edificado em quarenta e seis anos, e tu o levantarás em três dias?”
@@ -26633,7 +26633,7 @@ João 10:34	Jesus lhes respondeu: “Não está escrito na vossa Lei: ‘Eu diss
 João 10:35	Se ela chamou de deuses àqueles, a quem a palavra de Deus foi dirigida, (e a Escritura não pode ser anulada);
 João 10:36	[a mim], aquele que o Pai santificou e enviou ao mundo, vós dizeis: ‘Tu blasfemas; porque disse: Sou Filho de Deus’?
 João 10:37	Se eu não faço as obras de meu Pai, não creiam em mim.
-João 10:38	Porém, se eu as faço, e vós não credes em mim, crede nas obras; para que conheçais e creiais que o Pai está em mim, e eu nele ”.
+João 10:38	Porém, se eu as faço, e vós não credes em mim, crede nas obras; para que conheçais e creiais que o Pai está em mim, e eu nele”.
 João 10:39	Então procuravam outra vez prendê-lo; mas ele escapou das mãos deles.
 João 10:40	E outra vez [Jesus] se retirou para o outro lado do Jordão, para o lugar onde João tinha primeiramente batizado; e ficou ali.
 João 10:41	E muitos vinham até ele, e diziam: “Em verdade João não fez sinal algum; mas tudo quanto João disse acerca deste era verdade”.
@@ -26856,7 +26856,7 @@ João 16:12	Ainda tenho muitas coisas para vos dizer, mas vós não as podeis su
 João 16:13	Porém, quando vier aquele Espírito da verdade, ele vos guiará em toda verdade. Porque ele não falará por si mesmo, mas falará tudo o que ouvir; e vos anunciará as coisas que hão de vir.
 João 16:14	Ele me glorificará, porque receberá do que é meu, e [o] anunciará a vós mesmos.
 João 16:15	Tudo quanto o Pai tem é meu; por isso eu disse que ele receberá do [que é] meu, e [o] anunciará a vós mesmos.
-João 16:16	Um pouco, e vós não me vereis; e outra vez um pouco, e vós me vereis; porque eu vou para o Pai ”.
+João 16:16	Um pouco, e vós não me vereis; e outra vez um pouco, e vós me vereis; porque eu vou para o Pai”.
 João 16:17	Então alguns de seus discípulos disseram uns aos outros: “Que é isto que ele nos diz: ‘Um pouco, e vós não me vereis; e outra vez um pouco, e vós me vereis’; e ‘porque eu vou para o Pai’?”
 João 16:18	Diziam, pois: “Que é isto que ele diz, ‘Um pouco’? Não sabemos o que ele está dizendo”.
 João 16:19	Jesus percebeu, pois, que lhe queriam perguntar, e disse-lhes: “Perguntais entre vós sobre isto que eu disse: ‘Um pouco, e vós não me vereis; e outra vez um pouco, e vós me vereis’?
@@ -27406,7 +27406,7 @@ Atos 10:29	Por isso, havendo eu sido chamado, vim sem me opor. Então eu pergunt
 Atos 10:30	E Cornélio disse: “Há quatro dias eu estava em jejum até esta hora, e orava em minha casa à hora nona. E eis que se pôs diante de mim um homem com uma roupa brilhante,
 Atos 10:31	e disse: ‘Cornélio, tua oração foi ouvida, e tuas esmolas estão em memória diante de Deus.
 Atos 10:32	Envia, pois, a Jope, e manda chamar Simão, que tem por sobrenome Pedro; este se hospeda na casa de Simão, o curtidor, junto ao mar; quando ele vier, falará contigo ’.
-Atos 10:33	Então logo eu enviei a ti; e bem fizeste em vir aqui; agora, pois, estamos todos presentes diante de Deus, para ouvir tudo quanto te foi ordenado por Deus ”.
+Atos 10:33	Então logo eu enviei a ti; e bem fizeste em vir aqui; agora, pois, estamos todos presentes diante de Deus, para ouvir tudo quanto te foi ordenado por Deus”.
 Atos 10:34	E Pedro, abrindo a boca, disse: “Reconheço em verdade que Deus não faz acepção de pessoas.
 Atos 10:35	Em vez disso, em toda nação, aquele que o teme, e que pratica a justiça, [esse] lhe é agradável.
 Atos 10:36	A palavra que [Deus] enviou aos filhos de Israel, anunciando o Evangelho da paz por meio de Jesus Cristo — este é o Senhor de todos —
@@ -29575,7 +29575,7 @@ Filipenses 4:15	E também vós, filipenses, sabeis que, no princípio do evangel
 Filipenses 4:16	pois até em Tessalônica por uma e duas vezes me enviastes o que eu necessitava.
 Filipenses 4:17	Não que eu busque doações, mas busco o fruto que aumente o crédito de vossa conta.
 Filipenses 4:18	Mas de tudo tenho recebido, e tenho em abundância; estou plenamente abastecido, depois que recebi de Epafrodito o que de vossa parte [me foi enviado], como cheiro suave, e sacrifício aceitável e agradável a Deus.
-Filipenses 4:19	E meu Deus suprirá todas a vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.
+Filipenses 4:19	E meu Deus suprirá todas as vossas necessidades segundo as suas riquezas em glória em Cristo Jesus.
 Filipenses 4:20	Ao nosso Deus e Pai seja a glória para todo o sempre, Amém!
 Filipenses 4:21	Saudai a todos os santos em Cristo Jesus. Os irmãos que estão comigo vos saúdam.
 Filipenses 4:22	Todos os santos vos saúdam, mas principalmente os da casa de César.
@@ -30219,7 +30219,7 @@ Hebreus 8:9	não conforme o pacto que fiz com os seus ancestrais no dia em que e
 Hebreus 8:10	Este, pois, é o pacto que farei com o povo de Israel depois daqueles dias, diz o Senhor: Porei minhas leis nas mentes deles, e as escreverei em seus corações. Eu serei o Deus deles, e eles serão o meu povo.
 Hebreus 8:11	E não terão de ensinar cada um ao seu próximo, ou ao seu irmão, dizendo: “Conhece ao Senhor”; porque todos me conhecerão, desde o menor deles até o maior.
 Hebreus 8:12	Pois serei misericordioso com as suas injustiças, e não mais me lembrarei dos seus pecados e das suas transgressões.
-Hebreus 8:13	Quando ele disse: “Novo [pacto] ”, ele tornou o primeiro ultrapassado. Ora, o que se torna ultrapassado e envelhece está perto de desaparecer.
+Hebreus 8:13	Quando ele disse: “Novo [pacto]”, ele tornou o primeiro ultrapassado. Ora, o que se torna ultrapassado e envelhece está perto de desaparecer.
 Hebreus 9:1	O primeiro [pacto] também tinha ordenanças de culto, e o santuário terrestre.
 Hebreus 9:2	Pois um tabernáculo foi preparado, o primeiro, em que havia o candelabro, a mesa, e os pães da proposição. Esse é chamado o Santo Lugar.
 Hebreus 9:3	Mas após o segundo véu estava o tabernáculo que se chama Santo dos Santos;
@@ -30256,7 +30256,7 @@ Hebreus 10:5	Por isso que, quando ele entrou no mundo, disse: Sacrifício e ofer
 Hebreus 10:6	Ofertas de queima e ofertas pelo pecado não te agradaram.
 Hebreus 10:7	Então eu disse: “Eis-me aqui; (no rolo do livro está escrito de mim) venho para fazer a tua vontade, ó Deus”.
 Hebreus 10:8	Depois de ter dito acima: “Sacrifício, oferta, holocaustos, e ofertas pelo pecado não quiseste, nem te agradaram”, (os quais se oferecem segundo a Lei),
-Hebreus 10:9	então disse: “Eis-me aqui, venho para fazer a tua vontade, ó Deus ”. [Assim], ele cancela o primeiro [pacto], para estabelecer o segundo.
+Hebreus 10:9	então disse: “Eis-me aqui, venho para fazer a tua vontade, ó Deus”. [Assim], ele cancela o primeiro [pacto], para estabelecer o segundo.
 Hebreus 10:10	Pela sua vontade somos santificados por meio da oferta sacrificial do corpo de Jesus Cristo, [feita] de uma vez por todas.
 Hebreus 10:11	Todo sacerdote comparece a cada dia para servir e oferecer muitas vezes os mesmos sacrifícios, que nunca podem tirar os pecados;
 Hebreus 10:12	Mas [Jesus], depois que ofereceu um sacrifício pelos pecados, assentou-se para sempre à direita de Deus;
@@ -30819,7 +30819,7 @@ Apocalipse 1:4	João, às sete igrejas que estão na Ásia. Graça e paz sejam c
 Apocalipse 1:5	E de Jesus Cristo, que é a fiel testemunha, o primogênito dos mortos, e Chefe dos reis da terra; àquele que nos amou, e em seu sangue nos lavou de nossos pecados;
 Apocalipse 1:6	E nos fez reis e sacerdotes a Deus e seu Pai; a ele [seja] a glória e o poder para todo o sempre, Amém!
 Apocalipse 1:7	Eis que ele vem com as nuvens, e todo olho o verá, até mesmo aqueles que o perfuraram; e todas as tribos da terra lamentarão sobre ele. Sim! Amém!
-Apocalipse 1:8	“Eu sou o Alfa e o Ômega, o princípio e o fim ”, diz o Senhor, que é, e que era, e que virá, o Todo-Poderoso.
+Apocalipse 1:8	“Eu sou o Alfa e o Ômega, o princípio e o fim”, diz o Senhor, que é, e que era, e que virá, o Todo-Poderoso.
 Apocalipse 1:9	Eu, João, (que também sou vosso irmão, e companheiro na aflição, e no Reino, e [na] paciência de Jesus Cristo), estava na ilha chamada Patmos, por causa da palavra de Deus, e por causa do testemunho de Jesus Cristo.
 Apocalipse 1:10	No dia do Senhor, eu fui [arrebatado] em espírito, e atrás de mim eu ouvi uma grande voz, como de trombeta,
 Apocalipse 1:11	Dizendo: “Eu sou o Alfa e o Ômega, o primeiro e o último; e o que tu estás vendo, escreve num livro, e envia às sete igrejas que estão na Ásia: a Éfeso, e a Esmirna, e a Pérgamo, e a Tiatira, e a Sardes, e a Filadélfia, e a Laodiceia”.

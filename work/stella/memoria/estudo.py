@@ -454,7 +454,7 @@ def poe_frases(linhas, de='colheita'):
     """A COLHEITA ESPERA NA FOLHA (o desenho do dono: "as sessões, a colheita em quantidade" → o carimbo → A FOLHA; até 24/12 ela entrava direto).
     linhas = as situações no formato da colheita {oficio, lingua, para, categoria, grupo, situacao, assunto, jeitos, respostas}. A mesma
     situação (ofício · língua · para quem · nome) não espera duas vezes; a que voltou da prova dá o lugar à corrigida. → quantas ficaram na folha"""
-    n = [0]
+    import aprende; n = [0]
     def poe_(F):
         n[0] = 0; tem = {x.get('id') for x in F if (x.get('estado') == 'folha' and not (x.get('novo') or {}).get('errou')) or (x.get('estado') == 'feito' and str(x.get('id')).startswith('frase-'))}
         for x in linhas:
@@ -463,7 +463,7 @@ def poe_frases(linhas, de='colheita'):
             if i in tem: continue
             tem.add(i); F[:] = [y for y in F if y.get('id') != i]
             F.append({'id': i, 'area': x['oficio'], 'pergunta': x.get('assunto') or x['situacao'], 'assunto': x.get('assunto') or '', 'tipo': 'frase', 'dificuldade': 'medio', 'prioridade': x.get('prioridade') or 3, 'de': de,
-                      'em_palavras': (x.get('assunto') or '').strip()[:120] or None, **{c: x.get(c) for c in ('lingua', 'para', 'categoria', 'grupo', 'situacao')}, 'estado': 'folha', 'tentativas': 0,
+                      **{c: x.get(c) for c in aprende.DA_COLHEITA}, 'em_palavras': (x.get('assunto') or '').strip()[:120] or None, 'estado': 'folha', 'tentativas': 0,   # (até 25/12 a lista era outra, e o que resolve a situação se perdia na folha)
                       'onde_parou': 'na folha: espera a escola', 'quando': time.time(), 'novo': {'tipo': 'frase', 'de': de, 'colhido': {'jeitos': x['jeitos'], 'respostas': x['respostas']}}}); n[0] += 1
         return F if n[0] else None
     muda(poe_); return n[0]

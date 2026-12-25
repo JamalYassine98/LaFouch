@@ -1,5 +1,14 @@
 # A Bíblia da Elia
 
+Dois textos, um por língua, com o mesmo formato: um versículo por linha, o endereço, um TAB e o texto; a linha do versículo 0 é o título do salmo.
+- `livre.txt` — português: a Bíblia Livre (abaixo).
+- `reina-valera.txt` — espanhol: a **Reina-Valera de 1909**, em domínio público. Baixada em 25/12/2026 de https://ebible.org (código `spaRV1909`). O que mudamos: só o acento das palavras de uma sílaba,
+  como se escreve hoje (á → a, é → e, ó → o, fué → fue, vió → vio, dió → dio), a primeira palavra de cada capítulo, que vinha toda em maiúsculas, e as letras hebraicas do Salmo 119. Nenhuma palavra trocada:
+  por isso ela diz "caridad" onde hoje se diz "amor". Em uns poucos capítulos a conta dos versículos é outra (Números 12 e 13, 1 Samuel 23 e 24, Jó 38 a 41, Jonas 1 e 2…): vale a de cada texto.
+- `como-o-povo-diz.txt` — os ditados que não estão na Bíblia, as frases famosas, os nomes que o povo dá às histórias, e o versículo para cada hora.
+
+# A Bíblia Livre
+
 `livre.txt` é a **Bíblia Livre (BLIVRE)** inteira: 66 livros, 1.189 capítulos, um versículo por linha — `Romanos 3:31<TAB>o texto`. A linha `Salmos 23:0` é o título do salmo.
 
 ## De onde veio, e o que a licença pede
@@ -22,7 +31,7 @@
 ## Os versículos que vieram cortados (25/12/2026)
 O arquivo publicado tinha versículos pela metade. Todos os da Bíblia foram comparados com o texto dos próprios tradutores (o repositório deles) e com a Almeida de 1911. Quem cortou foi o conversor:
 ele se perdia nas marcas de "outros manuscritos". Os onze primeiros foram completados com o texto deles; em Lucas 7:28 as palavras "vos digo, que dentre os nascidos de mulheres" são da linha ao lado, também deles.
-Os outros já estavam pela metade no original deles, e o fim que faltava é o da **Almeida de 1911**, na grafia de hoje (domínio público). Foram ainda 22 pontos no fim da frase, 15 "a o SENHOR" → "ao SENHOR" e 87 espaços sobrando depois de aspas e parênteses.
+Os outros já estavam pela metade no original deles, e o fim que faltava é o da **Almeida de 1911**, na grafia de hoje (domínio público). Foram ainda 22 pontos no fim da frase, 15 "a o SENHOR" → "ao SENHOR" e 116 espaços sobrando antes ou depois de aspas e parênteses.
 
 | Onde | Terminava assim | Ficou |
 |---|---|---|
@@ -286,3 +295,16 @@ Os outros já estavam pela metade no original deles, e o fim que faltava é o da
 | Apocalipse 21:1 | e e | e |
 | Levítico 26:30 | meu alma | minha alma |
 | Jeremias 27:11 | em seu terra | em sua terra |
+| Gênesis 3:20 | de todos o viventes | de todos os viventes |
+| Josué 24:15 | a os quais | aos quais |
+| 1 Crônicas 15:11 | a os levitas | aos levitas |
+| 1 Crônicas 16:42 | a os filhos | aos filhos |
+| 1 Crônicas 23:2 | a os sacerdotes | aos sacerdotes |
+| 1 Crônicas 23:6 | a os filhos | aos filhos |
+| 1 Crônicas 25:1 | a os filhos | aos filhos |
+| 1 Crônicas 26:21 | a os filhos | aos filhos |
+| 1 Crônicas 29:25 | a os olhos | aos olhos |
+| Isaías 57:18 | a ele a os que | a ele e aos que |
+| Mateus 17:20 | ’, E ele | ’, e ele |
+| Marcos 4:12 | sejam -lhes | sejam-lhes |
+| Filipenses 4:19 | todas a vossas | todas as vossas |

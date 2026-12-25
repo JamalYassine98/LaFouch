@@ -305,16 +305,17 @@ def para_montar(frase, f, R, robo, aula=None):
         mais = sabe(frase, f, robo) if f else []
         return (sit, mais[0][1], [], '') if mais and mais[0][0] == VIDA else (sit, R, mais, '')
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
-    sys.path[:0] = [casa.cerebro()]; import intelecto; from fonte import biblia
+    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia
     if f and f.get('categoria') in DELICADOS:
         m = biblia.pecas(frase, lida='conversa')
         if m and m.situacao == biblia.ORAR: return m.situacao, m.falas, [(sit, R)], ''
         if not m or m.falas and not m.certa: return None   # pediu um texto que a fonte não achou, ou não sabe qual é: sobe
         v = ' '.join(biblia.marca(r) for r in biblia.MARCA.findall(m.falas[0])) if m.falas else ''
         return sit, [(r + ' ' + v).strip() for r in R], [], ''
-    m = biblia.pecas(frase, fio(robo), aula, intelecto.entendeu(frase), f and (f.get('da_aula') or ('ajuda' if f.get('categoria') == 'nao entendi' else 'conversa')))
+    da_fonte = f and aprende.resolve_de(f)[1] == 'biblia'   # a ficha é dela e diz: quem responde é o que está escrito. Não achou, sobe
+    m = biblia.pecas(frase, fio(robo), aula, intelecto.entendeu(frase), None if da_fonte else f and (f.get('da_aula') or ('ajuda' if f.get('categoria') == 'nao entendi' else 'conversa')))
     if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
-    if R: return sit, [r + biblia.continua(aula) for r in R] if biblia.pergunta_no_ar(aula) else R, m.saber if m else [], ''
+    if R and not da_fonte: return sit, [r + biblia.continua(aula) for r in R] if biblia.pergunta_no_ar(aula) else R, m.saber if m else [], ''
     return (m.saber[0][0], m.saber[0][1], m.saber[1:], '') if m and m.saber else None
 
 

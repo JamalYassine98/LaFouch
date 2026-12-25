@@ -155,11 +155,12 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
         fica = ~np.isin(H['nomes'], N['nomes'])
         lidas[lg] = H, {k: np.concatenate([H[k][fica], np.asarray(N[k], dtype=H[k].dtype if H[k].dtype.kind == 'f' else None)]) for k in ('nomes', 'oficio', 'para', 'centro', 'contexto')}, N
     ensaio_ = dict(M['chave'], **{chave(v['ficha']['assunto']): v['ficha'] for v in novas.values()}); sorteia = random.Random(24)
+    def de_todos(f, C): return aprende._gemea(f, casa.TODOS, {'chave': C}) or f   # a situação que ele diz do jeito dele (aprende.a_dele): na mesa vai a de todos, e reconhecê-la é acertar
     def mesa(frase, V, C, robo, quem, trabalho):
         from intelecto import maior
         s = B.notas(V, L['m'].encode([B.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0], robo, quem)
         F = [C.get(chave(str(V['nomes'][i]))) for i in np.argsort(-s)[:2 * maior.DO_CATALOGO] if s[i] > -9]
-        F = [f for f in F if f and (trabalho or aprende._le_o_maior(f)) and aprende._de_quem(f, robo) and aprende._para(f, quem)][:maior.DO_CATALOGO]
+        F = [f for f in F if f and (trabalho or aprende._le_o_maior(f)) and aprende._de_quem(f, robo) and aprende._para(f, quem) and (f['oficio'] == casa.TODOS or de_todos(f, C) is f)][:maior.DO_CATALOGO]
         sorteia.shuffle(F); return F
     vistas = {}
     for v in novas.values():
@@ -167,7 +168,7 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
         for j in v['prova']:
             if para and para(): return None
             g = le(j, mesa(j, V, ensaio_, v['robo'], v['quem'], trab), v['robo'], v['quem']); n += 1
-            if g is f: v['certas'] += 1
+            if g is de_todos(f, ensaio_): v['certas'] += 1
             else: v['errou'].append({'caso': j, 'disse': g['assunto'] if g else 'nenhuma'})
         c = N['centro'][list(N['nomes']).index(f['assunto'])]; k = 0
         for i in np.argsort(-(H['centro'] @ c)):

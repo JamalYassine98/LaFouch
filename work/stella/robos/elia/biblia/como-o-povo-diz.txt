@@ -1,5 +1,5 @@
 # COMO O POVO DIZ, E ONDE ESTÁ ESCRITO (25/12/2026). A busca da Elia (cerebro/fonte/biblia.py) lê daqui a frase que as pessoas lembram e o livre.txt não tem com essas palavras.
-# Três partes: o que NÃO ESTÁ (ditados), o que ESTÁ com outras palavras, e as PASSAGENS pelo nome que o povo dá. Uma linha por lugar da Bíblia:  o endereço<TAB>as frases, separadas por " · "<TAB>o que ela acrescenta (se for preciso).  Só o endereço mora aqui: o texto sai sempre do livre.txt.
+# Quatro partes: o que NÃO ESTÁ (ditados), o que ESTÁ com outras palavras, as PASSAGENS pelo nome que o povo dá, e o que serve PARA A HORA que ele vive (esta, ao contrário: o tema e os lugares). Uma linha por lugar da Bíblia:  o endereço<TAB>as frases, separadas por " · "<TAB>o que ela acrescenta (se for preciso).  Só o endereço mora aqui: o texto sai sempre do livre.txt.
 
 == NÃO ESTÁ: é ditado do povo. O endereço é o que está escrito de mais parecido.
 Isaías 41:13	Faça a sua parte, que eu te ajudarei · Faz a tua parte, que eu te ajudarei · Ajuda-te, que o céu te ajudará · Ajuda-te, que Deus te ajudará · Haz tu parte, que yo te ayudaré · Ayúdate, que yo te ayudaré · Ayúdate, que Dios te ayudará
@@ -168,3 +168,40 @@ Atos 9:3-5	A conversão de Paulo · Paulo no caminho de Damasco · La conversió
 Gálatas 5:22-23	O fruto do Espírito · Os frutos do Espírito · El fruto del Espíritu
 Efésios 6:13-17	A armadura de Deus · La armadura de Dios
 Hebreus 11:8	A galeria da fé · Os heróis da fé · Los héroes de la fe
+
+== PARA A HORA que ele vive ("um versículo para quem está com medo"). O tema, em português e espanhol, e depois os lugares: ela mostra um por vez, sem repetir. "qualquer" = quando ele não diz para quê.
+medo · medroso · assustado · assustada · coragem · miedo · asustado · valor	Isaías 41:10 · Salmos 23:4 · Josué 1:9 · Salmos 27:1 · Salmos 56:3
+ansiedade · ansioso · ansiosa · preocupado · preocupada · preocupação · nervoso · aflito · ansiedad · preocupación	Filipenses 4:6-7 · 1 Pedro 5:7 · Mateus 6:34 · Salmos 94:19 · Salmos 55:22
+tristeza · triste · chorando · luto · saudade · perdeu · consolo · duelo · llorando · consuelo	Salmos 34:18 · Mateus 5:4 · 2 Coríntios 1:3-4 · Apocalipse 21:4 · João 14:1
+cansaço · cansado · cansada · esgotado · descanso · agotado · cansancio	Mateus 11:28 · Isaías 40:29 · Isaías 40:31 · Salmos 62:1
+força · forças · fraco · fraca · desânimo · desanimado · desanimada · fuerza · débil · ánimo	Filipenses 4:13 · Isaías 40:29 · Salmos 46:1 · 2 Coríntios 12:9 · Salmos 28:7
+esperança · futuro · esperanza	Romanos 15:13 · Jeremias 29:11 · Lamentações 3:22-23 · Salmos 130:5
+perdão · perdoar · mágoa · rancor · perdón · perdonar	Efésios 4:32 · Colossenses 3:13 · 1 João 1:9 · Salmos 103:12 · Mateus 6:14
+culpa · culpado · culpada · vergonha · arrependido · arrependida · arrepentido · vergüenza	1 João 1:9 · Salmos 51:10 · Isaías 1:18 · Romanos 8:1 · Salmos 103:12
+gratidão · agradecer · agradecido · gratitud	1 Tessalonicenses 5:18 · Salmos 103:2 · Salmos 118:24 · Salmos 107:1 · Tiago 1:17
+decisão · decidir · escolha · sabedoria · conselho · dúvida · caminho · decisión · elegir · sabiduría · consejo · camino	Tiago 1:5 · Provérbios 3:5-6 · Salmos 119:105 · Provérbios 16:3 · Salmos 32:8
+trabalho · trabalhar · loja · negócio · emprego · trabajo · tienda · empleo	Colossenses 3:23 · Provérbios 16:3 · Salmos 90:17 · Provérbios 14:23
+dinheiro · dívida · dinero · deuda	Mateus 6:33 · Hebreus 13:5 · Filipenses 4:19 · Provérbios 22:7 · Provérbios 11:25
+família · casa · lar · irmão · irmã · irmãos · familia · hogar · hermano · hermana	Josué 24:15 · Salmos 133:1 · Efésios 4:2-3 · Salmos 127:1 · Colossenses 3:14
+filho · filha · filhos · criança · hijo · hija · niño	Salmos 127:3 · Provérbios 22:6 · Marcos 10:14 · Isaías 54:13
+mãe · pai · madre · padre · mamá · papá	Êxodo 20:12 · Provérbios 1:8 · Provérbios 31:25-26 · Salmos 103:13
+amor · amar	1 Coríntios 13:4-7 · 1 João 4:19 · Romanos 5:8 · João 15:13 · Colossenses 3:14
+casamento · casal · esposa · marido · matrimonio · pareja · esposo	1 Coríntios 13:4-7 · Eclesiastes 4:9-10 · Colossenses 3:14 · Cantares 8:7
+amigo · amiga · amizade · amistad	Provérbios 17:17 · João 15:13 · Eclesiastes 4:9-10 · Provérbios 27:17
+doença · doente · saúde · hospital · dor · cura · enfermo · enfermedad · salud · dolor	Salmos 41:3 · Jeremias 17:14 · Salmos 73:26 · 2 Coríntios 4:16 · Salmos 46:1
+dormir · noite · sono · noche · sueño	Salmos 4:8 · Salmos 121:3-4 · Provérbios 3:24
+manhã · acordar · começar · despertar · empezar	Lamentações 3:22-23 · Salmos 118:24 · Salmos 5:3 · Salmos 143:8
+viagem · viajar · proteção · proteger · perigo · viaje · protección · peligro	Salmos 121:7-8 · Salmos 91:1-2 · Salmos 4:8 · Provérbios 18:10
+raiva · briga · irritado · irritada · rabia · pelea · enojado	Tiago 1:19 · Provérbios 15:1 · Efésios 4:26 · Provérbios 16:32
+paz · calma · tranquilidade · tranquilidad	João 14:27 · Isaías 26:3 · Filipenses 4:7 · Números 6:24-26
+sozinho · sozinha · solidão · abandonado · sola · soledad	Mateus 28:20 · Deuteronômio 31:6 · Salmos 27:10 · Salmos 139:7-10
+fé · crer · duvidar · fe · creer · dudar	Hebreus 11:1 · Marcos 9:24 · Romanos 10:17
+paciência · esperar · espera · demora · paciencia	Romanos 12:12 · Salmos 40:1 · Gálatas 6:9 · Tiago 5:7-8
+alegria · feliz · alegre · festa · alegría · fiesta	Filipenses 4:4 · Salmos 16:11 · Salmos 126:3 · Neemias 8:10
+natal · navidad	Lucas 2:10-11 · Isaías 9:6 · João 1:14 · Lucas 2:14
+páscoa · ressurreição · pascua · resurrección	João 11:25 · Mateus 28:5-6 · 1 Coríntios 15:3-4 · Romanos 6:9
+aniversário · cumpleaños	Salmos 90:12 · Números 6:24-26 · Salmos 71:17
+bênção · abençoar · bendición · bendecir	Números 6:24-26 · Salmos 67:1 · Salmos 115:14-15
+recomeço · recomeçar · mudança · mudar · cambio · cambiar	Isaías 43:18-19 · 2 Coríntios 5:17 · Filipenses 3:13-14 · Ezequiel 36:26
+humildade · humilde · orgulho · humildad · orgullo	Filipenses 2:3 · Miqueias 6:8 · Provérbios 11:2 · Tiago 4:6
+qualquer	Salmos 118:24 · Provérbios 3:5-6 · Lamentações 3:22-23 · Josué 1:9 · Salmos 119:105 · João 14:27 · Romanos 12:12 · Mateus 11:28 · Miqueias 6:8
