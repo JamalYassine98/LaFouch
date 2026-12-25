@@ -1,0 +1,568 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Jeremias e Lamentações",
+ "livro": "O MAPA DA BÍBLIA: JEREMIAS E LAMENTAÇÕES\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nJEREMIAS\n1. Deus chama Jeremias, ainda menino; a vara de amendoeira e a panela fervendo.\n2. Deixaram a fonte de águas vivas e cavaram cisternas rachadas.\n3. Israel e Judá, a rebelde e a infiel; \"convertei-vos, filhos infiéis\".\n4. O mal vem do norte; a dor do profeta nas entranhas.\n5. Procurai nas ruas de Jerusalém se há um homem que faça justiça.\n6. O cerco; dizem \"paz, paz\", e não há paz.\n7. À porta do templo: esta casa virou caverna de assaltantes?\n8. Até a cegonha conhece o seu tempo; não há bálsamo em Gileade?\n9. Quem dera meus olhos fossem uma fonte de lágrimas; quem se orgulhar, que seja de conhecer a Deus.\n10. Os ídolos não falam nem andam; o SENHOR é o Deus vivo.\n11. O pacto quebrado; os homens de Anatote planejam matar Jeremias.\n12. Por que o caminho dos perversos prospera?\n13. O cinto de linho apodrecido junto ao Eufrates.\n14. A seca; os profetas que profetizam mentiras.\n15. Nem Moisés e Samuel mudariam isto; a ferida que não sara.\n16. Jeremias não deve ter esposa nem filhos; Deus trará o povo de volta.\n17. Maldito quem confia no homem; o coração é enganoso; o sábado.\n18. A casa do oleiro e o vaso refeito.\n19. A botija de barro quebrada no vale de Hinom.\n20. Pasur prende Jeremias no tronco; a palavra como fogo nos ossos.\n21. Zedequias manda perguntar; a resposta é que a cidade cairá.\n22. Contra os reis de Judá: Salum, Jeoaquim e Conias.\n23. Ai dos pastores que dispersam as ovelhas; o Renovo justo; os profetas de sonhos.\n24. Os dois cestos de figos, bons e ruins.\n25. Setenta anos servindo ao rei da Babilônia; o copo do vinho da ira.\n26. Sacerdotes e profetas querem a morte de Jeremias; o profeta Urias.\n27. O jugo no pescoço: servi ao rei da Babilônia e vivei.\n28. Hananias quebra o jugo e profetiza mentira.\n29. A carta aos cativos na Babilônia: construí casas, orai pela cidade.\n30. Deus trará de volta o cativeiro de Israel e sarará as feridas.\n31. Um pacto novo, escrito no coração; Raquel chora os filhos.\n32. Jeremias, preso, compra o campo de Hanameel.\n33. \"Clama a mim, e eu te responderei\"; a promessa a Davi.\n34. Soltaram os servos e depois os tomaram de novo.\n35. Os recabitas não bebem vinho, por obedecer ao pai.\n36. O rei Jeoaquim corta e queima o rolo; Baruque escreve outro.\n37. Jeremias é acusado de fugir e preso.\n38. Jeremias na cisterna de lama; Ebede-Meleque o tira com cordas.\n39. Jerusalém é tomada; Zedequias perde os filhos e a vista.\n40. Jeremias é solto e fica com Gedalias.\n41. Ismael mata Gedalias.\n42. O povo pede conselho, e Deus responde: não vades ao Egito.\n43. Não obedecem e levam Jeremias ao Egito; as pedras em Tafnes.\n44. O povo no Egito insiste em queimar incenso à rainha dos céus.\n45. A palavra a Baruque: buscas grandezas?\n46. Contra o Egito, vencido em Carquemis.\n47. Contra os filisteus.\n48. Contra Moabe.\n49. Contra Amom, Edom, Damasco, Quedar e Elão.\n50. Contra a Babilônia; Israel, ovelha desgarrada, voltará.\n51. A queda da Babilônia; o livro amarrado numa pedra e jogado no Eufrates.\n52. A queda de Jerusalém, contada de novo; Joaquim é tirado do cárcere.\n\nLAMENTAÇÕES\n1. A cidade solitária, como viúva; ninguém a consola.\n2. O Senhor na sua ira derrubou Sião.\n3. O homem que viu aflição; as misericórdias se renovam a cada manhã.\n4. O ouro escurecido: a fome e o horror do cerco.\n5. A oração do povo: lembra-te, SENHOR, do que nos aconteceu.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Jeremias 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Jeremias 1",
+     "Jeremias 2",
+     "Jeremias 3",
+     "Jeremias 4",
+     "Jeremias 5",
+     "Jeremias 6",
+     "Jeremias 7",
+     "Jeremias 8",
+     "Jeremias 9",
+     "Jeremias 10",
+     "Jeremias 11",
+     "Jeremias 12",
+     "Jeremias 13",
+     "Jeremias 14",
+     "Jeremias 15",
+     "Jeremias 16",
+     "Jeremias 17",
+     "Jeremias 18",
+     "Jeremias 19",
+     "Jeremias 20",
+     "Jeremias 21",
+     "Jeremias 22",
+     "Jeremias 23",
+     "Jeremias 24",
+     "Jeremias 25",
+     "Jeremias 26",
+     "Jeremias 27",
+     "Jeremias 28",
+     "Jeremias 29",
+     "Jeremias 30",
+     "Jeremias 31",
+     "Jeremias 32",
+     "Jeremias 33",
+     "Jeremias 34",
+     "Jeremias 35",
+     "Jeremias 36",
+     "Jeremias 37",
+     "Jeremias 38",
+     "Jeremias 39",
+     "Jeremias 40",
+     "Jeremias 41",
+     "Jeremias 42",
+     "Jeremias 43",
+     "Jeremias 44",
+     "Jeremias 45",
+     "Jeremias 46",
+     "Jeremias 47",
+     "Jeremias 48",
+     "Jeremias 49",
+     "Jeremias 50",
+     "Jeremias 51",
+     "Jeremias 52",
+     "Lamentações 1",
+     "Lamentações 2",
+     "Lamentações 3",
+     "Lamentações 4",
+     "Lamentações 5"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Elas se renovam a cada manhã; grande é tua fidelidade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 3"
+   }
+  },
+  {
+   "frase": "\"Levanta-te, e desce à casa do oleiro; e ali te farei ouvir minhas palavras.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 18"
+   }
+  },
+  {
+   "frase": "\"Lembra-te, SENHOR, do que tem nos acontecido; presta atenção e olha nossa humilhação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 5"
+   }
+  },
+  {
+   "frase": "\"Israel é um cordeiro desgarrado, que leões afugentaram; o rei da Assíria foi o primeiro que o devorou; e este, Nabucodonosor rei da Babilônia, o último, que lhe quebrou os ossos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 50"
+   }
+  },
+  {
+   "frase": "\"E quando oferecemos incenso à rainha do céus, e lhe derramamos ofertas de bebidas, por acaso nós lhe fizemos bolos para lhe prestar culto, e lhe derramamos ofertas de bebidas, sem nossos maridos?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 44"
+   }
+  },
+  {
+   "frase": "\"Porém tu, ó Senhor DEUS, me disseste: Compra para ti o campo por dinheiro, e faze com que testemunhas testemunhem; mesmo estando a cidade já entregue nas mãos dos caldeus?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 32"
+   }
+  },
+  {
+   "frase": "\"Convertei-vos, filhos rebeldes; eu sararei vossas rebeliões. Eis-nos aqui; chegamos a ti, porque tu és o SENHOR nosso Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 3"
+   }
+  },
+  {
+   "frase": "\"Mas depois que o profeta Hananias quebrou o jugo do pescoço do profeta Jeremias, veio a palavra do SENHOR a Jeremias, dizendo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 28"
+   }
+  },
+  {
+   "frase": "\"Por isso eis vêm dias, diz o SENHOR, que este lugar não se chamará mais Tofete, nem Vale do filho de Hinom, mas sim Vale da Matança.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 19"
+   }
+  },
+  {
+   "frase": "\"Como se escureceu o ouro! Como mudou o bom e fino ouro! As pedras do Santuário estão espalhadas pelas esquinas de todas as ruas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 4"
+   }
+  },
+  {
+   "frase": "\"Então fui ao Eufrates, cavei, e tomei o cinto do lugar de onde o havia escondido; e eis que o cinto tinha se apodrecido; para nada mais prestava.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 13"
+   }
+  },
+  {
+   "frase": "\"Então eles tomaram a Jeremias, e o lançaram na cisterna de Malquias filho de rei, que estava no pátio da guarda; e meteram a Jeremias com cordas. Porém na cisterna não havia água, mas sim lama; e Jeremias se atolou na lama.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 38"
+   }
+  },
+  {
+   "frase": "\"Pois meu povo fez dois males: deixaram a mim, que sou fonte de água viva, para cavarem para si cisternas, cisternas rachadas, que não retêm águas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 2"
+   }
+  },
+  {
+   "frase": "\"No nono ano de Zedequias rei de Judá, no décimo mês, veio Nabucodonosor rei da Babilônia com todo seu exército contra Jerusalém, e a cercaram.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 39"
+   }
+  },
+  {
+   "frase": "\"E a palavra do SENHOR veio a mim, dizendo: O que tu vês, Jeremias? E eu disse: Vejo uma vara de amendoeira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 1"
+   }
+  },
+  {
+   "frase": "\"Como se senta solitária a cidade que era tão populosa! A grande entre as nações tornou-se como viúva, a senhora de províncias passou a ser escrava.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 1"
+   }
+  },
+  {
+   "frase": "\"Porque por isso ele nos mandou dizer na Babilônia: O cativeiro será duradouro; edificai casas, e nelas morai; plantai hortas, e comei o fruto delas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 29"
+   }
+  },
+  {
+   "frase": "\"Por acaso não há bálsamo em Gileade, ou não há ali médico? Então por que não houve cura para a filha de meu povo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 8"
+   }
+  },
+  {
+   "frase": "\"E tu buscarias para ti grandezas? Não as busques; porque eis que eu trago o mal sobre toda carne, diz o SENHOR, mas conservarei tua vida em todos os lugares para onde fores.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 45"
+   }
+  },
+  {
+   "frase": "\"E será que, quando acabares de ler este livro, tu o atarás a uma pedra, e o lançarás no meio do Eufrates\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 51"
+   }
+  },
+  {
+   "frase": "\"Mas a nação que pôr seu pescoço sob o jugo do rei da Babilônia, e o servir, a essa eu deixarei ficar em seu terra, e a cultivará, e nela habitará diz o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 27"
+   }
+  },
+  {
+   "frase": "\"Então os príncipes e todo o povo disseram aos sacerdotes e profetas: Este homem não é merecedor de pena de morte, porque em nome do SENHOR nosso Deus ele nos falou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 26"
+   }
+  },
+  {
+   "frase": "\"Por causa dos caldeus; pois eles temiam por Ismael filho de Netanias ter ferido a Gedalias filho de Aicã, ao qual o rei de Babilônia tinha posto sobre a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 41"
+   }
+  },
+  {
+   "frase": "\"Clama a mim, e eu te responderei; e te direi coisas grandes e difíceis que tu não conheces.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 33"
+   }
+  },
+  {
+   "frase": "\"Mas sim: Vive o SENHOR, que trouxe os filhos de Israel da terra do norte, e de todas as terras aonde ele tinha os lançado; pois eu os farei voltar à sua terra, a qual dei a seus pais.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 16"
+   }
+  },
+  {
+   "frase": "\"Disse-me, porém, o SENHOR: Ainda que Moisés e Samuel se pusessem diante de mim, minha boa vontade não seria com este povo. Lança-os de diante de mim, e saiam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 15"
+   }
+  },
+  {
+   "frase": "\"Portanto assim diz o SENHOR quanto aos homens de Anatote, que buscam matar tua alma, dizendo: Não profetizes em nome do SENHOR, para que não morras por meio de nossas mãos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 11"
+   }
+  },
+  {
+   "frase": "\"Justo és tu, SENHOR, mesmo quando eu discuto contigo; falarei, porém, de juízos contigo. Por que o caminho dos perversos prospera, e todos os que agem enganosamente têm boa vida?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 12"
+   }
+  },
+  {
+   "frase": "\"Correi pelas ruas de Jerusalém, e olhai agora, e informai-vos, e buscai em suas praças, para ver se achais algum homem, se há alguém que faça juízo, que busque a verdade; e eu a perdoarei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 5"
+   }
+  },
+  {
+   "frase": "\"Mas eu te farei ter saúde, e sararei tuas feridas, diz o SENHOR; pois te chamaram de rejeitada, dizendo: Esta é Sião, a quem ninguém busca.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 30"
+   }
+  },
+  {
+   "frase": "\"Assim diz o SENHOR: Maldito o homem que confia no homem, e põe sua confiança na força humana, ) e seu coração se afasta do SENHOR\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 17"
+   }
+  },
+  {
+   "frase": "\"Assim diz o SENHOR: Uma voz foi ouvida em Ramá, lamentação e choro amargo: Raquel chora por seus filhos; não quer ser consolada por causa de seus filhos, pois já não existem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 31"
+   }
+  },
+  {
+   "frase": "\"Então Jeremias tomou outro rolo, e o deu a Baruque filho de Nerias, o escriba; o qual escreveu nele da boca de Jeremias todas as palavras do livro que Jeoaquim, rei de Judá, tinha queimado a fogo; e ainda foram acrescentadas a elas muitas outras palavras semelhantes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 36"
+   }
+  },
+  {
+   "frase": "\"E toda esta terra se tornará em desolação, e em espanto; e estas nações servirão ao rei da Babilônia por setenta anos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 25"
+   }
+  },
+  {
+   "frase": "\"E nós temos obedecido à voz de Jonadabe, filho de Recabe, nosso pai; em tudo quanto ele nos mandou, de maneira que não bebemos vinho em todos os nossos dias, nós, nem nossas mulheres, nossos filhos, e nossas filhas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 35"
+   }
+  },
+  {
+   "frase": "\"Por acaso esta casa, que se chama pelo meu nome, é uma caverna de assaltantes perante vossos olhos? Eis que também vi isso, diz o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 7"
+   }
+  },
+  {
+   "frase": "\"Um cesto tinha figos muito bons, como os primeiros figos a ficarem maduros; e a outra cesta tinha figos muito ruins, que não podiam ser comidos de tão ruins.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 24"
+   }
+  },
+  {
+   "frase": "\"Vivo eu, diz o SENHOR, que se Conias, filho de Jeoaquim rei de Judá, fosse um anel em minha mão direita, até dali eu te arrancaria\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 22"
+   }
+  },
+  {
+   "frase": "\"Ai dos pastores que destroem e dispersam as ovelhas de meu rebanho!, diz o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 23"
+   }
+  },
+  {
+   "frase": "\"Então eu disse: Não me lembrarei dele, nem falarei mais em seu nome; porém ela foi em meu coração como um fogo ardente contido em meus ossos; resisti até me cansar, mas não pude.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 20"
+   }
+  },
+  {
+   "frase": "\"E vieram à terra do Egito, porque não obedeceram à voz do SENHOR; e chegaram até Tafnes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 43"
+   }
+  },
+  {
+   "frase": "\"Como o Senhor cobriu a filha de Sião com sua ira! Ele derrubou a formosura de Israel do céu à terra, e não se lembrou do estrado de seus pés no dia de sua ira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 2"
+   }
+  },
+  {
+   "frase": "\"Eles estendem suas línguas, como se lhes fossem arcos, para atirarem mentira; e se fortaleceram na terra, mas não por meio da verdade; porque se avançam de mal em mal, e não me conhecem, diz o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 9"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a resposta é que a cidade cairá?",
+   "gabarito": {
+    "capitulo": "Jeremias 21"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Jeremias é solto e fica com Gedalias. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 40"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os ídolos não falam nem andam?",
+   "gabarito": {
+    "capitulo": "Jeremias 10"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a dor do profeta nas entranhas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Joaquim é tirado do cárcere?",
+   "gabarito": {
+    "capitulo": "Jeremias 52"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: contra Amom, Edom, Damasco, Quedar e Elão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 49"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Zedequias manda perguntar?",
+   "gabarito": {
+    "capitulo": "Jeremias 21"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: soltaram os servos e depois os tomaram de novo. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 34"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Jeremias é acusado de fugir e preso?",
+   "gabarito": {
+    "capitulo": "Jeremias 37"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Eu sou o homem que viu a aflição pela vara de seu furor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lamentações 3"
+   }
+  },
+  {
+   "frase": "\"Então desci à casa do oleiro, e eis que ele estava fazendo uma obra sobre a roda.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 18"
+   }
+  },
+  {
+   "frase": "\"Mas desde que cessamos de oferecer incenso à rainha do céus, e de derramar ofertas de bebidas, tivemos falta de tudo, e fomos consumidos pela espada e pela fome.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 44"
+   }
+  },
+  {
+   "frase": "\"Campos serão comprados por dinheiro, e se assinarão documentos, e os selarão, e farão testemunhas testificarem, na terra de Benjamim, nos arredores de Jerusalém, e nas cidades de Judá; nas cidades das montanhas, e nas cidades das planícies, e nas cidades do Negueve; porque eu os restaurarei de seu infortúnio, diz o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 32"
+   }
+  },
+  {
+   "frase": "\"Convertei-vos, filhos infiéis, diz o SENHOR, pois sou vosso marido; e eu os tomarei um de uma cidade, e dois de uma família, e vos levarei a Sião\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 3"
+   }
+  },
+  {
+   "frase": "\"Então o profeta Hananias tomou o jugo do pescoço do profeta Jeremias, e o quebrou\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 28"
+   }
+  },
+  {
+   "frase": "\"E sai ao vale do filho de Hinom, que fica à entrada da porta oriental; e ali declara as palavras que eu te disser.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 19"
+   }
+  },
+  {
+   "frase": "\"E sucedeu, que ao fim de muitos dias, o SENHOR me disse: Levanta-te, vai ao Eufrates, e toma dali o cinto que ali te mandei esconder.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 13"
+   }
+  },
+  {
+   "frase": "\"E disse Ebede-Meleque o cuxita a Jeremias: Põe agora esses trapos velhos, rasgados, e gastos abaixo das axilas de teus braços, por debaixo das cordas. E Jeremias assim fez.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 38"
+   }
+  },
+  {
+   "frase": "\"E veio a mim palavra do SENHOR segunda vez, dizendo: O que tu vês? E eu disse: Vejo uma panela fervente; e sua face está voltada para o norte.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 1"
+   }
+  },
+  {
+   "frase": "\"E buscai a paz da cidade para onde eu vos levei, e orai por ela ao SENHOR; porque na paz dela vós tereis paz.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 29"
+   }
+  },
+  {
+   "frase": "\"Até a cegonha no céu conhece seus tempos certos, e a rolinha, o grou e a andorinha dão atenção ao tempo de sua vinda; mas meu povo não conhece o juízo do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 8"
+   }
+  },
+  {
+   "frase": "\"E será que a nação e o reino que não servir a Nabucodonosor, rei da Babilônia, e que não puser seu pescoço sob do jugo do rei de Babilônia, então com espada, com fome e com pestilência castigarei tal nação, diz o SENHOR, até que eu os consuma por meio de sua mão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 27"
+   }
+  },
+  {
+   "frase": "\"Então os sacerdotes e os profetas falaram aos príncipes e a todo o povo, dizendo: Pena de morte deve ter este homem, pois profetizou contra esta cidade, como ouvistes com vossos próprios ouvidos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 26"
+   }
+  },
+  {
+   "frase": "\"Assim também Ismael feriu a todos os judeus que estavam com ele, com Gedalias em Mispá, e aos soldados caldeus que ali se acharam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 41"
+   }
+  },
+  {
+   "frase": "\"E não restará sobrevivente deles, pois eu trarei calamidade sobre os homens de Anatote, no ano em que serão punidos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 11"
+   }
+  },
+  {
+   "frase": "\"Tu pois, servo meu Jacó, não temas, diz o SENHOR, nem te espantes, ó Israel; porque eis que te salvarei de longe, e a tua descendência da terra do seu cativeiro; e Jacó voltará, descansará e sossegará, e não haverá quem o atemorize.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 30"
+   }
+  },
+  {
+   "frase": "\"Bendito o homem que confia no SENHOR, cuja confiança é o SENHOR\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 17"
+   }
+  },
+  {
+   "frase": "\"Eis que vêm dias, diz o SENHOR, em que farei um novo pacto com a casa de Jacó e a casa de Judá\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 31"
+   }
+  },
+  {
+   "frase": "\"Toma de novo outro rolo, e escreve nele todas as primeiras palavras que estavam no primeiro rolo, o qual queimou Jeoaquim, rei de Judá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 36"
+   }
+  },
+  {
+   "frase": "\"E será que, quando os setenta anos forem completados, punirei ao rei da Babilônia e àquela nação por sua maldade, diz o SENHOR, assim como a terra dos Caldeus; e a tornarei em desolações para sempre.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 25"
+   }
+  },
+  {
+   "frase": "\"As palavras de Jonadabe, filho de Recabe, que mandou a seus filhos que não bebessem vinho, foram obedecidas; pois não o beberam até hoje, por terem ouvido ao mandamento de seu pai; e eu vos tenho falado, insistindo em falar, mas vós não me ouvistes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Jeremias 35"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: contra o Egito, vencido em Carquemis. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 46"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o povo pede conselho, e Deus responde: não vades ao Egito?",
+   "gabarito": {
+    "capitulo": "Jeremias 42"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a queda de Jerusalém, contada de novo. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Jeremias 52"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os recabitas não bebem vinho, por obedecer ao pai?",
+   "gabarito": {
+    "capitulo": "Jeremias 35"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o homem que viu aflição. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Lamentações 3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 544,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
