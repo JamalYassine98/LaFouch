@@ -3,13 +3,13 @@
 O desenho: `ESBOCO.md`. O caminho em fluxograma: o circuito, quadro ELIA (`work/esbocos/sessoes-potenciadas/quadros.py`). Nada aqui cria peça ao lado de outra: cada
 parte entra no lugar que já existe.
 
-## Onde está (25/12, 19h)
-- **Feitas, no LaFouch Teste (v794):** 1 a fonte (`cerebro/fonte/biblia.py`: a Bíblia Livre e, em espanhol, a Reina-Valera de 1909) · 2 a trava · 5 as nove primeiras aulas, Romanos 1 a 5 ·
-  6 as quatro telas · 7 ela na conversa, só para o dono.
+## Onde está (25/12, 20h30)
+- **Feitas, no LaFouch Teste (v797):** 1 a fonte (`cerebro/fonte/biblia.py`: a Bíblia Livre e, em espanhol, a Reina-Valera de 1909) · 2 a trava · 5 as aulas de Romanos inteiro (55; os 433 versículos) ·
+  6 as quatro telas, divididas em 25/12 (`divisao/`) · 7 ela na conversa, só para o dono.
 - **3 · A ficha** já vale (`robos/elia/identidade/PERSONALIDADE-ELIA.md`): falta o dono ler e mudar o que quiser (a página "As aulas da Elia", no fim).
 - **4 · As conversas:** `escola/intelecto/folha/2026-12-25b` e `-25c`; entram na memória as que passam na prova da escola.
-- **8 · A hora:** o app (v795) e a nuvem estão escritos; falta a permissão do dono para a nuvem de teste criar a fila de avisos (Cloud Tasks).
-- **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · o resto de Romanos (daria umas 45 aulas).
+- **8 · A hora:** no app (v795) e na nuvem de teste desde 25/12 19h15, com a permissão que o dono deu. Falta ele ver o aviso chegar.
+- **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · o livro seguinte.
 
 ## O que já está pronto
 - O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as correções de tecla, uma a uma, no LEIA.md dali).
