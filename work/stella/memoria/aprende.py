@@ -612,8 +612,11 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
         from fonte import biblia; A = biblia.situacoes(aula) if aula and aula.get('id') else []
-        C = A + mesa(pergunta, de or robo, quem, M)[:n - len(A)]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=n, fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), anota=biblia.LEITURA if robo in casa.SO_DO_DONO else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        # O QUE A ELIA SABE FAZER ESTÁ SEMPRE À MESA (25/12: com a ficha certa na frente dele, ele acerta; "onde está escrito…?" não a tinha entre as catorze mais próximas): as situações que a fonte dela cumpre, na língua dele, e as mais próximas da memória
+        lg = biblia.lingua_de(pergunta, *(t for q, t in reversed(bibliotecaria.fio(robo, aula=aula)) if q == 'dono')) if robo in casa.SO_DO_DONO else ''
+        S = [f for f in M['chave'].values() if f.get('oficio') == robo and f.get('situacao') in biblia.FAZ and str(f.get('lingua') or '')[:2] == lg] if lg else []
+        C = A + S + [f for f in mesa(pergunta, de or robo, quem, M) if f not in S][:10 if S else n - len(A)]
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=len(C), fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), anota=biblia.LEITURA if robo in casa.SO_DO_DONO else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and robo not in casa.SO_DO_DONO: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

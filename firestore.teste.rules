@@ -130,7 +130,7 @@ service cloud.firestore {
              && (!('chama' in p.dados) || (p.dados.chama is list && p.dados.chama.size() <= 8
                  && p.dados.chama.hasOnly(['TRACO', 'OBRA', 'COFRE', 'VITRINE', 'OFICINA', 'ARAUTO', 'RETRATOS', 'CLAUDINHO', 'ARGUS', 'SEMP', 'TITAN', 'ELIA', 'LULINET', 'LAULINET']))))
         : p.acao == 'conversa'  // conversar com o Argus sem código (dono 05/12 15:41): na Sala ou na Mesa
-          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar', 'fuso', 'foto', 'responde', 'com', 'aula', 'trecho'])
+          ? (p.para == 'argus' && 'dados' in p && p.dados is map && p.dados.keys().hasOnly(['texto', 'lugar', 'fuso', 'foto', 'responde', 'com', 'aula', 'trecho', 'biblia'])
              && p.dados.keys().hasAll(['texto', 'lugar']) && p.dados.lugar in ['sala', 'mesa']
              // A FOTO DO CHAT (aprovado 13/12 01:42): o endereço dela (o caminho exato confere no create, com o id do pedido); com foto, o texto pode vir vazio
              && (texto(p.dados.texto, 500) || ('foto' in p.dados && p.dados.texto == ''))
@@ -141,6 +141,7 @@ service cloud.firestore {
              // A AULA DA ELIA (25/12): a que o dono tem aberta na tela — o nome dela ('rm-3-27') e o trecho ('Romanos 3:27-31'), opcionais
              && (!('aula' in p.dados) || (p.dados.aula is string && p.dados.aula.matches('^[0-9]?[a-z]{2,8}-[0-9]{1,3}-[0-9]{1,3}$')))
              && (!('trecho' in p.dados) || texto(p.dados.trecho, 60))
+             && (!('biblia' in p.dados) || p.dados.biblia == 'es')   // os versículos em espanhol, quando ele pediu (S.elia.biblia)
              // O FUSO DO DONO (dono 12/12 10:09: "se algum dia eu viajo, ele acompanha"): o celular diz onde ele está — um fuso IANA, opcional
              && (!('fuso' in p.dados) || (p.dados.fuso is string && p.dados.fuso.size() <= 40 && p.dados.fuso.matches('^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$')))
              // A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que o dono citou (arrastou para responder) — o veredito vai a ELA, não à última

@@ -400,7 +400,7 @@ def pergunta_no_ar(a): return bool(a and a.get('id') and not a.get('respondida')
 # na mesma leitura que acha a situação. Quem faz (pecas) só cumpre: nenhuma palavra dele é procurada para adivinhar isso outra vez
 LEITURA = (('versiculo', ('nenhum', 'o que ele diz agora', 'o último que apareceu', 'o que vem depois', 'o que vem antes', 'outro', 'o de hoje'),
             'de que versículo da Bíblia ele fala nesta fala. "o que ele diz agora": deu o endereço (João 3:16) ou palavras do texto · "o último que apareceu": o que ela acabou de mostrar (isso, esse, de novo, explica) · '
-            '"o que vem depois" · "o que vem antes" · "outro": pede mais um, no lugar daquele · "o de hoje": o da aula de hoje · "nenhum": a fala não é sobre um versículo.'),
+            '"o que vem depois" · "o que vem antes" · "outro": quer outro versículo, mais um, no lugar do que apareceu (também "outro, por favor") · "o de hoje": o da aula de hoje · "nenhum": a fala não é sobre um versículo.'),
            ('lingua_dos_versiculos', ('não falou disso', 'espanhol', 'português'),
             'em que língua ele quer os versículos. "espanhol": pediu em espanhol, ou reclamou que veio em português · "português": pediu para voltar, ou reclamou que veio em espanhol · "não falou disso": o resto, também quando só fala nessa língua.'))
 
@@ -410,11 +410,11 @@ def situacoes(a):
     foi resposta é o Intelecto, e não o app. Certa, errada ou curta, resposta é resposta. Vão com os exemplos que a aula já tem ("ele pede por nós", solto, parecia um
     pedido), e cada pergunta que a aula já espera é uma situação: ele a reconhece dita de outro jeito."""
     o = lambda q, n, t, **m: {'assunto': n, 'oficio': 'elia', 'da_aula': q, 'em_palavras': t, **m}
-    E = [o('esperada', 'pergunta-que-a-aula-espera-%d' % (i + 1), 'o dono pergunta: "%s"' % x['se'], mais=x) for i, x in enumerate(a.get('mais') or ())]
+    E = [o('esperada', 'pergunta-que-a-aula-espera-%d' % (i + 1), 'o dono pergunta, com estas ou com outras palavras: "%s"' % x['se'], mais=x) for i, x in enumerate(a.get('mais') or ())]
     return E if not pergunta_no_ar(a) else [
             o('resposta', 'responde-a-pergunta-da-aula', 'o dono responde, com as palavras dele, à pergunta da aula: "%s" — certo, errado ou curto%s' % (a['pergunta'], ' (por exemplo: %s)' % ' · '.join('"%s"' % x for x in a['boa']) if a.get('boa') else '')),
             o('ajuda', 'pede-ajuda-com-a-pergunta-da-aula', 'o dono diz que não sabe responder, que não entendeu a pergunta da aula, ou pede uma dica')] + E + [
-            o('pergunta', 'faz-outra-pergunta-sobre-a-aula', 'o dono não responde: ele pergunta uma outra dúvida dele, sobre o texto ou o assunto da aula')]
+            o('pergunta', 'faz-outra-pergunta-sobre-a-aula', 'o dono não responde: ele pergunta outra coisa, que não está nas de cima, sobre o texto ou o assunto da aula')]
 
 
 def continua(a, so_marca=False):
@@ -464,12 +464,12 @@ def pecas(frase, fio=(), a=None, f=None, anotou=None, entendeu=''):
     if no_ar and q == 'resposta': return None   # ele respondeu com as palavras dele: quem pensa as lê, com a aula na mesa (mostra), e acolhe o que ele disse — certo, curto ou errado
     if l and not enderecos(frase) and faz not in (_para_a_hora, _achar):   # só a língua: ela diz que trocou, e o versículo de que se fala vem na outra
         return Mesa('a língua dos versículos', [' '.join([_PRONTO[l, lg]] + [marca(r) for r in ([e['r'] for e in E if e['de'] and not e['porque']] or _ditos(fio))[-1:]]) + ' BIBLIA{%s}' % l], [], True)
-    if faz: m = faz(c)
+    if faz or c.vem or c.versiculo == 'outro': m = (faz or _mostrar)(c)   # (o que vem depois, o de antes, outro: é um pedido, seja qual for a ficha parecida)
     elif q == 'ajuda': m = _resposta_da_aula(a, ajuda=True); no_ar = False
     elif q == 'esperada': x = f['mais']; m = Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True)
     elif q == 'pergunta': m = _explicar(c); m = m if m and m.certa else None   # só o que já está escrito; o resto, quem pensa responde, com a aula na mesa dele
     elif f: m = NADA   # é conversa: as falas são as da ficha
-    else: m = _mostrar(c) if E or _outro_livro(frase) else None   # ele não achou a situação, mas o endereço está dito
+    else: m = _mostrar(c) if enderecos(frase, (a or {}).get('trecho')) or _outro_livro(frase) else None   # ele não achou a situação, mas o endereço está dito
     if not m: return None
     if m.falas and no_ar: m = m._replace(falas=[_OFERTA.sub('', x) + continua(a, m.situacao in (ORAR, EXPLICAR)) for x in m.falas])   # uma pergunta só por fala: a oferta de seguir dá lugar à da aula
     if l and m.certa: m = m._replace(falas=[x + ' BIBLIA{%s}' % l for x in m.falas])
