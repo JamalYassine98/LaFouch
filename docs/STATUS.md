@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a prova de ouvir: número e palavra valem igual, e as frases em inglês saem (aprovado 25/12 00:23) | work/stella/escola/voz/estuda_voz.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 00:28 — CLAUDINHO: a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova
 - 25/12 00:18 — CLAUDINHO: v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono
 - 24/12 23:25 — CLAUDINHO: v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)
 - 24/12 22:46 — CLAUDINHO: 46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 21:14 — CLAUDINHO: a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia
 - 24/12 20:56 — CLAUDINHO: v788 (caderno), calculadora, uma prova de cada vez, 118 aulas novas na folha; esperando o dono: ligar a estante de livros a conversa
 - 24/12 19:31 — CLAUDINHO: aula das ferramentas, 4a volta medida (199 e 197 de 226): ainda nao entra; esboco do caderno espacado esperando o dono
-- 24/12 18:12 — CLAUDINHO: 3 aulas de reforço na folha; aula 12 das ferramentas medida (esperando o dono); pausar para tudo; o estudo está pausado pelo dono desde 18:08
