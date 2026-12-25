@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # do PC pelo llama-server. O LIGAR E O USAR MORAM AQUI, UMA VEZ — o cérebro e a escola usam o MESMO servidor: quem chega e já acha um
 # ligado na porta USA esse e não o desliga; quem não acha liga um e, ao sair, desliga o que ligou (a aula sozinha, como sempre foi).
 # (Até 16/12 isto era o _gerador_ligado da escola, escola/treina.py: ligava e desligava um servidor a cada aula.)
-import os, re, json, time, glob, functools, contextlib, subprocess, urllib.request, urllib.error
+import os, re, json, time, glob, functools, contextlib, subprocess, threading, urllib.request, urllib.error
 from .porta import lingua
 
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
@@ -203,6 +203,7 @@ def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
 CANDIDATAS = 6   # o formulário da aula escolhe entre 6
 DO_CATALOGO = 14 # quantas situações a BIBLIOTECÁRIA põe na mesa dele a cada frase (memoria/bibliotecaria.proximas; dono 17/12 14:06)
 _AULA, _ULT = {}, {}
+_MONTOU = threading.local()   # o que se contou da MONTAGEM: a leitura da frase é uma só (_ULT), mas quem o dono chamou monta a sua ao mesmo tempo (25/12) — cada um conta a dele
 
 
 def aula(materia):
@@ -215,7 +216,7 @@ def aula(materia):
 
 def _nova(frase):
     """frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma frase)"""
-    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase
+    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase; _MONTOU.diz = ''
 
 
 def na_mesa(quem_responde):
@@ -411,32 +412,32 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
         g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem, ent)
         pediu = str(g.get('ferramenta') or '').strip().lower()
         if pediu and _da_sessao(pediu):   # a que quem roda é a SESSÃO (conferir o app, o esboço…: fonte/ferramentas): ela disse certo, e quem pensa a põe para rodar — nenhuma fala promete no lugar
-            _ULT['montar'] = ' · montar: ele determinou "%s", que a sessão roda — SUBIR em %.1f s' % (pediu, seg); return False
+            _MONTOU.diz = ' · montar: ele determinou "%s", que a sessão roda — SUBIR em %.1f s' % (pediu, seg); return False
         novo = mesa(traz(pediu)) if pediu and traz and pediu not in [n for n, _ in mais] else ()
         if novo: g, s2 = _monta(frase or '', situacao, pecas, mais + novo, quem_responde, fio, porta, quem, ent); seg += s2
-    except Exception as e: _ULT['montar'] = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    except Exception as e: _MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     # A FERRAMENTA QUE ELE DETERMINA, SE FAZ, FAZ (dono 21/12 21:16–21:18: "vamos demorar demais para ensinar ele cada mísera coisa" — a aula 09):
     # ele entendeu e disse a ferramenta que FAZ o que foi pedido (as mãos, conferir, estudar…: fonte/ferramentas.FAZEM) — a fala não sai por cima
     # dela: quem chama a faz e o que ela fez é a resposta (pede_stella._segue_a_memoria, o mesmo lugar da ficha que resolve com ela)
     if pediu in _fazem():
-        _ULT['montar'] = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}
+        _MONTOU.diz = ' · montar: ele determinou a ferramenta que FAZ "%s" — ela faz, e o que fez é a resposta (%.1f s)' % (pediu, seg); return {'faz': pediu}
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
-        _ULT['montar'] = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
+        _MONTOU.diz = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     promete = str(g.get('promete') or '').strip()
     if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se
         # suas ações não irão fazer isso"): aqui nada é feito — só se monta a fala com o que já está na mesa. Quem diz o que a fala promete é ELE
         # (o campo "promete" da aula 07), não uma lista de palavras. Sobe: quem pensa faz, ou a cabeça
-        _ULT['montar'] = ' · montar: a fala prometia "%s" sem nada rodar — SUBIR em %.1f s' % (promete[:60], seg); return False
+        _MONTOU.diz = ' · montar: a fala prometia "%s" sem nada rodar — SUBIR em %.1f s' % (promete[:60], seg); return False
     tipo = 'pergunta' if '?' in fala else 'resposta'   # a regra B do livro: o tipo acompanha a fala
-    _ULT['montar'] = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem responde' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
+    _MONTOU.diz = ' · montou (%s%s%s) em %.1f s' % (tipo, ', com a ficha de quem responde' if quem_responde else '', ', ele pediu a ferramenta %s%s' % (pediu, '' if novo else ' (nada a buscar)') if pediu else '', seg)
     return fala, tipo
 
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
     sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
-    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + (_ULT.get('montar') or '')
+    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + getattr(_MONTOU, 'diz', '')
 
 
 def para_quem():

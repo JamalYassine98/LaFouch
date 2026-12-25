@@ -73,8 +73,8 @@ OLHOS = tuple(o for o in OLHOS_TODOS if o not in SEM_OFICIO + FORA_DA_MESA)   # 
 OLHOS_DE_TRABALHO = OLHOS + FORA_DA_MESA   # quem recebe trabalho do Argus: os da mesa e o que só lê
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
-    import unicodedata
-    return ''.join(c for c in unicodedata.normalize('NFD', str(t or '')) if unicodedata.category(c) != 'Mn')
+    import unicodedata; t = str(t or '')
+    return t if t.isascii() else ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn')   # sem acento nenhum: já é ele (25/12: a memória lê milhões de palavras, quase todas assim)
 def nome_do_olho(papel):
     """o nome QUE SE VÊ de um olho (TRACO → Traço): o que o dono lê e ouve; o de dentro fica para o código (ramos, status, regras)."""
     return dict(OLHOS_NOMES).get(olho(papel), str(papel))

@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # PARTE 1 (12/12): as palavras da frase num lugar só (antes em memoria/aprende.py, e a medida de "é a mesma coisa" em escola/estudo.py),
 # SEM CORTAR O QUE MUDA O SENTIDO — o defeito achado ao simular a colheita na memória (12/12): a limpeza jogava fora "não" (não entendi =
 # entendi), "para" ("para tudo" virava só "tudo" e respondia a "tudo bem?") e "você"; e o "no" do espanhol (no entendí = entendí).
-import re, unicodedata
+import re, unicodedata, functools
 
 # AS GÍRIAS E ABREVIAÇÕES de quem escreve rápido viram a palavra inteira (dono 10/12 09:02: o "tá" no lugar de "está" quebrou a ordem). O
 # DICIONÁRIO É UM SÓ e é DADO, não programa (dono 17/12 18:53–18:55, aprovado): escola/intelecto/palavras.jsonl, nas duas línguas, levado ao
@@ -33,7 +33,12 @@ def lista(t):
     return [(w[:-1] if len(w) > 4 and w.endswith('s') else w) for w in W if (len(w) > 2 or w in _CURTAS) and w not in VAZIAS]
 
 
-def palavras(t): return set(lista(t))
+@functools.lru_cache(maxsize=1 << 20)
+def palavras(t):
+    """as palavras da frase, sem ordem. A FRASE JÁ LIDA NÃO SE LÊ DE NOVO (dono 25/12 03:27, a espera das respostas): a cada ficha nova o mapa da
+    memória (aprende._mapa_fichas, _mapa_licoes) relia as ~140 mil frases dela do zero, e quem falava nessa hora esperava. A memória tinha um
+    guardador próprio para isso (aprende._pal), que se esvaziava a cada mapa: saiu — quem lê é que lembra, aqui, para todos."""
+    return frozenset(lista(t))
 
 
 def chave(nome): return ' '.join(sorted(palavras(nome)))   # a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto")

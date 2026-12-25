@@ -598,6 +598,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
                 try: andamento(doc, ','.join(vao), tok or cracha(robo), 'quem')
                 except Exception as e: log('quem responde, ao app (segue): %s' % str(e)[:120])
         threading.Thread(target=escreve, daemon=True).start()
+    juntos, saiu = {}, threading.Event()   # quem mais ele chamou, já montando a sua fala (junta, abaixo) · a fala do primeiro fechou
     def junta(q, tambem=()):   # a leitura disse quem responde (q) e a quem mais o dono falou (tambem): há outra fala DELE ainda pensando, neste lugar? → as duas viram uma (o texto junto) e a antiga é trocada · None = esta segue sozinha
         nonlocal texto
         # O BALÃO DO APP É DE QUEM PENSA (dono 21/12 00:56, work/esbocos/balao-pensando: "só mostra o robô correto na hora que vai responder"): o
@@ -608,8 +609,14 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         with _EM_CURSO_TRAVA:
             minha['quem'] = q
             ant = next((a_ for a_ in _ABERTAS if a_ is not minha and not a_['trocada'] and a_['quem'] == q and a_['lugar'] == lugar), None)
-            if not ant: return None
-            ant['trocada'] = minha['id']; minha['textos'] = ant['textos'] + minha['textos']
+            if ant: ant['trocada'] = minha['id']; minha['textos'] = ant['textos'] + minha['textos']
+        if not ant:
+            if tambem:   # QUEM ELE CHAMOU JUNTO COMEÇA JÁ, ao lado do primeiro (vigia.tambem; dono 25/12): o Intelecto atende vários ao mesmo tempo
+                # (nas falas juntadas, abaixo, não: o texto muda e a leitura dele ainda vai ser feita — ali respondem um depois do outro)
+                import concurrent.futures; P_ = concurrent.futures.ThreadPoolExecutor(len(tambem))
+                for v in tambem: juntos[v] = P_.submit(vigia.tambem, v, texto, em, lugar, CX, log, quem=de_, vale=lambda: saiu.wait() and not minha['trocada'])
+                P_.shutdown(wait=False)
+            return None
         log('mensagens seguidas para %s: %d juntas numa conversa só' % (q, len(minha['textos'])))
         texto = '\n'.join(t for t in minha['textos'] if t.strip())[:1500]; return texto
     def trocada(fecha=False):   # uma fala seguida levou esta? · fecha = a resposta dela vai sair agora: daqui em diante nenhuma a leva mais
@@ -676,6 +683,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if claudinho: na_mesa = na_mesa + (casa.SESSAO.lower(),)
     try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None)
     finally:
+        saiu.set()
         if escada: escada.escrevendo(None)
     if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)
     if r.get('claudinho') and not falas: return json.dumps({'texto': '', 'mesa': True})   # era só para o Claudinho: ele responde na mesa (o app tira o balão)
@@ -690,9 +698,10 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
     eu = r.get('quem') or comeca; stella = eu == casa.STELLA   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
-    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória, um de cada vez, cada um vendo no fio o que o anterior disse): os outros a
-    # quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" — r['tambem'], da leitura) ou, quando ele não falou com ninguém em especial,
-    # quem tem VONTADE de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um)
+    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória): os outros a quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" —
+    # r['tambem'], da leitura), que montaram a deles ao lado do primeiro (juntos), ou, quando ele não falou com ninguém em especial, quem tem VONTADE
+    # de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um) — esses, um de cada vez, depois
+    # de ouvir (o fio já traz o que os outros disseram)
     mais = []
     def a_fala():   # a fala de quem respondeu, como vai ao app (um lugar só: a que vai antes das dos outros e a do fim)
         o = {'texto': ' '.join(falas) or casa.sem_motor(eu), 'degrau': r.get('degrau'), 'de': eu}   # de = quem respondeu: o balão do app é dele
@@ -716,7 +725,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') == 'Memória' and not ch else [])
         if outros and not ch and not rc: o1 = a_fala(); ja()
         for v in outros:
-            t_ = vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
+            t_ = juntos[v].result() if v in juntos else vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
             if t_: mais.append(_fala_de(v, t_))
             if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
@@ -1144,7 +1153,7 @@ def aquece(CX, log=print):
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
-        if ap: ap._mapa_fichas(); ap.casos('argus')
+        if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa()]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
         log('a ponte está quente (o intelecto, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))

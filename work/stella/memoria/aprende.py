@@ -14,7 +14,7 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 #             aprova o que não viu; aprovar é responder ao que acabou de ser mostrado, não uma palavra solta). A lição que o Estuda
 #             deixa 'pendente' (área sem prova) fica guardada sem valer; mostrá-la ao dono e ouvir a resposta dele é parte a fazer.
 # Prova: work/stella/provas/prova_aprende.py
-import json, os, re, time, random
+import json, os, re, time, random, threading
 
 PASTA = None   # a prova troca por uma pasta de mentira
 
@@ -48,14 +48,7 @@ sys.path.insert(0, casa.cerebro()); from intelecto import lista as _lista, palav
 # O MAPA DA MEMÓRIA (dono 12/12, a colheita valendo — parte 1, o peso: com a colheita, 10.909 fichas e ~100 mil lições, só LER a memória
 # levava ~10 s por mensagem — as palavras de todos os nomes e de todas as lições eram refeitas a cada "oi"). Num lugar só: o mapa é feito
 # UMA vez e refeito só quando o caderno muda (guarda.versao, o carimbo); quem busca pergunta ao mapa e olha só o que tem as palavras ditas.
-_MAPA = {}    # 'fichas' → (versão, mapa) · ('licoes', robo) → (versão, mapa)
-_PAL = {}     # frase → as palavras dela (as frases que não mudaram não são refeitas quando o mapa se refaz)
-
-
-def _pal(t):
-    p = _PAL.get(t)
-    if p is None: p = _PAL[t] = frozenset(palavras(t))
-    return p
+_MAPA = {}    # 'fichas' → (versão, mapa) · ('licoes', robo) → (versão, mapa); a frase já lida não se lê de novo: quem lembra é a porta de ler (intelecto.palavras)
 
 
 def _versao(nome): import guarda; return (pasta(nome), guarda.versao('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome)))
@@ -68,7 +61,7 @@ def _mapa_fichas():
     if m and m[0] == v and v[1] is not None: return m[1]
     nomes, por, V5 = [], {}, set()
     for i, a in enumerate(A):
-        N = [w for w in (_pal(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if w]; nomes.append(N)
+        N = [w for w in (palavras(n) for n in [a['assunto']] + list(a.get('nomes') or [])) if w]; nomes.append(N)
         for w in set().union(*N) if N else ():
             por.setdefault(w, []).append(i)
             if len(w) >= 5: V5.add(w)
@@ -98,16 +91,15 @@ def _mapa_licoes(robo):
     V = [l for l in L if _de_quem(l, robo) and l.get('estado') in ('aprovada', 'provada')]
     pal, por, assunto, resp = [], {}, {}, {}
     for i, l in enumerate(V):
-        p = _pal(l.get('texto') or ''); pal.append(p)
+        p = palavras(l.get('texto') or ''); pal.append(p)
         for w in p: por.setdefault(w, []).append(i)
         if l.get('assunto'):
             k = _chave(l['assunto']); assunto.setdefault(k, []).append(i)
-            if l.get('resposta'): resp.setdefault(k, []).append((l, [w for w in (_pal(x) for x in l.get('perguntas') or []) if w]))
+            if l.get('resposta'): resp.setdefault(k, []).append((l, [w for w in (palavras(x) for x in l.get('perguntas') or []) if w]))
     for l in L:   # A COLHIDA (a colheita, 12/12) vale SÓ como resposta pronta: fora do texto que o motor lê, da busca e das listas
         if l.get('estado') == 'colhida' and l.get('resposta') and l.get('assunto') and _de_quem(l, robo): resp.setdefault(_chave(l['assunto']), []).append((l, []))
     M = {'V': V, 'pal': pal, 'por': por, 'assunto': assunto, 'resp': resp, 'dono': [i for i, l in enumerate(V) if l.get('de') == 'dono']}
     _MAPA[('licoes', robo)] = (v, M)
-    if len(_PAL) > 4 * (sum(len(x[1].get('V', ())) + len(x[1].get('A', ())) for x in _MAPA.values()) + 1000): _PAL.clear()   # não cresce sem fim
     return M
 
 
@@ -556,7 +548,8 @@ def candidata(f):
     return f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])
 
 
-_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None)}
+_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None), 'pegas': as respostas da ficha que alguém já pegou para montar a sua (pronta)}
+_PEGA = threading.Lock()   # um de cada vez só para ESCOLHER as palavras; montar, todos juntos
 
 
 def pela_mesa(pergunta, robo, na_mesa, *, quem):
@@ -726,10 +719,16 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem):
             if nota >= minimo: boas.append((nota, l, w))
         if not boas: return None   # reconheceu o assunto mas não tem a resposta DESTA pergunta: não inventa
         ult = (_ULTIMA.get((robo, k)) or {}).get('resposta')
-        suas = [b[1] for b in boas if b[1].get('resposta') != ult] if lido else []   # o INTELECTO MONTA a fala com as respostas
-        random.shuffle(suas)                                                    # da situação que ele leu (16/12, parte 3) — A VARIAÇÃO CONTINUA (dono 16/12 20:59:
-        m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem) if suas else None           # "ele repete demais as frases em vez de variar"): as peças são sorteadas e nunca a da
-                                                                                # última vez — as dele e as colhidas de todos, sem passar por motor nenhum (18/12: o jeito fica na memória); sem peça nova, o sorteio de sempre
+        # O INTELECTO MONTA a fala com as respostas da situação que ele leu (16/12, parte 3) — A VARIAÇÃO CONTINUA (dono 16/12 20:59: "ele repete demais as
+        # frases em vez de variar"): as peças são sorteadas e nunca a da última vez — as dele e as colhidas de todos, sem passar por motor nenhum (18/12: o
+        # jeito fica na memória); sem peça nova, o sorteio de sempre. QUEM RESPONDE JUNTO NÃO REPETE (25/12: os da mesa montam ao mesmo tempo, sem um
+        # ouvir o outro): as palavras que alguém já pegou para esta fala vão para o fim da fila
+        suas = [b[1] for b in boas if b[1].get('resposta') != ult] if lido else []
+        random.shuffle(suas)
+        if suas and conta:
+            import intelecto
+            with _PEGA: J = _DA_MESA.setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.maior.PECAS])
+        m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem) if suas else None
         if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         if isinstance(m, dict): return {'resposta': None, 'faz': m['faz'], 'licao': suas[0]}   # ele determinou a ferramenta que FAZ: quem atende a faz (vigia.atende)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre

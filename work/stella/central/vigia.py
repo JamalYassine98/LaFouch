@@ -243,13 +243,17 @@ def com_vontade(respondeu, na_mesa, ap, gaveta, ocupado=lambda v: False, log=pri
     return out
 
 
-def tambem(v, texto, em, lugar, CX, log=print, *, quem):
+def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
     """OUTRO DA MESA TAMBÉM RESPONDE À MESMA FALA — quem entrou por vontade (com_vontade) e os outros a quem o dono falou junto: SÓ PELA MEMÓRIA (a mesma
-    leitura da frase, a fala montada com a ficha DELE; nunca sobe à cabeça: custo zero), depois de quem respondeu antes — o fio já traz o que
-    os outros disseram. → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
+    leitura da frase, a fala montada com a ficha DELE; nunca sobe à cabeça: custo zero). QUEM O DONO CHAMOU RESPONDE JUNTO (dono 25/12: todos ao
+    mesmo tempo, sem fila): a ponte o chama assim que a leitura diz a quem ele fala, ao lado do primeiro, e cada um pega outras palavras da ficha
+    (aprende.pronta); vale() = a fala do primeiro fechou, e saiu? (uma fala seguida pode ter levado esta: o que não saiu não se guarda). Quem entra por
+    VONTADE fala depois, para comentar: o fio já traz o que os outros disseram.
+    → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
     ap = _aprende(CX)
     try:
         pr = ap.pronta(v, texto, quem=quem) if ap else None
+        if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _ultima_do_intelecto())); return None
         f = None if pr.get('juntou') else ap._ficha(ap.fichas(), (pr.get('licao') or {}).get('assunto') or '')
         if f and ap.resolve_de(f)[0] == 'sessao': return None   # trabalho não se faz por vontade
@@ -269,7 +273,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde.
     mesa = quem está na mesa (casa.mesa()): a LEITURA diz quem responde (a memória lê a frase uma vez com as fichas da mesa — aprende.
     pela_mesa: a quem o dono fala, o dono do assunto, ou quem estava falando) e `quem` é só quem estava falando. rp['quem'] = quem respondeu
-    de fato · rp['para'] = a quem o dono falou (() = ninguém em especial) · rp['tambem'] = os outros a quem ele falou (respondem depois).
+    de fato · rp['para'] = a quem o dono falou (() = ninguém em especial) · rp['tambem'] = os outros a quem ele falou (respondem junto: tambem, pela ponte).
     AS FALAS SEGUIDAS (a conversa do app, 20/12 — quem as conhece é quem chama: ponte_stella._conversa): junta(quem responde) → o texto desta
     fala junto com a anterior DELE que ainda pensava (None = segue sozinha); é chamada aqui porque só depois da leitura se sabe para quem a
     fala é · trocada(fecha) = uma fala seguida levou esta: ela para onde está e não deixa resposta, caso nem caderno (rp['trocada'] — o
