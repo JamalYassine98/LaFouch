@@ -1,0 +1,446 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "as treze cartas de Paulo",
+ "livro": "AS TREZE CARTAS DE PAULO\nPaulo escrevia a igrejas que tinha fundado, ou queria visitar, e a companheiros. Cada carta responde a uma situação. A ordem na Bíblia é do tamanho, e não da data.\n- ROMANOS: aos cristãos de Roma, que ele ainda não conhecia. A explicação mais completa da fé: todos pecaram; Deus aceita pela fé em Jesus, como aceitou Abraão; nada nos separa do amor de Deus; e como viver isso. Também nela: vencer o mal com o bem.\n- 1 CORÍNTIOS: a uma igreja dividida e cheia de problemas: grupos rivais, processos entre irmãos, desordem na ceia. Traz o capítulo do amor (13), os dons, o corpo com muitos membros e a ressurreição (15).\n- 2 CORÍNTIOS: à mesma igreja, já com a dor da briga. Paulo abre o coração, defende o seu trabalho, fala do consolo, da oferta para os pobres e do espinho na carne: \"minha graça te basta\". Também nela: o tesouro guardado em vasos de barro.\n- GÁLATAS: dura e urgente: queriam obrigar os cristãos de fora a cumprir a Lei de Moisés, com a circuncisão. Paulo diz: ninguém é aceito pelas obras da Lei. Foi para a liberdade que Cristo libertou. Traz o fruto do Espírito. Chama-os de insensatos. Em Cristo, judeu e grego, servo e livre são um só.\n- EFÉSIOS: escrita da prisão. A igreja é um corpo só, feito de judeus e de outros povos. \"Pela graça sois salvos, por meio da fé.\" Fala da família e da armadura de Deus. Também nela: não deixar o sol se pôr com raiva.\n- FILIPENSES: escrita da prisão, e é a carta da alegria. Agradece uma ajuda. Traz o hino de Cristo que se humilhou, \"não andeis ansiosos\" e \"posso todas as coisas em Cristo que me fortalece\", que fala de estar contente tendo muito ou pouco.\n- COLOSSENSES: escrita da prisão, a uma igreja que outros confundiam com regras e adoração de anjos. Responde: em Cristo está tudo; ele é a imagem do Deus invisível. Quem lhes levou a notícia foi Epafras.\n- 1 TESSALONICENSES: uma das cartas mais antigas do Novo Testamento, a uma igreja nova e perseguida. Consola quem perdeu alguém: os mortos em Cristo vão ressuscitar na volta do Senhor. \"Agradecei em tudo.\" Também nela: orar sem parar.\n- 2 TESSALONICENSES: alguns achavam que o dia do Senhor já tinha chegado e pararam de trabalhar. Paulo corrige: ainda não; e \"se alguém não quiser trabalhar, também não coma\". Antes daquele dia vem o homem do pecado.\n- 1 TIMÓTEO: a um jovem pastor em Éfeso: como cuidar da igreja, quem pode ser líder, como tratar velhos e jovens. \"O amor ao dinheiro é raiz de todos os tipos de males.\" Também nela: que ninguém o despreze por ser moço; um pouco de vinho para o estômago.\n- 2 TIMÓTEO: a última de Paulo, preso e esperando a morte. \"Lutei a boa luta, terminei a carreira, guardei a fé.\" Lembra a avó Loide e a mãe Eunice. Diz que toda Escritura é inspirada por Deus e útil para ensinar. Pede a capa e os livros, antes do inverno.\n- TITO: ao companheiro deixado na ilha de Creta para organizar as igrejas e escolher líderes. Fazer o bem, porque a graça de Deus apareceu.\n- FILEMOM: a carta mais curta de Paulo, um pedido: receber de volta Onésimo, o escravo que fugiu, não mais como a um escravo, mas como a um irmão querido.\nCOMO NÃO ERRAR: Romanos explica com calma; Gálatas diz quase o mesmo, com pressa e bronca. Da prisão: Efésios, Filipenses, Colossenses, Filemom e 2 Timóteo.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Romanos · 1 Coríntios · 2 Coríntios · Gálatas · Efésios · Filipenses · Colossenses · 1 Tessalonicenses · 2 Tessalonicenses · 1 Timóteo · 2 Timóteo · Tito · Filemom.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Romanos",
+     "1 Coríntios",
+     "2 Coríntios",
+     "Gálatas",
+     "Efésios",
+     "Filipenses",
+     "Colossenses",
+     "1 Tessalonicenses",
+     "2 Tessalonicenses",
+     "1 Timóteo",
+     "2 Timóteo",
+     "Tito",
+     "Filemom"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Estou procurando \"não há judeu nem grego; não há servo nem livre\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Estou procurando o consolo a quem perdeu alguém, com a volta do Senhor. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Em que livro está \"o sol não se ponha sobre a vossa ira\"?",
+   "gabarito": {
+    "livro": "Efésios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o hino de Cristo que se humilhou até a morte de cruz?",
+   "gabarito": {
+    "livro": "Filipenses"
+   }
+  },
+  {
+   "frase": "Em que livro está a organização das igrejas de uma ilha?",
+   "gabarito": {
+    "livro": "Tito"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o companheiro deixado na ilha de Creta?",
+   "gabarito": {
+    "livro": "Tito"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o capítulo do amor?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Estou procurando o jovem pastor deixado em Éfeso. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Timóteo"
+   }
+  },
+  {
+   "frase": "Estou procurando toda Escritura inspirada por Deus e útil para ensinar. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Timóteo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"ninguém despreze a tua juventude\"?",
+   "gabarito": {
+    "livro": "1 Timóteo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o pedido para receber Onésimo de volta como irmão?",
+   "gabarito": {
+    "livro": "Filemom"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"não sejas vencido pelo mal, mas vence o mal com o bem\"?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Em que livro está \"se alguém não quiser trabalhar, também não coma\"?",
+   "gabarito": {
+    "livro": "2 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Em que livro está o escravo que fugiu e virou cristão?",
+   "gabarito": {
+    "livro": "Filemom"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Deus de todo consolo, que consola para que consolemos?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre uma carta de um capítulo só, de Paulo a um amigo?",
+   "gabarito": {
+    "livro": "Filemom"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a frase de um poeta de Creta sobre os próprios cretenses?",
+   "gabarito": {
+    "livro": "Tito"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a liberdade em Cristo, para não voltar à escravidão da Lei?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Em que livro está a explicação mais completa de Paulo sobre a fé?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a ressurreição explicada num capítulo inteiro?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Estou procurando maridos e esposas, comparados com Cristo e a igreja. Em que livro abro?",
+   "gabarito": {
+    "livro": "Efésios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a carta da alegria, escrita na prisão?",
+   "gabarito": {
+    "livro": "Filipenses"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Epafrodito, que quase morreu de doença levando uma ajuda?",
+   "gabarito": {
+    "livro": "Filipenses"
+   }
+  },
+  {
+   "frase": "Estou procurando \"posso todas as coisas em Cristo que me fortalece\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Filipenses"
+   }
+  },
+  {
+   "frase": "Estou procurando a carta em que Paulo repreende Pedro. Em que livro abro?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Estou procurando a carta mais curta de Paulo. Em que livro abro?",
+   "gabarito": {
+    "livro": "Filemom"
+   }
+  },
+  {
+   "frase": "Em que livro está o conselho de tomar um pouco de vinho por causa do estômago?",
+   "gabarito": {
+    "livro": "1 Timóteo"
+   }
+  },
+  {
+   "frase": "Em que livro está o amor ao dinheiro como raiz de todo tipo de mal?",
+   "gabarito": {
+    "livro": "1 Timóteo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a carta a uma igreja que Paulo ainda não tinha visitado?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Em que livro está \"tudo quanto fizerdes, fazei de coração, como para o Senhor\"?",
+   "gabarito": {
+    "livro": "Colossenses"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Epafras, que levou a notícia a Colossos?",
+   "gabarito": {
+    "livro": "Colossenses"
+   }
+  },
+  {
+   "frase": "Em que livro está Abraão como exemplo de fé, numa carta com dezesseis capítulos?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"lutei a boa luta, terminei a carreira, guardei a fé\"?",
+   "gabarito": {
+    "livro": "2 Timóteo"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"ó insensatos gálatas\"?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"minha graça te basta\"?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"agradecei em tudo\"?",
+   "gabarito": {
+    "livro": "1 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o pedido de trazer a capa e os livros antes do inverno?",
+   "gabarito": {
+    "livro": "2 Timóteo"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a desordem na ceia do Senhor?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Em que livro está o espinho na carne?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Em que livro está a avó Loide e a mãe Eunice?",
+   "gabarito": {
+    "livro": "2 Timóteo"
+   }
+  },
+  {
+   "frase": "Estou procurando nada pode nos separar do amor de Deus. Em que livro abro?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Estou procurando o aviso contra regras do tipo \"não pegues\" e \"não proves\" e adoração de anjos. Em que livro abro?",
+   "gabarito": {
+    "livro": "Colossenses"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Em que livro está o corpo com muitos membros?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"pela graça sois salvos, por meio da fé\"?",
+   "gabarito": {
+    "livro": "Efésios"
+   }
+  },
+  {
+   "frase": "Estou procurando o dia do Senhor que vem como ladrão de noite, numa carta de Paulo. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Em que livro está \"orai sem cessar\"?",
+   "gabarito": {
+    "livro": "1 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Em que livro está a briga por obrigar os de fora a se circuncidar, numa carta curta e dura?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Em que livro está não andar ansioso por coisa alguma, e a paz que passa do entendimento?",
+   "gabarito": {
+    "livro": "Filipenses"
+   }
+  },
+  {
+   "frase": "Em que livro está o tesouro em vasos de barro?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o muro entre judeus e outros povos derrubado?",
+   "gabarito": {
+    "livro": "Efésios"
+   }
+  },
+  {
+   "frase": "Estou procurando a correção a uma igreja assustada com o fim dos tempos. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Em que livro está a armadura de Deus?",
+   "gabarito": {
+    "livro": "Efésios"
+   }
+  },
+  {
+   "frase": "Estou procurando a oferta para os pobres de Jerusalém e quem dá com alegria. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"todos pecaram\"?",
+   "gabarito": {
+    "livro": "Romanos"
+   }
+  },
+  {
+   "frase": "Estou procurando a igreja dividida em grupos rivais. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a lista dos sofrimentos de Paulo: naufrágios, açoites, prisões?",
+   "gabarito": {
+    "livro": "2 Coríntios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre uma das cartas mais antigas do Novo Testamento, a uma igreja nova?",
+   "gabarito": {
+    "livro": "1 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Cristo como a imagem do Deus invisível?",
+   "gabarito": {
+    "livro": "Colossenses"
+   }
+  },
+  {
+   "frase": "Estou procurando a graça de Deus que apareceu e ensina a viver bem. Em que livro abro?",
+   "gabarito": {
+    "livro": "Tito"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os que achavam que o dia do Senhor já tinha chegado?",
+   "gabarito": {
+    "livro": "2 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as qualidades de quem lidera a igreja, na primeira carta a um jovem pastor?",
+   "gabarito": {
+    "livro": "1 Timóteo"
+   }
+  },
+  {
+   "frase": "Estou procurando os dons do Espírito e o falar em línguas no culto. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Coríntios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o fruto do Espírito?",
+   "gabarito": {
+    "livro": "Gálatas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o homem do pecado que se levanta antes do fim?",
+   "gabarito": {
+    "livro": "2 Tessalonicenses"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre perdoar uns aos outros como o Senhor perdoou, numa carta da prisão de quatro capítulos?",
+   "gabarito": {
+    "livro": "Colossenses"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a última carta de Paulo, esperando a morte?",
+   "gabarito": {
+    "livro": "2 Timóteo"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 510,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
