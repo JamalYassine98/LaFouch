@@ -1093,7 +1093,7 @@ if (Ambiente.TESTE) {
       .catch((e) => { if (e.code !== 'functions/task-already-exists') throw e; });
     console.log('hora marcada', robo, p.id);
   };
-  exports.horaMarca = onDocumentWritten({ document: 'stellaHora/{robo}', region: REGIAO, retry: true }, async (ev) => {   // (retry: não conseguiu marcar, tenta de novo sozinha)
+  exports.horaMarca = onDocumentWritten({ document: 'stellaHora/{robo}', region: REGIAO }, async (ev) => {
     const a = ev.data.before.data() || {}, h = ev.data.after.data() || {};
     if (a.hora !== h.hora || a.feita !== h.feita) await marcaHora(ev.params.robo, h);
   });
