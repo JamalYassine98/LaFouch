@@ -1,6 +1,34 @@
+diff --git a/src/97-reuniao-teste.js b/src/97-reuniao-teste.js
+index e51b15099..431876f7f 100644
+--- a/src/97-reuniao-teste.js
++++ b/src/97-reuniao-teste.js
+@@ -76,7 +76,7 @@
+       : '<div class="saCam cmdVaga" data-cmd="' + p.id + '" role="img" aria-label="O cômodo de ' + esc(p.nome) + (ob ? ': ' + esc(olhoObraDiz(ob)) : p.tela ? ' · em ' + esc(p.tela) : '') + '"></div>' +
+         (ob ? '<p class="obEt"><i></i><b>' + esc(p.nome) + ' · ' + esc(ob.estado === 'construindo' ? 'construindo ' + ob.nome : 'testando') + '</b>' + (ob.estado === 'construindo' ? '<span>passo ' + ob.passo + ' de ' + ob.de + '</span>' : '') + olhoObraLinha(ob) + '</p>' : '') +
+         (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : '');
+-    if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
++    cdPoe(el, h);
+   }
+   AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
+   // A MESA DENTRO DO ARGUS (aprovado 12/12 19:55; work/esbocos/mesa-no-argus): sem cartão "Mesa" e sem "Abrir mesa" — a mesa abre por
+diff --git a/src/99c-navegacao-s435.js b/src/99c-navegacao-s435.js
+index 71d8bc754..bb9e1b993 100644
+--- a/src/99c-navegacao-s435.js
++++ b/src/99c-navegacao-s435.js
+@@ -17,7 +17,7 @@
+     S.nvG = S.nvG || null;
+     S.nvP = []; // pilha da aba atual (chaves: 'grp:<id>' ou a tela)
+     S.nvAbas = {}; // última pilha de cada aba da barra
+-    function nvRail() { return !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }
++    function nvRail() { return !semBarra(S.view) && !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }   // o menu está ao lado agora? (tablet e PC; nas telas sem menu, não: nem o espaço dele, e o "‹" aparece)
+     function nvChave() {
+       var v = S.view;
+       if (v === 'dash') return S.dTab === 'prec' && tiSetor() ? 'ti:' + S.tiSet : S.dTab || 'hoje';
+diff --git a/src/familias/elia.js b/src/familias/elia.js
+index e85d04add..1c211a17f 100644
 --- a/src/familias/elia.js
 +++ b/src/familias/elia.js
-@@ -3,7 +3,7 @@
+@@ -3,10 +3,10 @@
    // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
    // com cada endereço conferido. Vai junto com o app: abre sem internet e com o PC desligado.
    // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}], hora: a de chamar} — guardado e na cópia de segurança.
@@ -8,17 +36,27 @@
 +  var EL = { livro: null, erro: false, id: '', passo: 0, peca: 0, telas: [0], desde: '' };   // o livro e onde ele está na aula aberta (peca = a primeira à vista · telas = a primeira de cada tela · desde = a hora em que a abriu): só na memória
    var EL_TELA = { elia: elPagina, elaula: elAula, ellivro: elLista, elcad: elCaderno }, EL_PASSOS = ['Ler', 'Entender', 'Conversar'];
    var EL_ABERTO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>';   // o livro aberto (as telas vazias dela)
-   var EL_NOME = cdTopo('Elia', 'Eterno Legado de Inspiração e Amor', 'msSub stLema'), EL_RETRATO = '<div class="elCam"><img src="img/stella/elia-169.jpg" alt="A Elia lendo a Bíblia"></div>';
-@@ -28,12 +28,15 @@
-   function elLinha(t, s, act, id, bar) {   // sem id = abre uma janela aqui mesmo: sem a seta de quem vai a outra tela
-     return '<button type="button" class="nvL" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span>' + (id ? '<i aria-hidden="true">›</i>' : '') + '</button>';
-   }
+-  var EL_NOME = cdTopo('Elia', 'Eterno Legado de Inspiração e Amor', 'msSub stLema'), EL_RETRATO = '<div class="elCam"><img src="img/stella/elia-169.jpg" alt="A Elia lendo a Bíblia"></div>';
++  var EL_NOME = cdTopo('Elia', 'Eterno Legado de Inspiração e Amor', 'msSub stLema'), EL_RETRATO = '<div class="elCam"><img src="img/stella/elia-lendo.webp" alt="A Elia lendo a Bíblia"></div>';
+   function elS() { return S.elia || (S.elia = { feitas: {}, caderno: [] }); }
+   function elNaTela() { return !!EL_TELA[S.view]; }   // numa tela dela é com ela que se fala (chat-unico.js: chatPara e o que a caixa diz)
+   function elBusca() {   // o livro, uma vez por abertura do app; se não veio, tenta de novo na próxima tela dela
+@@ -25,15 +25,18 @@
+   function elOnde() { var L = elAulas(); return +elCap(elProxima() || L[L.length - 1]).split(' ').pop(); }   // o capítulo em que os dois estão
+   // O VERSÍCULO: o texto exato, o endereço e o nome da tradução, sempre juntos (na tela e dentro do balão dela: conversa.js)
+   function elVers(x) { return '<span class="elV"><span class="elVt">' + esc(x.t) + '</span><span class="elVr">' + esc(x.r + ' · ' + (x.de || 'Bíblia Livre')) + '</span></span>'; }
+-  function elLinha(t, s, act, id, bar) {   // sem id = abre uma janela aqui mesmo: sem a seta de quem vai a outra tela
+-    return '<button type="button" class="nvL" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span>' + (id ? '<i aria-hidden="true">›</i>' : '') + '</button>';
++  function elLinha(t, s, act, id) {
++    return '<button type="button" class="nvL" data-act="' + act + '" data-id="' + id + '"><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small></span><i aria-hidden="true">›</i></button>';
++  }
 +  function elBt(t, s, act, id, bar) {   // os três botões do pé da página: o nome e, embaixo, como está
 +    return '<button type="button" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '><b>' + esc(t) + '</b><small>' + esc(s) + '</small><span class="elBar">' + (bar ? '<i style="width:' + bar + '%"></i>' : '') + '</span></button>';
-+  }
+   }
    function elPagina() {
      var a = elProxima(), u = elUltima(), v = a || elAulas()[elAulas().length - 1], hoje = u && cvDia(elS().feitas[u]) === cvDia();
-     return EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p>' + elVers(v.hoje) +
+-    return EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p>' + elVers(v.hoje) +
++    return '<div class="elCb">' + EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p></div>' + elVers(v.hoje) +
        '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
 -      '<div class="lbl elLb">Onde estamos</div><section class="nvLista">' + elLinha(EL.livro.livro, 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'view', 'ellivro', Math.round(elOnde() / EL.livro.capitulos * 100)) +
 -      elLinha('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'view', 'elcad') + elLinha('Me chamar para a aula', elS().hora ? 'Todo dia, às ' + elS().hora.replace(/^0/, '') : 'Escolha a hora', 'elHora') + '</section>';
@@ -27,7 +65,7 @@
    }
    // ME CHAMAR PARA A AULA: ele escolhe a hora, e a nuvem deixa UM aviso marcado, o próximo (functions: horaMarca) — chega com o app fechado e o PC desligado. Ela só precisa saber
    // a hora, quando ele fez a última aula (a de hoje já feita = amanhã) e o que dizer. Vai quando muda (S.elia.foi = o que já foi); sem internet, quando ela volta ou ele abre a página
-@@ -64,23 +67,45 @@
+@@ -64,23 +67,46 @@
      var p = elAulas()[elAulas().indexOf(a) - 1], o = new Date(); o.setDate(o.getDate() - 1);
      return !a.lembra || !p || elUltima() !== p.id ? '' : (cvDia(elS().feitas[p.id]) === cvDia(o) ? 'Ontem: ' : 'Na última aula: ') + a.lembra;
    }
@@ -63,7 +101,8 @@
 +    var r = S.view === 'elia' && document.querySelector('#v-elia .elCam');
 +    if (r) { r.hidden = false; r.hidden = r.offsetHeight < 72; }
 +    if (S.view !== 'elaula' || !EL.livro) return;
-+    var C = document.querySelector('#v-elaula .elCap, #v-elaula .elEx'), V = [].slice.call(C.querySelectorAll(':scope > :not(.elVr):not(img):not(div), p > span')), b = $('elToca'), T = [0], t;
++    var C = document.querySelector('#v-elaula .elCap, #v-elaula .elEx'); if (!C) return;
++    var V = [].slice.call(C.querySelectorAll(':scope > :not(.elVr):not(img):not(div), p > span')), b = $('elToca'), T = [0], t;
 +    var pe = function (e) { var y = e.offsetHeight; for (; e; e = e.offsetParent) y += e.offsetTop; return y; }, as = function (e) { return EL.passo ? [].indexOf.call(e.parentNode.parentNode.children, e.parentNode) : 0; };
 +    var poe = function (de, ate) { V.forEach(function (e, i) { e.hidden = i < de || i > ate; }); [].forEach.call(C.querySelectorAll('p:has(> span)'), function (p) { p.hidden = !p.querySelector(':scope > span:not([hidden])'); }); };
 +    if (b) V.forEach(function (e, i) { if (i) { poe(T[T.length - 1], i); if (as(e) > 1 && as(e) !== as(V[i - 1]) || pe(C) + 8 > b.offsetTop) T.push(i); } });
@@ -79,16 +118,16 @@
    }
    // A BARRA DELA (Ler e Entender): diz o que fazer agora e leva adiante. Mora no corpo da página, no lugar da caixa da conversa (dentro da tela ela andaria com a passagem)
    function elBarra() {
-@@ -91,14 +116,9 @@
+@@ -91,14 +117,9 @@
        b.innerHTML = '<button type="button" data-act="elAvanca"><img src="' + FOTO.elia + '" alt=""><span><b></b><small></small></span><i>' + CV_ICO(CV_SETA) + '</i></button>';
      }
      b.querySelector('b').textContent = EL.passo ? 'A Elia está explicando' : 'Leia com calma';
 -    b.querySelector('small').textContent = !EL.passo ? 'toque num versículo para a Elia explicar' : EL.parte < elPartes(a).length - 1 ? 'toque para a próxima parte' : 'toque para conversar com ela';
-   }
+-  }
 -  function elMostra(p) {   // a parte acesa inteira à vista: entre o título pequeno do alto e o que ocupa o pé da tela agora (a barra dela e, com fala nova, o cartão da conversa)
 -    var r = p.getBoundingClientRect(), pe = Math.min.apply(null, [$('elToca'), document.querySelector('#chatUnico .cvCard')].map(function (e) { var x = e.getBoundingClientRect(); return x.height ? x.top : innerHeight; }));
 -    window.scrollBy({ top: r.top < 64 ? r.top - 64 : Math.max(0, Math.min(r.bottom + 8 - pe, r.top - 64)), behavior: REDUCED ? 'instant' : 'smooth' });
--  }
+   }
 -  function elVai(i) {   // o passo da aula; ao chegar em Conversar ela pergunta
 -    EL.passo = i; EL.parte = 0; renderElia(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 +  function elVai(i, peca) {   // o passo da aula (peca = onde ele começa); ao chegar em Conversar ela pergunta
@@ -96,7 +135,7 @@
      if (i === 2 && !elDisse(elAberta())) elPergunta(elAberta());
    }
    // A PERGUNTA NO AR: a de uma aula depois da qual ele ainda não falou (o que ela disse depois, como a explicação de um versículo que demorou, não conta)
-@@ -140,12 +160,10 @@
+@@ -140,12 +161,10 @@
          if (antes) c.querySelector('.elLk').onclick = function () { poe(''); };
        } });
      };
@@ -112,6 +151,8 @@
      ACT.elExplica = function (r) { bfAbre(); chatRobo('elia', 'Explica ' + r, null, null, elAberta()); CHAT.abre(true); };
      ACT.elNvi = function (r) { var v = /(\d+):(\d+)/.exec(r); window.open('https://www.bibliaonline.com.br/nvi/' + EL.livro.nvi + '/' + v[1] + '/' + v[2] + '+', '_blank', 'noopener'); };
    });
+diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
+index 04d56960b..fb21e2bb3 100644
 --- a/src/familias/stella-caderno.js
 +++ b/src/familias/stella-caderno.js
 @@ -143,6 +143,11 @@
@@ -149,31 +190,11 @@
    // O ESTUDO tem um botão só, e é este (dono 24/12 23:56: eram dois, o outro nos Controles), ao lado do que ela estuda: Começar · Pausar · Continuar; pausado, também se cancela
    // (pergunta antes). O estado vem do PC (stCtl): quem espera por ele diz que espera, e com ele desligado o botão fica apagado, com o motivo
    function bbEstudo(st, tem) {
---- a/src/97-reuniao-teste.js
-+++ b/src/97-reuniao-teste.js
-@@ -76,7 +76,7 @@
-       : '<div class="saCam cmdVaga" data-cmd="' + p.id + '" role="img" aria-label="O cômodo de ' + esc(p.nome) + (ob ? ': ' + esc(olhoObraDiz(ob)) : p.tela ? ' · em ' + esc(p.tela) : '') + '"></div>' +
-         (ob ? '<p class="obEt"><i></i><b>' + esc(p.nome) + ' · ' + esc(ob.estado === 'construindo' ? 'construindo ' + ob.nome : 'testando') + '</b>' + (ob.estado === 'construindo' ? '<span>passo ' + ob.passo + ' de ' + ob.de + '</span>' : '') + olhoObraLinha(ob) + '</p>' : '') +
-         (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : '');
--    if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
-+    cdPoe(el, h);
-   }
-   AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
-   // A MESA DENTRO DO ARGUS (aprovado 12/12 19:55; work/esbocos/mesa-no-argus): sem cartão "Mesa" e sem "Abrir mesa" — a mesa abre por
---- a/src/99c-navegacao-s435.js
-+++ b/src/99c-navegacao-s435.js
-@@ -17,7 +17,7 @@
-     S.nvG = S.nvG || null;
-     S.nvP = []; // pilha da aba atual (chaves: 'grp:<id>' ou a tela)
-     S.nvAbas = {}; // última pilha de cada aba da barra
--    function nvRail() { return !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }
-+    function nvRail() { return !semBarra(S.view) && !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }   // o menu está ao lado agora? (tablet e PC; nas telas sem menu, não: nem o espaço dele, e o "‹" aparece)
-     function nvChave() {
-       var v = S.view;
-       if (v === 'dash') return S.dTab === 'prec' && tiSetor() ? 'ti:' + S.tiSet : S.dTab || 'hoje';
+diff --git a/www/style.css b/www/style.css
+index 80de69dc8..bffcac478 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3148,7 +3148,7 @@
+@@ -3148,7 +3148,7 @@ p.cpE{margin:0 0 8px;font-size:14px}
  html[data-view=mesa],html[data-view=robo],html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stcad],html[data-view=staula],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view=argpend],html[data-view^=el]{--bg:#040a15;--panel:#081426;--panel2:#0b1a30;--line:#16304d;--line2:#16304d;--fg:#e6f0fb;--mute:#7f97b5}
  html[data-view=mesa] body,html[data-view=robo] body,html[data-view=central] body,html[data-view=stbib] body,html[data-view=stbol] body,html[data-view=stcad] body,html[data-view=staula] body,html[data-view=voz] body,html[data-view=argus] body,html[data-view=argcam] body,html[data-view=argfotos] body,html[data-view^=el] body{background:var(--bg)}   /* ^=el: as quatro da Elia */
  /* a Stella é um espaço especial (dono 03/12 10:21): dentro da Mesa não há o topo (LA FOUCH e sino) nem a barra de acesso rápido */
@@ -182,13 +203,13 @@
  html.semBarra .nvVs{position:relative;z-index:5}   /* o "‹ Início" por cima da cena (o globo e a mesa da Stella são uma camada só embaixo) */   /* a lista é semBarra() (40-formatos-venda) */
  html[data-view=mesa] .msLab{position:fixed;left:0;right:0;top:0;height:100dvh}   /* sem topo nem barra, o laboratório ocupa a tela inteira */
  html[data-view=central],html[data-view=stbib],html[data-view=stbol],html[data-view=stcad],html[data-view=staula],html[data-view=voz],html[data-view=argus],html[data-view=argcam],html[data-view=argfotos],html[data-view^=el]{--accent:#5cc8ff;--accent-soft:#0e2440}   /* a escolha de dois lados no azul da Stella, como no esboço aprovado */
-@@ -3548,15 +3548,20 @@
+@@ -3548,15 +3548,20 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
  .stCtl>.hint+.stCtlX{margin-top:16px}.cdMat .cdMt{margin-top:16px}.cdMat .hint{margin-top:16px}.cdMat .go{margin-top:16px}
  
  /* A ELIA (aprovada 25/12, work/esbocos/elia; src/familias/elia.js): a página, a aula, as aulas do livro e o caderno. O ouro claro (--ouro, o da frase da fé) só no que é da Bíblia */
 -.elCam{position:relative;margin:-16px -16px 0;aspect-ratio:16/8.4;max-height:50vh;overflow:hidden}.elCam img{width:100%;height:100%;object-fit:cover;object-position:62% 62%;-webkit-mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%);mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%)}
-+html[data-view=elia] body:has(.cvz:not([hidden])){padding-bottom:calc(var(--chao) + 64px)}html[data-view=elaula] body:has(#elToca):has(.cvz:not([hidden])){padding-bottom:calc(var(--chao) + 90px)}html[data-view=elia] .wrap{box-sizing:border-box;min-height:calc(100dvh - 100px - var(--chao))}#v-elia{flex:1}#v-elia,#v-elaula,#v-ellivro,#v-elcad{width:100%;max-width:640px;margin-inline:auto}html[data-view^=el] .cvz:not(.aberta) .tvCx{padding-inline:max(16px,calc(50% - 320px))}   /* a página dela enche a tela, de qualquer tamanho: o texto fica, os três botões moram no pé e o retrato leva a altura que sobra */
-+.elCam{position:relative;flex:1 1 0;max-height:min(50vh,48vw);margin:-16px -16px 0;overflow:hidden}.elCam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 62%;-webkit-mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%);mask-image:radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%)}
++html[data-view=elia] body:has(.cvz:not([hidden])){padding-bottom:calc(var(--chao) + 64px)}html[data-view=elaula] body:has(#elToca):has(.cvz:not([hidden])){padding-bottom:calc(var(--chao) + 90px)}html[data-view=elaula] body:has(#elToca):has(.cvz .cvCard:not([hidden])){padding-bottom:calc(var(--chao) + 154px)}html[data-view=elia] .wrap{box-sizing:border-box;min-height:calc(100dvh - 100px - var(--chao))}#v-elia{flex:1}#v-elia,#v-elaula,#v-ellivro,#v-elcad{width:100%;max-width:640px;margin-inline:auto}html[data-view^=el] .cvz:not(.aberta) .tvCx{padding-inline:max(16px,calc(50% - 320px))}   /* a página dela enche a tela, de qualquer tamanho: o texto fica, os três botões moram no pé e o retrato leva a altura que sobra */
++.elCam{position:relative;flex:1 1 0;max-height:min(30vh,48vw)}.elCam img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}.elCb{display:contents}   /* só ela e o livro, sem fundo: mora direto no fundo do app (dono 25/12 19:45) */
  .elOi{margin:8px 0 16px;font-size:15px;line-height:24px;color:var(--mute);text-wrap:pretty}
 -.elV{display:block;padding:0 0 0 16px;border-left:2px solid var(--ouro);white-space:normal}.elVt{display:block;font:400 22px/32px var(--display),Georgia,serif;color:var(--fg);text-wrap:pretty}.elVr{display:block;margin-top:8px;font-size:13px;line-height:16px;color:var(--ouro)}
 -.tvB .elV,.elEx .elV{margin:8px 0;padding-left:12px}.tvB .elVt,.elEx .elVt{font-size:18px;line-height:26px}   /* dentro do balão dela e da explicação */
@@ -206,7 +227,7 @@
 +.elCap .elOi{margin:0 0 8px}.elCap .elVr{margin:16px 0 0}.elCap button{display:block;width:100%;padding:8px 0;border:0;background:none;font:400 19px/30px var(--display),Georgia,serif;color:var(--fg);text-align:left;text-wrap:pretty}.elCap sup{margin-right:8px;font-family:var(--sans,system-ui),sans-serif;font-size:12px;font-weight:600;line-height:1;vertical-align:6px;color:var(--ouro)}
 +.elEx{display:flex;gap:12px;margin-top:24px}.elEx>img{flex:none;width:32px;height:32px;border-radius:50%}.elEx p{margin:0;font-size:18px;line-height:28px;color:var(--fg);text-wrap:pretty;white-space:pre-line;overflow-wrap:anywhere}.elEx p:not([hidden])+p:not([hidden]){margin-top:24px}.elEx p b{display:block;margin-bottom:8px;font-size:14px;line-height:20px;font-weight:600;color:var(--ouro)}#v-elaula [hidden]{display:none}
 +@media (max-height:700px){#v-elia .elVt{font-size:18px;line-height:28px}#v-elaula .elVt,.elEx p{font-size:16px;line-height:24px}.elCap button{font-size:17px;line-height:26px}.elEx{margin-top:16px}}   /* celular bem baixo: a letra desce um degrau */
-+@media (min-width:700px) and (min-height:700px){.elCam{max-height:240px}.elCam img{left:50%;width:auto;transform:translateX(-50%)}#v-elia .elOi{margin-top:auto;font-size:18px;line-height:28px}#v-elia .elVt{font-size:clamp(26px,3vh,36px);line-height:1.45}#v-elia .elV{padding-left:24px}#v-elia .elVr{margin-top:16px;font-size:16px;line-height:24px}#v-elia .elAc{margin-top:24px}
++@media (min-width:700px) and (min-height:700px){.elCb{display:grid;grid-template:auto 1fr / 1fr auto;column-gap:24px}.elCb .elCam{grid-area:1 / 2 / 3;width:calc(var(--h)*1.22);height:var(--h);--h:clamp(160px,22vh,260px);max-height:none}#v-elia .elOi{align-self:end;margin:0;font-size:18px;line-height:28px;text-wrap:balance}#v-elia .elV{margin-top:auto}#v-elia .elVt{font-size:clamp(28px,3.3vh,40px);line-height:1.45}#v-elia .elV{padding-left:24px}#v-elia .elVr{margin-top:16px;font-size:16px;line-height:24px}#v-elia .elAc{margin-top:24px}
 +.elCap button{padding:12px 0;font-size:26px;line-height:40px}.elCap sup{font-size:14px;vertical-align:8px}#v-elaula .elVt{font-size:26px;line-height:40px}.elEx p{font-size:20px;line-height:32px}.elEx p b{font-size:15px;line-height:24px}}   /* tablet e PC: a Palavra cresce e o retrato dela diminui (dono 25/12 19:40) */
  .elCap,.elEx{animation:cvSobe .28s var(--ease)}#v-elaula.lxIr{pointer-events:none}   /* cada passo entra; e, com a tela ainda entrando, o toque repetido em Começar não cai num versículo */
  .elHj{display:flex;flex-direction:column;gap:16px;padding:8px 0}.elHj .in{margin:0;text-align:center;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}.elHj .hint{margin:0;font-size:14px;line-height:20px}.elHj .go{margin:0}.elHj .elLk{margin:0 auto;padding:0 16px}   /* a janela da hora */
