@@ -1,0 +1,430 @@
+{
+ "_sobre": "Sentidos escritos pelo professor, de memória. A busca de 24/12 devolveu só títulos e endereços, sem o texto das páginas: nada foi lido por dentro. Páginas achadas que tratam do assunto, por conferir: InfoEscola, \"Expressões idiomáticas em espanhol\"; Toda Matéria, \"Expressões idiomáticas\". Ficaram de fora expressões que mudam de sentido conforme o país (\"de repente\" no Paraguai, \"ahora\", \"al tiro\"). Treze expressões da prova não estão na lista do livro, de propósito: a pista está na frase.",
+ "aula": "as expressões",
+ "livro": "AS EXPRESSÕES\nExpressão é um grupo de palavras com um sentido só dele. Não adianta traduzir cada palavra: \"llueve a cántaros\" não fala de vasilhas, fala de chuva forte.\nEm cada linha, o sentido vem na outra língua.\nEM ESPANHOL\n- de vez en cuando: às vezes\n- estar al tanto: estar informado\n- echar una mano: ajudar\n- a lo mejor: talvez (não é \"do melhor jeito\")\n- dar en el clavo: acertar em cheio\n- tomar el pelo: brincar com alguém, enganar de leve\n- costar un ojo de la cara: custar muito caro\n- meter la pata: cometer um erro, uma gafe\n- ponerse las pilas: se esforçar\n- al pie de la letra: exatamente como está\n- estar harto: não aguentar mais\n- pasar por alto: deixar passar sem ver\n- tener en cuenta: considerar\n- echar de menos: sentir saudade\n- de golpe: de repente\n- hacer caso: obedecer, dar atenção\n- dejar plantado: não ir ao encontro\n- llevarse bien: dar-se bem\n- no dar abasto: não conseguir atender tudo\n- por las dudas: por precaução\n- quedar en algo: combinar algo\n- darse cuenta: perceber\n- ir al grano: ir direto ao assunto\n- cada dos por tres: muitas vezes\n- hacer la vista gorda: fingir que não viu\nEM PORTUGUÊS\n- dar uma mão: ayudar\n- dar um jeito: buscar una solución\n- ficar de olho: vigilar\n- quebrar o galho: servir por ahora\n- pisar na bola: fallarle a alguien\n- por dentro: enterado\n- cair a ficha: darse cuenta al fin\n- dar com a cara na porta: encontrar cerrado\n- encher linguiça: hablar sin decir nada\n- engolir sapo: aguantar callado\n- pagar o pato: cargar con la culpa de otro\n- de cor: de memoria\n- fazer questão: insistir\n- dar certo: salir bien\n- tanto faz: da igual\n- bater papo: charlar\n- abrir mão: renunciar\n- dar o braço a torcer: admitir el error\n- ficar na mão: quedarse sin ayuda\n- mão na roda: gran ayuda\n- em cima da hora: casi tarde\n- de mão beijada: sin esfuerzo\n- levar na esportiva: tomar con humor\n- dormir no ponto: descuidarse\nCOMO NÃO ERRAR\n- A opção que desenha as palavras (o olho, a mão, o sapo) quase sempre é a armadilha.\n- \"Sin querer\" e \"sem querer\": sem intenção. \"A propósito\", depois de uma ação, e \"de propósito\": com intenção.\nA ORDEM DE PENSAR\n1. Leia a frase toda. 2. Está na lista? Use o sentido dela. 3. Não está? Procure a pista antes ou depois da expressão. 4. Troque a expressão pelo sentido: a frase tem de continuar de pé.",
+ "pedido": "O que quer dizer a expressão entre « » NESTA frase? Se a frase está em espanhol, as opções estão em português; se está em português, as opções estão em espanhol.\nEm \"expressao\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "expressao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "expressao": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "El portero nos vio entrar sin permiso, pero «hizo la vista gorda».\n1) chamou o chefe\n2) fingiu que não viu\n3) limpou os óculos",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Fui ao banco no feriado e «dei com a cara na porta».\n1) lo encontré cerrado\n2) me golpeé la nariz\n3) me atendieron rápido",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Leio o jornal do bairro para «ficar por dentro» das notícias.\n1) olvidarme\n2) estar enterado\n3) quedarme en casa",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Na fila, uma senhora «puxou assunto» comigo, falando do calor.\n1) se enojó\n2) empezó a conversar\n3) me tiró del brazo",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "«Engoli sapo» a reunião inteira, só para não brigar.\n1) comí algo feo\n2) protesté a gritos\n3) aguanté callado",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Dormi no ponto» e perdi a inscrição, que terminou ontem.\n1) me adelanté\n2) descansé en la parada\n3) me descuidé",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Meu irmão quebrou o vidro e eu «paguei o pato»: fiquei de castigo no lugar dele.\n1) cargué con la culpa\n2) gané un premio\n3) compré un ave",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "«Fique de olho» no bolo para ele não queimar.\n1) vigile\n2) cierre los ojos\n3) coma",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Leve a chave reserva «por via das dúvidas»; às vezes o portão trava.\n1) por costumbre\n2) por otra calle\n3) por si acaso",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Não foi acidente: ela derramou a tinta «de propósito».\n1) con intención\n2) con cuidado\n3) sin intención",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Contou uma história «sem pé nem cabeça»; ninguém entendeu.\n1) muy conocida\n2) sin sentido\n3) muy corta",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "La nena sabe la canción «de memoria», la canta sin mirar la hoja.\n1) de cor\n2) pela metade\n3) de longe",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Con ese olor a pan recién hecho «se me hace agua la boca».\n1) fico enjoado\n2) fico com sede\n3) fico com vontade de comer",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Esta cadeira velha «quebra o galho» até chegar a nova.\n1) rompe las ramas\n2) sirve por ahora\n3) es de lujo",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Não preciso da agenda, sei o telefone dela «de cor».\n1) a medias\n2) en colores\n3) de memoria",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Nada veio «de mão beijada»: ela estudou anos para conseguir a vaga.\n1) con un beso\n2) sin esfuerzo\n3) con retraso",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "No «estaba al tanto» del cambio de horario, nadie me avisó.\n1) estava de acordo\n2) estava informado\n3) estava atrasado",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Todos já provaram que ele errou, mas ele não «dá o braço a torcer».\n1) sabe pelear\n2) se lastima el brazo\n3) admite su error",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Seguí la receta «al pie de la letra», gramo por gramo.\n1) escrevendo à mão\n2) exatamente como está\n3) mais ou menos",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "O tempo mudou «de uma hora para outra»: fazia sol e já caía granizo.\n1) muy despacio\n2) de golpe\n3) en sesenta minutos",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "El portón se traba «cada dos por tres»: ya van cinco veces esta semana.\n1) de seis em seis dias\n2) quase nunca\n3) muitas vezes",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "El arreglo del techo «me costó un ojo de la cara», gasté todos mis ahorros.\n1) custou muito caro\n2) saiu barato\n3) machucou meu olho",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Caminé veinte cuadras con las bolsas y llegué «hecho polvo»: me tiré en la cama.\n1) coberto de farinha\n2) muito cansado\n3) muito animado",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Azul ou verde, «tanto faz», escolha você.\n1) hace mucho\n2) no quiero ninguno\n3) me da igual",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Estoy harta» del ruido de esa obra: ya son tres meses.\n1) comi demais\n2) gosto muito\n3) não aguento mais",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Metí la pata»: felicité a la novia equivocada.\n1) cheguei cedo\n2) cometi uma gafe\n3) machuquei o pé",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Julián está «en las nubes»: le hablé tres veces y ni me oyó.\n1) viajando de avião\n2) distraído\n3) bem acordado",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "No se olvidó: dejó la luz prendida «a propósito», para asustar a los ladrones.\n1) por sorte\n2) por engano\n3) com intenção",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Antes de elegir la mesa hay que «tener en cuenta» el tamaño de la sala.\n1) considerar\n2) pagar\n3) esconder",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "«Quedamos en» vernos el martes a las cinco, y él dijo que sí.\n1) combinamos de\n2) demoramos para\n3) desistimos de",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "¡«Diste en el clavo»! Era justo el regalo que ella quería.\n1) martelou um prego\n2) acertou em cheio\n3) chegou atrasado",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Brigaram na segunda, mas na terça já «fizeram as pazes».\n1) se reconciliaron\n2) se pelearon más\n3) se mudaron",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Voy al cine «de vez en cuando», dos o tres veces al año.\n1) às vezes\n2) nunca mais\n3) sempre",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Llevá un abrigo «por las dudas», tal vez refresque.\n1) por obrigação\n2) por engano\n3) por precaução",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Echo de menos» las tardes en la casa de mis abuelos; eran tan lindas.\n1) jogo fora\n2) sinto saudade de\n3) tenho medo de",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Te pisé «sin querer», disculpame.\n1) sem sapato\n2) sem intenção\n3) com raiva",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Que «cara de pau»! Passou na frente de todos e ainda reclamou da demora.\n1) sinvergüenza\n2) persona de madera\n3) persona tímida",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "La luz se apagó «de golpe», sin ningún aviso.\n1) com uma pancada\n2) aos poucos\n3) de repente",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Saqué pasaje «de ida y vuelta»: salgo el viernes y regreso el lunes.\n1) para ir e para voltar\n2) para outra pessoa\n3) só para ir",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "¿Que ganaste un auto en una rifa? «Me estás tomando el pelo».\n1) está puxando meu cabelo\n2) está me agradecendo\n3) está brincando comigo",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "¿«Me echás una mano» con esta mesa? Pesa mucho.\n1) me empurra\n2) me dá tchau\n3) me ajuda",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "No lo decidí todavía; «a lo mejor» viajo el sábado.\n1) talvez\n2) com certeza\n3) do melhor jeito",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Mis dos gatos «se llevan bien», hasta duermen juntos.\n1) se evitam\n2) se carregam no colo\n3) se dão bem",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Pasé por alto» un renglón del formulario y me lo devolvieron.\n1) deixei passar sem ver\n2) li duas vezes\n3) pulei bem alto",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "«Faço questão de» pagar o almoço, nem adianta discutir.\n1) insisto en\n2) pregunto si puedo\n3) me niego a",
+   "gabarito": {
+    "expressao": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Tengo dos minutos, así que «andá al grano».\n1) fale bem devagar\n2) vá comprar milho\n3) vá direto ao assunto",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Sentamos no banco da praça para «bater papo» até escurecer.\n1) charlar\n2) comer papas\n3) pelear",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Cheguei «em cima da hora»: a porta do trem já ia fechar.\n1) con mucho tiempo\n2) al día siguiente\n3) casi tarde",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "«Ponete las pilas», que el examen es mañana y no estudiaste nada.\n1) se esforce\n2) troque as baterias\n3) fique calmo",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Ela «abriu mão da» sobremesa e deu o prato ao irmão.\n1) pidió más\n2) renunció a la\n3) sirvió la",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Recién en la caja «me di cuenta» de que no traía la billetera.\n1) inventei\n2) percebi\n3) paguei a conta",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Fazia um ano que não via meus primos; fui lá «matar a saudade».\n1) cobrarles una deuda\n2) verlos porque los extrañaba\n3) despedirme para siempre",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Falou uma hora e só «encheu linguiça»: ninguém aprendeu nada.\n1) cocinó embutidos\n2) habló sin decir nada\n3) contó un secreto",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "A pia entupiu, mas vou «dar um jeito» até a noite.\n1) salir a pasear\n2) hacer un gesto\n3) buscar una solución",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Esperé una hora en el café y mi amiga nunca apareció: «me dejó plantada».\n1) me levou para casa\n2) não foi ao encontro\n3) me deu uma planta",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "Le digo al perro que baje del sofá y no «me hace caso».\n1) me obedece\n2) me conhece\n3) me morde",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Meu vizinho ia me levar, não apareceu, e eu «fiquei na mão».\n1) me quedé sin ayuda\n2) me lastimé los dedos\n3) llegué primero",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "A receita «deu certo»: o pudim saiu firme e bonito.\n1) salió mal\n2) salió bien\n3) salió cara",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "O carrinho foi «uma mão na roda» para levar as caixas.\n1) un accidente\n2) una gran ayuda\n3) un gasto inútil",
+   "gabarito": {
+    "expressao": "2"
+   }
+  },
+  {
+   "frase": "«Me dá uma mão» com as sacolas? São seis!\n1) me ayudás\n2) me vendés\n3) me saludás",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Só hoje «caiu a ficha»: terminei mesmo a faculdade!\n1) me enojé\n2) se me cayó una moneda\n3) me di cuenta",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Chega de conversa, vamos «pôr a mão na massa»: a cerca não se pinta sozinha.\n1) empezar a trabajar\n2) descansar\n3) cocinar fideos",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Té o café, «me da lo mismo»; elegí vos.\n1) quero os dois\n2) me faz mal\n3) tanto faz",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Somos dos para cien pedidos: «no damos abasto».\n1) não conseguimos atender tudo\n2) não temos fome\n3) não cobramos nada",
+   "gabarito": {
+    "expressao": "1"
+   }
+  },
+  {
+   "frase": "Ele prometeu me buscar e esqueceu: «pisou na bola» comigo.\n1) jugó al fútbol\n2) me hizo un regalo\n3) me falló",
+   "gabarito": {
+    "expressao": "3"
+   }
+  },
+  {
+   "frase": "Riram do chapéu dele e ele «levou na esportiva»: riu junto.\n1) se fue a correr\n2) se ofendió\n3) lo tomó con humor",
+   "gabarito": {
+    "expressao": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 78
+}
