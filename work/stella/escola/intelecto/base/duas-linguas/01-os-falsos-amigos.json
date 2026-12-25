@@ -1,0 +1,467 @@
+{
+ "_materia": "Português e espanhol\n17\ncaderno: Palavras\n",
+ "_sobre": "Sentidos escritos pelo professor, de memória. A busca de 24/12 devolveu só títulos e endereços, sem o texto das páginas: nada foi lido por dentro. Listas achadas que tratam do assunto, por conferir: Toda Matéria, \"Falsos Cognatos em Espanhol\"; Prepara Enem, \"Heterosemánticos\"; Berlitz, \"60 falsos cognatos em espanhol\". Decisões do professor: vale o uso da América do Sul (saco = paletó, cartera = bolsa, abonar = pagar); entram cinco palavras que são amigas de verdade, para ela não rejeitar tudo o que é parecido.",
+ "aula": "os falsos amigos",
+ "livro": "OS FALSOS AMIGOS\nFalso amigo é a palavra que se parece nas duas línguas, na escrita ou no som, mas quer dizer outra coisa. A maioria das palavras parecidas é amiga de verdade: \"mesa\" é mesa nas duas. Estas enganam.\nEm cada linha, ES é o sentido em espanhol e PT é o sentido em português, escrito na outra língua.\n- vaso: ES copo · PT jarrón. E copo, PT vaso\n- oficina: ES escritório · PT taller. E taller, ES oficina\n- apellido: ES sobrenome · apelido: PT apodo\n- exquisito: ES delicioso · esquisito: PT raro\n- largo: ES comprido · PT ancho\n- rojo: ES vermelho · roxo: PT morado\n- rubio: ES loiro · ruivo: PT pelirrojo\n- borracha: PT goma de borrar\n- cola: ES fila · PT pegamento\n- cena: ES jantar\n- cachorro: ES filhote · PT perro\n- polvo: ES poeira · PT pulpo\n- rato: ES momento · PT ratón\n- salsa: ES molho · PT perejil\n- saco: ES paletó\n- cartera: ES bolsa de mulher\n- bolso: PT bolsillo\n- tela: ES tecido · PT pantalla\n- balcón: ES sacada · balcão: PT mostrador\n- escoba: ES vassoura · escova: PT cepillo\n- fecha: ES data · PT cierra\n- firma: ES assinatura\n- seña: ES sinal, dinheiro adiantado · senha: PT contraseña\n- pronto: ES logo · PT listo\n- todavía: ES ainda\n- tirar: ES jogar fora · PT sacar\n- pegar: ES colar · PT agarrar\n- contestar: ES responder, atender\n- extrañar: ES sentir saudade\n- acordarse: ES lembrar · acordar: PT despertarse\n- brincar: ES pular · PT jugar\n- enojado: ES zangado · enjoado: PT mareado\n- engraçado: PT gracioso\n- zurdo: ES canhoto · surdo: PT sordo\n- embarazada: ES grávida\n- abonar: ES pagar\n- sótano: ES porão\n- sucesso: PT éxito\n- aula: PT clase\n- doce: PT dulce\n- presunto: PT jamón\n- mala: PT valija\nCOMO NÃO ERRAR\n- Veja primeiro em que língua está a FRASE. \"Largo\" numa frase em espanhol fala do comprimento; em português, da largura.\n- Desconfie da opção que é quase igual à palavra, mas não a jogue fora sem olhar: às vezes a palavra é amiga de verdade.\nA ORDEM DE PENSAR\n1. Em que língua está a frase? 2. Do que ela fala? 3. A palavra está na lista? 4. Ponha o sentido no lugar dela: a frase inteira tem de fazer sentido.",
+ "pedido": "O que quer dizer a palavra entre « » NESTA frase? Se a frase está em espanhol, as opções estão em português; se está em português, as opções estão em espanhol.\nEm \"sentido_na_outra\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "sentido_na_outra",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "sentido_na_outra": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "¿En qué «fecha» naciste? ¿El dos o el tres de mayo?\n1) cidade\n2) data\n3) fechadura",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "No paren de «brincar» en la cama elástica, ¡a ver quién llega más alto!\n1) brincar\n2) pular\n3) deitar",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "O dentista vai «tirar» um dente meu amanhã.\n1) sacar\n2) tirar a la basura\n3) pintar",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Ela toca «piano» desde pequena.\n1) piso\n2) tambor\n3) piano",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Mi abuela lleva de todo en la «cartera» que le cuelga del hombro.\n1) bolsa\n2) carta\n3) gaveta",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Este café ficou «doce» demais, você pôs muito açúcar.\n1) dulce\n2) frío\n3) doce",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "A padaria «fecha» às oito da noite, corra!\n1) cierra\n2) abre\n3) fecha",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O bolo está «pronto», pode desligar o forno.\n1) crudo\n2) pronto\n3) listo",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Bajamos al «sótano» a buscar las cajas, que están debajo de la casa.\n1) porão\n2) sótão\n3) telhado",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "A vendedora pôs os estojos em cima do «balcão» da loja.\n1) balcón\n2) mostrador\n3) techo",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Hace un mes que nadie limpia: el estante tiene mucho «polvo».\n1) polvo\n2) livro\n3) poeira",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Este vestido es demasiado «largo», lo voy pisando al caminar.\n1) largo\n2) apertado\n3) comprido",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Pasame la «escoba», que voy a barrer el patio.\n1) vassoura\n2) mangueira\n3) escova",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Dejé la moto en el «taller» porque no frena.\n1) posto de gasolina\n2) talher\n3) oficina",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Falta su «firma» al pie de la hoja, don Luis; use esta lapicera.\n1) foto\n2) empresa\n3) assinatura",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "El semáforo está «rojo», frená.\n1) vermelho\n2) apagado\n3) roxo",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Fechei a «mala» cheia de roupa e fui para o aeroporto.\n1) ventana\n2) mala\n3) valija",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Mi sobrino es «rubio», con el pelo del color del trigo.\n1) careca\n2) loiro\n3) ruivo",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "A los fideos les falta «salsa» de tomate.\n1) semente\n2) molho\n3) salsinha",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Sonó el teléfono y nadie quiso «contestar».\n1) desligar\n2) discordar\n3) atender",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Fiquei «enjoado» com o balanço do navio.\n1) dormido\n2) mareado\n3) enojado",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Cuando viajo solo, empiezo a «extrañar» a mis hijos el primer día.\n1) sentir saudade de\n2) estranhar\n3) acompanhar",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Errei a conta que fiz a lápis, me passa a «borracha».\n1) regla\n2) botella\n3) goma de borrar",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Dejé una «seña» para que me guarden el mueble; el resto lo pago al retirarlo.\n1) dinheiro adiantado\n2) senha\n3) chave",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O palhaço era tão «engraçado» que ninguém parou de rir.\n1) aburrido\n2) engrasado\n3) gracioso",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Vou «pegar» um guarda-chuva no armário antes de sair.\n1) pegar con adhesivo\n2) agarrar\n3) romper",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Tem um «rato» roendo o queijo na despensa.\n1) ratón\n2) perro\n3) momento",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "¿Va a «abonar» con tarjeta o en efectivo?\n1) emprestar\n2) abanar\n3) pagar",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "As crianças foram «brincar» de boneca no quarto.\n1) jugar\n2) dormir\n3) saltar",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "A menina usou «cola» para prender os papéis no cartaz.\n1) pegamento\n2) fila\n3) tijera",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Traeme un «vaso» con hielo, hace un calor terrible.\n1) copo\n2) prato\n3) jarro de flores",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Son las once y «todavía» no llegó el electricista.\n1) todavia\n2) também\n3) ainda",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Mi hermano es «zurdo»: escribe y patea con la izquierda.\n1) canhoto\n2) destro\n3) surdo",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O «cachorro» da vizinha já tem doze anos e late para todo mundo.\n1) cría recién nacida\n2) perro\n3) gato",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Pintei a parede de «roxo», a cor da uva escura.\n1) morado\n2) verde\n3) rojo",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Pique a «salsa» bem fininha, talo e folha, e jogue sobre a sopa.\n1) zanahoria\n2) perejil\n3) salsa de tomate",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Deixei a «escova» de dentes no banheiro do hotel.\n1) escoba\n2) toalla\n3) cepillo",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Desde el «balcón» del quinto piso se ve el río.\n1) balcão de loja\n2) porão\n3) sacada",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Ouvi um barulho «esquisito» no motor, diferente de tudo que conheço.\n1) exquisito\n2) raro\n3) agradable",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Para la boda se puso «saco» y corbata.\n1) chapéu\n2) saco de lixo\n3) paletó",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "O tubarão nadava perto da «praia».\n1) plaza\n2) playa\n3) piscina",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "A «aula» de inglês dura uma hora e a professora explica bem.\n1) salón\n2) libro\n3) clase",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "¡Qué «exquisito» te salió el guiso! Quiero repetir.\n1) esquisito\n2) delicioso\n3) salgado",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "La vecina está «embarazada», el bebé nace en marzo.\n1) viajando\n2) grávida\n3) envergonhada",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "O show foi um «sucesso», a plateia aplaudiu de pé.\n1) suceso\n2) éxito\n3) fracaso",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Me llamo Lucía y mi «apellido» es Benítez.\n1) sobrenome\n2) apelido\n3) endereço",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Se le cayó un botón de la «camisa».\n1) cama\n2) camisa\n3) calça",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Ya salgo del trabajo, llego «pronto»: en cinco minutos estoy ahí.\n1) pronto\n2) logo\n3) ontem",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Quero um sanduíche de «presunto» e queijo.\n1) pollo\n2) jamón\n3) supuesto",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "O nome dele é Roberto, mas todos usam o «apelido»: Beto.\n1) apodo\n2) apellido\n3) domicilio",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Pus as rosas num «vaso» com água, em cima do piano.\n1) jarrón\n2) cajón\n3) vaso de vidrio para beber",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O ator é «ruivo», de cabelo cor de cenoura.\n1) calvo\n2) pelirrojo\n3) rubio",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "No aquário vimos um «polvo» de oito braços.\n1) polvo\n2) cangrejo\n3) pulpo",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Esperame un «rato», ya bajo.\n1) momento\n2) ano\n3) rato",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O rio aqui é «largo»: são duzentos metros de uma margem à outra.\n1) largo\n2) seco\n3) ancho",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Esqueci a «senha» do e-mail e não consigo entrar.\n1) factura\n2) contraseña\n3) seña",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Hicimos una «cola» de dos horas para entrar al estadio.\n1) viagem\n2) cola de grudar\n3) fila",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Mi tío trabaja en una «oficina», todo el día frente a la computadora.\n1) fazenda\n2) escritório\n3) oficina mecânica",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Preciso «acordar» às cinco para não perder o voo.\n1) acordarme\n2) acostarme\n3) despertarme",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "La «cena» ya está servida, vengan antes de que se enfríe.\n1) jantar\n2) cena de teatro\n3) cama",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Você quer um «copo» de suco de laranja?\n1) plato\n2) vaso\n3) copo de nieve",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Cruzamos el lago en un «barco» chico.\n1) barro\n2) avião\n3) barco",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Compré dos metros de «tela» para coser unas cortinas.\n1) tela de celular\n2) tecido\n3) corda",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Guardei as moedas no «bolso» da calça.\n1) zapato\n2) bolso\n3) bolsillo",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "A «cama» do hotel era macia.\n1) cama\n2) camisa\n3) silla",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Voy a «tirar» estas medias rotas a la basura.\n1) jogar\n2) costurar\n3) tirar",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "O caminhão ficou na «oficina» trocando o motor.\n1) escuela\n2) oficina\n3) taller",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "Se despegó la suela; la voy a «pegar» con adhesivo.\n1) pintar\n2) colar\n3) pegar na mão",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "O telefone caiu e a «tela» trincou.\n1) pantalla\n2) tela\n3) funda",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  },
+  {
+   "frase": "Papá está «enojado» porque llegamos tarde sin avisar.\n1) enjoado\n2) orgulhoso\n3) zangado",
+   "gabarito": {
+    "sentido_na_outra": "3"
+   }
+  },
+  {
+   "frase": "La perra le da leche a su «cachorro».\n1) cão adulto\n2) filhote\n3) dono",
+   "gabarito": {
+    "sentido_na_outra": "2"
+   }
+  },
+  {
+   "frase": "Meu avô é quase «surdo», preciso falar bem alto.\n1) sordo\n2) zurdo\n3) ciego",
+   "gabarito": {
+    "sentido_na_outra": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 75
+}
