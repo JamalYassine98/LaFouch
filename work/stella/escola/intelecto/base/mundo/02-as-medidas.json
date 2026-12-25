@@ -1,0 +1,436 @@
+{
+ "_materia": "O Paraguai e o mundo\n21\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com fatos estáveis e de consenso. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Inmetro (Quadro geral de unidades de medida no Brasil), Só Matemática e Toda Matéria (Unidades de medida).",
+ "aula": "as medidas e as quantidades",
+ "livro": "AS MEDIDAS E AS QUANTIDADES\nCada unidade mede UMA coisa. Primeiro veja o que se mede.\n- COMPRIMENTO (tamanho, altura, distância): milímetro (mm), centímetro (cm), metro (m), quilômetro (km).\n1 cm = 10 mm · 1 m = 100 cm · 1 m = 1.000 mm · 1 km = 1.000 m\nPeça de óculos: mm. Objeto ou pessoa: cm ou m. Estrada: km.\n- PESO: grama (g), quilo (kg), tonelada (t).\n1 kg = 1.000 g · 1 t = 1.000 kg\nCoisa leve: g. Comida e pessoa: kg. Carga de caminhão: t.\n- LÍQUIDO (quanto cabe): mililitro (ml), litro.\n1 litro = 1.000 ml\n- TEMPO: 1 minuto = 60 segundos · 1 hora = 60 minutos · 1 dia = 24 horas · 1 semana = 7 dias · 1 quinzena = 15 dias (quincena) · 1 ano = 12 meses.\n- QUANTIDADE: par = 2 · dezena = 10 (decena) · dúzia = 12 (docena) · cento = 100 (centenar).\nMETADE E QUARTO\nMeio quilo: 500 g. Um quarto de quilo: 250 g. Meio litro: 500 ml. Meio metro: 50 cm. Meia hora: 30 minutos. Um quarto de hora: 15. Três quartos de hora: 45. Meia dúzia: 6.\nCOMO NÃO ERRAR\n- \"Mili\" é pequeno: mm é tamanho, ml é líquido. \"Quilo\" em quilômetro é distância; sozinho, \"quilo\" é peso.\n- Dezena é 10, dúzia é 12.\n- A hora tem 60 minutos, não 100.\n- Para ver qual é maior, ponha tudo na MESMA unidade. Número grande não é medida grande: 900 g é menos que 1 kg.\nO QUE OLHAR, NESTA ORDEM\n1. É tamanho, peso, líquido, tempo ou quantidade? 2. Ache a igualdade. 3. Da unidade maior para a menor, multiplique; da menor para a maior, divida.\nCASOS RESOLVIDOS\n\"4 m em centímetros.\" Cada metro tem 100: 4 x 100 = 400.\n\"7.000 g em quilos.\" Cada quilo tem 1.000: 7.\n\"Qual é maior, 3 cm ou 25 mm?\" 3 cm são 30 mm. 30 é mais que 25: 3 cm.",
+ "pedido": "Qual das três respostas está certa?\nEm \"conta\": diga a igualdade que usou e o cálculo, ou o que a unidade mede, em até 12 palavras.\nEm \"medida_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "medida_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "medida_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Qual destes tempos é o mais comprido?\n1) uma hora e meia e um minuto\n2) duas horas\n3) 90 minutos",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "La película dura dos horas. ¿Cuántos minutos son?\n1) 120\n2) 60\n3) 200",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Duas dúzias de laranjas são quantas laranjas?\n1) 24\n2) 20\n3) 12",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "A largura da lente é 5 cm. Quantos milímetros são?\n1) 500\n2) 5.000\n3) 50",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Quantos segundos tem um minuto?\n1) 30\n2) 100\n3) 60",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "La bolsa trae 1 kg de azúcar y usé 300 g. ¿Cuántos gramos quedan?\n1) 300\n2) 1.300\n3) 700",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Um caminhão leva 3 toneladas de areia. Quantos quilos são?\n1) 3.000\n2) 30\n3) 300",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "A loja recebeu uma dezena de estojos. Quantos chegaram?\n1) 100\n2) 10\n3) 12",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Dois dias inteiros têm quantas horas?\n1) 24\n2) 48\n3) 20",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Meio quilo de queijo são quantos gramas?\n1) 50\n2) 500\n3) 250",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "El paquete pesa 4.000 g. ¿Cuántos kilos pesa?\n1) 40\n2) 4\n3) 400",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas bolsas pesa más?\n1) 1.500 g\n2) un kilo\n3) 2 kg",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "\"El estuche tiene 16 cm.\" ¿Qué dice ese número?\n1) cuánto líquido entra\n2) cuánto pesa\n3) cuánto mide de largo",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "El jarabe viene en frasco de 1.000 ml. ¿Cuántos litros son?\n1) 1\n2) 10\n3) 100",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "\"A armação tem 20 g.\" O que esse número diz?\n1) o tamanho dela\n2) o volume dela\n3) o peso dela",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "El tanque de nafta del auto, ¿en qué unidad se mide?\n1) en metros\n2) en kilos\n3) en litros",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Uma semana e um dia são quantos dias?\n1) 8\n2) 6\n3) 7",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "\"O frasquinho de spray tem 60 ml.\" O que esse número diz?\n1) quanto líquido há nele\n2) quanto ele mede de altura\n3) quanto tempo ele dura",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Um par de lentes são quantas lentes?\n1) 1\n2) 2\n3) 4",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "A porta tem dois metros de altura. Quantos centímetros são?\n1) 200\n2) 20\n3) 2.000",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "¿En qué unidad se dice la altura de una persona?\n1) en kilómetros\n2) en centímetros\n3) en gramos",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Pidió una docena de facturas. ¿Cuántas van en la caja?\n1) 10\n2) 20\n3) 12",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Que unidade diz quanto pesa um saco de batatas?\n1) quilo\n2) litro\n3) metro",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Caminé 2 km hasta la feria. ¿Cuántos metros caminé?\n1) 200\n2) 2.000\n3) 20",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Una decena de cuadernos, ¿cuántos son?\n1) 6\n2) 10\n3) 12",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Que unidade serve para dizer a distância entre duas cidades?\n1) quilômetro\n2) centímetro\n3) quilo",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Que unidade se usa para o tamanho da haste e da ponte dos óculos?\n1) mililitro\n2) milímetro\n3) quilômetro",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Un centenar de tarjetas, ¿cuántas tarjetas son?\n1) 100\n2) 1.000\n3) 10",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "¿En qué se pesan las verduras de la feria?\n1) en kilos\n2) en kilómetros\n3) en litros",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Para saber quanto suco cabe na jarra, que unidade serve?\n1) metro\n2) quilo\n3) litro",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Qual vidro de líquido tem mais?\n1) meio litro\n2) 750 ml\n3) 1 litro",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Tres semanas, ¿cuántos días son?\n1) 30\n2) 15\n3) 21",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "¿Qué espera es la más corta?\n1) una hora\n2) 40 minutos\n3) tres cuartos de hora",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "¿Qué botella tiene menos agua?\n1) 400 ml\n2) 1 litro\n3) medio litro",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Qual destas quantidades de farinha é a menor?\n1) 300 g\n2) 1 kg\n3) meio quilo",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Trajeron tres docenas de paños. ¿Cuántos paños son?\n1) 15\n2) 36\n3) 30",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Cuatro botellas de medio litro, ¿cuántos litros son?\n1) 8\n2) 4\n3) 2",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Un año, ¿cuántos meses tiene?\n1) 24\n2) 12\n3) 10",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Un cuarto de kilo de café, ¿cuántos gramos son?\n1) 25\n2) 400\n3) 250",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "A garrafa tem 2 litros. Quantos mililitros são?\n1) 2.000\n2) 20\n3) 200",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Ele recebe por quinzena. De quantos em quantos dias, mais ou menos, cai o pagamento?\n1) 5\n2) 7\n3) 15",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Qual é o maior comprimento?\n1) 150 cm\n2) 900 mm\n3) 2 m",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Hay dos pares de medias en el cajón. ¿Cuántas medias son?\n1) 4\n2) 2\n3) 6",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Tenho 250 ml de água no copo. Quantos copos iguais enchem 1 litro?\n1) 10\n2) 4\n3) 2",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "A fita tem 1 m e cortei 40 cm. Quantos centímetros sobraram?\n1) 40\n2) 60\n3) 160",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A corrida é de 5 km. Quantos metros a pessoa corre?\n1) 500\n2) 5.000\n3) 50",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Un tornillo mide 3 cm. ¿Cuántos milímetros son?\n1) 300\n2) 3.000\n3) 30",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Compré medio metro de tela. ¿Cuántos centímetros son?\n1) 5\n2) 50\n3) 500",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "La mesa mide un metro y medio. ¿Cuántos centímetros son?\n1) 150\n2) 105\n3) 15",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "\"Faltan 20 minutos.\" ¿Qué dice ese número?\n1) cuánto tiempo queda\n2) cuánto pesa\n3) qué distancia queda",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Três horas são quantos minutos?\n1) 300\n2) 30\n3) 180",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "En el balde entran 5 litros. ¿Cuántos mililitros son?\n1) 5.000\n2) 500\n3) 50",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Uma carta leve se pesa em quê?\n1) litros\n2) gramas\n3) toneladas",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos palos es el más corto?\n1) 1 m\n2) 80 cm\n3) 1.200 mm",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Preciso de uma dúzia de ovos. Quantos ovos eu levo?\n1) 10\n2) 6\n3) 12",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "A receita pede meio litro de leite. Quanto é em mililitros?\n1) 5.000\n2) 500\n3) 50",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Meia dúzia de pães são quantos pães?\n1) 6\n2) 12\n3) 5",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "¿Con qué unidad se mide un viaje largo por la ruta?\n1) con kilómetros\n2) con milímetros\n3) con mililitros",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "¿Cuántas horas tiene un día completo?\n1) 60\n2) 24\n3) 12",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Media docena de vasos, ¿cuántos vasos son?\n1) 12\n2) 6\n3) 5",
+   "gabarito": {
+    "medida_certa": "2"
+   }
+  },
+  {
+   "frase": "Salgo en media hora. ¿En cuántos minutos salgo?\n1) 15\n2) 50\n3) 30",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Comprei 2 kg de arroz. Quantos gramas são?\n1) 20\n2) 200\n3) 2.000",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Hice 500 m en bicicleta y después otros 500 m. ¿Cuántos kilómetros son?\n1) 10\n2) 5\n3) 1",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Comprei 1 kg e meio de carne. Quantos gramas são?\n1) 1.050\n2) 150\n3) 1.500",
+   "gabarito": {
+    "medida_certa": "3"
+   }
+  },
+  {
+   "frase": "Una quincena, ¿cuántos días son, más o menos?\n1) 15\n2) 30\n3) 50",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  },
+  {
+   "frase": "Um quarto de hora são quantos minutos?\n1) 15\n2) 25\n3) 4",
+   "gabarito": {
+    "medida_certa": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 213
+}
