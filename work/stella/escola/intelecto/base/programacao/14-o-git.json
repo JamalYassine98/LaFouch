@@ -1,0 +1,396 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da ferramenta.",
+ "aula": "o git: guardar, enviar, trazer, abrir um caminho, juntar",
+ "livro": "O GIT: A HISTÓRIA DO PROJETO\nO git guarda a história de um projeto. Há a cópia da SUA máquina e a do SERVIDOR (o repositório).\n- GUARDAR (commit): marca um ponto na história, com um recado do que mudou. Fica SÓ na sua máquina.\n- ENVIAR (push): manda os pontos já guardados da sua máquina para o servidor. É aí que os outros podem ver.\n- TRAZER (pull): o contrário: baixa do servidor o que os outros mandaram e atualiza a sua cópia.\n- ABRIR UM CAMINHO À PARTE (branch): cria uma linha paralela para experimentar, enquanto a principal fica como está.\n- JUNTAR OS CAMINHOS (merge): põe o que foi feito numa linha dentro da outra. Se as duas mexeram no mesmo pedaço, há um CONFLITO: alguém escolhe qual fica.\nCOMO NÃO ERRAR\n- Guardar não é enviar. \"Marquei com um recado\" é guardar; \"subiu, foi para o servidor\" é enviar.\n- Repare na DIREÇÃO: daqui para lá é enviar; de lá para cá é trazer.\n- Começar algo separado é abrir um caminho; acabar e unir é juntar.\nA ORDEM DE PENSAR\n1. Fala de duas linhas de trabalho? Está abrindo ou unindo? 2. Fala do servidor? Vai ou vem? 3. Só marcar com um recado: guardar.\nCASOS RESOLVIDOS\n\"Pus uma frase explicando e ficou registrado no meu computador.\" → recado, só aqui: guardar (commit).\n\"Peguei do servidor a correção que o Davi fez.\" → de lá para cá: trazer (pull).",
+ "pedido": "Qual ação do git a pessoa está contando?\nEm \"acao_do_git\": escreva UMA destas opções, igual está aqui: guardar (commit) · enviar (push) · trazer (pull) · abrir um caminho à parte (branch) · juntar os caminhos (merge).\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "acao_do_git",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "acao_do_git": {
+    "type": "string",
+    "enum": [
+     "guardar (commit)",
+     "enviar (push)",
+     "trazer (pull)",
+     "abrir um caminho à parte (branch)",
+     "juntar os caminhos (merge)"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quero poder voltar a este exato estado amanhã.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Quiero dejar registrado este cambio con un mensaje corto.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Quero experimentar uma ideia arriscada sem mexer na versão que funciona.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "O servidor recusou porque alguém mandou antes de mim.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "En el servidor hay algo que acá todavía no tengo.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Fiz uma linha separada só para a tela nova.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Primero traigo lo nuevo, después empiezo a tocar.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "A experiência deu certo: agora entra na versão principal.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Mandé lo de hoy para que el equipo lo pueda ver.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Acepté los cambios y les puse una explicación; todavía no salieron de mi computadora.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "El camino paralelo volvió a la ruta de todos.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Baixei para cá o que os outros fizeram ontem.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Lo que hice aparte ya forma parte de la versión principal.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Dei o nome de \"teste-do-menu\" à linha separada.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Duas pessoas trabalham ao mesmo tempo, cada uma na sua linha.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Subi para a nuvem os três pontos que marquei hoje.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Cada función nueva tiene su propio camino hasta que esté lista.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Os registros já estão na minha máquina; agora mando para o servidor.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "A outra pessoa ainda não vê o meu trabalho porque ele não subiu.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Terminei o conserto e quero deixar um ponto marcado na história do projeto, com uma frase.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Depois disto, a versão principal passou a ter também o que foi feito à parte.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Se a experiência der errado, apago só essa linha e nada se perde.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Junté dos archivos cambiados en un solo registro con su nota.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Llegaron a mi máquina los cambios que hicieron otros.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "A linha separada terminou o seu trabalho e voltou para o tronco.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Meu computador estava desatualizado; agora está igual ao de lá.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Ainda só na minha máquina: registrei as mudanças de hoje com um recado.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Ya registré todo acá; falta subirlo al servidor.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "O arquivo novo que ela criou apareceu na minha pasta depois disto.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Lo principal sigue estable; lo nuevo crece al costado.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Es como poner un marcador en el libro: acá quedó funcionando.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Mandei as minhas fotos do projeto para o lugar onde todos pegam.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Uní el arreglo de la foto con el tronco del proyecto.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Os dois mudaram a mesma linha do arquivo e preciso escolher qual fica.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "La prueba salió bien; la incorporo a lo principal.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Subí los registros que solo estaban acá.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Me cambié a otra línea de trabajo con su propio nombre.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Actualicé mi carpeta con el trabajo de los demás.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Escrevi \"arruma o botão de voltar\" para explicar o que mudou neste ponto.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Mi copia está vieja: necesito la última que hay en el servidor.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Si no sirve, borro ese camino y listo.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Voy a probar algo raro, aparte, sin tocar lo principal.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Uni a linha da tela nova com a principal.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "El sitio se actualiza cuando mis cambios llegan al servidor.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "A versão principal continua igual enquanto eu testo do lado.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Las dos líneas de trabajo ahora son una sola.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Guardé una versión con nombre, por si mañana algo se rompe.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "O que estava só aqui passou a estar também no repositório de lá.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Hubo un conflicto porque ambos tocaron el mismo renglón.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  },
+  {
+   "frase": "Cada uno de esos puntos de la historia tiene un código propio.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Bajé lo que subió mi compañera esta mañana.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "É a foto do projeto neste momento, com data e autor.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Dividi o trabalho em três fotos pequenas, uma para cada ideia.",
+   "gabarito": {
+    "acao_do_git": "guardar (commit)"
+   }
+  },
+  {
+   "frase": "Mis cambios salieron de la computadora hacia el repositorio remoto.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Si mi máquina se rompe ahora, no pierdo nada: ya lo subí.",
+   "gabarito": {
+    "acao_do_git": "enviar (push)"
+   }
+  },
+  {
+   "frase": "Creé una línea paralela para el arreglo de la foto.",
+   "gabarito": {
+    "acao_do_git": "abrir um caminho à parte (branch)"
+   }
+  },
+  {
+   "frase": "Um colega mudou o projeto ontem e eu quero essas mudanças aqui.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Antes de começar, atualizo a minha cópia com o que está no servidor.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "A minha máquina está três pontos atrás da do servidor.",
+   "gabarito": {
+    "acao_do_git": "trazer (pull)"
+   }
+  },
+  {
+   "frase": "Apareceu um conflito: as duas versões do mesmo trecho não combinam.",
+   "gabarito": {
+    "acao_do_git": "juntar os caminhos (merge)"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 450
+}
