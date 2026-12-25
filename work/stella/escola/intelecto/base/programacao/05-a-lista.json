@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "a lista: a posição começa no zero",
+ "livro": "A LISTA\nUma lista guarda vários valores em ordem: \"andares = [7, 3, 12]\".\n- A POSIÇÃO COMEÇA NO ZERO. andares[0] é o primeiro (7), andares[1] é o segundo (3), andares[2] é o terceiro (12).\n- andares[-1] é sempre o ÚLTIMO, tenha a lista o tamanho que tiver.\n- len(andares) diz QUANTOS valores há: 3. Por isso a última posição é len menos 1.\n- andares.append(9) põe o 9 no FIM. A lista passa a ter 4.\n- andares.pop() tira o último.\n- andares[1] = 20 troca o segundo valor por 20. O tamanho não muda.\n- max(andares) é o maior, min(andares) é o menor, sum(andares) é a soma de todos.\nCOMO NÃO ERRAR\n- [2] não é o segundo: é o TERCEIRO.\n- len conta os valores; não é o maior valor nem a soma.\n- Faça primeiro a mudança (append, pop, troca) e só depois leia o print com a lista já mudada.\nA ORDEM DE PENSAR\n1. Escreva a lista como ficou depois das mudanças. 2. Numere: 0, 1, 2… 3. Pegue o que o print pede.\nCASOS RESOLVIDOS\n\"andares = [7, 3, 12]\", \"print(andares[1])\": posição 1 é o segundo. Aparece 3.\n\"andares = [7, 3]\", \"andares.append(4)\", \"print(len(andares))\": agora são três valores. Aparece 3.\n\"andares = [7, 3, 12]\", \"andares.pop()\", \"print(andares[-1])\": saiu o 12; o último é o 3. Aparece 3.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"da_lista\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "da_lista",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "da_lista": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "fila = [29, 30, 22]\nfila[0] = 6\nprint(fila[1])",
+   "gabarito": {
+    "da_lista": "30"
+   }
+  },
+  {
+   "frase": "pontos = [30, 15, 4, 28, 13]\npontos.pop()\nprint(len(pontos))",
+   "gabarito": {
+    "da_lista": "4"
+   }
+  },
+  {
+   "frase": "libros = [22, 10, 30, 3, 9]\nprint(libros[1])",
+   "gabarito": {
+    "da_lista": "10"
+   }
+  },
+  {
+   "frase": "cajas = [12, 15, 21]\nprint(max(cajas))",
+   "gabarito": {
+    "da_lista": "21"
+   }
+  },
+  {
+   "frase": "pecas = [23, 14, 21, 13, 7]\npecas.pop()\nprint(len(pecas))",
+   "gabarito": {
+    "da_lista": "4"
+   }
+  },
+  {
+   "frase": "pecas = [5, 1, 3, 22, 29]\nprint(pecas[4])",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "cajas = [30, 25, 30, 22]\nprint(cajas[3])",
+   "gabarito": {
+    "da_lista": "22"
+   }
+  },
+  {
+   "frase": "vasos = [4, 18, 16]\nvasos.pop()\nprint(vasos[-1])",
+   "gabarito": {
+    "da_lista": "18"
+   }
+  },
+  {
+   "frase": "livros = [14, 20, 25, 9, 1]\nprint(len(livros) + livros[0])",
+   "gabarito": {
+    "da_lista": "19"
+   }
+  },
+  {
+   "frase": "fila = [2, 1, 18]\nfila.append(17)\nprint(fila[3])",
+   "gabarito": {
+    "da_lista": "17"
+   }
+  },
+  {
+   "frase": "peso = [27, 28, 1, 14, 28]\nprint(peso[1])",
+   "gabarito": {
+    "da_lista": "28"
+   }
+  },
+  {
+   "frase": "dias = [10, 10, 16, 8]\nprint(dias[3])",
+   "gabarito": {
+    "da_lista": "8"
+   }
+  },
+  {
+   "frase": "puntos = [10, 28, 29, 28]\nprint(puntos[2])",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "caixas = [4, 22, 13]\ncaixas[1] = 29\nprint(max(caixas))",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "peso = [19, 1, 19, 3, 13]\npeso[2] = 22\nprint(max(peso))",
+   "gabarito": {
+    "da_lista": "22"
+   }
+  },
+  {
+   "frase": "piezas = [2, 20, 7]\npiezas.pop()\nprint(len(piezas))",
+   "gabarito": {
+    "da_lista": "2"
+   }
+  },
+  {
+   "frase": "edad = [12, 6, 4]\nedad.pop()\nprint(edad[-1])",
+   "gabarito": {
+    "da_lista": "6"
+   }
+  },
+  {
+   "frase": "dias = [12, 24, 11, 8]\nprint(dias[0])",
+   "gabarito": {
+    "da_lista": "12"
+   }
+  },
+  {
+   "frase": "fila = [30, 29, 21]\nprint(fila[1])",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "cajas = [7, 21, 19, 15]\ncajas.append(22)\nprint(cajas[4])",
+   "gabarito": {
+    "da_lista": "22"
+   }
+  },
+  {
+   "frase": "puntos = [25, 8, 10, 11, 8]\nprint(puntos[2])",
+   "gabarito": {
+    "da_lista": "10"
+   }
+  },
+  {
+   "frase": "libros = [26, 16, 5]\nprint(libros[2])",
+   "gabarito": {
+    "da_lista": "5"
+   }
+  },
+  {
+   "frase": "fila = [30, 27, 19]\nprint(max(fila))",
+   "gabarito": {
+    "da_lista": "30"
+   }
+  },
+  {
+   "frase": "pontos = [15, 22, 27, 17]\npontos[3] = 25\nprint(pontos[0])",
+   "gabarito": {
+    "da_lista": "15"
+   }
+  },
+  {
+   "frase": "caixas = [25, 5, 2, 30]\ncaixas[2] = 21\nprint(max(caixas))",
+   "gabarito": {
+    "da_lista": "30"
+   }
+  },
+  {
+   "frase": "pontos = [17, 8, 19, 29]\nprint(pontos[1])",
+   "gabarito": {
+    "da_lista": "8"
+   }
+  },
+  {
+   "frase": "peso = [28, 9, 1]\npeso.pop()\nprint(len(peso))",
+   "gabarito": {
+    "da_lista": "2"
+   }
+  },
+  {
+   "frase": "copos = [13, 26, 18, 28]\nprint(copos[3])",
+   "gabarito": {
+    "da_lista": "28"
+   }
+  },
+  {
+   "frase": "copos = [10, 17, 3]\nprint(copos[1])",
+   "gabarito": {
+    "da_lista": "17"
+   }
+  },
+  {
+   "frase": "livros = [26, 20, 21]\nlivros[2] = 22\nprint(livros[1])",
+   "gabarito": {
+    "da_lista": "20"
+   }
+  },
+  {
+   "frase": "edad = [13, 16, 14]\nedad.append(1)\nprint(len(edad))",
+   "gabarito": {
+    "da_lista": "4"
+   }
+  },
+  {
+   "frase": "edad = [25, 23, 14]\nedad.pop()\nprint(edad[0])",
+   "gabarito": {
+    "da_lista": "25"
+   }
+  },
+  {
+   "frase": "copos = [21, 14, 8, 7, 24]\nprint(copos[0] + copos[-1])",
+   "gabarito": {
+    "da_lista": "45"
+   }
+  },
+  {
+   "frase": "fila = [19, 15, 27]\nprint(fila[2])",
+   "gabarito": {
+    "da_lista": "27"
+   }
+  },
+  {
+   "frase": "dias = [1, 30, 10]\nprint(dias[0] + dias[-1])",
+   "gabarito": {
+    "da_lista": "11"
+   }
+  },
+  {
+   "frase": "peso = [29, 15, 2, 5, 30]\npeso[3] = 28\nprint(sum(peso))",
+   "gabarito": {
+    "da_lista": "104"
+   }
+  },
+  {
+   "frase": "dias = [5, 29, 3, 18, 3]\nprint(dias[0])",
+   "gabarito": {
+    "da_lista": "5"
+   }
+  },
+  {
+   "frase": "pontos = [24, 5, 25, 26]\npontos.pop()\nprint(len(pontos))",
+   "gabarito": {
+    "da_lista": "3"
+   }
+  },
+  {
+   "frase": "vasos = [9, 24, 11, 6]\nprint(vasos[3])",
+   "gabarito": {
+    "da_lista": "6"
+   }
+  },
+  {
+   "frase": "peso = [23, 24, 20, 14, 16]\nprint(max(peso))",
+   "gabarito": {
+    "da_lista": "24"
+   }
+  },
+  {
+   "frase": "fila = [10, 14, 11]\nfila[1] = 1\nprint(max(fila))",
+   "gabarito": {
+    "da_lista": "11"
+   }
+  },
+  {
+   "frase": "puntos = [12, 26, 21, 7, 9]\npuntos[1] = 6\nprint(max(puntos))",
+   "gabarito": {
+    "da_lista": "21"
+   }
+  },
+  {
+   "frase": "fila = [7, 16, 19]\nfila.pop()\nprint(fila[-1])",
+   "gabarito": {
+    "da_lista": "16"
+   }
+  },
+  {
+   "frase": "libros = [12, 28, 23, 29]\nprint(libros[0])",
+   "gabarito": {
+    "da_lista": "12"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "peso = [30, 30, 4, 23]\npeso[2] = 1\nprint(peso[1])",
+   "gabarito": {
+    "da_lista": "30"
+   }
+  },
+  {
+   "frase": "caixas = [24, 13, 17, 23, 3]\ncaixas.append(7)\nprint(caixas[-1])",
+   "gabarito": {
+    "da_lista": "7"
+   }
+  },
+  {
+   "frase": "peso = [28, 19, 26, 30, 12]\nprint(min(peso))",
+   "gabarito": {
+    "da_lista": "12"
+   }
+  },
+  {
+   "frase": "dias = [22, 27, 17]\ndias.append(26)\nprint(len(dias))",
+   "gabarito": {
+    "da_lista": "4"
+   }
+  },
+  {
+   "frase": "idade = [3, 1, 2]\nidade[1] = 15\nprint(idade[1])",
+   "gabarito": {
+    "da_lista": "15"
+   }
+  },
+  {
+   "frase": "dias = [5, 30, 17, 8]\ndias.pop()\nprint(dias[-1])",
+   "gabarito": {
+    "da_lista": "17"
+   }
+  },
+  {
+   "frase": "dias = [6, 6, 5]\nprint(dias[0])",
+   "gabarito": {
+    "da_lista": "6"
+   }
+  },
+  {
+   "frase": "suma = [4, 3, 18, 25]\nsuma[3] = 7\nprint(sum(suma))",
+   "gabarito": {
+    "da_lista": "32"
+   }
+  },
+  {
+   "frase": "copos = [12, 25, 14, 4, 9]\nprint(copos[0] + copos[-1])",
+   "gabarito": {
+    "da_lista": "21"
+   }
+  },
+  {
+   "frase": "puntos = [25, 24, 22, 16]\nprint(puntos[0] + puntos[-1])",
+   "gabarito": {
+    "da_lista": "41"
+   }
+  },
+  {
+   "frase": "fila = [7, 27, 4]\nfila[1] = 18\nprint(sum(fila))",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "total = [26, 16, 9, 18]\ntotal.pop()\nprint(total[-1])",
+   "gabarito": {
+    "da_lista": "9"
+   }
+  },
+  {
+   "frase": "libros = [15, 26, 28, 18, 12]\nlibros.pop()\nprint(libros[-1])",
+   "gabarito": {
+    "da_lista": "18"
+   }
+  },
+  {
+   "frase": "puntos = [6, 19, 8, 1, 13]\npuntos.pop()\nprint(puntos[-1])",
+   "gabarito": {
+    "da_lista": "1"
+   }
+  },
+  {
+   "frase": "dias = [20, 26, 4, 10, 27]\ndias[0] = 15\nprint(sum(dias))",
+   "gabarito": {
+    "da_lista": "82"
+   }
+  },
+  {
+   "frase": "edad = [18, 9, 10, 15]\nedad.append(19)\nprint(edad[4])",
+   "gabarito": {
+    "da_lista": "19"
+   }
+  },
+  {
+   "frase": "peso = [12, 10, 2, 24]\nprint(min(peso))",
+   "gabarito": {
+    "da_lista": "2"
+   }
+  },
+  {
+   "frase": "caixas = [18, 29, 15, 20, 23]\nprint(max(caixas))",
+   "gabarito": {
+    "da_lista": "29"
+   }
+  },
+  {
+   "frase": "dias = [25, 30, 18, 4, 12]\nprint(dias[0] + dias[-1])",
+   "gabarito": {
+    "da_lista": "37"
+   }
+  },
+  {
+   "frase": "fila = [4, 15, 23]\nfila.append(2)\nprint(fila[3])",
+   "gabarito": {
+    "da_lista": "2"
+   }
+  },
+  {
+   "frase": "idade = [23, 27, 5, 9, 26]\nidade.append(2)\nprint(idade[-1])",
+   "gabarito": {
+    "da_lista": "2"
+   }
+  },
+  {
+   "frase": "total = [17, 19, 1]\ntotal.append(14)\nprint(len(total))",
+   "gabarito": {
+    "da_lista": "4"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 438
+}
