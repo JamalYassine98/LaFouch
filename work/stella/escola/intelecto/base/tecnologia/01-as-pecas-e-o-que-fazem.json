@@ -1,0 +1,439 @@
+{
+ "_materia": "O computador e o celular\n26\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o básico estável e de consenso, sem marca. A busca na internet devolveu só títulos e endereços: nenhuma página foi lida. Títulos achados sobre o assunto: Computer Weekly (memória e armazenamento), Olhar Digital e TecMundo (as peças do computador).",
+ "aula": "as peças do aparelho e o que cada uma faz",
+ "livro": "AS PEÇAS DO COMPUTADOR E DO CELULAR\nO celular é um computador pequeno: quase todas estas peças existem nos dois.\n- TELA (em espanhol, pantalla): MOSTRA a imagem. No celular, também recebe o toque. \"Quebrou o vidro e não leio nada.\"\n- PROCESSADOR (CPU): faz as contas gerais e CUMPRE AS ORDENS dos programas. É o \"cérebro\". \"O chip que comanda tudo.\"\n- MEMÓRIA RAM: guarda SÓ POR ENQUANTO o que os programas ABERTOS estão usando. Desligou, ela se esvazia. \"Abri muita coisa junta e travou.\"\n- ARMAZENAMENTO (o disco, o \"espaço\"): guarda PARA FICAR as fotos, os documentos e os programas, mesmo sem energia. \"Sem espaço para a foto.\"\n- PLACA DE VÍDEO (GPU): PREPARA as imagens e as manda para a tela. Pesa em jogos, em vídeos e em desenho 3D.\n- BATERIA: guarda a ENERGIA para usar o aparelho longe da tomada. \"Descarregou no meio da rua.\"\nO QUE OLHAR NA FRASE, NESTA ORDEM\n1. Fala de carga, tomada, carregador ou de durar longe do fio? BATERIA.\n2. Fala do vidro, do brilho, do toque, do lugar onde se lê, e não de quem FAZ a imagem? TELA.\n3. Fala de jogo, gráfico, 3D ou de FAZER a imagem? PLACA DE VÍDEO.\n4. Fala de guardar? Pergunte até quando. Para ficar, ou falta de espaço para fotos e arquivos: ARMAZENAMENTO. Só enquanto está aberto, ou muita coisa aberta ao mesmo tempo: MEMÓRIA RAM.\n5. Fala de contas gerais, ordens, instruções, comandar as peças? PROCESSADOR.\nCOMO NÃO ERRAR\n- RAM e armazenamento: a RAM é a mesa de trabalho; o armazenamento é o armário. Fechar programas alivia a RAM. Apagar arquivos alivia o armazenamento.\n- Tela e placa de vídeo: a placa FAZ a imagem; a tela MOSTRA.\n- Processador e placa de vídeo: os dois fazem contas. Contas para a imagem: placa de vídeo. Contas e ordens de tudo: processador.\nCASOS RESOLVIDOS\n\"Com o navegador, o editor e a música abertos, ele engasga.\" Não é falta de espaço para arquivo; são coisas abertas juntas: memória RAM.\n\"Desligo todo dia e as minhas planilhas não somem.\" Guardar para ficar: armazenamento.\n\"O vidro está perfeito, mas as cenas do jogo saem quebradas.\" A tela está boa; o defeito é ao fazer a imagem: placa de vídeo.",
+ "pedido": "De que peça esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"peca\": escreva UMA destas opções, igual está aqui: tela · processador · memória RAM · armazenamento · placa de vídeo · bateria.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "peca",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "peca": {
+    "type": "string",
+    "enum": [
+     "tela",
+     "processador",
+     "memória RAM",
+     "armazenamento",
+     "placa de vídeo",
+     "bateria"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Es por donde el aparato me muestra todo.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Permite usar o tablet no ônibus, sem fio nenhum.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Atiende a los programas abiertos y al apagar queda vacía.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Le agregaron más a la computadora para poder tener muchas ventanas abiertas a la vez.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Con el brillo más bajo, la carga alcanza hasta la noche.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Segura por um momento o que está em uso agora.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Tengo treinta pestañas abiertas y todo se arrastra; cierro la mitad y mejora.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Se le dice CPU y dirige el trabajo de las demás piezas.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Está com 120 dos 128 GB ocupados por músicas, fotos e vídeos.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "En la computadora de escritorio viene aparte y se llama monitor.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Tengo todos los programas cerrados y aun así el aviso dice: \"sin espacio para archivos\".",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Faz milhares de contas ao mesmo tempo para desenhar luz, sombra e movimento.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Alimenta el teléfono cuando no hay un enchufe cerca.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Se vacía con el uso y se vuelve a llenar en el enchufe.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "No puedo grabar otro video: me pide que borre archivos viejos.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Às vezes vem junto do processador, mas a tarefa dela é só preparar as imagens.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "El monitor está sano, lo probé en otra máquina; falla la pieza que le manda la imagen.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Somar uma planilha enorme deu trabalho à peça que cuida dos cálculos gerais.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Hace las cuentas generales del sistema; se calienta y por eso suele llevar un ventilador encima.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Quem cria filmes com efeitos e desenhos em 3D costuma escolher uma bem potente.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Muchos la comparan con el cerebro: piensa por toda la máquina.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Puede ser un disco duro o una unidad de estado sólido, y conserva todo sin electricidad.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Funciona como un depósito: lo que pongo ahí queda hasta que yo lo saque.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Só fica lento quando deixo vinte programas abertos ao mesmo tempo; com dois, voa.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "O jogo em três dimensões anda aos trancos, e me sugeriram uma peça mais forte para os gráficos.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "É ali que aparecem as fotos, os botões e as mensagens.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "No celular, é a parte que a gente toca com o dedo para escolher.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "O notebook toca música normalmente, mas o vidro trincou e uma mancha preta cobre metade da frente.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Recebe cada instrução dos programas, executa e passa para a seguinte.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "É como a lousa da aula: serve enquanto a aula dura e depois se apaga.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "La computadora portátil solo prende si está enchufada.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Tiene una raya verde fija de arriba abajo desde que el celular se golpeó de frente.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Com pouco dela, o celular fecha o aplicativo de trás quando abro outro.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Dibuja los gráficos de los juegos, cuadro por cuadro.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Le puse una lámina protectora para que no se raye la parte donde se lee.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Depois de alguns anos ela segura menos energia e precisa ser trocada.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Tirei o notebook da tomada e ele apagou na hora.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Compré una computadora con más capacidad para guardar los documentos de diez años.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Tiene varios núcleos, y cada uno va cumpliendo instrucciones de los programas.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Monta cada imagem que depois aparece no monitor.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Las fotos de hace cinco años siguen en el celular aunque lo apague cada noche.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Não guarda arquivo nem desenha a imagem: ela calcula e decide para o aparelho todo.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Para los archivos hay lugar de sobra; lo que no alcanza es para tantos programas abiertos juntos.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "O celular dura só duas horas longe do carregador.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Es el chip que ejecuta las órdenes de todos los programas.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Es muy rápida, pero olvida todo cuando se corta la corriente.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Marca cinco por ciento y el celular pide que lo enchufe.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "O cabo do monitor sai dela, porque é ela que entrega a imagem pronta.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "En la plaza puedo escuchar música porque esta pieza guarda electricidad.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "O celular avisa que não cabe mais nenhuma foto.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "O técnico falou do chip principal, aquele que manda nos demais.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Se le dice GPU y su trabajo principal son las imágenes.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Cuando toco un botón, esta pieza recibe la orden y calcula qué hay que hacer.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "Los textos van bien, pero los juegos con muchos efectos visuales van a los saltos.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Prepara lo que se va a ver; la pantalla solo lo muestra.",
+   "gabarito": {
+    "peca": "placa de vídeo"
+   }
+  },
+  {
+   "frase": "Fechei as janelas que não usava e a máquina ficou leve de novo.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Está inchada e empurra a tampa do aparelho: não carregue nem fure.",
+   "gabarito": {
+    "peca": "bateria"
+   }
+  },
+  {
+   "frase": "Desliguei na sexta, liguei na segunda, e os documentos estavam todos lá, graças a esta peça.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Caiu no chão e agora há uma rachadura bem em cima das letras que eu leio.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Mide seis pulgadas y ocupa casi todo el frente del teléfono.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Faz bilhões de contas gerais por segundo e coordena as outras peças.",
+   "gabarito": {
+    "peca": "processador"
+   }
+  },
+  {
+   "frase": "É onde os arquivos moram, com o aparelho ligado ou não.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Está cheia de marcas de dedo; passei um pano macio e voltei a enxergar as letras.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Faltou luz e perdi o texto que eu ainda não tinha salvado: ele só estava nesta peça.",
+   "gabarito": {
+    "peca": "memória RAM"
+   }
+  },
+  {
+   "frase": "Apaguei vídeos antigos para caber um aplicativo novo.",
+   "gabarito": {
+    "peca": "armazenamento"
+   }
+  },
+  {
+   "frase": "Aumentei o brilho dela para conseguir ler no sol.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 340
+}
