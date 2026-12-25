@@ -1,0 +1,396 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python; aqui a resposta vem da forma da linha).",
+ "aula": "o que esta linha faz: guardar, comparar, somar, chamar, criar",
+ "livro": "O QUE A LINHA FAZ\nAntes de entender um programa inteiro, reconheça o trabalho de cada linha.\n- GUARDA UM VALOR: um nome, UM sinal = e o valor. \"lampadas = 4\". \"lampadas = mesas\" também guarda: copia de outra caixa.\n- COMPARA: faz uma pergunta que dá sim ou não. Usa DOIS sinais (==, que é \"é igual a?\"), ou !=, >, <, >=, <=. Vem junto de if ou while.\n- SOMA AO QUE JÁ TINHA: o mesmo nome aparece dos dois lados, \"lampadas = lampadas + 1\", ou na forma curta \"lampadas += 1\".\n- CHAMA UMA FUNÇÃO: um nome seguido de parênteses, sem def: \"acende()\", \"acende(3)\". Manda fazer agora.\n- CRIA UMA FUNÇÃO: começa com def e termina com dois-pontos: \"def acende(quantas):\". Só ensina; ainda não faz.\nCOMO NÃO ERRAR\n- Um = guarda; dois == comparam. É o erro mais comum de quem começa.\n- \"def\" na frente = cria. Sem \"def\" = chama.\n- \"a = b * 2\" guarda; só é \"soma ao que já tinha\" quando o nome da esquerda aparece também na direita, com +.\nA ORDEM DE PENSAR\n1. Tem def? Cria. 2. Tem if ou while? Compara. 3. É só nome e parênteses? Chama. 4. Tem += ou o mesmo nome dos dois lados? Soma. 5. Sobrou: guarda.\nCASOS RESOLVIDOS\n\"if lampadas == 4:\" → tem if e dois sinais: compara.\n\"lampadas = mesas + 4\" → a esquerda não aparece na direita: guarda um valor.",
+ "pedido": "O que esta linha de código faz?\nEm \"a_linha\": escreva UMA destas opções, igual está aqui: guarda um valor · compara · soma ao que já tinha · chama uma função · cria uma função.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "a_linha",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "a_linha": {
+    "type": "string",
+    "enum": [
+     "guarda um valor",
+     "compara",
+     "soma ao que já tinha",
+     "chama uma função",
+     "cria uma função"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "avisa()",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "mostra(32)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "copos = caixas",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "def suma_todo():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "if copos <= pontos:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "if peso > 86:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "dias += livros",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "cierra(peso, pontos)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "piezas = 3",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "def cierra():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "if peso == 69:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "def abre(pecas, copos):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "avisa(6)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "caixas = caixas + peso",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "peso = peso + 65",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "def avisa():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "abre(57)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "cajas += 12",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "if peso > 6:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "piezas = piezas + fila",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "fila = fila + libros",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "pontos = dias",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "if piezas == 66:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "def mostra(peso):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "def envia():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "piezas = 77",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "idade = dias",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "peso = libros",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "pontos = 92",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "def envia(pecas):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "fila = pontos",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "if dias <= total:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "def abre():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "if puntos > 61:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "suma_todo(1)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "edad = edad + 38",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "fila += copos",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "if peso > 29:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "abre(10)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "calcula(1)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "edad = edad + libros",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "if peso <= piezas:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "guarda_foto(puntos)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "limpia(livros, fila)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "def mostra():",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "cajas = 45",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "def envia(copos):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "def limpia(piezas):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "if puntos > 3:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "def envia(copos, peso):",
+   "gabarito": {
+    "a_linha": "cria uma função"
+   }
+  },
+  {
+   "frase": "fila = 42",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "while vasos != 53:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "cajas = 15",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  },
+  {
+   "frase": "total += 91",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "mostra(vasos, peso)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "livros += 53",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "cierra(41)",
+   "gabarito": {
+    "a_linha": "chama uma função"
+   }
+  },
+  {
+   "frase": "dias = dias + 23",
+   "gabarito": {
+    "a_linha": "soma ao que já tinha"
+   }
+  },
+  {
+   "frase": "if pecas > 20:",
+   "gabarito": {
+    "a_linha": "compara"
+   }
+  },
+  {
+   "frase": "fila = 90",
+   "gabarito": {
+    "a_linha": "guarda um valor"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 432
+}
