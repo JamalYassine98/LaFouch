@@ -708,30 +708,28 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
     completa — as palavras que a memória tem, 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12);
     a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior).
     quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: maior.a_conversa).
-    A ELIA (casa.SO_DO_DONO): não tem ferramentas, e a fala dela passa pela TRAVA do versículo antes de sair (biblia.trava); sem o maior, sai a que a fonte já
-    trouxe inteira (o versículo de um endereço, o que não existe). aula = a que está aberta na tela dele."""
+    A ELIA (casa.SO_DO_DONO): não tem ferramentas, e a fala dela passa pela TRAVA do versículo antes de sair (biblia.trava). O QUE A FONTE JÁ TEM ESCRITO E INTEIRO
+    (o versículo, a pergunta que a aula espera, a ajuda, a palavra do dia) SAI COMO ESTÁ: montada de novo, "intercede: pede por outra pessoa" virou "Deus pede
+    por outra pessoa" (a conferência de 25/12, 20:16). Ele lê e escolhe; e monta a conversa, que é onde as palavras são dela. aula = a que está aberta na tela dele."""
     import intelecto, bibliotecaria
     try:
         ficha = bibliotecaria.quem_responde(robo, aula); P = bibliotecaria.para_montar(pergunta, f, [l['resposta'] for l in licoes], robo, aula)
         if not P: return False   # ele pede o que a fonte dela não tem: quem pensa responde
         sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO; fio = bibliotecaria.fio(robo, pergunta, aula)
+        if dela: from fonte import biblia
+        so = certa and biblia.sozinha(certa, pergunta, fio)
+        if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
         m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha and not dela else None,
                             fio=fio, quem=quem)
         if not dela: return m
         if isinstance(m, dict): m = False
-        from fonte import biblia
-        so = not m and certa and biblia.sozinha(certa, pergunta, fio)   # a fonte tinha a resposta inteira (o versículo que ele pediu): ninguém precisa pensar de novo
-        if so: m = (so, 'resposta')
-        if not m: return m
-        t = _trava(m[0], pergunta, f, certa, aula)
+        if not m:   # ninguém montou: em espanhol, fica o cartão
+            so = certa and biblia.sozinha(certa, pergunta, fio, sem_quem_monte=True)
+            if not so: return m
+            m = (so, 'resposta')
+        t = biblia.trava(m[0], pergunta, certa, aula, segue=bool(f or certa))
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe
     except Exception as e: intelecto.maior._MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:120]); return None
-
-
-def _trava(fala, pergunta, f, certa, aula):
-    """a trava da Elia, com o que se sabe da fala dele: a ficha que o Intelecto leu (f) e a resposta que a fonte já tinha (certa) dizem se ela foi a RESPOSTA à pergunta da aula"""
-    from fonte import biblia
-    return biblia.trava(fala, pergunta, certa, aula, True if f and f.get('da_aula') == 'resposta' and not certa else False if f or certa else None)   # (certa: era uma pergunta que a aula já espera, e não a resposta)
 
 
 def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
@@ -791,7 +789,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
     texto = junta(pedacos, {'lingua': _lingua(pergunta)}, pergunta)
     if not texto: return None   # os pedaços são de línguas diferentes: a memória não mistura — vai pensar
-    if robo in casa.SO_DO_DONO and not montada: texto = _trava(texto, pergunta, achados[0][1], '', aula)   # sem o maior, as palavras da ficha também passam por ela
+    if robo in casa.SO_DO_DONO and not montada: from fonte import biblia; texto = biblia.trava(texto, pergunta, a=aula, segue=True)   # sem o maior, as palavras da ficha também passam por ela
     if not texto: return None
     if conta:
         _usou(usadas)

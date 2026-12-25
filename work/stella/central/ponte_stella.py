@@ -1137,6 +1137,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), trabalho.guardado(raiz, p_))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/') and not dela]
                 txt = (txt or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
+            elif dela: txt = 'Não consegui pensar nisso agora, senhor. Pode me dizer de novo?'; log('a Elia não respondeu (%s): %s' % (est, str(r.get('motivo'))[:200]))
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
             falas.append({'sessao': t['sessao'], 'texto': txt})
@@ -1149,7 +1150,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_
         if dela and 'texto' in res:   # A TRAVA DO VERSÍCULO: o que a cabeça escreveu também passa por ela — sem a conferência, não sai
-            try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}))
+            try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}), segue=R[0][1].get('estado') != 'pronto')   # (não respondeu: a pergunta da aula continua no ar)
             except Exception as e: log('a trava do versículo (a fala não sai sem ela): %s' % str(e)[:160]); res['texto'] = ''
             res['texto'] = res['texto'] or 'Não consegui conferir o texto agora, senhor. Pergunte de novo, por favor.'
         if c.get('fala') and 'texto' in res:   # o que a cabeça disse fica no caderno de QUEM respondeu (a Stella ou o robô), no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora) — é dali que sai o fio da conversa
