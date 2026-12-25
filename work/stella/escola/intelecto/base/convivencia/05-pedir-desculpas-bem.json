@@ -1,0 +1,400 @@
+{
+ "_materia": "Sentimentos e convivência\n24\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de convivência e de atendimento. A busca na internet devolveu só títulos (Ohio State News, Greater Good in Action, de Berkeley, e outros, sobre as partes de um bom pedido de desculpas): nenhuma página foi lida.",
+ "aula": "pedir desculpas bem",
+ "livro": "PEDIR DESCULPAS BEM\nUm bom pedido de desculpas tem duas partes e nenhuma sujeira.\n- PARTE 1, ASSUMIR: a pessoa diz o que ELA fez. \"Perdi o seu guarda-sol.\" \"Fui injusta com você.\"\n- PARTE 2, DIZER O QUE FAZ AGORA: um passo para consertar, ou uma mudança daqui para a frente. \"Vou comprar outro.\" \"Da próxima vez, pergunto antes.\"\n- SEM DESCULPA ESFARRAPADA: não joga a culpa em outro, no lugar, no tempo ou em quem se machucou.\nA palavra \"desculpe\" é gentil, mas sozinha não basta. E um pedido pode ser bom mesmo sem ela, se tiver as duas partes.\nOS PEDIDOS QUE FALHAM\n1. ESFARRAPADO: \"Desculpe, mas você também…\", \"a culpa foi da chuva\", \"era só brincadeira\", \"nem foi tão grave\".\n2. O \"SE\" QUE FOGE: \"desculpe se você se ofendeu\", \"sinto muito que você tenha ficado assim\". Fala do que o outro sentiu e esconde o que a pessoa fez.\n3. SÓ LAMENTO: \"Fui eu, que vergonha, sou horrível!\" Assume, chora, repete perdão, mas não diz o que vai fazer.\n4. SÓ CONSERTO: \"A cadeira quebrou, eu trago outra.\" Conserta, mas finge que aconteceu sozinho.\nO QUE OLHAR, NESTA ORDEM\n1. A frase diz \"eu fiz\" (perdi, quebrei, errei, me olvidé, rompí)? Se diz \"quebrou\", \"sumiu\", \"se rompió\", ninguém assumiu: risque.\n2. Tem \"mas\", \"se você\", ou culpa em outra coisa? Risque.\n3. Diz o que faz agora ou o que muda? Se não diz, risque.\n4. A que sobra é a boa.\nCOMO NÃO ERRAR\n- Muito drama não é assumir melhor. \"Nunca vou me perdoar\" não conserta nada.\n- \"Quebrei\" é diferente de \"quebrou\". \"Perdí\" é diferente de \"se perdió\".\n- \"Se me cayó por descuido mío\" assume, porque diz de quem foi o descuido.\n- Uma mudança também é um passo: \"não faço mais isso\".\nCASOS RESOLVIDOS\nVocê sujou o tapete da sogra. 1) Sujei o tapete, que tragédia! 2) Sujei o tapete, já trago o sabão. 3) Tapete claro suja mesmo. A 1 só lamenta, a 3 é esfarrapada. Fica a 2.\nPerdiste la pelota del club. 1) Perdí la pelota; el lunes llevo otra. 2) La pelota se perdió; el lunes llevo otra. 3) Perdón si la necesitaban. A 2 conserta sem assumir, a 3 usa o \"se\" que foge. Fica a 1.\nVocê acordou o seu avô. 1) O senhor dorme cedo demais. 2) Perdão, vô, mil perdões! 3) Acordei o senhor; vou falar baixo. A 1 culpa o avô, a 2 não diz o que muda. Fica a 3.",
+ "pedido": "Leia o que aconteceu. Qual das 3 frases é o bom pedido de desculpas: assume, sem desculpa esfarrapada, e diz o que faz agora?\nEm \"falha_das_outras\": escreva em poucas palavras o que decide a resposta.\nEm \"bom_pedido\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "falha_das_outras",
+   "bom_pedido",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "falha_das_outras": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "bom_pedido": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Você manchou a blusa emprestada.\n1) A mancha é pequena, nem dá para ver. E a blusa já era velha.\n2) Manchei a sua blusa. Vou levar para lavar hoje.\n3) Manchei a blusa. Estou morrendo de vergonha.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você furou a fila sem perceber.\n1) A fila estava mal organizada, não dava para saber onde começava.\n2) Ah, passei na sua frente? Perdão, perdão!\n3) Passei na sua frente, erro meu. Volto para o fim.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Rayaste el disco preferido de tu papá.\n1) Rayé tu disco, papá. No tengo perdón.\n2) Rayé tu disco, papá. Ya estoy buscando otro igual.\n3) Los discos viejos se rayan solos, tarde o temprano.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você apagou sem querer as fotos da irmã.\n1) Apaguei as suas fotos. Vou tentar recuperar agora.\n2) Esse computador apaga as coisas sozinho.\n3) Suas fotos sumiram, que azar. Vou tentar recuperar agora.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Dejaste el portón abierto y se escapó el perro del vecino.\n1) Dejé abierto el portón. No me lo voy a perdonar nunca.\n2) Dejé abierto el portón. Salgo ya mismo a buscarlo.\n3) Ese perro se escapa siempre, con portón o sin portón.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você gritou com o seu irmão.\n1) Gritei porque você me tira do sério.\n2) Desculpa aí, qualquer coisa.\n3) Gritei com você e não devia. Agora eu paro e te escuto até o fim.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Pusiste sal en vez de azúcar en la torta del cumpleaños.\n1) Confundí la sal con el azúcar. Ya estoy haciendo otra.\n2) ¿Quién guarda la sal al lado del azúcar, en dos frascos iguales?\n3) Arruiné la torta. Qué horror, perdón a todos.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você contou um segredo que a colega pediu para guardar.\n1) Contei o que era só seu, e errei. Vou falar com quem ouviu.\n2) Todo mundo já desconfiava, então não mudou nada na sua vida.\n3) Errei feio com você. Sou a pior amiga do mundo.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Gastaste toda el agua caliente antes que tu hermana.\n1) Bueno, perdón si te tocó fría.\n2) Gasté toda el agua caliente. Mañana te bañás vos primero.\n3) No es por mí. El tanque de esta casa es muy chico.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Derramaste café sobre la mesa recién lustrada.\n1) Se volcó café en la mesa. Ahora traigo un trapo.\n2) Volqué el café. Traigo un trapo y la lustro.\n3) La taza estaba demasiado llena.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você marcou um passeio e não apareceu.\n1) Faltei mesmo. Fico até sem palavras.\n2) Faltei sem avisar, e isso não se faz. Escolha o dia e eu vou até você.\n3) Eu ia, mas ficou tarde e achei que você nem ligaria.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Le contaste a tu amiga el final de la película.\n1) Te conté el final, metí la pata. La próxima la elegís vos y yo me callo.\n2) Te conté el final. Perdón, perdón, perdón.\n3) Ese final se adivinaba desde el principio.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você mandou a data errada no grupo do prédio.\n1) A mensagem estava clara. Vocês é que leram com pressa.\n2) Desculpem se alguém aí acabou se confundindo com a mensagem do grupo.\n3) Mandei a data errada, o erro foi meu. A reunião é na terça.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Dijiste que una receta de tu amiga era tuya.\n1) Dije que la receta era mía, y es tuya. Hoy lo aclaro con todos.\n2) Perdón si te molestó lo de la receta.\n3) Las recetas no tienen dueño. Todo el mundo las copia de alguien.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Quemaste la camisa de tu hermano con la plancha.\n1) Te quemé la camisa. Elegí una de las mías.\n2) Te quemé la camisa. Estoy muerto de vergüenza.\n3) Esa tela no sirve, se quema con nada.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Perdiste las entradas del concierto.\n1) Perdí las entradas, fue culpa mía. Ahora llamo para pedir una copia.\n2) Perdí las entradas. Soy un desastre total.\n3) Alguien las habrá movido de la mesa.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Rompiste el paraguas prestado.\n1) El viento lo rompió. Yo solo lo llevaba en la mano.\n2) Rompí tu paraguas. Me siento fatal.\n3) Rompí tu paraguas. Mañana te traigo uno nuevo.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você quebrou o vaso da vizinha com a bola.\n1) Fui eu que quebrei o seu vaso. Vou procurar um igual hoje mesmo.\n2) O vaso estava num lugar ruim, qualquer um ia acabar quebrando.\n3) Quebrei o vaso. Me perdoe, me perdoe, me perdoe!",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Perdiste el control remoto en la casa de tu primo.\n1) Yo perdí el control. Me quedo hasta encontrarlo.\n2) Con este desorden, cualquiera pierde algo.\n3) Perdí el control, primo. Te juro que lo lamento con el alma.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você deixou a torneira aberta e molhou o corredor do vizinho.\n1) Molhei o seu corredor. Me desculpe de coração.\n2) A torneira é velha, e neste prédio ninguém conserta nada direito.\n3) Deixei a torneira aberta. Já trouxe o pano para secar tudo.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você não guardou lugar para a amiga no teatro, como tinha combinado.\n1) Chegou gente demais. Era impossível.\n2) Não guardei o seu lugar, vacilo meu. Fique com o meu.\n3) Fique com o meu lugar, já que você chegou tarde e está reclamando.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Invitaste a todos a tu casa menos a un compañero.\n1) No te invité, y estuvo mal. Vení hoy, te guardo un lugar.\n2) Qué lástima que te hayas sentido excluido.\n3) Nunca hablás. Pensé que no ibas a querer venir.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você interrompeu a amiga várias vezes na conversa.\n1) É que você demora muito para contar as coisas.\n2) Te cortei várias vezes. Continue, agora eu só escuto.\n3) Eu te interrompi. Que coisa feia a minha.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você esqueceu de buscar o bolo da festa.\n1) Esqueci, mas você também não me lembrou.\n2) Esqueci o bolo, foi falha minha. Estou indo buscar agora.\n3) Esqueci o bolo. Sinto muito mesmo, estou péssima com isso, péssima.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Mojaste a la vecina al regar las plantas.\n1) Justo pasó usted por ahí.\n2) La mojé por no mirar. Le alcanzo una toalla enseguida.\n3) La mojé, vecina. ¡Qué barbaridad, disculpe!",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Te fuiste de la reunión sin despedirte de los abuelos.\n1) Estaban charlando. No quise molestar.\n2) Perdón si se sintieron dejados de lado.\n3) Me fui sin saludarlos, y estuvo feo. Paso hoy a verlos.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você comeu o lanche do colega.\n1) Comi o seu lanche sem pedir. Vou buscar outro para você.\n2) Comi, sim. Desculpa, viu?\n3) Não tinha nome no pote, como eu ia saber?",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você pintou o portão do vizinho da cor errada.\n1) Errei a cor do seu portão. Repinto amanhã com a certa.\n2) Errei a cor do portão. Que vergonha, que vergonha.\n3) Esta cor até ficou melhor que a que o senhor tinha escolhido.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Le diste mal la dirección a un turista.\n1) Usted no me explicó bien adónde iba.\n2) Lo mandé mal, señor. Le pido mil disculpas, de verdad.\n3) Lo mandé para el lado equivocado. Venga, lo acompaño.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você pisou no canteiro recém-plantado do tio.\n1) Pisei nas suas mudas, tio! Que desastre eu sou, nem mereço entrar aqui.\n2) Faltava uma placa avisando.\n3) Pisei nas suas mudas por descuido. Vou replantar tudo com você.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você riscou a mesa nova da sala.\n1) Risquei a mesa com a chave. Vou lixar e passar verniz no sábado.\n2) Mesa foi feita para usar, risco é normal.\n3) Apareceu um risco na mesa. Vou passar um verniz no sábado.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Olvidaste darle un recado importante a tu compañera.\n1) Me olvidé del recado. Qué cabeza la mía, perdoname.\n2) Tengo mil cosas en la cabeza, nadie puede acordarse de todo.\n3) Me olvidé de darte el recado. Llamemos ahora y lo aclaro yo.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você leu o diário da irmã.\n1) Li, sim. Eu me arrependo demais, demais.\n2) Você deixou aberto em cima da cama, né?\n3) Li o seu diário sem ter esse direito. Está aqui, e não mexo mais nele.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Dejaste los platos sucios tres días, y te tocaba lavarlos.\n1) Dejé los platos sucios. Tenés toda la razón en enojarte.\n2) Iba a lavarlos, pero nadie compró detergente en toda la semana.\n3) Dejé todo sucio, y me tocaba a mí. Los lavo ahora.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Tapaste la salida del garaje con tu auto.\n1) Fue un minutito nomás. Tampoco es para tanto.\n2) Le tapé la salida. Muevo el auto ahora mismo.\n3) Muevo el auto, pero usted también estaciona siempre mal.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Te dormiste durante la función de títeres de tu hija.\n1) Las sillas eran comodísimas y la función, larguísima.\n2) Me dormí, hija. Qué papelón el mío.\n3) Me dormí, y estuvo mal. ¿Me la hacés ahora? La miro entera.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você chegou uma hora atrasado ao almoço da sua amiga.\n1) Desculpe se você se incomodou com uma horinha.\n2) Desculpe, mas o trânsito desta cidade é um absurdo, ninguém chega na hora.\n3) Errei em te deixar esperando. Hoje a louça é minha.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Usaste la taza favorita de tu hermano y la rajaste.\n1) La taza se rajó sola, qué raro. Te busco otra igual y listo.\n2) Rajé tu taza por usarla sin permiso. Te busco otra igual.\n3) Esa taza ya tenía una rajadura, me parece.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você esqueceu o aniversário da sua mãe.\n1) Ninguém me avisou, nem o meu irmão, que sempre me avisa dessas datas.\n2) Esqueci o seu dia, mãe, e errei. Estou indo aí te dar um abraço.\n3) Mãe, se eu te deixei triste, desculpa.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Você devolveu a bicicleta com o pneu furado e não contou.\n1) Furei o pneu e não te contei, agi mal. Levo para consertar hoje.\n2) O pneu furou sozinho. Eu levo para consertar e não se fala mais nisso.\n3) O pneu já devia estar bem gasto quando você me emprestou a bicicleta.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Le contestaste mal a la cajera.\n1) Disculpe si le pareció que hablé fuerte.\n2) Discúlpeme, pero es que ustedes son muy lentos.\n3) Le hablé mal y usted no tenía la culpa. Empiezo de nuevo, con calma.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Le prometiste a tu hijo jugar y te quedaste con el celular.\n1) Era algo del trabajo, cuando seas grande vas a entender.\n2) Te prometí jugar y no cumplí. Qué mal papá soy.\n3) Te prometí jugar y no lo hice. Apagué el celular: ¿a qué jugamos?",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Empujaste sin querer a un señor en el mercado.\n1) Uy, señor, lo empujé. ¡Qué distraído soy!\n2) Hay demasiada gente en este pasillo.\n3) Lo empujé por ir distraído. Le junto las bolsas.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você falou mal da comida do primo na frente das visitas.\n1) Se a minha opinião te ofendeu, peço desculpas.\n2) Fui grosseiro com você. Vou dizer isso a todos, já.\n3) Só fui sincero. Sinceridade nunca ofendeu ninguém nesta família.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Llegaste tarde a buscar a tu sobrino a la escuela.\n1) Te hice esperar, y estuvo mal. Mañana salgo media hora antes.\n2) Perdón si te aburriste un ratito.\n3) Había un tránsito terrible. No fue culpa de nadie.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você fez uma piada que magoou a prima.\n1) Minha piada te magoou, e o erro é meu. Não brinco mais com isso.\n2) Sinto muito que você tenha ficado chateada.\n3) Era só uma piada. Você leva tudo a sério.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Dejaste caer el helado sobre el sofá de tu tía.\n1) Se me cayó, tía. Ay, qué torpe soy, qué torpe soy.\n2) Se me cayó por descuido mío. Ya lo limpio.\n3) Es que el helado estaba muy blando.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você perdeu o livro da biblioteca da escola.\n1) O livro sumiu, essas coisas somem sozinhas.\n2) Perdi o livro. Vou repor com outro igual.\n3) Perdi o livro. Que tristeza, era tão bonito.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Tiraste a la basura un dibujo de tu sobrina.\n1) Tiré tu dibujo sin preguntarte. Voy a buscarlo ahora.\n2) Estaba en el piso, parecía un papel viejo.\n3) Tiré tu dibujo, mi amor. Me parte el corazón.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Hablaste mal de una compañera y ella se enteró.\n1) No sé quién te fue con el cuento.\n2) Siento mucho que te hayas enterado.\n3) Hablé mal de vos, y no hay excusa. Voy a corregirlo delante de todos.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Te burlaste del corte de pelo de tu amigo.\n1) Me burlé de vos y estuve mal. No lo hago más.\n2) Lamento que te lo hayas tomado así, no pensé que te iba a caer mal.\n3) Era un chiste. No seas tan sensible.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você errou o nome da colega nova três vezes.\n1) Errei o seu nome de novo, Lívia. Anotei para não errar mais.\n2) Seu nome é difícil, todo mundo aqui acaba se confundindo com ele.\n3) Nossa, errei outra vez! Desculpa, Lívia, desculpa!",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você passou o endereço errado para o convidado.\n1) Você podia ter conferido no mapa.\n2) Sinto muito pelo transtorno que essa confusão de endereço lhe causou hoje.\n3) Passei a rua errada, falha minha. Espere aí que eu vou te buscar.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você derrubou suco no trabalho da colega.\n1) Derrubei suco no seu trabalho. Vou passar tudo a limpo.\n2) Derrubei o suco! Ai, que horror, que horror!\n3) Quem deixa papel perto de copo já sabe o risco que está correndo.",
+   "gabarito": {
+    "bom_pedido": "1"
+   }
+  },
+  {
+   "frase": "Você fez barulho de madrugada e acordou o bebê da vizinha.\n1) Lamento muito que o seu bebê tenha um sono tão leve, coitadinho dele.\n2) Nem foi tanto barulho. As paredes deste prédio são finas demais.\n3) Acordei o seu bebê com o meu barulho. À noite, som desligado.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Você deixou um amigo sem resposta por uma semana.\n1) Andei ocupadíssimo. Você não faz ideia de como foi a minha semana.\n2) Te deixei sem resposta, e isso foi errado. Vamos conversar agora?\n3) Desculpa se você ficou esperando.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você prometeu ajudar na mudança e foi ao cinema.\n1) Prometi e não fui. Pode ficar bravo comigo o quanto quiser, eu mereço.\n2) Prometi e não cumpri. Estou livre agora: por onde começo?\n3) Esqueci porque você não confirmou comigo.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Cancelaste la cena una hora antes, sin motivo.\n1) Te fallé con la cena. Me da mucha pena.\n2) Cancelé tarde y sin razón, te fallé. El jueves cocino yo.\n3) Igual vos tampoco tenías muchas ganas de salir con este frío, ¿no?",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  },
+  {
+   "frase": "Você trancou a chave do amigo dentro do carro dele.\n1) Essa porta trava à toa, é defeito.\n2) Tranquei a chave. Nem sei onde enfiar a cara de tanta vergonha.\n3) Tranquei a sua chave lá dentro. Já chamei o chaveiro.",
+   "gabarito": {
+    "bom_pedido": "3"
+   }
+  },
+  {
+   "frase": "Te olvidaste de regar las plantas de tu amiga mientras viajaba.\n1) Hizo mucho calor esos días, se iban a secar igual.\n2) No regué tus plantas, te fallé. Te traje unas plantitas nuevas.\n3) Las plantas se secaron, viste cómo son. Te traje unas plantitas nuevas.",
+   "gabarito": {
+    "bom_pedido": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 324
+}
