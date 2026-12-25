@@ -1,0 +1,129 @@
+  // ===== A ELIA, A PROFESSORA DA BÍBLIA (aprovada 25/12/2026 05:11 · "pode implementar tudo" 14:53: work/esbocos/elia) — só do dono =====
+  // Quatro telas da família da Stella: a PÁGINA dela (elia) · a AULA (elaula: Ler · Entender · Conversar) · as AULAS do livro (ellivro) · O MEU CADERNO (elcad).
+  // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
+  // com cada endereço conferido. Vai junto com o app: abre sem internet e com o PC desligado.
+  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}]} — guardado e na cópia de segurança.
+  var EL = { livro: null, erro: false, id: '', passo: 0, parte: 0, desde: '' };   // o livro e onde ele está na aula aberta (desde = a hora em que a abriu): só na memória
+  var EL_TELA = { elia: elPagina, elaula: elAula, ellivro: elLista, elcad: elCaderno }, EL_PASSOS = ['Ler', 'Entender', 'Conversar'];
+  var EL_ABERTO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>';   // o livro aberto (as telas vazias dela)
+  var EL_NOME = cdTopo('Elia', 'Eterno Legado de Inspiração e Amor', 'msSub stLema'), EL_RETRATO = '<div class="elCam"><img src="img/stella/elia-169.jpg" alt="A Elia lendo a Bíblia"></div>';
+  function elS() { return S.elia || (S.elia = { feitas: {}, caderno: [] }); }
+  function elNaTela() { return !!EL_TELA[S.view]; }   // numa tela dela é com ela que se fala (chat-unico.js: chatPara e o que a caixa diz)
+  function elBusca() {   // o livro, uma vez por abertura do app; se não veio, tenta de novo na próxima tela dela
+    if (EL.livro) return;
+    EL.erro = false;
+    fetch('elia/romanos.json').then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (d) { EL.livro = d; }, function () { EL.erro = true; }).then(renderElia);
+  }
+  function elAulas() { return EL.livro.aulas; }
+  function elDe(id) { return elAulas().filter(function (a) { return a.id === id; })[0]; }
+  function elProxima() { return elAulas().filter(function (a) { return !elS().feitas[a.id]; })[0]; }   // a primeira que ele ainda não fez
+  function elUltima() { var f = elS().feitas; return Object.keys(f).sort(function (a, b) { return f[a] < f[b] ? 1 : -1; })[0]; }   // a última que ele fez
+  function elAberta() { return elDe(EL.id) || elProxima() || elAulas()[0]; }
+  function elDisse(a) { return elS().caderno.filter(function (x) { return x.a === a.id && x.em >= EL.desde; }).pop(); }   // o que ele respondeu desta vez
+  function elCap(a) { return a.hoje.r.split(':')[0]; }   // "Romanos 3"
+  function elOnde() { var L = elAulas(); return +elCap(elProxima() || L[L.length - 1]).split(' ').pop(); }   // o capítulo em que os dois estão
+  // O VERSÍCULO: o texto exato, o endereço e o nome da tradução, sempre juntos (na tela e dentro do balão dela: conversa.js)
+  function elVers(x) { return '<span class="elV"><span class="elVt">' + esc(x.t) + '</span><span class="elVr">' + esc(x.r + ' · ' + (x.de || 'Bíblia Livre')) + '</span></span>'; }
+  function elLinha(t, s, act, id, bar) {
+    return '<button type="button" class="nvL" data-act="' + act + '" data-id="' + id + '"><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span><i aria-hidden="true">›</i></button>';
+  }
+  function elPagina() {
+    var a = elProxima(), u = elUltima(), v = a || elAulas()[elAulas().length - 1], hoje = u && cvDia(elS().feitas[u]) === cvDia();
+    return EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p>' + elVers(v.hoje) +
+      '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
+      '<div class="lbl elLb">Onde estamos</div><section class="nvLista">' + elLinha(EL.livro.livro, 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'view', 'ellivro', Math.round(elOnde() / EL.livro.capitulos * 100)) +
+      elLinha('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'view', 'elcad') + '</section>';
+  }
+  function elLista() {
+    var f = elS().feitas;
+    return cdTopo(esc(EL.livro.livro), 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'msSub stLema') +
+      '<section class="nvLista">' + elAulas().map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(EL.livro.credito) + '</p>';
+  }
+  function elCaderno() {   // a resposta mais nova em cima
+    var N = elS().caderno.slice().reverse();
+    return cdTopo('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'msSub stLema') + (N.length ? '<section>' + N.map(function (x) {
+      var a = elDe(x.a);
+      return '<article class="elNt"><span class="elVr">' + fd(x.em) + (a ? ' · ' + esc(a.trecho) : '') + '</span>' + (a ? '<p>' + esc(a.pergunta) + '</p>' : '') + '<p class="eu">' + esc(x.r) + '</p></article>';
+    }).join('') + '</section>' : lfVazioHtml(EL_ABERTO, 'Ainda em branco', 'As suas respostas das aulas ficam guardadas aqui.'));
+  }
+  // A AULA. Ler: o trecho inteiro, com os números (tocar num versículo pede a explicação dele) · Entender: o versículo de hoje e as partes, uma acesa de cada vez, no toque
+  // dele (a voz dela ainda não existe) · Conversar: a pergunta e, respondida, a resposta dele e o versículo que liga; a conversa abre por cima e a caixa dela fica embaixo
+  function elLembra(a) {   // ela começa pela frase da aula de antes, se foi a última que ele fez
+    var p = elAulas()[elAulas().indexOf(a) - 1], o = new Date(); o.setDate(o.getDate() - 1);
+    return !a.lembra || !p || elUltima() !== p.id ? '' : (cvDia(elS().feitas[p.id]) === cvDia(o) ? 'Ontem: ' : 'Na última aula: ') + a.lembra;
+  }
+  function elPartes(a) {
+    var d = elDisse(a);
+    if (EL.passo === 2) return [['A pergunta', esc(a.pergunta)]].concat(d ? [['A sua resposta, guardada no caderno', esc(d.r)], ['Outro versículo que ajuda', elVers(a.liga) + esc(a.depois || '')]] : []);
+    return a.explica.map(function (x) { return [esc(x[0]), esc(x[1])]; }).concat([[a.palavras.length > 1 ? 'As palavras do dia' : 'A palavra do dia', a.palavras.map(function (x) { return '<em>' + esc(x[0]) + '</em>: ' + esc(x[1]) + '.'; }).join('<br>')]]);
+  }
+  function elAula() {
+    var a = elAberta(), f = elS().feitas[a.id], n = EL.passo, lb = elLembra(a);
+    return cdTopo(esc(elCap(a)), f ? 'Feita em ' + fd(f) : 'A aula de hoje · cerca de 5 minutos', 'msSub stLema') +
+      '<div class="elPs">' + EL_PASSOS.map(function (p, i) { return '<button type="button"' + (i === n ? ' class="on" aria-current="step"' : i < n ? ' class="foi"' : '') + ' data-act="elPasso" data-id="' + i + '">' + p + '</button>'; }).join('') + '</div>' +
+      (n ? elVers(a.hoje) + '<div class="elEx"><img src="' + FOTO.elia + '" alt=""><div>' + elPartes(a).map(function (x) { return '<p><b>' + x[0] + '</b>' + x[1] + '</p>'; }).join('') + '</div></div>' :
+        '<div class="elCap">' + (lb ? '<p class="elOi">' + esc(lb) + '</p>' : '') + a.versos.map(function (v) {
+          return '<button type="button" data-act="elExplica" data-id="' + esc(EL.livro.livro + ' ' + v[0]) + '"><sup>' + v[0].split(':')[1] + '</sup>' + esc(v[1]) + '</button>'; }).join('') + '<span class="elVr">' + esc(a.trecho) + ' · Bíblia Livre</span></div>');
+  }
+  function renderElia() {
+    elBarra(); if (!elNaTela()) return;
+    cdPoe($('v-' + S.view), EL.livro ? EL_TELA[S.view]() : EL_NOME + (EL.erro ? EL_RETRATO + lfVazioHtml(EL_ABERTO, 'As aulas não abriram', 'Abra uma vez com internet; depois elas abrem sempre.') : ''));
+    [].forEach.call(document.querySelectorAll('#v-elaula .elEx p'), function (p, i) { p.classList.toggle('on', EL.passo === 2 || i === EL.parte); });   // a parte acesa: só a cor passa, nada se desenha de novo
+  }
+  // A BARRA DELA (Ler e Entender): diz o que fazer agora e leva adiante. Mora no corpo da página, no lugar da caixa da conversa (dentro da tela ela andaria com a passagem)
+  function elBarra() {
+    var b = $('elToca'), a = S.view === 'elaula' && EL.livro && EL.passo < 2 && elAberta();
+    if (!a) { if (b) b.remove(); return; }
+    if (!b) {
+      b = document.createElement('div'); b.id = 'elToca'; document.body.appendChild(b);
+      b.innerHTML = '<button type="button" data-act="elAvanca"><img src="' + FOTO.elia + '" alt=""><span><b></b><small></small></span><i>' + CV_ICO(CV_SETA) + '</i></button>';
+    }
+    b.querySelector('b').textContent = EL.passo ? 'A Elia está explicando' : 'Leia com calma';
+    b.querySelector('small').textContent = !EL.passo ? 'toque num versículo para a Elia explicar' : EL.parte < elPartes(a).length - 1 ? 'toque para a próxima parte' : 'toque para conversar com ela';
+  }
+  function elMostra(p) {   // a parte acesa inteira à vista: entre o título pequeno do alto e o que ocupa o pé da tela agora (a barra dela e, com fala nova, o cartão da conversa)
+    var r = p.getBoundingClientRect(), pe = Math.min.apply(null, [$('elToca'), document.querySelector('#chatUnico .cvCard')].map(function (e) { var x = e.getBoundingClientRect(); return x.height ? x.top : innerHeight; }));
+    window.scrollBy({ top: r.top < 64 ? r.top - 64 : Math.max(0, Math.min(r.bottom + 8 - pe, r.top - 64)), behavior: REDUCED ? 'instant' : 'smooth' });
+  }
+  function elVai(i) {   // o passo da aula; ao chegar em Conversar ela pergunta
+    EL.passo = i; EL.parte = 0; renderElia(); window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (i === 2 && !elDisse(elAberta())) elPergunta(elAberta());
+  }
+  // A PERGUNTA NO AR: a de uma aula depois da qual ele ainda não falou (o que ela disse depois, como a explicação de um versículo que demorou, não conta)
+  function elNoAr() { var u = (S.chat || []).filter(function (m) { return m.el || m.em && m.de === 'dono'; }).pop(); return u && u.el ? u : null; }
+  function elPergunta(a) {   // a pergunta entra na conversa como fala dela, e guarda de que aula é (el); se a de hoje ainda está no ar, só abre
+    var q = elNoAr();
+    if (!(q && q.el.id === a.id && cvDia(q.em) === cvDia())) {
+      (S.chat = S.chat || []).push({ de: 'elia', texto: 'Agora me conte com as suas palavras: ' + a.pergunta.charAt(0).toLowerCase() + a.pergunta.slice(1), em: new Date().toISOString(), el: { id: a.id, trecho: a.trecho } }); saveSoon();
+    }
+    CHAT.abre(true); chatDesenha();
+  }
+  // ELE FALOU COM ELA (chatEnvia): com uma pergunta no ar, isto é a RESPOSTA — vai na hora para o caderno e a aula está feita, também com o PC desligado. Vale na aula
+  // aberta ou, fora dela, no mesmo dia. → a aula de que se fala (vai no pedido: chatPede), ou null
+  function elResposta(t) {
+    var q = elNoAr(), na = S.view === 'elaula' && !!EL.livro, em = new Date().toISOString();
+    if (!t || !q || !(na || cvDia(q.em) === cvDia())) return na ? elAberta() : null;
+    elS().caderno.push({ a: q.el.id, em: em, r: t }); elS().feitas[q.el.id] = em; saveSoon(); renderElia();
+    return q.el;
+  }
+  // NÃO FOI RESPOSTA ("não entendi", outra pergunta): quem sabe é ela, e a fala dela volta com a aula (el). O que tinha entrado sai do caderno, a aula volta a como estava
+  // e a pergunta continua no ar (elNoAr). → se havia o que tirar
+  function elDeNovo(id, t) {
+    var C = elS().caderno, n = C.map(function (x) { return x.a === id && x.r === t; }).lastIndexOf(true), u;
+    if (n < 0) return false;
+    C.splice(n, 1); u = C.filter(function (x) { return x.a === id; }).pop();
+    if (u) elS().feitas[id] = u.em; else delete elS().feitas[id];
+    renderElia(); return true;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    Object.keys(EL_TELA).forEach(function (v) { AO_ABRIR[v] = elBusca; });
+    ACT.elAbre = function (id) { EL.id = id; EL.passo = EL.parte = 0; EL.desde = new Date().toISOString(); setView('elaula'); };
+    ACT.elPasso = function (i) { elVai(+i); };
+    ACT.elAvanca = function () {
+      if (!EL.passo || EL.parte >= elPartes(elAberta()).length - 1) return elVai(EL.passo + 1);
+      EL.parte++; renderElia(); elMostra(document.querySelector('#v-elaula .elEx .on'));
+    };
+    ACT.elExplica = function (r) { bfAbre(); chatRobo('elia', 'Explica ' + r, null, null, elAberta()); CHAT.abre(true); };
+    ACT.elNvi = function (r) { var v = /(\d+):(\d+)/.exec(r); window.open('https://www.bibliaonline.com.br/nvi/' + EL.livro.nvi + '/' + v[1] + '/' + v[2] + '+', '_blank', 'noopener'); };
+  });

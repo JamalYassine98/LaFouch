@@ -68,7 +68,7 @@
   // Mesa da S.T.E.L.L.A (112a, dono 29/11 20:11): tocar num retrato = o ESCRITÓRIO dele (lugar ›, "‹ STELLA")
   ACT.msVer = function (k) {
     if (!MESA.some(function (x) { return x[0] === k; })) return;
-    if (k === 'argus') return ACT.view('argus');   // o Argus tem a SALA dele (dono 03/12 14:17); os outros, o escritório até a sala de cada um chegar
+    if (k === 'argus' || k === 'elia') return ACT.view(k);   // o Argus tem a SALA dele (dono 03/12 14:17) e a Elia, a PÁGINA dela (25/12); os outros, o escritório até a sala de cada um chegar
     S.rbK = k; return ACT.view('robo');
   };
   // Sala do Argus: tocar num olho = a câmera ampliada dele; Pendências = a tela dela (argpend)

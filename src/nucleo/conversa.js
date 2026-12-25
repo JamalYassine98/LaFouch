@@ -9,7 +9,7 @@
   // A resposta nova sai de onde quem fala está (o.fala: o balão do robô na Stella, a câmera, o ponteiro) — UMA vez (chat-unico decide).
   var CV_ICO = function (d) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var CV_MIC = 'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3';
-  // o: { id, ph ("Fale com …"), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
+  // o: { id, ph() (o que a caixa vazia diz na tela de agora), vazio (texto da conversa vazia), quem(m) (o nome de quem falou, ou ''), rosto(m) (a foto, ou ''),
   //      fala(m) (põe a resposta no lugar de quem falou; true = pôs), nomes() (quem pode ser chamado no modo conversa),
   //      ouve(nível 0–1, ligado) (o modo conversa: a tela reage à voz), envia(texto),
   //      voz(m) (o estado da fala do banco: preparando · pronta · falando · sem), vozToque(m), som() / somMuda() (a chave de som),
@@ -36,6 +36,7 @@
   var CV_FICA = 12000;   // quanto a fala nova fica no cartão (12 s: dá para ler duas linhas com calma; depois ele some — dono 13/12 02:02)   // até quando o dono já viu as Conversas (o não lido do cartão)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
   function cvHora(em) { var d = new Date(em); return isNaN(d) ? '' : ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  function cvFrase(m) { return String(m.texto || (m.versiculo || {}).r || '').replace(/```/g, ''); }   // a fala numa linha (o cartão, a citação, o aviso): só com o versículo, o endereço dele
   // O OUVIDO do modo conversa — um jeito só para a conversa, o aparelho certo por baixo (conserto 10/12, dono: "apertar [o microfone]
   // fecha o app": o reconhecimento de fala do navegador não existe dentro de aplicativo Android, e o app nem tinha a permissão do microfone):
   //   no APLICATIVO = o reconhecimento do próprio Android (o plugin LfOuve, android-extra/LfOuvePlugin.java: pede a permissão e ouve);
@@ -94,7 +95,7 @@
       '<button type="button" class="cvCard" hidden aria-label="Abrir as conversas"></button>' +
       '<form class="tvCx"><div class="cvJunto"><div class="cvCitaCx" hidden><span class="cvCita"></span><button type="button" class="cvCitaX" aria-label="Não responder a esta mensagem">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div>' +
       '<div class="cvFotoCx" hidden><img class="cvMini" alt=""><span class="cvFotoTx"><b>Foto</b><small></small></span><button type="button" class="cvFotoX" aria-label="Não mandar esta foto">' + CV_ICO('M6 6l12 12M18 6L6 18') + '</button></div></div><span class="cvCampo"><button type="button" class="cvHist" aria-label="Ver as conversas">' + CV_ICO(CV_HIST) + '</button>' +
-      '<textarea rows="1" maxlength="500" enterkeyhint="enter" aria-label="' + esc(o.ph) + '" placeholder="' + esc(o.ph) + '"></textarea>' +
+      '<textarea rows="1" maxlength="500" enterkeyhint="enter"></textarea>' +
       (o.foto ? '<button type="button" class="cvFoto" aria-label="Mandar uma foto">' + CV_ICO(CV_IMG) + '</button><input type="file" class="cvArq" accept="image/*" hidden>' : '') + '</span>' +
       '<button type="submit" class="tvEnv" aria-label="Enviar">' + CV_ICO(CV_SETA) + '</button></form>';
     var api = { el: c, msgs: [], nAnt: 0, noFim: true, suas: 0 };
@@ -137,7 +138,7 @@
     var cita = function (r) {
       if (!r || !r.em) return '';
       var x = api.msgs.filter(function (k) { return k.em === r.em && k.de !== 'dono' && k.de !== 'sistema'; })[0] || r, q = o.quem ? o.quem(x) : '';
-      return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(String(x.texto || '').replace(/```/g, '').split('\n')[0]) + '</span>';
+      return '<span class="cvCita" data-em="' + esc(r.em) + '"><b>' + esc(q || '…') + '</b>' + esc(cvFrase(x).split('\n')[0]) + '</span>';
     };
     // A AULA QUE A STELLA PREPAROU (esboço 20/12; dono: "você prepara as aulas da Stella agora, solicitado e ajustado por mim aqui… eu quero a
     // mesma coisa mas lá na central"): um cartão dentro do balão dela — o nome da aula e o que tem; tocar abre a janela de ler e aprovar (o.aula)
@@ -167,11 +168,12 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
       if (lista) api.msgs = lista;
+      var ph = o.ph(); if (inp.placeholder !== ph) { inp.placeholder = ph; inp.setAttribute('aria-label', ph); }
       var L = c.querySelector('.tvLista'), hoje = cvDia(), dias = {}, ordem = [], sm = c.querySelector('.cvSom');
       if (sm) { var lig = o.som(), ih = CV_ICO(lig ? CV_SOM : CV_MUDO); sm.setAttribute('aria-pressed', lig); sm.setAttribute('aria-label', lig ? 'Desligar a voz dos robôs' : 'Ligar a voz dos robôs'); if (sm.innerHTML !== ih) sm.innerHTML = ih; }
       api.msgs.forEach(function (m) { var d = cvDia(m.em); if (!dias[d]) { dias[d] = []; ordem.push(d); } dias[d].push(m); });
@@ -179,7 +181,7 @@
       var h = !api.msgs.length ? '<p class="tvVazio">' + esc(o.vazio) + '</p>' :
         (dias[hoje] ? '<div class="lbl">Hoje</div>' + dias[hoje].map(fala).join('') : '') +
         (ant.length ? '<div class="lbl">Antes</div>' + ant.map(function (d) {
-          var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = (ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]).texto;
+          var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = cvFrase(ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]);
           return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
         }).join('') : '');
       // desenha só o que mudou — contra o que ELE escreveu da última vez (api.escrito), não contra a tela: a animação do balão que nasce e o dia
@@ -217,7 +219,7 @@
       if (!u) { card.hidden = true; card._h = ''; return; }
       var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
       var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
-      var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(String(u.texto || '').replace(/```/g, ''));
+      var tx = u.pensando ? CV_PTS + esc(u.passo || 'pensando…') : esc(cvFrase(u));
       var h = cvRostoHtml(r, dono ? 'V' : u.pensando && !q ? '' : (q.split(' · ').pop() || '?').slice(0, 1)) +
         '<span class="cvCt"><b>' + esc(q) + '<em>' + (u.em ? cvHora(u.em) : '') + '</em></b><span class="cvCl' + (u.pensando ? ' dig' : '') + '"><span class="cvTx">' + tx + '</span>' + (nl ? '<i class="cvNl">' + nl + '</i>' : '') + '</span></span>';
       // O CARTÃO SOME DEPOIS DE UM TEMPO (dono 13/12 02:02: "deveria desaparecer depois de um tempo"): cada fala nova fica CV_FICA e sai;

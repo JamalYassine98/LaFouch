@@ -17,11 +17,14 @@
   var CHAT_VOZES = CHAT_ROBOS.concat(['stella']);
   function chatDe(m) { return m && CHAT_VOZES.indexOf(m.de) >= 0 ? m.de : 'stella'; }
   var RB_NOME = { argus: 'O Argus', titan: 'O Titan', semp: 'O Semp', elia: 'A Elia', lulinet: 'A Lulinet', laulinet: 'A Laulinet', stella: 'A Stella' };
+  var CHAT_FALAM = ['argus', 'stella', 'elia'];   // quem já conversa: o PC responde por eles (e a regra da NUVEM os aceita)
+  // O CUMPRIMENTO DE TODOS OS ROBÔS (dono 25/12 14:59): pelo relógio do celular dele — Bom dia até o meio-dia, Boa tarde até as 18h, Boa noite até as 5h
+  function rbSauda() { var h = new Date().getHours(); return h >= 5 && h < 12 ? 'Bom dia' : h >= 12 && h < 18 ? 'Boa tarde' : 'Boa noite'; }
   // A MESA ABERTA, PARA A CONVERSA: o Claudinho está na sala (as respostas dele aparecem aqui)
   function chatMesa() { return typeof tvMesa === 'function' && tvMesa() && (TV.sessoes || []).indexOf('CLAUDINHO') >= 0; }
   // para quem vai a mensagem → o robô (quem estava falando HOJE — a conversa de hoje, o mesmo "Hoje" da lista, cvDia — inclusive quem ainda
-  // está pensando; ninguém = a Stella, chatDe). É só de quem nasce o "pensando…": o PC lê a frase uma vez e diz quem responde
-  function chatPara() { return chatDe(chatFalando()); }
+  // está pensando; ninguém = a Stella, chatDe); nas telas da Elia, com ela (elNaTela). É só de quem nasce o "pensando…": o PC lê a frase uma vez e diz quem responde
+  function chatPara() { return elNaTela() ? 'elia' : chatDe(chatFalando()); }
   function chatFalando() { return chatLista().filter(function (m) { return m.de && m.de !== 'dono' && (m.pensando || cvDia(m.em) === cvDia()); }).pop(); }   // (o balão ainda sem dono não é ninguém falando)
   function chatLista() {   // as duas fontes, pela hora (o "pensando…" de quem ainda não respondeu fica no fim)
     var L = (S.chat || []).concat(chatMesa() && typeof TV_MSG === 'object' ? TV_MSG.filter(function (m) { return m.de === 'claude' && m.sessao === 'CLAUDINHO'; }) : []);   // da sala, só o que o Claudinho diz (a fala que o PC lhe passa é a sua, já aqui)
@@ -106,7 +109,7 @@
     // acompanha pedido nenhum. Falar de verdade é só na tela dele (a vez) — e na visita a barra que se vê e se usa é a da casa.
     var rep = !!CANAL.comodo;
     var nasce = !CHAT;
-    if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+    if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: function () { return elNaTela() ? 'Fale com a Elia…' : 'Chame pelo nome…'; }, vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
@@ -159,7 +162,7 @@
     var k = m.de + '|' + (m.em || '') + '|' + m.texto, st = CHAT_VIU[k];
     if (st === 'saiu' || !(Date.parse(m.em) >= CHAT_DESDE - 5000)) { chatPerto(null); return true; }
     var nova = !st; CHAT_VIU[k] = 'na';
-    if (nova && document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), m.texto, function () { if (CHAT) CHAT.abre(true); });   // o app no fundo
+    if (nova && document.hidden && typeof avisoSistema === 'function') avisoSistema(chatQuem(m), cvFrase(m), function () { if (CHAT) CHAT.abre(true); });   // o app no fundo
     if (S.view === 'mesa' && CHAT_ROBOS.indexOf(m.de) >= 0) { if (nova) msFala(m); return true; }   // na Stella: quem fala cresce (a fala fica no cartão)
     if ((S.view === 'mesa' || S.view === 'argus') && m.de === 'claude' && typeof reuFala === 'function' && reuFala(m.sessao, m.texto)) return true;   // a câmera / o olho dela
     var p = chatPonteiro(m); if (p) { chatPerto(m, p); return true; }
@@ -187,7 +190,7 @@
     var para = rb ? chatDe(rb) : chatPara();   // a fala arrastada: só o dono dela responde (a citação vai no pedido: o PC sabe pelo gesto)
     bfAbre();   // o toque de Enviar abre o tocador (o aparelho só toca som depois de um toque)
     if (typeof tvRonda === 'function') tvRonda();   // a sala do corpo ainda vive? (uma leitura: se acabou, abre outra antes de ele precisar das mãos)
-    chatRobo(para, t, rb ? { de: rb.de, sessao: '', em: rb.em } : null, foto);
+    chatRobo(para, t, rb ? { de: rb.de, sessao: '', em: rb.em } : null, foto, para === 'elia' ? elResposta(t) : null);   // à Elia vai junto a aula de que se fala; a resposta à pergunta dela fica no caderno (elia.js)
     chatDesenha();
   }
   // CHAT_INDO (15/12, a foto dada como perdida): os pedidos que ESTE app está enviando agora (só na memória). A espera da resposta só
@@ -216,16 +219,16 @@
     if (p === (b.passo || '')) return false;
     b.passo = p; return true;
   }
-  function chatRobo(para, t, cit, foto) {   // cit = a citação (a fala arrastada); foto = a do chat
+  function chatRobo(para, t, cit, foto, aula) {   // cit = a citação (a fala arrastada); foto = a do chat; aula = a da Elia de que se fala ({id, trecho})
     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
     if (cit) eu.responde = cit;
     if (foto) eu.foto = chatMini(foto);   // a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
     L.push(eu);
-    var conversa = para === 'argus' || para === 'stella', ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
-    if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus e a Stella.'); }   // a 112b; a regra da NUVEM só aceita o Argus — a fala para a Stella vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê o nome e entrega a ela (20/12)
+    var conversa = CHAT_FALAM.indexOf(para) >= 0, ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
+    if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus, a Stella e a Elia.'); }   // a 112b; a fala para a Stella e para a Elia vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê e entrega a quem é (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
-    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, cit, meu, para).then(function (id) {
+    chatPede(t, S.view === 'mesa' ? 'mesa' : 'sala', foto, cit, meu, para, aula).then(function (id) {
       delete CHAT_INDO[meu];
       if (!id) return chatOuveRobo(ele, eu, meu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu, meu);
@@ -327,7 +330,7 @@
     // dele que esperava este pedido deixa de esperar; se era o da frente, o seguinte passa à frente (o passo e o "escrevendo" são dele)
     var chegou = function (x) {
       var res = { de: x.de, texto: String(x.texto), em: new Date(Date.now() + (eu.ja || []).length).toISOString() };
-      ['erro', 'falas', 'lingua', 'arquivo', 'aula'].forEach(function (k) { if (x[k]) res[k] = x[k]; });
+      ['erro', 'falas', 'lingua', 'arquivo', 'aula', 'versiculo', 'el'].forEach(function (k) { if (x[k]) res[k] = x[k]; });
       (S.chat = S.chat || []).push(res);
       [ele].concat(tb).forEach(function (b) { if (b.de === x.de) sai(b); });
       tb = tb.filter(function (b) { return b.de !== x.de; });
@@ -347,11 +350,11 @@
     // `de`/`texto` = quem respondeu; `mais` = quem mais respondeu, na ordem. Cada fala aparece UMA vez, quando chega (eu.ja = de quem já veio)
     var entrega = function (r) {
       // o arquivo que ela mandou (o PC subiu: ponte_stella.arquivo_da_fala): {cam, tipo, nome, tam, seg} — o balão o mostra conforme o tipo (conversa.js cvArq)
-      var um = { de: CHAT_VOZES.indexOf(r.de) >= 0 ? r.de : para || chatDe(), texto: r.texto || '…' }, qa = r.arquivo;
+      var um = { de: CHAT_VOZES.indexOf(r.de) >= 0 ? r.de : para || chatDe(), texto: r.texto || (r.versiculo ? '' : '…') }, qa = r.arquivo;
       if (qa && /^stellaFotos\/r-[a-z0-9][a-z0-9-]{3,60}\.[a-z0-9]{2,5}$/.test(qa.cam || '') && ['imagem', 'video', 'doc'].indexOf(qa.tipo) >= 0) um.arquivo = { cam: qa.cam, tipo: qa.tipo, nome: String(qa.nome || '').slice(0, 80), tam: +qa.tam || 0, seg: +qa.seg || 0 };
       if (r.aula && Array.isArray(r.aula.jeitos) && Array.isArray(r.aula.respostas)) um.aula = r.aula;   // a aula que a Stella preparou: o cartão no balão dela (o rascunho mora no PC; r.aula.id = o nome dele)
       if (r.lingua) um.lingua = r.lingua;
-      var F = [comVoz(um, r.falas)].concat((Array.isArray(r.mais) ? r.mais : []).filter(function (x) { return x && CHAT_VOZES.indexOf(x.de) >= 0 && x.texto; }).map(function (x) { return comVoz({ de: x.de, texto: x.texto }, x.falas); }));
+      var F = [traz(um, r)].concat((Array.isArray(r.mais) ? r.mais : []).filter(function (x) { return x && CHAT_VOZES.indexOf(x.de) >= 0 && (x.texto || x.versiculo); }).map(function (x) { return traz({ de: x.de, texto: x.texto || '' }, x); }));
       if (!visto) passa(r.de);   // o PC não chegou a dizer quem responde: o balão que esperava é dele
       F.slice((eu.ja || []).length).forEach(function (x) {
         var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]);
@@ -359,7 +362,12 @@
       });
       saveSoon(); chatDesenha();
     };
-    var comVoz = function (m, falas) { if (Array.isArray(falas) && falas.length) m.falas = falas; return m; };   // as etiquetas das frases no banco: o texto aparece JÁ, a voz chega depois
+    var traz = function (m, x) {   // o que a fala de cada um traz além do texto: as etiquetas das frases no banco (o texto aparece JÁ, a voz chega depois), o versículo da Elia ({r: o endereço, t: o texto}) e a pergunta dela que continua no ar ({id, trecho})
+      if (Array.isArray(x.falas) && x.falas.length) m.falas = x.falas;
+      if (x.versiculo && x.versiculo.r && x.versiculo.t) m.versiculo = { r: String(x.versiculo.r).slice(0, 60), t: String(x.versiculo.t).slice(0, 2000), de: String(x.versiculo.de || '').slice(0, 40) };   // de = a tradução, quando não é a Bíblia Livre (a fala em espanhol)
+      if (x.el && x.el.id && elDeNovo(x.el.id, eu.texto)) m.el = { id: x.el.id, trecho: String(x.el.trecho || '').slice(0, 60) };
+      return m;
+    };
     if (erro) return fim(erro);
     pedidoEspera(id, function (p) {
       var f = p.f, est = p.est;
@@ -412,7 +420,7 @@
     }).then(function (r) { return !!(r && r.ok); }, function () { return false; });
   }
   function chatNovoId() { return 'conv' + Date.now() + Math.floor(Math.random() * 1e6); }   // o nome do pedido nasce no celular (fica guardado na fala antes de enviar)
-  function chatPede(t, lugar, foto, cit, id, com) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo); foto = a do chat (vai junto); cit = a fala citada; id = o nome já guardado na fala; com = QUEM ESTAVA FALANDO na tela (chatDe) — quem a frase chama, quem diz é o Intelecto no PC; com a citação (a fala arrastada), só ele responde
+  function chatPede(t, lugar, foto, cit, id, com, aula) {   // o pedido de conversa (a mesma caixa de pedidos da Stella; a regra da NUVEM confere tudo); foto = a do chat (vai junto); cit = a fala citada; id = o nome já guardado na fala; com = QUEM ESTAVA FALANDO na tela (chatDe) — quem a frase chama, quem diz é o Intelecto no PC; com a citação (a fala arrastada), só ele responde; aula = a da Elia de que se fala
     if (!S.nuvem || !S.nuvem.rt || typeof nvToken !== 'function') return Promise.resolve(null);
     id = id || chatNovoId();
     var f = { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'conversa' }, ordem: { stringValue: 'conversa no escritório' },
@@ -422,6 +430,7 @@
     if (/^[A-Za-z_]+(\/[A-Za-z0-9_+-]+){0,2}$/.test(fz) && fz.length <= 40) f.dados.mapValue.fields.fuso = { stringValue: fz };
     // A CITAÇÃO CHEGA À STELLA (dono 14/12 09:12): a hora da fala dele que o dono arrastou para responder — o veredito vai a ELA, não à última
     if (com) f.dados.mapValue.fields.com = { stringValue: com };
+    if (aula) { f.dados.mapValue.fields.aula = { stringValue: aula.id }; f.dados.mapValue.fields.trecho = { stringValue: aula.trecho }; }
     if (cit && cit.de === (com || 'argus') && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(cit.em || '') && cit.em.length <= 30) f.dados.mapValue.fields.responde = { stringValue: cit.em };
     var tok = null, cam = 'stellaFotos/' + id + '.jpg';   // a foto mora com o nome do pedido: quem atende o pedido acha a foto dele
     return nvToken().then(function (tk) { tok = tk; return foto ? chatSobe(cam, foto.url, tk).then(function () { f.dados.mapValue.fields.foto = { stringValue: cam }; }) : null; }).then(function () { return stellaPede(id, f, tok); })
