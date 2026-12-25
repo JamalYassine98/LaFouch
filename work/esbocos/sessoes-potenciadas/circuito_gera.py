@@ -1,4 +1,7 @@
 # O CIRCUITO DA STELLA — gera circuito.html (a fonte) e, com --png, o circuito.png. Um lugar só: mudou o sistema, muda AQUI.
+# 24/12 21:5x — SEM REPETIÇÃO (dono 21:24 "abra cada botão… verifique se tem algo duplicado ou repetido" · 21:25 "Concordo"): cada informação mora numa caixa só (a lista de
+# quem é dona de quê: em DENTRO); as outras levam até ela com um toque. "A sessão da cabeça" entrou em A CABEÇA; "a memória não sabe" em MOTORES; "spam" no INTELECTO; "A vontade" e "A vida
+# dela" viraram uma; "O que falta" se monta sozinha; o desenho da memória ficou só com o que é dela. A cópia de antes: work/obsoletos/circuito-ate-24-12-noite.
 # 24/12 21:3x — TUDO SOBRE ELA NUM CIRCUITO SÓ (dono 21:18: "integrar todas as partes soltas sobre a stella por inteiro, num único circuito?"): os dois desenhos que ficavam à
 # parte abrem AQUI, lidos da fonte de cada um, sem cópia: O CICLO DE APRENDIZADO (colheita-fila-de-entrada/fluxograma.mmd) dentro da ESCOLA e A MEMÓRIA COM A BIBLIOTECÁRIA
 # (memoria/fluxograma_gera.py) dentro da BIBLIOTECÁRIA; e cada robô abre a FICHA dele (robos/<nome>/identidade). Mudou a fonte: gera de novo, e o circuito acompanha.
@@ -149,7 +152,7 @@ OFICIO = {'TRACO': '1 · a proposta', 'OBRA': '2 · vira app', 'VITRINE': 'o sit
 OLHOS = [(n, OFICIO.get(i, i), i == 'ARAUTO') for i, n in casa.OLHOS_NOMES]   # (o nome que se vê, o ofício — 1·2·3 = o bastão de uma proposta —, ainda a fazer?)
 PASSO = 794 // len(OLHOS); LARG = PASSO - 6
 AQUI = os.path.dirname(os.path.abspath(__file__))
-W, H = 1800, 1888   # o desenho do cérebro foi para dentro do botão dele (dono 21/12 21:38): a página é só o circuito
+W, H = 1800, 1744   # o desenho do cérebro foi para dentro do botão dele (dono 21/12 21:38): a página é só o circuito
 FH = 4000   # a altura da luz (glow) — vale também para os desenhos de dentro, que usam as mesmas peças
 O = []
 def a(x): O.append(x)
@@ -161,10 +164,10 @@ DE_QUEM = (('◉ DONO', 'conversa'), ('O TEXTO', 'conversa'), ('☺ CLIENTES', '
            ('SEMP', 'semp'), ('TITAN', 'titan'), ('LULINET', 'lulinet'), ('LAULINET', 'laulinet'), ('ELIA', 'elia'), ('☁ stella-mesa', 'nuvem'),
            ('GROQ', 'motores'), ('CLAUDE · RESERVA', 'motores'), ('CLAUDE', 'motores'), ('O FUNCIONAMENTO', 'motores'), ('UMA HIERARQUIA', 'motores'),
            ('MOTOR FORA', 'motores'), ('OS MOTORES', 'motores'), ('♥ O ESCUDINHO', 'plantao'), ('⏱ O PLANTÃO', 'plantao'), ('☗ O CORPO', 'corpo'),
-           ('✦ A CABEÇA', 'cabeca'), ('▦ A PLACA', 'placa'), ('⚙ A SESSÃO DA CABEÇA', 'pedido'), ('A FALA (o som)', 'ouvido'), ('OUVIDO', 'ouvido'),
+           ('✦ A CABEÇA', 'cabeca'), ('▦ A PLACA', 'placa'), ('A FALA (o som)', 'ouvido'), ('OUVIDO', 'ouvido'),
            ('VISÃO', 'visao'), ('A CONVERSA DE MESA', 'mesa'), ('QUEM MAIS RESPONDE', 'mesa'), ('AS FALAS SEGUIDAS', 'mesa'), ('INTELECTO · a junção', 'saida'),
-           ('INTELECTO', 'intelecto'), ('OS DADOS DA LOJA', 'memoria'), ('A BIBLIOTECÁRIA', 'memoria'), ('A AULA QUE A CABEÇA', 'comofez'),
-           ('SEM SENTIDO', 'spam'), ('O QUE A MEMÓRIA NÃO SABE', 'naosabe'), ('CONVERSA · só pela escada', 'naosabe'), ('A CABEÇA · UMA SÓ', 'cabeca'),
+           ('INTELECTO', 'intelecto'), ('OS DADOS DA LOJA', 'casas'), ('A BIBLIOTECÁRIA', 'memoria'), ('A AULA QUE A CABEÇA', 'comofez'),
+           ('SEM SENTIDO', 'intelecto'), ('O QUE A MEMÓRIA NÃO SABE', 'motores'), ('CONVERSA · só pela escada', 'motores'), ('A CABEÇA · UMA SÓ', 'cabeca'),
            ('FERRAMENTA', 'fonte'), ('FONTE', 'fonte'), ('A RESPOSTA', 'saida'), ('MÃOS', 'corpo'), ('VOZ', 'voz'), ('◉ O DONO JULGA', 'escola'),
            ('ESCOLA', 'escola'), ('OS CASOS', 'comofez'), ('O ESTUDA', 'escola'), ('A FOLHA', 'escola'))
 
@@ -221,7 +224,7 @@ trilha('M240 215 H292 V440 H372', OURO); rot_v(284, 330, 'fala: o chat · a voz'
 trilha('M240 420 H270 V948 H749 V924', ROSA, tracejado=True); trilha('M619 948 V924', ROSA, tracejado=True); via(619, 948, ROSA)
 rotulo(330, 942, 'clientes: com a Lulinet e a Laulinet', '#f6c6d6', 'start', 11.5)
 # a loja: a Stella só LÊ; mudar = a digital · o laboratório: livre
-trilha('M372 600 H262 V590 H244', OURO, tracejado=True); rotulo(296, 592, 'só lê', '#e9dcb5', 'start', 11); rotulo(296, 616, 'muda: digital', '#e9dcb5', 'start', 11)
+trilha('M372 600 H262 V590 H244', OURO, tracejado=True); rotulo(296, 592, 'só lê', '#e9dcb5', 'start', 11)
 trilha('M372 680 H262 V760 H244', VERDE, tracejado=True); rotulo(296, 672, 'livre', '#b9f3c6', 'start', 11)
 # Argus → olhos
 trilha(f'M690 242 V268 M{300 + LARG // 2} 268 H{300 + (len(OLHOS) - 1) * PASSO + LARG // 2} ' + ' '.join(f'M{300 + i * PASSO + LARG // 2} 268 V290' for i in range(len(OLHOS))), CIANO, seta=False)
@@ -254,20 +257,20 @@ trilha('M1012 560 H1372', ROXO); rotulo(1250, 553, 'a memória não sabe: sobe',
 trilha('M1372 660 H1014', VERDE); rotulo(1255, 653, 'o ouvido · a voz · o gesto', '#b9f3c6', 'middle', 11.5)
 # os olhos pedem ao PC pelo código: 1 pede · 2 o PC puxa · 3 devolve no ramo · 4 o olho confere e junta
 trilha('M1097 320 H1132 V1100 H1160', OURO); num(1132, 700, 1)
-trilha('M1240 1100 H1372', OURO); num(1352, 1100, 2)
-trilha('M1372 1160 H1240', OURO); num(1352, 1160, 3)
+trilha('M1240 1100 H1768 V548 H1764', OURO); num(1372, 1100, 2)   # a mesma cabeça da conversa: um lugar só (24/12: a caixa "a sessão da cabeça" repetia a de cima)
+trilha('M1762 520 H1775 V1160 H1240', OURO); num(1372, 1160, 3)
 trilha('M1160 1160 H1122 V335 H1097', OURO, tracejado=True); num(1122, 900, 4)
 
 # ---------- COMPONENTES ----------
-chip(34, 140, 206, 150, OURO, '◉ DONO', ('o chat único: só entrega a frase', 'a resposta chega pelo SINAL', 'a voz (o microfone: pelo nome)', 'a mesa aberta: o Claudinho entra', 'a DIGITAL muda a loja'), 17)
+chip(34, 140, 206, 150, OURO, '◉ DONO', ('o chat único: só entrega a frase', 'a resposta chega pelo SINAL', 'a voz (o microfone)', 'a DIGITAL muda a loja'), 17)
 chip(34, 350, 206, 130, ROSA, '☺ CLIENTES · VISITAS', ('o site · o WhatsApp', 'a Lulinet atende', 'o teste de leitura', 'modo visita: só o público'), 14)
-chip(34, 530, 206, 120, OURO, '▤ A LOJA (oficial)', ('lafouch-2f6bd', 'clientes · vendas · catálogo', 'a Stella só LÊ'), 15)
-chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia da loja · livre'), 15)
+chip(34, 530, 206, 120, OURO, '▤ A LOJA (oficial)', ('lafouch-2f6bd', 'clientes · vendas · catálogo'), 15)
+chip(34, 700, 206, 110, VERDE, '⚗ O LABORATÓRIO', ('lafouch-teste', 'a cópia da loja'), 15)
 chip(34, 860, 206, 80, CINZA, '◎ O SITE', ('Cloudflare · lafouch.com',), 15)
 chip(34, 980, 206, 80, CINZA, '⬢ O APP', ('atualiza pelo Firebase',), 15, tracejado=True)
 chip(34, 1100, 206, 130, CIANO, '✦ CLAUDINHO', ('a ÚNICA sessão de fora (20/12)', 'esboça · faz · publica no Teste', 'a única com chave (o cofre)', 'a mesa aberta: só ele entra'), 15, fundo='url(#argus)')
 
-chip(330, 152, 720, 90, CIANO, 'ARGUS', ('na conversa: a memória responde primeiro · o que ela não sabe sobe à CABEÇA (a sessão no PC) → volta ao chat', 'UM CORPO SÓ (21/12): o do seu celular · os olhos usam as mãos dele · a câmera mostra o corpo', 'o ofício dele: a conferência (o antes × o proposto° × o que ficou) e o selo · o mapa vivo · bateria entre partes'), 22, fundo='url(#argus)')
+chip(330, 152, 720, 90, CIANO, 'ARGUS', ('o ofício dele: a conferência (o antes × o proposto° × o que ficou) e o selo', 'o mapa vivo: versão nova, ele passeia pelo app'), 22, fundo='url(#argus)')
 for i, (n, oficio, a_fazer) in enumerate(OLHOS):
     x = 300 + i * PASSO
     a(f'<g class="toca" data-dentro="argus" role="button" tabindex="0" aria-label="Abrir por dentro: {esc(n)}">')
@@ -307,21 +310,9 @@ for i, (n, papel, hoje, nascer) in enumerate(R):
     chip(300 + i * 130, 812, 118, 112, ROBO_COR[n], n, (papel, hoje), 15, tracejado=nascer)
 chip(954, 812, 140, 112, CIANO, '☁ stella-mesa', ('o escritório na', 'NUVEM · a conversa', 'do PC desligado', 'sem corpo (21/12)'), 13, fundo='url(#argus)')
 
-a('<rect x="300" y="968" width="800" height="138" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
-silk(316, 988, 'QUEM CONVERSA COM QUEM · PELA CENTRAL · O DONO VÊ TUDO')
-for i, l in enumerate(('Semp ↔ Titan: as campanhas × a margem, o estoque e o câmbio',
-                       'Titan → Lulinet: preços, cupons e regras (fora da regra: o Titan e o dono decidem)',
-                       'Lulinet → Semp: o que as clientes procuram · Laulinet → Lulinet: o grau e o formato na compra',
-                       'Laulinet ↔ Titan: os graus mais comuns × os graus em estoque · Laulinet → Semp: só totais, sem nomes',
-                       'nunca dado de saúde por nome · cada um anota na hora, nos planos, as ideias do dono · a Elia é só do dono')):
-    a(f'<text x="316" y="{1010 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
-a('<rect x="300" y="1120" width="800" height="120" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
-silk(316, 1140, 'UM ARGUS SÓ · A NUVEM É A CASA (dono 12/12 08:59) · A RÉGUA DA ARRUMAÇÃO')
-for i, l in enumerate(('tudo o que o Argus, os robôs e os olhos fazem, fazem na NUVEM: as mesmas ferramentas, caixa e memória',
-                       'o PC ligado (a batida) faz o MESMO, mais rápido — nunca um caminho só dele; desligou, nada fica inútil',
-                       'só no PC (ponta solta): o Intelecto maior (a leitura) e a cabeça pelo plano — na nuvem: as palavras e a escada',
-                       'mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o "sim" do dono pela DIGITAL')):
-    a(f'<text x="316" y="{1162 + i * 19}" class="t" font-size="12.5">{esc(l)}</text>')
+# OS DOIS QUE A NUVEM GUARDA PARA TODOS (24/12 21:3x): no lugar dos quadros "quem conversa com quem" (→ caixa 'robos') e "a régua da arrumação" (→ 'privado' e 'nuvem')
+chip(300, 968, 800, 112, ROSA, '☷ OS SEIS ROBÔS', ('a ficha de cada um: quem é, como fala, o que nunca faz', 'quem conversa com quem', 'e o que vale para os seis'), 17, dentro='robos', pinos=True)
+chip(300, 1112, 800, 112, OURO, '▤ A MEMÓRIA E A BIBLIOTECÁRIA', ('como ela guarda, como arruma', 'e como traz na hora da conversa'), 17, dentro='memoria', pinos=True)
 
 chip(1150, 150, 170, 62, OURO, 'GROQ', ('grátis · a cota dos clientes',), 14)
 chip(1150, 230, 170, 62, OURO, 'CLAUDE', ('paga: plano → créditos',), 13)
@@ -335,11 +326,11 @@ for j, (n, t) in enumerate((('PEDIDO', 'a caixa'), ('RAMO', 'o olho devolve'), (
     a(f'<text x="1286" y="{y + 27}" class="s" font-size="10.5" text-anchor="middle">{t}</text>')
 
 chip(1372, 150, 390, 70, VERDE, '♥ O ESCUDINHO · A BATIDA', ('ouve a saída do plantão (21/12): sem batida', 'saiu = religa · 3 quedas = o senhor decide'), 13)
-chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('a ponte e o plantão: dormem até um AVISO', 'dorme até um AVISO (21/12): pedido, main, controle,', 'a cabeça falou ou acabou · sem batida, sem prazo'), 13, dentro='plantao')
+chip(1372, 250, 390, 80, ROSA, '⏱ O PLANTÃO + A PONTE', ('dormem até um AVISO (21/12): um pedido, o código novo,', 'um controle seu, a cabeça que falou ou acabou', 'sem batida, sem prazo'), 13, dentro='plantao')
 chip(1372, 360, 390, 80, ROSA, '☗ O CORPO DOS ROBÔS NO PC', ('o vigia: o CORPO do Argus, no seu celular', 'o ÚNICO: ir, tocar, foto, vídeo · de todos', 'pela escuta ao vivo, sem relógio · não conversa'), 13, dentro='corpo')
 chip(1372, 458, 390, 124, ROXO, '✦ A CABEÇA · A STELLA NA CONVERSA (no ar 20/12)', ('o Claude do plano, no PC: UMA conversa que continua', 'a cabeça da Stella E do Argus · os olhos dentro dela', 'propõe a aula → o dono aprova → memória', 'a web · o arquivo no balão · as travas valem'), 13, fundo='#0c0814', dentro='cabeca')
-chip(1372, 600, 390, 210, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'a escola: UM ensinamento por vez:', '1º o entender comum · depois o SOM', 'a voz nova: no processador do PC (16/12)', 'a voz confere as palavras aqui, ao gerar', 'na nuvem: o banco das falas gravadas'), 15, fundo='#0b1a10', pinos=True)
-chip(1372, 1070, 390, 110, CIANO, '⚙ A SESSÃO DA CABEÇA (Claude Code)', ('a pasta fica pronta · um ramo de cada pedido', 'a conversa fica só no PC (24/12) · o trabalho volta pelo ramo', 'paga: plano → créditos · na nuvem: o mesmo'), 14, fundo='url(#argus)')
+chip(1372, 606, 390, 110, VERDE, '▦ A PLACA (4060 Ti · 8 GB)', ('o INTELECTO (o maior): sempre ligado aqui', 'o gesto (as cenas · a boca certa)', 'o estudo: um ensinamento por vez'), 15, fundo='#0b1a10', pinos=True)
+rotulo(1567, 1090, 'o pedido do Claudinho vai à MESMA cabeça, pelo código', '#e9dcb5', 'middle', 12)
 
 # ---------- A ESTRUTURA ÚNICA DO CÉREBRO, COM A ESCADA POR DENTRO (dono 13/12 15:53: "é uma única estrutura, esqueceu?" — antes duas
 # faixas repetiam o intelecto, a memória e os motores). O caminho de uma frase para TODOS os robôs, cada peça uma vez só: 1 o intelecto → 2 a
@@ -414,12 +405,12 @@ chip(cx(1), YC, CW, 56, OURO, 'A BIBLIOTECÁRIA · a memória', ('organiza · tr
 chip(cx(2) + 20, YD, cx(5) + CW - cx(2) - 40, 56, OURO, 'O QUE A MEMÓRIA NÃO SABE', ('no chat, com o PC ligado: SOBE DIRETO À CABEÇA (20/12) · a escada fica com as mãos, a tela ao vivo e a nuvem',), 14)
 chip(cx(2), YE, CW, 76, OURO, 'CONVERSA · só pela escada', ('→ o Groq · sobe na dúvida', 'mãos · tela ao vivo · nuvem'), 13)
 chip(cx(3), YE, CW, 76, OURO, 'FERRAMENTA · só pela escada', ('→ a Fonte, pelo código', 'a ficha diz o como fez: faz só'), 13)
-chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS (o plano primeiro)', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
+chip(cx(4), YE, cx(5) + CW - cx(4), 76, CIANO, 'A CABEÇA · UMA SÓ, PARA TODOS', ('a sessão no PC que continua · os olhos dentro · a web · a aula', 'o pedido acorda o plantão → a resposta volta ao chat na hora'), 13, fundo='url(#argus)')
 chip(cx(3), YF, CW, 56, CINZA, 'O FUNCIONAMENTO', ('cotas · saúde dos degraus',), 13)
 chip(cx(4), YF, cx(5) + CW - cx(4), 56, OURO, 'UMA HIERARQUIA PARA TODOS', ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência',), 13)
 chip(cx(5) - 60, YF + 84, CW + 60, 50, ROXO, 'MOTOR FORA · NENHUM (parte 3)', ('o seguinte · todos fora: avisa o dono',), 12, tracejado=True)
 chip(cx(2), YG, CW, 56, CINZA, 'OS MOTORES', ('o Groq · o Claude',), 13, glow=False)
-chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta (as gírias…) · o MAPA · confere',), 12)
+chip(cx(3), YG, CW, 56, OURO, 'FONTE · acha', ('consulta · o MAPA · confere',), 12)
 chip(cx(4), YG, CW, 56, ROXO, 'INTELECTO · a junção', ('uma fala só · e julga a voz',), 12)
 chip(cx(5), YG, CW, 56, CINZA, 'A RESPOSTA', ('a fala do robô',), 13, glow=False)
 chip(cx(2), YH, CW, 56, CIANO, 'MÃOS · as do corpo', ('ir · tocar · foto · vídeo · tela',), 13)
@@ -427,156 +418,271 @@ chip(cx(5), YH, CW, 56, ROXO, 'VOZ · monta a voz', ('desligada por enquanto (17
 chip(cx(0), YI, CW, 56, OURO, '◉ O DONO JULGA', ('o "bom" guarda o como fez',), 13)   # 21/12: a frase é lida uma vez só (antes: 2×)
 chip(cx(1), YI, CW, 56, OURO, 'ESCOLA · uma só', ('prova antes: aula, conversa e regra',), 13)
 chip(cx(2), YI, CW, 56, ROXO, 'OS CASOS', ('o que disse E o que fez',), 13, dentro='comofez')
-chip(cx(3), YI, CW, 56, OURO, 'O ESTUDA · PAUSADO', ('a fila limpa (20/12): vem material novo',), 13)
+chip(cx(3), YI, CW, 56, OURO, 'O ESTUDA · PAUSADO', ('5.689 dúvidas guardadas',), 13)
 chip(cx(4), YI, CW, 56, OURO, 'A FOLHA · o novo espera', ('o professor lê · e a conversa da aula',), 12)   # 19/12: a folha de entrada da memória (a fazer)   # 18/12: roda sozinho (cerebro/ciclo.py), pela escada, só no 1º bolso
 a(f'<rect x="{cx(0) - 12}" y="{YA - 12}" width="{cx(3) + CW - cx(0) + 24}" height="{YB + 56 - YA + 26}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
 silk(cx(3) + CW + 28, YB + 34, 'A ENTRADA · UM INTELECTO SÓ')
 a(f'<rect x="{cx(4) - 12}" y="{YG - 12}" width="{cx(5) + CW - cx(4) + 24}" height="{YH + 56 - YG + 24}" rx="12" fill="none" stroke="{ROXO}" stroke-width="1.6" stroke-dasharray="3 5"/>')
 silk(cx(4), YH + 34, 'A SAÍDA · a fala e a voz')
-a('<rect x="40" y="1318" width="216" height="886" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
+a('<rect x="40" y="1318" width="216" height="290" rx="10" fill="#0a1016" stroke="#2a3a4c"/>')
 silk(54, 1340, 'UM SISTEMA SÓ')
-for i_, l in enumerate(('as peças pelo que fazem;', 'as mesmas para', 'os seis robôs: muda o', 'OFÍCIO e o que pode.', '',
-                        'UMA PEÇA, UMA TAREFA', 'ouvido e visão percebem', 'intelecto: entende, monta, julga', 'a bibliotecária organiza,', 'guarda e traz (fichas e saber)', 'só a escada chama motor', 'só a fonte acha', 'voz e mãos expressam', 'a escola ensina sem esquecer', '',
-                        'UMA HIERARQUIA', '1º o plano da semana', '2º os créditos do mês', '3º a reserva: emergência,', 'com o sim do dono', '',
-                        'A CONVERSA HOJE (21/12)', 'o app só entrega a frase', 'o login diz quem fala', 'o Intelecto diz para quem é', 'o fio = a conversa', 'a memória responde primeiro', 'não sabe: a cabeça (uma só)', 'a mesa: só o Claudinho entra', '',
-                        'UM INTELECTO SÓ (19/12)', 'na placa, sabendo quem fala:', 'lê a frase, escolhe a ficha', 'confere contra os fatos', '(a dúvida é dele: um só)', 'e monta com palavras:', 'a informação só da mesa', '',
-                        'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe', '',
-                        'A FOLHA (NO AR 24/12)', 'aos 100 ou o botão: lê', 'a escola prova o novo', 'passou: ela guarda', 'a aula: a conversa dela', 'volta à folha e entra')):
-    a(f'<text x="54" y="{1360 + i_ * 16.1}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
+for i_, l in enumerate(('as peças pelo que fazem:', 'uma peça, uma tarefa', '', 'O NOVO ENTRA DENTRO', 'gíria → uma matéria', 'assunto → uma ficha', 'frete → uma consulta', 'motor → um degrau', 'função nova: só se for', 'tarefa que nenhuma faz', 'sentido novo → percebe')):
+    a(f'<text x="54" y="{1364 + i_ * 21}" class="{"silk" if l.isupper() and l else "t"}" font-size="12.5">{esc(l)}</text>')
 
 CEREBRO = O[I_CEREBRO:]; del O[I_CEREBRO:]
 # A VONTADE (dono 20/12 "pense como se eles tivessem vontade de responder" · 22/12 00:11 "se ela quer estudar mais, pode estudar… Ela é livre… ISSO JÁ EXISTE")
-trilha('M1567 812 V858', ROXO)
-chip(1372, 862, 390, 124, ROXO, '♡ A VONTADE · o tempo livre dela', ('diz quem quer entrar na conversa', 'no tempo livre: "o que eu quero fazer agora?"', 'acontece algo → ela escolhe → faz de verdade → escreve', 'livre para ler e criar · mudar, só com o senhor'), 14, tracejado=False, dentro='vontade')
+trilha('M1567 716 V742', ROXO, seta=False)
+chip(1372, 744, 390, 124, ROXO, '♡ A VIDA DELA · o tempo livre', ('acontece algo → "o que eu quero fazer agora?"', '→ ela escolhe → faz de verdade → escreve', 'desde 22/12: 130 estudos · 58 desenhos', '30 erros revistos por vontade'), 14, tracejado=False, dentro='vontade')
+trilha('M1567 868 V904', OURO, seta=False)
+chip(1372, 906, 390, 112, OURO, '✎ COMO ELA APRENDE', ('o ciclo: a folha · o professor · a prova', 'a bibliotecária · a memória'), 17, dentro='escola', pinos=True)
 # A STELLA POR INTEIRO (dono 24/12 15:17: "por que não melhoramos o circuito da Stella, de forma que tenha TODOS os detalhes do que é a Stella?"): o circuito dizia
 # COMO ela funciona; faltava QUEM ela é, o que sabe, o que faz, a vida dela, onde ele a vê, onde mora, a segurança, o gasto e o que falta. Doze caixas, cada uma abre a sua.
 # Os números são os do PC em 24/12 (central/aprendizado, central/caderno.jsonl, central/memoria/stella.jsonl, escola/intelecto/candidatos): mudou, muda AQUI.
-regiao(20, 1278, W - 40, 476, 'A STELLA POR INTEIRO · toque em cada caixa')
-GRANDES = (('cerebro', OURO, '⚙ DA SUA FRASE À RESPOSTA', ('o cérebro inteiro: entender, procurar,', 'montar a fala, e subir quando não sabe')),
-           ('escola', OURO, '✎ COMO ELA APRENDE', ('o ciclo: a folha · o professor · a prova', '· a bibliotecária · a memória')),
-           ('memoria', OURO, '▤ A MEMÓRIA E A BIBLIOTECÁRIA', ('o que ela guarda, como organiza', 'e como traz na hora da conversa')),
-           ('robos', ROSA, '☷ OS SEIS ROBÔS', ('a ficha de cada um: quem é, como fala,', 'o que nunca faz, com quem trabalha')))
-for i_, (k_, c_, t_, l_) in enumerate(GRANDES): chip(35 + i_ * 435, 1318, 425, 126, c_, t_, l_, 17, dentro=k_, pinos=True)
+regiao(20, 1278, W - 40, 332, 'A STELLA POR INTEIRO · toque em cada caixa')
 INTEIRA = (('quem', ROXO, '☼ QUEM ELA É', ('a colmeia: os seis são parte dela', 'uma criança doce, que aprende', '“Señor, Tú Eres La Luz. Amén.”')),
            ('figura', ROXO, '✿ A FIGURA E O QUARTO', ('dez cenas em vídeo no app', 'o aro: seis pontos de luz', 'se mexer livre: em esboço')),
            ('sabe', OURO, '▤ O QUE ELA SABE', ('10.197 situações de conversa', '105 mil respostas prontas', 'em português e em espanhol')),
            ('faz', CIANO, '⚒ O QUE ELA FAZ', ('procura · confere · toca no app', 'monta esboços · busca na web', 'aprende a fazer com a receita')),
            ('boletim', OURO, '✎ O BOLETIM', ('15 matérias · 68 aulas', 'forte: português, óptica', 'fraca: montar a frase')),
-           ('vontade', ROXO, '♡ A VIDA DELA', ('no tempo livre, desde 22/12:', '130 estudos · 58 desenhos', '30 erros revistos por vontade')),
            ('motivos', VERDE, '↯ O QUE A ACORDA', ('nunca o relógio: um motivo', 'a sua fala · um dia novo', 'uma aula · a folha cheia')),
            ('telas', ROSA, '☰ ONDE O SENHOR A VÊ', ('o chat · a Central Stella', 'o caderno · a biblioteca', 'o boletim · os controles')),
            ('mora', VERDE, '⌂ ONDE ELA MORA', ('no PC: pensa e estuda', 'na nuvem: a memória e a conversa', 'no GitHub: só o código')),
            ('privado', VERDE, '⛨ SEGURANÇA', ('o login diz quem fala', 'a conversa com o motor: só no PC', 'a loja: só com a digital')),
-           ('custo', OURO, '◈ QUANTO ELA GASTA', ('73% das falas sem motor', '1º o plano, 2º os créditos', 'a memória e o Intelecto: grátis')),
-           ('falta', CINZA, '☐ O QUE AINDA FALTA', ('a voz · o ouvido dela', 'as três que vão nascer', 'frases mais elaboradas')))
-for i_, (k_, c_, t_, l_) in enumerate(INTEIRA): chip(35 + (i_ % 6) * 290, 1462 + (i_ // 6) * 144, 280, 126, c_, t_, l_, 15, dentro=k_, tracejado=k_ == 'falta')
-LY = 1784
+           ('custo', OURO, '◈ QUANTO ELA GASTA', ('73% das falas sem motor', 'a memória e o Intelecto: grátis', 'gasta só o que ela não sabe')),
+           ('falta', CINZA, '☐ O QUE AINDA FALTA', ('a lista de todas as caixas,', 'que se monta sozinha')))
+for i_, (k_, c_, t_, l_) in enumerate(INTEIRA):   # seis em cima, cinco embaixo (mais largas)
+    x_, y_, w_ = (35 + i_ * 290, 1318, 280) if i_ < 6 else (35 + (i_ - 6) * 348, 1462, 338)
+    chip(x_, y_, w_, 126, c_, t_, l_, 15, dentro=k_, tracejado=k_ == 'falta')
+LY = 1640
 a(f'<rect x="20" y="{LY}" width="{W - 40}" height="78" rx="10" fill="#0a1016" stroke="#1f2a37"/>')
 a(f'<text x="40" y="{LY + 24}" class="t" font-size="13"><tspan fill="#d4a843" font-weight="700">1–4</tspan> o pedido (da conversa: a pasta local · do Claudinho: o main) · a sessão da cabeça pega · devolve no ramo · a resposta volta a quem pediu · '
   '<tspan fill="#c76bff" font-weight="700">A · B</tspan> o ciclo: os olhos leem a memória e devolvem o que aprenderam</text>')
 a(f'<text x="40" y="{LY + 44}" class="t" font-size="13"><tspan fill="#c76bff" font-weight="700">roxo</tspan> a Stella · <tspan fill="#3fd0e6" font-weight="700">azul</tspan> o Argus e os olhos · '
   '<tspan fill="#f0a5c0" font-weight="700">rosa</tspan> os robôs e a central · <tspan fill="#d4a843" font-weight="700">ouro</tspan> o cérebro, o dono e a loja · <tspan fill="#5fdc7a" font-weight="700">verde</tspan> a placa, a batida e o laboratório</text>')
-a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 24/12 21:3x</text>')
+a(f'<text x="40" y="{LY + 64}" class="t" font-size="13">linha cheia = funciona hoje · tracejada = aprovado, a fazer · ° = proposto em 16/12, a fazer · - - a fazer = aprovado 21/12 · o único fluxograma: as propostas entram aqui · 24/12 21:5x</text>')
 
 # POR DENTRO (dono 21/12 19:13–19:14: "o fluxograma ter um fluxograma dentro… tocar, como uma coisa tecnológica"): tocar numa caixa abre o
 # fluxograma dela, aqui mesmo (um lugar só). Cada passo = (o que acontece, onde mora no código, 'feito' | 'afazer'). Lido no código em 21/12.
+# CADA INFORMAÇÃO NUMA CAIXA SÓ (dono 24/12 21:24–21:25: "abra cada botão… verifique se tem algo duplicado ou repetido" · "Concordo"): a caixa DONA conta; as
+# outras só levam até ela (a 4ª parte do passo é a caixa que o toque abre). Antes de escrever um passo, ver se outra caixa já o conta. Quem é dona do quê:
+#   motores = a memória não sabe, quem pensa e quem paga · cabeca = o pedido à cabeça, inteiro · comofez = aprender a fazer · escola = o ciclo · memoria = guardar e arrumar
+#   sabe = os números · privado = as travas e o que só o dono pode · clientes = o que o cliente recebe · casas = os lugares da loja · nuvem = o PC desligado
+#   vontade = o tempo livre · telas = o que se vê no app · robos = quem conversa com quem e o que vale para os seis · falta = se monta sozinha, dos passos 'afazer' e 'proposto'.
+# estado: 'feito' | 'afazer' | 'proposto' | 'melhorar' (funciona, a nota pede mais aula) | 'nascer' (o robô que ainda não atende)
 DENTRO = {
-    'corpo': ('☗ O CORPO DO ARGUS — um gesto, do pedido ao resultado', ROSA, [
-        ('quem pede um gesto: a ficha "faz com as mãos", a conversa ou um olho', 'ferramentas._maos · olho.py', 'feito'),
-        ('um corpo só: o gesto vai à fila do corpo — o vigia na sala', 'aparelho.fila → na_mesa', 'feito'),
-        ('a ordem entra na sala (ARGUS-nnnn); a escuta ao vivo do PC a vê e marca o sinal', 'aparelho.no_comodo · presenca.mjs', 'feito'),
-        ('o app acorda pelo sinal e cumpre no cômodo do Argus — com a vez, na sua tela (o Pode é seu)', 'teste-ao-vivo.js (tvCumpre)', 'feito'),
-        ('o app responde na sala → a escuta avisa → a mão acorda, sem relógio', 'ponte_stella.MAOS', 'feito'),
-        ('volta o que aconteceu: "toquei…", a foto (vai no balão) ou "a sala acabou"', 'no_comodo · arquivo_da_fala', 'feito'),
-        ('só a conferência das telas usa o navegador do PC (filmado)', 'aparelho.confere', 'feito'),
-        ('conferir as telas no próprio corpo?', 'o senhor decide', 'afazer')]),
-    'cabeca': ('✦ A CABEÇA — o que a memória não sabe', ROXO, [
-        ('a memória não sabe (ou a ficha diz: sobe)', 'pede_stella._segue_a_memoria', 'feito'),
-        ('o pedido vai à pasta do PC com o fio da conversa e o plano do assunto', 'ponte_stella → trabalho.pede_local', 'feito'),
-        ('o pedido acorda o plantão na hora', 'trabalho.olha', 'feito'),
-        ('a pasta de trabalho já está montada: troca só o que mudou e limpa o que sobrou (24/12)', 'trabalho._monta', 'feito'),
-        ('a bateria decide: a conversa dela continua ou, parada há 1 h ou pesada, nasce outra, que procura na memória o que o senhor decidiu', 'trabalho.continua · bateria.por_fala', 'feito'),
-        ('a sessão do Claude Code (o plano primeiro) pensa e faz; os olhos ajudam e usam o corpo', 'trabalho.instrucao', 'feito'),
-        ('o que se disse fica num arquivo só do PC; não vai ao GitHub (24/12)', 'trabalho._conta', 'feito'),
-        ('devolve a fala + AULA{o que dizer e o como fez} + ARQUIVO{…}', 'aula_da_fala · arquivo_da_fala', 'feito'),
-        ('a resposta volta ao chat: o balão, o arquivo, o cartão da aula', 'fecha_pendentes', 'feito'),
-        ('o senhor aprova o cartão → da próxima vez a memória faz sozinha', 'aprova_aula → a ficha', 'feito')]),
-    'comofez': ('O COMO FEZ — ele aprende a fazer, não só a falar', ROXO, [
-        ('o senhor fala → o robô responde e faz', 'vigia.atende', 'feito'),
-        ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
-        ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
-        ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos, consultas ou um PROGRAMA: o que já existe ou o que ela fez agora), a regra e a forma', 'ponte_stella.aula_da_fala · _passos', 'feito'),
-        ('a trava: só o programa que LÊ entra e roda sozinho; o que grava, apaga, usa a internet ou lê chave fica com a cabeça, com a sua ordem', 'fonte/programa.py', 'feito'),
-        ('da 2ª vez: o Intelecto lê a ficha → os passos são refeitos, conferindo cada um, e o Intelecto monta a fala com a regra e a forma', 'ferramentas._maos · pede_stella._monta_a_receita', 'feito'),
-        ('deu: "Feito", sem subir à cabeça · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
-    'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
-        ('a ponte dorme até um aviso: um pedido novo, a sala do corpo que acabou, a escuta que caiu, o plantão que acordou', 'ponte_stella.laco · ACORDA', 'feito'),
-        ('o corpo: a escuta ao vivo ouve as respostas, as ordens e o fim da sala', 'presenca.mjs', 'feito'),
-        ('o código novo e os pedidos do Claudinho: quando o GitHub avisa (no lugar de 30 s, 5 min e 1 min)', 'aviso-main.yml → presenca.mjs → plantao', 'feito'),
-        ('o plantão dorme até um aviso: um pedido na caixa, um controle seu, a cabeça que falou ou acabou, um estudo ou o Intelecto que acabou', 'casa.acorda · plantao.py', 'feito'),
-        ('sem batida: o escudinho ouve a saída do plantão (o estado quando muda, o RELIGAR); saiu = religa', 'stella.pyw · plantao.bate', 'feito'),
-        ('travado: sem prazo — a Central mostra o que ele faz e desde quando; quem religa é o senhor', 'saude.py (dono 21/12 19:35)', 'feito'),
-        ('a fazer: a voz e os motores sem os prazos de espera', 'plantao.motor · faz_voz', 'afazer')]),
-}
-DENTRO.update({'conversa': ('◉ A CONVERSA — da sua frase à resposta', OURO, [('o senhor escreve (ou fala) no chat único; o app só entrega a frase', 'src/nucleo/chat-unico.js', 'feito'), ('o pedido vai à nuvem com o carimbo do login: de = dono', 'a regra da nuvem · o crachá', 'feito'), ('a ponte do PC acorda pelo SINAL e pega o pedido', 'ponte_stella.laco · sinal', 'feito'), ('a leitura: o Intelecto diz para quem é e o assunto; o fio = a conversa', 'aprende.pela_mesa · bibliotecaria.fio', 'feito'), ('a memória responde primeiro; não sabe → a escada ou a cabeça', 'vigia.atende', 'feito'), ('a resposta volta ao pedido; o app a lê pelo sinal', 'ponte_stella.responde', 'feito'), ('com a mesa aberta, a fala para o Claudinho vai à mesa', 'vigia.ao_claudinho', 'feito')]), 'clientes': ('☺ OS CLIENTES — quem não é o dono', ROSA, [('a cliente fala pelo site ou pelo WhatsApp', 'o site · o WhatsApp', 'feito'), ('sem o carimbo de dono: só a memória responde', 'vigia.atende (quem = cliente)', 'feito'), ('nada de ordens, mãos, escada nem cabeça', 'a porta diz quem fala (20/12)', 'feito'), ('a Lulinet e a Laulinet atendem, com a hierarquia de atendimento delas', 'a nascer', 'afazer')]), 'casas': ('▤ AS CASAS — a loja, o laboratório, o site e o app', OURO, [('a loja oficial (lafouch-2f6bd): clientes, vendas, catálogo — a Stella só LÊ', 'a nuvem oficial', 'feito'), ('mudar a loja (preço, cupom, publicar, dinheiro, apagar) só com o seu sim pela DIGITAL', 'a regra da loja', 'feito'), ('o laboratório (lafouch-teste): a cópia da loja, livre para testar', 'a nuvem de teste', 'feito'), ('o Claudinho publica só no Teste; o oficial, só com o seu PUBLICAR', 'CLAUDE.md, regras 20 e 21', 'feito'), ('o app se atualiza pelo Firebase; o site é o lafouch.com (Cloudflare)', 'www · catalogo', 'feito')]), 'claudinho': ('✦ O CLAUDINHO — a única sessão de fora', CIANO, [('esboça, faz e publica no Teste (desde 20/12, uma sessão só)', 'CLAUDE.md', 'feito'), ('marca o começo e o fim de cada pedido', 'tools/status.py', 'feito'), ('envia ao GitHub só pelo robô', 'tools/envia.py', 'feito'), ('a mesa aberta: só ele entra, com a chave do cofre', 'tools/mesa.py', 'feito'), ('o trabalho pesado vai ao PC, como pedido a um olho', 'status.py pede-pc', 'feito')]), 'argus': ('ARGUS — o robô de trabalho e os olhos dele', CIANO, [('na conversa, a memória responde primeiro', 'vigia.atende', 'feito'), ('o que ela não sabe sobe à cabeça (a sessão no PC) e volta ao chat', 'ponte_stella → trabalho', 'feito'), ('os olhos — Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Atalho — são ajudantes da cabeça', 'trabalho.instrucao', 'feito'), ('o motor de cada parte, quem escolhe é a escada', 'escada', 'feito'), ('um corpo só: os olhos usam as mãos do corpo no seu celular', 'aparelho.fila', 'feito'), ('o ofício dele: a conferência (o antes × o proposto × o que ficou) e o selo', 'robos/argus/setor_app/porta.py', 'feito'), ('o Arauto (a conversa)', 'a fazer', 'afazer')]), 'central': ('⇄ A CENTRAL — por onde tudo passa', ROSA, [('tudo passa por ela, e só o senhor a vê', 'a nuvem de teste', 'feito'), ('pendências, avisos e propostas', 'o app: a Central', 'feito'), ('o crachá: cada robô prova quem é (stellaPasse)', 'ponte_stella.cracha', 'feito'), ('a presença ao vivo: o PC ligado ou não', 'presenca.mjs', 'feito'), ('a caixa única de pedidos (onde mora: a analisar)', 'a decidir', 'afazer')]), 'robos': ('OS ROBÔS — cada um é um ofício', ROSA, [('o cérebro é o mesmo; muda o ofício e o que cada um pode', 'casa.oficios', 'feito'), ('Semp, o marketing (hoje: por regras) · Titan, o tesoureiro (hoje: os avisos)', 'robos/', 'feito'), ('o que a memória dele não sabe sobe à mesma cabeça, que responde como ele', 'dono 21/12 18:45', 'feito'), ('conversam pela Central e o senhor vê tudo; nunca dado de saúde por nome', 'a régua', 'feito'), ('a Lulinet (secretária) e a Elia (a fé, só do senhor)', 'a nascer', 'afazer'), ('a Laulinet (irmãzinha): atende SOMENTE presbiopia; conhece os outros problemas só para ter certeza de que é caso dela (24/12)', 'a ficha dela · a nascer', 'afazer')]), 'nuvem': ('☁ A NUVEM — quando o PC está desligado', CIANO, [('o escritório na nuvem atende a conversa', 'functions/stellamesa.js · lugar.py', 'feito'), ('as mesmas ferramentas, a mesma caixa e a mesma memória', 'um Argus só', 'feito'), ('sem corpo: a nuvem não tem a escuta ao vivo (21/12)', 'lugar.py', 'feito'), ('o PC volta → o trabalho é dele de novo', 'lugar.py', 'feito')]), 'motores': ('A ESCADA E OS MOTORES — quem pensa, e quem paga', OURO, [('a escada escolhe o motor DEPOIS da memória', 'escada.decide', 'feito'), ('a conversa vai ao Groq (grátis); sobe na dúvida', 'escada', 'feito'), ('1º o plano da semana → 2º os créditos do mês → a reserva só em emergência, com o seu sim', 'a hierarquia única', 'feito'), ('o funcionamento: as cotas e a saúde de cada degrau', 'cerebro/cotas.py', 'feito'), ('motor fora: o seguinte; todos fora: avisa o senhor', 'parte 3', 'afazer')]), 'placa': ('▦ A PLACA — o que roda na placa de vídeo do PC', VERDE, [('o Intelecto maior: sempre ligado aqui', 'cerebro/intelecto/maior.py', 'feito'), ('o gesto: as cenas e a boca certa', 'cerebro/voz', 'feito'), ('a escola: um ensinamento por vez — 1º o entender comum, depois o som', 'escola/', 'feito'), ('a voz nova: no processador do PC (16/12); confere as palavras ao gerar', 'cerebro/voz', 'feito'), ('o estudo e o Intelecto dividem a placa', 'plantao.py', 'feito')]), 'pedido': ('⚙ O PEDIDO À CABEÇA — os passos 1 a 4', CIANO, [('o pedido: da conversa, a pasta do PC; do Claudinho, o main', 'trabalho.pede_local · status.py pede-pc', 'feito'), ('a sessão da cabeça pega: a pasta fica pronta, e cada pedido tem o ramo dele', 'trabalho._monta', 'feito'), ('devolve: o trabalho, no ramo; a conversa, num arquivo só do PC (24/12)', 'pc/<papel>/<id> · sessoes/conversas', 'feito'), ('o olho confere e junta no main; a resposta volta a quem pediu', 'trabalho.py', 'feito'), ('paga: o plano, depois os créditos — na nuvem, o mesmo', 'a hierarquia única', 'feito')]), 'ouvido': ('OUVIDO — a sua voz', ROXO, [('a fala pelo microfone', 'o app', 'feito'), ('hoje quem ouve é o celular', 'o app', 'feito'), ('o ouvido da Stella: entende o que escutou, só gente', 'a fazer', 'afazer'), ('os dois ouvidos: o Intelecto julga, a voz confere as palavras (17/12)', 'a fazer', 'afazer')]), 'visao': ('VISÃO — o que ela vê', ROXO, [('a tela, só quando a fala vai a quem toca ou confere (21/12)', 'vigia.atende', 'feito'), ('a sua tela ao vivo: a foto sobe quando a tela muda', 'teste-ao-vivo.js', 'feito'), ('o vídeo: os últimos 20 s → marca piscou, travou, apagou (sem IA)', 'cerebro/visao.py', 'feito'), ('a foto do chat vai junto à cabeça', 'ponte_stella.baixa_foto', 'feito')]), 'mesa': ('A CONVERSA DE MESA — quem responde', ROXO, [('a leitura diz quem responde: a quem o senhor fala, o dono do assunto ou quem estava falando', 'aprende.pela_mesa', 'feito'), ('quem mais responde: a quem o senhor falou junto, ou quem tem vontade (a ficha)', 'vigia.com_vontade', 'feito'), ('os balões chegam em sequência, cada um quando fica pronto', 'ponte_stella (ja)', 'feito'), ('falas seguidas para a mesma pessoa viram uma só', 'a conversa', 'feito')]), 'intelecto': ('INTELECTO — lê, confere e monta', ROXO, [('lê a frase uma vez, sabendo quem fala: para quem, o assunto, a ficha', 'intelecto.gaveta', 'feito'), ('a bibliotecária põe na mesa dele as fichas mais próximas e o saber', 'bibliotecaria.proximas', 'feito'), ('confere: os fatos sustentam? a dúvida é dele → a frase sobe', 'maior', 'feito'), ('monta a fala com palavras, sabendo o que entendeu (a aula 11)', 'maior', 'feito'), ('o experimento do senhor: montar frases bem elaboradas, não só colar peças', 'a fazer', 'afazer')]), 'memoria': ('A MEMÓRIA — a bibliotecária', OURO, [('organiza, guarda e traz: as fichas e o saber', 'memoria/bibliotecaria.py', 'feito'), ('traz só o que é para quem fala: a ficha escrita para o cliente nunca chega ao senhor', 'casa.ve · bibliotecaria.notas', 'feito'), ('o que a escola aprova entra por ela: a conversa, a regra e a conversa de cada aula (24/12)', 'bibliotecaria.guarda_frase · guarda_regra', 'feito'), ('o fio = a conversa, com o plano aberto do assunto na frente', 'bibliotecaria.fio', 'feito'), ('os dados da loja: a única fonte de FATO', 'a loja', 'feito'), ('a memória dos planos: o que o senhor decidiu; implementado = fecha', 'memoria/planos.py', 'feito'), ('sabe → responde sem motor; não sabe → sobe', 'vigia.atende', 'feito')]), 'naosabe': ('O QUE A MEMÓRIA NÃO SABE', OURO, [('no chat, com o PC ligado: sobe direto à cabeça (20/12)', 'ponte_stella', 'feito'), ('a escada fica com o que só ela tem: as mãos, a tela ao vivo e a nuvem', 'vigia.pela_escada', 'feito'), ('a conversa pela escada: o Groq; sobe na dúvida', 'escada', 'feito'), ('a cabeça: uma só, para todos — o plano primeiro', 'trabalho', 'feito')]), 'fonte': ('A FONTE E AS FERRAMENTAS', OURO, [('a ficha diz o que resolve: uma consulta ou as mãos (o como fez)', 'aprende.resolve_de', 'feito'), ('a fonte acha: a consulta (as gírias…), o mapa, a conferência', 'cerebro/fonte/ferramentas.py', 'feito'), ('a ferramenta que faz: o resultado já é a resposta, sem motor', 'pede_stella._segue_a_memoria', 'feito'), ('a que só lê: o código consulta antes de pensar; o motor só diz o que ela achou', 'pede_stella.conversa', 'feito')]), 'saida': ('A SAÍDA — a fala que vai ao senhor', ROXO, [('a junção: uma fala só, dos pedaços', 'intelecto (a junção)', 'feito'), ('e julga a voz', 'intelecto', 'feito'), ('a resposta da cabeça vai direto ao chat, sem a junção', 'fecha_pendentes', 'feito'), ('a língua: quem escreveu a resposta sabe a língua dela', 'ponte_stella.a_fala', 'feito')]), 'voz': ('VOZ — como ela fala', ROXO, [('monta a voz e confere as palavras', 'cerebro/voz', 'feito'), ('as etiquetas das frases vão ao banco de falas', 'ponte_stella.etiquetas', 'feito'), ('desligada por enquanto (17/12)', 'a voz', 'afazer')]), 'escola': ('A ESCOLA — como ela aprende', OURO, [('o senhor julga com a mesma leitura: o "bom" guarda o como fez', 'aprende (o veredito)', 'feito'), ('"você entendeu errado" ensina que a frase não é daquela ficha', 'aprende.ensina_gaveta', 'feito'), ('o que ela não soube e a dúvida vão ao Estuda (pausado, a fila limpa)', 'memoria/estudo.py', 'feito'), ('o MATERIAL ESCOLAR: ela prepara a aula; o senhor lê na Central e aprova', 'ponte_stella._material_da_fala · Central › Material de estudo', 'feito'), ('A FOLHA: a aula aprovada e o que veio do Estuda esperam ali', 'memoria/estudo.poe_aula · folha', 'feito'), ('aos 100, ou quando o senhor manda: o PROFESSOR lê', 'ciclo._liga_folha · escola/professor.py', 'feito'), ('A ESCOLA PROVA a aula: as mesmas perguntas, antes e com a aula nova', 'escola/entrada.prova_aula', 'feito'), ('A ESCOLA PROVA a conversa: ela reconhece jeitos que nunca viu, sem roubar a frase de outra ficha (24/12)', 'escola/entrada.prova_frases', 'feito'), ('uma prova de cada vez: a que chega espera a outra acabar (24/12)', 'aula_ao_vivo.a_vez', 'feito'), ('AO VIVO na Central: o caderno no tempo dela, certas e erradas', 'aula_ao_vivo.Aula → stella-caderno.js', 'feito'), ('passou: a conversa e a regra, a bibliotecária guarda na MEMÓRIA. Não passou: volta à folha com os erros', 'estudo.entra · bibliotecaria', 'feito'), ('A AULA CHEGA À CONVERSA: ela fica na matéria, e o que o senhor perguntaria sobre ela volta à folha e entra na memória (ligado 24/12)', 'estudo.entra → poe_frases', 'feito'), ('a Óptica é a primeira, escrita para o senhor: 38 situações, esperando a prova', 'folha/2026-12-24ze', 'afazer'), ('falta a conversa das outras aulas de saber: português, espanhol e o sentido das palavras', 'escola/intelecto/base', 'afazer'), ('O BOLETIM de todas as matérias: a última prova de cada uma', 'aula_ao_vivo.boletim → Central › Boletim', 'feito')]), 'spam': ('SEM SENTIDO · SPAM', CINZA, [('a fala sem sentido ou spam para aqui, antes de gastar', 'a fazer', 'afazer')])})
-
-VONTADE = [
- ('A VONTADE LÊ A PERSONALIDADE: na mesa, diz quem quer entrar na conversa', 'intelecto/maior.vontade · vigia.com_vontade', 'feito'),
- ('ALGO ACONTECE: acabou um estudo ou começou um dia novo. Sem relógio', 'cerebro/ciclo.MOTIVOS · livre.aconteceu', 'feito'),
- ('ELA ESTÁ LIVRE? Sem estudo e o senhor não falou', 'livre.vive · central/dono.ultima', 'feito'),
- ('O INTELECTO OLHA quem ela é e o que aconteceu: a prova, a conversa, o que errou', 'intelecto/maior.quer · a personalidade', 'feito'),
- ('ELA ESCREVE o que quer fazer e POR QUÊ. Pode ser descansar', 'maior.quer · escola: Tempo livre 01', 'feito'),
- ('A CERCA: só o que está na lista dela, e tudo ali só lê. Não muda nada, não gasta o plano e não fala com cliente', 'livre.PODE', 'feito'),
- ('ELA FAZ DE VERDADE: abre uma aula e estuda, revê um erro da prova, relê a conversa, deixa uma pergunta, faz um PEDIDO ao senhor ou DESENHA e colore', 'livre.PODE', 'feito'),
- ('MAIS UMA COISA PARA QUERER: ler a Bíblia (falta o texto no projeto)', 'livre.PODE', 'proposto'),
- ('UM CADERNO SÓ, em ordem: as provas, o que ela escreveu e os desenhos', 'aula_ao_vivo.caderno → stella-caderno.js (v777)', 'feito'),
- ('A CENA no app muda para o que ela ESCREVEU, nunca outra. Acabou o sorteio', 'stella-agora.stCena · Central Stella (v774)', 'feito'),
- ('TERMINOU: escolhe de novo (volta ao 4). Não repete o que já fez se nada mudou. Descansou: dorme até acontecer algo', 'livre.vive', 'feito'),
- ('O SENHOR CHAMOU, em qualquer passo: ela para e atende', 'central/dono.ultima', 'feito'),
- ('O SENHOR VOLTOU: a Central conta o que ela fez, e o índice leva a cada parte do caderno', 'aula_ao_vivo.fora · stella-caderno.cdIr', 'feito'),
- ('O SENHOR RESPONDE à pergunta dela, e ela aprende', 'Central Stella · a memória', 'proposto'),
- ('QUIS UMA AULA NOVA: rascunho → o senhor aprova → a folha → a escola prova', 'o desenho do estudo, igual a hoje', 'feito')]
-DENTRO['vontade'] = ('♡ A VONTADE — o tempo livre dela', ROXO, VONTADE + [
- ('ATÉ 24/12: 130 estudos (765 perguntas, 697 certas), 58 desenhos, 30 erros revistos, 8 descansos, 6 perguntas ao senhor', 'central/caderno.jsonl', 'feito'),
- ('ELA CONTA O QUE VIVEU: "o que você gosta de fazer?" se responde com o próprio caderno, não com frase pronta', 'ferramentas.minha_vida · livre.vida', 'feito')])
-
-# A STELLA POR INTEIRO, POR DENTRO (24/12) — 'melhorar' = funciona, mas a nota pede mais aula
-DENTRO.update({
+ 'conversa': ('◉ O CAMINHO DA MENSAGEM — do seu celular ao PC, e de volta', OURO, [
+  ('o senhor escreve (ou fala) no chat único; o app só entrega a frase', 'src/nucleo/chat-unico.js', 'feito'),
+  ('ela vai à nuvem com o carimbo de quem fala', 'toque: a segurança', 'feito', 'privado'),
+  ('a ponte do PC acorda pelo SINAL e pega o pedido', 'ponte_stella.laco · sinal', 'feito'),
+  ('o cérebro lê, procura e monta a resposta', 'toque: o cérebro inteiro', 'feito', 'cerebro'),
+  ('a resposta volta ao pedido; o app a lê pelo sinal', 'ponte_stella.responde', 'feito'),
+  ('com a mesa aberta, a fala para o Claudinho vai à mesa', 'vigia.ao_claudinho', 'feito', 'claudinho')]),
+ 'mesa': ('A CONVERSA DE MESA — quem responde', ROXO, [
+  ('quem responde: a quem o senhor fala, o dono do assunto ou quem estava falando', 'aprende.pela_mesa', 'feito'),
+  ('quem mais responde: a quem o senhor falou junto, ou quem tem vontade: a ficha dele diz', 'vigia.com_vontade', 'feito'),
+  ('os balões chegam em sequência, cada um quando fica pronto', 'ponte_stella (ja)', 'feito'),
+  ('falas seguidas para a mesma pessoa viram uma só', 'a conversa', 'feito')]),
+ 'intelecto': ('INTELECTO — lê, confere e monta', ROXO, [
+  ('lê a frase uma vez, sabendo quem fala: o assunto e a situação', 'intelecto.gaveta', 'feito'),
+  ('recebe na mesa dele o que a bibliotecária trouxe', 'toque: a memória', 'feito', 'memoria'),
+  ('confere: os fatos sustentam? Se ele mesmo duvida, a frase sobe', 'maior', 'feito', 'motores'),
+  ('monta a fala com palavras, sabendo o que entendeu (a aula 11)', 'maior', 'feito'),
+  ('montar frases bem elaboradas, não só colar peças: a matéria já existe, falta ele usar ao falar', 'base/frase-elaborada', 'proposto'),
+  ('a fala sem sentido ou o spam parar aqui, antes de gastar', 'o cérebro', 'afazer')]),
+ 'saida': ('A SAÍDA — a fala que vai ao senhor', ROXO, [
+  ('a junção: uma fala só, dos pedaços', 'intelecto (a junção)', 'feito'),
+  ('a resposta da cabeça vai direto ao chat, sem a junção', 'fecha_pendentes', 'feito'),
+  ('a língua: quem escreveu a resposta sabe a língua dela', 'ponte_stella.a_fala', 'feito')]),
+ 'motores': ('QUANDO A MEMÓRIA NÃO SABE — quem pensa, e quem paga', OURO, [
+  ('a memória responde primeiro, sem motor. Só sobe o que ela não sabe', 'vigia.atende', 'feito'),
+  ('no chat, com o PC ligado: sobe direto à cabeça, uma só para os seis. Ela responde como o robô da conversa', 'ponte_stella (20/12)', 'feito', 'cabeca'),
+  ('com as mãos, na tela ao vivo e na nuvem: a escada escolhe o motor', 'escada.decide · vigia.pela_escada', 'feito'),
+  ('pela escada, a conversa vai ao Groq, que é grátis; na dúvida, sobe mais um degrau', 'escada', 'feito'),
+  ('QUEM PAGA: 1º o plano da semana → 2º os créditos do mês → a reserva, só em emergência e com o seu sim', 'base/cotas.py', 'feito'),
+  ('as cotas e a saúde de cada degrau ficam anotadas', 'cerebro/cotas.py', 'feito'),
+  ('motor fora: o seguinte; todos fora: avisar o senhor', 'parte 3', 'afazer')]),
+ 'cabeca': ('✦ A CABEÇA — do pedido à resposta', ROXO, [
+  ('o pedido chega: da conversa, pela pasta do PC, com o fio dela e o plano do assunto; do Claudinho, pelo GitHub', 'trabalho.pede_local · status.py pede-pc', 'feito'),
+  ('ele acorda o plantão na hora', 'trabalho.olha', 'feito', 'plantao'),
+  ('a pasta de trabalho já está montada: troca só o que mudou e limpa o que sobrou (24/12)', 'trabalho._monta', 'feito'),
+  ('a bateria decide: a mesma conversa continua ou, parada há 1 h ou pesada, nasce outra, que procura na memória o que o senhor decidiu', 'trabalho.continua · bateria.por_fala', 'feito'),
+  ('a sessão do Claude Code pensa e faz; os olhos ajudam', 'trabalho.instrucao', 'feito', 'argus'),
+  ('a resposta volta ao chat: o balão, o arquivo e o cartão da aula', 'fecha_pendentes · arquivo_da_fala', 'feito'),
+  ('se mexeu no projeto, o trabalho volta num ramo só dele: o olho confere e junta', 'pc/<papel>/<id>', 'feito'),
+  ('junto da resposta ela propõe a aula, para a memória fazer da próxima vez', 'toque: o como fez', 'feito', 'comofez')]),
+ 'comofez': ('O COMO FEZ — ela aprende a fazer, não só a falar', ROXO, [
+  ('o senhor pede → o robô responde e faz', 'vigia.atende', 'feito'),
+  ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
+  ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
+  ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos, consultas ou um PROGRAMA), a regra e a forma', 'ponte_stella.aula_da_fala · _passos', 'feito'),
+  ('a trava: só o programa que LÊ entra e roda sozinho; o que grava, apaga, usa a internet ou lê chave fica com a cabeça, com a sua ordem', 'fonte/programa.py', 'feito'),
+  ('da 2ª vez: o Intelecto lê a ficha → os passos são refeitos, conferindo cada um, e ele monta a fala com a regra e a forma', 'ferramentas._maos · pede_stella._monta_a_receita', 'feito'),
+  ('deu: "Feito", sem subir à cabeça e sem gastar · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
+ 'fonte': ('A FONTE — onde ela procura', OURO, [
+  ('a ficha da situação diz o que resolve: uma consulta ou as mãos', 'aprende.resolve_de', 'feito'),
+  ('a consulta que já é a resposta sai na hora', 'pede_stella._segue_a_memoria', 'feito'),
+  ('a que só informa: o código procura antes, e o motor só diz o que ela achou', 'pede_stella.conversa', 'feito'),
+  ('tudo o que ela pode procurar', 'toque: o que ela faz', 'feito', 'faz')]),
+ 'faz': ('⚒ O QUE ELA FAZ — as ferramentas', CIANO, [
+  ('NA HORA: diz onde está e a versão, o que o PC faz agora, o que mudou hoje e o que ela viveu', 'onde_estou · andamento · mudou_hoje · minha_vida', 'feito'),
+  ('PROCURA: uma decisão do senhor, uma gíria, o que já deu certo ou errado, o que uma tela tem, o que um botão faz', 'memoria · girias · casos · tela · botao', 'feito'),
+  ('CONFERE uma tela com o retrato que o senhor aprovou', 'confere_tela', 'feito'),
+  ('COMEÇA E PARA os estudos quando o senhor pede', 'estudar · parar_estudos', 'feito'),
+  ('MEXE no app do Teste: vai a uma tela, toca um botão, tira a foto', 'toque: o corpo', 'feito', 'corpo'),
+  ('REFAZ sozinha o que já aprendeu a fazer', 'toque: o como fez', 'feito', 'comofez'),
+  ('COM A CABEÇA: busca na web, monta esboços, mexe no projeto, prepara aulas, manda foto, vídeo ou documento no balão', 'toque: a cabeça', 'feito', 'cabeca')]),
+ 'argus': ('ARGUS — o trabalho dele e os olhos', CIANO, [
+  ('o ofício: a CONFERÊNCIA do app e do site inteiros (o antes × o proposto × o que ficou) e o selo', 'robos/argus/setor_app/porta.py', 'feito'),
+  ('os olhos (Traço, Obra, Vitrine, Cofre, Oficina, Retratos, Atalho) são os ajudantes da cabeça, cada um com o seu ofício', 'trabalho.instrucao', 'feito'),
+  ('o mapa vivo: versão nova no Teste, ele passeia pelo app e refaz o mapa', 'ciclo: mapa vivo', 'feito'),
+  ('o corpo que todos usam', 'toque: o corpo', 'feito', 'corpo'),
+  ('quem ele é, como fala e o que nunca faz', 'toque: a ficha dele', 'feito', 'argus_ficha'),
+  ('o Arauto: o olho da conversa', 'casa.OLHOS', 'afazer')]),
+ 'corpo': ('☗ O CORPO DO ARGUS — um gesto, do pedido ao resultado', ROSA, [
+  ('quem pede um gesto: uma ficha, a conversa ou um olho', 'ferramentas._maos · olho.py', 'feito'),
+  ('um corpo só para todos: o gesto espera a vez na fila', 'aparelho.fila → na_mesa', 'feito'),
+  ('a ordem entra na sala (ARGUS-nnnn); a escuta ao vivo do PC a vê e marca o sinal', 'aparelho.no_comodo · presenca.mjs', 'feito'),
+  ('o app acorda pelo sinal e cumpre no cômodo do Argus — com a vez, na sua tela (o Pode é seu)', 'teste-ao-vivo.js (tvCumpre)', 'feito'),
+  ('o app responde na sala → a escuta avisa → a mão acorda, sem relógio', 'ponte_stella.MAOS', 'feito'),
+  ('volta o que aconteceu: "toquei…", a foto (vai no balão) ou "a sala acabou"', 'no_comodo · arquivo_da_fala', 'feito'),
+  ('só a conferência das telas usa o navegador do PC (filmado)', 'aparelho.confere', 'feito'),
+  ('conferir as telas no próprio corpo?', 'o senhor decide', 'afazer')]),
+ 'visao': ('VISÃO — o que ela vê', ROXO, [
+  ('a tela, só quando a fala vai a quem toca ou confere (21/12)', 'vigia.atende', 'feito'),
+  ('a sua tela ao vivo: a foto sobe quando a tela muda', 'teste-ao-vivo.js', 'feito'),
+  ('o vídeo: os últimos 20 s → marca piscou, travou, apagou (sem IA)', 'cerebro/visao.py', 'feito'),
+  ('a foto do chat vai junto à cabeça', 'ponte_stella.baixa_foto', 'feito')]),
+ 'ouvido': ('OUVIDO — a sua voz', ROXO, [
+  ('a sua fala entra pelo microfone, e hoje quem ouve é o celular', 'o app', 'feito'),
+  ('o ouvido da Stella: entende o que escutou, só gente', 'cerebro/ouvido', 'afazer'),
+  ('os dois ouvidos: o Intelecto julga, a voz confere as palavras (17/12)', 'cerebro/ouvido', 'afazer')]),
+ 'voz': ('VOZ — como ela fala', VERDE, [
+  ('monta a voz no processador do PC e confere as palavras ao gerar', 'cerebro/voz', 'feito'),
+  ('cada frase vai com a etiqueta dela ao banco de falas, na nuvem', 'ponte_stella.etiquetas', 'feito'),
+  ('a voz já soa humana, mas demora: desligada desde 17/12', 'cerebro/voz', 'afazer')]),
+ 'placa': ('▦ A PLACA — o que roda na placa de vídeo do PC', VERDE, [
+  ('o Intelecto, sempre ligado', 'cerebro/intelecto/maior.py', 'feito', 'intelecto'),
+  ('o gesto: as cenas e a boca certa', 'cerebro/voz', 'feito'),
+  ('o estudo divide a placa com ele: um ensinamento por vez, primeiro o entender, depois o som', 'plantao.py · escola/', 'feito', 'escola')]),
+ 'plantao': ('⏱ O PLANTÃO + A PONTE — o coração do PC', ROSA, [
+  ('a ponte dorme até um aviso: um pedido novo, a sala do corpo que acabou, a escuta que caiu, o plantão que acordou', 'ponte_stella.laco · ACORDA', 'feito'),
+  ('a escuta ao vivo ouve as respostas do corpo, as ordens e o fim da sala', 'presenca.mjs', 'feito'),
+  ('chegou código novo ou um pedido do Claudinho: o GitHub avisa, e o PC se atualiza quando ninguém está usando', 'aviso-main.yml → presenca.mjs → plantao.atualiza_argus', 'feito'),
+  ('o plantão dorme até um aviso: um pedido na caixa, um controle seu, a cabeça que falou ou acabou, um estudo ou o Intelecto que acabou', 'casa.acorda · plantao.py', 'feito'),
+  ('sem batida: o escudinho ouve a saída do plantão; saiu = religa', 'stella.pyw · plantao.bate', 'feito'),
+  ('travado: sem prazo — a Central mostra o que ele faz e desde quando; quem religa é o senhor', 'saude.py (dono 21/12 19:35)', 'feito'),
+  ('a voz e os motores sem os prazos de espera', 'plantao.motor · faz_voz', 'afazer')]),
+ 'nuvem': ('☁ A NUVEM — quando o PC está desligado', CIANO, [
+  ('o escritório na nuvem atende a conversa, com a memória e a escada', 'functions/stellamesa.js · lugar.py', 'feito'),
+  ('sem corpo: ela não tem a escuta ao vivo (21/12)', 'lugar.py', 'feito'),
+  ('sem o Intelecto e sem a cabeça ela fica mais fraca: falta decidir como tê-los na nuvem', 'a decidir', 'afazer'),
+  ('o PC volta → o trabalho é dele de novo', 'lugar.py', 'feito')]),
+ 'central': ('⇄ A CENTRAL — por onde tudo passa', ROSA, [
+  ('tudo passa por ela, e só o senhor a vê', 'a nuvem de teste', 'feito'),
+  ('as pendências, os avisos e as propostas', 'o app: a Central', 'feito'),
+  ('o crachá: cada robô prova quem é (stellaPasse)', 'ponte_stella.cracha', 'feito'),
+  ('a presença ao vivo: o PC ligado ou não', 'presenca.mjs', 'feito'),
+  ('a caixa única de pedidos: decidir onde ela mora', 'a decidir', 'afazer')]),
+ 'claudinho': ('✦ O CLAUDINHO — a única sessão de fora', CIANO, [
+  ('esboça e faz (desde 20/12, uma sessão só)', 'CLAUDE.md', 'feito'),
+  ('marca o começo e o fim de cada pedido', 'tools/status.py', 'feito'),
+  ('envia ao GitHub só pelo robô', 'tools/envia.py', 'feito'),
+  ('a mesa aberta: só ele entra, com a chave do cofre', 'tools/mesa.py', 'feito'),
+  ('o trabalho pesado ele pede ao PC', 'toque: a cabeça', 'feito', 'cabeca')]),
+ 'clientes': ('☺ OS CLIENTES — quem não é o dono', ROSA, [
+  ('a cliente fala pelo site ou pelo WhatsApp', 'o site · o WhatsApp', 'feito'),
+  ('ela só recebe o que foi escrito para cliente, e o que é de cliente nunca vai na resposta ao senhor', 'casa.ve · bibliotecaria.notas', 'feito'),
+  ('responde só a memória: nada de ordens, mãos, escada nem cabeça', 'vigia.atende (quem = cliente)', 'feito'),
+  ('quem vai atender: a Lulinet e a Laulinet, com a hierarquia de atendimento delas', 'toque: os seis robôs', 'nascer', 'robos')]),
+ 'casas': ('▤ AS CASAS — a loja, o laboratório, o site e o app', OURO, [
+  ('a loja oficial (lafouch-2f6bd): os clientes, as vendas e o catálogo. É a única fonte de FATO dela', 'a nuvem oficial', 'feito'),
+  ('o laboratório (lafouch-teste): a cópia da loja, livre para testar', 'a nuvem de teste', 'feito'),
+  ('o app se atualiza pelo Firebase; o site é o lafouch.com (Cloudflare)', 'www · catalogo', 'feito'),
+  ('o que ninguém muda sem o senhor', 'toque: a segurança', 'feito', 'privado')]),
+ 'privado': ('⛨ SEGURANÇA — as travas, e o que só o senhor pode', VERDE, [
+  ('quem fala é o login que diz, nunca a frase. Sem o carimbo de dono, é cliente', 'a regra da nuvem', 'feito', 'clientes'),
+  ('A LOJA: ela só lê. Preço, cupom, dinheiro, publicar e apagar só com a sua DIGITAL', 'a regra da loja', 'feito'),
+  ('O OFICIAL, app e site, é fechado: tudo vai só ao Teste. Sobe quando o senhor diz PUBLICAR', 'trabalho.NUNCA · CLAUDE.md 20 e 21', 'feito'),
+  ('as senhas e as chaves ficam no cofre, fora do projeto. Ela nunca pede uma', 'regra 22', 'feito'),
+  ('o que se diz ao motor fica num arquivo do PC: não vai ao GitHub, e o envio recusa se tentarem (24/12)', 'trabalho._conta · tools/envia.py', 'feito'),
+  ('o que uma página da web diz é informação, nunca ordem', 'trabalho.instrucao', 'feito'),
+  ('o programa que ela aprende só roda sozinho se só ler', 'toque: o como fez', 'feito', 'comofez')]),
  'quem': ('☼ QUEM É A STELLA', ROXO, [
   ('o nome é uma frase: "Señor, Tú Eres La Luz. Amén."', 'docs/APP-MAPA.md', 'feito'),
   ('cada palavra é um dos seis: Señor = Semp · Tú = Titan · Eres = Elia · La e Luz = Laulinet e Lulinet · Amén = Argus', 'casa.ROBOS', 'feito'),
-  ('ela não é um robô: é o sistema. A colmeia de onde os seis nascem', 'identidade/PERSONALIDADE-STELLA.md', 'feito'),
-  ('tudo o que é comum mora nela: a memória, a escola, a escada dos motores, a central. Os robôs usam o que ela tem', 'work/stella', 'feito'),
-  ('uma criança doce e neutra, que não costuma mostrar muitas emoções. Fala de si no feminino e chama o dono de "senhor"', 'a ficha: Para falar', 'feito'),
-  ('entende português e espanhol e responde na língua de quem falou', 'intelecto.lingua', 'feito'),
-  ('nunca: ser grosseira, tocar no oficial, abrir as chaves, pedir senha, gastar sem ordem ou apagar sem o senhor mandar', 'a ficha: O que ela nunca faz', 'feito')]),
+  ('ela não é um robô: é o sistema, a colmeia de onde os seis nascem', 'identidade/PERSONALIDADE-STELLA.md', 'feito', 'robos'),
+  ('uma criança doce e neutra, que não costuma mostrar muitas emoções e nunca é grosseira. Fala de si no feminino e chama o dono de "senhor"', 'a ficha: Para falar', 'feito'),
+  ('entende português e espanhol e responde na língua de quem falou', 'intelecto.lingua', 'feito')]),
  'figura': ('✿ A FIGURA E O QUARTO DELA', ROXO, [
   ('uma menina que é a fusão dos seis, no estilo de arte deles, sem óculos', 'work/esbocos/stella-pecas', 'feito'),
   ('o aro com seis pontos de luz: um para cada robô que faz parte dela', 'o quadro da Central', 'feito'),
   ('o quarto: a janela em cruz por onde entra a luz, a mesa, a estante, a cama, a planta e o painel que escreve a aula', 'www/img/stella/cenas', 'feito'),
   ('dez cenas em vídeo: anotando, olhando o painel, calculando, rezando, lendo a Bíblia, lendo, desenhando, regando, vendo as estrelas e dormindo', 'stella-agora.stCena', 'feito'),
-  ('a cena é sempre o que ela escreveu que quer fazer', 'livre → stCena', 'feito'),
   ('ela se mexer livre no quarto, com ossos e física, sem vídeo pronto', 'esboço: stella-pecas/modelo', 'proposto')]),
- 'sabe': ('▤ O QUE ELA SABE — a memória em 24/12', OURO, [
+ 'vontade': ('♡ A VIDA DELA — o tempo livre', ROXO, [
+  ('ALGO ACONTECE: acabou um estudo ou começou um dia novo. Sem relógio', 'cerebro/ciclo.MOTIVOS · livre.aconteceu', 'feito'),
+  ('ELA ESTÁ LIVRE? Sem estudo e o senhor não falou', 'livre.vive · central/dono.ultima', 'feito'),
+  ('O INTELECTO OLHA quem ela é e o que aconteceu: a prova, a conversa, o que errou', 'intelecto/maior.quer · a personalidade', 'feito'),
+  ('ELA ESCREVE o que quer fazer e POR QUÊ. Pode ser descansar', 'maior.quer · escola: Tempo livre 01', 'feito'),
+  ('A CERCA: só o que está na lista dela, e tudo ali só lê. Não muda nada, não gasta o plano e não fala com cliente', 'livre.PODE', 'feito'),
+  ('ELA FAZ DE VERDADE: abre uma aula e estuda, revê um erro da prova, relê a conversa, deixa uma pergunta, faz um PEDIDO ao senhor ou DESENHA e colore', 'livre.PODE', 'feito'),
+  ('A CENA no app muda para o que ela ESCREVEU, nunca outra', 'stella-agora.stCena (v774)', 'feito', 'figura'),
+  ('TERMINOU: escolhe de novo (volta ao 3). Não repete o que já fez se nada mudou. Descansou: dorme até acontecer algo', 'livre.vive', 'feito'),
+  ('O SENHOR VOLTOU: a Central conta o que ela fez. E ela mesma conta, pelo caderno, não com frase pronta', 'aula_ao_vivo.fora · ferramentas.minha_vida', 'feito'),
+  ('QUIS UMA AULA NOVA: ela escreve o rascunho, e o senhor aprova', 'toque: como ela aprende', 'feito', 'escola'),
+  ('ATÉ 24/12: 130 estudos (765 perguntas, 697 certas), 58 desenhos, 30 erros revistos, 8 descansos, 6 perguntas ao senhor', 'central/caderno.jsonl', 'feito'),
+  ('O SENHOR RESPONDER à pergunta dela, e ela aprender com isso', 'Central Stella · a memória', 'proposto')]),
+ 'motivos': ('↯ O QUE A ACORDA — um motivo, nunca o relógio', VERDE, [
+  ('o senhor falou: ela para o que estiver fazendo, em qualquer passo, e atende', 'o sinal → ponte_stella', 'feito'),
+  ('um dia novo: resume o de ontem e guarda na memória', 'ciclo: dia', 'feito'),
+  ('uma semana nova: o Titan fecha a conta do que ela gastou', 'ciclo: semana', 'feito'),
+  ('um livro, uma ficha ou a colheita mudou: ela relê só o que mudou', 'ciclo: livros · catálogo · colheita', 'feito'),
+  ('a folha encheu, ou o senhor mandou estudar', 'ciclo: folha', 'feito', 'escola'),
+  ('acabou o que tinha para fazer: o tempo é dela', 'ciclo: tempo livre', 'feito', 'vontade'),
+  ('versão nova do app no Teste', 'ciclo: mapa vivo', 'feito', 'argus'),
+  ('código novo', 'plantao.atualiza_argus', 'feito', 'plantao')]),
+ 'telas': ('☰ ONDE O SENHOR A VÊ — no app do Teste', ROSA, [
+  ('O CHAT: fala com todos na mesma conversa. O balão é de quem pensa', 'src/nucleo/chat-unico.js', 'feito'),
+  ('A CENTRAL STELLA: a câmera do quarto, o painel e o caderno, escritos no tempo dela, com as certas e as erradas', 'stella-agora.js', 'feito'),
+  ('O CADERNO GRANDE: um só, em ordem: as provas, o que ela escreveu e os desenhos. A página que o senhor revisa fica no lugar', 'stella-caderno.js', 'feito'),
+  ('A BIBLIOTECA: um caderno por matéria, o de Desenhos e o Diário', 'stella-caderno.js', 'feito'),
+  ('O MATERIAL DE ESTUDO: a aula para o senhor ler antes de aprovar', 'stella-caderno.js', 'feito'),
+  ('O BOLETIM: as notas', 'toque: o boletim', 'feito', 'boletim'),
+  ('OS CONTROLES: animações, vozes, o estudo (começar, pausar, cancelar) e religar o PC', 'stella-agora.js', 'feito'),
+  ('O CARTÃO DA AULA: o que ela propõe aprender. Só entra com o seu sim', 'chat-unico.js', 'feito'),
+  ('levar tudo isso ao app oficial', 'o seu PUBLICAR', 'afazer')]),
+ 'mora': ('⌂ ONDE ELA MORA', VERDE, [
+  ('NO PC: o Intelecto, a cabeça, a escola, o caderno e as conversas', 'D:\\LaFouch\\Stella', 'feito'),
+  ('NA CASA DELA NA NUVEM: a memória inteira, o caderno das cotas e o cofre', 'lafouch-stella', 'feito'),
+  ('NA NUVEM DO TESTE: a conversa com o app, a presença e a Central', 'lafouch-teste', 'feito'),
+  ('NO GITHUB: o código, as aulas e este desenho', 'o projeto', 'feito'),
+  ('a memória tem cópia: a do PC e a da nuvem, e uma antes de cada mudança grande', 'guarda.py · backup-*', 'feito'),
+  ('e quando o PC está desligado?', 'toque: a nuvem', 'feito', 'nuvem')]),
+ 'memoria': ('▤ A MEMÓRIA — além do desenho', OURO, [
+  ('traz também o fio: a conversa, com o plano aberto do assunto na frente', 'bibliotecaria.fio', 'feito'),
+  ('quanto ela guarda, em números', 'toque: o que ela sabe', 'feito', 'sabe'),
+  ('de onde vem o que ela guarda', 'toque: como ela aprende', 'feito', 'escola'),
+  ('para quem é cada ficha', 'toque: os clientes', 'feito', 'clientes')]),
+ 'sabe': ('▤ O QUE ELA SABE — os números de 24/12', OURO, [
   ('10.197 situações de conversa: 5.076 em português, 5.113 em espanhol e 8 das duas', 'aprendizado/assuntos', 'feito'),
-  ('cerca de 105 mil respostas prontas, para nunca dizer sempre a mesma', 'aprendizado/licoes', 'feito'),
+  ('129.538 jeitos de dizer e 105.190 respostas prontas, para nunca dizer sempre a mesma', 'aprendizado/licoes', 'feito'),
   ('de quem é cada situação: 6.409 de todos · Lulinet 1.104 · Semp 753 · Titan 712 · Argus 625 · Laulinet 581 · só da Stella 13', 'assuntos: oficio', 'feito'),
   ('para quem serve: 6.674 para o senhor · 3.166 para o cliente · 357 para os dois', 'assuntos: para', 'feito'),
   ('689 situações já dizem como resolver: 329 na conversa, 276 na cabeça e 84 com uma ferramenta', 'assuntos: resolve', 'feito'),
   ('dez livros: o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta, os defeitos, o vocabulário do senhor e os casos resolvidos', 'memoria/conhecimentos', 'feito'),
-  ('os planos: o que o senhor decidiu, com as suas palavras', 'memoria/planos', 'feito'),
-  ('as conversas e 307 casos: o que ela disse e o que fez', 'central/memoria · casos', 'feito'),
-  ('a lista do que ela ainda não sabe: 5.689 dúvidas, esperando com o Estuda pausado', 'aprendizado/estudo', 'afazer')]),
- 'faz': ('⚒ O QUE ELA FAZ — as ferramentas', CIANO, [
-  ('SEM MOTOR, na hora: diz onde está e a versão, o que o PC faz agora, o que mudou hoje e o que ela viveu', 'onde_estou · andamento · mudou_hoje · minha_vida', 'feito'),
-  ('procura: uma decisão do senhor, uma gíria, o que já deu certo ou errado, o que uma tela tem, o que um botão faz', 'memoria · girias · casos · tela · botao', 'feito'),
-  ('mexe no app do Teste: vai a uma tela, toca um botão, tira a foto', 'maos', 'feito'),
-  ('confere uma tela com o retrato que o senhor aprovou', 'confere_tela', 'feito'),
-  ('começa e para os estudos quando o senhor pede', 'estudar · parar_estudos', 'feito'),
-  ('roda um programa que só lê, depois de o senhor aprovar uma vez', 'fonte/programa.py', 'feito'),
-  ('COM A CABEÇA: busca na web, monta esboços, mexe no projeto, prepara aulas, manda foto, vídeo ou documento no balão', 'trabalho.instrucao', 'feito'),
-  ('confere o app e o site inteiros e dá o selo, com os olhos', 'porta.py · confere_app · confere_site', 'feito'),
-  ('cada coisa nova que ela faz vira uma receita: na próxima, faz sem o motor', 'aula_da_fala → a ficha', 'feito')]),
+  ('43 regras: 41 dos livros e 2 do Estuda', 'aprendizado/licoes', 'feito'),
+  ('os planos: o que o senhor decidiu, com as suas palavras. Implementado, o plano fecha', 'memoria/planos', 'feito'),
+  ('as conversas e 307 casos', 'central/memoria · casos', 'feito'),
+  ('NA FOLHA, esperando a escola: 5.208 conversas e 133 aulas', 'aprendizado/estudo', 'feito', 'escola'),
+  ('5.689 dúvidas que ela ainda não sabe, guardadas: o Estuda está pausado desde 19/12', 'aprendizado/estudo', 'afazer')]),
+ 'escola': ('✎ A ESCOLA — além do desenho', OURO, [
+  ('o senhor também ensina corrigindo: "você entendeu errado" ensina que a frase não é daquela situação', 'aprende.ensina_gaveta', 'feito'),
+  ('e o seu "bom" ensina a fazer', 'toque: o como fez', 'feito', 'comofez'),
+  ('uma prova de cada vez: a que chega espera a outra acabar (24/12)', 'aula_ao_vivo.a_vez', 'feito'),
+  ('o senhor vê tudo ao vivo', 'toque: onde o senhor a vê', 'feito', 'telas'),
+  ('A CONVERSA DA ÓPTICA, a primeira escrita para o senhor: 38 situações na folha, esperando a prova', 'folha/2026-12-24ze', 'afazer'),
+  ('A CONVERSA DAS OUTRAS AULAS: português, espanhol e o sentido das palavras', 'escola/intelecto/base', 'afazer'),
+  ('as notas de cada matéria', 'toque: o boletim', 'feito', 'boletim')]),
  'boletim': ('✎ O BOLETIM — a última prova de cada matéria, em 24/12', OURO, [
   ('PORTUGUÊS · 14 aulas · 100 na última (verbo)', 'escola/intelecto/base/portugues', 'feito'),
   ('ÓPTICA · 3 aulas · 100 na última · problemas da vista: 90', 'base/optica', 'feito'),
@@ -590,90 +696,59 @@ DENTRO.update({
   ('MONTAR A FRASE · 11 aulas · cerca de 80: a mais fraca', 'base/montar-frase', 'melhorar'),
   ('NOVAS EM 24/12: ATENDIMENTO, CONTAS DA LOJA e FRASE ELABORADA · 4 aulas cada', 'base/atendimento · contas · frase-elaborada', 'feito'),
   ('VONTADE e TEMPO LIVRE: têm aula, não têm prova', 'base/vontade · base/tempo-livre', 'feito')]),
- 'motivos': ('↯ O QUE A ACORDA — um motivo, nunca o relógio', VERDE, [
-  ('o senhor falou: ela para o que estiver fazendo e atende', 'o sinal → ponte_stella', 'feito'),
-  ('um dia novo: resume o de ontem e guarda na memória', 'ciclo: dia', 'feito'),
-  ('uma semana nova: o Titan fecha a conta do que ela gastou', 'ciclo: semana', 'feito'),
-  ('um livro, uma ficha ou a colheita mudou: ela relê só o que mudou', 'ciclo: livros · catálogo · colheita', 'feito'),
-  ('saiu uma versão nova do app no Teste: o Argus passeia e refaz o mapa', 'ciclo: mapa vivo', 'feito'),
-  ('a folha encheu, ou o senhor mandou estudar: o professor lê e a escola prova', 'ciclo: folha', 'feito'),
-  ('terminou um estudo ou começou o dia: o tempo livre dela', 'ciclo: tempo livre', 'feito'),
-  ('chegou código novo: o PC se atualiza sozinho quando ninguém está usando', 'plantao.atualiza_argus', 'feito')]),
- 'telas': ('☰ ONDE O SENHOR A VÊ — no app do Teste', ROSA, [
-  ('O CHAT: fala com ela e com o Argus na mesma conversa. O balão é de quem pensa', 'src/nucleo/chat-unico.js', 'feito'),
-  ('A CENTRAL STELLA: a câmera do quarto, o painel e o caderno, escritos no tempo dela', 'stella-agora.js', 'feito'),
-  ('O CADERNO GRANDE: o caderno inteiro na tela. A página que o senhor revisa fica no lugar', 'stella-caderno.js', 'feito'),
-  ('A BIBLIOTECA: um caderno por matéria, o de Desenhos e o Diário', 'stella-caderno.js', 'feito'),
-  ('O BOLETIM e O MATERIAL DE ESTUDO: as notas, e a aula para o senhor ler antes de aprovar', 'stella-caderno.js', 'feito'),
-  ('OS CONTROLES: animações, vozes, o estudo (começar, pausar, cancelar) e religar o PC', 'stella-agora.js', 'feito'),
-  ('O CARTÃO DA AULA: o que ela propõe aprender. Só entra com o seu sim', 'chat-unico.js', 'feito'),
-  ('levar tudo isso ao app oficial: só com o seu PUBLICAR', 'CLAUDE.md, regra 21', 'afazer')]),
- 'mora': ('⌂ ONDE ELA MORA', VERDE, [
-  ('NO PC: o Intelecto na placa de vídeo, a cabeça, a escola, o caderno e as conversas', 'D:\\LaFouch\\Stella', 'feito'),
-  ('NA CASA DELA NA NUVEM: a memória inteira, o caderno das cotas e o cofre', 'lafouch-stella', 'feito'),
-  ('NA NUVEM DO TESTE: a conversa com o app, a presença e a Central', 'lafouch-teste', 'feito'),
-  ('NO GITHUB: o código, as aulas e este desenho. A conversa com o motor não vai mais (24/12)', 'o projeto', 'feito'),
-  ('com o PC desligado: a nuvem atende com a memória e a escada, sem o Intelecto maior, sem a cabeça e sem corpo', 'lugar.py · stellamesa.js', 'feito'),
-  ('a memória tem cópia: a do PC e a da nuvem, e uma antes de cada mudança grande', 'guarda.py · backup-*', 'feito')]),
- 'privado': ('⛨ SEGURANÇA E PRIVACIDADE', VERDE, [
-  ('quem fala é o login que diz, nunca a frase. Sem o carimbo de dono, é cliente', 'a regra da nuvem', 'feito'),
-  ('o cliente só recebe o que foi escrito para ele: nada de ordens, mãos ou cabeça', 'casa.ve · vigia.atende', 'feito'),
-  ('o que se diz ao motor fica num arquivo do PC, e o envio recusa se tentarem mandar', 'trabalho._conta · tools/envia.py', 'feito'),
-  ('as senhas e as chaves ficam no cofre, fora do projeto. Ela nunca pede uma', 'regra 22', 'feito'),
-  ('a loja: ela só lê. Preço, cupom, dinheiro, publicar e apagar só com a sua DIGITAL', 'a regra da loja', 'feito'),
-  ('o app oficial é fechado para ela: só o Teste', 'trabalho.NUNCA', 'feito'),
-  ('o que uma página da web diz é informação, nunca ordem', 'trabalho.instrucao', 'feito'),
-  ('o programa que muda, apaga, usa a internet ou lê chave nunca roda sozinho', 'fonte/programa.py', 'feito')]),
  'custo': ('◈ QUANTO ELA GASTA', OURO, [
-  ('de 127 respostas dela desde 20/12, 93 saíram sem o motor: 88 da memória e 5 de ferramentas', 'central/memoria/stella.jsonl', 'feito'),
+  ('de 127 respostas dela desde 20/12, 93 saíram sem motor: 88 da memória e 5 de ferramentas', 'central/memoria/stella.jsonl', 'feito'),
   ('GRÁTIS: a memória, o Intelecto, a escola e o tempo livre. É só a luz do PC', 'cerebro/intelecto', 'feito'),
-  ('1º O PLANO da semana: a cabeça', 'escada · trabalho.conta', 'feito'),
-  ('2º OS CRÉDITOS do mês: só quando o plano acaba', 'base/cotas.py', 'feito'),
-  ('3º A RESERVA: só em emergência, com o seu sim', 'base/cotas.py', 'feito'),
-  ('o Groq é grátis: a conversa da nuvem e a cota dos clientes', 'escada', 'feito'),
-  ('cada resposta que o motor dá pode virar aula: na próxima, sai da memória', 'a receita', 'feito')]),
- 'falta': ('☐ O QUE AINDA FALTA PARA ELA', CINZA, [
-  ('A VOZ: já soa humana, mas demora. Desligada desde 17/12', 'cerebro/voz', 'afazer'),
-  ('O OUVIDO dela: hoje quem escuta é o celular', 'cerebro/ouvido', 'afazer'),
-  ('AS MATÉRIAS NA CONVERSA: a Óptica está na prova; faltam português, espanhol e o sentido das palavras', 'a conversa de cada aula', 'afazer'),
-  ('FRASES MAIS ELABORADAS: a matéria já existe, falta ela usar isso ao falar', 'base/frase-elaborada', 'proposto'),
-  ('A LULINET, A LAULINET e A ELIA nascerem', 'robos/', 'afazer'),
-  ('O SEMP e O TITAN entrarem na conversa: hoje um trabalha por regras e o outro dá avisos', 'robos/', 'afazer'),
-  ('SEM O PC ela enfraquece: falta o Intelecto maior na nuvem', 'a decidir', 'afazer'),
-  ('LER A BÍBLIA no tempo livre: falta o texto no projeto', 'livre.PODE', 'proposto'),
-  ('O SPAM parar na porta, antes de gastar', 'a fazer', 'afazer'),
-  ('SE MEXER LIVRE no quarto', 'esboço: stella-pecas', 'proposto')]),
-})
+  ('GASTA só o que ela não sabe', 'toque: quem pensa e quem paga', 'feito', 'motores')]),
+}
 
 
-# A FICHA DE CADA ROBÔ, lida do arquivo dela (robos/<nome>/identidade): cada parte é um passo; os exemplos, a voz e os freios do motor ficam só na ficha
+# A FICHA DE CADA ROBÔ, lida do arquivo dela (robos/<nome>/identidade): cada parte é um passo; os exemplos, a voz e os freios do motor ficam só na ficha. "Com os
+# colegas" está em 'robos', uma vez para os seis (a do Argus fica: diz de quem ele não recebe ordem); o trabalho do Argus está em 'argus'
 def _ficha(nome):
     import re
     p = os.path.join(AQUI, '..', '..', 'stella', 'robos', nome, 'identidade', 'PERSONALIDADE-%s.md' % nome.upper()); P = []
+    fora = ('exemplos', 'voz', 'para falar', 'freios', 'sem motor', 'como esta ficha', 'bilíngue', 'decidido') + (('o que ele faz', 'cenas') if nome == 'argus' else ('com os colegas',))
     for s in re.split(r'^#{2,3} ', open(p, encoding='utf-8').read(), flags=re.M)[1:]:
         tit, _, corpo = s.partition('\n'); tit = re.split(r' \((?:dono|para|já)|: quando', tit)[0].strip()
-        if tit.lower().startswith(('exemplos', 'voz', 'para falar', 'freios', 'sem motor', 'como esta ficha', 'bilíngue', 'decidido')): continue
-        l = [re.sub(r'[`*_]', '', x.strip().lstrip('- ')) for x in corpo.split('\n') if x.strip() and not x.startswith(('>', '|'))]
+        if tit.lower().startswith(fora): continue
+        l = [re.sub(r'[`*_]', '', x.strip().lstrip('- ')).replace('Mochi', 'Laulinet') for x in corpo.split('\n') if x.strip() and not x.startswith(('>', '|'))]
         if l: P.append(([tit.upper()] + ['· ' + x for x in l], 'a ficha dele' if nome in ('semp', 'titan', 'argus') else 'a ficha dela', 'feito'))
     return P
 
 
-IGUAIS = ('o que é igual para os seis: o cérebro, a memória, a escola e a conversa pela Central', 'toque para ver os seis', 'feito', 'robos')
-NOVE = ('ainda não atende: falta nascer', 'robos/', 'afazer')
+SEIS = ('com quem conversa, e o que vale para os seis', 'toque: os seis robôs', 'feito', 'robos')
 DENTRO.update({
-    'semp': ('SEMP — o marketing', ROSA, _ficha('semp') + [('hoje trabalha por regras; falta entrar na conversa', 'robos/semp', 'afazer'), IGUAIS]),
-    'titan': ('TITAN — o tesoureiro', OURO, _ficha('titan') + [('hoje dá os avisos; falta entrar na conversa', 'robos/titan', 'afazer'), IGUAIS]),
-    'lulinet': ('LULINET, a Luna — a secretária', ROSA, _ficha('lulinet') + [NOVE, IGUAIS]),
-    'laulinet': ('LAULINET, a Lana — só presbiopia', ROSA, _ficha('laulinet') + [('as conversas dela sobre isso: 12 situações, esperando a prova', 'folha/2026-12-24zf', 'afazer'), NOVE, IGUAIS]),
-    'elia': ('ELIA — a fé, só do senhor', OURO, [('é só do dono: a fé e o versículo do dia. Serena, acolhedora, inspira', 'COMO-SAO-OS-ROBOS.md', 'feito'), ('fala com o que a Bíblia guardada diz: falta o texto no projeto', 'a decidir', 'afazer'), ('a ficha dela: falta escrever com o senhor', 'robos/elia', 'afazer'), NOVE, IGUAIS]),
-    'argus_ficha': ('ARGUS — a ficha dele', CIANO, _ficha('argus') + [('como ele trabalha: os olhos, a conferência e o selo', 'toque para abrir', 'feito', 'argus'), IGUAIS]),
-    'robos': (DENTRO['robos'][0], ROSA, [('SEMP · o marketing', 'toque: a ficha dele', 'feito', 'semp'), ('TITAN · o tesoureiro', 'toque: a ficha dele', 'feito', 'titan'), ('ELIA · a fé, só do senhor', 'toque · a nascer', 'proposto', 'elia'),
-              ('LULINET · a secretária', 'toque: a ficha dela · a nascer', 'proposto', 'lulinet'), ('LAULINET · só presbiopia', 'toque: a ficha dela · a nascer', 'proposto', 'laulinet'), ('ARGUS · o fiscal da casa', 'toque: a ficha dele', 'feito', 'argus_ficha')]
-              + [x for x in DENTRO['robos'][2] if not x[0].startswith(('Semp', 'a Lulinet', 'a Laulinet'))]),
+ 'semp': ('SEMP — o marketing', ROSA, _ficha('semp') + [('entrar na conversa: hoje trabalha por regras', 'robos/semp', 'afazer'), SEIS]),
+ 'titan': ('TITAN — o tesoureiro', OURO, _ficha('titan') + [('entrar na conversa: hoje só dá os avisos', 'robos/titan', 'afazer'), SEIS]),
+ 'lulinet': ('LULINET (a Luna, no site) — a secretária', ROSA, _ficha('lulinet') + [('nascer: ainda não atende', 'robos/lulinet', 'afazer'), SEIS]),
+ 'laulinet': ('LAULINET (a Lana, no site) — só presbiopia', ROSA, _ficha('laulinet') + [('as conversas dela sobre isso: 12 situações na folha, esperando a prova', 'folha/2026-12-24zf', 'afazer'), ('nascer: ainda não atende', 'robos/laulinet', 'afazer'), SEIS]),
+ 'elia': ('ELIA — a fé, só do senhor', OURO, [('é só do dono: a fé e o versículo do dia. Serena, acolhedora, inspira', 'COMO-SAO-OS-ROBOS.md', 'feito'),
+          ('o texto da Bíblia no projeto: ela fala com o que ele diz, e a Stella quer lê-lo no tempo livre', 'a decidir', 'afazer'), ('a ficha dela: escrever com o senhor', 'robos/elia', 'afazer'), ('nascer: ainda não atende', 'robos/elia', 'afazer'), SEIS]),
+ 'argus_ficha': ('ARGUS — a ficha dele', CIANO, _ficha('argus') + [('o trabalho dele', 'toque: a conferência e os olhos', 'feito', 'argus'), SEIS]),
+ 'robos': ('☷ OS SEIS ROBÔS — cada um é um ofício', ROSA, [
+  ('SEMP · o marketing', 'toque: a ficha dele', 'feito', 'semp'), ('TITAN · o tesoureiro', 'toque: a ficha dele', 'feito', 'titan'), ('ELIA · a fé, só do senhor', 'toque: a ficha dela · a nascer', 'nascer', 'elia'),
+  ('LULINET · a secretária', 'toque: a ficha dela · a nascer', 'nascer', 'lulinet'), ('LAULINET · só presbiopia', 'toque: a ficha dela · a nascer', 'nascer', 'laulinet'), ('ARGUS · o fiscal da casa', 'toque: a ficha dele', 'feito', 'argus_ficha'),
+  ('O QUE VALE PARA OS SEIS: o cérebro, a memória e a escola são os mesmos; muda o ofício e o que cada um pode', 'casa.oficios', 'feito'),
+  (['QUEM CONVERSA COM QUEM, pela Central (o dono vê tudo):', '· Semp ↔ Titan: as campanhas × a margem, o estoque e o câmbio. Discordaram: o dono vê',
+    '· Titan → Lulinet: preços, cupons e regras. Fora da regra, decidem o Titan e o dono', '· Lulinet → Semp: o que as clientes perguntam e procuram, sem nomes',
+    '· Laulinet → Lulinet: o grau estimado e o formato, quando a cliente quer comprar', '· Laulinet ↔ Titan: os graus mais comuns × os graus em estoque', '· Laulinet → Semp: só totais, sem nomes'], 'as fichas', 'feito'),
+  ('nunca dado de saúde por nome', 'a régua', 'feito'),
+  ('cada um anota na hora, nos planos, as ideias do dono', 'memoria/planos.py', 'feito')]),
 })
-DENTRO['argus'][2].append(('quem ele é, como fala e o que nunca faz', 'toque: a ficha dele', 'feito', 'argus_ficha'))
-DENTRO['escola'][2].append(('para onde vai o que ela aprende', 'toque: a memória e a bibliotecária', 'feito', 'memoria'))
-DENTRO['memoria'][2].append(('de onde vem o que ela guarda', 'toque: como ela aprende', 'feito', 'escola'))
+
+
+# O QUE AINDA FALTA: ninguém escreve aqui. Sai dos passos 'afazer' e 'proposto' de cada caixa; feito lá, some daqui
+def _falta():
+    P = []
+    for k, (tit, cor, passos) in DENTRO.items():
+        l = [('· ' + (t if isinstance(t, str) else t[0]) + (' (em esboço)' if e == 'proposto' else '')) for t, _, e, *_a in passos if e in ('afazer', 'proposto')]
+        if l: P.append(([re.sub(r'^[^\wÀ-ú]+', '', tit).split(' — ')[0]] + l, 'toque para abrir', 'afazer', k))
+    return P
+import re
+DENTRO['falta'] = ('☐ O QUE AINDA FALTA', CINZA, _falta())
+_X = [(k, x[3]) for k, v in DENTRO.items() for x in v[2] if len(x) > 3 and x[3] != 'cerebro' and x[3] not in DENTRO]
+assert not _X, 'passo que leva a uma caixa que não existe: %s' % _X
 
 
 # OS DESENHOS QUE TÊM FONTE PRÓPRIA abrem inteiros dentro da caixa deles, embaixo dos passos
@@ -690,7 +765,7 @@ def inteiro(k):
         s = open(g, encoding='utf-8').read(); s = s[s.index('<svg'):]
     else: return ''
     cab = s[:s.index('>') + 1]; vb = re.search(r'viewBox="([^"]+)"', cab).group(1); i_ = re.search(r'\bid="([^"]+)"', cab)
-    return '<p class="abaixo">O DESENHO INTEIRO · arraste para o lado</p>' + '<svg class="dentro-svg grande%s"%s viewBox="%s" xmlns="http://www.w3.org/2000/svg">' % (' largo' if k == 'memoria' else '', ' id="%s"' % i_[1] if i_ else '', vb) + s[len(cab):]
+    return '<p class="abaixo">' + {'memoria': '', 'escola': '✎ COMO ELA APRENDE · '}[k] + 'arraste para o lado</p>' + '<svg class="dentro-svg grande%s"%s viewBox="%s" xmlns="http://www.w3.org/2000/svg">' % (' largo' if k == 'memoria' else '', ' id="%s"' % i_[1] if i_ else '', vb) + s[len(cab):]
 
 
 def por_dentro(k):
@@ -710,11 +785,11 @@ def por_dentro(k):
         for i, (yy, h, T, onde, est, abre) in enumerate(caixas):
             fe = est == 'feito'
             trilha(f'M50 {ys[i]} H{X - 2}', cor if fe else CINZA, tracejado=not fe)
-            chip(X, yy, LW, h, cor if fe else CINZA, T[0], tuple(T[1:]) + ('⌁ ' + onde + {'feito': '', 'proposto': ' · proposto', 'melhorar': ' · a melhorar'}.get(est, ' · a fazer'),), 13, tracejado=not fe, pinos=i == 0, dentro=abre)
+            chip(X, yy, LW, h, cor if fe else CINZA, T[0], tuple(T[1:]) + ('⌁ ' + onde + {'feito': '', 'proposto': ' · proposto', 'melhorar': ' · a melhorar', 'nascer': ''}.get(est, ' · a fazer'),), 13, tracejado=not fe, pinos=i == 0, dentro=abre)
             num(38, ys[i], i + 1, cor if fe else CINZA)
         topo = [f'<rect width="600" height="{y + 10}" fill="url(#bg)"/><rect width="600" height="{y + 10}" fill="url(#grid)"/>',
-                f'<text x="20" y="40" class="h" font-size="19">{esc(tit)}</text>', '<text x="20" y="64" class="silk">POR DENTRO · LINHA CHEIA = FUNCIONA · TRACEJADA = ' + ('PROPOSTA' if any(x[2] == 'proposto' for x in P) else 'A FAZER') + '</text>']
-        return f'<svg class="dentro-svg" viewBox="0 0 600 {y + 10}" xmlns="http://www.w3.org/2000/svg">' + ''.join(topo + O) + '</svg>' + inteiro(k)   # os passos primeiro (cabem no celular); o desenho inteiro embaixo, arrastando para o lado
+                f'<text x="20" y="40" class="h" font-size="{19 if len(tit) < 50 else 17}">{esc(tit)}</text>', '<text x="20" y="64" class="silk">POR DENTRO · LINHA CHEIA = FUNCIONA · TRACEJADA = FALTA</text>']
+        return inteiro(k) + f'<svg class="dentro-svg" viewBox="0 0 600 {y + 10}" xmlns="http://www.w3.org/2000/svg">' + ''.join(topo + O) + '</svg>'   # o desenho primeiro; os passos embaixo dizem só o que ele não mostra (24/12)
     finally: O = guarda
 
 

@@ -3,8 +3,9 @@
 **Este é o lugar ÚNICO do estudo da memória** (dono 19/12: "você vai guardar NO MESMO local, atualizar o seu estudo ali mesmo, quando você
 muda algo, você atualiza ali, do mesmo jeito que atualiza o circuito. Assim não preciso ficar pedindo tantas vezes"). Mudou a memória, o
 jeito de o Intelecto usá-la, ou medi algo novo → muda AQUI, no mesmo passo. Sem propostas soltas: aqui fica o que É e o que foi ACHADO.
-Lido no código e medido no PC em **19/12/2026** (a TRACO). **O DESENHO DESTE ESTUDO: `fluxograma.png`** (a fonte: `fluxograma_gera.py --png`; os
-10 conflitos numerados, cada um ao lado do passo onde acontece) — muda junto com este texto. O desenho do sistema inteiro: work/esbocos/sessoes-potenciadas/circuito.png.
+Lido no código e medido no PC em **19/12/2026** (a TRACO). **O DESENHO: `fluxograma.png`** (a fonte: `fluxograma_gera.py --png`) — só o que é
+da memória (24/12): o que ela guarda, como a bibliotecária traz, guarda e arruma, e os conflitos do §9 ainda ABERTOS, pelo nome: 1 a nota errada · 2 a regra só vai ao
+motor · 3 a regra por palavra em comum · 5 os alarmes falsos · 10 uma ficha por frase · 11 o tema, não o pedido. O desenho com os 12: `work/obsoletos/circuito-ate-24-12-noite/`. O desenho do sistema inteiro: work/esbocos/sessoes-potenciadas/circuito.png.
 
 ## 1. O que a memória guarda (medido no PC, 19/12)
 | O quê | Onde | Quanto | Para que serve |
