@@ -40,7 +40,7 @@ def ensaio(linhas):
     for nome in ('licoes.jsonl', 'assuntos.jsonl'): copia(os.path.join(p, nome), aprende._le(nome))
     copia(os.path.join(p, 'estudo.jsonl'), estudo.le())
     C = aprende._conversa(); os.makedirs(os.path.join(raiz, 'memoria'))
-    for robo in casa.CORPOS: copia(os.path.join(raiz, 'memoria', robo + '.jsonl'), C._todas(robo))   # os casos vividos (os exemplos que o motor lê)
+    for robo in casa.ensinam(): copia(os.path.join(raiz, 'memoria', robo + '.jsonl'), C._todas(robo))   # os casos vividos (os exemplos que o motor lê)
     with na(p): R = {it['id']: estudo.entra(it, estado=estado_de(it)) for it in linhas}
     return p, R
 

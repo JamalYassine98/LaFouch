@@ -1,46 +1,31 @@
-# AS AULAS DA ELIA, para o dono ler no celular: a primeira semana e o rascunho da ficha, com a cara aprovada em 25/12 (mudanca.patch). Nada se escreve aqui: o texto é o de
-# PRIMEIRA-SEMANA.md e FICHA-rascunho.md, e os versículos, os de work/stella/robos/elia/biblia/livre.txt.   python3 pagina.py <onde gravar o .html>
-import base64, html, os, re, sys
+# AS AULAS DA ELIA, para o dono ler no celular: as aulas prontas e o rascunho da ficha, com a cara aprovada em 25/12 (mudanca.patch). Nada se escreve aqui: as aulas são as
+# de work/stella/robos/elia/aulas/romanos.json (as mesmas do app), a ficha é FICHA-rascunho.md, as fontes FONTES.md, e os versículos, os de ../biblia/livre.txt.   python3 pagina.py <onde gravar o .html>
+import base64, html, json, os, re, sys
 AQUI = os.path.dirname(os.path.abspath(__file__)); le = lambda *n: open(os.path.join(AQUI, *n), encoding='utf-8').read()
 T = dict(l.split('\t') for l in le('..', '..', 'stella', 'robos', 'elia', 'biblia', 'livre.txt').split('\n') if l)
 foto = lambda *n: 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(AQUI, *n), 'rb').read()).decode()
 def tx(s): return re.sub(r'\*(.+?)\*', r'<i>\1</i>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', re.sub(r'"([^"]*)"', r'“\1”', html.escape(' '.join(s.split()), quote=False))))
 def ponto(r): return re.sub(r'(\d)-(\d)', r'\1–\2', r)
 def cartao(t, r): return '<blockquote><p>%s</p><cite>%s · Bíblia Livre</cite></blockquote>' % (html.escape(t, quote=False), r)
-def trecho(r):
-    l, c, a, b = re.fullmatch(r'(.+) (\d+):(\d+)-(\d+)', r).groups()
-    return ''.join('<p><sup>%d</sup>%s</p>' % (v, html.escape(T['%s %s:%d' % (l, c, v)], quote=False)) for v in range(int(a), int(b) + 1))
+def versos(r):   # "Romanos 3:27-31" → [(o endereço, o texto)], do texto guardado
+    l, c, a, b = re.fullmatch(r'(.+) (\d+):(\d+)(?:-(\d+))?', r).groups()
+    return [(v, T['%s %s:%d' % (l, c, v)]) for v in range(int(a), int(b or a) + 1)]
+def cita(r): return cartao(' '.join(t for _, t in versos(r)), ponto(r))
 
 
-def aula(titulo, corpo):
-    nome, r = titulo.split(' — '); n, nome = nome.split(' · ', 1)
-    P = [p for p in re.split(r'\n(?=- |> |\n)|\n\n', corpo) if p.strip()]; V, I, S, ontem = [], {}, [], ''
-    for p in (' '.join(p.split()) for p in P):
-        m = re.fullmatch(r'> (.+) — \*(.+?)\*', p)
-        if m: assert T[m[2]] == m[1], m[2]; V.append((m[1], m[2])); S.append(('v', cartao(*V[-1])))
-        elif p.startswith('- **'): k, v = re.fullmatch(r'- \*\*(.+?):\*\* (.+)', p).groups(); I[k] = v
-        elif p.startswith('*Ontem'): ontem = p.strip('*')
-        else: S.append(('p', p))
-    de = lambda *ks: ''.join('<p><b>%s</b>%s</p>' % (k, tx(I[k])) for k in ks if k in I)
-    falta = next((k for k in I if k.startswith('Se ')), None)
-    depois, E = '', []   # o que vem depois da pergunta: o versículo que liga e o "amanhã"; o que começa em negrito ("e as obras?", a NVI) abre num toque, com o que vem a seguir
-    for q, s in S[1:]:
-        m = re.match(r'\*\*(Se .+?):\*\* ?(.*)', s) if q == 'p' else None
-        if m: E.append([m[1].replace('Se vier a pergunta ', 'E se o senhor perguntar ').replace('Se abrir', 'E se o senhor abrir'), '<p>%s</p>' % tx(m[2][:1].upper() + m[2][1:])])
-        else:
-            h = s if q == 'v' else '<p>%s</p>' % tx(s)
-            if E: E[-1][1] += h
-            else: depois += h
-    livre = I['A pergunta'].split(' *(')
-    return ('Antes' if n.startswith('Antes') else n), '''<h2>%s</h2><p class="ou">%s</p>%s
+def aula(x):
+    de = ''.join('<p><b>%s</b>%s</p>' % (k, tx(v)) for k, v in x['explica'] + [['As palavras do dia' if len(x['palavras']) > 1 else 'A palavra do dia', '. '.join('*%s*: %s' % (p, d) for p, d in x['palavras']) + '.']])
+    abre = lambda t, h: '<details><summary>%s</summary>%s</details>' % (tx(t), h)
+    return '''<h2>%s</h2><p class="ou">%s</p>%s
 <ol class="ps"><li>Ler</li><li>Entender</li><li>Conversar</li></ol>
 %s<details><summary>Ler o trecho inteiro</summary><div class="tr">%s</div></details>
 <h3>Ela explica</h3><div class="ex"><img src="ROSTO" alt=""><div>%s</div></div>
 <h3>Ela pergunta</h3><div class="ba"><b>Elia</b><p>%s</p></div>%s%s
-<h3>E mostra outro versículo</h3>%s%s''' % (tx(nome), ponto(r), '<p class="on">%s</p>' % tx(ontem) if ontem else '', cartao(*V[0]), trecho(r),
-        de('Quem fala', 'O que acontecia', 'O que ele quer dizer', 'A palavra do dia', 'As palavras do dia', 'O cuidado'), tx(livre[0]),
-        '<details><summary>O que ela espera ouvir</summary><ul>%s</ul></details>' % ''.join('<li>%s</li>' % tx(x[:1].upper() + x[1:].rstrip('.')) for x in I['Uma boa resposta tem'].split(' · ')) if 'Uma boa resposta tem' in I else '<p class="mu">Aqui não há resposta errada: ela só ouve e guarda.</p>',
-        '<details><summary>%s, ela diz</summary><p>%s</p></details>' % (falta, tx(I[falta])) if falta else '', depois, ''.join('<details><summary>%s</summary>%s</details>' % (tx(k), v) for k, v in E))
+<h3>E mostra outro versículo</h3>%s%s<p>Amanhã: %s</p>%s%s''' % (tx(x['titulo']), ponto(x['trecho']), '<p class="on">Ontem: %s</p>' % tx(x['lembra']) if x.get('lembra') else '', cita(x['hoje']),
+        ''.join('<p><sup>%d</sup>%s</p>' % (v, html.escape(t, quote=False)) for v, t in versos(x['trecho'])), de, tx(x['pergunta']),
+        abre('O que ela espera ouvir', '<ul>%s</ul>' % ''.join('<li>%s</li>' % tx(b[:1].upper() + b[1:]) for b in x['boa'])) if x.get('boa') else '<p class="mu">Aqui não há resposta errada: ela só ouve e guarda.</p>',
+        abre('Se o senhor travar, ela diz', '<p>%s</p>' % tx(x['ajuda'])) if x.get('ajuda') else '', cita(x['liga']), '<p>%s</p>' % tx(x['depois']) if x.get('depois') else '', tx(x['amanha']),
+        ''.join(abre('E se o senhor perguntar: ' + m['se'], cita(m['versiculo']) + '<p>%s</p>' % tx(m['diz'])) for m in x.get('mais', [])), abre('O cuidado que ela tem aqui', '<p>%s</p>' % tx(x['cuidado'])) if x.get('cuidado') else '')
 
 
 def ficha():
@@ -56,12 +41,12 @@ def ficha():
     return ''.join(out)
 
 
-C = le('PRIMEIRA-SEMANA.md').split('\n## '); A = [aula(*c.split('\n', 1)) for c in C[1:] if not c.startswith('De onde')]
-fontes = ''.join('<p>%s</p>' % re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1">\1</a>', tx(re.sub(r', `[^`]+`', '', l[2:]))) for l in C[-1].split('\n')[1:] if l.startswith('- '))
+A = [('Antes' if not i else str(i), aula(x)) for i, x in enumerate(json.loads(le('..', '..', 'stella', 'robos', 'elia', 'aulas', 'romanos.json'))['aulas'])]
+fontes = ''.join('<p>%s</p>' % re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1">\1</a>', tx(re.sub(r', `[^`]+`', '', l[2:]))) for l in le('FONTES.md').split('\n') if l.startswith('- '))
 V = [('aula-%s' % (n.lower()), n, h) for n, h in A] + [('ficha', 'A ficha', ficha())]
 PAG = '''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>As aulas da Elia</title>
-<meta name="claude:search" content="Uma amostra de aulas curtas sobre a carta aos Romanos, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, o rascunho de como a professora fala. Também chamada de plano de leitura ou estudo bíblico da semana.">
+<meta name="claude:search" content="Nove aulas curtas sobre a carta aos Romanos, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, o rascunho de como a professora fala. Também chamada de plano de leitura ou estudo bíblico da semana.">
 <style>:root{color-scheme:dark;--bg:#040a15;--pa:#0b1a30;--li:#16304d;--fg:#e6f0fb;--mu:#8fa5c1;--ou:#e6c98a}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:17px/27px 'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 main,header,nav,footer{max-width:600px;margin:0 auto;padding:0 20px}p{margin:0 0 16px;text-wrap:pretty}h1,h2{margin:0;font:400 34px/40px Georgia,'Times New Roman',serif;text-wrap:balance}h2{font-size:30px;line-height:37px}
@@ -78,7 +63,7 @@ details{border-top:1px solid var(--li)}details+details{margin-top:0}details:last
 .li{padding-left:16px;border-left:2px solid var(--li)}.pr{border-color:var(--ou)}.pr::after{content:"ideia minha";display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--ou)}
 .pe{display:flex;gap:12px;margin:48px 0 0}.pe a{flex:1;display:grid;place-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--li);border-radius:26px;color:var(--fg);text-align:center;text-decoration:none;font-size:15px;line-height:20px;font-weight:600}.pe a:last-child{border-color:var(--ou)}
 footer{margin-top:56px;padding-bottom:48px;font-size:14px;line-height:21px;color:var(--mu)}footer a{color:inherit;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:2px solid var(--ou);outline-offset:2px}section[hidden]{display:none}</style></head><body>
-<header><img src="RETRATO" alt="A Elia lendo a Bíblia"><h1>As aulas da Elia</h1><p class="ou">A primeira semana, em amostra · ela ainda não fala: é o que ela vai ensinar</p></header>
+<header><img src="RETRATO" alt="A Elia lendo a Bíblia"><h1>As aulas da Elia</h1><p class="ou">As nove primeiras, de Romanos 1 a 5 · as mesmas que estão no app</p></header>
 <nav aria-label="As aulas">NAV</nav><main>SECOES</main>
 <footer><details><summary>De onde veio cada coisa</summary>FONTES</details><p style="margin-top:24px">O texto: Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil, com erros de tecla corrigidos.</p></footer>
 <script>{const S=[...document.querySelectorAll('main>section')],N=[...document.querySelectorAll('nav a')];

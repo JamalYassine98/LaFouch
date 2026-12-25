@@ -69,10 +69,10 @@ def julgou(robo, id_, veredito, porque):
 
 
 def fuso():
-    """O ÚLTIMO FUSO DO DONO (dono 12/12 10:09): o da fala mais nova dele com fuso, entre os robôs que conversam (casa.CORPOS) — e esta
+    """O ÚLTIMO FUSO DO DONO (dono 12/12 10:09): o da fala mais nova dele com fuso, entre os robôs que conversam (casa.CONVERSAM) — e esta
     máquina passa a falar nele (casa.fuso). O corpo chama ao nascer: o que ele mostra antes da 1ª conversa já sai na hora do dono."""
     em, z = '', ''
-    for robo in casa.CORPOS:
+    for robo in casa.CONVERSAM:
         try: L = _todas(robo)
         except Exception: continue
         for x in reversed(L):

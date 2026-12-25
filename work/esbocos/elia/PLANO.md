@@ -7,7 +7,7 @@ parte entra no lugar que já existe. **Nenhuma linha do app nem do PC mudou aind
 - O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as 229 correções de tecla no LEIA.md dali).
 - As 50 aulas da Stella sobre a Bíblia, na folha dela desde 25/12 05:37: Conhecer a Bíblia (28) e O mapa da Bíblia (22: os 1.189 capítulos).
 - O esboço das telas, com a mudança montável (entra limpa na v793).
-- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e a primeira semana de aulas (`PRIMEIRA-SEMANA.md`), juntos na página "As aulas da Elia" (`pagina.py`).
+- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e as aulas prontas (`../../stella/robos/elia/aulas/romanos.json`, com as fontes em `FONTES.md`), juntos na página "As aulas da Elia" (`pagina.py`).
 
 ## O que já estava decidido, e onde entra
 | Decidido | Entra |

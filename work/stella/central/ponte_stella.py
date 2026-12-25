@@ -582,7 +582,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # fim (vigia.atende, quem=); qualquer outro (a sessão, vazio, desconhecido) é atendido como cliente: sem mãos, sem escada, sem cabeça.
     de_ = 'dono' if doc.get('de') == 'dono' else 'cliente'
     if de_ != 'dono': log('conversa SEM o carimbo de dono (de=%s): atendida como cliente — só a memória, sem mãos nem cabeça' % str(doc.get('de'))[:20])
-    comeca = d['com'] if d.get('com') in casa.mesa() else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
+    comeca = d['com'] if d.get('com') in casa.mesa(de_) else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
+    aula = _aula(CX, d) if comeca in casa.SO_DO_DONO else None   # A AULA QUE ELE TEM NA TELA (a Elia): vai com a fala até a leitura e a montagem (vigia.atende)
     minha = doc['_junta']
     # O BALÃO DO APP NASCE SEM DONO (dono 21/12 07:15: "não é legal ele retornar como 'stella' e de repente é o Argus que responde"): o app não
     # chuta mais quem estava falando — o rosto e o nome só aparecem quando o pedido diz quem responde. Por isso o nome vai SEMPRE, na hora em
@@ -623,7 +624,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         with _EM_CURSO_TRAVA:
             if fecha and not minha['trocada']: minha['quem'] = None
             return bool(minha['trocada'])
-    stella = comeca == casa.STELLA
+    tem_corpo = comeca in casa.CORPOS
     sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
     img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
@@ -636,7 +637,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     quem_, maos, mv = 'ARGUS', None, None
     try:
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-        maos = mv = aparelho.fila(quem_) if de_ == 'dono' else None   # as mãos só com o carimbo de dono
+        maos = mv = aparelho.fila(quem_) if de_ == 'dono' and comeca not in casa.SO_DO_DONO else None   # as mãos só com o carimbo de dono — e a Elia não as tem
     except Exception as e: log('as mãos de %s (segue sem mãos): %s' % (quem_, str(e)[:160]))
     maos_de[0] = quem_
     tl_ = (lambda: vigia._olhos(maos)) if maos is not None else None
@@ -670,18 +671,21 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         if degrau == 'para': return conta([p.lower() for p in t])   # a leitura: a linha "para" do Intelecto (maior._entende) e, no fim dela, quem responde (vigia.atende) — os nomes da mesa, como a ponte os escreve
         if doc['_junta']['trocada'] or (not t and not esc['t']): return   # juntada numa mensagem nova: para de escrever · nada escrito a tirar
         if t and time.time() - ult[0] < 0.5: return
+        if t and (dito[0] or [comeca])[0] in casa.SO_DO_DONO:   # A DA ELIA, só até onde começa um versículo: o que é da Bíblia passa antes pela trava (biblia.trava)
+            t = re.split(r'[“"«:]|\d', t)[0]
+            if not t.strip(): return
         ult[0] = time.time(); esc['t'] = t or ' '; threading.Thread(target=escreve_, daemon=True).start()
     # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
     # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
     # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)
-    fica_na_escada = de_ == 'dono' and not stella and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
+    fica_na_escada = de_ == 'dono' and tem_corpo and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
-    na_mesa = casa.mesa() if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
+    na_mesa = casa.mesa(de_) if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
     # A MESA ABERTA É SÓ PARA O CLAUDINHO ENTRAR (dono 21/12 16:41): ele entra na mesa da leitura como os outros — a leitura diz se a fala é dele
     claudinho = de_ == 'dono' and na_mesa is not None and vigia.claudinho_na_mesa()
     if claudinho: na_mesa = na_mesa + (casa.SESSAO.lower(),)
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=None if stella else maos, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=maos if tem_corpo else None, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None, aula=aula)
     finally:
         saiu.set()
         if escada: escada.escrevendo(None)
@@ -693,11 +697,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # ela terminar (fecha_pendentes). No PC quem roda o olho é o plantão; na nuvem, o próprio corpo (lugar.volta).
     if r.get('espera_motor'):   # SEM MOTOR (a ficha única, 14/12 14:00): a conversa fica "recebido" com a fala da ficha; responde quando um motor voltar (fecha_pendentes)
         _pendente(CX, doc, [], motor=True)
-        try: andamento(doc, casa.sem_motor(robo), tok or cracha(robo))
+        try: andamento(doc, casa.sem_motor(r.get('quem') or comeca), tok or cracha(robo))
         except Exception as e: log('andamento (segue): %s' % str(e)[:120])
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
-    eu = r.get('quem') or comeca; stella = eu == casa.STELLA   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
+    eu = r.get('quem') or comeca; stella = eu == casa.STELLA; aula = aula if eu in casa.SO_DO_DONO else None   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
     # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória): os outros a quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" —
     # r['tambem'], da leitura), que montaram a deles ao lado do primeiro (juntos), ou, quando ele não falou com ninguém em especial, quem tem VONTADE
     # de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um) — esses, um de cada vez, depois
@@ -734,27 +738,33 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         try:
             for p_ in (casa.memoria(), casa.cerebro()):
                 if p_ not in sys.path: sys.path.insert(0, p_)
-            import bibliotecaria; F_ = bibliotecaria.fio(eu, texto)
+            import bibliotecaria; F_ = bibliotecaria.fio(eu, texto, aula)
             if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('você' if q_ == 'robô' else q_, t_) for q_, t_ in F_) + '.'
-            import intelecto; a_ = intelecto.assunto(texto)   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
+            import intelecto; a_ = intelecto.assunto(texto) if eu not in casa.SO_DO_DONO else None   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
             if a_: fio_ += ' O assunto (o Intelecto leu): "%s".' % a_[0]
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
         # TODA SUBIDA ENSINA (dono 20/12 "Sim"; 21/12 20:51 "a própria sessão da cabeça não ensina como fazer para ele aprender"): a cabeça faz e
         # PROPÕE a aula (a regra geral da conversa: trabalho.instrucao) — também quando a ficha já existe e manda subir: até aqui ela não pedia outra,
         # e a foto subia para sempre. A ficha que já existe vai com o NOME dela (a aula aprovada soma na mesma ficha: aprende.colhe), para a cabeça
         # dizer o COMO FEZ (as mãos com os passos, ou a conversa) no lugar do "sessão"
-        f_ = None
-        try: ap_ = vigia._aprende(CX); f_ = ap_._ficha(ap_.fichas(), r['gaveta']) if ap_ and r.get('gaveta') else None
-        except Exception as e: log('a ficha desta fala (segue sem ela): %s' % str(e)[:120])
-        fio_ += (' A MEMÓRIA JÁ TEM ESTA SITUAÇÃO ("%s", de %s), mas ainda manda subir: faça o que ele pediu e proponha a aula dela com o MESMO "situacao" e o mesmo "de_quem" (o bloco AULA{…} das regras gerais), ENSINANDO A FAZER — "receita" com os passos, a regra e a forma, ou "conversa" —, para da próxima vez o robô fazer sem subir.'
-                 % (f_.get('situacao') or f_['assunto'], f_.get('oficio')) if f_ else ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).')
+        # À ELIA, NÃO (o que ele lhe diz é só dele): vai o que a fonte dela tem para esta fala — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
+        # do pedido (8.000 letras: trabalho.valida)
+        if eu in casa.SO_DO_DONO:
+            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
+            except Exception as e: log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
+        else:
+            f_ = None
+            try: ap_ = vigia._aprende(CX); f_ = ap_._ficha(ap_.fichas(), r['gaveta']) if ap_ and r.get('gaveta') else None
+            except Exception as e: log('a ficha desta fala (segue sem ela): %s' % str(e)[:120])
+            fio_ += (' A MEMÓRIA JÁ TEM ESTA SITUAÇÃO ("%s", de %s), mas ainda manda subir: faça o que ele pediu e proponha a aula dela com o MESMO "situacao" e o mesmo "de_quem" (o bloco AULA{…} das regras gerais), ENSINANDO A FAZER — "receita" com os passos, a regra e a forma, ou "conversa" —, para da próxima vez o robô fazer sem subir.'
+                     % (f_.get('situacao') or f_['assunto'], f_.get('oficio')) if f_ else ' A MEMÓRIA NÃO TINHA ESTA FALA: faça o que ele pediu e proponha a ficha dela (o bloco AULA{…} das regras gerais).')
     pedir = ([(rc['sessao'], 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao '
                'seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (rc['texto'], texto))] if rc else []) + \
             ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, junto + fio_))] if ch else [])
     if pedir:
         try:
-            T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat')} for s, t in pedir]
-            _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] == trabalho.STELLA), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
+            T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat', modelo=escada.modelo_sessao(texto, s)[0] if escada and s in trabalho.SO_DO_DONO else None)} for s, t in pedir]   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
+            _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] in (trabalho.STELLA, *trabalho.SO_DO_DONO)), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
             if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
                 except Exception as e: log('andamento (segue): %s' % str(e)[:120])
@@ -793,9 +803,27 @@ def _fala_de(quem, texto, lingua=None):
     return {'de': quem, 'texto': texto, **({'falas': E} if E else {})}
 
 
-def _com_mais(res, mais):
-    """a resposta com as falas de quem MAIS respondeu (res['mais'])"""
-    return dict(res, mais=list(mais)) if mais else res
+def _com_mais(res, mais=None):
+    """A RESPOSTA COMO VAI AO APP: a fala de quem respondeu e as de quem MAIS respondeu (res['mais']), na ordem. A fala da Elia traz as marcas do versículo e
+    da pergunta da aula: cada cartão é um balão dela (biblia.baloes) — um lugar só, para toda saída (a que vai já, a do fim e a da cabeça)"""
+    L = []
+    for x in [res, *(mais or [])]:
+        B = _biblia().baloes(x['texto']) if x.get('de') in casa.SO_DO_DONO else []
+        L += [dict({'de': x['de']} if i else x, **b) for i, b in enumerate(B)] or [x]
+    return dict(L[0], mais=L[1:]) if L[1:] else L[0]
+
+
+def _biblia():   # a fonte e a trava da Elia (cerebro/fonte/biblia.py)
+    if casa.cerebro() not in sys.path: sys.path.insert(0, casa.cerebro())
+    from fonte import biblia; return biblia
+
+
+def _aula(CX, d):
+    """a aula que o dono tem aberta na tela da Elia (dados.aula, dados.trecho) → biblia.aula, sabendo o que ela já disse hoje (a pergunta já respondida não volta), ou None"""
+    try:
+        import vigia; desde = time.strftime('%Y-%m-%dT%H:%M', time.gmtime(time.time() - 12 * 3600))
+        return _biblia().aula(d.get('aula'), d.get('trecho'), [x.get('texto') or '' for x in vigia._memoria(CX)._todas('elia') if x.get('de') == 'elia' and str(x.get('em')) >= desde])
+    except Exception: return None
 
 
 def _ocupado(CX, quem):
@@ -1095,9 +1123,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         # O CARTÃO DA AULA SAI DA FALA INTEIRA, ANTES DE QUALQUER CORTE (dono 21/12 08:03, a print: o bloco AULA{…} apareceu CRU no balão do Argus —
         # a fala era cortada no tamanho do balão primeiro, o bloco ficava pela metade e não era mais reconhecido): o bloco é do sistema, não da
         # fala — sai dela aqui, de quem respondeu (o 1º trabalho), e o que se corta depois é só o que ele disse
-        cartao = None
+        cartao, dela = None, (c.get('fala') or {}).get('quem') in casa.SO_DO_DONO   # dela = a fala é da ELIA: é conversa, e não trabalho — sem aula a aprovar nem arquivo a conferir
         try:
-            if R and R[0][1].get('estado') == 'pronto':
+            if R and R[0][1].get('estado') == 'pronto' and not dela:
                 import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX)
                 if cartao: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
@@ -1107,7 +1135,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             if est == 'pronto':
                 import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), trabalho.guardado(raiz, p_))], capture_output=True, text=True).stdout.split()
-                mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/')]
+                mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/') and not dela]
                 txt = (txt or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
             elif est == 'parado': txt = 'Parei, senhor%s.' % (': ' + r['motivo'] if r.get('motivo') else '')
             else: txt = 'Não consegui, senhor%s.' % (': ' + str(r.get('motivo'))[:200] if r.get('motivo') else ' (o PC não terminou a tempo)')
@@ -1120,6 +1148,10 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         if 'texto' in res and R:   # O ARQUIVO QUE A CABEÇA MANDOU (a imagem, o vídeo, o documento) sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_
+        if dela and 'texto' in res:   # A TRAVA DO VERSÍCULO: o que a cabeça escreveu também passa por ela — sem a conferência, não sai
+            try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}))
+            except Exception as e: log('a trava do versículo (a fala não sai sem ela): %s' % str(e)[:160]); res['texto'] = ''
+            res['texto'] = res['texto'] or 'Não consegui conferir o texto agora, senhor. Pergunte de novo, por favor.'
         if c.get('fala') and 'texto' in res:   # o que a cabeça disse fica no caderno de QUEM respondeu (a Stella ou o robô), no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora) — é dali que sai o fio da conversa
             try: s_ = c['fala']; vigia._memoria(CX).lembra(s_['quem'], s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a resposta da cabeça no caderno (segue): %s' % str(e)[:160])
@@ -1170,7 +1202,7 @@ def aquece(CX, log=print):
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
-        if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa()]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
+        if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa('dono')]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
         log('a ponte está quente (o intelecto, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))

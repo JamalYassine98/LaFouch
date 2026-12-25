@@ -255,7 +255,7 @@ def proximas(frase, robo, quem, n=14):
     a_ = None
     try:
         sys.path.insert(0, casa.memoria()); import conversa
-        U = max(((x.get('em') or '', (x.get('caso') or {}).get('assunto')) for r in casa.oficios() if r != casa.TODOS and os.path.exists(conversa._arq(r))
+        U = max(((x.get('em') or '', (x.get('caso') or {}).get('assunto')) for r in _cadernos(robo)
                  for x in conversa._todas(r)[-2:] if (x.get('caso') or {}).get('assunto')), default=None)
         a_ = U[1][0] if U else None
     except Exception: a_ = None
@@ -267,6 +267,13 @@ def proximas(frase, robo, quem, n=14):
 VIDA, DA_VIDA = 'minha_vida', ('gostos e vida pessoal', 'trabalho e descanso')   # a ferramenta que conta o que a Stella viveu, e os grupos da estante "sobre o robô" em que é dela que se fala
 
 
+def _cadernos(robo):
+    """de quem são os cadernos de conversa que quem responde (robo: um nome, ou a mesa inteira) pode abrir: os de quem já conversou, menos o de quem é só do dono
+    (casa.SO_DO_DONO: a Elia) — esse, só ela mesma: o que ele lhe conta não vai a outro robô"""
+    import conversa
+    return [r for r in casa.oficios() if r != casa.TODOS and (r not in casa.SO_DO_DONO or r in casa.donos(robo)) and os.path.exists(conversa._arq(r))]
+
+
 def sabe(frase, f, robo, nome=None):
     """O QUE A MEMÓRIA SABE ALÉM DAS RESPOSTAS DA FICHA (dono 19/12: "por que você não pega algo que tá na própria memória?"): a ficha diz
     qual SABER a completa (aprende.resolve_de: a consulta da Fonte que ela aponta — hoje as gírias; amanhã o prazo, o frete) e ela o leva à
@@ -274,6 +281,7 @@ def sabe(frase, f, robo, nome=None):
     ferramenta que FAZ (tocar, conferir) e a que é da sessão não são saber de mesa. nome = a ferramenta que o INTELECTO MAIOR determinou ao
     ler a ficha do robô (dono 19/12: "quem determina qual ferramenta usar é o intelecto maior"); sem ele, a que a ficha da situação aponta.
     → [(o nome do saber, [as peças])] ou []."""
+    if robo in casa.SO_DO_DONO: return []   # quem é só do dono não usa as ferramentas da loja: a fonte da Elia é a Bíblia (para_montar)
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende; from fonte import ferramentas
     nome = str(nome).strip().lower() if nome else aprende.resolve_de(f)[1]
     if not nome and robo == casa.STELLA and f.get('grupo') in DA_VIDA: nome = VIDA   # o que ela gosta, faz no descanso, quer: está no caderno dela (dono 24/12 13:09: "eu vi que você costuma desenhar, não?" — e ela: "folga é para quem cansa")
@@ -282,18 +290,47 @@ def sabe(frase, f, robo, nome=None):
     return [(nome, [p.strip() for p in t.split(' | ') if p.strip()])] if t else []
 
 
+DELICADOS, PERIGO = ('momentos delicados', 'sentimento'), 'perigo, violência e vício'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · e o grupo em que é com gente, agora
+
+
+def para_montar(frase, f, R, robo, aula=None):
+    """O QUE VAI À MESA DA MONTAGEM (maior.monta), um lugar só. f = a ficha que o Intelecto leu na frase (None = nenhuma) · R = as respostas dela · aula = a da Elia
+    aberta na tela dele → (a situação, as falas, o saber, a fala que responde sozinha se ninguém montar, ou ''), ou None: não há o que montar, sobe.
+      · perguntam da vida da STELLA: as falas são o que ela viveu, e não as frases feitas para os robôs ("folga é para quem cansa");
+      · a ELIA tem fonte própria — a Bíblia e a aula do dono (cerebro/fonte/biblia.pecas): quando é isso que ele pede, as falas são as que a fonte trouxe;
+        numa conversa, as da ficha, e a pergunta da aula que ficou no ar volta com elas. Quando ele conta o que SENTE (DELICADOS), a aula sai da mesa: ela ouve,
+        com as palavras da casa, e só leva um versículo, ou uma oração, se ele pediu; no PERIGO, nem isso: é com gente, agora."""
+    sit = f and (f.get('situacao') or f['assunto'])
+    if robo not in casa.SO_DO_DONO:
+        mais = sabe(frase, f, robo) if f else []
+        return (sit, mais[0][1], [], '') if mais and mais[0][0] == VIDA else (sit, R, mais, '')
+    if f and f.get('grupo') == PERIGO: return sit, R, [], ''
+    sys.path[:0] = [casa.cerebro()]; import intelecto; from fonte import biblia
+    if f and f.get('categoria') in DELICADOS:
+        m = biblia.pecas(frase, lida='conversa')
+        if m and m.situacao == biblia.ORAR: return m.situacao, m.falas, [(sit, R)], ''
+        if not m or m.falas and not m.certa: return None   # pediu um texto que a fonte não achou, ou não sabe qual é: sobe
+        v = ' '.join(biblia.marca(r) for r in biblia.MARCA.findall(m.falas[0])) if m.falas else ''
+        return sit, [(r + ' ' + v).strip() for r in R], [], ''
+    m = biblia.pecas(frase, fio(robo), aula, intelecto.entendeu(frase), f and (f.get('da_aula') or ('ajuda' if f.get('categoria') == 'nao entendi' else 'conversa')))
+    if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
+    if R: return sit, [r + biblia.continua(aula) for r in R] if biblia.pergunta_no_ar(aula) else R, m.saber if m else [], ''
+    return (m.saber[0][0], m.saber[0][1], m.saber[1:], '') if m and m.saber else None
+
+
 FIO = 8          # quantas falas da conversa vão à mesa (quatro idas e voltas) — só para a leitura não pesar; o resto está nos planos
 FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
-def fio(robo, frase=None):
+def fio(robo, frase=None, aula=None):
     """O FIO DA CONVERSA É A CONVERSA (dono 21/12 18:24–18:25: "NÃO é difícil o conceito do fio da conversa" · "Então tire esse corte"): as
     falas da conversa — a mesa inteira, não só as deste robô —, na ordem em que foram ditas, cada uma com QUEM disse, as FIO mais novas. Sem
     corte pelo assunto: o que se elaborou fica nos planos, e o assunto acaba quando o plano é implementado (_plano_do_assunto, na frente).
     A conversa é uma só: os cadernos de quem já conversou (conversa._todas) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
     A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder). frase = a fala de agora já lida pelo Intelecto:
-    só para achar o plano aberto do assunto dela. Ela só traz; quem lê é o Intelecto (maior.a_conversa).
-    → (('o plano', o cartão)?, (quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse
+    só para achar o plano aberto do assunto dela. aula = a da Elia, aberta na tela dele: vai na frente, com a pergunta de hoje, para a resposta dele ser lida como
+    resposta. Ela só traz; quem lê é o Intelecto (maior.a_conversa).
+    → (('o plano', o cartão)? | ('a aula de hoje', …)?, (quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse
     daquela fala e o caso guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai
     responder: `robo`) · o NOME de outro da mesa ('Stella', 'Argus')."""
     try:
@@ -301,11 +338,11 @@ def fio(robo, frase=None):
         if frase is not None:
             sys.path.insert(0, casa.cerebro()); import intelecto
             a_ = intelecto.assunto(frase)
-        plano = _plano_do_assunto(a_[0]) if a_ else ()   # O CARTÃO DO PLANO VEM PRIMEIRO (o ponto 2, item 4)
+        plano = _plano_do_assunto(a_[0]) if a_ and robo not in casa.SO_DO_DONO else ()   # O CARTÃO DO PLANO VEM PRIMEIRO (o ponto 2, item 4)
+        if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s". A pergunta que a %s faz a ele: "%s"%s' % (aula['trecho'], aula['titulo'], robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else '')),)
         sys.path.insert(0, casa.memoria()); import conversa
         L = []
-        for r in casa.oficios():
-            if r == casa.TODOS or not os.path.exists(conversa._arq(r)): continue   # só quem já conversou tem caderno
+        for r in _cadernos(robo):   # só quem já conversou tem caderno
             C = conversa._todas(r)[-4 * FIO:]
             quem_ = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem a pessoa era: o caso da resposta, do mesmo momento
             for x in C:
@@ -337,15 +374,17 @@ def _plano_do_assunto(assunto):
     except Exception: return ()
 
 
-def quem_responde(robo):
+def quem_responde(robo, aula=None):
     """QUEM VAI RESPONDER (dono 19/12: "a bibliotecária pega essas fichas, o intelecto sabe qual a ficha do robô, e monta as palavras de acordo
     com o que a ficha diz"): a parte de FALAR da ficha do robô — as regras dele, poucas linhas (casa.personalidade, um lugar só) —, levada à
     mesa do Intelecto maior em TODA fala, com o nome dele na frente — COMPLETA (dono 19/12: "a bibliotecária traz a ficha completinha. Ela
     é instantânea"): ela não lê nem escolhe; quem pega só o que precisa, e determina a ferramenta, é o Intelecto. As ferramentas não são
-    escritas na ficha: vêm da Fonte, cada uma separada (ferramentas.lista — o lugar delas). As palavras continuam vindo da memória.
+    escritas na ficha: vêm da Fonte, cada uma separada (ferramentas.lista — o lugar delas). As palavras continuam vindo da memória. Quem é só do dono (a Elia)
+    não tem as ferramentas da loja; com uma aula aberta, leva o CUIDADO dela, que é só para ela ler.
     → o texto, ou '' (o robô ainda não tem essa parte na ficha: a montagem segue como antes)."""
     t = casa.personalidade(robo, falar=True) if robo else ''
     if not t: return ''
+    if robo in casa.SO_DO_DONO: return '%s\n%s%s' % (robo.upper(), t, '\n\n### O cuidado de hoje (só para você ler: nunca diga)\n' + aula['cuidado'] if aula and aula.get('cuidado') else '')
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas
     return '%s\n%s\n\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s' % (robo.upper(), t, ferramentas.lista('\n'))
 

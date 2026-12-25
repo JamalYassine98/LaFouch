@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O SISTEMA DE COMUNICAÇÃO — A SAÍDA (dono 12/12, fala 326: "o sistema de comunicação é um só"; fala 344: a junção mora com o intelecto): o
 # o intelecto (porta.py) entende a frase na entrada; a junção monta a resposta na saída. Os dois aprendem na mesma escola.
-import re
+import re, time
 from .porta import lingua
 
 
@@ -21,7 +21,7 @@ _DE_CONFERENCIA = ('conferido', 'selo dado', 'sem selo', 'confiro de novo')
 
 def _inteira(t):
     t = t.strip(' ,')
-    return (t[0].upper() + t[1:] + ('' if re.search(r'[.!?…]$', t) else '.')) if t else ''
+    return (t[0].upper() + t[1:] + ('' if re.search(r'[.!?…}]$', t) else '.')) if t else ''   # (} = termina numa marca da Elia: VERSICULO{…})
 
 
 def _frases(t): return [f for f in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if f]
@@ -31,12 +31,33 @@ def so_conferencia(t):
     F = _frases(t); return bool(F) and all(_de_conferencia(f) for f in F)
 
 
-def junta(pedacos, ficha=None):
-    """→ a fala. pedacos = as respostas de cada pedaço do pedido, na ordem (a memória: ficha = {'lingua'}; volta None se os pedaços são de
-    línguas diferentes) ou o TEXTO do motor (ficha None: as frases dele são os pedaços, e nada se recusa)."""
+# O CUMPRIMENTO É PELO RELÓGIO (dono 25/12: "os robôs usarem o relógio, para saber quando dar bom dia, boa tarde, e boa noite"): a hora do dono já
+# chega — o celular manda o fuso em cada fala e a máquina inteira passa a falar nele (casa.fuso) —, mas nenhuma fala a lia: a peça sorteada na memória
+# dizia "Bom dia" às dez da noite. Aqui, um lugar só, para todos os robôs: o que a memória e o motor dizem passa pela junta(). (A cabeça recebe a hora no
+# pedido dela: vigia.pedido_do_olho.) As horas são as do app (chat-unico.js, rbSauda): 5 às 11 bom dia · 12 às 17 boa tarde · depois, boa noite.
+_PERIODO = {'pt': ('bom dia', 'boa tarde', 'boa noite'), 'es': ('buenos días', 'buenas tardes', 'buenas noches')}
+_CUMPRIMENTA = re.compile(r'(^\s*|[.!?…,;\n]\s*)(¡?\s*)(bom dia|boa tarde|boa noite|buenos d[ií]as|buen d[ií]a|buenas tardes|buenas noches)'
+                          r'(?=\s*(?:[,.!?…;]|$)|\s+(?:%s|e|y|para|pra|a|ao|aos|também|tamb[ié]n|todos|pessoal|equipe|chefe)\b)' % _TRATA, re.I)
+_DORMIR = re.compile(r'\b(?:d[ou]rm|duerm|descans|sonh|sue[ñn]|deit|acuest|at[eé] amanh|hasta ma[ñn]ana)', re.I)   # a despedida de quem vai dormir é "boa noite" a qualquer hora
+def _hora(): return time.localtime().tm_hour   # (a prova troca por uma hora fixa)
+
+
+def pela_hora(t, dele=''):
+    """o cumprimento da fala acerta a hora do dono ("Bom dia, senhor." às 22 h → "Boa noite, senhor."); "tenha um bom dia" e "um bom dia de trabalho" são votos:
+    ficam. dele = o que ele disse: quem se despede para dormir recebe "boa noite" a qualquer hora"""
+    h = _hora(); i = 0 if 5 <= h < 12 else 1 if 12 <= h < 18 else 2; vai_dormir = _DORMIR.search('%s\n%s' % (t or '', dele or ''))
+    def acerta(m):
+        x = m.group(3); lg = 'es' if x.lower().startswith('buen') else 'pt'; era = 0 if x.lower().startswith(('bom', 'buenos', 'buen d')) else 1 if 'tarde' in x.lower() else 2
+        return m.group() if era == i or era == 2 and vai_dormir else m.group(1) + m.group(2) + (_PERIODO[lg][i].capitalize() if x[0].isupper() else _PERIODO[lg][i])
+    return _CUMPRIMENTA.sub(acerta, t) if t else t
+
+
+def junta(pedacos, ficha=None, dele=''):
+    """→ a fala, com o cumprimento da hora (pela_hora; dele = o que o dono disse). pedacos = as respostas de cada pedaço do pedido, na ordem (a memória:
+    ficha = {'lingua'}; volta None se os pedaços são de línguas diferentes) ou o TEXTO do motor (ficha None: as frases dele são os pedaços, e nada se recusa)."""
     if ficha is None:
         P = [f for f in _frases(pedacos) if not _de_conferencia(f)]
-        if not P: return pedacos   # a fala era SÓ a expressão: fica como veio (melhor que mudo)
+        if not P: return pela_hora(pedacos, dele)   # a fala era SÓ a expressão: fica como veio (melhor que mudo)
     else:
         P = [str(p) for p in pedacos if str(p).strip()]
         L = {x for x in [ficha.get('lingua')] + [lingua(p) for p in P] if x}
@@ -50,4 +71,4 @@ def junta(pedacos, ficha=None):
         elif _VOCATIVO.search(t): tratou = True
         t = _inteira(t)
         if t: out.append(t)
-    return ' '.join(out)
+    return pela_hora(' '.join(out), dele)

@@ -97,6 +97,7 @@ def escritorio_volta(robo, log=print):
     if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
         volta(log); P.anda_pendentes(TRAB, tok, log); P.fecha_pendentes(TRAB, tok, log)
     for doc in P.novos(robo, tok):
+        if (doc.get('dados') or {}).get('com') in casa.SO_DO_DONO: continue   # A ELIA ESPERA O PC (o plano dela, 25/12): o Intelecto e a cabeça dela são os de lá, e aqui a cabeça é paga. O pedido fica 'novo': a ponte o atende quando o PC ligar
         if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
         veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])
         try:

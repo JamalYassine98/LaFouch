@@ -180,8 +180,10 @@ def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
     (com a que escolheu, a certeza e as alternativas que pesou, quando o servidor as dá); no montar, a situação, as
     peças e os saberes que a bibliotecária trouxe. SÓ GUARDA. A VERDADE não vai junto: ela chega depois e mora onde já mora (o caso da
     conversa: quem respondeu, a ficha, o veredito do dono; a aula que o motor dá na dúvida) — junta-se pela frase na hora de reajustar.
-    Sem o cérebro do PC (a nuvem) não há onde guardar. Guardar nunca derruba o passo."""
+    Sem o cérebro do PC (a nuvem) não há onde guardar. Guardar nunca derruba o passo. O QUE É SÓ DO DONO NÃO FICA (25/12, a Elia: casa.SO_DO_DONO): nem a
+    leitura que disse que a fala era com ela, nem o que ela montou — isto aqui é material de aula."""
     try:
+        if any(str(x).lower() in casa.SO_DO_DONO for x in [str(com_ficha).split('\n')[0], *(f.get('para') or ())]): return
         d = os.path.dirname(os.environ.get('STELLA_CEREBRO_LEITURAS') or casa.pc_cerebro('maior', LEITURAS))
         if not os.path.isdir(d): return
         L = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'passo': passo, 'quem': quem, 'frase': frase, 'fio': [list(x) for x in fio], 'com_ficha': bool(com_ficha),
@@ -394,12 +396,12 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     if lg: corpo += '\n\nLÍNGUA DA PESSOA: %s — a fala inteira sai em %s.' % (lg, lg)
     # A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir
     # (escada.escrevendo) recebe a fala letra a letra. Só a que vale: serve, sem ferramenta que FAZ e sem saber que ainda falta trazer (ele monta de
-    # novo); até a 1ª {lacuna}, que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
+    # novo); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None; tem = [n for n, _ in mais]
     def ve(t):
         fer = re.search(r'"ferramenta"\s*:\s*"([^"]*)"', t); fer = fer.group(1).strip().lower() if fer else ''
         if not ouve or re.search(r'"serve"\s*:\s*"não"', t) or (fer and (fer not in tem or fer in _fazem())): return
-        dito = e_._parcial(t, 'fala').split('{')[0]
+        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', e_._parcial(t, 'fala').split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
         if dito.strip(): ouve('Memória', dito)
     g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=ve)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
     g = _conclui(g); lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
@@ -418,7 +420,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
     try:
         mesa = lambda M: tuple((str(n), tuple(str(p) for p in P)) for n, P in M)
         mais, quem_responde, fio = mesa(mais), str(quem_responde or ''), tuple(tuple(x) for x in fio)
-        ent = _ULT.get('entendido', '') if _ULT.get('frase') == (frase or '') else ''   # o que ELE entendeu desta frase na leitura (gaveta)
+        ent = entendeu(frase)
         g, seg = _monta(frase or '', situacao, pecas, mais, quem_responde, fio, porta, quem, ent)
         pediu = str(g.get('ferramenta') or '').strip().lower()
         if pediu and _da_sessao(pediu):   # a que quem roda é a SESSÃO (conferir o app, o esboço…: fonte/ferramentas): ela disse certo, e quem pensa a põe para rodar — nenhuma fala promete no lugar
@@ -461,6 +463,11 @@ def assunto(frase=None):
     — continua = True: a fala segue o assunto de antes; False: abre um novo — ou None: ele não leu (frase = só se a última lida foi ESTA). Quem guarda o assunto junto da fala é o
     caderno da conversa (memoria/conversa.lembra, pelo caso); quem faz o fio com ele é a bibliotecária (memoria/bibliotecaria.fio)."""
     return None if frase is not None and _ULT.get('frase') != frase else _ULT.get('assunto')
+
+
+def entendeu(frase):
+    """O QUE ELE ENTENDEU desta frase na leitura, em uma frase, sabendo a conversa ("Quero" → "o dono quer ver o versículo que vem depois"), ou '' (ele não leu esta)."""
+    return _ULT.get('entendido') or '' if _ULT.get('frase') == (frase or '') else ''
 
 
 def hesitou():

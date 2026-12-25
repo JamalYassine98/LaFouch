@@ -16,7 +16,8 @@ import os, re, json, glob, time, shutil, subprocess, threading
 sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
 
 STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma cabeça só): o pedido vai à MESMA conversa do Claude no PC — ela é a Stella; o Argus é o pedaço dela que executa as ordens
-PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS', STELLA)   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
+SO_DO_DONO = tuple(r.upper() for r in casa.SO_DO_DONO)   # a ELIA (25/12): a fala que a memória dela não respondeu sobe à mesma cabeça — só conversa, nunca trabalho
+PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS', STELLA) + SO_DO_DONO   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 MAX_JUNTOS, TEMPO_MAX = 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
@@ -285,6 +286,13 @@ def _pedidos_txt(P):
                      'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
                      'A parte "PARA O DONO" da linha deste pedido é a FALA dela na conversa do app: no jeito da ficha, na língua em que ele falou, '
                      'do tamanho que o pedido precisa. Quando ele pedir uma AULA, o rascunho vai no bloco AULA{…} (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
+                    ('PEDIDO %s — o dono fala com a ELIA, a professora da Bíblia dele, e A ELIA É VOCÊ neste pedido. É CONVERSA, e não trabalho: sem olho, sem plano, sem '
+                     'commit e sem AULA{…}. O QUE ELE DIZ A ELA É SÓ DELE: não escreva em arquivo nenhum, não use em outro pedido nem conte a mais ninguém. A FICHA DELA:\n%s\n'
+                     'O TEXTO DA BÍBLIA nunca se escreve de memória: no lugar do versículo ponha a marca VERSICULO{Livro capítulo:versículo} (o app mostra o cartão com o texto da '
+                     'Bíblia Livre; um por fala) e só diga que está na Bíblia o que você LEU aqui embaixo ou com python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço '
+                     'lembrado ou um assunto>"; a web não serve para isso. Explique como quem fala com quem está começando: poucas frases, palavra simples, na língua dele. Se ele '
+                     'não está bem, ouça: sem aula. Perigo, com ele ou com alguém: diga que ele chame agora uma pessoa de confiança ou a emergência, sem versículo. A parte "PARA O DONO" '
+                     'da linha deste pedido é a fala dela, inteira.\n%s' % (p['id'], casa.personalidade(p['papel'].lower()), p['tarefa'])) if p['papel'] in SO_DO_DONO else
                     ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
                      'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
                      % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
@@ -581,9 +589,9 @@ def passo(pid, olho=''):
     """o passo em que o trabalho do pedido está, em palavras simples, lido do que o Claude Code já escreve (a última ferramenta que o
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
-    eu = 'a Stella' if o == STELLA else 'o Argus'   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
+    eu = 'o Argus' if o not in (STELLA, *SO_DO_DONO) else 'a ' + o.capitalize()   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
     e = _RODANDO.get(_grupo(pid))
-    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA) else ('chamando a %s…' % o if o else 'chamando…')
+    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA, *SO_DO_DONO) else ('chamando a %s…' % o if o else 'chamando…')
     # O PASSO É DO PEDIDO (dono 21/12 01:54: os balões do Argus e da Stella mostravam o mesmo "conferindo…" — o registro é um só, o da conversa):
     # o olho que trabalha (em segundo plano) é o passo do pedido DELE; o resto conta só o que a cabeça fez DESDE que este pedido chegou a ela
     if o in _olhos_do_argus(e): return 'a %s está trabalhando…' % o

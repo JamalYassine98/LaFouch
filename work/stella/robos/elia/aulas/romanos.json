@@ -1,0 +1,424 @@
+{
+ "livro": "Romanos",
+ "capitulos": 16,
+ "nvi": "rm",
+ "aulas": [
+  {
+   "id": "rm-1-16",
+   "titulo": "Que carta é esta?",
+   "trecho": "Romanos 1:16-17",
+   "hoje": "Romanos 1:16",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo. Antes ele perseguia os cristãos; depois do encontro com Jesus no caminho de Damasco (Atos 9), passou a vida falando dele."
+    ],
+    [
+     "O que acontecia",
+     "Ele queria ir a Roma e ainda não tinha conseguido (Romanos 1:13). Então escreveu aos cristãos de lá, contando desde o começo no que acredita e por quê."
+    ],
+    [
+     "O que ele quer dizer",
+     "A boa notícia é Jesus: por meio dele, Deus salva todo aquele que crê, de qualquer povo. Nos primeiros capítulos, Paulo mostra por que a gente precisa dela: todos pecaram, judeus e não judeus (Romanos 3:9 e 3:23)."
+    ]
+   ],
+   "palavras": [
+    [
+     "evangelho",
+     "boa notícia"
+    ],
+    [
+     "grego",
+     "aqui, quem não é judeu"
+    ]
+   ],
+   "pergunta": "Com as suas palavras: para quem é essa boa notícia?",
+   "boa": [
+    "para todo aquele que crê",
+    "de qualquer povo",
+    "ninguém precisa já fazer tudo certo"
+   ],
+   "ajuda": "Olhe de novo o versículo, senhor. Ele diz: todo aquele que… o quê?",
+   "liga": "João 3:16",
+   "amanha": "Como é que Deus perdoa?"
+  },
+  {
+   "id": "rm-3-21",
+   "titulo": "De graça",
+   "trecho": "Romanos 3:21-26",
+   "hoje": "Romanos 3:23-24",
+   "lembra": "a boa notícia é Jesus, e é para todo aquele que crê.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, no coração da carta. Ele acabou de mostrar que todos pecaram, e o \"mas agora\" muda a história."
+    ],
+    [
+     "O que acontecia",
+     "Uma vez por ano, o sacerdote oferecia sacrifícios pelos pecados de todo o povo (Levítico 16:34). Paulo diz que, agora, o sacrifício é Jesus (Romanos 3:25). A carta aos Hebreus completa: este foi de uma vez por todas (Hebreus 10:10)."
+    ],
+    [
+     "O que ele quer dizer",
+     "O próprio Deus deu Jesus, que entregou a vida pelos nossos pecados. Por isso o perdão é de graça para quem recebe, e custou caro para quem deu. E é para todos os que creem, sem diferença (Romanos 3:22)."
+    ]
+   ],
+   "palavras": [
+    [
+     "justificado",
+     "perdoado por Deus, e justo diante dele"
+    ],
+    [
+     "graça",
+     "o bem que a gente recebe sem ter merecido"
+    ],
+    [
+     "redenção",
+     "a liberdade de quem estava preso e foi resgatado"
+    ],
+    [
+     "justiça de Deus",
+     "Deus é justo, e é ele quem deixa a gente certo diante dele (Romanos 3:26)"
+    ]
+   ],
+   "pergunta": "O perdão é de graça para a gente. A quem ele custou caro?",
+   "boa": [
+    "a Deus, que deu Jesus, e a Jesus, que deu a vida",
+    "a gente recebe, crendo"
+   ],
+   "ajuda": "Leia de novo o versículo 25, senhor: quem deu, e quem foi dado?",
+   "liga": "Efésios 1:7",
+   "amanha": "Então a Lei não serve para mais nada?",
+   "cuidado": "Se ele contar um erro que pesa, ela não pergunta detalhes nem julga: ouve, e mostra que o perdão é para todos os que creem (Romanos 3:22). Não diz ela mesma \"o senhor está perdoado\": não fala em nome de Deus. Se o machucado foi ele: perdoar alguém não obriga a voltar para perto. Se a culpa não o deixa viver, ou se alguém corre perigo, é com gente, na hora."
+  },
+  {
+   "id": "rm-3-27",
+   "titulo": "A fé joga a Lei fora?",
+   "trecho": "Romanos 3:27-31",
+   "hoje": "Romanos 3:31",
+   "lembra": "o perdão é de graça para a gente, e custou a vida de Jesus.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, numa carta aos cristãos de Roma."
+    ],
+    [
+     "O que acontecia",
+     "Alguns ensinavam que, para ser salvo, era preciso guardar a Lei de Moisés (Atos 15:1 e 15:5). Paulo respondeu: Deus nos justifica de graça, por meio de Jesus, e a gente recebe isso pela fé (Romanos 3:24 e 3:28)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Então a fé anula a Lei? Não. A Lei é boa (Romanos 7:12): mostra o que é certo e mostra o nosso pecado (Romanos 3:20). Mas ela não torna ninguém justo; isso vem de Deus, pela fé. E quem confia em Deus passa a querer o que é certo."
+    ]
+   ],
+   "palavras": [
+    [
+     "a Lei",
+     "os mandamentos que Deus deu ao povo judeu por Moisés"
+    ],
+    [
+     "gentios",
+     "quem não é judeu"
+    ],
+    [
+     "circuncisos",
+     "quem tem no corpo o sinal do povo judeu"
+    ]
+   ],
+   "pergunta": "Por que a fé não joga a Lei fora?",
+   "boa": [
+    "a Lei continua mostrando o que é certo",
+    "ela não salva: isso vem de Deus, pela fé",
+    "quem confia em Deus passa a querer o que é certo"
+   ],
+   "ajuda": "Quem ama o outro rouba dele? Então: quem ama joga a Lei fora, ou já faz o que ela pede?",
+   "liga": "Romanos 13:10",
+   "depois": "Quem ama já está vivendo o que a Lei pedia.",
+   "amanha": "Abraão.",
+   "mais": [
+    {
+     "se": "Deus declara a pessoa justa ou torna a pessoa justa?",
+     "versiculo": "Romanos 3:24",
+     "diz": "As igrejas explicam de jeitos diferentes, e eu conto os dois mais conhecidos. As protestantes costumam dizer: Deus declara a pessoa justa, por causa de Jesus, e a mudança de vida vem como fruto. A católica e a ortodoxa dizem: Deus perdoa e também torna a pessoa justa por dentro, e ela vai crescendo nisso. Dos dois jeitos, vem de Deus, e não de nós."
+    },
+    {
+     "se": "o que é a Lei da fé?",
+     "versiculo": "Romanos 3:27",
+     "diz": "É o caminho da fé, e não outra lista de mandamentos. Quem recebe de graça não tem do que se orgulhar."
+    }
+   ]
+  },
+  {
+   "id": "rm-4-1",
+   "titulo": "Presente ou salário?",
+   "trecho": "Romanos 4:1-8",
+   "hoje": "Romanos 4:3",
+   "lembra": "a fé não joga a Lei fora. Hoje Paulo dá um exemplo que todo mundo conhecia.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo. Ele chama duas testemunhas que todo judeu respeitava: Abraão e Davi."
+    ],
+    [
+     "O que acontecia",
+     "Para mostrar que não estava inventando, ele abre a própria Escritura, no livro de Gênesis, e pergunta o que está escrito sobre Abraão."
+    ],
+    [
+     "O que ele quer dizer",
+     "Quem trabalha recebe salário, e salário é dívida. Abraão não trabalhou para ser justo diante de Deus: confiou, e recebeu isso de presente. Davi diz o mesmo de outro jeito: feliz é quem foi perdoado (Romanos 4:6-8)."
+    ]
+   ],
+   "palavras": [
+    [
+     "imputado",
+     "posto na conta de alguém"
+    ],
+    [
+     "justiça",
+     "aqui, estar certo diante de Deus"
+    ],
+    [
+     "ímpio",
+     "quem vive de costas para Deus"
+    ]
+   ],
+   "pergunta": "O que Abraão recebeu de Deus foi salário ou presente? Por quê?",
+   "boa": [
+    "presente",
+    "porque ele creu, e não porque trabalhou por isso"
+   ],
+   "ajuda": "Olhe de novo o versículo, senhor: o que Abraão fez, para isso ser posto na conta dele?",
+   "liga": "Gênesis 15:6",
+   "depois": "É a frase que Paulo estava citando.",
+   "amanha": "O que veio primeiro, a fé ou o sinal?",
+   "mais": [
+    {
+     "se": "e as obras?",
+     "versiculo": "Tiago 2:24",
+     "diz": "Tiago fala de uma fé só de palavra, que ele chama de morta (Tiago 2:17). As igrejas leem de jeitos diferentes, e eu conto os dois mais conhecidos. As protestantes costumam dizer: Deus salva de graça, a gente recebe só pela fé, e as obras mostram que a fé é de verdade. A católica diz: a fé que salva age pelo amor, e as obras feitas com a graça de Deus fazem parte do caminho. Em 1999, a Igreja Católica e a Federação Luterana Mundial assinaram juntas: Deus nos aceita só pela graça, na fé em Cristo, e não por mérito nosso, e o Espírito Santo renova o coração e nos chama para as boas obras."
+    }
+   ]
+  },
+  {
+   "id": "rm-4-9",
+   "titulo": "O que veio primeiro?",
+   "trecho": "Romanos 4:9-12",
+   "hoje": "Romanos 4:9",
+   "lembra": "Abraão recebeu um presente, e não um salário.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, que faz ele mesmo a pergunta: esse presente é só para os judeus?"
+    ],
+    [
+     "O que acontecia",
+     "A circuncisão era o sinal, na pele, de quem pertencia ao povo judeu. Alguns ensinavam que, sem esse sinal, ninguém se salva (Atos 15:1)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Paulo olha a ordem da história. Abraão creu primeiro (Gênesis 15); o sinal só veio anos depois, quando ele já tinha noventa e nove (Gênesis 17). Então a porta é a fé, e está aberta a todos."
+    ]
+   ],
+   "palavras": [
+    [
+     "circuncisão",
+     "um corte na pele, o sinal do acordo de Deus com Abraão; os meninos o recebiam com oito dias (Gênesis 17:12)"
+    ],
+    [
+     "incircunciso",
+     "quem não tem esse sinal"
+    ],
+    [
+     "reputada",
+     "posta na conta (Romanos 4:3)"
+    ]
+   ],
+   "pergunta": "Por que importa que Abraão tenha crido antes de receber o sinal?",
+   "boa": [
+    "Deus o aceitou pela fé, e não pelo sinal",
+    "por isso vale também para quem não é judeu"
+   ],
+   "ajuda": "Pense assim: se o sinal tivesse vindo primeiro, só entraria quem o tivesse. Mas ele veio depois. Então, quem pode entrar?",
+   "liga": "Gálatas 3:28-29",
+   "amanha": "A promessa.",
+   "mais": [
+    {
+     "se": "e o batismo?",
+     "versiculo": "Gálatas 3:27",
+     "diz": "As igrejas leem de jeitos diferentes. Umas batizam só quem já crê, como Abraão, que creu antes do sinal. Outras batizam também os filhos pequenos, como Isaque, que recebeu o sinal com oito dias (Gênesis 21:4). Aqui Paulo fala da circuncisão, e não do batismo."
+    }
+   ]
+  },
+  {
+   "id": "rm-4-13",
+   "titulo": "Uma promessa firme",
+   "trecho": "Romanos 4:13-17",
+   "hoje": "Romanos 4:13",
+   "lembra": "a fé de Abraão veio antes do sinal.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, falando da promessa que Deus fez a Abraão: ser pai de muitas nações (Romanos 4:17) e herdeiro do mundo (Romanos 4:13)."
+    ],
+    [
+     "O que acontecia",
+     "Alguns achavam que a promessa era só para quem tinha a Lei. Mas a Lei só chegou quatrocentos e trinta anos depois da promessa (Gálatas 3:17)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Se a promessa dependesse da gente acertar sempre, ninguém estaria seguro. Como ela depende da graça de Deus, fica firme, e é para todos os que creem, judeus ou não (Romanos 4:16)."
+    ]
+   ],
+   "palavras": [
+    [
+     "herdeiro do mundo",
+     "o resumo de Paulo do que Deus prometeu a Abraão: terra, família e bênção para todos os povos (Gênesis 12:1-7)"
+    ],
+    [
+     "a Lei produz ira",
+     "com a regra à vista, o erro vira desobediência, e a desobediência é julgada"
+    ]
+   ],
+   "pergunta": "Por que uma promessa que depende da graça é mais firme do que uma que dependa da gente?",
+   "boa": [
+    "quem cumpre é Deus",
+    "se dependesse da gente acertar sempre, ninguém estaria seguro",
+    "assim ela vale para todos os que creem"
+   ],
+   "ajuda": "Se ela dependesse da gente, senhor, o que seria dela no dia em que a gente falhasse?",
+   "liga": "Efésios 2:8",
+   "amanha": "Como se espera uma coisa que parece impossível.",
+   "mais": [
+    {
+     "se": "em Êxodo os quatrocentos e trinta anos são outros",
+     "versiculo": "Êxodo 12:40",
+     "diz": "Êxodo conta esses anos como a morada do povo no Egito; Paulo conta da promessa até a Lei. A tradução grega antiga de Êxodo já somava também o tempo em Canaã. O ponto de Paulo não muda: a promessa veio muito antes da Lei."
+    }
+   ]
+  },
+  {
+   "id": "rm-4-18",
+   "titulo": "Esperar quando parece impossível",
+   "trecho": "Romanos 4:18-25",
+   "hoje": "Romanos 4:18",
+   "lembra": "a promessa é firme porque depende de Deus.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, contando a espera de Abraão."
+    ],
+    [
+     "O que acontecia",
+     "Deus tinha prometido um filho, e os anos passaram. Abraão já tinha quase cem; Sara nunca tinha conseguido ter filhos, e já tinha passado da idade (Gênesis 11:30 e 18:11)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Ter fé não é fingir que está fácil. É confiar em quem prometeu, mesmo quando tudo diz que não (Romanos 4:18 e 4:21). O filho era uma promessa para Abraão, e não a garantia de tudo o que a gente espera. Para nós, vale isto: quem crê naquele que ressuscitou Jesus é aceito por Deus, como Abraão foi (Romanos 4:23-25)."
+    ]
+   ],
+   "palavras": [
+    [
+     "esperança",
+     "na Bíblia não é \"tomara\": é esperar com confiança"
+    ]
+   ],
+   "pergunta": "O que fez Abraão continuar confiando, se tudo dizia que não?",
+   "boa": [
+    "ele olhou para quem prometeu, e não só para a situação",
+    "Deus é poderoso para cumprir (versículo 21)"
+   ],
+   "ajuda": "Leia de novo o versículo 21, senhor. Em quem ele estava pensando?",
+   "liga": "Hebreus 11:1",
+   "amanha": "O capítulo 5.",
+   "cuidado": "Deus prometeu aquele filho a Abraão; não prometeu tudo o que a gente espera. Se ele falar de uma espera que dói, ela larga a aula e ouve. Não diz que vai dar certo, nem que falta fé. Doença é com médico.",
+   "mais": [
+    {
+     "se": "na NVI o versículo 19 está diferente",
+     "versiculo": "Romanos 4:19",
+     "diz": "A Bíblia Livre diz que Abraão não deu atenção ao corpo já velho; a NVI diz que ele reconheceu isso e mesmo assim não enfraqueceu. As cópias antigas em grego não são iguais nesse ponto. Nos dois jeitos, a idade não derrubou a fé dele."
+    }
+   ]
+  },
+  {
+   "id": "rm-5-1",
+   "titulo": "Paz no meio do aperto",
+   "trecho": "Romanos 5:1-5",
+   "hoje": "Romanos 5:1",
+   "lembra": "Abraão olhou para quem prometeu, e não só para a situação.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo. O \"portanto\" junta tudo o que ele explicou até aqui."
+    ],
+    [
+     "O que acontecia",
+     "Ser cristão custava caro. O próprio Paulo já tinha sido açoitado, espancado e apedrejado (2 Coríntios 11:24-25)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Paz com Deus não é vida sem problema. É estar de bem com Deus, por meio de Jesus, também no dia do problema. E alegrar-se no aperto não é gostar de sofrer: Paulo diz que dele vêm paciência e esperança, e que essa esperança não falha, porque Deus pôs o seu amor em nós (Romanos 5:3-5)."
+    ]
+   ],
+   "palavras": [
+    [
+     "tribulação",
+     "aperto, sofrimento"
+    ],
+    [
+     "experiência",
+     "aqui, a firmeza de quem já foi provado"
+    ]
+   ],
+   "pergunta": "Qual é a diferença entre ter paz com Deus e ter uma vida sem problemas?",
+   "boa": [
+    "a paz é com Deus, por meio de Jesus, e fica mesmo quando há problema",
+    "dificuldade não quer dizer que Deus foi embora"
+   ],
+   "ajuda": "Olhe o versículo 3, senhor: quem tem essa paz fica livre das tribulações?",
+   "liga": "João 16:33",
+   "depois": "É Jesus, falando aos discípulos na noite em que foi preso.",
+   "amanha": "Deus esperou a gente melhorar para amar?",
+   "cuidado": "Se o dia estiver difícil, ela larga a aula e ouve. Não diz que o sofrimento é para o bem dele. Doença é com médico; perigo é com gente, na hora."
+  },
+  {
+   "id": "rm-5-6",
+   "titulo": "Amou antes",
+   "trecho": "Romanos 5:6-11",
+   "hoje": "Romanos 5:8",
+   "lembra": "paz com Deus não é vida sem problema.",
+   "explica": [
+    [
+     "Quem fala",
+     "Paulo, chegando a um dos pontos mais altos da carta."
+    ],
+    [
+     "O que acontecia",
+     "Ele compara com a vida: é raro alguém morrer até por uma pessoa boa (Romanos 5:7)."
+    ],
+    [
+     "O que ele quer dizer",
+     "Cristo morreu por nós quando ainda éramos pecadores. É assim que Deus prova o seu amor: ele não esperou a gente melhorar. Amou antes."
+    ]
+   ],
+   "palavras": [
+    [
+     "reconciliar",
+     "fazer as pazes: quem era inimigo passa a ser de casa"
+    ],
+    [
+     "ira",
+     "o julgamento de Deus contra o mal"
+    ]
+   ],
+   "pergunta": "O que muda, para o senhor, saber que Deus amou antes?",
+   "liga": "Lucas 15:20",
+   "depois": "É da história que Jesus contou, do filho que foi embora e voltou.",
+   "amanha": "Adão e Cristo (Romanos 5:12-21).",
+   "cuidado": "Não há resposta errada: ela só ouve e guarda. A história do pai pode tocar quem perdeu o pai ou tem ferida com ele; se tocar, ela larga a aula e ouve.",
+   "revisao": [
+    "o perdão é presente, e não salário",
+    "a fé veio antes do sinal",
+    "Cristo morreu por nós quando ainda éramos pecadores"
+   ]
+  }
+ ]
+}

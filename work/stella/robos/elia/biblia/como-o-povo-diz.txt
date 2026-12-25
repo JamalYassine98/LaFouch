@@ -1,0 +1,170 @@
+# COMO O POVO DIZ, E ONDE ESTÁ ESCRITO (25/12/2026). A busca da Elia (cerebro/fonte/biblia.py) lê daqui a frase que as pessoas lembram e o livre.txt não tem com essas palavras.
+# Três partes: o que NÃO ESTÁ (ditados), o que ESTÁ com outras palavras, e as PASSAGENS pelo nome que o povo dá. Uma linha por lugar da Bíblia:  o endereço<TAB>as frases, separadas por " · "<TAB>o que ela acrescenta (se for preciso).  Só o endereço mora aqui: o texto sai sempre do livre.txt.
+
+== NÃO ESTÁ: é ditado do povo. O endereço é o que está escrito de mais parecido.
+Isaías 41:13	Faça a sua parte, que eu te ajudarei · Faz a tua parte, que eu te ajudarei · Ajuda-te, que o céu te ajudará · Ajuda-te, que Deus te ajudará · Haz tu parte, que yo te ayudaré · Ayúdate, que yo te ayudaré · Ayúdate, que Dios te ayudará
+Provérbios 10:4	Deus ajuda quem cedo madruga · A quien madruga, Dios le ayuda · Al que madruga, Dios lo ayuda
+Êxodo 23:2	A voz do povo é a voz de Deus · La voz del pueblo es la voz de Dios	Ali o recado é o contrário: a maioria também erra.
+Gênesis 50:20	Deus escreve certo por linhas tortas · Dios escribe derecho en renglones torcidos	É José, falando aos irmãos que o tinham vendido.
+Tiago 4:15	O futuro a Deus pertence · El futuro es de Dios
+1 Coríntios 10:13	Deus dá o frio conforme o cobertor · Deus não dá um fardo maior do que podemos carregar · Deus não dá a cruz maior do que a gente pode carregar · Deus nunca dá um peso maior do que a gente consegue carregar · Dios aprieta, pero no ahorca · Dios no nos da una carga que no podamos llevar	Ali se fala de tentação: Deus sempre dá uma saída.
+2 Pedro 3:9	Deus tarda, mas não falha · A justiça de Deus tarda, mas não falha · Dios tarda, pero no olvida
+Filipenses 4:8	Mente vazia, oficina do diabo · Cabeça vazia, oficina do diabo · La mente ociosa es el taller del diablo
+Provérbios 13:20	Diga-me com quem andas e eu te direi quem és · Antes só do que mal acompanhado · Dime con quién andas y te diré quién eres · Más vale solo que mal acompañado · Dios los cría y ellos se juntan
+1 Timóteo 6:10	O dinheiro é a raiz de todos os males · El dinero es la raíz de todos los males	O problema é o amor ao dinheiro, e não o dinheiro.
+Mateus 7:21	De boas intenções o inferno está cheio · De buenas intenciones está empedrado el infierno
+Lamentações 3:25	Quem espera sempre alcança · A esperança é a última que morre · El que espera desespera · La esperanza es lo último que se pierde
+Efésios 4:32	Errar é humano, perdoar é divino · Errar é humano · Errar es humano, perdonar es divino
+Hebreus 8:12	Deus perdoa, mas não esquece · Perdoar é esquecer · Dios perdona, pero no olvida
+Lucas 6:38	É dando que se recebe · Es dando como se recibe	A frase vem de uma oração cristã muito querida, a de São Francisco.
+Gálatas 6:7	Aqui se faz, aqui se paga · Deus é bom, mas não é bobo · El que las hace, las paga · Todo se paga en esta vida
+Apocalipse 3:8	Quando Deus fecha uma porta, ele abre uma janela · Deus fecha uma porta e abre outra · Cuando Dios cierra una puerta, abre una ventana	Jesus fala ali a uma igreja pequena, que não o abandonou.
+2 Coríntios 3:5	Deus não escolhe os capacitados, ele capacita os escolhidos · Dios no llama a los capacitados, capacita a los llamados
+Salmos 30:5	Depois da tempestade vem a bonança · Después de la tormenta viene la calma
+Romanos 8:28	Há males que vêm para o bem · Nada acontece por acaso · No hay mal que por bien no venga
+Romanos 13:3	Quem não deve não teme · El que nada debe nada teme
+Filipenses 2:4	Cada um por si e Deus por todos · Cada uno por sí y Dios por todos
+Gálatas 6:10	Fazer o bem sem olhar a quem · Faça o bem sem olhar a quem · Haz el bien sin mirar a quién
+Mateus 10:29	Não cai uma folha da árvore sem que Deus queira · No se mueve la hoja de un árbol sin que Dios quiera
+Tiago 5:13	Quem canta seus males espanta · Quien canta sus males espanta
+1 Samuel 16:7	O que os olhos não veem o coração não sente · Quem vê cara não vê coração · As aparências enganam · Quem ama o feio bonito lhe parece · Ojos que no ven, corazón que no siente · Las apariencias engañan
+Provérbios 16:32	Dai-me paciência, porque se me deres força eu brigo · A paciência é a mãe das virtudes · La paciencia es la madre de las virtudes
+Provérbios 21:5	A pressa é inimiga da perfeição · Devagar se vai ao longe · La prisa es mala consejera
+Provérbios 21:23	Em boca fechada não entra mosca · Em boca fechada não entra mosquito · En boca cerrada no entran moscas
+Atos 10:34	Deus é brasileiro · Dios es paraguayo · Dios es argentino
+Colossenses 3:23	O trabalho dignifica o homem · El trabajo dignifica al hombre
+Tiago 2:17	A Dios rogando y con el mazo dando · Reza, mas põe a mão na massa
+Gálatas 6:9	Água mole em pedra dura tanto bate até que fura · Quem desiste não vence · Persevera y triunfarás
+
+== ESTÁ, com outras palavras: assim está na Bíblia Livre.
+Tiago 4:15	Se Deus quiser · Si Dios quiere
+Mateus 26:52	Quem com ferro fere, com ferro será ferido · Quem vive pela espada morre pela espada · Quien a hierro mata, a hierro muere
+Oseias 8:7	Quem semeia vento colhe tempestade · Quien siembra vientos recoge tempestades
+Gálatas 6:7	Cada um colhe o que planta · Quem planta colhe · A gente colhe o que planta · Cada uno cosecha lo que siembra
+Mateus 17:20	A fé move montanhas · A fé remove montanhas · La fe mueve montañas
+Marcos 6:4	Ninguém é profeta em sua própria terra · Santo de casa não faz milagre · Nadie es profeta en su tierra
+Provérbios 19:17	Quem dá aos pobres empresta a Deus · Quien da al pobre presta a Dios
+Provérbios 16:9	O homem põe e Deus dispõe · O homem propõe e Deus dispõe · O homem faz planos, mas a resposta vem de Deus · El hombre propone y Dios dispone
+Provérbios 16:18	O orgulho vem antes da queda · A soberba precede a ruína · Antes de la caída está la soberbia
+Lucas 12:48	A quem muito é dado muito será cobrado · A quien mucho se le da, mucho se le exigirá
+Eclesiastes 3:1	Tudo tem o seu tempo determinado · Há tempo para tudo · Tudo tem o seu tempo · Todo tiene su tiempo
+João 8:7	Quem nunca pecou que atire a primeira pedra · Quem não tem pecado atire a primeira pedra · El que esté libre de pecado que tire la primera piedra
+Mateus 5:39	Oferecer a outra face · Dar a outra face · Se te baterem numa face, oferece a outra · Poner la otra mejilla
+Mateus 22:21	Dai a César o que é de César, e a Deus o que é de Deus · Dad al César lo que es del César y a Dios lo que es de Dios
+Gênesis 3:19	Do pó viemos e ao pó voltaremos · Do pó vieste e ao pó voltarás · Com o suor do teu rosto comerás o teu pão · Polvo eres y en polvo te convertirás
+Jó 1:21	Deus deu, Deus tirou · Deus dá e Deus tira · O Senhor o deu, o Senhor o tomou, bendito seja o nome do Senhor · Dios da y Dios quita · Jehová dio y Jehová quitó
+1 Samuel 16:7	O homem vê a aparência, mas Deus vê o coração · El hombre mira la apariencia, pero Dios mira el corazón
+Filipenses 4:13	Tudo posso naquele que me fortalece · Posso tudo em Cristo que me fortalece · Todo lo puedo en Cristo que me fortalece
+Filipenses 4:6	Não andeis ansiosos por coisa alguma · Não fiquem ansiosos por nada · Por nada estéis afanosos
+João 1:1	No princípio era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus · En el principio era el Verbo, y el Verbo era con Dios, y el Verbo era Dios
+João 1:14	O Verbo se fez carne e habitou entre nós · El Verbo se hizo carne y habitó entre nosotros
+João 3:16	Deus amou o mundo de tal maneira que deu o seu Filho unigênito · Deus amou tanto o mundo que deu o seu Filho · De tal manera amó Dios al mundo que dio a su Hijo unigénito
+João 8:32	Conocerán la verdad y la verdad los hará libres · Conoceréis la verdad, y la verdad os hará libres
+João 10:10	Eu vim para que tenham vida, e a tenham com abundância · Yo he venido para que tengan vida, y para que la tengan en abundancia
+João 11:25	Yo soy la resurrección y la vida · El que cree en mí, aunque esté muerto, vivirá
+João 13:34	Amai-vos uns aos outros como eu vos amei · Amem uns aos outros · Amaos los unos a los otros como yo os he amado
+João 14:6	Yo soy el camino, la verdad y la vida · Nadie viene al Padre sino por mí
+João 14:27	Deixo-vos a paz, a minha paz vos dou · La paz os dejo, mi paz os doy
+João 16:33	No mundo tereis aflições, mas tende bom ânimo, eu venci o mundo · En el mundo tendréis aflicción, pero confiad, yo he vencido al mundo
+Mateus 5:5	Felizes os mansos, porque herdarão a terra · Bienaventurados los mansos, porque ellos recibirán la tierra
+Mateus 5:44	Amem os seus inimigos · Amad a vuestros enemigos
+Mateus 6:9	Pai nosso que estais no céu, santificado seja o vosso nome · Pai nosso que estás nos céus, santificado seja o teu nome · Padre nuestro que estás en el cielo, santificado sea tu nombre
+Mateus 6:33	Buscai primeiro o reino de Deus e a sua justiça, e todas as coisas vos serão acrescentadas · Buscad primero el reino de Dios y su justicia
+Mateus 7:1	Não julgue para não ser julgado · No juzguéis, para que no seáis juzgados
+Mateus 7:7	Pedi, e dar-se-vos-á; buscai, e encontrareis; batei, e abrir-se-vos-á · Quem pede recebe, quem busca encontra, quem bate a porta se abre · Pedid y se os dará, buscad y hallaréis, llamad y se os abrirá
+Mateus 7:12	Não faça aos outros o que não quer que façam a você · Trate os outros como quer ser tratado · No hagas a los demás lo que no quieres que te hagan
+Mateus 11:28	Vinde a mim todos os que estais cansados e oprimidos, e eu vos aliviarei · Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar
+Mateus 19:14	Vinde a mim as criancinhas · Deixai vir a mim os pequeninos · Dejad a los niños venir a mí
+Mateus 19:24	É mais fácil um camelo passar pelo buraco de uma agulha do que um rico entrar no céu · Es más fácil que un camello pase por el ojo de una aguja
+Mateus 22:39	Ame o seu próximo como a si mesmo · Ama o próximo como a ti mesmo · Ama a tu prójimo como a ti mismo
+Mateus 27:46	Deus meu, Deus meu, por que me abandonaste · Dios mío, Dios mío, ¿por qué me has abandonado?
+Mateus 28:20	Eis que eu estou convosco todos os dias, até a consumação dos séculos · Estarei convosco até o fim dos tempos · Yo estoy con vosotros todos los días hasta el fin del mundo
+Lucas 1:37	Para Deus nada é impossível · Para Deus tudo é possível · Para Dios nada es imposible
+Lucas 23:34	Pai, perdoa-lhes, eles não sabem o que fazem · Padre, perdónalos, porque no saben lo que hacen
+Romanos 6:23	O salário do pecado é a morte · La paga del pecado es muerte
+Romanos 8:31	Si Dios es por nosotros, ¿quién contra nosotros?
+1 Coríntios 13:4	O amor é paciente, o amor é bondoso · A caridade é paciente · El amor es sufrido, es benigno · El amor es paciente, es bondadoso
+1 Coríntios 13:13	A fé, a esperança e o amor, e o maior deles é o amor · La fe, la esperanza y el amor, y el mayor de ellos es el amor
+1 Coríntios 15:55	Onde está, ó morte, a tua vitória · ¿Dónde está, oh muerte, tu victoria?
+2 Coríntios 12:9	A minha graça te basta, porque o meu poder se aperfeiçoa na fraqueza · Bástate mi gracia
+Gálatas 2:20	Já não sou eu quem vive, mas Cristo vive em mim · Ya no vivo yo, mas vive Cristo en mí
+Efésios 2:8	Pela graça sois salvos, por meio da fé, e isto não vem de vós, é dom de Deus · Por gracia sois salvos por medio de la fe
+2 Timóteo 4:7	Combati o bom combate, terminei a corrida, guardei a fé · He peleado la buena batalla, he acabado la carrera, he guardado la fe
+Hebreus 11:1	A fé é o firme fundamento das coisas que se esperam · La fe es la certeza de lo que se espera, la convicción de lo que no se ve
+1 João 4:8	Deus é amor · Dios es amor
+Apocalipse 3:20	Eis que estou à porta e bato · He aquí, yo estoy a la puerta y llamo
+Josué 1:9	Esforça-te e tem bom ânimo · Sê forte e corajoso · Seja forte e corajoso · Esfuérzate y sé valiente
+Salmos 22:1	Deus meu, por que me desamparaste · Dios mío, ¿por qué me has desamparado?
+Salmos 23:1	O Senhor é o meu pastor e nada me faltará · Jehová es mi pastor, nada me faltará · El Señor es mi pastor, nada me falta
+Salmos 23:4	Ainda que eu ande pelo vale da sombra da morte, não temerei mal algum · Aunque ande en valle de sombra de muerte, no temeré mal alguno
+Salmos 27:1	O Senhor é a minha luz e a minha salvação, a quem temerei · Jehová es mi luz y mi salvación, ¿de quién temeré?
+Salmos 34:8	Provai e vede que o Senhor é bom · Gustad y ved que es bueno Jehová
+Salmos 37:5	Entrega o teu caminho ao Senhor, confia nele, e o mais ele fará · Encomienda a Jehová tu camino, y confía en él, y él hará
+Salmos 42:1	Como o cervo brama pelas correntes das águas · Como el ciervo brama por las corrientes de las aguas
+Salmos 46:1	Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia · Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones
+Salmos 46:10	Estad quietos, y conoced que yo soy Dios
+Salmos 51:10	Cria em mim, ó Deus, um coração puro · Crea en mí, oh Dios, un corazón limpio
+Salmos 90:12	Ensina-nos a contar os nossos dias · Enséñanos a contar nuestros días
+Salmos 91:1	Aquele que habita no esconderijo do Altíssimo · Aquele que habita no abrigo do Altíssimo · El que habita al abrigo del Altísimo
+Salmos 91:7	Mil cairão ao teu lado e dez mil à tua direita, mas tu não serás atingido · Caerán a tu lado mil, y diez mil a tu diestra
+Salmos 119:105	Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho · Lámpara es a mis pies tu palabra
+Salmos 121:1	Elevo os meus olhos para os montes, de onde me virá o socorro · Alzaré mis ojos a los montes
+Salmos 127:1	Se o Senhor não edificar a casa, em vão trabalham os que a edificam · Si Jehová no edificare la casa
+Salmos 133:1	Quão bom e quão suave é que os irmãos vivam em união · Mirad cuán bueno y cuán delicioso es habitar los hermanos juntos
+Provérbios 3:5	Confia no Senhor de todo o teu coração, e não te estribes no teu próprio entendimento · Fíate de Jehová de todo tu corazón
+Provérbios 9:10	O temor do Senhor é o princípio da sabedoria · El temor de Jehová es el principio de la sabiduría
+Provérbios 15:1	A resposta branda desvia o furor · A palavra branda acalma a ira · La blanda respuesta quita la ira
+Provérbios 22:6	Ensina a criança no caminho em que deve andar · Instruye al niño en su camino
+Provérbios 31:10	Mulher virtuosa, quem a achará · Mujer virtuosa, ¿quién la hallará?
+Eclesiastes 1:2	Vaidade de vaidades, tudo é vaidade · Vanidad de vanidades, todo es vanidad
+Eclesiastes 4:12	O cordão de três dobras não se quebra facilmente · Cordón de tres dobleces no se rompe pronto
+Isaías 40:31	Os que esperam no Senhor renovam as suas forças, sobem com asas como águias · Los que esperan en Jehová tendrán nuevas fuerzas
+Isaías 41:10	Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus · No temas, porque yo estoy contigo
+Isaías 53:5	Pelas suas feridas fomos curados · Pelas suas pisaduras fomos sarados · Por su llaga fuimos nosotros curados
+Jeremias 29:11	Deus tem planos de paz para vocês, planos de dar um futuro e uma esperança · Os pensamentos que tenho a vosso respeito são pensamentos de paz e não de mal · Yo sé los pensamientos que tengo acerca de vosotros
+Jeremias 33:3	Clama a mim, e responder-te-ei · Clama a mí, y yo te responderé
+Lamentações 3:22	As misericórdias do Senhor são a causa de não sermos consumidos · Las misericordias del Señor son nuevas cada mañana
+Habacuque 3:18	Ainda que a figueira não floresça, eu me alegrarei no Senhor · Aunque la higuera no florezca, yo me alegraré en Jehová
+
+== PASSAGEM, pelo nome que o povo dá: o endereço é onde ela começa.
+Gênesis 1:1-3	A criação · A criação do mundo · La creación
+Gênesis 2:16-17	A árvore do conhecimento do bem e do mal · O fruto proibido · El fruto prohibido
+Gênesis 7:1	A arca de Noé · O dilúvio · El arca de Noé · El diluvio
+Gênesis 11:4	A torre de Babel · La torre de Babel
+Gênesis 22:2	O sacrifício de Isaque · Abraão e Isaque no monte · El sacrificio de Isaac
+Êxodo 3:2	A sarça ardente · La zarza ardiente
+Êxodo 14:21	A travessia do mar Vermelho · O mar que se abriu · El paso del mar Rojo
+Êxodo 20:1-6	Os dez mandamentos · Los diez mandamientos
+Josué 6:20	As muralhas de Jericó · A queda de Jericó · Los muros de Jericó
+Juízes 16:19	Sansão e Dalila · Sansón y Dalila
+1 Samuel 17:45	Davi e Golias · David y Goliat
+1 Reis 3:25	O julgamento de Salomão · El juicio de Salomón
+Daniel 3:25	Os três jovens na fornalha · Los tres jóvenes en el horno
+Daniel 6:22	Daniel na cova dos leões · Daniel en el foso de los leones
+Jonas 1:17	Jonas e a baleia · Jonas e o grande peixe · Jonás y la ballena
+Mateus 5:3-12	As bem-aventuranças · Las bienaventuranzas
+Mateus 5:1-3	O sermão da montanha · O sermão do monte · El sermón del monte
+Mateus 6:9-13	A oração do Pai Nosso · O Pai Nosso · El Padre Nuestro
+Mateus 13:3-4	A parábola do semeador · La parábola del sembrador
+Mateus 14:17-19	A multiplicação dos pães · A multiplicação dos pães e dos peixes · La multiplicación de los panes
+Mateus 14:25	Jesus anda sobre as águas · Jesus andando sobre a água · Jesús camina sobre las aguas
+Mateus 25:14-15	A parábola dos talentos · La parábola de los talentos
+Mateus 28:5-6	A ressurreição de Jesus · O sepulcro vazio · La resurrección de Jesús
+Lucas 2:7	O nascimento de Jesus · Jesus nasce em Belém · El nacimiento de Jesús
+Lucas 10:33-34	O bom samaritano · El buen samaritano
+Lucas 15:4	A ovelha perdida · La oveja perdida
+Lucas 15:11-13	O filho pródigo · A volta do filho pródigo · El hijo pródigo
+Lucas 19:5	Zaqueu na árvore · Zaqueo en el árbol
+Lucas 22:19-20	A última ceia · A santa ceia · La última cena
+Lucas 23:33-34	A crucificação · A morte de Jesus na cruz · La crucifixión
+João 2:7-9	A água virou vinho · As bodas de Caná · Las bodas de Caná
+João 3:3	Nascer de novo · Nacer de nuevo
+João 4:7	A mulher samaritana · A samaritana no poço · La mujer samaritana
+João 10:11	O bom pastor · El buen pastor
+João 11:43-44	A ressurreição de Lázaro · Lázaro sai do túmulo · La resurrección de Lázaro
+João 13:5	Jesus lava os pés dos discípulos · O lava-pés · Jesús lava los pies
+Atos 2:1-4	O dia de Pentecostes · A vinda do Espírito Santo · El día de Pentecostés
+Atos 9:3-5	A conversão de Paulo · Paulo no caminho de Damasco · La conversión de Pablo
+Gálatas 5:22-23	O fruto do Espírito · Os frutos do Espírito · El fruto del Espíritu
+Efésios 6:13-17	A armadura de Deus · La armadura de Dios
+Hebreus 11:8	A galeria da fé · Os heróis da fé · Los héroes de la fe

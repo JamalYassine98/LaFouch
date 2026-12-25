@@ -100,7 +100,15 @@ def fuso(z=None):
         except Exception: pass
     return os.environ.get('TZ', '')
 CORPOS = {'argus': 'vigia'}   # QUEM TEM CORPO (12/12: estava em dois lugares — lugar.CORPOS e ponte_stella.CORPO): robô → o módulo do corpo
-                              # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem; os outros robôs entram aqui quando nascerem
+                              # (em central/: abre_sala, vigia, SEM_PC), o mesmo no PC e na nuvem. Só isto: as mãos, a sala, a presença e a voz do banco
+# QUEM CONVERSA (25/12, a Elia nasce): até aqui era "quem tem corpo" (CORPOS), e ela conversa sem ter mãos. Cada robô entra aqui quando nascer.
+CONVERSAM = ('argus', 'elia')
+# E QUEM É SÓ DO DONO: só responde a ele (para outra pessoa não aparece nem como opção), não tem mãos nem as ferramentas da loja, e o que ele lhe diz é
+# pessoal — não vira estudo, aula, exemplo nem jeito de dizer, e não vai ao fio dos outros robôs (a Elia).
+SO_DO_DONO = ('elia',)
+def ensinam():
+    """os robôs cujas conversas ensinam a memória (os casos vividos: aprende.casos, o ensaio da folha) — todos os que conversam, menos quem é só do dono"""
+    return tuple(r for r in CONVERSAM if r not in SO_DO_DONO)
 TODOS = 'todos'                                                           # o que vale para os seis (a base, a parte comum)
 # PARA QUEM, num lugar só (dono 12/12, falas 329 e visita; CORRIGIDA 18/12: "quando eu disse que podiam usar tudo, me referia às ferramentas…
 # não às limitações que se dão aos clientes" · "o site é puros clientes · o app é meu, de dono"): QUEM FALA só recebe da memória o que foi
@@ -110,12 +118,13 @@ TODOS = 'todos'                                                           # o qu
 # índice da bibliotecária (memoria/bibliotecaria.notas).
 VE = {'dono': ('dono', TODOS, None, ''), 'cliente': ('cliente', TODOS)}
 def ve(quem): return VE.get(quem, VE['cliente'])
-def mesa():
+def mesa(quem):
     """QUEM ESTÁ NA MESA DA CONVERSA (a conversa de mesa, dono 20/12: "imagina uma reunião de mesa, ou uma conversa de whatsapp em grupo"): os
-    robôs que já conversam (os que têm corpo: CORPOS), na ordem da mesa — S.T.E.L.L.A: Semp, Titan, Elia, Lulinet, Laulinet, Argus (a lista
-    única, ROBOS, a partir do 2º) — e a STELLA, que conduz e fala por último. Cada robô entra sozinho quando nascer (ganhar corpo). O app e a
-    regra da nuvem têm a lista deles (outra língua): src/nucleo/chat-unico.js (chatRobo) e firestore.rules (dados.com)."""
-    return tuple(r for r in ROBOS[1:] + ROBOS[:1] if r in CORPOS) + (STELLA,)
+    robôs que já conversam (CONVERSAM), na ordem da mesa — S.T.E.L.L.A: Semp, Titan, Elia, Lulinet, Laulinet, Argus (a lista única, ROBOS, a
+    partir do 2º) — e a STELLA, que conduz e fala por último. quem = quem fala ('dono' · 'cliente', o que a porta disse): os que são SO_DO_DONO só
+    estão nela para ele, e depois dos outros: quando ele fala com vários, o PRIMEIRO é quem faz (as ferramentas, as mãos), e eles não as têm.
+    O app e a regra da nuvem têm a lista deles (outra língua): src/nucleo/chat-unico.js (chatRobo) e firestore.rules (dados.com)."""
+    return tuple(sorted((r for r in ROBOS[1:] + ROBOS[:1] if r in CONVERSAM and (quem == 'dono' or r not in SO_DO_DONO)), key=lambda r: r in SO_DO_DONO)) + (STELLA,)
 def donos(quem):
     """os ofícios cujo saber VALE para quem responde: o dele (ou os de uma MESA inteira — vários nomes — quando a frase ainda não tem dono e é o
     assunto que vai dizer quem responde) e o de todos. Um lugar só: a memória (aprende._de_quem) e a bibliotecária (bibliotecaria.notas)."""
@@ -177,14 +186,19 @@ def personalidade(nome, falar=False):
     return m.group(1).strip() if m else ''
 
 
+def da_ficha(nome, secao):
+    """as falas de uma seção da ficha do robô ("## Sem motor", "## Orações"): as linhas "- …", sem as aspas → [as falas]"""
+    import re
+    try: t = open(ficha(nome), encoding='utf-8').read()
+    except (OSError, KeyError): return []
+    m = re.search(r'^## %s\b.*?\n(.*?)(?=^## |\Z)' % re.escape(secao), t, re.M | re.S)
+    return [x.strip().strip('"') for x in re.findall(r'^- (.+)', m.group(1), re.M)] if m else []
+
+
 def sem_motor(nome):
     """o que o robô diz quando nenhum motor pode pensar agora — a linha da seção "Sem motor" da ficha dele (a pergunta espera e é
     respondida quando um motor voltar: ponte_stella.fecha_pendentes)."""
-    import re
-    try: t = open(ficha(nome), encoding='utf-8').read()
-    except (OSError, KeyError): t = ''
-    m = re.search(r'^## Sem motor.*?\n+- "?([^"\n]+)"?', t, re.M | re.S)
-    return m.group(1).strip() if m else 'Vou confirmar e já respondo.'
+    return next(iter(da_ficha(nome, 'Sem motor')), 'Vou confirmar e já respondo.')
 
 
 def robo_voz(nome, *m): return robo(nome, 'voz', *m)      # o timbre aprovado DELE (a ferramenta sabe fazer, o robô sabe quem é)

@@ -19,6 +19,40 @@
   próprio texto. O que sobrou fora do dicionário é nome próprio ou palavra rara certa. O que isso não pega: uma palavra certa no lugar errado.
 - Atos 28:29 vem vazio na fonte: os manuscritos mais antigos não têm esse versículo.
 
+## Os versículos que vieram cortados (25/12/2026)
+O arquivo publicado tinha versículos pela metade. Todos os da Bíblia foram comparados com o texto dos próprios tradutores (o repositório deles) e com a Almeida de 1911. Quem cortou foi o conversor:
+ele se perdia nas marcas de "outros manuscritos". Os onze primeiros foram completados com o texto deles; em Lucas 7:28 as palavras "vos digo, que dentre os nascidos de mulheres" são da linha ao lado, também deles.
+Os outros já estavam pela metade no original deles, e o fim que faltava é o da **Almeida de 1911**, na grafia de hoje (domínio público). Foram ainda 22 pontos no fim da frase, 15 "a o SENHOR" → "ao SENHOR" e 87 espaços sobrando depois de aspas e parênteses.
+
+| Onde | Terminava assim | Ficou |
+|---|---|---|
+| Atos 2:38 | … a um de vós seja batizado no nome de Jesus Cristo, para perdão dos | … to, para perdão dos pecados; e recebereis o dom do Espírito Santo. |
+| João 16:14 | Ele me glorificará, porque receberá do [o] anunciará a vós mesmos. | … icará, porque receberá do que é meu, e [o] anunciará a vós mesmos. |
+| Lucas 4:8 | … ás! Porque está ‘Adorarás o Senhor teu Deus, e só a ele servirás’. | …  está escrito: ‘Adorarás o Senhor teu Deus, e só a ele servirás’”. |
+| Lucas 7:28 | Pois eu não há profeta mas o menor no reino de Deus é maior que ele”. | … ue João, o Batista; mas o menor no reino de Deus é maior que ele”. |
+| Lucas 14:4 | Eles, porém, ficaram calados; e Jesus, tomando aquele homem, | … ram calados; e Jesus, tomando aquele homem, curou-o, e o despediu. |
+| Lucas 14:5 | ou boi que caiu num poço no sábado, não o tirará imediatamente?” | … o ou boi que caiu num poço no sábado, não o tirará imediatamente?” |
+| Lucas 21:1 | E [do Templo]. | … viu os ricos lançarem suas ofertas na arca do tesouro [do Templo]. |
+| Mateus 14:22 | …  adiante dele para a outra margem, enquanto despedia as multidões. | …  adiante dele para a outra margem, enquanto despedia as multidões. |
+| Marcos 12:36 | … direita, até que eu ponha teus inimigos por escabelo de teus pés’. | … direita, até que eu ponha teus inimigos por escabelo de teus pés’. |
+| Colossenses 2:2 | … ntendimento, para conhecimento do mistério de Deus, e do Pai, e de | … nto, para conhecimento do mistério de Deus, e do Pai, e de Cristo. |
+| Marcos 5:18-19 | … es coisas o Senhor fez contigo, e [como] teve misericórdia de ti”. | os dois versículos, que estavam num só, separados |
+| Gênesis 14:20 | … dito seja o Deus altíssimo, que entregou teus inimigos em tua mão. | … que entregou teus inimigos em tua mão. E deu-lhe o dízimo de tudo. |
+| Gênesis 18:5 | … o; depois passareis; pois por isso passastes perto de vosso servo. | … astes perto de vosso servo. E disseram: Assim faze como tens dito. |
+| Gênesis 18:10 | … egundo o tempo da vida, e eis que Sara, tua mulher, terá um filho. | …  um filho. E ouviu-o Sara à porta da tenda, que estava atrás dele. |
+| Deuteronômio 5:14 | … entro de tuas portas: para que descanse teu servo e tua serva como | … o de tuas portas: para que descanse teu servo e tua serva como tu. |
+| Juízes 19:3 | …  um criado seu e um par de asnos; e ela o meteu na casa de seu pai | … pai, e, vendo-o o pai da moça, alegrou-se ao encontrar-se com ele. |
+| 1 Reis 12:32 | … do aos bezerros que havia feito. Ordenou também em Betel sacerdote | … ia feito. Ordenou também em Betel sacerdotes dos altos que fizera. |
+| 2 Reis 6:32 | …  anciãos: Não vistes como este homicida me envia a tirar a cabeça? | …  porta; porventura não vem o ruído dos pés de seu senhor após ele? |
+| 2 Reis 18:17 | … ndo subido, vieram e pararam junto ao aqueduto do tanque de acima, | … tanque de acima, que está junto ao caminho do campo do lavandeiro. |
+| 1 Crônicas 16:36 | Bendito seja o SENHOR Deus de Israel, De eternidade a eternidade. | … idade a eternidade. E todo o povo disse: Amém! e louvou ao SENHOR. |
+| 2 Crônicas 8:14 | … acerdotes, casa coisa em seu dia; assim os porteiros por sua ordem | … m a cada porta; porque tal era o mandado de Davi, o homem de Deus. |
+| 2 Crônicas 28:9 | … s pais, pela ira contra Judá, os entregou em vossas mãos; e vós os | … ãos; e vós os matastes com uma raiva tal, que chegou até aos céus. |
+| 2 Crônicas 31:1 | … s altares por todo Judá e Benjamim, e também em Efraim e Manassés, | … lhos de Israel, cada um para sua possessão, para as cidades deles. |
+| Isaías 57:20 | Mas os perversos são como o mar bravo, que não pode se aquietar | … ue não pode se aquietar, e as suas águas lançam de si lama e lodo. |
+| Lucas 12:24 | … eiam, nem colhem; não tem armazém, nem celeiro; e Deus os alimenta | … eleiro; e Deus os alimenta: quanto mais valeis vós do que as aves? |
+
+## As correções de tecla, uma a uma
 | Onde | Estava | Ficou |
 |---|---|---|
 | Gênesis 17:17 | nasceráfilho | nascerá filho |
@@ -250,3 +284,5 @@
 | Apocalipse 6:5 | terceiro celo | terceiro selo |
 | Apocalipse 6:15 | os rigos | os ricos |
 | Apocalipse 21:1 | e e | e |
+| Levítico 26:30 | meu alma | minha alma |
+| Jeremias 27:11 | em seu terra | em sua terra |
