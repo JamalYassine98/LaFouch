@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a Elia: implementar tudo no Teste (dono 25/12 14:53) — a página, a aula, a busca, a trava, a conversa",
+ "arquivos": [
+  "work/stella/robos/elia",
+  "work/stella/cerebro/fonte",
+  "src/familias/elia.js"
+ ],
  "ultimas": [
   {
    "t": 1798189111.330496,
