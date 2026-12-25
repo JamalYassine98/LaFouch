@@ -1,0 +1,500 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de de Tiago a Apocalipse",
+ "livro": "O MAPA DA BÍBLIA: DE TIAGO A APOCALIPSE\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nTIAGO\n1. As provações; pedir sabedoria; ser praticante da palavra.\n2. Não tratar melhor o rico; a fé sem obras é morta.\n3. A língua, pequena como fogo; a sabedoria do alto.\n4. As brigas e a cobiça; resisti ao diabo; não sabeis o amanhã.\n5. Aos ricos; a paciência de Jó; orar pelos doentes.\n\n1 PEDRO\n1. A viva esperança; a fé provada como o ouro; sede santos.\n2. As pedras vivas; Cristo sofreu e não revidou.\n3. Esposas e maridos; responder com mansidão sobre a esperança.\n4. O amor cobre muitos pecados; sofrer como cristão.\n5. Apascentai o rebanho; lançar a ansiedade; o diabo como leão.\n\n2 PEDRO\n1. Acrescentar à fé a virtude e o amor; vimos a sua glória no monte.\n2. Os falsos mestres; Balaão.\n3. Um dia é como mil anos; o Senhor não atrasa a promessa.\n\n1 JOÃO\n1. Deus é luz; se confessarmos nossos pecados.\n2. Temos um Advogado; não ameis o mundo; a unção.\n3. Vede que amor: somos filhos de Deus; amar com obras.\n4. Provai os espíritos; Deus é amor.\n5. A fé vence o mundo; saber que tendes a vida eterna.\n\n2 JOÃO\n1. À senhora eleita: andar na verdade e não receber enganadores.\n\n3 JOÃO\n1. A Gaio, que hospeda os irmãos; Diótrefes; Demétrio.\n\nJUDAS\n1. Batalhar pela fé, contra os que torcem a graça; Enoque.\n\nAPOCALIPSE\n1. João na ilha de Patmos vê alguém entre os sete candelabros.\n2. As cartas a Éfeso, Esmirna, Pérgamo e Tiatira.\n3. As cartas a Sardes, Filadélfia e Laodiceia; \"estou à porta, e bato\".\n4. O trono no céu, os vinte e quatro anciãos e os quatro animais.\n5. O livro selado e o Cordeiro digno de abri-lo.\n6. Os seis primeiros selos; os quatro cavalos.\n7. Os cento e quarenta e quatro mil; a multidão de roupas brancas.\n8. O sétimo selo; as quatro primeiras trombetas.\n9. A quinta trombeta, com os gafanhotos; a sexta, com os cavaleiros.\n10. O livrinho que João come, doce na boca e amargo no ventre.\n11. As duas testemunhas; a sétima trombeta.\n12. A mulher vestida do sol e o dragão; Miguel.\n13. A besta do mar e a da terra; o número seiscentos e sessenta e seis.\n14. O Cordeiro no monte Sião; os três anjos; a colheita da terra.\n15. Os sete anjos com as últimas sete pragas; o cântico de Moisés.\n16. As sete taças da ira; Armagedom.\n17. A mulher sentada sobre a besta: a grande Babilônia.\n18. A queda da Babilônia; choram os mercadores.\n19. As bodas do Cordeiro; o cavaleiro do cavalo branco, Fiel e Verdadeiro.\n20. Os mil anos; o trono branco e os livros abertos.\n21. Novo céu e nova terra; a nova Jerusalém; enxugará toda lágrima.\n22. O rio da água da vida; \"Certamente logo venho\".",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Tiago 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Tiago 1",
+     "Tiago 2",
+     "Tiago 3",
+     "Tiago 4",
+     "Tiago 5",
+     "1 Pedro 1",
+     "1 Pedro 2",
+     "1 Pedro 3",
+     "1 Pedro 4",
+     "1 Pedro 5",
+     "2 Pedro 1",
+     "2 Pedro 2",
+     "2 Pedro 3",
+     "1 João 1",
+     "1 João 2",
+     "1 João 3",
+     "1 João 4",
+     "1 João 5",
+     "2 João 1",
+     "3 João 1",
+     "Judas 1",
+     "Apocalipse 1",
+     "Apocalipse 2",
+     "Apocalipse 3",
+     "Apocalipse 4",
+     "Apocalipse 5",
+     "Apocalipse 6",
+     "Apocalipse 7",
+     "Apocalipse 8",
+     "Apocalipse 9",
+     "Apocalipse 10",
+     "Apocalipse 11",
+     "Apocalipse 12",
+     "Apocalipse 13",
+     "Apocalipse 14",
+     "Apocalipse 15",
+     "Apocalipse 16",
+     "Apocalipse 17",
+     "Apocalipse 18",
+     "Apocalipse 19",
+     "Apocalipse 20",
+     "Apocalipse 21",
+     "Apocalipse 22"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E houve batalha no céu: Miguel e seus anjos batalhavam contra o dragão; e batalhava também contra eles o dragão e seus anjos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 12"
+   }
+  },
+  {
+   "frase": "\"E eu vi um novo céu e uma nova terra; porque o primeiro céu e a primeira terra já passaram; e já não havia mar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 21"
+   }
+  },
+  {
+   "frase": "\"E quando ele abriu o sétimo selo, houve silêncio no céu por cerca de meia hora.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 8"
+   }
+  },
+  {
+   "frase": "\"Eis que eu estou à porta, e bato; se alguém ouvir a minha voz, e abrir a porta, entrarei até ele, e cearei com ele, e ele comigo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 3"
+   }
+  },
+  {
+   "frase": "\"Então os vinte e quatro anciãos se prostram diante do que estava sentado sobre o trono, e adoram ao que vive para todo o sempre, e lançam suas coroas diante do trono, dizendo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 4"
+   }
+  },
+  {
+   "frase": "\"Eu, João, (que também sou vosso irmão, e companheiro na aflição, e no Reino, e na paciência de Jesus Cristo), estava na ilha chamada Patmos, por causa da palavra de Deus, e por causa do testemunho de Jesus Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 1"
+   }
+  },
+  {
+   "frase": "\"Amados, agora somos filhos de Deus, e ainda não está manifesto o que seremos. Porém sabemos que, quando ele se manifestar, seremos semelhantes a ele, pois o veremos como ele é.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 3"
+   }
+  },
+  {
+   "frase": "\"E eu vi outro grande e admirável sinal no céu: sete anjos, que tinham as sete últimas pragas; porque nelas a ira de Deus se torna completa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 15"
+   }
+  },
+  {
+   "frase": "\"também o tal beberá do vinho da ira de Deus, que foi posto sem mistura no cálice de sua ira; e será atormentado com fogo e enxofre, diante dos santos anjos e diante do Cordeiro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 14"
+   }
+  },
+  {
+   "frase": "\"Mas santificai a Deus como Senhor em vossos corações; e estai sempre preparados para responder com mansidão e respeito a todo aquele que vos pedir a razão da esperança que há em vós\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 3"
+   }
+  },
+  {
+   "frase": "\"Aqui está a sabedoria: aquele que tem entendimento, calcule o número da besta, porque é número humano; e seu número é seiscentos e sessenta e seis.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 13"
+   }
+  },
+  {
+   "frase": "\"Pois está escrito: Sede santos, porque eu sou santo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 1"
+   }
+  },
+  {
+   "frase": "\"E os comerciantes da terra choram e lamentam sobre ela, porque ninguém mais compra as mercadorias deles\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 18"
+   }
+  },
+  {
+   "frase": "\"e sede praticantes da palavra, e não somente ouvintes, enganando a vós mesmos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 1"
+   }
+  },
+  {
+   "frase": "\"E por isso mesmo, pondo todo o empenho, acrescentai a vossa fé virtude; e à virtude, conhecimento\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Pedro 1"
+   }
+  },
+  {
+   "frase": "\"E eu vi o céu aberto; e eis um cavalo branco; e o que estava sentado sobre ele era chamado Fiel e Verdadeiro, e em justiça ele julga e guerreia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 19"
+   }
+  },
+  {
+   "frase": "\"Amados, não creiais em todo espírito, mas provai se os espíritos são da parte de Deus; porque muitos falsos profetas têm vindo ao mundo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 4"
+   }
+  },
+  {
+   "frase": "\"E veio um dos sete anjos que tinham as sete taças, e falou comigo, dizendo-me: “Vem, eu te mostrarei a condenação da grande prostituta, que está sentada sobre muitas águas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 17"
+   }
+  },
+  {
+   "frase": "\"Se confessarmos nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 1"
+   }
+  },
+  {
+   "frase": "\"E eu vi os mortos, grandes e pequenos, estarem de pé diante de Deus; e os livros foram abertos; e outro livro foi aberto (que é o livro da vida); e os mortos foram julgados pelas coisas que estavam escritas nos livros, segundo as obras deles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 20"
+   }
+  },
+  {
+   "frase": "\"Eis que logo venho, e minha recompensa está comigo, para retribuir a cada um assim como for sua obra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 22"
+   }
+  },
+  {
+   "frase": "\"Visto que Cristo sofreu por nós na carne, armai-vos também com o mesmo modo de pensar, pois quem sofreu na carne terminou com o pecado\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 4"
+   }
+  },
+  {
+   "frase": "\"Assim também a língua é um pequeno membro, mas se orgulha de grandes coisas. Vede como um pequeno fogo incendeia um grande bosque!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 3"
+   }
+  },
+  {
+   "frase": "\"Meus filhinhos, vos escrevo estas coisas para que não pequeis; mas se alguém pecar, temos um advogado com o Pai: Jesus Cristo, o justo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 2"
+   }
+  },
+  {
+   "frase": "\"Depois destas coisas eu olhei, e eis uma grande multidão, a qual ninguém podia contar, de todas as nações, e tribos, e povos, e línguas, que estavam diante do trono e diante do Cordeiro, vestidos de roupas brancas, e com ramos de palmas nas suas mãos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 7"
+   }
+  },
+  {
+   "frase": "\"E eu tomei o livrinho da mão do anjo, e comi; e ele era em minha boca doce como o mel; mas quando eu o comi, meu ventre ficou amargo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 10"
+   }
+  },
+  {
+   "frase": "\"De onde vêm as guerras e brigas entre vós? Acaso não vêm disto, das vossas cobiças que guerreiam nos membros do vosso corpo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 4"
+   }
+  },
+  {
+   "frase": "\"E o quinto anjo tocou sua trombeta; e eu vi uma estrela que caiu do céu sobre a terra; e foi-lhe dada a chave do poço do abismo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 9"
+   }
+  },
+  {
+   "frase": "\"Também vós, como pedras vivas, sois edificados como casa espiritual e sacerdócio santo, para oferecerdes sacrifícios espirituais, agradáveis a Deus por meio de Jesus Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 2"
+   }
+  },
+  {
+   "frase": "\"Estas coisas escrevi para vós que credes no nome do Filho de Deus, para que saibais que tendes a vida eterna, e que creiais no nome do Filho de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 5"
+   }
+  },
+  {
+   "frase": "\"E eu chorei muito, porque ninguém foi achado digno de abrir o livro, nem de o ler, nem de olhar para ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 5"
+   }
+  },
+  {
+   "frase": "\"Ó tolo, queres te certificar de que a fé sem as obras é morta?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 2"
+   }
+  },
+  {
+   "frase": "\"O ancião, à senhora eleita, e a seus filhos, aos quais eu amo em verdade; e não somente eu, mas também todos os que têm conhecido a verdade\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 João 1"
+   }
+  },
+  {
+   "frase": "\"lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: orar pelos doentes?",
+   "gabarito": {
+    "capitulo": "Tiago 5"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os seis primeiros selos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Apocalipse 6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: batalhar pela fé, contra os que torcem a graça?",
+   "gabarito": {
+    "capitulo": "Judas 1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a Gaio, que hospeda os irmãos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "3 João 1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as cartas a Éfeso, Esmirna, Pérgamo e Tiatira?",
+   "gabarito": {
+    "capitulo": "Apocalipse 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o Senhor não atrasa a promessa. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Pedro 3"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a fé vence o mundo?",
+   "gabarito": {
+    "capitulo": "1 João 5"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o livrinho que João come, doce na boca e amargo no ventre. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Apocalipse 10"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a sabedoria do alto?",
+   "gabarito": {
+    "capitulo": "Tiago 3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"E sua cauda levava após si a terça parte das estrelas do céu, e as lançou sobre a terra; e o dragão ficou parado diante da mulher, que estava a ponto de gerar filho; para que, quando ela desse à luz, o dragão devorasse o filho dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 12"
+   }
+  },
+  {
+   "frase": "\"E eu, João, vi a cidade santa, a nova Jerusalém, descendo do céu vinda de Deus, preparada como noiva, adornada para seu marido.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 21"
+   }
+  },
+  {
+   "frase": "\"E o primeiro anjo tocou sua trombeta; e houve saraiva e fogo misturado com sangue; e foram lançados sobre a terra; e a terça parte das árvores se queimou, e toda a erva verde foi queimada.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 8"
+   }
+  },
+  {
+   "frase": "\"E ao redor do trono havia vinte e quatro tronos; e vi sobre os tronos vinte e quatro anciãos vestidos de roupas brancas; e sobre as cabeças deles tinham coroas de ouro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 4"
+   }
+  },
+  {
+   "frase": "\"Vede quão grande amor o Pai tem nos dado, que fôssemos chamados filhos de Deus. Por isso o mundo não nos conhece, pois não conhece a ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 3"
+   }
+  },
+  {
+   "frase": "\"E os sete anjos, que tinham as sete pragas, saíram do templo, vestidos de linho puro e brilhante, e cingidos com cintos de ouro ao redor dos peitos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 15"
+   }
+  },
+  {
+   "frase": "\"E eu olhei, e eis que o Cordeiro estava de pé sobre o monte Sião, e com ele cento e quarenta e quatro mil, tendo o nome do Pai dele escrito em suas testas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 14"
+   }
+  },
+  {
+   "frase": "\"Semelhantemente vós, esposas, estejais sujeitas aos próprios maridos, para que, ainda que alguns não obedeçam à Palavra, por meio do comportamento das esposas, sem palavra, sejam ganhos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 3"
+   }
+  },
+  {
+   "frase": "\"E que ninguém possa comprar ou vender, a não ser aquele que tenha a marca ou o nome da besta, ou o número do nome dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 13"
+   }
+  },
+  {
+   "frase": "\"Ao contrário; assim como aquele que vos chamou é santo, sede vós também santos em todo o vosso comportamento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 1"
+   }
+  },
+  {
+   "frase": "\"Pois, se alguém é ouvinte da palavra e não praticante, esse é semelhante a um homem que observa num espelho o seu rosto natural\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 1"
+   }
+  },
+  {
+   "frase": "\"Como seu divino poder ele tem nos dado tudo o que pertence à vida e à devoção divina, por meio do conhecimento daquele que nos chamou à glória e virtude\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Pedro 1"
+   }
+  },
+  {
+   "frase": "\"E ele me disse: Escreve: “Benditos são aqueles que foram chamados para a ceia da festa de casamento do Cordeiro.” E ele me disse: “Estas são as verdadeiras palavras de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 19"
+   }
+  },
+  {
+   "frase": "\"E na testa dela estava escrito um nome: “Mistério: A grande Babilônia, a mãe das prostituições e abominações da terra”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 17"
+   }
+  },
+  {
+   "frase": "\"E eu vi um grande trono branco, e o que estava assentado sobre ele; do rosto dele a terra e o céu fugiram, e não foi achado lugar para eles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 20"
+   }
+  },
+  {
+   "frase": "\"Aquele que dá testemunho destas coisas diz: “Certamente logo venho.” Amém! Sim, vem, Senhor Jesus!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 22"
+   }
+  },
+  {
+   "frase": "\"Mas, acima de tudo, tende fervoroso amor uns para com os outros; porque o amor cobrirá uma multidão de pecados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Pedro 4"
+   }
+  },
+  {
+   "frase": "\"A língua também é um fogo, o mundo da injustiça; assim a língua está posta entre os nossos membros, contaminando o corpo todo, inflamando o curso da natureza humana, e sendo inflamada pelo inferno.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 3"
+   }
+  },
+  {
+   "frase": "\"Não ameis o mundo, nem as coisas que há no mundo. Se alguém ama o mundo, o amor do Pai não está nele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 João 2"
+   }
+  },
+  {
+   "frase": "\"E ouvi o número dos que foram selados; e cento e quarenta e quatro mil foram selados de todas as tribos dos filhos de Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 7"
+   }
+  },
+  {
+   "frase": "\"E eu fui até o anjo, dizendo-lhe: “Dá-me o livrinho.” E ele me disse: “Toma-o, e come-o; e fará amargo o teu ventre, mas em tua boca será doce como mel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Apocalipse 10"
+   }
+  },
+  {
+   "frase": "\"Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tiago 4"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: à senhora eleita: andar na verdade e não receber enganadores. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 João 1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: acrescentar à fé a virtude e o amor?",
+   "gabarito": {
+    "capitulo": "2 Pedro 1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o número seiscentos e sessenta e seis. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Apocalipse 13"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as bodas do Cordeiro?",
+   "gabarito": {
+    "capitulo": "Apocalipse 19"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o cavaleiro do cavalo branco, Fiel e Verdadeiro. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Apocalipse 19"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 552,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
