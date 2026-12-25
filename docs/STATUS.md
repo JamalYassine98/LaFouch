@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o circuito único: as partes soltas sobre a Stella dentro dele | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
@@ -335,6 +334,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 24/12 21:22 — CLAUDINHO: um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele
 - 24/12 21:14 — CLAUDINHO: a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia
 - 24/12 20:56 — CLAUDINHO: v788 (caderno), calculadora, uma prova de cada vez, 118 aulas novas na folha; esperando o dono: ligar a estante de livros a conversa
 - 24/12 19:31 — CLAUDINHO: aula das ferramentas, 4a volta medida (199 e 197 de 226): ainda nao entra; esboco do caderno espacado esperando o dono
@@ -344,4 +344,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 15:16 — CLAUDINHO: a demora do motor: fluxogramas prontos (work/esbocos/motor-demora) — esperando o dono
 - 24/12 14:21 — CLAUDINHO: privacidade: a conversa fica só no PC e o envio tem trava; cópia guardada e conferida; os 47 ramos antigos o dono apaga. Língua da pessoa escrita na montagem da fala
 - 24/12 13:15 — CLAUDINHO: a Stella conta o que viveu, pode pedir algo ao dono, o conserto do esquece e o livro aberto; a ficha curta está em prova na escola
-- 24/12 12:37 — CLAUDINHO: a biblioteca da Stella (v782 no Teste), o caderno grande e a página que fica no lugar (v781); a Stella religada a pedido do dono
