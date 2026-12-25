@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Elia: ja no Teste (v794); a conferencia da conversa dela no PC | work/stella/robos/elia |
+| CLAUDINHO | a Elia: as conversas que voltaram, o aviso da aula, o circuito e a pagina das aulas | work/stella/robos/elia, work/esbocos/elia, functions |
 
 ## Fila
 

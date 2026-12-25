@@ -1,8 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Elia: ja no Teste (v794); a conferencia da conversa dela no PC",
+ "agora": "a Elia: as conversas que voltaram, o aviso da aula, o circuito e a pagina das aulas",
  "arquivos": [
-  "work/stella/robos/elia"
+  "work/stella/robos/elia",
+  "work/esbocos/elia",
+  "functions"
  ],
  "ultimas": [
   {
