@@ -72,7 +72,7 @@
 - LIDO SÓ PELO CABEÇALHO: cerca de 92 arquivos (a conferência do Argus, a voz, o ouvido, a escola). Nenhum deles se move antes de ser lido por dentro.
 
 ## O QUE FALTA NESTE MAPA
-- O DESENHO do circuito (circuito_gera.py) ainda não mostra estas caixas por dentro: as 15 ferramentas, a conferência do Argus, a Central. O desenho passa a nascer deste mapa.
+- O DESENHO do circuito mostra cada caixa por dentro, em fluxograma, desde 25/12 (quadros.py = o conteúdo · quadro.py = como se desenha · circuito_gera.py = a página). O que falta em cada uma sai das peças tracejadas e vermelhas: o botão "O que ainda falta".
 - As provas (104) não estão distribuídas por caixa.
 
 
