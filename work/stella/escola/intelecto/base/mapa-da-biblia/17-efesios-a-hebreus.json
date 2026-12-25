@@ -1,0 +1,518 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de de Efésios a Hebreus",
+ "livro": "O MAPA DA BÍBLIA: DE EFÉSIOS A HEBREUS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nEFÉSIOS\n1. Bendito o Deus que nos escolheu; a oração de Paulo.\n2. Pela graça sois salvos; o muro de separação derrubado.\n3. O mistério revelado: os gentios são herdeiros; a largura e a altura do amor.\n4. Um só corpo; falar a verdade; o sol não se ponha sobre a ira.\n5. Andai como filhos da luz; maridos, amai as vossas esposas.\n6. Filhos e pais; a armadura de Deus.\n\nFILIPENSES\n1. Paulo preso e alegre: para mim o viver é Cristo.\n2. Jesus se humilhou até a morte de cruz; Timóteo e Epafrodito.\n3. Considero tudo como perda; prossigo para o alvo.\n4. Não estejais ansiosos; aprendi a me contentar; Evódia e Síntique.\n\nCOLOSSENSES\n1. Cristo, a imagem do Deus invisível.\n2. Ninguém vos engane com filosofias; não pegues, não proves.\n3. Buscai as coisas de cima; vestir-se de amor; esposas, maridos e filhos.\n4. Perseverai na oração; palavra temperada com sal; Lucas, o médico.\n\n1 TESSALONICENSES\n1. A fé dos tessalonicenses virou exemplo.\n2. Paulo cuidou deles como a mãe que cria os filhos.\n3. Timóteo traz boas notícias da fé.\n4. Viver em santidade; os que dormem em Cristo ressuscitarão primeiro.\n5. O dia vem como ladrão de noite; orai sem cessar.\n\n2 TESSALONICENSES\n1. Deus dará descanso aos que sofrem e justiça a quem aflige.\n2. O homem do pecado vem antes daquele dia.\n3. Se alguém não quiser trabalhar, também não coma.\n\n1 TIMÓTEO\n1. Contra outra doutrina; Paulo, o principal dos pecadores.\n2. Orar por todos os homens; um só mediador.\n3. Como devem ser os bispos e os diáconos.\n4. Exercita-te na devoção; ninguém despreze a tua juventude.\n5. As viúvas e os anciãos.\n6. O amor ao dinheiro é raiz de males; nada trouxemos ao mundo.\n\n2 TIMÓTEO\n1. A fé da avó Loide e da mãe Eunice; espírito de coragem, e não de medo.\n2. O soldado, o atleta e o lavrador; vasos de honra.\n3. Os últimos dias; toda a Escritura é inspirada.\n4. Prega a palavra; lutei a boa luta; traz a capa e os livros.\n\nTITO\n1. Pôr anciãos em cada cidade, em Creta.\n2. Conselhos aos velhos, às mulheres, aos jovens e aos servos.\n3. Salvos pela misericórdia, e não por obras; evitar discussões tolas.\n\nFILEMOM\n1. Paulo pede a Filemom que receba Onésimo como irmão.\n\nHEBREUS\n1. O Filho é maior que os anjos.\n2. Jesus participou da carne e do sangue, como os irmãos.\n3. Jesus é maior que Moisés; hoje, não endureçais o coração.\n4. O repouso de Deus; a palavra viva como espada; o sumo sacerdote que se compadece.\n5. O sumo sacerdote que aprendeu a obediência; leite e alimento sólido.\n6. Não cair e voltar atrás; a esperança é âncora da alma.\n7. Melquisedeque, rei de Salém, a quem Abraão deu o dízimo.\n8. O novo pacto, melhor que o primeiro.\n9. O tabernáculo antigo; o sangue de Cristo, uma vez por todas.\n10. Um só sacrifício para sempre; não deixar de nos reunir.\n11. Os que viveram pela fé: Abel, Noé, Abraão, Moisés, Raabe.\n12. Correr olhando para Jesus; o Senhor disciplina a quem ama.\n13. Hospedar; \"não te deixarei\"; Jesus Cristo é o mesmo ontem, hoje e para sempre.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Efésios 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Efésios 1",
+     "Efésios 2",
+     "Efésios 3",
+     "Efésios 4",
+     "Efésios 5",
+     "Efésios 6",
+     "Filipenses 1",
+     "Filipenses 2",
+     "Filipenses 3",
+     "Filipenses 4",
+     "Colossenses 1",
+     "Colossenses 2",
+     "Colossenses 3",
+     "Colossenses 4",
+     "1 Tessalonicenses 1",
+     "1 Tessalonicenses 2",
+     "1 Tessalonicenses 3",
+     "1 Tessalonicenses 4",
+     "1 Tessalonicenses 5",
+     "2 Tessalonicenses 1",
+     "2 Tessalonicenses 2",
+     "2 Tessalonicenses 3",
+     "1 Timóteo 1",
+     "1 Timóteo 2",
+     "1 Timóteo 3",
+     "1 Timóteo 4",
+     "1 Timóteo 5",
+     "1 Timóteo 6",
+     "2 Timóteo 1",
+     "2 Timóteo 2",
+     "2 Timóteo 3",
+     "2 Timóteo 4",
+     "Tito 1",
+     "Tito 2",
+     "Tito 3",
+     "Filemom 1",
+     "Hebreus 1",
+     "Hebreus 2",
+     "Hebreus 3",
+     "Hebreus 4",
+     "Hebreus 5",
+     "Hebreus 6",
+     "Hebreus 7",
+     "Hebreus 8",
+     "Hebreus 9",
+     "Hebreus 10",
+     "Hebreus 11",
+     "Hebreus 12",
+     "Hebreus 13"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"que por revelação me foi dado a conhecer este mistério (conforme já vos escrevi um pouco\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 3"
+   }
+  },
+  {
+   "frase": "\"Ele é a imagem do Deus invisível, o primogênito de toda a criação\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 1"
+   }
+  },
+  {
+   "frase": "\"Paulo, prisioneiro de Cristo Jesus, e o irmão Timóteo, a Filemom, o amado, e nosso cooperador\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filemom 1"
+   }
+  },
+  {
+   "frase": "\"Quando ele disse: “Novo pacto ”, ele tornou o primeiro ultrapassado. Ora, o que se torna ultrapassado e envelhece está perto de desaparecer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 8"
+   }
+  },
+  {
+   "frase": "\"não endureçais os vossos corações, como na provocação, no dia da tentação no deserto\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 3"
+   }
+  },
+  {
+   "frase": "\"Por esta causa eu te deixei em Creta, para que tu continuasses a pôr em ordem as coisas que estavam faltando, e de cidade em cidade constituísses presbíteros, conforme eu te mandei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tito 1"
+   }
+  },
+  {
+   "frase": "\"Jesus Cristo é o mesmo ontem, hoje, e eternamente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 13"
+   }
+  },
+  {
+   "frase": "\"Lutei a boa luta, terminei a carreira, guardei a fé.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 4"
+   }
+  },
+  {
+   "frase": "\"tais como: “não pegues”, “não proves”, “não toques”?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 2"
+   }
+  },
+  {
+   "frase": "\"Pois, pelo tempo, vós já devíeis ser mestres; porém novamente tendes necessidade de serdes ensinados os princípios básicos das palavras de Deus; e vos fizestes como se precisásseis de leite, e não de alimento sólido.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 5"
+   }
+  },
+  {
+   "frase": "\"Pois Deus não nos deu espírito de medo; mas sim de força, de amor, e de moderação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 1"
+   }
+  },
+  {
+   "frase": "\"Mas rejeita os mitos profanos e de velhas, e exercita-te na devoção divina.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 4"
+   }
+  },
+  {
+   "frase": "\"Filhos, sede obedientes aos vossos pais no Senhor, porque isso é justo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 6"
+   }
+  },
+  {
+   "frase": "\"pois vós mesmos bem sabeis que o dia do Senhor virá como um ladrão de noite.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 5"
+   }
+  },
+  {
+   "frase": "\"Mas agora, depois que Timóteo voltou a nós da vossa presença, e nos trouxe boas notícias da vossa fé e amor, e de como sempre tendes boa lembrança de nós, e desejais muito nos ver, como também nós a vós\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 3"
+   }
+  },
+  {
+   "frase": "\"Que, pois? Afinal de qualquer maneira, ou com fingimento, ou em verdade, Cristo é anunciado; e nisto me alegro, e continuarei a me alegrar\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 1"
+   }
+  },
+  {
+   "frase": "\"Maridos, amai as vossas próprias esposas, assim como também Cristo amou a Igreja, e se entregou por ela\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 5"
+   }
+  },
+  {
+   "frase": "\"Pois o mesmo Senhor descerá do céu com grande aclamação, com voz de arcanjo, e com trombeta de Deus; e os que morreram em Cristo ressuscitarão primeiro\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 4"
+   }
+  },
+  {
+   "frase": "\"Perseverai na oração, vigiando nela com gratidão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 4"
+   }
+  },
+  {
+   "frase": "\"Sabe porém isto, que nos últimos dias virão tempos difíceis.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 3"
+   }
+  },
+  {
+   "frase": "\"pois ele é a nossa paz. Dos dois povos ele fez um, e derrubou do meio o muro da separação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 2"
+   }
+  },
+  {
+   "frase": "\"Rogo a Evódia e rogo a Síntique que tenham uma mesma mentalidade no Senhor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 4"
+   }
+  },
+  {
+   "frase": "\"Mas evita as questões tolas, e às genealogias e discussões, e às disputas quanto à Lei, porque elas são inúteis e vás.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tito 3"
+   }
+  },
+  {
+   "frase": "\"Porque este Melquisedeque, rei de Salém, sacerdote do Deus Altíssimo, o qual se encontrou com Abraão, que estava retornando da matança dos reis, e o abençoou\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 7"
+   }
+  },
+  {
+   "frase": "\"e, quando se encontrava em forma humana, humilhou a si mesmo, sendo obediente até a morte, e morte de cruz.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 2"
+   }
+  },
+  {
+   "frase": "\"para os que cometem pecados sexuais, para os homens que efetuam sexualidade com homens, para os que roubam a liberdade das pessoas, para os mentirosos, para os que juram falsamente, e qualquer outra coisa contrária à sã doutrina\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 1"
+   }
+  },
+  {
+   "frase": "\"Porque a palavra de Deus é viva e eficaz, e mais afiada do que toda espada de dois gumes, e que penetra até a divisão da alma e do espírito, das juntas e das medulas, e é apta para julgar os pensamentos e intenções do coração.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 4"
+   }
+  },
+  {
+   "frase": "\"Porque, quando ainda estávamos convosco, isto vos mandamos: que se alguém não quiser trabalhar, também não coma.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Tessalonicenses 3"
+   }
+  },
+  {
+   "frase": "\"Pois a qual dos anjos Deus jamais disse: “Tu és meu Filho, eu hoje te gerei”, E em outra vez: “Eu lhe serei por Pai, e ele me será por Filho”?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 1"
+   }
+  },
+  {
+   "frase": "\"Mas o que para mim era ganho considerei como perda, por causa de Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 3"
+   }
+  },
+  {
+   "frase": "\"E semelhantemente aspergiu com o sangue o Tabernáculo, e todos os utensílios do serviço de culto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 9"
+   }
+  },
+  {
+   "frase": "\"Temos essa esperança como uma segura e firme âncora da alma, que entra ao interior, além do véu\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 6"
+   }
+  },
+  {
+   "frase": "\"Pois nada trouxemos ao mundo, e é evidente que nada podemos levar dele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 6"
+   }
+  },
+  {
+   "frase": "\"Mas Jesus, depois que ofereceu um sacrifício pelos pecados, assentou-se para sempre à direita de Deus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 10"
+   }
+  },
+  {
+   "frase": "\"Portanto, uma vez que os filhos compartilham da carne e do sangue, também ele, semelhantemente, participou das mesmas coisas, a fim de pela morte aniquilar ao que tinha o poder da morte, isto é, o diabo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 2"
+   }
+  },
+  {
+   "frase": "\"Pensai nas coisas de cima, não nas que estão na terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 3"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a fé dos tessalonicenses virou exemplo?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as viúvas e os anciãos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Deus dará descanso aos que sofrem e justiça a quem aflige?",
+   "gabarito": {
+    "capitulo": "2 Tessalonicenses 1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o homem do pecado vem antes daquele dia. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Tessalonicenses 2"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o soldado, o atleta e o lavrador?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Bendito o Deus que nos escolheu. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Efésios 1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: conselhos aos velhos, às mulheres, aos jovens e aos servos?",
+   "gabarito": {
+    "capitulo": "Tito 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: orar por todos os homens. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 2"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: correr olhando para Jesus?",
+   "gabarito": {
+    "capitulo": "Hebreus 12"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"e assim possais compreender, com todos os santos, qual é a largura, comprimento, profundidade, e altura\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 3"
+   }
+  },
+  {
+   "frase": "\"A graça de nosso Senhor Jesus Cristo seja com vosso espírito. Amém! Escrita em Roma para Filemom, e enviada pelo servo Onésimo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filemom 1"
+   }
+  },
+  {
+   "frase": "\"Porque, enquanto Deus repreendia os do povo, disse-lhes: Eis que vêm dias, diz o Senhor, que, sobre o povo de Israel e sobre o povo de Judá, estabelecerei um novo pacto\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 8"
+   }
+  },
+  {
+   "frase": "\"como é dito: Hoje, se ouvirdes a sua voz, não endureçais os vossos corações, como na provocação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 3"
+   }
+  },
+  {
+   "frase": "\"vos aperfeiçoe em toda boa obra, para fazerdes a sua vontade, operando em vós o que é agradável diante dele, por meio de Jesus Cristo, a quem seja a glória para todo o sempre. Amém!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 13"
+   }
+  },
+  {
+   "frase": "\"Quando vieres, traz a capa que deixei em Trôade na casa de Carpo, e os livros, principalmente os pergaminhos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 4"
+   }
+  },
+  {
+   "frase": "\"Cuidado que ninguém vos tome cativos por meio de filosofias e de enganos vãos, conforme a tradição humana, conforme os elementos do mundo, e não conforme Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 2"
+   }
+  },
+  {
+   "frase": "\"Mas o alimento sólido é para os maduros, os quais, pelo costume, têm os sentidos treinados para discernirem tanto o bem como o mal.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 5"
+   }
+  },
+  {
+   "frase": "\"Trago à memória a fé não fingida que há em ti, fé que habitou primeiro na tua avó Loide, e na tua mãe Eunice; e tenho certeza de que também em ti.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 1"
+   }
+  },
+  {
+   "frase": "\"Ninguém despreze a tua juventude, mas sê exemplo aos crentes, na palavra, no comportamento, no amor, em espírito, na fé, e na pureza.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 4"
+   }
+  },
+  {
+   "frase": "\"a fim de que a vossa alegria em Cristo Jesus seja abundante, por causa de mim, através da minha presença, de volta, convosco.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 1"
+   }
+  },
+  {
+   "frase": "\"Pois antes vós éreis trevas, mas agora sois luz no Senhor; andai como filhos da luz\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 5"
+   }
+  },
+  {
+   "frase": "\"Lucas, o médico amado, vos saúda; e também Demas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Colossenses 4"
+   }
+  },
+  {
+   "frase": "\"Toda a Escritura é divinamente inspirada e proveitosa para ensinar, para mostrar erros, para corrigir, e para instruir na justiça\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Timóteo 3"
+   }
+  },
+  {
+   "frase": "\"estando nós ainda mortos em nossas ofensas, nos deu vida juntamente com Cristo (pela graça sois salvos)\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Efésios 2"
+   }
+  },
+  {
+   "frase": "\"Não estejais ansiosos por coisa alguma; mas em tudo, por meio de orações e súplicas com ações de gratidão, sejam os vossos pedidos conhecidos por Deus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 4"
+   }
+  },
+  {
+   "frase": "\"Não pelas obras de justiça que nós tivéssemos feito, mas sim segundo sua misericórdia, ele nos salvou pelo banho do novo nascimento, e da renovação do Espírito Santo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Tito 3"
+   }
+  },
+  {
+   "frase": "\"a quem também Abraão deu o dízimo de tudo; primeiramente significa Rei de justiça, e depois também rei de Salém, que é, rei de paz\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 7"
+   }
+  },
+  {
+   "frase": "\"Esta é uma palavra fiel e digna de toda aceitação: que Cristo Jesus veio ao mundo para salvar os pecadores, dos quais eu sou o principal.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 1"
+   }
+  },
+  {
+   "frase": "\"Pois não temos um Sumo Sacerdote que não possa se compadecer das nossas fraquezas; mas, sim, um que foi provado em tudo, conforme a nossa semelhança, porém sem pecado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Hebreus 4"
+   }
+  },
+  {
+   "frase": "\"e prossigo para o alvo, ao prêmio do chamado de cima, de Deus em Cristo Jesus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Filipenses 3"
+   }
+  },
+  {
+   "frase": "\"Pois o amor ao dinheiro é raiz de todos os tipos de males. Alguns o cobiçam, e então se desviaram da fé, e perfuraram a si mesmos com muitas dores.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 6"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os que viveram pela fé: Abel, Noé, Abraão, Moisés, Raabe. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Hebreus 11"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Como devem ser os bispos e os diáconos?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Paulo cuidou deles como a mãe que cria os filhos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 2"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Timóteo traz boas notícias da fé?",
+   "gabarito": {
+    "capitulo": "1 Tessalonicenses 3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: nada trouxemos ao mundo. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Timóteo 6"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 551,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
