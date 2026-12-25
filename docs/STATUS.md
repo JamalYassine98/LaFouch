@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estruturar a ideia da aula com exercício junto: estudo do código e esboço (dono 25/12 00:55) | work/stella/escola/entrada.py, work/stella/escola/treina.py |
 
 ## Fila
 
