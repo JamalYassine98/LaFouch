@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o desejo da Stella: a vontade que fica (aprovado 25/12 04:03)",
- "arquivos": [
-  "work/stella/cerebro/livre.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798183054.5318842,
+   "r": "o desejo da Stella fica: ela lê o que ainda quer antes de escolher e risca quando passa (no PC, 4c2211c48; app v792); falta ela pedir no chat"
+  },
   {
    "t": 1798180957.4249527,
    "r": "a espera das respostas: a memória não refaz o mapa do zero (11–15 s → 2,2 s aqui, resultado idêntico) e quem o dono chamou responde junto; no PC desde 03:41, circuito atualizado; falta medir no app"
@@ -41,10 +42,6 @@
   {
    "t": 1798165505.7098556,
    "r": "v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)"
-  },
-  {
-   "t": 1798163163.3153186,
-   "r": "46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono"
   }
  ],
  "bateria": {
