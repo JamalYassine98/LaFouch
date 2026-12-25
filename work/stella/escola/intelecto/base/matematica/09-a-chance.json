@@ -1,0 +1,426 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "a chance: do impossível ao certo",
+ "livro": "A CHANCE\nA chance diz o quanto se pode esperar uma coisa. Vai do impossível ao certo.\nNuma caixa com bolas, compare as que SERVEM com as que NÃO servem.\n- IMPOSSÍVEL: nenhuma serve. Não acontece nunca.\n- MAIS PROVÁVEL QUE NÃO: há das que servem, mas são MENOS que as outras. Pode acontecer, só que o mais esperado é não.\n- METADE DAS VEZES: as que servem e as que não servem são a mesma quantidade.\n- MAIS PROVÁVEL QUE SIM: as que servem são MAIS que as outras. Mesmo assim, pode falhar.\n- CERTO: todas servem. Acontece sempre.\nCOMO NÃO ERRAR\n- Olhe bem de QUE COR a pergunta fala: é essa que serve.\n- Muitas bolas não quer dizer muita chance. 20 que servem no meio de 300 que não servem ainda é \"mais provável que não\".\n- \"Provável\" nunca é \"certo\": uma só bola diferente já impede o certo.\nA ORDEM DE PENSAR\n1. Quantas servem? Zero: impossível. 2. Quantas não servem? Zero: certo. 3. Compare as duas quantidades: igual, menos ou mais.\nCASOS RESOLVIDOS\n\"14 pretas e 25 amarelas; sair uma preta.\" → 14 servem, 25 não: mais provável que não.\n\"40 amarelas e 0 pretas; sair uma preta.\" → nenhuma serve: impossível.\n\"40 amarelas e 0 pretas; sair uma amarela.\" → todas servem: certo.",
+ "pedido": "Qual é a chance?\nEm \"chance\": escreva UMA destas opções, igual está aqui: impossível · mais provável que não · metade das vezes · mais provável que sim · certo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "chance",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "chance": {
+    "type": "string",
+    "enum": [
+     "impossível",
+     "mais provável que não",
+     "metade das vezes",
+     "mais provável que sim",
+     "certo"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Na caixa há 0 bolas azuis e 16 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 7 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas azuis e 15 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 15 bolas verdes e 15 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 7 bolas azuis e 7 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 3 bolas verdes e 3 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "En la caja hay 12 bolas verdes y 12 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 25 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 8 bolas verdes e 9 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 8 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "En la caja hay 12 bolas azules y 7 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "En la caja hay 5 bolas azules y 3 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 11 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "En la caja hay 2 bolas verdes y 2 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 20 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "En la caja hay 6 bolas azules y 11 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 15 bolas azules y 15 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 6 bolas azuis e 3 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "En la caja hay 7 bolas azules y 3 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "En la caja hay 8 bolas azules y 2 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "En la caja hay 0 bolas verdes y 22 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 2 bolas azuis e 12 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 7 bolas azules y 12 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 21 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 1 bolas azuis e 3 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 1 bolas azuis e 4 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 1 bolas azules y 9 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 14 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "En la caja hay 11 bolas azules y 1 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 2 bolas verdes e 2 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "En la caja hay 10 bolas verdes y 7 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 8 bolas verdes e 8 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 28 bolas azuis e 0 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 2 bolas azuis e 2 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "En la caja hay 12 bolas verdes y 0 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "En la caja hay 8 bolas azules y 4 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas azuis e 5 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "En la caja hay 9 bolas azules y 0 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 22 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas azuis e 4 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 2 bolas verdes e 4 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 7 bolas azules y 9 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 10 bolas azules y 0 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 19 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "En la caja hay 11 bolas verdes y 3 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Na caixa há 9 bolas azuis e 10 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 23 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "En la caja hay 8 bolas verdes y 3 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas azuis e 7 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "En la caja hay 11 bolas azules y 11 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "En la caja hay 12 bolas azules y 12 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 10 bolas azuis e 6 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 1 bolas azuis e 7 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 9 bolas azuis e 0 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "En la caja hay 0 bolas azules y 7 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 20 bolas azuis e 0 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 10 bolas azuis e 10 vermelhas. Tiro uma sem olhar. Sair uma das azuis é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "En la caja hay 4 bolas verdes y 0 blancas. Saco una sin mirar. Que salga una de las verdes es…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 18 bolas verdes e 0 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "certo"
+   }
+  },
+  {
+   "frase": "Na caixa há 9 bolas verdes e 10 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "En la caja hay 6 bolas azules y 3 rojas. Saco una sin mirar. Que salga una de las azules es…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  },
+  {
+   "frase": "Na caixa há 5 bolas verdes e 5 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "metade das vezes"
+   }
+  },
+  {
+   "frase": "Na caixa há 0 bolas verdes e 26 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "impossível"
+   }
+  },
+  {
+   "frase": "Na caixa há 3 bolas verdes e 9 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "mais provável que não"
+   }
+  },
+  {
+   "frase": "Na caixa há 11 bolas verdes e 3 brancas. Tiro uma sem olhar. Sair uma das verdes é…",
+   "gabarito": {
+    "chance": "mais provável que sim"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 468
+}
