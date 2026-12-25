@@ -1,0 +1,432 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os cinco primeiros livros: Gênesis a Deuteronômio",
+ "livro": "OS CINCO PRIMEIROS LIVROS (a Lei; em hebraico, a Torá)\nA tradição diz que quem os escreveu foi Moisés. Eles contam do começo do mundo até a porta da terra prometida.\n- GÊNESIS: o livro dos COMEÇOS. Deus cria o mundo; Adão e Eva no jardim; Caim mata Abel; Noé e o dilúvio; a torre de Babel. Depois, uma família: Abraão e Sara, Isaque e Rebeca, Jacó (que ganha o nome de Israel) e os seus doze filhos. José, vendido pelos irmãos, vira governador no Egito e os perdoa. Também nele: o fim de Sodoma e a mulher de Ló, que olhou para trás e virou sal; o Faraó que sonha com sete vacas gordas e sete magras.\n- ÊXODO: o livro da SAÍDA. O povo é escravo no Egito. Nasce Moisés, salvo num cesto no rio. Deus o chama da sarça que arde e não se queima. Vêm as dez pragas, a primeira Páscoa, o mar que se abre. No monte Sinai, os Dez Mandamentos. O povo faz um bezerro de ouro. Termina com o tabernáculo, a tenda da presença de Deus, já montada. Também nele: o rei do Egito endurece o coração; o povo atravessa o mar a pé; Moisés bate na rocha e sai água; a receita das vestes sacerdotais e da arca.\n- LEVÍTICO: o livro da SANTIDADE. Quase tudo são leis: os sacrifícios, os sacerdotes (Arão e os filhos), o que é puro e o que é impuro, o Dia da Expiação, as festas, o ano do jubileu. Nele está \"amarás o teu próximo como a ti mesmo\". Também nele: ofertas de farinha, de paz e de culpa; dois filhos de Arão, Nadabe e Abiú, morrem com o seu fogo estranho; no Dia da Expiação, um bode é solto no deserto.\n- NÚMEROS: o livro do DESERTO. Começa contando o povo: daí o nome. Doze espias vão ver a terra; dez voltam com medo, e o povo reclama. Por isso ficam quarenta anos no deserto. A serpente de bronze; a jumenta de Balaão; a rebelião de Corá. Nele está a bênção \"o SENHOR te abençoe e te guarde\". Também nele: o povo sente falta da comida do Egito e chegam as codornizes; Miriã fica leprosa; Moisés, irritado, bate na rocha duas vezes; a vara de Arão dá flor.\n- DEUTERONÔMIO: o livro da DESPEDIDA. O nome quer dizer segunda lei. Antes de o povo entrar na terra, Moisés fala pela última vez: lembra o caminho e repete os mandamentos. Nele está \"Ouve, ó Israel: o SENHOR é o nosso Deus, o SENHOR é único\", e \"amarás ao SENHOR, teu Deus, com todo o teu coração\". Moisés vê a terra do alto do monte Nebo e morre. Também nele: Deus põe diante do povo a vida e a morte, a bênção e a maldição: escolhe a vida.\nCOMO NÃO ERRAR: os Dez Mandamentos aparecem duas vezes, em Êxodo 20 (quando foram dados) e em Deuteronômio 5 (quando Moisés os repete).",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Gênesis · Êxodo · Levítico · Números · Deuteronômio.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Gênesis",
+     "Êxodo",
+     "Levítico",
+     "Números",
+     "Deuteronômio"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que livro está Miriã com lepra por falar contra Moisés?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o bezerro de ouro?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Em que livro está \"Ouve, ó Israel: o SENHOR é o nosso Deus, o SENHOR é único\"?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Estou procurando os mandamentos repetidos antes de entrar na terra. Em que livro abro?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as dez pragas do Egito?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a montagem do tabernáculo, a tenda da presença de Deus?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Em que livro está a escolha entre a vida e a morte, a bênção e a maldição?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Em que livro está a serpente de bronze levantada na haste?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a jumenta que falou com Balaão?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a esposa que virou estátua de sal?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Adão e Eva no jardim?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está José vendido pelos irmãos?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Estou procurando o maná que caía do céu, pela primeira vez. Em que livro abro?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando as leis sobre a lepra. Em que livro abro?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a escravidão do povo no Egito?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando os quarenta anos de castigo no deserto. Em que livro abro?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Em que livro está o calendário das festas do povo?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as regras dos sacrifícios?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Estou procurando o que é puro e o que é impuro para comer. Em que livro abro?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a rebelião de Corá?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Em que livro está os Dez Mandamentos, dados pela primeira vez?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando a escada que Jacó viu em sonho. Em que livro abro?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está a sarça que ardia e não se queimava?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as codornizes e o povo com saudade da comida do Egito?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a primeira Páscoa?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando as tábuas de pedra quebradas por Moisés. Em que livro abro?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a contagem do povo no deserto?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os sonhos do Faraó com as vacas gordas e magras?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está a água que saiu da rocha em Horebe?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando Josué recebendo o lugar de Moisés, com a morte dele logo depois. Em que livro abro?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Estou procurando a bênção \"o SENHOR te abençoe e te guarde\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Estou procurando o bebê no cesto, no rio. Em que livro abro?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"o homem não viverá de só pão\", dito por Moisés?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os doze espias mandados a ver a terra?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Estou procurando o dilúvio e a arca de Noé. Em que livro abro?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está a torre de Babel?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a lei de amar o próximo como a si mesmo?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Em que livro está a criação do mundo?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o perdão de José aos irmãos?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está Josué e Calebe, os dois espias que confiaram?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o Faraó de coração endurecido?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Qual livro conta sobre as leis de santidade: \"sede santos\"?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a história de Caim e Abel?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os últimos discursos de Moisés?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o ano do jubileu, quando cada um volta à sua terra?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o chamado de Abraão para sair da sua terra?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a túnica que Jacó deu a José?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Estou procurando a travessia do mar. Em que livro abro?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o cântico de Moisés no fim da vida?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o nascimento de Isaque, filho da velhice?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está a promessa de um profeta como Moisés?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o cajado de Arão que floresceu?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Estou procurando as ofertas de cereal, de paz e pelo pecado. Em que livro abro?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Em que livro está a morte de Nadabe e Abiú, que trouxeram fogo estranho?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Dia da Expiação, uma vez por ano?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a ordem de ensinar as palavras aos filhos, em casa e no caminho?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Estou procurando Moisés batendo duas vezes na rocha. Em que livro abro?",
+   "gabarito": {
+    "livro": "Números"
+   }
+  },
+  {
+   "frase": "Estou procurando a luta de Jacó, quando ganha o nome de Israel. Em que livro abro?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Em que livro está a cidade de Sodoma destruída?",
+   "gabarito": {
+    "livro": "Gênesis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o bode mandado para o deserto?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a morte de Moisés no monte Nebo?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Em que livro está a consagração de Arão e dos filhos como sacerdotes?",
+   "gabarito": {
+    "livro": "Levítico"
+   }
+  },
+  {
+   "frase": "Em que livro está as roupas do sacerdote e a construção da arca da aliança?",
+   "gabarito": {
+    "livro": "Êxodo"
+   }
+  },
+  {
+   "frase": "Estou procurando o livro cujo nome quer dizer segunda lei. Em que livro abro?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a ordem de amar a Deus de todo o coração?",
+   "gabarito": {
+    "livro": "Deuteronômio"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 504,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
