@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a espera das respostas: o índice da memória não começa do zero, e quem o dono chamou responde junto | work/stella/casa.py, work/stella/cerebro/intelecto/porta.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
