@@ -19,7 +19,7 @@ def aula(x):
     return '''<h2>%s</h2><p class="ou">%s</p>%s
 <ol class="ps"><li>Ler</li><li>Entender</li><li>Conversar</li></ol>
 %s<details><summary>Ler o trecho inteiro</summary><div class="tr">%s</div></details>
-<h3>Ela explica</h3><div class="ex"><img src="ROSTO" alt=""><div>%s</div></div>
+<h3>Ela explica</h3><div class="ex"><i class="ro"></i><div>%s</div></div>
 <h3>Ela pergunta</h3><div class="ba"><b>Elia</b><p>%s</p></div>%s%s
 <h3>E mostra outro versículo</h3>%s%s<p>Amanhã: %s</p>%s%s''' % (tx(x['titulo']), ponto(x['trecho']), '<p class="on">Ontem: %s</p>' % tx(x['lembra']) if x.get('lembra') else '', cita(x['hoje']),
         ''.join('<p><sup>%d</sup>%s</p>' % (v, html.escape(t, quote=False)) for v, t in versos(x['trecho'])), de, tx(x['pergunta']),
@@ -38,29 +38,29 @@ def ficha():
     return ''.join(out)
 
 
-A = [('Antes' if not i else str(i), aula(x)) for i, x in enumerate(json.loads(le('..', '..', 'stella', 'robos', 'elia', 'aulas', 'romanos.json'))['aulas'])]
+A = [(x['id'].split('-', 1)[1].replace('-', ':'), aula(x)) for x in json.loads(le('..', '..', 'stella', 'robos', 'elia', 'aulas', 'romanos.json'))['aulas']]   # o nome é o começo do trecho: 3:27
 fontes = ''.join('<p>%s</p>' % re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1">\1</a>', tx(re.sub(r', `[^`]+`', '', l[2:]))) for l in le('FONTES.md').split('\n') if l.startswith('- '))
-V = [('aula-%s' % (n.lower()), n, h) for n, h in A] + [('ficha', 'A ficha', ficha())]
+V = [('aula-' + n.replace(':', '-'), n, h) for n, h in A] + [('ficha', 'A ficha', ficha())]
 PAG = '''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>As aulas da Elia</title>
-<meta name="claude:search" content="Nove aulas curtas sobre a carta aos Romanos, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, a ficha da professora: como ela fala, o que faz e o que nunca faz. Também chamada de plano de leitura ou estudo bíblico da semana.">
+<meta name="claude:search" content="Aulas curtas sobre a carta aos Romanos inteira, uma por dia: o trecho para ler, a explicação em três partes, uma pergunta e outro versículo. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. No fim, a ficha da professora: como ela fala, o que faz e o que nunca faz. Também chamada de plano de leitura ou estudo bíblico da semana.">
 <style>:root{color-scheme:dark;--bg:#040a15;--pa:#0b1a30;--li:#16304d;--fg:#e6f0fb;--mu:#8fa5c1;--ou:#e6c98a}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--fg);font:17px/27px 'Segoe UI',system-ui,-apple-system,sans-serif;overflow-x:clip;overflow-wrap:break-word}
 main,header,nav,footer{max-width:600px;margin:0 auto;padding:0 20px}p{margin:0 0 16px;text-wrap:pretty}h1,h2{margin:0;font:400 34px/40px Georgia,'Times New Roman',serif;text-wrap:balance}h2{font-size:30px;line-height:37px}
 h3{margin:40px 0 16px;font-size:15px;line-height:20px;font-weight:600;color:var(--mu)}.ou{margin:6px 0 0;font-size:14px;line-height:20px;color:var(--ou)}.on{margin:20px 0 0;font-style:italic;color:var(--mu)}.mu{color:var(--mu)}
-header{position:relative}header img{display:block;width:calc(100% + 40px);margin:0 -20px;aspect-ratio:16/8.4;object-fit:cover;object-position:62% 62%;--m:linear-gradient(#000 74%,transparent 98%),radial-gradient(58% 74% at 54% 54%,#000 44%,transparent 100%);-webkit-mask:var(--m);-webkit-mask-composite:source-in;mask:var(--m);mask-composite:intersect}
+header{position:relative}header img{display:block;height:200px;margin:24px auto 0}
 nav{display:flex;gap:8px;overflow-x:auto;margin-top:24px;margin-bottom:32px;scrollbar-width:none}nav a{flex:none;min-width:44px;height:44px;padding:0 14px;border:1px solid var(--li);border-radius:22px;display:grid;place-items:center;font-size:15px;color:var(--mu);text-decoration:none}nav a[aria-current]{border-color:var(--ou);color:var(--fg);font-weight:600}
 .ps{display:flex;gap:8px;margin:28px 0 24px;padding:0;list-style:none}.ps li{flex:1;padding-top:8px;border-top:3px solid var(--ou);font-size:13px;line-height:18px;color:var(--mu)}
 blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid var(--ou)}blockquote p{margin:0;font:400 22px/33px Georgia,'Times New Roman',serif}cite{display:block;margin-top:8px;font-size:13px;line-height:18px;font-style:normal;color:var(--ou)}
 details{border-top:1px solid var(--li)}details+details{margin-top:0}details:last-of-type{border-bottom:1px solid var(--li)}summary{display:flex;align-items:center;min-height:52px;cursor:pointer;list-style:none;font-size:16px;line-height:22px}summary::-webkit-details-marker{display:none}summary::after{content:"⌄";margin-left:auto;padding-left:16px;color:var(--mu)}details[open]>summary::after{content:"⌃"}
 .tr p,details ul{padding-bottom:0}details ul{margin:0 0 16px;padding-left:20px}details li{margin-bottom:4px}
 .tr p{font:400 19px/30px Georgia,'Times New Roman',serif}.tr sup{margin-right:8px;font:600 12px/1 system-ui,sans-serif;color:var(--ou)}
-.ex{display:flex;gap:12px}.ex img{flex:none;width:32px;height:32px;border-radius:50%}.ex p b{display:block;margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:var(--ou)}
+.ex{display:flex;gap:12px}.ro{flex:none;width:32px;height:32px;border-radius:50%;background:url(ROSTO) center/cover}.ex p b{display:block;margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:var(--ou)}
 .ba{margin-bottom:20px;padding:12px 16px;border-radius:12px;background:var(--pa)}.ba b{font-size:13px;line-height:18px;color:var(--mu)}.ba p{margin:2px 0 0;font-size:19px;line-height:28px}
 .li{padding-left:16px;border-left:2px solid var(--li)}
 .pe{display:flex;gap:12px;margin:48px 0 0}.pe a{flex:1;display:grid;place-items:center;min-height:52px;padding:8px 12px;border:1px solid var(--li);border-radius:26px;color:var(--fg);text-align:center;text-decoration:none;font-size:15px;line-height:20px;font-weight:600}.pe a:last-child{border-color:var(--ou)}
 footer{margin-top:56px;padding-bottom:48px;font-size:14px;line-height:21px;color:var(--mu)}footer a{color:inherit;overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:2px solid var(--ou);outline-offset:2px}section[hidden]{display:none}</style></head><body>
-<header><img src="RETRATO" alt="A Elia lendo a Bíblia"><h1>As aulas da Elia</h1><p class="ou">As nove primeiras, de Romanos 1 a 5 · as mesmas que estão no app</p></header>
+<header><img src="RETRATO" alt="A Elia lendo a Bíblia"><h1>As aulas da Elia</h1><p class="ou">A carta aos Romanos inteira, em QUANTAS aulas · as mesmas que estão no app</p></header>
 <nav aria-label="As aulas">NAV</nav><main>SECOES</main>
 <footer><details><summary>De onde veio cada coisa</summary>FONTES</details><p style="margin-top:24px">O texto: Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil, com erros de tecla corrigidos.</p></footer>
 <script>{const S=[...document.querySelectorAll('main>section')],N=[...document.querySelectorAll('nav a')];
@@ -69,8 +69,8 @@ const n=N[i].parentNode;n.scrollLeft=N[i].offsetLeft-n.offsetLeft-(n.clientWidth
 addEventListener('hashchange',()=>abre(true));abre(!!location.hash)}</script></body></html>'''
 nav = ''.join('<a href="#%s">%s</a>' % (k, n) for k, n, _ in V); secs = ''
 for i, (k, n, h) in enumerate(V):
-    antes = '<a href="#%s">‹ %s</a>' % (V[i - 1][0], 'Antes' if V[i - 1][1] == 'Antes' else 'Aula ' + V[i - 1][1]) if i else ''
-    prox = '<a href="#%s">%s ›</a>' % (V[i + 1][0], V[i + 1][1] if V[i + 1][1] == 'A ficha' else 'Aula ' + V[i + 1][1]) if i + 1 < len(V) else ''
+    antes = '<a href="#%s">‹ Romanos %s</a>' % V[i - 1][:2] if i else ''
+    prox = '<a href="#%s">%s ›</a>' % (V[i + 1][0], V[i + 1][1] if V[i + 1][1] == 'A ficha' else 'Romanos ' + V[i + 1][1]) if i + 1 < len(V) else ''
     secs += '<section data-k="%s"%s>%s<div class="pe">%s%s</div></section>' % (k, ' hidden' if i else '', h, antes, prox)
-PAG = PAG.replace('NAV', nav, 1).replace('SECOES', secs, 1).replace('FONTES', fontes, 1).replace('RETRATO', foto('elia-169.jpg'), 1).replace('ROSTO', foto('rosto.jpg'))
+PAG = PAG.replace('NAV', nav, 1).replace('SECOES', secs, 1).replace('FONTES', fontes, 1).replace('RETRATO', foto('divisao', 'elia-lendo.webp').replace('image/jpeg', 'image/webp'), 1).replace('ROSTO', foto('rosto.jpg'), 1).replace('QUANTAS', str(len(A)), 1)
 open(sys.argv[1], 'w', encoding='utf-8').write(PAG); print(len(A), 'aulas ·', len(PAG) // 1024, 'KB')
