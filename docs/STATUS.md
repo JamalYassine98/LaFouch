@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito único: o cérebro, a memória e a escola num desenho só, no mesmo padrão | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 02:43 — CLAUDINHO: o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono
 - 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
 - 25/12 01:26 — CLAUDINHO: aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)
 - 25/12 00:40 — CLAUDINHO: a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 22:46 — CLAUDINHO: 46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono
 - 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
 - 24/12 21:33 — CLAUDINHO: o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho
-- 24/12 21:22 — CLAUDINHO: um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele

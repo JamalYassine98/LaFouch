@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito único: o cérebro, a memória e a escola num desenho só, no mesmo padrão",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798177409.3713405,
+   "r": "o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono"
+  },
   {
    "t": 1798173181.1601582,
    "r": "circuito: ver junto ao vivo ligado na página (o desenho não mudou)"
@@ -40,10 +42,6 @@
   {
    "t": 1798158815.7785485,
    "r": "o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho"
-  },
-  {
-   "t": 1798158135.355742,
-   "r": "um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele"
   }
  ],
  "bateria": {
