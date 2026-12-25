@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: ver junto ao vivo (a página conta a caixa aberta e acende a que eu aponto)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "work/esbocos/sessoes-potenciadas/circuito.html"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798173181.1601582,
+   "r": "circuito: ver junto ao vivo ligado na página (o desenho não mudou)"
+  },
   {
    "t": 1798172808.619918,
    "r": "aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)"
@@ -41,10 +42,6 @@
   {
    "t": 1798158135.355742,
    "r": "um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele"
-  },
-  {
-   "t": 1798157652.2004898,
-   "r": "a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia"
   }
  ],
  "bateria": {

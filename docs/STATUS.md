@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito: ver junto ao vivo (a página conta a caixa aberta e acende a que eu aponto) | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/esbocos/sessoes-potenciadas/circuito.html |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
 - 25/12 01:26 — CLAUDINHO: aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)
 - 25/12 00:40 — CLAUDINHO: a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)
 - 25/12 00:28 — CLAUDINHO: a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
 - 24/12 21:33 — CLAUDINHO: o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho
 - 24/12 21:22 — CLAUDINHO: um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele
-- 24/12 21:14 — CLAUDINHO: a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia
