@@ -30,3 +30,4 @@ No PC: `python3 work/stella/memoria/estudo.py para-a-folha work/stella/escola/in
 - 2026-12-24zc: a 3a leva: vender com honestidade 5, acompanhar a conversa 5 e pensar 5 aulas
 - 2026-12-24zd: a 3a leva: cores e formas 5 e depois da compra 5 aulas
 - 2026-12-24ze: Óptica PARA O DONO (38 situações, português e espanhol): o que as três aulas de óptica ensinam, como conversa — a memória só tinha isso para cliente. Prioridade 1: antes das conversas que esperam
+- 2026-12-24zf: Laulinet só atende presbiopia (dono 24/12 21:14): quem não é caso dela, quem não sabe, quem é, e o sinal de repente (12 situações, para cliente)
