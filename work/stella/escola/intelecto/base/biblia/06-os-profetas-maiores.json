@@ -1,0 +1,390 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os profetas de livro grande: Isaías a Daniel",
+ "livro": "OS PROFETAS DE LIVRO GRANDE\nSão chamados \"maiores\" pelo tamanho do livro, e não por valerem mais. Profeta não é adivinho: é quem fala em nome de Deus ao povo do seu tempo.\n- ISAÍAS: profeta em Jerusalém, uns 700 anos antes de Jesus. Vê o Senhor num trono alto e diz \"eis-me aqui\". Avisa do juízo e consola: \"consolai a meu povo\". Fala do filho que nasceria (Emanuel) e do Servo que sofre, \"ferido por nossas transgressões\". Os cristãos leem ali Jesus. Também nele: o lobo ao lado do cordeiro; quem espera no SENHOR sobe como águia; novos céus e nova terra.\n- JEREMIAS: chamado ainda jovem (\"não sei falar, pois sou um menino\"). Durante quarenta anos avisa que Jerusalém vai cair, e ninguém quer ouvir. É preso, jogado numa cisterna, e chora pelo povo. Vê a cidade cair diante da Babilônia. Promete uma nova aliança, escrita no coração. Escreve aos exilados: \"pensamentos de paz\". Também nele, sinais: o cinto apodrecido, o oleiro refazendo o vaso, os figos bons e ruins. O rei corta e queima o rolo dele.\n- LAMENTAÇÕES: cinco poemas de choro sobre Jerusalém destruída. A tradição os dá a Jeremias. No meio do choro, a esperança: as misericórdias do SENHOR se renovam a cada manhã. A cidade é como uma viúva sentada sozinha; os sacerdotes gemem; os versos seguem as letras do alfabeto; no meio, a esperança: a fidelidade de Deus é grande.\n- EZEQUIEL: sacerdote levado para a Babilônia, onde vira profeta. Vê a glória de Deus num carro de rodas e seres vivos. Faz sinais estranhos para o povo entender. Vê um vale de ossos secos que voltam a viver: Deus pode refazer o povo. Promete um coração novo, no lugar do coração de pedra. Termina com um templo novo e um rio. Também nele: contra os maus pastores, pois Deus mesmo cuidará das ovelhas; Gogue, da terra de Magogue.\n- DANIEL: jovem levado para a Babilônia, fiel numa corte estrangeira. Não come da comida do rei. Explica o sonho da estátua. Os três amigos são jogados na fornalha e não se queimam. Lê a escrita na parede. É posto na cova dos leões por orar. Depois, visões: quatro animais e \"como um filho do homem\". Os amigos se chamam Sadraque, Mesaque e Abede-Nego; o rei do banquete é Belsazar. Também nele: as setenta semanas.\nCOMO NÃO ERRAR: Isaías e Jeremias falam em Jerusalém; Ezequiel e Daniel já estão na Babilônia. Jeremias avisa antes da queda; Lamentações chora depois.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Isaías · Jeremias · Lamentações · Ezequiel · Daniel.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Isaías",
+     "Jeremias",
+     "Lamentações",
+     "Ezequiel",
+     "Daniel"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que livro está as setenta semanas?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Estou procurando o luto por Jerusalém em forma de poesia. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o sonho da estátua de cabeça de ouro?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Em que livro está a cidade comparada com uma viúva?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a visão dos quatro animais que saem do mar?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Em que livro está o profeta chamado ainda menino?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Gogue, da terra de Magogue?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Em que livro está o rei que viveu como um animal no campo?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"eis-me aqui, envia-me\"?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Estou procurando o rei Ciro chamado pelo nome pelo profeta. Em que livro abro?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o vigia que tem de avisar o povo?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Estou procurando os versos feitos na ordem das letras do alfabeto hebraico, todos sobre a ruína da cidade. Em que livro abro?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Em que livro está o coração de pedra trocado por um de carne?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Estou procurando Sadraque, Mesaque e Abede-Nego. Em que livro abro?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o profeta que chorava pelo povo e foi jogado numa cisterna?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o banquete do rei Belsazar?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"como se senta solitária a cidade\", que era tão povoada?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o vale dos ossos secos?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Em que livro está cinco poemas de choro pela cidade destruída?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os novos céus e a nova terra, ainda no Antigo Testamento?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Estou procurando o homem que orava três vezes por dia com a janela aberta. Em que livro abro?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Estou procurando o nome Emanuel, dado antes de nascer. Em que livro abro?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Servo que sofre no lugar dos outros?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Estou procurando as rodas e os quatro seres vivos. Em que livro abro?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Em que livro está a visão do trono alto e dos serafins?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"grande é tua fidelidade\"?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Em que livro está os que esperam no SENHOR e sobem com asas como águias?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Estou procurando o profeta que ficou deitado de um lado por muitos dias, como sinal. Em que livro abro?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os setenta anos de cativeiro anunciados?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os jovens que não quiseram a comida do rei?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o profeta que Jesus leu na sinagoga de Nazaré?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"não temas, porque eu estou contigo\", dito a Israel, o servo?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Estou procurando os dois cestos de figos. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o profeta que comeu um rolo?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Qual livro conta sobre o campo comprado com a cidade já cercada?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Em que livro está o cinto de linho que apodreceu?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a nova aliança escrita no coração?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"como um filho do homem\", vindo com as nuvens, no Antigo Testamento?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Estou procurando a brasa que tocou os lábios do profeta. Em que livro abro?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Em que livro está o templo novo e o rio que sai dele, num livro do Antigo Testamento?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as misericórdias que se renovam a cada manhã?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os sacerdotes que gemem e as ruas vazias da cidade queimada?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Estou procurando quarenta anos avisando que Jerusalém ia cair. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Em que livro está um livro curto e triste, com a esperança bem no meio?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os pastores maus de Israel e Deus como o bom pastor das ovelhas?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Em que livro está \"consolai, consolai a meu povo\"?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a cova dos leões?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Baruque, que escrevia o que o profeta ditava?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Em que livro está a carta aos que foram levados para a Babilônia?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Estou procurando os três jovens na fornalha. Em que livro abro?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o rolo que o rei cortou e queimou?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Estou procurando o oleiro que refaz o vaso. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jeremias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o choro que se lê para lembrar da queda do templo?",
+   "gabarito": {
+    "livro": "Lamentações"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a glória de Deus saindo do templo e depois voltando?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Em que livro está a escrita na parede do palácio?",
+   "gabarito": {
+    "livro": "Daniel"
+   }
+  },
+  {
+   "frase": "Em que livro está a morte da esposa do profeta, sem que ele pudesse chorar?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Estou procurando o sacerdote que virou profeta no exílio, junto ao rio Quebar. Em que livro abro?",
+   "gabarito": {
+    "livro": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o lobo morando com o cordeiro?",
+   "gabarito": {
+    "livro": "Isaías"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 507,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
