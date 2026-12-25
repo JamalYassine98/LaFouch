@@ -1,9 +1,8 @@
 {
- "nome": "5.86.98",
+ "nome": "5.86.99",
  "notas": [
-  "A Elia ganhou a página dela (Stella › Elia): o versículo de hoje, a aula de uns 5 minutos, onde estamos na leitura e o seu caderno.",
-  "A aula tem três passos: Ler, Entender e Conversar. Tocar num versículo pede para ela explicar. A sua resposta fica guardada no caderno, com as suas palavras.",
-  "As primeiras aulas são de Romanos, com o texto da Bíblia Livre, e abrem sem internet."
+  "Na página da Elia, em Onde estamos: Me chamar para a aula. Escolha a hora e o celular avisa todo dia, com o app fechado também. Se a aula do dia já foi feita, ela não chama.",
+  "Tocar no aviso abre a página dela."
  ],
- "build": 794
+ "build": 795
 }

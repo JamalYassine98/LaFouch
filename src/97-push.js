@@ -147,9 +147,10 @@
           }
         } catch (e) {}
       });
-      // toque no aviso: a Stella chamou = abre o chat; os outros = a aba Pedidos
+      // toque no aviso: a Stella chamou = abre o chat (na hora que ele marcou, a tela de quem chama: "Me chamar para a aula"); os outros = a aba Pedidos
       PN.addListener('pushNotificationActionPerformed', function (a) {
-        if (((a && a.notification && a.notification.data) || {}).tipo === 'stella') return chatEntrada().then(function () { if (CHAT) CHAT.abre(true); });
+        var dd = (a && a.notification && a.notification.data) || {};
+        if (dd.tipo === 'stella') return chatEntrada().then(function () { if (dd.tela && $('v-' + dd.tela)) setView(dd.tela); else if (CHAT) CHAT.abre(true); });
         if (window.__pedSync) window.__pedSync();
         setView('ped');
       });

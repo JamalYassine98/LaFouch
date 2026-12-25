@@ -2,7 +2,7 @@
   // Quatro telas da família da Stella: a PÁGINA dela (elia) · a AULA (elaula: Ler · Entender · Conversar) · as AULAS do livro (ellivro) · O MEU CADERNO (elcad).
   // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
   // com cada endereço conferido. Vai junto com o app: abre sem internet e com o PC desligado.
-  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}]} — guardado e na cópia de segurança.
+  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}], hora: a de chamar} — guardado e na cópia de segurança.
   var EL = { livro: null, erro: false, id: '', passo: 0, parte: 0, desde: '' };   // o livro e onde ele está na aula aberta (desde = a hora em que a abriu): só na memória
   var EL_TELA = { elia: elPagina, elaula: elAula, ellivro: elLista, elcad: elCaderno }, EL_PASSOS = ['Ler', 'Entender', 'Conversar'];
   var EL_ABERTO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>';   // o livro aberto (as telas vazias dela)
@@ -10,10 +10,10 @@
   function elS() { return S.elia || (S.elia = { feitas: {}, caderno: [] }); }
   function elNaTela() { return !!EL_TELA[S.view]; }   // numa tela dela é com ela que se fala (chat-unico.js: chatPara e o que a caixa diz)
   function elBusca() {   // o livro, uma vez por abertura do app; se não veio, tenta de novo na próxima tela dela
-    if (EL.livro) return;
+    if (EL.livro) return elMarca();
     EL.erro = false;
     fetch('elia/romanos.json').then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (d) { EL.livro = d; }, function () { EL.erro = true; }).then(renderElia);
+      .then(function (d) { EL.livro = d; elMarca(); }, function () { EL.erro = true; }).then(renderElia);
   }
   function elAulas() { return EL.livro.aulas; }
   function elDe(id) { return elAulas().filter(function (a) { return a.id === id; })[0]; }
@@ -25,15 +25,26 @@
   function elOnde() { var L = elAulas(); return +elCap(elProxima() || L[L.length - 1]).split(' ').pop(); }   // o capítulo em que os dois estão
   // O VERSÍCULO: o texto exato, o endereço e o nome da tradução, sempre juntos (na tela e dentro do balão dela: conversa.js)
   function elVers(x) { return '<span class="elV"><span class="elVt">' + esc(x.t) + '</span><span class="elVr">' + esc(x.r + ' · ' + (x.de || 'Bíblia Livre')) + '</span></span>'; }
-  function elLinha(t, s, act, id, bar) {
-    return '<button type="button" class="nvL" data-act="' + act + '" data-id="' + id + '"><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span><i aria-hidden="true">›</i></button>';
+  function elLinha(t, s, act, id, bar) {   // sem id = abre uma janela aqui mesmo: sem a seta de quem vai a outra tela
+    return '<button type="button" class="nvL" data-act="' + act + '"' + (id ? ' data-id="' + id + '"' : '') + '><span class="nvTx"><b>' + esc(t) + '</b><small>' + esc(s) + '</small>' + (bar ? '<span class="elBar"><i style="width:' + bar + '%"></i></span>' : '') + '</span>' + (id ? '<i aria-hidden="true">›</i>' : '') + '</button>';
   }
   function elPagina() {
     var a = elProxima(), u = elUltima(), v = a || elAulas()[elAulas().length - 1], hoje = u && cvDia(elS().feitas[u]) === cvDia();
     return EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p>' + elVers(v.hoje) +
       '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
       '<div class="lbl elLb">Onde estamos</div><section class="nvLista">' + elLinha(EL.livro.livro, 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'view', 'ellivro', Math.round(elOnde() / EL.livro.capitulos * 100)) +
-      elLinha('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'view', 'elcad') + '</section>';
+      elLinha('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'view', 'elcad') + elLinha('Me chamar para a aula', elS().hora ? 'Todo dia, às ' + elS().hora.replace(/^0/, '') : 'Escolha a hora', 'elHora') + '</section>';
+  }
+  // ME CHAMAR PARA A AULA: ele escolhe a hora, e a nuvem deixa UM aviso marcado, o próximo (functions: horaMarca) — chega com o app fechado e o PC desligado. Ela só precisa saber
+  // a hora, quando ele fez a última aula (a de hoje já feita = amanhã) e o que dizer. Vai quando muda (S.elia.foi = o que já foi); sem internet, quando ela volta ou ele abre a página
+  function elMarca(diz) {
+    var E = elS(), a, u = elUltima(), v, k;
+    if (E.hora == null || !S.nuvem || !S.nuvem.rt) return;
+    if (!EL.livro) return elBusca();
+    a = elProxima(); a = a && '“' + a.titulo + '”, ' + a.trecho + '.';
+    v = { hora: a ? E.hora : '', feita: u ? E.feitas[u] : '', textos: a ? ['Está na nossa hora, senhor. Hoje é ' + a, 'A Bíblia está aberta, senhor. Hoje a gente lê ' + a, 'Vamos, senhor? São uns cinco minutos: ' + a] : [] };
+    k = JSON.stringify(v); if (k === E.foi) return;
+    nvApi('PATCH', 'stellaHora/elia', vBody(v)).then(function () { E.foi = k; saveSoon(); }, function () { if (diz) lfToast('Salvo. O aviso é marcado quando houver internet', 'atencao'); });
   }
   function elLista() {
     var f = elS().feitas;
@@ -104,7 +115,7 @@
   function elResposta(t) {
     var q = elNoAr(), na = S.view === 'elaula' && !!EL.livro, em = new Date().toISOString();
     if (!t || !q || !(na || cvDia(q.em) === cvDia())) return na ? elAberta() : null;
-    elS().caderno.push({ a: q.el.id, em: em, r: t }); elS().feitas[q.el.id] = em; saveSoon(); renderElia();
+    elS().caderno.push({ a: q.el.id, em: em, r: t }); elS().feitas[q.el.id] = em; saveSoon(); renderElia(); elMarca();
     return q.el;
   }
   // NÃO FOI RESPOSTA ("não entendi", outra pergunta): quem sabe é ela, e a fala dela volta com a aula (el). O que tinha entrado sai do caderno, a aula volta a como estava
@@ -114,10 +125,21 @@
     if (n < 0) return false;
     C.splice(n, 1); u = C.filter(function (x) { return x.a === id; }).pop();
     if (u) elS().feitas[id] = u.em; else delete elS().feitas[id];
-    renderElia(); return true;
+    renderElia(); elMarca(); return true;
   }
   document.addEventListener('DOMContentLoaded', function () {
     Object.keys(EL_TELA).forEach(function (v) { AO_ABRIR[v] = elBusca; });
+    window.addEventListener('online', function () { elMarca(); });
+    ACT.elHora = function () {
+      var antes = elS().hora || '', vem = antes || '07:00';
+      lfJanela({ titulo: 'Me chamar para a aula', mudou: function () { return $('elHr').value !== vem; }, monta: function (c, j) {
+        var poe = function (h) { elS().hora = h; saveSoon(); renderElia(); elMarca(true); j.fecha(true); };
+        c.innerHTML = '<div class="elHj"><input class="in" type="time" id="elHr" value="' + vem + '" aria-label="A hora da aula"><p class="hint">Todo dia nesta hora, se a aula do dia ainda não foi feita.' +
+          (PUSH.tok ? '' : ' Neste aparelho os avisos estão desligados: ela chama no celular que recebe os avisos dos pedidos.') + '</p><button type="button" class="go">Salvar</button>' + (antes ? '<button type="button" class="elLk">Não me chamar mais</button>' : '') + '</div>';
+        c.querySelector('.go').onclick = function () { if ($('elHr').value) poe($('elHr').value); };
+        if (antes) c.querySelector('.elLk').onclick = function () { poe(''); };
+      } });
+    };
     ACT.elAbre = function (id) { EL.id = id; EL.passo = EL.parte = 0; EL.desde = new Date().toISOString(); setView('elaula'); };
     ACT.elPasso = function (i) { elVai(+i); };
     ACT.elAvanca = function () {
