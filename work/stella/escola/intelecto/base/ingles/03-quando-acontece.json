@@ -1,0 +1,275 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "inglês: agora, antes, depois ou sempre",
+ "livro": "QUANDO ACONTECE, EM INGLÊS\n- AGORA: am, is ou are, e o verbo com -ing. \"He is reading.\" Está acontecendo neste momento.\n- JÁ ACONTECEU: o verbo no passado: com -ed (walked, asked) ou com forma própria: buy → bought, lose → lost, pay → paid, come → came, send → sent, break → broke, tell → told, choose → chose, wear → wore. Pistas: yesterday, last month, ago.\n- VAI ACONTECER: \"will\" mais o verbo, ou \"going to\" mais o verbo. Pistas: tomorrow, next month, later, soon.\n- ACONTECE SEMPRE: o verbo simples: \"I read.\" Com he e she ganha um S: \"She reads.\" Pistas: every day, always, usually, never, on Mondays.\nCOMO NÃO ERRAR\n- \"going to\" mais um VERBO é futuro (\"going to read\"), apesar do -ing. \"is reading\" é agora.\n- \"never\" e \"always\" falam de costume: acontece sempre, mesmo que a frase seja \"nunca\".\n- \"today\" sozinho não decide: olhe o verbo.\nA ORDEM DE PENSAR\n1. Tem will ou going to com verbo? Vai acontecer. 2. Tem am, is, are com -ing? Agora. 3. O verbo está no passado? Já aconteceu. 4. Sobrou o verbo simples: acontece sempre.\nCASOS RESOLVIDOS\n\"She is going to read it.\" → going to com verbo: vai acontecer.\n\"He asked me a question.\" → -ed: já aconteceu.\n\"I drink coffee at six every day.\" → verbo simples, every day: acontece sempre.",
+ "pedido": "Quando acontece o que a frase diz?\nEm \"em_que_tempo\": escreva UMA destas opções, igual está aqui: agora · já aconteceu · vai acontecer · acontece sempre.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "em_que_tempo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "em_que_tempo": {
+    "type": "string",
+    "enum": [
+     "agora",
+     "já aconteceu",
+     "vai acontecer",
+     "acontece sempre"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "The store is closing right now.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "She is trying on the blue ones.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "My father reads the newspaper on Sundays.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "The store will open at nine.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "It is raining here.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "I called you, but nobody answered.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "They never wear sunglasses.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "I am waiting outside.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "I clean my lenses every night.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "He came to the store on Monday.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "I am going to think about it.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "My brother will pick them up next week.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "We paid in cash.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "We are going to buy two pairs.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "He works in this store.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "You told me the price yesterday.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "My mother chose the red ones.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "They will arrive on Friday.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "I like round frames.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "We open at eight every morning.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "He is paying at the counter.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "We are cleaning the lenses.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "I will send you the address soon.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "They are looking at the mirror.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "They sent the box two days ago.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "She drives to work every morning.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "She will pay with a card.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "I wore glasses when I was a child.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "The frame broke this morning.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "I am writing to you from the hotel.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "You are going to love them.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "I bought them last week.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "I wear glasses every day.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "She always pays in cash.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "She lost her case yesterday.",
+   "gabarito": {
+    "em_que_tempo": "já aconteceu"
+   }
+  },
+  {
+   "frase": "You usually answer very fast.",
+   "gabarito": {
+    "em_que_tempo": "acontece sempre"
+   }
+  },
+  {
+   "frase": "He will call you later.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  },
+  {
+   "frase": "You are talking too fast.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "My sister is choosing a frame.",
+   "gabarito": {
+    "em_que_tempo": "agora"
+   }
+  },
+  {
+   "frase": "I will come tomorrow.",
+   "gabarito": {
+    "em_que_tempo": "vai acontecer"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 472
+}
