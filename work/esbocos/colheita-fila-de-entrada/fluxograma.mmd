@@ -12,14 +12,14 @@ flowchart TD
   LEG["<b>COMO LER</b> (ajustado ao código de 24/12 à noite: a aula chega à conversa)<br/>verde = existe e funciona<br/>azul = montado, ainda nunca visto funcionando<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
 
   D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
-  ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/>ela PREPARA A AULA que ele pede, ele ajusta e APROVA<br/>(aprovada = entra pelo fio dele, NA HORA)<br/><i>hoje: a ficha, o livro e as telas estão no esboço (20/12)</i>"]:::novo
+  ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/>ela PREPARA A AULA que ele pede, ele ajusta e APROVA<br/>(aprovada = entra pelo fio dele, NA HORA)<br/><i>no ar desde 20/12: a ficha, o cartão e as telas</i>"]:::feito
   S["<b>AS SESSÕES</b><br/>a colheita em quantidade<br/>os livros"]:::porta
-  E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12;<br/>106 coisas esperam por ele)<br/>a dúvida que um motor respondeu"]:::porta
+  E["<b>ELA MESMA</b><br/>a lição do Estuda (PAUSADO 19/12; a fila limpa 20/12)<br/>a dúvida que um motor respondeu"]:::porta
   C["<b>O CLIENTE</b> (o site, no futuro)<br/>só o jeito de perguntar"]:::porta
 
   K{{"<b>O CARIMBO</b><br/>cada coisa diz de quem veio"}}:::feito
 
-  HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>a colheita · os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
+  HOJE["<b>HOJE AINDA ENTRAM DIRETO</b><br/>os livros<br/>a dúvida respondida na conversa<br/>(a lição do Estuda já NÃO: espera na folha)"]:::sai
 
   F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase, regra ou MATERIAL ESCOLAR, com o carimbo<br/><i>21/12: o material que ela prepara e o dono aprova entra aqui; e o Estuda</i>"]]:::folha
 
@@ -57,7 +57,7 @@ flowchart TD
   S --> K
   E --> K
   C -.-> K
-  K -.->|"a colheita de antes de 24/12"| HOJE
+  K -.->|"a colheita: até 24/12"| HOJE
   K --> F
   F --> R --> N
   N -->|"ainda não"| F
