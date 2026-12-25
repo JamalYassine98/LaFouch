@@ -1,19 +1,19 @@
-// A PÁGINA DO CIRCUITO (circuito_gera.py a monta; D = o que cada caixa mostra). Um quadro (o circuito inteiro, a escola…) abre na mesa: arrastar, aproximar, ver inteiro. Tocar
-// numa peça abre o quadro dela, com a mesma peça acesa lá dentro. O que ainda é lista abre na caixa de baixo.
-var el = function (i) { return document.getElementById(i); }, box = el('dentro'), miolo = el('miolo'), mesa = el('mesa'), AGORA = '', PILHA = [], VISTA = {}, atual = null;
+// A PÁGINA DO CIRCUITO (circuito_gera.py a monta; D = os fluxogramas). Um quadro (o circuito inteiro, a escola…) abre na mesa: arrastar, aproximar, ver inteiro. Tocar numa
+// peça abre o quadro dela, com a mesma peça acesa lá dentro.
+var el = function (i) { return document.getElementById(i); }, mesa = el('mesa'), AGORA = '', PILHA = [], VISTA = {}, atual = null;
 var LG = 1, AL = 1, V = { x: 0, y: 0, z: 1 }, DEDOS = {}, ANTES = null, INI = null, ARRASTOU = false, CABIA = 0;
 
 // ---------- abrir e voltar
 function abre(k, acende, voltando) {
   if (!D[k]) return; if (atual) VISTA[AGORA] = { x: V.x, y: V.y, z: V.z };
   if (AGORA && !voltando) PILHA.push(AGORA); if (k === 'unico') PILHA = [];
-  AGORA = k; var q = D[k].lastIndexOf('<svg class="quadro"', 0) === 0; box.classList.toggle('ab', !q); el('perto').hidden = !q; miolo.innerHTML = q ? '' : D[k]; mesa.innerHTML = q ? D[k] : ''; atual = q ? mesa.firstChild : null;
-  if (q) { LG = atual.viewBox.baseVal.width; AL = atual.viewBox.baseVal.height; if (VISTA[k]) { V = VISTA[k]; limita(); poe(); } else inteiro(); if (acende) pisca(peca(acende)); } else box.scrollTop = 0;
-  el('volta').hidden = !PILHA.length; el('volta').textContent = PILHA.length > 1 ? '‹ Voltar' : '‹ O circuito'; el('resto').hidden = k !== 'unico'; logo();
+  AGORA = k; mesa.innerHTML = D[k]; atual = mesa.firstChild; LG = atual.viewBox.baseVal.width; AL = atual.viewBox.baseVal.height;
+  if (VISTA[k]) { V = VISTA[k]; limita(); poe(); } else inteiro(); if (acende) pisca(peca(acende));
+  el('volta').hidden = !PILHA.length; el('volta').textContent = PILHA.length > 1 ? '‹ Voltar' : '‹ O circuito'; el('falta').hidden = k === 'falta'; logo();
 }
 function volta() { if (PILHA.length) abre(PILHA.pop(), null, true); }
-function toca(g) { var k = g.getAttribute('data-dentro'); if (k && k !== AGORA) abre(k, g.getAttribute('data-peca')); else foco(g.getAttribute('data-peca')); }
-el('volta').onclick = volta; el('resto').onclick = function () { abre('resto'); };
+function toca(g) { var k = g.getAttribute('data-dentro'), p = g.getAttribute('data-peca'); if (k && k !== AGORA) abre(k, p.split('.').pop()); else foco(p); }   // em "o que falta" o nome da peça é quadro.peça: acende a peça no quadro dela
+el('volta').onclick = volta; el('falta').onclick = function () { abre('falta'); };
 document.addEventListener('click', function (e) { if (ARRASTOU || !e.target.closest) return; var g = e.target.closest('[data-dentro],[data-peca]'); logo(oque(e)); if (g) toca(g); else if (atual) foco(null); });
 document.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toca(g); } if (e.key === 'Escape') volta(); });
 
@@ -59,7 +59,7 @@ function pisca(g) { if (!g) return; g.classList.remove('aponta'); void g.getBoun
 // aponta (junto/claudinho: {quadro, caixa, abre, em}). O banco é da página e só o dono a vê; sem ele, a página é a de sempre
 var JUNTO = null, TOCOU = '', DISSE = '', INDO = false, ESPERA, APONTOU = '';
 function logo(t) { if (typeof t === 'string') TOCOU = t; clearTimeout(ESPERA); ESPERA = setTimeout(conta, 300); }
-function vendo() { var L = []; [].forEach.call((atual || box).querySelectorAll('[data-peca],[data-dentro]'), function (g) { var r = g.getBoundingClientRect(), k = g.getAttribute('data-peca') || g.getAttribute('data-dentro'); if (r.right > 0 && r.left < innerWidth && r.bottom > 52 && r.top < innerHeight && L.indexOf(k) < 0) L.push(k); }); return L; }
+function vendo() { var L = []; [].forEach.call(atual.querySelectorAll('[data-peca]'), function (g) { var r = g.getBoundingClientRect(), k = g.getAttribute('data-peca'); if (r.right > 0 && r.left < innerWidth && r.bottom > 52 && r.top < innerHeight && L.indexOf(k) < 0) L.push(k); }); return L; }
 function oque(e) {
   var g = e.target.closest('[aria-label]'), x = e.target; if (g) return g.getAttribute('aria-label').replace('Abrir por dentro: ', '');
   if (!x.closest('svg') || /bg|grid/.test(x.getAttribute('fill') || '')) return '';
@@ -76,7 +76,6 @@ function aponta(d) {
   if (d.quadro && d.quadro !== AGORA) abre(d.quadro); if (d.abre) return abre(d.caixa); if (!d.caixa) return;
   var g = peca(d.caixa); if (!g && AGORA !== 'unico') { abre('unico'); g = peca(d.caixa); } if (g) { vai(g, true); pisca(g); }
 }
-box.addEventListener('scroll', logo);
 if (window.claude && claude.use) claude.use('db').then(function (db) {
   if (!db) return; JUNTO = db; el('junto').hidden = false; logo();
   db.doc('junto/claudinho').onSnapshot(function (s) { if (s.exists) aponta(s.data()); }, function () { JUNTO = null; el('junto').hidden = true; });

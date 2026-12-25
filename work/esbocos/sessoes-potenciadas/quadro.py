@@ -11,30 +11,32 @@ esc = html.escape
 larg = lambda t, f: len(t) * f * .56
 claro = lambda c: '#' + ''.join('%02x' % round(int(c[i:i + 2], 16) * .5 + 255 * .5) for i in (1, 3, 5))   # o texto da linha tem a cor dela, mais clara
 L0, FAIXA = 60, 68   # a margem da esquerda · a faixa do nome dentro da moldura de uma região
+coluna = lambda q, c: q.get('esquerda', L0) + c * q.get('passo', 330) + sum(v for k, v in q.get('ruas', {}).items() if c >= k)   # onde a coluna c começa · ruas = {coluna: o espaço a mais antes dela, para as linhas passarem}
 
 
 def lugares(q):
     """cada peça no lugar dela → (as caixas, a altura de cada linha, a largura e a altura do quadro). A linha tem a altura da peça mais alta, e as outras ficam no meio dela"""
-    P, passo, col = q['pecas'], q.get('passo', 330), q.get('col', 240); M = lambda p: p[6]
+    P, col = q['pecas'], q.get('col', 240); M = lambda p: p[6]
     alt = lambda p: M(p).get('h') or (104 if M(p).get('losango') else 58 + 16 * (max(1, len(p[4])) - 1)); comeca = {r[3] for r in q.get('regioes', ())}; Y, y = {}, 150 + 22 * max(0, len(q.get('diz', ())) - 1)
     for i, l in enumerate(q['linhas']):
         nome, vao = l if isinstance(l, tuple) else (l, q.get('vao', 76)); h = max([alt(p) for p in P.values() if p[1] == nome] or [0])
         y += (0 if i == 0 else vao) + (FAIXA if nome in comeca else 0); Y[nome] = (y, h); y += h
     C = []
     for k, p in P.items():
-        c, l, cor, t, L, abre, m = p; w = (m['ate'] - c) * passo + col if m.get('ate') else m.get('w', col); h = alt(p); x = L0 + c * passo + (0 if m.get('ate') else (col - w) / 2)
+        c, l, cor, t, L, abre, m = p; w = coluna(q, m['ate']) - coluna(q, c) + col if m.get('ate') else m.get('w', col); h = alt(p); x = coluna(q, c) + (0 if m.get('ate') else (col - w) / 2)
         C.append(dict(id=k, x=x, y=Y[l][0] + (Y[l][1] - h) / 2, w=w, h=h, cor=cor, t=t, linhas=L, abre=abre, falta=bool(m.get('falta')), losango=bool(m.get('losango')), lados=m.get('lados', 'NSLO'), onde=m.get('onde', '')))
-    return C, Y, L0 + max(p[0] if not p[6].get('ate') else p[6]['ate'] for p in P.values()) * passo + col + q.get('margem', 130), y + 80
+    return C, Y, coluna(q, max(p[6].get('ate') or p[0] for p in P.values())) + col + q.get('margem', 130), y + 80
 
 
 def molduras(q, Y):
     """as regiões → [(o nome, x, y, largura, altura da moldura, o retângulo do nome)]"""
-    passo, col = q.get('passo', 330), q.get('col', 240); x = lambda c: L0 + c * passo
+    col = q.get('col', 240); x = lambda c: coluna(q, c)
     return [(t, x(c1) - 34, Y[l1][0] - FAIXA, x(c2) + col - x(c1) + 68, Y[l2][0] + Y[l2][1] + 24 - Y[l1][0] + FAIXA, (x(c1) - 18, Y[l1][0] - 58, len(t) * 13.4 + 16, 30)) for t, c1, c2, l1, l2 in q.get('regioes', ())]
 
 
 def confere(nome, q, dentro):
-    """SEM PONTA SOLTA: toda peça tem de onde vem e para onde vai (o começo e o fim de verdade são marcados), cada nome existe uma vez e toda ligação leva a uma peça que existe"""
+    """SEM PONTA SOLTA: toda peça tem de onde vem e para onde vai (o começo e o fim de verdade são marcados), cada nome existe uma vez, toda ligação leva a uma peça que existe
+    e o quadro é um desenho só, sem um pedaço à parte (ilhas = pode: "o que falta" é uma área ao lado da outra)"""
     P, G = q['pecas'], q['ligacoes']; erros = [str(l[:2]) + ': peça que não existe' for l in G if l[0] not in P or l[1] not in P]
     ts = [p[3] for p in P.values()]; erros += ['nome repetido: ' + t for t in set(ts) if ts.count(t) > 1]
     pares = [l[:2] for l in G]; erros += ['ligação repetida: %s' % (p,) for p in set(pares) if pares.count(p) > 1]
@@ -42,6 +44,10 @@ def confere(nome, q, dentro):
         if not any(l[1] == k for l in G) and not p[6].get('comeco'): erros.append(k + ': nada chega nela')
         if not any(l[0] == k for l in G) and not p[6].get('fim'): erros.append(k + ': nada sai dela')
         if p[5] and p[5] not in dentro: erros.append(k + ': abre uma caixa que não existe (%s)' % p[5])
+    junto, vai = set(), [next(iter(P))]   # um desenho só: de qualquer peça se chega a todas as outras
+    while vai and not erros:
+        k = vai.pop(); novas = {x for l in G for x in l[:2] if k in l[:2]} - junto; junto |= novas; vai += novas
+    if not erros and len(junto) < len(P) and not q.get('ilhas'): erros.append('desenho partido: %s não se liga ao resto' % sorted(set(P) - junto if len(junto) * 2 > len(P) else junto))
     assert not erros, 'O QUADRO "%s" TEM PONTA SOLTA:\n%s' % (nome, '\n'.join(erros))
 
 

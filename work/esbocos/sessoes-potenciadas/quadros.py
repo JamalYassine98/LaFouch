@@ -8,12 +8,12 @@ SIM, FALTA = 'feito', 'afazer'
 LEGENDA = 'linha cheia = funciona hoje  ·  tracejada = falta fazer  ·  vermelho = a mudar  ·  a cor da linha é a da peça de onde ela sai'
 
 UNICO = {
- 'titulo': 'O CIRCUITO DA STELLA', 'margem': 130,
+ 'titulo': 'O CIRCUITO DA STELLA', 'margem': 130, 'ruas': {1: 120, 5: 80},   # as duas ruas por onde passa mais linha
  'diz': [LEGENDA + '  ·  toque numa peça: ela abre por dentro',
          'o novo entra dentro de uma peça que já existe: gíria → uma matéria · assunto → uma ficha · frete → uma consulta · motor → um degrau. Peça nova, só para uma tarefa que nenhuma faz'],
- 'linhas': ['A0', 'A1', ('B0', 156), 'B1', 'B2', 'B3', ('C0', 156), 'C1', 'C2'],
+ 'linhas': ['A0', 'A1', ('B0', 156), 'B1', 'B2', 'B3', ('C0', 156), 'C1', 'C2', ('D0', 156), 'D1'],
  'regioes': [('AS PESSOAS', 0, 0, 'A0', 'C0'), ('O INTELECTO · um só, do que entra ao que sai', 1, 7, 'A0', 'A1'), ('A MEMÓRIA · a biblioteca e a bibliotecária', 1, 4, 'B0', 'B3'),
-             ('QUANDO ELA NÃO SABE · quem pensa, quem faz, quem paga', 5, 7, 'B0', 'B3'), ('A ESCOLA · uma só', 1, 7, 'C0', 'C2')],
+             ('QUANDO ELA NÃO SABE · quem pensa, quem faz, quem paga', 5, 7, 'B0', 'B3'), ('A ESCOLA · uma só', 1, 7, 'C0', 'C2'), ('ONDE ELA VIVE · o PC, a nuvem e o app', 1, 7, 'D0', 'D1')],
  'pecas': {
   # as pessoas
   'clientes': (0, 'A0', ROSA, '☺ CLIENTES', ('pelo site e pelo WhatsApp', 'só recebem o que é de cliente'), 'clientes', {'lados': 'LS'}),
@@ -21,7 +21,7 @@ UNICO = {
   'claudinho': (0, 'C0', CIANO, '✦ CLAUDINHO', ('escreve as aulas, os livros', 'e a colheita'), 'claudinho', {'lados': 'NLS'}),
   # o intelecto
   'ouvido': (1, 'A0', ROXO, 'OUVIDO', ('entende o que escutou', 'hoje quem ouve é o celular'), 'ouvido', {'falta': True}),
-  'porta': (1, 'A1', CINZA, 'A PORTA · o carimbo', ('o login diz quem fala', 'sem o carimbo, é cliente'), 'conversa', {}),
+  'porta': (1, 'A1', VERDE, '⛨ A PORTA · a segurança', ('o login diz quem fala', 'sem o carimbo, é cliente'), 'privado', {}),
   'spam': (2, 'A0', CINZA, 'SEM SENTIDO · SPAM', ('para aqui, antes de gastar',), 'intelecto', {'falta': True, 'fim': True, 'h': 74}),
   'le': (2, 'A1', ROXO, 'INTELECTO · lê', ('o assunto, a situação, para quem', 'falas seguidas viram uma só'), 'intelecto', {}),
   'mesa': (3, 'A0', ROXO, 'QUEM RESPONDE · a mesa', ('a quem o senhor fala, ou o dono', 'do assunto, e quem tem vontade'), 'mesa', {}),
@@ -71,9 +71,19 @@ UNICO = {
   'aulas': (7, 'C0', OURO, '▤ AS AULAS', ('o livro e a prova', 'de cada matéria'), 'escola', {}),
   'boletim': (7, 'C1', OURO, '✎ O BOLETIM', ('as notas de cada matéria',), 'boletim', {'h': 74}),
   'vida': (7, 'C2', ROXO, '♡ A VIDA DELA', ('no tempo livre estuda, revê', 'erros, desenha e escreve'), 'vontade', {}),
+  # onde ela vive
+  'stella': (5, 'A0', ROXO, '☼ A STELLA', ('a colmeia: os seis', 'nascem dela'), 'quem', {'comeco': True}),
+  'plantao': (1, 'D0', OURO, '⏱ O PLANTÃO', ('acorda por um motivo,', 'faz, e dorme de novo'), 'plantao', {}),
+  'placa': (2, 'D0', CIANO, '▦ A PLACA DE VÍDEO', ('a conversa primeiro, e uma', 'prova de cada vez'), 'placa', {}),
+  'nuvem': (3, 'D0', CIANO, '☁ A NUVEM', ('atende quando o PC', 'está desligado'), 'nuvem', {}),
+  'argus': (4, 'D0', CIANO, 'ARGUS · a conferência', ('o selo, os olhos', 'e o mapa do app'), 'argus', {}),
+  'teste': (4, 'D1', CIANO, '⚗ O LAFOUCH TESTE', ('cada mudança chega', 'primeiro ao seu celular'), 'casas', {}),
+  'oficial': (5, 'D1', ROSA, '⬢ O OFICIAL', ('o app e o site da loja:', 'só com PUBLICAR'), 'casas', {'fim': True}),
+  'central': (6, 'D0', OURO, '⇄ A CENTRAL STELLA', ('o que o senhor vê: o caderno,', 'as notas e os controles'), 'central', {}),
+  'quarto': (7, 'D0', ROXO, '✿ O QUARTO DELA', ('a cena é a do que', 'ela faz agora'), 'figura', {}),
  },
  'ligacoes': [
-  ('dono', 'porta', 'escreve', SIM), ('dono', 'ouvido', 'a voz', FALTA), ('ouvido', 'porta', 'as palavras', FALTA), ('clientes', 'porta', 'a nascer', FALTA), ('clientes', 'folha', 'o jeito de perguntar', FALTA),
+  ('dono', 'porta', 'escreve', SIM), ('dono', 'ouvido', 'a voz', FALTA), ('ouvido', 'porta', 'as palavras', FALTA), ('clientes', 'porta', 'a nascer', FALTA), ('conversas', 'folha', 'o jeito de o cliente perguntar', FALTA),
   ('porta', 'le', '', SIM), ('le', 'spam', '', FALTA), ('le', 'mesa', 'para quem?', SIM), ('mesa', 'robos', '', SIM), ('robos', 'traz', 'a ficha de quem vai falar', SIM),
   ('le', 'confere', '', SIM), ('confere', 'monta', 'bate', SIM), ('monta', 'juncao', '', SIM), ('juncao', 'resposta', '', SIM),
   ('resposta', 'dono', 'volta ao chat', SIM), ('resposta', 'clientes', 'a nascer', FALTA), ('resposta', 'voz', 'o texto', FALTA), ('voz', 'resposta', 'o som', FALTA),
@@ -85,19 +95,22 @@ UNICO = {
   ('guarda', 'fichas', 'nasce ou cresce', SIM), ('guarda', 'regras', '', SIM), ('livros', 'regras', 'ainda entram direto', SIM), ('livros', 'folha', 'pela folha, como o resto', FALTA),
   ('livros', 'fonte', 'consulta', SIM), ('planos', 'fonte', 'o que já foi decidido', SIM), ('conversas', 'fonte', 'casos parecidos', SIM),
   ('regras', 'escada', 'vão ao motor', SIM), ('naosabe', 'escada', '', SIM), ('naosabe', 'cabeca', 'com o fio e o plano', SIM),
-  ('escada', 'motores', '', SIM), ('motores', 'juncao', 'a fala', SIM), ('motores', 'paga', 'o gasto', SIM), ('escada', 'fonte', 'precisa de um fato', SIM), ('fonte', 'juncao', 'o que achou', SIM),
+  ('escada', 'motores', '', SIM), ('motores', 'juncao', 'a fala', SIM), ('motores', 'paga', 'o gasto', SIM), ('escada', 'fonte', '', SIM), ('fonte', 'juncao', 'o que achou', SIM),
   ('fonte', 'maos', 'os passos', SIM), ('maos', 'resposta', '“Feito”', SIM), ('loja', 'fonte', 'preço, estoque, garantia', FALTA), ('maos', 'visao', 'a tela', SIM), ('dono', 'visao', 'a foto', SIM),
   ('visao', 'cabeca', 'o que se vê', SIM), ('cabeca', 'resposta', 'direto ao chat', SIM), ('cabeca', 'maos', '', SIM), ('cabeca', 'fonte', 'procura', SIM), ('cabeca', 'paga', '', SIM), ('paga', 'motores', 'o que pode gastar', SIM),
   ('cabeca', 'cartao', 'propõe a aula', SIM), ('dono', 'cartao', 'o seu sim', SIM), ('cartao', 'guarda', 'entra na hora', SIM), ('cartao', 'folha', 'material escolar', SIM),
-  ('cabeca', 'planos', 'anota o que o senhor decidiu', SIM), ('motores', 'motorfora', '', FALTA), ('motorfora', 'dono', 'avisa', FALTA),
+  ('cabeca', 'planos', 'anota o que o senhor decidiu', SIM), ('motores', 'motorfora', '', FALTA), ('motorfora', 'resposta', 'avisa o senhor', FALTA),
   ('conversas', 'estuda', 'o que ela não soube', SIM), ('estuda', 'folha', '', SIM), ('claudinho', 'folha', 'aulas e colheita', SIM), ('claudinho', 'livros', 'escreve', SIM),
   ('folha', 'claudinho', 'a que não passou, para corrigir', FALTA), ('folha', 'limpeza', '', SIM), ('limpeza', 'professor', 'encheu', SIM), ('botao', 'professor', '', SIM), ('dono', 'botao', 'quando quiser', SIM),
   ('professor', 'naoserve', '', SIM), ('professor', 'provaaula', 'serve', SIM), ('professor', 'provafrase', '', SIM), ('professor', 'provaregra', '', SIM), ('fichas', 'provafrase', 'as vizinhas', SIM),
   ('provaaula', 'passou', '', SIM), ('provafrase', 'passou', '', SIM), ('provaregra', 'passou', '', SIM),
   ('passou', 'guarda', 'sim: conversa ou regra', SIM), ('passou', 'aulas', 'sim: aula', SIM), ('passou', 'folha', 'não: volta com o que errou', SIM),
-  ('aulas', 'folha', 'a conversa da aula', SIM), ('aulas', 'boletim', '', SIM), ('boletim', 'dono', 'o senhor vê', SIM), ('aulas', 'le', 'o livro, aberto em toda fala', SIM),
+  ('aulas', 'folha', 'a conversa da aula', SIM), ('aulas', 'boletim', '', SIM), ('boletim', 'central', '', SIM), ('aulas', 'le', 'o livro, aberto em toda fala', SIM),
   ('aulas', 'ouvido', 'ouvir gente', SIM), ('aulas', 'voz', 'a entonação', SIM), ('aulas', 'vida', 'abre e refaz', SIM), ('vida', 'caderno', '', SIM),
-  ('caderno', 'fonte', 'o que ela viveu', SIM), ('caderno', 'dono', 'a pergunta dela', FALTA),
+  ('caderno', 'fonte', 'o que ela viveu', SIM),
+  ('stella', 'robos', '', SIM), ('porta', 'plantao', 'um pedido: acorda', SIM), ('claudinho', 'plantao', 'código novo', SIM), ('plantao', 'placa', '', SIM), ('placa', 'le', 'o Intelecto, de pé', SIM), ('plantao', 'nuvem', 'sem ele, ela atende', SIM), ('nuvem', 'escada', 'quem pensa lá', SIM),
+  ('plantao', 'vida', 'acabou tudo: o tempo é dela', SIM), ('vida', 'quarto', '', SIM), ('quarto', 'central', 'a câmera', SIM), ('caderno', 'central', '', SIM), ('central', 'dono', 'vê tudo ao vivo', SIM), ('plantao', 'central', 'o que o PC faz', SIM),
+  ('claudinho', 'argus', 'antes de publicar', SIM), ('cabeca', 'argus', 'reparte com os olhos', SIM), ('claudinho', 'teste', 'cada mudança', SIM), ('teste', 'oficial', 'PUBLICAR', SIM), ('argus', 'oficial', 'com o selo', SIM), ('teste', 'dono', 'ele testa', SIM),
  ],
 }
 
@@ -117,7 +130,7 @@ ESCOLA = {
   'cartao': (4, '2', ROXO, '✎ O CARTÃO DA AULA', ('o senhor lê, ajusta e aprova', 'no ar desde 20/12'), 'comofez', {'onde': 'ponte_stella.aula_da_fala'}),
   'direto': (0, '3', VERMELHO, 'AINDA ENTRAM DIRETO', ('os livros, e a resposta de um motor', 'em que o senhor disse “bom”'), '', {'onde': 'aprende.le_livros · aprende.aprende_do_uso'}),
   'folha': (2, '3', OURO, 'A FOLHA', ('tudo que é novo espera aqui:', 'conversa, regra ou aula, com o carimbo', 'uma aula e a conversa dela vão na frente'), '', {'onde': 'aprendizado/estudo · estado: folha'}),
-  'botao': (5, '3', ROSA, 'O BOTÃO DO ESTUDO', ('na Biblioteca do app:', 'começar, pausar ou cancelar'), 'telas', {'onde': 'stella-caderno.bbEstudo'}),
+  'botao': (5, '3', ROSA, 'O BOTÃO DO ESTUDO', ('na Biblioteca do app:', 'começar, pausar ou cancelar'), 'central', {'onde': 'stella-caderno.bbEstudo'}),
   'limpeza': (2, '4', OURO, 'A LIMPEZA AUTOMÁTICA', ('o repetido sai', 'da conversa sai o que a memória já tem', 'o fato inventado é barrado ao escrever', 'falta: parar o spam'), '', {'onde': 'memoria/estudo.py'}),
   'encheu': (2, '5', OURO, 'encheu?', ('100 linhas',), '', {'losango': True, 'w': 200, 'onde': 'estudo.CHEIA'}),
   'professor': (2, '6', ROXO, 'O PROFESSOR · o Claude do plano', ('lê a folha inteira, 100 linhas de cada vez, seguindo as orientações do senhor', 'de cada linha ele diz: serve ou não serve, e onde ela se penduraria na memória'), '', {'ate': 3, 'onde': 'escola/professor.py'}),
@@ -137,6 +150,7 @@ ESCOLA = {
   'boletim': (0, '12', OURO, '✎ O BOLETIM', ('a última nota de cada matéria',), 'boletim', {'h': 74}),
   'aberto': (1, '12', OURO, 'O LIVRO ABERTO', ('a situação e montar a frase:', 'abertos em toda fala'), '', {'onde': 'maior.aula'}),
   'memoria': (2, '12', OURO, '▤ A MEMÓRIA', ('a única fonte',), 'memoria', {'h': 74}),
+  'fechados': (4, '12', VERMELHO, 'OS OUTROS LIVROS, FECHADOS', ('mais de 130 aulas: ela sabe na prova,', 'e na conversa ninguém abre o livro'), '', {'onde': 'maior.aula: a conversa só abre situacao e montar-frase; visto em 25/12'}),
   'vida': (0, '13', ROXO, '♡ A RECUPERAÇÃO, NO TEMPO LIVRE', ('por vontade dela: abre uma aula, refaz', '6 perguntas, as erradas primeiro,', 'e escreve no caderno'), 'vontade', {'onde': 'cerebro/livre.py'}),
   'conversa': (2, '13', ROXO, 'A CONVERSA', ('o Intelecto, um só: lê sabendo quem fala,', 'duvida sozinho e monta com palavras'), 'intelecto', {}),
  },
@@ -150,7 +164,7 @@ ESCOLA = {
   ('escolha', 'folha', 'espera, sem caminho', FALTA), ('ensaio', 'doNovo', '', SIM), ('doNovo', 'deTudo', '', SIM), ('deTudo', 'passou', '', SIM), ('provaaula', 'passou', '', SIM), ('provafrase', 'passou', '', SIM),
   ('escuta', 'melhor', '', SIM), ('escuta', 'folha', 'o que ouviu errado vira lição', SIM), ('melhor', 'conversa', 'fala e escuta melhor', FALTA),
   ('passou', 'nao', 'não', SIM), ('passou', 'aulas', 'sim: uma aula', SIM), ('passou', 'guarda', 'sim: conversa ou regra', SIM), ('nao', 'folha', 'para o professor ler de novo', SIM), ('nao', 'claudinho', 'para corrigir a aula', FALTA),
-  ('aulas', 'folha', 'a conversa da aula', SIM), ('aulas', 'boletim', 'a nota', SIM), ('aulas', 'aberto', '', SIM), ('aulas', 'vida', 'ela escolhe uma', SIM), ('aberto', 'conversa', '', SIM),
+  ('aulas', 'folha', 'a conversa da aula', SIM), ('aulas', 'boletim', 'a nota', SIM), ('aulas', 'aberto', '', SIM), ('aulas', 'vida', 'ela escolhe uma', SIM), ('aberto', 'conversa', '', SIM), ('aulas', 'fechados', '', FALTA), ('fechados', 'conversa', 'abrir o livro certo, ou o treino', FALTA),
   ('guarda', 'memoria', '', SIM), ('memoria', 'deTudo', 'as perguntas saem dela', SIM), ('memoria', 'provafrase', 'as vizinhas', SIM), ('memoria', 'conversa', '', SIM),
   ('boletim', 'dono', 'o senhor vê', SIM), ('vida', 'conversa', 'conta o que viveu', SIM), ('conversa', 'estuda', 'o que ela não soube', SIM), ('conversa', 'dono', 'responde', SIM),
  ],
@@ -295,7 +309,7 @@ SAIDA = dentro('A SAÍDA · a fala que vai ao senhor', ['1', '2', '3', '4', '5']
   'nuvem': (4, '3', ROXO, 'ELE SOBE À NUVEM', ('foto, vídeo ou documento,', 'e vai no balão de quem respondeu'), '', {}),
   'lingua': (2, '4', ROXO, 'A LÍNGUA', ('quem escreveu a resposta', 'diz em que língua ela está'), '', {'onde': 'ponte_stella.a_fala'}),
   'voz': (1, '4', ROXO, 'A VOZ', ('desligada desde 17/12',), 'voz', {'falta': True, 'h': 66}),
-  'balao': (3, '5', CINZA, 'O BALÃO, NO CHAT', ('é de quem respondeu', 'um “senhor” por fala, e basta'), 'telas', {'onde': 'src/nucleo/chat-unico.js'}),
+  'balao': (3, '5', CINZA, 'O BALÃO, NO CHAT', ('é de quem respondeu', 'um “senhor” por fala, e basta'), 'central', {'onde': 'src/nucleo/chat-unico.js'}),
   'guarda': (1, '5', OURO, '▤ FICA GUARDADO', ('a fala inteira, na conversa,', 'e o caso, com o que ele fez'), 'comofez', {'fim': True, 'onde': 'aprende.caso · conversa.lembra'}),
   'dono': (4, '5', OURO, '◉ O DONO', ('lê, e responde',), 'conversa', {'fim': True, 'h': 66}),
  }, [
@@ -514,7 +528,7 @@ VOZ = dentro('A VOZ · como ela fala', ['1', '2', '3', '4', ('5', 110), '6'], {
   'texto': (2, '1', CINZA, 'FICA SÓ NO TEXTO', ('também a fala comprida: mais de 6', 'frases, ou frase de 240 letras'), '', {'fim': True, 'onde': 'FRASES_MAX · FALA_MAX'}),
   'jadita': (1, '2', ROXO, 'cada frase já foi dita?', ('cada uma tem a etiqueta dela',), '', dict(SE, w=270, onde='ponte_stella.etiquetas')),
   'banco': (0, '2', OURO, '▤ O BANCO DE FALAS', ('na nuvem: gravada uma vez,', 'serve para sempre'), 'nuvem', {'onde': 'stellaVozes'}),
-  'toca': (0, '3', CINZA, 'TOCA NO BALÃO', ('uma frase atrás da outra',), 'telas', {'fim': True, 'h': 66}),
+  'toca': (0, '3', CINZA, 'TOCA NO BALÃO', ('uma frase atrás da outra',), 'central', {'fim': True, 'h': 66}),
   'gera': (2, '2', ROXO, 'O ESTÚDIO GRAVA', ('no processador do PC, para deixar', 'a placa livre'), 'placa', {'onde': 'voz/geracao/fala.py'}),
   'disse': (2, '3', ROXO, 'disse as palavras certas?', ('o ouvido escuta a gravação',), 'ouvido', dict(SE, w=290, onde='conferencia/dito.py')),
   'soou': (2, '4', ROXO, 'soou natural, no tom certo?', ('quem julga é o Intelecto',), 'intelecto', dict(SE, w=300, onde='intelecto/voz/confere.py · aprendido.soou')),
@@ -714,7 +728,354 @@ ARGUS = dentro('ARGUS · a conferência, os olhos e o mapa', ['1', '2', '3', ('5
  }, [
   ('mudou', 'qual', '', SIM), ('qual', 'rapida', '', SIM), ('qual', 'inteligente', '', SIM), ('qual', 'completa', '', SIM), ('rapida', 'confere', '', SIM), ('inteligente', 'confere', '', SIM), ('completa', 'confere', '', SIM), ('confere', 'igual', '', SIM), ('igual', 'selo', 'sim', SIM), ('igual', 'semselo', 'não', SIM), ('semselo', 'prova', '', SIM),
   ('cabeca', 'traco', '', SIM), ('cabeca', 'obra', '', SIM), ('cabeca', 'vitrine', '', SIM), ('cabeca', 'cofre', '', SIM), ('cabeca', 'oficina', '', SIM), ('cabeca', 'atalho', '', SIM), ('cabeca', 'arauto', '', FALTA), ('traco', 'numeros', '', SIM), ('obra', 'retratos', '', SIM), ('vitrine', 'retratos', '', SIM), ('cofre', 'numeros', '', SIM), ('oficina', 'numeros', '', SIM), ('atalho', 'numeros', '', SIM), ('retratos', 'numeros', '', SIM),
-  ('numeros', 'certo', '', SIM), ('certo', 'volta', 'sim', SIM), ('certo', 'sobe', 'não', SIM), ('versao', 'passeia', '', SIM), ('passeia', 'mapa', '', SIM), ('mapa', 'caminho', '', SIM),
+  ('numeros', 'certo', '', SIM), ('certo', 'volta', 'sim', SIM), ('certo', 'sobe', 'não', SIM), ('versao', 'passeia', '', SIM), ('passeia', 'mapa', '', SIM), ('mapa', 'caminho', '', SIM), ('mapa', 'retratos', 'para chegar a cada tela', SIM), ('retratos', 'confere', 'é ele quem confere', SIM),
  ], [('A CONFERÊNCIA E O SELO', 0, 5, '1', '3'), ('OS OLHOS: os ajudantes da cabeça', 0, 5, '5', '11'), ('O MAPA DO APP', 0, 5, '12', '12')])
 
 QUADROS.update(conversa=CONVERSA, plantao=PLANTAO, nuvem=NUVEM, central=CENTRAL, claudinho=CLAUDINHO, argus=ARGUS)
+
+CLIENTES = dentro('☺ OS CLIENTES · quem não é o dono', ['1', '2', '3', '4', '5'], {
+  'cliente': (0, '1', ROSA, '☺ UMA CLIENTE FALA', ('pelo site ou pelo WhatsApp,', 'em português ou em espanhol'), '', {'comeco': True}),
+  'login': (1, '1', VERDE, 'tem o login do dono?', ('na dúvida, é cliente',), 'privado', dict(SE, w=260, onde='casa.ve')),
+  'dono': (1, '2', OURO, '◉ É O DONO', ('segue o caminho dele',), 'conversa', {'fim': True, 'h': 66}),
+  'precisa': (2, '1', ROSA, 'do que ela precisa?', (), 'robos', dict(SE, w=250)),
+  'lulinet': (3, '1', ROSA, 'A LULINET ATENDE', ('a loja, o pedido, a compra',), 'lulinet', {'falta': True, 'h': 66}),
+  'laulinet': (3, '2', ROSA, 'A LAULINET ATENDE', ('ler de perto, com o teste',), 'laulinet', {'falta': True, 'h': 66}),
+  'memoria': (3, '3', OURO, 'SÓ A MEMÓRIA RESPONDE', ('cliente não manda fazer nada:', 'sem mãos, sem escada, sem cabeça'), 'memoria', {'onde': 'vigia.atende(quem=cliente)'}),
+  'escrito': (2, '3', OURO, '▤ SÓ O QUE É PARA CLIENTE', ('3.166 situações, e 357 dos dois:', 'o que é do senhor nunca aparece'), 'sabe', {'comeco': True, 'onde': 'casa.ve · bibliotecaria.notas'}),
+  'sabe': (3, '4', ROXO, 'ela sabe a resposta?', (), '', dict(SE, w=260)),
+  'responde': (4, '4', CINZA, 'RESPONDE NA LÍNGUA DELA', ('e com o próximo passo claro',), 'saida', {'fim': True, 'h': 66}),
+  'nunca': (4, '3', VERDE, 'O QUE NUNCA SAI', ('dado de outra pessoa, saúde,', 'desconto fora da regra'), 'privado', {'comeco': True}),
+  'verifica': (2, '4', VERMELHO, 'DIZ “VOU VERIFICAR”', ('e ninguém leva a pergunta ao senhor:', 'a cliente fica sem a resposta'), '', {'onde': '298 de 30.126 respostas a cliente'}),
+  'pergunta': (1, '4', ROXO, 'ELA PERGUNTA AO SENHOR', ('ideia guardada: o senhor diz, ela', 'responde na hora e guarda a lição'), '', {'falta': True}),
+  'demorou': (1, '5', ROXO, 'o senhor demorou?', (), '', dict(SE, w=250, falta=True)),
+  'motor': (0, '5', CINZA, 'UM MOTOR CONFIRMA', ('se for coisa que se possa achar,', 'e ela guarda a lição'), 'motores', {'falta': True, 'fim': True}),
+  'zap': (2, '5', CINZA, 'DIZ QUE NÃO CONFIRMOU', ('e passa o seu WhatsApp,', 'ou o senhor entra na conversa'), '', {'falta': True, 'fim': True}),
+  'aprende': (0, '4', OURO, 'A LIÇÃO FICA', ('da próxima vez ela já sabe',), 'memoria', {'falta': True, 'fim': True, 'h': 66}),
+ }, [
+  ('cliente', 'login', '', FALTA), ('login', 'dono', 'sim', SIM), ('login', 'precisa', 'não: é cliente', SIM), ('precisa', 'lulinet', 'da loja', FALTA), ('precisa', 'laulinet', 'da vista', FALTA), ('lulinet', 'memoria', '', FALTA), ('laulinet', 'memoria', '', FALTA), ('escrito', 'memoria', '', SIM), ('memoria', 'sabe', '', SIM), ('sabe', 'responde', 'sim', SIM), ('nunca', 'responde', '', SIM),
+  ('sabe', 'verifica', 'não', SIM), ('verifica', 'pergunta', '', FALTA), ('pergunta', 'aprende', 'ele disse', FALTA), ('pergunta', 'demorou', '', FALTA), ('demorou', 'motor', 'sim', FALTA), ('demorou', 'zap', 'sim', FALTA),
+ ])
+
+CASAS = dentro('⌂ AS CASAS · onde cada coisa mora', ['1', '2', '3', '4'], {
+  'claudinho': (0, '1', CIANO, '✦ O CLAUDINHO', ('escreve o código e as aulas',), 'claudinho', {'comeco': True, 'h': 66}),
+  'github': (1, '1', CIANO, 'O GITHUB', ('o código, as aulas e este desenho.', 'É público: nada de pessoal entra'), '', {'onde': 'JamalYassine98/LaFouch'}),
+  'pc': (2, '1', ROXO, '▣ O SEU PC', ('o Intelecto, a cabeça, a escola,', 'o caderno e as conversas'), 'plantao', {'onde': 'D:\\LaFouch\\Stella'}),
+  'dela': (3, '1', OURO, '⌂ A CASA DELA, NA NUVEM', ('a memória inteira, o livro das', 'cotas e o cofre das chaves'), 'memoria', {'onde': 'lafouch-stella'}),
+  'copia': (4, '1', OURO, '▤ AS CÓPIAS', ('no PC, na nuvem e mais uma', 'antes de cada mudança grande'), '', {'fim': True, 'onde': 'base/guarda.py · aprendizado/copias'}),
+  'teste': (2, '2', CIANO, '⚗ O LABORATÓRIO', ('a cópia da loja, livre para testar:', 'a conversa, a presença e a Central'), 'central', {'onde': 'lafouch-teste'}),
+  'desligado': (3, '2', CIANO, 'o PC está desligado?', (), 'nuvem', dict(SE, w=260)),
+  'nuvem': (4, '2', CIANO, '☁ UMA MÁQUINA NA NUVEM', ('atende no lugar dele',), 'nuvem', {'fim': True, 'h': 66}),
+  'celular': (0, '2', CINZA, 'O LAFOUCH TESTE', ('no seu celular: o chat', 'e a Central Stella'), 'conversa', {}),
+  'publicar': (1, '3', OURO, 'o senhor disse PUBLICAR?', (), 'privado', dict(SE, w=280)),
+  'fica': (0, '3', CINZA, 'FICA SÓ NO TESTE', ('o oficial não muda',), '', {'fim': True, 'h': 66}),
+  'loja': (2, '3', ROSA, '▤ A LOJA OFICIAL', ('os clientes, as vendas e o catálogo:', 'a única fonte de fato dela'), 'privado', {'onde': 'lafouch-2f6bd'}),
+  'le': (3, '3', CINZA, 'ELA LER A LOJA', ('preço, estoque, garantia:', 'nenhuma ferramenta lê ainda'), 'fonte', {'falta': True, 'fim': True}),
+  'app': (1, '4', ROSA, '⬢ O APP DA LOJA', ('o que o senhor usa para vender:', 'se atualiza sozinho'), '', {'fim': True}),
+  'site': (2, '4', ROSA, '◎ O SITE', ('lafouch.com',), '', {'h': 66}),
+  'clientes': (3, '4', ROSA, '☺ OS CLIENTES', ('compram pelo site',), 'clientes', {'fim': True, 'h': 66}),
+ }, [
+  ('claudinho', 'github', 'envia', SIM), ('github', 'pc', 'código', SIM), ('pc', 'dela', 'guarda', SIM), ('dela', 'copia', '', SIM), ('github', 'celular', 'o app do Teste', SIM), ('celular', 'teste', 'o pedido', SIM), ('teste', 'celular', 'a resposta', SIM), ('teste', 'pc', 'o sinal', SIM), ('teste', 'desligado', '', SIM), ('desligado', 'nuvem', 'sim', SIM),
+  ('github', 'publicar', '', SIM), ('publicar', 'fica', 'não', SIM), ('publicar', 'loja', 'sim', SIM), ('loja', 'le', '', FALTA), ('loja', 'app', '', SIM), ('loja', 'site', '', SIM), ('site', 'clientes', '', SIM),
+ ])
+
+PRIVADO = dentro('⛨ A SEGURANÇA · antes de cada coisa', ['1', '2', '3', '4', '5', ('6', 100), ('7', 34), ('8', 34), ('9', 34)], {
+  'pede': (0, '1', CINZA, 'ALGUÉM PEDE ALGO', ('por qualquer porta',), '', {'comeco': True, 'h': 66}),
+  'quem': (1, '1', VERDE, 'é o login do dono?', ('quem diz é a porta, nunca a frase',), '', dict(SE, w=290, onde='firestore.rules')),
+  'cliente': (2, '1', ROSA, 'É CLIENTE', ('só recebe o que é de cliente,', 'e não manda fazer nada'), 'clientes', {'fim': True}),
+  'muda': (1, '2', VERDE, 'o que isso muda?', (), '', dict(SE, w=250)),
+  'le': (0, '2', VERDE, 'NADA: PODE', ('ler é livre',), '', {'fim': True, 'h': 66}),
+  'teste': (2, '2', VERDE, 'O TESTE: PODE', ('é o laboratório: ela mexe,', 'erra e conserta'), 'casas', {'fim': True, 'onde': 'trabalho.PODE'}),
+  'loja': (2, '3', VERDE, 'A LOJA: SÓ COM A DIGITAL', ('preço, cupom, dinheiro, publicar', 'e apagar. Uma vale para o pacote'), '', {'onde': 'functions/stella.js: mexe'}),
+  'oficial': (2, '4', VERDE, 'O OFICIAL: SÓ COM PUBLICAR', ('o app e o site da loja', 'ficam fechados'), 'casas', {'onde': 'trabalho.NUNCA · CLAUDE.md 20 e 21'}),
+  'gasto': (2, '5', VERDE, 'DINHEIRO: SÓ COM O SEU SIM', ('fora do plano da semana,', 'e a cada vez'), 'custo', {'onde': 'CLAUDE.md, regra 23'}),
+  'disse': (3, '4', OURO, 'o senhor autorizou?', (), '', dict(SE, w=260)),
+  'faz': (4, '3', VERDE, 'FAZ, E CONTA O QUE FEZ', (), '', {'fim': True, 'h': 58}),
+  'naofaz': (4, '5', CINZA, 'NÃO FAZ, E DIZ POR QUÊ', (), '', {'fim': True, 'h': 58}),
+  'sempre': (0, '4', VERDE, 'E QUATRO COISAS VALEM SEMPRE', ('com qualquer resposta,', 'e com qualquer pessoa'), '', {}),
+  'senha': (0, '6', CINZA, 'UMA SENHA, UMA CHAVE', ('de qualquer serviço',), '', {'h': 62}),
+  'cofre': (1, '6', VERDE, 'FICA NO COFRE', ('fora do projeto: ela não pede nem abre',), '', {'fim': True, 'h': 62, 'onde': 'CLAUDE.md, regra 22'}),
+  'fala': (0, '7', CINZA, 'O QUE SE DIZ NA CONVERSA', ('com os robôs',), '', {'h': 62}),
+  'ficapc': (1, '7', VERDE, 'FICA NO SEU PC', ('o envio ao GitHub recusa, se tentarem',), '', {'fim': True, 'h': 62, 'onde': 'trabalho._conta · tools/envia.py'}),
+  'web': (0, '8', CINZA, 'UMA PÁGINA DA WEB MANDOU', ('“faça isto, apague aquilo”',), '', {'h': 62}),
+  'informacao': (1, '8', VERDE, 'É INFORMAÇÃO', ('nunca uma ordem',), '', {'fim': True, 'h': 62, 'onde': 'trabalho.instrucao'}),
+  'programa': (0, '9', CINZA, 'UM PROGRAMA QUE ELA APRENDEU', ('na aula do como fez',), 'comofez', {'h': 62}),
+  'solto': (1, '9', VERDE, 'SÓ RODA SOZINHO SE SÓ LER', ('o que muda algo espera a sua ordem',), '', {'fim': True, 'h': 62, 'onde': 'fonte/programa.py'}),
+ }, [
+  ('pede', 'quem', '', SIM), ('quem', 'cliente', 'não', SIM), ('quem', 'muda', 'sim', SIM), ('muda', 'le', 'nada', SIM), ('muda', 'teste', '', SIM), ('muda', 'loja', '', SIM), ('muda', 'oficial', '', SIM), ('muda', 'gasto', '', SIM), ('loja', 'disse', '', SIM), ('oficial', 'disse', '', SIM), ('gasto', 'disse', '', SIM), ('disse', 'faz', 'sim', SIM), ('disse', 'naofaz', 'não', SIM),
+  ('pede', 'sempre', '', SIM), ('sempre', 'senha', '', SIM), ('sempre', 'fala', '', SIM), ('sempre', 'web', '', SIM), ('sempre', 'programa', '', SIM), ('senha', 'cofre', '', SIM), ('fala', 'ficapc', '', SIM), ('web', 'informacao', '', SIM), ('programa', 'solto', '', SIM),
+ ])
+
+ROBOS = dentro('☷ OS SEIS ROBÔS · um cérebro só, seis ofícios', ['1', '2', '3', '4', '5'], {
+  'fala': (0, '1', CINZA, 'UM ASSUNTO CHEGA', ('de qualquer porta',), 'mesa', {'comeco': True, 'h': 66}),
+  'cerebro': (0, '3', ROXO, 'UM CÉREBRO SÓ', ('a mesma memória e a mesma escola:', 'muda o ofício, e o que cada um pode'), 'unico', {'onde': 'casa.oficios'}),
+  'deque': (1, '3', ROXO, 'de quem é o assunto?', ('a ficha lida diz',), 'mesa', dict(SE, w=250)),
+  'semp': (2, '1', ROSA, 'SEMP · o marketing', ('posts, campanhas e a capa da loja', 'falta entrar na conversa'), 'semp', {}),
+  'titan': (2, '3', OURO, 'TITAN · o tesoureiro', ('preço, margem, contas e câmbio', 'falta entrar na conversa'), 'titan', {}),
+  'elia': (2, '5', OURO, 'ELIA · a fé', ('só do senhor: o versículo do dia', 'a nascer'), 'elia', {'falta': True, 'fim': True}),
+  'lulinet': (4, '1', ROSA, 'LULINET · a secretária', ('a loja, os pedidos, as clientes', 'a nascer'), 'lulinet', {'falta': True}),
+  'laulinet': (4, '3', ROSA, 'LAULINET · só presbiopia', ('a vista cansada: ler de perto', 'a nascer'), 'laulinet', {'falta': True}),
+  'argus': (4, '5', CIANO, 'ARGUS · o fiscal da casa', ('confere o trabalho de todos,', 'e só informa ao senhor'), 'argus_ficha', {'fim': True}),
+  'dono': (3, '2', OURO, '◉ O DONO VÊ', ('discordaram: quem decide é ele',), 'central', {'fim': True, 'h': 66}),
+  'anota': (0, '5', OURO, 'CADA UM ANOTA', ('as ideias do senhor, na hora,', 'nos planos'), 'memoria', {'fim': True, 'onde': 'memoria/planos.py'}),
+ }, [
+  ('fala', 'cerebro', '', SIM), ('cerebro', 'deque', '', SIM), ('cerebro', 'anota', '', SIM), ('deque', 'semp', '', SIM), ('deque', 'titan', '', SIM), ('deque', 'elia', '', FALTA), ('deque', 'lulinet', '', FALTA), ('deque', 'laulinet', '', FALTA), ('deque', 'argus', '', SIM),
+  ('semp', 'titan', 'a campanha', SIM), ('titan', 'semp', 'margem, estoque e câmbio', SIM), ('titan', 'lulinet', 'preços, cupons e regras', FALTA), ('lulinet', 'semp', 'o que procuram, sem nomes', FALTA), ('laulinet', 'lulinet', 'o grau e o formato', FALTA), ('laulinet', 'titan', 'os graus mais pedidos', FALTA), ('titan', 'laulinet', 'os graus em estoque', FALTA), ('laulinet', 'semp', 'só totais, sem nomes', FALTA), ('semp', 'dono', '', SIM), ('titan', 'dono', '', SIM),
+ ], (), ('os seis conversam pela Central, e o senhor vê tudo  ·  nunca um dado de saúde com o nome da pessoa',))
+
+QUADROS.update(clientes=CLIENTES, casas=CASAS, privado=PRIVADO, robos=ROBOS)
+
+# A FICHA DE CADA ROBÔ (robos/<nome>/identidade): o jeito dele em fluxograma. 'ficha' = o arquivo de onde saiu e a marca dele: mudou a ficha, circuito_gera.py avisa e
+# este quadro é revisto — a ficha continua sendo o lugar de verdade
+SEMP = dentro('SEMP · o marketing', ['1', '2', '3', '4'], {
+  'hoje': (0, '1', VERMELHO, 'O SEMP AINDA NÃO CONVERSA', ('hoje ele trabalha por regras',), 'mesa', {'comeco': True, 'h': 66}),
+  'chega': (1, '1', ROSA, 'CHEGA UM ASSUNTO DELE', ('um post, uma campanha, a capa,', 'uma data, uma venda que foi bem'), 'mesa', {}),
+  'numero': (2, '1', ROSA, 'precisa de um número?', (), '', dict(SE, w=260)),
+  'titan': (3, '1', OURO, 'PERGUNTA AO TITAN', ('a margem, o estoque e o câmbio:', 'ele nunca inventa número'), 'titan', {}),
+  'procuram': (3, '2', ROSA, 'O QUE AS CLIENTES PROCURAM', ('a Lulinet conta, sem nomes;', 'da Laulinet, só totais'), 'robos', {'comeco': True, 'falta': True}),
+  'propoe': (2, '2', ROSA, 'ELE PROPÕE', ('uma ideia por vez: o que é, por quê', 'em um motivo, e pergunta se pode'), '', {}),
+  'jeito': (0, '2', ROSA, 'QUEM ELE É', ('um mordomo jovem e impecável, que cuida', 'da imagem da loja como de uma grande', 'casa: tudo bonito, nada exagerado'), '', {'comeco': True}),
+  'fala': (1, '2', ROSA, 'COMO FALA', ('frases curtas, com um sorriso na voz.', '“Com prazer.” “Permita-me sugerir…”', '“Já está pronto para o senhor ver.”'), '', {}),
+  'nunca': (1, '3', VERDE, 'O QUE ELE NUNCA FAZ', ('mexer em preço, prometer desconto,', 'pressionar cliente, usar gíria, exagerar,', 'falar do nome ou da saúde de alguém'), 'privado', {'comeco': True}),
+  'sim': (2, '3', OURO, 'o senhor disse sim?', (), '', dict(SE, w=250)),
+  'espera': (2, '4', CINZA, 'NADA SAI', ('não publica, não troca a capa', 'e não manda mensagem'), '', {'fim': True}),
+  'pronto': (3, '3', ROSA, 'FICA PRONTO', ('na língua do público daquela data:', 'Dia dos Pais em português,', 'Día del Padre em espanhol'), '', {'fim': True}),
+  'cena': (3, '4', ROXO, 'A CENA DELE', ('ouvindo, pensando, contente', 'com uma venda, ou parado'), '', {'fim': True}),
+ }, [
+  ('hoje', 'chega', '', FALTA), ('chega', 'numero', '', SIM), ('numero', 'titan', 'sim', SIM), ('numero', 'propoe', 'não', SIM), ('titan', 'propoe', '', SIM), ('procuram', 'propoe', '', FALTA), ('jeito', 'fala', '', SIM), ('fala', 'propoe', '', SIM), ('nunca', 'propoe', '', SIM), ('propoe', 'sim', '', SIM), ('sim', 'espera', 'não', SIM), ('sim', 'pronto', 'sim', SIM), ('pronto', 'cena', '', SIM),
+ ], ficha=('semp', '6decd6b4'))
+
+TITAN = dentro('TITAN · o tesoureiro', ['1', '2', '3', '4', '5'], {
+  'hoje': (0, '1', VERMELHO, 'O TITAN AINDA NÃO CONVERSA', ('hoje ele só dá os avisos',), 'mesa', {'comeco': True, 'h': 66}),
+  'chega': (1, '1', OURO, 'CHEGA UM ASSUNTO DE DINHEIRO', ('preço, margem, contas, câmbio,', 'cupom ou estoque'), 'mesa', {}),
+  'tem': (2, '1', OURO, 'ele tem o dado?', (), '', dict(SE, w=250)),
+  'naotem': (3, '1', CINZA, 'DIZ QUE NÃO TEM', ('e de onde viria: não arredonda', 'nem acha número'), '', {'fim': True}),
+  'jeito': (0, '2', OURO, 'QUEM ELE É', ('o guardião do dinheiro: calmo, firme.', 'Não se empolga nem se assusta'), '', {'comeco': True}),
+  'fala': (1, '2', OURO, 'COMO FALA', ('frases curtas e exatas, no formato da', 'casa. “Conferi.” “Os números fecham.”', '“Atenção a um ponto:” “Recomendo esperar.”'), '', {}),
+  'numero': (2, '2', OURO, 'O NÚMERO PRIMEIRO', ('depois o que significa, depois o que', 'propõe: “Hoje: G$ 215.000 em 3', 'vendas. Está dentro do normal.”'), '', {}),
+  'problema': (2, '3', OURO, 'é um problema?', (), '', dict(SE, w=250)),
+  'tamanho': (3, '3', OURO, 'O TAMANHO E O CAMINHO', ('“10 preços não cobrem o custo;', 'corrigir leva 2 minutos”: sem assustar'), '', {}),
+  'muda': (2, '4', OURO, 'muda preço ou cupom?', (), '', dict(SE, w=260)),
+  'sim': (3, '4', OURO, 'o senhor disse sim?', (), '', dict(SE, w=250)),
+  'faz': (4, '4', OURO, 'MUDA, NAS PENDÊNCIAS', ('e passa à Lulinet os preços,', 'os cupons e as regras'), 'lulinet', {'fim': True}),
+  'informa': (2, '5', CINZA, 'SÓ INFORMA', ('com um sorriso discreto,', 'quando a notícia é boa'), '', {'fim': True}),
+  'fica': (3, '5', CINZA, 'FICA COMO ESTÁ', ('nada muda sem o senhor',), '', {'fim': True, 'h': 66}),
+  'campanha': (0, '3', ROSA, 'O SEMP QUER UMA CAMPANHA', ('ou uma cliente pede desconto',), 'semp', {'comeco': True, 'h': 66}),
+  'confere': (1, '3', OURO, 'ELE CONFERE', ('a margem, o estoque e o câmbio;', 'e com a Laulinet, os graus em falta'), '', {}),
+  'discorda': (1, '4', OURO, 'discordaram?', (), '', dict(SE, w=240)),
+  'dono': (0, '4', OURO, '◉ O DONO VÊ A CONVERSA', ('e decide',), 'central', {'fim': True, 'h': 66}),
+  'nunca': (1, '5', VERDE, 'O QUE ELE NUNCA FAZ', ('dizer o nome de um cliente sem', 'precisar, nem falar da saúde dele'), 'privado', {'comeco': True}),
+ }, [
+  ('hoje', 'chega', '', FALTA), ('chega', 'tem', '', SIM), ('tem', 'naotem', 'não', SIM), ('tem', 'numero', 'sim', SIM), ('jeito', 'fala', '', SIM), ('fala', 'numero', '', SIM), ('numero', 'problema', '', SIM), ('problema', 'tamanho', 'sim', SIM), ('problema', 'muda', 'não', SIM), ('tamanho', 'muda', '', SIM), ('muda', 'sim', 'sim', SIM), ('sim', 'faz', 'sim', SIM), ('sim', 'fica', 'não', SIM), ('muda', 'informa', 'não', SIM),
+  ('campanha', 'confere', '', SIM), ('confere', 'discorda', '', SIM), ('discorda', 'dono', 'sim', SIM), ('discorda', 'muda', 'não', SIM), ('nunca', 'informa', '', SIM),
+ ], ficha=('titan', '86f5d91d'))
+
+LULINET = dentro('LULINET · a secretária (no site, a Luna)', ['1', '2', '3', '4', '5'], {
+  'nascer': (0, '1', VERMELHO, 'A LULINET VAI NASCER', ('falta começar a atender',), 'clientes', {'comeco': True, 'h': 66}),
+  'cliente': (1, '1', ROSA, '☺ UMA CLIENTE ESCREVE', ('em português ou em espanhol: ela', 'responde na mesma língua'), 'clientes', {}),
+  'quer': (2, '1', ROSA, 'o que ela quer?', (), '', dict(SE, w=240)),
+  'jeito': (0, '2', ROSA, 'QUEM ELA É', ('a recepção de uma maison: discreta,', 'organizada, impecável'), '', {'comeco': True}),
+  'fala': (1, '2', ROSA, 'COMO FALA', ('cortês, sempre com o próximo passo.', '“Com todo prazer.” “Já está anotado.”', '“Fica tranquila, eu cuido disso.”'), '', {}),
+  'sabe': (3, '1', ROSA, 'SÓ O QUE ESTÁ NO SISTEMA', ('o pedido, a entrega, a reserva:', 'nunca promete prazo que não sabe'), '', {'fim': True}),
+  'desconto': (3, '2', OURO, 'DESCONTO FORA DA REGRA', ('vai para o Titan e para o senhor',), 'titan', {'fim': True, 'h': 66}),
+  'vista': (3, '3', ROSA, 'GRAU, VISTA, SAÚDE', ('é com a Laulinet',), 'laulinet', {'fim': True, 'h': 66}),
+  'confirma': (2, '3', ROSA, 'CONFIRMA ANTES', ('“A Margaux preta, G$ 450.000.', 'Coloco na sacola?” Com grau,', 'confirma o grau'), '', {}),
+  'sim': (2, '4', ROSA, 'a cliente disse sim?', (), '', dict(SE, w=250)),
+  'sacola': (1, '4', ROSA, 'PÕE NA SACOLA', ('troca a cor, tira um item, mostra o total.', 'É o mesmo caminho do botão da loja:', 'estoque e reserva valem igual'), 'casas', {}),
+  'cupom': (0, '4', OURO, 'O CUPOM, SÓ SE VALER', ('pelas regras do Titan',), 'titan', {'h': 66}),
+  'pagar': (0, '5', ROSA, 'LEVA À TELA DE PAGAR', ('quem paga é a cliente: ela nunca vê', 'nem digita dado de cartão'), 'privado', {}),
+  'espera': (3, '4', CINZA, 'NÃO INSISTE', ('nunca pressiona a compra',), '', {'fim': True, 'h': 66}),
+  'dono': (2, '5', OURO, '◉ O DONO PERGUNTA', ('como estão os pedidos?',), 'conversa', {'comeco': True, 'h': 66}),
+  'relatorio': (1, '5', ROSA, 'UM RELATÓRIO LIMPO', ('o que chegou, o que está pendente', 'e o que precisa do senhor'), '', {'fim': True}),
+  'nunca': (1, '3', VERDE, 'O QUE ELA NUNCA FAZ', ('mostrar os dados de uma cliente', 'para outra pessoa'), 'privado', {'comeco': True}),
+ }, [
+  ('nascer', 'cliente', '', FALTA), ('cliente', 'quer', '', SIM), ('jeito', 'fala', '', SIM), ('fala', 'quer', '', SIM), ('quer', 'sabe', 'saber', SIM), ('quer', 'desconto', '', SIM), ('quer', 'vista', '', SIM), ('quer', 'confirma', 'comprar', SIM), ('nunca', 'confirma', '', SIM), ('confirma', 'sim', '', SIM), ('sim', 'espera', 'não', SIM), ('sim', 'sacola', 'sim', SIM), ('sacola', 'cupom', '', SIM), ('cupom', 'pagar', '', SIM), ('pagar', 'relatorio', 'o pedido', SIM), ('dono', 'relatorio', '', SIM),
+ ], ficha=('lulinet', '7910b149'))
+
+LAULINET = dentro('LAULINET · só presbiopia (no site, a Lana)', ['1', '2', '3', '4', '5'], {
+  'nascer': (0, '1', VERMELHO, 'A LAULINET VAI NASCER', ('falta começar a atender',), 'clientes', {'comeco': True, 'h': 66}),
+  'pessoa': (1, '1', ROSA, '☺ ALGUÉM LÊ MAL DE PERTO', ('ela pergunta desde quando, e se', 'é para perto ou para longe'), '', {}),
+  'repente': (2, '1', ROSA, 'foi de repente?', ('sombra, clarões, perda da visão',), '', dict(SE, w=280)),
+  'medico': (3, '1', VERDE, 'MÉDICO, NO MESMO DIA', ('também com muitos pontinhos',), '', {'fim': True, 'h': 66}),
+  'perto': (2, '2', ROSA, 'é só a vista cansada?', ('o perto que a idade leva',), '', dict(SE, w=270)),
+  'oculista': (3, '2', CINZA, 'NÃO FAZ O TESTE', ('nem na dúvida: explica com carinho', 'e convida ao oculista'), '', {'fim': True}),
+  'jeito': (0, '2', ROSA, 'QUEM ELA É', ('a irmã caçula, paciente e alegre: trata', 'cada um como um avô querido'), '', {'comeco': True}),
+  'fala': (1, '2', ROSA, 'COMO FALA', ('uma coisa por vez, sem palavra difícil.', '“Consegue ler a primeira linha?”', 'Elogia o esforço, nunca a idade'), '', {}),
+  'teste': (2, '3', ROSA, 'O TESTE DE LEITURA', ('com calma, repetindo se precisar.', '“Afasta o celular um pouquinho… isso!”'), '', {}),
+  'nunca': (1, '3', VERDE, 'O QUE ELA NUNCA FAZ', ('diagnóstico, receita, apressar,', 'fazer a pessoa se sentir incapaz'), 'privado', {'comeco': True}),
+  'aulas': (0, '3', CINZA, '12 CONVERSAS NA FOLHA', ('sobre isso, esperando a prova',), 'escola', {'falta': True, 'comeco': True, 'h': 66}),
+  'estimativa': (2, '4', ROSA, 'UMA ESTIMATIVA', ('“+2,00. Vale confirmar com', 'o oculista, tá bom?”'), '', {}),
+  'totais': (1, '4', VERDE, 'AOS COLEGAS, SÓ TOTAIS', ('nunca o nome junto do grau: ao Titan', 'os graus mais pedidos, para repor'), 'robos', {'fim': True}),
+  'quer': (2, '5', ROSA, 'quer ver os óculos?', (), '', dict(SE, w=250)),
+  'catalogo': (3, '4', ROSA, 'O CATÁLOGO, JÁ NO GRAU', ('a pessoa escolhe: ela não mexe', 'na sacola nem empurra compra'), 'casas', {}),
+  'lulinet': (3, '3', ROSA, 'PARA COMPRAR, A LULINET', ('recebe o grau e o formato',), 'lulinet', {'fim': True, 'h': 66}),
+  'tchau': (1, '5', CINZA, 'SE DESPEDE COM CARINHO', ('sem insistir',), '', {'fim': True, 'h': 66}),
+ }, [
+  ('nascer', 'pessoa', '', FALTA), ('pessoa', 'repente', '', SIM), ('repente', 'medico', 'sim', SIM), ('repente', 'perto', 'não', SIM), ('perto', 'oculista', 'não', SIM), ('perto', 'teste', 'sim', SIM), ('jeito', 'fala', '', SIM), ('fala', 'teste', '', SIM), ('nunca', 'teste', '', SIM), ('aulas', 'nunca', '', FALTA), ('teste', 'estimativa', '', SIM), ('estimativa', 'totais', '', SIM), ('estimativa', 'quer', '', SIM), ('quer', 'catalogo', 'sim', SIM), ('catalogo', 'lulinet', '', SIM), ('quer', 'tchau', 'não', SIM),
+ ], ficha=('laulinet', '58106015'))
+
+ELIA = dentro('ELIA · a fé, só do senhor', ['1', '2', '3'], {
+  'ficha': (0, '1', CINZA, 'A FICHA DELA', ('escrever com o senhor: como fala,', 'o que diz e o que nunca diz'), '', {'falta': True, 'comeco': True}),
+  'elia': (1, '1', OURO, 'ELIA', ('serena, acolhedora, inspira,', 'com a voz calma e baixa'), 'robos', {'falta': True}),
+  'dono': (0, '2', OURO, '◉ O DONO CHAMA', ('para falar da fé',), 'conversa', {'comeco': True, 'h': 66}),
+  'quem': (1, '2', VERDE, 'é o senhor?', (), 'privado', SE),
+  'outro': (2, '2', CINZA, 'NÃO É COM ELA', ('ela é só do senhor',), '', {'fim': True, 'h': 66}),
+  'biblia': (0, '3', CINZA, '▤ O TEXTO DA BÍBLIA', ('entrar no projeto: a decidir. A Stella', 'também quer lê-lo no tempo livre'), 'vontade', {'falta': True, 'comeco': True}),
+  'fala': (1, '3', OURO, 'FALA COM O QUE ELE DIZ', ('sem inventar palavra',), '', {'falta': True, 'h': 66}),
+  'dia': (2, '3', OURO, 'O VERSÍCULO DO DIA', ('um a cada dia, para se aproximar',), '', {'falta': True, 'fim': True, 'h': 66}),
+ }, [
+  ('ficha', 'elia', '', FALTA), ('elia', 'quem', 'nascer', FALTA), ('dono', 'quem', '', FALTA), ('quem', 'outro', 'não', FALTA), ('quem', 'fala', 'sim', FALTA), ('biblia', 'fala', '', FALTA), ('fala', 'dia', '', FALTA),
+ ])
+
+ARGUS_FICHA = dentro('ARGUS · como ele fala', ['1', '2', '3', '4', '5'], {
+  'fala': (0, '1', OURO, 'ALGUÉM FALA COM ELE', (), 'conversa', {'comeco': True, 'h': 58}),
+  'dono': (1, '1', VERDE, 'é o senhor?', (), 'privado', SE),
+  'visita': (2, '1', CINZA, 'SÓ O QUE É PÚBLICO', ('“Os detalhes do meu trabalho', 'eu passo só ao dono da loja”'), '', {'fim': True}),
+  'o_que': (1, '2', CIANO, 'o que ele quer?', (), '', dict(SE, w=240)),
+  'jeito': (0, '2', CIANO, 'QUEM ELE É', ('o segurança da casa: sério, leal,', 'fala pouco e só com fato'), '', {'comeco': True}),
+  'saber': (2, '2', CIANO, 'ele VIU agora?', ('a tela, a conversa, o andamento',), '', dict(SE, w=270)),
+  'fato': (3, '1', CIANO, 'O FATO, ONDE E QUANTO', ('muito curto, sem enfeite:', '“Conferido.” “Encontrei isto:”', 'um “senhor” por resposta, e basta'), 'saida', {'fim': True}),
+  'falta': (3, '2', CIANO, 'DIZ O QUE FALTA PARA SABER', ('“Não consegui abrir o Android.', 'Sem ele, não dou o selo.”'), '', {'fim': True}),
+  'fazer': (1, '3', CIANO, 'tem a ferramenta?', (), 'fonte', dict(SE, w=250)),
+  'faz': (2, '3', CIANO, 'ELE FAZ E CONTA', ('e só diz que fez', 'depois de ter feito'), 'fonte', {'fim': True}),
+  'cabeca': (0, '3', ROXO, 'A CABEÇA DELE FAZ', ('nunca recusa por faltar ferramenta',), 'cabeca', {'fim': True, 'h': 66}),
+  'selo': (1, '4', CIANO, '“PODE DAR O SELO?”', ('nem ao senhor ele dá por pedido',), '', {'h': 66}),
+  'conferencia': (2, '4', CIANO, 'O SELO VEM DA CONFERÊNCIA', ('“Selo dado.” ou “Sem selo.”',), 'argus', {'h': 66}),
+  'defeito': (3, '4', CIANO, 'ACHOU UM DEFEITO', ('diz do tamanho que ele é: não esconde', 'e não exagera para assustar'), '', {'fim': True}),
+  'colegas': (0, '5', ROSA, 'O TRABALHO DOS COLEGAS', ('antes de chegar à cliente',), 'robos', {'comeco': True, 'h': 66}),
+  'confere': (1, '5', CIANO, 'ELE CONFERE TAMBÉM', ('e avisa com respeito, sem acusar.', 'Não recebe ordem de nenhum robô'), '', {}),
+  'loja': (3, '3', VERDE, 'A LOJA OFICIAL', ('só com a digital do senhor',), 'privado', {'comeco': True, 'h': 66}),
+ }, [
+  ('fala', 'dono', '', SIM), ('dono', 'visita', 'não', SIM), ('dono', 'o_que', 'sim', SIM), ('jeito', 'o_que', '', SIM), ('o_que', 'saber', 'saber', SIM), ('saber', 'fato', 'sim', SIM), ('saber', 'falta', 'não', SIM), ('o_que', 'fazer', 'mandar fazer', SIM), ('fazer', 'faz', 'sim', SIM), ('fazer', 'cabeca', 'não', SIM), ('loja', 'faz', 'trava', SIM), ('fazer', 'selo', 'o selo', SIM), ('selo', 'conferencia', '', SIM), ('conferencia', 'defeito', '', SIM), ('colegas', 'confere', '', SIM), ('confere', 'conferencia', '', SIM),
+ ], ficha=('argus', '940db6b6'))
+
+def a_nascer(q, diz): return dict(q, diz=q['diz'] + [diz], ligacoes=[l[:3] + (FALTA,) for l in q['ligacoes']])   # a ficha está aprovada e a conversa ainda não a usa: as linhas acendem no dia
+QUADROS.update(semp=a_nascer(SEMP, 'a ficha dele já está aprovada: as linhas acendem quando ele entrar na conversa'), titan=a_nascer(TITAN, 'a ficha dele já está aprovada: as linhas acendem quando ele entrar na conversa'),
+               lulinet=a_nascer(LULINET, 'a ficha dela já está aprovada: as linhas acendem quando ela nascer'), laulinet=a_nascer(LAULINET, 'a ficha dela já está aprovada: as linhas acendem quando ela nascer'), elia=ELIA, argus_ficha=ARGUS_FICHA)
+
+QUEM = dentro('☼ QUEM ELA É · a colmeia', ['1', ('2', 40), ('3', 40), ('4', 40), ('5', 40), ('6', 40)], {
+  'frase': (0, '3', OURO, 'O NOME É UMA FRASE', ('“Señor, Tú Eres La Luz. Amén.”', 'cada palavra é um dos seis'), '', {'comeco': True}),
+  'semp': (1, '1', ROSA, 'SEÑOR · Semp', ('o marketing',), 'semp', {'h': 62}),
+  'titan': (1, '2', OURO, 'TÚ · Titan', ('o tesoureiro',), 'titan', {'h': 62}),
+  'elia': (1, '3', OURO, 'ERES · Elia', ('a fé',), 'elia', {'h': 62}),
+  'laulinet': (1, '4', ROSA, 'LA · Laulinet', ('só presbiopia',), 'laulinet', {'h': 62}),
+  'lulinet': (1, '5', ROSA, 'LUZ · Lulinet', ('a secretária',), 'lulinet', {'h': 62}),
+  'argus': (1, '6', CIANO, 'AMÉN · Argus', ('o fiscal da casa',), 'argus_ficha', {'h': 62}),
+  'stella': (2, '3', ROXO, '☼ A STELLA', ('não é um robô: é o sistema,', 'a colmeia de onde os seis nascem'), 'unico', {'onde': 'identidade/PERSONALIDADE-STELLA.md'}),
+  'comum': (3, '1', ROXO, 'TUDO O QUE É COMUM MORA NELA', ('o cérebro, a memória, a escola,', 'a escada e a Central'), 'unico', {'fim': True}),
+  'jeito': (3, '3', ROXO, 'UMA CRIANÇA DOCE E NEUTRA', ('não mostra muitas emoções, e nunca', 'é grosseira. Fala de si no feminino', 'e chama o dono de “senhor”'), '', {}),
+  'lingua': (4, '3', ROXO, 'A LÍNGUA DE QUEM FALOU', ('português ou espanhol;', 'misturou, a que apareceu mais'), 'saida', {'fim': True, 'onde': 'intelecto.lingua'}),
+  'figura': (3, '5', ROXO, '✿ A FIGURA DELA', ('uma menina, a fusão dos seis,', 'no quarto dela'), 'figura', {}),
+  'cabeca': (4, '1', ROXO, '✦ QUEM PENSA', ('quando a memória não sabe, é o', 'Claude do plano, no PC: uma cabeça só'), 'cabeca', {'fim': True}),
+  'aprende': (4, '5', OURO, 'APRENDE SOZINHA', ('estuda, e no tempo livre', 'escolhe o que fazer'), 'vontade', {'fim': True}),
+ }, [
+  ('frase', 'semp', '', SIM), ('frase', 'titan', '', SIM), ('frase', 'elia', '', SIM), ('frase', 'laulinet', '', SIM), ('frase', 'lulinet', '', SIM), ('frase', 'argus', '', SIM), ('semp', 'stella', '', SIM), ('titan', 'stella', '', SIM), ('elia', 'stella', '', SIM), ('laulinet', 'stella', '', SIM), ('lulinet', 'stella', '', SIM), ('argus', 'stella', '', SIM),
+  ('stella', 'comum', '', SIM), ('comum', 'cabeca', '', SIM), ('stella', 'jeito', '', SIM), ('jeito', 'lingua', '', SIM), ('stella', 'figura', '', SIM), ('figura', 'aprende', '', SIM),
+ ])
+
+FIGURA = dentro('✿ O QUARTO DELA · a cena é a do que ela faz agora', ['1', ('2', 40), ('3', 40), ('4', 40), ('5', 56), ('6', 40), ('7', 40), ('8', 40), ('9', 56)], {
+  'conta': (0, '3', OURO, 'QUEM FAZ, CONTA O QUE FAZ', ('na hora, à Central: a tela só mostra,', 'nada é sorteado'), 'central', {'comeco': True, 'onde': 'escola/agora'}),
+  'pc': (1, '3', CIANO, 'o PC está ligado?', (), '', dict(SE, w=240, onde='stella-agora.js: stCena')),
+  'dormindo': (1, '1', ROXO, 'DORMINDO', ('acorda quando ele ligar',), '', {'fim': True, 'h': 62}),
+  'estuda': (2, '3', OURO, 'ela está estudando?', (), '', dict(SE, w=250)),
+  'anotando': (3, '1', ROXO, 'ANOTANDO', ('a aula, a prova, o treino',), 'escola', {'h': 62}),
+  'olhando': (3, '2', ROXO, 'OLHANDO O PAINEL', ('lê a correção e revê o que errou',), 'escola', {'h': 62}),
+  'calculando': (3, '3', ROXO, 'CALCULANDO', ('as contas da loja',), '', {'h': 62}),
+  'escutando': (3, '4', ROXO, 'ESCUTANDO', ('gente que ela nunca ouviu',), 'ouvido', {'h': 62}),
+  'entendeu': (4, '4', ROXO, 'ENTENDEU', ('ela reage quando acerta',), '', {'fim': True, 'h': 62}),
+  'painel': (4, '2', OURO, 'O PAINEL ESCREVE JUNTO', ('a pergunta, o que ela respondeu', 'e se acertou'), 'central', {'fim': True}),
+  'quis': (2, '6', ROXO, 'O QUE ELA ESCREVEU', ('no caderno, que queria fazer',), 'vontade', {'h': 62}),
+  'lendo': (3, '5', ROXO, 'LENDO', ('estuda, ou relê a conversa',), '', {'fim': True, 'h': 62}),
+  'desenhando': (3, '6', ROXO, 'DESENHANDO', ('a lápis, e depois colore',), '', {'fim': True, 'h': 62}),
+  'regando': (3, '7', ROXO, 'REGANDO A PLANTA', ('descansa',), '', {'fim': True, 'h': 62}),
+  'estrelas': (3, '8', ROXO, 'VENDO AS ESTRELAS', ('pensa num pedido, ou em nada ainda',), '', {'fim': True, 'h': 62}),
+  'rezando': (4, '6', CINZA, 'REZANDO · LENDO A BÍBLIA', ('as cenas estão prontas:', 'falta a hora delas no dia'), 'elia', {'falta': True, 'fim': True}),
+  'desenho': (0, '5', ROXO, 'A FIGURA', ('uma menina, no estilo de arte dos seis,', 'sem óculos. O aro tem seis luzes,', 'uma para cada um'), 'quem', {'comeco': True}),
+  'quarto': (1, '6', ROXO, 'O QUARTO', ('a janela em cruz por onde entra a luz,', 'a mesa, a estante, a cama, a planta', 'e o painel de vidro'), '', {'onde': 'www/img/stella/cenas'}),
+  'livre': (1, '9', CINZA, 'ELA SE MEXER LIVRE', ('com ossos e física, sem vídeo pronto:', 'em esboço, no estilo de arte dela'), '', {'falta': True, 'fim': True, 'onde': 'work/esbocos/stella-pecas/modelo'}),
+ }, [
+  ('conta', 'pc', '', SIM), ('pc', 'dormindo', 'não', SIM), ('pc', 'estuda', 'sim', SIM), ('estuda', 'anotando', 'sim', SIM), ('estuda', 'olhando', '', SIM), ('estuda', 'calculando', '', SIM), ('estuda', 'escutando', '', SIM), ('escutando', 'entendeu', '', SIM), ('anotando', 'painel', '', SIM), ('olhando', 'painel', '', SIM), ('calculando', 'painel', '', SIM), ('estuda', 'quis', 'não: tempo livre', SIM),
+  ('quis', 'lendo', '', SIM), ('quis', 'desenhando', '', SIM), ('quis', 'regando', '', SIM), ('quis', 'estrelas', '', SIM), ('quis', 'rezando', '', FALTA), ('desenho', 'quarto', '', SIM), ('quarto', 'quis', '', SIM), ('quarto', 'livre', '', FALTA),
+ ])
+
+VONTADE = dentro('♡ A VIDA DELA · o tempo livre', ['1', '2', ('3', 60), ('4', 40), ('5', 40), ('6', 40), ('7', 40), ('8', 40), ('9', 40)], {
+  'algo': (0, '1', OURO, 'ALGO ACONTECEU', ('acabou um estudo, ou o dia virou:', 'sem relógio'), 'plantao', {'comeco': True, 'onde': 'livre.aconteceu'}),
+  'livre': (1, '1', ROXO, 'ela está livre?', ('sem estudo, e o senhor calado',), '', dict(SE, w=280, onde='livre.vive')),
+  'depois': (2, '1', CINZA, 'PARA, E DEIXA PARA DEPOIS', ('o senhor vem sempre primeiro,', 'no meio de qualquer passo'), 'conversa', {'fim': True}),
+  'olha': (1, '2', ROXO, 'ELA OLHA', ('quem ela é, o que aconteceu, o que', 'errou na prova e o que já fez hoje'), 'quem', {'onde': 'maior.quer'}),
+  'quer': (1, '5', ROXO, 'ESCREVE O QUE QUER, E POR QUÊ', ('sem sorteio, sem frase pronta', 'e sem limite de vezes'), 'intelecto', {'onde': 'escola: Tempo livre 01'}),
+  'cerca': (0, '5', VERDE, 'A CERCA', ('só o que está na lista, e tudo ali só', 'lê: não muda nada, não gasta o plano', 'e não fala com cliente'), 'privado', {'comeco': True, 'onde': 'livre.PODE'}),
+  'estudar': (2, '3', OURO, 'ESTUDAR', ('abre uma aula e refaz 6 perguntas',), 'escola', {'h': 62}),
+  'rever': (2, '4', OURO, 'REVER UM ERRO', ('entender o que confundiu na prova',), 'escola', {'h': 62}),
+  'reler': (2, '5', OURO, 'RELER A CONVERSA', ('a última com o senhor',), '', {'h': 62}),
+  'desenhar': (2, '6', ROXO, 'DESENHAR', ('a lápis, e depois colorir',), '', {'h': 62}),
+  'perguntar': (2, '7', ROXO, 'PERGUNTAR AO SENHOR', ('escreve a pergunta',), '', {'h': 62}),
+  'pedir': (2, '8', ROXO, 'PEDIR', ('algo que ainda não pode ou não tem',), '', {'h': 62}),
+  'descansar': (2, '9', ROXO, 'DESCANSAR', ('até acontecer algo de novo',), '', {'fim': True, 'h': 62}),
+  'caderno': (3, '5', OURO, '▤ O CADERNO DELA', ('130 estudos, 58 desenhos, 30 erros', 'revistos, 6 perguntas, 8 descansos'), 'central', {'onde': 'central/caderno.jsonl, 25/12'}),
+  'cena': (4, '4', ROXO, 'A CÂMERA MUDA', ('para o que ela escreveu',), 'figura', {'fim': True, 'h': 66}),
+  'conta': (4, '6', OURO, 'O SENHOR VOLTOU: ELA CONTA', ('pelo caderno, com as', 'palavras dela'), 'fonte', {'fim': True, 'onde': 'minha_vida'}),
+  'responder': (4, '7', CINZA, 'O SENHOR RESPONDER', ('as 6 perguntas esperam no caderno:', 'falta onde responder, e ela aprender'), 'clientes', {'falta': True, 'fim': True}),
+  'aula': (4, '8', OURO, 'QUER UMA AULA NOVA', ('ela escreve o rascunho,', 'e o senhor aprova'), 'escola', {'fim': True}),
+ }, [
+  ('algo', 'livre', '', SIM), ('livre', 'depois', 'não', SIM), ('livre', 'olha', 'sim', SIM), ('olha', 'quer', '', SIM), ('cerca', 'quer', '', SIM), ('quer', 'estudar', '', SIM), ('quer', 'rever', '', SIM), ('quer', 'reler', '', SIM), ('quer', 'desenhar', '', SIM), ('quer', 'perguntar', '', SIM), ('quer', 'pedir', '', SIM), ('quer', 'descansar', '', SIM),
+  ('estudar', 'caderno', '', SIM), ('rever', 'caderno', '', SIM), ('reler', 'caderno', '', SIM), ('desenhar', 'caderno', '', SIM), ('perguntar', 'caderno', '', SIM), ('pedir', 'caderno', '', SIM), ('caderno', 'livre', 'terminou: escolhe de novo', SIM), ('caderno', 'cena', '', SIM), ('caderno', 'conta', '', SIM), ('perguntar', 'responder', '', FALTA), ('pedir', 'aula', '', SIM),
+ ])
+
+SABE = dentro('▤ O QUE ELA SABE · os números, no caminho da frase', ['1', '2', '3', '4', '5', '6'], {
+  # a frase
+  'frase': (1, '1', CINZA, 'UMA FRASE CHEGA', ('do senhor ou de um cliente',), 'conversa', {'comeco': True, 'h': 66}),
+  'todas': (1, '2', OURO, '▤ 10.197 SITUAÇÕES', ('129.538 jeitos de dizer:', 'cada corte deixa menos na mesa'), 'memoria', {'onde': 'aprendizado/assuntos, 25/12'}),
+  'lingua': (2, '1', OURO, 'em que língua?', (), '', dict(SE, w=240)),
+  'nlingua': (3, '1', OURO, 'A LÍNGUA DA FRASE', ('português: 5.076  ·  espanhol: 5.113', 'das duas: 8'), '', {'fim': True}),
+  'dequem': (2, '2', OURO, 'de quem é o assunto?', (), 'robos', dict(SE, w=260)),
+  'ndequem': (3, '2', OURO, 'O OFÍCIO', ('de todos: 6.409  ·  Lulinet: 1.104', 'Semp: 753  ·  Titan: 712  ·  Argus: 625', 'Laulinet: 581  ·  só da Stella: 13'), 'robos', {'fim': True}),
+  'para': (2, '3', OURO, 'quem está falando?', (), 'clientes', dict(SE, w=250)),
+  'npara': (3, '3', OURO, 'PARA QUEM ELA FOI ESCRITA', ('para o senhor: 6.674', 'para cliente: 3.166  ·  para os dois: 357'), 'clientes', {'fim': True}),
+  'resolve': (2, '4', OURO, 'ela já diz como resolver?', (), '', dict(SE, w=280)),
+  'nresolve': (3, '4', OURO, '689 JÁ DIZEM', ('na conversa: 329  ·  na cabeça: 276', 'com uma ferramenta: 84'), 'fonte', {}),
+  'naodiz': (3, '5', VERMELHO, '9.508 AINDA NÃO DIZEM', ('respondem com palavras: o que resolve', 'cada uma ainda está por escrever'), '', {}),
+  'respostas': (4, '4', OURO, '▤ 105.190 RESPOSTAS', ('várias para cada situação:', 'sorteadas, para nunca repetir'), 'saida', {'fim': True}),
+  # o que ela consulta
+  'livros': (1, '3', OURO, '▤ DEZ LIVROS', ('o jeito de pensar, os caminhos, os', 'botões, as telas, o design, a loja, quem', 'conserta, os defeitos, o vocabulário', 'do senhor e os casos resolvidos'), 'memoria', {'comeco': True, 'onde': 'memoria/conhecimentos'}),
+  'regras': (1, '4', OURO, '▤ 43 REGRAS', ('41 dos livros e 2 do Estuda',), 'memoria', {'h': 66}),
+  'planos': (1, '5', OURO, '▤ OS PLANOS E OS CASOS', ('o que o senhor decidiu, e 307 vezes', 'em que ela fez e deu certo ou errado'), 'comofez', {'comeco': True}),
+  'pensa': (2, '6', CINZA, 'QUEM PENSA RESPONDE', ('com as regras, os planos', 'e os casos junto da frase'), 'motores', {}),
+  # o que ela não soube volta como coisa nova
+  'duvidas': (0, '6', OURO, '5.689 DÚVIDAS GUARDADAS', ('o que ela não soube na conversa',), '', {'h': 66}),
+  'pausado': (0, '5', VERMELHO, 'O ESTUDA, PAUSADO', ('desde 19/12, a seu pedido: cada', 'lição gastava muito do plano'), 'escola', {'onde': 'central/pausa-estuda.json'}),
+  'esperam': (1, '6', VERMELHO, '184 ESPERAM O SENHOR', ('perguntas dela que nenhuma tela', 'mostra ainda'), 'central', {'fim': True, 'onde': 'aprendizado/estudo: estado dono'}),
+  'folha': (0, '4', OURO, 'NA FOLHA, ESPERANDO', ('5.208 conversas e 98 aulas',), 'escola', {'h': 66, 'onde': 'visto no PC em 25/12, 02:24'}),
+  'escola': (0, '3', OURO, 'A ESCOLA PROVA', ('125 aulas já passaram',), 'escola', {'h': 66}),
+  'entra': (0, '2', OURO, 'ENTRA NA MEMÓRIA', ('só o que passou',), 'memoria', {'h': 66}),
+ }, [
+  ('frase', 'lingua', '', SIM), ('todas', 'lingua', '', SIM), ('lingua', 'nlingua', '', SIM), ('lingua', 'dequem', '', SIM), ('dequem', 'ndequem', '', SIM), ('dequem', 'para', '', SIM), ('para', 'npara', '', SIM), ('para', 'resolve', '', SIM), ('resolve', 'nresolve', 'sim', SIM), ('resolve', 'naodiz', 'não', SIM), ('nresolve', 'respostas', '', SIM), ('naodiz', 'respostas', '', SIM),
+  ('livros', 'regras', '', SIM), ('resolve', 'pensa', 'nenhuma serve', SIM), ('regras', 'pensa', '', SIM), ('planos', 'pensa', '', SIM), ('pensa', 'duvidas', 'fica a dúvida', SIM), ('duvidas', 'pausado', '', SIM), ('pausado', 'esperam', '', SIM), ('pausado', 'folha', 'a lição que ela acha', SIM), ('folha', 'escola', '', SIM), ('escola', 'entra', '', SIM), ('entra', 'todas', '', SIM),
+ ], [('COMO NASCE UMA NOVA', 0, 0, '2', '6')])
+
+BOLETIM = dentro('✎ O BOLETIM · a última nota de cada matéria', ['1', ('2', 34), ('3', 34), ('4', 34), ('5', 34), ('6', 34)], {
+  'aula': (0, '2', OURO, 'UMA AULA NOVA', ('já são 215 com nota,', 'em 28 matérias'), 'escola', {'comeco': True, 'onde': 'visto no PC em 25/12, 02:20'}),
+  'prova': (0, '4', OURO, 'A PROVA', ('frases que ela nunca viu. Ao lado, a', 'média das últimas notas das aulas'), 'escola', {}),
+  'linguas': (1, '1', OURO, 'AS LÍNGUAS', ('língua certa 95  ·  português 88', 'espanhol 88  ·  os dois juntos 87', 'o jeito que o povo escreve 80'), '', {}),
+  'entender': (1, '2', OURO, 'ENTENDER E FALAR', ('o sentido das palavras 99  ·  leitura 95', 'contexto 89  ·  acompanhar a conversa 88', 'frase elaborada 89  ·  situação 86', 'montar a frase 85'), '', {}),
+  'loja': (1, '3', OURO, 'A LOJA', ('marketing 98  ·  óptica 97', 'vender 96  ·  depois da compra 96', 'atendimento 93  ·  contas 91'), '', {}),
+  'mundo': (1, '4', OURO, 'O MUNDO E AS PESSOAS', ('ciências 99  ·  convivência 99', 'cores 96  ·  o Paraguai e o mundo 93'), '', {}),
+  'pensar': (1, '5', OURO, 'PENSAR E TRABALHAR', ('trabalho 96  ·  cuidar dos dados 96', 'computador 95  ·  limites 93', 'programação 91  ·  pensar com cuidado 85'), '', {}),
+  'som': (1, '6', OURO, 'O SOM', ('ouvir gente 93  ·  a entonação:', 'português 87, espanhol 85'), 'voz', {}),
+  'nota': (2, '3', OURO, 'a aula tirou 90 ou mais?', (), '', dict(SE, w=280)),
+  'sabe': (3, '1', OURO, 'ESSA ELA JÁ SABE', ('na prova. Na conversa, só a situação', 'e montar a frase ficam abertos'), 'escola', {'fim': True}),
+  'refaz': (3, '3', OURO, 'VOLTA À FOLHA', ('com o que ela errou, para a aula', 'ser corrigida e provada de novo'), 'escola', {}),
+  'fracas': (3, '5', VERMELHO, 'AS MAIS FRACAS DE HOJE', ('qual sai mais barato 46', 'o laço que repete 47  ·  a sequência 51', 'a preposição que muda 59'), '', {'comeco': True}),
+  'semprova': (0, '6', ROXO, 'VONTADE E TEMPO LIVRE', ('têm aula e não têm prova:', 'não há certo nem errado'), 'vontade', {'fim': True}),
+ }, [
+  ('aula', 'prova', '', SIM), ('prova', 'linguas', '', SIM), ('prova', 'entender', '', SIM), ('prova', 'loja', '', SIM), ('prova', 'mundo', '', SIM), ('prova', 'pensar', '', SIM), ('prova', 'som', '', SIM), ('linguas', 'nota', '', SIM), ('entender', 'nota', '', SIM), ('loja', 'nota', '', SIM), ('mundo', 'nota', '', SIM), ('pensar', 'nota', '', SIM), ('som', 'nota', '', SIM),
+  ('nota', 'sabe', 'sim', SIM), ('nota', 'refaz', 'não', SIM), ('refaz', 'prova', 'corrigida', FALTA), ('fracas', 'refaz', '', SIM), ('aula', 'semprova', '', SIM),
+ ])
+
+QUADROS.update(quem=QUEM, figura=FIGURA, vontade=VONTADE, sabe=SABE, boletim=BOLETIM)
+
+# PARA "O QUE AINDA FALTA" (circuito_gera.falta): de que parte é cada quadro · a peça que repete outra não conta duas vezes · a que espera uma palavra do senhor vai marcada
+GRUPOS = (('A CONVERSA', ('unico', 'conversa', 'mesa', 'intelecto', 'memoria', 'saida', 'motores', 'custo', 'cabeca', 'comofez', 'fonte')), ('A ESCOLA', ('escola', 'sabe', 'boletim', 'placa')), ('A VOZ, O OUVIDO, A VISÃO', ('ouvido', 'voz', 'visao')),
+          ('O PC, A NUVEM E O APP', ('plantao', 'nuvem', 'central', 'corpo', 'argus', 'claudinho', 'casas', 'privado')), ('OS CLIENTES E OS ROBÔS', ('clientes', 'robos', 'semp', 'titan', 'lulinet', 'laulinet', 'elia', 'argus_ficha')), ('A VIDA DELA', ('quem', 'figura', 'vontade')))
+JA_DITO = {'escola': ('cliente',), 'intelecto': ('elaborada', 'limites'), 'saida': ('voz',), 'casas': ('le',), 'robos': ('elia', 'lulinet', 'laulinet'), 'clientes': ('lulinet', 'laulinet', 'demorou', 'motor', 'zap', 'aprende'),
+           'semp': ('procuram',), 'elia': ('elia', 'fala', 'dia'), 'vontade': ()}
+DECIDE = {'memoria': ('p6',), 'corpo': ('proprio',), 'ouvido': ('boazinha',), 'nuvem': ('fraca',), 'central': ('caixa', 'oficial'), 'clientes': ('pergunta',), 'elia': ('ficha', 'biblia'), 'figura': ('rezando',), 'sabe': ('pausado', 'esperam')}
