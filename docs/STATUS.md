@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a aula aprovada entra pela bibliotecária e chega à conversa (o fluxograma do ciclo, 24/12 21:05) | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py |
 
 ## Fila
 

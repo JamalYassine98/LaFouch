@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula aprovada entra pela bibliotecária e chega à conversa (o fluxograma do ciclo, 24/12 21:05)",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/memoria/aprende.py"
+ ],
  "ultimas": [
   {
    "t": 1798156572.0894601,
