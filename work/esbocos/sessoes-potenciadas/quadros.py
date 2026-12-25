@@ -1048,7 +1048,7 @@ VONTADE = dentro('♡ A VIDA DELA · o tempo livre', ['1', '2', ('3', 60), ('4',
   'reler': (2, '5', OURO, 'RELER A CONVERSA', ('a última com o senhor',), '', {'h': 62}),
   'desenhar': (2, '6', ROXO, 'DESENHAR', ('a lápis, e depois colorir',), '', {'h': 62}),
   'perguntar': (2, '7', ROXO, 'PERGUNTAR AO SENHOR', ('escreve a pergunta',), '', {'h': 62}),
-  'pedir': (2, '8', ROXO, 'PEDIR', ('algo que ainda não pode ou não tem',), '', {'h': 62}),
+  'pedir': (2, '8', ROXO, 'PEDIR', ('algo que ainda não pode ou não tem',), 'desejo', {'h': 62}),
   'descansar': (2, '9', ROXO, 'DESCANSAR', ('até acontecer algo de novo',), '', {'fim': True, 'h': 62}),
   'caderno': (3, '5', OURO, '▤ O CADERNO DELA', ('130 estudos, 58 desenhos, 30 erros', 'revistos, 6 perguntas, 8 descansos'), 'central', {'onde': 'central/caderno.jsonl, 25/12'}),
   'cena': (4, '4', ROXO, 'A CÂMERA MUDA', ('para o que ela escreveu',), 'figura', {'fim': True, 'h': 66}),
@@ -1319,11 +1319,29 @@ PORTA = dentro('A CONFERÊNCIA · o que o Argus olha antes do selo', ['1', '2', 
  ])
 QUADROS.update(estudio=ESTUDIO, porta=PORTA)
 
+DESEJO = dentro('♡ O DESEJO · a vontade que fica', ['1', '2', '3', '4'], {
+  'caderno': (0, '1', OURO, '▤ O CADERNO DELA', ('o que estudou, desenhou,', 'errou e conversou'), 'vontade', {'comeco': True, 'onde': 'central/caderno.jsonl'}),
+  'quer': (1, '1', ROXO, 'ELA QUER UMA COISA', ('que ainda não tem, ou não pode:', 'sem motor, e sem ninguém perguntar'), 'intelecto', {'onde': 'maior.quer · livre.PODE: pedir'}),
+  'escreve': (2, '1', OURO, 'ESCREVE O PEDIDO', ('uma coisa só, em uma frase,', 'e de onde veio a vontade'), '', {'onde': 'livre._pedido · maior.caderno'}),
+  'fica': (2, '2', OURO, 'O DESEJO FICA', ('aberto no caderno: ela o lê', 'em cada tempo livre, antes de escolher'), '', {'falta': True, 'onde': 'o pedido sem resposta já fica no caderno; falta ela o ler (maior.quer)'}),
+  'ainda': (1, '2', ROXO, 'ainda quer?', ('ela decide, e diz por quê',), '', dict(SE, w=250, falta=True)),
+  'risca': (0, '2', CINZA, 'RISCA DO CADERNO', ('vontade também passa',), '', {'falta': True, 'fim': True, 'h': 66}),
+  'muda': (1, '3', ROXO, 'O DESEJO MUDA O QUE ELA FAZ', ('quer os blocos: desenha uma torre', 'enquanto espera'), '', {'falta': True}),
+  'senhor': (2, '3', OURO, '◉ O SENHOR RESPONDE', ('sim, ainda não, ou não:', 'e ela fica sabendo'), '', {'falta': True, 'onde': 'o campo "resposta" do caderno já existe; falta onde o dono escrever'}),
+  'constroi': (2, '4', CIANO, 'A COISA É FEITA', ('no quarto dela, no mesmo estilo,', 'com o senhor vendo antes'), 'figura', {'falta': True}),
+  'lista': (1, '4', VERDE, 'ENTRA NA LISTA', ('agora ela pode escolher', 'aquilo sozinha'), 'vontade', {'falta': True, 'onde': 'livre.PODE'}),
+  'usa': (0, '4', ROXO, 'ELA USA, E CONTA', ('brinca, desenha o que fez', 'e escreve no caderno'), '', {'falta': True}),
+ }, [
+  ('caderno', 'quer', '', SIM), ('quer', 'escreve', '', SIM), ('escreve', 'fica', '', FALTA), ('fica', 'ainda', '', FALTA), ('ainda', 'risca', 'não', FALTA), ('ainda', 'muda', 'sim', FALTA), ('muda', 'caderno', 'e fica escrito', FALTA),
+  ('fica', 'senhor', '', FALTA), ('senhor', 'fica', 'ainda não', FALTA), ('senhor', 'constroi', 'sim', FALTA), ('constroi', 'lista', '', FALTA), ('lista', 'usa', '', FALTA), ('usa', 'caderno', '', FALTA),
+ ])
+QUADROS.update(desejo=DESEJO)
+
 # PARA "O QUE AINDA FALTA" (circuito_gera.falta): de que parte é cada quadro · a peça que repete outra não conta duas vezes · a que espera uma palavra do senhor vai marcada
 GRUPOS = (('A CONVERSA', ('unico', 'conversa', 'mesa', 'intelecto', 'memoria', 'saida', 'motores', 'custo', 'cabeca', 'bateria', 'comofez', 'fonte', 'guardar')), ('A ESCOLA', ('escola', 'estuda', 'sabe', 'boletim', 'treino', 'placa')), ('A VOZ, O OUVIDO, A VISÃO', ('ouvido', 'voz', 'estudio', 'visao')),
-          ('O PC, A NUVEM E O APP', ('plantao', 'nuvem', 'central', 'corpo', 'argus', 'porta', 'erros', 'claudinho', 'casas', 'privado', 'mudar')), ('OS CLIENTES E OS ROBÔS', ('clientes', 'robos', 'semp', 'titan', 'lulinet', 'laulinet', 'elia', 'argus_ficha')), ('A VIDA DELA', ('quem', 'figura', 'vontade')))
+          ('O PC, A NUVEM E O APP', ('plantao', 'nuvem', 'central', 'corpo', 'argus', 'porta', 'erros', 'claudinho', 'casas', 'privado', 'mudar')), ('OS CLIENTES E OS ROBÔS', ('clientes', 'robos', 'semp', 'titan', 'lulinet', 'laulinet', 'elia', 'argus_ficha')), ('A VIDA DELA', ('quem', 'figura', 'vontade', 'desejo')))
 JA_DITO = {'escola': ('cliente',), 'intelecto': ('elaborada', 'limites'), 'saida': ('voz',), 'casas': ('le',), 'robos': ('elia', 'lulinet', 'laulinet'), 'clientes': ('lulinet', 'laulinet', 'demorou', 'motor', 'zap', 'aprende'),
-           'semp': ('procuram',), 'elia': ('elia', 'fala', 'dia'), 'sabe': ('pausado', 'esperam'), 'placa': ('treino',), 'treino': ('responde', 'corrige', 'divide', 'melhor', 'semlivro', 'para'),
+           'desejo': ('ainda', 'risca', 'muda', 'senhor', 'constroi', 'lista', 'usa'), 'semp': ('procuram',), 'elia': ('elia', 'fala', 'dia'), 'sabe': ('pausado', 'esperam'), 'placa': ('treino',), 'treino': ('responde', 'corrige', 'divide', 'melhor', 'semlivro', 'para'),
            'mudar': ('quer', 'pedido', 'le', 'digital', 'nada', 'igual', 'recusa', 'aplica', 'registro', 'desfaz')}
 DECIDE = {'memoria': ('p6',), 'corpo': ('proprio', 'semcerca'), 'ouvido': ('boazinha',), 'nuvem': ('fraca',), 'central': ('caixa', 'oficial'), 'clientes': ('pergunta',), 'elia': ('ficha', 'biblia'), 'figura': ('rezando',),
           'estuda': ('pausado', 'esperam'), 'intelecto': ('ideia',), 'mudar': ('ligar',)}
