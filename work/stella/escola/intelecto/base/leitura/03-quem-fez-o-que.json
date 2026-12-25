@@ -1,0 +1,399 @@
+{
+ "_sobre": "Lido em 24/12 pela ferramenta que abre a página e devolve um resumo dela (não o texto inteiro): Toda Matéria, \"Coesão referencial\" (o pronome que retoma quem já foi citado); RAE, El buen uso del español, \"Los demostrativos\" (o exemplo do carpinteiro e do eletricista: este = o último citado, aquel = o primeiro). A voz passiva e a dúvida do \"dele\"/\"seu\"/\"su\" são gramática de consenso, escritas pelo professor sem página lida. As frases que ficam de verdade em dúvida têm a resposta \"não dá para saber\".",
+ "aula": "quem fez o quê",
+ "livro": "QUEM FEZ O QUÊ\nNuma frase com duas ou três pessoas, é preciso saber QUEM fez a ação e DE QUEM se fala. Não vá pelo primeiro nome: vá pelas palavras que ligam.\n1. QUEM FAZ PODE VIR DEPOIS. \"A porta foi aberta pelo Otto\": quem abriu foi o Otto. Depois de \"foi feito, foi aberto\", o \"por\" (pelo, pela) mostra quem fez. Em espanhol: \"A Lucas lo buscó Mario\". O \"a\" marca quem recebeu a ação; quem buscou foi Mario. E em \"foi a Inês que o Aldo viu\", quem viu foi o Aldo: o nome colado no verbo.\n2. ELE, ELA, O, A, LHE, LE retomam alguém já citado. Troque pelo nome e veja se faz sentido. \"A Rute chamou o Ciro, e ele veio\": quem veio foi o Ciro.\n3. QUE, logo depois de um nome, fala desse nome. \"Vi o Aldo com a tia, que cantava\": quem cantava era a tia.\n4. ESTE e AQUELE: \"este\" é o ÚLTIMO que foi citado; \"aquele\" é o PRIMEIRO. \"Chamei o pintor e o pedreiro; este veio, aquele não\": veio o pedreiro. Em espanhol, \"este\" e \"aquel\" são iguais.\n5. A FALA ENTRE ASPAS: \"eu\", \"meu\" e \"mi\" são de quem FALA; \"você\", \"seu\", \"tu\" são de quem OUVE. \"Perdi o seu livro\", disse o Saul à Vera: Saul perdeu, o livro é da Vera.\n6. O SENTIDO DO VERBO. Pede desculpas quem FEZ a coisa. Agradece-se e felicita-se a quem FEZ. Devolve-se uma coisa ao DONO. Quem manda ou pede não é quem faz.\nQUANDO NÃO DÁ PARA SABER\n- \"Dele\", \"dela\", \"de él\", \"de ella\" com duas pessoas que servem: \"O Iago almoçou com o Beto no quarto dele\". De qual dos dois é o quarto? Não dá para saber.\n- Ninguém foi nomeado: \"alguém\", \"um dos dois\", \"foi roubado\", \"habían cerrado la puerta\". Não chute um nome só porque ele aparece na frase.\nCom cliente, nesse caso, pergunte.\nA ORDEM DE PENSAR\nAche a ação da pergunta. Procure a palavra que mostra quem a fez (por, que, ele, este, as aspas). Troque pelo nome e releia. Só um serve: é ele. Dois servem, ou nenhum foi nomeado: não dá para saber.",
+ "pedido": "Leia a frase e responda à pergunta que vem com ela. Em \"pista\", copie as poucas palavras da frase que mostram a resposta.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"quem\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "quem",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Ignacio felicitó a Leandro por haber ganado el torneo.\n¿Quién ganó el torneo?\n1) Ignacio\n2) Leandro\n3) no se puede saber",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Héctor y Ulises son hermanos. Este es carpintero; aquel, músico.\n¿Quién es el músico?\n1) Ulises\n2) Héctor\n3) los dos",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "\"Te espero en mi casa\", le escribió Pablo a Germán.\n¿En qué casa se van a ver?\n1) en la de Pablo\n2) en la de Germán\n3) no se puede saber",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Mirta le devolvió a Celia el libro que le había pedido prestado.\n¿De quién es el libro?\n1) no se puede saber\n2) de Celia\n3) de Mirta",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "El vecino de Lautaro le arregló la moto a Ciro.\n¿Quién arregló la moto?\n1) Ciro\n2) Lautaro\n3) el vecino",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A Fabiana discutiu com a Elisa por causa da mãe dela.\nDe quem é a mãe?\n1) da Elisa\n2) não dá para saber\n3) da Fabiana",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "O Samir ensinou a Lígia a dirigir no carro do tio dela.\nDe quem é o carro?\n1) do Samir\n2) do tio da Lígia\n3) da Lígia",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "A carta que o Ivo escreveu para a Marina foi lida por engano pelo porteiro.\nQuem leu a carta?\n1) a Marina\n2) o Ivo\n3) o porteiro",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A Carla pediu à irmã que regasse as plantas. Ela fez o favor antes de sair.\nQuem regou as plantas?\n1) ninguém regou\n2) a irmã\n3) a Carla",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Viviana se reunió con Norma en la oficina de ella.\n¿De quién es la oficina?\n1) de Viviana\n2) de Norma\n3) no se puede saber",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A Dora mandou uma mensagem à Ester: \"Esqueci meu guarda-chuva na sua casa.\"\nEm que casa ficou o guarda-chuva?\n1) não dá para saber\n2) na casa da Ester\n3) na casa da Dora",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Acompañé a Amalia a ver a la modista, que le acortó el vestido.\n¿Quién acortó el vestido?\n1) la modista\n2) la persona que cuenta\n3) Amalia",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "A mi hermano lo eligieron para cantar; a mí, para presentar.\n¿Quién va a cantar?\n1) el hermano\n2) los dos\n3) la persona que cuenta",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Quem consertou o telhado foi o genro do seu Antero; o filho só segurou a escada.\nQuem consertou o telhado?\n1) o filho\n2) o genro\n3) o seu Antero",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "O André e o Jonas foram pescar. Este levou a vara; aquele levou a isca.\nQuem levou a isca?\n1) o Jonas\n2) os dois\n3) o André",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A Nádia agradeceu à Jussara por ter guardado o lugar na fila.\nQuem guardou o lugar?\n1) não dá para saber\n2) a Nádia\n3) a Jussara",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "El jefe alcanzó el tren de las nueve; Gonzalo, en cambio, lo perdió.\n¿Quién se quedó sin viajar en ese tren?\n1) Gonzalo\n2) los dos\n3) el jefe",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "A Lúcia e a Berta dividem o trabalho: esta cuida das vendas e aquela, das contas.\nQuem cuida das vendas?\n1) a Berta\n2) as duas\n3) a Lúcia",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "El dueño despidió al cocinero porque este llegaba siempre tarde.\n¿Quién llegaba tarde?\n1) los dos\n2) el dueño\n3) el cocinero",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Quando o Flávio e o Artur voltaram, alguém já tinha apagado a luz do corredor.\nQuem apagou a luz?\n1) não dá para saber\n2) o Artur\n3) o Flávio",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "O Mauro conversou com o Celso na cozinha dele.\nDe quem é a cozinha?\n1) do Celso\n2) do Mauro\n3) não dá para saber",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "\"Hoje eu pago o almoço\", disse o Vítor ao Samuel.\nQuem vai pagar o almoço?\n1) o Samuel\n2) cada um paga metade\n3) o Vítor",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A Fátima abraçou a Denise e contou: \"Fui promovida!\"\nQuem foi promovida?\n1) a Fátima\n2) não dá para saber\n3) a Denise",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "A gerente elogiou a Tânia na frente da Márcia, que ficou com inveja.\nQuem ficou com inveja?\n1) a gerente\n2) a Márcia\n3) a Tânia",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "A Íris não foi à reunião; mandou a Cléo no lugar dela.\nQuem esteve na reunião?\n1) a Cléo\n2) as duas\n3) a Íris",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "A Alice comprou um anel para a Nair com o dinheiro que a Olga lhe emprestou.\nQuem emprestou o dinheiro?\n1) a Olga\n2) a Nair\n3) a Alice",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Ni Felipe ni Ramón abrieron el sobre: lo abrió la secretaria.\n¿Quién abrió el sobre?\n1) Felipe\n2) Ramón\n3) la secretaria",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Vino a buscar el pedido el cuñado de Adela, no el hermano.\n¿Quién vino?\n1) el hermano\n2) Adela\n3) el cuñado",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "El paquete que mandó Rubén lo recibió la portera, porque Inés no estaba.\n¿Quién recibió el paquete?\n1) Rubén\n2) la portera\n3) Inés",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "\"Préstame tu lápiz\", le dijo Eva a Noemí, y Noemí se lo dio.\n¿De quién es el lápiz?\n1) de Eva\n2) de Noemí\n3) no se puede saber",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Quando a Sônia chegou, o marido já tinha varrido a casa que a filha sujou.\nQuem varreu a casa?\n1) o marido\n2) a Sônia\n3) a filha",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "O Zeca e a Luana saíram cedo. Ela foi à feira e ele, ao banco.\nQuem foi ao banco?\n1) o Zeca\n2) a Luana\n3) os dois",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "A janela foi quebrada durante o jogo. O Danilo e o Téo só ouviram o barulho.\nQuem quebrou a janela?\n1) o Danilo\n2) não dá para saber\n3) o Téo",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Cuando Lidia y su primo entraron, ya habían servido la mesa.\n¿Quién sirvió la mesa?\n1) no se puede saber\n2) el primo\n3) Lidia",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Al sobrino, que es alérgico, el tío le escondió los maníes.\n¿Quién es alérgico?\n1) el tío\n2) no se puede saber\n3) el sobrino",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "A professora devolveu o casaco à aluna que o tinha esquecido no pátio.\nQuem esqueceu o casaco?\n1) não dá para saber\n2) a professora\n3) a aluna",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "O Ramiro pediu desculpas ao Saulo por ter quebrado o copo.\nQuem quebrou o copo?\n1) o Saulo\n2) o Ramiro\n3) não dá para saber",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Los lentes de doña Elvira se rompieron. Los trajo a la tienda su nieto, porque ella no podía caminar.\n¿Quién fue a la tienda?\n1) doña Elvira\n2) los dos\n3) el nieto",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "O cachorro assustou o gato, que derrubou o vaso.\nQuem derrubou o vaso?\n1) o gato\n2) o cachorro\n3) não dá para saber",
+   "gabarito": {
+    "quem": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "La torta la hizo el abuelo, aunque todos felicitaron a la tía.\n¿Quién hizo la torta?\n1) todos juntos\n2) el abuelo\n3) la tía",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Teresa fue a la feria con su cuñada y con la madre de esta.\n¿De quién es la madre que fue a la feria?\n1) de la cuñada\n2) de Teresa\n3) no se puede saber",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "La foto en la que aparece Nélida la sacó Iván con la cámara de Tito.\n¿Quién sacó la foto?\n1) Nélida\n2) Iván\n3) Tito",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "O Luís pegou emprestada a chave do Pedro e acabou perdendo-a no ônibus.\nQuem perdeu a chave?\n1) o Luís\n2) não dá para saber\n3) o Pedro",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Andrés le prestó la bicicleta a Julio, y Julio se la pasó a Marta.\n¿Quién tiene ahora la bicicleta?\n1) Andrés\n2) Julio\n3) Marta",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Foi a Samara que o Caetano convidou para dançar.\nQuem fez o convite?\n1) a Samara\n2) não dá para saber\n3) o Caetano",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Pilar le pidió perdón a Susana por haber llegado tarde.\n¿Quién llegó tarde?\n1) Susana\n2) no se puede saber\n3) Pilar",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "O bolo foi feito pela Joana e levado à festa pelo Rui.\nQuem levou o bolo?\n1) a Joana\n2) os dois juntos\n3) o Rui",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "O Breno viu o Hélio saindo do prédio dele.\nDe quem é o prédio?\n1) não dá para saber\n2) do Breno\n3) do Hélio",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Mandei o Toni buscar os óculos. Como estava ocupado, ele pediu ao primo, que foi na hora.\nQuem foi buscar os óculos?\n1) quem está contando\n2) o primo\n3) o Toni",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Delia le pidió a Bruno que llevara los platos, pero él se negó y los llevó ella.\n¿Quién llevó los platos?\n1) los dos\n2) Bruno\n3) Delia",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "O presente, embrulhado pela vendedora, foi escolhido pelo Gil para a noiva.\nQuem escolheu o presente?\n1) a vendedora\n2) a noiva\n3) o Gil",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Omar y Fabián discutieron, y uno de los dos se fue sin saludar.\n¿Quién se fue sin saludar?\n1) Omar\n2) no se puede saber\n3) Fabián",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "Se llevaron por error el abrigo de Matilde. Gladys todavía lo vio en el perchero a las seis.\n¿Quién se llevó el abrigo?\n1) Gladys\n2) no se puede saber\n3) Matilde",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "O terno do pai ficou pronto ontem; o do filho, ainda não.\nDe quem é o terno que falta?\n1) dos dois\n2) do filho\n3) do pai",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "A Clara la llamó Rosa para invitarla a cenar.\n¿Quién hizo la llamada?\n1) Rosa\n2) no se puede saber\n3) Clara",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Fue a Mercedes a quien saludó el director.\n¿Quién saludó?\n1) el director\n2) Mercedes\n3) no se puede saber",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "O seu Jorge vendeu a bicicleta ao Nilo, que a deu de presente à sobrinha.\nCom quem ficou a bicicleta?\n1) com o Nilo\n2) com o seu Jorge\n3) com a sobrinha",
+   "gabarito": {
+    "quem": "3"
+   }
+  },
+  {
+   "frase": "Cata limpió la vitrina que Dante había ensuciado, y Mabel puso las flores.\n¿Quién ensució la vitrina?\n1) Dante\n2) Cata\n3) Mabel",
+   "gabarito": {
+    "quem": "1"
+   }
+  },
+  {
+   "frase": "Esteban le regaló a su suegra un perfume que había elegido su cuñado.\n¿Quién eligió el perfume?\n1) Esteban\n2) el cuñado\n3) la suegra",
+   "gabarito": {
+    "quem": "2"
+   }
+  },
+  {
+   "frase": "El jarrón fue comprado por los padres y roto por el hijo menor.\n¿Quién rompió el jarrón?\n1) el hijo menor\n2) los padres\n3) no se puede saber",
+   "gabarito": {
+    "quem": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 68
+}
