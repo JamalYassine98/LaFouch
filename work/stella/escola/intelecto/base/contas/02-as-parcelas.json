@@ -1,0 +1,431 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os preços são inventados para a aula; não são os da loja.",
+ "aula": "as parcelas",
+ "livro": "AS PARCELAS\nParcelar é dividir o preço em partes, uma por mês. Em espanhol, parcela é \"cuota\".\nSão três perguntas diferentes. Veja qual é antes de fazer a conta.\n1. QUANTO É CADA PARCELA? Divida o total pelo número de vezes. 600 mil em 3 vezes: 600 : 3 = 200 mil cada.\n2. QUANTO DÁ TUDO? Multiplique a parcela pelo número de vezes. 4 parcelas de 90 mil: 4 x 90 = 360 mil.\n3. A DIFERENÇA ENTRE À VISTA E A PRAZO. Primeiro ache o total a prazo (parcela vezes o número de vezes). Depois tire o preço à vista. À vista 500 mil, ou 6 vezes de 95 mil: 6 x 95 = 570; 570 - 500 = 70 mil a mais.\nO ERRO COMUM na terceira: parar no total a prazo e esquecer de tirar o preço à vista. A palavra \"a mais\" (em espanhol, \"más\") pede a diferença.\nPARA CONFERIR a primeira: a parcela vezes o número de vezes tem de voltar ao total. 200 x 3 = 600: certo.",
+ "pedido": "Leia a pergunta e faça a conta.\nEm \"conta\": escreva a conta, curta.\nEm \"valor\": só o número, em mil guaranis, sem a palavra mil.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "valor",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "valor": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "ela vai pagar 150 mil por mês durante 6 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "900"
+   }
+  },
+  {
+   "frase": "4 parcelas de 40 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "160"
+   }
+  },
+  {
+   "frase": "2 parcelas de 45 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "90"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 600 mil em 4 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "150"
+   }
+  },
+  {
+   "frase": "um óculos de 170 mil em 2 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "85"
+   }
+  },
+  {
+   "frase": "ela vai pagar 95 mil por mês durante 3 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "285"
+   }
+  },
+  {
+   "frase": "à vista custa 220 mil, ou 3 vezes de 90 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "50"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 1200 mil en 10 meses?",
+   "gabarito": {
+    "valor": "120"
+   }
+  },
+  {
+   "frase": "al contado 365 mil; en 5 cuotas de 75 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "10"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 1350 mil en 10 meses?",
+   "gabarito": {
+    "valor": "135"
+   }
+  },
+  {
+   "frase": "à vista custa 1460 mil, ou 10 vezes de 150 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "40"
+   }
+  },
+  {
+   "frase": "4 parcelas de 45 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "180"
+   }
+  },
+  {
+   "frase": "paguei 4 vezes de 120 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "480"
+   }
+  },
+  {
+   "frase": "um óculos de 1000 mil em 10 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "100"
+   }
+  },
+  {
+   "frase": "4 parcelas de 85 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "340"
+   }
+  },
+  {
+   "frase": "ela vai pagar 120 mil por mês durante 6 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "720"
+   }
+  },
+  {
+   "frase": "son 4 cuotas de 50 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "200"
+   }
+  },
+  {
+   "frase": "al contado 810 mil; en 10 cuotas de 85 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "40"
+   }
+  },
+  {
+   "frase": "475 mil dividido em 5 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "95"
+   }
+  },
+  {
+   "frase": "al contado 10 mil; en 2 cuotas de 30 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "50"
+   }
+  },
+  {
+   "frase": "à vista custa 550 mil, ou 4 vezes de 140 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "10"
+   }
+  },
+  {
+   "frase": "paguei 4 vezes de 135 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "540"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 160 mil em 2 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "80"
+   }
+  },
+  {
+   "frase": "paguei 2 vezes de 55 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "110"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 750 mil en 5 meses?",
+   "gabarito": {
+    "valor": "150"
+   }
+  },
+  {
+   "frase": "810 mil dividido em 6 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "135"
+   }
+  },
+  {
+   "frase": "paguei 5 vezes de 30 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "150"
+   }
+  },
+  {
+   "frase": "son 4 cuotas de 40 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "160"
+   }
+  },
+  {
+   "frase": "al contado 520 mil; en 4 cuotas de 135 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "20"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 500 mil en 5 meses?",
+   "gabarito": {
+    "valor": "100"
+   }
+  },
+  {
+   "frase": "si son 70 mil en 2 cuotas iguales, ¿de cuánto es cada cuota?",
+   "gabarito": {
+    "valor": "35"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 220 mil em 2 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "110"
+   }
+  },
+  {
+   "frase": "ela vai pagar 135 mil por mês durante 5 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "675"
+   }
+  },
+  {
+   "frase": "si son 220 mil en 4 cuotas iguales, ¿de cuánto es cada cuota?",
+   "gabarito": {
+    "valor": "55"
+   }
+  },
+  {
+   "frase": "um óculos de 180 mil em 4 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "45"
+   }
+  },
+  {
+   "frase": "paguei 10 vezes de 70 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "700"
+   }
+  },
+  {
+   "frase": "à vista custa 730 mil, ou 6 vezes de 125 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "20"
+   }
+  },
+  {
+   "frase": "si son 480 mil en 4 cuotas iguales, ¿de cuánto es cada cuota?",
+   "gabarito": {
+    "valor": "120"
+   }
+  },
+  {
+   "frase": "1400 mil dividido em 10 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "140"
+   }
+  },
+  {
+   "frase": "à vista custa 760 mil, ou 6 vezes de 130 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "20"
+   }
+  },
+  {
+   "frase": "10 parcelas de 80 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "800"
+   }
+  },
+  {
+   "frase": "um óculos de 375 mil em 3 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "125"
+   }
+  },
+  {
+   "frase": "350 mil dividido em 10 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "35"
+   }
+  },
+  {
+   "frase": "um óculos de 510 mil em 6 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "85"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "son 2 cuotas de 110 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "220"
+   }
+  },
+  {
+   "frase": "um óculos de 450 mil em 6 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "75"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 675 mil en 5 meses?",
+   "gabarito": {
+    "valor": "135"
+   }
+  },
+  {
+   "frase": "à vista custa 250 mil, ou 2 vezes de 140 mil: quanto a mais se paga a prazo?",
+   "gabarito": {
+    "valor": "30"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 600 mil em 10 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "60"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 480 mil em 4 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "120"
+   }
+  },
+  {
+   "frase": "son 10 cuotas de 120 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "1200"
+   }
+  },
+  {
+   "frase": "5 parcelas de 95 mil: quanto dá no total?",
+   "gabarito": {
+    "valor": "475"
+   }
+  },
+  {
+   "frase": "si son 300 mil en 4 cuotas iguales, ¿de cuánto es cada cuota?",
+   "gabarito": {
+    "valor": "75"
+   }
+  },
+  {
+   "frase": "son 5 cuotas de 55 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "275"
+   }
+  },
+  {
+   "frase": "480 mil dividido em 6 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "80"
+   }
+  },
+  {
+   "frase": "son 4 cuotas de 125 mil, ¿cuánto es en total?",
+   "gabarito": {
+    "valor": "500"
+   }
+  },
+  {
+   "frase": "180 mil dividido em 2 vezes sem juros, cada vez paga quanto?",
+   "gabarito": {
+    "valor": "90"
+   }
+  },
+  {
+   "frase": "paguei 2 vezes de 135 mil, quanto foi tudo?",
+   "gabarito": {
+    "valor": "270"
+   }
+  },
+  {
+   "frase": "si son 1050 mil en 10 cuotas iguales, ¿de cuánto es cada cuota?",
+   "gabarito": {
+    "valor": "105"
+   }
+  },
+  {
+   "frase": "ela vai pagar 110 mil por mês durante 5 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "550"
+   }
+  },
+  {
+   "frase": "al contado 1150 mil; en 10 cuotas de 120 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "50"
+   }
+  },
+  {
+   "frase": "¿cuánto pago por mes si divido 630 mil en 6 meses?",
+   "gabarito": {
+    "valor": "105"
+   }
+  },
+  {
+   "frase": "um óculos de 400 mil em 5 vezes iguais: quanto é cada parcela?",
+   "gabarito": {
+    "valor": "80"
+   }
+  },
+  {
+   "frase": "a cliente quer pagar 1350 mil em 10 parcelas iguais, qual o valor de cada uma?",
+   "gabarito": {
+    "valor": "135"
+   }
+  },
+  {
+   "frase": "al contado 740 mil; en 10 cuotas de 75 mil. ¿Cuánto más se paga en cuotas?",
+   "gabarito": {
+    "valor": "10"
+   }
+  },
+  {
+   "frase": "ela vai pagar 140 mil por mês durante 6 meses, quanto terá pago no fim?",
+   "gabarito": {
+    "valor": "840"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 51
+}
