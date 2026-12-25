@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Biblioteca com o Material de estudo dentro, e um botão de estudar só (aprovado 24/12 23:56) | work/stella/escola/ESTANTES.txt, work/stella/escola/aula_ao_vivo.py, tools/regras-teste.py, src/familias/stella-caderno.js, src/familias/stella-agora.js |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 00:18 — CLAUDINHO: v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono
 - 24/12 23:25 — CLAUDINHO: v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)
 - 24/12 22:46 — CLAUDINHO: 46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono
 - 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 20:56 — CLAUDINHO: v788 (caderno), calculadora, uma prova de cada vez, 118 aulas novas na folha; esperando o dono: ligar a estante de livros a conversa
 - 24/12 19:31 — CLAUDINHO: aula das ferramentas, 4a volta medida (199 e 197 de 226): ainda nao entra; esboco do caderno espacado esperando o dono
 - 24/12 18:12 — CLAUDINHO: 3 aulas de reforço na folha; aula 12 das ferramentas medida (esperando o dono); pausar para tudo; o estudo está pausado pelo dono desde 18:08
-- 24/12 17:25 — CLAUDINHO: v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho

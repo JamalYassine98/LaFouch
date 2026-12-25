@@ -1,14 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Biblioteca com o Material de estudo dentro, e um botão de estudar só (aprovado 24/12 23:56)",
- "arquivos": [
-  "work/stella/escola/ESTANTES.txt",
-  "work/stella/escola/aula_ao_vivo.py",
-  "tools/regras-teste.py",
-  "src/familias/stella-caderno.js",
-  "src/familias/stella-agora.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798168724.7431884,
+   "r": "v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono"
+  },
   {
    "t": 1798165505.7098556,
    "r": "v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)"
@@ -44,10 +42,6 @@
   {
    "t": 1798146760.4750261,
    "r": "3 aulas de reforço na folha; aula 12 das ferramentas medida (esperando o dono); pausar para tudo; o estudo está pausado pelo dono desde 18:08"
-  },
-  {
-   "t": 1798143942.5134964,
-   "r": "v785 no Teste: o Material de estudo mostra a folha; o caderno nao espera a resposta perdida; o PC volta a estudar a folha sozinho"
   }
  ],
  "bateria": {
