@@ -1,0 +1,412 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "Hebreus, as outras cartas e o Apocalipse",
+ "livro": "HEBREUS, AS OUTRAS CARTAS E O APOCALIPSE\nOito cartas que não trazem o nome de Paulo, e o último livro.\n- HEBREUS: ninguém sabe quem escreveu. A cristãos vindos do judaísmo, cansados e com vontade de voltar atrás: Jesus é maior que os anjos, que Moisés e que os sacerdotes; ele é o sacrifício único. O capítulo 11 é a galeria da fé. Também nela: o que é fé; Melquisedeque; a palavra de Deus corta como espada.\n- TIAGO: prático e direto: a fé sem obras está morta. Fala da língua, um fogo pequeno que queima um bosque; dos ricos e dos pobres; de pedir sabedoria a Deus. A tradição diz que é o irmão de Jesus. Também nela: orar pelo doente, com óleo.\n- 1 PEDRO: a cristãos espalhados e maltratados por causa da fé: sofrer fazendo o bem, com esperança. \"Lançando sobre ele toda a vossa ansiedade; porque ele tem cuidado de vós.\" Sois um povo escolhido, pedras vivas. Também nela: a fé é provada como o ouro no fogo; o diabo ruge como leão.\n- 2 PEDRO: perto da morte, Pedro avisa dos falsos mestres e responde a quem zomba da demora de Jesus: \"um dia para o Senhor é como mil anos\". Deus é paciente. Pedro sabe que vai morrer logo, lembra a glória que viu no monte e diz que Paulo escreve coisas difíceis.\n- 1 JOÃO: Deus é luz e Deus é amor. Quem diz que ama a Deus e odeia o irmão mente. Se confessarmos os pecados, ele é fiel para perdoar. Escrita para que se saiba que se tem a vida eterna. Também nela: em Deus não há trevas; provar os espíritos.\n- 2 JOÃO: um bilhete a uma \"senhora eleita\" (talvez uma igreja): andar na verdade e no amor, e não receber quem ensina mentira sobre Cristo.\n- 3 JOÃO: um bilhete a Gaio, elogiado por hospedar os irmãos. Reclama de Diótrefes, que gosta de mandar. Elogia Demétrio. A maior alegria dele: os filhos andarem na verdade.\n- JUDAS: outro Judas, irmão de Tiago, e não o que traiu. Avisa contra gente que torce a graça para viver mal. Termina com um louvor a quem pode nos guardar de tropeçar. Tem um capítulo. Também nela: lutar pela fé; Enoque; o arcanjo Miguel e o corpo de Moisés.\n- APOCALIPSE: o nome quer dizer revelação. João está preso na ilha de Patmos. Cartas a sete igrejas; o Cordeiro que abre os selos; a besta; e, no fim, um novo céu e uma nova terra, onde Deus enxuga toda lágrima. É escrito em símbolos, para dar coragem a quem era perseguido. É o último livro. Também nele: Jesus bate à porta; os quatro cavalos; o Alfa e o Ômega.\nCOMO NÃO ERRAR: Paulo diz que ninguém se salva por obras; Tiago diz que a fé verdadeira aparece nas obras. Falam de lados diferentes da mesma coisa. João deu nome a um evangelho e a três cartas; o Apocalipse também se diz de João.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Hebreus · Tiago · 1 Pedro · 2 Pedro · 1 João · 2 João · 3 João · Judas · Apocalipse.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Hebreus",
+     "Tiago",
+     "1 Pedro",
+     "2 Pedro",
+     "1 João",
+     "2 João",
+     "3 João",
+     "Judas",
+     "Apocalipse"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Qual livro conta sobre provar os espíritos para ver se são de Deus?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Jesus maior que os anjos e que Moisés?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Estou procurando as cartas de Paulo com coisas difíceis de entender. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o irmão de Jesus que, pela tradição, escreveu uma carta?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a lembrança de Pedro de ter visto a glória no monte?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre um sacrifício só, uma vez para sempre?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Estou procurando a carta que ninguém sabe quem escreveu. Em que livro abro?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Jesus como sumo sacerdote que entende as nossas fraquezas?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Em que livro está o aviso de Pedro contra os falsos mestres?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as cartas às sete igrejas da Ásia?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a definição de fé: a certeza do que se espera?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre não receber em casa quem ensina mentira sobre Cristo?",
+   "gabarito": {
+    "livro": "2 João"
+   }
+  },
+  {
+   "frase": "Em que livro está Melquisedeque, explicado no Novo Testamento?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Alfa e o Ômega?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Estou procurando a briga do arcanjo Miguel pelo corpo de Moisés. Em que livro abro?",
+   "gabarito": {
+    "livro": "Judas"
+   }
+  },
+  {
+   "frase": "Em que livro está \"eis que eu estou à porta, e bato\"?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o último livro da Bíblia?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Em que livro está a carta do irmão de Tiago contra quem torce a graça?",
+   "gabarito": {
+    "livro": "Judas"
+   }
+  },
+  {
+   "frase": "Estou procurando estar pronto para explicar a esperança que se tem. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Em que livro está \"batalhar pela fé que de uma vez foi entregue aos santos\"?",
+   "gabarito": {
+    "livro": "Judas"
+   }
+  },
+  {
+   "frase": "Em que livro está Deus enxugando toda lágrima dos olhos?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a esperança de quem sofre por ser cristão?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os que zombavam porque Jesus demorava a voltar?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Estou procurando uma carta para que se saiba que se tem a vida eterna. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Estou procurando \"ouvir que meus filhos andam na verdade\" como a maior alegria. Em que livro abro?",
+   "gabarito": {
+    "livro": "3 João"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Diótrefes, que gostava de ser o primeiro?",
+   "gabarito": {
+    "livro": "3 João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre um bilhete de treze versículos sobre andar na verdade e no amor?",
+   "gabarito": {
+    "livro": "2 João"
+   }
+  },
+  {
+   "frase": "Em que livro está a galeria dos heróis da fé?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Em que livro está a fé sem obras, que está morta?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a língua comparada a um pequeno fogo?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o ouro provado no fogo, comparado com a fé?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre ser praticante da palavra, e não só ouvinte?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Estou procurando um novo céu e uma nova terra, no fim da Bíblia. Em que livro abro?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Em que livro está o bilhete a uma senhora eleita e aos seus filhos?",
+   "gabarito": {
+    "livro": "2 João"
+   }
+  },
+  {
+   "frase": "Em que livro está o perfeito amor que lança fora o medo?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Estou procurando \"um dia para o Senhor é como mil anos\". Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o louvor a quem pode guardar de tropeçar?",
+   "gabarito": {
+    "livro": "Judas"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Estou procurando um bilhete do ancião a uma senhora. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre pedir sabedoria a Deus, que dá a todos?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Estou procurando os sete selos, abertos pelo Cordeiro. Em que livro abro?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os quatro cavaleiros?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"Deus é luz, e não há nele nada de trevas\"?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Em que livro está o diabo como leão que ruge?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Estou procurando a nova Jerusalém descendo do céu. Em que livro abro?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre uma carta de um capítulo que cita Enoque?",
+   "gabarito": {
+    "livro": "Judas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre João na ilha de Patmos?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Em que livro está lançar toda a ansiedade sobre Deus, porque ele cuida?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"Deus é amor\"?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre as pedras vivas de uma casa espiritual?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre quem diz que ama a Deus e odeia o irmão?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Em que livro está a igreja morna de Laodiceia?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o número da besta?",
+   "gabarito": {
+    "livro": "Apocalipse"
+   }
+  },
+  {
+   "frase": "Em que livro está o bilhete a Gaio, que hospedava os irmãos?",
+   "gabarito": {
+    "livro": "3 João"
+   }
+  },
+  {
+   "frase": "Estou procurando confessar os pecados, e ele é fiel para perdoar. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 João"
+   }
+  },
+  {
+   "frase": "Em que livro está a oração por quem está doente, com óleo?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Estou procurando a neblina que aparece por um pouco e some, como a vida. Em que livro abro?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a primeira carta do pescador que virou apóstolo?",
+   "gabarito": {
+    "livro": "1 Pedro"
+   }
+  },
+  {
+   "frase": "Em que livro está Pedro sabendo que logo ia morrer?",
+   "gabarito": {
+    "livro": "2 Pedro"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre um bilhete que elogia Demétrio?",
+   "gabarito": {
+    "livro": "3 João"
+   }
+  },
+  {
+   "frase": "Estou procurando a palavra de Deus mais afiada que uma espada de dois gumes. Em que livro abro?",
+   "gabarito": {
+    "livro": "Hebreus"
+   }
+  },
+  {
+   "frase": "Estou procurando não tratar o rico melhor que o pobre na reunião. Em que livro abro?",
+   "gabarito": {
+    "livro": "Tiago"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 511,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

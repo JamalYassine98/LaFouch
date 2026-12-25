@@ -1,0 +1,489 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "a história da Bíblia, do começo ao fim, em ordem",
+ "livro": "A HISTÓRIA INTEIRA, EM OITO TEMPOS\nOs livros não estão todos na ordem em que as coisas aconteceram. A história, em ordem, é esta:\n1. O COMEÇO: Deus cria tudo. Adão e Eva desobedecem. Caim e Abel, Noé e o dilúvio, Matusalém, a torre de Babel. A arca de Noé.\n2. OS PATRIARCAS (uns 2.000 anos antes de Jesus): Deus chama ABRAÃO e promete uma família e uma terra. Sara, Ló, Isaque, Esaú e Jacó, Raquel, os doze filhos. José leva a família para o Egito.\n3. MOISÉS E O DESERTO: o povo virou escravo no Egito. Deus o tira de lá: as pragas, a Páscoa, o mar. No Sinai, a Lei. Quarenta anos no deserto, com o maná e os espias. Moisés morre na porta da terra. O menino Moisés no cesto do rio; o mar que se abriu; o bezerro de ouro; a serpente de bronze.\n4. JOSUÉ E OS JUÍZES: o povo passa o Jordão e entra na terra: Raabe, Jericó. Sem rei, Deus levanta juízes: Débora, Gideão, Sansão. É o tempo de Rute e do menino Samuel.\n5. OS REIS (de uns 1.000 a 586 antes de Jesus): Saul, Davi, Salomão e o templo. O reino se divide: Israel ao norte cai com a Assíria; Judá ao sul dura mais. Profetas avisam: Elias, Jonas, Isaías, Jeremias. Josias é um dos últimos reis bons. A rainha de Sabá visita Salomão.\n6. O EXÍLIO E A VOLTA: a Babilônia destrói Jerusalém e leva o povo. Lá vivem Daniel e Ezequiel. A Pérsia vence, e Ciro deixa voltar. Zorobabel e Ageu: o templo. Esdras: a Lei. Neemias: os muros. Ester salva os judeus na Pérsia. Os três jovens na fornalha.\n   Depois, uns 400 anos sem livro novo no Antigo Testamento. Vêm os gregos e, por fim, os romanos.\n7. A VIDA DE JESUS: nasce em Belém, cresce em Nazaré. João Batista o anuncia. Chama os discípulos, ensina, cura. É crucificado em Jerusalém e ressuscita ao terceiro dia. Os magos e a estrela; a tentação no deserto; os cinco pães; Lázaro; o sepulcro vazio.\n8. OS PRIMEIROS CRISTÃOS: o Espírito vem em Pentecostes. Estêvão morre. Paulo leva a notícia pelo mundo romano. Os apóstolos escrevem cartas. João, em Patmos, escreve o Apocalipse. Cornélio crê; Saulo muda no caminho de Damasco; em Antioquia, ganham o nome de cristãos.\nCOMO NÃO ERRAR: Jó, os Salmos e os Provérbios não contam a história: são poesia e sabedoria. O fio é: promessa a Abraão → Moisés → Davi → exílio → Jesus.",
+ "pedido": "Em que tempo da história da Bíblia isto acontece?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"tempo\": escreva UMA destas opções, igual está aqui: O começo · Os patriarcas · Moisés e o deserto · Josué e os juízes · Os reis · O exílio e a volta · A vida de Jesus · Os primeiros cristãos.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tempo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tempo": {
+    "type": "string",
+    "enum": [
+     "O começo",
+     "Os patriarcas",
+     "Moisés e o deserto",
+     "Josué e os juízes",
+     "Os reis",
+     "O exílio e a volta",
+     "A vida de Jesus",
+     "Os primeiros cristãos"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quando acontece: os discípulos são chamados de cristãos pela primeira vez, em Antioquia?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Quando acontece: doze espias vão ver a terra?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Saul é escolhido rei: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Jacó trabalha anos para casar com Raquel: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "Os magos seguem uma estrela: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Jesus alimenta uma multidão com cinco pães: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Caim mata Abel: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "Salomão constrói o templo: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Quando acontece: Lázaro sai do sepulcro?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Quando acontece: João recebe visões na ilha de Patmos?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Sara ri ao saber que terá um filho: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "A Assíria destrói o reino do norte: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Isaque é levado ao monte Moriá. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "Quando acontece: o bebê é posto num cesto no rio Nilo?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Três jovens saem vivos da fornalha. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Deus cria o céu e a terra. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "Quando acontece: Rute colhe espigas em Belém?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Quando acontece: o povo é levado para a Babilônia?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Daniel é jogado na cova dos leões: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "As igrejas recebem as cartas dos apóstolos: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "O maná cai do céu. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Quando acontece: Pedro visita o centurião Cornélio?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Débora julga o povo debaixo de uma palmeira. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "João Batista prega no deserto. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Quando acontece: Elias enfrenta os profetas de Baal?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Jesus é tentado no deserto. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Noé constrói a arca. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "A serpente de bronze é levantada: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Saulo cai no caminho de Damasco. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Jesus lava os pés dos discípulos. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "A rainha de Sabá visita Jerusalém. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Esaú troca a primogenitura por um prato de comida: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "O rei Josias acha o livro da Lei. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Quando acontece: Jacó engana o pai cego para receber a bênção?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "A terra é repartida entre as tribos: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Quando acontece: Esdras lê a Lei para o povo na praça?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Quando acontece: Gideão vence com trezentos homens?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Paulo naufraga indo para Roma. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Raabe esconde os espias. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Estêvão é apedrejado: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Quando acontece: Isaías vê o Senhor num trono alto?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Ageu anima o povo a acabar a casa de Deus. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Os muros de Jericó caem: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Quando acontece: Jesus chama os pescadores?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Paulo e Silas cantam na prisão: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Moisés morre vendo a terra de longe. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Sansão perde a força quando lhe cortam o cabelo: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Quando acontece: o menino Samuel ouve Deus chamar de noite?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "Quando acontece: Abraão sai da sua terra sem saber para onde vai?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "O templo é reconstruído com Zorobabel. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Quando acontece: as línguas se confundem em Babel?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "José é vendido pelos irmãos. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "O reino se divide em dois. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Davi vence Golias. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Quando acontece: Adão e Eva saem do jardim?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "Quando acontece: os Dez Mandamentos são dados no Sinai?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "As mulheres acham o sepulcro vazio: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "Quando acontece: Ester salva os judeus na Pérsia?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Matusalém vive mais que todos. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "O começo"
+   }
+  },
+  {
+   "frase": "Ezequiel vê o vale de ossos secos: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "As dez pragas caem sobre o Egito: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Quando acontece: Jesus é crucificado?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  },
+  {
+   "frase": "O povo adora um bezerro de ouro: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Quando acontece: Neemias reconstrói os muros?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Lídia crê e recebe Paulo em casa. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Quando acontece: a família de Jacó se muda para o Egito por causa da fome?",
+   "gabarito": {
+    "tempo": "Os patriarcas"
+   }
+  },
+  {
+   "frase": "O povo atravessa o Jordão a seco. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Josué e os juízes"
+   }
+  },
+  {
+   "frase": "O mar se abre para o povo passar. Em que tempo da história é isto?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Quando acontece: Davi conquista Jerusalém?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "Quando acontece: o Espírito vem no dia de Pentecostes?",
+   "gabarito": {
+    "tempo": "Os primeiros cristãos"
+   }
+  },
+  {
+   "frase": "Jonas é mandado a Nínive: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "Os reis"
+   }
+  },
+  {
+   "frase": "O rei Ciro deixa o povo voltar: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "O exílio e a volta"
+   }
+  },
+  {
+   "frase": "Quando acontece: a primeira Páscoa é comida às pressas?",
+   "gabarito": {
+    "tempo": "Moisés e o deserto"
+   }
+  },
+  {
+   "frase": "Jesus entra em Jerusalém num jumento: em que parte da história fica?",
+   "gabarito": {
+    "tempo": "A vida de Jesus"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 512,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

@@ -1,0 +1,488 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os tipos de livro da Bíblia, e como ler cada um",
+ "livro": "OS TIPOS DE LIVRO\nA Bíblia tem história, poema, carta, visão. Cada tipo se lê de um jeito.\n- LEI (5): Gênesis, Êxodo, Levítico, Números, Deuteronômio. O começo de tudo, a saída do Egito e as leis do povo.\n- HISTÓRIA (13): Josué, Juízes, Rute, 1 Samuel, 2 Samuel, 1 Reis, 2 Reis, 1 Crônicas, 2 Crônicas, Esdras, Neemias, Ester, Atos. O que aconteceu com Israel; e, em Atos, com os primeiros cristãos.\n- POESIA E SABEDORIA (5): Jó, Salmos, Provérbios, Eclesiastes, Cantares. Orações, cantos, perguntas sobre a dor e conselhos para a vida.\n- PROFETAS (17): Isaías, Jeremias, Lamentações, Ezequiel, Daniel, Oseias, Joel, Amós, Obadias, Jonas, Miqueias, Naum, Habacuque, Sofonias, Ageu, Zacarias, Malaquias. Homens que falavam ao povo em nome de Deus: chamavam a voltar e davam esperança.\n- EVANGELHOS (4): Mateus, Marcos, Lucas, João. A vida de Jesus, contada quatro vezes.\n- CARTAS (21): de Romanos até Judas. Escritas a igrejas ou a pessoas, para ensinar e corrigir.\n- REVELAÇÃO (1): Apocalipse. Visões, cheias de símbolos.\nCOMO LER CADA UM\n- História conta o que aconteceu, inclusive o que foi errado. Contar não é aprovar.\n- Poesia fala por imagens. \"O SENHOR é meu pastor\" não diz que somos ovelhas de verdade: diz que ele cuida.\n- Provérbio é conselho que costuma valer, e não uma promessa para todo caso.\n- Profeta fala primeiro ao povo do tempo dele. Pergunte: o que estava acontecendo?\n- Carta responde a um problema. Pergunte: quem escreveu, para quem, e por quê?\n- Visão usa símbolos: números, animais, cores. Não se lê ao pé da letra sem cuidado.",
+ "pedido": "Que tipo de livro da Bíblia é este?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"tipo\": escreva UMA destas opções, igual está aqui: Lei · História · Poesia e sabedoria · Profetas · Evangelhos · Cartas · Revelação.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tipo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "Lei",
+     "História",
+     "Poesia e sabedoria",
+     "Profetas",
+     "Evangelhos",
+     "Cartas",
+     "Revelação"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Que tipo de livro é Obadias?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 1 Tessalonicenses?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Tiago está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Jonas está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 2 Timóteo?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Vou abrir Eclesiastes. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 2 Pedro?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Onde estão as orações cantadas de Israel?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Cantares?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Vou abrir 2 João. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Vou abrir 2 Reis. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Ester está junto de quais livros?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 2 Samuel?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Ageu?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Onde estão os mandamentos dados por meio de Moisés?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "Provérbios está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Que livro é feito de visões e símbolos, e fecha a Bíblia?",
+   "gabarito": {
+    "tipo": "Revelação"
+   }
+  },
+  {
+   "frase": "Vou abrir Lucas. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Evangelhos"
+   }
+  },
+  {
+   "frase": "2 Tessalonicenses está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Vou abrir Amós. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 3 João?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Efésios?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 1 Crônicas?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Vou abrir 1 Timóteo. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Naum?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que livros um apóstolo mandava para uma igreja distante?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Isaías está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Marcos está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Evangelhos"
+   }
+  },
+  {
+   "frase": "Êxodo está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "1 João está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Filipenses está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Onde estão as falas de homens que chamavam o povo a voltar para Deus?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Ezequiel está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir Malaquias. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que livros contam dos reis de Israel e de Judá?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Vou abrir Josué. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Vou abrir Daniel. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir Esdras. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "2 Crônicas está junto de quais livros?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Salmos?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Juízes?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Vou abrir Filemom. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Deuteronômio está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "Zacarias está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir Miqueias. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir 1 Samuel. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Rute está junto de quais livros?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Números?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Neemias?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Vou abrir Colossenses. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Tito está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Oseias?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Hebreus?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Joel está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é 1 Coríntios?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Quais livros contam a vida de Jesus?",
+   "gabarito": {
+    "tipo": "Evangelhos"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Lamentações?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "2 Coríntios está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Vou abrir Levítico. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "Vou abrir Romanos. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Mateus?",
+   "gabarito": {
+    "tipo": "Evangelhos"
+   }
+  },
+  {
+   "frase": "Vou abrir Apocalipse. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Revelação"
+   }
+  },
+  {
+   "frase": "Vou abrir Sofonias. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é João?",
+   "gabarito": {
+    "tipo": "Evangelhos"
+   }
+  },
+  {
+   "frase": "1 Reis está junto de quais livros?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que livros trazem conselhos curtos para a vida?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Judas está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Atos está junto de quais livros?",
+   "gabarito": {
+    "tipo": "História"
+   }
+  },
+  {
+   "frase": "Que tipo de livro é Gênesis?",
+   "gabarito": {
+    "tipo": "Lei"
+   }
+  },
+  {
+   "frase": "Vou abrir Jeremias. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir Jó. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Poesia e sabedoria"
+   }
+  },
+  {
+   "frase": "Habacuque está junto de quais livros?",
+   "gabarito": {
+    "tipo": "Profetas"
+   }
+  },
+  {
+   "frase": "Vou abrir Gálatas. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  },
+  {
+   "frase": "Vou abrir 1 Pedro. Que tipo de leitura me espera?",
+   "gabarito": {
+    "tipo": "Cartas"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 502,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

@@ -1,0 +1,520 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Lucas e João",
+ "livro": "O MAPA DA BÍBLIA: LUCAS E JOÃO\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nLUCAS\n1. Zacarias fica mudo; Gabriel e Maria; Isabel; o cântico de Maria.\n2. O menino na manjedoura; os pastores; Simeão e Ana; aos doze anos no templo.\n3. João Batista; o batismo; a lista de famílias até Adão.\n4. A tentação; Jesus lê Isaías em Nazaré; curas em Cafarnaum.\n5. A pesca com as redes cheias; o leproso; o paralítico; Levi.\n6. Os doze; bem-aventurados os pobres; amai os inimigos; a casa sobre a rocha.\n7. O centurião; o filho da viúva de Naim; a mulher que lavou os pés com lágrimas.\n8. As mulheres que ajudavam; o semeador; Legião; Jairo.\n9. Os doze enviados; os cinco mil; a transfiguração; a mão no arado.\n10. Os setenta; o samaritano; Marta e Maria.\n11. \"Ensina-nos a orar\"; o amigo da meia-noite; ai dos fariseus.\n12. O rico dos celeiros; os corvos e os lírios; os servos que vigiam.\n13. A figueira sem fruto; a mulher encurvada; a porta estreita.\n14. O último lugar à mesa; a grande ceia e as desculpas; calcular o custo da torre.\n15. A ovelha, a moeda e o filho perdidos.\n16. O administrador infiel; o rico e Lázaro.\n17. Perdoar o irmão; os dez leprosos; os dias de Noé.\n18. A viúva e o juiz; o fariseu e o publicano; o cego de Jericó.\n19. Zaqueu na árvore; as dez minas; Jesus chora ao ver a cidade.\n20. Os lavradores da vinha; César; os saduceus e a ressurreição.\n21. As moedas da viúva pobre; os sinais.\n22. A Páscoa e a ceia; o suor como gotas de sangue; Pedro nega.\n23. Pilatos e Herodes; \"lembra-te de mim\"; José de Arimateia.\n24. O sepulcro vazio; o caminho de Emaús; Jesus sobe ao céu.\n\nJOÃO\n1. No princípio era a Palavra; o Cordeiro de Deus; Natanael debaixo da figueira.\n2. A água vira vinho em Caná; o chicote de cordas no templo.\n3. Nicodemos de noite; nascer de novo; Deus amou o mundo.\n4. A mulher samaritana no poço; o filho do oficial.\n5. O enfermo do tanque de Betesda, havia trinta e oito anos; o Pai e o Filho.\n6. Os cinco pães; anda sobre o mar; \"eu sou o pão da vida\".\n7. Na festa dos tabernáculos: se alguém tem sede, venha a mim.\n8. A mulher apanhada em adultério; a luz do mundo; a verdade vos libertará.\n9. O cego de nascença lava-se em Siloé.\n10. O bom pastor dá a vida pelas ovelhas.\n11. Lázaro sai do sepulcro; \"Jesus chorou\".\n12. Maria unge os pés de Jesus; os ramos; o grão de trigo que morre.\n13. Jesus lava os pés dos discípulos; o mandamento novo.\n14. \"Eu sou o caminho\"; não se perturbe o vosso coração; o Consolador.\n15. A videira e os ramos; já não vos chamo servos.\n16. O Espírito da verdade; a tristeza vira alegria; tende bom ânimo.\n17. A oração de Jesus pelos discípulos e pelos que vão crer.\n18. A prisão no jardim; Anás; Pedro nega; o meu reino não é deste mundo.\n19. A coroa de espinhos; \"eis aí tua mãe\"; \"está consumado\".\n20. Maria Madalena no jardim; Tomé: \"Senhor meu, e Deus meu\".\n21. Os cento e cinquenta e três peixes; \"tu me amas?\"",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Lucas 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Lucas 1",
+     "Lucas 2",
+     "Lucas 3",
+     "Lucas 4",
+     "Lucas 5",
+     "Lucas 6",
+     "Lucas 7",
+     "Lucas 8",
+     "Lucas 9",
+     "Lucas 10",
+     "Lucas 11",
+     "Lucas 12",
+     "Lucas 13",
+     "Lucas 14",
+     "Lucas 15",
+     "Lucas 16",
+     "Lucas 17",
+     "Lucas 18",
+     "Lucas 19",
+     "Lucas 20",
+     "Lucas 21",
+     "Lucas 22",
+     "Lucas 23",
+     "Lucas 24",
+     "João 1",
+     "João 2",
+     "João 3",
+     "João 4",
+     "João 5",
+     "João 6",
+     "João 7",
+     "João 8",
+     "João 9",
+     "João 10",
+     "João 11",
+     "João 12",
+     "João 13",
+     "João 14",
+     "João 15",
+     "João 16",
+     "João 17",
+     "João 18",
+     "João 19",
+     "João 20",
+     "João 21"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Mas o anjo lhe disse: “Zacarias, não temas, porque tua oração foi ouvida. E Isabel, tua esposa, dará à luz um filho, e tu lhe porás o nome de João.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 1"
+   }
+  },
+  {
+   "frase": "\"Semelhante é ao homem que construiu uma casa, cavou, abriu bem fundo, e pôs o fundamento sobre a rocha; e, vindo a enchente, a correnteza bateu com ímpeto naquela casa, e não a pôde abalar, porque estava fundada sobre a rocha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 6"
+   }
+  },
+  {
+   "frase": "\"E no último e grande dia da festa, Jesus se pôs em pé, e falou em alta voz, dizendo: “Se alguém tem sede, venha a mim, e beba.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 7"
+   }
+  },
+  {
+   "frase": "\"E isto vos será por sinal: achareis o menino envolto em panos, deitado numa manjedoura”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 2"
+   }
+  },
+  {
+   "frase": "\"Ele respondeu, e disse: “Aquele homem chamado Jesus fez lama, aplicou sobre meus olhos, e me disse: ‘Vai ao tanque de Siloé, e lava-te’. E eu fui, e lavei-me, e vi”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 9"
+   }
+  },
+  {
+   "frase": "\"No princípio era a Palavra, e a Palavra estava com Deus, e a Palavra era Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 1"
+   }
+  },
+  {
+   "frase": "\"Jesus respondeu: “Meu Reino não é deste mundo; se o meu reino fosse deste mundo, meus servos lutariam para que eu não fosse entregue aos judeus; mas agora o meu reino não é daqui”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 18"
+   }
+  },
+  {
+   "frase": "\"Já não vos chamo mais de servos; porque o servo não sabe o que o seu senhor faz; mas eu vos chamo de amigos, porque tudo quanto ouvi de meu Pai, eu vos tenho feito conhecer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 15"
+   }
+  },
+  {
+   "frase": "\"E os soldados, entrelaçando uma coroa de espinhos, puseram-na sobre a cabeça dele, e o vestiram com uma roupa púrpura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 19"
+   }
+  },
+  {
+   "frase": "\"E pondo-a no meio, disseram-lhe: “Mestre, esta mulher foi tomada no próprio ato, enquanto estava adulterando.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 8"
+   }
+  },
+  {
+   "frase": "\"E Herodes, com os seus soldados, desprezando-o, e escarnecendo dele, vestiu-o com uma roupa de luxo, e o enviou de volta a Pilatos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 23"
+   }
+  },
+  {
+   "frase": "\"Simão Pedro subiu, arrastou a rede para a terra, cheia de cento e cinquenta e três grandes peixes; e sendo tantos, a rede não se rompeu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 21"
+   }
+  },
+  {
+   "frase": "\"E quando Jesus chegou àquele lugar, olhando para cima, viu-o, e disse-lhe: “Zaqueu, apressa-te, e desce; porque hoje devo ficar na tua casa”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 19"
+   }
+  },
+  {
+   "frase": "\"E tendo feito um açoite com cordas, expulsou todos do Templo, assim como as ovelhas, e os bois; e espalhou o dinheiro dos cambistas, e virou as mesas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 2"
+   }
+  },
+  {
+   "frase": "\"dizendo: “Ah, o que nós temos contigo, Jesus Nazareno? Vieste para nos destruir? Sei quem tu és: o Santo de Deus”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 4"
+   }
+  },
+  {
+   "frase": "\"Maria Madalena foi, e anunciou aos discípulos que tinha visto o Senhor, e essas coisas ele lhe dissera.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 20"
+   }
+  },
+  {
+   "frase": "\"Eu sou o bom Pastor; o bom Pastor dá sua vida pelas ovelhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 10"
+   }
+  },
+  {
+   "frase": "\"E estando em extrema angústia, orava mais intensamente. E seu suor tornou-se como grandes gotas de sangue, que caíam no chão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 22"
+   }
+  },
+  {
+   "frase": "\"Quem de vós, tendo cem ovelhas, e perdendo uma delas, não deixa no deserto as noventa e nove, e vai em busca da perdida, até que a encontre?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 15"
+   }
+  },
+  {
+   "frase": "\"Então ele viu dois barcos junto à margem do lago, e os pescadores, havendo descido deles, estavam lavando as redes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 5"
+   }
+  },
+  {
+   "frase": "\"E estava ali um homem que havia trinta e oito anos que estava enfermo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 5"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que, estando ele orando num certo lugar, quando acabou, um dos seus discípulos lhe disse: “Senhor, ensina-nos a orar, como também João ensinou aos seus discípulos”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 11"
+   }
+  },
+  {
+   "frase": "\"Esforçai-vos para entrar pela porta estreita; porque eu vos digo, muitos procurarão entrar, e não poderão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 13"
+   }
+  },
+  {
+   "frase": "\"E começou a dizer ao povo esta parábola: “Um homem plantou uma vinha, e a arrendou a uns lavradores, e viajou para outro país por um longo tempo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 20"
+   }
+  },
+  {
+   "frase": "\"Mas quando fores convidado, vai, e assenta-te no último lugar; para que, quando vier o que te convidou, te diga: ‘Amigo, vem para um lugar superior’. Então tu terás honra diante dos que estiverem assentados à mesa contigo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 14"
+   }
+  },
+  {
+   "frase": "\"Então Jesus lhes disse claramente: “Lázaro está morto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 11"
+   }
+  },
+  {
+   "frase": "\"E ele, virando-se à mulher, disse a Simão: “Tu vês esta mulher? Entrei na tua casa, e tu não me deste água para os pés; mas esta molhou-me os pés com lágrimas, e os enxugou com os seus cabelos da cabeça.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 7"
+   }
+  },
+  {
+   "frase": "\"Um novo mandamento eu vos dou: que vós ameis uns aos outros; assim como eu vos amei, também vós ameis uns aos outros.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 13"
+   }
+  },
+  {
+   "frase": "\"Nicodemos lhe disse: “Como pode o homem nascer, sendo velho? Acaso pode voltar a entrar no ventre de sua mãe, e nascer?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 3"
+   }
+  },
+  {
+   "frase": "\"Assim também vós agora, na verdade, sentis tristeza; mas outra vez vos verei, e o vosso coração se alegrará, e ninguém tirará de vós a vossa alegria.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 16"
+   }
+  },
+  {
+   "frase": "\"Não se perturbe o vosso coração; crede em Deus, crede também em mim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 14"
+   }
+  },
+  {
+   "frase": "\"O fariseu, estando em pé, orava consigo desta maneira: ‘Ó Deus, graças te dou, porque não sou como os outros homens, ladrões, injustos e adúlteros; nem como este publicano.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 18"
+   }
+  },
+  {
+   "frase": "\"E viu também uma pobre viúva lançar ali duas pequenas moedas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 21"
+   }
+  },
+  {
+   "frase": "\"O oficial do rei lhe disse: “Senhor, desce, antes que meu filho morra”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 4"
+   }
+  },
+  {
+   "frase": "\"Em verdade, em verdade vos digo que, se o grão de trigo, caindo na terra, não morrer, ele fica só; porém, se morrer, dá muito fruto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 12"
+   }
+  },
+  {
+   "frase": "\"Considerai os corvos, que nem semeiam, nem colhem; não tem armazém, nem celeiro; e Deus os alimenta.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 12"
+   }
+  },
+  {
+   "frase": "\"Tenham cuidado por vós mesmos. E, se teu irmão pecar contra ti, repreende-o; e se ele se arrepender, perdoa-lhe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 17"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o administrador infiel?",
+   "gabarito": {
+    "capitulo": "Lucas 16"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a oração de Jesus pelos discípulos e pelos que vão crer. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "João 17"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a lista de famílias até Adão?",
+   "gabarito": {
+    "capitulo": "Lucas 3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as mulheres que ajudavam. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Lucas 8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o caminho de Emaús?",
+   "gabarito": {
+    "capitulo": "Lucas 24"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a verdade vos libertará. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "João 8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o cego de nascença lava-se em Siloé?",
+   "gabarito": {
+    "capitulo": "João 9"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o bom pastor dá a vida pelas ovelhas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "João 10"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o fariseu e o publicano?",
+   "gabarito": {
+    "capitulo": "Lucas 18"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Houve nos dias de Herodes, rei da Judeia, um sacerdote chamado Zacarias, da ordem de Abias; sua mulher era das filhas de Arão, e o seu nome era Isabel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 1"
+   }
+  },
+  {
+   "frase": "\"Mas a vós, que estais ouvindo, digo: amai vossos inimigos, fazei o bem aos que vos odeiam\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 6"
+   }
+  },
+  {
+   "frase": "\"E já estava próxima a festa dos judeus, a dos tabernáculos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 7"
+   }
+  },
+  {
+   "frase": "\"Então foram apressadamente, e acharam Maria, José, e o menino deitado na manjedoura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 2"
+   }
+  },
+  {
+   "frase": "\"E disse-lhe: “Vai, lava-te no tanque de Siloé” (que significa “Enviado”). Então ele foi, e lavou-se; e voltou vendo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 9"
+   }
+  },
+  {
+   "frase": "\"Natanael respondeu, e disse-lhe: “De onde tu me conheces?” Jesus respondeu, e disse-lhe: “Antes que Filipe te chamasse, estando tu debaixo da figueira, eu te vi”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 1"
+   }
+  },
+  {
+   "frase": "\"A serva porteira disse, pois, a Pedro: “Tu não és também um dos discípulos deste homem?” Ele disse: “Não sou”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 18"
+   }
+  },
+  {
+   "frase": "\"Eu sou a videira, vós os ramos; quem está em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 15"
+   }
+  },
+  {
+   "frase": "\"Jesus foi, pois, trazido para fora, levando a coroa de espinhos, e o vestido púrpura. E Pilatos lhes-disse: “Vede aqui o homem”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 19"
+   }
+  },
+  {
+   "frase": "\"E conhecereis a verdade, e a verdade vos libertará”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 8"
+   }
+  },
+  {
+   "frase": "\"E no mesmo dia Pilatos e Herodes se fizeram amigos, porque antes tinham inimizade um contra o outro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 23"
+   }
+  },
+  {
+   "frase": "\"E quando o mestre do banquete provou a água feita vinho (não sabendo de onde era, porém os serventes que haviam tirado a água sabiam), o mestre do banquete chamou o noivo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 2"
+   }
+  },
+  {
+   "frase": "\"E Jesus, respondendo, disse-lhe: “Dito está: Não tentarás ao Senhor teu Deus”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 4"
+   }
+  },
+  {
+   "frase": "\"E no primeiro dia da semana, Maria Madalena foi ao sepulcro de madrugada, sendo ainda escuro; e viu a pedra já tirada do sepulcro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 20"
+   }
+  },
+  {
+   "frase": "\"assim como o Pai me conhece, e eu conheço o Pai; e dou a minha vida pelas ovelhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 10"
+   }
+  },
+  {
+   "frase": "\"Semelhantemente também com o cálice, depois da ceia, disse: “Este cálice é o Novo Testamento em meu sangue, que é derramado por vós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 22"
+   }
+  },
+  {
+   "frase": "\"E, achando -a, chama as amigas e as vizinhas, dizendo: ‘Alegrai-vos comigo, porque já achei a moeda perdida!’.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 15"
+   }
+  },
+  {
+   "frase": "\"E, quando acabou de falar, disse a Simão: “Vai à água profunda, e lançai vossas redes para pescar”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 5"
+   }
+  },
+  {
+   "frase": "\"Pois um anjo descia de tempos em tempos ao tanque, e agitava a água; e o primeiro que descesse ali, depois do movimento da água, era curado de qualquer enfermidade que tivesse.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "João 5"
+   }
+  },
+  {
+   "frase": "\"Disse-lhes também: “Qual de vós que, tendo um amigo, se for procurá-lo à meia-noite, e lhe disser: ‘Amigo, empresta-me três pães\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 11"
+   }
+  },
+  {
+   "frase": "\"E ele dizia esta parábola: “Um homem tinha uma figueira plantada na sua vinha, e foi buscar nela algum fruto, e não achou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 13"
+   }
+  },
+  {
+   "frase": "\"E chegando-se alguns dos saduceus, que dizem não haver ressurreição, perguntaram-lhe\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Lucas 20"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os lavradores da vinha. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Lucas 20"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Maria Madalena no jardim?",
+   "gabarito": {
+    "capitulo": "João 20"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Jesus lê Isaías em Nazaré. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Lucas 4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o suor como gotas de sangue?",
+   "gabarito": {
+    "capitulo": "Lucas 22"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a prisão no jardim. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "João 18"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 548,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

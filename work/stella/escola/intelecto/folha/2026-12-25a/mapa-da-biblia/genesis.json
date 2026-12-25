@@ -1,0 +1,579 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Gênesis",
+ "livro": "O MAPA DA BÍBLIA: GÊNESIS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n1. Deus cria os céus e a terra em seis dias; faz homem e mulher à sua imagem.\n2. O descanso do sétimo dia; o jardim do Éden; a mulher feita da costela.\n3. A serpente, o fruto da árvore, a desobediência e a expulsão do jardim.\n4. Caim mata Abel; os descendentes de Caim; nasce Sete.\n5. A lista de Adão até Noé; Enoque andou com Deus; Matusalém.\n6. A maldade cresce na terra; Deus manda Noé fazer a arca.\n7. Noé entra na arca; quarenta dias de chuva; o dilúvio.\n8. As águas baixam; o corvo e a pomba; Noé sai e faz um altar.\n9. O pacto com Noé e o arco nas nuvens; Noé se embriaga.\n10. Os povos que vieram de Sem, Cam e Jafé; Ninrode, o caçador.\n11. A torre de Babel e as línguas confundidas; de Sem até Abrão.\n12. Deus chama Abrão e promete abençoar; no Egito, ele diz que Sarai é sua irmã.\n13. Abrão e Ló se separam; Ló escolhe a planície do Jordão, perto de Sodoma.\n14. Abrão resgata Ló da guerra dos reis; Melquisedeque o abençoa.\n15. Deus promete descendentes como as estrelas; Abrão crê.\n16. Agar foge para o deserto; o anjo a encontra; nasce Ismael.\n17. Abrão passa a se chamar Abraão; a circuncisão; Sara terá um filho.\n18. Os três visitantes; Sara ri; Abraão pede por Sodoma.\n19. Sodoma e Gomorra destruídas; a mulher de Ló vira estátua de sal.\n20. Abraão e Abimeleque, rei de Gerar: outra vez, \"é minha irmã\".\n21. Nasce Isaque; Agar e Ismael são mandados embora; o poço de Berseba.\n22. Abraão leva Isaque ao monte; o anjo o detém; o carneiro no lugar.\n23. Sara morre; Abraão compra a caverna de Macpela para sepultura.\n24. O servo de Abraão encontra Rebeca junto ao poço, para Isaque.\n25. Morre Abraão; nascem Esaú e Jacó; Esaú vende a primogenitura por um guisado.\n26. Isaque em Gerar; as brigas por causa dos poços.\n27. Jacó engana o pai, Isaque, e toma a bênção de Esaú.\n28. Jacó sonha com a escada que chega ao céu, em Betel.\n29. Jacó trabalha sete anos por Raquel e recebe Lia; trabalha mais sete.\n30. Os filhos de Jacó com Lia, Raquel e as servas; as ovelhas malhadas.\n31. Jacó foge de Labão; Raquel esconde os ídolos do pai.\n32. Jacó, com medo de Esaú, luta até o amanhecer e recebe o nome de Israel.\n33. Jacó e Esaú se abraçam e choram.\n34. O mal feito a Diná e a vingança de Simeão e Levi em Siquém.\n35. Jacó volta a Betel; Raquel morre no parto de Benjamim; morre Isaque.\n36. Os descendentes de Esaú, que é Edom.\n37. José, a túnica e os sonhos; os irmãos o vendem.\n38. Judá e Tamar, a nora viúva.\n39. José na casa de Potifar; a acusação falsa; o cárcere.\n40. Na prisão, José explica os sonhos do copeiro e do padeiro.\n41. Os sonhos do Faraó: vacas gordas e magras; José governa o Egito.\n42. Os irmãos vão ao Egito comprar trigo; Simeão fica preso.\n43. Os irmãos voltam com Benjamim; o jantar na casa de José.\n44. A taça de prata no saco de Benjamim; Judá se oferece no lugar dele.\n45. José chora e se dá a conhecer aos irmãos.\n46. Jacó desce ao Egito com toda a família, setenta pessoas.\n47. A família em Gósen; a fome, e o Faraó fica com as terras.\n48. Jacó, doente, abençoa Efraim e Manassés, com as mãos trocadas.\n49. As palavras de Jacó a cada um dos doze filhos; Jacó morre.\n50. O enterro de Jacó; José perdoa os irmãos: Deus encaminhou o mal para o bem.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": só o número do capítulo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40",
+     "41",
+     "42",
+     "43",
+     "44",
+     "45",
+     "46",
+     "47",
+     "48",
+     "49",
+     "50"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E a mulher respondeu à serpente: Do fruto das árvores do jardim podemos comer\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"Este foi vigoroso caçador diante do SENHOR; pelo qual se diz: Assim como Ninrode, vigoroso caçador diante do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "\"Disseram ademais a Faraó: Por morar nesta terra viemos; porque não há pasto para as ovelhas de teus servos, pois a fome é grave na terra de Canaã: portanto, te rogamos agora que habitem teus servos na terra de Gósen.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "47"
+   }
+  },
+  {
+   "frase": "\"E teve José um sonho e contou-o a seus irmãos; e eles vieram a odiar-lhe mais ainda.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "37"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR viu que a maldade dos seres humanos era muita na terra, e que todo desígnio dos pensamentos dos seus corações era só mau continuamente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "\"E concebeu outra vez Bila, a serva de Raquel, e deu à luz o segundo filho a Jacó.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "\"Então Ló escolheu para si toda a planície do Jordão: e partiu-se Ló ao Oriente, e separaram-se um do outro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que quando estava para entrar no Egito, disse a Sarai sua mulher: Eis que, agora conheço que és mulher bela à vista\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"E viu José a Benjamim com eles, e disse ao mordomo de sua casa: Mete em casa a esses homens, e degola um animal, e prepara-o; porque estes homens comerão comigo ao meio-dia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "43"
+   }
+  },
+  {
+   "frase": "\"No mesmo dia foi circuncidado Abraão e Ismael seu filho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "\"Então Israel estendeu sua mão direita, e a pôs sobre a cabeça de Efraim, que era o mais novo, e sua esquerda sobre a cabeça de Manassés, colocando assim suas mãos propositadamente, ainda que Manassés era o primogênito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "48"
+   }
+  },
+  {
+   "frase": "\"Para que me dê a caverna de Macpela, que tem na extremidade de sua propriedade: que por seu justo preço a dê a mim, para possessão de sepultura em meio de vós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "\"E desceram os dez irmãos de José a comprar trigo ao Egito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "42"
+   }
+  },
+  {
+   "frase": "\"Mas o SENHOR foi com José, e estendeu a ele sua misericórdia, e deu-lhe favor aos olhos do chefe da casa do cárcere.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "39"
+   }
+  },
+  {
+   "frase": "\"E deitou-se também com Raquel: e amou-a também mais que a Lia: e serviu a ele ainda outros sete anos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"E os filhos de José, que lhe nasceram no Egito, duas pessoas. Todas as almas da casa de Jacó, que entraram no Egito, foram setenta.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "46"
+   }
+  },
+  {
+   "frase": "\"Então a mulher de Ló olhou atrás, às costas dele, e se tornou estátua de sai.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"Rebeca também levantou seus olhos, e viu a Isaque, e desceu do camelo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"E Judá disse a Tamar sua nora: Fica-te viúva em casa de teu pai, até que cresça Selá meu filho; porque disse: Para que não aconteça que morra ele também como seus irmãos. E foi-se Tamar, e ficou em casa de seu pai.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "38"
+   }
+  },
+  {
+   "frase": "\"Por isto foi chamado o nome dela Babel, porque ali confundiu o SENHOR a língua de toda a terra, e desde ali os espalhou sobre a face de toda a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"E conheceu de novo Adão à sua mulher, a qual deu à luz um filho, e chamou seu nome Sete: Porque Deus (disse ela) me substituiu outra descendência em lugar de Abel, a quem matou Caim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"E disse Abraão de Sara sua mulher: É minha irmã. E Abimeleque, rei de Gerar, enviou e tomou a Sara.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"Não podia já José se conter diante de todos os que estavam ao seu lado, e clamou: Fazei sair de minha presença a todos. E não ficou ninguém com ele, ao dar-se a conhecer José a seus irmãos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "45"
+   }
+  },
+  {
+   "frase": "\"E os pastores de Gerar brigaram com os pastores de Isaque, dizendo: A água é nossa: por isso chamou o nome do poço Eseque, porque haviam brigado com ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Assim direis a José: Rogo-te que perdoes agora a maldade de teus irmãos e seu pecado, porque mal te trataram: portanto agora te rogamos que perdoes a maldade dos servos do Deus de teu pai. E José chorou enquanto falavam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "50"
+   }
+  },
+  {
+   "frase": "\"E o anjo do SENHOR a achou junto a uma fonte de água no deserto, junto à fonte que está no caminho de Sur.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "\"Então Jacó deu a Esaú pão e do guisado das lentilhas; e ele comeu e bebeu, e levantou-se, e foi-se. Assim menosprezou Esaú a primogenitura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "\"E disse Deus: Façamos ao ser humano à nossa imagem, conforme nossa semelhança; e domine sobre os peixes do mar, sobre as aves dos céus, sobre o gado, sobre toda a terra, e sobre todo animal que rasteja sobre a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "\"E Esaú correu a seu encontro, e abraçou-lhe, e lançou-se sobre seu pescoço, e o beijou; e choraram.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "33"
+   }
+  },
+  {
+   "frase": "\"E estas são as gerações de Esaú, o qual é Edom.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "36"
+   }
+  },
+  {
+   "frase": "\"Então o anjo do SENHOR lhe gritou do céu, e disse: Abraão, Abraão. E ele respondeu: Eis-me aqui.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"E tomou Raquel os ídolos, e os pôs em uma albarda de um camelo, e sentou-se sobre eles: e provou Labão toda a tenda e não os achou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "31"
+   }
+  },
+  {
+   "frase": "\"E as vacas magras e feias devoravam as sete primeiras vacas gordas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "41"
+   }
+  },
+  {
+   "frase": "\"E saía de Éden um rio para regar o jardim, e dali se repartia em quatro ramificações.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"e porás meu copo, o copo de prata, na boca do saco do mais novo, com o dinheiro de seu trigo. E ele fez como José dissera.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "44"
+   }
+  },
+  {
+   "frase": "\"E houve chuva sobre a terra quarenta dias e quarenta noites.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "\"E o levou para fora, e disse: “Olha agora aos céus, e conta as estrelas, se as podes contar.” E lhe disse: “Assim será a tua descendência.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"E ele disse: Veio teu irmão com engano, e tomou tua bênção.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "\"E sucedeu que ao terceiro dia, quando sentiam eles a maior dor, os dois filhos de Jacó, Simeão e Levi, irmãos de Diná, tomaram cada um sua espada, e vieram contra a cidade animosamente, e mataram a todo homem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "34"
+   }
+  },
+  {
+   "frase": "\"E ele lhe disse: Qual é teu nome? E ele respondeu: Jacó.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "32"
+   }
+  },
+  {
+   "frase": "\"E partiram de Betel, e havia ainda como alguma distância para chegar a Efrata, quando deu à luz Raquel, e houve trabalho em seu parto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "35"
+   }
+  },
+  {
+   "frase": "\"Enviou também de si à pomba, para ver se as águas se haviam retirado de sobre a face da terra\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "\"E os homens se levantaram dali, e olharam até Sodoma: e Abraão ia com eles acompanhando-os.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"E viveu Enoque sessenta e cinco anos, e gerou a Matusalém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"E ambos, o copeiro e o padeiro do rei do Egito, que estavam detidos na prisão, viram um sonho, cada um seu sonho em uma mesma noite, cada um conforme a declaração de seu sonho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "40"
+   }
+  },
+  {
+   "frase": "\"E estará o arco nas nuvens, e o verei para me lembrar do pacto perpétuo entre Deus e toda alma vivente, com toda carne que há sobre a terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Melquisedeque o abençoa?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as palavras de Jacó a cada um dos doze filhos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "49"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Abrão resgata Ló da guerra dos reis?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Jacó sonha com a escada que chega ao céu, em Betel. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Agar e Ismael são mandados embora?",
+   "gabarito": {
+    "capitulo": "21"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Jacó foge de Labão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "31"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Abrão passa a se chamar Abraão?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Deus manda Noé fazer a arca. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a maldade cresce na terra?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"mas do fruto da árvore que está no meio do jardim, Deus disse: Não comereis dele, nem o tocareis, para que não morrais.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"E não havia pão toda a terra, e a fome era muito grave; pelo que desfaleceu de fome a terra do Egito e a terra de Canaã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "47"
+   }
+  },
+  {
+   "frase": "\"E contou-o a seu pai e a seus irmãos: e seu pai lhe repreendeu, e disse-lhe: Que sonho é este que tiveste? Viremos eu e tua mãe, e teus irmãos, a nos inclinarmos a ti em terra?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "37"
+   }
+  },
+  {
+   "frase": "\"E sucedia que quantas vezes se aqueciam as fortes, Jacó punha as varas diante das ovelhas nos bebedouros, para que concebessem à vista das varas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "\"Abrão assentou na terra de Canaã, e Ló assentou nas cidades da planície, e foi pondo suas tendas até Sodoma.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"Mas o SENHOR feriu a Faraó e à sua casa com grandes pragas, por causa de Sarai mulher de Abrão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"E levantando ele seus olhos viu Benjamim seu irmão, filho de sua mãe, e disse: É este vosso irmão mais novo, de quem me falastes? E disse: Deus tenha misericórdia de ti, filho meu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "43"
+   }
+  },
+  {
+   "frase": "\"E respondeu Deus: Certamente Sara tua mulher te dará à luz um filho, e chamarás seu nome Isaque; e confirmarei meu pacto com ele por aliança perpétua para sua descendência depois dele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "\"E abençoou-os aquele dia, dizendo: Em ti Israel abençoará, dizendo: Deus faça de ti Deus como a Efraim e como a Manassés. E pôs a Efraim diante de Manassés.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "48"
+   }
+  },
+  {
+   "frase": "\"E depois disto sepultou Abraão a Sara, sua mulher, na caverna da propriedade de Macpela em frente de Manre, que é Hebrom na terra de Canaã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "\"Enviai um de vós, e traga a vosso irmão; e vós ficai presos, e vossas palavras serão provadas, se há verdade convosco: e se não, vive Faraó, que sois espias.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "42"
+   }
+  },
+  {
+   "frase": "\"E tomou seu senhor a José, e pôs-lhe na casa do cárcere, onde estavam os presos do rei, e esteve ali na casa do cárcere.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "39"
+   }
+  },
+  {
+   "frase": "\"E Jacó amou a Raquel, e disse: Eu te servirei sete anos por Raquel tua filha mais nova.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"Todas as pessoas que vieram com Jacó ao Egito, procedentes de seus lombos, sem as mulheres dos filhos de Jacó, todas as pessoas foram sessenta e seis.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "46"
+   }
+  },
+  {
+   "frase": "\"Então choveu o SENHOR sobre Sodoma e sobre Gomorra enxofre e fogo da parte do SENHOR desde os céus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"E trouxe-a Isaque à tenda de sua mãe Sara, e tomou a Rebeca por mulher; e amou-a: e consolou-se Isaque depois da morte de sua mãe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que ao fim de uns três meses foi dado aviso a Judá, dizendo: Tamar tua nora cometeu imoralidade sexual, e além disso está grávida das promiscuidades. E Judá disse: Tirai-a, e seja queimada.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "38"
+   }
+  },
+  {
+   "frase": "\"Agora, pois, desçamos, e confundamos ali suas línguas, para que ninguém entenda a fala de seu companheiro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR disse a Caim: Onde está teu irmão Abel? E ele respondeu: Não sei; sou eu guarda do meu irmão?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"E disse mais Abimeleque a Abraão: Que viste para que fizesses isto?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"E Isaque se foi dali; e assentou suas tendas no vale de Gerar, e habitou ali.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Então disse Esaú: Eis que vou morrer; para que, pois, me servirá a primogenitura?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: quarenta dias de chuva. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Jacó desce ao Egito com toda a família, setenta pessoas?",
+   "gabarito": {
+    "capitulo": "46"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Judá se oferece no lugar dele. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "44"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a serpente, o fruto da árvore, a desobediência e a expulsão do jardim?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Jacó trabalha sete anos por Raquel e recebe Lia. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 531,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

@@ -1,0 +1,585 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Juízes, Rute e 1 Samuel",
+ "livro": "O MAPA DA BÍBLIA: JUÍZES, RUTE E 1 SAMUEL\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nJUÍZES\n1. As tribos não expulsam todos os cananeus; Adoni-Bezeque.\n2. O anjo em Boquim; a geração que não conhecia o SENHOR; Deus levanta juízes.\n3. Otniel; Eúde, o canhoto, e o rei Eglom; Sangar.\n4. Débora e Baraque; Jael mata Sísera na tenda.\n5. O cântico de Débora.\n6. Deus chama Gideão; o altar de Baal derrubado; a lã e o orvalho.\n7. Os trezentos de Gideão, com trombetas, cântaros e tochas.\n8. Gideão persegue Zeba e Zalmuna; não quer ser rei; faz um éfode.\n9. Abimeleque mata os setenta irmãos; Jotão conta a história das árvores.\n10. Tola e Jair; o povo serve aos baalins e pede socorro.\n11. Jefté e o seu voto sem pensar.\n12. A briga com Efraim: quem não sabia dizer Chibolete.\n13. O anjo anuncia a Manoá e à mulher o nascimento de Sansão.\n14. O casamento de Sansão; o leão, o mel e o enigma.\n15. As raposas com fogo no rabo; a queixada de jumento.\n16. Dalila e o cabelo de Sansão; ele derruba as colunas e morre.\n17. Mica faz um ídolo e contrata um levita.\n18. A tribo de Dã leva o ídolo de Mica e toma Laís.\n19. O levita e o crime horrível de Gibeá.\n20. A guerra de Israel contra Benjamim.\n21. Esposas para os benjamitas que restaram.\n\nRUTE\n1. Noemi perde o marido e os filhos em Moabe; Rute não a deixa.\n2. Rute colhe espigas no campo de Boaz.\n3. Rute vai à eira, de noite, falar com Boaz.\n4. Boaz resgata a herança à porta da cidade e casa com Rute; nasce Obede.\n\n1 SAMUEL\n1. Ana chora e ora por um filho; nasce Samuel.\n2. O cântico de Ana; os filhos maus de Eli.\n3. Deus chama Samuel de noite.\n4. Os filisteus tomam a arca; Eli cai da cadeira e morre.\n5. A arca entre os filisteus; Dagom caído no chão.\n6. A arca volta num carro puxado por duas vacas.\n7. Samuel ora em Mispá; a pedra Ebenézer.\n8. O povo pede um rei como as outras nações.\n9. Saul procura as jumentas do pai e encontra Samuel.\n10. Samuel unge Saul, que se esconde entre a bagagem.\n11. Saul salva Jabes de Gileade dos amonitas.\n12. Samuel, velho, se despede: a quem tomei o boi?\n13. Saul não espera Samuel e oferece o holocausto.\n14. Jônatas e o escudeiro atacam os filisteus; o mel e o juramento de Saul.\n15. Saul poupa Agague; obedecer é melhor do que sacrificar.\n16. Samuel unge Davi, o menor dos filhos de Jessé; Davi toca harpa para Saul.\n17. Davi vence Golias com uma pedra.\n18. A amizade de Jônatas; o ciúme de Saul; Davi casa com Mical.\n19. Saul tenta matar Davi; Mical o desce pela janela.\n20. Jônatas avisa Davi com as flechas.\n21. Davi come o pão sagrado com Aimeleque; finge-se de louco em Gate.\n22. A caverna de Adulão; Doegue mata os sacerdotes.\n23. Davi livra Queila; Saul o persegue no deserto.\n24. Na caverna, Davi corta a ponta do manto de Saul e o poupa.\n25. Morre Samuel; Nabal, o grosseiro, e Abigail.\n26. Davi pega a lança e a botija de água de Saul, e o poupa outra vez.\n27. Davi mora com os filisteus, em Ziclague.\n28. Saul consulta a mulher de En-Dor.\n29. Os príncipes dos filisteus não deixam Davi ir à batalha.\n30. Ziclague queimada; Davi persegue os amalequitas e recupera tudo.\n31. Saul e os filhos morrem no monte Gilboa.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Juízes 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Juízes 1",
+     "Juízes 2",
+     "Juízes 3",
+     "Juízes 4",
+     "Juízes 5",
+     "Juízes 6",
+     "Juízes 7",
+     "Juízes 8",
+     "Juízes 9",
+     "Juízes 10",
+     "Juízes 11",
+     "Juízes 12",
+     "Juízes 13",
+     "Juízes 14",
+     "Juízes 15",
+     "Juízes 16",
+     "Juízes 17",
+     "Juízes 18",
+     "Juízes 19",
+     "Juízes 20",
+     "Juízes 21",
+     "Rute 1",
+     "Rute 2",
+     "Rute 3",
+     "Rute 4",
+     "1 Samuel 1",
+     "1 Samuel 2",
+     "1 Samuel 3",
+     "1 Samuel 4",
+     "1 Samuel 5",
+     "1 Samuel 6",
+     "1 Samuel 7",
+     "1 Samuel 8",
+     "1 Samuel 9",
+     "1 Samuel 10",
+     "1 Samuel 11",
+     "1 Samuel 12",
+     "1 Samuel 13",
+     "1 Samuel 14",
+     "1 Samuel 15",
+     "1 Samuel 16",
+     "1 Samuel 17",
+     "1 Samuel 18",
+     "1 Samuel 19",
+     "1 Samuel 20",
+     "1 Samuel 21",
+     "1 Samuel 22",
+     "1 Samuel 23",
+     "1 Samuel 24",
+     "1 Samuel 25",
+     "1 Samuel 26",
+     "1 Samuel 27",
+     "1 Samuel 28",
+     "1 Samuel 29",
+     "1 Samuel 30",
+     "1 Samuel 31"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E Davi pôs em seu coração estas palavras, e teve grande temor de Aquis rei de Gate.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 21"
+   }
+  },
+  {
+   "frase": "\"E tomou Jessé um asno carregado de pão, e uma vasilha de vinho e um cabrito, e enviou-o a Saul por meio de Davi seu filho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 16"
+   }
+  },
+  {
+   "frase": "\"E Boaz subiu à porta da cidade e sentou-se ali: e eis que passava aquele parente do qual havia Boaz falado, e disse-lhe: Ei, fulano, vem aqui e senta-te. E ele veio, e sentou-se.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Rute 4"
+   }
+  },
+  {
+   "frase": "\"Não é Boaz nosso parente, com cujas servas tu tens estado? Eis que ele aventa esta noite os grãos de cevada.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Rute 3"
+   }
+  },
+  {
+   "frase": "\"E subiu Naás amonita, e assentou acampamento contra Jabes de Gileade. E todos os de Jabes disseram a Naás: Faze aliança conosco, e te serviremos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 11"
+   }
+  },
+  {
+   "frase": "\"Não ponha agora meu senhor seu coração a aquele homem grosseiro, a Nabal; porque conforme seu nome, assim é. O se chama Nabal, e a loucura está com ele: mas eu tua serva não vi os criados de meu senhor, os quais tu enviaste.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 25"
+   }
+  },
+  {
+   "frase": "\"Então os príncipes dos filisteus se iraram contra ele, e disseram-lhe: Envia a este homem, que se volte ao lugar que lhe determinaste, e não venha conosco à batalha, não seja que na batalha se nos volte inimigo; pois com que coisa ele se reconciliaria com seu senhor, se não com as cabeças destes homens?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 29"
+   }
+  },
+  {
+   "frase": "\"Assim venceu Davi ao filisteu com funda e pedra; e feriu ao filisteu e o matou, sem ter Davi espada em sua mão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 17"
+   }
+  },
+  {
+   "frase": "\"Então lhe diziam: Agora, pois, dize, Chibolete. E ele dizia, Sibolete; porque não podia pronunciar daquela sorte. Então lhe lançavam mão, e lhe degolavam junto aos vaus do Jordão. E morreram então dos de Efraim quarenta e dois mil.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 12"
+   }
+  },
+  {
+   "frase": "\"E livrou Davi tudo o que os amalequitas haviam tomado: e também libertou Davi a suas duas mulheres.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 30"
+   }
+  },
+  {
+   "frase": "\"E ao sétimo dia, antes que o sol se pusesse, os da cidade lhe disseram: Que coisa mais doce que o mel? E que coisa mais forte que o leão? Se não arásseis com minha novilha, Nunca teríeis descoberto meu enigma.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 14"
+   }
+  },
+  {
+   "frase": "\"E aconteceu o dia seguinte, que vindo os filisteus a despojar os mortos, acharam a Saul e a seus três filhos estendidos no monte de Gilboa\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 31"
+   }
+  },
+  {
+   "frase": "\"Tomou logo Samuel uma pedra, e a pôs entre Mispá e Sem, e pôs-lhe por nome Ebenézer, dizendo: Até aqui nos ajudou o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 7"
+   }
+  },
+  {
+   "frase": "\"Perguntaram pois outra vez ao SENHOR, se havia ainda de vir ali aquele homem. E respondeu o SENHOR: Eis que ele está escondido entre a bagagem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 10"
+   }
+  },
+  {
+   "frase": "\"Então disse Saul: Trazei-me holocausto e sacrifícios pacíficos. E ofereceu o holocausto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 13"
+   }
+  },
+  {
+   "frase": "\"Então Saul disse a seus criados: Buscai-me uma mulher que tenha espírito de necromante, para que eu vá a ela, e por meio dela pergunte. E seus criados lhe responderam: Eis que há uma mulher em En-Dor que tem espírito de necromante.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 28"
+   }
+  },
+  {
+   "frase": "\"Então aqueles cinco homens que haviam ido a reconhecer a terra de Laís, disseram a seus irmãos: Não sabeis como em estas casas há éfode e ídolos, e imagem de escultura e de fundição? Olhai pois o que haveis de fazer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 18"
+   }
+  },
+  {
+   "frase": "\"E aquele dia ele chamou a Gideão Jerubaal; porque disse: Que Baal defenda sua própria causa contra o que derrubou seu altar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 6"
+   }
+  },
+  {
+   "frase": "\"E clamaram os filhos de Israel ao SENHOR; e o SENHOR lhes suscitou salvador, a Eúde, filho de Gera, benjamita, o qual era canhoto. E os filhos de Israel enviaram com ele um presente a Eglom rei de Moabe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 3"
+   }
+  },
+  {
+   "frase": "\"E disse Eli a Samuel: Vai, e deita-te: e se te chamar, dirás: Fala, SENHOR, que teu servo ouve. Assim se foi Samuel, e deitou-se em seu lugar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 3"
+   }
+  },
+  {
+   "frase": "\"Então Dalila disse a Sansão: Eis que tu me enganaste, e me disseste mentiras: revela-me pois agora, eu te rogo, como poderás ser acorrentado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 16"
+   }
+  },
+  {
+   "frase": "\"Então repartiu os trezentos homens em três esquadrões, e deu a cada um deles trombetas em suas mãos, e cântaros vazios, com tochas acesas dentro dos cântaros.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 7"
+   }
+  },
+  {
+   "frase": "\"E Jefté fez voto ao SENHOR, dizendo: Se entregares aos amonitas em minhas mãos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 11"
+   }
+  },
+  {
+   "frase": "\"E Mica lhe disse: De onde vens? E o levita lhe respondeu: Sou de Belém de Judá, e vou a viver de onde achar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 17"
+   }
+  },
+  {
+   "frase": "\"E fugindo Zeba e Zalmuna, ele os seguiu; e tomados os dois reis de Midiã, Zeba e Zalmuna, espantou a todo aquele exército.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 8"
+   }
+  },
+  {
+   "frase": "\"Então Saul disse a Mical: Por que me enganaste assim, e deixaste escapar a meu inimigo? E Mical respondeu a Saul: Porque ele me disse: Deixa-me ir; se não, eu te matarei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 19"
+   }
+  },
+  {
+   "frase": "\"em vez disso, Aser morou entre os cananeus que habitavam na terra; pois não os expulsou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 1"
+   }
+  },
+  {
+   "frase": "\"E voltou a gritar Jônatas atrás o jovem: Apressa-te, corre, não pares. E o jovem de Jônatas agarrou as flechas, e veio a seu senhor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 20"
+   }
+  },
+  {
+   "frase": "\"Foi, pois, e chegando, tirou espigas no campo atrás dos ceifeiros: e aconteceu porventura, que o terreno era de Boaz, o qual era da parentela de Elimeleque.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Rute 2"
+   }
+  },
+  {
+   "frase": "\"Então disse o rei a Doegue: Volta tu, e arremete contra os sacerdotes. E revolvendo-se Doegue edomita, arremeteu contra os sacerdotes, e matou naquele dia oitenta e cinco homens que vestiam éfode de linho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 22"
+   }
+  },
+  {
+   "frase": "\"O nome daquele homem era Elimeleque, e o de sua mulher Noemi; e os nomes de seus dois filhos eram Malom e Quiliom, efrateus de Belém de Judá. Chegaram, pois, aos campos de Moabe, e assentaram ali.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Rute 1"
+   }
+  },
+  {
+   "frase": "\"Fazei, pois, agora um carro novo, e tomai logo duas vacas que criem, às quais não haja sido posto jugo, e preparai as vacas ao carro, e fazei voltar de detrás delas seus bezerros a casa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 6"
+   }
+  },
+  {
+   "frase": "\"E Davi consultou ao SENHOR, dizendo: Irei a ferir a estes filisteus? E o SENHOR respondeu a Davi: Vai, fere aos filisteus, e livra a Queila.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 23"
+   }
+  },
+  {
+   "frase": "\"E Saul e o povo pouparam a Agague, e a o melhor das ovelhas, e ao gado maior, aos grossos e aos carneiros, e a todo o bom: que não o quiseram destruir: mas tudo o que era vil e fraco destruíram.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 15"
+   }
+  },
+  {
+   "frase": "\"E voltando-se a levantar de manhã o dia seguinte, eis que Dagom havia caído prostrado em terra diante da arca do SENHOR; e a cabeça de Dagom, e as duas palmas de suas mãos estavam cortadas sobre o umbral, havendo restado a Dagom o tronco somente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 5"
+   }
+  },
+  {
+   "frase": "\"E fugiu Jotão, e se escapou, e foi-se a Beer, e ali se esteve por causa de Abimeleque seu irmão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 9"
+   }
+  },
+  {
+   "frase": "\"E o anjo do SENHOR respondeu a Manoá: A mulher se guardará de todas as coisas que eu lhe disse\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 13"
+   }
+  },
+  {
+   "frase": "\"E seguindo Baraque a Sísera, Jael saiu a recebê-lo, e disse-lhe: Vem, e te mostrarei ao homem que tu buscas. E ele entrou de onde ela estava, e eis que Sísera jazia morto com a estaca pela têmpora.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 4"
+   }
+  },
+  {
+   "frase": "\"E morreram de Benjamim dezoito mil homens, todos eles homens de guerra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 20"
+   }
+  },
+  {
+   "frase": "\"E um dia aconteceu, que Jônatas filho de Saul disse a seu criado que lhe trazia as armas: Vem, e passemos à guarnição dos filisteus, que está a aquele lado. E não o fez saber a seu pai.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 14"
+   }
+  },
+  {
+   "frase": "\"E toda aquela geração foi também recolhida com seus pais. E levantou-se depois dela outra geração, que não conhecia o SENHOR, nem a obra que ele havia feito por Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 2"
+   }
+  },
+  {
+   "frase": "\"E assim que ele acabou de falar com Saul, a alma de Jônatas se apegou à de Davi, e Jônatas o amou como à sua alma.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 18"
+   }
+  },
+  {
+   "frase": "\"Isto que fizeste não está bem. Vive o SENHOR, que sois dignos de morte, que não guardastes a vosso senhor, ao ungido do SENHOR. Olha, pois, agora onde está a lança do rei, e a botija da água que estava à sua cabeceira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 26"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que quando ele fez menção da arca de Deus, Eli caiu até atrás da cadeira ao lado da porta, e o seu pescoço se quebrou, e ele morreu; porque era homem velho e pesado. E havia julgado a Israel quarenta anos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 4"
+   }
+  },
+  {
+   "frase": "\"Então os anciãos da congregação disseram: “Que faremos quanto a mulheres para os que restaram? Porque as mulheres de Benjamim foram exterminadas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 21"
+   }
+  },
+  {
+   "frase": "\"Depois do qual o coração de Davi lhe golpeava, porque havia cortado a beira do manto de Saul.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Samuel, velho, se despede: a quem tomei o boi??",
+   "gabarito": {
+    "capitulo": "1 Samuel 12"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o levita e o crime horrível de Gibeá. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Juízes 19"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as raposas com fogo no rabo?",
+   "gabarito": {
+    "capitulo": "Juízes 15"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Saul procura as jumentas do pai e encontra Samuel. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Samuel 9"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Davi mora com os filisteus, em Ziclague?",
+   "gabarito": {
+    "capitulo": "1 Samuel 27"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o cântico de Débora. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Juízes 5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os filhos maus de Eli?",
+   "gabarito": {
+    "capitulo": "1 Samuel 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a queixada de jumento. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Juízes 15"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o povo serve aos baalins e pede socorro?",
+   "gabarito": {
+    "capitulo": "Juízes 10"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"E veio Davi a Nobe, a Aimeleque sacerdote: e surpreendeu-se Aimeleque de seu encontro, e disse-lhe: Como tu somente, e ninguém contigo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 21"
+   }
+  },
+  {
+   "frase": "\"E Saul enviou mensageiros a Jessé, dizendo: Envia-me a Davi teu filho, o que está com as ovelhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 16"
+   }
+  },
+  {
+   "frase": "\"E que também tomo por minha mulher a Rute moabita, mulher de Malom, para suscitar o nome do defunto sobre sua herança, para que o nome do morto não se apague dentre seus irmãos e da porta de seu lugar. Vós sois hoje testemunhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Rute 4"
+   }
+  },
+  {
+   "frase": "\"E responderam aos mensageiros que haviam vindo: Assim direis aos de Jabes de Gileade: Amanhã em aquecendo o sol, tereis salvamento. E vieram os mensageiros, e declararam-no aos de Jabes, os quais se alegraram.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 11"
+   }
+  },
+  {
+   "frase": "\"E Abigail se veio a Nabal, e eis que ele tinha banquete em sua casa como banquete de rei: e o coração de Nabal estava alegre nele, e estava muito embriagado; pelo que ela não lhe declarou pouco nem muito, até que veio o dia seguinte.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 25"
+   }
+  },
+  {
+   "frase": "\"E Aquis respondeu a Davi, e disse: Eu sei que tu és bom em meus olhos, como um anjo de Deus; mas os príncipes dos filisteus disseram: Não venha conosco à batalha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 29"
+   }
+  },
+  {
+   "frase": "\"Então falou Davi aos que junto a ele estavam, dizendo: Que farão ao homem que vencer a este filisteu, e tirar a humilhação de Israel? Porque quem é este filisteu incircunciso, para que provoque aos esquadrões do Deus vivente?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 17"
+   }
+  },
+  {
+   "frase": "\"E disse-lhe Davi: De quem és tu? E de onde és? E respondeu o jovem egípcio: Eu sou servo de um amalequita, e deixou-me meu amo hoje há três dias, porque estava enfermo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 30"
+   }
+  },
+  {
+   "frase": "\"Aos quais Sansão disse: Eu vos proporei agora um enigma, o qual se nos sete dias do banquete vós me declarardes e descobrirdes, eu vos darei trinta sábanas e trinta mudas de vestidos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 14"
+   }
+  },
+  {
+   "frase": "\"Então os filisteus lutaram com Israel, e os de Israel fugiram diante dos filisteus, e caíram mortos no monte de Gilboa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 31"
+   }
+  },
+  {
+   "frase": "\"E Samuel disse: Juntai a todo Israel em Mispá, e eu orarei por vós ao SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 7"
+   }
+  },
+  {
+   "frase": "\"E quando ele acabava de fazer o holocausto, eis que Samuel que vinha; e Saul lhe saiu a receber para saudar-lhe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 13"
+   }
+  },
+  {
+   "frase": "\"E consultou Saul ao SENHOR; mas o SENHOR não lhe respondeu, nem por sonhos, nem por Urim, nem por profetas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 28"
+   }
+  },
+  {
+   "frase": "\"E eles levando as coisas que havia feito Mica, juntamente com o sacerdote que tinha, chegaram a Laís, ao povo tranquilo e seguro; e meteram-nos à espada, e abrasaram a cidade com fogo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 18"
+   }
+  },
+  {
+   "frase": "\"Tira fora teu filho para que morra, porquanto derrubou o altar de Baal e cortou o bosque que junto a ele estava.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 6"
+   }
+  },
+  {
+   "frase": "\"E Dalila tomou cordas novas, e atou-lhe com elas, e disse-lhe: Sansão, os filisteus sobre ti! E os espias estavam em uma câmara. Mas ele as rompeu de seus braços como um fio.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 16"
+   }
+  },
+  {
+   "frase": "\"E os três esquadrões tocaram as trombetas, quebraram os cântaros, e tomaram nas mãos esquerdas as tochas, e nas direitas, as trombetas que tocavam, e gritaram: “A espada do SENHOR e de Gideão!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 7"
+   }
+  },
+  {
+   "frase": "\"Então Mica lhe disse: Fica-te em minha casa, e me serás em lugar de pai e sacerdote; e eu te darei dez siclos de prata por ano, e o ordinário de vestimentas, e tua comida. E o levita ficou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 17"
+   }
+  },
+  {
+   "frase": "\"E entrando aos de Sucote, disse: Eis aqui a Zeba e a Zalmuna, sobre os quais me escarnecestes, dizendo: Está já a mão de Zeba e de Zalmuna em tua mão, para que demos nós pão a teus homens cansados?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 8"
+   }
+  },
+  {
+   "frase": "\"E baixou Mical a Davi por uma janela; e ele se foi, e fugiu, e escapou-se.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 19"
+   }
+  },
+  {
+   "frase": "\"Tampouco Manassés expulsou os de Bete-Seã, nem aos de suas aldeias, nem aos de Taanaque e suas aldeias, nem os de Dor e suas aldeias, nem os habitantes de Ibleão e suas aldeias, nem aos que habitavam em Megido e em suas aldeias; mas os cananeus quiseram habitar nessa terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Juízes 1"
+   }
+  },
+  {
+   "frase": "\"E chegando o jovem onde estava a flecha que Jônatas havia atirado, Jônatas deu vozes atrás o jovem, dizendo: Não está a flecha mais além de ti?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Samuel 20"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Ana chora e ora por um filho. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Samuel 1"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o povo pede um rei como as outras nações?",
+   "gabarito": {
+    "capitulo": "1 Samuel 8"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o casamento de Sansão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Juízes 14"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os príncipes dos filisteus não deixam Davi ir à batalha?",
+   "gabarito": {
+    "capitulo": "1 Samuel 29"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a briga com Efraim: quem não sabia dizer Chibolete. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Juízes 12"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 535,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

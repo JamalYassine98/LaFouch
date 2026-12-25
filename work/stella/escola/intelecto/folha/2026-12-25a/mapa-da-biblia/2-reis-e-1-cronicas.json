@@ -1,0 +1,571 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de 2 Reis e 1 Crônicas",
+ "livro": "O MAPA DA BÍBLIA: 2 REIS E 1 CRÔNICAS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\n2 REIS\n1. Acazias consulta Baal-Zebube; Elias e o fogo do céu.\n2. Elias sobe num redemoinho; Eliseu recebe o manto.\n3. A guerra contra Moabe; o vale cheio de água.\n4. O azeite da viúva; o filho da sunamita volta a viver; a panela com veneno.\n5. Naamã se lava no Jordão; a cobiça de Geazi.\n6. O machado que flutuou; os carros de fogo; a fome em Samaria.\n7. Os quatro leprosos acham o acampamento vazio.\n8. A sunamita recebe de volta as terras; Hazael; Jeorão e Acazias.\n9. Jeú é ungido; a morte de Jorão e de Jezabel.\n10. Jeú acaba com a casa de Acabe e com os servos de Baal.\n11. Atalia toma o trono; o menino Joás é escondido e coroado.\n12. Joás conserta o templo com o dinheiro da arca das ofertas.\n13. Jeoacaz e Joás, reis de Israel; a morte de Eliseu.\n14. Amazias em Judá; Jeroboão, filho de Joás, em Israel.\n15. Azarias leproso; muitos reis curtos em Israel; Tiglate-Pileser.\n16. Acaz pede ajuda à Assíria e copia o altar de Damasco.\n17. Samaria cai e Israel é levado para a Assíria; os povos trazidos no lugar.\n18. Ezequias confia em Deus; Senaqueribe e as ameaças de Rabsaqué.\n19. Ezequias ora com a carta aberta; Isaías responde; o anjo fere os assírios.\n20. Ezequias doente ganha quinze anos; os enviados da Babilônia.\n21. Manassés, que encheu Jerusalém de sangue inocente; Amom.\n22. No tempo de Josias, acham o livro da lei; a profetisa Hulda.\n23. A reforma e a Páscoa de Josias; morre em Megido.\n24. Nabucodonosor leva Joaquim e os primeiros cativos.\n25. Jerusalém é tomada e o templo queimado; Joaquim é tratado bem no fim.\n\n1 CRÔNICAS\n1. As famílias desde Adão até Abraão e Esaú.\n2. Os doze filhos de Israel; a família de Judá até Davi.\n3. Os filhos de Davi e os reis de Judá.\n4. Mais famílias de Judá; a oração de Jabez; os filhos de Simeão.\n5. As famílias de Rúben, Gade e meia tribo de Manassés, levadas pela Assíria.\n6. Os filhos de Levi; os cantores; as cidades dos levitas.\n7. As famílias de Issacar, Benjamim, Naftali, Manassés, Efraim e Aser.\n8. As famílias de Benjamim, até Saul e Jônatas.\n9. Quem morou em Jerusalém depois do cativeiro: sacerdotes, porteiros e cantores.\n10. A morte de Saul e dos filhos no monte Gilboa.\n11. Davi é ungido rei e toma Jerusalém; os seus valentes.\n12. Os guerreiros que vieram a Davi em Ziclague e em Hebrom.\n13. A arca no carro novo; Uzá morre; a casa de Obede-Edom.\n14. Os filhos de Davi em Jerusalém; duas vitórias sobre os filisteus.\n15. Os levitas levam a arca nos ombros, com cânticos.\n16. A arca na tenda; o salmo de gratidão que Davi entrega a Asafe.\n17. Davi quer construir uma casa para Deus; Natã traz a promessa.\n18. As vitórias de Davi e os seus oficiais.\n19. Hanum corta a roupa dos enviados de Davi; a guerra com os amonitas.\n20. A coroa do rei de Rabá; os gigantes filisteus.\n21. Davi manda contar o povo; o anjo com a espada; a eira de Ornã.\n22. Davi junta pedras, ferro e cedro para o templo e aconselha Salomão.\n23. A contagem dos levitas e o trabalho deles.\n24. Os vinte e quatro grupos de sacerdotes, por sorteio.\n25. Os músicos: os filhos de Asafe, Hemã e Jedutum.\n26. Os porteiros e os que cuidavam dos tesouros.\n27. Os chefes de cada mês e de cada tribo; os administradores do rei.\n28. Davi entrega a Salomão o desenho do templo: \"esforça-te\".\n29. As ofertas de boa vontade e a oração de Davi; Salomão rei; morre Davi.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"2 Reis 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "2 Reis 1",
+     "2 Reis 2",
+     "2 Reis 3",
+     "2 Reis 4",
+     "2 Reis 5",
+     "2 Reis 6",
+     "2 Reis 7",
+     "2 Reis 8",
+     "2 Reis 9",
+     "2 Reis 10",
+     "2 Reis 11",
+     "2 Reis 12",
+     "2 Reis 13",
+     "2 Reis 14",
+     "2 Reis 15",
+     "2 Reis 16",
+     "2 Reis 17",
+     "2 Reis 18",
+     "2 Reis 19",
+     "2 Reis 20",
+     "2 Reis 21",
+     "2 Reis 22",
+     "2 Reis 23",
+     "2 Reis 24",
+     "2 Reis 25",
+     "1 Crônicas 1",
+     "1 Crônicas 2",
+     "1 Crônicas 3",
+     "1 Crônicas 4",
+     "1 Crônicas 5",
+     "1 Crônicas 6",
+     "1 Crônicas 7",
+     "1 Crônicas 8",
+     "1 Crônicas 9",
+     "1 Crônicas 10",
+     "1 Crônicas 11",
+     "1 Crônicas 12",
+     "1 Crônicas 13",
+     "1 Crônicas 14",
+     "1 Crônicas 15",
+     "1 Crônicas 16",
+     "1 Crônicas 17",
+     "1 Crônicas 18",
+     "1 Crônicas 19",
+     "1 Crônicas 20",
+     "1 Crônicas 21",
+     "1 Crônicas 22",
+     "1 Crônicas 23",
+     "1 Crônicas 24",
+     "1 Crônicas 25",
+     "1 Crônicas 26",
+     "1 Crônicas 27",
+     "1 Crônicas 28",
+     "1 Crônicas 29"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E queimou a casa do SENHOR, e a casa do rei, e todas as casas de Jerusalém; e todas as casas dos príncipes queimou a fogo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 25"
+   }
+  },
+  {
+   "frase": "\"E Davi teve mais esposas em Jerusalém, e Davi ainda gerou filhos e filhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 14"
+   }
+  },
+  {
+   "frase": "\"No nono ano de Oseias, o rei da Assíria tomou a Samaria, e transportou a Israel a Assíria, e os pôs em Hala, e em Habor, junto ao rio de Gozã, e nas cidades dos medos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 17"
+   }
+  },
+  {
+   "frase": "\"E disse-lhes Rabsaqué: Dizei agora a Ezequias: Assim diz o grande rei da Assíria: Que confiança é esta em que tu estás?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 18"
+   }
+  },
+  {
+   "frase": "\"E os sacerdotes consentiram em não tomar mais dinheiro do povo, nem ter cargo de reparar as aberturas do templo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 12"
+   }
+  },
+  {
+   "frase": "\"Todas estas coisas, disse Davi, se me representaram pela mão do SENHOR que me fez entender todas as obras do desenho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 28"
+   }
+  },
+  {
+   "frase": "\"Os demais dos feitos de Jeoacaz, e tudo o que fez, e suas valentias, não estão escritos no livro das crônicas dos reis de Israel?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 13"
+   }
+  },
+  {
+   "frase": "\"E Isaías lhes respondeu: Assim direis a vosso senhor: Assim disse o SENHOR; Não temas pelas palavras que ouviste, com as quais me blasfemaram os servos do rei da Assíria.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 19"
+   }
+  },
+  {
+   "frase": "\"Os filhos de Rúben, e de Gade, e da meia tribo de Manassés, homens guerreiros, homens que traziam escudo e espada, que entesavam arco, e habilidosos em guerra, havia quarenta e quatro mil setecentos e sessenta capazes de ir para a batalha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 5"
+   }
+  },
+  {
+   "frase": "\"E de Dã, Azarel filho de Jeroão. Estes foram os chefes das tribos de Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 27"
+   }
+  },
+  {
+   "frase": "\"Quando Davi viu que o SENHOR lhe atendera na eira de Ornã, o jebuseu, sacrificou ali.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 21"
+   }
+  },
+  {
+   "frase": "\"Foram contados os levitas de trinta anos acima; e foi o número deles por suas cabeças, contados um a um, trinta e oito mil.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 23"
+   }
+  },
+  {
+   "frase": "\"E seus irmãos em todas as famílias de Issacar, todos contados por suas genealogias, foram oitenta e sete mil guerreiros valentes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 7"
+   }
+  },
+  {
+   "frase": "\"Então disse ao que tinha o cargo das vestiduras: Tira vestiduras para todos os servos de Baal. E ele lhes tirou vestimentas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 10"
+   }
+  },
+  {
+   "frase": "\"E Acazias caiu pela sacada de uma sala da casa que tinha em Samaria; e estando enfermo enviou mensageiros, e disse-lhes: Ide, e consultai a Baal-Zebube deus de Ecrom, se sararei desta minha enfermidade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 1"
+   }
+  },
+  {
+   "frase": "\"E morreu em boa velhice, cheio de dias, de riquezas, e de glória: e reinou em seu lugar Salomão seu filho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 29"
+   }
+  },
+  {
+   "frase": "\"Então foi Hilquias o sacerdote, e Aicã e Acbor e Safã e Asaías, a Hulda profetisa, mulher de Salum filho de Ticvá filho de Harás, guarda das vestiduras, a qual morava em Jerusalém na segunda parte da cidade, e falaram com ela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 22"
+   }
+  },
+  {
+   "frase": "\"O ano quinze de Amazias filho de Joás rei de Judá, começou a reinar Jeroboão filho de Joás sobre Israel em Samaria; e reinou quarenta e um anos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 14"
+   }
+  },
+  {
+   "frase": "\"Depois de isto aconteceu que se levantou guerra em Gezer com os filisteus; e feriu Sibecai Husatita a Sipai, da linhagem dos gigantes; e foram humilhados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 20"
+   }
+  },
+  {
+   "frase": "\"E Abraão gerou a Isaque: e os filhos de Isaque foram Esaú e Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 1"
+   }
+  },
+  {
+   "frase": "\"E Ner gerou a Quis; Quis gerou a Saul, e Saul gerou a Jônatas, Malquisua, Abinadabe, e a Esbaal.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 8"
+   }
+  },
+  {
+   "frase": "\"e Benaia, filho de Joiada, era sobre os quereteus e peleteus; e os filhos de Davi eram os oficiais mais próximos do rei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 18"
+   }
+  },
+  {
+   "frase": "\"Além disso, derramou Manassés muito sangue inocente em grande maneira, até encher a Jerusalém de extremidade a extremidade; além de seu pecado com que fez pecar a Judá, para que fizesse o que era mau aos olhos do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 21"
+   }
+  },
+  {
+   "frase": "\"E tomando o manto de Elias que se lhe havia caído, feriu as águas, e disse: Onde está o SENHOR, o Deus de Elias? E assim que houve do mesmo modo ferido as águas, apartaram-se a um e a outro lado, e passou Eliseu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 2"
+   }
+  },
+  {
+   "frase": "\"Estes, pois, foram os que vieram a Davi a Ziclague, enquanto ele ainda estava escondido por causa de Saul filho de Quis; e eles estiveram entre os guerreiros que o ajudaram na guerra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 12"
+   }
+  },
+  {
+   "frase": "\"Naquele tempo Berodaque-Baladã, filho de Baladã, rei da Babilônia, enviou cartas e um presente a Ezequias, porque havia ouvido que Ezequias havia estado doente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 20"
+   }
+  },
+  {
+   "frase": "\"E no dia seguinte, quando os Filisteus vieram para despojar os mortos, acharam Saul e seus filhos estendidos no monte de Gilboa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 10"
+   }
+  },
+  {
+   "frase": "\"E em vendo Jorão a Jeú, disse: Há paz, Jeú? E ele respondeu: Que paz, com as fornicações de Jezabel tua mãe, e suas muitas feitiçarias?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 9"
+   }
+  },
+  {
+   "frase": "\"Eis aqui, eu em minha estreiteza preveni para a casa do SENHOR cem mil talentos de ouro, e um milhar de milhares de talentos de prata: não tem peso o metal nem o ferro, porque é muito. Assim aprontei madeira e pedra, a o qual tu acrescentarás.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 22"
+   }
+  },
+  {
+   "frase": "\"Assim a arca de Deus ficou na casa de Obede-Edom, em sua casa, por três meses; e o SENHOR abençoou a casa de Obede-Edom, e tudo quanto ele tinha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 13"
+   }
+  },
+  {
+   "frase": "\"Trouxeram, pois, a arca de Deus, e a puseram no meio da tenda que Davi havia lhe armado; e apresentaram holocaustos e sacrifícios de gratidão diante de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 16"
+   }
+  },
+  {
+   "frase": "\"E houve grande fome em Samaria, tendo eles cerco sobre ela; tanto, que a cabeça de um asno era vendida por oitenta peças de prata, e a quarta parte de uma porção de esterco de pombas por cinco peças de prata.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 6"
+   }
+  },
+  {
+   "frase": "\"Porque o SENHOR disse assim: Não vereis vento, nem vereis chuva, e este vale será cheio de água, e bebereis vós, e vossos animais, e vossos gados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 3"
+   }
+  },
+  {
+   "frase": "\"E foi o rei Acaz a encontrar a Tiglate-Pileser rei da Assíria em Damasco; e visto que havia o rei Acaz o altar que estava em Damasco, enviou a Urias sacerdote o desenho e a descrição do altar, conforme a toda sua feitura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 16"
+   }
+  },
+  {
+   "frase": "\"E os filhos dos levitas trouxeram a arca de Deus com as barras sobre seus ombros, assim como Moisés tinha mandado conforme a palavra do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 15"
+   }
+  },
+  {
+   "frase": "\"E todos estes estavam sob a direção de seu pai na música, na casa do SENHOR, com címbalos, saltérios e harpas, para o ministério do templo de Deus, por disposição do rei acerca de Asafe, de Jedutum, e de Hemã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 25"
+   }
+  },
+  {
+   "frase": "\"E os filhos de Simeão foram: Amnom, Rina, Ben-Hanã, e Tilom. E os filhos de Isi foram: Zoete, e Ben-Zoete.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 4"
+   }
+  },
+  {
+   "frase": "\"E o rei Jorão se voltou a Jezreel, para curar-se das feridas que os sírios lhe fizeram diante de Ramote, quando lutou contra Hazael rei da Síria. E desceu Acazias filho de Jeorão rei de Judá, para visitar Jorão filho de Acabe em Jezreel, porque estava enfermo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 8"
+   }
+  },
+  {
+   "frase": "\"E Natã disse a Davi: Faze tudo o que está em teu coração, porque Deus é contigo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 17"
+   }
+  },
+  {
+   "frase": "\"E Geazi seguiu Naamã; e quando Naamã viu que vinha correndo atrás dele, desceu do carro para encontrá-lo, e disse: “Vai bem?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 5"
+   }
+  },
+  {
+   "frase": "\"Veio ela logo, e contou-o ao homem de Deus, o qual disse: Vai, e vende o azeite, e paga a teus credores; e tu e teus filhos vivei do que restar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 4"
+   }
+  },
+  {
+   "frase": "\"Assim os filhos de Israel deram aos Levitas estas cidades com seus campos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 6"
+   }
+  },
+  {
+   "frase": "\"E esteve com ela escondido na casa do SENHOR durante seis anos; e Atalia foi rainha sobre aquela terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 11"
+   }
+  },
+  {
+   "frase": "\"Em aqueles dias Faraó Neco rei do Egito subiu contra o rei da Assíria ao rio Eufrates, e saiu contra ele o rei Josias; mas aquele assim que lhe viu, o matou em Megido.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 23"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os porteiros e os que cuidavam dos tesouros?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 26"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os vinte e quatro grupos de sacerdotes, por sorteio. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a guerra com os amonitas?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 19"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Quem morou em Jerusalém depois do cativeiro: sacerdotes, porteiros e cantores. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 9"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os quatro leprosos acham o acampamento vazio?",
+   "gabarito": {
+    "capitulo": "2 Reis 7"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Nabucodonosor leva Joaquim e os primeiros cativos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Reis 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os doze filhos de Israel?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Davi é ungido rei e toma Jerusalém. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 11"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: muitos reis curtos em Israel?",
+   "gabarito": {
+    "capitulo": "2 Reis 15"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Então disseram eles ao rei da Assíria: As nações que tu transportaste e puseste nas cidades de Samaria, não sabem a costume do Deus daquela terra, e ele lançou leões neles, e eis que os matam, porque não sabem a costume do Deus da terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 17"
+   }
+  },
+  {
+   "frase": "\"E se me dizeis: Nós confiamos no SENHOR nosso Deus: não é aquele cujos altos e altares tirou Ezequias, e disse a Judá e a Jerusalém: Diante deste altar adorareis em Jerusalém?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 18"
+   }
+  },
+  {
+   "frase": "\"E quando viam que havia muito dinheiro no arca, vinha o notário do rei e o grande sacerdote, e contavam o dinheiro que achavam no templo do SENHOR, e guardavam-no.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 12"
+   }
+  },
+  {
+   "frase": "\"Disse mais Davi a Salomão seu filho: Anima-te e esforça-te, e efetua-o; não temas, nem desmaies, porque o Deus o SENHOR, meu Deus, será contigo: ele não te deixará, nem te desamparará, até que acabes toda a obra para o serviço da casa do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 28"
+   }
+  },
+  {
+   "frase": "\"E descansou Jeoacaz com seus pais, e sepultaram-no em Samaria: e reinou em seu lugar Joás seu filho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 13"
+   }
+  },
+  {
+   "frase": "\"E tomou Ezequias as cartas da mão dos embaixadores; e depois que as leu, subiu à casa do SENHOR, e estendeu-as Ezequias diante do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 19"
+   }
+  },
+  {
+   "frase": "\"Por isso o Deus de Israel despertou ao espírito de Pul, rei da Assíria, e ao espírito de Tiglate-Pilneser, rei da Assíria, o qual levou presos os rubenitas, os gaditas e à meia tribo de Manassés, e os trouxe até Hala, Habor, Hara, e ao rio Gozã, até hoje.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 5"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR enviou um anjo a Jerusalém para a destruir; mas enquanto ele a destruía, o SENHOR olhou, e se arrependeu daquela calamidade, e disse ao anjo destruidor: Basta, que a tua mão pare. E o anjo do SENHOR estava junto à eira de Ornã, o jebuseu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 21"
+   }
+  },
+  {
+   "frase": "\"Todos estes foram filhos de Aser, cabeças de famílias paternas, escolhidos guerreiros valentes, chefes de príncipes; e foram contados em suas genealogias no exército para a guerra, em número de vinte e seis mil homens.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 7"
+   }
+  },
+  {
+   "frase": "\"E juntou Jeú todo o povo, e disse-lhes: Acabe serviu pouco a Baal; mas Jeú o servirá muito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 10"
+   }
+  },
+  {
+   "frase": "\"E respondeu-lhe Elias, e disse: Se eu sou homem de Deus, desça fogo do céu, e consuma-te com teus cinquenta. E desceu fogo do céu, que o consumiu a ele e a seus cinquenta.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 1"
+   }
+  },
+  {
+   "frase": "\"E Joás rei de Israel enviou a Amazias rei de Judá esta resposta: O cardo que está no Líbano enviou a dizer ao cedro que está no Líbano: Da tua filha por mulher a meu filho. E passaram os animais selvagens que estão no Líbano, e pisaram o cardo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 14"
+   }
+  },
+  {
+   "frase": "\"E descansou Manassés com seus pais, e foi sepultado no jardim de sua casa, no jardim de Uzá; e reinou em seu lugar Amom seu filho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 21"
+   }
+  },
+  {
+   "frase": "\"Tomando então Elias seu manto, dobrou-o, e feriu as águas, as quais se apartaram a um e a outro lado, e passaram ambos em seco.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 2"
+   }
+  },
+  {
+   "frase": "\"Todos estes homens de guerra, postos em posição de batalha, com coração íntegro, vieram a Hebrom, para constituir Davi rei sobre todo Israel; e também todos os demais de Israel tinham a mesma intenção de constituir Davi o rei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 12"
+   }
+  },
+  {
+   "frase": "\"E acrescentarei a teus dias quinze anos, e te livrarei a ti e a esta cidade da mão do rei da Assíria; e ampararei esta cidade por causa de mim, e por causa de Davi meu servo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 20"
+   }
+  },
+  {
+   "frase": "\"Os filisteus guerrearam contra Israel; e os homens de Israel fugiram diante deles, e caíram feridos no monte de Gilboa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 10"
+   }
+  },
+  {
+   "frase": "\"Depois mandou Davi que se juntassem os estrangeiros que estavam na terra de Israel, e assinalou deles pedreiros que lavrassem pedras para edificar a casa de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 22"
+   }
+  },
+  {
+   "frase": "\"E levaram a arca de Deus da casa de Abinadabe sobre uma carruagem nova, e Uzá e seu irmão guiavam o carro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 13"
+   }
+  },
+  {
+   "frase": "\"E Davi, quando terminou de apresentar os holocaustos e os sacrifícios de gratidão, abençoou ao povo em nome do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 16"
+   }
+  },
+  {
+   "frase": "\"E orou Eliseu, e disse: Rogo-te, ó SENHOR, que abras seus olhos para que veja. Então o SENHOR abriu os olhos do jovem, e olhou; e eis que o monte estava cheio de cavaleiros, e de carros de fogo ao redor de Eliseu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 6"
+   }
+  },
+  {
+   "frase": "\"E todos os de Moabe, quando ouviram que os reis subiam a lutar contra eles, juntaram-se desde todos os que cingiam armas de guerra acima, e puseram-se na fronteira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Reis 3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Hanum corta a roupa dos enviados de Davi. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 19"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os chefes de cada mês e de cada tribo?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 27"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as famílias de Benjamim, até Saul e Jônatas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Crônicas 8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o filho da sunamita volta a viver?",
+   "gabarito": {
+    "capitulo": "2 Reis 4"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Eliseu recebe o manto. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Reis 2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 537,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

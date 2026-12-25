@@ -1,0 +1,533 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Deuteronômio e Josué",
+ "livro": "O MAPA DA BÍBLIA: DEUTERONÔMIO E JOSUÉ\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nDEUTERONÔMIO\n1. Moisés lembra a saída de Horebe, os juízes e o medo depois dos espias.\n2. Os anos em volta do monte Seir; a vitória sobre Seom.\n3. A vitória sobre Ogue, rei de Basã; Moisés não vai passar o Jordão.\n4. Guardar os mandamentos; não fazer imagens; Deus é fogo que consome e é misericordioso.\n5. Os Dez Mandamentos, de novo.\n6. Ouve, ó Israel; amar a Deus com todo o coração; repetir aos filhos.\n7. Não se misturar com os outros povos; Deus escolheu Israel por amor.\n8. O homem não vive de só pão; não se esquecer de Deus na fartura.\n9. Não é por tua justiça; Moisés lembra o bezerro.\n10. As tábuas na arca; temer e amar a Deus; amar o estrangeiro.\n11. A terra que bebe a chuva do céu; a bênção e a maldição.\n12. Um só lugar escolhido para as ofertas.\n13. O profeta ou o parente que chama para outros deuses.\n14. Os animais que se comem e os que não; o dízimo.\n15. O perdão das dívidas no sétimo ano; abrir a mão ao pobre.\n16. As três festas do ano; juízes que não aceitam suborno.\n17. Duas ou três testemunhas; as regras para o rei.\n18. Não consultar adivinhos; Deus levantará um profeta como Moisés.\n19. As cidades de refúgio; a testemunha falsa.\n20. As regras da guerra; quem pode voltar para casa.\n21. O morto achado no campo; o filho rebelde; o corpo pendurado no madeiro.\n22. Devolver o boi perdido; o parapeito no telhado; leis do casamento.\n23. Quem entra na congregação; o servo que fugiu; cumprir o voto.\n24. A carta de divórcio; pagar o trabalhador no mesmo dia; deixar o resto da colheita ao pobre.\n25. O limite dos açoites; o boi que debulha; a viúva do irmão; pesos justos.\n26. A cesta das primícias e a oração de quem agradece.\n27. As pedras com a lei escrita; as maldições no monte Ebal.\n28. As bênçãos da obediência e as maldições da desobediência.\n29. O pacto em Moabe; as coisas secretas pertencem a Deus.\n30. A palavra está muito perto; escolhe a vida.\n31. Josué vai no lugar de Moisés: \"esforça-te e anima-te\".\n32. O cântico de Moisés: Deus é a Rocha.\n33. Moisés abençoa as tribos.\n34. Moisés vê a terra do monte Nebo e morre.\n\nJOSUÉ\n1. Deus anima Josué: esforça-te e sê valente; medita na lei.\n2. Raabe esconde os dois espias; o cordão vermelho na janela.\n3. As águas do Jordão param e o povo passa.\n4. As doze pedras tiradas do Jordão, para lembrar.\n5. A circuncisão em Gilgal; o maná acaba; o príncipe do exército do SENHOR.\n6. Os muros de Jericó caem depois de sete dias.\n7. O pecado de Acã, que escondeu despojo; a derrota em Ai.\n8. A emboscada e a tomada de Ai; Josué lê a lei no monte Ebal.\n9. Os gibeonitas enganam Josué com pão seco e sapatos velhos.\n10. O sol se detém em Gibeão; os cinco reis na caverna.\n11. A vitória no norte sobre Jabim, rei de Hazor.\n12. A lista dos trinta e um reis vencidos.\n13. Josué está velho e ainda falta terra; a parte de Rúben, Gade e meia Manassés.\n14. Calebe, aos oitenta e cinco anos, pede o monte de Hebrom.\n15. A parte de Judá; Acsa pede ao pai as fontes de água.\n16. A parte de Efraim.\n17. A parte de Manassés; os filhos de José acham pouco.\n18. O tabernáculo em Siló; a parte de Benjamim.\n19. A parte de Simeão, Zebulom, Issacar, Aser, Naftali e Dã.\n20. As cidades de refúgio, para quem matou sem querer.\n21. As quarenta e oito cidades dos levitas.\n22. O altar junto ao Jordão, e o mal-entendido entre as tribos.\n23. Josué, já velho, aconselha os anciãos.\n24. A despedida em Siquém: \"eu e minha casa serviremos ao SENHOR\"; morre Josué.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Deuteronômio 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Deuteronômio 1",
+     "Deuteronômio 2",
+     "Deuteronômio 3",
+     "Deuteronômio 4",
+     "Deuteronômio 5",
+     "Deuteronômio 6",
+     "Deuteronômio 7",
+     "Deuteronômio 8",
+     "Deuteronômio 9",
+     "Deuteronômio 10",
+     "Deuteronômio 11",
+     "Deuteronômio 12",
+     "Deuteronômio 13",
+     "Deuteronômio 14",
+     "Deuteronômio 15",
+     "Deuteronômio 16",
+     "Deuteronômio 17",
+     "Deuteronômio 18",
+     "Deuteronômio 19",
+     "Deuteronômio 20",
+     "Deuteronômio 21",
+     "Deuteronômio 22",
+     "Deuteronômio 23",
+     "Deuteronômio 24",
+     "Deuteronômio 25",
+     "Deuteronômio 26",
+     "Deuteronômio 27",
+     "Deuteronômio 28",
+     "Deuteronômio 29",
+     "Deuteronômio 30",
+     "Deuteronômio 31",
+     "Deuteronômio 32",
+     "Deuteronômio 33",
+     "Deuteronômio 34",
+     "Josué 1",
+     "Josué 2",
+     "Josué 3",
+     "Josué 4",
+     "Josué 5",
+     "Josué 6",
+     "Josué 7",
+     "Josué 8",
+     "Josué 9",
+     "Josué 10",
+     "Josué 11",
+     "Josué 12",
+     "Josué 13",
+     "Josué 14",
+     "Josué 15",
+     "Josué 16",
+     "Josué 17",
+     "Josué 18",
+     "Josué 19",
+     "Josué 20",
+     "Josué 21",
+     "Josué 22",
+     "Josué 23",
+     "Josué 24"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"E tornando dali este termo até o ocidente a Aznote-Tabor, passa dali a Hucoque, e chega até Zebulom ao sul, e ao ocidente confina com Aser, e com Judá ao Jordão até o oriente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 19"
+   }
+  },
+  {
+   "frase": "\"quando vi entre os despojos uma capa babilônica muito boa, e duzentos siclos de prata, e uma barra de ouro de peso de cinquenta siclos; os quais cobicei, e tomei; e eis que estão escondidos na terra, no meio de minha tenda, e a prata debaixo dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 7"
+   }
+  },
+  {
+   "frase": "\"E quando acabaram de circuncidar toda a gente, ficaram no mesmo lugar no acampamento, até que sararam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 5"
+   }
+  },
+  {
+   "frase": "\"Será pois, quando houveres passado o Jordão, que levantareis estas pedras que eu vos mando hoje, no monte de Ebal, e as rebocarás com cal\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 27"
+   }
+  },
+  {
+   "frase": "\"E todas as vilas dos levitas em meio da possessão dos filhos de Israel, foram quarenta e oito vilas com seus campos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 21"
+   }
+  },
+  {
+   "frase": "\"E quando as plantas dos pés dos sacerdotes que levam a arca do SENHOR Dominador de toda a terra, forem assentadas sobre as águas do Jordão, as águas do Jordão se partirão: porque as águas que vem de acima se deterão em um amontoado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 3"
+   }
+  },
+  {
+   "frase": "\"O povo então disse a Josué: Não, antes ao SENHOR serviremos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 24"
+   }
+  },
+  {
+   "frase": "\"Ouvindo isto Jabim rei de Hazor, enviou mensagem a Jobabe rei de Madom, e ao rei de Sinrom, e ao rei de Acsafe\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 11"
+   }
+  },
+  {
+   "frase": "\"Reparte, pois, tu agora esta terra em herança às nove tribos, e à meia tribo de Manassés.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 13"
+   }
+  },
+  {
+   "frase": "\"As coisas secretas pertencem ao SENHOR nosso Deus: mas as reveladas são para nós e para nossos filhos para sempre, para que cumpramos todas as palavras desta lei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 29"
+   }
+  },
+  {
+   "frase": "\"Chamou a todo Israel, a seus anciãos, a seus príncipes, a seus juízes e a seus oficiais, e disse-lhes: Eu sou já velho e cheio de dias\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 23"
+   }
+  },
+  {
+   "frase": "\"Porque tu és povo santo ao SENHOR teu Deus: o SENHOR teu Deus te escolheu para ser-lhe um povo especial, mais que todos os povos que estão sobre a face da terra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 7"
+   }
+  },
+  {
+   "frase": "\"Não verás o boi de teu irmão, ou seu cordeiro, perdidos, e te retirarás deles: precisamente os devolverás a teu irmão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 22"
+   }
+  },
+  {
+   "frase": "\"O rei de Tirsa, outro: trinta e um reis ao todo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 12"
+   }
+  },
+  {
+   "frase": "\"Josué também levantou doze pedras no meio do Jordão, no lugar onde estiveram os pés dos sacerdotes que levavam a arca do pacto; e ali estão até hoje.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 4"
+   }
+  },
+  {
+   "frase": "\"Olha que te mando que te esforces e sejas valente: não temas nem desmaies, porque o SENHOR teu Deus será contigo onde quer que fores.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 1"
+   }
+  },
+  {
+   "frase": "\"e as repetirás aos teus filhos, e delas falarás estando na tua casa, e andando pelo caminho, quando deitares, e quando te levantares\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 6"
+   }
+  },
+  {
+   "frase": "\"E voltei e desci do monte, e pus as tábuas na arca que havia feito; e ali estão, como o SENHOR me mandou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 10"
+   }
+  },
+  {
+   "frase": "\"E os juízes investigarão bem, e se parecer ser aquela testemunha falsa, que testificou falsamente contra seu irmão\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 19"
+   }
+  },
+  {
+   "frase": "\"Não entrará na congregação do SENHOR o que tiver os testículos esmagados, nem o castrado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 23"
+   }
+  },
+  {
+   "frase": "\"Então Josué falou ao SENHOR o dia que o SENHOR entregou aos amorreus diante dos filhos de Israel, e disse em presença dos israelitas: Sol, detém-te em Gibeão; E tu, Lua, no vale de Aijalom.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 10"
+   }
+  },
+  {
+   "frase": "\"E Moisés veio, e recitou todas as palavras deste cântico aos ouvidos do povo, ele, e Oseias, filho de Num.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 32"
+   }
+  },
+  {
+   "frase": "\"E ao lugar que o SENHOR vosso Deus escolher para fazer habitar nele seu nome, ali levareis todas as coisas que eu vos mando: vossos holocaustos, e vossos sacrifícios, vossos dízimos, e as ofertas elevadas de vossas mãos, e todo o escolhido de vossos votos que houveres prometido ao SENHOR\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 12"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR nosso Deus entregou também em nossa mão a Ogue rei de Basã, e a todo seu povo, ao qual ferimos até não restar dele ninguém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 3"
+   }
+  },
+  {
+   "frase": "\"Então Josué os enviou; e eles se foram à emboscada, e puseram-se entre Betel e Ai, ao ocidente de Ai: e Josué ficou aquela noite em meio do povo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 8"
+   }
+  },
+  {
+   "frase": "\"Tiveram também porção os outros filhos de Manassés conforme suas famílias: os filhos de Abiezer, e os filhos de Helebe, e os filhos de Asriel, e os filhos de Siquém, e os filhos de Héfer, e os filhos de Semida; estes foram os filhos homens de Manassés, filho de José, por suas famílias.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 17"
+   }
+  },
+  {
+   "frase": "\"E Moisés subiu dos campos de Moabe ao monte Nebo, ao cume de Pisga, que está em frente de Jericó; e o SENHOR mostrou-lhe toda a terra de Gileade até Dã\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 34"
+   }
+  },
+  {
+   "frase": "\"Pesos íntegros e justos terás; efa íntegro e justo terás: para que teus dias sejam prolongados sobre a terra que o SENHOR teu Deus te dá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 25"
+   }
+  },
+  {
+   "frase": "\"E voltamos, e partimo-nos ao deserto caminho do mar Vermelho, como o SENHOR me havia dito; e rodeamos o monte de Seir por muitos dias.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 2"
+   }
+  },
+  {
+   "frase": "\"E toda a congregação dos filhos de Israel se juntou em Siló, e assentaram ali o tabernáculo do testemunho, depois que a terra lhes foi sujeita.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 18"
+   }
+  },
+  {
+   "frase": "\"Porque o SENHOR teu Deus é fogo que consome, Deus zeloso.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 4"
+   }
+  },
+  {
+   "frase": "\"Quando for achado na terra que o SENHOR teu Deus te dá para que a possuas, morto deitado no campo, e não se soubesse quem o feriu\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 21"
+   }
+  },
+  {
+   "frase": "\"Por isso Hebrom foi de Calebe, filho de Jefoné, o quenezeu, em herança até hoje; porque ele seguiu completamente ao SENHOR, Deus de Israel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 14"
+   }
+  },
+  {
+   "frase": "\"E sapatos velhos e remendados em seus pés, com roupas velhas sobre si; e todo aquele pão que traziam para o caminho, seco e mofado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 9"
+   }
+  },
+  {
+   "frase": "\"E assim se acenda o furor do SENHOR sobre vós, e feche os céus, e não haja chuva, nem a terra dê seu fruto, e pereçais logo da boa terra que vos dá o SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 11"
+   }
+  },
+  {
+   "frase": "\"Então ela os fez descer com uma corda pela janela; porque sua casa estava à parede do muro, e ela vivia no muro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 2"
+   }
+  },
+  {
+   "frase": "\"E chamou Moisés a Josué, e disse-lhe à vista de todo Israel: Esforça-te e anima-te; porque tu entrarás com este povo à terra que jurou o SENHOR a seus pais que lhes havia de dar, e tu a farás herdar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 31"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Não consultar adivinhos?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 18"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Deus levantará um profeta como Moisés. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 18"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as bênçãos da obediência e as maldições da desobediência?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 28"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a cesta das primícias e a oração de quem agradece. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 26"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as cidades de refúgio, para quem matou sem querer?",
+   "gabarito": {
+    "capitulo": "Josué 20"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Moisés abençoa as tribos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 33"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o perdão das dívidas no sétimo ano?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 15"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os Dez Mandamentos, de novo. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Moisés lembra o bezerro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 9"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"E ele respondeu: Não; mas sim Príncipe do exército do SENHOR, agora vim. Então Josué prostrando-se sobre seu rosto em terra o adorou; e disse-lhe: Que diz meu Senhor a seu servo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 5"
+   }
+  },
+  {
+   "frase": "\"E o povo respondeu a Josué: Ao SENHOR nosso Deus serviremos, e à sua voz obedeceremos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 24"
+   }
+  },
+  {
+   "frase": "\"E sendo Josué já velho, cheio de dias, o SENHOR lhe disse: Tu és já velho, de idade avançada, e resta ainda muita terra por possuir.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 13"
+   }
+  },
+  {
+   "frase": "\"Estas são as palavras do pacto que o SENHOR mandou que Moisés fizesse com os filhos de Israel na terra de Moabe, além do pacto que estabeleceu com eles em Horebe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 29"
+   }
+  },
+  {
+   "frase": "\"Não por ser vós mais que todos os povos vos quis o SENHOR, e vos escolheu; porque vós éreis os menores de todos os povos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 7"
+   }
+  },
+  {
+   "frase": "\"E Josué erigiu em Gilgal as doze pedras que haviam trazido do Jordão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 4"
+   }
+  },
+  {
+   "frase": "\"Esforça-te e sê valente: porque tu repartirás a este povo por herança a terra, da qual jurei a seus pais que a daria a eles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 1"
+   }
+  },
+  {
+   "frase": "\"E escreverei naquelas tábuas palavras que estavam nas tábuas primeiras que quebraste; e as porás na arca.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 10"
+   }
+  },
+  {
+   "frase": "\"Os filhos que nascerem deles, à terceira geração entrarão na congregação do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 23"
+   }
+  },
+  {
+   "frase": "\"E os moradores de Gibeão enviaram a dizer a Josué ao acampamento em Gilgal: Não encolhas tuas mãos de teus servos; sobe prontamente a nós para guardar-nos e ajudar-nos: porque todos os reis dos amorreus que habitam nas montanhas, se juntaram contra nós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 10"
+   }
+  },
+  {
+   "frase": "\"Todas as cidades da planície, e todo Gileade, e todo Basã até Salcá e Edrei, cidades do reino de Ogue em Basã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 3"
+   }
+  },
+  {
+   "frase": "\"Josué e todo Israel, vendo que os da emboscada tomaram a cidade, e que a fumaça da cidade subia, voltaram, e feriram aos de Ai.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 8"
+   }
+  },
+  {
+   "frase": "\"E os filhos de José falaram a Josué, dizendo: Por que me deste por herança uma só porção e uma só parte, sendo eu um povo tão grande e que o SENHOR me abençoou assim até agora?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 17"
+   }
+  },
+  {
+   "frase": "\"E morreu ali Moisés, servo do SENHOR, na terra de Moabe, conforme o dito do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 34"
+   }
+  },
+  {
+   "frase": "\"Fará lhe dar quarenta açoites, não mais: não seja que, se o ferir com muitos açoites a mais destes, se humilhe teu irmão diante de teus olhos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 25"
+   }
+  },
+  {
+   "frase": "\"E passamos por nossos irmãos os filhos de Esaú, que habitavam em Seir, pelo caminho da planície de Elate e de Eziom-Geber. E voltamos, e passamos caminho do deserto de Moabe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 2"
+   }
+  },
+  {
+   "frase": "\"Guardai pois muito vossas almas: pois nenhuma forma vistes no dia que o SENHOR falou convosco do meio do fogo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 4"
+   }
+  },
+  {
+   "frase": "\"Não estará seu corpo pela noite no madeiro, mas sem falta o enterrarás no mesmo dia, porque maldição de Deus é o pendurado: e não contaminarás tua terra, que o SENHOR teu Deus te dá por herança.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 21"
+   }
+  },
+  {
+   "frase": "\"Então Josué o abençoou, e deu a Calebe, filho de Jefoné, a Hebrom por herança.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 14"
+   }
+  },
+  {
+   "frase": "\"Estes odres de vinho também os enchemos novos; ei-los aqui já rasgados: também estes nossas roupas e nossos sapatos estão já velhos por causa do muito longo caminho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 9"
+   }
+  },
+  {
+   "frase": "\"A terra à qual passais para possuí-la é terra de montes e de planícies; da chuva do céu ela bebe as águas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 11"
+   }
+  },
+  {
+   "frase": "\"Eis que, quando nós entrarmos na terra, tu atarás este cordão de escarlate à janela pela qual nos fizeste descer: e tu juntarás em tua casa teu pai e tua mãe, teus irmãos e toda a família de teu pai.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Josué 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: os muros de Jericó caem depois de sete dias. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Josué 6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: abrir a mão ao pobre?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 15"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: pagar o trabalhador no mesmo dia. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 24"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a carta de divórcio?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 24"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a palavra está muito perto. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Deuteronômio 30"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 534,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

@@ -1,0 +1,214 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "ler no contexto: o que estava acontecendo quando isto foi escrito",
+ "livro": "LER NO CONTEXTO\nUm versículo sozinho engana. Antes de explicar, leia o que vem antes e o que vem depois, e responda: QUEM fala? A QUEM? O QUE estava acontecendo? Só então: o que isso diz para mim?\nOS QUE MAIS SE USAM FORA DO LUGAR\n- Filipenses 4:13 (\"Posso todas as coisas em Cristo que me fortalece\"): Paulo está preso e diz que aprendeu a viver com muito e com pouco. Fala de aguentar qualquer situação, e não de conseguir tudo o que se quer. Em resumo: Paulo preso, contente com muito ou com pouco.\n- Jeremias 29:11 (\"Porque eu sei os pensamentos que penso quanto a\"): uma carta aos judeus levados para a Babilônia. O \"futuro com esperança\" viria só depois de setenta anos: era para o povo não perder a esperança, e não a promessa de que tudo dá certo logo. Em resumo: carta aos exilados na Babilônia, que esperariam setenta anos.\n- Mateus 7:1 (\"Não julgueis, para que não sejais julgados\"): Jesus fala de quem vê o cisco no olho do outro e não vê a trave no seu. Não proíbe distinguir o certo do errado: proíbe a hipocrisia. Em resumo: Jesus falando do cisco e da trave no olho.\n- Mateus 18:20 (\"Pois onde dois ou três estiverem reunidos em meu\"): Jesus fala de como resolver um pecado entre irmãos, com testemunhas. A presença dele é dita ali, para quem se reúne para acertar as coisas e orar. Em resumo: como resolver o erro de um irmão, com testemunhas.\n- 1 Coríntios 13:4-7 (\"O amor é paciente, é bondoso; o amor não\"): muito lido em casamento; mas Paulo escreveu para uma igreja que brigava por dons e por grupos. É sobre como conviver. Em resumo: uma igreja que brigava, e não um casamento.\n- Apocalipse 3:20 (\"Eis que eu estou à porta, e bato; se\"): Jesus fala a uma igreja morna, a de Laodiceia, que o deixou do lado de fora. É um convite a cristãos. Em resumo: a igreja morna de Laodiceia.\n- Provérbios 22:6 (\"Instrui ao menino no caminho em que deve andar\"): é um provérbio: um conselho que costuma valer. Não é promessa: há pais que ensinaram bem e filhos que escolheram outro caminho. Em resumo: um provérbio, conselho que costuma valer, e não promessa.\n- Romanos 8:28 (\"E sabemos que todas as coisas juntamente contribuem para\"): Paulo fala a quem sofre. Não diz que tudo é bom: diz que Deus faz tudo contribuir para o bem de quem o ama; e o bem, no versículo seguinte, é ficar parecido com Jesus. Em resumo: palavra a quem sofre: o bem é ficar parecido com Jesus.\n- João 8:32 (\"E conhecereis a verdade, e a verdade vos libertará”\"): a verdade que liberta, ali, é a de Jesus, para quem permanece na palavra dele: liberta do pecado. Não é a escola nem a informação. Em resumo: Jesus a quem permanecia na palavra dele: liberdade do pecado.\n- Salmos 46:10 (\"Aquietai-vos, e sabei que eu sou Deus; serei exaltado\"): o salmo fala de guerras e de povos em tumulto. \"Aquietai-vos\" é: parem de lutar, e vejam quem é Deus. Em resumo: povos em guerra, chamados a parar de lutar.\n- Mateus 6:33 (\"Mas buscai primeiramente o reino de Deus e sua\"): Jesus fala a gente pobre, preocupada com comida e roupa. \"Essas coisas\" são o necessário, e não riqueza. Em resumo: gente preocupada com comida e roupa.\n- Êxodo 21:24 (\"Olho por olho, dente por dente, mão por meio\"): \"olho por olho\" era um LIMITE para o juiz: o castigo não podia ser maior que o dano. Não era licença para se vingar. Jesus depois ensina a não revidar. Em resumo: um limite para o juiz, contra a vingança maior que o dano.\n- Gálatas 3:28 (\"Assim, não há judeu nem grego; não há servo\"): Paulo combatia quem dizia que o de fora valia menos que o judeu. Diante de Deus, ninguém é cristão de segunda. Em resumo: contra tratar o de fora como cristão de segunda.\n- Malaquias 3:10 (\"Trazei todos os dízimos à casa do tesouro, para\"): o templo sustentava os levitas e os pobres, e o povo tinha parado de trazer a colheita. As igrejas usam hoje de jeitos diferentes. Em resumo: o povo que tinha parado de levar a colheita ao templo.\n- Jó 42:7 (\"E sucedeu que, depois que o SENHOR acabou de\"): os amigos de Jó diziam frases bonitas, e Deus disse que eles não falaram certo. Por isso, ao citar Jó, veja quem está falando. Em resumo: Deus dizendo que os amigos de Jó falaram errado.\nCUIDADO: isso não tira a força do versículo. Quem está com medo pode, sim, se consolar com Jeremias 29:11: o Deus que cuidou deles é o mesmo. Só não é promessa de que tudo se resolve logo.",
+ "pedido": "O que estava acontecendo, ou do que o texto fala de verdade?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"contexto\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "contexto",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "contexto": {
+    "type": "string",
+    "enum": [
+     "Paulo preso, contente com muito ou com pouco",
+     "Carta aos exilados na Babilônia, que esperariam setenta anos",
+     "Jesus falando do cisco e da trave no olho",
+     "Como resolver o erro de um irmão, com testemunhas",
+     "Uma igreja que brigava, e não um casamento",
+     "A igreja morna de Laodiceia",
+     "Um provérbio, conselho que costuma valer, e não promessa",
+     "Palavra a quem sofre: o bem é ficar parecido com Jesus",
+     "Jesus a quem permanecia na palavra dele: liberdade do pecado",
+     "Povos em guerra, chamados a parar de lutar",
+     "Gente preocupada com comida e roupa",
+     "Um limite para o juiz, contra a vingança maior que o dano",
+     "Contra tratar o de fora como cristão de segunda",
+     "O povo que tinha parado de levar a colheita ao templo",
+     "Deus dizendo que os amigos de Jó falaram errado"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Alguém diz que buscar primeiro o reino de Deus é promessa de ficar rico. Do que Jesus falava?",
+   "gabarito": {
+    "contexto": "Gente preocupada com comida e roupa"
+   }
+  },
+  {
+   "frase": "Alguém usa \"não julgueis\" para dizer que ninguém pode corrigir ninguém. Do que Jesus falava?",
+   "gabarito": {
+    "contexto": "Jesus falando do cisco e da trave no olho"
+   }
+  },
+  {
+   "frase": "Uma mãe se culpa: ensinou bem, e o filho se afastou. Que tipo de frase é \"Instrui ao menino no caminho\"?",
+   "gabarito": {
+    "contexto": "Um provérbio, conselho que costuma valer, e não promessa"
+   }
+  },
+  {
+   "frase": "\"Não há judeu nem grego\": que briga Paulo queria acabar?",
+   "gabarito": {
+    "contexto": "Contra tratar o de fora como cristão de segunda"
+   }
+  },
+  {
+   "frase": "\"Não julgueis, para que não sejais julgados\": o que vem logo depois?",
+   "gabarito": {
+    "contexto": "Jesus falando do cisco e da trave no olho"
+   }
+  },
+  {
+   "frase": "Se tudo contribui para o bem, então tudo o que acontece é bom? Do que Paulo falava?",
+   "gabarito": {
+    "contexto": "Palavra a quem sofre: o bem é ficar parecido com Jesus"
+   }
+  },
+  {
+   "frase": "A quem Jesus diz que está à porta, batendo?",
+   "gabarito": {
+    "contexto": "A igreja morna de Laodiceia"
+   }
+  },
+  {
+   "frase": "\"Todas as coisas juntamente contribuem para o bem\": qual é esse bem?",
+   "gabarito": {
+    "contexto": "Palavra a quem sofre: o bem é ficar parecido com Jesus"
+   }
+  },
+  {
+   "frase": "Que versículo famoso de esperança foi escrito para quem ia esperar setenta anos?",
+   "gabarito": {
+    "contexto": "Carta aos exilados na Babilônia, que esperariam setenta anos"
+   }
+  },
+  {
+   "frase": "\"Aquietai-vos, e sabei que eu sou Deus\": o que estava acontecendo no salmo?",
+   "gabarito": {
+    "contexto": "Povos em guerra, chamados a parar de lutar"
+   }
+  },
+  {
+   "frase": "\"Olho por olho, dente por dente\" era licença para se vingar?",
+   "gabarito": {
+    "contexto": "Um limite para o juiz, contra a vingança maior que o dano"
+   }
+  },
+  {
+   "frase": "Qual era o assunto do capítulo, quando Jesus falou de dois ou três reunidos?",
+   "gabarito": {
+    "contexto": "Como resolver o erro de um irmão, com testemunhas"
+   }
+  },
+  {
+   "frase": "Alguém citou uma frase bonita de um amigo de Jó. O que Deus diz sobre o que eles falaram?",
+   "gabarito": {
+    "contexto": "Deus dizendo que os amigos de Jó falaram errado"
+   }
+  },
+  {
+   "frase": "\"Pensamentos de paz, e não de calamidade\": para quem foi escrito?",
+   "gabarito": {
+    "contexto": "Carta aos exilados na Babilônia, que esperariam setenta anos"
+   }
+  },
+  {
+   "frase": "\"Eis que eu estou à porta, e bato\": a porta de quem?",
+   "gabarito": {
+    "contexto": "A igreja morna de Laodiceia"
+   }
+  },
+  {
+   "frase": "\"A verdade vos libertará\": libertar de quê?",
+   "gabarito": {
+    "contexto": "Jesus a quem permanecia na palavra dele: liberdade do pecado"
+   }
+  },
+  {
+   "frase": "\"Instrui ao menino no caminho em que deve andar\": é uma promessa garantida?",
+   "gabarito": {
+    "contexto": "Um provérbio, conselho que costuma valer, e não promessa"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Um atleta diz \"Posso todas as coisas em Cristo\" antes do jogo, para vencer. De que Paulo falava de verdade?",
+   "gabarito": {
+    "contexto": "Paulo preso, contente com muito ou com pouco"
+   }
+  },
+  {
+   "frase": "O capítulo do amor, lido em casamentos: para quem foi escrito primeiro?",
+   "gabarito": {
+    "contexto": "Uma igreja que brigava, e não um casamento"
+   }
+  },
+  {
+   "frase": "\"Onde dois ou três estiverem reunidos em meu nome\": de que Jesus estava falando?",
+   "gabarito": {
+    "contexto": "Como resolver o erro de um irmão, com testemunhas"
+   }
+  },
+  {
+   "frase": "\"Buscai primeiramente o reino\": que coisas serão acrescentadas?",
+   "gabarito": {
+    "contexto": "Gente preocupada com comida e roupa"
+   }
+  },
+  {
+   "frase": "Para que servia a lei do olho por olho?",
+   "gabarito": {
+    "contexto": "Um limite para o juiz, contra a vingança maior que o dano"
+   }
+  },
+  {
+   "frase": "\"Posso todas as coisas em Cristo\": quando isto foi escrito?",
+   "gabarito": {
+    "contexto": "Paulo preso, contente com muito ou com pouco"
+   }
+  },
+  {
+   "frase": "\"Aquietai-vos\" é só um convite para meditar em silêncio? O que diz o resto do salmo?",
+   "gabarito": {
+    "contexto": "Povos em guerra, chamados a parar de lutar"
+   }
+  },
+  {
+   "frase": "\"O amor é paciente, é bondoso\": que problema Paulo queria resolver?",
+   "gabarito": {
+    "contexto": "Uma igreja que brigava, e não um casamento"
+   }
+  },
+  {
+   "frase": "\"Trazei todos os dízimos\": o que estava acontecendo?",
+   "gabarito": {
+    "contexto": "O povo que tinha parado de levar a colheita ao templo"
+   }
+  },
+  {
+   "frase": "\"E a verdade vos libertará\" está na parede de muita escola. De que verdade Jesus falava?",
+   "gabarito": {
+    "contexto": "Jesus a quem permanecia na palavra dele: liberdade do pecado"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 523,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

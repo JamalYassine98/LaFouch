@@ -1,0 +1,481 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os livros da história de Israel: Josué a Ester",
+ "livro": "OS DOZE LIVROS DA HISTÓRIA DE ISRAEL\nContam da entrada na terra até a volta do exílio. Os reis ficam em Samuel, Reis e Crônicas.\n- JOSUÉ: Josué leva o povo a entrar na terra. Raabe esconde os espias; os muros de Jericó caem; a terra é repartida entre as tribos. Também nele: as águas do Jordão param; na despedida, ele promete servir ao SENHOR com a sua casa.\n- JUÍZES: o povo esquece Deus, sofre, clama, e Deus levanta um libertador (o juiz). Débora, Gideão com trezentos homens, Jefté, Sansão. \"Cada um fazia o que parecia certo aos seus próprios olhos.\"\n- RUTE: uma moça de Moabe não abandona a sogra, Noemi. Em Belém, ela colhe espigas no campo de Boaz e casa com ele. É bisavó de Davi. A fala dela à sogra: o seu povo e o seu Deus serão os meus.\n- 1 SAMUEL: Ana ora e nasce Samuel, que Deus chama de noite. Saul é o primeiro rei. O jovem Davi vence Golias; Saul fica com inveja e o persegue. Davi e Jônatas são amigos. Termina com a morte de Saul. Começa com Ana, que não podia ter filhos e orou.\n- 2 SAMUEL: o reinado de Davi: conquista Jerusalém, leva a arca para lá, recebe a promessa de um trono para sempre. O pecado com Bate-Seba; o profeta Natã o repreende. O filho Absalão se revolta e morre.\n- 1 REIS: Salomão pede sabedoria e constrói o templo. Depois dele, o reino se divide: Israel ao norte, Judá ao sul. O profeta Elias enfrenta o rei Acabe e os profetas de Baal no monte Carmelo. Também nele: a rainha de Sabá vem ver a sabedoria de Salomão.\n- 2 REIS: Elias sobe ao céu e Eliseu continua. Eliseu cura Naamã da lepra. O reino do norte cai diante da Assíria. Josias acha o livro da Lei. Jerusalém cai, o templo é queimado e o povo vai para a Babilônia. Também nele: o ferro do machado que boiou.\n- 1 CRÔNICAS: recomeça de Adão, com listas de famílias, e conta de novo o reinado de Davi: os preparativos para o templo, os cantores e os levitas. Também nele: a oração curta de Jabez.\n- 2 CRÔNICAS: de Salomão até o fim do reino, olhando só para Judá e o templo. Nele está \"se o meu povo… se humilhar, e orar, e buscar a minha face\". Termina com o rei Ciro deixando o povo voltar. Também nele: Manassés, preso, se arrepende; Josafá vence com os cantores à frente dos soldados.\n- ESDRAS: o povo volta da Babilônia e reconstrói o TEMPLO, com Zorobabel. Mais tarde chega Esdras, o escriba que ensina a Lei.\n- NEEMIAS: o copeiro do rei da Pérsia chora por Jerusalém, pede licença e reconstrói os MUROS em cinquenta e dois dias, apesar dos inimigos. Esdras lê a Lei para todo o povo. \"A alegria do SENHOR é vossa força.\" Também nele: Sambalate e Tobias caçoam; cada um trabalha com uma mão e com a outra segura a arma.\n- ESTER: uma moça judia vira rainha da Pérsia. Hamã planeja matar todos os judeus. Com o primo Mardoqueu, ela arrisca a vida, fala com o rei e salva o povo. Daí a festa de Purim. O livro não diz o nome de Deus nenhuma vez. Mardoqueu lhe diz que talvez ela seja rainha para um momento assim.\nCOMO NÃO ERRAR: Esdras é o templo; Neemias são os muros. Elias aparece em 1 Reis e sobe ao céu em 2 Reis. O que os Reis contam, as Crônicas contam de novo.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Josué · Juízes · Rute · 1 Samuel · 2 Samuel · 1 Reis · 2 Reis · 1 Crônicas · 2 Crônicas · Esdras · Neemias · Ester.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Josué",
+     "Juízes",
+     "Rute",
+     "1 Samuel",
+     "2 Samuel",
+     "1 Reis",
+     "2 Reis",
+     "1 Crônicas",
+     "2 Crônicas",
+     "Esdras",
+     "Neemias",
+     "Ester"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que livro está Débora, a profetisa que guiou o povo?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"se humilhar, e orar, e buscar a minha face\"?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Estou procurando \"teu povo será meu povo, e teu Deus meu Deus\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a amizade de Davi e Jônatas?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a origem da festa de Purim?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a glória que encheu o templo no dia da dedicação, contada pela segunda vez?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Em que livro está o decreto de Ciro cumprido: a primeira volta para Jerusalém?",
+   "gabarito": {
+    "livro": "Esdras"
+   }
+  },
+  {
+   "frase": "Em que livro está Ezequias reabrindo as portas do templo?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Estou procurando o voto de Jefté. Em que livro abro?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  },
+  {
+   "frase": "Estou procurando Gideão e os seus trezentos homens. Em que livro abro?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o profeta Natã repreendendo o rei?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a rainha que salvou o seu povo?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Estou procurando os velhos que choraram ao ver o novo alicerce do templo. Em que livro abro?",
+   "gabarito": {
+    "livro": "Esdras"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os reis de Judá, um a um, e o templo, até Ciro deixar o povo voltar?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Sansão e Dalila?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a divisão da terra entre as tribos?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Em que livro está a bisavó do rei Davi?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Em que livro está a escolha de Saul, o primeiro rei?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Estou procurando Salomão pedindo sabedoria. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Estou procurando o ferro do machado que flutuou. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o livro que não menciona o nome de Deus, passado na Pérsia?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Em que livro está a unção do jovem Davi, o caçula de Jessé?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Estou procurando o menino chamado por Deus de noite. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Em que livro está os homens que trabalhavam com uma mão e seguravam a arma com a outra?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o muro feito em cinquenta e dois dias?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  },
+  {
+   "frase": "Estou procurando \"a alegria do SENHOR é vossa força\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Davi preparando tudo para o templo que o filho faria?",
+   "gabarito": {
+    "livro": "1 Crônicas"
+   }
+  },
+  {
+   "frase": "Estou procurando \"para um tempo como este\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o rei Manassés arrependido na prisão?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o reino dividido em dois: Israel e Judá?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Davi conquistando Jerusalém?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Estou procurando a revolta de Absalão. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a brisa suave em que Elias ouviu Deus?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o escriba que se dispôs a estudar e ensinar a Lei?",
+   "gabarito": {
+    "livro": "Esdras"
+   }
+  },
+  {
+   "frase": "Em que livro está o azeite da viúva, multiplicado por Eliseu?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Zorobabel e o novo altar?",
+   "gabarito": {
+    "livro": "Esdras"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Sambalate e Tobias zombando da obra?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o pecado de Acã, que escondeu parte do despojo?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Davi e Bate-Seba?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a organização dos levitas e dos cantores?",
+   "gabarito": {
+    "livro": "1 Crônicas"
+   }
+  },
+  {
+   "frase": "Em que livro está a construção do templo por Salomão, no livro dos Reis?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Em que livro está \"eu e minha casa serviremos ao SENHOR\"?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Em que livro está a moça de Moabe que não deixou a sogra?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Em que livro está os corvos que alimentaram Elias?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Estou procurando o rio Jordão que parou para o povo passar. Em que livro abro?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Boaz e a colheita em Belém?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a luta de Davi com Golias?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a lã molhada de orvalho, o sinal de Gideão?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Estou procurando Davi fugindo da inveja de Saul. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Em que livro está Davi dançando diante da arca?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre um tempo em que cada um fazia o que queria, porque não havia rei?",
+   "gabarito": {
+    "livro": "Juízes"
+   }
+  },
+  {
+   "frase": "Estou procurando a cura de Naamã, o general com lepra. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a queda de Jerusalém e o povo levado para a Babilônia, no fim dos Reis?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Em que livro está a queda dos muros de Jericó?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Estou procurando a visita da rainha de Sabá, no livro dos Reis. Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Noemi voltando para casa sem marido e sem filhos?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Elias subindo ao céu num redemoinho?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Estou procurando a reconstrução do templo depois do exílio. Em que livro abro?",
+   "gabarito": {
+    "livro": "Esdras"
+   }
+  },
+  {
+   "frase": "Em que livro está Mardoqueu sentado à porta do rei?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a promessa de um trono para sempre à casa de Davi?",
+   "gabarito": {
+    "livro": "2 Samuel"
+   }
+  },
+  {
+   "frase": "Estou procurando Josafá pondo os cantores na frente do exército. Em que livro abro?",
+   "gabarito": {
+    "livro": "2 Crônicas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a queda do reino do norte diante da Assíria?",
+   "gabarito": {
+    "livro": "2 Reis"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as espigas recolhidas no campo?",
+   "gabarito": {
+    "livro": "Rute"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o copeiro do rei que chorou pela sua cidade?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  },
+  {
+   "frase": "Estou procurando a oração de Davi com as ofertas para o templo, \"tudo é teu, e o que recebemos de tua mão te damos\". Em que livro abro?",
+   "gabarito": {
+    "livro": "1 Crônicas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Raabe escondendo os espias?",
+   "gabarito": {
+    "livro": "Josué"
+   }
+  },
+  {
+   "frase": "Em que livro está a oração de Jabez?",
+   "gabarito": {
+    "livro": "1 Crônicas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre a oração de Ana, que não tinha filhos?",
+   "gabarito": {
+    "livro": "1 Samuel"
+   }
+  },
+  {
+   "frase": "Em que livro está as longas listas de famílias, desde Adão?",
+   "gabarito": {
+    "livro": "1 Crônicas"
+   }
+  },
+  {
+   "frase": "Estou procurando o plano de Hamã contra os judeus. Em que livro abro?",
+   "gabarito": {
+    "livro": "Ester"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre Elias e os profetas de Baal no monte Carmelo?",
+   "gabarito": {
+    "livro": "1 Reis"
+   }
+  },
+  {
+   "frase": "Em que livro está a reconstrução dos muros de Jerusalém?",
+   "gabarito": {
+    "livro": "Neemias"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 505,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

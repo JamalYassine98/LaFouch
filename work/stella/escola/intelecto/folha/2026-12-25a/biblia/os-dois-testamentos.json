@@ -1,0 +1,483 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "as duas partes da Bíblia",
+ "livro": "A BÍBLIA EM DUAS PARTES\nA Bíblia não é um livro só. São 66 livros juntos, escritos por muitas pessoas, ao longo de mais de mil anos. Ela tem duas partes. Testamento quer dizer ALIANÇA: um compromisso entre Deus e o seu povo.\n- ANTIGO TESTAMENTO, 39 livros: o que veio ANTES de Jesus nascer. A criação, Abraão, Moisés, os reis, os profetas. Foi escrito em hebraico, com alguns pedaços em aramaico.\n- NOVO TESTAMENTO, 27 livros: Jesus e o que veio DEPOIS. O nascimento, a cruz, a ressurreição, os primeiros cristãos. Foi escrito em grego.\nOS 39 DO ANTIGO, na ordem: Gênesis, Êxodo, Levítico, Números, Deuteronômio, Josué, Juízes, Rute, 1 Samuel, 2 Samuel, 1 Reis, 2 Reis, 1 Crônicas, 2 Crônicas, Esdras, Neemias, Ester, Jó, Salmos, Provérbios, Eclesiastes, Cantares, Isaías, Jeremias, Lamentações, Ezequiel, Daniel, Oseias, Joel, Amós, Obadias, Jonas, Miqueias, Naum, Habacuque, Sofonias, Ageu, Zacarias, Malaquias.\nOS 27 DO NOVO, na ordem: Mateus, Marcos, Lucas, João, Atos, Romanos, 1 Coríntios, 2 Coríntios, Gálatas, Efésios, Filipenses, Colossenses, 1 Tessalonicenses, 2 Tessalonicenses, 1 Timóteo, 2 Timóteo, Tito, Filemom, Hebreus, Tiago, 1 Pedro, 2 Pedro, 1 João, 2 João, 3 João, Judas, Apocalipse.\nCOMO NÃO ERRAR\n- Aconteceu antes de Jesus nascer: Antigo. Jesus, os apóstolos e Paulo: Novo.\n- Nomes parecidos enganam: Josué, Juízes, Jó e Jonas são do Antigo. João, Judas e Tiago são do Novo.\n- Todo profeta que dá nome a um livro (Isaías, Daniel, Zacarias) é do Antigo. Toda carta (Romanos, Efésios, Hebreus) é do Novo.\nPOR QUE IMPORTA: o Novo fala do Antigo o tempo todo. Quem escreveu o Novo já lia o Antigo como a sua Bíblia.",
+ "pedido": "Isto está no Antigo ou no Novo Testamento?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"testamento\": escreva UMA destas opções, igual está aqui: Antigo Testamento · Novo Testamento.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "testamento",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "testamento": {
+    "type": "string",
+    "enum": [
+     "Antigo Testamento",
+     "Novo Testamento"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O livro 2 Reis conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Gênesis é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Jeremias conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler 2 Crônicas. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Sofonias conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler 2 Samuel. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Atos conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Moisés abrindo o mar: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 3 João conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O sermão no monte: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Isaías?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro 2 Coríntios?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Miqueias é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 1 Samuel é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Habacuque?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler 1 Coríntios. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 2 Tessalonicenses é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Zacarias. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Oseias conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Os sonhos de José no Egito: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Colossenses?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "A história de Noé e da arca: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Levítico?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Provérbios conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Mateus conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Tito conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Salmos?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 1 Pedro conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Lucas. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Eclesiastes é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Joel é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Filemom é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro 2 Timóteo?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Neemias conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Cantares. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Apocalipse. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Marcos é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Malaquias?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Filipenses. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Deuteronômio é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Juízes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "A torre de Babel: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro João?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Rute conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler 1 João. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Obadias?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O nascimento de Jesus em Belém: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Naum. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "A viagem de Paulo de navio: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Romanos é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Eu quero ler Êxodo. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O dia de Pentecostes, com as línguas de fogo: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Esdras?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 2 Pedro é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Os Dez Mandamentos, quando foram dados: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Ezequiel. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler 1 Timóteo. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Hebreus. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 1 Crônicas é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Ageu é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "A luta de Davi com o gigante: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "A última ceia: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "A cruz e o sepulcro vazio: em qual das duas partes está?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro 2 João?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Tiago?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Números conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro 1 Tessalonicenses conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro Daniel?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Judas é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Novo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Jonas conta coisas de antes ou de depois de Jesus nascer?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Jó. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Em que parte da Bíblia está o livro 1 Reis?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "Eu quero ler Josué. Em qual testamento procuro?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  },
+  {
+   "frase": "O livro Lamentações é de qual das duas partes?",
+   "gabarito": {
+    "testamento": "Antigo Testamento"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 501,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

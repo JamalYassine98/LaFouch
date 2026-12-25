@@ -1,0 +1,467 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Êxodo",
+ "livro": "O MAPA DA BÍBLIA: ÊXODO\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n1. O povo cresce e vira escravo; as parteiras não matam os meninos.\n2. Moisés na cesta entre os juncos; mata um egípcio e foge para Midiã.\n3. A sarça que arde e não se consome; Deus diz: EU SOU O QUE SOU.\n4. Os sinais da vara e da mão; Arão falará por Moisés.\n5. Faraó aumenta o trabalho: fazer tijolos sem receber palha.\n6. Deus repete a promessa de tirar o povo; a família de Moisés e Arão.\n7. A vara vira cobra; a água do rio vira sangue.\n8. As rãs, os piolhos e as moscas.\n9. A peste nos animais, as úlceras e o granizo.\n10. Os gafanhotos e as trevas.\n11. O aviso da morte dos primogênitos.\n12. A Páscoa: o cordeiro e o sangue nas portas; a saída do Egito.\n13. Os primogênitos são do SENHOR; a coluna de nuvem e a de fogo.\n14. O mar se divide, o povo passa em seco e os egípcios se afogam.\n15. O cântico depois do mar; Miriã e os tamborins; as águas amargas de Mara.\n16. O maná e as codornizes no deserto.\n17. A água que sai da rocha; a luta contra Amaleque, com as mãos de Moisés erguidas.\n18. Jetro, o sogro, aconselha Moisés a repartir o trabalho de julgar.\n19. O povo diante do monte Sinai, com trovões e fumaça.\n20. Os Dez Mandamentos.\n21. Leis sobre servos, feridas e danos: olho por olho.\n22. Leis sobre roubo, empréstimo, o estrangeiro, a viúva e o órfão.\n23. Não dar falso testemunho; o descanso do sétimo ano; as três festas; o anjo à frente.\n24. O sangue da aliança; Moisés sobe ao monte e fica quarenta dias.\n25. As ofertas para o santuário; a arca, a mesa e o candelabro.\n26. As cortinas, as tábuas e o véu do tabernáculo.\n27. O altar dos holocaustos, o pátio e o azeite das lâmpadas.\n28. As roupas de Arão: o éfode e o peitoral com doze pedras.\n29. Como consagrar Arão e os filhos como sacerdotes.\n30. O altar do incenso, a bacia de bronze e o óleo da unção.\n31. Bezalel e Aoliabe, os artistas; o sábado; as duas tábuas.\n32. O bezerro de ouro; Moisés quebra as tábuas e pede pelo povo.\n33. Moisés fala com o SENHOR face a face e pede para ver a sua glória.\n34. As novas tábuas; o rosto de Moisés resplandece.\n35. O povo traz ofertas de boa vontade para a obra.\n36. Fazem as cortinas e as tábuas; o povo traz mais do que o necessário.\n37. Bezalel faz a arca, a mesa, o candelabro e o altar do incenso.\n38. Fazem o altar do holocausto, a bacia e o pátio; a conta do ouro, da prata e do bronze.\n39. Fazem as roupas sagradas; Moisés vê a obra pronta e abençoa.\n40. O tabernáculo é levantado, e a glória do SENHOR o enche.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": só o número do capítulo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31",
+     "32",
+     "33",
+     "34",
+     "35",
+     "36",
+     "37",
+     "38",
+     "39",
+     "40"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"De aqui adiante não dareis palha ao povo para fazer tijolos, como ontem e antes de ontem; vão eles e recolham por si mesmos a palha\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"E as vestimentas santas, que são de Arão, serão de seus filhos depois dele, para ser ungidos com elas, e para ser com elas consagrados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"Farás também cortinas de pelo de cabras para uma tenda sobre o tabernáculo; onze cortinas farás.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Não admitirás falso rumor. Não serás cúmplice com o ímpio para ser falsa testemunha.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "\"Mas as parteiras temeram a Deus, e não fizeram como o rei do Egito lhes mandara; em vez disso, preservaram a vida dos meninos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "\"E veio todo homem a quem seu coração estimulou, e todo aquele a quem seu espírito lhe deu vontade, e trouxeram oferta ao SENHOR para a obra do tabernáculo do testemunho, e para toda sua confecção, e para as sagradas vestimentas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "35"
+   }
+  },
+  {
+   "frase": "\"Assim disse o SENHOR: Nisto conhecerás que eu sou o SENHOR: eis que ferirei com a vara que tenho em minha mão a água que está no rio, e se converterá em sangue\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "\"Nunca se partiu de diante do povo a coluna de nuvem de dia, nem de noite a coluna de fogo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"E meu furor se acenderá, e vos matarei a espada, e vossas mulheres serão viúvas, e órfãos vossos filhos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"E entrou Moisés em meio da nuvem, e subiu ao monte: e esteve Moisés no monte quarenta dias e quarenta noites.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"E juntarão o peitoral com seus anéis aos anéis do éfode com um cordão de azul, para que esteja sobre o cinto do éfode, e não se separe o peitoral do éfode.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que, descendo Moisés do monte Sinai com as duas tábuas do testemunho em sua mão, enquanto descia do monte, não sabia ele que a pele de seu rosto resplandecia, depois que havia com ele falado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "34"
+   }
+  },
+  {
+   "frase": "\"E todo o monte de Sinai fumegava, porque o SENHOR havia descido sobre ele em fogo: e a fumaça dele subia como a fumaça de um forno, e todo o monte se estremeceu em grande maneira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"E tu mandarás aos filhos de Israel que te tragam azeite puro de olivas, prensado, para a luminária, para fazer arder continuamente as lâmpadas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "\"E sucedia que quando erguia Moisés sua mão, Israel prevalecia; mas quando ele baixava sua mão, prevalecia Amaleque.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "\"E quando alguém ferir o olho de seu servo, ou o olho de sua serva, e o destruir, lhe dará liberdade por razão de seu olho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "21"
+   }
+  },
+  {
+   "frase": "\"Moisés, então, disse: “Rogo-te que me mostres a tua glória.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "33"
+   }
+  },
+  {
+   "frase": "\"E a prata dos contados da congregação foi cem talentos, e mil setecentos setenta e cinco siclos, segundo o siclo do santuário\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "38"
+   }
+  },
+  {
+   "frase": "\"Respondereis: É o sacrifício da Páscoa do SENHOR, que passou nas casas dos filhos de Israel no Egito, quando feriu os egípcios, e livrou nossas casas. Então o povo se inclinou e adorou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"Quanto a ti, ergue a tua vara, estende a tua mão sobre o mar, e divide-o. Que os filhos de Israel entre por meio do mar em seco.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"E chegaram a Mara, e não puderam beber as águas de Mara, porque eram amargas; por isso lhe puseram o nome de Mara.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"E aconteceu, que quando chegou ele ao acampamento, e viu o bezerro e as danças, acendeu-se a ira a Moisés, e lançou as tábuas de suas mãos, e quebrou-as ao pé do monte.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "32"
+   }
+  },
+  {
+   "frase": "\"Envia, pois, a recolher teu gado, e tudo o que tens no campo; porque todo homem ou animal que se achar no campo, e não for recolhido a casa, o granizo descerá sobre ele, e morrerá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "\"E tomou Jetro, sogro de Moisés a Zípora a mulher de Moisés, depois que ele a enviou\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"Fez também Bezalel a arca de madeira de acácia: seu comprimento era de dois côvados e meio, e de côvado e meio sua largura, e sua altura de outro côvado e meio\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "37"
+   }
+  },
+  {
+   "frase": "\"Então contou Moisés a Arão todas as palavras do SENHOR que lhe enviava, e todas o sinais que lhe havia dado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"Porém não podendo ocultar-lhe mais tempo, tomou uma cesta de juncos, e vedou-a com piche e betume, e colocou nela ao menino, e o pôs entre os juncos à beira do rio\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"Então uma nuvem cobriu o tabernáculo do testemunho, e a glória do SENHOR encheu o tabernáculo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "40"
+   }
+  },
+  {
+   "frase": "\"E viu Moisés toda a obra, e eis que a fizeram como o SENHOR havia mandado; e abençoou-os.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "39"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a família de Moisés e Arão?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Bezalel e Aoliabe, os artistas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "31"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a sarça que arde e não se consome?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as ofertas para o santuário. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os gafanhotos e as trevas?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o altar do incenso, a bacia de bronze e o óleo da unção. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Deus repete a promessa de tirar o povo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o povo traz mais do que o necessário. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "36"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o aviso da morte dos primogênitos?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Ide, pois, agora, e trabalhai. Não se vos dará palha, e haveis de dar a tarefa dos tijolos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"E santificarei o tabernáculo do testemunho e o altar: santificarei também a Arão e a seus filhos, para que sejam meus sacerdotes.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"Farás também cinquenta colchetes de ouro, com os quais juntarás as cortinas a uma com a outra, e se formará um tabernáculo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Seis dias farás teus negócios, e ao sétimo dia folgarás, a fim que descanse teu boi e teu asno, e tome refrigério o filho de tua serva, e o estrangeiro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "\"E o rei do Egito mandou chamar às parteiras e lhes perguntou: Por que fizestes isto, que preservastes a vida dos meninos?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "\"Vai pela manhã a Faraó, eis que ele estará saindo às águas; e põe-te à beira do rio diante dele, e toma em tua mão a vara que se tornou cobra\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "\"E o SENHOR ia diante deles de dia em uma coluna de nuvem, para guiá-los pelo caminho; e de noite em uma coluna de fogo para iluminá-los, a fim de que andassem de dia e de noite.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"Então Moisés tomou o sangue, e salpicou sobre o povo, e disse: Eis o sangue da aliança que o SENHOR fez convosco sobre todas estas coisas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"Farás também o peitoral do juízo de primorosa obra, lhe farás conforme a obra do éfode, de ouro, e azul, e púrpura, e carmesim, e linho torcido.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"E viam os filhos de Israel o rosto de Moisés, que a pele de seu rosto era resplandescente; e voltava Moisés a pôr o véu sobre seu rosto, até que entrava a falar com ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "34"
+   }
+  },
+  {
+   "frase": "\"E aconteceu ao terceiro dia quando veio a manhã, que vieram trovões e relâmpagos, e espessa nuvem sobre o monte, e som de trombeta muito forte; e estremeceu-se todo o povo que estava no acampamento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"E disse Moisés a Josué: Escolhe para nós homens, e sai, luta com Amaleque: amanhã eu estarei sobre o cume do morro, e a vara de Deus em minha mão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "\"E falava o SENHOR a Moisés face a face, como fala qualquer um a seu companheiro. E voltava-se ao campo; mas o jovem Josué, seu criado, filho de Num, nunca se afastava do meio do tabernáculo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "33"
+   }
+  },
+  {
+   "frase": "\"Suas colunas vinte, com suas vinte bases de bronze: os capitéis das colunas e suas molduras, de prata.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "38"
+   }
+  },
+  {
+   "frase": "\"E guardareis a festa dos pães ázimos, porque em este mesmo dia tirei vossos exércitos da terra do Egito: portanto guardareis hoje em vossas gerações por costume perpétuo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"E estendeu Moisés sua mão sobre o mar, e fez o SENHOR que o mar se retirasse por forte vento oriental toda aquela noite; e tornou o mar em seco, e as águas restaram divididas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"E eu lhes respondi: Quem tem ouro? Separai-o. E o deram a mim, e lancei-o no fogo, e saiu este bezerro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "32"
+   }
+  },
+  {
+   "frase": "\"E virá a ser pó sobre toda a terra do Egito, o qual originará sarna que cause feridas com ulcerações nos homens e nos animais, por toda a terra do Egito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "\"E disse a Moisés: Eu teu sogro Jetro venho a ti, com tua mulher, e seus dois filhos com ela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"E tomarás esta vara em tua mão, com a qual farás os sinais.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"E a filha de Faraó desceu a lavar-se ao rio, e passeando suas virgens pela beira do rio, viu ela a cesta entre os juncos, e enviou uma criada sua a que a tomasse.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"No primeiro dia do mês primeiro farás levantar o tabernáculo, o tabernáculo do testemunho\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "40"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as rãs, os piolhos e as moscas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o maná e as codornizes no deserto?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Arão falará por Moisés. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o povo cresce e vira escravo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Moisés fala com o SENHOR face a face e pede para ver a sua glória. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "33"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 532,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

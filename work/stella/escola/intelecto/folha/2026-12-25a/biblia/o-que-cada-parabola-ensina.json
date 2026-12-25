@@ -1,0 +1,209 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "o que cada parábola ensina",
+ "livro": "O QUE CADA PARÁBOLA ENSINA (cada uma tem um ponto principal)\n- O SEMEADOR: a mesma palavra cai em corações diferentes; só dá fruto em quem ouve e guarda. Beira do caminho, pedras, espinhos e terra boa.\n- O TRIGO E O JOIO: o bem e o mal crescem juntos até o fim; não arranque antes da hora. De noite, o inimigo semeia mato no meio do trigo.\n- O GRÃO DE MOSTARDA: o reino começa pequenino e cresce muito. Vira árvore, com ninhos nos galhos.\n- A PÉROLA: o reino vale mais do que tudo o que se tem.\n- O servo que não perdoou: quem foi perdoado de muito deve perdoar. Pedro queria saber quantas vezes perdoar. O servo devia uma fortuna, foi perdoado, e agarrou o colega que lhe devia pouco.\n- Os trabalhadores da vinha: Deus é generoso; não dá só pelo que se merece. Quem chegou no fim do dia recebeu o mesmo.\n- AS DEZ VIRGENS: é preciso estar pronto, porque não se sabe a hora. Cinco levaram azeite de sobra; as outras, não.\n- OS TALENTOS: use o que Deus lhe deu; não enterre por medo. Um escondeu o dinheiro na terra, por medo.\n- O BOM SAMARITANO: meu próximo é quem precisa, mesmo o de fora; amar é ajudar. Dois homens da religião passam longe do ferido; o estrangeiro para.\n- O RICO DOS CELEIROS: a vida não está no que se ajunta. Planejava celeiros maiores, e a vida acabou naquela noite.\n- A OVELHA PERDIDA: Deus procura cada um que se perdeu. O pastor deixa as noventa e nove.\n- O FILHO QUE VOLTOU: o pai corre para abraçar quem volta; e o irmão mais velho também precisa entrar.\n- A VIÚVA E O JUIZ: orar sempre e não desanimar.\n- O fariseu e o cobrador: Deus aceita quem se humilha, e não quem se acha melhor. Um agradece por não ser como os outros; o outro só pede misericórdia.\n- AS DUAS CASAS: ouvir e praticar é construir na rocha. É o final do Sermão do Monte: vieram a chuva e o vento.\n- O GRANDE JANTAR: muitos dão desculpas; Deus chama os que ninguém convidaria.\nCOMO LER: veja a quem Jesus contou e por quê. As três dos perdidos (a ovelha, a moeda e o filho) foram para quem reclamava que ele comia com pecadores.",
+ "pedido": "Que parábola é esta?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"parabola\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "parabola",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "parabola": {
+    "type": "string",
+    "enum": [
+     "O semeador",
+     "O trigo e o joio",
+     "O grão de mostarda",
+     "A pérola",
+     "O servo que não perdoou",
+     "Os trabalhadores da vinha",
+     "As dez virgens",
+     "Os talentos",
+     "O bom samaritano",
+     "O rico dos celeiros",
+     "A ovelha perdida",
+     "O filho que voltou",
+     "A viúva e o juiz",
+     "O fariseu e o cobrador",
+     "As duas casas",
+     "O grande jantar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que parábola alguém deixa noventa e nove para buscar uma?",
+   "gabarito": {
+    "parabola": "A ovelha perdida"
+   }
+  },
+  {
+   "frase": "Que parábola incomoda porque quem trabalhou uma hora ganhou igual?",
+   "gabarito": {
+    "parabola": "Os trabalhadores da vinha"
+   }
+  },
+  {
+   "frase": "Que parábola fala de alguém que juntou muito e morreu naquela mesma noite?",
+   "gabarito": {
+    "parabola": "O rico dos celeiros"
+   }
+  },
+  {
+   "frase": "Que história ensina a estar preparado porque o noivo pode demorar?",
+   "gabarito": {
+    "parabola": "As dez virgens"
+   }
+  },
+  {
+   "frase": "Que parábola consola quem errou muito e quer voltar para Deus?",
+   "gabarito": {
+    "parabola": "O filho que voltou"
+   }
+  },
+  {
+   "frase": "Que parábola fecha o Sermão do Monte, com chuva e vento?",
+   "gabarito": {
+    "parabola": "As duas casas"
+   }
+  },
+  {
+   "frase": "Em que história o inimigo semeia mato de noite?",
+   "gabarito": {
+    "parabola": "O trigo e o joio"
+   }
+  },
+  {
+   "frase": "Que parábola tem um pai que corre para abraçar?",
+   "gabarito": {
+    "parabola": "O filho que voltou"
+   }
+  },
+  {
+   "frase": "Que parábola responde à pergunta \"e quem é meu próximo?\"",
+   "gabarito": {
+    "parabola": "O bom samaritano"
+   }
+  },
+  {
+   "frase": "Em que história há terra dura, pedras e espinhos?",
+   "gabarito": {
+    "parabola": "O semeador"
+   }
+  },
+  {
+   "frase": "Em que história um sacerdote e um levita passam de largo?",
+   "gabarito": {
+    "parabola": "O bom samaritano"
+   }
+  },
+  {
+   "frase": "Em que história alguém tem uma dívida enorme perdoada e sufoca o colega por uma pequena?",
+   "gabarito": {
+    "parabola": "O servo que não perdoou"
+   }
+  },
+  {
+   "frase": "Que parábola mostra que a mesma mensagem dá resultado diferente conforme o coração de quem ouve?",
+   "gabarito": {
+    "parabola": "O semeador"
+   }
+  },
+  {
+   "frase": "Que história mostra que ouvir sem praticar não segura na tempestade?",
+   "gabarito": {
+    "parabola": "As duas casas"
+   }
+  },
+  {
+   "frase": "Em que parábola um homem enterra o dinheiro por medo?",
+   "gabarito": {
+    "parabola": "Os talentos"
+   }
+  },
+  {
+   "frase": "Que parábola fala de levar óleo de reserva?",
+   "gabarito": {
+    "parabola": "As dez virgens"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Que parábola mostra uma coisa minúscula ficando grande a ponto de abrigar os pássaros?",
+   "gabarito": {
+    "parabola": "O grão de mostarda"
+   }
+  },
+  {
+   "frase": "Que parábola ensina a não querer separar os bons dos maus antes da hora?",
+   "gabarito": {
+    "parabola": "O trigo e o joio"
+   }
+  },
+  {
+   "frase": "Que parábola ensina a orar sempre, sem desanimar?",
+   "gabarito": {
+    "parabola": "A viúva e o juiz"
+   }
+  },
+  {
+   "frase": "Em que parábola um homem ora agradecendo por não ser como os outros?",
+   "gabarito": {
+    "parabola": "O fariseu e o cobrador"
+   }
+  },
+  {
+   "frase": "Em que parábola os convidados dizem que compraram um campo, ou bois, ou se casaram?",
+   "gabarito": {
+    "parabola": "O grande jantar"
+   }
+  },
+  {
+   "frase": "Que parábola Jesus contou quando Pedro perguntou quantas vezes perdoar?",
+   "gabarito": {
+    "parabola": "O servo que não perdoou"
+   }
+  },
+  {
+   "frase": "Que parábola fala de um comprador que vende tudo por uma coisa só, muito valiosa?",
+   "gabarito": {
+    "parabola": "A pérola"
+   }
+  },
+  {
+   "frase": "Em que história o irmão mais velho fica bravo com a festa?",
+   "gabarito": {
+    "parabola": "O filho que voltou"
+   }
+  },
+  {
+   "frase": "Que história ensina a usar bem o que se recebeu?",
+   "gabarito": {
+    "parabola": "Os talentos"
+   }
+  },
+  {
+   "frase": "Que história tem a oração \"Ó Deus, tem misericórdia de mim, um pecador\"?",
+   "gabarito": {
+    "parabola": "O fariseu e o cobrador"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 517,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}

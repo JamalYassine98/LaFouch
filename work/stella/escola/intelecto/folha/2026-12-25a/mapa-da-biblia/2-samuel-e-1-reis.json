@@ -1,0 +1,527 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de 2 Samuel e 1 Reis",
+ "livro": "O MAPA DA BÍBLIA: 2 SAMUEL E 1 REIS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\n2 SAMUEL\n1. Davi chora por Saul e Jônatas: o canto do arco.\n2. Davi é rei em Hebrom; Is-Bosete é rei de Israel; Asael morre.\n3. Abner passa para o lado de Davi; Joabe o mata.\n4. Is-Bosete é morto na cama; Davi castiga os assassinos.\n5. Davi é rei de todo Israel e toma Jerusalém.\n6. Uzá morre ao tocar a arca; Davi dança; Mical o despreza.\n7. Natã traz a promessa: a casa e o trono de Davi para sempre.\n8. As vitórias de Davi sobre os povos em volta.\n9. Davi chama Mefibosete, filho de Jônatas, para comer à sua mesa.\n10. Os amonitas envergonham os enviados de Davi; a guerra.\n11. Davi, Bate-Seba e a morte de Urias.\n12. Natã e a história da ovelha; a criança morre; nasce Salomão.\n13. O mal de Amnom contra Tamar; Absalão se vinga e foge.\n14. A mulher de Tecoa; Absalão volta a Jerusalém.\n15. Absalão conquista o povo e se rebela; Davi foge descalço.\n16. Ziba mente; Simei amaldiçoa Davi; Absalão entra em Jerusalém.\n17. O conselho de Aitofel e o de Husai.\n18. Absalão preso no carvalho; Joabe o mata; Davi chora pelo filho.\n19. Joabe repreende Davi; o rei volta; Barzilai.\n20. A revolta de Seba; a mulher sábia salva a cidade.\n21. A fome por causa dos gibeonitas; Rispa; os gigantes.\n22. O cântico de Davi: \"o SENHOR é minha rocha\".\n23. As últimas palavras de Davi; os valentes; a água do poço de Belém.\n24. Davi conta o povo; a peste; a eira de Araúna.\n\n1 REIS\n1. Adonias quer reinar; Davi manda ungir Salomão.\n2. Os conselhos e a morte de Davi; Salomão firma o trono.\n3. Salomão pede sabedoria; as duas mulheres e o menino vivo.\n4. Os governadores de Salomão, a fartura e a sabedoria dele.\n5. O acordo com Hirão, rei de Tiro: cedros para o templo.\n6. A construção do templo em sete anos.\n7. O palácio de Salomão; as colunas e o mar de bronze.\n8. A arca entra no templo; a longa oração de Salomão.\n9. Deus aparece a Salomão pela segunda vez; as cidades e os navios.\n10. A visita da rainha de Sabá; o ouro e os cavalos.\n11. As muitas mulheres e os outros deuses; Aías e Jeroboão; morre Salomão.\n12. Roboão responde com dureza e o reino se divide; os bezerros de ouro.\n13. O homem de Deus contra o altar de Betel; o velho profeta e o leão.\n14. Aías anuncia a morte do filho de Jeroboão; Roboão em Judá.\n15. Abias e Asa em Judá; Nadabe e Baasa em Israel.\n16. Elá, Zinri, Onri e Acabe, que casa com Jezabel.\n17. Elias e a seca; os corvos; a viúva de Sarepta.\n18. Elias e os profetas de Baal no monte Carmelo; volta a chuva.\n19. Elias foge de Jezabel; a voz mansa em Horebe; Eliseu é chamado.\n20. Acabe vence Ben-Hadade, rei da Síria, e o deixa ir.\n21. A vinha de Nabote.\n22. Micaías avisa; Acabe morre na batalha em Ramote de Gileade.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"2 Samuel 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "2 Samuel 1",
+     "2 Samuel 2",
+     "2 Samuel 3",
+     "2 Samuel 4",
+     "2 Samuel 5",
+     "2 Samuel 6",
+     "2 Samuel 7",
+     "2 Samuel 8",
+     "2 Samuel 9",
+     "2 Samuel 10",
+     "2 Samuel 11",
+     "2 Samuel 12",
+     "2 Samuel 13",
+     "2 Samuel 14",
+     "2 Samuel 15",
+     "2 Samuel 16",
+     "2 Samuel 17",
+     "2 Samuel 18",
+     "2 Samuel 19",
+     "2 Samuel 20",
+     "2 Samuel 21",
+     "2 Samuel 22",
+     "2 Samuel 23",
+     "2 Samuel 24",
+     "1 Reis 1",
+     "1 Reis 2",
+     "1 Reis 3",
+     "1 Reis 4",
+     "1 Reis 5",
+     "1 Reis 6",
+     "1 Reis 7",
+     "1 Reis 8",
+     "1 Reis 9",
+     "1 Reis 10",
+     "1 Reis 11",
+     "1 Reis 12",
+     "1 Reis 13",
+     "1 Reis 14",
+     "1 Reis 15",
+     "1 Reis 16",
+     "1 Reis 17",
+     "1 Reis 18",
+     "1 Reis 19",
+     "1 Reis 20",
+     "1 Reis 21",
+     "1 Reis 22"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Veio, pois, ao rei, e o rei lhe disse: Micaías, devemos ir lutar por Ramote de Gileade, ou a deixaremos? E ele respondeu: Sobe, que serás próspero, e o SENHOR a entregará na mão do rei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 22"
+   }
+  },
+  {
+   "frase": "\"E havido conselho, fez o rei dois bezerros de ouro, e disse ao povo: Demais subistes a Jerusalém: eis que teus deuses, ó Israel, que te fizeram subir da terra do Egito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 12"
+   }
+  },
+  {
+   "frase": "\"Em seguida o rei disse: Parti por meio o menino vivo, e dai a metade à uma, e a outra metade à outra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 3"
+   }
+  },
+  {
+   "frase": "\"E partindo-se ele dali, achou a Eliseu filho de Safate, que arava com doze juntas diante de si; e ele era um dos doze trabalhadores. E passando Elias por diante dele, lançou sobre ele seu manto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 19"
+   }
+  },
+  {
+   "frase": "\"Mas porquanto com este negócio fizeste blasfemar aos inimigos do SENHOR, o filho que te nasceu morrerá certamente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 12"
+   }
+  },
+  {
+   "frase": "\"E assim fez para todas suas mulheres estrangeiras, as quais queimavam incenso, e sacrificavam aos seus deuses.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 11"
+   }
+  },
+  {
+   "frase": "\"Envia, pois, agora e juntai-me a todo Israel no monte de Carmelo, e os quatrocentos e cinquenta profetas de Baal, e os quatrocentos profetas dos bosques, que comem da mesa de Jezabel.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 18"
+   }
+  },
+  {
+   "frase": "\"Então o rei Asa convocou a todo Judá, sem excetuar ninguém; e tiraram de Ramá a pedra e a madeira com que Baasa edificava, e edificou o rei Asa com ele a Gibeá de Benjamim, e a Mispá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 15"
+   }
+  },
+  {
+   "frase": "\"Mas os servos de Davi feriram dos de Benjamim e dos de Abner, trezentos e sessenta homens, que morreram. Tomaram logo a Asael, e sepultaram-no no sepulcro de seu pai em Belém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 2"
+   }
+  },
+  {
+   "frase": "\"E nos dias de Davi houve fome por três anos consecutivos. E Davi consultou ao SENHOR, e o SENHOR lhe disse: É por Saul, e por aquela casa de sangue; porque matou aos gibeonitas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 21"
+   }
+  },
+  {
+   "frase": "\"Ele edificará uma casa ao meu nome, e confirmarei o trono de seu reino para sempre.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 7"
+   }
+  },
+  {
+   "frase": "\"E vendo-o um, avisou a Joabe, dizendo: Eis que vi a Absalão pendurado em um carvalho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 18"
+   }
+  },
+  {
+   "frase": "\"E deu ela ao rei cento e vinte talentos de ouro, e muita especiaria, e pedras preciosas: nunca veio tão grande quantidade de especiarias, como a rainha de Sabá deu ao rei Salomão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 10"
+   }
+  },
+  {
+   "frase": "\"Fez também dois capitéis de fundição de bronze, para que fossem postos sobre as cabeças das colunas: a altura de um capitel era de cinco côvados, e a do outro capitel de cinco côvados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 7"
+   }
+  },
+  {
+   "frase": "\"E disse-lhe Ben-Hadade: As cidades que meu pai tomou ao teu, eu as restituirei; e faze praças em Damasco para ti, como meu pai as fez em Samaria. E eu, disse Acabe, te deixarei partir com esta aliança. Fez, pois com ele aliança, e deixou-lhe ir.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 20"
+   }
+  },
+  {
+   "frase": "\"E tinha Salomão doze governadores sobre todo Israel, os quais mantinham ao rei e à sua casa. Cada um deles estava obrigado a abastecer por um mês no ano.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 4"
+   }
+  },
+  {
+   "frase": "\"Então Davi respondeu a Mical: Diante do SENHOR, que me preferiu a teu pai e a toda sua casa, mandando-me que fosse príncipe sobre o povo do SENHOR, sobre Israel, dançarei diante do SENHOR.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 6"
+   }
+  },
+  {
+   "frase": "\"Os demais dos feitos de Roboão, e todas as coisas que fez, não estão escritas nas crônicas dos reis de Judá?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 14"
+   }
+  },
+  {
+   "frase": "\"E eis que agora Adonias reina: e tu, meu senhor rei, agora não o soubeste.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 1"
+   }
+  },
+  {
+   "frase": "\"Então uma mulher sábia deu vozes na cidade, dizendo: Ouvi, ouvi; rogo-vos que digais a Joabe se chegue a aqui, para que eu fale com ele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 20"
+   }
+  },
+  {
+   "frase": "\"E enviou Davi a perguntar por aquela mulher, e disseram-lhe: Aquela é Bate-Seba filha de Eliã, mulher de Urias Heteu.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 11"
+   }
+  },
+  {
+   "frase": "\"Morava naquele tempo em Betel um velho profeta, ao qual veio seu filho, e contou-lhe tudo o que o homem de Deus havia feito aquele dia em Betel: contaram-lhe também a seu pai as palavras que havia falado ao rei.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 13"
+   }
+  },
+  {
+   "frase": "\"Mas Absalão não falou com Amnom nem mal nem bem, ainda que Absalão aborrecesse a Amnom, porque havia forçado a Tamar sua irmã.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 13"
+   }
+  },
+  {
+   "frase": "\"Levanta-te, vai-te a Sarepta de Sidom, e ali morarás: eis que eu mandei ali a uma mulher viúva que te sustente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 17"
+   }
+  },
+  {
+   "frase": "\"E disse Davi a Abisai e a todos os seus servos: Eis que, meu filho que saiu de minhas entranhas, busca à minha vida: quanto mais agora um filho de Benjamim? Deixai-lhe que amaldiçoe, que o SENHOR se o disse.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 16"
+   }
+  },
+  {
+   "frase": "\"Então Husai disse a Absalão: O conselho que deu esta vez Aitofel não é bom.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 17"
+   }
+  },
+  {
+   "frase": "\"E sucedeu que, quando Salomão acabou de fazer ao SENHOR toda esta oração e súplica, estando de joelhos e com as mãos estendidas aos céus, levantou-se de diante do altar do SENHOR\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 8"
+   }
+  },
+  {
+   "frase": "\"o SENHOR apareceu a Salomão a segunda vez, como lhe havia aparecido em Gibeão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 9"
+   }
+  },
+  {
+   "frase": "\"Então os três valentes irromperam pelo acampamento dos filisteus, e tiraram água da cisterna que estava à porta de Belém; e a tomaram, e a trouxeram a Davi; porém ele não a quis beber, mas derramou-a ao SENHOR, dizendo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 23"
+   }
+  },
+  {
+   "frase": "\"E se sentou Salomão no trono de Davi seu pai, e foi seu reino firme em grande maneira.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 2"
+   }
+  },
+  {
+   "frase": "\"Deu, pois, Hirão a Salomão madeira de cedro e madeira de faia tudo o que quis.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 5"
+   }
+  },
+  {
+   "frase": "\"Entrou, pois, aquela mulher de Tecoa ao rei, e prostrando-se em terra sobre seu rosto fez reverência, e disse: Ó rei, socorre-me!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 14"
+   }
+  },
+  {
+   "frase": "\"Do sangue de mortos, da gordura de valentes, o arco de Jônatas nunca retrocedeu, nem a espada de Saul voltou vazia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 1"
+   }
+  },
+  {
+   "frase": "\"Então disse Davi a Joabe, e a todo aquele povo que com ele estava: Rompei vossas roupas, e cingi-vos de sacos, e fazei luto por causa de Abner. E o rei ia detrás do féretro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 3"
+   }
+  },
+  {
+   "frase": "\"E o rei disse a Araúna: Não, mas por preço o comprarei de ti; porque não oferecerei ao SENHOR meu Deus holocaustos gastando nada. Então Davi comprou a eira e os bois por cinquenta siclos de prata.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 24"
+   }
+  },
+  {
+   "frase": "\"E o povo que estava no campo ouviu dizer: Zinri fez conspiração, e matou ao rei. Então todo Israel levantou o mesmo dia por rei sobre Israel a Onri, general do exército, no campo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 16"
+   }
+  },
+  {
+   "frase": "\"Tu pois lhe lavrarás as terras, tu com teus filhos, e teus servos, e colherás os frutos, para que o filho de teu senhor tenha com que se manter; mas Mefibosete, o filho de teu senhor comerá sempre pão à minha mesa. E Ziba tinha quinze filhos e vinte servos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 9"
+   }
+  },
+  {
+   "frase": "\"Levanta-te, desce a encontrar-te com Acabe rei de Israel, que está em Samaria: eis que ele está na vinha de Nabote, à qual desceu para tomar possessão dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 21"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: os amonitas envergonham os enviados de Davi?",
+   "gabarito": {
+    "capitulo": "2 Samuel 10"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Davi castiga os assassinos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Samuel 4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as vitórias de Davi sobre os povos em volta?",
+   "gabarito": {
+    "capitulo": "2 Samuel 8"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a construção do templo em sete anos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Reis 6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: is-Bosete é morto na cama?",
+   "gabarito": {
+    "capitulo": "2 Samuel 4"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Joabe repreende Davi. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Samuel 19"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Davi foge descalço?",
+   "gabarito": {
+    "capitulo": "2 Samuel 15"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Davi é rei de todo Israel e toma Jerusalém. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Samuel 5"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Absalão conquista o povo e se rebela?",
+   "gabarito": {
+    "capitulo": "2 Samuel 15"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"E o SENHOR disse: Quem induzirá a Acabe, para que suba e caia em Ramote de Gileade? E um dizia de uma maneira; e outro dizia de outra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 22"
+   }
+  },
+  {
+   "frase": "\"Então o rei Roboão tomou conselho com os anciãos que haviam estado diante de Salomão seu pai quando vivia, e disse: Como aconselhais vós que responda a este povo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 12"
+   }
+  },
+  {
+   "frase": "\"Então a mulher cujo era o filho vivo, falou ao rei (porque suas entranhas se lhe comoveram por seu filho), e disse: Ah, senhor meu! Dai a esta o menino vivo, e não o mateis. Mas a outra disse: nem a mim nem a ti; parti-o.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 3"
+   }
+  },
+  {
+   "frase": "\"Então enviou Jezabel a Elias um mensageiro, dizendo: Assim me façam os deuses, e assim me acrescentem, se amanhã a estas horas eu não haja posto tua pessoa como a de um deles.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 19"
+   }
+  },
+  {
+   "frase": "\"E aconteceu que, na velhice de Salomão, suas mulheres inclinaram o seu coração para seguir outros deuses; e o coração dele não era completo com o SENHOR seu Deus, como o coração do seu pai Davi.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 11"
+   }
+  },
+  {
+   "frase": "\"Então Acabe enviou a todos os filhos de Israel, e juntou os profetas no monte de Carmelo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 18"
+   }
+  },
+  {
+   "frase": "\"Matou-o, pois, Baasa no terceiro ano de Asa rei de Judá, e reinou em seu lugar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 15"
+   }
+  },
+  {
+   "frase": "\"E não querendo ele ir-se, feriu-o Abner com a ponta da lança pela quinta costela, e saiu-lhe a lança pelas costas, e caiu ali, e morreu naquele mesmo lugar. E todos os que vinham por aquele lugar, de onde Asael havia caído e estava morto, paravam.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 2"
+   }
+  },
+  {
+   "frase": "\"Seja o teu nome engrandecido para sempre, e diga-se: o SENHOR dos exércitos é Deus sobre Israel; e que a casa de teu servo Davi esteja firme diante de ti.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 7"
+   }
+  },
+  {
+   "frase": "\"E respondeu Joabe: Não perderei tempo contigo. E tomando três dardos em suas mãos, fincou-os no coração de Absalão, que ainda estava vivo em meio do carvalho.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 18"
+   }
+  },
+  {
+   "frase": "\"E ouvindo a rainha de Sabá a fama de Salomão no nome do SENHOR, veio a provar-lhe com perguntas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 10"
+   }
+  },
+  {
+   "frase": "\"E fundiu duas colunas de bronze, a altura de cada qual era de dezoito côvados: e rodeava a uma e a outra coluna um fio de doze côvados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 7"
+   }
+  },
+  {
+   "frase": "\"Então Ben-Hadade, rei da Síria, juntou a todo seu exército, e com ele trinta e dois reis, com cavalos e carros: e subiu, e pôs cerco a Samaria, e combateu-a.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 20"
+   }
+  },
+  {
+   "frase": "\"E estes governadores mantinham ao rei Salomão, e a todos os que vinham à mesa do rei Salomão, a cada mês; e faziam que nada faltasse.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 4"
+   }
+  },
+  {
+   "frase": "\"E quando a arca do SENHOR chegou à cidade de Davi, aconteceu que Mical filha de Saul olhou desde uma janela, e viu ao rei Davi que saltava com toda sua força diante do SENHOR: e menosprezou-lhe em seu coração.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 6"
+   }
+  },
+  {
+   "frase": "\"E havia guerra entre Roboão e Jeroboão todos os dias.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 14"
+   }
+  },
+  {
+   "frase": "\"E falou Natã a Bate-Seba mãe de Salomão, dizendo: Não ouviste que reina Adonias filho de Hagite, sem sabê-lo Davi nosso senhor?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 1"
+   }
+  },
+  {
+   "frase": "\"A mulher foi logo a todo aquele povo com sua sabedoria; e eles cortaram a cabeça a Seba filho de Bicri, e lançaram-na a Joabe. E ele tocou a trombeta, e dispersaram-se da cidade, cada um à sua morada. E Joabe se voltou ao rei a Jerusalém.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 20"
+   }
+  },
+  {
+   "frase": "\"E tomando o profeta o corpo do homem de Deus, o pôs sobre o asno, e o levou. E o profeta velho veio à cidade, para lamentar-lhe e enterrar-lhe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 13"
+   }
+  },
+  {
+   "frase": "\"Então Amnom disse a Tamar: Traze a comida ao quarto, para que eu coma de tua mão. E tomando Tamar os pães que havia preparado, levou-os a seu irmão Amnom ao quarto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 13"
+   }
+  },
+  {
+   "frase": "\"Então ele se levantou, e se foi a Sarepta. E quando chegou à porta da cidade, eis que uma mulher viúva que estava ali colhendo gravetos; e ele a chamou, e disse-lhe: Rogo-te que me tragas um pouco de água em um vaso, para que beba.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Reis 17"
+   }
+  },
+  {
+   "frase": "\"E quando Davi e os seus iam pelo caminho, Simei ia pelo lado do monte diante dele, andando e amaldiçoando, e lançando pedras diante dele, e espalhando pó.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Samuel 16"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Simei amaldiçoa Davi. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Samuel 16"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o velho profeta e o leão?",
+   "gabarito": {
+    "capitulo": "1 Reis 13"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a longa oração de Salomão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Reis 8"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: elá, Zinri, Onri e Acabe, que casa com Jezabel?",
+   "gabarito": {
+    "capitulo": "1 Reis 16"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o palácio de Salomão. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Reis 7"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 536,
+ "_materia": "O mapa da Bíblia\n20\n"
+}

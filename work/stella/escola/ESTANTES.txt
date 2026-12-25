@@ -1,6 +1,7 @@
 # AS ESTANTES DA BIBLIOTECA DA STELLA (aprovado 24/12/2026 23:56; work/esbocos/biblioteca-com-o-material)
 # Uma linha por estante, na ordem da tela: o nome dela e os cadernos, na ordem da prateleira. É o único lugar que diz isso (quem lê: aula_ao_vivo.estantes).
 # Caderno que não está aqui entra na última estante. Matéria nova: pôr o caderno dela na linha certa, junto com a aula.
+A Bíblia: Conhecer a Bíblia · O mapa da Bíblia
 Línguas: Português · Espanhol · Palavras · Interpretação de texto
 A loja: Conversa · Óptica · Contas da loja · Marketing
 O mundo: Ciências · Geografia · História · O Paraguai e o mundo · Cores e formas

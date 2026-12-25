@@ -1,0 +1,403 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os doze profetas de livro curto: Oseias a Malaquias",
+ "livro": "OS DOZE PROFETAS DE LIVRO CURTO\nSão chamados \"menores\" só pelo tamanho. Cada um tem um recado.\n- OSEIAS: casa com Gômer, que o trai, e a traz de volta. É como Deus ama um povo infiel. \"Quero misericórdia, e não sacrifício.\" Os filhos têm nomes que são recados, como Não-meu-povo. Deus ama como um marido traído que perdoa.\n- JOEL: uma praga de gafanhotos; chama ao arrependimento: \"rasgai vosso coração\". Promete o Espírito sobre toda gente; Pedro cita isso em Pentecostes.\n- AMÓS: pastor e cuidador de figueiras bravas, sem escola de profeta. Denuncia os ricos que pisam os pobres. \"Corra o juízo como as águas, e a justiça como um ribeiro impetuoso.\" Também nele, visões: o prumo e o cesto de frutas do verão.\n- OBADIAS: o menor livro do Antigo Testamento, um capítulo só. Fala contra Edom, o povo de Esaú, que riu da queda de Jerusalém. Tem um capítulo só. Edom morava nas fendas da rocha.\n- JONAS: mandado a Nínive, foge de navio para o outro lado. Engolido por um grande peixe, ora e volta. Nínive se arrepende, e ele fica bravo por Deus ter perdoado. No fim, uma planta lhe dá sombra e seca.\n- MIQUEIAS: anuncia que o governante de Israel viria de Belém. Diz o que o SENHOR pede: praticar a justiça, amar a misericórdia e andar humildemente com Deus. Era de Moresete. Também nele: as espadas viram enxadas.\n- NAUM: anuncia a queda de Nínive, a cidade que nos dias de Jonas tinha se arrependido e voltou à violência. \"O SENHOR é bom, é fortaleza no dia da angústia.\" Era de Elcos.\n- HABACUQUE: discute com Deus: até quando? Por que o mau vence? Resposta: \"o justo viverá por sua fé\". Termina cantando: mesmo que a figueira não floresça, eu me alegrarei no SENHOR. Pergunta \"até quando?\" sem medo.\n- SOFONIAS: anuncia o grande dia do SENHOR, dia de juízo. No fim, Deus se alegra com o povo e canta sobre ele. Descendente de Ezequias. Promete que ficará um resto humilde e pobre, que confia no SENHOR.\n- AGEU: depois do exílio, o povo cuida das próprias casas e deixa o templo em ruínas. Ele diz: olhai para os vossos caminhos; reconstruam. E o povo obedece. São dois capítulos, cada recado com a data. Também nele: o salário posto num saco furado; a última casa será mais gloriosa que a primeira.\n- ZACARIAS: no mesmo tempo de Ageu, com visões que animam a reconstrução. \"Não se fará por força, nem por violência, mas sim por meu espírito.\" Anuncia o rei humilde montado num jumento. Também nele: Josué, o sumo sacerdote, troca a roupa suja; as trinta moedas de prata.\n- MALAQUIAS: o último livro do Antigo Testamento. O povo está cansado e oferece o pior. Fala do dízimo, da fidelidade no casamento e do mensageiro que prepara o caminho. Também nele: o sol da justiça vai nascer.\nCOMO NÃO ERRAR: Jonas e Naum falam de Nínive: com Jonas ela se arrepende; com Naum ela cai. Ageu, Zacarias e Malaquias vêm depois do exílio.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Oseias · Joel · Amós · Obadias · Jonas · Miqueias · Naum · Habacuque · Sofonias · Ageu · Zacarias · Malaquias.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Oseias",
+     "Joel",
+     "Amós",
+     "Obadias",
+     "Jonas",
+     "Miqueias",
+     "Naum",
+     "Habacuque",
+     "Sofonias",
+     "Ageu",
+     "Zacarias",
+     "Malaquias"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que livro está o profeta que Pedro citou no dia de Pentecostes?",
+   "gabarito": {
+    "livro": "Joel"
+   }
+  },
+  {
+   "frase": "Em que livro está as espadas transformadas em enxadas, no livro de um profeta de livro curto?",
+   "gabarito": {
+    "livro": "Miqueias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a praga de gafanhotos?",
+   "gabarito": {
+    "livro": "Joel"
+   }
+  },
+  {
+   "frase": "Em que livro está um profeta de dois capítulos, com data marcada em cada recado?",
+   "gabarito": {
+    "livro": "Ageu"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o profeta de Elcos?",
+   "gabarito": {
+    "livro": "Naum"
+   }
+  },
+  {
+   "frase": "Estou procurando o fim da cidade violenta dos assírios. Em que livro abro?",
+   "gabarito": {
+    "livro": "Naum"
+   }
+  },
+  {
+   "frase": "Em que livro está o filho chamado \"Não-meu-povo\"?",
+   "gabarito": {
+    "livro": "Oseias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o rei humilde que vem montado num jumento, anunciado no Antigo?",
+   "gabarito": {
+    "livro": "Zacarias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"não se fará por força, nem por violência, mas sim por meu espírito\"?",
+   "gabarito": {
+    "livro": "Zacarias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o mensageiro que prepara o caminho, na última página do Antigo?",
+   "gabarito": {
+    "livro": "Malaquias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o que o SENHOR pede: justiça, misericórdia e andar humildemente?",
+   "gabarito": {
+    "livro": "Miqueias"
+   }
+  },
+  {
+   "frase": "Estou procurando as visões de cavalos, chifres e um candelabro. Em que livro abro?",
+   "gabarito": {
+    "livro": "Zacarias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o anúncio da queda de Nínive?",
+   "gabarito": {
+    "livro": "Naum"
+   }
+  },
+  {
+   "frase": "Em que livro está \"a justiça como um ribeiro impetuoso\"?",
+   "gabarito": {
+    "livro": "Amós"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o Espírito derramado sobre toda gente, prometido no Antigo?",
+   "gabarito": {
+    "livro": "Joel"
+   }
+  },
+  {
+   "frase": "Em que livro está Deus cantando de alegria sobre o seu povo?",
+   "gabarito": {
+    "livro": "Sofonias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o sumo sacerdote Josué com roupas sujas trocadas por limpas?",
+   "gabarito": {
+    "livro": "Zacarias"
+   }
+  },
+  {
+   "frase": "Em que livro está o recado sobre o dízimo e as janelas do céu?",
+   "gabarito": {
+    "livro": "Malaquias"
+   }
+  },
+  {
+   "frase": "Estou procurando a denúncia dos ricos que pisavam os pobres. Em que livro abro?",
+   "gabarito": {
+    "livro": "Amós"
+   }
+  },
+  {
+   "frase": "Estou procurando a queixa de por que Deus deixa o mau vencer. Em que livro abro?",
+   "gabarito": {
+    "livro": "Habacuque"
+   }
+  },
+  {
+   "frase": "Em que livro está a planta que deu sombra e secou?",
+   "gabarito": {
+    "livro": "Jonas"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o último livro do Antigo Testamento?",
+   "gabarito": {
+    "livro": "Malaquias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o profeta que animou a reconstrução do templo?",
+   "gabarito": {
+    "livro": "Ageu"
+   }
+  },
+  {
+   "frase": "Estou procurando o profeta que citou a pequena Belém Efrata. Em que livro abro?",
+   "gabarito": {
+    "livro": "Miqueias"
+   }
+  },
+  {
+   "frase": "Em que livro está um profeta que fala de Nínive, mas para dizer que ela vai cair?",
+   "gabarito": {
+    "livro": "Naum"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre um profeta de um capítulo só?",
+   "gabarito": {
+    "livro": "Obadias"
+   }
+  },
+  {
+   "frase": "Estou procurando os animais cegos e doentes oferecidos no altar. Em que livro abro?",
+   "gabarito": {
+    "livro": "Malaquias"
+   }
+  },
+  {
+   "frase": "Estou procurando o profeta que perguntou a Deus \"até quando?\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Habacuque"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o profeta que subiu à torre de vigia para esperar a resposta?",
+   "gabarito": {
+    "livro": "Habacuque"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o salário posto num saco furado?",
+   "gabarito": {
+    "livro": "Ageu"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre um profeta bisneto ou trineto de Ezequias?",
+   "gabarito": {
+    "livro": "Sofonias"
+   }
+  },
+  {
+   "frase": "Estou procurando o orgulho de quem morava nas fendas das rochas. Em que livro abro?",
+   "gabarito": {
+    "livro": "Obadias"
+   }
+  },
+  {
+   "frase": "Em que livro está \"o justo viverá por sua fé\", na primeira vez que aparece?",
+   "gabarito": {
+    "livro": "Habacuque"
+   }
+  },
+  {
+   "frase": "Em que livro está o profeta engolido por um grande peixe?",
+   "gabarito": {
+    "livro": "Jonas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o canto de alegria mesmo sem figo na figueira?",
+   "gabarito": {
+    "livro": "Habacuque"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Qual livro conta sobre a promessa do sol da justiça?",
+   "gabarito": {
+    "livro": "Malaquias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o prumo na mão do Senhor?",
+   "gabarito": {
+    "livro": "Amós"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o grande dia do SENHOR, anunciado nos dias do rei Josias?",
+   "gabarito": {
+    "livro": "Sofonias"
+   }
+  },
+  {
+   "frase": "Em que livro está o recado contra Edom?",
+   "gabarito": {
+    "livro": "Obadias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a promessa de que o governante viria de Belém?",
+   "gabarito": {
+    "livro": "Miqueias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o povo de Esaú repreendido por rir da queda de Jerusalém?",
+   "gabarito": {
+    "livro": "Obadias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o profeta que fugiu de navio?",
+   "gabarito": {
+    "livro": "Jonas"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o profeta de Moresete?",
+   "gabarito": {
+    "livro": "Miqueias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a cidade de Nínive que se arrependeu?",
+   "gabarito": {
+    "livro": "Jonas"
+   }
+  },
+  {
+   "frase": "Estou procurando \"rasgai vosso coração, e não vossas vestes\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Joel"
+   }
+  },
+  {
+   "frase": "Em que livro está as trinta moedas de prata, no Antigo Testamento?",
+   "gabarito": {
+    "livro": "Zacarias"
+   }
+  },
+  {
+   "frase": "Estou procurando o profeta zangado porque Deus perdoou. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jonas"
+   }
+  },
+  {
+   "frase": "Em que livro está o povo que cuidava das próprias casas e esquecia o templo?",
+   "gabarito": {
+    "livro": "Ageu"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre os anos que o gafanhoto comeu, devolvidos?",
+   "gabarito": {
+    "livro": "Joel"
+   }
+  },
+  {
+   "frase": "Estou procurando a promessa de um resto humilde e pobre que confia no SENHOR. Em que livro abro?",
+   "gabarito": {
+    "livro": "Sofonias"
+   }
+  },
+  {
+   "frase": "Estou procurando o amor de Deus como o de um marido traído. Em que livro abro?",
+   "gabarito": {
+    "livro": "Oseias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre Gômer, trazida de volta pelo marido?",
+   "gabarito": {
+    "livro": "Oseias"
+   }
+  },
+  {
+   "frase": "Estou procurando o menor livro do Antigo Testamento. Em que livro abro?",
+   "gabarito": {
+    "livro": "Obadias"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o pastor de ovelhas que virou profeta e cobrou justiça?",
+   "gabarito": {
+    "livro": "Amós"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"quero misericórdia, e não sacrifício\", dito primeiro por um profeta?",
+   "gabarito": {
+    "livro": "Oseias"
+   }
+  },
+  {
+   "frase": "Estou procurando \"a glória desta última casa será maior do que a da primeira\". Em que livro abro?",
+   "gabarito": {
+    "livro": "Ageu"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"o SENHOR é bom, é fortaleza no dia da angústia\"?",
+   "gabarito": {
+    "livro": "Naum"
+   }
+  },
+  {
+   "frase": "Em que livro está o profeta casado com uma mulher infiel?",
+   "gabarito": {
+    "livro": "Oseias"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o cesto de frutas maduras?",
+   "gabarito": {
+    "livro": "Amós"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 508,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
