@@ -1,0 +1,255 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "onde as igrejas concordam e onde leem de jeitos diferentes",
+ "livro": "ONDE AS IGREJAS CONCORDAM, E ONDE LEEM DE JEITOS DIFERENTES\nCatólicos, ortodoxos, luteranos, batistas, presbiterianos, metodistas, adventistas, pentecostais: todos leem a Bíblia e amam Jesus. No centro concordam; em muitas coisas em volta, leem de jeitos diferentes. Quem ensina conta os dois lados, com respeito, e não empurra nenhum.\nQUASE TODOS CONCORDAM (o centro): Deus criou tudo · Deus é um só, Pai, Filho e Espírito Santo · Jesus é Deus e homem, nasceu de Maria em Belém, morreu na cruz, ressuscitou e vai voltar · a salvação vem de Deus por meio dele · quem se arrepende é perdoado · a Bíblia é a palavra de Deus · amar a Deus e ao próximo, orar, perdoar, cuidar dos pobres, não roubar nem mentir.\n(Há grupos que não aceitam que Deus seja Pai, Filho e Espírito Santo, como as Testemunhas de Jeová e os mórmons. Por isso se diz QUASE todos.)\nLEEM DE JEITOS DIFERENTES: batizar criança · o modo do batismo · a ceia · a lista de livros · os santos · o dia · os dons · as mulheres no ministério · perder a salvação · a escolha de Deus · o fim · o papa · os dias da criação · depois da morte · o dízimo hoje · o purgatório · os irmãos de Jesus · Hebreus · o vinho · as imagens.\nSOBRE A LISTA DE LIVROS: a Bíblia católica tem 73 livros; a evangélica, 66. Os sete a mais são do Antigo Testamento (Tobias, Judite, Sabedoria, Eclesiástico, Baruque, 1 e 2 Macabeus). A usada aqui é a de 66.\nCOMO DIZER: \"Sobre isso, os cristãos leem de jeitos diferentes. Uns dizem isto, por causa deste versículo. Outros dizem aquilo, por causa deste outro.\" Depois: \"O que o senhor pensa?\"",
+ "pedido": "Nisto os cristãos quase todos concordam, ou leem de jeitos diferentes?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"resposta\": escreva UMA destas opções, igual está aqui: Quase todos concordam · Leem de jeitos diferentes.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "resposta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resposta": {
+    "type": "string",
+    "enum": [
+     "Quase todos concordam",
+     "Leem de jeitos diferentes"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Se me perguntarem sobre isto — os Dez Mandamentos ainda ensinam o que é certo —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "É bom orar todos os dias: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — quantos livros tem o Antigo Testamento: trinta e nove ou quarenta e seis —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Jesus é verdadeiro Deus e verdadeiro homem: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "O pão e o vinho viram o corpo de Jesus, ou lembram dele: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Deus é Pai, Filho e Espírito Santo: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — roubar e mentir é errado —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Batizar bebês, ou só quem já pode crer: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — Jesus vai voltar —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "É preciso perdoar quem nos feriu: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — usar imagens na igreja —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Maria foi a mãe de Jesus: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Pedir a Maria e aos santos que orem por nós: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — existe purgatório —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — o papa tem autoridade sobre todos os cristãos —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — Deus perdoa quem se arrepende —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Jesus nasceu em Belém: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Como será o fim do mundo, e o que são os mil anos: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Os \"irmãos de Jesus\" eram filhos de Maria ou parentes: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Quem foi salvo pode perder a salvação: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Cristão pode beber vinho: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — o que acontece logo depois da morte, antes da ressurreição —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — mulher pode ser pastora —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Os seis dias da criação foram dias de vinte e quatro horas: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Falar em línguas ainda acontece hoje: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — quem escreveu a carta aos Hebreus —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — batizar mergulhando ou derramando água na cabeça —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — a salvação vem de Deus, por meio de Jesus —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Devemos amar a Deus e ao próximo: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — Deus criou o mundo —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — o dia de descanso é o sábado ou o domingo —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — devemos cuidar dos pobres —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — Deus escolheu antes quem seria salvo, ou cada um escolhe —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Se me perguntarem sobre isto — a Bíblia é a palavra de Deus —, há uma resposta só entre as igrejas?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  },
+  {
+   "frase": "O cristão tem de dar dez por cento: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Leem de jeitos diferentes"
+   }
+  },
+  {
+   "frase": "Jesus morreu na cruz e ressuscitou: os cristãos concordam ou leem de jeitos diferentes?",
+   "gabarito": {
+    "resposta": "Quase todos concordam"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 524,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
