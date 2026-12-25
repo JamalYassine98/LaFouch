@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o circuito único: as partes soltas sobre a Stella dentro dele | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
