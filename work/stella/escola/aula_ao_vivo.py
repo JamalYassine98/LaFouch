@@ -27,7 +27,7 @@ FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas', 'ouvir') 
 # seu MATERIA.txt: o nome na 1ª linha, o lugar no boletim na 2ª) e as notas, um arquivo por prova de aula feita (treina.aula, na pasta do candidato).
 # MATÉRIA NOVA ENTRA SOZINHA (dono 17/12 17:57–17:58): criou a pasta, aparece — sem prova, diz que ainda não tem (v fica de fora).
 BOLETIM = 'escola/boletim'
-CADERNO, PAGINAS, MATERIAL = 'escola/caderno', 'escola/paginas/', 'escola/material'   # o caderno dela (o índice) · as páginas de cada parte dele · o material esperando o dono ou o estudo
+CADERNO, PAGINAS, MATERIAL = 'escola/caderno', 'escola/paginas/', 'escola/material'   # o caderno dela (o índice) · as páginas de cada parte dele · o material esperando o dono ou o estudo, com as estantes da biblioteca
 TETO = 400   # letras por texto (a regra da nuvem recusa mais)
 
 
@@ -131,17 +131,20 @@ def materias(): return sorted(d for x in ('intelecto', 'voz') for d in glob.glob
 def feitas(): return [f for x in casa.MATERIAS for f in glob.glob(os.path.join(casa.pc_escola('candidatos', '*', materia=x), 'aula-*.json'))]   # o resultado de cada prova, na escola do PC
 
 
-def provas(pasta=None):
-    """as PROVAS DE AULA FEITAS, da mais nova para a mais velha → (a matéria, o arquivo da aula, a nota, o caminho do resultado): só as de 50
-    perguntas ou mais (o arquivo do resultado em `pasta`: os candidatos da escola do PC). Um lugar só: o boletim e a nota da prova pedida pela
-    conversa (central/estuda.nota) leem por aqui."""
+ENSAIO = 10   # menos perguntas do que isto é ensaio: não entra no caderno
+
+
+def provas(pasta=None, minimo=50):
+    """as PROVAS DE AULA FEITAS, da mais nova para a mais velha → (a matéria, o arquivo da aula, a nota, o caminho do resultado): só as de `minimo`
+    perguntas ou mais (o arquivo do resultado em `pasta`: os candidatos da escola do PC). Um lugar só: o boletim, a nota da prova pedida pela
+    conversa (central/estuda.nota) e as estantes leem por aqui."""
     for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')) if pasta else feitas(), key=os.path.getmtime, reverse=True):
         try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
         except OSError: continue
         d = {k: (re.search(r'"%s": ("[^"]*"|[\d.]+)' % re.escape(k), c) or [None, 'null'])[1] for k in ('materia', 'arquivo', 'perguntas', 'tudo_certo_%')}
         try: d = {k: json.loads(v) for k, v in d.items()}
         except ValueError: continue
-        if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= 50: yield d['materia'], d['arquivo'], d['tudo_certo_%'], a
+        if isinstance(d['tudo_certo_%'], (int, float)) and (d['perguntas'] or 0) >= minimo: yield d['materia'], d['arquivo'], d['tudo_certo_%'], a
 
 
 def dela(arq):
@@ -192,16 +195,25 @@ def diz_a_materia(materia, arquivo=''):
     return materia.replace('-', ' ').capitalize() + '\n'
 
 
-def caderno_de(materia):
+DIARIO, DESENHOS, CONVERSA = 'Diário', 'Desenhos', 'Conversa'   # os dois que não são de matéria: o que ela fez sem aula, e o que desenhou · e onde moram as conversas da folha
+
+
+def caderno_de(materia, arquivo=''):
     """A BIBLIOTECA (dono 24/12 12:09: "A bibliotequinha dela, em vários cadernos"; work/esbocos/biblioteca): em qual caderno fica uma matéria → o que o MATERIA.txt diz
-    ("caderno: Conversa"); sem essa linha, a matéria tem o caderno dela, com o nome dela. Matéria nova ganha caderno sozinha."""
-    m = str(materia or '')
-    try: L = [l.strip() for l in open(os.path.join(pasta_da(m), 'MATERIA.txt'), encoding='utf-8').read().split('\n') if l.strip()]
-    except OSError: L = []
-    return ([l[8:].strip() for l in L if l.startswith('caderno:')] + L[:1] + [m.replace('-', ' ').capitalize()])[0][:40] or DIARIO
+    ("caderno: Conversa"); sem essa linha, a matéria tem o caderno dela, com o nome dela. Matéria nova ganha caderno sozinha, com a primeira aula na folha."""
+    if not materia: return DIARIO
+    L = [l.strip() for l in diz_a_materia(str(materia), arquivo).split('\n') if l.strip()]
+    return ([l[8:].strip() for l in L if l.startswith('caderno:')] + L)[0][:40]
 
 
-DIARIO, DESENHOS = 'Diário', 'Desenhos'   # os dois que não são de matéria: o que ela fez sem aula, e o que desenhou
+def estantes(esperam=()):
+    """AS ESTANTES DA BIBLIOTECA (aprovado 24/12 23:56: work/esbocos/biblioteca-com-o-material) → [{e: o nome da estante, c: [os cadernos]}], na ordem de escola/ESTANTES.txt.
+    Só os cadernos que ela tem: os das matérias da escola, os das provas que ela fez, os das aulas que `esperam` por ela (em branco até ela estudar) e os dois que não são
+    de matéria. O caderno que o arquivo não diz entra na última estante."""
+    tem = {caderno_de(os.path.basename(d)) for d in materias()} | {caderno_de(m) for m, arq, *_ in provas(minimo=ENSAIO) if dela(arq)} | {x['c'] for x in esperam} | {DIARIO, DESENHOS}
+    E = [(l.split(':', 1)[0].strip(), [c.strip() for c in l.split(':', 1)[1].split('·')]) for l in open(casa.escola('ESTANTES.txt'), encoding='utf-8').read().split('\n') if ':' in l and not l.startswith('#')]
+    E[-1][1].extend(sorted(tem - {c for _, C in E for c in C}))
+    return [{'e': e, 'c': C} for e, C in ((e, [c for c in C if c in tem]) for e, C in E) if C]
 
 
 def _da_aula(p, T={}):
@@ -245,7 +257,7 @@ def caderno(CX):
         except (OSError, ValueError): continue
         L = r.get('linhas') or []
         if dela(r.get('arquivo')): ERROU.update({livre.nome_do_erro(q): r.get('materia') for q in L if not all(q['certo'].values())})
-        if not dela(r.get('arquivo')) or len(L) < 10: continue   # menos de 10 perguntas é ensaio
+        if not dela(r.get('arquivo')) or len(L) < ENSAIO: continue
         nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L)
         C.append({'c': caderno_de(r.get('materia')), 'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
                   'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), r.get('pedido') or PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))))) for q in L]})
@@ -308,8 +320,8 @@ def _aula_lida(arquivo, materia, titulo):
 
 def material(CX):
     """O MATERIAL DE ESTUDO (22/12 00:41; a folha inteira, 24/12 17:12: work/esbocos/material-na-folha) → (o que a tela lista, as páginas: {id: [a aula]}).
-    A lista = {aulas: [{id, t, m: a matéria, estado: 'ler' (o rascunho dela, que o dono lê antes) | 'folha', de: 'stella' | 'professor', n: as perguntas da
-    prova}], frases: {cliente, dono: quantas conversas esperam}}. O texto da aula vai à parte: o app só o busca quando ela é aberta."""
+    A lista = {aulas: [{id, t, m: a matéria, c: o caderno da biblioteca em que ela fica, estado: 'ler' (o rascunho dela, que o dono lê antes) | 'folha', de: 'stella' |
+    'professor', n: as perguntas da prova}], frases: {cliente, dono: quantas conversas esperam, c: o caderno}, estantes}. O texto da aula vai à parte: o app só o busca quando ela é aberta."""
     sys.path[:0] = [casa.memoria(), casa.escola(), casa.cerebro()]; import ciclo, estudo; M, P = [], {}
     try: F = estudo.folha(ciclo._copia())
     except Exception: F = []
@@ -318,7 +330,7 @@ def material(CX):
         except (OSError, ValueError, KeyError): return False
         if not a['regras']: return False   # não ensina nada que a escola já não tenha (a aula já entrou): não há o que ler, e a nuvem recusa a página vazia
         nome = diz_a_materia(materia, arquivo).split('\n')[0].strip()
-        M.append({'id': id_, 't': titulo[:80], 'm': nome[:40], 'estado': estado, 'de': de, 'n': n}); P['aula-' + id_] = [dict(a, diz=diz)]; return True
+        M.append({'id': id_, 't': titulo[:80], 'm': nome[:40], 'c': caderno_de(materia, arquivo), 'estado': estado, 'de': de, 'n': n}); P['aula-' + id_] = [dict(a, diz=diz)]; return True
     dela = set()
     for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):   # as que ela escreveu: o rascunho mais novo é o que vale (os de antes ele já refez)
         try: a = json.load(open(f, encoding='utf-8')); m = a['material']
@@ -330,7 +342,7 @@ def material(CX):
         n = x.get('novo') or {}
         if n.get('tipo') == 'aula': poe(x['id'], n.get('titulo') or x['pergunta'], n['materia'], n['arquivo'], 'folha', 'stella' if n['arquivo'] in dela else 'professor')
     C = [x.get('para') for x in F if (x.get('novo') or {}).get('tipo') == 'frase']; nc = C.count('cliente')
-    return {'aulas': M, 'frases': {'cliente': nc, 'dono': len(C) - nc}}, P
+    return {'aulas': M, 'frases': {'cliente': nc, 'dono': len(C) - nc, 'c': CONVERSA}, 'estantes': estantes(M)}, P
 
 
 def conta_material(CX, poe):

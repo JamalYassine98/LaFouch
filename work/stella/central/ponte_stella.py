@@ -301,20 +301,14 @@ def pausa_voz(CX): return os.path.join(CX, 'pausa-voz.json')   # a pausa SÓ da 
 def voz_ligada(CX): return not os.path.exists(pausa_voz(CX))
 
 
-_CTL = globals().get('_CTL') or {'contou': None, 'folha': (None, 0)}   # o código recarregado não reconta o mesmo
+_CTL = globals().get('_CTL') or {'contou': None}   # o código recarregado não reconta o mesmo
 
 
 def controles(CX):
-    """o que os Controles da Stella mostram: o estudo da folha (central/estuda.folha), quantas coisas esperam na folha (pela cópia desta
-    máquina, relida só quando o arquivo muda) e se as vozes são geradas."""
+    """o que a tela mostra da máquina: o estudo da folha (central/estuda.folha: o botão da Biblioteca) e se as vozes são geradas (os Controles da Stella).
+    Quantas coisas esperam na folha, quem conta é o material (escola/aula_ao_vivo.material)."""
     import estuda
-    try:
-        for p in (casa.cerebro(), casa.memoria()):
-            if p not in sys.path: sys.path.insert(0, p)
-        import ciclo, estudo; m = os.path.getmtime(estudo._arq())
-        if _CTL['folha'][0] != m: _CTL['folha'] = (m, len(estudo.folha(ciclo._copia())))
-    except Exception: pass
-    return {'estudo': estuda.folha(CX).get('estado') or 'parado', 'folha': _CTL['folha'][1], 'voz': voz_ligada(CX)}
+    return {'estudo': estuda.folha(CX).get('estado') or 'parado', 'voz': voz_ligada(CX)}
 
 
 def conta_controles(CX, log, poe=None):

@@ -1,5 +1,5 @@
-# A CENA DELA ESCUTANDO, em movimento leve, para o ESBOÇO (24/12): parte da pintura do Flow (cena-escutando.jpg) e das duas reações desenhadas pelo Qwen no PC
-# (poses/: entendeu, em dúvida — só o quadrado dela; o quarto é o da pintura). Ela escuta → entendeu → escuta → ficou em dúvida. Os três arcos pintados saem e o som anda da
+# A CENA DELA ESCUTANDO, em movimento leve, para o ESBOÇO (24/12): parte da pintura do Flow (cena-escutando.jpg) e da reação desenhada pelo Qwen no PC
+# (poses/entendeu.png: só o quadrado dela; o quarto é o da pintura). Ela escuta → entendeu. Os três arcos pintados saem e o som anda da
 # caixinha até o fone; a luz do fone responde; as seis luzes do aro e as estrelas piscam de leve; ela respira. O vídeo de verdade, se aprovado, sai do Flow.
 import cv2, numpy as np, subprocess, math, sys
 A = cv2.imread('cena-escutando.jpg')
@@ -13,7 +13,7 @@ def pose(nome):   # a pintura com o quadrado dela trocado pelo desenho da reaç�
     if nome == 'escuta': return A
     p = cv2.resize(cv2.imread('poses/%s.png' % nome), (680, 680), interpolation=cv2.INTER_AREA).astype(np.float32); f = np.zeros((680, 680), np.float32); f[26:654 + 26, 100:640] = 1; f = b(f, 9)[..., None]
     q = A.astype(np.float32); q[760:1440, 1150:1830] = q[760:1440, 1150:1830] * (1 - f) + p * f; return q.astype(np.uint8)
-P = {n: cv2.resize(pose(n), (W * 2, H * 2), interpolation=cv2.INTER_AREA) for n in ('escuta', 'entendeu', 'em-duvida')}
+P = {n: cv2.resize(pose(n), (W * 2, H * 2), interpolation=cv2.INTER_AREA) for n in ('escuta', 'entendeu')}
 if '--cenas' in sys.argv: [cv2.imwrite('cena-%s.jpg' % n, pose(n), [1, 93]) for n in P if n != 'escuta']
 g = cv2.cvtColor(P['escuta'], cv2.COLOR_BGR2GRAY).astype(np.float32); ceu = np.zeros_like(g); ceu[int(10 * k):int(720 * k), int(2140 * k):int(2490 * k)] = 1
 est = np.clip((g - b(g, 6) - 25) / 60, 0, 1) * ceu; est = b(est, 1.2); fase = (np.floor(X / 40) * 1.7 + np.floor(Y / 40) * 2.9)
@@ -31,7 +31,7 @@ def filma(saida, roteiro):
         for j in range(round(dura * FPS)):
             s, t = j / FPS, n / FPS; n += 1; v = 1 if laco else min(1, (j + 1) / 4)   # a virada em 4 quadros, como no anime (no app quem vira é a tela: .stPalco)
             base = P[nome] if v == 1 else cv2.addWeighted(antes, 1 - v, P[nome], v, 0)
-            pulo = 0 if nome == 'escuta' else (-7 if alegre else 3) * k * math.exp(-s * 5) * math.sin(min(s * 9, math.pi))
+            pulo = 0 if not alegre else -7 * k * math.exp(-s * 5) * math.sin(min(s * 9, math.pi))
             q = cv2.remap(base, X, Y - ((pulo + 0.9 * math.sin(2 * math.pi * t / 2.5)) * corpo).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
             q += (est * (0.55 + 0.45 * np.sin(2 * math.pi * t / 5 + fase)))[..., None] * 60 - est[..., None] * 25
             for l, h in enumerate(HA): q += h[..., None] * ((40 if alegre else 18) * math.sin(2 * math.pi * (t * (1 if alegre else .4) + l / 6)) + (22 if alegre else 0))
@@ -44,6 +44,6 @@ def filma(saida, roteiro):
             o.stdin.write(cv2.resize(np.clip(q, 0, 255).astype(np.uint8), (W, H), interpolation=cv2.INTER_AREA).tobytes())
     o.stdin.close(); o.wait()
 
-if '--app' in sys.argv:   # as três cenas do app (www/img/stella/cenas)
-    d = sys.argv[sys.argv.index('--app') + 1]; [filma('%s/%s.mp4' % (d, c), [(n, 5)]) for n, c in (('escuta', 'escutando'), ('entendeu', 'entendeu'), ('em-duvida', 'duvida'))]
-else: filma('escutando.mp4', [('escuta', 3.6), ('entendeu', 2.6), ('escuta', 3.2), ('em-duvida', 2.6)])   # a aprovada (24/12 23:10)
+if '--app' in sys.argv:   # as duas cenas do app (www/img/stella/cenas)
+    d = sys.argv[sys.argv.index('--app') + 1]; [filma('%s/%s.mp4' % (d, c), [(n, 5)]) for n, c in (('escuta', 'escutando'), ('entendeu', 'entendeu'))]
+else: filma('escutando.mp4', [('escuta', 3.6), ('entendeu', 2.6)])   # a aprovada (24/12 23:10), sem a da dúvida (saiu 25/12 00:12)
