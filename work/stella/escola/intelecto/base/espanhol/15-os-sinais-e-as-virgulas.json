@@ -1,0 +1,417 @@
+{
+ "_sobre": "Escrito sem consulta: nenhuma página foi lida. São regras de consenso da norma do espanhol, escritas do conhecimento do professor. Fora da prova, por aceitarem mais de um jeito: a vírgula depois de \"si…\" ou \"cuando…\" curtos (ela nunca é o único defeito de uma errada), o chamado antes de uma exclamação, e a vírgula antes de \"y\" que liga duas frases.",
+ "aula": "¿? ¡! e as vírgulas (espanhol)",
+ "livro": "¿? ¡! E AS VÍRGULAS\nO espanhol abre e fecha a pergunta e a exclamação. ¿ e ¡ abrem; ? e ! fecham. Faltou um dos dois: está errado.\nOS SINAIS\n1. ¿ vai onde a PERGUNTA começa, que nem sempre é o começo da frase.\n- O nome de quem se chama, \"hola\", \"perdón\", \"bueno\" ou a parte com \"si\" e \"cuando\", quando vêm na frente, ficam fora: \"Rosa, ¿dormís?\", \"Si nieva, ¿salimos?\".\n- Se vêm depois, ficam dentro: \"¿Dormís, Rosa?\", \"¿Salimos si nieva?\".\n- A perguntinha do fim abre só nela: \"Está lejos, ¿verdad?\".\n- Com ¡ é igual: abre onde o grito começa: \"Si nieva, ¡salimos!\".\n2. Depois de ? ou ! nunca vai ponto. \"¿Dormís?.\" está errado.\n3. Pergunta CONTADA não leva sinais: \"Ignoro quién llamó.\"\nA VÍRGULA QUE NÃO PODE FALTAR\n- Separa o nome de quem se chama: \"Rosa, bajá\", \"Bajá, Rosa\". No meio da frase, uma de cada lado: \"Bajá, Rosa, por acá\".\n- Depois de \"sí\" ou \"no\" que responde: \"Sí, bajo\".\n- Entre as coisas de uma lista, menos antes do \"y\": \"lana, hilo y botones\".\n- Antes de \"pero\": \"Bajo, pero despacio\". Nunca depois dele.\n- Depois da parte com si, cuando, aunque que vem na frente: \"Cuando nieva, bajo\". Nunca logo depois de \"si\", \"cuando\", \"aunque\".\nA VÍRGULA PROIBIDA (só um chamado ou uma explicação, com vírgula dos dois lados, pode entrar nesses lugares: \"Pero, Rosa, bajá\")\n- Entre quem faz e o verbo, mesmo comprido: \"La hija de Rosa baja\", sem vírgula.\n- Entre o verbo e o que ele pede: \"Rosa busca hilo\", \"Espero que bajes\".\nO QUE OLHAR, NESTA ORDEM\n1. Pergunta ou grita? Confira os dois sinais, o lugar de quem abre e se sobrou ponto no fim.\n2. Chama alguém? Confira a vírgula do nome.\n3. Procure a vírgula que corta: quem faz do verbo, o verbo do que ele pede, ou logo depois de \"que\", \"si\", \"pero\".\nCASOS RESOLVIDOS\n- \"¿Rosa, bajás?\" / \"Rosa, ¿bajás?\" / \"Rosa, bajás?\": o nome vem na frente, fora da pergunta. Certa: a segunda. Na terceira falta ¿.\n- \"La nieve, tapó el auto.\" / \"La nieve tapó el auto.\": a neve é quem tapou; vírgula ali corta. Certa: a segunda.\n- \"Ignoro ¿quién llamó?\" / \"Ignoro quién llamó.\": é pergunta contada. Certa: a segunda.",
+ "pedido": "As três frases têm as mesmas palavras. Qual está com os sinais e as vírgulas certos em espanhol?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"bem_pontuada\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "bem_pontuada",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "bem_pontuada": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "le agradece a Olga\n1) Gracias, Olga por la torta.\n2) Gracias, Olga, por la torta.\n3) Gracias Olga, por la torta.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) Perdón, esta silla está libre?\n2) Perdón, ¿esta silla está libre?\n3) Perdón, ¿esta silla, está libre?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "cuenta lo que le preguntaron\n1) Me preguntó ¿qué hora era?\n2) Me preguntó qué hora era.\n3) Me preguntó, qué hora era.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Dónde guardaste las tijeras?\n2) ¿Dónde guardaste las tijeras?.\n3) Dónde guardaste las tijeras?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "llama a Martín\n1) Vení a comer, Martín.\n2) Vení a comer Martín.\n3) Vení, a comer Martín.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "habla de tres personas\n1) Pedro, Lucía y Marcos, viven cerca.\n2) Pedro, Lucía y Marcos viven cerca.\n3) Pedro Lucía y Marcos viven cerca.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "cuenta algo\n1) Mi hermano menor toca la guitarra.\n2) Mi hermano menor toca, la guitarra.\n3) Mi hermano menor, toca la guitarra.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) Comemos afuera ¿cuando baje el sol?\n2) ¿Comemos, afuera cuando baje el sol?\n3) ¿Comemos afuera cuando baje el sol?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le pregunta a la abuela\n1) ¿Ya cenó abuela?\n2) ¿Ya cenó, abuela?\n3) Ya cenó, abuela?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Cuánto falta para llegar?\n2) ¿Cuánto, falta para llegar?\n3) ¿Cuánto falta para llegar?.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "opina sobre el tiempo\n1) Creo, que va a granizar.\n2) Creo que, va a granizar.\n3) Creo que va a granizar.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "cuenta algo\n1) Cuando, salió el sol colgué la ropa.\n2) Cuando salió el sol, colgué, la ropa.\n3) Cuando salió el sol, colgué la ropa.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le pide algo a Elena\n1) Elena, cerrá, la ventana.\n2) Elena cerrá la ventana.\n3) Elena, cerrá la ventana.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una exclamación\n1) ¡Cuánta gente, vino!\n2) ¡Cuánta gente vino!.\n3) ¡Cuánta gente vino!",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le pregunta a un señor\n1) Señor, a qué hora sale el bote?\n2) Señor, ¿a qué hora sale el bote?\n3) Señor ¿a qué hora sale el bote?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "cuenta algo\n1) Los vecinos, del quinto piso se mudaron ayer.\n2) Los vecinos del quinto piso se mudaron ayer.\n3) Los vecinos del quinto piso, se mudaron ayer.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "le pide algo a Irma\n1) Me pasás la sal, Irma?\n2) ¿Me pasás la sal, Irma?\n3) ¿Me pasás la sal Irma?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "le avisa a Hugo\n1) ¡Cuidado, Hugo!\n2) ¡Cuidado, Hugo!.\n3) ¡Cuidado Hugo!",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "le avisa al profesor\n1) Profesor terminé el dibujo.\n2) Profesor terminé, el dibujo.\n3) Profesor, terminé el dibujo.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "cuenta lo que quiere\n1) Quiero saber quién rompió el jarrón.\n2) Quiero saber ¿quién rompió el jarrón?\n3) Quiero saber, quién rompió el jarrón.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "es un pedido\n1) Quiero que, vengas temprano.\n2) Quiero que vengas temprano.\n3) Quiero, que vengas temprano.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) Por qué ladra el perro?\n2) ¿Por qué, ladra el perro?\n3) ¿Por qué ladra el perro?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le pregunta a Sofía\n1) ¿Te gusta el mate, Sofía?\n2) Te gusta el mate, ¿Sofía?\n3) ¿Te gusta el mate Sofía?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "agradece a don Rafael\n1) ¡Muchas gracias, don Rafael!\n2) ¡Muchas gracias don Rafael!\n3) ¡Muchas, gracias don Rafael!",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "promete algo\n1) Aunque, sea tarde te espero.\n2) Aunque sea, tarde te espero.\n3) Aunque sea tarde, te espero.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una exclamación\n1) ¡Ganamos el partido!\n2) ¡Ganamos el partido!.\n3) ¡Ganamos, el partido!",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) Trajiste velas, fósforos y sal?\n2) ¿Trajiste velas, fósforos y sal?\n3) ¿Trajiste velas fósforos y sal?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "responde que no\n1) No no tengo hambre.\n2) No no tengo, hambre.\n3) No, no tengo hambre.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Cuando termines, me llamás?\n2) Cuando termines, ¿me llamás?\n3) Cuando, termines ¿me llamás?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "se despide del profe\n1) ¡Nos vemos el lunes, profe!\n2) ¡Nos vemos el lunes, profe!.\n3) ¡Nos vemos el lunes profe!",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "le pregunta a Nico\n1) ¿Nico, ya cenaste?\n2) Nico, ya cenaste?\n3) Nico, ¿ya cenaste?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "cuenta algo\n1) Quise ir pero, perdí el tren.\n2) Quise ir, pero perdí el tren.\n3) Quise, ir, pero perdí el tren.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "propone otra comida\n1) Si no hay arroz, ¿hacemos fideos?\n2) ¿Si no hay arroz, hacemos fideos?\n3) Si no hay, arroz ¿hacemos fideos?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "saluda a los amigos\n1) ¡Bienvenidos amigos!\n2) ¡Bienvenidos, amigos!\n3) Bienvenidos, amigos!",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Vos también tenés frío?.\n2) ¿Vos también tenés, frío?\n3) ¿Vos también tenés frío?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le pregunta a la doctora\n1) Doctora, ¿puedo comer sal?\n2) ¿Doctora puedo comer sal?\n3) ¿Doctora, puedo comer sal?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "avisa de un peligro\n1) ¡No toques, el enchufe!\n2) ¡No, toques el enchufe!\n3) ¡No toques el enchufe!",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "llama por teléfono a Rita\n1) Hola, Rita soy yo.\n2) Hola, Rita, soy yo.\n3) Hola Rita, soy yo.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "le habla a un amigo\n1) Te digo, amigo que no fui yo.\n2) Te digo amigo, que no fui yo.\n3) Te digo, amigo, que no fui yo.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "cuenta algo\n1) La tía de Carmen cose vestidos.\n2) La tía de Carmen cose, vestidos.\n3) La tía de Carmen, cose vestidos.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "se despide del primo\n1) Buen viaje, primo.\n2) Buen viaje primo.\n3) Buen, viaje primo.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "opina y busca acuerdo\n1) Linda, tarde ¿no?\n2) Linda tarde, no?\n3) Linda tarde, ¿no?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "es una exclamación\n1) ¡Qué frío hace hoy!.\n2) ¡Qué frío hace hoy!\n3) Qué frío hace hoy!",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "es una pregunta con una condición\n1) Si llueve, ¿jugamos adentro?\n2) ¿Si llueve, jugamos adentro?\n3) Si, llueve, ¿jugamos adentro?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "le habla a la mamá, que cocina\n1) ¡Qué rico huele mamá!\n2) Qué rico huele, mamá!\n3) ¡Qué rico huele, mamá!",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "le habla a Tito\n1) Vos Tito, sentate acá.\n2) Vos, Tito sentate acá.\n3) Vos, Tito, sentate acá.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Quién trajo el pan, el queso y la miel?\n2) ¿Quién trajo el pan el queso y la miel?\n3) ¿Quién trajo el pan, el queso, y la miel?",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "responde que irá\n1) Sí, mañana te, acompaño.\n2) Sí, mañana te acompaño.\n3) Sí mañana te acompaño.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "rechaza la comida\n1) No, gracias, ya comí.\n2) No gracias, ya comí.\n3) No, gracias, ya, comí.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "habla de un paquete\n1) Es chico, pero pesa mucho.\n2) Es chico pero, pesa mucho.\n3) Es, chico pero pesa mucho.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "saluda a Teresa\n1) Feliz cumpleaños, Teresa!\n2) ¡Feliz cumpleaños Teresa!\n3) ¡Feliz cumpleaños, Teresa!",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una lista\n1) Trajo platos vasos, cucharas y servilletas.\n2) Trajo platos, vasos, cucharas y servilletas.\n3) Trajo platos, vasos, cucharas, y servilletas.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "cuenta lo que no sabe\n1) No sé ¿dónde vive Laura?\n2) No sé dónde vive Laura.\n3) ¿No sé dónde vive Laura?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "promete con alegría\n1) Si ganamos, hacemos una fiesta!\n2) Si ganamos, ¡hacemos una fiesta!\n3) Si, ganamos ¡hacemos una fiesta!",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "invita a empezar\n1) Bueno, empezamos?\n2) Bueno, ¿empezamos?\n3) Bueno, ¿empezamos?.",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "saluda a la vecina\n1) Buenas noches, vecina.\n2) Buenas noches vecina.\n3) Buenas, noches vecina.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "saluda y pregunta\n1) ¿Hola, cómo amaneciste?\n2) Hola, ¿cómo amaneciste?\n3) Hola, cómo amaneciste?",
+   "gabarito": {
+    "bem_pontuada": "2"
+   }
+  },
+  {
+   "frase": "ofrece jugo\n1) Si tenés sed, hay jugo en la heladera.\n2) Si tenés, sed hay jugo en la heladera.\n3) Si, tenés sed, hay jugo en la heladera.",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "es una lista\n1) Compré, papas cebollas y ajo.\n2) Compré papas, cebollas, y ajo.\n3) Compré papas, cebollas y ajo.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) ¿Encontraste mis anteojos?.\n2) ¿Encontraste, mis anteojos?\n3) ¿Encontraste mis anteojos?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una pregunta\n1) La farmacia de la esquina abre los domingos?\n2) ¿La farmacia de la esquina, abre los domingos?\n3) ¿La farmacia de la esquina abre los domingos?",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  },
+  {
+   "frase": "es una exclamación\n1) ¡Qué linda quedó la casa!\n2) ¡Qué linda quedó la casa!.\n3) ¡Qué linda, quedó la casa!",
+   "gabarito": {
+    "bem_pontuada": "1"
+   }
+  },
+  {
+   "frase": "manda averiguar algo\n1) Averiguá cuánto cuesta el pasaje?\n2) Averiguá, cuánto cuesta el pasaje.\n3) Averiguá cuánto cuesta el pasaje.",
+   "gabarito": {
+    "bem_pontuada": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 400
+}
