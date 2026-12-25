@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "o laço for: repetir",
+ "livro": "O LAÇO FOR\nO for repete as linhas que estão mais para dentro.\n- \"for i in range(3):\" repete 3 vezes. O i vale 0, depois 1, depois 2. Começa no ZERO e PARA ANTES do 3.\n- \"for nota in [5, 2, 9]:\" repete uma vez para cada item. nota vale 5, depois 2, depois 9.\nDOIS USOS COMUNS\n- SOMAR: a caixa começa em 0 e a cada volta recebe mais um valor.\n- CONTAR: dentro do for há um if; a caixa só ganha 1 quando o if é verdadeiro.\nCOMO NÃO ERRAR\n- O que está FORA do laço (sem o espaço na frente) roda uma vez só, no fim.\n- A caixa não volta ao começo a cada volta: ela continua de onde parou.\n- Em \"range(4)\" o i nunca chega a 4: vai 0, 1, 2, 3.\n- Repare no valor inicial da caixa: nem sempre é 0.\nA ORDEM DE PENSAR\n1. Quantas voltas? 2. Escreva o valor da caixa depois de cada volta, em fila. 3. O último da fila é o que aparece.\nCASOS RESOLVIDOS\n\"soma = 10\", \"for i in range(3):\", \"soma = soma + 4\": 10 → 14 → 18 → 22. Aparece 22.\n\"soma = 1\", \"for i in range(3):\", \"soma = soma + i\": i vale 0, 1, 2. 1 → 1 → 2 → 4. Aparece 4.\n\"n = 0\", \"for x in [6, 1, 8]:\", \"if x > 5:\", \"n = n + 1\": 6 sim, 1 não, 8 sim. Aparece 2.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"no_fim\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "no_fim",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "no_fim": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "dias = 5\nfor i in range(3):\n    dias = dias + i\nprint(dias)",
+   "gabarito": {
+    "no_fim": "8"
+   }
+  },
+  {
+   "frase": "fila = 0\nfor livros in [12, 2, 2]:\n    if livros > 8:\n        fila = fila + 1\nprint(fila)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "pecas = 0\nfor caixas in [5, 7]:\n    pecas = pecas + caixas\nprint(pecas)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "fila = 8\nfor i in range(2):\n    fila = fila + 3\nprint(fila)",
+   "gabarito": {
+    "no_fim": "14"
+   }
+  },
+  {
+   "frase": "fila = 3\nfor i in range(3):\n    fila = fila + 3\nprint(fila)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "fila = 0\nfor copos in [5, 3, 6, 3]:\n    fila = fila + copos\nprint(fila)",
+   "gabarito": {
+    "no_fim": "17"
+   }
+  },
+  {
+   "frase": "puntos = 0\nfor edad in [9, 2, 9, 7]:\n    puntos = puntos + edad\nprint(puntos)",
+   "gabarito": {
+    "no_fim": "27"
+   }
+  },
+  {
+   "frase": "cajas = 0\nfor vasos in [2, 6, 10, 3, 4]:\n    if vasos > 8:\n        cajas = cajas + 1\nprint(cajas)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "dias = 3\nfor i in range(3):\n    dias = dias + i\nprint(dias)",
+   "gabarito": {
+    "no_fim": "6"
+   }
+  },
+  {
+   "frase": "peso = 3\nfor i in range(2):\n    peso = peso + 5\nprint(peso)",
+   "gabarito": {
+    "no_fim": "13"
+   }
+  },
+  {
+   "frase": "caixas = 1\nfor i in range(3):\n    caixas = caixas + 4\nprint(caixas)",
+   "gabarito": {
+    "no_fim": "13"
+   }
+  },
+  {
+   "frase": "vasos = 0\nfor suma in [5, 3, 3, 8]:\n    vasos = vasos + suma\nprint(vasos)",
+   "gabarito": {
+    "no_fim": "19"
+   }
+  },
+  {
+   "frase": "total = 0\nfor caixas in [9, 2, 1, 9]:\n    total = total + caixas\nprint(total)",
+   "gabarito": {
+    "no_fim": "21"
+   }
+  },
+  {
+   "frase": "copos = 5\nfor i in range(5):\n    copos = copos + i\nprint(copos)",
+   "gabarito": {
+    "no_fim": "15"
+   }
+  },
+  {
+   "frase": "edad = 0\nfor peso in [5, 11, 5]:\n    if peso > 3:\n        edad = edad + 1\nprint(edad)",
+   "gabarito": {
+    "no_fim": "3"
+   }
+  },
+  {
+   "frase": "suma = 0\nfor fila in [3, 2, 4, 8]:\n    suma = suma + fila\nprint(suma)",
+   "gabarito": {
+    "no_fim": "17"
+   }
+  },
+  {
+   "frase": "caixas = 2\nfor i in range(5):\n    caixas = caixas + i\nprint(caixas)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "idade = 9\nfor i in range(6):\n    idade = idade + 1\nprint(idade)",
+   "gabarito": {
+    "no_fim": "15"
+   }
+  },
+  {
+   "frase": "vasos = 0\nfor cajas in [2, 9, 1]:\n    vasos = vasos + cajas\nprint(vasos)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "dias = 0\nfor livros in [1, 3, 4]:\n    if livros > 8:\n        dias = dias + 1\nprint(dias)",
+   "gabarito": {
+    "no_fim": "0"
+   }
+  },
+  {
+   "frase": "peso = 1\nfor i in range(5):\n    peso = peso + i\nprint(peso)",
+   "gabarito": {
+    "no_fim": "11"
+   }
+  },
+  {
+   "frase": "piezas = 0\nfor suma in [5, 4, 3, 5]:\n    piezas = piezas + suma\nprint(piezas)",
+   "gabarito": {
+    "no_fim": "17"
+   }
+  },
+  {
+   "frase": "libros = 0\nfor fila in [11, 2, 5]:\n    if fila > 5:\n        libros = libros + 1\nprint(libros)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "puntos = 0\nfor fila in [6, 5, 2]:\n    if fila > 5:\n        puntos = puntos + 1\nprint(puntos)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "copos = 8\nfor i in range(6):\n    copos = copos + 2\nprint(copos)",
+   "gabarito": {
+    "no_fim": "20"
+   }
+  },
+  {
+   "frase": "cajas = 0\nfor libros in [1, 2, 3]:\n    cajas = cajas + libros\nprint(cajas)",
+   "gabarito": {
+    "no_fim": "6"
+   }
+  },
+  {
+   "frase": "suma = 4\nfor i in range(6):\n    suma = suma + 3\nprint(suma)",
+   "gabarito": {
+    "no_fim": "22"
+   }
+  },
+  {
+   "frase": "dias = 0\nfor vasos in [1, 7]:\n    dias = dias + vasos\nprint(dias)",
+   "gabarito": {
+    "no_fim": "8"
+   }
+  },
+  {
+   "frase": "peso = 0\nfor puntos in [9, 3, 5, 4, 8]:\n    if puntos > 6:\n        peso = peso + 1\nprint(peso)",
+   "gabarito": {
+    "no_fim": "2"
+   }
+  },
+  {
+   "frase": "pecas = 0\nfor fila in [7, 8, 9]:\n    if fila > 4:\n        pecas = pecas + 1\nprint(pecas)",
+   "gabarito": {
+    "no_fim": "3"
+   }
+  },
+  {
+   "frase": "caixas = 1\nfor i in range(2):\n    caixas = caixas + i\nprint(caixas)",
+   "gabarito": {
+    "no_fim": "2"
+   }
+  },
+  {
+   "frase": "puntos = 0\nfor edad in [10, 11, 4, 2, 11]:\n    if edad > 8:\n        puntos = puntos + 1\nprint(puntos)",
+   "gabarito": {
+    "no_fim": "3"
+   }
+  },
+  {
+   "frase": "puntos = 5\nfor i in range(5):\n    puntos = puntos + i\nprint(puntos)",
+   "gabarito": {
+    "no_fim": "15"
+   }
+  },
+  {
+   "frase": "pecas = 0\nfor copos in [7, 4]:\n    pecas = pecas + copos\nprint(pecas)",
+   "gabarito": {
+    "no_fim": "11"
+   }
+  },
+  {
+   "frase": "vasos = 1\nfor i in range(6):\n    vasos = vasos + 4\nprint(vasos)",
+   "gabarito": {
+    "no_fim": "25"
+   }
+  },
+  {
+   "frase": "fila = 4\nfor i in range(5):\n    fila = fila + 5\nprint(fila)",
+   "gabarito": {
+    "no_fim": "29"
+   }
+  },
+  {
+   "frase": "libros = 0\nfor peso in [1, 11, 8]:\n    if peso > 7:\n        libros = libros + 1\nprint(libros)",
+   "gabarito": {
+    "no_fim": "2"
+   }
+  },
+  {
+   "frase": "pontos = 8\nfor i in range(2):\n    pontos = pontos + 2\nprint(pontos)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "livros = 0\nfor peso in [5, 9]:\n    livros = livros + peso\nprint(livros)",
+   "gabarito": {
+    "no_fim": "14"
+   }
+  },
+  {
+   "frase": "total = 0\nfor pecas in [3, 4, 7, 3]:\n    if pecas > 5:\n        total = total + 1\nprint(total)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "copos = 0\nfor pontos in [7, 12, 10, 1, 12]:\n    if pontos > 7:\n        copos = copos + 1\nprint(copos)",
+   "gabarito": {
+    "no_fim": "3"
+   }
+  },
+  {
+   "frase": "total = 1\nfor i in range(4):\n    total = total + i\nprint(total)",
+   "gabarito": {
+    "no_fim": "7"
+   }
+  },
+  {
+   "frase": "edad = 1\nfor i in range(3):\n    edad = edad + i\nprint(edad)",
+   "gabarito": {
+    "no_fim": "4"
+   }
+  },
+  {
+   "frase": "fila = 1\nfor i in range(5):\n    fila = fila + 3\nprint(fila)",
+   "gabarito": {
+    "no_fim": "16"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "livros = 0\nfor peso in [6, 2, 9, 11, 3]:\n    if peso > 5:\n        livros = livros + 1\nprint(livros)",
+   "gabarito": {
+    "no_fim": "3"
+   }
+  },
+  {
+   "frase": "fila = 1\nfor i in range(5):\n    fila = fila + 4\nprint(fila)",
+   "gabarito": {
+    "no_fim": "21"
+   }
+  },
+  {
+   "frase": "dias = 5\nfor i in range(4):\n    dias = dias + i\nprint(dias)",
+   "gabarito": {
+    "no_fim": "11"
+   }
+  },
+  {
+   "frase": "peso = 3\nfor i in range(3):\n    peso = peso + i\nprint(peso)",
+   "gabarito": {
+    "no_fim": "6"
+   }
+  },
+  {
+   "frase": "caixas = 1\nfor i in range(3):\n    caixas = caixas + i\nprint(caixas)",
+   "gabarito": {
+    "no_fim": "4"
+   }
+  },
+  {
+   "frase": "libros = 10\nfor i in range(4):\n    libros = libros + 2\nprint(libros)",
+   "gabarito": {
+    "no_fim": "18"
+   }
+  },
+  {
+   "frase": "caixas = 0\nfor copos in [4, 5, 9, 6]:\n    caixas = caixas + copos\nprint(caixas)",
+   "gabarito": {
+    "no_fim": "24"
+   }
+  },
+  {
+   "frase": "piezas = 0\nfor puntos in [2, 5, 8, 6, 11]:\n    if puntos > 6:\n        piezas = piezas + 1\nprint(piezas)",
+   "gabarito": {
+    "no_fim": "2"
+   }
+  },
+  {
+   "frase": "idade = 2\nfor i in range(2):\n    idade = idade + 2\nprint(idade)",
+   "gabarito": {
+    "no_fim": "6"
+   }
+  },
+  {
+   "frase": "fila = 1\nfor i in range(5):\n    fila = fila + i\nprint(fila)",
+   "gabarito": {
+    "no_fim": "11"
+   }
+  },
+  {
+   "frase": "fila = 0\nfor puntos in [1, 4, 7]:\n    fila = fila + puntos\nprint(fila)",
+   "gabarito": {
+    "no_fim": "12"
+   }
+  },
+  {
+   "frase": "pontos = 4\nfor i in range(2):\n    pontos = pontos + 3\nprint(pontos)",
+   "gabarito": {
+    "no_fim": "10"
+   }
+  },
+  {
+   "frase": "dias = 4\nfor i in range(4):\n    dias = dias + 1\nprint(dias)",
+   "gabarito": {
+    "no_fim": "8"
+   }
+  },
+  {
+   "frase": "total = 0\nfor caixas in [12, 10, 6, 6, 7]:\n    if caixas > 4:\n        total = total + 1\nprint(total)",
+   "gabarito": {
+    "no_fim": "5"
+   }
+  },
+  {
+   "frase": "copos = 0\nfor i in range(2):\n    copos = copos + 3\nprint(copos)",
+   "gabarito": {
+    "no_fim": "6"
+   }
+  },
+  {
+   "frase": "suma = 0\nfor i in range(2):\n    suma = suma + i\nprint(suma)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "peso = 0\nfor dias in [6, 2, 8, 7, 5]:\n    if dias > 3:\n        peso = peso + 1\nprint(peso)",
+   "gabarito": {
+    "no_fim": "4"
+   }
+  },
+  {
+   "frase": "fila = 5\nfor i in range(4):\n    fila = fila + 2\nprint(fila)",
+   "gabarito": {
+    "no_fim": "13"
+   }
+  },
+  {
+   "frase": "idade = 0\nfor pontos in [7, 2, 3]:\n    if pontos > 5:\n        idade = idade + 1\nprint(idade)",
+   "gabarito": {
+    "no_fim": "1"
+   }
+  },
+  {
+   "frase": "dias = 1\nfor i in range(3):\n    dias = dias + i\nprint(dias)",
+   "gabarito": {
+    "no_fim": "4"
+   }
+  },
+  {
+   "frase": "peso = 0\nfor pecas in [6, 2, 6, 2, 1]:\n    if pecas > 6:\n        peso = peso + 1\nprint(peso)",
+   "gabarito": {
+    "no_fim": "0"
+   }
+  },
+  {
+   "frase": "peso = 0\nfor dias in [2, 12, 10]:\n    if dias > 4:\n        peso = peso + 1\nprint(peso)",
+   "gabarito": {
+    "no_fim": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 435
+}

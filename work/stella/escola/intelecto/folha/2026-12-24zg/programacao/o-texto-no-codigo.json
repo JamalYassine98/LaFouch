@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "o texto no código: \"2\" + \"3\" não é 5",
+ "livro": "O TEXTO NO CÓDIGO\nO que está entre aspas é texto. Com texto, os sinais fazem outra coisa.\n- NÚMERO + NÚMERO soma: 6 + 1 dá 7.\n- TEXTO + TEXTO cola um no outro: \"6\" + \"1\" dá 61.\n- TEXTO * número repete: \"6\" * 3 dá 666. NÚMERO * número multiplica: 6 * 3 dá 18.\n- int(\"6\") transforma o texto em número. Aí volta a somar: int(\"6\") + 1 dá 7.\n- str(6) faz o contrário: transforma o número em texto.\n- len(\"janela\") conta as LETRAS: 6. Espaço também conta.\nCOMO NÃO ERRAR\n- Olhe a linha onde o valor foi guardado: tem aspas? Então é texto, mesmo que seja só um algarismo.\n- As aspas não aparecem na tela e não contam no len.\nA ORDEM DE PENSAR\n1. Cada caixa é texto ou número? 2. Há um int() no caminho? Virou número. 3. Dois números: faça a conta. Dois textos: cole.\nCASOS RESOLVIDOS\na = \"8\", b = \"5\", print(a + b): os dois têm aspas: cola. Aparece 85.\na = 8, b = 5, print(a + b): sem aspas: soma. Aparece 13.\na = \"8\", b = 5, print(int(a) + b): o int fez o \"8\" virar 8: soma. Aparece 13.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"no_texto\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "no_texto",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "no_texto": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "vasos = \"9\"\nlibros = \"8\"\nprint(vasos + libros)",
+   "gabarito": {
+    "no_texto": "98"
+   }
+  },
+  {
+   "frase": "libros = 8\ndias = 6\nprint(libros + dias)",
+   "gabarito": {
+    "no_texto": "14"
+   }
+  },
+  {
+   "frase": "vasos = \"verde\"\nprint(len(vasos))",
+   "gabarito": {
+    "no_texto": "5"
+   }
+  },
+  {
+   "frase": "peso = \"4\"\nlivros = \"3\"\nprint(peso + livros)",
+   "gabarito": {
+    "no_texto": "43"
+   }
+  },
+  {
+   "frase": "pontos = \"2\"\nprint(pontos * 3)",
+   "gabarito": {
+    "no_texto": "222"
+   }
+  },
+  {
+   "frase": "piezas = \"1\"\nvasos = \"2\"\nprint(piezas + vasos)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "fila = \"3\"\nprint(fila * 2)",
+   "gabarito": {
+    "no_texto": "33"
+   }
+  },
+  {
+   "frase": "libros = 6\npeso = 6\nprint(libros + peso)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "suma = \"9\"\nvasos = 5\nprint(int(suma) + vasos)",
+   "gabarito": {
+    "no_texto": "14"
+   }
+  },
+  {
+   "frase": "libros = \"7\"\nprint(libros * 3)",
+   "gabarito": {
+    "no_texto": "777"
+   }
+  },
+  {
+   "frase": "copos = \"2\"\nprint(copos * 3)",
+   "gabarito": {
+    "no_texto": "222"
+   }
+  },
+  {
+   "frase": "fila = \"3\"\nidade = 7\nprint(int(fila) + idade)",
+   "gabarito": {
+    "no_texto": "10"
+   }
+  },
+  {
+   "frase": "fila = \"6\"\ndias = 3\nprint(int(fila) + dias)",
+   "gabarito": {
+    "no_texto": "9"
+   }
+  },
+  {
+   "frase": "caixas = \"2\"\ncopos = 5\nprint(int(caixas) + copos)",
+   "gabarito": {
+    "no_texto": "7"
+   }
+  },
+  {
+   "frase": "dias = \"3\"\npecas = \"8\"\nprint(dias + pecas)",
+   "gabarito": {
+    "no_texto": "38"
+   }
+  },
+  {
+   "frase": "vasos = \"2\"\nfila = 8\nprint(int(vasos) + fila)",
+   "gabarito": {
+    "no_texto": "10"
+   }
+  },
+  {
+   "frase": "pecas = 7\ncopos = 5\nprint(pecas + copos)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "copos = \"2\"\nprint(copos * 2)",
+   "gabarito": {
+    "no_texto": "22"
+   }
+  },
+  {
+   "frase": "piezas = \"1\"\nprint(piezas * 3)",
+   "gabarito": {
+    "no_texto": "111"
+   }
+  },
+  {
+   "frase": "suma = 3\npiezas = 1\nprint(suma + piezas)",
+   "gabarito": {
+    "no_texto": "4"
+   }
+  },
+  {
+   "frase": "caixas = \"verde\"\nprint(len(caixas))",
+   "gabarito": {
+    "no_texto": "5"
+   }
+  },
+  {
+   "frase": "cajas = \"9\"\nlibros = \"4\"\nprint(cajas + libros)",
+   "gabarito": {
+    "no_texto": "94"
+   }
+  },
+  {
+   "frase": "vasos = \"7\"\nsuma = \"9\"\nprint(vasos + suma)",
+   "gabarito": {
+    "no_texto": "79"
+   }
+  },
+  {
+   "frase": "total = \"2\"\npecas = 1\nprint(int(total) + pecas)",
+   "gabarito": {
+    "no_texto": "3"
+   }
+  },
+  {
+   "frase": "fila = 6\nlivros = 2\nprint(fila + livros)",
+   "gabarito": {
+    "no_texto": "8"
+   }
+  },
+  {
+   "frase": "fila = \"verde\"\nprint(len(fila))",
+   "gabarito": {
+    "no_texto": "5"
+   }
+  },
+  {
+   "frase": "libros = \"5\"\npiezas = \"2\"\nprint(libros + piezas)",
+   "gabarito": {
+    "no_texto": "52"
+   }
+  },
+  {
+   "frase": "copos = \"lente\"\nprint(len(copos) + 1)",
+   "gabarito": {
+    "no_texto": "6"
+   }
+  },
+  {
+   "frase": "peso = \"9\"\nprint(peso * 3)",
+   "gabarito": {
+    "no_texto": "999"
+   }
+  },
+  {
+   "frase": "peso = \"6\"\nprint(peso * 3)",
+   "gabarito": {
+    "no_texto": "666"
+   }
+  },
+  {
+   "frase": "edad = \"1\"\ndias = \"9\"\nprint(edad + dias)",
+   "gabarito": {
+    "no_texto": "19"
+   }
+  },
+  {
+   "frase": "puntos = 3\ncajas = 7\nprint(puntos + cajas)",
+   "gabarito": {
+    "no_texto": "10"
+   }
+  },
+  {
+   "frase": "total = \"6\"\npeso = 7\nprint(int(total) + peso)",
+   "gabarito": {
+    "no_texto": "13"
+   }
+  },
+  {
+   "frase": "pecas = 5\ndias = 7\nprint(pecas + dias)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "copos = \"verde\"\nprint(len(copos) + 6)",
+   "gabarito": {
+    "no_texto": "11"
+   }
+  },
+  {
+   "frase": "idade = \"mesa\"\nprint(len(idade))",
+   "gabarito": {
+    "no_texto": "4"
+   }
+  },
+  {
+   "frase": "cajas = \"5\"\nprint(cajas * 3)",
+   "gabarito": {
+    "no_texto": "555"
+   }
+  },
+  {
+   "frase": "dias = \"7\"\npontos = 5\nprint(int(dias) + pontos)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "idade = \"2\"\ncaixas = \"3\"\nprint(idade + caixas)",
+   "gabarito": {
+    "no_texto": "23"
+   }
+  },
+  {
+   "frase": "fila = \"9\"\nsuma = \"4\"\nprint(fila + suma)",
+   "gabarito": {
+    "no_texto": "94"
+   }
+  },
+  {
+   "frase": "dias = \"4\"\ncopos = 5\nprint(int(dias) + copos)",
+   "gabarito": {
+    "no_texto": "9"
+   }
+  },
+  {
+   "frase": "peso = 4\npiezas = 8\nprint(peso + piezas)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "piezas = \"9\"\npeso = \"1\"\nprint(piezas + peso)",
+   "gabarito": {
+    "no_texto": "91"
+   }
+  },
+  {
+   "frase": "peso = \"8\"\nedad = 8\nprint(int(peso) + edad)",
+   "gabarito": {
+    "no_texto": "16"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "idade = 6\ncaixas = 4\nprint(idade + caixas)",
+   "gabarito": {
+    "no_texto": "10"
+   }
+  },
+  {
+   "frase": "pecas = \"3\"\nprint(pecas * 3)",
+   "gabarito": {
+    "no_texto": "333"
+   }
+  },
+  {
+   "frase": "piezas = \"5\"\nprint(piezas * 3)",
+   "gabarito": {
+    "no_texto": "555"
+   }
+  },
+  {
+   "frase": "caixas = \"mesa\"\nprint(len(caixas))",
+   "gabarito": {
+    "no_texto": "4"
+   }
+  },
+  {
+   "frase": "dias = \"4\"\npeso = 8\nprint(int(dias) + peso)",
+   "gabarito": {
+    "no_texto": "12"
+   }
+  },
+  {
+   "frase": "fila = \"5\"\nlibros = 4\nprint(int(fila) + libros)",
+   "gabarito": {
+    "no_texto": "9"
+   }
+  },
+  {
+   "frase": "total = \"7\"\npontos = \"6\"\nprint(total + pontos)",
+   "gabarito": {
+    "no_texto": "76"
+   }
+  },
+  {
+   "frase": "suma = 9\nlibros = 5\nprint(suma + libros)",
+   "gabarito": {
+    "no_texto": "14"
+   }
+  },
+  {
+   "frase": "dias = \"rojo\"\nprint(len(dias))",
+   "gabarito": {
+    "no_texto": "4"
+   }
+  },
+  {
+   "frase": "edad = \"2\"\npiezas = \"3\"\nprint(edad + piezas)",
+   "gabarito": {
+    "no_texto": "23"
+   }
+  },
+  {
+   "frase": "peso = \"2\"\nidade = \"6\"\nprint(peso + idade)",
+   "gabarito": {
+    "no_texto": "26"
+   }
+  },
+  {
+   "frase": "libros = 9\nvasos = 7\nprint(libros + vasos)",
+   "gabarito": {
+    "no_texto": "16"
+   }
+  },
+  {
+   "frase": "livros = \"6\"\ndias = 9\nprint(int(livros) + dias)",
+   "gabarito": {
+    "no_texto": "15"
+   }
+  },
+  {
+   "frase": "edad = \"7\"\ndias = \"1\"\nprint(edad + dias)",
+   "gabarito": {
+    "no_texto": "71"
+   }
+  },
+  {
+   "frase": "dias = \"7\"\nprint(dias * 2)",
+   "gabarito": {
+    "no_texto": "77"
+   }
+  },
+  {
+   "frase": "total = 9\nidade = 8\nprint(total + idade)",
+   "gabarito": {
+    "no_texto": "17"
+   }
+  },
+  {
+   "frase": "cajas = 7\npiezas = 4\nprint(cajas + piezas)",
+   "gabarito": {
+    "no_texto": "11"
+   }
+  },
+  {
+   "frase": "total = 2\ncaixas = 1\nprint(total + caixas)",
+   "gabarito": {
+    "no_texto": "3"
+   }
+  },
+  {
+   "frase": "total = \"5\"\nprint(total * 3)",
+   "gabarito": {
+    "no_texto": "555"
+   }
+  },
+  {
+   "frase": "fila = \"7\"\ndias = 3\nprint(int(fila) + dias)",
+   "gabarito": {
+    "no_texto": "10"
+   }
+  },
+  {
+   "frase": "edad = \"5\"\nvasos = \"7\"\nprint(edad + vasos)",
+   "gabarito": {
+    "no_texto": "57"
+   }
+  },
+  {
+   "frase": "pontos = \"3\"\nprint(pontos * 2)",
+   "gabarito": {
+    "no_texto": "33"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 439
+}

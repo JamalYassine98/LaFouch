@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (JavaScript, no node).",
+ "aula": "JavaScript: as mesmas ideias com outra roupa",
+ "livro": "JAVASCRIPT\nÉ a linguagem das páginas da internet e dos aplicativos feitos com elas. As ideias são as mesmas do Python; muda a escrita.\n- CRIAR A CAIXA: \"let\" (pode mudar) ou \"const\" (não troca de valor). Depois disso, muda-se sem repetir a palavra.\n- MOSTRAR: console.log(…) no lugar de print.\n- BLOCO: entre chaves { }, e não pelo espaço na frente. Cada ordem acaba com ponto e vírgula.\n- CONDIÇÃO: if ( … ) { … } else { … }. O \"é igual a?\" cuidadoso tem TRÊS sinais: ===.\n- REPETIR: for (let i = 0; i < 3; i++) dá três voltas: i vale 0, 1, 2. \"i++\" soma 1 ao i.\n- FUNÇÃO: function dobra(x) { return x * 2; }\n- LISTA: começa no zero. lista.length é o tamanho; lista.push(8) põe no fim.\n- OBJETO: { cor: 5, peso: 9 }. Lê-se com ponto: vaso.peso.\nCOMO NÃO ERRAR\n- TEXTO + NÚMERO, no JavaScript, não dá erro: ele COLA. \"4\" + 1 dá 41. Com Number(\"4\") + 1, dá 5.\n- O último da lista é lista[lista.length - 1].\n- \"const\" numa lista não impede o push: a lista é a mesma, só ganhou um item.\nA ORDEM DE PENSAR\n1. Anote as caixas. 2. Quantas voltas? Qual caminho do if? 3. Há aspas em algum lado do +? Cole. 4. Leia o console.log.\nCASOS RESOLVIDOS\n\"let vela = 2; for (let i = 0; i < 4; i++) { vela = vela + 5; }\": quatro voltas de 5: 22.\n\"let vela = \"7\"; console.log(vela + 7);\": texto cola: 77.",
+ "pedido": "O que o console.log mostra?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"o_console\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "o_console",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_console": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "const piezas = [11, 3, 20];\npiezas.push(8);\nconsole.log(piezas[3]);",
+   "gabarito": {
+    "o_console": "8"
+   }
+  },
+  {
+   "frase": "let pontos = 6;\nif (pontos > 2) {\n  pontos = 42;\n} else {\n  pontos = 75;\n}\nconsole.log(pontos);",
+   "gabarito": {
+    "o_console": "42"
+   }
+  },
+  {
+   "frase": "const puntos = { largo: 8, alto: 7 };\npuntos.alto = 20;\nconsole.log(puntos.largo + puntos.alto);",
+   "gabarito": {
+    "o_console": "28"
+   }
+  },
+  {
+   "frase": "let total = \"6\";\nlet pecas = 8;\nconsole.log(total + pecas);",
+   "gabarito": {
+    "o_console": "68"
+   }
+  },
+  {
+   "frase": "const caixas = { largo: 9, alto: 3 };\ncaixas.alto = 25;\nconsole.log(caixas.largo + caixas.alto);",
+   "gabarito": {
+    "o_console": "34"
+   }
+  },
+  {
+   "frase": "function livros(total) {\n  return total * 4;\n}\nconsole.log(livros(7) + 4);",
+   "gabarito": {
+    "o_console": "32"
+   }
+  },
+  {
+   "frase": "const libros = [19, 8, 12, 10];\nconsole.log(libros[3]);",
+   "gabarito": {
+    "o_console": "10"
+   }
+  },
+  {
+   "frase": "function edad(dias) {\n  return dias * 5;\n}\nconsole.log(edad(3) + 9);",
+   "gabarito": {
+    "o_console": "24"
+   }
+  },
+  {
+   "frase": "const fila = [19, 8, 3, 8, 11];\nconsole.log(fila[fila.length - 1]);",
+   "gabarito": {
+    "o_console": "11"
+   }
+  },
+  {
+   "frase": "const suma = { largo: 6, alto: 2 };\nsuma.alto = 19;\nconsole.log(suma.largo + suma.alto);",
+   "gabarito": {
+    "o_console": "25"
+   }
+  },
+  {
+   "frase": "const pontos = [3, 10, 2, 17, 1];\nconsole.log(pontos[1]);",
+   "gabarito": {
+    "o_console": "10"
+   }
+  },
+  {
+   "frase": "let caixas = \"4\";\nlet copos = 6;\nconsole.log(caixas + copos);",
+   "gabarito": {
+    "o_console": "46"
+   }
+  },
+  {
+   "frase": "let vasos = 2;\nif (vasos > 8) {\n  vasos = 13;\n} else {\n  vasos = 64;\n}\nconsole.log(vasos);",
+   "gabarito": {
+    "o_console": "64"
+   }
+  },
+  {
+   "frase": "const puntos = [10, 9, 19, 18, 5];\npuntos.push(9);\nconsole.log(puntos[0]);",
+   "gabarito": {
+    "o_console": "10"
+   }
+  },
+  {
+   "frase": "const suma = [12, 3, 4, 15];\nsuma.push(6);\nconsole.log(suma.length);",
+   "gabarito": {
+    "o_console": "5"
+   }
+  },
+  {
+   "frase": "let pontos = 3;\nif (pontos === 3) {\n  pontos = 25;\n} else {\n  pontos = 51;\n}\nconsole.log(pontos);",
+   "gabarito": {
+    "o_console": "25"
+   }
+  },
+  {
+   "frase": "function puntos(peso) {\n  return peso * 4;\n}\nconsole.log(puntos(3) + 8);",
+   "gabarito": {
+    "o_console": "20"
+   }
+  },
+  {
+   "frase": "const puntos = [8, 11, 7, 8, 16];\nconsole.log(puntos[puntos.length - 1]);",
+   "gabarito": {
+    "o_console": "16"
+   }
+  },
+  {
+   "frase": "const pontos = [15, 14, 18, 3];\npontos.push(3);\nconsole.log(pontos[0]);",
+   "gabarito": {
+    "o_console": "15"
+   }
+  },
+  {
+   "frase": "let fila = 9;\nfor (let i = 0; i < 4; i++) {\n  fila = fila + 4;\n}\nconsole.log(fila);",
+   "gabarito": {
+    "o_console": "25"
+   }
+  },
+  {
+   "frase": "let copos = 9;\nif (copos === 6) {\n  copos = 40;\n} else {\n  copos = 98;\n}\nconsole.log(copos);",
+   "gabarito": {
+    "o_console": "98"
+   }
+  },
+  {
+   "frase": "let idade = \"8\";\nlet copos = 8;\nconsole.log(idade + copos);",
+   "gabarito": {
+    "o_console": "88"
+   }
+  },
+  {
+   "frase": "const libros = [11, 6, 4, 11, 13];\nconsole.log(libros[4]);",
+   "gabarito": {
+    "o_console": "13"
+   }
+  },
+  {
+   "frase": "let vasos = 6;\nif (vasos > 8) {\n  vasos = 46;\n} else {\n  vasos = 86;\n}\nconsole.log(vasos);",
+   "gabarito": {
+    "o_console": "86"
+   }
+  },
+  {
+   "frase": "const idade = [6, 8, 4, 10];\nconsole.log(idade[idade.length - 1]);",
+   "gabarito": {
+    "o_console": "10"
+   }
+  },
+  {
+   "frase": "const puntos = [1, 15, 20, 1];\npuntos.push(3);\nconsole.log(puntos[0]);",
+   "gabarito": {
+    "o_console": "1"
+   }
+  },
+  {
+   "frase": "let livros = 2;\nif (livros < 3) {\n  livros = 49;\n} else {\n  livros = 55;\n}\nconsole.log(livros);",
+   "gabarito": {
+    "o_console": "49"
+   }
+  },
+  {
+   "frase": "const peso = { largo: 5, alto: 3 };\npeso.alto = 27;\nconsole.log(peso.largo + peso.alto);",
+   "gabarito": {
+    "o_console": "32"
+   }
+  },
+  {
+   "frase": "const suma = [7, 18, 20];\nsuma.push(6);\nconsole.log(suma[0]);",
+   "gabarito": {
+    "o_console": "7"
+   }
+  },
+  {
+   "frase": "let dias = 7;\nfor (let i = 0; i < 5; i++) {\n  dias = dias + 6;\n}\nconsole.log(dias);",
+   "gabarito": {
+    "o_console": "37"
+   }
+  },
+  {
+   "frase": "function cajas(peso) {\n  return peso * 2;\n}\nconsole.log(cajas(3) + 3);",
+   "gabarito": {
+    "o_console": "9"
+   }
+  },
+  {
+   "frase": "let suma = 5;\nfor (let i = 0; i < 4; i++) {\n  suma = suma + 4;\n}\nconsole.log(suma);",
+   "gabarito": {
+    "o_console": "21"
+   }
+  },
+  {
+   "frase": "const dias = { largo: 5, alto: 5 };\ndias.alto = 8;\nconsole.log(dias.largo + dias.alto);",
+   "gabarito": {
+    "o_console": "13"
+   }
+  },
+  {
+   "frase": "function dias(caixas) {\n  return caixas * 3;\n}\nconsole.log(dias(2) + 1);",
+   "gabarito": {
+    "o_console": "7"
+   }
+  },
+  {
+   "frase": "let vasos = 5;\nfor (let i = 0; i < 2; i++) {\n  vasos = vasos + 9;\n}\nconsole.log(vasos);",
+   "gabarito": {
+    "o_console": "23"
+   }
+  },
+  {
+   "frase": "const peso = { largo: 4, alto: 6 };\npeso.alto = 3;\nconsole.log(peso.largo + peso.alto);",
+   "gabarito": {
+    "o_console": "7"
+   }
+  },
+  {
+   "frase": "const dias = { largo: 2, alto: 2 };\ndias.alto = 21;\nconsole.log(dias.largo + dias.alto);",
+   "gabarito": {
+    "o_console": "23"
+   }
+  },
+  {
+   "frase": "const suma = [14, 11, 2];\nconsole.log(suma[0]);",
+   "gabarito": {
+    "o_console": "14"
+   }
+  },
+  {
+   "frase": "const caixas = { largo: 7, alto: 6 };\ncaixas.alto = 23;\nconsole.log(caixas.largo + caixas.alto);",
+   "gabarito": {
+    "o_console": "30"
+   }
+  },
+  {
+   "frase": "const peso = [2, 18, 18];\nconsole.log(peso[0]);",
+   "gabarito": {
+    "o_console": "2"
+   }
+  },
+  {
+   "frase": "let livros = 2;\nfor (let i = 0; i < 5; i++) {\n  livros = livros + 6;\n}\nconsole.log(livros);",
+   "gabarito": {
+    "o_console": "32"
+   }
+  },
+  {
+   "frase": "const idade = { largo: 7, alto: 2 };\nidade.alto = 27;\nconsole.log(idade.largo + idade.alto);",
+   "gabarito": {
+    "o_console": "34"
+   }
+  },
+  {
+   "frase": "const peso = { largo: 8, alto: 9 };\npeso.alto = 11;\nconsole.log(peso.largo + peso.alto);",
+   "gabarito": {
+    "o_console": "19"
+   }
+  },
+  {
+   "frase": "const idade = { largo: 5, alto: 8 };\nidade.alto = 23;\nconsole.log(idade.largo + idade.alto);",
+   "gabarito": {
+    "o_console": "28"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "let total = 7;\nif (total > 7) {\n  total = 38;\n} else {\n  total = 86;\n}\nconsole.log(total);",
+   "gabarito": {
+    "o_console": "86"
+   }
+  },
+  {
+   "frase": "let edad = 6;\nfor (let i = 0; i < 5; i++) {\n  edad = edad + 6;\n}\nconsole.log(edad);",
+   "gabarito": {
+    "o_console": "36"
+   }
+  },
+  {
+   "frase": "function suma(fila) {\n  return fila * 4;\n}\nconsole.log(suma(6) + 9);",
+   "gabarito": {
+    "o_console": "33"
+   }
+  },
+  {
+   "frase": "const piezas = [16, 7, 14, 20, 6];\npiezas.push(7);\nconsole.log(piezas[0]);",
+   "gabarito": {
+    "o_console": "16"
+   }
+  },
+  {
+   "frase": "let peso = 7;\nfor (let i = 0; i < 5; i++) {\n  peso = peso + 5;\n}\nconsole.log(peso);",
+   "gabarito": {
+    "o_console": "32"
+   }
+  },
+  {
+   "frase": "function pecas(dias) {\n  return dias * 2;\n}\nconsole.log(pecas(6) + 4);",
+   "gabarito": {
+    "o_console": "16"
+   }
+  },
+  {
+   "frase": "const dias = [3, 6, 2, 8];\ndias.push(5);\nconsole.log(dias[4]);",
+   "gabarito": {
+    "o_console": "5"
+   }
+  },
+  {
+   "frase": "let dias = 8;\nfor (let i = 0; i < 2; i++) {\n  dias = dias + 9;\n}\nconsole.log(dias);",
+   "gabarito": {
+    "o_console": "26"
+   }
+  },
+  {
+   "frase": "let livros = 9;\nif (livros > 6) {\n  livros = 31;\n} else {\n  livros = 79;\n}\nconsole.log(livros);",
+   "gabarito": {
+    "o_console": "31"
+   }
+  },
+  {
+   "frase": "const fila = { largo: 7, alto: 2 };\nfila.alto = 19;\nconsole.log(fila.largo + fila.alto);",
+   "gabarito": {
+    "o_console": "26"
+   }
+  },
+  {
+   "frase": "const caixas = [6, 19, 6, 1, 5];\nconsole.log(caixas.length);",
+   "gabarito": {
+    "o_console": "5"
+   }
+  },
+  {
+   "frase": "let fila = \"6\";\nlet copos = 2;\nconsole.log(Number(fila) + copos);",
+   "gabarito": {
+    "o_console": "8"
+   }
+  },
+  {
+   "frase": "let dias = 7;\nfor (let i = 0; i < 2; i++) {\n  dias = dias + 4;\n}\nconsole.log(dias);",
+   "gabarito": {
+    "o_console": "15"
+   }
+  },
+  {
+   "frase": "const peso = { largo: 8, alto: 4 };\npeso.alto = 16;\nconsole.log(peso.largo + peso.alto);",
+   "gabarito": {
+    "o_console": "24"
+   }
+  },
+  {
+   "frase": "let suma = 5;\nfor (let i = 0; i < 3; i++) {\n  suma = suma + 4;\n}\nconsole.log(suma);",
+   "gabarito": {
+    "o_console": "17"
+   }
+  },
+  {
+   "frase": "let peso = 6;\nfor (let i = 0; i < 4; i++) {\n  peso = peso + 8;\n}\nconsole.log(peso);",
+   "gabarito": {
+    "o_console": "38"
+   }
+  },
+  {
+   "frase": "let libros = 2;\nif (libros < 5) {\n  libros = 32;\n} else {\n  libros = 55;\n}\nconsole.log(libros);",
+   "gabarito": {
+    "o_console": "32"
+   }
+  },
+  {
+   "frase": "let livros = 7;\nif (livros > 3) {\n  livros = 23;\n} else {\n  livros = 65;\n}\nconsole.log(livros);",
+   "gabarito": {
+    "o_console": "23"
+   }
+  },
+  {
+   "frase": "let caixas = 6;\nfor (let i = 0; i < 3; i++) {\n  caixas = caixas + 3;\n}\nconsole.log(caixas);",
+   "gabarito": {
+    "o_console": "15"
+   }
+  },
+  {
+   "frase": "const dias = { largo: 5, alto: 7 };\ndias.alto = 8;\nconsole.log(dias.largo + dias.alto);",
+   "gabarito": {
+    "o_console": "13"
+   }
+  },
+  {
+   "frase": "let pecas = 4;\nfor (let i = 0; i < 3; i++) {\n  pecas = pecas + 2;\n}\nconsole.log(pecas);",
+   "gabarito": {
+    "o_console": "10"
+   }
+  },
+  {
+   "frase": "function caixas(pontos) {\n  return pontos * 4;\n}\nconsole.log(caixas(6) + 1);",
+   "gabarito": {
+    "o_console": "25"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 444
+}

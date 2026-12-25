@@ -1,0 +1,431 @@
+{
+ "_materia": "Geografia\n34\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "os estados do Brasil e as capitais",
+ "livro": "OS ESTADOS DO BRASIL E AS CAPITAIS\nO Brasil tem 26 estados e o Distrito Federal, em cinco regiões. Primeiro o estado, depois a capital:\n- Norte: Acre, Rio Branco · Amapá, Macapá · Amazonas, Manaus · Pará, Belém · Rondônia, Porto Velho · Roraima, Boa Vista · Tocantins, Palmas.\n- Nordeste: Alagoas, Maceió · Bahia, Salvador · Ceará, Fortaleza · Maranhão, São Luís · Paraíba, João Pessoa · Pernambuco, Recife · Piauí, Teresina · Rio Grande do Norte, Natal · Sergipe, Aracaju.\n- Centro-Oeste: Goiás, Goiânia · Mato Grosso, Cuiabá · Mato Grosso do Sul, Campo Grande · Distrito Federal, Brasília.\n- Sudeste: Espírito Santo, Vitória · Minas Gerais, Belo Horizonte · Rio de Janeiro, Rio de Janeiro · São Paulo, São Paulo.\n- Sul: Paraná, Curitiba · Rio Grande do Sul, Porto Alegre · Santa Catarina, Florianópolis.\nCOMO NÃO ERRAR\n- Dois estados têm a capital com o mesmo nome: Rio de Janeiro e São Paulo.\n- \"Rio Grande\" há dois: o do Norte (Natal) fica no Nordeste; o do Sul (Porto Alegre) fica no Sul.\n- \"Mato Grosso\" há dois: sem nada, Cuiabá; do Sul, Campo Grande. Mato Grosso do Sul NÃO fica na região Sul.\n- A capital do país é Brasília, e não a cidade maior.\n- Os estados que encostam no Paraguai são Mato Grosso do Sul e Paraná.\nA ORDEM DE PENSAR\n1. A pergunta dá o estado ou a cidade? 2. Ache-o na lista. 3. Leia o par dele.",
+ "pedido": "Qual é a resposta certa?\nEm \"capital\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "capital",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "capital": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Rio Branco é a capital de qual estado?\n1) Acre\n2) Minas Gerais\n3) Distrito Federal",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Ceará (Brasil)?\n1) Fortaleza\n2) João Pessoa\n3) Aracaju",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Teresina é a capital de qual estado?\n1) Rio de Janeiro\n2) Ceará\n3) Piauí",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Vitória é a capital de qual estado?\n1) Sergipe\n2) Mato Grosso\n3) Espírito Santo",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Roraima?\n1) Fortaleza\n2) São Paulo (cidade)\n3) Boa Vista",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Distrito Federal?\n1) Brasília\n2) Goiânia\n3) Campo Grande",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Natal é a capital de qual estado?\n1) Goiás\n2) Rio Grande do Norte\n3) Amazonas",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Curitiba é a capital de qual estado?\n1) Mato Grosso do Sul\n2) Rio Grande do Norte\n3) Paraná",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Maranhão?\n1) São Luís\n2) Aracaju\n3) Natal",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Salvador é a capital de qual estado?\n1) Pernambuco\n2) Bahia\n3) Maranhão",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Rio Grande do Norte (Brasil)?\n1) Belém\n2) João Pessoa\n3) Natal",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Belo Horizonte é a capital de qual estado?\n1) São Paulo\n2) Minas Gerais\n3) Espírito Santo",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Rondônia (Brasil)?\n1) Porto Velho\n2) Macapá\n3) Manaus",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Piauí?\n1) Natal\n2) Teresina\n3) João Pessoa",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Macapá é a capital de qual estado?\n1) Amapá\n2) Acre\n3) Amazonas",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Mato Grosso do Sul?\n1) Cuiabá\n2) Campo Grande\n3) Goiânia",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Rio Grande do Sul (Brasil)?\n1) Rio de Janeiro (cidade)\n2) Porto Alegre\n3) Maceió",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Pará (Brasil)?\n1) Brasília\n2) Belém\n3) Porto Velho",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Paraíba?\n1) João Pessoa\n2) Aracaju\n3) Teresina",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Maranhão (Brasil)?\n1) Teresina\n2) Natal\n3) São Luís",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Brasília fica em qual unidade do Brasil?\n1) Mato Grosso\n2) Distrito Federal\n3) Goiás",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Cuiabá é a capital de qual estado?\n1) Goiás\n2) Mato Grosso do Sul\n3) Mato Grosso",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Acre (Brasil)?\n1) Maceió\n2) Curitiba\n3) Rio Branco",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Florianópolis é a capital de qual estado?\n1) Sergipe\n2) Santa Catarina\n3) Goiás",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Belém é a capital de qual estado?\n1) Sergipe\n2) Rondônia\n3) Pará",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Campo Grande é a capital de qual estado?\n1) Distrito Federal\n2) Mato Grosso do Sul\n3) Goiás",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Amapá?\n1) Teresina\n2) Rio de Janeiro (cidade)\n3) Macapá",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Tocantins (Brasil)?\n1) Porto Velho\n2) Belém\n3) Palmas",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Goiás (Brasil)?\n1) Brasília\n2) Cuiabá\n3) Goiânia",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Amapá (Brasil)?\n1) Macapá\n2) Curitiba\n3) Recife",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Goiás?\n1) Brasília\n2) Goiânia\n3) Cuiabá",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Piauí (Brasil)?\n1) João Pessoa\n2) Macapá\n3) Teresina",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Recife é a capital de qual estado?\n1) Pernambuco\n2) Acre\n3) Amapá",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Acre?\n1) Teresina\n2) São Paulo (cidade)\n3) Rio Branco",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Pernambuco?\n1) Aracaju\n2) Recife\n3) Fortaleza",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "João Pessoa é a capital de qual estado?\n1) Pernambuco\n2) Maranhão\n3) Paraíba",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Goiânia é a capital de qual estado?\n1) Goiás\n2) Tocantins\n3) Mato Grosso",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Mato Grosso do Sul (Brasil)?\n1) Campo Grande\n2) Salvador\n3) Vitória",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Roraima (Brasil)?\n1) Boa Vista\n2) Manaus\n3) Porto Velho",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Distrito Federal (Brasil)?\n1) Brasília\n2) Goiânia\n3) Cuiabá",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Porto Alegre é a capital de qual estado?\n1) Rio de Janeiro\n2) Rio Grande do Sul\n3) Tocantins",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "São Luís é a capital de qual estado?\n1) Paraíba\n2) Maranhão\n3) Tocantins",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Amazonas?\n1) Manaus\n2) Porto Velho\n3) Belém",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Rio de Janeiro (Brasil)?\n1) Goiânia\n2) Rio de Janeiro (cidade)\n3) São Paulo (cidade)",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Boa Vista é a capital de qual estado?\n1) Roraima\n2) Amazonas\n3) Tocantins",
+   "gabarito": {
+    "capital": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Qual é a capital de Tocantins?\n1) Palmas\n2) Belém\n3) Manaus",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Rio de Janeiro?\n1) Maceió\n2) Rio de Janeiro (cidade)\n3) Salvador",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Paraná (Brasil)?\n1) Curitiba\n2) Macapá\n3) Palmas",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Ceará?\n1) Natal\n2) Fortaleza\n3) São Luís",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Manaus é a capital de qual estado?\n1) Acre\n2) Amazonas\n3) Sergipe",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Alagoas (Brasil)?\n1) Fortaleza\n2) Aracaju\n3) Maceió",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Rio Grande do Norte?\n1) Teresina\n2) Maceió\n3) Natal",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Amazonas (Brasil)?\n1) Aracaju\n2) Manaus\n3) Brasília",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Paraná?\n1) Boa Vista\n2) Curitiba\n3) Aracaju",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de São Paulo (Brasil)?\n1) Curitiba\n2) Macapá\n3) São Paulo (cidade)",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Pernambuco (Brasil)?\n1) Palmas\n2) Teresina\n3) Recife",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de São Paulo?\n1) Vitória\n2) Rio de Janeiro (cidade)\n3) São Paulo (cidade)",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Porto Velho é a capital de qual estado?\n1) Mato Grosso do Sul\n2) Goiás\n3) Rondônia",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Minas Gerais?\n1) Belo Horizonte\n2) Rio de Janeiro (cidade)\n3) Vitória",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Palmas é a capital de qual estado?\n1) Pará\n2) Tocantins\n3) Roraima",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Santa Catarina?\n1) Florianópolis\n2) Curitiba\n3) Porto Alegre",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Mato Grosso (Brasil)?\n1) Campo Grande\n2) Brasília\n3) Cuiabá",
+   "gabarito": {
+    "capital": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Bahia (Brasil)?\n1) Natal\n2) Salvador\n3) Palmas",
+   "gabarito": {
+    "capital": "2"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Sergipe?\n1) Aracaju\n2) Recife\n3) Belém",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Bahia?\n1) Salvador\n2) Palmas\n3) Florianópolis",
+   "gabarito": {
+    "capital": "1"
+   }
+  },
+  {
+   "frase": "Qual é a capital de Alagoas?\n1) Maceió\n2) Salvador\n3) São Luís",
+   "gabarito": {
+    "capital": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 480
+}

@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "o laço while: enquanto for verdade",
+ "livro": "O LAÇO WHILE\n\"while\" quer dizer ENQUANTO. Ele faz uma pergunta; se der verdadeiro, roda as linhas de dentro e VOLTA à pergunta. Quando der falso, sai e segue o programa.\n- A pergunta é feita ANTES de cada volta, também da primeira. Se já começa falsa, não roda nenhuma vez.\n- Alguma coisa dentro do laço tem de mudar o valor da pergunta. Senão ele nunca acaba: é o \"laço infinito\".\n- Uma caixa que ganha 1 a cada volta conta quantas voltas foram dadas.\nCOMO NÃO ERRAR\n- O laço não para no meio: se o valor passou do limite na metade da volta, a volta termina e só então a pergunta é feita.\n- O valor final pode PASSAR do limite. Com \"while x < 10\" e somando 4 a partir de 0, vai 0, 4, 8, 12: termina em 12.\n- \"<\" para quando chega NO número; \"<=\" ainda dá mais uma volta com ele.\nA ORDEM DE PENSAR\n1. Anote o valor. 2. A pergunta é verdadeira? Faça a volta e anote o novo valor. 3. Repita até dar falso. 4. Leia a caixa que está no print.\nCASOS RESOLVIDOS\n\"agua = 1\", \"while agua < 30:\", \"agua = agua * 3\": 1 → 3 → 9 → 27 → 81. 27 ainda é menor que 30, então deu mais uma volta. Aparece 81.\n\"agua = 12\", \"while agua > 5:\", \"agua = agua - 5\": 12 → 7 → 2. Aparece 2.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"termina_em\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "termina_em",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "termina_em": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "copos = 5\nwhile copos < 34:\n    copos = copos * 2\nprint(copos)",
+   "gabarito": {
+    "termina_em": "40"
+   }
+  },
+  {
+   "frase": "cajas = 1\nwhile cajas < 32:\n    cajas = cajas * 2\nprint(cajas)",
+   "gabarito": {
+    "termina_em": "32"
+   }
+  },
+  {
+   "frase": "livros = 3\nwhile livros < 7:\n    livros = livros * 2\nprint(livros)",
+   "gabarito": {
+    "termina_em": "12"
+   }
+  },
+  {
+   "frase": "fila = 3\nwhile fila < 30:\n    fila = fila * 2\nprint(fila)",
+   "gabarito": {
+    "termina_em": "48"
+   }
+  },
+  {
+   "frase": "cajas = 2\nwhile cajas < 30:\n    cajas = cajas * 2\nprint(cajas)",
+   "gabarito": {
+    "termina_em": "32"
+   }
+  },
+  {
+   "frase": "livros = 5\nwhile livros < 29:\n    livros = livros * 2\nprint(livros)",
+   "gabarito": {
+    "termina_em": "40"
+   }
+  },
+  {
+   "frase": "puntos = 10\nwhile puntos > 4:\n    puntos = puntos - 3\nprint(puntos)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "suma = 19\nwhile suma > 7:\n    suma = suma - 3\nprint(suma)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "pontos = 5\ncaixas = 0\nwhile pontos < 18:\n    pontos = pontos + 4\n    caixas = caixas + 1\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "copos = 1\nwhile copos < 33:\n    copos = copos * 2\nprint(copos)",
+   "gabarito": {
+    "termina_em": "64"
+   }
+  },
+  {
+   "frase": "suma = 4\nlibros = 0\nwhile suma < 14:\n    suma = suma + 4\n    libros = libros + 1\nprint(libros)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "fila = 0\ntotal = 0\nwhile fila < 11:\n    fila = fila + 5\n    total = total + 1\nprint(total)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "livros = 1\nwhile livros < 10:\n    livros = livros * 2\nprint(livros)",
+   "gabarito": {
+    "termina_em": "16"
+   }
+  },
+  {
+   "frase": "peso = 2\nwhile peso < 39:\n    peso = peso * 2\nprint(peso)",
+   "gabarito": {
+    "termina_em": "64"
+   }
+  },
+  {
+   "frase": "peso = 21\nwhile peso > 4:\n    peso = peso - 3\nprint(peso)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "caixas = 11\nwhile caixas > 7:\n    caixas = caixas - 4\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "peso = 17\nwhile peso > 8:\n    peso = peso - 3\nprint(peso)",
+   "gabarito": {
+    "termina_em": "8"
+   }
+  },
+  {
+   "frase": "fila = 0\ndias = 0\nwhile fila < 12:\n    fila = fila + 4\n    dias = dias + 1\nprint(dias)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "vasos = 0\nedad = 0\nwhile vasos < 7:\n    vasos = vasos + 4\n    edad = edad + 1\nprint(edad)",
+   "gabarito": {
+    "termina_em": "2"
+   }
+  },
+  {
+   "frase": "total = 17\nwhile total > 7:\n    total = total - 3\nprint(total)",
+   "gabarito": {
+    "termina_em": "5"
+   }
+  },
+  {
+   "frase": "total = 11\nwhile total > 9:\n    total = total - 4\nprint(total)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "vasos = 20\nwhile vasos > 4:\n    vasos = vasos - 4\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "edad = 0\nlibros = 0\nwhile edad < 8:\n    edad = edad + 3\n    libros = libros + 1\nprint(libros)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "libros = 1\nwhile libros < 38:\n    libros = libros * 2\nprint(libros)",
+   "gabarito": {
+    "termina_em": "64"
+   }
+  },
+  {
+   "frase": "copos = 1\ntotal = 0\nwhile copos < 17:\n    copos = copos + 4\n    total = total + 1\nprint(total)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "peso = 19\nwhile peso > 6:\n    peso = peso - 4\nprint(peso)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "peso = 4\nwhile peso < 15:\n    peso = peso * 2\nprint(peso)",
+   "gabarito": {
+    "termina_em": "16"
+   }
+  },
+  {
+   "frase": "livros = 2\nwhile livros < 18:\n    livros = livros * 2\nprint(livros)",
+   "gabarito": {
+    "termina_em": "32"
+   }
+  },
+  {
+   "frase": "vasos = 13\nwhile vasos > 5:\n    vasos = vasos - 3\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "piezas = 3\nwhile piezas < 26:\n    piezas = piezas * 2\nprint(piezas)",
+   "gabarito": {
+    "termina_em": "48"
+   }
+  },
+  {
+   "frase": "dias = 11\nwhile dias > 7:\n    dias = dias - 3\nprint(dias)",
+   "gabarito": {
+    "termina_em": "5"
+   }
+  },
+  {
+   "frase": "idade = 5\nwhile idade < 39:\n    idade = idade * 2\nprint(idade)",
+   "gabarito": {
+    "termina_em": "40"
+   }
+  },
+  {
+   "frase": "pontos = 5\npeso = 0\nwhile pontos < 13:\n    pontos = pontos + 4\n    peso = peso + 1\nprint(peso)",
+   "gabarito": {
+    "termina_em": "2"
+   }
+  },
+  {
+   "frase": "piezas = 25\nwhile piezas > 8:\n    piezas = piezas - 3\nprint(piezas)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "livros = 0\npecas = 0\nwhile livros < 9:\n    livros = livros + 3\n    pecas = pecas + 1\nprint(pecas)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "vasos = 5\nwhile vasos < 20:\n    vasos = vasos * 2\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "20"
+   }
+  },
+  {
+   "frase": "edad = 20\nwhile edad > 9:\n    edad = edad - 2\nprint(edad)",
+   "gabarito": {
+    "termina_em": "8"
+   }
+  },
+  {
+   "frase": "piezas = 4\ncajas = 0\nwhile piezas < 16:\n    piezas = piezas + 5\n    cajas = cajas + 1\nprint(cajas)",
+   "gabarito": {
+    "termina_em": "3"
+   }
+  },
+  {
+   "frase": "vasos = 5\nwhile vasos < 14:\n    vasos = vasos * 2\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "20"
+   }
+  },
+  {
+   "frase": "caixas = 21\nwhile caixas > 6:\n    caixas = caixas - 3\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "6"
+   }
+  },
+  {
+   "frase": "caixas = 3\nwhile caixas < 29:\n    caixas = caixas * 2\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "48"
+   }
+  },
+  {
+   "frase": "peso = 5\nwhile peso < 22:\n    peso = peso * 2\nprint(peso)",
+   "gabarito": {
+    "termina_em": "40"
+   }
+  },
+  {
+   "frase": "piezas = 22\nwhile piezas > 9:\n    piezas = piezas - 2\nprint(piezas)",
+   "gabarito": {
+    "termina_em": "8"
+   }
+  },
+  {
+   "frase": "suma = 1\nwhile suma < 18:\n    suma = suma * 2\nprint(suma)",
+   "gabarito": {
+    "termina_em": "32"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "edad = 5\nwhile edad < 20:\n    edad = edad * 2\nprint(edad)",
+   "gabarito": {
+    "termina_em": "20"
+   }
+  },
+  {
+   "frase": "total = 19\nwhile total > 7:\n    total = total - 3\nprint(total)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "libros = 5\npuntos = 0\nwhile libros < 17:\n    libros = libros + 2\n    puntos = puntos + 1\nprint(puntos)",
+   "gabarito": {
+    "termina_em": "6"
+   }
+  },
+  {
+   "frase": "total = 0\ncaixas = 0\nwhile total < 18:\n    total = total + 5\n    caixas = caixas + 1\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "pontos = 3\nwhile pontos < 19:\n    pontos = pontos * 2\nprint(pontos)",
+   "gabarito": {
+    "termina_em": "24"
+   }
+  },
+  {
+   "frase": "peso = 11\nwhile peso > 8:\n    peso = peso - 3\nprint(peso)",
+   "gabarito": {
+    "termina_em": "8"
+   }
+  },
+  {
+   "frase": "copos = 0\npecas = 0\nwhile copos < 10:\n    copos = copos + 2\n    pecas = pecas + 1\nprint(pecas)",
+   "gabarito": {
+    "termina_em": "5"
+   }
+  },
+  {
+   "frase": "peso = 2\nwhile peso < 28:\n    peso = peso * 2\nprint(peso)",
+   "gabarito": {
+    "termina_em": "32"
+   }
+  },
+  {
+   "frase": "fila = 3\npontos = 0\nwhile fila < 11:\n    fila = fila + 4\n    pontos = pontos + 1\nprint(pontos)",
+   "gabarito": {
+    "termina_em": "2"
+   }
+  },
+  {
+   "frase": "vasos = 5\nwhile vasos < 32:\n    vasos = vasos * 2\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "40"
+   }
+  },
+  {
+   "frase": "suma = 4\nwhile suma < 39:\n    suma = suma * 2\nprint(suma)",
+   "gabarito": {
+    "termina_em": "64"
+   }
+  },
+  {
+   "frase": "pecas = 5\nwhile pecas < 10:\n    pecas = pecas * 2\nprint(pecas)",
+   "gabarito": {
+    "termina_em": "10"
+   }
+  },
+  {
+   "frase": "total = 4\ncaixas = 0\nwhile total < 17:\n    total = total + 3\n    caixas = caixas + 1\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "5"
+   }
+  },
+  {
+   "frase": "caixas = 5\npontos = 0\nwhile caixas < 6:\n    caixas = caixas + 2\n    pontos = pontos + 1\nprint(pontos)",
+   "gabarito": {
+    "termina_em": "1"
+   }
+  },
+  {
+   "frase": "dias = 18\nwhile dias > 7:\n    dias = dias - 2\nprint(dias)",
+   "gabarito": {
+    "termina_em": "6"
+   }
+  },
+  {
+   "frase": "dias = 24\nwhile dias > 8:\n    dias = dias - 3\nprint(dias)",
+   "gabarito": {
+    "termina_em": "6"
+   }
+  },
+  {
+   "frase": "cajas = 0\nvasos = 0\nwhile cajas < 15:\n    cajas = cajas + 4\n    vasos = vasos + 1\nprint(vasos)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "fila = 0\ndias = 0\nwhile fila < 8:\n    fila = fila + 2\n    dias = dias + 1\nprint(dias)",
+   "gabarito": {
+    "termina_em": "4"
+   }
+  },
+  {
+   "frase": "edad = 23\nwhile edad > 8:\n    edad = edad - 2\nprint(edad)",
+   "gabarito": {
+    "termina_em": "7"
+   }
+  },
+  {
+   "frase": "edad = 1\nwhile edad < 11:\n    edad = edad * 2\nprint(edad)",
+   "gabarito": {
+    "termina_em": "16"
+   }
+  },
+  {
+   "frase": "idade = 2\ntotal = 0\nwhile idade < 15:\n    idade = idade + 3\n    total = total + 1\nprint(total)",
+   "gabarito": {
+    "termina_em": "5"
+   }
+  },
+  {
+   "frase": "caixas = 24\nwhile caixas > 7:\n    caixas = caixas - 2\nprint(caixas)",
+   "gabarito": {
+    "termina_em": "6"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 436
+}

@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "ler um gráfico de barras",
+ "livro": "LER UM GRÁFICO DE BARRAS\nUm gráfico de barras mostra quantidades pelo tamanho. Aqui a barra é feita de sinais #, e uma linha diz QUANTO VALE cada um.\nO JEITO\n1. Leia a pergunta: quer um valor, a soma de dois, a diferença ou o maior?\n2. Leia quanto vale cada #. Esse número muda de um gráfico para outro.\n3. Conte os # da linha certa, com calma, um por um.\n4. Multiplique: quantos # vezes o valor de cada um.\nAS PERGUNTAS\n- \"Quanto há em\": uma linha só.\n- \"Quanto somam\": some os # das duas linhas e depois multiplique.\n- \"Quanto tem a mais\": tire os # da segunda dos da primeira e depois multiplique.\n- \"O maior valor\": a barra mais comprida, multiplicada. Não o nome dela.\nCOMO NÃO ERRAR\n- Esquecer de multiplicar é o erro mais comum. Quatro # de 50 são 200, não 4.\n- Não troque a linha: siga pelo nome.\nCASOS RESOLVIDOS\n\"sala | ####\" e \"cozinha | ##\", cada # vale 50. \"Quanto há em sala?\" → 4 * 50: 200.\nNo mesmo gráfico, \"Quanto sala tem a mais que cozinha?\" → (4 - 2) * 50: 100.",
+ "pedido": "O que o gráfico responde?\nEm \"conta\": escreva a conta, curta.\nEm \"do_grafico\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "do_grafico",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "do_grafico": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "enero | ######\nfebrero | ######\nmarzo | ########\nabril | ######\n(cada # vale 5)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "lun | ##\nmar | ####\nmié | ###\njue | ##\n(cada # vale 10)\n¿Cuánto hay en lun?",
+   "gabarito": {
+    "do_grafico": "20"
+   }
+  },
+  {
+   "frase": "seg | #######\nter | #####\nqua | #####\nqui | #####\n(cada # vale 5)\nQuanto somam qui e seg?",
+   "gabarito": {
+    "do_grafico": "60"
+   }
+  },
+  {
+   "frase": "Ana | ########\nBeto | #######\nClara | #####\nDavi | ########\n(cada # vale 10)\nQuanto Ana tem a mais que Clara?",
+   "gabarito": {
+    "do_grafico": "30"
+   }
+  },
+  {
+   "frase": "norte | ######\nsul | ######\nleste | ######\noeste | ###\n(cada # vale 5)\nQuanto sul tem a mais que leste?",
+   "gabarito": {
+    "do_grafico": "0"
+   }
+  },
+  {
+   "frase": "Ana | ##\nBeto | ###\nClara | #######\nDavi | #####\n(cada # vale 2)\nQuanto há em Clara?",
+   "gabarito": {
+    "do_grafico": "14"
+   }
+  },
+  {
+   "frase": "enero | ######\nfebrero | #######\nmarzo | ####\nabril | #\n(cada # vale 2)\n¿Cuánto suman enero y marzo?",
+   "gabarito": {
+    "do_grafico": "20"
+   }
+  },
+  {
+   "frase": "lun | ###\nmar | #####\nmié | ####\njue | ########\n(cada # vale 10)\n¿Cuánto suman mié y jue?",
+   "gabarito": {
+    "do_grafico": "120"
+   }
+  },
+  {
+   "frase": "enero | #\nfebrero | #\nmarzo | ####\nabril | #\n(cada # vale 2)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "8"
+   }
+  },
+  {
+   "frase": "enero | ##\nfebrero | #\nmarzo | #####\nabril | ######\n(cada # vale 5)\n¿Cuánto suman enero y marzo?",
+   "gabarito": {
+    "do_grafico": "35"
+   }
+  },
+  {
+   "frase": "enero | ######\nfebrero | #####\nmarzo | #\nabril | ######\n(cada # vale 2)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "12"
+   }
+  },
+  {
+   "frase": "lun | #######\nmar | ###\nmié | #######\njue | ##\n(cada # vale 10)\n¿Cuánto suman mar y jue?",
+   "gabarito": {
+    "do_grafico": "50"
+   }
+  },
+  {
+   "frase": "Ana | ##\nBeto | ######\nClara | #\nDavi | #####\n(cada # vale 2)\nQuanto somam Clara e Beto?",
+   "gabarito": {
+    "do_grafico": "14"
+   }
+  },
+  {
+   "frase": "enero | ########\nfebrero | ##\nmarzo | ###\nabril | ###\n(cada # vale 10)\n¿Cuánto hay en febrero?",
+   "gabarito": {
+    "do_grafico": "20"
+   }
+  },
+  {
+   "frase": "Ana | ####\nBeto | ####\nClara | ########\nDavi | ######\n(cada # vale 5)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "norte | ####\nsul | ########\nleste | #######\noeste | ##\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  },
+  {
+   "frase": "norte | ######\nsul | #####\nleste | ##\noeste | #\n(cada # vale 5)\nQuanto somam leste e norte?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "norte | ######\nsul | #\nleste | #\noeste | ##\n(cada # vale 10)\nQuanto somam sul e oeste?",
+   "gabarito": {
+    "do_grafico": "30"
+   }
+  },
+  {
+   "frase": "Ana | ####\nBeto | #####\nClara | ########\nDavi | ##\n(cada # vale 2)\nQuanto Clara tem a mais que Ana?",
+   "gabarito": {
+    "do_grafico": "8"
+   }
+  },
+  {
+   "frase": "Ana | #\nBeto | #\nClara | ##\nDavi | ###\n(cada # vale 5)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "15"
+   }
+  },
+  {
+   "frase": "seg | ###\nter | ########\nqua | ####\nqui | #\n(cada # vale 5)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "lun | ##\nmar | #####\nmié | #####\njue | #######\n(cada # vale 10)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "70"
+   }
+  },
+  {
+   "frase": "seg | ###\nter | #######\nqua | ##\nqui | ##\n(cada # vale 2)\nQuanto somam qua e qui?",
+   "gabarito": {
+    "do_grafico": "8"
+   }
+  },
+  {
+   "frase": "seg | #####\nter | ########\nqua | ########\nqui | ####\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  },
+  {
+   "frase": "lun | ###\nmar | ##\nmié | ###\njue | #\n(cada # vale 2)\n¿Cuánto suman mié y jue?",
+   "gabarito": {
+    "do_grafico": "8"
+   }
+  },
+  {
+   "frase": "enero | ###\nfebrero | #####\nmarzo | #\nabril | ##\n(cada # vale 5)\n¿Cuánto suman abril y marzo?",
+   "gabarito": {
+    "do_grafico": "15"
+   }
+  },
+  {
+   "frase": "Ana | ########\nBeto | ######\nClara | ###\nDavi | #####\n(cada # vale 10)\nQuanto somam Beto e Clara?",
+   "gabarito": {
+    "do_grafico": "90"
+   }
+  },
+  {
+   "frase": "seg | #####\nter | ###\nqua | ####\nqui | #####\n(cada # vale 5)\nQuanto há em seg?",
+   "gabarito": {
+    "do_grafico": "25"
+   }
+  },
+  {
+   "frase": "lun | ######\nmar | #####\nmié | ####\njue | #######\n(cada # vale 5)\n¿Cuánto suman lun y jue?",
+   "gabarito": {
+    "do_grafico": "65"
+   }
+  },
+  {
+   "frase": "enero | ####\nfebrero | #######\nmarzo | ########\nabril | #######\n(cada # vale 10)\n¿Cuánto suman enero y febrero?",
+   "gabarito": {
+    "do_grafico": "110"
+   }
+  },
+  {
+   "frase": "Ana | #\nBeto | #######\nClara | #######\nDavi | ####\n(cada # vale 5)\nQuanto há em Ana?",
+   "gabarito": {
+    "do_grafico": "5"
+   }
+  },
+  {
+   "frase": "seg | #######\nter | ####\nqua | ##\nqui | #\n(cada # vale 5)\nQuanto há em qui?",
+   "gabarito": {
+    "do_grafico": "5"
+   }
+  },
+  {
+   "frase": "enero | ########\nfebrero | ##\nmarzo | #######\nabril | ####\n(cada # vale 5)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "enero | ####\nfebrero | #######\nmarzo | #######\nabril | ########\n(cada # vale 2)\n¿Cuánto hay en enero?",
+   "gabarito": {
+    "do_grafico": "8"
+   }
+  },
+  {
+   "frase": "lun | ####\nmar | ###\nmié | ##\njue | ####\n(cada # vale 10)\n¿Cuánto suman mar y mié?",
+   "gabarito": {
+    "do_grafico": "50"
+   }
+  },
+  {
+   "frase": "seg | ########\nter | ######\nqua | ########\nqui | ########\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  },
+  {
+   "frase": "norte | #\nsul | #####\nleste | ######\noeste | ##\n(cada # vale 2)\nQuanto somam oeste e sul?",
+   "gabarito": {
+    "do_grafico": "14"
+   }
+  },
+  {
+   "frase": "enero | ####\nfebrero | ########\nmarzo | ####\nabril | ##\n(cada # vale 2)\n¿Cuál es el valor más alto?",
+   "gabarito": {
+    "do_grafico": "16"
+   }
+  },
+  {
+   "frase": "seg | ####\nter | #####\nqua | ########\nqui | ####\n(cada # vale 10)\nQuanto ter tem a mais que seg?",
+   "gabarito": {
+    "do_grafico": "10"
+   }
+  },
+  {
+   "frase": "lun | ######\nmar | ###\nmié | #\njue | #######\n(cada # vale 2)\n¿Cuánto hay en lun?",
+   "gabarito": {
+    "do_grafico": "12"
+   }
+  },
+  {
+   "frase": "lun | ####\nmar | ########\nmié | #######\njue | #\n(cada # vale 2)\n¿Cuánto hay en mar?",
+   "gabarito": {
+    "do_grafico": "16"
+   }
+  },
+  {
+   "frase": "Ana | #####\nBeto | ########\nClara | ######\nDavi | ######\n(cada # vale 2)\nQuanto há em Davi?",
+   "gabarito": {
+    "do_grafico": "12"
+   }
+  },
+  {
+   "frase": "norte | #####\nsul | #####\nleste | ########\noeste | ######\n(cada # vale 10)\nQuanto somam leste e oeste?",
+   "gabarito": {
+    "do_grafico": "140"
+   }
+  },
+  {
+   "frase": "enero | ####\nfebrero | ###\nmarzo | ##\nabril | ####\n(cada # vale 10)\n¿Cuánto más tiene febrero que marzo?",
+   "gabarito": {
+    "do_grafico": "10"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "norte | #####\nsul | ####\nleste | ########\noeste | ######\n(cada # vale 10)\nQuanto somam norte e leste?",
+   "gabarito": {
+    "do_grafico": "130"
+   }
+  },
+  {
+   "frase": "enero | ###\nfebrero | #####\nmarzo | #####\nabril | #######\n(cada # vale 2)\n¿Cuánto hay en enero?",
+   "gabarito": {
+    "do_grafico": "6"
+   }
+  },
+  {
+   "frase": "enero | ##\nfebrero | ######\nmarzo | ######\nabril | #####\n(cada # vale 10)\n¿Cuánto suman abril y enero?",
+   "gabarito": {
+    "do_grafico": "70"
+   }
+  },
+  {
+   "frase": "norte | ######\nsul | #######\nleste | #######\noeste | #####\n(cada # vale 10)\nQuanto há em norte?",
+   "gabarito": {
+    "do_grafico": "60"
+   }
+  },
+  {
+   "frase": "lun | ####\nmar | #######\nmié | ##\njue | ###\n(cada # vale 2)\n¿Cuánto hay en mar?",
+   "gabarito": {
+    "do_grafico": "14"
+   }
+  },
+  {
+   "frase": "Ana | ########\nBeto | #######\nClara | #####\nDavi | #####\n(cada # vale 2)\nQuanto há em Davi?",
+   "gabarito": {
+    "do_grafico": "10"
+   }
+  },
+  {
+   "frase": "seg | ######\nter | ########\nqua | ####\nqui | ###\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  },
+  {
+   "frase": "lun | ##\nmar | ##\nmié | #######\njue | #######\n(cada # vale 10)\n¿Cuánto hay en mar?",
+   "gabarito": {
+    "do_grafico": "20"
+   }
+  },
+  {
+   "frase": "norte | #####\nsul | #####\nleste | ###\noeste | ######\n(cada # vale 5)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "30"
+   }
+  },
+  {
+   "frase": "seg | #######\nter | ######\nqua | ######\nqui | ###\n(cada # vale 2)\nQuanto há em ter?",
+   "gabarito": {
+    "do_grafico": "12"
+   }
+  },
+  {
+   "frase": "enero | ###\nfebrero | ###\nmarzo | #######\nabril | #######\n(cada # vale 10)\n¿Cuánto más tiene marzo que abril?",
+   "gabarito": {
+    "do_grafico": "0"
+   }
+  },
+  {
+   "frase": "seg | #######\nter | ########\nqua | ###\nqui | #####\n(cada # vale 5)\nQuanto há em qua?",
+   "gabarito": {
+    "do_grafico": "15"
+   }
+  },
+  {
+   "frase": "seg | ####\nter | #\nqua | ####\nqui | ###\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "40"
+   }
+  },
+  {
+   "frase": "norte | #####\nsul | #######\nleste | ###\noeste | #\n(cada # vale 10)\nQuanto sul tem a mais que oeste?",
+   "gabarito": {
+    "do_grafico": "60"
+   }
+  },
+  {
+   "frase": "norte | #\nsul | ##\nleste | #######\noeste | #\n(cada # vale 5)\nQuanto somam norte e sul?",
+   "gabarito": {
+    "do_grafico": "15"
+   }
+  },
+  {
+   "frase": "enero | ##\nfebrero | ##\nmarzo | #####\nabril | ####\n(cada # vale 2)\n¿Cuánto hay en enero?",
+   "gabarito": {
+    "do_grafico": "4"
+   }
+  },
+  {
+   "frase": "Ana | #\nBeto | ###\nClara | ###\nDavi | ########\n(cada # vale 10)\nQuanto somam Davi e Beto?",
+   "gabarito": {
+    "do_grafico": "110"
+   }
+  },
+  {
+   "frase": "lun | ###\nmar | ###\nmié | ######\njue | ########\n(cada # vale 10)\n¿Cuánto hay en lun?",
+   "gabarito": {
+    "do_grafico": "30"
+   }
+  },
+  {
+   "frase": "enero | ######\nfebrero | ########\nmarzo | ####\nabril | #####\n(cada # vale 5)\n¿Cuánto suman marzo y abril?",
+   "gabarito": {
+    "do_grafico": "45"
+   }
+  },
+  {
+   "frase": "seg | ####\nter | #\nqua | ######\nqui | #####\n(cada # vale 2)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "12"
+   }
+  },
+  {
+   "frase": "norte | ####\nsul | #######\nleste | ###\noeste | #####\n(cada # vale 10)\nQuanto somam leste e oeste?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  },
+  {
+   "frase": "norte | ####\nsul | ##\nleste | ###\noeste | ########\n(cada # vale 10)\nQual é o maior valor?",
+   "gabarito": {
+    "do_grafico": "80"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 469
+}

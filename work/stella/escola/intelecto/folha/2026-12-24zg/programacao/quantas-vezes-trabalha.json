@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python, contando cada chamada).",
+ "aula": "quantas vezes ele trabalha: um laço dentro do outro",
+ "livro": "QUANTAS VEZES ELE TRABALHA\nUm programa lento quase sempre repete demais. Contar as repetições mostra onde.\n- UM LAÇO: range(8) com uma chamada dentro trabalha 8 vezes.\n- LAÇOS EM FILA (um acaba, o outro começa, os dois encostados na margem): SOMA. 8 e depois 5 dá 13.\n- LAÇO DENTRO DO OUTRO (o segundo está mais para dentro): MULTIPLICA. Para cada volta do de fora, o de dentro dá todas as dele. 8 por fora e 5 por dentro dá 40.\n- DUAS CHAMADAS no mesmo laço: cada volta trabalha 2 vezes.\n- UM IF dentro: só contam as voltas em que ele é verdadeiro.\n- O que está FORA do laço conta uma vez.\nPOR QUE IMPORTA: com 1.000 clientes, um laço dentro do outro sobre a mesma lista trabalha 1.000.000 de vezes; dois em fila, só 2.000.\nCOMO NÃO ERRAR\n- Olhe o ESPAÇO na frente do segundo for. Encostado: soma. Mais para dentro: multiplica.\n- Em range(n), o i vai de 0 a n menos 1. \"if i < 4\" é verdade para 0, 1, 2, 3: quatro voltas.\nA ORDEM DE PENSAR\n1. Quantos laços? 2. Um está dentro do outro? 3. Quantas chamadas por volta? 4. Alguma linha fora do laço? Junte.\nCASOS RESOLVIDOS\nrange(3) por fora e range(7) por dentro: 3 vezes 7: 21.\nrange(3) e, encostado, range(7): 3 mais 7: 10.\nrange(6) com duas chamadas dentro e uma fora: 12 e mais 1: 13.",
+ "pedido": "Quantas vezes a função trabalha() é chamada?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"vezes\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "vezes",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "vezes": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "for i in range(6):\n    for j in range(8):\n        trabalha()",
+   "gabarito": {
+    "vezes": "48"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    for j in range(6):\n        trabalha()",
+   "gabarito": {
+    "vezes": "48"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    for j in range(5):\n        trabalha()",
+   "gabarito": {
+    "vezes": "35"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "15"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    trabalha()",
+   "gabarito": {
+    "vezes": "5"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    trabalha()\nfor j in range(8):\n    trabalha()",
+   "gabarito": {
+    "vezes": "13"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    for j in range(3):\n        trabalha()",
+   "gabarito": {
+    "vezes": "21"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    for j in range(7):\n        trabalha()",
+   "gabarito": {
+    "vezes": "49"
+   }
+  },
+  {
+   "frase": "for i in range(13):\n    if i < 4:\n        trabalha()",
+   "gabarito": {
+    "vezes": "4"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    if i < 3:\n        trabalha()",
+   "gabarito": {
+    "vezes": "3"
+   }
+  },
+  {
+   "frase": "for i in range(9):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "19"
+   }
+  },
+  {
+   "frase": "for i in range(9):\n    trabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  },
+  {
+   "frase": "for i in range(6):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "13"
+   }
+  },
+  {
+   "frase": "for i in range(9):\n    for j in range(4):\n        trabalha()",
+   "gabarito": {
+    "vezes": "36"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()\nfor j in range(9):\n    trabalha()",
+   "gabarito": {
+    "vezes": "17"
+   }
+  },
+  {
+   "frase": "for i in range(11):\n    if i < 7:\n        trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(6):\n    for j in range(4):\n        trabalha()",
+   "gabarito": {
+    "vezes": "24"
+   }
+  },
+  {
+   "frase": "for i in range(21):\n    trabalha()",
+   "gabarito": {
+    "vezes": "21"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    trabalha()\nfor j in range(9):\n    trabalha()",
+   "gabarito": {
+    "vezes": "13"
+   }
+  },
+  {
+   "frase": "for i in range(3):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    trabalha()",
+   "gabarito": {
+    "vezes": "2"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    trabalha()\nfor j in range(3):\n    trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    for j in range(4):\n        trabalha()",
+   "gabarito": {
+    "vezes": "16"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    trabalha()\nfor j in range(2):\n    trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()\nfor j in range(4):\n    trabalha()",
+   "gabarito": {
+    "vezes": "12"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()",
+   "gabarito": {
+    "vezes": "8"
+   }
+  },
+  {
+   "frase": "for i in range(18):\n    trabalha()",
+   "gabarito": {
+    "vezes": "18"
+   }
+  },
+  {
+   "frase": "for i in range(10):\n    trabalha()",
+   "gabarito": {
+    "vezes": "10"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    if i < 2:\n        trabalha()",
+   "gabarito": {
+    "vezes": "2"
+   }
+  },
+  {
+   "frase": "for i in range(6):\n    trabalha()",
+   "gabarito": {
+    "vezes": "6"
+   }
+  },
+  {
+   "frase": "for i in range(16):\n    trabalha()",
+   "gabarito": {
+    "vezes": "16"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()\nfor j in range(7):\n    trabalha()",
+   "gabarito": {
+    "vezes": "15"
+   }
+  },
+  {
+   "frase": "for i in range(11):\n    if i < 6:\n        trabalha()",
+   "gabarito": {
+    "vezes": "6"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    for j in range(9):\n        trabalha()",
+   "gabarito": {
+    "vezes": "18"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "5"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    trabalha()\nfor j in range(4):\n    trabalha()",
+   "gabarito": {
+    "vezes": "6"
+   }
+  },
+  {
+   "frase": "for i in range(13):\n    if i < 7:\n        trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(6):\n    for j in range(5):\n        trabalha()",
+   "gabarito": {
+    "vezes": "30"
+   }
+  },
+  {
+   "frase": "for i in range(10):\n    if i < 8:\n        trabalha()",
+   "gabarito": {
+    "vezes": "8"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    if i < 3:\n        trabalha()",
+   "gabarito": {
+    "vezes": "3"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    for j in range(8):\n        trabalha()",
+   "gabarito": {
+    "vezes": "16"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    trabalha()",
+   "gabarito": {
+    "vezes": "4"
+   }
+  },
+  {
+   "frase": "for i in range(9):\n    trabalha()\nfor j in range(9):\n    trabalha()",
+   "gabarito": {
+    "vezes": "18"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "for i in range(14):\n    if i < 9:\n        trabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    for j in range(9):\n        trabalha()",
+   "gabarito": {
+    "vezes": "45"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    for j in range(8):\n        trabalha()",
+   "gabarito": {
+    "vezes": "56"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    trabalha()\nfor j in range(5):\n    trabalha()",
+   "gabarito": {
+    "vezes": "10"
+   }
+  },
+  {
+   "frase": "for i in range(16):\n    if i < 9:\n        trabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  },
+  {
+   "frase": "for i in range(7):\n    trabalha()\nfor j in range(4):\n    trabalha()",
+   "gabarito": {
+    "vezes": "11"
+   }
+  },
+  {
+   "frase": "for i in range(24):\n    trabalha()",
+   "gabarito": {
+    "vezes": "24"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    for j in range(2):\n        trabalha()",
+   "gabarito": {
+    "vezes": "16"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()\nfor j in range(2):\n    trabalha()",
+   "gabarito": {
+    "vezes": "10"
+   }
+  },
+  {
+   "frase": "for i in range(18):\n    if i < 9:\n        trabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  },
+  {
+   "frase": "for i in range(10):\n    if i < 7:\n        trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    if i < 3:\n        trabalha()",
+   "gabarito": {
+    "vezes": "3"
+   }
+  },
+  {
+   "frase": "for i in range(5):\n    for j in range(6):\n        trabalha()",
+   "gabarito": {
+    "vezes": "30"
+   }
+  },
+  {
+   "frase": "for i in range(10):\n    if i < 4:\n        trabalha()",
+   "gabarito": {
+    "vezes": "4"
+   }
+  },
+  {
+   "frase": "for i in range(3):\n    for j in range(2):\n        trabalha()",
+   "gabarito": {
+    "vezes": "6"
+   }
+  },
+  {
+   "frase": "for i in range(13):\n    if i < 8:\n        trabalha()",
+   "gabarito": {
+    "vezes": "8"
+   }
+  },
+  {
+   "frase": "for i in range(4):\n    for j in range(9):\n        trabalha()",
+   "gabarito": {
+    "vezes": "36"
+   }
+  },
+  {
+   "frase": "for i in range(6):\n    for j in range(6):\n        trabalha()",
+   "gabarito": {
+    "vezes": "36"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    for j in range(4):\n        trabalha()",
+   "gabarito": {
+    "vezes": "8"
+   }
+  },
+  {
+   "frase": "for i in range(2):\n    trabalha()\nfor j in range(5):\n    trabalha()",
+   "gabarito": {
+    "vezes": "7"
+   }
+  },
+  {
+   "frase": "for i in range(8):\n    trabalha()\n    trabalha()\ntrabalha()",
+   "gabarito": {
+    "vezes": "17"
+   }
+  },
+  {
+   "frase": "for i in range(11):\n    if i < 9:\n        trabalha()",
+   "gabarito": {
+    "vezes": "9"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 449
+}

@@ -1,0 +1,417 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: os pedaços foram montados de modo que só um defeito aparece em cada um.",
+ "aula": "código limpo, repetido ou morto",
+ "livro": "LIMPO, REPETIDO OU MORTO\nUm programa pode funcionar e mesmo assim estar mal arrumado. Dois defeitos são os mais comuns.\n- REPETIDO: a mesma ideia escrita duas vezes. Duas funções que fazem igual, ou as mesmas linhas copiadas com outros nomes. O perigo: conserta-se uma e esquece-se a outra. Cura: uma função só, chamada duas vezes.\n- MORTO: um pedaço que nunca serve para nada. Linha depois do return; função que ninguém chama; caixa guardada e nunca usada; \"if False:\". Cura: tirar, com a certeza de que ninguém usa.\n- LIMPO: cada ideia escrita uma vez só, e tudo o que está escrito é usado.\nCOMO NÃO ERRAR\n- CHAMAR a mesma função duas vezes não é repetir: é justamente o jeito certo.\n- Nomes diferentes não enganam: se o corpo das duas funções faz o mesmo, é repetido.\n- Para saber se está morto, procure o nome no resto do código. Só aparece onde foi criado? Morto.\n- Dois return no mesmo def não são defeito quando há um if escolhendo entre eles.\nA ORDEM DE PENSAR\n1. Há dois pedaços que fazem a mesma coisa? Repetido. 2. Algum nome é criado e nunca usado, ou há linha que nunca roda? Morto. 3. Nada disso: limpo.\nCASOS RESOLVIDOS\n\"def triplo(x): return x * 3\", \"print(triplo(1))\", \"print(triplo(8))\" → uma função, usada duas vezes: limpo.\n\"altura = 6\", \"print(10)\" → altura nunca é usada: morto.",
+ "pedido": "Como está este código?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"esta\": escreva UMA destas opções, igual está aqui: limpo · repetido · morto.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "esta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "esta": {
+    "type": "string",
+    "enum": [
+     "limpo",
+     "repetido",
+     "morto"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "dias = 8\nfila = dias + 26\nprint(fila)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def revisa(puntos):\n    if puntos > 29:\n        return \"alto\"\n    return \"bajo\"\n\nprint(revisa(30))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def calcula(puntos):\n    return puntos + 13\n    print(puntos)\n\nprint(calcula(9))",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "libros = 28\ndias = 21\nprint(dias)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def suma(idade):\n    return idade * 7\n\nprint(suma(6) + suma(7))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def revisa(peso):\n    return peso * 14\n\ndef soma(caixas):\n    return caixas * 14\n\nprint(revisa(3) + soma(4))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "if 3 > 5:\n    print(\"sim\")\n    print(30)\nelse:\n    print(\"sim\")\n    print(30)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "piezas = 8\npiezas = piezas * 2 + 5\nprint(piezas)\n\nlibros = 11\nlibros = libros * 2 + 5\nprint(libros)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "fila = 22\npecas = 15\nprint(pecas)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "cajas = 4\ncajas = cajas * 2 + 3\nprint(cajas)\n\nvasos = 7\nvasos = vasos * 2 + 3\nprint(vasos)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "def avisa(pecas):\n    return pecas * 12\n\ndef mostra(total):\n    return total * 12\n\nprint(avisa(21) + mostra(22))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "fila = 22\ncopos = 25\nprint(copos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def calcula(pecas):\n    return pecas * 17\n\ndef mostra(caixas):\n    return caixas * 17\n\nprint(calcula(23) + mostra(24))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "dias = 2\nif False:\n    dias = 22\nprint(dias)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "puntos = 10\npuntos = puntos * 2 + 19\nprint(puntos)\n\npiezas = 13\npiezas = piezas * 2 + 19\nprint(piezas)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "pecas = 13\npeso = pecas + 29\nprint(peso)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def soma(copos):\n    return copos * 19\n\ndef calcula(idade):\n    return idade * 19\n\nprint(soma(9) + calcula(10))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "for peso in [10, 12]:\n    print(peso * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "for libros in [19, 30]:\n    print(libros * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def mostra(fila):\n    return fila * 11\n\nprint(mostra(2) + mostra(3))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "puntos = 18\nif False:\n    puntos = 30\nprint(puntos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "cajas = 11\nif False:\n    cajas = 7\nprint(cajas)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "piezas = 9\npiezas = piezas * 2 + 19\nprint(piezas)\n\nedad = 12\nedad = edad * 2 + 19\nprint(edad)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "def mostra():\n    return 6\n\ndef conta():\n    return 34\n\nprint(conta())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "edad = 12\nvasos = 30\nprint(vasos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "peso = 17\npeso = peso * 2 + 8\nprint(peso)\n\nedad = 20\nedad = edad * 2 + 8\nprint(edad)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "if 4 > 5:\n    print(\"sim\")\n    print(26)\nelse:\n    print(\"sim\")\n    print(26)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "def avisa(piezas):\n    return piezas * 10\n\nprint(avisa(7) + avisa(8))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def avisa(cajas):\n    return cajas * 15\n\ndef soma(suma):\n    return suma * 15\n\nprint(avisa(6) + soma(7))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "puntos = 25\ndias = 11\nprint(dias)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "suma = 9\nif False:\n    suma = 18\nprint(suma)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "libros = 9\npuntos = 6\nprint(puntos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def soma(cajas):\n    return cajas * 15\n\nprint(soma(14) + soma(15))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "for fila in [14, 6]:\n    print(fila * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "libros = 25\nvasos = 2\nprint(vasos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def revisa():\n    return 18\n\ndef conta():\n    return 43\n\nprint(conta())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "for dias in [30, 11]:\n    print(dias * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "puntos = 15\npuntos = puntos * 2 + 3\nprint(puntos)\n\ncajas = 18\ncajas = cajas * 2 + 3\nprint(cajas)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "fila = 28\nedad = fila + 10\nprint(edad)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "for fila in [23, 7]:\n    print(fila * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "for dias in [10, 2]:\n    print(dias * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "peso = 27\npeso = peso * 2 + 27\nprint(peso)\n\ndias = 30\ndias = dias * 2 + 27\nprint(dias)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "def mede(puntos):\n    return puntos * 25\n\ndef avisa(cajas):\n    return cajas * 25\n\nprint(mede(17) + avisa(18))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "if 27 > 5:\n    print(\"sim\")\n    print(28)\nelse:\n    print(\"sim\")\n    print(28)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "def suma():\n    return 18\n\ndef avisa():\n    return 42\n\nprint(avisa())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def revisa():\n    return 27\n\ndef conta():\n    return 48\n\nprint(conta())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def soma():\n    return 17\n\ndef mostra():\n    return 42\n\nprint(mostra())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "vasos = 29\npiezas = vasos + 24\nprint(piezas)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def suma(caixas):\n    print(\"- - -\")\n    print(caixas)\n\ndef revisa(livros):\n    print(\"- - -\")\n    print(livros)\n\nsuma(7)\nrevisa(10)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "for libros in [23, 7]:\n    print(libros * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "fila = 7\nfila = fila * 2 + 25\nprint(fila)\n\ntotal = 10\ntotal = total * 2 + 25\nprint(total)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "total = 19\ncopos = 24\nprint(copos)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def avisa(peso):\n    return peso + 20\n    print(peso)\n\nprint(avisa(17))",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def mede(copos):\n    if copos > 20:\n        return \"alto\"\n    return \"bajo\"\n\nprint(mede(3))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def conta():\n    return 14\n\ndef revisa():\n    return 16\n\nprint(revisa())",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "for idade in [11, 13]:\n    print(idade * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "def revisa(pecas):\n    if pecas > 30:\n        return \"alto\"\n    return \"bajo\"\n\nprint(revisa(27))",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "cajas = 29\ncajas = cajas * 2 + 12\nprint(cajas)\n\npeso = 32\npeso = peso * 2 + 12\nprint(peso)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "for livros in [24, 29]:\n    print(livros * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "cajas = 2\ncajas = cajas * 2 + 14\nprint(cajas)\n\nsuma = 5\nsuma = suma * 2 + 14\nprint(suma)",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  },
+  {
+   "frase": "for piezas in [30, 7]:\n    print(piezas * 2)",
+   "gabarito": {
+    "esta": "limpo"
+   }
+  },
+  {
+   "frase": "pontos = 17\npeso = 27\nprint(peso)",
+   "gabarito": {
+    "esta": "morto"
+   }
+  },
+  {
+   "frase": "def soma(pecas):\n    return pecas * 15\n\ndef suma(caixas):\n    return caixas * 15\n\nprint(soma(8) + suma(9))",
+   "gabarito": {
+    "esta": "repetido"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 452
+}

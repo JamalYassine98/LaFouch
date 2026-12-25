@@ -1,0 +1,416 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (não se roda: cada etiqueta tem um serviço fixo).",
+ "aula": "HTML: o esqueleto da página",
+ "livro": "HTML: O ESQUELETO DA PÁGINA\nUma página é feita de etiquetas entre < e >. A maioria abre e fecha: <p> … </p>. O que está no meio é o que a pessoa lê.\n- TÍTULO: <h1> até <h6>. O h1 é o principal; quanto maior o número, menos importante.\n- PARÁGRAFO: <p>. Texto corrido.\n- LINK: <a href=\"…\">. Leva a outro endereço. O href diz para onde.\n- IMAGEM: <img src=\"…\" alt=\"…\">. O src é o arquivo; o alt descreve a figura para quem não a vê. Não tem etiqueta de fechar.\n- BOTÃO: <button>. A pessoa toca e algo acontece NESTA página.\n- LISTA: <ul> com bolinhas ou <ol> com números; cada item é um <li>.\n- CAMPO DE ESCREVER: <input>. A pessoa digita ali. O placeholder é a dica apagada dentro dele.\nCOMO NÃO ERRAR\n- O que decide é a ETIQUETA, e não as palavras de dentro. <p>Título</p> é um parágrafo que diz \"Título\".\n- Link leva embora (tem href); botão faz uma ação aqui (é button).\n- Uma palavra \"foto\" no endereço de um <a> não faz dele imagem: continua link.\nA ORDEM DE PENSAR\n1. Leia só a primeira palavra depois do primeiro <. 2. Ligue-a ao serviço dela na lista acima.\nCASOS RESOLVIDOS\n<a href=\"foto.jpg\">Ver</a> → começa com a: link, mesmo levando a uma foto.\n<p>Toque aqui</p> → começa com p: parágrafo; não é botão.",
+ "pedido": "O que esta etiqueta põe na página?\nEm \"na_pagina\": escreva UMA destas opções, igual está aqui: título · parágrafo · link · imagem · botão · lista · campo de escrever.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "na_pagina",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "na_pagina": {
+    "type": "string",
+    "enum": [
+     "título",
+     "parágrafo",
+     "link",
+     "imagem",
+     "botão",
+     "lista",
+     "campo de escrever"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "<ul>\n  <li>Promoción</li>\n  <li>Contacto</li>\n</ul>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<p>Novidades: Horário.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<img src=\"inicio9.jpg\" alt=\"Catálogo\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<img src=\"loja8.jpg\" alt=\"Horário\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<h3>Contacto</h3>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(3)\">Contacto</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>Nuestra tienda</li>\n  <li>Preguntas</li>\n</ul>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<p>Lentes de sol: Quem somos.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<input type=\"number\" placeholder=\"Cuidados\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<h1>Catálogo</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<a href=\"menu3.html\">Preguntas</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<h1>Garantia</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<a href=\"loja2.html\">Endereço</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<a href=\"inicio3.html\">Novidades</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<p>Garantia: Cuidados.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<img src=\"mapa4.jpg\" alt=\"Quem somos\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<a href=\"mapa8.html\">Garantia</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<ol>\n  <li>Promoción</li>\n  <li>Preguntas</li>\n</ol>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<a href=\"menu7.html\">Garantia</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(6)\">Contacto</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<p>Endereço: Endereço.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<input type=\"tel\" placeholder=\"Promoción\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<p>Bom dia: Promoción.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<input type=\"email\" placeholder=\"Preguntas\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(7)\">Horário</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<img src=\"menu5.jpg\" alt=\"Promoción\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(8)\">Preguntas</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<ol>\n  <li>Promoción</li>\n  <li>Lentes de sol</li>\n</ol>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<input type=\"email\" placeholder=\"Contacto\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<input type=\"text\" placeholder=\"Nuestra tienda\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>Entrega</li>\n  <li>Bom dia</li>\n</ul>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(9)\">Preguntas</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<input type=\"text\" placeholder=\"Entrega\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<h1>Preguntas</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<ol>\n  <li>Contacto</li>\n  <li>Lentes de sol</li>\n</ol>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<img src=\"menu6.jpg\" alt=\"Entrega\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<p>Preguntas: Garantia.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(1)\">Endereço</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<h2>Lentes de sol</h2>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<h1>Cuidados</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<img src=\"loja3.jpg\" alt=\"Entrega\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<a href=\"loja5.html\">Catálogo</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "<a href=\"menu1.html\">Catálogo</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<p>Entrega: Catálogo.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<h1>Bom dia</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>Novidades</li>\n  <li>Quem somos</li>\n</ul>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<h1>Quem somos</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<img src=\"loja9.jpg\" alt=\"Lentes de sol\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(5)\">Cuidados</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<ol>\n  <li>Promoción</li>\n  <li>Novidades</li>\n</ol>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<input type=\"tel\" placeholder=\"Lentes de sol\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<img src=\"inicio3.jpg\" alt=\"Horário\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<img src=\"loja7.jpg\" alt=\"Contacto\">",
+   "gabarito": {
+    "na_pagina": "imagem"
+   }
+  },
+  {
+   "frase": "<p>Quem somos: Cuidados.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<input type=\"tel\" placeholder=\"Cuidados\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>Lentes de sol</li>\n  <li>Quem somos</li>\n</ul>",
+   "gabarito": {
+    "na_pagina": "lista"
+   }
+  },
+  {
+   "frase": "<a href=\"mapa1.html\">Cuidados</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<input type=\"text\" placeholder=\"Quem somos\">",
+   "gabarito": {
+    "na_pagina": "campo de escrever"
+   }
+  },
+  {
+   "frase": "<a href=\"foto4.html\">Catálogo</a>",
+   "gabarito": {
+    "na_pagina": "link"
+   }
+  },
+  {
+   "frase": "<p>Catálogo: Catálogo.</p>",
+   "gabarito": {
+    "na_pagina": "parágrafo"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(1)\">Novidades</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  },
+  {
+   "frase": "<h1>Nuestra tienda</h1>",
+   "gabarito": {
+    "na_pagina": "título"
+   }
+  },
+  {
+   "frase": "<button onclick=\"abre(8)\">Cuidados</button>",
+   "gabarito": {
+    "na_pagina": "botão"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 445
+}

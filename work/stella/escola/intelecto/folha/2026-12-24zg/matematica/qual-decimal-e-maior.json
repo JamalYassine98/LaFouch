@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "qual número com vírgula é maior",
+ "livro": "QUAL NÚMERO COM VÍRGULA É MAIOR\nAntes da vírgula estão os inteiros. Depois dela, as partes: a 1ª casa são décimos, a 2ª centésimos, a 3ª milésimos. Cada casa vale dez vezes menos que a da esquerda.\nCOMO COMPARAR\n1. Compare a parte ANTES da vírgula. Quem tem a maior, ganha, e acabou.\n2. Se é igual, iguale as casas depois da vírgula pondo ZEROS no fim: 5,4 vira 5,400 ao lado de 5,385.\n3. Compare agora as partes como números normais: 400 é maior que 385.\nCOMO NÃO ERRAR\n- Mais algarismos não quer dizer maior: 5,385 é MENOR que 5,4.\n- Zero no FIM não muda nada: 6,5 e 6,50 são iguais.\n- Zero logo DEPOIS da vírgula muda muito: 6,05 é menor que 6,5.\n- Em dinheiro é a mesma coisa: 6,5 são 6 e 50 centavos; 6,05 são 6 e 5 centavos.\nCASOS RESOLVIDOS\n\"8,3 e 8,29\" → iguais antes; 8,30 e 8,29; 30 é maior que 29: o primeiro.\n\"4,07 e 4,7\" → 07 e 70: o segundo.\n\"9,1 e 11,02\" → 9 é menor que 11: o segundo.\n\"15,60 e 15,6\" → o zero no fim não conta: são iguais.",
+ "pedido": "Qual número é maior?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"o_maior\": escreva UMA destas opções, igual está aqui: o primeiro · o segundo · são iguais.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "o_maior",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_maior": {
+    "type": "string",
+    "enum": [
+     "o primeiro",
+     "o segundo",
+     "são iguais"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "7,159 kilos y 7,34 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "3,91 metros e 3,936 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "7,4  e  2,40",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,36 metros e 0,360 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "7,85  y  7,54",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "12,043  y  12,824",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "7,30 kilos y 7,599 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "1,22 metros e 1,220 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "3,400  y  3,40",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "12,5 metros e 12,50 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "0,5320  y  0,532",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "12,649  y  12,60",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "2,9  e  7,43",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "1,46  e  1,460",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "3,753  e  3,7530",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "1,30 metros e 1,7 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "2,173 metros e 2,41 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "0,95  e  0,80",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "7,62  y  7,325",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "2,326 metros e 2,603 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "7,488 metros e 0,90 metros",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "2,9  y  2,97",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "2,990  e  2,99",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "7,5  y  7,87",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "2,8  e  2,80",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "0,27  e  1,516",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "0,9 kilos y 0,90 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "0,10 kilos y 0,386 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "7,80  y  0,60",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "1,2 kilos y 1,20 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "7,6  y  7,567",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "3,60 kilos y 3,2 kilos",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,89  e  0,05",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "1,64  e  1,60",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "2,9780 kilos y 2,978 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "0,73 kilos y 0,730 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "3,321 metros e 7,50 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "3,8 kilos y 3,5 kilos",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "1,10  e  2,9",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "3,510  e  3,51",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "7,95  e  0,84",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,5 metros e 2,14 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "7,904  y  7,8",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,820  e  0,82",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "2,50 kilos y 2,11 kilos",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1,1  e  1,10",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "2,191 metros e 0,3 metros",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,60  y  0,02",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "3,18 kilos y 7,63 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "2,51 kilos y 2,652 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "12,500 kilos y 12,50 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "2,215  y  0,9",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "1,400 kilos y 1,40 kilos",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "3,93 metros e 3,930 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "0,60 metros e 0,600 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "12,544  e  12,453",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,9 metros e 0,29 metros",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "7,100  y  7,10",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "3,19 kilos y 3,7 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "0,31 kilos y 1,90 kilos",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "1,4 metros e 1,54 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "12,600 metros e 12,60 metros",
+   "gabarito": {
+    "o_maior": "são iguais"
+   }
+  },
+  {
+   "frase": "12,50  y  3,5",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  },
+  {
+   "frase": "0,677 metros e 0,882 metros",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "12,10  y  12,9",
+   "gabarito": {
+    "o_maior": "o segundo"
+   }
+  },
+  {
+   "frase": "12,15  y  12,06",
+   "gabarito": {
+    "o_maior": "o primeiro"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 465
+}

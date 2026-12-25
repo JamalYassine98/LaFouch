@@ -1,0 +1,424 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso. As respostas foram calculadas por programa.",
+ "aula": "os pontos cardeais e as curvas",
+ "livro": "OS PONTOS CARDEAIS\nSão quatro: NORTE, SUL, LESTE e OESTE. Em espanhol: norte, sur, este e oeste. O leste é onde o sol nasce; o oeste, onde ele se põe.\nA RODA, no sentido do relógio: NORTE → LESTE → SUL → OESTE → e volta ao NORTE.\nAS CURVAS\n- À DIREITA: anda UM passo para a frente na roda.\n- À ESQUERDA: anda UM passo para trás na roda.\n- MEIA-VOLTA: anda DOIS passos: fica o contrário. Norte vira sul, leste vira oeste.\nCom duas curvas, faça uma de cada vez: a segunda começa de onde a primeira parou.\nCOMO NÃO ERRAR\n- A curva depende de para onde a pessoa já ia. Direita não é sempre leste.\n- Direita e depois esquerda: volta à direção do começo. Duas direitas, ou duas esquerdas: meia-volta.\n- \"Este\", em espanhol, é o leste.\nA ORDEM DE PENSAR\n1. Para onde ia? Ponha o dedo na roda. 2. Primeira curva: um passo para a frente ou para trás. 3. Há outra? Repita dali.\nCASOS RESOLVIDOS\n\"Ando para o sul e viro à direita.\" → sul, um passo à frente: oeste.\n\"Ando para o oeste, viro à esquerda, e de novo à esquerda.\" → oeste → sul → leste.",
+ "pedido": "Para que lado fica no fim?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"lado\": escreva UMA destas opções, igual está aqui: norte · leste · sul · oeste.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "lado",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "lado": {
+    "type": "string",
+    "enum": [
+     "norte",
+     "leste",
+     "sul",
+     "oeste"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "El auto iba al este y dobló a la izquierda, y después a la derecha. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Caminho para o leste e viro à direita, e depois à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Miraba al oeste y giré media vuelta. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "O carro ia para o norte e virou à direita, e depois à direita. Para onde vai?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Estava de frente para o leste e virei à esquerda, e depois à esquerda. Para onde olho?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Miraba al norte y giré media vuelta, y después a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Camino hacia el norte y doblo a la izquierda, y después a la derecha. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Estava de frente para o leste e virei à direita, e depois meia-volta. Para onde olho?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à direita. Para onde olho?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Estava de frente para o sul e virei à esquerda, e depois à direita. Para onde olho?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à direita, e depois meia-volta. Para onde olho?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "El auto iba al norte y dobló media vuelta. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Camino hacia el norte y doblo a la derecha, y después media vuelta. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Estava de frente para o norte e virei meia-volta. Para onde olho?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "O carro ia para o oeste e virou meia-volta. Para onde vai?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Caminho para o sul e viro à esquerda, e depois à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Miraba al norte y giré a la derecha. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à esquerda, e depois meia-volta. Para onde olho?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Estava de frente para o norte e virei à direita. Para onde olho?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "El auto iba al este y dobló a la derecha, y después a la derecha. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Caminho para o oeste e viro à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Miraba al oeste y giré media vuelta, y después a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Miraba al sur y giré a la derecha. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Caminho para o oeste e viro à esquerda, e depois à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Camino hacia el oeste y doblo a la izquierda, y después a la izquierda. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Camino hacia el oeste y doblo a la izquierda, y después a la derecha. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "O carro ia para o leste e virou à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Caminho para o oeste e viro à esquerda, e depois meia-volta. Para onde vou agora?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "O carro ia para o oeste e virou à direita. Para onde vai?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à esquerda, e depois à direita. Para onde olho?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Camino hacia el oeste y doblo media vuelta, y después a la derecha. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Caminho para o sul e viro à direita, e depois à esquerda. Para onde vou agora?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Caminho para o oeste e viro à direita, e depois à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Miraba al sur y giré a la derecha, y después a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "O carro ia para o oeste e virou à esquerda, e depois à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "O carro ia para o sul e virou à esquerda, e depois meia-volta. Para onde vai?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "El auto iba al este y dobló a la derecha, y después a la izquierda. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "El auto iba al sur y dobló a la izquierda. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Camino hacia el este y doblo a la izquierda. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Caminho para o norte e viro à esquerda. Para onde vou agora?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Camino hacia el sur y doblo a la derecha, y después a la izquierda. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Estava de frente para o leste e virei meia-volta, e depois à direita. Para onde olho?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "O carro ia para o sul e virou à direita. Para onde vai?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Miraba al este y giré media vuelta, y después a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O carro ia para o norte e virou à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Camino hacia el sur y doblo a la izquierda, y después a la izquierda. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Caminho para o norte e viro à esquerda, e depois à direita. Para onde vou agora?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "O carro ia para o sul e virou à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Caminho para o leste e viro à esquerda. Para onde vou agora?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "O carro ia para o sul e virou meia-volta, e depois à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Miraba al oeste y giré a la derecha. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "Camino hacia el norte y doblo a la derecha, y después a la derecha. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "O carro ia para o oeste e virou à esquerda. Para onde vai?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à direita, e depois à esquerda. Para onde olho?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "El auto iba al sur y dobló a la derecha, y después a la derecha. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "norte"
+   }
+  },
+  {
+   "frase": "El auto iba al oeste y dobló a la derecha, y después media vuelta. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "O carro ia para o sul e virou à esquerda, e depois à direita. Para onde vai?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Miraba al este y giré a la derecha, y después a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Camino hacia el sur y doblo a la izquierda. ¿Hacia dónde voy?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Miraba al norte y giré a la izquierda. ¿Hacia dónde miro?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "El auto iba al este y dobló a la izquierda, y después a la izquierda. ¿Hacia dónde va?",
+   "gabarito": {
+    "lado": "oeste"
+   }
+  },
+  {
+   "frase": "Estava de frente para o sul e virei à esquerda. Para onde olho?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei à esquerda. Para onde olho?",
+   "gabarito": {
+    "lado": "sul"
+   }
+  },
+  {
+   "frase": "Estava de frente para o oeste e virei meia-volta. Para onde olho?",
+   "gabarito": {
+    "lado": "leste"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 482
+}

@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso. As respostas foram calculadas por programa.",
+ "aula": "a linha do tempo: antes e depois de Cristo",
+ "livro": "A LINHA DO TEMPO\nOs anos se contam a partir do nascimento de Cristo. O que veio antes leva \"a.C.\" (antes de Cristo); o que veio depois não precisa de nada.\n- DEPOIS DE CRISTO: os números CRESCEM. O ano 1200 é mais recente que o 950.\n- ANTES DE CRISTO: conta-se PARA TRÁS. Quanto MAIOR o número, mais ANTIGO. O ano 950 a.C. é mais antigo que 120 a.C.\n- Todo ano a.C. veio antes de todo ano sem a.C.\nPense numa escada com o nascimento de Cristo no chão: os anos a.C. são os degraus do porão. O degrau 950 está mais fundo que o 120.\nCOMO NÃO ERRAR\n- \"1000 a.C.\" e \"2\": o 2 é o mais recente, embora o número seja pequeno.\n- Entre dois anos a.C., o mais RECENTE é o de número MENOR: está mais perto de Cristo.\n- Leia o que se pede: o primeiro (mais antigo) ou o mais recente.\nA ORDEM DE PENSAR\n1. Pede o mais antigo ou o mais recente? 2. Separe os a.C. dos outros. 3. Mais antigo: há a.C.? O de maior número. Não há? O menor número. 4. Mais recente: há algum sem a.C.? O de maior número. Só há a.C.? O menor número.\nCASOS RESOLVIDOS\n\"Primeiro: 910, 905 a.C., 15 a.C.\" → há a.C.; o de maior número: 905 a.C.\n\"Mais recente: 910 a.C., 905 a.C., 15 a.C.\" → só a.C.; o de menor número: 15 a.C.",
+ "pedido": "Qual dos três anos responde à pergunta?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"qual_ano\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "qual_ano",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "qual_ano": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "¿Qué año vino primero?\n1) 643\n2) 106\n3) 898",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 828\n2) 342 a.C.\n3) 74",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 498\n2) 552 a.C.\n3) 694 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 743 a.C.\n2) 261 a.C.\n3) 434 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 241 a.C.\n2) 772 a.C.\n3) 32",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 788 a.C.\n2) 897\n3) 607",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 824\n2) 27 a.C.\n3) 686",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 862\n2) 647\n3) 784 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 286 a.C.\n2) 29 a.C.\n3) 464",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 850 a.C.\n2) 443 a.C.\n3) 596",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 727 a.C.\n2) 109 a.C.\n3) 582 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 770\n2) 866 a.C.\n3) 332 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 313 a.C.\n2) 14\n3) 60",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 228 a.C.\n2) 610 a.C.\n3) 853",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 1240\n2) 296\n3) 793",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 120 a.C.\n2) 705 a.C.\n3) 831 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 1520\n2) 1289\n3) 262",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 219\n2) 736 a.C.\n3) 24",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 523 a.C.\n2) 520 a.C.\n3) 263",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 568\n2) 789\n3) 522",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 765\n2) 294\n3) 1076",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 581\n2) 402\n3) 364 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 456 a.C.\n2) 639 a.C.\n3) 338 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 215 a.C.\n2) 153 a.C.\n3) 475 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 197 a.C.\n2) 311 a.C.\n3) 708",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 493\n2) 526\n3) 451 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 799 a.C.\n2) 296 a.C.\n3) 200 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 522 a.C.\n2) 788 a.C.\n3) 658",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 887 a.C.\n2) 102 a.C.\n3) 20 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 349 a.C.\n2) 469\n3) 853 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 355 a.C.\n2) 295 a.C.\n3) 809 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 240\n2) 1814\n3) 1142",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 98 a.C.\n2) 704\n3) 497 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 1121\n2) 184\n3) 759",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 583\n2) 27\n3) 860",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 286\n2) 535\n3) 22 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 395\n2) 1053\n3) 625",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 220\n2) 653\n3) 227 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 40 a.C.\n2) 549 a.C.\n3) 68 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 328 a.C.\n2) 509 a.C.\n3) 816",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 1173\n2) 745\n3) 1286",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 983\n2) 947\n3) 663",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 260 a.C.\n2) 401 a.C.\n3) 353 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 1099\n2) 529\n3) 1250",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 222 a.C.\n2) 403\n3) 803",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 1871\n2) 996\n3) 1351",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 665 a.C.\n2) 723 a.C.\n3) 370",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 395 a.C.\n2) 808\n3) 687 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 185 a.C.\n2) 139 a.C.\n3) 145 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 408\n2) 336\n3) 232 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 615 a.C.\n2) 356 a.C.\n3) 827",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 17 a.C.\n2) 291 a.C.\n3) 91 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 515 a.C.\n2) 722 a.C.\n3) 611",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 774\n2) 246 a.C.\n3) 598 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano é o mais recente?\n1) 11 a.C.\n2) 760\n3) 381",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 329\n2) 363\n3) 1760",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 806\n2) 341 a.C.\n3) 652",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 584\n2) 123 a.C.\n3) 24 a.C.",
+   "gabarito": {
+    "qual_ano": "2"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 214 a.C.\n2) 250 a.C.\n3) 475 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 184\n2) 291 a.C.\n3) 783 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 876 a.C.\n2) 292 a.C.\n3) 690 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 617 a.C.\n2) 259\n3) 210 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 173 a.C.\n2) 51 a.C.\n3) 438 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año vino primero?\n1) 309 a.C.\n2) 95 a.C.\n3) 665 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  },
+  {
+   "frase": "¿Qué año es el más reciente?\n1) 283\n2) 400 a.C.\n3) 717 a.C.",
+   "gabarito": {
+    "qual_ano": "1"
+   }
+  },
+  {
+   "frase": "Qual ano veio primeiro?\n1) 131\n2) 492 a.C.\n3) 659 a.C.",
+   "gabarito": {
+    "qual_ano": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 491
+}

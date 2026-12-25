@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python; só entrou a pergunta em que exatamente um dos três testes mostra a diferença).",
+ "aula": "qual teste pega o defeito",
+ "livro": "O TESTE QUE PEGA O DEFEITO\nTestar é chamar a função com um valor e ver se ela responde o que DEVIA. Um teste só pega o defeito quando a resposta do código errado é DIFERENTE da resposta certa. Se as duas são iguais, o defeito passa escondido.\nONDE OS DEFEITOS SE ESCONDEM\n- NO LIMITE: \"50 ou mais\" com o código usando > em vez de >=. Só o próprio 50 mostra a diferença.\n- DO OUTRO LADO: a regra tem um começo e um fim, e o código só olha o começo. Só um valor acima do fim mostra.\n- NO CASO ESQUECIDO: o negativo, o zero, outro par que não aquele.\nCOMO NÃO ERRAR\n- O valor que funciona bem não ajuda: o teste bom é o que FALHA.\n- Não escolha o maior nem o mais estranho: faça as duas contas para cada um.\nA ORDEM DE PENSAR\nPara cada um dos três: 1. O que DEVIA dar? 2. O que o código DÁ? 3. São diferentes? É esse.\nCASOS RESOLVIDOS\nDevia: \"sim\" quando a altura é 60 ou mais. Código: if altura > 60. Testes 45, 60 e 71. Com 45: não e não. Com 71: sim e sim. Com 60: devia sim, dá não. É o 60.\nDevia: \"sim\" quando o número é ímpar. Código: if n == 3. Testes 3, 8 e 11. Com 11: devia sim, dá não. É o 11.",
+ "pedido": "Qual dos três testes mostra o defeito?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"qual_teste\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "qual_teste",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "qual_teste": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando total é 23 ou mais. No código está:  if total > 23: return \"sim\"  senão, \"não\".\n1) calcula(32)\n2) calcula(20)\n3) calcula(23)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando pecas é par. No código está:  if pecas == 20: return \"sim\"  senão, \"não\".\n1) permite(24)\n2) permite(20)\n3) permite(21)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando fila está entre 9 e 26. No código está:  if fila >= 9: return \"sim\"  senão, \"não\".\n1) pode(19)\n2) pode(31)\n3) pode(8)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando dias é diferente de zero. No código está:  if dias > 0: return \"sim\"  senão, \"não\".\n1) passa(0)\n2) passa(15)\n3) passa(-5)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando total é diferente de zero. No código está:  if total > 0: return \"sim\"  senão, \"não\".\n1) pode(-17)\n2) pode(0)\n3) pode(19)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando suma é par. No código está:  if suma == 40: return \"sim\"  senão, \"não\".\n1) pode(40)\n2) pode(41)\n3) pode(46)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando fila está entre 26 e 46. No código está:  if fila >= 26: return \"sim\"  senão, \"não\".\n1) libera(39)\n2) libera(51)\n3) libera(24)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando dias é 32 ou mais. No código está:  if dias > 32: return \"sim\"  senão, \"não\".\n1) passa(34)\n2) passa(30)\n3) passa(32)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando libros é par. No código está:  if libros == 54: return \"sim\"  senão, \"não\".\n1) pode(55)\n2) pode(60)\n3) pode(54)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando fila é diferente de zero. No código está:  if fila > 0: return \"sim\"  senão, \"não\".\n1) libera(25)\n2) libera(-23)\n3) libera(0)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando peso é menor que 40. No código está:  if peso <= 40: return \"sim\"  senão, \"não\".\n1) libera(40)\n2) libera(45)\n3) libera(36)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando puntos é menor que 27. No código está:  if puntos <= 27: return \"sim\"  senão, \"não\".\n1) passa(25)\n2) passa(33)\n3) passa(27)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando puntos é par. No código está:  if puntos == 76: return \"sim\"  senão, \"não\".\n1) permite(76)\n2) permite(77)\n3) permite(78)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando suma está entre 5 e 14. No código está:  if suma >= 5: return \"sim\"  senão, \"não\".\n1) libera(10)\n2) libera(21)\n3) libera(1)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando total está entre 19 e 30. No código está:  if total >= 19: return \"sim\"  senão, \"não\".\n1) passa(20)\n2) passa(17)\n3) passa(31)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando fila é 37 ou mais. No código está:  if fila > 37: return \"sim\"  senão, \"não\".\n1) pode(37)\n2) pode(46)\n3) pode(33)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando total é par. No código está:  if total == 80: return \"sim\"  senão, \"não\".\n1) permite(86)\n2) permite(80)\n3) permite(81)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando libros é par. No código está:  if libros == 34: return \"sim\"  senão, \"não\".\n1) pode(34)\n2) pode(40)\n3) pode(35)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando copos é diferente de zero. No código está:  if copos > 0: return \"sim\"  senão, \"não\".\n1) passa(0)\n2) passa(-14)\n3) passa(6)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando dias é 8 ou mais. No código está:  if dias > 8: return \"sim\"  senão, \"não\".\n1) pode(5)\n2) pode(8)\n3) pode(15)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando dias é menor que 29. No código está:  if dias <= 29: return \"sim\"  senão, \"não\".\n1) libera(30)\n2) libera(29)\n3) libera(28)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando puntos está entre 18 e 27. No código está:  if puntos >= 18: return \"sim\"  senão, \"não\".\n1) libera(20)\n2) libera(36)\n3) libera(14)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando fila está entre 29 e 48. No código está:  if fila >= 29: return \"sim\"  senão, \"não\".\n1) pode(52)\n2) pode(31)\n3) pode(27)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando peso é diferente de zero. No código está:  if peso > 0: return \"sim\"  senão, \"não\".\n1) pode(-7)\n2) pode(0)\n3) pode(19)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando dias é diferente de zero. No código está:  if dias > 0: return \"sim\"  senão, \"não\".\n1) libera(0)\n2) libera(27)\n3) libera(-16)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando idade é menor que 18. No código está:  if idade <= 18: return \"sim\"  senão, \"não\".\n1) calcula(18)\n2) calcula(16)\n3) calcula(19)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando pontos está entre 30 e 41. No código está:  if pontos >= 30: return \"sim\"  senão, \"não\".\n1) libera(44)\n2) libera(38)\n3) libera(27)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando cajas é par. No código está:  if cajas == 12: return \"sim\"  senão, \"não\".\n1) libera(13)\n2) libera(12)\n3) libera(14)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando total é menor que 32. No código está:  if total <= 32: return \"sim\"  senão, \"não\".\n1) pode(28)\n2) pode(32)\n3) pode(41)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando vasos é par. No código está:  if vasos == 10: return \"sim\"  senão, \"não\".\n1) passa(10)\n2) passa(16)\n3) passa(11)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando total está entre 20 e 29. No código está:  if total >= 20: return \"sim\"  senão, \"não\".\n1) calcula(19)\n2) calcula(33)\n3) calcula(28)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando fila é menor que 34. No código está:  if fila <= 34: return \"sim\"  senão, \"não\".\n1) passa(43)\n2) passa(33)\n3) passa(34)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando vasos é menor que 34. No código está:  if vasos <= 34: return \"sim\"  senão, \"não\".\n1) permite(34)\n2) permite(43)\n3) permite(30)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando dias é diferente de zero. No código está:  if dias > 0: return \"sim\"  senão, \"não\".\n1) pode(0)\n2) pode(-16)\n3) pode(19)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando dias é par. No código está:  if dias == 48: return \"sim\"  senão, \"não\".\n1) passa(48)\n2) passa(49)\n3) passa(58)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando vasos é par. No código está:  if vasos == 10: return \"sim\"  senão, \"não\".\n1) permite(10)\n2) permite(11)\n3) permite(16)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando pontos é diferente de zero. No código está:  if pontos > 0: return \"sim\"  senão, \"não\".\n1) calcula(-1)\n2) calcula(22)\n3) calcula(0)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando copos é diferente de zero. No código está:  if copos > 0: return \"sim\"  senão, \"não\".\n1) passa(-26)\n2) passa(0)\n3) passa(23)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando pecas está entre 13 e 28. No código está:  if pecas >= 13: return \"sim\"  senão, \"não\".\n1) libera(17)\n2) libera(10)\n3) libera(33)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando suma é diferente de zero. No código está:  if suma > 0: return \"sim\"  senão, \"não\".\n1) pode(-24)\n2) pode(17)\n3) pode(0)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando total é diferente de zero. No código está:  if total > 0: return \"sim\"  senão, \"não\".\n1) passa(-16)\n2) passa(4)\n3) passa(0)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando pecas é menor que 27. No código está:  if pecas <= 27: return \"sim\"  senão, \"não\".\n1) pode(26)\n2) pode(34)\n3) pode(27)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando peso é 10 ou mais. No código está:  if peso > 10: return \"sim\"  senão, \"não\".\n1) permite(12)\n2) permite(10)\n3) permite(9)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando suma é diferente de zero. No código está:  if suma > 0: return \"sim\"  senão, \"não\".\n1) pode(0)\n2) pode(20)\n3) pode(-23)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando total é diferente de zero. No código está:  if total > 0: return \"sim\"  senão, \"não\".\n1) calcula(-20)\n2) calcula(6)\n3) calcula(0)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando caixas é par. No código está:  if caixas == 80: return \"sim\"  senão, \"não\".\n1) calcula(80)\n2) calcula(81)\n3) calcula(82)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando idade é 6 ou mais. No código está:  if idade > 6: return \"sim\"  senão, \"não\".\n1) pode(6)\n2) pode(3)\n3) pode(7)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando fila é par. No código está:  if fila == 12: return \"sim\"  senão, \"não\".\n1) pode(12)\n2) pode(20)\n3) pode(13)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando dias é menor que 11. No código está:  if dias <= 11: return \"sim\"  senão, \"não\".\n1) libera(10)\n2) libera(11)\n3) libera(14)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando dias é par. No código está:  if dias == 42: return \"sim\"  senão, \"não\".\n1) pode(46)\n2) pode(42)\n3) pode(43)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função permite devia devolver \"sim\" quando edad é 34 ou mais. No código está:  if edad > 34: return \"sim\"  senão, \"não\".\n1) permite(35)\n2) permite(30)\n3) permite(34)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando copos é par. No código está:  if copos == 60: return \"sim\"  senão, \"não\".\n1) calcula(70)\n2) calcula(61)\n3) calcula(60)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando edad é menor que 27. No código está:  if edad <= 27: return \"sim\"  senão, \"não\".\n1) passa(33)\n2) passa(27)\n3) passa(24)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando fila é 39 ou mais. No código está:  if fila > 39: return \"sim\"  senão, \"não\".\n1) passa(40)\n2) passa(39)\n3) passa(37)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando peso está entre 25 e 42. No código está:  if peso >= 25: return \"sim\"  senão, \"não\".\n1) pode(28)\n2) pode(44)\n3) pode(23)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando pontos é menor que 10. No código está:  if pontos <= 10: return \"sim\"  senão, \"não\".\n1) libera(9)\n2) libera(14)\n3) libera(10)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando fila está entre 29 e 38. No código está:  if fila >= 29: return \"sim\"  senão, \"não\".\n1) calcula(26)\n2) calcula(40)\n3) calcula(34)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando edad é menor que 28. No código está:  if edad <= 28: return \"sim\"  senão, \"não\".\n1) libera(34)\n2) libera(28)\n3) libera(27)",
+   "gabarito": {
+    "qual_teste": "2"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando piezas é par. No código está:  if piezas == 52: return \"sim\"  senão, \"não\".\n1) pode(52)\n2) pode(53)\n3) pode(56)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando vasos está entre 29 e 44. No código está:  if vasos >= 29: return \"sim\"  senão, \"não\".\n1) pode(48)\n2) pode(33)\n3) pode(25)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função libera devia devolver \"sim\" quando fila está entre 28 e 37. No código está:  if fila >= 28: return \"sim\"  senão, \"não\".\n1) libera(29)\n2) libera(24)\n3) libera(42)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando caixas é 9 ou mais. No código está:  if caixas > 9: return \"sim\"  senão, \"não\".\n1) passa(9)\n2) passa(6)\n3) passa(10)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função calcula devia devolver \"sim\" quando dias é 32 ou mais. No código está:  if dias > 32: return \"sim\"  senão, \"não\".\n1) calcula(34)\n2) calcula(30)\n3) calcula(32)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando suma é menor que 40. No código está:  if suma <= 40: return \"sim\"  senão, \"não\".\n1) passa(42)\n2) passa(37)\n3) passa(40)",
+   "gabarito": {
+    "qual_teste": "3"
+   }
+  },
+  {
+   "frase": "A função pode devia devolver \"sim\" quando puntos é 16 ou mais. No código está:  if puntos > 16: return \"sim\"  senão, \"não\".\n1) pode(16)\n2) pode(14)\n3) pode(25)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  },
+  {
+   "frase": "A função passa devia devolver \"sim\" quando libros é diferente de zero. No código está:  if libros > 0: return \"sim\"  senão, \"não\".\n1) passa(-15)\n2) passa(0)\n3) passa(21)",
+   "gabarito": {
+    "qual_teste": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 453
+}

@@ -1,0 +1,432 @@
+{
+ "_materia": "Programação\n32\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "a variável: a caixa com nome",
+ "livro": "A VARIÁVEL\nUma variável é uma caixa com nome, que guarda UM valor por vez. O computador lê o programa de cima para baixo, uma linha depois da outra.\n- \"lampadas = 4\" põe o 4 na caixa lampadas.\n- \"lampadas = 9\", mais abaixo, joga fora o 4 e põe o 9. A caixa só lembra o último.\n- \"lampadas = lampadas + 2\" pega o que está na caixa, soma 2 e guarda de volta.\n- \"mesas = lampadas\" COPIA o valor de lampadas para mesas naquele momento. Se lampadas mudar depois, mesas não muda.\n- \"print(mesas)\" mostra na tela o que está em mesas.\nCOMO NÃO ERRAR\n- O sinal = não é \"igual\" da matemática: é \"guarda\". Primeiro se faz a conta da direita, depois se guarda no nome da esquerda.\n- Mudar uma caixa não muda a outra que foi copiada antes.\n- Olhe QUAL nome está no print: é só ele que interessa no fim.\nA ORDEM DE PENSAR\n1. Anote cada caixa com o valor dela. 2. Desça uma linha por vez, trocando o valor da caixa que está à ESQUERDA do =. 3. No print, leia a caixa pedida.\nCASOS RESOLVIDOS\n\"lampadas = 4\", \"mesas = lampadas\", \"lampadas = 10\", \"print(mesas)\": mesas copiou 4; depois só lampadas mudou. Aparece 4.\n\"lampadas = 5\", \"lampadas = lampadas + 3\", \"lampadas = lampadas + 1\", \"print(lampadas)\": 5, depois 8, depois 9. Aparece 9.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"aparece\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "aparece",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "aparece": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "libros = 4\ndias = 3\nlibros = libros + dias\ndias = libros + 2\nlibros = libros + 7\nprint(libros)",
+   "gabarito": {
+    "aparece": "14"
+   }
+  },
+  {
+   "frase": "dias = 26\nlibros = 17\nlibros = dias\nprint(libros)",
+   "gabarito": {
+    "aparece": "26"
+   }
+  },
+  {
+   "frase": "fila = 17\nlibros = 2\nfila = fila + libros\nlibros = fila + 5\nprint(fila)",
+   "gabarito": {
+    "aparece": "19"
+   }
+  },
+  {
+   "frase": "dias = 10\npuntos = 8\ndias = 27\ndias = 24\nprint(puntos)",
+   "gabarito": {
+    "aparece": "8"
+   }
+  },
+  {
+   "frase": "pontos = 4\nfila = 29\nfila = pontos\npontos = pontos + fila\nfila = pontos\nprint(pontos)",
+   "gabarito": {
+    "aparece": "8"
+   }
+  },
+  {
+   "frase": "peso = 17\nvasos = 5\nvasos = peso\npeso = peso + vasos\npeso = 4\nprint(vasos)",
+   "gabarito": {
+    "aparece": "17"
+   }
+  },
+  {
+   "frase": "idade = 15\nlivros = 24\nlivros = idade\nidade = idade + 6\nprint(idade)",
+   "gabarito": {
+    "aparece": "21"
+   }
+  },
+  {
+   "frase": "livros = 21\nidade = 27\nidade = livros\nlivros = livros + 1\nprint(livros)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "peso = 21\nfila = 16\npeso = peso + fila\nprint(fila)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "libros = 30\nsuma = 2\nlibros = libros + suma\nlibros = 13\nsuma = libros + 6\nprint(suma)",
+   "gabarito": {
+    "aparece": "19"
+   }
+  },
+  {
+   "frase": "cajas = 6\nlibros = 3\ncajas = cajas + 9\nlibros = cajas + 1\nlibros = cajas + 7\nprint(libros)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "dias = 15\npeso = 9\ndias = dias + 1\nprint(dias)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "pontos = 16\ndias = 3\ndias = pontos + 3\ndias = pontos + 6\nprint(dias)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "peso = 16\nfila = 18\npeso = peso + fila\nprint(peso)",
+   "gabarito": {
+    "aparece": "34"
+   }
+  },
+  {
+   "frase": "cajas = 6\nsuma = 28\ncajas = cajas + 8\nprint(cajas)",
+   "gabarito": {
+    "aparece": "14"
+   }
+  },
+  {
+   "frase": "piezas = 20\nfila = 30\npiezas = 6\npiezas = piezas + fila\nprint(piezas)",
+   "gabarito": {
+    "aparece": "36"
+   }
+  },
+  {
+   "frase": "cajas = 3\ndias = 17\ndias = cajas + 1\nprint(cajas)",
+   "gabarito": {
+    "aparece": "3"
+   }
+  },
+  {
+   "frase": "puntos = 6\ndias = 7\npuntos = 24\ndias = puntos\nprint(puntos)",
+   "gabarito": {
+    "aparece": "24"
+   }
+  },
+  {
+   "frase": "livros = 17\nfila = 8\nlivros = 30\nprint(livros)",
+   "gabarito": {
+    "aparece": "30"
+   }
+  },
+  {
+   "frase": "cajas = 20\ndias = 18\ncajas = cajas + 1\ndias = cajas + 8\ncajas = cajas + 7\nprint(dias)",
+   "gabarito": {
+    "aparece": "29"
+   }
+  },
+  {
+   "frase": "caixas = 14\nidade = 10\ncaixas = 28\nprint(idade)",
+   "gabarito": {
+    "aparece": "10"
+   }
+  },
+  {
+   "frase": "pecas = 28\npontos = 23\npecas = pecas + 2\nprint(pontos)",
+   "gabarito": {
+    "aparece": "23"
+   }
+  },
+  {
+   "frase": "idade = 17\nfila = 12\nidade = idade + fila\nfila = idade\nidade = 2\nprint(idade)",
+   "gabarito": {
+    "aparece": "2"
+   }
+  },
+  {
+   "frase": "livros = 24\ncaixas = 28\nlivros = 15\ncaixas = livros + 1\nprint(caixas)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "piezas = 27\nsuma = 11\nsuma = piezas + 3\npiezas = 17\nsuma = piezas\nprint(suma)",
+   "gabarito": {
+    "aparece": "17"
+   }
+  },
+  {
+   "frase": "suma = 14\npeso = 23\nsuma = suma + 8\npeso = suma\npeso = suma + 5\nprint(suma)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "puntos = 25\nvasos = 19\npuntos = puntos + 7\nprint(puntos)",
+   "gabarito": {
+    "aparece": "32"
+   }
+  },
+  {
+   "frase": "copos = 27\nidade = 9\ncopos = copos + 3\nprint(copos)",
+   "gabarito": {
+    "aparece": "30"
+   }
+  },
+  {
+   "frase": "libros = 3\ncajas = 28\ncajas = libros\ncajas = libros + 2\nprint(cajas)",
+   "gabarito": {
+    "aparece": "5"
+   }
+  },
+  {
+   "frase": "suma = 19\nlibros = 4\nsuma = 7\nsuma = 13\nprint(suma)",
+   "gabarito": {
+    "aparece": "13"
+   }
+  },
+  {
+   "frase": "libros = 2\npeso = 19\npeso = libros\npeso = libros\npeso = libros + 4\nprint(peso)",
+   "gabarito": {
+    "aparece": "6"
+   }
+  },
+  {
+   "frase": "fila = 17\ncaixas = 7\ncaixas = fila\nfila = 14\ncaixas = fila + 9\nprint(caixas)",
+   "gabarito": {
+    "aparece": "23"
+   }
+  },
+  {
+   "frase": "edad = 15\npuntos = 10\npuntos = edad + 6\nprint(edad)",
+   "gabarito": {
+    "aparece": "15"
+   }
+  },
+  {
+   "frase": "dias = 8\nsuma = 28\nsuma = dias\nsuma = dias + 4\nprint(dias)",
+   "gabarito": {
+    "aparece": "8"
+   }
+  },
+  {
+   "frase": "fila = 25\npontos = 3\npontos = fila + 6\nprint(fila)",
+   "gabarito": {
+    "aparece": "25"
+   }
+  },
+  {
+   "frase": "total = 11\npontos = 10\npontos = total\ntotal = total + pontos\nprint(total)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "vasos = 3\ncajas = 11\ncajas = vasos\nprint(vasos)",
+   "gabarito": {
+    "aparece": "3"
+   }
+  },
+  {
+   "frase": "pecas = 10\nidade = 11\npecas = pecas + 6\nprint(pecas)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "idade = 28\npontos = 19\npontos = idade\nidade = idade + pontos\nidade = idade + pontos\nprint(pontos)",
+   "gabarito": {
+    "aparece": "28"
+   }
+  },
+  {
+   "frase": "pecas = 24\ncaixas = 12\npecas = 12\npecas = pecas + 6\nprint(pecas)",
+   "gabarito": {
+    "aparece": "18"
+   }
+  },
+  {
+   "frase": "pecas = 23\ncopos = 28\npecas = pecas + copos\nprint(pecas)",
+   "gabarito": {
+    "aparece": "51"
+   }
+  },
+  {
+   "frase": "peso = 18\nedad = 23\nedad = peso + 6\nprint(peso)",
+   "gabarito": {
+    "aparece": "18"
+   }
+  },
+  {
+   "frase": "libros = 7\ncajas = 17\nlibros = 21\ncajas = libros + 1\nprint(libros)",
+   "gabarito": {
+    "aparece": "21"
+   }
+  },
+  {
+   "frase": "cajas = 29\nsuma = 13\nsuma = cajas + 7\ncajas = 17\ncajas = cajas + suma\nprint(suma)",
+   "gabarito": {
+    "aparece": "36"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "piezas = 11\nfila = 30\nfila = piezas\nprint(fila)",
+   "gabarito": {
+    "aparece": "11"
+   }
+  },
+  {
+   "frase": "pecas = 25\ncaixas = 25\ncaixas = pecas\npecas = 3\npecas = 13\nprint(pecas)",
+   "gabarito": {
+    "aparece": "13"
+   }
+  },
+  {
+   "frase": "edad = 25\ncajas = 28\nedad = edad + cajas\nprint(edad)",
+   "gabarito": {
+    "aparece": "53"
+   }
+  },
+  {
+   "frase": "total = 17\npontos = 18\npontos = total + 9\npontos = total\nprint(total)",
+   "gabarito": {
+    "aparece": "17"
+   }
+  },
+  {
+   "frase": "pontos = 2\npecas = 21\npecas = pontos\npontos = pontos + 9\npontos = pontos + pecas\nprint(pecas)",
+   "gabarito": {
+    "aparece": "2"
+   }
+  },
+  {
+   "frase": "pontos = 4\ncaixas = 15\ncaixas = pontos\npontos = pontos + 8\npontos = pontos + caixas\nprint(pontos)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "peso = 29\npuntos = 16\npeso = 29\npuntos = peso + 4\npeso = peso + puntos\nprint(peso)",
+   "gabarito": {
+    "aparece": "62"
+   }
+  },
+  {
+   "frase": "vasos = 23\npiezas = 9\npiezas = vasos\nvasos = vasos + piezas\npiezas = vasos + 9\nprint(piezas)",
+   "gabarito": {
+    "aparece": "55"
+   }
+  },
+  {
+   "frase": "vasos = 25\nedad = 22\nvasos = vasos + edad\nprint(edad)",
+   "gabarito": {
+    "aparece": "22"
+   }
+  },
+  {
+   "frase": "peso = 22\nvasos = 12\npeso = peso + 5\nprint(vasos)",
+   "gabarito": {
+    "aparece": "12"
+   }
+  },
+  {
+   "frase": "libros = 28\nvasos = 18\nlibros = libros + 3\nvasos = libros\nlibros = libros + vasos\nprint(vasos)",
+   "gabarito": {
+    "aparece": "31"
+   }
+  },
+  {
+   "frase": "piezas = 2\nlibros = 6\npiezas = piezas + 5\nlibros = piezas + 9\nlibros = piezas\nprint(piezas)",
+   "gabarito": {
+    "aparece": "7"
+   }
+  },
+  {
+   "frase": "pontos = 13\ncopos = 17\ncopos = pontos + 5\npontos = pontos + copos\npontos = pontos + copos\nprint(copos)",
+   "gabarito": {
+    "aparece": "18"
+   }
+  },
+  {
+   "frase": "vasos = 7\npiezas = 28\npiezas = vasos + 8\npiezas = vasos\nprint(piezas)",
+   "gabarito": {
+    "aparece": "7"
+   }
+  },
+  {
+   "frase": "total = 9\nfila = 27\ntotal = total + 8\ntotal = total + fila\ntotal = 19\nprint(fila)",
+   "gabarito": {
+    "aparece": "27"
+   }
+  },
+  {
+   "frase": "pontos = 13\npecas = 26\npecas = pontos + 3\nprint(pecas)",
+   "gabarito": {
+    "aparece": "16"
+   }
+  },
+  {
+   "frase": "puntos = 21\nedad = 16\npuntos = puntos + 5\nedad = puntos + 3\nprint(puntos)",
+   "gabarito": {
+    "aparece": "26"
+   }
+  },
+  {
+   "frase": "piezas = 24\ndias = 14\npiezas = 13\ndias = piezas + 2\npiezas = 8\nprint(dias)",
+   "gabarito": {
+    "aparece": "15"
+   }
+  },
+  {
+   "frase": "peso = 22\nlivros = 6\npeso = 26\nprint(peso)",
+   "gabarito": {
+    "aparece": "26"
+   }
+  },
+  {
+   "frase": "dias = 25\ntotal = 17\ndias = dias + total\nprint(total)",
+   "gabarito": {
+    "aparece": "17"
+   }
+  },
+  {
+   "frase": "libros = 6\nvasos = 3\nlibros = 15\nprint(libros)",
+   "gabarito": {
+    "aparece": "15"
+   }
+  },
+  {
+   "frase": "peso = 6\nidade = 16\nidade = peso + 6\nprint(idade)",
+   "gabarito": {
+    "aparece": "12"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 430
+}

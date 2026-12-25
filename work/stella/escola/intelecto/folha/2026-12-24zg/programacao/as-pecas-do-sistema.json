@@ -1,0 +1,361 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o consenso.",
+ "aula": "as peças de um sistema: tela, servidor, banco de dados, registro, teste, cópia",
+ "livro": "AS PEÇAS DE UM SISTEMA\nUm aplicativo é feito de várias peças, cada uma com um serviço.\n- TELA: o que a pessoa vê e toca: botões, cores, textos, campos.\n- SERVIDOR: o computador que recebe os pedidos de todos os aparelhos, decide e responde. Ninguém o vê.\n- BANCO DE DADOS: guarda as informações em tabelas e as acha depois.\n- REGISTRO (log): o diário do programa: o que aconteceu e a que horas. Lê-se para descobrir por que falhou.\n- TESTE: um programa que confere outro programa: dá uma entrada conhecida e vê se o resultado é o esperado.\n- CÓPIA DE SEGURANÇA: um duplicado de tudo, guardado à parte, para recuperar se algo se perder.\nCOMO NÃO ERRAR\n- Banco × cópia: o banco é usado o dia inteiro; a cópia fica quieta, para o dia do desastre.\n- Registro × banco: o registro conta ACONTECIMENTOS com hora; o banco guarda COISAS (clientes, pedidos).\n- Servidor × tela: a tela mostra; o servidor decide. A regra que ninguém pode burlar mora no servidor.\n- Teste × registro: o teste confere ANTES se está certo; o registro conta DEPOIS o que houve.\nA ORDEM DE PENSAR\n1. Vê-se e toca-se? Tela. 2. Tem hora e acontecimento? Registro. 3. Confere se está certo? Teste. 4. É duplicado para emergência? Cópia. 5. Guarda e procura fichas? Banco. 6. Recebe e responde? Servidor.\nCASO RESOLVIDO\n\"A lista dos fornecedores mora aqui.\" → guarda fichas: banco de dados.",
+ "pedido": "De que peça do sistema a frase fala?\nEm \"peca\": escreva UMA destas opções, igual está aqui: tela · servidor · banco de dados · registro (log) · teste · cópia de segurança.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "peca",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "peca": {
+    "type": "string",
+    "enum": [
+     "tela",
+     "servidor",
+     "banco de dados",
+     "registro (log)",
+     "teste",
+     "cópia de segurança"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Es como la caja negra del avión.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "Guarda os pedidos em tabelas, para achar depois.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Anota tudo o que o programa fez, na ordem em que fez.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "A cor do menu mudou e nada mais.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Aqui moram as fichas; quem as mostra é outra peça.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Quero saber o que aconteceu antes de ele parar.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "Aquí se cambia un texto que la persona lee.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "La regla que no se puede burlar se revisa ahí y no en el teléfono.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Ficou vermelho: a mudança de hoje estragou uma coisa antiga.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Mostra os dados bonitos, mas não os guarda.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Se escribe junto con el arreglo para que el error no vuelva.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Só vale se alguém já conferiu que ela abre e funciona.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Leí las últimas líneas para ver en qué momento se cortó.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "O botão está torto e a letra ficou pequena demais.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "El campo para escribir el nombre quedó muy angosto.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Compara lo que salió con lo que tenía que salir.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Um programinha que confere sozinho se a soma continua certa.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Recibe la pregunta, busca lo necesario y devuelve la respuesta.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Fiz uma antes de apagar os arquivos velhos.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Pasó todo en verde, entonces la función hace lo que promete.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Está guardada en otra ciudad, por si acá hay un incendio.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Cada cosa que hace el programa queda anotada con la hora.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "Es lo que aparece en el celular del cliente.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Trabalha escondido: a pessoa não o vê, só recebe o que ele devolve.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Una ficha quedó sin el teléfono y hay que completarla en la tabla.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Ahí dice: \"conexión perdida a las 22:10\".",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "O disco queimou, mas recuperamos tudo o que havia até ontem.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Pergunta-se a ele: quais clientes compraram em maio?",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Confere se a pessoa pode mesmo fazer aquilo, longe do celular dela.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Caiu, e nenhum aparelho consegue resposta.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Se le pide: dame los que cuestan menos de cien.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Não se usa no dia normal; só quando algo se perdeu.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Roda antes de publicar e avisa se algo quebrou.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Tiene una tabla de productos y otra de ventas.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Es un duplicado que se conserva aparte del original.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Fica ligado o dia inteiro esperando pedidos de todos os aparelhos.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El dibujo del carrito no aparece en su lugar.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Ninguém usa no dia a dia; lê-se quando algo falhou.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "Duas fichas do mesmo cliente ficaram repetidas nas tabelas.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Volvimos el sistema a como estaba el lunes gracias a ella.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Revisa cien casos en un minuto y dice cuáles fallaron.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Todo dia, à meia-noite, tudo é duplicado para outro lugar.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Es donde quedan guardados los datos, ordenados y fáciles de buscar.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Se o aparelho é desligado, os cadastros continuam aqui.",
+   "gabarito": {
+    "peca": "banco de dados"
+   }
+  },
+  {
+   "frase": "Es la computadora que atiende los pedidos de todas las otras.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Dá uma entrada conhecida e vê se a saída é a esperada.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Recebe o pedido do celular, decide o que fazer e responde.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Aqui se decide onde fica o botão de salvar.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "Antes de una limpieza grande, primero se hace esto.",
+   "gabarito": {
+    "peca": "cópia de segurança"
+   }
+  },
+  {
+   "frase": "Não serve ao cliente: serve a quem programa, para não estragar o que já funcionava.",
+   "gabarito": {
+    "peca": "teste"
+   }
+  },
+  {
+   "frase": "Diz que às 14:03 alguém entrou e às 14:05 deu erro.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  },
+  {
+   "frase": "Muchos celulares le piden cosas al mismo tiempo y a veces se pone lento.",
+   "gabarito": {
+    "peca": "servidor"
+   }
+  },
+  {
+   "frase": "Tudo o que os olhos encontram ao abrir o aplicativo.",
+   "gabarito": {
+    "peca": "tela"
+   }
+  },
+  {
+   "frase": "É o diário do programa: linha por linha, com a hora.",
+   "gabarito": {
+    "peca": "registro (log)"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 451
+}

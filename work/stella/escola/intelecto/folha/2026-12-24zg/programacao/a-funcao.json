@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "a função: receber e devolver",
+ "livro": "A FUNÇÃO\nUma função é uma receita com nome. Escreve-se uma vez e usa-se quantas vezes for preciso.\n- \"def triplo(x):\" CRIA a receita. Nada acontece ainda.\n- \"triplo(5)\" CHAMA: o 5 entra no lugar do x.\n- \"return x * 3\" DEVOLVE o resultado e sai da função na hora. O que vem depois do return, no mesmo caminho, não roda.\n- No lugar da chamada fica o resultado: \"triplo(5) + 1\" vira \"15 + 1\".\nCOMO NÃO ERRAR\n- Com dois dados, vale a ORDEM: em \"def conta(a, b)\" e \"conta(2, 7)\", a é 2 e b é 7.\n- A multiplicação vem antes da soma: \"a + b * 3\" com a = 2 e b = 7 é 2 + 21.\n- Se há um if com return e ele é verdadeiro, a função acaba ali. O return de baixo só roda se o if deu falso.\n- O programa começa a trabalhar na primeira linha que está fora do def.\nA ORDEM DE PENSAR\n1. Ache a chamada. 2. Ponha cada valor no seu nome. 3. Siga até o primeiro return que roda. 4. Troque a chamada pelo resultado e acabe a conta de fora.\nCASOS RESOLVIDOS\n\"def triplo(x): return x * 3\" e \"print(triplo(4) + 5)\": 12 + 5. Aparece 17.\n\"def teto(x):\", \"if x > 6: return 6\", \"return x\" e \"print(teto(9))\": 9 > 6, devolve 6 e sai. Aparece 6.\n\"y = triplo(1)\", \"y = triplo(y)\", \"print(y)\": 3, e depois 9. Aparece 9.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"devolve\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "devolve",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "devolve": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "def calcula(edad):\n    return edad + 2\n\nvasos = calcula(6)\nvasos = calcula(vasos)\nprint(vasos)",
+   "gabarito": {
+    "devolve": "10"
+   }
+  },
+  {
+   "frase": "def junta(fila):\n    return fila * 2\n\nprint(junta(2) + 9)",
+   "gabarito": {
+    "devolve": "13"
+   }
+  },
+  {
+   "frase": "def cuenta(puntos, dias):\n    return puntos + dias * 2\n\nprint(cuenta(2, 8))",
+   "gabarito": {
+    "devolve": "18"
+   }
+  },
+  {
+   "frase": "def soma_tudo(dias, puntos):\n    return dias + puntos * 2\n\nprint(soma_tudo(9, 9))",
+   "gabarito": {
+    "devolve": "27"
+   }
+  },
+  {
+   "frase": "def soma_tudo(edad):\n    return edad * 4\n\nprint(soma_tudo(9) + 6)",
+   "gabarito": {
+    "devolve": "42"
+   }
+  },
+  {
+   "frase": "def calcula(livros, copos):\n    return livros + copos * 2\n\nprint(calcula(8, 7))",
+   "gabarito": {
+    "devolve": "22"
+   }
+  },
+  {
+   "frase": "def mide(piezas):\n    return piezas * 4\n\nprint(mide(4) + 7)",
+   "gabarito": {
+    "devolve": "23"
+   }
+  },
+  {
+   "frase": "def junta(libros):\n    return libros * 2\n\nprint(junta(5) + 4)",
+   "gabarito": {
+    "devolve": "14"
+   }
+  },
+  {
+   "frase": "def soma_tudo(caixas):\n    if caixas > 6:\n        return caixas\n    return 18\n\nprint(soma_tudo(9))",
+   "gabarito": {
+    "devolve": "9"
+   }
+  },
+  {
+   "frase": "def dobro_mais(puntos):\n    return puntos * 3\n\nprint(dobro_mais(3) + 4)",
+   "gabarito": {
+    "devolve": "13"
+   }
+  },
+  {
+   "frase": "def calcula(peso):\n    return peso * 3\n\nprint(calcula(6) + 9)",
+   "gabarito": {
+    "devolve": "27"
+   }
+  },
+  {
+   "frase": "def junta(fila):\n    if fila > 5:\n        return fila\n    return 16\n\nprint(junta(8))",
+   "gabarito": {
+    "devolve": "8"
+   }
+  },
+  {
+   "frase": "def mide(edad):\n    if edad > 6:\n        return edad\n    return 21\n\nprint(mide(6))",
+   "gabarito": {
+    "devolve": "21"
+   }
+  },
+  {
+   "frase": "def dobro_mais(vasos):\n    return vasos * 4\n\nprint(dobro_mais(9) + 9)",
+   "gabarito": {
+    "devolve": "45"
+   }
+  },
+  {
+   "frase": "def soma_tudo(dias):\n    return dias + 5\n\nvasos = soma_tudo(9)\nvasos = soma_tudo(vasos)\nprint(vasos)",
+   "gabarito": {
+    "devolve": "19"
+   }
+  },
+  {
+   "frase": "def soma_tudo(total):\n    if total > 6:\n        return total\n    return 22\n\nprint(soma_tudo(6))",
+   "gabarito": {
+    "devolve": "22"
+   }
+  },
+  {
+   "frase": "def cuenta(libros, cajas):\n    return libros + cajas * 2\n\nprint(cuenta(3, 4))",
+   "gabarito": {
+    "devolve": "11"
+   }
+  },
+  {
+   "frase": "def arma(suma):\n    return suma * 4\n\nprint(arma(4) + 6)",
+   "gabarito": {
+    "devolve": "22"
+   }
+  },
+  {
+   "frase": "def cuenta(cajas):\n    return cajas + 4\n\nfila = cuenta(3)\nfila = cuenta(fila)\nprint(fila)",
+   "gabarito": {
+    "devolve": "11"
+   }
+  },
+  {
+   "frase": "def resuelve(vasos):\n    if vasos > 4:\n        return vasos\n    return 24\n\nprint(resuelve(2))",
+   "gabarito": {
+    "devolve": "24"
+   }
+  },
+  {
+   "frase": "def calcula(suma, edad):\n    return suma + edad * 2\n\nprint(calcula(2, 9))",
+   "gabarito": {
+    "devolve": "20"
+   }
+  },
+  {
+   "frase": "def arma(fila):\n    return fila + 5\n\ndias = arma(6)\ndias = arma(dias)\nprint(dias)",
+   "gabarito": {
+    "devolve": "16"
+   }
+  },
+  {
+   "frase": "def resuelve(caixas, dias):\n    return caixas + dias * 2\n\nprint(resuelve(3, 9))",
+   "gabarito": {
+    "devolve": "21"
+   }
+  },
+  {
+   "frase": "def cuenta(puntos, fila):\n    return puntos + fila * 2\n\nprint(cuenta(7, 5))",
+   "gabarito": {
+    "devolve": "17"
+   }
+  },
+  {
+   "frase": "def calcula(dias):\n    return dias * 3\n\nprint(calcula(4) + 9)",
+   "gabarito": {
+    "devolve": "21"
+   }
+  },
+  {
+   "frase": "def dobro_mais(total):\n    if total > 4:\n        return total\n    return 22\n\nprint(dobro_mais(6))",
+   "gabarito": {
+    "devolve": "6"
+   }
+  },
+  {
+   "frase": "def dobro_mais(copos):\n    return copos + 3\n\npecas = dobro_mais(6)\npecas = dobro_mais(pecas)\nprint(pecas)",
+   "gabarito": {
+    "devolve": "12"
+   }
+  },
+  {
+   "frase": "def soma_tudo(fila):\n    return fila * 2\n\nprint(soma_tudo(6) + 6)",
+   "gabarito": {
+    "devolve": "18"
+   }
+  },
+  {
+   "frase": "def cuenta(suma):\n    if suma > 4:\n        return suma\n    return 23\n\nprint(cuenta(6))",
+   "gabarito": {
+    "devolve": "6"
+   }
+  },
+  {
+   "frase": "def soma_tudo(fila):\n    return fila * 4\n\nprint(soma_tudo(6) + 4)",
+   "gabarito": {
+    "devolve": "28"
+   }
+  },
+  {
+   "frase": "def cuenta(puntos, fila):\n    return puntos + fila * 2\n\nprint(cuenta(7, 7))",
+   "gabarito": {
+    "devolve": "21"
+   }
+  },
+  {
+   "frase": "def dobro_mais(dias):\n    return dias + 4\n\ncopos = dobro_mais(5)\ncopos = dobro_mais(copos)\nprint(copos)",
+   "gabarito": {
+    "devolve": "13"
+   }
+  },
+  {
+   "frase": "def junta(pecas):\n    return pecas * 2\n\nprint(junta(8) + 9)",
+   "gabarito": {
+    "devolve": "25"
+   }
+  },
+  {
+   "frase": "def cuenta(livros):\n    return livros * 3\n\nprint(cuenta(6) + 4)",
+   "gabarito": {
+    "devolve": "22"
+   }
+  },
+  {
+   "frase": "def dobro_mais(piezas):\n    return piezas * 2\n\nprint(dobro_mais(2) + 5)",
+   "gabarito": {
+    "devolve": "9"
+   }
+  },
+  {
+   "frase": "def soma_tudo(pecas, peso):\n    return pecas + peso * 3\n\nprint(soma_tudo(7, 5))",
+   "gabarito": {
+    "devolve": "22"
+   }
+  },
+  {
+   "frase": "def calcula(libros):\n    return libros * 4\n\nprint(calcula(6) + 5)",
+   "gabarito": {
+    "devolve": "29"
+   }
+  },
+  {
+   "frase": "def mide(puntos):\n    return puntos * 4\n\nprint(mide(5) + 6)",
+   "gabarito": {
+    "devolve": "26"
+   }
+  },
+  {
+   "frase": "def resuelve(dias):\n    return dias * 3\n\nprint(resuelve(4) + 7)",
+   "gabarito": {
+    "devolve": "19"
+   }
+  },
+  {
+   "frase": "def resuelve(idade):\n    return idade * 4\n\nprint(resuelve(5) + 3)",
+   "gabarito": {
+    "devolve": "23"
+   }
+  },
+  {
+   "frase": "def calcula(peso):\n    return peso + 2\n\npuntos = calcula(7)\npuntos = calcula(puntos)\nprint(puntos)",
+   "gabarito": {
+    "devolve": "11"
+   }
+  },
+  {
+   "frase": "def dobro_mais(pecas):\n    return pecas * 4\n\nprint(dobro_mais(9) + 4)",
+   "gabarito": {
+    "devolve": "40"
+   }
+  },
+  {
+   "frase": "def calcula(fila, idade):\n    return fila + idade * 3\n\nprint(calcula(5, 3))",
+   "gabarito": {
+    "devolve": "14"
+   }
+  },
+  {
+   "frase": "def soma_tudo(dias):\n    return dias * 3\n\nprint(soma_tudo(7) + 6)",
+   "gabarito": {
+    "devolve": "27"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "def junta(caixas):\n    return caixas + 3\n\nidade = junta(4)\nidade = junta(idade)\nprint(idade)",
+   "gabarito": {
+    "devolve": "10"
+   }
+  },
+  {
+   "frase": "def junta(pecas):\n    return pecas + 6\n\ntotal = junta(9)\ntotal = junta(total)\nprint(total)",
+   "gabarito": {
+    "devolve": "21"
+   }
+  },
+  {
+   "frase": "def cuenta(dias, edad):\n    return dias + edad * 3\n\nprint(cuenta(2, 9))",
+   "gabarito": {
+    "devolve": "29"
+   }
+  },
+  {
+   "frase": "def dobro_mais(cajas):\n    return cajas + 6\n\nvasos = dobro_mais(6)\nvasos = dobro_mais(vasos)\nprint(vasos)",
+   "gabarito": {
+    "devolve": "18"
+   }
+  },
+  {
+   "frase": "def calcula(edad):\n    return edad * 3\n\nprint(calcula(8) + 5)",
+   "gabarito": {
+    "devolve": "29"
+   }
+  },
+  {
+   "frase": "def resuelve(vasos):\n    return vasos * 4\n\nprint(resuelve(3) + 3)",
+   "gabarito": {
+    "devolve": "15"
+   }
+  },
+  {
+   "frase": "def resuelve(peso):\n    return peso + 2\n\nvasos = resuelve(6)\nvasos = resuelve(vasos)\nprint(vasos)",
+   "gabarito": {
+    "devolve": "10"
+   }
+  },
+  {
+   "frase": "def cuenta(fila, peso):\n    return fila + peso * 3\n\nprint(cuenta(5, 3))",
+   "gabarito": {
+    "devolve": "14"
+   }
+  },
+  {
+   "frase": "def arma(idade, total):\n    return idade + total * 3\n\nprint(arma(3, 7))",
+   "gabarito": {
+    "devolve": "24"
+   }
+  },
+  {
+   "frase": "def mide(peso):\n    if peso > 7:\n        return peso\n    return 26\n\nprint(mide(4))",
+   "gabarito": {
+    "devolve": "26"
+   }
+  },
+  {
+   "frase": "def junta(fila):\n    return fila * 3\n\nprint(junta(9) + 4)",
+   "gabarito": {
+    "devolve": "31"
+   }
+  },
+  {
+   "frase": "def soma_tudo(peso):\n    return peso * 4\n\nprint(soma_tudo(9) + 3)",
+   "gabarito": {
+    "devolve": "39"
+   }
+  },
+  {
+   "frase": "def junta(fila):\n    if fila > 3:\n        return fila\n    return 26\n\nprint(junta(4))",
+   "gabarito": {
+    "devolve": "4"
+   }
+  },
+  {
+   "frase": "def mide(puntos):\n    return puntos * 3\n\nprint(mide(4) + 4)",
+   "gabarito": {
+    "devolve": "16"
+   }
+  },
+  {
+   "frase": "def arma(vasos):\n    return vasos * 3\n\nprint(arma(3) + 9)",
+   "gabarito": {
+    "devolve": "18"
+   }
+  },
+  {
+   "frase": "def soma_tudo(pecas, peso):\n    return pecas + peso * 3\n\nprint(soma_tudo(3, 2))",
+   "gabarito": {
+    "devolve": "9"
+   }
+  },
+  {
+   "frase": "def calcula(suma):\n    if suma > 5:\n        return suma\n    return 17\n\nprint(calcula(3))",
+   "gabarito": {
+    "devolve": "17"
+   }
+  },
+  {
+   "frase": "def dobro_mais(peso, pontos):\n    return peso + pontos * 2\n\nprint(dobro_mais(2, 5))",
+   "gabarito": {
+    "devolve": "12"
+   }
+  },
+  {
+   "frase": "def arma(pecas):\n    return pecas * 4\n\nprint(arma(3) + 2)",
+   "gabarito": {
+    "devolve": "14"
+   }
+  },
+  {
+   "frase": "def dobro_mais(vasos):\n    return vasos * 2\n\nprint(dobro_mais(2) + 8)",
+   "gabarito": {
+    "devolve": "12"
+   }
+  },
+  {
+   "frase": "def calcula(fila):\n    return fila * 2\n\nprint(calcula(4) + 5)",
+   "gabarito": {
+    "devolve": "13"
+   }
+  },
+  {
+   "frase": "def arma(dias, pecas):\n    return dias + pecas * 2\n\nprint(arma(7, 3))",
+   "gabarito": {
+    "devolve": "13"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 437
+}
