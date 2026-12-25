@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | conferir se o circuito tem todas as mecânicas da Stella (a bateria e as outras) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
