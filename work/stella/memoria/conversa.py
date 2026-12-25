@@ -35,7 +35,7 @@ def _todas(robo):   # a memória mora na NUVEM (guarda.py; dono 07/12 04:47) —
 
 def lembra(robo, lugar, em, texto, fala, caso=None):
     """a fala do dono e a do robô naquele momento (em). Lembrar de novo o MESMO momento troca as duas linhas — o caso que já estava fica
-    (o atendimento lembra quando o caso fica pronto e, no fim, com tudo o que ele disse)."""
+    (o atendimento lembra quando o caso fica pronto e, no fim, com tudo o que ele disse). texto None = o robô falou sem o dono ter perguntado (ponte_stella.chama)."""
     import guarda
     with guarda._TRAVA:
         L = _todas(robo); mesmo = lambda x: x.get('em') == em and x.get('lugar') == lugar
@@ -44,7 +44,7 @@ def lembra(robo, lugar, em, texto, fala, caso=None):
         if casa.fuso(): eu['fuso'] = casa.fuso()   # onde o dono estava quando falou (o fuso do celular dele: casa.fuso)
         ele = {'em': em, 'robo': robo, 'lugar': lugar, 'de': robo, 'texto': fala or ''}
         if caso or antes: ele['caso'] = dict(antes or {}, **(caso or {}))
-        guarda.grava('stellaMemoria', robo, _arq(robo), [x for x in L if not mesmo(x)] + [eu] + ([ele] if fala or ele.get('caso') else []))
+        guarda.grava('stellaMemoria', robo, _arq(robo), [x for x in L if not mesmo(x)] + ([eu] if texto is not None else []) + ([ele] if fala or ele.get('caso') else []))
 
 
 def casos(robo):

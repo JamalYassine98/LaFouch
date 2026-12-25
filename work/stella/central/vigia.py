@@ -173,6 +173,12 @@ def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebr
     return conversa
 
 
+def _ela_ouviu(CX, log):
+    """a Stella pediu ou perguntou uma coisa ao dono no chat (dono 25/12 04:22)? A fala que acabou de chegar pode ser a resposta: ela lê e anota no caderno (cerebro/livre.ouviu), sem atrasar a conversa"""
+    try: import livre; livre.ouviu(CX, log)
+    except Exception as e: log('a resposta que ela espera (segue): %s' % str(e)[:160])
+
+
 # O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
 # respondido nem com que código. "Argus, onde você está?" → o lugar, a versão, desde quando está de pé e — o que denuncia o "atualizou
 # mas usou código antigo" — que partes em uso são mais velhas que o arquivo do disco. Sem cérebro: responde na hora, sempre.
@@ -423,6 +429,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if not rp.get('trocada'):
             try: _memoria(CX).lembra(q, lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
             except Exception as e: log('memória: %s' % str(e)[:160])
+            if dono_ and q == casa.STELLA: threading.Thread(target=_ela_ouviu, args=(CX, log), daemon=True).start()
         marca('guardou'); log('tempos (s, somados desde a chegada): ' + ' · '.join(TT))
 
 

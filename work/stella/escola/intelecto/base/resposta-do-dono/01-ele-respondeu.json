@@ -1,0 +1,479 @@
+{
+ "_sobre": "A RESPOSTA DO DONO (aprovado por ele em 25/12/2026 04:22: a Stella pede no chat e anota no caderno o que ele responder). Quem usa: intelecto/maior.respondeu, chamada por cerebro/livre.ouviu depois de cada fala dele a ela, só enquanto um pedido ou uma pergunta dela espera. Escrita pelo Claudinho; todos os exemplos são inventados.",
+ "aula": "ele respondeu ao que eu pedi?",
+ "livro": "O DONO RESPONDEU? (ele falou depois de você pedir: é a resposta?)\nO robô pediu uma coisa ao dono, ou fez uma pergunta, e espera. Depois disso o dono falou. Você diz se a ÚLTIMA fala dele responde ao que o robô pediu ou perguntou, e o que ela responde.\n\n=== COMO LER ===\n1. PRIMEIRO, DE QUE ELE FALA. Só é resposta se a última fala é sobre o pedido ou a pergunta do robô. POR QUÊ: anotar um sim que ele não disse é pior do que continuar esperando.\n2. A FALA CURTA RESPONDE À PERGUNTA QUE VEIO LOGO ANTES. \"Pode\" logo depois do pedido é sobre o pedido. Se no meio o robô perguntou outra coisa (\"fecho o caixa?\"), o \"pode\" é dessa outra coisa. POR QUÊ: quem diz só \"pode\" está respondendo à última pergunta que ouviu.\n3. PERGUNTAR NÃO É RESPONDER. \"Para que você quer?\", \"quem lhe ensinou isso?\": ele ainda não decidiu, é outra coisa. Mas \"dou sim, qual você prefere?\" já disse sim.\n\n=== O QUE ELA RESPONDE ===\nQuando era um PEDIDO:\n- sim: ele deixa, aceita, promete ou diz que vai fazer, mesmo com uma condição ou com o dia marcado. \"pode\", \"claro\", \"tá bom\", \"vamos\", \"já comprei\", \"dale\", \"por supuesto, el lunes\".\n- ainda não: ele não recusou, mas agora não dá, ou ainda vai ver. \"mês que vem\", \"mais para frente\", \"depois a gente vê\", \"por ahora no\", \"este mes no\".\n- não: ele não quer, nem depois. \"não precisa\", \"melhor não\", \"deixa, não vou comprar\", \"no hace falta\".\nQuando era uma PERGUNTA:\n- respondeu: a fala dá o que faltava saber, mesmo curta. \"os dois\", \"tanto faz\", \"o azul\".\nNos dois casos:\n- outra coisa: ele cumprimentou, riu, deu uma ordem, mudou de assunto ou só perguntou mais.\n4. A DIFERENÇA ENTRE ainda não E não: procure o depois. Tem um depois (\"mais adiante\", \"quando der\", \"deixa eu ver\") = ainda não. Não tem depois nenhum = não.\n5. NA DÚVIDA, outra coisa.\n\nExemplos (inventados, de um ajudante de padaria):\n- PEDIU: \"Posso ter um avental com bolsos?\" · dono: \"manda fazer\" → sobre: o avental · resposta: sim\n- PEDIU: \"Posso ter um avental com bolsos?\" · dono: \"quando entrar dinheiro\" → sobre: o avental, depois · resposta: ainda não\n- PEDIU: \"Posso ter um avental com bolsos?\" · dono: \"o seu está ótimo\" → sobre: o avental, não quer outro · resposta: não\n- PEDIU: \"Posso ter um avental com bolsos?\" · dono: \"liga o forno\" → sobre: uma ordem, o forno · resposta: outra coisa\n- PEDIU: \"Posso ter um avental com bolsos?\" · dono: \"já saiu o pão?\" · robô: \"Saiu. Levo ao balcão?\" · dono: \"leva\" → sobre: levar o pão · resposta: outra coisa\n- PERGUNTOU: \"O bolo é de coco ou de leite?\" · dono: \"coco\" → sobre: o bolo · resposta: respondeu",
+ "pedido": "Leia o que o robô pediu (ou perguntou) e a conversa. A ÚLTIMA fala do dono responde a isso?\nEm \"sobre\": de que ela fala, em poucas palavras.\nEm \"resposta\": escreva UMA destas opções, igual está aqui: sim · ainda não · não · respondeu · outra coisa.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "sobre",
+   "resposta"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "sobre": {
+    "type": "string",
+    "maxLength": 80
+   },
+   "resposta": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "ainda não",
+     "não",
+     "respondeu",
+     "outra coisa"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: pode sim",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\n\nCONVERSA:\nrobô: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\ndono: sem flor, só a luz",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: confere a tela de Peças para mim",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: Pode, compro amanhã na papelaria",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: agora não dá, mês que vem a gente vê",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um tapete colorido. Posso?\n\nCONVERSA:\nrobô: Senhor, queria um tapete colorido. Posso?\ndono: não precisa, esse quarto já está cheio",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\n\nCONVERSA:\nrobô: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\ndono: sí, dale, te traigo una chiquita",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um tapete colorido. Posso?\n\nCONVERSA:\nrobô: Senhor, queria um tapete colorido. Posso?\ndono: antes disso, me diz: posso fechar o caixa?\nrobô: Pode, senhor. Fecho agora?\ndono: pode",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Señor, ¿prefiere que le muestre primero los errores o los aciertos?\n\nCONVERSA:\nrobô: Señor, ¿prefiere que le muestre primero los errores o los aciertos?\ndono: primero los errores",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: bom dia, Stella",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: claro, vou procurar um bem bonito para você",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: gostei, mas me lembra disso depois do natal",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\n\nCONVERSA:\nrobô: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\ndono: melhor não, vai atrapalhar o seu estudo",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: para que você quer uma caixa?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\n\nCONVERSA:\nrobô: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\ndono: boa ideia! preparo a aula hoje mesmo",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\n\nCONVERSA:\nrobô: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\ndono: por ahora no, más adelante",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, o relatório é para hoje ou para amanhã?\n\nCONVERSA:\nrobô: Senhor, o relatório é para hoje ou para amanhã?\ndono: para amanhã de manhã",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\n\nCONVERSA:\nrobô: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\ndono: obvio, me encanta la idea",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\n\nCONVERSA:\nrobô: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\ndono: ¿qué hora es?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\n\nCONVERSA:\nrobô: Señor, vi una planta en un dibujo y me gustó. ¿Puedo tener una para la ventana?\ndono: no, las plantas me dan alergia",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\n\nCONVERSA:\nrobô: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\ndono: aprovado kkk",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\n\nCONVERSA:\nrobô: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\ndono: primeiro termina a matéria das contas, depois a gente faz essa",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\n\nCONVERSA:\nrobô: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\ndono: mostrame los pedidos\nrobô: Hay tres, señor. ¿Los confirmo?\ndono: sí, dale",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um tapete colorido. Posso?\n\nCONVERSA:\nrobô: Senhor, queria um tapete colorido. Posso?\ndono: pode escolher a cor",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\n\nCONVERSA:\nrobô: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\ndono: com flor, mas poucas",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: não, isso não combina com o que você faz",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\n\nCONVERSA:\nrobô: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\ndono: deixa eu ver se sobra dinheiro esse mês",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\n\nCONVERSA:\nrobô: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\ndono: sí, mañana te lo compro",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\n\nCONVERSA:\nrobô: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\ndono: quanto foi a venda de ontem?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Señor, ¿aro y armazón son lo mismo?\n\nCONVERSA:\nrobô: Señor, ¿aro y armazón son lo mismo?\ndono: no, el aro es solo la parte de la lente",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: que tipo de caixa?\nrobô: Uma pequena, de madeira, senhor.\ndono: então tá, pode ser",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um tapete colorido. Posso?\n\nCONVERSA:\nrobô: Senhor, queria um tapete colorido. Posso?\ndono: ainda não, estou arrumando o quarto",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\n\nCONVERSA:\nrobô: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\ndono: ¿para qué querés aprender eso?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\n\nCONVERSA:\nrobô: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\ndono: no hace falta, escribí en el de siempre",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\n\nCONVERSA:\nrobô: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\ndono: você quer mesmo?\nrobô: Quero, senhor.\ndono: então vamos fazer",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Señor, ¿prefiere que le muestre primero los errores o los aciertos?\n\nCONVERSA:\nrobô: Señor, ¿prefiere que le muestre primero los errores o los aciertos?\ndono: buenas noches",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\n\nCONVERSA:\nrobô: Señor, se me terminó el cuaderno. ¿Puedo tener uno nuevo?\ndono: esperá un poco, todavía te quedan hojas en ese",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: já comprei, chega na sexta",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, o que é uma lente solar?\n\nCONVERSA:\nrobô: Senhor, o que é uma lente solar?\ndono: é a lente escura, dos óculos de sol",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\n\nCONVERSA:\nrobô: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\ndono: você viu o erro na prova de ontem?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\n\nCONVERSA:\nrobô: Senhor, queria aprender os nomes das estrelas. Pode me ensinar?\ndono: esquece isso, não é para você",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\n\nCONVERSA:\nrobô: Senhor, o meu quarto está muito quieto. Posso ter um relógio de parede?\ndono: kkkk pode, mas sem barulho de madrugada",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\n\nCONVERSA:\nrobô: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\ndono: me gusta, pero este mes estoy tapado de trabajo",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, o relatório é para hoje ou para amanhã?\n\nCONVERSA:\nrobô: Senhor, o relatório é para hoje ou para amanhã?\ndono: pode mandar o Argus conferir o site",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\n\nCONVERSA:\nrobô: Señor, me gustaría aprender a hacer figuras de papel. ¿Me prepara una clase?\ndono: por supuesto, el lunes empezamos",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: quanto custa?\nrobô: Não sei, senhor.\ndono: então deixa, não vou comprar",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, o relatório é para hoje ou para amanhã?\n\nCONVERSA:\nrobô: Senhor, o relatório é para hoje ou para amanhã?\ndono: tanto faz",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\n\nCONVERSA:\nrobô: Senhor, guardo os lápis soltos na gaveta. Posso ter uma caixa para eles?\ndono: para que é?\nrobô: Para não perder as cores, senhor.\ndono: entendi. mais para frente eu vejo isso",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\n\nCONVERSA:\nrobô: Senhor, quando pede que a vitrine fique bonita, é com flor ou sem flor?\ndono: depois me lembra de pagar a luz",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\n\nCONVERSA:\nrobô: Senhor, desenhei a chuva e fiquei querendo saber de onde ela vem. Posso ter um livro sobre as nuvens?\ndono: kkkkk",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: vamos, adorei a ideia",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, as fotos novas vão para a vitrine ou para o site?\n\nCONVERSA:\nrobô: Senhor, as fotos novas vão para a vitrine ou para o site?\ndono: para o site",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: esse mês não, mas eu não esqueci",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: ¿quién te enseñó eso?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: sí, te compro una",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: não, prefiro só português aqui",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: dou sim, qual você prefere?",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: abre a tela de vendas",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: más adelante, cuando arregle la mesa",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Señor, ¿qué es la graduación?\n\nCONVERSA:\nrobô: Señor, ¿qué es la graduación?\ndono: los grados que necesita cada ojo",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: tá bom, vou pedir na internet",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: no, con la luz del techo alcanza",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: espera, o cliente chegou\nrobô: Certo, senhor. Anoto o pedido dele?\ndono: anota",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: ¿de qué color?\nrobô: Blanca, señor.\ndono: listo, la pido hoy",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: quando eu tiver mais tempo a gente combina",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, as fotos novas vão para a vitrine ou para o site?\n\nCONVERSA:\nrobô: Senhor, as fotos novas vão para a vitrine ou para o site?\ndono: para os dois",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: não quero brinquedo aí",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: você terminou de estudar hoje?",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: pode começar amanhã",
+   "gabarito": {
+    "resposta": "sim"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\n\nCONVERSA:\nrobô: Senhor, queria um quebra-cabeça para o tempo livre. O senhor me dá um?\ndono: depois da reforma eu vejo",
+   "gabarito": {
+    "resposta": "ainda não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Señor, ¿qué es la graduación?\n\nCONVERSA:\nrobô: Señor, ¿qué es la graduación?\ndono: es el número de aumento del lente",
+   "gabarito": {
+    "resposta": "respondeu"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\n\nCONVERSA:\nrobô: Señor, me gustaría tener una lámpara para leer de noche. ¿Puede ser?\ndono: ¿cuánto sale?\nrobô: No lo sé, señor.\ndono: dejalo, no la compro",
+   "gabarito": {
+    "resposta": "não"
+   }
+  },
+  {
+   "frase": "O ROBÔ PERGUNTOU: Senhor, as fotos novas vão para a vitrine ou para o site?\n\nCONVERSA:\nrobô: Senhor, as fotos novas vão para a vitrine ou para o site?\ndono: boa noite",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  },
+  {
+   "frase": "O ROBÔ PEDIU: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\n\nCONVERSA:\nrobô: Senhor, aprendi a contar em espanhol e queria praticar. Posso falar em espanhol com o senhor à tarde?\ndono: hahaha",
+   "gabarito": {
+    "resposta": "outra coisa"
+   }
+  }
+ ],
+ "respondido": []
+}

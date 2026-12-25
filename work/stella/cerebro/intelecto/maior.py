@@ -281,10 +281,20 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', porta=PORTA):
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 400)[0]
 
 
-def caderno(ficha, fez, material, porta=PORTA):
-    """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela}. A aula: 'tempo-livre', capítulo 2."""
+def caderno(ficha, fez, material, recado=False, porta=PORTA):
+    """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela} e, com recado (o pedido e a pergunta, que vão ao
+    chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', capítulo 2."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
+    if recado: forma = dict(forma, required=forma['required'] + ['recado'], properties=dict(forma['properties'], recado={'type': 'string', 'maxLength': 300}))
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 700)[0]
+
+
+def respondeu(pedi, fio, fala, pedido=True, porta=PORTA):
+    """O DONO RESPONDEU AO QUE ELA PEDIU, ou perguntou? (aprovado 25/12 04:22: ela anota no caderno) — lê o que ela pediu e a conversa até a última fala dele → 'sim' |
+    'ainda não' | 'não' (o pedido) · 'respondeu' (a pergunta) · 'outra coisa' (ele falou de outro assunto, ou ainda não decidiu). A aula: 'resposta-do-dono'."""
+    livro, forma = aula('resposta-do-dono')
+    forma = dict(forma, properties=dict(forma['properties'], resposta={'type': 'string', 'enum': (['sim', 'ainda não', 'não'] if pedido else ['respondeu']) + ['outra coisa']}))   # só o que cabe: a um pedido, sim ou não; a uma pergunta, a resposta
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'O ROBÔ %s: %s\n\n%s' % ('PEDIU' if pedido else 'PERGUNTOU', pedi, a_conversa(fala, fio, 'dono')), forma, 80)[0].get('resposta')
 
 
 def desenha(ficha, quero, porque, ja, porta=PORTA):

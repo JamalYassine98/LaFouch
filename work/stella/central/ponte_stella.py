@@ -769,6 +769,23 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     return json.dumps(_com_mais(o1 or a_fala(), mais), ensure_ascii=False)
 
 
+def chama(quem, texto, id_, CX=None):
+    """ELA CHAMA O DONO (aprovado 25/12 04:22 — dono 04:15: "ela poderia simplesmente me pedir no chat não?" · 04:19: "eu podia receber notificação"): uma
+    fala sem ele ter perguntado. Vai à ENTRADA da nuvem (stellaEntrada: quem entrega é esta máquina, com o crachá dela; o assunto é o NOME de quem fala),
+    que avisa o celular (functions: avisarChamada) e de onde o app a põe na conversa (chat-unico.js: chatEntrada). E fica no caderno das conversas de quem
+    falou, como qualquer fala dele: o que o dono responder tem o fio. id_ = o nome dela na nuvem: a mesma não vai duas vezes. → a hora em que foi"""
+    w = {'update': {'name': '%s/stellaEntrada/%s' % (FS.split('/v1/', 1)[1], id_),
+                    'fields': {**{k: {'stringValue': v} for k, v in (('robo', ROBO_DA_MAQUINA), ('tipo', 'normal'), ('assunto', quem), ('texto', texto[:500]), ('de_onde', 'pc'))},
+                               'expira': {'timestampValue': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(time.time() + 90 * 86400))}}},
+         'currentDocument': {'exists': False}, 'updateTransforms': [{'fieldPath': 'quando', 'setToServerValue': 'REQUEST_TIME'}]}
+    try: em = _http('POST', FS + ':commit', {'writes': [w]}, cracha(ROBO_DA_MAQUINA))['writeResults'][0]['transformResults'][0]['timestampValue']   # a hora é a da nuvem: a mesma que o app mostra (ele arrasta a fala dela para responder)
+    except urllib.error.HTTPError as e:
+        if e.code != 409: raise
+        return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())   # já tinha ido (o PC caiu antes de anotar)
+    import vigia; vigia._memoria(CX).lembra(quem, 'sala', em, None, texto)
+    return em
+
+
 def _fala_de(quem, texto, lingua=None):
     """a fala de alguém da mesa como vai ao app: {de, texto} e, se ele TEM VOZ (os robôs com corpo; a Stella ainda não), as etiquetas das
     frases no banco de falas. Um lugar só: quem respondeu e quem mais entrou na conversa."""
