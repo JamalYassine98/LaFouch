@@ -822,8 +822,11 @@ html,body{{margin:0;background:#05080c;color-scheme:dark}} body>svg{{display:blo
 #dentro{{position:fixed;inset:0;background:#05080c;display:none;overflow:auto;padding:16px}} #dentro.ab{{display:block}}
 #dentro button{{font:600 16px "Segoe UI",Roboto,Arial,sans-serif;color:#9be7f2;background:none;border:0;padding:12px 4px;cursor:pointer}}
 .dentro-svg{{width:100%;max-width:min(640px, calc(100vw - 32px));height:auto;display:block;font-family:"Segoe UI",Roboto,Arial,sans-serif}} .dentro-svg.grande{{max-width:1500px;min-width:900px}} .dentro-svg.largo{{min-width:1250px}} .abaixo{{color:#7f8ea3;font:600 13px "Segoe UI",Roboto,Arial,sans-serif;letter-spacing:2px;margin:28px 4px 14px;position:sticky;left:4px;display:inline-block}} #dentro{{overflow-x:auto}}
+.aponta rect{{animation:acende .9s ease-in-out 7}} @keyframes acende{{50%{{stroke:#fff;stroke-width:8}}}} @media (prefers-reduced-motion:reduce){{.aponta rect{{animation:none;stroke:#fff;stroke-width:6}}}}
+#junto{{position:fixed;left:12px;bottom:12px;padding:6px 12px;border:1px solid #1f2a37;border-radius:999px;background:rgba(5,8,12,.88);color:#9be7f2;font:600 12px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}}
 </style></head><body>{SVG}
 <div id="dentro" role="dialog" aria-modal="true"><button type="button" id="volta">‹ O circuito</button><div id="miolo"></div></div>
+<div id="junto" hidden>● vendo junto</div>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>{''.join(f'<marker id="{i}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for i, c in (('ag', OURO), ('ac', CIANO), ('am', ROXO), ('ap', ROSA), ('av', VERDE), ('ax', CINZA)))}</defs></svg>
 <script>
 var D = {json.dumps({k: por_dentro(k) for k in list(DENTRO) + ['cerebro']}, ensure_ascii=False)}, box = document.getElementById('dentro'), PILHA = [];
@@ -833,13 +836,52 @@ function abre(k, voltando) {{
   if (!voltando && box.classList.contains('ab')) PILHA.push(box.getAttribute('data-k'));   // aberto de dentro de outro: o voltar volta para ele
   var m = document.getElementById('miolo'); m.innerHTML = D[k]; liga(m); box.setAttribute('data-k', k);
   document.getElementById('volta').textContent = PILHA.length ? '‹ Voltar' : '‹ O circuito';
-  box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus();
+  box.classList.add('ab'); box.scrollTop = 0; document.getElementById('volta').focus(); logo();
 }}
-function fecha() {{ if (PILHA.length) return abre(PILHA.pop(), true); box.classList.remove('ab'); }}
+function fecha() {{ if (PILHA.length) return abre(PILHA.pop(), true); box.classList.remove('ab'); logo(); }}
 // cada caixa com o seu próprio toque (no iPhone, o toque numa parte do desenho não chega ao documento: precisa do ouvinte nela mesma)
 liga(document);
 document.addEventListener('keydown', function (e) {{ var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) {{ e.preventDefault(); abre(g.getAttribute('data-dentro')); }} if (e.key === 'Escape') fecha(); }});
 document.getElementById('volta').onclick = fecha;
+// VER JUNTO, AO VIVO (25/12): a página conta ao Claudinho a caixa aberta, o que foi tocado e as caixas que estão na tela
+// (junto/dono), e acende ou abre a que ele aponta (junto/claudinho: {{caixa, abre, em}}). O banco é da página e só o dono a vê; sem ele, a página é a de sempre
+var JUNTO = null, TOCOU = '', DISSE = '', INDO = false, ESPERA, APONTOU = '';
+function logo(t) {{ if (typeof t === 'string') TOCOU = t; clearTimeout(ESPERA); ESPERA = setTimeout(conta, 300); }}
+function aqui() {{ return [].filter.call((box.classList.contains('ab') ? box : document).querySelectorAll('[data-dentro]'), function (g) {{ return box.classList.contains('ab') || !box.contains(g); }}); }}
+function vendo() {{
+  var v = window.visualViewport, x = v ? v.offsetLeft : 0, y = v ? v.offsetTop : 0, l = v ? v.width : innerWidth, a = v ? v.height : innerHeight, V = [];
+  aqui().forEach(function (g) {{ var r = g.getBoundingClientRect(), k = g.getAttribute('data-dentro'); if (r.right > x && r.left < x + l && r.bottom > y && r.top < y + a && V.indexOf(k) < 0) V.push(k); }});
+  return V;
+}}
+function oque(e) {{
+  var g = e.target.closest && e.target.closest('[data-dentro]'), x = e.target;
+  if (g) return (g.getAttribute('aria-label') || '').replace('Abrir por dentro: ', '');
+  if (/bg|grid/.test(x.getAttribute && x.getAttribute('fill') || '')) return '';
+  while (x && !(x.textContent || '').trim()) x = x.nextElementSibling;   // o quadro vem antes do texto dele
+  return x ? x.textContent.trim().slice(0, 140) : '';
+}}
+function conta() {{
+  if (!JUNTO) return; if (INDO) return logo();
+  var d = {{ aberta: box.classList.contains('ab') ? box.getAttribute('data-k') : '', tocou: TOCOU, vendo: vendo() }}, t = JSON.stringify(d);
+  if (t === DISSE) return;
+  DISSE = t; INDO = true; d.em = new Date().toISOString();
+  JUNTO.doc('junto/dono').set(d).catch(function () {{ DISSE = ''; }}).then(function () {{ INDO = false; }});
+}}
+function aponta(d) {{
+  if (!d || !D[d.caixa] || d.em === APONTOU || Date.now() - Date.parse(d.em) > 120000) return;
+  APONTOU = d.em; if (d.abre) return abre(d.caixa);
+  var acha = function () {{ return aqui().filter(function (g) {{ return g.getAttribute('data-dentro') === d.caixa; }})[0]; }}, g = acha();
+  if (!g) {{ PILHA = []; box.classList.remove('ab'); g = acha(); }}
+  if (!g) return abre(d.caixa);
+  g.scrollIntoView({{ block: 'center', inline: 'center' }}); g.classList.remove('aponta'); void g.getBoundingClientRect(); g.classList.add('aponta'); setTimeout(function () {{ g.classList.remove('aponta'); }}, 7000); logo();
+}}
+document.addEventListener('click', function (e) {{ logo(oque(e)); }});
+addEventListener('scroll', logo, true); addEventListener('resize', logo);
+if (window.visualViewport) {{ visualViewport.addEventListener('scroll', logo); visualViewport.addEventListener('resize', logo); }}
+if (window.claude && claude.use) claude.use('db').then(function (db) {{
+  if (!db) return; JUNTO = db; document.getElementById('junto').hidden = false; logo();
+  db.doc('junto/claudinho').onSnapshot(function (s) {{ if (s.exists) aponta(s.data()); }}, function () {{ JUNTO = null; document.getElementById('junto').hidden = true; }});
+}}, function () {{}});
 </script></body></html>'''
 open(os.path.join(AQUI, 'circuito.html'), 'w', encoding='utf-8').write(PAGINA)
 if '--png' in sys.argv:
