@@ -1,0 +1,452 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Provérbios",
+ "livro": "O MAPA DA BÍBLIA: PROVÉRBIOS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n1. Para que servem os provérbios; não vá com os pecadores; a sabedoria clama nas ruas.\n2. Buscar a sabedoria como a prata e os tesouros escondidos.\n3. Confia no SENHOR com todo o coração; não desprezes a correção; o sábio faz o bem ao próximo.\n4. O pai ensina o filho; guarda o teu coração.\n5. Cuidado com a mulher estranha; alegra-te com a esposa da tua juventude.\n6. O fiador; a formiga e o preguiçoso; sete coisas que o SENHOR odeia.\n7. O jovem sem juízo, na rua, seduzido.\n8. A sabedoria fala: eu estava com ele quando preparava os céus.\n9. O banquete da sabedoria e o convite da mulher tola.\n10. O filho sábio alegra o pai; mãos preguiçosas empobrecem; nas muitas palavras há transgressão.\n11. A balança enganosa; quem dá recebe mais; a mulher bela sem discrição é anel no focinho do porco.\n12. A mulher virtuosa é coroa; a ansiedade abate o coração, e a boa palavra o alegra.\n13. A esperança que demora adoece o coração; anda com os sábios; quem ama corrige o filho.\n14. A mulher sábia edifica a casa; há caminho que parece direito e acaba em morte.\n15. A resposta suave; o coração alegre embeleza o rosto; pouco com amor é melhor.\n16. O homem planeja o caminho e o SENHOR dirige os passos; antes da queda vem a soberba.\n17. O amigo ama em todo tempo; o tolo calado parece sábio.\n18. Morte e vida no poder da língua; o nome do SENHOR é torre forte.\n19. Quem se compadece do pobre empresta ao SENHOR; a mulher prudente vem do SENHOR.\n20. O vinho é zombador; dois pesos; o preguiçoso não ara no inverno.\n21. O coração do rei nas mãos do SENHOR; fazer justiça vale mais que sacrifício.\n22. O bom nome vale mais que riquezas; instrui ao menino; não roubes ao pobre.\n23. À mesa do governante; de quem são os ais? De quem se demora no vinho.\n24. Sete vezes cai o justo e se levanta; o campo do preguiçoso, cheio de espinhos.\n25. A palavra dita a seu tempo, como maçãs de ouro; ao inimigo com fome, dá pão.\n26. O tolo que repete a tolice; o fofoqueiro e o fogo sem lenha.\n27. Não te orgulhes do amanhã; fiéis são as feridas do amigo; ferro afia ferro.\n28. O justo é corajoso como leão; quem confessa e deixa alcança misericórdia.\n29. Quando os justos governam o povo se alegra; vara e repreensão dão sabedoria; o medo do homem é laço.\n30. As palavras de Agur: nem pobreza nem riqueza; quatro coisas pequenas e sábias.\n31. A mãe do rei Lemuel ensina; a mulher virtuosa.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": só o número do capítulo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16",
+     "17",
+     "18",
+     "19",
+     "20",
+     "21",
+     "22",
+     "23",
+     "24",
+     "25",
+     "26",
+     "27",
+     "28",
+     "29",
+     "30",
+     "31"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Quando preparava os céus, ali eu estava; quando ele desenhava ao redor da face do abismo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "\"E ele me ensinava, e me dizia: Que teu coração retenha minhas palavras; guarda meus mandamentos, e vive.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"A palavra dita em tempo apropriado é como maçãs de ouro em bandejas de prata.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "25"
+   }
+  },
+  {
+   "frase": "\"Quem encobre suas transgressões nunca prosperará, mas aquele que as confessa e as abandona alcançará misericórdia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"Melhor é a comida de hortaliças tendo amor, do que a de boi cevado tendo em si ódio.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"Se tu a buscares como a prata, e a procurares como que a tesouros escondidos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "\"Praticar justiça e juízo é mais aceitável ao SENHOR do que sacrifício.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "21"
+   }
+  },
+  {
+   "frase": "\"Não te orgulhes do dia de amanhã; porque não sabes o que o dia trará.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "\"Estas seis coisas o SENHOR odeia; e sete sua alma abomina\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "\"O preguiçoso não lavra no inverno; por isso ele mendigará durante a ceifa, pois nada terá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"Não planejes o mal contra teu próximo, pois ele mora tendo confiança em ti.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"A mulher bela mas sem discrição é como uma joia no focinho de uma porca.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"A ansiedade no coração do homem o abate; mas uma boa palavra o alegra.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"Instrui ao menino no caminho em que deve andar, e até quando envelhecer não se desviará dele.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"Quem faz misericórdia ao pobre empresta ao SENHOR; e ele lhe pagará sua recompensa.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "\"A mulher louca é causadora de tumultos; ela é tola, e não sabe coisa alguma.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "\"O coração do homem planeja seu caminho, mas é o SENHOR que dirige seus passos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "\"Estas quatro coisas são pequenas sobre a terra, porém muito sábias\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "\"Palavras do rei Lemuel, a profecia que sua mãe o ensinava.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "31"
+   }
+  },
+  {
+   "frase": "\"Sem lenha, o fogo se apaga; e sem fofoqueiro, a briga termina.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"A sabedoria grita pelas ruas; nas praças ela levanta sua voz.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "\"Toda mulher sábia edifica sua casa; porém a tola a derruba com suas mãos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"Seja bendito o teu manancial, e alegra-te com a mulher de tua juventude\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"A esperança que demora enfraquece o coração, mas o desejo cumprido é como uma árvore de vida.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"A vara e a repreensão dão sabedoria; mas o rapaz deixado solto envergonha a sua mãe.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"A morte e a vida estão no poder da língua; e aquele que a ama comerá do fruto dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"Porque o justo cai sete vezes, e se levanta; mas os perversos tropeçam no mal.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"Aquele que trabalha com mão preguiçosa empobrece; mas a mão de quem trabalha com empenho enriquece.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "\"Até o tolo, quando está calado, é considerado como sábio; e quem fecha seus lábios, como de bom senso.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: à mesa do governante?",
+   "gabarito": {
+    "capitulo": "23"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o jovem sem juízo, na rua, seduzido. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: quem ama corrige o filho?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a mãe do rei Lemuel ensina. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "31"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o tolo que repete a tolice?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a formiga e o preguiçoso. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a mulher prudente vem do SENHOR?",
+   "gabarito": {
+    "capitulo": "19"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a mulher sábia edifica a casa. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: há caminho que parece direito e acaba em morte?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Não as deixes se afastarem dos teus olhos; guarda-as no meio do teu coração.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "\"Os perversos fogem mesmo quando não há quem os persiga, mas os justos são confiantes como um leão.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "28"
+   }
+  },
+  {
+   "frase": "\"A resposta suave desvia o furor, mas a palavra pesada faz a ira aumentar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "\"Alegria para o justo é fazer justiça; mas isso é pavor para os que praticam maldade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "21"
+   }
+  },
+  {
+   "frase": "\"O ferro é afiado com ferro; assim também o homem afia o rosto de seu amigo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "\"O vinho é zombador, a bebida forte é causadora de alvoroços; e todo aquele que errar por causa deles não é sábio.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "20"
+   }
+  },
+  {
+   "frase": "\"Confia no SENHOR com todo o teu coração, e não te apoies no teu próprio entendimento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "\"A balança enganosa é abominação ao SENHOR; mas o peso justo é seu prazer.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "\"A mulher virtuosa é a coroa de seu marido; mas a causadora de vergonha é como uma podridão em seus ossos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "\"Não roubes ao pobre, porque ele é pobre; nem oprimas ao aflito junto à porta do julgamento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "\"Antes da destruição vem a arrogância, e antes da queda vem a soberba de espírito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "\"Afasta de mim a inutilidade e palavra mentirosa; e não me dês nem pobreza nem riqueza, mantém-me com o pão que me for necessário.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "\"O carvão é para as brasas, e a lenha para o fogo; e o homem difamador para acender brigas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "26"
+   }
+  },
+  {
+   "frase": "\"Há um caminho que parece correto para o homem, porém o fim dele são caminhos de morte.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "\"E por que tu, meu filho, andarias seduzido pela estranha, e abraçarias o peito da mulher alheia?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "\"Quem anda com os sábios se torna sábio; mas aquele que acompanha os tolos sofrerá.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "\"O homem que age com teimosia, mesmo depois de muitas repreensões, será tão destruído que não terá mais cura.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "29"
+   }
+  },
+  {
+   "frase": "\"O nome do SENHOR é uma torre forte; o justo correrá até ele, e ficará seguro.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "18"
+   }
+  },
+  {
+   "frase": "\"Passei junto ao campo do preguiçoso, e junto à vinha do homem sem juízo\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "24"
+   }
+  },
+  {
+   "frase": "\"Na abundância de palavras não há falta de transgressão; mas aquele que refreia seus lábios é prudente.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "\"O amigo ama em todo tempo, e o irmão nasce para a adversidade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "17"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o bom nome vale mais que riquezas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "22"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: fiéis são as feridas do amigo?",
+   "gabarito": {
+    "capitulo": "27"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: as palavras de Agur: nem pobreza nem riqueza. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "30"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: não desprezes a correção?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a mulher virtuosa é coroa. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 542,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
