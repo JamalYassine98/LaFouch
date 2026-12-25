@@ -230,7 +230,7 @@
 - **balao-pensando** — v763 no Teste + PC no main (6acea6090, religou 07:22): o balão nasce sem dono (dono 21/12 07:17 'só implementa'); falta o celular do dono · pendente: o esboço das falas em sequência
 - **barra-anima-sem-parar** — conserto por dentro (6b) — esperando a vez na ordem (depois do app de testes): o #slider da barra de baixo troca o style a cada quadro (120/s) e o #mainnav a classe (60/s) em todas as telas, mesmo parado — gasta bateria e trava a medição de tempo dos toques. Achado pela APP na completa de 29/11; igual no main (v641). Causa a achar: animação em laço (requestAnimationFrame/transition sem fim) da barra.
 - **bateria-argus-novo** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'A BATERIA NO ARGUS NOVO'); depende da elaboração do Argus
-- **biblioteca-com-o-material** — ESBOÇO PRONTO — esperando o dono (24/12 23:38)
+- **biblioteca-com-o-material** — FEITO — v791 no Teste (25/12 00:16); falta o dono ver no celular
 - **bibliotecaria-da-stella** — APROVADO e NO AR (19/12) — a bibliotecária + a montagem de palavras; falta: trazer por detalhe e o juiz dentro do Intelecto maior
 - **camera-do-argus-nao-liga** — ANOTADO — o dono: 'vamos resolver isso depois'
 - **celular-de-testes** — ideia aprovada 28/11 08:22 — entra no plano de implementação (logo depois do P0)
