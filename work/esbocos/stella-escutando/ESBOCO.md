@@ -1,5 +1,5 @@
 # A STELLA ESCUTANDO — a cena das matérias de ouvir (dono 24/12/2026 21:42: "o que podemos fazer é um esboço dela escutando que ficaria tão linda")
-ESBOÇO, esperando o dono. Nada no app.
+**APROVADO 24/12 23:10 ("Aprovado") → v790 no Teste.** NÃO visto ainda no celular do dono, nem com uma aula de verdade.
 - `1-hoje-e-proposta.jpg`: a Central Stella de verdade (v788) com a matéria "Ouvir gente", hoje × proposta. `escutando.mp4`: a cena em movimento leve (cena.py). `cena-escutando.jpg`: a pintura.
 - A pintura: Google Flow (Nano Banana 3, 2k, 0 crédito, conta jamalaliyassine98, projeto Create Image), a partir de `stella-pecas/desenhos/original-anotando.png`: o mesmo quarto, câmera, traço, aro de seis luzes, roupa e tamanho; muda só o que ela faz. Escolhida a 2ª de duas.
 - FUNDAMENTO: a cena é sempre o que ela faz de verdade (dono 16/12 e 17/12) → escutando, não escrevendo · o fone se lê mesmo no tamanho do celular · olhos fechados e a mão no fone = atenção ao som · o som sai da caixinha e anda até ela, a luz do fone responde · no painel, a onda do som no lugar do texto: a pergunta aqui é um áudio.
@@ -9,3 +9,4 @@ ESBOÇO, esperando o dono. Nada no app.
   - Escolhidas as da semente 7: ela vira o rosto. FUNDAMENTO: na tela do celular a cabeça tem ~35 pontos; de perfil (semente 21) a expressão some.
   - Defeito tirado: um 2º lápis na folha do "entendeu" (a página limpa veio do outro desenho). A virada é em 4 quadros.
   - No app, se aprovado: a reação segue a nota de cada pergunta (acertou = entendeu · errou ou declarou dúvida = em dúvida), o mesmo aviso que o painel já recebe.
+- **COMO FICOU (24/12 23:25):** `cena.py --app` faz as três cenas de 5 s em laço (escutando · entendeu · duvida). No PC, `estuda_voz._prova` conta cada pergunta NA HORA em que ela escuta (antes, as 60 chegavam à tela de uma vez, no fim) e as duas línguas vêm misturadas; enquanto dura, a folha espera a vez dela. As duas matérias dizem `faz: ouvir`.
