@@ -887,3 +887,6 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
   A aula da cabeça aceita qualquer gesto do corpo (aparelho.GESTOS, um lugar só) e qualquer consulta da lista — sem gaiola. As mãos seguem
   os passos pelo executor de sempre (vigia.executa); não deu = a conversa decide. Falta: a câmera do olho mostrar o corpo, pelo sinal.
 
+
+### 9.45 · A aula aprovada chega à conversa (dono 24/12 21:01–21:05: "JÁ EXISTE", o fluxograma do ciclo)
+O desenho dizia que tudo o que passa na prova entra na memória pela bibliotecária; a AULA parava na pasta da matéria. E o que a memória tinha de óptica era da Lulinet, para cliente — o dono nunca recebe ficha de cliente (casa.ve), e assim fica. Agora a aula pode trazer "conversa" (as situações em que ele pergunta sobre aquilo, no formato da colheita, "para": "dono"): aprovada, elas vão para a FOLHA (estudo.entra → poe_frases), passam na prova da frase e a bibliotecária as guarda. Nenhuma função nova de guardar. O professor segue a `prioridade` que cada linha já trazia (professor._vez). A Óptica foi a primeira (folha/2026-12-24ze). Prova: provas/prova_frase.py, caso 7.

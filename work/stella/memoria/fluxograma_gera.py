@@ -19,7 +19,7 @@ def conflito(y, cor, num, titulo, linhas, de=None):
     k = caixa(XX, y, XW, cor, titulo, linhas, num=num); seta(de or CX + CW, y + 30, XX, y + 30, cor, trac=True, sem=True); return k
 
 tx(40, 52, 'A MEMÓRIA DA STELLA — COM A BIBLIOTECÁRIA', 'h')
-tx(40, 80, '19/12/2026 · só a conversa com o DONO · um desenho só: o que já existe e o que muda · o estudo: work/stella/memoria/LEIA.md §9 · o esboço: work/esbocos/bibliotecaria/ESBOCO.md')
+tx(40, 80, '24/12/2026 · só a conversa com o DONO · um desenho só: o que já existe e o que muda · o estudo: work/stella/memoria/LEIA.md §9 · o esboço: work/esbocos/bibliotecaria/ESBOCO.md')
 for i, (cor, t) in enumerate(((VERDE, 'a biblioteca (o que se guarda)'), (AZUL, 'já existe e fica'), (OURO, 'NOVO ou MUDA — a fazer'), (CINZA, 'motor de fora'), (VERM, 'conflito ABERTO · erro grave'), (PARADO, 'parado'))):
     S.append(f'<rect x="{40 + i * 272}" y="98" width="18" height="18" rx="4" fill="{FUNDO[cor]}" stroke="{cor}" stroke-width="2"/>'); tx(66 + i * 272, 112, t)
 tx(GX, 168, 'A BIBLIOTECA — ELA GUARDA E ORGANIZA', 'f'); tx(XX, 168, 'OS CONFLITOS ACHADOS — e o que este desenho faz de cada um', 'f')
@@ -44,15 +44,15 @@ conflito(y, OURO, '10', 'UMA FICHA POR FRASE', ('dois assuntos na mesma frase: s
 y1 = y + h; y += h + 34; seta(MEIO, y1, MEIO, y, rot='os detalhes')
 yb = y
 h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA TRAZ', ('para CADA detalhe, o que a biblioteca tem dele', 'na hora: ela não lê, ela sabe onde está', 'detalhe sem nada = "a memória não tem" — fica à vista', '(hoje: 14 fichas parecidas com a frase + o SABER que a ficha aponta — as gírias da casa)', '+ a FICHA DO ROBÔ que fala, completa, antes de ele ler (19/12)'))
-g1 = caixa(GX, y - 96, GW, VERDE, 'AS FICHAS · 9.279', ('as situações, com 118.703 jeitos de dizer',))
-g2 = caixa(GX, y - 96 + g1 + 14, GW, VERDE, 'AS ESTANTES (o endereço)', ('13 categorias › 205 grupos', 'feitas de fora · hoje ninguém as usa'))
+g1 = caixa(GX, y - 96, GW, VERDE, 'AS FICHAS · 10.197', ('as situações, com 129.538 jeitos de dizer',))
+g2 = caixa(GX, y - 96 + g1 + 14, GW, VERDE, 'AS ESTANTES (o endereço)', ('14 categorias › 208 grupos', 'feitas de fora · hoje ninguém as usa'))
 yi = y - 96 + g1 + 14 + g2 + 14
 g3 = caixa(GX, yi, GW, AZUL, 'O ÍNDICE DELA (um só)', ('o sentido de cada ficha', '+ a estante onde ela mora', '(parte A, 19/12: juntos — memoria/bibliotecaria.py)'))
 seta(GX + GW, yi + 40, CX, y + 50, OURO)
 conflito(y, OURO, '11', 'RESPONDIA O TEMA, NÃO O PEDIDO (medido na mesa, 19/12)', ('"o que significa kd vc?" → "A gíria não me assusta." (5 vezes)', 'ele entende; a mesa é que chegava pobre', '→ as partes 1 e 2'))
 y1 = y + h; y += max(h, yi + g3 - y) + 34; seta(MEIO, y1, MEIO, y, rot='a mesa: cada detalhe com o que há dele')
 h = caixa(CX, y, CW, AZUL, 'ELE MONTA A FALA COM PALAVRAS', ('a INFORMAÇÃO vem da mesa · as PALAVRAS são dele', 'fato da casa: só da memória ou da conversa', '(no ar desde 19/12, aprovado: a aula 02 · a mesa: 1 ficha + o saber que ela aponta)'))
-g = caixa(GX, y, GW, VERDE, 'AS RESPOSTAS · 97.790', ('quase todas da colheita',)); seta(GX + GW, y + 30, CX, y + 30, VERDE, trac=True)
+g = caixa(GX, y, GW, VERDE, 'AS RESPOSTAS · 105.190', ('quase todas da colheita',)); seta(GX + GW, y + 30, CX, y + 30, VERDE, trac=True)
 k = conflito(y - 6, VERM, '1', 'A NOTA ERRADA — ABERTO', ('a memória anota como "dita" a 1ª das 3 sorteadas, não a que saiu:', 'repete a frase, conta o uso errado, e a reclamação pode', 'tirar uma resposta que o dono nunca ouviu'))
 y1 = y + h; y += max(h, g, k - 6) + 34; seta(MEIO, y1, MEIO, y)
 yj = y
@@ -84,14 +84,14 @@ y1 = y + h; y += max(h, g) + 34; seta(MEIO, y1, MEIO, y)
 h = caixa(CX, y, CW, PARADO, 'PROCURA SINAIS · O ESTUDA (PAUSADO desde 19/12)', ('ruim · não sei · dúvida do juiz → um motor estuda o item',), trac=True)
 k = conflito(y - 6, VERM, '5', 'SINAIS FRACOS — o conferidor ABERTO', ('"estranho": 262 alarmes falsos de 275 (só conhece 5 fontes de 07/12)', '"repetiu": eram testes do dono'))
 y1 = y + h; y += max(h, k - 6) + 34; seta(MEIO, y1, MEIO, y)
-h = caixa(CX, y, CW, AZUL, 'A FOLHA: o novo espera', ('o detalhe que o motor trouxe e o dono aprovou · a aula do Estuda', 'o professor (Claude) lê antes de entrar'))
+h = caixa(CX, y, CW, AZUL, 'A FOLHA: o novo espera', ('a colheita · o detalhe que o dono aprovou', 'a conversa de cada aula aprovada (24/12)', 'o professor (Claude) lê antes de entrar'))
 g = caixa(GX, y, GW, VERDE, 'A FILA DO ESTUDO · 77 — e A FOLHA', ('13 invenções · 41 "não sei" · 23 dúvidas',)); seta(CX, y + 30, GX + GW, y + 30, VERDE, trac=True)
 y1 = y + h; y += max(h, g) + 34; seta(MEIO, y1, MEIO, y)
-h = caixa(CX, y, CW, AZUL, 'A ESCOLA prova antes de entrar', ('pergunta só os casos que o novo toca',))
-k = conflito(y - 6, VERM, '9', 'A FRASE NÃO TEM PROVA — ABERTO', ('a escola só prova REGRA; a frase e o detalhe novo esperam na folha', '(pesa na parte 3: sem prova, ela não tem o que guardar)'))
+h = caixa(CX, y, CW, AZUL, 'A ESCOLA prova antes de entrar', ('pergunta só os casos que o novo toca', 'a aula que passa fica na escola, e a conversa dela volta à folha'))
+k = conflito(y - 6, CINZA, '9', 'A FRASE NÃO TINHA PROVA — fechado em 24/12', ('ela tem de reconhecer jeitos que não viu, sem roubar a frase das vizinhas', 'e a AULA parava na escola: agora chega à conversa por aqui'))
 y1 = y + h; y += max(h, k - 6) + 34; seta(MEIO, y1, MEIO, y, rot='passou')
 yg = y
-h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA GUARDA (as 4 regras do dono)', ('1 diz o mesmo  →  não entra', '2 é outra ideia  →  ficha nova, já com endereço', '3 mesma ideia + detalhe  →  a ficha CRESCE (uma só)', '4 corrige ou contradiz  →  fica a certa, nunca as duas', 'o que é do dono ou de livro ela nunca reescreve', '(montado em 19/12, sem motor; NÃO testado)'))
+h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA GUARDA (as 4 regras do dono)', ('1 diz o mesmo  →  não entra', '2 é outra ideia  →  ficha nova, já com endereço', '3 mesma ideia + detalhe  →  a ficha CRESCE (uma só)', '4 corrige ou contradiz  →  fica a certa, nunca as duas', 'o que é do dono ou de livro ela nunca reescreve', '(sem motor · visto no PC em 24/12)'))
 g = caixa(GX, y, GW, VERDE, 'ENTRA NA BIBLIOTECA E NO ÍNDICE', ('da próxima vez ela mesma traz', 'e precisa menos do motor')); seta(CX, y + 30, GX + GW, y + 30, OURO)
 k = conflito(y - 6, OURO, '6', 'O "JUNTAR" DO ESTUDA', ('um motor reescrevia regra que já vale, escolhida por palavra', '→ saiu o motor: quem guarda é ela; o que pede leitura é do professor'))
 k2 = caixa(XX, y - 6 + k + 14, XW, VERM, 'ONDE PODE DAR ERRO GRAVE (analisar ANTES do código)', ('pendurar na ficha errada · a ficha crescer e atrair outras frases ·', 'guardar em dobro · não dar para desfazer'), trac=True)
@@ -102,7 +102,7 @@ h = caixa(CX, y, CW, OURO, 'A BIBLIOTECÁRIA ARRUMA', ('dá estante à ficha que
 g = caixa(GX, y, GW, VERDE, 'AS CAPAS DOS LIVROS · 7', ('onde moram as 41 regras · sem endereço', 'o dono: "nem mexe nisso"'))
 y += max(h, g) + 40
 h = caixa(GX, y, W - 80, CINZA, 'AS OUTRAS ENTRADAS · AS PARTES, NA ORDEM (uma por vez, cada uma testada na mesa antes da próxima)',
-          ('a COLHEITA e os LIVROS entram hoje direto, sem folha (a fazer: pela folha)',
+          ('a COLHEITA entra pela folha desde 24/12 · os LIVROS entram hoje direto (a fazer: pela folha)',
            '1 · ela TRAZ por detalhe      2 · o JUIZ confere a resposta      3 · ela GUARDA o saber novo      4 · ela ARRUMA as estantes',
            'O que NÃO muda: o Intelecto maior lê e monta · a folha e a escola · não inventar fato da casa · o cliente e o oficial ficam de fora'))
 grava(AQUI, 'fluxograma', 'A memória da Stella', W, y + h + 30, '--png' in sys.argv)

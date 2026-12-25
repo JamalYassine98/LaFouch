@@ -9,7 +9,7 @@ flowchart TD
   classDef novo fill:#2a1f3d,stroke:#c76bff,color:#f4f1e8,stroke-width:3px,stroke-dasharray:6 4
   classDef sai fill:#2e1414,stroke:#ff5c5c,color:#f4f1e8,stroke-dasharray:3 3
 
-  LEG["<b>COMO LER</b> (ajustado ao código de 19/12 à noite, com o estudo da folha montado)<br/>verde = existe e funciona<br/>azul = montado, ainda nunca visto funcionando<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
+  LEG["<b>COMO LER</b> (ajustado ao código de 24/12 à noite: a aula chega à conversa)<br/>verde = existe e funciona<br/>azul = montado, ainda nunca visto funcionando<br/>laranja tracejado = falta fazer<br/>roxo tracejado = pedido novo do dono (19/12), a fazer<br/>vermelho = sai"]:::porta
 
   D["<b>O DONO</b> (o app)<br/>ensina · elogia · reclama"]:::dono
   ST["<b>A STELLA NA CONVERSA</b><br/>o dono fala com ela e orienta a escola:<br/>o material · a lógica · a pedagogia · a didática<br/>ela conhece a escola (o livro da escola)<br/>ela PREPARA A AULA que ele pede, ele ajusta e APROVA<br/>(aprovada = entra pelo fio dele, NA HORA)<br/><i>hoje: a ficha, o livro e as telas estão no esboço (20/12)</i>"]:::novo
@@ -23,24 +23,25 @@ flowchart TD
 
   F[["<b>A FOLHA</b><br/>tudo que é novo espera aqui<br/>frase, regra ou MATERIAL ESCOLAR, com o carimbo<br/><i>21/12: o material que ela prepara e o dono aprova entra aqui; e o Estuda</i>"]]:::folha
 
-  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>da frase sai o que a memória já tem (24/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::parado
-  N{"<b>encheu?</b><br/>100 linhas<br/><i>montado 19/12</i>"}:::parado
-  BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>o lado do PC: montado 19/12</i><br/><i>falta: a regra da nuvem e a tela do app</i>"]:::novo
-  P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/><i>montado 19/12: o plantão o liga</i>"]:::parado
+  R["<b>A LIMPEZA AUTOMÁTICA</b><br/>o repetido sai (montado 19/12)<br/>da frase sai o que a memória já tem (24/12)<br/>fato inventado: barrado ao escrever na folha<br/><i>falta: parar o spam</i>"]:::feito
+  N{"<b>encheu?</b><br/>100 linhas"}:::feito
+  BT["<b>O BOTÃO DA CENTRAL</b> (aprovado 19/12)<br/>Controles da Stella:<br/>INICIAR · PAUSAR · CANCELAR o estudo<br/>(e ligar/desligar animações e vozes)<br/><i>no ar: o dono pausa e continua por ele</i>"]:::feito
+  P["<b>O PROFESSOR</b> (o Claude do plano)<br/>lê tudo de uma vez<br/>seguindo as orientações do dono<br/>em folhas de 100 <i>(visto no PC 24/12)</i><br/>o que veio de uma aula primeiro <i>(ligado 24/12)</i>"]:::feito
 
   subgraph ESC["A ESCOLA — UMA SÓ"]
     direction TB
     E1["<b>1 · O ENSAIO</b><br/>uma cópia da memória + o novo<br/>(a de verdade não é tocada)<br/><i>existe para REGRA</i>"]:::parado
     E2["<b>2 · A PROVA DO NOVO</b><br/>só as perguntas que o novo toca<br/>ela acerta?<br/><i>existe para REGRA</i>"]:::parado
     E3["<b>3 · A PROVA DE TUDO</b><br/>um banco fixo, que não cresce<br/>só repete a pergunta que mudou<br/><i>existe para REGRA</i>"]:::parado
-    EA["<b>PARA O MATERIAL ESCOLAR</b> (21/12)<br/>as provas que vêm na aula,<br/>com o livro de hoje e com o novo:<br/>acerta mais no novo, não piora no resto<br/><i>montado 21/12, ainda não visto no PC</i>"]:::parado
+    EA["<b>PARA O MATERIAL ESCOLAR</b> (21/12)<br/>as provas que vêm na aula,<br/>com o livro de hoje e com o novo:<br/>acerta mais no novo, não piora no resto<br/><i>visto no PC 24/12: 34 aulas entraram</i>"]:::feito
     EF["<b>PARA A FRASE</b> (24/12)<br/>três jeitos ficam fora do ensaio:<br/>ela reconhece a situação nova?<br/>e não rouba a frase das vizinhas?<br/><i>visto no PC 24/12: 32 situações, 30 entraram</i>"]:::feito
     EG["<b>PARA A ESCOLHA DE FICHA</b><br/>ainda não há prova:<br/>fica na folha sem caminho"]:::falta
     E1 --> E2 --> E3
   end
 
   Q{"<b>passou?</b>"}:::parado
-  X["<b>ENTRA NA MEMÓRIA</b><br/>por um lugar só: a bibliotecária<br/>(as 4 regras) · a folha fica limpa<br/><i>montado 19/12, nunca visto funcionando</i>"]:::parado
+  X["<b>ENTRA NA MEMÓRIA</b><br/>por um lugar só: a bibliotecária<br/>(as 4 regras) · a folha fica limpa<br/><i>visto no PC 24/12, com as conversas</i>"]:::feito
+  XA["<b>A AULA FICA NA ESCOLA</b><br/>o livro e as provas dela<br/>↻ a CONVERSA dela (o que o dono pergunta<br/>e o que se responde) volta à FOLHA<br/>e entra na memória pela bibliotecária<br/><i>ligado 24/12</i>"]:::parado
   V["<b>não entra</b><br/>volta à folha com o que ela errou<br/>para o professor"]:::parado
   J["não serve: sai"]:::parado
 
@@ -66,7 +67,8 @@ flowchart TD
   P -->|"serve"| E1
   P -.-> J
   E3 --> Q
-  Q -->|"sim"| X
+  Q -->|"sim: conversa ou regra"| X
+  Q -->|"sim: uma aula"| XA
   Q -.->|"não"| V
   X --> M
   M ==>|"as aulas e as provas<br/>saem da memória (feito 18/12)"| E3
