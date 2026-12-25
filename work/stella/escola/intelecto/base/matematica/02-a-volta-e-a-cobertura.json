@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "a volta (perímetro) e a cobertura (área)",
+ "livro": "A VOLTA E A COBERTURA\nUm retângulo tem dois tamanhos: o comprimento e a largura. Com eles se fazem duas contas diferentes.\n- A VOLTA (perímetro): o caminho em redor, pela beirada. São quatro lados: dois compridos e dois curtos. A conta: 2 * (comprimento + largura). Mede-se em METROS.\n- A COBERTURA (área): quanto espaço há dentro. A conta: comprimento * largura. Mede-se em METROS QUADRADOS.\nAS PALAVRAS QUE DIZEM QUAL É\n- Volta: cerca, moldura, rodapé, fita na borda, dar a volta, contorno. Em espanhol: cerco, marco, borde, alrededor.\n- Cobertura: piso, pintura, grama, tapete, telhado, cobrir. Em espanhol: cubrir, césped, techo, piso.\nCOMO NÃO ERRAR\n- Somar só os dois números dá meia volta: falta dobrar.\n- \"Metros quadrados\" na pergunta quer dizer cobertura, sempre.\nA ORDEM DE PENSAR\n1. É para ir pela beirada ou para cobrir por dentro? 2. Escreva a conta certa com os dois números.\nCASOS RESOLVIDOS\n\"Um lago retangular de 30 por 25 metros vai ganhar uma grade em volta.\" → beirada: 2 * (30 + 25): 110.\n\"Quantos metros quadrados de lona cobrem uma barraca de 30 por 25 metros?\" → cobrir: 30 * 25: 750.",
+ "pedido": "Quanto dá?\nEm \"conta\": escreva a conta, curta.\nEm \"medida\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "medida",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "medida": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 4 por 12 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "32"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 2 por 11 metros?",
+   "gabarito": {
+    "medida": "26"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 14 por 2 metros?",
+   "gabarito": {
+    "medida": "28"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 11 por 13 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "48"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 4 por 16 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "40"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 20 por 8 metros?",
+   "gabarito": {
+    "medida": "56"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 14 por 5 metros?",
+   "gabarito": {
+    "medida": "38"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 17 por 20 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "340"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 11 por 9 metros?",
+   "gabarito": {
+    "medida": "40"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 19 por 4 metros?",
+   "gabarito": {
+    "medida": "76"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 17 por 7 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "119"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 15 por 7 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "44"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 10 por 2 metros?",
+   "gabarito": {
+    "medida": "20"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 2 por 16 metros?",
+   "gabarito": {
+    "medida": "36"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 6 por 14 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "40"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 11 por 8 metros?",
+   "gabarito": {
+    "medida": "88"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 16 por 5 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "80"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados tiene un techo de 3 por 19 metros?",
+   "gabarito": {
+    "medida": "57"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 2 por 19 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "38"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 7 por 3 metros?",
+   "gabarito": {
+    "medida": "20"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 6 por 8 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "28"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 7 por 15 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "105"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 20 por 11 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "220"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 9 por 19 metros?",
+   "gabarito": {
+    "medida": "56"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados tiene un techo de 18 por 2 metros?",
+   "gabarito": {
+    "medida": "36"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 9 por 4 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "26"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 14 por 17 metros?",
+   "gabarito": {
+    "medida": "62"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 7 por 19 metros?",
+   "gabarito": {
+    "medida": "52"
+   }
+  },
+  {
+   "frase": "Hay que poner un marco alrededor de una pared de 11 por 15 metros. ¿Cuántos metros de marco?",
+   "gabarito": {
+    "medida": "52"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 13 por 18 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "62"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 9 por 15 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "135"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 5 por 20 metros?",
+   "gabarito": {
+    "medida": "100"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 15 por 16 metros?",
+   "gabarito": {
+    "medida": "240"
+   }
+  },
+  {
+   "frase": "Hay que poner un marco alrededor de una pared de 10 por 6 metros. ¿Cuántos metros de marco?",
+   "gabarito": {
+    "medida": "32"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 10 por 16 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "160"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados tiene un techo de 10 por 20 metros?",
+   "gabarito": {
+    "medida": "200"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 3 por 20 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "46"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 12 por 20 metros?",
+   "gabarito": {
+    "medida": "240"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 13 por 3 metros?",
+   "gabarito": {
+    "medida": "32"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 7 por 13 metros?",
+   "gabarito": {
+    "medida": "91"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 6 por 15 metros?",
+   "gabarito": {
+    "medida": "42"
+   }
+  },
+  {
+   "frase": "Quantos metros de rodapé dão a volta num quarto de 2 por 11 metros?",
+   "gabarito": {
+    "medida": "26"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 12 por 2 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "28"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 15 por 12 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "180"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 13 por 10 metros?",
+   "gabarito": {
+    "medida": "130"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados tiene un techo de 2 por 14 metros?",
+   "gabarito": {
+    "medida": "28"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 15 por 14 metros?",
+   "gabarito": {
+    "medida": "210"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 2 por 3 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "10"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 13 por 12 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "156"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 19 por 8 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "54"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 4 por 3 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "12"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 6 por 13 metros?",
+   "gabarito": {
+    "medida": "38"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 14 por 8 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "112"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 8 por 16 metros?",
+   "gabarito": {
+    "medida": "128"
+   }
+  },
+  {
+   "frase": "Vou pintar uma parede de 6 por 18 metros. Quantos metros quadrados?",
+   "gabarito": {
+    "medida": "108"
+   }
+  },
+  {
+   "frase": "Vou cercar uma horta de 3 por 14 metros. Quantos metros de cerca?",
+   "gabarito": {
+    "medida": "34"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 14 por 20 metros?",
+   "gabarito": {
+    "medida": "280"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 18 por 16 metros?",
+   "gabarito": {
+    "medida": "288"
+   }
+  },
+  {
+   "frase": "Um atleta deu uma volta inteira numa quadra de 12 por 8 metros. Quantos metros andou?",
+   "gabarito": {
+    "medida": "40"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 6 por 13 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "78"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros cuadrados de césped cubren un patio de 20 por 5 metros?",
+   "gabarito": {
+    "medida": "100"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 4 por 6 metros?",
+   "gabarito": {
+    "medida": "20"
+   }
+  },
+  {
+   "frase": "Um tapete cobre todo o chão de 17 por 13 metros. Quantos metros quadrados ele tem?",
+   "gabarito": {
+    "medida": "221"
+   }
+  },
+  {
+   "frase": "¿Cuántos metros de cinta hacen falta para bordear un mantel de 14 por 8 metros?",
+   "gabarito": {
+    "medida": "44"
+   }
+  },
+  {
+   "frase": "Quantos metros quadrados de piso cabem numa sala de 3 por 14 metros?",
+   "gabarito": {
+    "medida": "42"
+   }
+  },
+  {
+   "frase": "Hay que poner un marco alrededor de una pared de 8 por 9 metros. ¿Cuántos metros de marco?",
+   "gabarito": {
+    "medida": "34"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 461
+}
