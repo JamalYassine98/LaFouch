@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a espera das respostas: o índice da memória não começa do zero, e quem o dono chamou responde junto | work/stella/casa.py, work/stella/cerebro/intelecto/porta.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 03:42 — CLAUDINHO: a espera das respostas: a memória não refaz o mapa do zero (11–15 s → 2,2 s aqui, resultado idêntico) e quem o dono chamou responde junto; no PC desde 03:41, circuito atualizado; falta medir no app
 - 25/12 03:00 — CLAUDINHO: O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus
 - 25/12 02:43 — CLAUDINHO: o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono
 - 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 25/12 00:18 — CLAUDINHO: v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono
 - 24/12 23:25 — CLAUDINHO: v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)
 - 24/12 22:46 — CLAUDINHO: 46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono
-- 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
