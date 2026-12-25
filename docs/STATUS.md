@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | conferir se o circuito tem todas as mecânicas da Stella (a bateria e as outras) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 03:00 — CLAUDINHO: O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus
 - 25/12 02:43 — CLAUDINHO: o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono
 - 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
 - 25/12 01:26 — CLAUDINHO: aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 23:25 — CLAUDINHO: v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)
 - 24/12 22:46 — CLAUDINHO: 46 aulas novas (Programação 24, Matemática 10, Inglês 5, Geografia 4, História 3) na folha; a cena dela escutando com as reações do Qwen, esperando o dono
 - 24/12 22:09 — CLAUDINHO: a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono
-- 24/12 21:33 — CLAUDINHO: o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho

@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "conferir se o circuito tem todas as mecânicas da Stella (a bateria e as outras)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798178440.6569974,
+   "r": "O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus"
+  },
   {
    "t": 1798177409.3713405,
    "r": "o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798160996.9189641,
    "r": "a voz e o ouvido são matérias da escola: o ciclo chama, a nota vai ao boletim (ouvir gente: 57 de 60; entonação em estudo); esboço dela escutando enviado, esperando o dono"
-  },
-  {
-   "t": 1798158815.7785485,
-   "r": "o circuito da Stella sem repetição: 45 caixas viraram 42, cada informação numa só; o que falta se monta sozinho"
   }
  ],
  "bateria": {
