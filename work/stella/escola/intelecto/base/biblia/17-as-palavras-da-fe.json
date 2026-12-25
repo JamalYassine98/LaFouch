@@ -1,0 +1,303 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "as palavras da fé, em palavras simples",
+ "livro": "AS PALAVRAS DA FÉ, EM PALAVRAS SIMPLES\nElas aparecem o tempo todo na Bíblia. Quem ensina troca a palavra difícil pela simples, e depois volta a ela.\n- GRAÇA: um presente que não se merece: Deus faz o bem a quem não pagou por isso.\n- MISERICÓRDIA: não receber o castigo que se merecia; ter pena de verdade e ajudar.\n- FÉ: confiar em Deus a ponto de se apoiar nele; não é só achar que ele existe.\n- PECADO: errar o alvo: o mal que se faz, ou o bem que se deixa de fazer, contra Deus e contra os outros.\n- ARREPENDIMENTO: mudar de ideia e de caminho: dar meia-volta. É mais do que sentir remorso. Era o que João Batista pedia.\n- PERDÃO: soltar a dívida: não cobrar mais o que a pessoa fez.\n- SALVAÇÃO: ser resgatado: do pecado, da morte e de viver longe de Deus.\n- REDENÇÃO: comprar de volta para dar liberdade, como se pagava para soltar um escravo.\n- JUSTIFICAÇÃO: ser declarado inocente por Deus, pela fé: como o juiz que diz \"nada consta\".\n- SANTIFICAÇÃO: ir ficando mais parecido com Jesus, dia após dia.\n- SANTO: separado para Deus. Não é ser perfeito: nas cartas, todo cristão é chamado assim.\n- RECONCILIAÇÃO: fazer as pazes: voltar a ser amigo de quem se tinha afastado.\n- ALIANÇA: um compromisso sério entre Deus e o povo, com promessa dos dois lados. É o que quer dizer testamento.\n- EVANGELHO: boa notícia: a de que Jesus veio, morreu e ressuscitou por nós.\n- MESSIAS: o Ungido, o escolhido que Israel esperava. Em grego se diz Cristo. Não é sobrenome de Jesus.\n- REINO DE DEUS: Deus reinando: onde a vontade dele é feita. Já começou com Jesus e ainda não está completo. Quase toda parábola fala dele.\n- EXPIAÇÃO: cobrir ou apagar a culpa por meio de um sacrifício.\n- SACRIFÍCIO: algo de valor entregue a Deus; no Antigo, animais; no Novo, Jesus, uma vez por todas.\n- RESSURREIÇÃO: voltar a viver para nunca mais morrer. Lázaro voltou, mas morreu de novo; Jesus não.\n- BATISMO: mergulhar ou molhar com água, sinal de uma vida nova.\n- CEIA DO SENHOR: o pão e o cálice, para lembrar a morte de Jesus até que ele volte.\n- APÓSTOLO: enviado. Os doze que Jesus escolheu para mandar; e também Paulo.\n- DISCÍPULO: aluno: quem anda junto com o mestre para aprender a viver como ele.\n- PROFETA: quem fala em nome de Deus. Não é adivinho.\n- GLÓRIA: o peso, o brilho e a honra de Deus: quem ele é, aparecendo.\n- BÊNÇÃO: o bem que se deseja ou se recebe de Deus. Como a dos sacerdotes: o SENHOR te guarde.\n- JEJUM: ficar sem comer por um tempo para buscar a Deus. Quem tem doença ou sofre com a comida não precisa e não deve fazer.\n- TENTAÇÃO: o convite para fazer o mal. Ser tentado não é pecar.\n- IDOLATRIA: pôr qualquer coisa no lugar de Deus: uma estátua, o dinheiro, o poder.\n- AMÉM: assim seja; é verdade.\n- ALELUIA: louvai ao SENHOR, em hebraico.\n- GENTIO: quem não é do povo judeu; as outras nações.\nCOMO NÃO ERRAR: graça é receber o que não se merece; misericórdia é não receber o castigo que se merecia. Justificação é de uma vez; santificação é aos poucos.",
+ "pedido": "Que palavra da fé é esta?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"palavra\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "palavra",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "palavra": {
+    "type": "string",
+    "enum": [
+     "graça",
+     "misericórdia",
+     "fé",
+     "pecado",
+     "arrependimento",
+     "perdão",
+     "salvação",
+     "redenção",
+     "justificação",
+     "santificação",
+     "santo",
+     "reconciliação",
+     "aliança",
+     "evangelho",
+     "Messias",
+     "reino de Deus",
+     "expiação",
+     "sacrifício",
+     "ressurreição",
+     "batismo",
+     "Ceia do Senhor",
+     "apóstolo",
+     "discípulo",
+     "profeta",
+     "glória",
+     "bênção",
+     "jejum",
+     "tentação",
+     "idolatria",
+     "amém",
+     "aleluia",
+     "gentio"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "É a certeza do que se espera, diz a carta aos Hebreus. Que palavra é?",
+   "gabarito": {
+    "palavra": "fé"
+   }
+  },
+  {
+   "frase": "João Batista pedia isto antes de batizar. O que é?",
+   "gabarito": {
+    "palavra": "arrependimento"
+   }
+  },
+  {
+   "frase": "A palavra hebraica que quer dizer \"louvai ao SENHOR\". Qual é?",
+   "gabarito": {
+    "palavra": "aleluia"
+   }
+  },
+  {
+   "frase": "Voltar da morte para não morrer mais. Que palavra é?",
+   "gabarito": {
+    "palavra": "ressurreição"
+   }
+  },
+  {
+   "frase": "Quer dizer separado para Deus. Que palavra é?",
+   "gabarito": {
+    "palavra": "santo"
+   }
+  },
+  {
+   "frase": "Apagar a culpa por meio de um sacrifício. Que palavra é?",
+   "gabarito": {
+    "palavra": "expiação"
+   }
+  },
+  {
+   "frase": "O brilho e a honra de Deus quando ele se mostra. Que palavra é?",
+   "gabarito": {
+    "palavra": "glória"
+   }
+  },
+  {
+   "frase": "Jesus falava disto em quase todas as parábolas. O que é?",
+   "gabarito": {
+    "palavra": "reino de Deus"
+   }
+  },
+  {
+   "frase": "Como a Bíblia chama quem não era judeu?",
+   "gabarito": {
+    "palavra": "gentio"
+   }
+  },
+  {
+   "frase": "O convite para o mal; ser convidado ainda não é pecar. Que palavra é?",
+   "gabarito": {
+    "palavra": "tentação"
+   }
+  },
+  {
+   "frase": "A palavra que quer dizer \"enviado\". Qual é?",
+   "gabarito": {
+    "palavra": "apóstolo"
+   }
+  },
+  {
+   "frase": "\"Nada consta\": é a palavra que Paulo usa para quem crê. Qual é?",
+   "gabarito": {
+    "palavra": "justificação"
+   }
+  },
+  {
+   "frase": "O escolhido que o povo de Israel esperava. Que palavra é?",
+   "gabarito": {
+    "palavra": "Messias"
+   }
+  },
+  {
+   "frase": "Se foi de graça e sem merecer, a Bíblia chama de quê?",
+   "gabarito": {
+    "palavra": "graça"
+   }
+  },
+  {
+   "frase": "Não cobrar mais a dívida de quem errou. Que palavra é?",
+   "gabarito": {
+    "palavra": "perdão"
+   }
+  },
+  {
+   "frase": "Fazer as pazes entre Deus e as pessoas. Que palavra é?",
+   "gabarito": {
+    "palavra": "reconciliação"
+   }
+  },
+  {
+   "frase": "Quando Deus, como juiz, declara a pessoa inocente. Que palavra é?",
+   "gabarito": {
+    "palavra": "justificação"
+   }
+  },
+  {
+   "frase": "Testamento quer dizer isto. O que é?",
+   "gabarito": {
+    "palavra": "aliança"
+   }
+  },
+  {
+   "frase": "A palavra que lembra \"errar o alvo\". Qual é?",
+   "gabarito": {
+    "palavra": "pecado"
+   }
+  },
+  {
+   "frase": "Pagar o preço para dar liberdade a um escravo. Que palavra vem daí?",
+   "gabarito": {
+    "palavra": "redenção"
+   }
+  },
+  {
+   "frase": "Pôr o dinheiro, ou uma estátua, no lugar de Deus. Que palavra é?",
+   "gabarito": {
+    "palavra": "idolatria"
+   }
+  },
+  {
+   "frase": "\"O SENHOR te abençoe e te guarde\" é uma. O que é?",
+   "gabarito": {
+    "palavra": "bênção"
+   }
+  },
+  {
+   "frase": "Dar meia-volta na vida, e não só sentir remorso. Que palavra é?",
+   "gabarito": {
+    "palavra": "arrependimento"
+   }
+  },
+  {
+   "frase": "Já começou e ainda não está completo: é onde a vontade de Deus é feita. O que é?",
+   "gabarito": {
+    "palavra": "reino de Deus"
+   }
+  },
+  {
+   "frase": "O sinal com água, de que uma vida nova começou. O que é?",
+   "gabarito": {
+    "palavra": "batismo"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O pão e o cálice em memória de Jesus. Como se chama?",
+   "gabarito": {
+    "palavra": "Ceia do Senhor"
+   }
+  },
+  {
+   "frase": "A palavra que quer dizer aluno, aquele que anda com o mestre. Qual é?",
+   "gabarito": {
+    "palavra": "discípulo"
+   }
+  },
+  {
+   "frase": "Confiar em Deus e se apoiar nele. Que palavra é?",
+   "gabarito": {
+    "palavra": "fé"
+   }
+  },
+  {
+   "frase": "A palavra que quer dizer \"assim seja\". Qual é?",
+   "gabarito": {
+    "palavra": "amém"
+   }
+  },
+  {
+   "frase": "A palavra grega que quer dizer boa notícia. Qual é?",
+   "gabarito": {
+    "palavra": "evangelho"
+   }
+  },
+  {
+   "frase": "Ser tirado do perigo do pecado e da morte. Que palavra é?",
+   "gabarito": {
+    "palavra": "salvação"
+   }
+  },
+  {
+   "frase": "Ficar um tempo sem comer para orar. Como se chama?",
+   "gabarito": {
+    "palavra": "jejum"
+   }
+  },
+  {
+   "frase": "O compromisso de Deus com Abraão e com o povo. Que palavra é?",
+   "gabarito": {
+    "palavra": "aliança"
+   }
+  },
+  {
+   "frase": "Quando alguém merecia o castigo e não o recebe, por compaixão. Que palavra é?",
+   "gabarito": {
+    "palavra": "misericórdia"
+   }
+  },
+  {
+   "frase": "Quem fala ao povo em nome de Deus. Como se chama?",
+   "gabarito": {
+    "palavra": "profeta"
+   }
+  },
+  {
+   "frase": "A palavra hebraica que em grego se diz Cristo. Qual é?",
+   "gabarito": {
+    "palavra": "Messias"
+   }
+  },
+  {
+   "frase": "Ir ficando parecido com Jesus, aos poucos, a vida toda. Que palavra é?",
+   "gabarito": {
+    "palavra": "santificação"
+   }
+  },
+  {
+   "frase": "O presente de Deus que ninguém pagou nem mereceu. Que palavra é?",
+   "gabarito": {
+    "palavra": "graça"
+   }
+  },
+  {
+   "frase": "No templo, um animal era entregue a Deus no altar. Como se chama isso?",
+   "gabarito": {
+    "palavra": "sacrifício"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 518,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
