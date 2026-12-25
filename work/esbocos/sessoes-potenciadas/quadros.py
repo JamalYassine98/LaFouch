@@ -1053,11 +1053,11 @@ VONTADE = dentro('♡ A VIDA DELA · o tempo livre', ['1', '2', ('3', 60), ('4',
   'caderno': (3, '5', OURO, '▤ O CADERNO DELA', ('130 estudos, 58 desenhos, 30 erros', 'revistos, 6 perguntas, 8 descansos'), 'central', {'onde': 'central/caderno.jsonl, 25/12'}),
   'cena': (4, '4', ROXO, 'A CÂMERA MUDA', ('para o que ela escreveu',), 'figura', {'fim': True, 'h': 66}),
   'conta': (4, '6', OURO, 'O SENHOR VOLTOU: ELA CONTA', ('pelo caderno, com as', 'palavras dela'), 'fonte', {'fim': True, 'onde': 'minha_vida'}),
-  'responder': (4, '7', CINZA, 'O SENHOR RESPONDER', ('as 6 perguntas esperam no caderno:', 'falta levá-las ao chat, e aprender'), 'clientes', {'falta': True, 'fim': True}),
+  'responder': (4, '7', OURO, '◉ O SENHOR RESPONDE NO CHAT', ('a pergunta chega lá, o celular avisa,', 'e ela anota a sua resposta'), 'desejo', {'fim': True, 'onde': 'livre.chama · livre.ouviu'}),
   'aula': (4, '8', OURO, 'QUER UMA AULA NOVA', ('ela escreve o rascunho,', 'e o senhor aprova'), 'escola', {'fim': True}),
  }, [
   ('algo', 'livre', '', SIM), ('livre', 'depois', 'não', SIM), ('livre', 'olha', 'sim', SIM), ('olha', 'quer', '', SIM), ('cerca', 'quer', '', SIM), ('quer', 'estudar', '', SIM), ('quer', 'rever', '', SIM), ('quer', 'reler', '', SIM), ('quer', 'desenhar', '', SIM), ('quer', 'perguntar', '', SIM), ('quer', 'pedir', '', SIM), ('quer', 'descansar', '', SIM),
-  ('estudar', 'caderno', '', SIM), ('rever', 'caderno', '', SIM), ('reler', 'caderno', '', SIM), ('desenhar', 'caderno', '', SIM), ('perguntar', 'caderno', '', SIM), ('pedir', 'caderno', '', SIM), ('caderno', 'livre', 'terminou: escolhe de novo', SIM), ('caderno', 'cena', '', SIM), ('caderno', 'conta', '', SIM), ('perguntar', 'responder', '', FALTA), ('pedir', 'aula', '', SIM),
+  ('estudar', 'caderno', '', SIM), ('rever', 'caderno', '', SIM), ('reler', 'caderno', '', SIM), ('desenhar', 'caderno', '', SIM), ('perguntar', 'caderno', '', SIM), ('pedir', 'caderno', '', SIM), ('caderno', 'livre', 'terminou: escolhe de novo', SIM), ('caderno', 'cena', '', SIM), ('caderno', 'conta', '', SIM), ('perguntar', 'responder', '', SIM), ('pedir', 'aula', '', SIM),
  ])
 
 SABE = dentro('▤ O QUE ELA SABE · os números, no caminho da frase', ['1', '2', '3', '4', '5', '6'], {
@@ -1319,7 +1319,7 @@ PORTA = dentro('A CONFERÊNCIA · o que o Argus olha antes do selo', ['1', '2', 
  ])
 QUADROS.update(estudio=ESTUDIO, porta=PORTA)
 
-DESEJO = dentro('♡ O DESEJO · a vontade que fica', ['1', '2', '3', '4'], {
+DESEJO = dentro('♡ O DESEJO · a vontade que fica', ['1', '2', '3', '4', '5'], {
   'caderno': (0, '1', OURO, '▤ O CADERNO DELA', ('o que estudou, desenhou,', 'errou e conversou'), 'vontade', {'comeco': True, 'onde': 'central/caderno.jsonl'}),
   'quer': (1, '1', ROXO, 'ELA QUER UMA COISA', ('que ainda não tem, ou não pode:', 'sem motor, e sem ninguém perguntar'), 'intelecto', {'onde': 'maior.quer · livre.PODE: pedir'}),
   'escreve': (2, '1', OURO, 'ESCREVE O PEDIDO', ('uma coisa só, em uma frase,', 'e de onde veio a vontade'), '', {'onde': 'livre._pedido · maior.caderno'}),
@@ -1327,13 +1327,15 @@ DESEJO = dentro('♡ O DESEJO · a vontade que fica', ['1', '2', '3', '4'], {
   'ainda': (1, '2', ROXO, 'ainda quer?', ('ela decide, e diz por quê',), '', dict(SE, w=250, onde='a aula do tempo livre, regra 8')),
   'risca': (0, '2', CINZA, 'RISCA DO CADERNO', ('vontade também passa:', 'e aí ela pode pedir outra coisa'), '', {'fim': True, 'onde': 'livre.PODE: riscar'}),
   'muda': (1, '3', ROXO, 'O DESEJO MUDA O QUE ELA FAZ', ('quer um livro sobre as nuvens:', 'desenha as nuvens enquanto espera'), '', {'onde': 'a aula do tempo livre, regra 8'}),
-  'senhor': (2, '3', OURO, '◉ ELA PEDE NO CHAT', ('e o senhor responde ali mesmo:', 'sim, ainda não, ou não'), 'conversa', {'falta': True, 'onde': 'hoje ela só fala no chat quando o senhor fala primeiro'}),
-  'constroi': (2, '4', CIANO, 'A COISA É FEITA', ('no quarto dela, no mesmo estilo,', 'com o senhor vendo antes'), 'figura', {'falta': True}),
-  'lista': (1, '4', VERDE, 'ENTRA NA LISTA', ('agora ela pode escolher', 'aquilo sozinha'), 'vontade', {'falta': True, 'onde': 'livre.PODE'}),
-  'usa': (0, '4', ROXO, 'ELA USA, E CONTA', ('brinca, desenha o que fez', 'e escreve no caderno'), '', {'falta': True}),
+  'senhor': (2, '3', OURO, '◉ ELA PEDE NO CHAT', ('com as palavras dela, uma vez só:', 'o celular avisa, com o app fechado'), 'conversa', {'onde': 'livre.chama · ponte_stella.chama · avisarChamada'}),
+  'responde': (2, '4', ROXO, 'o senhor deixou?', ('ela lê a sua resposta',), '', dict(SE, w=260, onde='livre.ouviu · escola: A resposta do dono')),
+  'anota': (1, '4', OURO, 'ELA ANOTA A RESPOSTA', ('sim, ainda não, ou não:', 'fica escrito no caderno'), '', {'fim': True, 'onde': 'livre.ouviu · maior.caderno'}),
+  'constroi': (2, '5', CIANO, 'A COISA É FEITA', ('no quarto dela, no mesmo estilo,', 'com o senhor vendo antes'), 'figura', {'falta': True}),
+  'lista': (1, '5', VERDE, 'ENTRA NA LISTA', ('agora ela pode escolher', 'aquilo sozinha'), 'vontade', {'falta': True, 'onde': 'livre.PODE'}),
+  'usa': (0, '5', ROXO, 'ELA USA, E CONTA', ('brinca, desenha o que fez', 'e escreve no caderno'), '', {'falta': True}),
  }, [
   ('caderno', 'quer', '', SIM), ('quer', 'escreve', '', SIM), ('escreve', 'fica', '', SIM), ('fica', 'ainda', '', SIM), ('ainda', 'risca', 'não', SIM), ('ainda', 'muda', 'sim', SIM), ('muda', 'caderno', 'e fica escrito', SIM),
-  ('fica', 'senhor', '', FALTA), ('senhor', 'fica', 'ainda não', FALTA), ('senhor', 'constroi', 'sim', FALTA), ('constroi', 'lista', '', FALTA), ('lista', 'usa', '', FALTA), ('usa', 'caderno', '', FALTA),
+  ('fica', 'senhor', '', SIM), ('senhor', 'responde', '', SIM), ('responde', 'fica', 'ainda não', SIM), ('responde', 'anota', '', SIM), ('responde', 'constroi', 'sim', FALTA), ('constroi', 'lista', '', FALTA), ('lista', 'usa', '', FALTA), ('usa', 'caderno', '', FALTA),
  ])
 QUADROS.update(desejo=DESEJO)
 
