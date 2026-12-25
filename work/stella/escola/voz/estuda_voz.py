@@ -137,7 +137,7 @@ def entonacao(lg):
         if certas / j >= CERTEZA: corte, responde = p, j
     ativo = responde >= RESPONDE * len(O); print('%s: com certeza ≥ %.2f ela responde %d de %d e acerta 99%% → %s' % (lg, corte or 1, responde, len(O), 'vale no estúdio' if ativo else 'ainda não vale no estúdio'), flush=True)
     if est.get('nota') is None or ok >= est['nota']:   # a trava: não cai
-        pickle.dump({'ouvido': pe.nova(pe.DOIS).fit(np.vstack([X[s], EX]), np.concatenate([eg.Y[s], EY])), 'corte': corte, 'ativo': bool(ativo), 'tipos': list(eg.TIPOS)}, open(_daqui('entonacao-%s.pkl' % lg), 'wb')); est.update(nota=ok, de=n, ativo=bool(ativo), responde=responde)
+        pickle.dump({'ouvido': pe.nova(pe.DOIS).fit(np.vstack([X[s], EX]), np.concatenate([eg.Y[s], EY])), 'corte': corte, 'ativo': bool(ativo), 'tipos': list(eg.TIPOS)}, open(_daqui('entonacao-%s.pkl' % lg), 'wb')); est.update(nota=int(ok), de=int(n), ativo=bool(ativo), responde=responde)
     else: print('%s: a nota cairia (%d → %d): fica o que ela já sabia' % (lg, est['nota'], ok), flush=True)
     _guarda('entonacao-%s.json' % lg, est)
     texto = lambda i: re.sub(r'\s+', ' ', eg.D[i].split(' · "')[-1].rstrip('"')); corte_ = corte or 1.01

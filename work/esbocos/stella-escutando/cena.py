@@ -1,8 +1,12 @@
 # A CENA DELA ESCUTANDO, em movimento leve, para o ESBOÇO (24/12): parte da pintura do Flow (cena-escutando.jpg). Os três arcos pintados saem e o som anda da
 # caixinha até o fone; a luz do fone responde; as seis luzes do aro e as estrelas piscam de leve; ela respira. O vídeo de verdade, se aprovado, sai do Flow.
-import cv2, numpy as np, subprocess, math
-A = cv2.imread('cena-escutando.jpg'); m = np.zeros(A.shape[:2], np.uint8)
-z = (slice(960, 1085), slice(1238, 1322)); c = A[z].astype(int); luz = c.sum(2) - cv2.GaussianBlur(A[z], (0, 0), 14).astype(int).sum(2); m[z] = np.where(luz > 14, 255, 0); m = cv2.dilate(m, np.ones((7, 7), np.uint8)); A = cv2.inpaint(A, m, 7, cv2.INPAINT_TELEA)
+import cv2, numpy as np, subprocess, math, sys
+A = cv2.imread('cena-escutando.jpg')
+# os três arcos pintados saem: no lugar deles, o mesmo chão e a mesma borda da mesa de 88 px ao lado (a borda sobe 33 px nesse trecho)
+z, v = (slice(955, 1064), slice(1236, 1330)), (slice(922, 1031), slice(1324, 1418)); d = A[z].astype(np.float32) - A[v].astype(np.float32); b = lambda q, r: cv2.GaussianBlur(q, (0, 0), r)
+f = (d.sum(2) - b(d.sum(2), 7) > 16).astype(np.uint8); f[72:, :13] = 0; f[:14] = 0; f[:, 76:] = 0; f = cv2.dilate(f, np.ones((5, 5), np.uint8)).astype(np.float32); fora = 1 - cv2.dilate(f, np.ones((5, 5), np.uint8))[..., None]; luz = b(d * fora, 6) / (b(fora[..., 0], 6)[..., None] + 1e-3)
+f = b(f, .8)[..., None]; A[z] = np.clip(A[z] * (1 - f) + (A[v] + luz) * f, 0, 255).astype(np.uint8)   # com a luz daqui
+if '--ela' in sys.argv: cv2.imwrite('ela.png', cv2.resize(A[760:1440, 1150:1830], (1024, 1024), interpolation=cv2.INTER_LANCZOS4)); sys.exit()   # só ela, para a mão de desenhista (o quarto não é redesenhado)
 W, H, FPS, S = 960, 540, 24, 5; N = FPS * S; F = W / 2560; B = cv2.resize(A, (W * 2, H * 2), interpolation=cv2.INTER_AREA); k = F * 2; Y, X = np.mgrid[0:H * 2, 0:W * 2].astype(np.float32)
 g = cv2.cvtColor(B, cv2.COLOR_BGR2GRAY).astype(np.float32); ceu = np.zeros_like(g); ceu[int(10 * k):int(720 * k), int(2140 * k):int(2490 * k)] = 1
 est = np.clip((g - cv2.GaussianBlur(g, (0, 0), 6) - 25) / 60, 0, 1) * ceu; est = cv2.GaussianBlur(est, (0, 0), 1.2); fase = (np.floor(X / 40) * 1.7 + np.floor(Y / 40) * 2.9)
