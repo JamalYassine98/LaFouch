@@ -1,0 +1,418 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Os títulos achados (Toda Matéria e outros) tratam da mesma separação. A definição de suposição (algo que se poderia conferir, mas quem fala ainda não sabe) é a que esta aula usa. Fora da prova: a fala que só repete a opinião de outra pessoa.",
+ "aula": "fato, opinião e suposição",
+ "livro": "FATO, OPINIÃO E SUPOSIÇÃO\nQuando alguém diz uma frase, pergunte: isso se confere, isso é gosto, ou isso é palpite?\n- FATO: dá para conferir (vendo, contando, medindo, lendo um papel) e a pessoa conta como coisa sabida. \"A geladeira tem duas portas\": é só olhar. \"A parede mede três metros\": é só medir.\n- OPINIÃO: é o gosto ou o julgamento de quem fala. Bonito, feio, bom, ruim, caro, chato, melhor, deveria. Outra pessoa pode discordar, e nenhuma régua resolve. \"Este bairro é encantador\": para ela é; para outro, não.\n- SUPOSIÇÃO: é um palpite sobre uma coisa que tem resposta certa, mas que a pessoa ainda não sabe. \"O Tomás deve ter perdido o avião\": ou perdeu ou não perdeu; quem fala está adivinhando.\nO QUE OLHAR, NESTA ORDEM\n1. A frase julga (gosto, bom ou ruim, o que deveria ser)? É OPINIÃO. Pare aqui.\n2. Se não julga: a pessoa mostra que não tem certeza? Procure \"deve\", \"talvez\", \"pelo jeito\", \"provavelmente\", \"aposto\", \"quem sabe\", \"imagino\"; em espanhol, \"a lo mejor\", \"quizás\", \"debe ser\", \"supongo\", \"se me hace\". É SUPOSIÇÃO.\n3. Se não julga nem adivinha, só conta o que é ou o que aconteceu: é FATO.\nCOMO NÃO ERRAR\n- \"ACHO QUE\" e \"CREO QUE\" servem para duas coisas. Olhe o que vem DEPOIS. \"Acho que o tapete é feio\": feio é julgamento, opinião. \"Acho que o tapete é de lã\": lã se confere, é palpite, suposição.\n- \"SEGURO QUE\" em espanhol, e \"aposto que\", parecem certeza, mas são palpite.\n- \"DEVE\" de palpite é suposição (\"deve ter chovido\"). \"DEVERIA\" diz o que a pessoa acha certo: opinião.\n- \"CARO\" e \"PESADO DEMAIS\" são julgamento. O preço escrito e o peso na balança são fato. Comparar dois números medidos também é fato.\n- Fato não precisa ser importante nem bonito. Uma goteira é um fato.\nCASOS RESOLVIDOS\n\"Creo que ese sombrero le queda mal.\" Depois de \"creo que\" vem \"queda mal\", que é gosto. Opinião.\n\"Creo que ese sombrero es de paja.\" De palha ou não: isso se confere, e ela não tem certeza. Suposição.\n\"O chapéu custou sessenta mil, está na etiqueta.\" Número escrito, sem julgar. Fato.\n\"Sessenta mil é um roubo por um chapéu!\" Tem número, mas a frase julga o preço. Opinião.",
+ "pedido": "O que esta frase é: um fato, uma opinião ou uma suposição?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tipo_da_frase\": escreva UMA destas opções, igual está aqui: fato · opinião · suposição.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tipo_da_frase",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tipo_da_frase": {
+    "type": "string",
+    "enum": [
+     "fato",
+     "opinião",
+     "suposição"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A torneira da cozinha está pingando desde ontem.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "La camisa costó menos que el pantalón, según la boleta.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Seguro que el perro del vecino se comió el pan, porque no aparece.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "El termómetro marca treinta y ocho grados.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Talvez a encomenda chegue amanhã.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Mi hermano compró una bicicleta usada el sábado.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Quizás el correo entregó la carta en otra casa.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Para mim, a segunda temporada perdeu a graça.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Qué vestido tan lindo.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Probablemente el pastel lleva almendras.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "O ônibus passou às 7h12, eu olhei no relógio.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Pienso que es una falta de respeto llegar tarde.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Vai ver que ele esqueceu a senha.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Não vale a pena acordar cedo só para ver a feira.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Ninguém canta melhor que ela.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Ontem choveu na hora do almoço e molhou o tapete da entrada.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Esse sofá é horrível.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Por la cara que puso, no le habrán dado el puesto.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Sinceramente, esse perfume é enjoativo.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Tiene acento de otro lado; debe ser extranjero.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Me parece que la foto en blanco y negro es más elegante.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "No recibo está escrito o dia 14.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Quem sabe a chave ficou no carro.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "La vecina pintó su casa de verde.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Pelo barulho, o vizinho está mudando os móveis de lugar.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "A mala azul é mais pesada que a preta: pesei as duas.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Acho que o mercado já fechou.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Minha prima mora no quarto andar.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "La decoración quedó exagerada.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Leer en papel es mucho más agradable que leer en pantalla.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "El agua del termo se derramó sobre la mesa.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "O atendimento daquele restaurante deixa a desejar.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Vinte mil por um café é caro demais.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "La puerta del depósito está cerrada con llave, acabo de probar.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "A luz da sala está apagada, então provavelmente saíram.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Tendrían que prohibir la música alta en el bus.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Este cable mide dos metros.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Pelo jeito, a loja do lado trocou de dono.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Imagino que o Sérgio já saiba da mudança.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Acho o inverno muito mais gostoso que o verão.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Este pacote pesa três quilos na balança.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Supongo que van a venir en taxi.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Contei as cadeiras da sala: são catorze.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Aposto que tem mais de cem pessoas nessa fila.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Acho que vermelho não combina com essa parede.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "El autobús tiene cuarenta asientos.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Creo que el tren sale a las ocho, pero no miré el horario.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Se me hace que hoy no abren.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Ela não atendeu; deve estar dormindo.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "En la caja quedaron seis naranjas, las conté recién.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "El fútbol de antes era mejor que el de ahora.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "La sopa de mi abuela es la más rica del mundo.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "A farmácia da esquina fecha às nove da noite.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "La reunión empezó a las tres y terminó a las cuatro.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "O menino não sai do quarto e não faz barulho; deve ter quebrado alguma coisa.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "Los domingos son aburridos.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Ese actor no tiene ninguna gracia.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "Me parece que la señora de rojo es la directora.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  },
+  {
+   "frase": "A prefeitura deveria plantar mais árvores nesta rua.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "O gato derrubou o vaso, eu vi da janela.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "Creo que ese color es muy triste para un cuarto.",
+   "gabarito": {
+    "tipo_da_frase": "opinião"
+   }
+  },
+  {
+   "frase": "O filme durou duas horas e dez minutos.",
+   "gabarito": {
+    "tipo_da_frase": "fato"
+   }
+  },
+  {
+   "frase": "A lo mejor se quedó sin batería.",
+   "gabarito": {
+    "tipo_da_frase": "suposição"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 220
+}
