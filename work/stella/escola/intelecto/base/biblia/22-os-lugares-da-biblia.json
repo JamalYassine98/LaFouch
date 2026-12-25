@@ -1,0 +1,283 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "os lugares da Bíblia, e o que aconteceu em cada um",
+ "livro": "OS LUGARES DA BÍBLIA\n- ÉDEN: o jardim do começo.\n- UR: a cidade de onde Abraão saiu, na Mesopotâmia (hoje, Iraque).\n- EGITO: ali José governou, o povo foi escravo e Jesus se escondeu quando menino.\n- SINAI: o monte da Lei, também chamado Horebe.\n- JERICÓ: a cidade dos muros que caíram; ali moravam Zaqueu e Bartimeu.\n- BELÉM: a cidade de Rute, de Davi e onde Jesus nasceu.\n- JERUSALÉM: a cidade de Davi, do templo e da cruz.\n- MONTE CARMELO: onde Elias enfrentou os profetas de Baal.\n- NÍNIVE: capital da Assíria; Jonas pregou ali.\n- BABILÔNIA: para lá o povo foi levado; ali viveu Daniel.\n- SUSÃ: a capital da Pérsia onde Ester foi rainha.\n- NAZARÉ: onde Jesus cresceu.\n- RIO JORDÃO: o povo o atravessou a seco; Naamã se lavou nele; Jesus foi batizado nele.\n- CANÁ: onde a água virou vinho.\n- CAFARNAUM: à beira do lago; a cidade de Pedro, onde Jesus mais ensinou.\n- MAR DA GALILEIA: um lago; ali os discípulos pescavam e Jesus acalmou a tempestade.\n- SAMARIA: a região entre a Galileia e a Judeia; a mulher do poço era de lá.\n- BETÂNIA: perto de Jerusalém; a casa de Marta, Maria e Lázaro.\n- GETSÊMANI: o jardim de oliveiras onde Jesus orou antes de ser preso.\n- GÓLGOTA: o lugar da Caveira, onde o crucificaram.\n- EMAÚS: para onde iam os dois discípulos que não o reconheceram.\n- DAMASCO: na Síria; no caminho para lá, Saulo caiu.\n- ANTIOQUIA: na Síria; ali chamaram os discípulos de cristãos pela primeira vez.\n- FILIPOS: a primeira cidade da Europa em que Paulo ficou; Lídia e o carcereiro.\n- ATENAS: na Grécia; Paulo falou do Deus desconhecido.\n- CORINTO: porto grego rico; a igreja dividida.\n- ÉFESO: a cidade do templo de Diana (Ártemis), onde houve tumulto; Timóteo ficou ali.\n- ROMA: a capital do império; Paulo chegou preso.\n- MALTA: a ilha do naufrágio; a cobra não fez mal a Paulo.\n- PATMOS: a ilha onde João escreveu o Apocalipse.\nA TERRA: ao norte, a Galileia (Nazaré, Cafarnaum); no meio, Samaria; ao sul, a Judeia (Jerusalém, Belém).",
+ "pedido": "Que lugar da Bíblia é este?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"lugar\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "lugar",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "lugar": {
+    "type": "string",
+    "enum": [
+     "Éden",
+     "Ur",
+     "Egito",
+     "Sinai",
+     "Jericó",
+     "Belém",
+     "Jerusalém",
+     "Monte Carmelo",
+     "Nínive",
+     "Babilônia",
+     "Susã",
+     "Nazaré",
+     "rio Jordão",
+     "Caná",
+     "Cafarnaum",
+     "mar da Galileia",
+     "Samaria",
+     "Betânia",
+     "Getsêmani",
+     "Gólgota",
+     "Emaús",
+     "Damasco",
+     "Antioquia",
+     "Filipos",
+     "Atenas",
+     "Corinto",
+     "Éfeso",
+     "Roma",
+     "Malta",
+     "Patmos"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que monte Moisés recebeu os Dez Mandamentos?",
+   "gabarito": {
+    "lugar": "Sinai"
+   }
+  },
+  {
+   "frase": "Em que cidade Paulo falou do altar ao Deus desconhecido?",
+   "gabarito": {
+    "lugar": "Atenas"
+   }
+  },
+  {
+   "frase": "Em que cidade foi o casamento em que faltou vinho?",
+   "gabarito": {
+    "lugar": "Caná"
+   }
+  },
+  {
+   "frase": "Em que cidade morava Zaqueu?",
+   "gabarito": {
+    "lugar": "Jericó"
+   }
+  },
+  {
+   "frase": "Onde o povo de Israel foi escravo?",
+   "gabarito": {
+    "lugar": "Egito"
+   }
+  },
+  {
+   "frase": "Em que cidade Daniel viveu quase a vida toda?",
+   "gabarito": {
+    "lugar": "Babilônia"
+   }
+  },
+  {
+   "frase": "Como se chamava o lugar da Caveira?",
+   "gabarito": {
+    "lugar": "Gólgota"
+   }
+  },
+  {
+   "frase": "Em que cidade Jesus foi crucificado?",
+   "gabarito": {
+    "lugar": "Jerusalém"
+   }
+  },
+  {
+   "frase": "A que cidade Jonas não queria ir?",
+   "gabarito": {
+    "lugar": "Nínive"
+   }
+  },
+  {
+   "frase": "Em que cidade Paulo e Silas cantaram na prisão?",
+   "gabarito": {
+    "lugar": "Filipos"
+   }
+  },
+  {
+   "frase": "Em que cidade ficava o palácio de Ester?",
+   "gabarito": {
+    "lugar": "Susã"
+   }
+  },
+  {
+   "frase": "Em que cidade os muros caíram ao som das trombetas?",
+   "gabarito": {
+    "lugar": "Jericó"
+   }
+  },
+  {
+   "frase": "Em que cidade Jesus nasceu?",
+   "gabarito": {
+    "lugar": "Belém"
+   }
+  },
+  {
+   "frase": "De que região era a mulher do poço?",
+   "gabarito": {
+    "lugar": "Samaria"
+   }
+  },
+  {
+   "frase": "Para que povoado iam os dois discípulos tristes no domingo?",
+   "gabarito": {
+    "lugar": "Emaús"
+   }
+  },
+  {
+   "frase": "Em que rio Jesus foi batizado?",
+   "gabarito": {
+    "lugar": "rio Jordão"
+   }
+  },
+  {
+   "frase": "Em que jardim Jesus orou na noite em que foi preso?",
+   "gabarito": {
+    "lugar": "Getsêmani"
+   }
+  },
+  {
+   "frase": "Onde moravam Adão e Eva no princípio?",
+   "gabarito": {
+    "lugar": "Éden"
+   }
+  },
+  {
+   "frase": "Em que cidade os ourives fizeram um tumulto por causa da deusa Diana?",
+   "gabarito": {
+    "lugar": "Éfeso"
+   }
+  },
+  {
+   "frase": "Para onde José e Maria fugiram com o menino?",
+   "gabarito": {
+    "lugar": "Egito"
+   }
+  },
+  {
+   "frase": "A caminho de que cidade Saulo ouviu a voz de Jesus?",
+   "gabarito": {
+    "lugar": "Damasco"
+   }
+  },
+  {
+   "frase": "Onde Elias pediu fogo do céu diante dos profetas de Baal?",
+   "gabarito": {
+    "lugar": "Monte Carmelo"
+   }
+  },
+  {
+   "frase": "Em que cidade à beira do lago ficava a casa de Pedro?",
+   "gabarito": {
+    "lugar": "Cafarnaum"
+   }
+  },
+  {
+   "frase": "Em que cidade os discípulos foram chamados de cristãos pela primeira vez?",
+   "gabarito": {
+    "lugar": "Antioquia"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Onde Jesus cresceu e trabalhou até os trinta anos?",
+   "gabarito": {
+    "lugar": "Nazaré"
+   }
+  },
+  {
+   "frase": "Em que povoado moravam Marta, Maria e Lázaro?",
+   "gabarito": {
+    "lugar": "Betânia"
+   }
+  },
+  {
+   "frase": "De que cidade Abraão saiu?",
+   "gabarito": {
+    "lugar": "Ur"
+   }
+  },
+  {
+   "frase": "Em que rio Naamã mergulhou sete vezes?",
+   "gabarito": {
+    "lugar": "rio Jordão"
+   }
+  },
+  {
+   "frase": "Aonde Paulo chegou preso, depois do naufrágio?",
+   "gabarito": {
+    "lugar": "Roma"
+   }
+  },
+  {
+   "frase": "Para onde o povo foi levado quando Jerusalém caiu?",
+   "gabarito": {
+    "lugar": "Babilônia"
+   }
+  },
+  {
+   "frase": "Em que cidade ficava a igreja dividida em grupos, a quem Paulo escreveu duas cartas?",
+   "gabarito": {
+    "lugar": "Corinto"
+   }
+  },
+  {
+   "frase": "Em que cidade ficava o templo?",
+   "gabarito": {
+    "lugar": "Jerusalém"
+   }
+  },
+  {
+   "frase": "Em que ilha Paulo foi mordido por uma cobra e nada sofreu?",
+   "gabarito": {
+    "lugar": "Malta"
+   }
+  },
+  {
+   "frase": "Em que cidade nasceu o rei Davi?",
+   "gabarito": {
+    "lugar": "Belém"
+   }
+  },
+  {
+   "frase": "Onde Jesus acalmou a tempestade?",
+   "gabarito": {
+    "lugar": "mar da Galileia"
+   }
+  },
+  {
+   "frase": "Em que ilha João teve as visões do Apocalipse?",
+   "gabarito": {
+    "lugar": "Patmos"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 528,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
