@@ -1,0 +1,402 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "poesia e sabedoria: Jó, Salmos, Provérbios, Eclesiastes, Cantares",
+ "livro": "OS CINCO LIVROS DE POESIA E SABEDORIA\nAqui o ser humano fala com Deus e pensa na vida: a dor, a alegria, o amor, o tempo.\n- JÓ: um homem justo perde os filhos, os bens e a saúde. Três amigos dizem que ele deve ter pecado; ele pergunta a Deus por quê. Deus fala do meio do redemoinho, sem explicar a dor, e mostra quem Ele é. No fim, Jó é restaurado e os amigos são repreendidos. Nele está \"eu sei que meu Redentor vive\". Também nele: \"o SENHOR deu, e o SENHOR tomou\"; ele raspa as feridas com um caco; a esposa o manda amaldiçoar a Deus e morrer.\n- SALMOS: o livro de orações e cantos: são 150. Muitos são de Davi; outros, dos filhos de Corá, de Asafe, até de Moisés. Há louvor, choro, arrependimento, gratidão. O 23 é o do pastor; o 51, o do arrependimento; o 119 é o mais longo capítulo da Bíblia. Jesus os citava. Também nele: os cânticos de quem subia a Jerusalém; o grito que Jesus repetiu na cruz; a palavra de Deus como lâmpada para os pés; o último manda louvar tudo o que respira.\n- PROVÉRBIOS: conselhos curtos para viver bem: a língua, o trabalho, a preguiça, o dinheiro, os amigos, os filhos. A maior parte é de Salomão. \"O temor ao SENHOR é o princípio da sabedoria.\" Termina com o elogio da mulher de valor. São conselhos, e não promessas para todo caso. São trinta e um capítulos: dá para ler um por dia do mês. Também nele: confiar no SENHOR de coração inteiro; a resposta suave acalma; a soberba vem antes da queda.\n- ECLESIASTES: alguém que teve tudo pergunta para que serve. \"Tudo é fútil\", como vento que passa (outras traduções dizem vaidade). \"Para todas as coisas há um tempo determinado.\" Comer, beber e trabalhar com alegria é presente de Deus. No fim: teme a Deus e guarda os seus mandamentos. Quem fala é o Pregador, filho de Davi. Também nele: nada é novo; dois são melhores que um, e a corda de três fios não se quebra fácil; lembrar do Criador enquanto se é jovem.\n- CANTARES: também chamado Cântico dos Cânticos: um canto de amor entre um homem e uma mulher, com jardins, perfumes e saudade. \"O amor é forte como a morte.\" Muitos leem nele, também, o amor de Deus pelo seu povo. Também nele: o noivo e a noiva se elogiam; de noite ela sai pela cidade atrás do amado; a rosa de Sarom e o lírio; as raposinhas nas vinhas; ela é dele, e ele é dela.\nCOMO NÃO ERRAR: Provérbios dá conselho; Eclesiastes faz pergunta. Salmos fala COM Deus; Provérbios fala com a gente.",
+ "pedido": "De qual destes livros da Bíblia é isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"livro\": escreva UMA destas opções, igual está aqui: Jó · Salmos · Provérbios · Eclesiastes · Cantares.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "livro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "livro": {
+    "type": "string",
+    "enum": [
+     "Jó",
+     "Salmos",
+     "Provérbios",
+     "Eclesiastes",
+     "Cantares"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em que livro está um canto de amor entre um homem e uma mulher?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Em que livro está \"futilidade das futilidades! Tudo é fútil\", que outras traduções dizem vaidade?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"antes da queda vem a soberba de espírito\"?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Estou procurando tempo de nascer e tempo de morrer. Em que livro abro?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"o SENHOR deu, e o SENHOR tomou\"?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre conselhos sobre balança falsa e negócio honesto?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Em que livro está a sabedoria que chama pelas ruas?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os três amigos que acusam em vez de consolar?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"confia no SENHOR com todo o teu coração\"?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Em que livro está conselhos curtos sobre a língua, o trabalho e a preguiça?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Estou procurando as palavras de um pai ao filho sobre a sabedoria. Em que livro abro?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"tua palavra é lâmpada para os meus pés\"?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Em que livro está \"o SENHOR é meu pastor\"?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o noivo e a noiva que se elogiam?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre uma oração de Moisés em forma de canto?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Estou procurando os cânticos para subir a Jerusalém. Em que livro abro?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Estou procurando Deus falando do meio do redemoinho. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre as perguntas de Deus sobre a criação do mundo e os animais?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Em que livro está \"tudo o que respira louve o SENHOR\"?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre um homem que teve tudo e pergunta para que serve?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"a resposta suave desvia o furor\"?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Em que livro está \"nada há de novo abaixo do sol\"?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Estou procurando frases que se leem uma por dia, um capítulo para cada dia do mês. Em que livro abro?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Estou procurando cento e cinquenta cantos e orações. Em que livro abro?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Estou procurando o acusador que põe à prova um homem fiel. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a vida comparada com o vento que passa?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"para todas as coisas há um tempo determinado\"?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre o elogio da mulher de valor?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Em que livro está jardins, perfumes e saudade entre dois que se amam?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Estou procurando alguém que juntou riquezas e achou que era correr atrás do vento. Em que livro abro?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Estou procurando cantos de louvor, de choro e de gratidão, um depois do outro. Em que livro abro?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Em que livro está a formiga como exemplo para o preguiçoso?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Estou procurando o livro que muitos leem como figura do amor de Deus pelo povo. Em que livro abro?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a história de um homem da terra de Uz?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"o amor é forte como a morte\"?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"meu Deus, meu Deus, por que me desamparaste\", antes de Jesus dizer?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Em que livro está o homem justo que perdeu tudo?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Em que livro está \"lembra-te de teu Criador nos dias de tua juventude\"?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Estou procurando as frases sábias de Salomão, uma por linha. Em que livro abro?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre por que o justo sofre?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre as raposinhas que estragam as vinhas?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre as orações cantadas de Davi?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o temor do SENHOR como princípio do saber, em frases curtas?",
+   "gabarito": {
+    "livro": "Provérbios"
+   }
+  },
+  {
+   "frase": "Em que livro está \"eu sei que meu Redentor vive\"?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Em que livro está as feridas raspadas com um caco?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a noiva que procura o amado pela cidade, de noite?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"teme a Deus, e guarda os mandamentos dele\", como conclusão?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Em que livro está as muitas águas que não podem apagar o amor?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Estou procurando a rosa de Sarom e o lírio dos vales. Em que livro abro?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre a esposa que mandou o marido amaldiçoar Deus e morrer?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o cordão de três dobras?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre o capítulo mais longo da Bíblia?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre \"dois são melhores do que um\"?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Estou procurando um homem que recebe o dobro do que tinha perdido. Em que livro abro?",
+   "gabarito": {
+    "livro": "Jó"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre \"eu sou do meu amado, e meu amado é meu\"?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Estou procurando o livro também chamado Cântico dos Cânticos. Em que livro abro?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Onde eu leio sobre um poema de namorados dentro da Bíblia?",
+   "gabarito": {
+    "livro": "Cantares"
+   }
+  },
+  {
+   "frase": "Estou procurando as palavras do Pregador, filho de Davi. Em que livro abro?",
+   "gabarito": {
+    "livro": "Eclesiastes"
+   }
+  },
+  {
+   "frase": "Qual livro conta sobre os cantos dos filhos de Corá e de Asafe?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  },
+  {
+   "frase": "Em que livro está a oração de arrependimento de Davi, \"cria em mim um coração puro\"?",
+   "gabarito": {
+    "livro": "Salmos"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 506,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
