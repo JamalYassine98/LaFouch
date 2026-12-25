@@ -421,6 +421,7 @@
     var traz = function (m, x) {   // o que a fala de cada um traz além do texto: as etiquetas das frases no banco (o texto aparece JÁ, a voz chega depois), o versículo da Elia ({r: o endereço, t: o texto}) e a pergunta dela que continua no ar ({id, trecho})
       if (Array.isArray(x.falas) && x.falas.length) m.falas = x.falas;
       if (x.versiculo && x.versiculo.r && x.versiculo.t) m.versiculo = { r: String(x.versiculo.r).slice(0, 60), t: String(x.versiculo.t).slice(0, 2000), de: String(x.versiculo.de || '').slice(0, 40) };   // de = a tradução, quando não é a Bíblia Livre (a fala em espanhol)
+      if (x.biblia) elBiblia(x.biblia);   // ele pediu a ela os versículos noutra língua: a escolha fica guardada (S.elia.biblia) e vai em cada pedido (chatPede)
       if (x.el && x.el.id && elDeNovo(x.el.id, eu.texto)) m.el = { id: x.el.id, trecho: String(x.el.trecho || '').slice(0, 60) };
       return m;
     };
@@ -487,6 +488,7 @@
     // A CITAÇÃO CHEGA À STELLA (dono 14/12 09:12): a hora da fala dele que o dono arrastou para responder — o veredito vai a ELA, não à última
     if (com) f.dados.mapValue.fields.com = { stringValue: com };
     if (aula) { f.dados.mapValue.fields.aula = { stringValue: aula.id }; f.dados.mapValue.fields.trecho = { stringValue: aula.trecho }; }
+    if (S.elia && S.elia.biblia) f.dados.mapValue.fields.biblia = { stringValue: S.elia.biblia };   // a língua dos versículos que ele pediu à Elia
     if (cit && cit.de === (com || 'argus') && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(cit.em || '') && cit.em.length <= 30) f.dados.mapValue.fields.responde = { stringValue: cit.em };
     var tok = null, cam = 'stellaFotos/' + id + '.jpg';   // a foto mora com o nome do pedido: quem atende o pedido acha a foto dele
     return nvToken().then(function (tk) { tok = tk; return foto ? chatSobe(cam, foto.url, tk).then(function () { f.dados.mapValue.fields.foto = { stringValue: cam }; }) : null; }).then(function () { return stellaPede(id, f, tok); })
@@ -2103,7 +2105,7 @@
   // Quatro telas da família da Stella: a PÁGINA dela (elia) · a AULA (elaula: Ler · Entender · Conversar) · as AULAS do livro (ellivro) · O MEU CADERNO (elcad).
   // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
   // com cada endereço conferido. Vai junto com o app: abre sem internet e com o PC desligado.
-  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}], hora: a de chamar} — guardado e na cópia de segurança.
+  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}], hora: a de chamar, biblia: 'es' quando ele pediu os versículos em espanhol} — guardado e na cópia de segurança.
   var EL = { livro: null, erro: false, id: '', passo: 0, peca: 0, telas: [0], desde: '' };   // o livro e onde ele está na aula aberta (peca = a primeira à vista · telas = a primeira de cada tela · desde = a hora em que a abriu): só na memória
   var EL_TELA = { elia: elPagina, elaula: elAula, ellivro: elLista, elcad: elCaderno }, EL_PASSOS = ['Ler', 'Entender', 'Conversar'];
   var EL_ABERTO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>';   // o livro aberto (as telas vazias dela)
@@ -2117,6 +2119,9 @@
       .then(function (d) { EL.livro = d; elMarca(); }, function () { EL.erro = true; }).then(renderElia);
   }
   function elAulas() { return EL.livro.aulas; }
+  // A BÍBLIA EM ESPANHOL (dono 25/12 20:10): ele pede a ela, na conversa, e ela troca (o PC manda `biblia` com a fala); as aulas continuam em português, os versículos mudam
+  function elNaLingua(a) { return elS().biblia === 'es' && a.es || a; }   // de uma aula, o que é da Bíblia (hoje, versos, liga), na língua que ele escolheu
+  function elBiblia(l) { if (l === 'es') elS().biblia = l; else delete elS().biblia; saveSoon(); renderElia(); }
   function elDe(id) { return elAulas().filter(function (a) { return a.id === id; })[0]; }
   function elProxima() { return elAulas().filter(function (a) { return !elS().feitas[a.id]; })[0]; }   // a primeira que ele ainda não fez
   function elUltima() { var f = elS().feitas; return Object.keys(f).sort(function (a, b) { return f[a] < f[b] ? 1 : -1; })[0]; }   // a última que ele fez
@@ -2136,7 +2141,7 @@
   }
   function elPagina() {
     var a = elProxima(), u = elUltima(), v = a || elAulas()[elAulas().length - 1], hoje = u && cvDia(elS().feitas[u]) === cvDia();
-    return '<div class="elCb">' + EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p></div>' + elVers(v.hoje) +
+    return '<div class="elCb">' + EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p></div>' + elVers(elNaLingua(v).hoje) +
       '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
       '<div class="elPe">' + elBt(EL.livro.livro, 'capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'view', 'ellivro', Math.round(elOnde() / EL.livro.capitulos * 100)) +
       elBt('Caderno', elS().caderno.length ? elS().caderno.length + (elS().caderno.length > 1 ? ' respostas' : ' resposta') : 'em branco', 'view', 'elcad') + elBt('Me chamar', elS().hora ? 'às ' + elS().hora.replace(/^0/, '') : 'escolha a hora', 'elHora') + '</div>';
@@ -2155,7 +2160,7 @@
   function elLista() {
     var f = elS().feitas;
     return cdTopo(esc(EL.livro.livro), 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'msSub stLema') +
-      '<section class="nvLista">' + elAulas().map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(EL.livro.credito) + '</p>';
+      '<section class="nvLista">' + elAulas().map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(elNaLingua(EL.livro).credito) + '</p>';
   }
   function elCaderno() {   // a resposta mais nova em cima
     var N = elS().caderno.slice().reverse();
@@ -2172,16 +2177,16 @@
   }
   function elPartes(a) {   // cada assunto → o título e as peças dele, que não se cortam: as frases inteiras, ou uma palavra do dia com o que ela quer dizer
     var d = elDisse(a);
-    if (EL.passo === 2) return [['A pergunta', [esc(a.pergunta)]]].concat(d ? [['A sua resposta, guardada no caderno', [esc(d.r)]], ['Outro versículo que ajuda', [elVers(a.liga) + esc(a.depois || '')]]] : []);
+    if (EL.passo === 2) return [['A pergunta', [esc(a.pergunta)]]].concat(d ? [['A sua resposta, guardada no caderno', [esc(d.r)]], ['Outro versículo que ajuda', [elVers(elNaLingua(a).liga) + esc(a.depois || '')]]] : []);
     return a.explica.map(function (x) { return [esc(x[0]), x[1].split(/(?<=[.!?][”")]*)\s+(?=[“"(]?[A-ZÀ-Ý])/).map(esc)]; }).concat([[a.palavras.length > 1 ? 'As palavras do dia' : 'A palavra do dia', a.palavras.map(function (x) { return '<em>' + esc(x[0]) + '</em>: ' + esc(x[1]) + '.<br>'; })]]);
   }
   function elAula() {
-    var a = elAberta(), f = elS().feitas[a.id], n = EL.passo, lb = elLembra(a);
+    var a = elAberta(), f = elS().feitas[a.id], n = EL.passo, lb = elLembra(a), L = elNaLingua(a);
     return cdTopo(esc(elCap(a)), f ? 'Feita em ' + fd(f) : 'A aula de hoje · cerca de 5 minutos', 'msSub stLema') +
       '<div class="elPs">' + EL_PASSOS.map(function (p, i) { return '<button type="button"' + (i === n ? ' class="on" aria-current="step"' : i < n ? ' class="foi"' : '') + ' data-act="elPasso" data-id="' + i + '"><i></i>' + p + '</button>'; }).join('') + '</div>' +
-      (n ? elVers(a.hoje) + '<div class="elEx"><img src="' + FOTO.elia + '" alt=""><div>' + elPartes(a).map(function (x) { return '<p><b>' + x[0] + '</b><span>' + x[1].join(' </span><span>') + '</span></p>'; }).join('') + '</div></div>' :
-        '<div class="elCap">' + (lb ? '<p class="elOi">' + esc(lb) + '</p>' : '') + a.versos.map(function (v) {
-          return '<button type="button" data-act="elExplica" data-id="' + esc(EL.livro.livro + ' ' + v[0]) + '"><sup>' + v[0].split(':')[1] + '</sup>' + esc(v[1]) + '</button>'; }).join('') + '<span class="elVr">' + esc(a.trecho) + ' · Bíblia Livre</span></div>');
+      (n ? elVers(L.hoje) + '<div class="elEx"><img src="' + FOTO.elia + '" alt=""><div>' + elPartes(a).map(function (x) { return '<p><b>' + x[0] + '</b><span>' + x[1].join(' </span><span>') + '</span></p>'; }).join('') + '</div></div>' :
+        '<div class="elCap">' + (lb ? '<p class="elOi">' + esc(lb) + '</p>' : '') + L.versos.map(function (v) {
+          return '<button type="button" data-act="elExplica" data-id="' + esc(EL.livro.livro + ' ' + v[0]) + '"><sup>' + v[0].split(':')[1] + '</sup>' + esc(v[1]) + '</button>'; }).join('') + '<span class="elVr">' + esc(a.trecho + ' · ' + (L.hoje.de || 'Bíblia Livre')) + '</span></div>');
   }
   function renderElia() {
     elBarra(); if (!elNaTela()) return;
@@ -3875,9 +3880,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 797;
+  var APP_BUILD = 798;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.87.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.87.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

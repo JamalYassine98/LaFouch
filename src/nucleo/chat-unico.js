@@ -365,6 +365,7 @@
     var traz = function (m, x) {   // o que a fala de cada um traz além do texto: as etiquetas das frases no banco (o texto aparece JÁ, a voz chega depois), o versículo da Elia ({r: o endereço, t: o texto}) e a pergunta dela que continua no ar ({id, trecho})
       if (Array.isArray(x.falas) && x.falas.length) m.falas = x.falas;
       if (x.versiculo && x.versiculo.r && x.versiculo.t) m.versiculo = { r: String(x.versiculo.r).slice(0, 60), t: String(x.versiculo.t).slice(0, 2000), de: String(x.versiculo.de || '').slice(0, 40) };   // de = a tradução, quando não é a Bíblia Livre (a fala em espanhol)
+      if (x.biblia) elBiblia(x.biblia);   // ele pediu a ela os versículos noutra língua: a escolha fica guardada (S.elia.biblia) e vai em cada pedido (chatPede)
       if (x.el && x.el.id && elDeNovo(x.el.id, eu.texto)) m.el = { id: x.el.id, trecho: String(x.el.trecho || '').slice(0, 60) };
       return m;
     };
@@ -431,6 +432,7 @@
     // A CITAÇÃO CHEGA À STELLA (dono 14/12 09:12): a hora da fala dele que o dono arrastou para responder — o veredito vai a ELA, não à última
     if (com) f.dados.mapValue.fields.com = { stringValue: com };
     if (aula) { f.dados.mapValue.fields.aula = { stringValue: aula.id }; f.dados.mapValue.fields.trecho = { stringValue: aula.trecho }; }
+    if (S.elia && S.elia.biblia) f.dados.mapValue.fields.biblia = { stringValue: S.elia.biblia };   // a língua dos versículos que ele pediu à Elia
     if (cit && cit.de === (com || 'argus') && /^\d{4}-\d{2}-\d{2}T[\d:.]+Z$/.test(cit.em || '') && cit.em.length <= 30) f.dados.mapValue.fields.responde = { stringValue: cit.em };
     var tok = null, cam = 'stellaFotos/' + id + '.jpg';   // a foto mora com o nome do pedido: quem atende o pedido acha a foto dele
     return nvToken().then(function (tk) { tok = tk; return foto ? chatSobe(cam, foto.url, tk).then(function () { f.dados.mapValue.fields.foto = { stringValue: cam }; }) : null; }).then(function () { return stellaPede(id, f, tok); })
