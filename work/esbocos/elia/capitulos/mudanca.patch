@@ -1,0 +1,37 @@
+--- a/src/familias/elia.js
++++ b/src/familias/elia.js
+@@ -51,10 +51,12 @@
+     k = JSON.stringify(v); if (k === E.foi) return;
+     nvApi('PATCH', 'stellaHora/elia', vBody(v)).then(function () { E.foi = k; saveSoon(); }, function () { if (diz) lfToast('Salvo. O aviso é marcado quando houver internet', 'atencao'); });
+   }
+-  function elLista() {
+-    var f = elS().feitas;
+-    return cdTopo(esc(EL.livro.livro), 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'msSub stLema') +
+-      '<section class="nvLista">' + elAulas().map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(EL.livro.credito) + '</p>';
++  function elLista() {   // as aulas do livro, um capítulo de cada vez: os números com o quanto já foi, e embaixo as aulas do capítulo tocado (abre no de agora)
++    var f = elS().feitas, T = elAulas(), n = EL.cap || elOnde(), C = [], q = T.filter(function (a) { return f[a.id]; }).length;
++    T.forEach(function (a) { var c = +elCap(a).split(' ').pop(); (C[c] = C[c] || []).push(a); });
++    return cdTopo(esc(EL.livro.livro), (q ? q + ' de ' : '') + T.length + ' aulas' + (q ? ' feitas' : ''), 'msSub stLema') +
++      '<div class="elCs">' + C.map(function (L, c) { return '<button type="button" data-act="elCapitulo" data-id="' + c + '"' + (c === n ? ' class="on" aria-current="true"' : '') + ' aria-label="Capítulo ' + c + '">' + c + '<span class="elBar"><i style="width:' + L.filter(function (a) { return f[a.id]; }).length / L.length * 100 + '%"></i></span></button>'; }).join('') + '</div>' +
++      '<div class="cdMat"><h3>Capítulo ' + n + '</h3></div><section class="nvLista cdLug">' + C[n].slice().sort(function (a, b) { return a.id.split('-')[2] - b.id.split('-')[2]; }).map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(EL.livro.credito) + '</p>';
+   }
+   function elCaderno() {   // a resposta mais nova em cima
+     var N = elS().caderno.slice().reverse();
+@@ -163,6 +165,7 @@
+         if (antes) c.querySelector('.elLk').onclick = function () { poe(''); };
+       } });
+     };
++    ACT.elCapitulo = function (c) { EL.cap = +c; renderElia(); };
+     ACT.elAbre = function (id) { EL.id = id; EL.passo = EL.peca = 0; EL.desde = new Date().toISOString(); setView('elaula'); };
+     ACT.elPasso = function (i) { elVai(+i); };
+     ACT.elAvanca = function () { elPassa(1); };
+--- a/www/style.css
++++ b/www/style.css
+@@ -3555,6 +3555,7 @@
+ .tvB .elV,.elEx .elV{margin:8px 0;padding-left:12px}.tvB .elVt,#v-elaula .elVt{font-size:18px;line-height:28px}   /* dentro do balão dela e na aula */
+ .elAc{display:flex;align-items:center;gap:8px;margin-top:16px}.elB{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;border:1px solid var(--ouro);background:none;color:var(--fg);font:inherit;font-size:14px;font-weight:600}.elB svg{fill:currentColor;color:var(--ouro)}.elLk{margin-left:auto;min-height:44px;padding:0;border:0;background:none;color:var(--mute);font:inherit;font-size:14px}.elB:active,.elLk:active,.elPe button:active,.elCap button:active,#elToca button:active{opacity:.6}
+ .elPe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;margin-top:auto;border-top:1px solid var(--line)}.elPe button{min-height:64px;padding:12px 0 8px;border:0;background:none;color:var(--fg);font:inherit;text-align:left}.elPe b{display:block;font-size:15px;line-height:20px;font-weight:500}.elPe small{display:block;margin-top:2px;font-size:12.5px;line-height:16px;color:var(--mute);white-space:nowrap}.elPe .elBar:empty{visibility:hidden}
++.elCs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;margin-top:8px}.elCs button{min-height:48px;padding:8px 0;border:0;background:none;color:var(--mute);font:inherit;font-size:17px;line-height:24px;font-variant-numeric:tabular-nums}.elCs .on{color:var(--fg);font-weight:700}.elCs button:active{opacity:.6}@media(min-width:600px){.elCs{grid-template-columns:repeat(8,minmax(0,1fr))}}
+ .elBar{display:block;height:3px;margin-top:8px;border-radius:2px;background:var(--line);overflow:hidden}.elBar i{display:block;height:100%;background:var(--ouro)}
+ .elPs{display:flex;gap:8px;margin:16px 0 10px}.elPs button{position:relative;flex:1;display:flex;align-items:flex-start;min-height:44px;padding:8px 0 0;border:0;border-top:3px solid var(--line);background:none;font:inherit;font-size:13px;color:var(--mute)}.elPs .foi{border-color:var(--ouro)}.elPs .on{color:var(--fg);font-weight:600}.elPs i{position:absolute;left:0;top:-3px;height:3px;background:var(--ouro);transition:width .28s var(--ease)}   /* a linha do passo em que ele está enche conforme as telas passam */
+ .elCap .elOi{margin:0 0 8px}.elCap .elVr{margin:16px 0 0}.elCap button{display:block;width:100%;padding:8px 0;border:0;background:none;font:400 19px/30px var(--display),Georgia,serif;color:var(--fg);text-align:left;text-wrap:pretty}.elCap sup{margin-right:8px;font-family:var(--sans,system-ui),sans-serif;font-size:12px;font-weight:600;line-height:1;vertical-align:6px;color:var(--ouro)}
