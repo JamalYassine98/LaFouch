@@ -1,0 +1,580 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra. O mapa foi conferido por programa: as palavras de cada linha contra o texto do capítulo. As perguntas são versículos tirados do próprio texto, então a resposta é certa por construção.",
+ "aula": "o mapa de Romanos, 1 e 2 Coríntios e Gálatas",
+ "livro": "O MAPA DA BÍBLIA: ROMANOS, 1 E 2 CORÍNTIOS E GÁLATAS\nO que há em cada capítulo, bem curto. Sirva-se dele para achar: leia a pergunta, procure a linha que fala daquilo e diga o capítulo. Depois se abre o capítulo e se lê o texto.\n\nROMANOS\n1. Não me envergonho do evangelho; o mundo trocou a glória de Deus por imagens.\n2. Tu que julgas fazes o mesmo; a lei escrita nos corações.\n3. Não há justo; todos pecaram; justificados pela fé, sem anular a Lei.\n4. Abraão creu, e isso lhe foi contado como justiça.\n5. Paz com Deus; Cristo morreu por nós; por um homem, Adão, entrou o pecado.\n6. Sepultados com ele no batismo; o salário do pecado é a morte.\n7. O bem que quero não faço: a luta por dentro.\n8. Nenhuma condenação; o Espírito; nada nos separa do amor de Deus.\n9. A tristeza por Israel; Jacó e Esaú; o oleiro e o barro.\n10. Confessar com a boca e crer no coração; a fé vem pelo ouvir.\n11. Deus não rejeitou o seu povo; os ramos enxertados na oliveira.\n12. Transformai-vos pela renovação da mente; os dons; vencer o mal com o bem.\n13. As autoridades; não dever nada, senão o amor.\n14. Quem come de tudo e quem come só vegetais: não julgar o irmão.\n15. Suportar os fracos; Paulo quer ir à Espanha.\n16. Saudações: Febe, Priscila e Áquila, e muitos outros.\n\n1 CORÍNTIOS\n1. As divisões: eu sou de Paulo, eu de Apolo; a palavra da cruz é loucura para o mundo.\n2. A sabedoria de Deus em mistério; o que o olho não viu.\n3. Bebês em Cristo; eu plantei, Apolo regou; o alicerce; sois templo.\n4. Servos de Cristo; loucos por causa dele; como um pai aos filhos.\n5. O pecado grave que a igreja tolerava; um pouco de fermento.\n6. Irmãos em processo contra irmãos; o corpo é templo do Espírito.\n7. Conselhos aos casados, solteiros e viúvas.\n8. A comida sacrificada aos ídolos; não fazer tropeçar o fraco.\n9. Os direitos do apóstolo; me fiz de tudo para todos; a corrida pelo prêmio.\n10. O exemplo dos pais no deserto; nenhuma tentação sem saída.\n11. A cabeça coberta; a ceia do Senhor.\n12. Os dons do Espírito; um corpo com muitos membros.\n13. O amor é paciente, é bondoso.\n14. Profetizar e falar em línguas; tudo com decência e ordem.\n15. A ressurreição: se Cristo não ressuscitou, é inútil a fé.\n16. A coleta para os santos; Timóteo; saudações.\n\n2 CORÍNTIOS\n1. O Deus de toda consolação; Paulo explica por que não foi.\n2. Perdoar e consolar quem entristeceu; o bom cheiro de Cristo.\n3. A carta escrita no coração; o véu de Moisés.\n4. O tesouro em vasos de barro.\n5. A casa eterna no céu; nova criação; a reconciliação.\n6. As aflições do ministério; não vos junteis em jugo desigual.\n7. A tristeza segundo Deus produz arrependimento; a chegada de Tito.\n8. As igrejas da Macedônia, pobres e generosas.\n9. Deus ama ao que dá com alegria.\n10. As armas não são carnais; quem se orgulhar, orgulhe-se no Senhor.\n11. Os falsos apóstolos; açoites, naufrágios e perigos.\n12. O terceiro céu; o espinho na carne; minha graça te basta.\n13. Examinai a vós mesmos; a graça, o amor e a comunhão.\n\nGÁLATAS\n1. Quem anunciar outro evangelho; Paulo conta como foi chamado.\n2. Paulo repreende Pedro; já não vivo eu, Cristo vive em mim.\n3. Ó insensatos gálatas; Abraão creu; a Lei como tutora; todos um em Cristo.\n4. De servos a filhos: Aba, Pai; Agar e Sara.\n5. A liberdade; as obras da carne e o fruto do Espírito.\n6. Levai as cargas uns dos outros; o que se semeia se colhe.",
+ "pedido": "Em que capítulo está isto?\nEm \"pista\": a linha do mapa que fala disto, bem curto.\nEm \"capitulo\": o livro e o número, como \"Romanos 4\".\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "Romanos 1",
+     "Romanos 2",
+     "Romanos 3",
+     "Romanos 4",
+     "Romanos 5",
+     "Romanos 6",
+     "Romanos 7",
+     "Romanos 8",
+     "Romanos 9",
+     "Romanos 10",
+     "Romanos 11",
+     "Romanos 12",
+     "Romanos 13",
+     "Romanos 14",
+     "Romanos 15",
+     "Romanos 16",
+     "1 Coríntios 1",
+     "1 Coríntios 2",
+     "1 Coríntios 3",
+     "1 Coríntios 4",
+     "1 Coríntios 5",
+     "1 Coríntios 6",
+     "1 Coríntios 7",
+     "1 Coríntios 8",
+     "1 Coríntios 9",
+     "1 Coríntios 10",
+     "1 Coríntios 11",
+     "1 Coríntios 12",
+     "1 Coríntios 13",
+     "1 Coríntios 14",
+     "1 Coríntios 15",
+     "1 Coríntios 16",
+     "2 Coríntios 1",
+     "2 Coríntios 2",
+     "2 Coríntios 3",
+     "2 Coríntios 4",
+     "2 Coríntios 5",
+     "2 Coríntios 6",
+     "2 Coríntios 7",
+     "2 Coríntios 8",
+     "2 Coríntios 9",
+     "2 Coríntios 10",
+     "2 Coríntios 11",
+     "2 Coríntios 12",
+     "2 Coríntios 13",
+     "Gálatas 1",
+     "Gálatas 2",
+     "Gálatas 3",
+     "Gálatas 4",
+     "Gálatas 5",
+     "Gálatas 6"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Não temos nós direito de trazer conosco uma mulher irmã, como também os demais apóstolos, e os irmãos do Senhor, e Cefas?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 9"
+   }
+  },
+  {
+   "frase": "\"Porque também o corpo não é um só membro, mas muitos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 12"
+   }
+  },
+  {
+   "frase": "\"Porque somos cooperadores de Deus; vós sois a plantação de Deus, o edifício de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 3"
+   }
+  },
+  {
+   "frase": "\"Porque vede isto mesmo, quanto empenho que vossa tristeza segundo Deus produziu em vós! E também defesa própria, indignação, temor, saudades, zelo, e desejo de justiça! Em tudo vos mostrastes estar puros quanto a este assunto.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 7"
+   }
+  },
+  {
+   "frase": "\"porque o salário do pecado é a morte, mas o dom gratuito de Deus é a vida eterna em Cristo Jesus nosso Senhor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 6"
+   }
+  },
+  {
+   "frase": "\"E quanto à coleta que se faz para os santos, fazei também como ordenei às igrejas da Galácia.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 16"
+   }
+  },
+  {
+   "frase": "\"nem altura, nem profundeza, nem qualquer outra criatura poderá nos separar do amor de Deus, que está em Cristo Jesus, nosso Senhor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 8"
+   }
+  },
+  {
+   "frase": "\"Porém temos este tesouro em vasos de barro, para que a excelência do poder seja de Deus, e não de nós.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 4"
+   }
+  },
+  {
+   "frase": "\"Porque se os mortos não ressuscitam, então Cristo também não ressuscitou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 15"
+   }
+  },
+  {
+   "frase": "\"E não vos conformeis com a presente era; mas transformai-vos pela renovação da vossa mentalidade, para que experimenteis qual seja a boa, agradável, e perfeita vontade de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 12"
+   }
+  },
+  {
+   "frase": "\"e trocaram a glória de Deus indestrutível por semelhança de imagem do ser humano destrutível, e de aves, de quadrúpedes, e de répteis.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 1"
+   }
+  },
+  {
+   "frase": "\"Vosso orgulho não é bom. Não sabeis que um pouco de fermento faz levedar toda a massa?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 5"
+   }
+  },
+  {
+   "frase": "\"As obras da carne são evidentes. São elas: adultério, pecado sexual, impureza, devassidão\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 5"
+   }
+  },
+  {
+   "frase": "\"Pois o que diz a Escritura? Abraão creu em Deus, e isso lhe foi imputado como justiça.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 4"
+   }
+  },
+  {
+   "frase": "\"Porque tais falsos apóstolos são trabalhadores fraudulentos, fingindo serem apóstolos de Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 11"
+   }
+  },
+  {
+   "frase": "\"Um crê que pode comer de tudo, e outro, que é fraco, come somente vegetais.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 14"
+   }
+  },
+  {
+   "frase": "\"Porque para Deus somos o bom cheiro de Cristo, nos que se salvam, e nos que se perdem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 2"
+   }
+  },
+  {
+   "frase": "\"Levai as cargas uns dos outros, e assim cumprireis a lei de Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 6"
+   }
+  },
+  {
+   "frase": "\"para demonstrar a sua justiça neste presente tempo, a fim de que ele seja justo, e justificador daquele que tem fé em Jesus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 3"
+   }
+  },
+  {
+   "frase": "\"Portanto, irmãos, desejai com zelo profetizar, e não impeçais o falar línguas estranhas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 14"
+   }
+  },
+  {
+   "frase": "\"Porque se alguém vir a ti, que tens este conhecimento, sentado à mesa no templo dos ídolos, não será a consciência do que é fraco induzida a comer das coisas sacrificadas aos ídolos?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 8"
+   }
+  },
+  {
+   "frase": "\"Nenhuma tentação vos veio, que não fosse humana; porém Deus é fiel; que não vos deixará tentar mais do que o que podeis, antes com a tentação também dará a saída, para que a possais suportar.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 10"
+   }
+  },
+  {
+   "frase": "\"Mas digo aos solteiros, e às viúvas que lhes é bom se permanecessem como eu estou.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 7"
+   }
+  },
+  {
+   "frase": "\"Vós sois nossa carta de recomendação, escrita em nossos corações, conhecida e lida por todos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 3"
+   }
+  },
+  {
+   "frase": "\"E para que eu não ficasse arrogante pela excelência das revelações, me foi dado um espinho na carne, que é um mensageiro de Satanás, para me atormentar, para que eu não ficasse arrogante.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 12"
+   }
+  },
+  {
+   "frase": "\"Também, irmãos, vos fazemos saber a graça de Deus dada às igrejas da Macedônia\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 8"
+   }
+  },
+  {
+   "frase": "\"Porque sabemos que, se nossa casa terrestre deste tabernáculo se desfizer, temos um edifício de Deus, uma casa não feita por mãos, mas eterna, nos céus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 5"
+   }
+  },
+  {
+   "frase": "\"Mas nós, que somos fortes, devemos suportar as fraquezas dos fracos, e não agradar a nós mesmos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 15"
+   }
+  },
+  {
+   "frase": "\"Saudai a Priscila e a Áquila, meus cooperadores em Cristo Jesus\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 16"
+   }
+  },
+  {
+   "frase": "\"Nós somos loucos por causa de Cristo, mas vós sábios em Cristo; nós fracos, mas vós fortes; vós ilustres, mas nós desonrados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 4"
+   }
+  },
+  {
+   "frase": "\"Porque a palavra da cruz é loucura para os que perecem; mas para os que se salvam é poder de Deus.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 1"
+   }
+  },
+  {
+   "frase": "\"Ó insensatos gálatas, quem vos iludiu para não obedecerdes à verdade? Diante dos vossos olhos Jesus Cristo foi retratado entre vós como crucificado!\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 3"
+   }
+  },
+  {
+   "frase": "\"como está escrito: “Amei Jacó, mas odiei Esaú”.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 9"
+   }
+  },
+  {
+   "frase": "\"E quando Pedro veio a Antioquia, estive contra ele face a face, pois ele devia ser repreendido\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 2"
+   }
+  },
+  {
+   "frase": "\"Mas o dom gratuito não é como a transgressão; porque, se pela transgressão de um, muitos morreram, muito mais a graça de Deus, e o dom pela graça de um homem, Jesus Cristo, têm sido abundantes sobre muitos.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 5"
+   }
+  },
+  {
+   "frase": "\"Examinai-vos a vós mesmos, se estais na fé; provai-vos a vós mesmos. Ou não conheceis a vós mesmos, que Jesus Cristo está em vós? A menos que vós estejais reprovados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 13"
+   }
+  },
+  {
+   "frase": "\"O amor é paciente, é bondoso; o amor não é invejoso; o amor não é orgulhoso, não é arrogante.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 13"
+   }
+  },
+  {
+   "frase": "\"Por isso, tu, que julgas, não tens desculpa; quem quer que sejas! Pois condenas a ti mesmo naquilo que julgas o outro, porque tu, que julgas, fazes as mesmas coisas.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 2"
+   }
+  },
+  {
+   "frase": "\"Tu, então, dirás: “Os ramos foram quebrados para que eu fosse enxertado.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 11"
+   }
+  },
+  {
+   "frase": "\"Porque as armas de nossa batalha não são carnais, mas sim poderosas em Deus, para destruirmos fortalezas\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 10"
+   }
+  },
+  {
+   "frase": "\"Ou não sabeis que vosso corpo é templo do Espírito Santo, o qual está em vós, o qual tendes de Deus, e que não sois de vós mesmos?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 6"
+   }
+  },
+  {
+   "frase": "\"E se faço o que não quero, consinto que a Lei é boa\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 7"
+   }
+  },
+  {
+   "frase": "\"Porém, ainda que nós mesmos, ou um anjo do céu vos anuncie outro evangelho além do que já vos anunciamos, maldito seja.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 1"
+   }
+  },
+  {
+   "frase": "\"Mas falamos a sabedoria de Deus, oculta em mistério, a qual Deus ordenou antes dos tempos para a nossa glória\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 2"
+   }
+  },
+  {
+   "frase": "\"Pois com o coração se crê para a justiça, e com a boca se confessa para a salvação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 10"
+   }
+  },
+  {
+   "frase": "\"Pois esta Agar é o monte Sinai, na Arábia, e corresponde à Jerusalém de agora, e é escravizada com os filhos dela.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: as aflições do ministério?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 6"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: não dever nada, senão o amor. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Romanos 13"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: Paulo explica por que não foi?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 1"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: não vos junteis em jugo desigual. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o tesouro em vasos de barro?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 4"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a coleta para os santos. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 16"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: nada nos separa do amor de Deus?",
+   "gabarito": {
+    "capitulo": "Romanos 8"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: o que se semeia se colhe. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Gálatas 6"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: o pecado grave que a igreja tolerava?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 5"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Porque se todos fossem um só membro, onde estaria o corpo?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 12"
+   }
+  },
+  {
+   "frase": "\"Eu plantei; Apolo regou; mas foi Deus quem deu o crescimento.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 3"
+   }
+  },
+  {
+   "frase": "\"Pois a tristeza segundo a vontade de Deus opera arrependimento para a salvação, de que ninguém se arrepende; mas a tristeza do mundo opera a morte.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 7"
+   }
+  },
+  {
+   "frase": "\"Por isso, estamos sepultados com ele pelo batismo na morte; para que, assim como Cristo ressuscitou dos mortos para a glória do Pai, assim também nós andemos em novidade de vida.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 6"
+   }
+  },
+  {
+   "frase": "\"Todos os irmãos vos saúdam. Saudai-vos uns as outros com beijo santo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 16"
+   }
+  },
+  {
+   "frase": "\"Portanto, agora, nenhuma condenação há para os que estão em Cristo Jesus, que não andam segundo a carne, mas sim segundo o Espírito.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 8"
+   }
+  },
+  {
+   "frase": "\"Mas de fato Cristo ressuscitou dos mortos, e foi feito as primícias dos que dormiram.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 15"
+   }
+  },
+  {
+   "frase": "\"Porque não me envergonho do Evangelho de Cristo, pois é o poder de Deus para a salvação de todo aquele que crê, primeiramente do judeu, e também do grego.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 1"
+   }
+  },
+  {
+   "frase": "\"Pois vós, irmãos, fostes chamados para a liberdade. Somente não useis a liberdade como oportunidade para a carne; em vez disso, servi-vos uns aos outros pelo amor.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 5"
+   }
+  },
+  {
+   "frase": "\"Por isso é pela fé, para que seja conforme a graça, a fim de que a promessa seja confirmada a todos os descendentes, não somente aos que são da Lei, mas também aos que são da fé de Abraão, que é Pai de todos nós\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 4"
+   }
+  },
+  {
+   "frase": "\"Muitas vezes em viagens, em perigos de rios, em perigos de assaltantes, em perigos dos da minha nação, em perigos dos gentios, em perigos na cidade, em perigos no deserto, em perigos no mar, em perigos entre falsos irmãos\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 11"
+   }
+  },
+  {
+   "frase": "\"Tu, porém, por que julgas o teu irmão? Ou tu também, por que desprezas o teu irmão? Pois todos nós seremos apresentados diante do tribunal de Cristo.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 14"
+   }
+  },
+  {
+   "frase": "\"De maneira que, ao invés disso, deveis lhe perdoar e consolar, para que ele não seja consumido pela excessiva tristeza.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 2"
+   }
+  },
+  {
+   "frase": "\"Então as línguas estranhas são por sinal, não para os que creem, mas para os que não creem; e a profecia não é para os que não creem, mas para os que creem.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 14"
+   }
+  },
+  {
+   "frase": "\"Portanto, quanto ao comer das coisas sacrificadas aos ídolos: sabemos que o ídolo nada é no mundo, e que não há qualquer outro Deus, a não ser um.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 8"
+   }
+  },
+  {
+   "frase": "\"Manifestando que sois a carta de Cristo, administrada por nós, e escrita, não com tinta, mas com o Espírito do Deus vivente; não em tábuas de pedra, mas em tábuas de carne do coração.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 3"
+   }
+  },
+  {
+   "frase": "\"Mas ele me disse: “Minha graça te basta, porque meu poder se aperfeiçoa na fraqueza”. Por isso, com muito prazer, eu me orgulharei nas minhas fraquezas, para que o poder de Cristo habite em mim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 12"
+   }
+  },
+  {
+   "frase": "\"Que em muita provação de aflição, a abundância de sua alegria, e sua profunda pobreza abundaram nas riquezas de sua generosidade.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 8"
+   }
+  },
+  {
+   "frase": "\"Pois já que, na sabedoria de Deus, o mundo não conheceu a Deus pela sabedoria, Deus se agradou de salvar os que creem por meio da loucura da pregação.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 1"
+   }
+  },
+  {
+   "frase": "\"Dessa maneira, a Lei foi nosso tutor em condução a Cristo, para que pela fé fossemos justificados.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 3"
+   }
+  },
+  {
+   "frase": "\"Ou não tem o oleiro poder sobre o barro, para da mesma massa fazer um vaso para honra, e outro para desonra?\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Romanos 9"
+   }
+  },
+  {
+   "frase": "\"Já estou crucificado com Cristo. Estou vivendo não mais eu, mas Cristo vive em mim; e vivo a minha vida na carne por meio da fé no Filho de Deus, que me amou, e entregou a si mesmo por mim.\" Em que capítulo está este versículo?",
+   "gabarito": {
+    "capitulo": "Gálatas 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: Abraão creu, e isso lhe foi contado como justiça. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "Romanos 4"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: ó insensatos gálatas?",
+   "gabarito": {
+    "capitulo": "Gálatas 3"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: conselhos aos casados, solteiros e viúvas. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 7"
+   }
+  },
+  {
+   "frase": "Onde está isto na Bíblia: a sabedoria de Deus em mistério?",
+   "gabarito": {
+    "capitulo": "1 Coríntios 2"
+   }
+  },
+  {
+   "frase": "Quero ler esta parte: a casa eterna no céu. Que capítulo abro?",
+   "gabarito": {
+    "capitulo": "2 Coríntios 5"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 550,
+ "_materia": "O mapa da Bíblia\n20\n"
+}
