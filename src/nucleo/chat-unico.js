@@ -105,7 +105,8 @@
     // a conversa é do DONO: o Enviar de lá não manda nada (senão um olho falaria com o Argus em nome dele sem ele ver) e ela não
     // acompanha pedido nenhum. Falar de verdade é só na tela dele (a vez) — e na visita a barra que se vê e se usa é a da casa.
     var rep = !!CANAL.comodo;
-    if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+    var nasce = !CHAT;
+    if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
@@ -127,7 +128,24 @@
       if (m.pedido && m.pensando) { m.pedidos = [m.pedido]; delete m.pedido; }   // o balão guardado até a v760 (um por fala) passa ao formato de agora, uma vez
       if (m.pensando && m.de !== 'dono') (m.pedidos || []).slice().forEach(function (id) { chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === id; })[0] || {}, id); });
     });
-    chatDesenha();
+    chatDesenha(); if (nasce) chatEntrada();
+  }
+  // ELA CHAMA (aprovado 25/12 04:22 — dono 04:15: "ela poderia simplesmente me pedir no chat não?"): a fala que alguém da mesa deixa para o dono sem ele ter
+  // perguntado (stellaEntrada, na nuvem; o assunto é o nome de quem fala: ponte_stella.chama) entra na conversa como qualquer outra. Quem diz que chegou é a
+  // notificação (97-push.js); fora isso o app olha UMA vez ao abrir, ao voltar à frente e quando a internet volta. S.chatEnt = a hora da última que entrou (sem ela, as de 7 dias)
+  var CHAT_ENT = null;
+  function chatEntrada() {
+    if (CANAL.comodo || !S.nuvem || !S.nuvem.rt) return Promise.resolve();
+    return CHAT_ENT = CHAT_ENT || syncQuery({ structuredQuery: { from: [{ collectionId: 'stellaEntrada' }], orderBy: [{ field: { fieldPath: 'quando' }, direction: 'ASCENDING' }], limit: 30,
+      where: { fieldFilter: { field: { fieldPath: 'quando' }, op: 'GREATER_THAN', value: { timestampValue: S.chatEnt || new Date(Date.now() - 6048e5).toISOString() } } } } }).then(function (R) {
+      var n = 0;
+      (R || []).forEach(function (r) {
+        var f = (r.document || {}).fields, de = f && f.assunto.stringValue; if (!f) return;
+        S.chatEnt = f.quando.timestampValue;
+        if (CHAT_VOZES.indexOf(de) >= 0) n = (S.chat = S.chat || []).push({ de: de, texto: f.texto.stringValue, em: S.chatEnt });
+      });
+      if (n) { saveSoon(); chatDesenha(); }
+    }).catch(function () {}).then(function () { CHAT_ENT = null; });
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
   // sessão) → do lugar dele (na Stella, desde 12/12 21:34: só quem fala cresce — a fala fica no cartão); com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
@@ -254,8 +272,8 @@
     if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') { saLePC(); saLe(); } }, caiu('sinal'));   // e a sala dos olhos: o que fazem, a rodada, o vídeo (as câmeras)
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
-  window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); chatEntrada(); } });
+  window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); chatEntrada(); });
   // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app. erro = acabou antes de começar (o texto do aviso).
   // id = o pedido desta fala (um dos que o balão `ele` espera).
   function chatOuveRobo(ele, eu, id, erro) {

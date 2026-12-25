@@ -88,6 +88,10 @@
         PN.createChannel(c);
       } catch (e) {}
     });
+    // quando a Stella chama o dono (25/12): o canal dela, com o som Suave, e o da noite, sem som nem vibração (quem escolhe é a nuvem: functions, avisarChamada)
+    [{ id: 'stella', name: 'Stella', importance: 4, vibration: true, sound: 'suave.mp3' }, { id: 'stella_noite', name: 'Stella, de noite', importance: 2, vibration: false }].forEach(function (c) {
+      try { PN.createChannel(Object.assign({ description: 'Quando ela chama o senhor', visibility: 1 }, c)); } catch (e) {}
+    });
   }
   function pushSalvar(tok) {
     tok = tok || PUSH.tok;
@@ -128,6 +132,7 @@
       // app aberto: só atualiza a lista de pedidos
       // (com o app aberto o Android não mostra o aviso do sistema: tocamos o som e mostramos um aviso aqui dentro)
       PN.addListener('pushNotificationReceived', function (n) {
+        if (((n && n.data) || {}).tipo === 'stella') return chatEntrada();   // ela chamou com o app aberto: a fala entra na conversa e o cartão da conversa a mostra
         if (window.__pedSync) window.__pedSync();
         try {
           var dd = (n && n.data) || {},
@@ -142,8 +147,9 @@
           }
         } catch (e) {}
       });
-      // toque no aviso: abre a aba Pedidos
-      PN.addListener('pushNotificationActionPerformed', function () {
+      // toque no aviso: a Stella chamou = abre o chat; os outros = a aba Pedidos
+      PN.addListener('pushNotificationActionPerformed', function (a) {
+        if (((a && a.notification && a.notification.data) || {}).tipo === 'stella') return chatEntrada().then(function () { if (CHAT) CHAT.abre(true); });
         if (window.__pedSync) window.__pedSync();
         setView('ped');
       });

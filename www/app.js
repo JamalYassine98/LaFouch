@@ -161,7 +161,8 @@
     // a conversa é do DONO: o Enviar de lá não manda nada (senão um olho falaria com o Argus em nome dele sem ele ver) e ela não
     // acompanha pedido nenhum. Falar de verdade é só na tela dele (a vez) — e na visita a barra que se vê e se usa é a da casa.
     var rep = !!CANAL.comodo;
-    if (!CHAT) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
+    var nasce = !CHAT;
+    if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: 'Chame pelo nome…', vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
       quem: chatQuem,
       rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
@@ -183,7 +184,24 @@
       if (m.pedido && m.pensando) { m.pedidos = [m.pedido]; delete m.pedido; }   // o balão guardado até a v760 (um por fala) passa ao formato de agora, uma vez
       if (m.pensando && m.de !== 'dono') (m.pedidos || []).slice().forEach(function (id) { chatOuveRobo(m, (S.chat || []).filter(function (x) { return x.de === 'dono' && x.pedido === id; })[0] || {}, id); });
     });
-    chatDesenha();
+    chatDesenha(); if (nasce) chatEntrada();
+  }
+  // ELA CHAMA (aprovado 25/12 04:22 — dono 04:15: "ela poderia simplesmente me pedir no chat não?"): a fala que alguém da mesa deixa para o dono sem ele ter
+  // perguntado (stellaEntrada, na nuvem; o assunto é o nome de quem fala: ponte_stella.chama) entra na conversa como qualquer outra. Quem diz que chegou é a
+  // notificação (97-push.js); fora isso o app olha UMA vez ao abrir, ao voltar à frente e quando a internet volta. S.chatEnt = a hora da última que entrou (sem ela, as de 7 dias)
+  var CHAT_ENT = null;
+  function chatEntrada() {
+    if (CANAL.comodo || !S.nuvem || !S.nuvem.rt) return Promise.resolve();
+    return CHAT_ENT = CHAT_ENT || syncQuery({ structuredQuery: { from: [{ collectionId: 'stellaEntrada' }], orderBy: [{ field: { fieldPath: 'quando' }, direction: 'ASCENDING' }], limit: 30,
+      where: { fieldFilter: { field: { fieldPath: 'quando' }, op: 'GREATER_THAN', value: { timestampValue: S.chatEnt || new Date(Date.now() - 6048e5).toISOString() } } } } }).then(function (R) {
+      var n = 0;
+      (R || []).forEach(function (r) {
+        var f = (r.document || {}).fields, de = f && f.assunto.stringValue; if (!f) return;
+        S.chatEnt = f.quando.timestampValue;
+        if (CHAT_VOZES.indexOf(de) >= 0) n = (S.chat = S.chat || []).push({ de: de, texto: f.texto.stringValue, em: S.chatEnt });
+      });
+      if (n) { saveSoon(); chatDesenha(); }
+    }).catch(function () {}).then(function () { CHAT_ENT = null; });
   }
   // A RESPOSTA SAI DE ONDE QUEM FALA ESTÁ (aprovado 08/12, item 5 — uma regra só): na tela (a Mesa: o robô; a Reunião: a câmera da
   // sessão) → do lugar dele (na Stella, desde 12/12 21:34: só quem fala cresce — a fala fica no cartão); com o ponteiro dele na tela → do ponteiro. UMA VEZ (o chat novo, aprovado 12/12 20:52 — dono 20:32: "toda vez
@@ -310,8 +328,8 @@
     if (!PED.sinal) PED.sinal = vivoAbre('conversas', function () { pedidoTodos(); if (typeof tvRonda === 'function') tvRonda(); if (typeof saLePC === 'function') { saLePC(); saLe(); } }, caiu('sinal'));   // e a sala dos olhos: o que fazem, a rodada, o vídeo (as câmeras)
     if (!PED.pres) PED.pres = vivoAbre('presenca/argus/pc', function (p) { var on = !!(p && p.on); if (on !== PED.pc) { PED.pc = on; pedidoTodos('conta'); } }, caiu('pres'));
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); } });
-  window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { pedidoVivo(); pedidoTodos(); chatEntrada(); } });
+  window.addEventListener('online', function () { pedidoVivo(); pedidoTodos(); chatEntrada(); });
   // A ESPERA DA RESPOSTA DE UM ROBÔ — um caminho só, ao enviar e ao reabrir o app. erro = acabou antes de começar (o texto do aviso).
   // id = o pedido desta fala (um dos que o balão `ele` espera).
   function chatOuveRobo(ele, eu, id, erro) {
@@ -2097,7 +2115,7 @@
     if (!st.pc) return 'dormindo';
     if (f) return r && stSaiu(st.estudo) && st.estudo.q.c ? r : c;
     var p = cdHoje(st);   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta; acabou a prova e ainda não quis nada = as estrelas
-    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
+    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', anotar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
   }
   function stPainel(st, cena) {
     var e = st.estudo, u = e && e.q;
@@ -2120,7 +2138,7 @@
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(cdMesa());
     } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(cdMesa());
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', anotar: 'Anotando a resposta do senhor', descansar: 'Descansando', desenhar: 'Desenhando', prova: 'Terminou a prova' }[p.faz] : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -2310,7 +2328,7 @@
   // marcada pelo que ela é, {x: a parte, k: a página dentro dela} ou {e: a prova, k: a pergunta}, nunca pelo número: o caderno cresce e a página fica (dono 24/12 12:03) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
   // .notas = [{n, v, d, aulas: [[nome, nota, dia]]}] (v null = ainda sem prova) · .material = {aulas: [{id, t, m: a matéria, estado: 'ler' | 'folha', de: 'stella' |
   // 'professor', n: as perguntas da prova}], frases: {cliente, dono}} · o texto de uma aula é uma página: pags['aula-' + id] = [{diz, regras: [{c: capítulo, x} | {t: a regra, x: o que diz}], prova}] · .aula = a que está aberta — tudo contado por work/stella/escola/aula_ao_vivo.conta_tela.
-  var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', pedir: 'Fez um pedido ao senhor', riscar: 'Riscou um pedido', descansar: 'Descansou', desenhar: 'Desenhou' };
+  var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', pedir: 'Fez um pedido ao senhor', riscar: 'Riscou um pedido', anotar: 'Anotou a resposta do senhor', descansar: 'Descansou', desenhar: 'Desenhou' };
   var CD_COR = { vermelho: '#cf4a3c', laranja: '#e08a3c', amarelo: '#eebf3f', verde: '#5da05a', azul: '#4d83bd', roxo: '#8a63b0', rosa: '#e08aa8', marrom: '#8d5b36', cinza: '#97938a', preto: '#3a3835' };   // os lápis de cor dela
   // UMA PÁGINA POR VEZ, SEMPRE INTEIRA (dono 22/12 00:32: "por que o caderno parece cortado? … parece cobrindo até o chat?"): o caderno acaba
   // acima da conversa; o texto comprido diminui a letra da página (cdCabe). O que ela ainda não escreveu já ocupa o seu lugar, escondido: a
@@ -3668,9 +3686,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 792;
+  var APP_BUILD = 793;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.86.96'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.86.97'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -29151,7 +29169,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // ===== Aba Ajustes: faixas, meta, contas e backup dos dados. =====
   // Gera o texto do backup (dados + fotos em miniatura).
   // dados que pertencem a ESTE aparelho e nunca viajam em cópia de segurança (a identidade de sincronização inclusa)
-  var SEM_BACKUP = ['pinHash', 'pinSalt', 'bioOn', 'lockMin', 'lockSens', 'nuvem', 'syncOn', 'aparelho', 'syncSnap', 'syncSeq', 'syncFeitos', 'syncOut', 'syncCur', 'resPend', 'resOrf', 'aparNome', 'syncCfgTs', 'syncPutTs', 'syncPend', 'atv', 'atvPp', 'fotosH', 'fotosV', 'fotosRest', 'nvHash', 'chat'];   // chat: a conversa com os robôs mora no aparelho (as respostas, na nuvem); a cópia da loja não a leva nem a desfaz
+  var SEM_BACKUP = ['pinHash', 'pinSalt', 'bioOn', 'lockMin', 'lockSens', 'nuvem', 'syncOn', 'aparelho', 'syncSnap', 'syncSeq', 'syncFeitos', 'syncOut', 'syncCur', 'resPend', 'resOrf', 'aparNome', 'syncCfgTs', 'syncPutTs', 'syncPend', 'atv', 'atvPp', 'fotosH', 'fotosV', 'fotosRest', 'nvHash', 'chat', 'chatEnt'];   // chat: a conversa com os robôs mora no aparelho (as respostas, na nuvem); a cópia da loja não a leva nem a desfaz
   function backupDados(semFotos) {
     var d = {};
     PERSIST.forEach(function (k) {
@@ -43527,6 +43545,10 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
         PN.createChannel(c);
       } catch (e) {}
     });
+    // quando a Stella chama o dono (25/12): o canal dela, com o som Suave, e o da noite, sem som nem vibração (quem escolhe é a nuvem: functions, avisarChamada)
+    [{ id: 'stella', name: 'Stella', importance: 4, vibration: true, sound: 'suave.mp3' }, { id: 'stella_noite', name: 'Stella, de noite', importance: 2, vibration: false }].forEach(function (c) {
+      try { PN.createChannel(Object.assign({ description: 'Quando ela chama o senhor', visibility: 1 }, c)); } catch (e) {}
+    });
   }
   function pushSalvar(tok) {
     tok = tok || PUSH.tok;
@@ -43567,6 +43589,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       // app aberto: só atualiza a lista de pedidos
       // (com o app aberto o Android não mostra o aviso do sistema: tocamos o som e mostramos um aviso aqui dentro)
       PN.addListener('pushNotificationReceived', function (n) {
+        if (((n && n.data) || {}).tipo === 'stella') return chatEntrada();   // ela chamou com o app aberto: a fala entra na conversa e o cartão da conversa a mostra
         if (window.__pedSync) window.__pedSync();
         try {
           var dd = (n && n.data) || {},
@@ -43581,8 +43604,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
           }
         } catch (e) {}
       });
-      // toque no aviso: abre a aba Pedidos
-      PN.addListener('pushNotificationActionPerformed', function () {
+      // toque no aviso: a Stella chamou = abre o chat; os outros = a aba Pedidos
+      PN.addListener('pushNotificationActionPerformed', function (a) {
+        if (((a && a.notification && a.notification.data) || {}).tipo === 'stella') return chatEntrada().then(function () { if (CHAT) CHAT.abre(true); });
         if (window.__pedSync) window.__pedSync();
         setView('ped');
       });
@@ -56084,6 +56108,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
       'chat',   // AS CONVERSAS (dono 14/12 15:17: "Quando reinicio o app as mensagens bugam"): a conversa com os robôs e as sessões volta inteira
                 // depois de o app reiniciar (até 14/12 ela morava só na memória: reiniciar apagava tudo e sobravam só as mensagens da mesa)
+      'chatEnt',   // a hora da última fala que entrou na conversa sem ele ter perguntado (chat-unico: chatEntrada)
       'reuChama'
     ];
   // Carrega o estado salvo.

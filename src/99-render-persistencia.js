@@ -432,6 +432,7 @@
       'tvMesa',   // a mesa aberta volta depois de o app reiniciar (dono 06/12 22:06)
       'chat',   // AS CONVERSAS (dono 14/12 15:17: "Quando reinicio o app as mensagens bugam"): a conversa com os robôs e as sessões volta inteira
                 // depois de o app reiniciar (até 14/12 ela morava só na memória: reiniciar apagava tudo e sobravam só as mensagens da mesa)
+      'chatEnt',   // a hora da última fala que entrou na conversa sem ele ter perguntado (chat-unico: chatEntrada)
       'reuChama'
     ];
   // Carrega o estado salvo.

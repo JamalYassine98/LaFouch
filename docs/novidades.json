@@ -1,7 +1,9 @@
 {
- "nome": "5.86.96",
+ "nome": "5.86.97",
  "notas": [
-  "O pedido da Stella agora fica no caderno: a cada tempo livre ela lê o que ainda quer antes de escolher o que fazer. Se a vontade passar, ela mesma risca, e a página diz por quê."
+  "A Stella pode chamar o senhor: quando ela escreve um pedido ou uma pergunta no caderno, a fala dela chega ao chat, e o celular avisa mesmo com o app fechado. Tocar no aviso abre a conversa.",
+  "Entre 22h e 8h, e no silêncio que o senhor escolheu nos Ajustes, o aviso dela chega sem som.",
+  "O pedido dela fica no caderno até o senhor responder. Se a vontade passar, ela mesma risca."
  ],
- "build": 792
+ "build": 793
 }
