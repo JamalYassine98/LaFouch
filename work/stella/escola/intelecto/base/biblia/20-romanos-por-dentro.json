@@ -1,0 +1,281 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "Romanos por dentro, capítulo por capítulo",
+ "livro": "ROMANOS POR DENTRO, CAPÍTULO POR CAPÍTULO\nPaulo escreve de Corinto, por volta do ano 57, aos cristãos de Roma, judeus e gente de outros povos, que se estranhavam. Quer explicar bem a fé e pedir apoio para ir à Espanha.\n- 1: Paulo se apresenta; o evangelho é o poder de Deus; o mundo que trocou Deus por ídolos.\n- 2: quem julga os outros faz igual; Deus não faz diferença entre as pessoas; a lei escrita no coração.\n- 3: todos pecaram; Deus declara justo quem crê, de graça; a fé não anula a Lei.\n- 4: Abraão foi aceito porque creu, antes da circuncisão e da Lei.\n- 5: paz com Deus; Cristo morreu quando ainda éramos pecadores; Adão trouxe a morte, Cristo trouxe a vida.\n- 6: morrer para o pecado e viver para Deus; o batismo; \"o salário do pecado é a morte\".\n- 7: a luta por dentro: não faço o bem que quero.\n- 8: a vida no Espírito; nada nos separa do amor de Deus.\n- 9: a tristeza de Paulo por Israel; Deus é livre; o oleiro e o barro.\n- 10: crer com o coração e confessar com a boca; a fé vem pelo ouvir.\n- 11: Deus não rejeitou Israel; a oliveira e os ramos enxertados.\n- 12: como viver: ser transformado pela mente nova; os dons; não se vingar; vencer o mal com o bem.\n- 13: as autoridades; pagar o que se deve; o amor cumpre a Lei.\n- 14: comida e dias: não julgar o irmão que pensa diferente.\n- 15: os fortes ajudam os fracos; Paulo quer passar por Roma e ir à Espanha.\n- 16: as saudações: Febe, Priscila e Áquila, muitos nomes.\nO FIO DA CARTA\n- 1 a 3: todos precisam de Deus. - 3 a 5: Deus aceita pela fé. - 6 a 8: a vida nova. - 9 a 11: e Israel? - 12 a 16: então, como viver.\nA PERGUNTA DO 3:31: se é pela fé, a Lei não vale mais? Paulo diz que vale, e prova no capítulo 4: a própria Lei conta que Abraão foi aceito porque creu.",
+ "pedido": "Em que capítulo de Romanos está isto?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"capitulo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3 · 4 · 5 · 6 · 7 · 8 · 9 · 10 · 11 · 12 · 13 · 14 · 15 · 16.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "capitulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "capitulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3",
+     "4",
+     "5",
+     "6",
+     "7",
+     "8",
+     "9",
+     "10",
+     "11",
+     "12",
+     "13",
+     "14",
+     "15",
+     "16"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Onde ele trata de quem come de tudo e de quem só come legumes?",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "Onde aparece o oleiro e o barro, em Romanos?",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: Deus não rejeitou Israel",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "Em que capítulo o batismo é como morrer e viver de novo?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: as saudações: Febe, Priscila e Áquila, muitos nomes",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "Onde diz que Cristo morreu por nós quando ainda éramos pecadores?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: Paulo se apresenta",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "Em que capítulo Paulo se apresenta e diz que não se envergonha do evangelho?",
+   "gabarito": {
+    "capitulo": "1"
+   }
+  },
+  {
+   "frase": "Em que capítulo o amor é o cumprimento da Lei?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "Em que capítulo ele pergunta se a fé anula a Lei?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Onde está que o salário do pecado é a morte?",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Onde Paulo compara Adão com Cristo?",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "Em que capítulo Abraão é o exemplo?",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: paz com Deus",
+   "gabarito": {
+    "capitulo": "5"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: as autoridades",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: quem julga os outros faz igual",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "Onde ele diz que quem julga os outros faz as mesmas coisas?",
+   "gabarito": {
+    "capitulo": "2"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: morrer para o pecado e viver para Deus",
+   "gabarito": {
+    "capitulo": "6"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: a luta por dentro: não faço o bem que quero",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: todos pecaram",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Onde está que a fé vem pelo ouvir?",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: Abraão foi aceito porque creu, antes da circuncisão e da Lei",
+   "gabarito": {
+    "capitulo": "4"
+   }
+  },
+  {
+   "frase": "Onde está \"todos pecaram\"?",
+   "gabarito": {
+    "capitulo": "3"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: crer com o coração e confessar com a boca",
+   "gabarito": {
+    "capitulo": "10"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: a vida no Espírito",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "Onde Paulo conta que não faz o bem que quer?",
+   "gabarito": {
+    "capitulo": "7"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Capítulo de Romanos que trata disto: comida e dias: não julgar o irmão que pensa diferente",
+   "gabarito": {
+    "capitulo": "14"
+   }
+  },
+  {
+   "frase": "Onde ele diz para vencer o mal com o bem?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "Onde está a renovação da mente?",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "Em que capítulo está a lista de nomes e saudações?",
+   "gabarito": {
+    "capitulo": "16"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: como viver: ser transformado pela mente nova",
+   "gabarito": {
+    "capitulo": "12"
+   }
+  },
+  {
+   "frase": "Onde Paulo conta que quer ir à Espanha?",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  },
+  {
+   "frase": "Onde está que todas as coisas contribuem para o bem?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: a tristeza de Paulo por Israel",
+   "gabarito": {
+    "capitulo": "9"
+   }
+  },
+  {
+   "frase": "Onde ele fala das autoridades e dos impostos?",
+   "gabarito": {
+    "capitulo": "13"
+   }
+  },
+  {
+   "frase": "Em que capítulo estão os ramos enxertados na oliveira?",
+   "gabarito": {
+    "capitulo": "11"
+   }
+  },
+  {
+   "frase": "Em que capítulo nada nos separa do amor de Deus?",
+   "gabarito": {
+    "capitulo": "8"
+   }
+  },
+  {
+   "frase": "Capítulo de Romanos que trata disto: os fortes ajudam os fracos",
+   "gabarito": {
+    "capitulo": "15"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 526,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
