@@ -571,21 +571,36 @@ AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o o
 sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
 
 
+def copia(porque):
+    """a cópia da memória antes de uma mudança grande (só nesta máquina), em dia com a nuvem → a pasta"""
+    import shutil, aprende; onde = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-%H%M-') + porque); le(); aprende.fichas(); aprende._le('licoes.jsonl')
+    if not os.path.isdir(onde):
+        os.makedirs(onde)
+        for f_ in ('assuntos.jsonl', 'licoes.jsonl', 'estudo.jsonl'): shutil.copy2(os.path.join(os.path.dirname(_arq()), f_), onde)
+    return onde
+
+
+def na_memoria(linhas):
+    """AS SITUAÇÕES QUE O PROGRAMA CUMPRE (as da Bíblia da Elia: cerebro/fonte/biblia.FAZ) entram na memória na hora, sem esperar a vez na folha: sem elas o Intelecto não tem o que
+    reconhecer. O formato é o da colheita; a que já existe soma o que é novo. Quem as confere é a conferência da conversa (escola/medir.py le)."""
+    import bibliotecaria
+    return junta_colhido([bibliotecaria.guarda_frase({**{c: x.get(c) for c in ('situacao', 'lingua', 'para', 'categoria', 'grupo', 'resolve')}, 'id': 'na-hora-%d' % (zlib.crc32((x['oficio'] + x['lingua'] + x['situacao']).encode()) % 10 ** 9), 'area': x['oficio'],
+                          'pergunta': x['assunto'], 'assunto': x['assunto'], 'em_palavras': x['assunto'][:120], 'colhido': {'jeitos': x['jeitos'], 'respostas': x['respostas']}, 'de': 'colheita', 'de_onde': 'o que a fonte faz', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}) for x in linhas])
+
+
 if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda no PC, como pedido 'estuda')
     if sys.argv[1:2] == ['limpa-fila'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2]), ensure_ascii=False))
     elif sys.argv[1:2] == ['tira-fichas'] and len(sys.argv) > 2:   # as fichas COLHIDAS de nome <…> saem da memória, com cópia antes (aprende.tira_colhida)
         import aprende; print(json.dumps(aprende.tira_colhida(sys.argv[2:]), ensure_ascii=False))
     elif sys.argv[1:2] == ['para-a-folha'] and len(sys.argv) > 2:   # a colheita (*.jsonl) e as aulas (<matéria>/<nome>.json) de uma pasta do projeto vão para a FOLHA, com cópia da memória antes; "estuda" no fim = o dono mandou estudar já (o mesmo estado do botão INICIAR)
         import glob, shutil, aprende
-        de = casa.raiz() + '/' + sys.argv[2]; guardou = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-%H%M-antes-da-folha')); r = {'copia': guardou, 'frases': 0, 'aulas': []}
-        le(); aprende.fichas(); aprende._le('licoes.jsonl')   # a cópia desta máquina em dia com a nuvem
-        if not os.path.isdir(guardou):
-            os.makedirs(guardou)
-            for f_ in ('assuntos.jsonl', 'licoes.jsonl', 'estudo.jsonl'): shutil.copy2(os.path.join(os.path.dirname(_arq()), f_), guardou)
+        de = casa.raiz() + '/' + sys.argv[2]; r = {'copia': copia('antes-da-folha'), 'frases': 0, 'aulas': []}
         for p in sorted(glob.glob(de) if '*' in de or de.endswith('.jsonl') else glob.glob(de + '/*.jsonl')): r['frases'] += poe_frases([json.loads(l) for l in open(p, encoding='utf-8') if l.strip()])
         for p in sorted(glob.glob(de + '/*/*.json'), key=lambda p: (json.load(open(p, encoding='utf-8')).get('_ordem', 99), p)):   # na ordem em que se ensina
             m, nome = os.path.basename(os.path.dirname(p)), os.path.basename(p)[:-5]; arq = casa.pc_central('aulas', 'material', '%s-%s.json' % (m, nome)); os.makedirs(os.path.dirname(arq), exist_ok=True); shutil.copy2(p, arq); arq = re.sub(r'^([A-Za-z]):', lambda d: '/mnt/' + d[1].lower(), arq).replace('\\', '/')   # quem lê é o professor, no Ubuntu do PC
             r['aulas'].append((m, nome, poe_aula('claude-%s-%s-%08x' % (m, nome, zlib.crc32(open(p, 'rb').read())), json.load(open(p, encoding='utf-8'))['aula'], {'materia': m, 'nome': nome, 'arquivo': arq}, de='stella')))
         if sys.argv[3:4] == ['estuda']: sys.path.insert(0, casa.central()); import estuda; r['estudo'] = estuda.folha(casa.pc_central(), 'estudando', 'dono').get('estado'); casa.acorda()
         r['folha'] = len(folha()); print(json.dumps(r, ensure_ascii=False))
+    elif sys.argv[1:2] == ['na-memoria'] and len(sys.argv) > 2:   # as situações que o programa cumpre (na_memoria), com cópia antes
+        c_ = copia('antes-de-entrar'); L_ = [json.loads(l) for l in open(casa.raiz() + '/' + sys.argv[2], encoding='utf-8') if l.strip()]; print(json.dumps(dict(na_memoria(L_), copia=c_), ensure_ascii=False)[:1500])
     else: print('uso: estudo.py limpa-fila "o porquê"  |  estudo.py tira-fichas "<o nome inteiro da ficha>" …')

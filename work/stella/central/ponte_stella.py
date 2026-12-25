@@ -723,7 +723,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     # respondeu vai JÁ ao pedido (o campo `ja`: a resposta como está, no formato da do fim) e a de cada um quando fica pronta; a última vai com o "feito"
     o1 = None
     def ja():
-        try: andamento(doc, json.dumps(_com_mais(o1, mais), ensure_ascii=False), tok or cracha(robo), 'ja')
+        try: andamento(doc, json.dumps(_com_mais(o1, mais, d.get('biblia')), ensure_ascii=False), tok or cracha(robo), 'ja')
         except Exception as e: log('a fala pronta, ao app (segue; vai com as outras): %s' % str(e)[:120])
     try:
         outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') == 'Memória' and not ch else [])
@@ -750,7 +750,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # À ELIA vai o que a fonte dela tem para esta fala (e ela também aprende: quando a pergunta serve para outro dia, a cabeça propõe a ficha — trabalho._pedidos_txt) — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
         # do pedido (8.000 letras: trabalho.valida)
         if eu in casa.SO_DO_DONO:
-            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_, intelecto.entendeu(texto)) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
+            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_, intelecto.entendeu(texto), intelecto.anotou(texto)) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
             except Exception as e: log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
         else:
             f_ = None
@@ -776,7 +776,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             # (11/12 22:18: respondia "feito" já com o "Avisei" — e a resposta da sessão batia na regra da nuvem, feito → feito = 403, para sempre)
         except Exception as e:
             falas.append('Senhor, não consegui passar o pedido a %s agora (%s).' % (vigia.quem_faz(pedir[0][0]), str(e)[:120]))
-    return json.dumps(_com_mais(o1 or a_fala(), mais), ensure_ascii=False)
+    return json.dumps(_com_mais(o1 or a_fala(), mais, d.get('biblia')), ensure_ascii=False)
 
 
 def chama(quem, texto, id_, CX=None):
@@ -803,12 +803,12 @@ def _fala_de(quem, texto, lingua=None):
     return {'de': quem, 'texto': texto, **({'falas': E} if E else {})}
 
 
-def _com_mais(res, mais=None):
+def _com_mais(res, mais=None, biblia=None):
     """A RESPOSTA COMO VAI AO APP: a fala de quem respondeu e as de quem MAIS respondeu (res['mais']), na ordem. A fala da Elia traz as marcas do versículo e
-    da pergunta da aula: cada cartão é um balão dela (biblia.baloes) — um lugar só, para toda saída (a que vai já, a do fim e a da cabeça)"""
+    da pergunta da aula: cada cartão é um balão dela (biblia.baloes) — um lugar só, para toda saída (a que vai já, a do fim e a da cabeça). biblia = a língua que o dono escolheu para os versículos (dados.biblia)"""
     L = []
     for x in [res, *(mais or [])]:
-        B = _biblia().baloes(x['texto']) if x.get('de') in casa.SO_DO_DONO else []
+        B = _biblia().baloes(x['texto'], biblia) if x.get('de') in casa.SO_DO_DONO else []
         L += [dict({'de': x['de']} if i else x, **b) for i, b in enumerate(B)] or [x]
     return dict(L[0], mais=L[1:]) if L[1:] else L[0]
 
@@ -1164,7 +1164,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         if c.get('fala') and 'texto' in res:   # o que a cabeça disse fica no caderno de QUEM respondeu (a Stella ou o robô), no mesmo momento da fala do dono (o atendimento guardou a fala; a resposta chegou agora) — é dali que sai o fio da conversa
             try: s_ = c['fala']; vigia._memoria(CX).lembra(s_['quem'], s_['lugar'], s_['em'], s_['texto'], res['texto'])
             except Exception as e: log('a resposta da cabeça no caderno (segue): %s' % str(e)[:160])
-        if c.get('fala') and 'texto' in res: res = _com_mais(dict(res, de=c['fala']['quem']), c.get('mais'))   # de quem é a resposta (o balão do app é dele) + quem mais respondeu à mesma fala
+        if c.get('fala') and 'texto' in res: res = _com_mais(dict(res, de=c['fala']['quem']), c.get('mais'), (c['doc'].get('dados') or {}).get('biblia'))   # de quem é a resposta (o balão do app é dele) + quem mais respondeu à mesma fala
         try: responde(c['doc'], 'feito', json.dumps(res, ensure_ascii=False), tok); n += 1; log('conversa do PC respondida: %s' % c['doc'].get('_id'))
         except urllib.error.HTTPError as e:
             if e.code >= 500: log('conversa do PC (responder, tenta de novo): %s' % e); fica.append(c)

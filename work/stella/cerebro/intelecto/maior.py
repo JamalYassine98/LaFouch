@@ -312,13 +312,16 @@ def _falou(mesa, nomes):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, anota=()):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao')
     P = dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]})   # só os números que existem na lista
     if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem a pessoa fala — logo depois de interpretar, só com os nomes que estão nela
         P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
-    forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para'])
+    if anota:   # O QUE MAIS ELE ANOTA, na mesma leitura, quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"): logo depois do assunto, só com as saídas de cada linha
+        P = {k: v for c, x in P.items() for k, v in ([(c, x)] + [(n, {'type': 'string', 'enum': list(E)}) for n, E, _ in anota] if c == 'assunto_do_pedido' else [(c, x)])}
+    forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para' or k in [n for n, _, _ in anota]])
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
+    corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois do assunto_do_pedido): %s' % (n, t) for n, _, t in anota)
     # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
     # para ouvir (escada.escrevendo: a ponte) fica sabendo quando essa linha FECHA, não quando a ficha inteira volta. Uma vez por leitura.
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []
@@ -330,7 +333,7 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem):   # a mesma f
     return f, seg
 
 
-def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), *, quem):
+def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), anota=(), *, quem):
     """QUAL DAS CANDIDATAS É A SITUAÇÃO DA FRASE → a posição dela (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
     que a bibliotecária pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_responde = a ficha do robô que vai responder, que ela traz
     completa (memoria/bibliotecaria.quem_responde): ele lê a frase já sabendo quem é (19/12). fio = as falas de antes desta conversa (bibliotecaria.fio):
@@ -340,15 +343,17 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     quem chama (as palavras). O que aconteceu fica em ultima().
     mesa = os nomes de quem está na conversa (a conversa de mesa, 20/12; dono: "o intelecto é mais que suficiente para entender com quem eu
     estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem().
+    anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou().
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
-    _nova(frase); _ULT.pop('hesitou', None); _ULT.pop('para', None); _ULT.pop('assunto', None)   # a dúvida, o "para quem" e o assunto são desta leitura: os de antes não ficam
+    _nova(frase); _ULT.pop('hesitou', None); _ULT.pop('para', None); _ULT.pop('assunto', None); _ULT.pop('anotou', None)   # a dúvida, o "para quem" e o assunto são desta leitura: os de antes não ficam
     if not cands: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem)
+    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(anota))
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
+    _ULT['anotou'] = {n: f.get(n) for n, _, _ in anota}
     if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
@@ -449,7 +454,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', traz=None, port
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
     sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
-    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + getattr(_MONTOU, 'diz', '')
+    return bibliotecaria.ultima() + (_ULT.get('entendeu') or '') + (_ULT.get('ultima') or 'não leu') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + ''.join(' · %s: %s' % x for x in (_ULT.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
 
 
 def para_quem():
@@ -468,6 +473,11 @@ def assunto(frase=None):
 def entendeu(frase):
     """O QUE ELE ENTENDEU desta frase na leitura, em uma frase, sabendo a conversa ("Quero" → "o dono quer ver o versículo que vem depois"), ou '' (ele não leu esta)."""
     return _ULT.get('entendido') or '' if _ULT.get('frase') == (frase or '') else ''
+
+
+def anotou(frase):
+    """o que ele anotou a mais na leitura desta frase (gaveta: anota) → {o campo: a saída}, ou {} (ele não leu esta, ou nada mais foi pedido)."""
+    return _ULT.get('anotou') or {} if _ULT.get('frase') == (frase or '') else {}
 
 
 def hesitou():

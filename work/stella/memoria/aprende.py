@@ -611,9 +611,9 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     if quem != 'dono': return None
     try:
         import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
-        from fonte import biblia; A = biblia.situacoes(aula) if biblia.pergunta_no_ar(aula) else []
+        from fonte import biblia; A = biblia.situacoes(aula) if aula and aula.get('id') else []
         C = A + mesa(pergunta, de or robo, quem, M)[:n - len(A)]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=n, fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=n, fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), anota=biblia.LEITURA if robo in casa.SO_DO_DONO else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and robo not in casa.SO_DO_DONO: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
@@ -785,7 +785,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
             from fonte import ferramentas; v = ferramentas.viva(m.group(1), robo)
         if v is None: falta.append(m.group(1).strip())
         return str(v or '')
-    pedacos = [re.sub(r'(?<!VERSICULO)(?<!PERGUNTA)\{([^{}]+)\}', poe, montada.get(id(l)) or l['resposta']) for l in usadas]   # (as marcas da Elia não são lacunas: biblia.baloes)
+    pedacos = [re.sub(r'(?<!VERSICULO)(?<!PERGUNTA)(?<!BIBLIA)\{([^{}]+)\}', poe, montada.get(id(l)) or l['resposta']) for l in usadas]   # (as marcas da Elia não são lacunas: biblia.baloes)
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
     texto = junta(pedacos, {'lingua': _lingua(pergunta)}, pergunta)
     if not texto: return None   # os pedaços são de línguas diferentes: a memória não mistura — vai pensar

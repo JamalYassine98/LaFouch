@@ -307,15 +307,13 @@ def para_montar(frase, f, R, robo, aula=None):
         return (sit, mais[0][1], [], '') if mais and mais[0][0] == VIDA else (sit, R, mais, '')
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia
+    anotou = intelecto.anotou(frase)
     if f and f.get('categoria') in DELICADOS:
-        m = biblia.pecas(frase, lida='conversa')
-        if m and m.situacao == biblia.ORAR: return m.situacao, m.falas, [(sit, R)], ''
-        if not m or m.falas and not m.certa: return None   # pediu um texto que a fonte não achou, ou não sabe qual é: sobe
-        v = ' '.join(biblia.marca(r) for r in biblia.MARCA.findall(m.falas[0])) if m.falas else ''
-        return sit, [(r + ' ' + v).strip() for r in R], [], ''
+        if anotou.get('versiculo') != 'outro': return sit, R, [], ''
+        r = random.choice(biblia.para_a_hora([frase, intelecto.entendeu(frase)])[1]); return sit, [x + ' ' + biblia.marca(r) for x in R], [], ''   # ele também pediu um versículo
     dela = f and f.get('oficio') == robo; por, fonte = aprende.resolve_de(f) if f else (None, None); da_fonte = fonte == 'biblia'   # a ficha é dela e diz quem responde: o que está escrito (não achou, sobe), ou quem pensa
     if dela and por == 'sessao': return None
-    m = biblia.pecas(frase, fio(robo), aula, intelecto.entendeu(frase), None if da_fonte else f and (f.get('da_aula') or ('ajuda' if f.get('categoria') == 'nao entendi' else 'conversa')))
+    m = biblia.pecas(frase, fio(robo), aula, f, anotou, intelecto.entendeu(frase))
     if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
     if not dela:   # a ficha é de todos os robôs
         if m is None or f and f.get('categoria') == FORA: return None   # ele falou do que está escrito e a fonte não tem, ou de fé: as falas prontas de todos não sabem disso

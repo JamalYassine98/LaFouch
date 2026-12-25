@@ -9,6 +9,7 @@ import json, os, re
 sys.path.insert(0, casa.cerebro('fonte')); import biblia
 
 CREDITO = 'Texto: Bíblia Livre, © 2018 Diego Santos, Mario Sérgio e Marco Teles. Licença Creative Commons Atribuição 3.0 Brasil.'
+CREDITO_ES = 'Os versículos: Reina-Valera de 1909, em espanhol, domínio público.'
 SEGUE = re.compile(r'(?:,| e) (?:(\d+):)?(\d+)(?:-(\d+))?\b')   # "Romanos 3:9 e 3:23" · "Hebreus 10:4 e 10": o que vem depois é do mesmo livro
 
 
@@ -31,12 +32,12 @@ def confere(x):   # todos os endereços citados num texto da aula
         for y in x.values() if isinstance(x, dict) else x if isinstance(x, list) else (): confere(y)
 
 
-def versos(r):   # 'Romanos 3:27-31' → [('3:27', o texto), …]
-    e = existe(r, True)
-    return [(k.rsplit(' ', 1)[1], t) for k, t in biblia.capitulo(e['livro'], e['cap']) if e['de'] <= int(k.rsplit(':', 1)[1]) <= e['ate']]
+def versos(r, lg='pt'):   # 'Romanos 3:27-31' → [('3:27', o texto), …], os mesmos versículos nas duas línguas
+    existe(r, True); T = dict(biblia._trecho(r, lg))
+    return [(k.rsplit(' ', 1)[1], T[k]) for k, t in biblia._trecho(r) if t]
 
 
-def cartao(r): existe(r, True); return biblia.versiculo(r)
+def cartao(r, lg='pt'): existe(r, True); return biblia.versiculo(r, lg)
 
 
 def livro(d):
@@ -51,10 +52,11 @@ def livro(d):
         # a pergunta sem o "Com as suas palavras": quem diz isso é ela, antes de cada uma ("Agora me conte com as suas palavras: …")
         p = re.sub(r'^com as suas palavras: *', '', a['pergunta'], flags=re.I)
         x = {'id': a['id'], 'titulo': a['titulo'], 'trecho': a['trecho'], 'hoje': cartao(a['hoje']), 'versos': V, 'explica': a['explica'], 'palavras': a['palavras'],
-             'pergunta': p[0].upper() + p[1:], 'liga': cartao(a['liga'])}
+             'pergunta': p[0].upper() + p[1:], 'liga': cartao(a['liga']),
+             'es': {'hoje': cartao(a['hoje'], 'es'), 'versos': versos(a['trecho'], 'es'), 'liga': cartao(a['liga'], 'es')}}   # os versículos na Reina-Valera de 1909: ele pediu a Bíblia em espanhol (S.elia.biblia)
         x.update({k: a[k] for k in ('lembra', 'depois') if a.get(k)})
         aulas.append(x)
-    return {'livro': d['livro'], 'capitulos': d['capitulos'], 'nvi': d['nvi'], 'credito': CREDITO, 'aulas': aulas}
+    return {'livro': d['livro'], 'capitulos': d['capitulos'], 'nvi': d['nvi'], 'credito': CREDITO, 'es': {'credito': CREDITO_ES}, 'aulas': aulas}
 
 
 def main():
