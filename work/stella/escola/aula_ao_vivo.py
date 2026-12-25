@@ -180,7 +180,7 @@ def boletim(pasta=None, aulas=None):
 
 
 DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))   # as provas entram no caderno a partir da aula 10, a primeira que ela preparou (dono 22/12 01:21)
-FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'pedir': ('Fez um pedido ao senhor',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
+FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'pedir': ('Fez um pedido ao senhor',) * 2, 'riscar': ('Riscou um pedido',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2}
 
 
 def diz_a_materia(materia, arquivo=''):
@@ -272,7 +272,7 @@ def fora(CX):
     sys.path.insert(0, casa.cerebro()); import livre; P = livre.paginas(CX)
     U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; n = U.count('rever')
     A = list(dict.fromkeys(p['aula'] for p in P if p.get('aula') and p.get('motivo') == P[-1].get('motivo')))
-    f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '') if x]
+    f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '', 'riscou um pedido' if 'riscar' in U else '') if x]
     return ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
 
 

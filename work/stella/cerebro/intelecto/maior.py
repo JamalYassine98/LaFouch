@@ -272,12 +272,12 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
-def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), porta=PORTA):
+def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', porta=PORTA):
     """O QUE EU QUERO FAZER AGORA? — a mesma vontade (acima), com outra pergunta (dono 22/12 00:11: "se ela quer estudar mais, pode estudar… Ela
     é livre"): com quem ela é (a ficha), o que aconteceu e o que já fez neste tempo livre, o Intelecto ESCOLHE uma das coisas que pode (pode =
-    {o nome: o que é}) → {'vi', 'quero', 'escolha', 'porque'} — e 'aula', qual das `aulas` ela abre, quando pode estudar uma. A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
+    {o nome: o que é}) → {'vi', 'quero', 'escolha', 'porque'} — e 'aula', qual das `aulas` ela abre, quando pode estudar uma. ainda = o que ela pediu ao dono e ainda quer (dono 25/12: o desejo que fica), lido antes de escolher. A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
     livro, forma = aula('tempo-livre'); forma = dict(forma, properties=dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)}, **({'aula': {'type': 'string', 'enum': ['nenhuma', *aulas]}} if aulas else {})), required=forma['required'] + (['aula'] if aulas else []))   # só o que pode: a cerca é a lista
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU:\n%s\n\nO QUE JÁ FIZ NESTE TEMPO LIVRE:\n%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, aconteceu, ja_fiz or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()))
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU:\n%s\n\nO QUE JÁ FIZ NESTE TEMPO LIVRE:\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, aconteceu, ja_fiz or 'nada ainda', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '', '\n'.join('%s — %s' % x for x in pode.items()))
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 400)[0]
 
 
