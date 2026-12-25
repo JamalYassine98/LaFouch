@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a cena da Stella escutando com as reações, no app do Teste (aprovado 24/12 23:10) | work/stella/escola/aula_ao_vivo.py |
 
 ## Fila
 
