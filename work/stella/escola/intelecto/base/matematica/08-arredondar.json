@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "arredondar para a dezena, a centena ou o milhar",
+ "livro": "ARREDONDAR\nArredondar é trocar um número por outro mais redondo, o MAIS PERTO dele.\n- Para a DEZENA: termina em 0. De 10 em 10.\n- Para a CENTENA: termina em 00. De 100 em 100.\n- Para o MILHAR: termina em 000. De 1000 em 1000.\nO JEITO\n1. Ache o lugar pedido: dezena é o penúltimo algarismo, centena o antepenúltimo, milhar o quarto a contar do fim.\n2. Olhe SÓ o algarismo que vem logo à direita dele.\n3. É 0, 1, 2, 3 ou 4? O lugar pedido fica igual. É 5, 6, 7, 8 ou 9? Ele aumenta 1.\n4. Tudo à direita vira zero.\nCOMO NÃO ERRAR\n- Um algarismo só decide. 7349 para a centena: olha-se o 4; fica 7300. O 9 não conta.\n- 9 que aumenta vira 10 e empurra o da esquerda: 6972 para a centena é 7000.\n- O resultado pode ser menor que o número. Arredondar não é sempre subir.\nA palavra em espanhol é \"redondear\"; \"decena\", \"centena\" e \"millar\" são os lugares.\nCASOS RESOLVIDOS\n\"Arredonde 5237 para a dezena.\" → o lugar é o 3; à direita, 7: sobe. 5240.\n\"Arredonde 5237 para a centena.\" → o lugar é o 2; à direita, 3: fica. 5200.\n\"Redondeá 5837 al millar.\" → o lugar é o 5; à direita, 8: sobe. 6000.",
+ "pedido": "Que número fica?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"redondo\": só o número, em algarismos, sem ponto\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "redondo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "redondo": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "5217 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "5200"
+   }
+  },
+  {
+   "frase": "Arredonde 2377 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "2000"
+   }
+  },
+  {
+   "frase": "Arredonde 9307 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "9310"
+   }
+  },
+  {
+   "frase": "Arredonde 3717 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "3720"
+   }
+  },
+  {
+   "frase": "1456 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "1000"
+   }
+  },
+  {
+   "frase": "Arredonde 6901 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "7000"
+   }
+  },
+  {
+   "frase": "Redondeá 359 a la decena más cercana.",
+   "gabarito": {
+    "redondo": "360"
+   }
+  },
+  {
+   "frase": "Arredonde 5852 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "5900"
+   }
+  },
+  {
+   "frase": "907 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "900"
+   }
+  },
+  {
+   "frase": "Arredonde 5594 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "6000"
+   }
+  },
+  {
+   "frase": "3849 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "3800"
+   }
+  },
+  {
+   "frase": "Arredonde 694 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "700"
+   }
+  },
+  {
+   "frase": "Arredonde 5561 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "5600"
+   }
+  },
+  {
+   "frase": "Redondeá 9285 a la centena más cercana.",
+   "gabarito": {
+    "redondo": "9300"
+   }
+  },
+  {
+   "frase": "Redondeá 807 a la decena más cercana.",
+   "gabarito": {
+    "redondo": "810"
+   }
+  },
+  {
+   "frase": "897 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "900"
+   }
+  },
+  {
+   "frase": "9698 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "9700"
+   }
+  },
+  {
+   "frase": "Redondeá 3749 a la centena más cercana.",
+   "gabarito": {
+    "redondo": "3700"
+   }
+  },
+  {
+   "frase": "Arredonde 2496 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "2500"
+   }
+  },
+  {
+   "frase": "5360 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "5400"
+   }
+  },
+  {
+   "frase": "9866 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "10000"
+   }
+  },
+  {
+   "frase": "Redondeá 4317 al millar más cercano.",
+   "gabarito": {
+    "redondo": "4000"
+   }
+  },
+  {
+   "frase": "Arredonde 5209 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "5200"
+   }
+  },
+  {
+   "frase": "7610 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "7600"
+   }
+  },
+  {
+   "frase": "7637 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "7600"
+   }
+  },
+  {
+   "frase": "9268 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "9270"
+   }
+  },
+  {
+   "frase": "1312 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "1300"
+   }
+  },
+  {
+   "frase": "9253 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "9250"
+   }
+  },
+  {
+   "frase": "Arredonde 4583 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "5000"
+   }
+  },
+  {
+   "frase": "Arredonde 9267 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "9270"
+   }
+  },
+  {
+   "frase": "Arredonde 6223 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "6200"
+   }
+  },
+  {
+   "frase": "4264 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "4260"
+   }
+  },
+  {
+   "frase": "Arredonde 5159 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "5200"
+   }
+  },
+  {
+   "frase": "Arredonde 7964 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "8000"
+   }
+  },
+  {
+   "frase": "Arredonde 4802 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "5000"
+   }
+  },
+  {
+   "frase": "Redondeá 3477 al millar más cercano.",
+   "gabarito": {
+    "redondo": "3000"
+   }
+  },
+  {
+   "frase": "5942 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "6000"
+   }
+  },
+  {
+   "frase": "9206 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "9000"
+   }
+  },
+  {
+   "frase": "Redondeá 4686 a la decena más cercana.",
+   "gabarito": {
+    "redondo": "4690"
+   }
+  },
+  {
+   "frase": "Arredonde 8411 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "8000"
+   }
+  },
+  {
+   "frase": "Redondeá 751 a la decena más cercana.",
+   "gabarito": {
+    "redondo": "750"
+   }
+  },
+  {
+   "frase": "Arredonde 2747 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "3000"
+   }
+  },
+  {
+   "frase": "Arredonde 599 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "600"
+   }
+  },
+  {
+   "frase": "Arredonde 1545 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "2000"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1190 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "1200"
+   }
+  },
+  {
+   "frase": "6779 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "7000"
+   }
+  },
+  {
+   "frase": "Arredonde 3427 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "3000"
+   }
+  },
+  {
+   "frase": "696 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "700"
+   }
+  },
+  {
+   "frase": "3435 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "3400"
+   }
+  },
+  {
+   "frase": "Arredonde 7034 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "7030"
+   }
+  },
+  {
+   "frase": "Arredonde 9568 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "9570"
+   }
+  },
+  {
+   "frase": "Arredonde 8556 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "8560"
+   }
+  },
+  {
+   "frase": "Redondeá 1255 a la centena más cercana.",
+   "gabarito": {
+    "redondo": "1300"
+   }
+  },
+  {
+   "frase": "Arredonde 3152 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "3200"
+   }
+  },
+  {
+   "frase": "652 fica mais perto de qual número inteiro de 10 em 10?",
+   "gabarito": {
+    "redondo": "650"
+   }
+  },
+  {
+   "frase": "5225 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "5000"
+   }
+  },
+  {
+   "frase": "Arredonde 4677 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "5000"
+   }
+  },
+  {
+   "frase": "3797 fica mais perto de qual número inteiro de 100 em 100?",
+   "gabarito": {
+    "redondo": "3800"
+   }
+  },
+  {
+   "frase": "9063 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "9000"
+   }
+  },
+  {
+   "frase": "Arredonde 134 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "100"
+   }
+  },
+  {
+   "frase": "Arredonde 9361 para o milhar mais próximo.",
+   "gabarito": {
+    "redondo": "9000"
+   }
+  },
+  {
+   "frase": "1591 fica mais perto de qual número inteiro de 1000 em 1000?",
+   "gabarito": {
+    "redondo": "2000"
+   }
+  },
+  {
+   "frase": "Redondeá 4002 al millar más cercano.",
+   "gabarito": {
+    "redondo": "4000"
+   }
+  },
+  {
+   "frase": "Arredonde 9833 para a dezena mais próxima.",
+   "gabarito": {
+    "redondo": "9830"
+   }
+  },
+  {
+   "frase": "Arredonde 8482 para a centena mais próxima.",
+   "gabarito": {
+    "redondo": "8500"
+   }
+  },
+  {
+   "frase": "Redondeá 7295 al millar más cercano.",
+   "gabarito": {
+    "redondo": "7000"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 467
+}
