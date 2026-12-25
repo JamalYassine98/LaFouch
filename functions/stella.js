@@ -24,7 +24,24 @@ const DIGITAL_MIN = 5;
 // NOME de quem fala — um dos robôs, ou a Stella, que mora na máquina do Argus (é o crachá dele que entrega) — é uma fala para o dono: vira aviso no
 // celular (index.js: avisarChamada) e entra no chat do app (chat-unico.js: chatEntrada) → { titulo, corpo }; as outras entradas não avisam (null)
 const VOZES = ROBOS.concat(['stella']);
-const chamada = (f) => (f && VOZES.includes(f.assunto) && f.texto ? { titulo: f.assunto[0].toUpperCase() + f.assunto.slice(1), corpo: String(f.texto) } : null);
+const chamada = (f) => (f && VOZES.includes(f.assunto) && f.texto ? { titulo: f.assunto[0].toUpperCase() + f.assunto.slice(1), corpo: String(f.texto), pediu: f.pediu === true ? f.assunto : '' } : null);
+
+// A HORA QUE O DONO ESCOLHEU ("Me chamar para a aula", da Elia — aprovado 25/12/2026): stellaHora/<robô> = { hora: '07:00' ('' = não chamar), feita: quando ele fez a
+// última aula, textos: [o que ela diz, um por dia] }, escrito pelo app. Fica marcado UM aviso, o próximo (index.js: horaMarca → horaChama): nada olha de tempo em tempo
+const relogio = (t, fuso) => { const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: fuso, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(t).map((x) => [x.type, x.value]));
+  return { dia: p.year + '-' + p.month + '-' + p.day, hora: p.hour + ':' + p.minute }; };   // o instante → o dia e a hora no relógio da parede de lá
+const instante = (dia, hora, fuso) => { const t = Date.parse(dia + 'T' + hora + ':00Z'), r = relogio(t, fuso); return 2 * t - Date.parse(r.dia + 'T' + r.hora + ':00Z'); };   // e o contrário
+const jaFez = (h, agora, fuso) => !!Date.parse(h.feita || '') && relogio(Date.parse(h.feita), fuso).dia === relogio(agora, fuso).dia;
+function proximaHora(h, agora, fuso) {   // → { em: o instante, id: '2026-12-26-0700' }, ou null (não chamar). A hora de hoje já passou, ou a aula de hoje já foi feita: amanhã
+  if (!h || !/^([01]\d|2[0-3]):[0-5]\d$/.test(h.hora || '')) return null;
+  const hoje = relogio(agora, fuso).dia; let dia = hoje;
+  if (instante(hoje, h.hora, fuso) <= agora || jaFez(h, agora, fuso)) dia = new Date(Date.parse(hoje) + 864e5).toISOString().slice(0, 10);
+  return { em: instante(dia, h.hora, fuso), id: dia + '-' + h.hora.replace(':', '') };
+}
+function naHora(h, agora, fuso) {   // chegou a hora → { id, texto }, ou null: a aula de hoje já foi feita
+  const T = (h.textos || []).filter(Boolean), dia = relogio(agora, fuso).dia;
+  return !T.length || jaFez(h, agora, fuso) ? null : { id: dia + '-' + h.hora.replace(':', ''), texto: String(T[Math.floor(Date.parse(dia) / 864e5) % T.length]).slice(0, 500) };
+}
 
 const pedeDigital = (acao) => MEXE.includes(acao);
 const uidRobo = (robo, onde) => 'robo-' + robo + '-' + onde; // um login por robô em cada máquina
@@ -61,4 +78,4 @@ async function passe(io, b, projeto, agora) {
   return { ok: true, token: await io.criaToken(uidRobo(robo, onde), { robo, onde, ate }), robo, onde, ate };
 }
 
-module.exports = { ROBOS, VOZES, chamada, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };
+module.exports = { ROBOS, VOZES, chamada, proximaHora, naHora, ONDES, ACOES, MEXE, PRAZO_DIAS, CRACHA_HORAS, DIGITAL_MIN, pedeDigital, uidRobo, CONTAS, ondeDaConta, passe };

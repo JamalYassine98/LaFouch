@@ -27,6 +27,16 @@ t('prazos: entrada 90 dias e estudos 30 dias nas regras', /match \/stellaEntrada
   && S.PRAZO_DIAS.stellaEntrada === 90 && S.PRAZO_DIAS.stellaEstudos === 30);
 t('quem chama o dono: só a entrada com o nome de quem fala no assunto avisa', S.chamada({ assunto: 'stella', texto: 'Senhor, posso pedir uma coisa?' }).titulo === 'Stella' && S.chamada({ assunto: 'argus', texto: 'x' }).titulo === 'Argus'
   && !S.chamada({ assunto: 'conferencia:app:inicio', texto: 'x' }) && !S.chamada({ assunto: 'stella', texto: '' }) && !S.chamada(undefined));
+// a hora que o dono escolheu (25/12): um aviso só, o próximo; a hora é a do relógio de lá (Assunção, três horas atrás de Londres)
+const F = 'America/Asuncion', em = (x) => Date.parse(x), px = (h, x) => { const p = S.proximaHora(h, em(x), F); return p && [p.id, new Date(p.em).toISOString()].join(' '); };
+t('a hora: ainda não chegou = hoje', px({ hora: '07:00', feita: '' }, '2026-12-26T09:00:00Z') === '2026-12-26-0700 2026-12-26T10:00:00.000Z');
+t('a hora: já passou, ou é agora = amanhã', px({ hora: '07:00' }, '2026-12-26T10:00:00Z') === '2026-12-27-0700 2026-12-27T10:00:00.000Z' && px({ hora: '22:30' }, '2026-12-27T02:00:00Z') === '2026-12-27-2230 2026-12-28T01:30:00.000Z');
+t('a hora: a aula de hoje já foi feita = amanhã; a de ontem não conta', px({ hora: '21:00', feita: '2026-12-26T12:00:00.000Z' }, '2026-12-26T13:00:00Z') === '2026-12-27-2100 2026-12-28T00:00:00.000Z' && px({ hora: '21:00', feita: '2026-12-26T01:00:00.000Z' }, '2026-12-26T13:00:00Z') === '2026-12-26-2100 2026-12-27T00:00:00.000Z');
+t('a hora: vazia ou torta = não chama', !S.proximaHora({ hora: '' }, 0, F) && !S.proximaHora({ hora: '7:00' }, 0, F) && !S.proximaHora({ hora: '24:00' }, 0, F) && !S.proximaHora(undefined, 0, F));
+t('na hora: um texto por dia, e nada se a aula já foi feita', (() => { const h = { hora: '07:00', textos: ['a', 'b'] }, x = S.naHora(h, em('2026-12-26T10:00:05Z'), F), y = S.naHora(h, em('2026-12-27T10:00:05Z'), F);
+  return x.id === '2026-12-26-0700' && x.texto !== y.texto && !S.naHora({ ...h, feita: '2026-12-26T09:30:00Z' }, em('2026-12-26T10:00:05Z'), F) && !S.naHora({ hora: '07:00', textos: [] }, em('2026-12-26T10:00:05Z'), F); })());
+t('a chamada na hora marcada abre a tela de quem chama', S.chamada({ assunto: 'elia', texto: 'x', pediu: true }).pediu === 'elia' && S.chamada({ assunto: 'elia', texto: 'x' }).pediu === '');
+t('stellaHora: só o dono escreve, e só a hora, a última aula e o que dizer', /match \/stellaHora\/\{robo\} \{\s*allow read: if dono\(\);\s*allow create, update: if dono\(\) && robo in robos\(\)[^;]*hasOnly\(\['hora', 'feita', 'textos'\]\)/.test(regras));
 t('um login por robô em cada máquina', S.uidRobo('semp', 'pc') === 'robo-semp-pc' && S.uidRobo('argus', 'nuvem') === 'robo-argus-nuvem');
 t('stellaDigital e stellaAvisos: nenhum aparelho grava', !/match \/stellaDigital\//.test(regras) && /match \/stellaAvisos\/\{d\} \{\s*allow read: if dono\(\);\s*\}/.test(regras));
 

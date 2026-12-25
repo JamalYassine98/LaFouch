@@ -1072,14 +1072,38 @@ if (Ambiente.TESTE) {
     if (r.faz !== 'nada') console.log('stellaMesa', ev.params.id, r.faz, r.robo || '', r.codigo || '');
   });
   // ELA CHAMA O DONO (aprovado 25/12 04:22): a fala que chega à entrada sem ele ter perguntado (Stella.chamada) avisa o celular, com o app fechado também — o
-  // MESMO aviso dos pedidos do site. Tocar abre o chat (o app: 97-push.js). No silêncio que ele escolheu, e entre 22h e 8h, chega sem som nem vibração
+  // MESMO aviso dos pedidos do site. Tocar abre o chat (o app: 97-push.js). No silêncio que ele escolheu, e entre 22h e 8h, chega sem som nem vibração. A chamada
+  // na hora que ELE marcou (pediu, abaixo) toca sempre, e tocar nela abre a tela de quem chama
   exports.avisarChamada = onDocumentCreated({ document: 'stellaEntrada/{id}', region: REGIAO }, async (ev) => {
     const c = Stella.chamada(ev.data && ev.data.data()); if (!c) return;
     const m = agoraMin(), noite = m >= 22 * 60 || m < 8 * 60;
     await avisaAparelhos(() => true, (dd) => ({
-      notification: { title: c.titulo, body: c.corpo }, data: { tipo: 'stella', id: String(ev.params.id) },
-      android: { priority: 'high', notification: { channelId: noite || quieto(dd) ? 'stella_noite' : 'stella', tag: 'chama-' + ev.params.id } },
+      notification: { title: c.titulo, body: c.corpo }, data: { tipo: 'stella', id: String(ev.params.id), tela: c.pediu },
+      android: { priority: 'high', notification: { channelId: !c.pediu && (noite || quieto(dd)) ? 'stella_noite' : 'stella', tag: 'chama-' + ev.params.id } },
     }));
+  });
+  // A HORA QUE ELE ESCOLHEU (25/12, "Me chamar para a aula" da Elia: Stella.proximaHora): o app escreve em stellaHora/<robô>, e aqui fica marcado UM aviso, o próximo
+  // (Cloud Tasks: o nome dele é o dia e a hora, então nunca há dois) — nada olha de tempo em tempo, e funciona com o app fechado e o PC desligado. Na hora, a fala entra
+  // pela porta de sempre (stellaEntrada → avisarChamada), se a aula de hoje ainda não foi feita, e fica marcado o de amanhã
+  const { onTaskDispatched } = require('firebase-functions/v2/tasks');
+  const { getFunctions } = require('firebase-admin/functions');
+  const marcaHora = async (robo, h) => {
+    const p = Stella.proximaHora(h, Date.now(), FUSO); if (!p) return;
+    await getFunctions().taskQueue('locations/' + REGIAO + '/functions/horaChama').enqueue({ robo, hora: h.hora }, { scheduleTime: new Date(p.em), id: robo + '-' + p.id })
+      .catch((e) => { if (e.code !== 'functions/task-already-exists') throw e; });
+    console.log('hora marcada', robo, p.id);
+  };
+  exports.horaMarca = onDocumentWritten({ document: 'stellaHora/{robo}', region: REGIAO }, async (ev) => {
+    const a = ev.data.before.data() || {}, h = ev.data.after.data() || {};
+    if (a.hora !== h.hora || a.feita !== h.feita) await marcaHora(ev.params.robo, h);
+  });
+  exports.horaChama = onTaskDispatched({ region: REGIAO, retryConfig: { maxAttempts: 3 } }, async (req) => {
+    const { robo, hora } = req.data || {}, h = (await fsx().doc('stellaHora/' + robo).get()).data();
+    if (!h || h.hora !== hora) return;   // ele mudou a hora, ou não quer mais
+    const c = Stella.naHora(h, Date.now(), FUSO);
+    if (c) await criaUmaVez(fsx().doc('stellaEntrada/hora-' + robo + '-' + c.id), { robo, tipo: 'normal', assunto: robo, texto: c.texto, de_onde: 'nuvem', pediu: true,
+      quando: admin.firestore.FieldValue.serverTimestamp(), expira: admin.firestore.Timestamp.fromMillis(Date.now() + Stella.PRAZO_DIAS.stellaEntrada * 864e5) });
+    await marcaHora(robo, h);
   });
   // O GRAVADOR DE BORDO (parte 3, ligada 12/12): um relatório novo do app acorda o escritório do Argus (POR MOTIVO, não por relógio) —
   // a mesma decisão da conversa (PC ligado = a ponte dele; desligado = o escritório da nuvem, se a cota deixa); lá o Argus lê os casos

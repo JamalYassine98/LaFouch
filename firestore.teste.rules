@@ -180,6 +180,15 @@ service cloud.firestore {
         && ((cracha() && request.resource.data.robo == request.auth.token.robo && request.resource.data.de_onde == request.auth.token.onde)
             || (dono() && request.resource.data.de_onde == 'app' && request.resource.data.robo in robos()));
     }
+    // a hora que o dono escolheu para um robô chamá-lo ("Me chamar para a aula", 25/12): só ele escreve e lê; quem marca o aviso é a nuvem (functions: horaMarca)
+    match /stellaHora/{robo} {
+      allow read: if dono();
+      allow create, update: if dono() && robo in robos() && request.resource.data.keys().hasOnly(['hora', 'feita', 'textos'])
+        && request.resource.data.keys().hasAll(['hora', 'feita', 'textos'])
+        && request.resource.data.hora is string && request.resource.data.hora.matches('(([01][0-9]|2[0-3]):[0-5][0-9])?')
+        && request.resource.data.feita is string && request.resource.data.feita.size() <= 30
+        && request.resource.data.textos is list && request.resource.data.textos.size() <= 7;
+    }
     // pedidos: só o dono e as sessões dão ordens; só o robô "para" lê e responde (sempre para frente); o que mexe na loja só com a digital
     match /stellaPedidos/{d} {
       allow read: if dono() || (cracha() && resource.data.para == request.auth.token.robo);
