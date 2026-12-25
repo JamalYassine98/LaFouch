@@ -1,0 +1,399 @@
+{
+ "_sobre": "Lido em 24/12 pela ferramenta que abre a página e devolve um resumo dela (não o texto inteiro): Migalhas, Gramatigalhas, \"Pretérito mais-que-perfeito: como usar\" (cita Evanildo Bechara: a ação anterior a outra já passada), Toda Matéria, \"Pretérito mais-que-perfeito\", e QuillBot em espanhol, \"Pretérito pluscuamperfecto\" (o que está em \"había\" + particípio veio antes). As palavras de tempo (antes de, depois que, véspera, apenas, recién) são de uso comum, escritas pelo professor. As cenas da prova são inventadas.",
+ "aula": "a ordem dos acontecimentos",
+ "livro": "A ORDEM DOS ACONTECIMENTOS\nA ordem em que o texto CONTA nem sempre é a ordem em que as coisas ACONTECERAM. A pergunta é sempre: o que aconteceu PRIMEIRO na vida real?\nAS PALAVRAS QUE MOSTRAM A ORDEM\n- ANTES DE: o que vem colado nela aconteceu DEPOIS. \"Antes de dormir, leu\": primeiro leu, depois dormiu.\n- DEPOIS DE, DEPOIS QUE, ASSIM QUE, LOGO QUE (em espanhol: después de, tras, en cuanto, apenas): o que vem colado nela aconteceu ANTES. \"Depois de ler, dormiu\": primeiro leu.\n- TINHA ou HAVIA + feito, saído, comprado (em espanhol: había hecho, había salido): é o passado do passado, aconteceu antes. \"Quando cheguei, ela já tinha saído\": primeiro ela saiu. Às vezes é uma palavra só: \"a casa que comprara\" é \"que tinha comprado\".\n- SÓ QUANDO, SÓ DEPOIS, NÃO... ATÉ QUE (no... hasta que): a condição vem primeiro. \"Só comeu quando o pai chegou\": primeiro o pai chegou.\n- ACABAR DE (acabar de): aconteceu um instante antes. RECIÉN DESPUÉS quer dizer \"só depois\".\n- ENQUANTO NÃO (mientras no): o que vem colado nela aconteceu DEPOIS. \"Enquanto o táxi não vinha, conversamos\": primeiro a conversa.\n- NA VÉSPERA é o dia antes. Datas e horas: a menor vem primeiro.\n- A CAUSA vem antes do efeito. \"Escorregou porque choveu\": primeiro choveu.\n- SEM NENHUMA DESSAS PALAVRAS (\"entrou, sentou e pediu água\"), vale a ordem em que está escrito.\nCOMO NÃO ERRAR\n1. Não escolha a primeira coisa escrita sem olhar essas palavras. Mas também não vire tudo: muitas vezes o texto já está em ordem.\n2. O QUE NÃO ACONTECEU NÃO CONTA. \"Ia ligar, mas escreveu\": ele não ligou. \"Pensou em\", \"queria\" e \"iba a\" são planos.\n3. Com três acontecimentos, compare dois de cada vez. \"Cozinhou depois de limpar, e antes de limpar fez as compras\": compras, limpeza, cozinha.\nA ORDEM DE PENSAR\nMarque os acontecimentos de verdade. Ache as palavras de tempo. Ponha em fila: primeiro, depois, por último. A resposta é o que ficou no começo da fila.",
+ "pedido": "Leia o texto. Qual destas coisas aconteceu primeiro? Em \"fila\", escreva os acontecimentos em ordem, com poucas palavras.\nEm \"fila\": escreva em poucas palavras o que decide a resposta.\nEm \"primeiro\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "fila",
+   "primeiro",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "fila": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "primeiro": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O Adriano já tinha estudado italiano quando viajou para Roma. Na volta, virou guia de turismo.\n1) viajou para Roma\n2) virou guia de turismo\n3) estudou italiano",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "O Tales se formou em 2015, dois anos depois de casar. A filha nasceu em 2018.\n1) casou\n2) a filha nasceu\n3) se formou",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Tirei a foto, mas antes limpei a lente e, antes ainda, procurei um lugar com sombra.\n1) procurou a sombra\n2) tirou a foto\n3) limpou a lente",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Antes de abrir a loja, a Zilda passou no banco. Depois de abrir, varreu a calçada.\n1) varreu a calçada\n2) passou no banco\n3) abriu a loja",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "O barco partiu assim que o último passageiro subiu. Dez minutos depois, começou a ventar.\n1) o barco partiu\n2) começou a ventar\n3) o último passageiro subiu",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "A Eliane mudou de bairro, fez amigos novos e, tempos depois, abriu uma floricultura.\n1) fez amigos novos\n2) mudou de bairro\n3) abriu uma floricultura",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Antes de mudarse a la capital, Abel vivió en el campo, y antes todavía, en un pueblo de pescadores.\n1) vivió en el campo\n2) vivió en un pueblo\n3) se mudó a la capital",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "No firmó hasta que habló con su abogada. Una vez firmado, mandó la copia.\n1) firmó\n2) mandó la copia\n3) habló con la abogada",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Cuando sonó el despertador, Lía ya se había duchado. Desayunó y salió corriendo.\n1) sonó el despertador\n2) se duchó\n3) desayunó",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "O conserto ficou pronto na quinta. Na terça, o técnico tinha instalado a peça que pedira na segunda.\n1) pediu a peça\n2) o conserto ficou pronto\n3) instalou a peça",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "En marzo cosechamos lo que habíamos sembrado en octubre. En abril vendimos todo.\n1) cosecharon\n2) vendieron\n3) sembraron",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Depois do jantar, lavaram a louça e, com tudo guardado, jogaram cartas.\n1) jogaram cartas\n2) lavaram a louça\n3) jantaram",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Se quemó el arroz porque Félix se fue a atender el teléfono. Tuvieron que pedir comida.\n1) se quemó el arroz\n2) pidieron comida\n3) Félix atendió el teléfono",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Sem ter almoçado, o Cris foi à reunião. Quando saiu dela, comprou um lanche e comeu no ônibus.\n1) foi à reunião\n2) comprou um lanche\n3) almoçou",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Acabábamos de barrer cuando el viento llenó el patio de hojas. Las juntamos entre todos.\n1) juntaron las hojas\n2) barrieron el patio\n3) el viento trajo hojas",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Después de cerrar la caja, Nuria apagó las luces. Antes de cerrarla, había contado el dinero.\n1) apagó las luces\n2) cerró la caja\n3) contó el dinero",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "El jardinero podó el rosal tras regar el césped. Más tarde juntó las hojas.\n1) regó el césped\n2) juntó las hojas\n3) podó el rosal",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Fomos à praia no domingo. Na véspera, eu tinha comprado o protetor. Na segunda, voltei ao trabalho.\n1) foi à praia\n2) voltou ao trabalho\n3) comprou o protetor",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "O noivo chegou atrasado: a noiva já estava lá havia meia hora. A cerimônia começou em seguida.\n1) a cerimônia começou\n2) a noiva chegou\n3) o noivo chegou",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Doña Rosa iba a hacer sopa, pero no había verduras. Frió unos huevos y más tarde fue al mercado.\n1) hizo sopa\n2) frió unos huevos\n3) fue al mercado",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "De manhã caiu granizo, depois ventou forte e, no fim da tarde, abriu o sol.\n1) ventou forte\n2) caiu granizo\n3) abriu o sol",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "El bebé se durmió a las nueve; a las ocho había tomado la leche y a las once se despertó.\n1) se despertó\n2) se durmió\n3) tomó la leche",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Leticia envolvió el regalo, al que ya le había quitado la etiqueta, y escribió la tarjeta.\n1) quitó la etiqueta\n2) envolvió el regalo\n3) escribió la tarjeta",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Llegamos al cine cuando la película ya había empezado. Compramos las entradas igual.\n1) compraron las entradas\n2) empezó la película\n3) llegaron al cine",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Paula iba a llevar el auto al taller, pero se lo arregló el cuñado. Esa noche salió a dar una vuelta.\n1) salió a dar una vuelta\n2) llevó el auto al taller\n3) el cuñado arregló el auto",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Primero me probé el anillo, luego pregunté la medida y al final lo encargué.\n1) preguntó la medida\n2) se probó el anillo\n3) encargó el anillo",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Saí de casa às sete. Uma hora antes, tinha ligado para minha mãe. Cheguei ao trabalho às oito.\n1) ligou para a mãe\n2) saiu de casa\n3) chegou ao trabalho",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Quando os convidados chegaram, a Lena já tinha posto a mesa, depois de assar o frango.\n1) os convidados chegaram\n2) pôs a mesa\n3) assou o frango",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Puse la tarjeta en el aparato y la rechazó. Pagué en efectivo después de pasar por el cajero.\n1) pagó en efectivo\n2) probó con la tarjeta\n3) pasó por el cajero",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Apenas paró la lluvia, salimos a caminar. Volvimos con los zapatos llenos de barro.\n1) volvieron con barro\n2) paró la lluvia\n3) salieron a caminar",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "La orquesta tocó el último tema después de que el cantante presentara a los músicos. El público aplaudió de pie.\n1) el cantante presentó a los músicos\n2) el público aplaudió de pie\n3) la orquesta tocó el último tema",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "O Ruan ia passar na farmácia, mas foi direto para a academia. De lá, seguiu para a casa do avô.\n1) foi à academia\n2) foi à casa do avô\n3) foi à farmácia",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "El martes retiré los lentes que había encargado el viernes. El miércoles los estrené.\n1) encargó los lentes\n2) estrenó los lentes\n3) retiró los lentes",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Vendemos o sofá em março. O novo só chegou em maio; em abril, compramos um tapete.\n1) o sofá novo chegou\n2) comprou um tapete\n3) vendeu o sofá velho",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Antes que o filme começasse, o Kauê derrubou a pipoca que tinha acabado de comprar.\n1) derrubou a pipoca\n2) o filme começou\n3) comprou a pipoca",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Con la valija ya cerrada, Paco se acordó del pasaporte. La abrió, lo guardó y llamó un taxi.\n1) cerró la valija\n2) llamó un taxi\n3) guardó el pasaporte",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "La carta llegó cuando Silvio ya se había ido de la ciudad. Su hermana la guardó en un cajón.\n1) llegó la carta\n2) Silvio se fue\n3) la hermana guardó la carta",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Miguel saludó a todos, colgó el abrigo y pidió un café.\n1) saludó a todos\n2) pidió un café\n3) colgó el abrigo",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "La tormenta tiró el árbol. Días antes, los vecinos habían avisado que estaba flojo. Después lo cortaron en leña.\n1) los vecinos avisaron\n2) la tormenta tiró el árbol\n3) lo cortaron en leña",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Ernesto se lavó las manos, amasó el pan y lo puso en el horno.\n1) se lavó las manos\n2) amasó el pan\n3) puso el pan en el horno",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "A Priscila pensou em ligar para a irmã, mas acabou mandando uma mensagem. A resposta veio à noite.\n1) mandou uma mensagem\n2) ligou para a irmã\n3) recebeu a resposta",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Entrei na sala quando o professor me chamou. Até então, tinha esperado no corredor.\n1) o professor chamou\n2) entrou na sala\n3) esperou no corredor",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Renata nació en 2010; su hermano, dos años antes; su prima, al año siguiente.\n1) nació el hermano\n2) nació Renata\n3) nació la prima",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "A moça voltou à loja para trocar a pulseira que tinha ganhado. Escolheu outra e saiu contente.\n1) escolheu outra pulseira\n2) ganhou a pulseira\n3) voltou à loja",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "A Mel desligou o forno, de onde já havia tirado o bolo. Por fim, lavou as formas.\n1) lavou as formas\n2) tirou o bolo\n3) desligou o forno",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Ele assinou o contrato só depois de ler tudo duas vezes. Em seguida, apertou a mão do sócio.\n1) leu o contrato\n2) assinou o contrato\n3) apertou a mão do sócio",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "O Davi recebeu o troco e guardou a carteira. Tinha pagado com uma nota grande.\n1) recebeu o troco\n2) pagou\n3) guardou a carteira",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "O Nelson só jantou quando terminou de pintar o portão. Tomou banho por último.\n1) pintou o portão\n2) tomou banho\n3) jantou",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Encontré las llaves cuando mi esposo ya había llamado al cerrajero. Igual le pagamos el viaje.\n1) llamaron al cerrajero\n2) pagaron el viaje\n3) encontró las llaves",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Mi prima se recibió de maestra, trabajó en una escuela rural y recién después viajó al exterior.\n1) trabajó en una escuela\n2) viajó al exterior\n3) se recibió de maestra",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Nos sentamos a la mesa en cuanto llegó la abuela. El postre lo sirvió ella al final.\n1) se sentaron a la mesa\n2) sirvieron el postre\n3) llegó la abuela",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Logo que acordou, a Vânia abriu a janela. O café, ela só tomou depois do banho.\n1) tomou banho\n2) abriu a janela\n3) tomou café",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "A Gisele comprou o tecido, cortou o vestido e costurou a barra.\n1) cortou o vestido\n2) comprou o tecido\n3) costurou a barra",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Enquanto a pizza não chegava, jogamos dominó. Depois de comer, vimos um filme.\n1) jogaram dominó\n2) comeram a pizza\n3) viram um filme",
+   "gabarito": {
+    "primeiro": "1"
+   }
+  },
+  {
+   "frase": "Com o trovão, o cachorro se escondeu. O raio tinha clareado o céu segundos antes.\n1) veio o trovão\n2) o raio clareou o céu\n3) o cachorro se escondeu",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "El mecánico me devolvió la moto a las seis. A las tres me había llamado, y a las cuatro cambió la cadena.\n1) devolvió la moto\n2) llamó por teléfono\n3) cambió la cadena",
+   "gabarito": {
+    "primeiro": "2"
+   }
+  },
+  {
+   "frase": "Mi papá aprendió a cocinar de grande. Dos años más tarde ganó un concurso, y con el premio abrió un puesto de empanadas.\n1) ganó un concurso\n2) abrió un puesto\n3) aprendió a cocinar",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Quando o sino tocou, a servente já tinha lavado o pátio. Os alunos saíram e ela trancou o portão.\n1) trancou o portão\n2) o sino tocou\n3) lavou o pátio",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Até ser entregue, o pacote ficou no depósito da cidade e, antes disso, no aeroporto.\n1) ficou no depósito\n2) foi entregue\n3) ficou no aeroporto",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  },
+  {
+   "frase": "Vimos el museo por la tarde. La mañana la pasamos en la feria, y a la noche cenamos en el puerto.\n1) cenaron en el puerto\n2) fueron al museo\n3) fueron a la feria",
+   "gabarito": {
+    "primeiro": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 69
+}
