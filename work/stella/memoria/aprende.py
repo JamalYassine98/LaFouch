@@ -709,12 +709,14 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
     try:
         ficha = bibliotecaria.quem_responde(robo, aula); P = bibliotecaria.para_montar(pergunta, f, [l['resposta'] for l in licoes], robo, aula)
         if not P: return False   # ele pede o que a fonte dela não tem: quem pensa responde
-        sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO
+        sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO; fio = bibliotecaria.fio(robo, pergunta, aula)
         m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha and not dela else None,
-                            fio=bibliotecaria.fio(robo, pergunta, aula), quem=quem)
+                            fio=fio, quem=quem)
         if not dela: return m
-        if isinstance(m, dict): return False
-        if m is None and certa: m = (certa, 'resposta')
+        if isinstance(m, dict): m = False
+        from fonte import biblia
+        so = not m and certa and biblia.sozinha(certa, pergunta, fio)   # a fonte tinha a resposta inteira (o versículo que ele pediu): ninguém precisa pensar de novo
+        if so: m = (so, 'resposta')
         if not m: return m
         t = _trava(m[0], pergunta, f, certa, aula)
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe

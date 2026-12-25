@@ -113,8 +113,9 @@ def girias(lg='pt'):
 
 def lingua_marcas(frase):
     """(as marcas do espanhol, as do português) na frase"""
-    f = str(frase or '').lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f)); VE, VP = _vocabulario()[:2]; E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
-    es = len(P & (E - T)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste)\b', f))
+    f = re.sub(r'[A-ZÍ]+\{[^{}]*\}', ' ', str(frase or '')).lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))   # (a marca não é palavra da frase: VERSICULO{1 João 4:8} vale nas duas línguas)
+    VE, VP = _vocabulario()[:2]; E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
+    es = len(P & (E - T)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste|[áéíóú][a-zñ]{1,8}me(?:l[oa]s?)?)\b', f))   # muéstrame, cuéntamelo: em português o pronome vem com traço
     pt = len(P & (T - E)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
     return es, pt
 

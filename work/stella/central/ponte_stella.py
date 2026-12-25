@@ -733,7 +733,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if t_: mais.append(_fala_de(v, t_))
             if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
-    fio_ = ''   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
+    fio_, F_ = '', ()   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
     if ch:
         try:
             for p_ in (casa.memoria(), casa.cerebro()):
@@ -750,7 +750,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # À ELIA, NÃO (o que ele lhe diz é só dele): vai o que a fonte dela tem para esta fala — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
         # do pedido (8.000 letras: trabalho.valida)
         if eu in casa.SO_DO_DONO:
-            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
+            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_, intelecto.entendeu(texto)) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
             except Exception as e: log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
         else:
             f_ = None
