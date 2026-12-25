@@ -1,0 +1,273 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "o mundo da Bíblia: gente, lugares sagrados, festas e costumes",
+ "livro": "O MUNDO DA BÍBLIA\nPara entender o texto é preciso ver o mundo em que ele foi escrito.\n- TABERNÁCULO: a tenda onde Deus se encontrava com o povo no deserto; montava e desmontava.\n- TEMPLO: a casa de Deus em Jerusalém, de pedra. O primeiro foi de Salomão; o segundo, depois do exílio.\n- ARCA DA ALIANÇA: a caixa coberta de ouro que guardava as tábuas da Lei. Não é a arca de Noé.\n- SINAGOGA: a casa de reunião de cada cidade, para ler a Lei e orar, sem sacrifícios.\n- SACERDOTE: quem oferecia os sacrifícios; era da família de Arão.\n- SUMO SACERDOTE: o chefe dos sacerdotes; só ele entrava no lugar santíssimo, uma vez por ano.\n- LEVITA: da tribo de Levi; ajudava no templo: portas, música, limpeza.\n- ESCRIBA: estudava, copiava e ensinava a Lei.\n- FARISEU: do grupo muito rigoroso com a Lei e as tradições; cria na ressurreição. Paulo era um.\n- SADUCEU: do grupo dos chefes do templo, ricos; não cria na ressurreição.\n- ZELOTE: queria expulsar os romanos à força.\n- PUBLICANO: cobrador de impostos para Roma; era odiado, e muitos roubavam. Mateus e Zaqueu eram.\n- SAMARITANO: vizinho de origem misturada, com templo próprio; judeus e samaritanos não se falavam.\n- CENTURIÃO: oficial romano que mandava em cem soldados.\n- SINÉDRIO: o conselho dos chefes judeus, que julgou Jesus.\n- SÁBADO: o sétimo dia, de descanso.\n- PÁSCOA: a festa da saída do Egito, com o cordeiro. Jesus morreu nessa festa.\n- PENTECOSTES: cinquenta dias depois da Páscoa, festa da colheita. Nela o Espírito veio.\n- festa dos Tabernáculos: uma semana em cabanas de ramos, lembrando o deserto.\n- DIA DA EXPIAÇÃO: uma vez por ano, o sacrifício pelos pecados de todo o povo.\n- CIRCUNCISÃO: a marca no corpo dos meninos, no oitavo dia, sinal da aliança com Abraão.\n- DÍZIMO: a décima parte da colheita, para sustentar os levitas e os pobres.\n- MANÁ: o alimento que caía no deserto toda manhã.\n- JUBILEU: de cinquenta em cinquenta anos: a terra voltava ao dono e os escravos ficavam livres.\n- UNÇÃO: derramar óleo na cabeça para separar um rei ou sacerdote.\n- PANO DE SACO: a roupa áspera de quem estava de luto ou arrependido, com cinza na cabeça.\n- DENÁRIO: a moeda que pagava um dia de trabalho.\n- TALENTO: uma quantia enorme: uns vinte anos de trabalho. Não é habilidade.\n- POÇO: lugar de encontro: ali as mulheres buscavam água e as famílias se conheciam. Rebeca, Raquel e a samaritana foram achadas ali.\n- CRUZ: a pena de morte romana para escravos e rebeldes; vergonha pública.\n- VÉU DO TEMPLO: a cortina que fechava o lugar santíssimo; rasgou-se quando Jesus morreu.\n- MANJEDOURA: o cocho onde os animais comiam; ali Maria deitou o menino.\nCOMO NÃO ERRAR: no templo há sacrifício; na sinagoga, leitura e oração. Fariseu crê na ressurreição; saduceu, não.",
+ "pedido": "O que é isto no mundo da Bíblia?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"o_que_e\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "o_que_e",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_e": {
+    "type": "string",
+    "enum": [
+     "tabernáculo",
+     "templo",
+     "arca da aliança",
+     "sinagoga",
+     "sacerdote",
+     "sumo sacerdote",
+     "levita",
+     "escriba",
+     "fariseu",
+     "saduceu",
+     "zelote",
+     "publicano",
+     "samaritano",
+     "centurião",
+     "Sinédrio",
+     "sábado",
+     "Páscoa",
+     "Pentecostes",
+     "festa dos Tabernáculos",
+     "Dia da Expiação",
+     "circuncisão",
+     "dízimo",
+     "maná",
+     "jubileu",
+     "unção",
+     "pano de saco",
+     "denário",
+     "talento",
+     "poço",
+     "cruz",
+     "véu do templo",
+     "manjedoura"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A décima parte da colheita, para os levitas e os pobres. Como se chama?",
+   "gabarito": {
+    "o_que_e": "dízimo"
+   }
+  },
+  {
+   "frase": "O ano em que a terra voltava ao dono e os escravos eram soltos. Qual era?",
+   "gabarito": {
+    "o_que_e": "jubileu"
+   }
+  },
+  {
+   "frase": "O oficial romano que mandava em cem soldados. Como se chamava?",
+   "gabarito": {
+    "o_que_e": "centurião"
+   }
+  },
+  {
+   "frase": "O grupo muito rigoroso com as regras, que cria na ressurreição. Quem era deste grupo?",
+   "gabarito": {
+    "o_que_e": "fariseu"
+   }
+  },
+  {
+   "frase": "A marca no corpo, no oitavo dia de vida, sinal da aliança com Abraão. O que é?",
+   "gabarito": {
+    "o_que_e": "circuncisão"
+   }
+  },
+  {
+   "frase": "A quantia enorme de dinheiro de uma parábola, que hoje virou nome de habilidade. Qual é?",
+   "gabarito": {
+    "o_que_e": "talento"
+   }
+  },
+  {
+   "frase": "A pena de morte dos romanos para escravos e rebeldes. O que era?",
+   "gabarito": {
+    "o_que_e": "cruz"
+   }
+  },
+  {
+   "frase": "A festa em que o povo morava uma semana em cabanas. Qual é?",
+   "gabarito": {
+    "o_que_e": "festa dos Tabernáculos"
+   }
+  },
+  {
+   "frase": "Paulo, antes de crer em Jesus, era de qual grupo?",
+   "gabarito": {
+    "o_que_e": "fariseu"
+   }
+  },
+  {
+   "frase": "A caixa coberta de ouro com as tábuas da Lei dentro. O que era?",
+   "gabarito": {
+    "o_que_e": "arca da aliança"
+   }
+  },
+  {
+   "frase": "Onde os judeus se reuniam no sábado, em cada cidade, para ouvir a Lei?",
+   "gabarito": {
+    "o_que_e": "sinagoga"
+   }
+  },
+  {
+   "frase": "O grupo ligado ao templo que não cria na ressurreição. Quem era deste grupo?",
+   "gabarito": {
+    "o_que_e": "saduceu"
+   }
+  },
+  {
+   "frase": "A tenda sagrada que o povo carregava no deserto. O que era?",
+   "gabarito": {
+    "o_que_e": "tabernáculo"
+   }
+  },
+  {
+   "frase": "Quem queria expulsar os romanos lutando?",
+   "gabarito": {
+    "o_que_e": "zelote"
+   }
+  },
+  {
+   "frase": "O cocho de animais onde deitaram o menino Jesus. Como se chama?",
+   "gabarito": {
+    "o_que_e": "manjedoura"
+   }
+  },
+  {
+   "frase": "Quem ajudava no templo com a música e as portas, sem ser sacerdote?",
+   "gabarito": {
+    "o_que_e": "levita"
+   }
+  },
+  {
+   "frase": "Em que festa Jesus foi crucificado?",
+   "gabarito": {
+    "o_que_e": "Páscoa"
+   }
+  },
+  {
+   "frase": "Quem copiava e ensinava a Lei?",
+   "gabarito": {
+    "o_que_e": "escriba"
+   }
+  },
+  {
+   "frase": "A cortina que se rasgou de cima a baixo quando Jesus morreu. O que era?",
+   "gabarito": {
+    "o_que_e": "véu do templo"
+   }
+  },
+  {
+   "frase": "Quem era o único a entrar no lugar mais santo, uma vez por ano?",
+   "gabarito": {
+    "o_que_e": "sumo sacerdote"
+   }
+  },
+  {
+   "frase": "O dia de descanso da Lei. Qual era?",
+   "gabarito": {
+    "o_que_e": "sábado"
+   }
+  },
+  {
+   "frase": "Onde Rebeca, Raquel e a samaritana estavam quando a vida delas mudou?",
+   "gabarito": {
+    "o_que_e": "poço"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O dia do ano em que se pedia perdão pelos pecados de todo o povo. Qual era?",
+   "gabarito": {
+    "o_que_e": "Dia da Expiação"
+   }
+  },
+  {
+   "frase": "A moeda que pagava um dia de trabalho. Qual era?",
+   "gabarito": {
+    "o_que_e": "denário"
+   }
+  },
+  {
+   "frase": "O conselho dos chefes judeus que julgou Jesus. Qual era?",
+   "gabarito": {
+    "o_que_e": "Sinédrio"
+   }
+  },
+  {
+   "frase": "Derramar óleo na cabeça de quem ia ser rei. Como se chama?",
+   "gabarito": {
+    "o_que_e": "unção"
+   }
+  },
+  {
+   "frase": "O alimento que aparecia no chão toda manhã, no deserto. O que era?",
+   "gabarito": {
+    "o_que_e": "maná"
+   }
+  },
+  {
+   "frase": "Quem oferecia os sacrifícios no altar?",
+   "gabarito": {
+    "o_que_e": "sacerdote"
+   }
+  },
+  {
+   "frase": "O lugar de pedra em Jerusalém, onde se faziam os sacrifícios. O que era?",
+   "gabarito": {
+    "o_que_e": "templo"
+   }
+  },
+  {
+   "frase": "A festa que lembra a saída do Egito, com um cordeiro. Qual é?",
+   "gabarito": {
+    "o_que_e": "Páscoa"
+   }
+  },
+  {
+   "frase": "A festa cinquenta dias depois da Páscoa, quando o Espírito veio. Qual é?",
+   "gabarito": {
+    "o_que_e": "Pentecostes"
+   }
+  },
+  {
+   "frase": "A roupa áspera de quem estava de luto, com cinza na cabeça. O que era?",
+   "gabarito": {
+    "o_que_e": "pano de saco"
+   }
+  },
+  {
+   "frase": "O povo vizinho com quem os judeus não se davam. Quem era deste povo?",
+   "gabarito": {
+    "o_que_e": "samaritano"
+   }
+  },
+  {
+   "frase": "O trabalho de Mateus e de Zaqueu, odiado pelo povo. O que eles eram?",
+   "gabarito": {
+    "o_que_e": "publicano"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 519,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
