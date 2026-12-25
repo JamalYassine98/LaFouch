@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a voz: o circuito e o codigo | work/stella/cerebro/voz |
+| CLAUDINHO | a Elia, inteira: a ficha, a Biblia, a conversa e o app | work/stella/robos/elia |
 
 ## Fila
 
