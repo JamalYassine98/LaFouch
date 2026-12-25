@@ -31,6 +31,7 @@
       if (!k) return '';
       if (k.indexOf('grp:') === 0) { var g = grpGet(k.slice(4)); return g ? g.nome : ''; }
       if (BARRA_NOME[k]) return BARRA_NOME[k];
+      if (k === 'stcad' && S.stella && S.stella.cad) return S.stella.cad;   // o caderno aberto da Biblioteca se chama pelo nome dele
       var x = VIEWS.filter(function (v) { return v[0] === k; })[0];
       return x ? x[1] : k;
     }

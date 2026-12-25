@@ -57,7 +57,7 @@
     renderCentral();
     renderStBib();
     renderStBol();
-    renderStMat();
+    renderStCad();
     renderStAula();
     renderCaso();
     renderSalaArgus();
