@@ -1,0 +1,448 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "quem é quem no Antigo Testamento",
+ "livro": "QUEM É QUEM NO ANTIGO TESTAMENTO, na ordem da história\n- ADÃO: o primeiro homem; deu nome aos animais.\n- EVA: a primeira mulher; ouviu a serpente.\n- CAIM: matou o irmão Abel por inveja.\n- NOÉ: construiu a arca e salvou a família e os animais do dilúvio. Soltou uma pomba para saber da água.\n- ABRAÃO: deixou a sua terra porque Deus chamou; pai do povo de Israel; chamado amigo de Deus.\n- SARA: esposa de Abraão; riu ao ouvir que teria um filho já velha.\n- ISAQUE: o filho da promessa; o nome quer dizer riso.\n- REBECA: esposa de Isaque; deu água aos camelos; mãe de gêmeos.\n- ESAÚ: o gêmeo mais velho; trocou o seu direito por um prato de comida.\n- JACÓ: o gêmeo mais novo; enganou o pai; lutou uma noite inteira e ganhou o nome de Israel; teve doze filhos.\n- JOSÉ: vendido pelos irmãos; explicou os sonhos do Faraó; governou o Egito e perdoou. O pai lhe deu uma túnica bonita.\n- MOISÉS: salvo num cesto; tirou o povo do Egito; recebeu a Lei no Sinai. Dizia que falava mal; quebrou as tábuas ao ver o bezerro.\n- ARÃO: irmão de Moisés; o primeiro sumo sacerdote; fez o bezerro de ouro.\n- MIRIÃ: irmã de Moisés; vigiou o cesto; tocou tamborim depois do mar.\n- JOSUÉ: espia corajoso; levou o povo para dentro da terra.\n- RAABE: escondeu os espias em Jericó; ficou com o cordão vermelho na janela.\n- DÉBORA: profetisa e juíza; animou Baraque a lutar. Julgava sentada debaixo de uma palmeira.\n- GIDEÃO: achava que era o menor de todos; venceu com trezentos homens.\n- SANSÃO: fortíssimo; contou o segredo a Dalila e ficou cego; derrubou o templo dos filisteus. A força estava no cabelo.\n- RUTE: moabita; não deixou a sogra; bisavó de Davi.\n- BOAZ: dono do campo em Belém; casou com Rute.\n- ANA: orou chorando por um filho e o entregou a Deus. Orava só com os lábios, sem voz, e Eli a achou bêbada.\n- SAMUEL: filho de Ana; ouviu Deus de noite; ungiu os dois primeiros reis. Aprendeu a responder: fala, que o teu servo está ouvindo.\n- SAUL: o primeiro rei; alto e bonito; teve inveja de Davi.\n- JÔNATAS: filho de Saul e grande amigo de Davi.\n- DAVI: pastor de ovelhas; venceu Golias; rei e autor de muitos salmos.\n- BATE-SEBA: esposa de Urias; depois de Davi; mãe de Salomão.\n- NATÃ: o profeta que disse a Davi: \"tu és aquele homem\".\n- ABSALÃO: filho de Davi que se revoltou; ficou preso pelo cabelo numa árvore.\n- SALOMÃO: pediu sabedoria; construiu o templo; no fim, seguiu outros deuses. Descobriu a mãe verdadeira mandando dividir o menino.\n- ELIAS: profeta do fogo no Carmelo; alimentado por corvos; subiu ao céu num redemoinho.\n- ELISEU: seguiu Elias; curou Naamã; multiplicou o azeite da viúva. Mandou Naamã mergulhar sete vezes no Jordão.\n- JEZABEL: rainha que perseguiu os profetas e tomou a vinha de Nabote.\n- JOSIAS: rei aos oito anos; achou o livro da Lei e reformou o país.\n- ISAÍAS: profeta que viu o trono e falou do Servo sofredor.\n- JEREMIAS: o profeta que chorou pela cidade e foi jogado na cisterna.\n- EZEQUIEL: profeta no exílio; viu os ossos secos.\n- DANIEL: fiel na Babilônia; saiu vivo da cova dos leões.\n- NABUCODONOSOR: rei da Babilônia; destruiu Jerusalém.\n- ESTER: rainha da Pérsia; arriscou a vida pelo povo.\n- HAMÃ: ministro que queria matar os judeus; morreu na própria forca.\n- NEEMIAS: copeiro do rei; reconstruiu os muros.\n- ESDRAS: escriba; ensinou a Lei depois da volta.\n- JÓ: perdeu tudo e não amaldiçoou Deus.\n- JONAS: fugiu e foi engolido por um grande peixe. O navio ia para Társis.\nCOMO NÃO ERRAR: Elias vem antes; Eliseu continua. Há dois Josés: o do Egito (aqui) e o marido de Maria (no Novo).",
+ "pedido": "Quem é esta pessoa do Antigo Testamento?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"quem\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "quem",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem": {
+    "type": "string",
+    "enum": [
+     "Adão",
+     "Eva",
+     "Caim",
+     "Noé",
+     "Abraão",
+     "Sara",
+     "Isaque",
+     "Rebeca",
+     "Esaú",
+     "Jacó",
+     "José",
+     "Moisés",
+     "Arão",
+     "Miriã",
+     "Josué",
+     "Raabe",
+     "Débora",
+     "Gideão",
+     "Sansão",
+     "Rute",
+     "Boaz",
+     "Ana",
+     "Samuel",
+     "Saul",
+     "Jônatas",
+     "Davi",
+     "Bate-Seba",
+     "Natã",
+     "Absalão",
+     "Salomão",
+     "Elias",
+     "Eliseu",
+     "Jezabel",
+     "Josias",
+     "Isaías",
+     "Jeremias",
+     "Ezequiel",
+     "Daniel",
+     "Nabucodonosor",
+     "Ester",
+     "Hamã",
+     "Neemias",
+     "Esdras",
+     "Jó",
+     "Jonas"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quem ganhou do pai uma túnica especial?",
+   "gabarito": {
+    "quem": "José"
+   }
+  },
+  {
+   "frase": "Quem era o dono do campo de cevada que se casou com a moabita?",
+   "gabarito": {
+    "quem": "Boaz"
+   }
+  },
+  {
+   "frase": "Quem construiu um barco enorme longe do mar?",
+   "gabarito": {
+    "quem": "Noé"
+   }
+  },
+  {
+   "frase": "Que rainha disse: \"se eu perecer, perecerei\"?",
+   "gabarito": {
+    "quem": "Ester"
+   }
+  },
+  {
+   "frase": "Quem morreu derrubando as colunas do templo inimigo?",
+   "gabarito": {
+    "quem": "Sansão"
+   }
+  },
+  {
+   "frase": "Que filho do rei se revoltou e ficou preso numa árvore?",
+   "gabarito": {
+    "quem": "Absalão"
+   }
+  },
+  {
+   "frase": "Quem deu nome aos animais?",
+   "gabarito": {
+    "quem": "Adão"
+   }
+  },
+  {
+   "frase": "Quem disse a Deus que não sabia falar bem, diante da sarça?",
+   "gabarito": {
+    "quem": "Moisés"
+   }
+  },
+  {
+   "frase": "Quem venceu um gigante com uma pedra?",
+   "gabarito": {
+    "quem": "Davi"
+   }
+  },
+  {
+   "frase": "Que rainha mandou matar Nabote para ficar com a vinha?",
+   "gabarito": {
+    "quem": "Jezabel"
+   }
+  },
+  {
+   "frase": "Quem morreu na forca que tinha preparado para outro?",
+   "gabarito": {
+    "quem": "Hamã"
+   }
+  },
+  {
+   "frase": "Quem ganhou o nome de Israel?",
+   "gabarito": {
+    "quem": "Jacó"
+   }
+  },
+  {
+   "frase": "Quem ficou no lugar de Moisés e levou o povo para dentro da terra?",
+   "gabarito": {
+    "quem": "Josué"
+   }
+  },
+  {
+   "frase": "Quem deu água aos camelos de um viajante e virou esposa de Isaque?",
+   "gabarito": {
+    "quem": "Rebeca"
+   }
+  },
+  {
+   "frase": "Quem mandou dividir o bebê ao meio para descobrir a mãe?",
+   "gabarito": {
+    "quem": "Salomão"
+   }
+  },
+  {
+   "frase": "Que mulher orava só mexendo os lábios, e o sacerdote achou que estava bêbada?",
+   "gabarito": {
+    "quem": "Ana"
+   }
+  },
+  {
+   "frase": "Quem vigiou o cesto no rio e, anos depois, tocou tamborim?",
+   "gabarito": {
+    "quem": "Miriã"
+   }
+  },
+  {
+   "frase": "Quem matou o próprio irmão por inveja?",
+   "gabarito": {
+    "quem": "Caim"
+   }
+  },
+  {
+   "frase": "Quem foi o primeiro sumo sacerdote?",
+   "gabarito": {
+    "quem": "Arão"
+   }
+  },
+  {
+   "frase": "Que profeta mandou um general se lavar sete vezes no Jordão?",
+   "gabarito": {
+    "quem": "Eliseu"
+   }
+  },
+  {
+   "frase": "Quem saiu da própria terra sem saber para onde ia?",
+   "gabarito": {
+    "quem": "Abraão"
+   }
+  },
+  {
+   "frase": "Quem tirou o povo do Egito?",
+   "gabarito": {
+    "quem": "Moisés"
+   }
+  },
+  {
+   "frase": "Quem passou a noite com os leões e saiu sem nenhum arranhão?",
+   "gabarito": {
+    "quem": "Daniel"
+   }
+  },
+  {
+   "frase": "Que profeta falou a um vale cheio de ossos?",
+   "gabarito": {
+    "quem": "Ezequiel"
+   }
+  },
+  {
+   "frase": "Quem foi o primeiro rei de Israel?",
+   "gabarito": {
+    "quem": "Saul"
+   }
+  },
+  {
+   "frase": "Quem teve doze filhos, de quem vêm as tribos?",
+   "gabarito": {
+    "quem": "Jacó"
+   }
+  },
+  {
+   "frase": "Que rei foi antes pastor de ovelhas e tocava harpa?",
+   "gabarito": {
+    "quem": "Davi"
+   }
+  },
+  {
+   "frase": "Quem pôs um cordão vermelho na janela?",
+   "gabarito": {
+    "quem": "Raabe"
+   }
+  },
+  {
+   "frase": "Que rei destruiu Jerusalém e viveu um tempo como um animal?",
+   "gabarito": {
+    "quem": "Nabucodonosor"
+   }
+  },
+  {
+   "frase": "Quem ungiu os dois primeiros reis de Israel?",
+   "gabarito": {
+    "quem": "Samuel"
+   }
+  },
+  {
+   "frase": "Quem ouviu a serpente e comeu do fruto primeiro?",
+   "gabarito": {
+    "quem": "Eva"
+   }
+  },
+  {
+   "frase": "Quem venceu um exército com trezentos homens, tochas e jarros?",
+   "gabarito": {
+    "quem": "Gideão"
+   }
+  },
+  {
+   "frase": "Quem disse, ainda menino: \"fala, que o teu servo está ouvindo\"?",
+   "gabarito": {
+    "quem": "Samuel"
+   }
+  },
+  {
+   "frase": "Quem falava no lugar de Moisés diante do Faraó?",
+   "gabarito": {
+    "quem": "Arão"
+   }
+  },
+  {
+   "frase": "Que profeta contou a história da ovelhinha roubada para o rei ver o próprio pecado?",
+   "gabarito": {
+    "quem": "Natã"
+   }
+  },
+  {
+   "frase": "Quem trocou o direito de filho mais velho por um prato de comida?",
+   "gabarito": {
+    "quem": "Esaú"
+   }
+  },
+  {
+   "frase": "Quem se vestiu com pele de cabrito para enganar o pai cego?",
+   "gabarito": {
+    "quem": "Jacó"
+   }
+  },
+  {
+   "frase": "Que profeta foi alimentado por corvos?",
+   "gabarito": {
+    "quem": "Elias"
+   }
+  },
+  {
+   "frase": "Quem perdeu a força quando lhe cortaram o cabelo?",
+   "gabarito": {
+    "quem": "Sansão"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Quem era o filho do rei que foi o melhor amigo de Davi?",
+   "gabarito": {
+    "quem": "Jônatas"
+   }
+  },
+  {
+   "frase": "Que estrangeira não abandonou a sogra viúva?",
+   "gabarito": {
+    "quem": "Rute"
+   }
+  },
+  {
+   "frase": "Quem tentou fugir de Deus num navio?",
+   "gabarito": {
+    "quem": "Jonas"
+   }
+  },
+  {
+   "frase": "Quem é chamado de amigo de Deus e pai do povo de Israel?",
+   "gabarito": {
+    "quem": "Abraão"
+   }
+  },
+  {
+   "frase": "Que profeta foi jogado numa cisterna cheia de lama?",
+   "gabarito": {
+    "quem": "Jeremias"
+   }
+  },
+  {
+   "frase": "Quem perguntou: \"sou eu guarda do meu irmão\"?",
+   "gabarito": {
+    "quem": "Caim"
+   }
+  },
+  {
+   "frase": "Quem perdeu os filhos e os bens no mesmo dia?",
+   "gabarito": {
+    "quem": "Jó"
+   }
+  },
+  {
+   "frase": "Que mulher julgava o povo debaixo de uma palmeira?",
+   "gabarito": {
+    "quem": "Débora"
+   }
+  },
+  {
+   "frase": "Quem foi o primeiro homem?",
+   "gabarito": {
+    "quem": "Adão"
+   }
+  },
+  {
+   "frase": "Quem era o filho que Abraão esperou por vinte e cinco anos?",
+   "gabarito": {
+    "quem": "Isaque"
+   }
+  },
+  {
+   "frase": "Que rei atirou uma lança por inveja?",
+   "gabarito": {
+    "quem": "Saul"
+   }
+  },
+  {
+   "frase": "Quem quebrou as tábuas da Lei?",
+   "gabarito": {
+    "quem": "Moisés"
+   }
+  },
+  {
+   "frase": "Quem soltou uma pomba para ver se a água tinha baixado?",
+   "gabarito": {
+    "quem": "Noé"
+   }
+  },
+  {
+   "frase": "Quem foi a mãe de Salomão?",
+   "gabarito": {
+    "quem": "Bate-Seba"
+   }
+  },
+  {
+   "frase": "Que escriba leu a Lei para o povo na praça, desde a manhã até o meio-dia?",
+   "gabarito": {
+    "quem": "Esdras"
+   }
+  },
+  {
+   "frase": "Quem foi vendido pelos irmãos e virou governador do Egito?",
+   "gabarito": {
+    "quem": "José"
+   }
+  },
+  {
+   "frase": "Quem riu quando ouviu que teria um filho na velhice?",
+   "gabarito": {
+    "quem": "Sara"
+   }
+  },
+  {
+   "frase": "Quem virou rei aos oito anos e fez uma grande reforma?",
+   "gabarito": {
+    "quem": "Josias"
+   }
+  },
+  {
+   "frase": "Que profeta teve os lábios tocados por uma brasa?",
+   "gabarito": {
+    "quem": "Isaías"
+   }
+  },
+  {
+   "frase": "Quem pediu sabedoria em vez de riqueza?",
+   "gabarito": {
+    "quem": "Salomão"
+   }
+  },
+  {
+   "frase": "Quem subiu ao céu num redemoinho?",
+   "gabarito": {
+    "quem": "Elias"
+   }
+  },
+  {
+   "frase": "Quem deixou o palácio da Pérsia para levantar muros?",
+   "gabarito": {
+    "quem": "Neemias"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 513,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
