@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a Biblioteca com o Material de estudo dentro, e um botão de estudar só (aprovado 24/12 23:56) | work/stella/escola/ESTANTES.txt, work/stella/escola/aula_ao_vivo.py, tools/regras-teste.py, src/familias/stella-caderno.js, src/familias/stella-agora.js |
 
 ## Fila
 
