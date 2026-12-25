@@ -1,0 +1,428 @@
+{
+ "_materia": "O Paraguai e o mundo\n21\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com fatos estáveis e de consenso. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Wikipedia (List of official languages by country), The World Factbook (Languages), Dicio (Países que falam português), IBGE Educa. Ficaram de fora os países com várias línguas oficiais em pé de igualdade, como Suíça, Bélgica e Canadá inteiro.",
+ "aula": "os países e as suas línguas",
+ "livro": "OS PAÍSES E AS SUAS LÍNGUAS\nLíngua OFICIAL é a que o governo, a escola e os documentos usam. O nome do país às vezes parece com o da língua (França, francês), mas nem sempre: não existe a língua \"brasileira\" nem a \"mexicana\".\n- PORTUGUÊS: Portugal, Brasil, Angola, Moçambique, Cabo Verde.\n- ESPANHOL: Espanha, México, Cuba, República Dominicana, Costa Rica e a maior parte dos países da América do Sul (Argentina, Uruguai, Chile, Colômbia, Peru e outros).\n- INGLÊS: Inglaterra, Estados Unidos, Austrália, Nova Zelândia, Jamaica, Guiana.\n- FRANCÊS: França, Mônaco, Haiti (junto com o crioulo), Costa do Marfim, a Guiana Francesa e a província de Quebec, no Canadá.\n- ALEMÃO: Alemanha, Áustria, Liechtenstein.\n- ITALIANO: Itália, San Marino.\n- ÁRABE: Egito, Líbano, Síria, Jordânia, Arábia Saudita, Tunísia (Túnez).\nA LÍNGUA NÃO DIZ O PAÍS\nA mesma língua é de muitos países. Quem escreve em espanhol pode ser de vinte lugares. E uma pessoa pode falar mais de uma língua: com cliente, responda na língua em que ELE escreveu, não na do país dele.\nCOMO NÃO ERRAR\n- Áustria (Europa) fala alemão. Austrália (Oceania) fala inglês.\n- Guiana, a de Georgetown: inglês. Guiana Francesa, a de Caiena: francês.\n- Haiti: francês e crioulo. O vizinho, a República Dominicana: espanhol.\n- Brasil: português, no meio de vizinhos que falam espanhol.\n- Angola e Moçambique ficam na África e têm o português.\nO QUE OLHAR, NESTA ORDEM\n1. A frase dá o país, a cidade ou o povo? 2. Se dá a cidade ou o povo, diga primeiro o PAÍS: Berlim, Alemanha; Viena, Áustria; Roma, Itália; Paris, França; Londres, Inglaterra; Cairo, Egito; Lisboa, Portugal. 3. Ache o país na lista.\nCASOS RESOLVIDOS\n\"A visita é de Buenos Aires.\" Cidade da Argentina: espanhol.\n\"O pintor é haitiano; além do crioulo, que língua oficial?\" Haiti: francês.\n\"Ele é de Sydney.\" Cidade da Austrália, não da Áustria: inglês.",
+ "pedido": "Qual é a língua pedida nesta pergunta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"lingua_do_pais\": escreva UMA destas opções, igual está aqui: português · espanhol · inglês · francês · alemão · italiano · árabe.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "lingua_do_pais",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "lingua_do_pais": {
+    "type": "string",
+    "enum": [
+     "português",
+     "espanhol",
+     "inglês",
+     "francês",
+     "alemão",
+     "italiano",
+     "árabe"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "No Haiti se fala crioulo e mais uma língua oficial. Qual é a outra?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "Um senhor veio da Jamaica, no Caribe. Que língua é a oficial lá?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Moçambique fica na África. Que língua é a oficial?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "¿Cuál es la lengua oficial del Líbano?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "Mi jefe es uruguayo. ¿Qué lengua se habla en su país?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "A capital é Georgetown e o país é a Guiana. Que língua oficial ele tem?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Um cliente chegou de Angola. Qual é a língua oficial de lá?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Uma loja de Milão, na Itália, mandou o catálogo na língua do país. Qual é?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "Una turista australiana preguntó por la calle principal. ¿Qué lengua se habla en su país?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Uma colombiana mandou mensagem na língua do país dela. Qual é?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "¿Cuál es la lengua oficial de la provincia de Quebec, en Canadá?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "Que língua se fala em Berlim, na Alemanha?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "O músico nasceu na Áustria. Que língua se fala lá?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "¿Qué lengua oficial tiene el pequeño Liechtenstein?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "Cayena es la ciudad principal de la Guayana Francesa. ¿Qué lengua oficial tiene?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "Un mexicano escribe a su mamá en la lengua más usada de su país. ¿Cuál es?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "Que língua se fala em Paris?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "A moça nasceu na Síria. Qual é a língua oficial do país dela?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "¿Qué lengua se usa más en Nueva Zelanda?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "¿Qué lengua oficial tiene la Argentina?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "¿Qué lengua se habla en Italia?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial na Jordânia?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "Que língua se fala em Roma?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "Um casal de Munique, cidade alemã, veio passear. Que língua se fala na terra deles?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "El formulario oficial llegó de Brasília. ¿En qué lengua está?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Además del criollo, ¿qué lengua oficial tiene Haití?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "¿Cuál es la lengua oficial de San Marino?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "¿Qué lengua se habla en Viena, la capital de Austria?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "Una pareja portuguesa entró a la tienda. ¿Qué lengua se habla en su país?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "¿En qué lengua están los carteles de una calle de São Paulo?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Llegó un cliente de Nueva York. ¿Qué lengua es la más usada allá?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Un turista romano pidió un café en la lengua de su país. ¿Cuál es?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial no Egito?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "Que língua se fala em Lisboa, a capital de Portugal?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "El abuelo llegó de Alemania hace muchos años. ¿Qué lengua se habla en ese país?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "Mônaco é um país bem pequeno ao lado da França. Que língua é a oficial?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "El vendedor es egipcio. ¿Qué lengua se habla en su país?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "¿En qué lengua se da clase en las escuelas de Costa Rica?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial na República Dominicana?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "O cliente é brasileiro. Que língua se fala no país dele?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "O rapaz é dos Estados Unidos. Qual é a língua mais usada no país dele?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "El Cairo es la capital de Egipto. ¿En qué lengua están sus carteles oficiales?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "San Marino é um país pequeno, todo cercado pela Itália. Que língua é a oficial?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Um senhor da Arábia Saudita mandou um áudio. Que língua se fala lá?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "Que língua se fala em Londres, na Inglaterra?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "O sapateiro veio de Nápoles, cidade italiana. Que língua se fala no país dele?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "A cantora nasceu em Cuba. Que língua se fala lá?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "Recibimos a un turista de Mozambique. ¿Qué lengua oficial tiene su país?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Que língua se fala na Austrália?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Que língua fala a maior parte das pessoas no México?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "Uma moça da Guiana Francesa pediu ajuda. Que língua é a oficial lá?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "Mi profesora es austríaca. ¿Cuál es la lengua oficial de su país?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "El pasajero es jamaiquino. ¿Cuál es la lengua oficial de su país?",
+   "gabarito": {
+    "lingua_do_pais": "inglês"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial na Costa do Marfim, na África?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  },
+  {
+   "frase": "Um documento do governo de Cabo Verde vem em qual língua oficial?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Mi compañera nació en Túnez, en el norte de África. ¿Qué lengua oficial tiene?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "A família é de Madri, na Espanha. Que língua oficial tem esse país?",
+   "gabarito": {
+    "lingua_do_pais": "espanhol"
+   }
+  },
+  {
+   "frase": "A família veio do Líbano. Que língua oficial tem esse país?",
+   "gabarito": {
+    "lingua_do_pais": "árabe"
+   }
+  },
+  {
+   "frase": "Un señor de Hamburgo, ciudad alemana, escribió en la lengua de su país. ¿Cuál es?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "La bisabuela nació en Venecia, ciudad italiana. ¿Qué lengua oficial tiene ese país?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "En Florencia, ciudad de Italia, ¿en qué lengua están los diarios?",
+   "gabarito": {
+    "lingua_do_pais": "italiano"
+   }
+  },
+  {
+   "frase": "Mi vecina es angoleña. ¿Cuál es la lengua oficial de su país?",
+   "gabarito": {
+    "lingua_do_pais": "português"
+   }
+  },
+  {
+   "frase": "Liechtenstein é um país minúsculo entre a Suíça e a Áustria. Que língua é a oficial?",
+   "gabarito": {
+    "lingua_do_pais": "alemão"
+   }
+  },
+  {
+   "frase": "El cocinero es francés. ¿Qué lengua se habla en su país?",
+   "gabarito": {
+    "lingua_do_pais": "francês"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 214
+}
