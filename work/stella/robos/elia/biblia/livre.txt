@@ -412,7 +412,7 @@ Gênesis 17:13	Deve ser circuncidado o nascido em tua casa, e o comprado por teu
 Gênesis 17:14	E o macho incircunciso que não houver circuncidado a carne de seu prepúcio, aquela pessoa será exterminada de seu povo; violou meu pacto.
 Gênesis 17:15	Disse também Deus a Abraão: A Sarai tua mulher não a chamarás Sarai, mas Sara será seu nome.
 Gênesis 17:16	E a abençoarei, e também te darei dela filho; sim, a abençoarei, e virá a ser mãe de nações; dela surgirão reis de povos.
-Gênesis 17:17	Então Abraão postrou-se com o rosto ao chão, riu, e disse em seu coração: A um homem de cem anos nasceráfilho? E Sara, já de noventa anos, há de dar à luz?
+Gênesis 17:17	Então Abraão prostrou-se com o rosto ao chão, riu, e disse em seu coração: A um homem de cem anos nascerá filho? E Sara, já de noventa anos, há de dar à luz?
 Gênesis 17:18	E disse Abraão a Deus: Que Ismael viva diante de ti!
 Gênesis 17:19	E respondeu Deus: Certamente Sara tua mulher te dará à luz um filho, e chamarás seu nome Isaque; e confirmarei meu pacto com ele por aliança perpétua para sua descendência depois dele.
 Gênesis 17:20	E quanto a Ismael, também te ouvi; eis que o abençoarei, e lhe farei frutificar e multiplicar em grandíssima maneira; doze príncipes gerará, e dele farei grande nação.
@@ -552,7 +552,7 @@ Gênesis 22:3	E Abraão se levantou manhã muito cedo, e preparou seu asno, e to
 Gênesis 22:4	Ao terceiro dia levantou Abraão seus olhos, e viu o lugar de longe.
 Gênesis 22:5	Então disse Abraão a seus servos: Esperai aqui com o asno, e eu e o jovem iremos até ali, e adoraremos, e voltaremos até vós.
 Gênesis 22:6	E tomou Abraão a lenha do holocausto, e a pôs sobre Isaque seu filho; e ele tomou em sua mão o fogo e a espada; e foram ambos juntos.
-Gênesis 22:7	Então Isaque falou a Abraão, seu pai, dizendo: Meu pai. e ele respondeu: Eis-me aqui, meu filho. E ele disse: Eis aqui o fogo e a lenha; mas onde está o cordeiro para o holocausto?
+Gênesis 22:7	Então Isaque falou a Abraão, seu pai, dizendo: Meu pai. E ele respondeu: Eis-me aqui, meu filho. E ele disse: Eis aqui o fogo e a lenha; mas onde está o cordeiro para o holocausto?
 Gênesis 22:8	E respondeu Abraão: Deus se proverá de cordeiro para o holocausto, filho meu. E iam juntos.
 Gênesis 22:9	E quando chegaram ao lugar que Deus lhe havia dito, edificou ali Abraão um altar, e compôs a lenha, e amarrou a Isaque seu filho, e pôs-lhe no altar sobre a lenha.
 Gênesis 22:10	E estendeu Abraão sua mão, e tomou a espada, para degolar a seu filho.
@@ -1932,7 +1932,7 @@ Gênesis 50:26	E morreu José da idade de cento e dez anos; e embalsamaram-no, e
 Êxodo 15:11	Quem como tu, SENHOR, entre os deuses? Quem como tu, magnífico em santidade, Terrível em louvores, autor de maravilhas?
 Êxodo 15:12	Estendeste a tua mão direita; a terra os tragou.
 Êxodo 15:13	Conduziste em tua misericórdia a este povo, ao qual salvaste; Levaste-o com tua força à habitação de teu santuário.
-Êxodo 15:14	Ouviram-no os povos, e tremerão; Dor se apoderará dos moradores da filístia.
+Êxodo 15:14	Ouviram-no os povos, e tremerão; Dor se apoderará dos moradores da Filístia.
 Êxodo 15:15	Então os príncipes de Edom se perturbarão; Aos robustos de Moabe os ocupará tremor; Todos os moradores de Canaã se abaterão.
 Êxodo 15:16	Caia sobre eles tremor e espanto; À grandeza de teu braço emudeçam como uma pedra; Até que tenha passado teu povo, ó SENHOR, Até que tenha passado este povo que tu resgataste.
 Êxodo 15:17	Tu os introduzirás e os plantarás no monte de tua herança, No lugar de tua morada, que tu preparaste, ó SENHOR; No santuário do Senhor, que firmaram tuas mãos.
@@ -2173,7 +2173,7 @@ Gênesis 50:26	E morreu José da idade de cento e dez anos; e embalsamaram-no, e
 Êxodo 23:28	Eu enviarei a vespa diante de ti, que lance fora aos heveus, e aos cananeus, e aos heteus, de diante de ti:
 Êxodo 23:29	Não os expulsarei de diante de ti em ano, para que não fique a terra deserta, e se aumentem contra ti as feras do campo.
 Êxodo 23:30	Pouco a pouco os expulsarei de diante de ti, até que te multipliques e tomes a terra por herança.
-Êxodo 23:31	E eu porei teu termo desde o mar Vermelho até o mar de filístia, e desde o deserto até o rio: porque porei em vossas mãos os moradores da terra, e tu os expulsarás de diante de ti.
+Êxodo 23:31	E eu porei teu termo desde o mar Vermelho até o mar de Filístia, e desde o deserto até o rio: porque porei em vossas mãos os moradores da terra, e tu os expulsarás de diante de ti.
 Êxodo 23:32	Não farás aliança com eles, nem com seus deuses.
 Êxodo 23:33	Em tua terra não habitarão, não seja que te façam pecar contra mim servindo a seus deuses: porque te será de tropeço.
 Êxodo 24:1	E disse a Moisés: Sobe ao SENHOR, tu, e Arão, Nadabe, e Abiú, e setenta dos anciãos de Israel; e vos inclinareis desde longe.
@@ -3455,7 +3455,7 @@ Levítico 24:7	Porás também sobre cada fileira incenso limpo, e será para o p
 Levítico 24:8	Cada dia de sábado o porá continuamente em ordem diante do SENHOR, dos filhos de Israel por pacto perpétuo.
 Levítico 24:9	E será de Arão e de seus filhos, os quais o comerão no lugar santo; porque é coisa muito santa para ele, das ofertas acendidas ao SENHOR, por estatuto perpétuo.
 Levítico 24:10	Naquela muita o filho de uma mulher israelita, o qual era filho de um egípcio, saiu entre os filhos de Israel; e o filho da israelita e um homem de Israel brigaram no acampamento:
-Levítico 24:11	E o filho da mulher israelita pronunciou o Nome, e amaldiçoou; então o levaram a Moisés. E sua mãe se chamava Selomite, filha de Dribi, da tribo de Dã.
+Levítico 24:11	E o filho da mulher israelita pronunciou o Nome, e amaldiçoou; então o levaram a Moisés. E sua mãe se chamava Selomite, filha de Dibri, da tribo de Dã.
 Levítico 24:12	E puseram-no no cárcere, até que lhes fosse sentenciado pela palavra do SENHOR.
 Levítico 24:13	E o SENHOR falou a Moisés, dizendo:
 Levítico 24:14	Traz o blasfemador para fora do acampamento, e todos os que o ouviram ponham suas mãos sobre a cabeça dele, e toda a congregação o apedreje.
@@ -4128,7 +4128,7 @@ Números 14:18	‘O SENHOR é tardio para se irar e tem grande misericórdia; el
 Números 14:19	Perdoa, pois, a iniquidade deste povo, segundo a grandeza de tua misericórdia, e como perdoaste a este povo desde o Egito até aqui.”
 Números 14:20	Então o SENHOR disse: “Eu o perdoei conforme a tua palavra;
 Números 14:21	Porém, tão certamente como eu vivo, e a glória do SENHOR enche toda a terra,
-Números 14:22	que todos os que viram a minha glória e os meus sinais que fiz no Egito e no deserto, e me tentaram já dez vezes, e não obeceram à minha voz,
+Números 14:22	que todos os que viram a minha glória e os meus sinais que fiz no Egito e no deserto, e me tentaram já dez vezes, e não obedeceram à minha voz,
 Números 14:23	não verão a terra da qual jurei a seus pais; não, nenhum dos que me irritaram a verá.
 Números 14:24	Porém meu servo Calebe, porque houve nele outro espírito, e me seguiu completamente, eu o levarei à terra em que entrou, e sua descendência a possuirá em herança.
 Números 14:25	Ora, os amalequitas e os cananeus habitam no vale; dai meia-volta amanhã, e parti ao deserto, pelo caminho do mar vermelho.”
@@ -4305,7 +4305,7 @@ Números 19:14	Esta é a lei para quando alguém morrer na tenda: qualquer um qu
 Números 19:15	E todo vaso aberto, sobre o qual não houver tampa bem ajustada, será impuro.
 Números 19:16	E qualquer um que tocar em morto à espada sobre a face do campo, ou em morto, ou em osso humano, ou em sepulcro, sete dias será impuro.
 Números 19:17	E para o impuro tomarão da cinza da queimada vaca da expiação, e lançarão sobre ela água viva em um vaso:
-Números 19:18	E um homem limpo tomará hissopo. e o molhará na água, e espargirá sobre a tenda, e sobre todos os móveis, e sobre as pessoas que ali estiverem, e sobre aquele que houver tocado o osso, ou o matado, ou o cadáver, ou o sepulcro:
+Números 19:18	E um homem limpo tomará hissopo, e o molhará na água, e espargirá sobre a tenda, e sobre todos os móveis, e sobre as pessoas que ali estiverem, e sobre aquele que houver tocado o osso, ou o matado, ou o cadáver, ou o sepulcro:
 Números 19:19	E o limpo espargirá sobre o impuro ao terceiro e ao sétimo dia: e quando o haverá purificado ao dia sétimo, ele lavará logo suas roupas, e a si mesmo se lavará com água, e será limpo à tarde.
 Números 19:20	E o que for impuro, e não se purificar, a tal pessoa será eliminada dentre a congregação, porquanto contaminou o tabernáculo do SENHOR: não foi espargida sobre ele a água de separação, é impuro.
 Números 19:21	E lhes será por estatuto perpétuo: também o que espargir a água da separação lavará suas roupas; e o que tocar a água da separação, será impuro até à tarde.
@@ -4390,7 +4390,7 @@ Números 22:13	Assim Balaão se levantou pela manhã, e disse aos príncipes de 
 Números 22:14	E os príncipes de Moabe se levantaram, e vieram a Balaque, e disseram: Balaão não quis vir conosco.
 Números 22:15	E voltou Balaque a enviar outra vez mais príncipes, e mais nobres que os outros.
 Números 22:16	Os quais vieram a Balaão, e disseram-lhe: Assim diz Balaque, filho de Zipor: Rogo-te que não deixes de vir a mim:
-Números 22:17	Porque sem dúvida te honrarei muito, e farei tudo o que me disseres: vem pois agora, almaldiçoa para mim a este povo.
+Números 22:17	Porque sem dúvida te honrarei muito, e farei tudo o que me disseres: vem pois agora, amaldiçoa para mim a este povo.
 Números 22:18	E Balaão respondeu, e disse aos servos de Balaque: Ainda que Balaque me desse sua casa cheia de prata e ouro, não posso transgredir a palavra do SENHOR meu Deus, para fazer coisa pequena nem grande.
 Números 22:19	Rogo-vos, portanto, agora, que repouseis aqui esta noite, para que eu saiba que me volta a dizer o SENHOR.
 Números 22:20	E veio Deus a Balaão de noite, e disse-lhe: Se homens vierem a te chamar, levanta-te e vai com eles: porém farás o que eu te disser.
@@ -5961,7 +5961,7 @@ Josué 6:10	E Josué mandou ao povo, dizendo: Vós não dareis grito, nem se ouv
 Josué 6:11	Então a arca do SENHOR deu uma volta ao redor da cidade, e vieram-se ao acampamento, no qual tiveram a noite.
 Josué 6:12	E Josué se levantou de manhã, e os sacerdotes tomaram a arca do SENHOR.
 Josué 6:13	E os sete sacerdotes, levando as sete trombetas de chifres de carneiros, foram adiante da arca do SENHOR, andando sempre e tocando as trombetas; e os homens armados iam diante deles, e a retaguarda ia detrás da arca do SENHOR, andando e tocando as trombetas.
-Josué 6:14	Assim rodeararm outra vez a cidade pelo segundo dia, e voltaram ao acampamento; desta maneira fizeram por seis dias.
+Josué 6:14	Assim rodearam outra vez a cidade pelo segundo dia, e voltaram ao acampamento; desta maneira fizeram por seis dias.
 Josué 6:15	E ao sétimo dia levantaram-se quando subia a alva, e rodearam a cidade da mesma maneira sete vezes; somente neste dia rodearam-na sete vezes.
 Josué 6:16	E quando os sacerdotes tocaram as trombetas pela sétima vez, Josué disse ao povo: “Gritai, porque o SENHOR vos entregou a cidade.
 Josué 6:17	Mas a cidade será anátema ao SENHOR, ela com todas as coisas que estão nela; somente Raabe, a prostituta viverá, com todos os que estiverem em casa com ela, porque escondeu os mensageiros que enviamos.
@@ -6328,7 +6328,7 @@ Josué 19:5	Ziclague, Bete-Marcabote, e Hazar-Susa,
 Josué 19:6	Bete-Lebaote, e Saruém; treze cidades com suas aldeias:
 Josué 19:7	Aim, Rimom, Eter, e Asã; quatro cidades com suas aldeias:
 Josué 19:8	E todas as aldeias que estavam ao redor destas cidades até Baalate-Beer, que é Ramá do sul. Esta é a herança da tribo dos filhos de Simeão, segundo suas famílias.
-Josué 19:9	Da porção dos filhos de Judá foi tirada a herança dos filhos de Simeão; porquanto a parte dos filhos de Judá era escessiva para eles: assim que os filhos de Simeão tiveram sua herança em meio da deles.
+Josué 19:9	Da porção dos filhos de Judá foi tirada a herança dos filhos de Simeão; porquanto a parte dos filhos de Judá era excessiva para eles: assim que os filhos de Simeão tiveram sua herança em meio da deles.
 Josué 19:10	A terceira porção saiu pelos filhos de Zebulom conforme suas famílias: e o termo de sua herança foi até Saride.
 Josué 19:11	E seu termo sobe até o mar e até Maralá, e chega até Dabesete, e dali chega ao ribeiro que está diante de Jocneão.
 Josué 19:12	E tornando de Saride até oriente, o oriente ao termo de Quislote-Tabor, sai a Daberate, e sobe a Jafia;
@@ -6561,7 +6561,7 @@ Juízes 2:14	Então a fúria do SENHOR se acendeu contra Israel, e os entregou n
 Juízes 2:15	Por de onde quer que saíssem, a mão do SENHOR era contra eles para o mal, como o SENHOR havia dito, e como o SENHOR lhes havia jurado; assim estiveram em grande aflição.
 Juízes 2:16	Mas o SENHOR suscitou juízes que os livrassem da mão dos que os despojavam.
 Juízes 2:17	Mas também não ouviram aos seus juízes; em vez disso, prostituíram-se seguindo outros deuses, aos quais adoraram; desviaram-se depressa do caminho em que seus pais andaram, obedecendo aos mandamentos do SENHOR; porém eles não fizeram assim.
-Juízes 2:18	E quando o SENHOR lhes suscitava juízes, o SENHOR era com o juiz, e os livrava da mão dos inimigos todo aquele tempo daquele juiz, porque o SENHOR se arrependia pelo gemideles, por causa dos que os oprimiam e afligiam.
+Juízes 2:18	E quando o SENHOR lhes suscitava juízes, o SENHOR era com o juiz, e os livrava da mão dos inimigos todo aquele tempo daquele juiz, porque o SENHOR se arrependia pelo gemido deles, por causa dos que os oprimiam e afligiam.
 Juízes 2:19	Mas acontecia que, quando o juiz morria, eles se voltavam para trás, e se corrompiam mais que seus pais, seguindo outros deuses para os adorarem e se inclinarem diante deles; e nada cessavam de suas obras, nem de seu teimoso caminho.
 Juízes 2:20	Então a ira do SENHOR se acendeu contra Israel, e disse: “Visto que este povo transgride o meu pacto que ordenei aos seus pais, e não dá ouvidos à minha voz,
 Juízes 2:21	eu também não expulsarei mais de diante deles a nenhuma das nações que Josué deixou quando morreu;
@@ -6585,7 +6585,7 @@ Juízes 3:15	E clamaram os filhos de Israel ao SENHOR; e o SENHOR lhes suscitou 
 Juízes 3:16	E Eúde se havia feito um punhal de dois fios, de um côvado de comprimento; e cingiu-se com ele debaixo de suas roupas à seu lado direito.
 Juízes 3:17	E apresentou o presente a Eglom rei de Moabe; e era Eglom homem muito gordo.
 Juízes 3:18	E logo que apresentou o presente, despediu à gente que o havia trazido.
-Juízes 3:19	Mas ele se virou desde os ídolos que estão em Gilgal, e disse: Rei, uma palavra secreta tenho que dizer-te. Ele então disse: Cala. E sairam-se de com ele todos os que diante dele estavam.
+Juízes 3:19	Mas ele se virou desde os ídolos que estão em Gilgal, e disse: Rei, uma palavra secreta tenho que dizer-te. Ele então disse: Cala. E saíram-se de com ele todos os que diante dele estavam.
 Juízes 3:20	E chegou-se Eúde a ele, o qual estava sentado sozinho em uma sala de verão. E Eúde disse: Tenho palavra de Deus para ti. Ele então se levantou da cadeira.
 Juízes 3:21	Mas Eúde meteu sua mão esquerda, e tomou o punhal de seu lado direito, e meteu-o pelo ventre;
 Juízes 3:22	De tal maneira que a empunhadura entrou também atrás a lâmina, e a gordura encerrou a lâmina, que ele não tirou o punhal de seu ventre: e saiu dele fezes.
@@ -8190,7 +8190,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 2 Samuel 7:9	E estive contigo por onde quer que foste, e diante de ti exterminei os todos teus inimigos, e te fiz um nome grande, como o nome dos grandes que há na terra.
 2 Samuel 7:10	Além disso, prepararei lugar ao meu povo Israel, e o plantarei, para que habite no seu lugar, e nunca mais seja removido, e nunca mais os perversos o aflijam, como antes,
 2 Samuel 7:11	como desde o dia em que mandei juízes sobre o meu povo Israel; e eu te darei descanso de todos teus inimigos. Também o SENHOR te faz saber, que ele quer fazer de ti uma dinastia.
-2 Samuel 7:12	E quando teus dias forem completos, e vieres a descansar com os teus pais, eu establecerei o teu descendente depois de ti, o qual procederá das tuas entranhas, e estabelecerei o seu reino.
+2 Samuel 7:12	E quando teus dias forem completos, e vieres a descansar com os teus pais, eu estabelecerei o teu descendente depois de ti, o qual procederá das tuas entranhas, e estabelecerei o seu reino.
 2 Samuel 7:13	Ele edificará uma casa ao meu nome, e confirmarei o trono de seu reino para sempre.
 2 Samuel 7:14	Eu lhe serei pai, e ele me será filho. E se ele fizer mal, eu o castigarei com vara de homens, e com açoites de filhos de homens;
 2 Samuel 7:15	porém não removerei minha misericórdia dele, como a removi de Saul, a quem tirei de diante de ti.
@@ -8330,7 +8330,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 2 Samuel 13:12	Ela então lhe respondeu: Não, meu irmão, não me forces; porque não se deve assim com Israel. Não faças tal erro.
 2 Samuel 13:13	Porque onde iria eu com minha desonra? E ainda tu serias estimado como um dos perversos em Israel. Rogo-te, pois, agora, que fales ao rei, que não me negará a ti.
 2 Samuel 13:14	Mas ele não a quis ouvir; antes podendo mais que ela a forçou, e lançou-se com ela.
-2 Samuel 13:15	Aborreceu-a logo Amnom de tão grande aborrecimiento, que o ódio com que a aborreceu foi maior que o amor com que a havia amado. E disse-lhe Amnom: Levanta-te e vai-te.
+2 Samuel 13:15	Aborreceu-a logo Amnom de tão grande aborrecimento, que o ódio com que a aborreceu foi maior que o amor com que a havia amado. E disse-lhe Amnom: Levanta-te e vai-te.
 2 Samuel 13:16	E ela lhe respondeu: Não está certo; maior mal é este de me rejeitar, que o que me fizeste. Mas ele não a quis ouvir:
 2 Samuel 13:17	Antes, chamando seu criado que lhe servia, disse: Lança-me esta ali fora, e fecha a porta atrás dela.
 2 Samuel 13:18	E tinha ela sobre si uma roupa de cores, traje que as filhas virgens dos reis vestiam. Lançou-a, pois, fora seu criado, e fechou a porta atrás ela.
@@ -8433,8 +8433,8 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 2 Samuel 16:6	E lançando pedras contra Davi, e contra todos os servos do rei Davi: e todo aquele povo, e todos os homens valentes estavam à sua direita e à sua esquerda.
 2 Samuel 16:7	E dizia Simei, amaldiçoando-lhe: Sai, sai, homem sanguinário, e homem maligno!
 2 Samuel 16:8	O SENHOR te retribuiu por todo o sangue da casa de Saul, em lugar do qual tu reinaste: mas o SENHOR entregou o reino em mãos de teu filho Absalão; e eis que estás em tua desgraça, porque és homem sanguinário.
-2 Samuel 16:9	Então Abisai filho de Zeruia, disse ao rei: Por que almadiçoa este cão morto a meu senhor o rei? Eu te rogo que me deixes passar, e tirarei dele a cabeça.
-2 Samuel 16:10	E o rei respondeu: Que tenho eu convosco, filhos de Zeruia? Ele almadiçoa assim, porque o SENHOR lhe disse que almadiçoasse a Davi; quem pois lhe dirá: Por que o fazes assim?
+2 Samuel 16:9	Então Abisai filho de Zeruia, disse ao rei: Por que amaldiçoa este cão morto a meu senhor o rei? Eu te rogo que me deixes passar, e tirarei dele a cabeça.
+2 Samuel 16:10	E o rei respondeu: Que tenho eu convosco, filhos de Zeruia? Ele amaldiçoa assim, porque o SENHOR lhe disse que amaldiçoasse a Davi; quem pois lhe dirá: Por que o fazes assim?
 2 Samuel 16:11	E disse Davi a Abisai e a todos os seus servos: Eis que, meu filho que saiu de minhas entranhas, busca à minha vida: quanto mais agora um filho de Benjamim? Deixai-lhe que amaldiçoe, que o SENHOR se o disse.
 2 Samuel 16:12	Talvez o SENHOR olhe a minha aflição, e o SENHOR me conceda o bem por suas maldições de hoje.
 2 Samuel 16:13	E quando Davi e os seus iam pelo caminho, Simei ia pelo lado do monte diante dele, andando e amaldiçoando, e lançando pedras diante dele, e espalhando pó.
@@ -9781,7 +9781,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 2 Reis 9:24	Mas Jeú flechou seu arco, e feriu a Jorão entre as costas, e a seta saiu por seu coração, e caiu em seu carro.
 2 Reis 9:25	Disse logo Jeú a Bidcar seu capitão: Toma-o e lança-o em um lugar da propriedade de Nabote de Jezreel. Lembra-te que quando tu e eu íamos juntos com a gente de Acabe seu pai, o SENHOR pronunciou esta sentença sobre ele, dizendo:
 2 Reis 9:26	Que eu vi ontem os sangues de Nabote, e os sangues de seus filhos, disse o SENHOR; e tenho de dar-te a paga nesta propriedade, disse o SENHOR. Toma-lhe pois agora, e lança-o na propriedade, conforme à palavra do SENHOR.
-2 Reis 9:27	E vendo isto Acazias rei de Judá, fugiu pelo caminho da casa da horta. E siguiu-o Jeú, dizendo: Feri também a este no carro. E lhe feriram à subida de Gur, junto a Ibleão. E ele fugiu a Megido, e morreu ali.
+2 Reis 9:27	E vendo isto Acazias rei de Judá, fugiu pelo caminho da casa da horta. E seguiu-o Jeú, dizendo: Feri também a este no carro. E lhe feriram à subida de Gur, junto a Ibleão. E ele fugiu a Megido, e morreu ali.
 2 Reis 9:28	E seus servos lhe levaram em um carro a Jerusalém, e ali lhe sepultaram com seus pais, em seu sepulcro na cidade de Davi.
 2 Reis 9:29	No décimo primeiro ano de Jorão filho de Acabe, começou a reinar Acazias sobre Judá.
 2 Reis 9:30	Veio depois Jeú a Jezreel: e quando Jezabel o ouviu, adornou seus olhos, enfeitou sua cabeça, e ficou observando em uma janela.
@@ -10282,7 +10282,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 1:29	E estas são suas gerações: o primogênito de Ismael foi Nebaiote; [depois] Quedar, Adbeel, Mibsão,
 1 Crônicas 1:30	Misma, Dumá, Massá, Hadade, Temá,
 1 Crônicas 1:31	Jetur, Nafis, e Quedemá. Estes foram os filhos de Ismael.
-1 Crônicas 1:32	Quanto aos filhos de Quetura, concubina de Abraão, esta deu à luz Zinrã, Jocsã, Medã, Midiã, Isbaque, e a Suá. Os filhos de Jobsã: Sebá e Dedã.
+1 Crônicas 1:32	Quanto aos filhos de Quetura, concubina de Abraão, esta deu à luz Zinrã, Jocsã, Medã, Midiã, Isbaque, e a Suá. Os filhos de Jocsã: Sebá e Dedã.
 1 Crônicas 1:33	Os filhos de Midiã: Efá, Efer, Enoque, Abida, e Elda; todos estes foram filhos de Quetura.
 1 Crônicas 1:34	E Abraão gerou a Isaque: e os filhos de Isaque foram Esaú e Israel.
 1 Crônicas 1:35	Os filhos de Esaú: Elifaz, Reuel, Jeús, Jalão, e Corá.
@@ -10715,7 +10715,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 11:41	Urias, o heteu; Zabade, filho de Alai;
 1 Crônicas 11:42	Adina, filho de Siza, o rubenita, [o qual era] chefe dos rubenitas, e com ele trinta;
 1 Crônicas 11:43	Hanã, filho de Maaca; Josafá o mitenita;
-1 Crônicas 11:44	Uzia, o asteratia; Sama e Jeiel, filhos de Hotão, o aroerita;
+1 Crônicas 11:44	Uzia, o asteratita; Sama e Jeiel, filhos de Hotão, o aroerita;
 1 Crônicas 11:45	Jedaiel, filho de Sinri, e seu irmão Joá, o tizita;
 1 Crônicas 11:46	Eliel, o maavita; Jeribai e Josavias, filhos de Elnaão; Itma, o moabita;
 1 Crônicas 11:47	Eliel; Obede; e Jaasiel, o mezobaíta.
@@ -10994,7 +10994,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 23:10	E os filhos de Simei: Jaate, Zina, Jeus, e Berias. Estes quatro foram os filhos de Simei.
 1 Crônicas 23:11	Jaate era o primeiro, Zina o segundo; mas Jeus e Berias não multiplicaram em filhos, por o qual foram contados por uma família.
 1 Crônicas 23:12	Os filhos de Coate: Anrão, Izar, Hebrom, e Uziel, eles quatro.
-1 Crônicas 23:13	Os filhos de Anrão: Arão e Moisés. E Arão foi apartado para ser dedicado às mais santas coisas, ele e seus filhos para sempre, para que queimassem perfumes diante do SENHOR, e lhe ministrassem, e bendisessem em seu nome, para sempre.
+1 Crônicas 23:13	Os filhos de Anrão: Arão e Moisés. E Arão foi apartado para ser dedicado às mais santas coisas, ele e seus filhos para sempre, para que queimassem perfumes diante do SENHOR, e lhe ministrassem, e bendissessem em seu nome, para sempre.
 1 Crônicas 23:14	E os filhos de Moisés, homem de Deus, foram contados na tribo de Levi.
 1 Crônicas 23:15	Os filhos de Moisés foram Gérson e Eliézer.
 1 Crônicas 23:16	Filho de Gérson foi Sebuel o primeiro.
@@ -11023,7 +11023,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 1 Crônicas 24:7	E a primeira sorte saiu por Jeoiaribe, a segunda por Jedaías;
 1 Crônicas 24:8	A terceira por Harim, a quarta por Seorim;
 1 Crônicas 24:9	A quinta por Malquias, a sexta por Miamim;
-1 Crônicas 24:10	A sétiam por Coz, a oitava por Abias;
+1 Crônicas 24:10	A sétima por Coz, a oitava por Abias;
 1 Crônicas 24:11	A nona por Jesua, a décima por Secanias;
 1 Crônicas 24:12	A décima primeira por Eliasibe, a décima segunda por Jaquim;
 1 Crônicas 24:13	A décima terceira por Hupá, a décima quarta por Jesebeabe;
@@ -11351,7 +11351,7 @@ Rute 4:22	E Obede gerou a Jessé, e Jessé gerou a Davi.
 2 Crônicas 8:4	E edificou a Tadmor no deserto, e todas as cidades de armazéns que edificou em Hamate.
 2 Crônicas 8:5	Assim reedificou a Bete-Horom a de acima, e a Bete-Horom a de abaixo, cidades fortificadas, de muros, portas, e barras;
 2 Crônicas 8:6	E a Baalate, e a todas as vilas de armazéns que Salomão tinha; também todas as cidades dos carros e as de cavaleiros; e tudo o que Salomão quis edificar em Jerusalém, e no Líbano, e em toda a terra de seu senhorio.
-2 Crônicas 8:7	E a todo o povo que havia restado dos heteus, amorreus, perizeus, heveus, e Jebuseos, que não eram de Israel,
+2 Crônicas 8:7	E a todo o povo que havia restado dos heteus, amorreus, perizeus, heveus, e Jebuseus, que não eram de Israel,
 2 Crônicas 8:8	Os filhos dos que haviam restado na terra depois deles, aos quais os filhos de Israel não destruíram do todo, fez Salomão tributários até hoje.
 2 Crônicas 8:9	E dos filhos de Israel não pôs Salomão servos em sua obra; porque eram homens de guerra, e seus príncipes e seus capitães, e comandantes de seus carros, e seus cavaleiros.
 2 Crônicas 8:10	E tinha Salomão duzentos e cinquenta principais dos governadores, os quais mandavam naquela gente.
@@ -12106,7 +12106,7 @@ Esdras 3:7	Assim deram dinheiro aos pedreiros e carpinteiros; como também comid
 Esdras 3:8	E no ano segundo de sua vinda à casa de Deus em Jerusalém, no mês segundo, começaram Zorobabel, filho de Sealtiel, Jesua, filho de Jozadaque, com os outros irmãos seus, os sacerdotes e os levitas, e todos os que haviam vindo do cativeiro a Jerusalém. E ordenaram aos levitas da idade de vinte anos acima, que cuidassem da casa do SENHOR.
 Esdras 3:9	Então Jesua, seus filhos e seus irmãos, Cadmiel e seus filhos, filhos de Judá, se levantaram como um só homem para supervisionarem os que faziam a obra na casa de Deus; [com] os filhos de Henadade, seus filhos e seus irmãos, levitas.
 Esdras 3:10	E quando os construtores do templo do SENHOR puseram os fundamentos, então ordenaram aos sacerdotes, já com as vestimentas e com trombetas, e aos levitas filhos de Asafe com címbalos, para louvarem ao SENHOR, conforme a ordenança de Davi, rei de Israel.
-Esdras 3:11	E cantavam em revezamento, louvando e celebrando ao SENHOR:Porque ele é bom, porque sua bondade sobre Israel dura para sempre! E todo o povo gritava com grande júbilo, louvando ao SENHOR, por causa da fundação da casa do SENHOR.
+Esdras 3:11	E cantavam em revezamento, louvando e celebrando ao SENHOR: Porque ele é bom, porque sua bondade sobre Israel dura para sempre! E todo o povo gritava com grande júbilo, louvando ao SENHOR, por causa da fundação da casa do SENHOR.
 Esdras 3:12	Porém muitos dos sacerdotes e dos levitas e dos chefes de famílias, já velhos, que haviam visto a primeira casa, quando viram a fundação desta casa, choravam em alta voz, mas muitos outros davam grandes gritos de alegria;
 Esdras 3:13	De maneira que o povo não conseguia distinguir as vozes de alegria das vozes de choro do povo; porque o povo gritava com tão grande júbilo, que se podia ouvir o som de muito longe.
 Esdras 4:1	Quando, pois, os adversários de Judá e de Benjamim, ouviram que os que tinham vindo do cativeiro estavam edificando o templo ao SENHOR, Deus de Israel,
@@ -12151,7 +12151,7 @@ Esdras 5:15	E disse-lhe: Toma estes utensílios, vai, [e] põe-os no templo que 
 Esdras 5:16	Então este Sesbazar veio, e pôs os fundamentos da casa de Deus, que está em Jerusalém, e desde então até agora foi reconstruída, e ainda não foi terminada.
 Esdras 5:17	Agora, pois, se for do agrado do rei, busque-se na casa dos tesouros do rei que está ali na Babilônia, se é [verdade] que rei Ciro foi feito decreto para reconstruir esta casa de Deus em Jerusalém, e seja nos enviada a vontade do rei acerca disto.
 Esdras 6:1	Então o rei Dario deu ordem, e buscaram nos arquivos da tesouraria na Babilônia.
-Esdras 6:2	E foi achado em Ecbatana, no palácio que está na província de Média, um livro, dentro do qual estava escrito assim: Memórial:
+Esdras 6:2	E foi achado em Ecbatana, no palácio que está na província de Média, um livro, dentro do qual estava escrito assim: Memorial:
 Esdras 6:3	No primeiro ano do rei Ciro, o rei Ciro fez decreto acerca da casa de Deus que estava em Jerusalém, que fosse reconstruído a casa, o lugar em que sejam oferecidos sacrifícios, e que suas paredes sejam cobertas; sua altura será de sessenta côvados, e sua largura de sessenta côvados.
 Esdras 6:4	Com três camadas de grandes pedras, e uma camada de madeira nova e que o gasto seja dado da casa do rei.
 Esdras 6:5	Além disso, os utensílios de ouro e de prata da casa de Deus, que Nabucodonosor tirou do templo que estava em Jerusalém e levou a Babilônia, sejam devolvidos para irem ao templo que está em Jerusalém, a seu lugar, e sejam postos na casa de Deus.
@@ -12200,7 +12200,7 @@ Esdras 7:25	E tu, Esdras, conforme a sabedoria de teu Deus que está contigo, p�
 Esdras 7:26	E todo aquele que não cumprir a Lei de teu Deus e a lei do rei, prontamente seja julgado, ou à morte, ou à expulsão, ou à multa, ou à prisão.
 Esdras 7:27	Bendito seja o SENHOR, Deus de nossos pais, que pôs tal coisa no coração do rei, para glorificar a casa do SENHOR, que está em Jerusalém;
 Esdras 7:28	E sobre mim inclinou bondade diante do rei e de seus conselheiros, e de todos os príncipes poderosos do rei. Assim eu me esforcei segundo a mão do SENHOR meu Deus sobre mim, e ajuntei os líderes de Israel para subirem comigo.
-Esdras 8:1	Estes, pois, são os chefes de suas famílias, com suas genealogias, dos que subiram comigo da Babilônia durante o reinando do rei Artaxerxes:
+Esdras 8:1	Estes, pois, são os chefes de suas famílias, com suas genealogias, dos que subiram comigo da Babilônia durante o reinado do rei Artaxerxes:
 Esdras 8:2	Dos filhos de Fineias, Gérson; dos filhos de Itamar, Daniel; dos filhos de Davi, Hatus;
 Esdras 8:3	Dos filhos de Secanias e dos filhos de Parós, Zacarias, e com ele por genealogias foram contados cento e cinquenta homens;
 Esdras 8:4	Dos filhos de Paate-Moabe, Elioenai, filho de Zeraías, e com ele duzentos homens;
@@ -12310,7 +12310,7 @@ Neemias 2:1	Sucedeu, pois, no mês de Nisã, no ano vigésimo do rei Artaxerxes,
 Neemias 2:2	Por isso o rei me perguntou: Por que o teu rosto está triste, mesmo não estando doente? Isto não pode ser outra coisa, senão tristeza de coração. Tive então muito medo.
 Neemias 2:3	E disse ao rei: Viva o rei para sempre! Como meu rosto não estaria triste, quando a cidade, o lugar dos sepulcros de meus pais, está arruinada, e suas portas consumidas a fogo?
 Neemias 2:4	E o rei me disse: O que pedes? Então orei ao Deus dos céus,
-Neemias 2:5	E respondei ao rei: Se for do agrado do rei, e se teu servo é agradável diante de ti, [peço] que me envies a Judá, à cidade dos sepulcros de meus pais, para reconstruí-la.
+Neemias 2:5	E respondi ao rei: Se for do agrado do rei, e se teu servo é agradável diante de ti, [peço] que me envies a Judá, à cidade dos sepulcros de meus pais, para reconstruí-la.
 Neemias 2:6	Então o rei me disse (enquanto a rainha estava sentada junto a ele): Por quanto tempo durará tua viagem, e quando voltarás? E agradou ao rei me enviar, depois que eu lhe defini um certo tempo.
 Neemias 2:7	Disse mais ao rei: Se for do agrado do rei, sejam dadas a mim cartas para os governadores dalém do rio, para que me permitam passar em segurança até que eu chegue a Judá;
 Neemias 2:8	Como também um carta para Asafe, guarda do jardim do rei, para que me dê madeira para consertar as portas da fortaleza do templo, para o muro da cidade, e para a casa onde entrarei. E o rei me concedeu, segundo a boa mão do SENHOR sobre mim.
@@ -12684,7 +12684,7 @@ Neemias 13:11	Então repreendi aos oficiais, e disse: Por que a casa de Deus est
 Neemias 13:12	Então todo Judá trouxe o dízimo do grão, do suco de uva e do azeite, aos depósitos.
 Neemias 13:13	E pus por tesoureiros sobre os depósitos ao sacerdote Selemias e ao escriba Zadoque, e dos Levitas, a Pedaías; e próximo a eles Hanã filho de Zacur, filho de Matanias; pois eram considerados fiéis, e [assim] foram encarregados de distribuírem a seus irmãos.
 Neemias 13:14	Por isto, meu Deus, lembra-te de mim, ó Deus, e não risques minhas bondades que eu fiz na casa de meu Deus, e em seus serviços.
-Neemias 13:15	Naqueles dias vi em Judá [alguns] que pisavam nas presnas de uvas no sábado, e que traziam feixes, e carregavam asnos, como também vinho, uvas, figos, e todo tipo de carga, que traziam a Jerusalém no dia de sábado; e os adverti quanto ao dia em que vendiam alimentos.
+Neemias 13:15	Naqueles dias vi em Judá [alguns] que pisavam nas prensas de uvas no sábado, e que traziam feixes, e carregavam asnos, como também vinho, uvas, figos, e todo tipo de carga, que traziam a Jerusalém no dia de sábado; e os adverti quanto ao dia em que vendiam alimentos.
 Neemias 13:16	Também tírios estavam nela que traziam peixe e toda mercadoria, e vendiam no sábado aos filhos de Judá, e em Jerusalém.
 Neemias 13:17	Assim repreendi aos nobres de Judá, e disse-lhes: Que mal é este que fazeis, profanando o dia de sábado?
 Neemias 13:18	Por acaso não fizeram assim vossos pais, e nosso Deus trouxe todo este mal sobre nós e sobre esta cidade? Porém vós acrescentais ainda mais ira sobre Israel profanando o sábado.
@@ -12890,7 +12890,7 @@ Jó 1:19	E eis que veio um grande vento do deserto, e atingiu os quatro cantos d
 Jó 1:20	Então Jó se levantou, rasgou sua capa, rapou sua cabeça, e caindo na terra, adorou,
 Jó 1:21	E disse: Nu saí do ventre de minha mãe, e nu para lá voltarei. O SENHOR deu, e o SENHOR tomou; bendito seja o nome do SENHOR.
 Jó 1:22	Em tudo isto Jó não pecou, nem atribuiu a Deus falta alguma.
-Jó 2:1	E veio outro dia em que os filhos de Deus vieram para se apresentarem diante do SENHOR, e Satanás também veio entreles para se apresentar diante do SENHOR.
+Jó 2:1	E veio outro dia em que os filhos de Deus vieram para se apresentarem diante do SENHOR, e Satanás também veio entre eles para se apresentar diante do SENHOR.
 Jó 2:2	Então o SENHOR disse a Satanás: De onde vens? E Satanás respondeu ao SENHOR, e dizendo: De rodear a terra, e de passear por ela.
 Jó 2:3	E o SENHOR disse a Satanás: Tendes visto meu servo Jó? Pois ninguém há semelhante a ele na terra, homem íntegro e correto, temente a Deus e que se afasta do mal; e que ainda mantém sua integridade, mesmo depois de teres me incitado contra ele, para o arruinar sem causa.
 Jó 2:4	Então Satanás respondeu ao SENHOR, dizendo: Pele por pele, e tudo quanto o homem tem, dará por sua vida.
@@ -13058,7 +13058,7 @@ Jó 9:5	Ele transporta as montanhas sem que o saibam; e as transtorna em seu fur
 Jó 9:6	Ele remove a terra de seu lugar, e faz suas colunas tremerem.
 Jó 9:7	Ele dá ordem ao sol, e ele não brilha; e sela as estrelas.
 Jó 9:8	Ele é o que sozinho estende os céus, e anda sobre as alturas do mar.
-Jó 9:9	Ele é o que fez a Usra, o Órion, as Plêiades, e as constelações do sul.
+Jó 9:9	Ele é o que fez a Ursa, o Órion, as Plêiades, e as constelações do sul.
 Jó 9:10	Ele é o que faz coisas grandes e incompreensíveis, e inúmeras maravilhas.
 Jó 9:11	Eis que ele passa diante de mim, sem que eu não o veja; ele passará diante de mim, sem que eu saiba.
 Jó 9:12	Eis que, quando ele toma, quem pode lhe impedir? Quem poderá lhe dizer: O que estás fazendo?
@@ -14335,7 +14335,7 @@ Salmos 28:9	Salva teu povo, e abençoa tua herança; apascenta-os, e sustenta-os
 Salmos 29:0	Salmo de Davi:
 Salmos 29:1	Aclamai ao SENHOR, ó filhos de Deus, aclamai ao SENHOR a glória e a força.
 Salmos 29:2	Aclamai ao SENHOR a glória de seu nome; adorai ao SENHOR na beleza da santidade.
-Salmos 29:3	A voz do SEHOR está sobre as águas; o Deus da glória troveja; o SENHOR está sobre as muitas águas.
+Salmos 29:3	A voz do SENHOR está sobre as águas; o Deus da glória troveja; o SENHOR está sobre as muitas águas.
 Salmos 29:4	A voz do SENHOR é poderosa; a voz do SENHOR é majestosa.
 Salmos 29:5	A voz do SENHOR quebra os cedros; o SENHOR quebra os cedros do Líbano.
 Salmos 29:6	Ele os faz saltar como bezerros; ao Líbano e a Siriom, como novilhos selvagens.
@@ -14364,7 +14364,7 @@ Salmos 31:3	Porque tu és minha rocha e minha fortaleza; e, por causa de teu nom
 Salmos 31:4	Tira-me da rede que esconderam contra mim, pois tu és minha força.
 Salmos 31:5	Em tuas mãos entrego meu espírito; tu me resgataste, SENHOR, Deus da verdade.
 Salmos 31:6	Detesto os que se importam com futilidades enganosas; eu, porém, confio no SENHOR.
-Salmos 31:7	Em tua leal bondade jubiliarei e me alegrarei, porque viste minha aflição; reconheceste minha alma em angústias.
+Salmos 31:7	Em tua leal bondade jubilarei e me alegrarei, porque viste minha aflição; reconheceste minha alma em angústias.
 Salmos 31:8	E não me entregaste nas mãos do inimigo; puseste meus pés num lugar espaçoso.
 Salmos 31:9	Tem misericórdia de mim, SENHOR, porque estou angustiado; meus olhos, minha alma e meu ventre estão consumidos de tristeza.
 Salmos 31:10	Porque minha vida está gasta de tristeza, e meus anos de suspiros; minha força descai por causa de minha maldade; e meus ossos se consomem.
@@ -14384,7 +14384,7 @@ Salmos 31:23	Amai ao SENHOR, todos vós que sois seus santos; o SENHOR preserva 
 Salmos 31:24	Esforçai-vos, e que vosso coração seja encorajado, todos vós que esperais no SENHOR.
 Salmos 32:0	Cântico de Davi:
 Salmos 32:1	Bem-aventurado aquele cuja transgressão é perdoada, cujo pecado é coberto.
-Salmos 32:2	Bem-aventurada é a pessoa a quem o SENHOR não abribui maldade, e em cujo espírito não há engano.
+Salmos 32:2	Bem-aventurada é a pessoa a quem o SENHOR não atribui maldade, e em cujo espírito não há engano.
 Salmos 32:3	Enquanto calei, meus ossos envelheceram-se pelo meu gemido o dia todo.
 Salmos 32:4	Porque de dia e de noite tua mão pesava sobre mim; meu vigor ficou como na seca do verão. (Selá)
 Salmos 32:5	Confessei-te meu pecado e não encobri minha maldade. Eu disse: “Confessarei ao SENHOR minhas transgressões”; e tu perdoaste a maldade de meu pecado. (Selá)
@@ -14506,7 +14506,7 @@ Salmos 37:21	O perverso toma emprestado e não paga; mas o justo se compadece e 
 Salmos 37:22	Pois os abençoados por ele herdarão a terra; mas os amaldiçoados por ele serão exterminados.
 Salmos 37:23	Os passos do homem são firmados pelo SENHOR, quando ele se agrada de seu caminho.
 Salmos 37:24	Quando cai, não fica prostrado, pois o SENHOR sustenta sua mão.
-Salmos 37:25	Fui jovem, e já envelheci; porém nunca vi o justo desamparado, nem sua descendência a medigar pão.
+Salmos 37:25	Fui jovem, e já envelheci; porém nunca vi o justo desamparado, nem sua descendência a mendigar pão.
 Salmos 37:26	Ele se compadece sempre, e empresta; e sua descendência é abençoada.
 Salmos 37:27	Afasta-te do mal, e faze o bem; e tu habitarás para sempre.
 Salmos 37:28	Porque o SENHOR ama a justiça, e não desampara seus santos; eles são preservados para sempre; mas a descendência dos perversos será exterminada.
@@ -14860,7 +14860,7 @@ Salmos 59:14	Eles voltam ao anoitecer, uivam como cães, e rodeiam a cidade.
 Salmos 59:15	Vagueiam de um lado para o outro por comida, e rosnam se não se saciarem.
 Salmos 59:16	Eu, porém, cantarei de tua força; e pela manhã com louvarei em alta voz tua leal bondade; porque tu tens sido meu alto refúgio e proteção no dia da minha angústia.
 Salmos 59:17	Cantarei louvores a ti, ó minha força; porque Deus é o meu refúgio, o Deus que tem leal bondade para comigo.
-Salmos 60:0	Hino de Davi, de ensinamento, para o regente, conforme “O lírio do testemunho”, quando lutou contra os sírios da Mesopotâmia e os síerios de Zobá, e Joabe voltou e feriu no Vale do Sal a doze mil edomitas:
+Salmos 60:0	Hino de Davi, de ensinamento, para o regente, conforme “O lírio do testemunho”, quando lutou contra os sírios da Mesopotâmia e os sírios de Zobá, e Joabe voltou e feriu no Vale do Sal a doze mil edomitas:
 Salmos 60:1	Ó Deus, tu nos rejeitaste, e nos dispersaste; tu te indignaste. Restaura-nos!
 Salmos 60:2	Abalaste a terra, e a fendeste; cura suas fendas, pois ela treme.
 Salmos 60:3	Mostraste ao teu povo coisas árduas; fizeste-nos beber vinho atordoante.
@@ -14988,7 +14988,7 @@ Salmos 68:23	para que tu mergulhes teu pé no sangue dos inimigos, e do mesmo a 
 Salmos 68:24	Eles veem tuas marchas, ó Deus; as marchas do meu Deus, meu Rei, no santuário.
 Salmos 68:25	Os cantores vão adiante, os instrumentistas atrás; entre eles, as virgens, tocando tamborins.
 Salmos 68:26	Bendizei a Deus nas congregações; ao SENHOR, [vós que sois] da descendência de Israel.
-Salmos 68:27	Ali está o pequeno Benjamim, à frente deles; os príncipes de Judá e o seu ajuntamento; os príncipes de Zebulom, e os príncipes de Nafitali.
+Salmos 68:27	Ali está o pequeno Benjamim, à frente deles; os príncipes de Judá e o seu ajuntamento; os príncipes de Zebulom, e os príncipes de Naftali.
 Salmos 68:28	Teu Deus ordenou tua força; fortalece, ó Deus, o que [já] fizeste por nós.
 Salmos 68:29	Por causa do teu templo, em Jerusalém, os reis te trarão presentes.
 Salmos 68:30	Repreende a fera dos juncos, a multidão de touros com os novilhos dos povos; que se submetam e tragam peças de prata; dispersa os povos que têm prazer na guerra.
@@ -15083,7 +15083,7 @@ Salmos 72:15	E ele viverá. E ouro de Sabá lhe será dado, e continuamente se f
 Salmos 72:16	Haverá abundância de trigo na terra sobre os cumes dos montes; seu fruto agitará como o Líbano; e os da cidade florescerão como a erva da terra.
 Salmos 72:17	Seu nome permanecerá para sempre; enquanto o sol durar, seu nome será continuado; e [as pessoas] serão abençoadas nele; todas as nações lhe chamarão bem-aventurado.
 Salmos 72:18	Bendito seja o SENHOR Deus, o Deus de Israel! Somente ele faz maravilhas!
-Salmos 72:19	E bendito seja o seu glorioso nome para sempre; e que toda a terra se encha da glória dele! Amem, e amém!
+Salmos 72:19	E bendito seja o seu glorioso nome para sempre; e que toda a terra se encha da glória dele! Amém, e amém!
 Salmos 72:20	[Aqui] terminam as orações de Davi, filho de Jessé.
 Salmos 73:0	Salmo de Asafe:
 Salmos 73:1	Certamente Deus é bom para Israel, para os puros de coração.
@@ -15180,7 +15180,7 @@ Salmos 77:14	Tu és o Deus que faz maravilhas; tu fizeste notória tua força en
 Salmos 77:15	Com o [teu] braço resgataste o teu povo, os filhos de Jacó e de José. (Selá)
 Salmos 77:16	As águas te viram, ó Deus; as águas te viram, e tremeram; os abismos também se abalaram.
 Salmos 77:17	As nuvens lançaram água; os céus trovejaram; e tuas flechas correram de um lado para o outro.
-Salmos 77:18	A voz do teu trovão estava no redemoinho; relâmpagos iluminaram o mundo; a terra abalou-se e tremou.
+Salmos 77:18	A voz do teu trovão estava no redemoinho; relâmpagos iluminaram o mundo; a terra abalou-se e tremeu.
 Salmos 77:19	Teu caminho foi pelo mar, e tuas veredas pelas grandes águas; e tuas pegadas não foram conhecidas.
 Salmos 77:20	Guiaste teu povo como um rebanho, pela mão de Moisés e de Arão.
 Salmos 78:0	Cântico de Asafe:
@@ -15238,7 +15238,7 @@ Salmos 78:51	E feriu de morte todo primogênito no Egito, as primícias das for�
 Salmos 78:52	Mas ao seu povo ele fez sair como ovelhas, e os guiou pelo deserto como um rebanho.
 Salmos 78:53	E os conduziu em segurança, e não temeram; mas o mar cobriu seus inimigos.
 Salmos 78:54	E os trouxe até sua fronteira santa, até este monte, que sua mão direita adquiriu.
-Salmos 78:55	E expulsou as nações de diante deles, e fez com que eles distribuissem sua herança em partes, e fez habitar as tribos de Israel em suas tendas.
+Salmos 78:55	E expulsou as nações de diante deles, e fez com que eles distribuíssem sua herança em partes, e fez habitar as tribos de Israel em suas tendas.
 Salmos 78:56	Porém tentaram e provocaram com rebeldia o Deus Altíssimo, e não guardaram os testemunhos dele.
 Salmos 78:57	Em vez disso, voltaram-se para trás, e foram infiéis como seus ancestrais; desviaram-se como um arco enganoso.
 Salmos 78:58	Pois o provocaram à ira com seus lugares altos, e instigaram-lhe ciúmes com suas imagens de escultura.
@@ -16222,7 +16222,7 @@ Salmos 126:5	Os que semeiam com lágrimas colherão com júbilo.
 Salmos 126:6	Aquele que vai chorando com semente para semear certamente voltará com alegria, trazendo seus feixes.
 Salmos 127:0	Cântico dos degraus, de Salomão:
 Salmos 127:1	Se o SENHOR não edificar a casa, trabalham nela em vão seus construtores; se o SENHOR não guardar a cidade, o guarda vigia em vão.
-Salmos 127:2	Inutil vos é levantar de madrugada, descansar tarde, comer o pão de dores; [pois] assim ele dá o sono àquele a quem ele ama.
+Salmos 127:2	Inútil vos é levantar de madrugada, descansar tarde, comer o pão de dores; [pois] assim ele dá o sono àquele a quem ele ama.
 Salmos 127:3	Eis que os filhos são um presente da parte do SENHOR; o fruto do ventre é uma recompensa.
 Salmos 127:4	Como flechas na mão do guerreiro, assim são os filhos da juventude.
 Salmos 127:5	Bem-aventurado é o homem que enche deles sua aljava; eles não serão envergonhados, quando falarem com os inimigos à porta [da cidade].
@@ -16331,7 +16331,7 @@ Salmos 136:25	Ele dá alimento a toda criatura viva; porque seu leal amor é par
 Salmos 136:26	Dai graças ao Deus dos céus; porque seu leal amor é para sempre.
 Salmos 137:1	Junto aos rios da Babilônia, ali estávamos assentados e chorávamos, quando nos lembrávamos de Sião.
 Salmos 137:2	Sobre os salgueiros que há no meio dela havíamos pendurado nossas harpas.
-Salmos 137:3	Pois ali os que nos haviam levado cativos nos pediam canções, e nossos operessores, que os alegrássemos, [dizendo]: “Cantai para nós uma das canções de Sião”.
+Salmos 137:3	Pois ali os que nos haviam levado cativos nos pediam canções, e nossos opressores, que os alegrássemos, [dizendo]: “Cantai para nós uma das canções de Sião”.
 Salmos 137:4	Como cantaríamos uma canção do SENHOR em terra estranha?
 Salmos 137:5	Se eu me esquecer de ti, ó Jerusalém, que minha mão direita perca sua habilidade.
 Salmos 137:6	Minha língua se cole ao céu da boca se eu não me lembrar de ti, se eu não preferir Jerusalém à minha maior alegria.
@@ -17374,7 +17374,7 @@ Provérbios 30:5	Toda palavra de Deus é pura; é escudo para os que nele confia
 Provérbios 30:6	Nada acrescentes às suas palavras, para que ele não te repreenda, e sejas mostrado como mentiroso.
 Provérbios 30:7	Duas coisas eu te pedi; não [as] negues a mim antes que eu morra.
 Provérbios 30:8	Afasta de mim a inutilidade e palavra mentirosa; [e] não me dês nem pobreza nem riqueza, mantém-me com o pão que me for necessário.
-Provérbios 30:9	Para que não aconteça de eu ficar farto e [te] negar, dizendo: Quem é o SENHOR?Nem também que eu empobreça, e venha a furtar, e desonre o nome do meu Deus.
+Provérbios 30:9	Para que não aconteça de eu ficar farto e [te] negar, dizendo: Quem é o SENHOR? Nem também que eu empobreça, e venha a furtar, e desonre o nome do meu Deus.
 Provérbios 30:10	Não difames do servo ao seu senhor, para que ele não te amaldiçoe e fiques culpado.
 Provérbios 30:11	Há gente que amaldiçoa a seu pai e não bendiz à sua mãe;
 Provérbios 30:12	Há gente que é pura aos seus [próprios] olhos, mas que não foi lavada de sua imundície;
@@ -17522,7 +17522,7 @@ Eclesiastes 5:7	Porque, como na abundância de sonhos há futilidades, assim, ta
 Eclesiastes 5:8	Se vires em algum território a opressão dos pobres, e a violência contra o direito e a justiça, não te surpreendas de tal caso; porque o oficial tem uma autoridade maior que o supervisiona; e acima de ambos há outros que têm autoridade ainda maior.
 Eclesiastes 5:9	E o proveito da terra é para todos; até o rei se serve do campo.
 Eclesiastes 5:10	O que amar o dinheiro nunca se saciará do dinheiro; e quem amar a riqueza, nunca [se saciará] do lucro; isso também é futilidade.
-Eclesiastes 5:11	Onde os bens se multiplicam, ali se multiplicam também os que os cosomem; e que proveito pois tem seus donos, a não ser somente ver [as riquezas] com seus próprios olhos?
+Eclesiastes 5:11	Onde os bens se multiplicam, ali se multiplicam também os que os consomem; e que proveito pois tem seus donos, a não ser somente ver [as riquezas] com seus próprios olhos?
 Eclesiastes 5:12	Doce é o sono do trabalhador, quer coma pouco, quer muito; porém a fartura do rico não o deixa dormir.
 Eclesiastes 5:13	Há um mal causador de sofrimentos que vi abaixo do sol: as riquezas que seus donos guardam para seu próprio mal.
 Eclesiastes 5:14	Porque as mesmas riquezas se perdem com negócios malsucedidos; e quando gera algum filho, nada lhe fica em sua mão.
@@ -18065,7 +18065,7 @@ Isaías 14:19	Porém tu és lançado de tua sepultura, como um ramo repugnante, 
 Isaías 14:20	Não se juntará a eles na sepultura, porque destruíste tua terra, [e] mataste a teu povo; a semente dos malignos não será nomeada para sempre.
 Isaías 14:21	Preparai a matança para seus filhos por causa da maldade de seus pais; para que não se levantem, e tomem posse da terra, e encham a face do mundo de cidades.
 Isaías 14:22	Porque me levantarei contra eles, diz o SENHOR dos exércitos; e cortarei para eliminar da Babilônia o nome e os restantes, o filho e o neto, diz o SENHOR.
-Isaías 14:23	E eu a porei como propriedade de corujas, e poças d´água; e a varrerei com a vassoura da destruição, diz o SENHOR dos exércitos.
+Isaías 14:23	E eu a porei como propriedade de corujas, e poças d'água; e a varrerei com a vassoura da destruição, diz o SENHOR dos exércitos.
 Isaías 14:24	O SENHOR dos exércitos jurou, dizendo: Com certeza acontecerá assim como pensei, e será comprido assim como determinei.
 Isaías 14:25	Quebrarei a Assíria em minha terra, e em minhas montanhas eu a esmagarei; para que seu jugo se afaste deles, e sua carga seja tirada de seus ombros.
 Isaías 14:26	Este é o plano determinado para toda a terra; e esta é a mão que está estendida sobre todas as nações.
@@ -18203,7 +18203,7 @@ Isaías 23:8	Quem foi, pois, que determinou isto contra Tiro, a que dava coroas,
 Isaías 23:9	Foi o SENHOR dos exércitos que determinou isto, para envergonhar o orgulho de sua beleza, e humilhar a todos os ilustres da terra.
 Isaías 23:10	Passa-te como o rio à tua terra, ó filha de Társis, [pois] já não há mais fortaleza.
 Isaías 23:11	Ele estendeu sua mão sobre o mar, [e] abalou aos reinos; o SENHOR deu uma ordem contra Canaã, para destruir suas fortalezas.
-Isaías 23:12	E disse: Nunca mais te encherás de alegria, ó oprimida virgem, filha de Sidom; levanta-te, passa ao Chipre; e alinda ali não terás descanso.
+Isaías 23:12	E disse: Nunca mais te encherás de alegria, ó oprimida virgem, filha de Sidom; levanta-te, passa ao Chipre; e ainda ali não terás descanso.
 Isaías 23:13	Olhai para a terra dos Caldeus, este que deixou de ser povo. A Assíria a fundou para os que moravam no deserto; levantaram suas fortalezas, e derrubaram seus palácios; transformou-a em ruínas.
 Isaías 23:14	Uivai, navios de Társis; porque destruída está vossa fortaleza.
 Isaías 23:15	E será naquele dia, que Tiro será esquecida por setenta anos, como dias de um rei; [mas] ao fim de setenta anos, haverá em Tiro [algo] como a canção da prostituta:
@@ -18580,7 +18580,7 @@ Isaías 41:11	Eis que serão envergonhados e humilhados todos os que se indignar
 Isaías 41:12	[Ainda que] os procures, tu não os acharás; os que lutarem contra ti se tornarão como o nada; e os que guerrearem contra ti, como coisa nenhuma.
 Isaías 41:13	Porque eu, o SENHOR teu Deus, te seguro pela tua mão direita, [e] te digo: Não temas; eu te ajudo.
 Isaías 41:14	Não temas, ó verme de Jacó, povinho de Israel; eu te ajudo, diz o SENHOR e teu Redentor, o Santo de Israel.
-Isaías 41:15	Eis que eu te pus como debulhador afiado, novo, que tem dentes pontiagudos. Aos montes debulharás, e moerás; e aos morros tornarás como a palhas.
+Isaías 41:15	Eis que eu te pus como debulhador afiado, novo, que tem dentes pontiagudos. Aos montes debulharás, e moerás; e aos morros tornarás como a palha.
 Isaías 41:16	Tu os padejarás, e o vento os levará; e o redemoinho os espalhará; porém tu te alegrarás no SENHOR, [e] te orgulharás no Santo de Israel.
 Isaías 41:17	Os pobres e necessitados buscam águas, mas nada [acham]; sua língua se seca de sede. Eu, o SENHOR, os ouvirei; eu, o Deus de Israel, não os desampararei.
 Isaías 41:18	Abrirei rios em lugares altos, e fontes no meio dos vales; tornarei o deserto em tanques de águas, e a terra seca em mananciais de águas.
@@ -18607,7 +18607,7 @@ Isaías 42:9	Eis que as coisas anteriores já aconteceram; e as novas eu [vos] a
 Isaías 42:10	Cantai ao SENHOR um cântico novo, um louvor a ele desde o limite da terra; vós que navegais pelo mar, e tudo quanto nele há; vós terras do litoral e seus moradores.
 Isaías 42:11	Levantem [a voz] o deserto e suas cidades, com as aldeias que Quedar habita; cantem os que habitam nas rochas, [e] gritem de alegria do cume dos montes.
 Isaías 42:12	Deem glória ao SENHOR, e anunciem louvor a ele nas terras do litoral.
-Isaías 42:13	O SENHOR sairá como guerreiro, como homem de guerra despertará o [seu] zelo; ele gritará, e fará grade ruído; e dominará a seus inimigos.
+Isaías 42:13	O SENHOR sairá como guerreiro, como homem de guerra despertará o [seu] zelo; ele gritará, e fará grande ruído; e dominará a seus inimigos.
 Isaías 42:14	Por muito tempo fiquei calado, quieto estive, [e] me retive; [mas agora] darei gritos como a que está de parto, suspirando e juntamente ofegando.
 Isaías 42:15	Aos montes e morros tornarei em deserto, e toda sua erva farei secar; e tornarei aos rios em ilhas, e as lagoas secarei.
 Isaías 42:16	E guiarei aos cegos por um caminho que nunca conheceram; eu os farei caminhar pelas veredas que não conheciam; tornarei as trevas em luz perante eles, e as coisas tortas [farei] direitas; estas coisas lhes farei, e nunca os desampararei.
@@ -18626,7 +18626,7 @@ Isaías 43:3	Porque eu sou o SENHOR teu Deus, o Santo de Israel, teu Salvador; d
 Isaías 43:4	Visto que foste precioso em meus olhos, [assim] foste glorificado, e eu te amei; por isso dei homens em troca de ti, e povos em troca de tua alma.
 Isaías 43:5	Não temas, pois estou contigo; eu trarei tua semente desde o oriente, e te ajuntarei desde o ocidente.
 Isaías 43:6	Direi ao norte: Dá!, E ao sul: Não retenhas! Trazei meus filhos de longe, e minhas filhas desde os confins da terra;
-Isaías 43:7	Todos os chamados do meu nome, e os que criei para minha gloria; eu os formei; sim, eu os fiz.
+Isaías 43:7	Todos os chamados do meu nome, e os que criei para minha glória; eu os formei; sim, eu os fiz.
 Isaías 43:8	Trazei ao povo cego, que tem olhos; e aos surdos, que tem ouvidos.
 Isaías 43:9	Todas as nações se reúnam, e os povos se ajuntem. Quem deles isto anuncia, e nos faz ouvir as coisas do passado? Mostrem suas testemunhas, para que se justifiquem, e se ouça, e se diga: É verdade.
 Isaías 43:10	Vós sois minhas testemunhas (diz o SENHOR); e meu servo, a quem escolhi; para que saibais, e creiais em mim, e entendais que eu sou o próprio, e [que] antes de mim nenhum Deus se formou, e depois de minha nenhum haverá.
@@ -18670,7 +18670,7 @@ Isaías 44:19	E nenhum deles pensa [sobre isso] em seu coração, e não tem con
 Isaías 44:20	Ele se alimenta de cinzas; [seu] coração enganado o desviou, de modo que ele já não pode livrar a sua alma, nem dizer: Por acaso não é uma mentira [o que há] na minha mão direita?
 Isaías 44:21	Lembra-te destas coisas, ó Jacó e Israel, pois tu és meu servo; eu te formei. Meu servo és, ó Israel; eu não me esquecerei de ti.
 Isaías 44:22	Eu elimino tuas transgressões como a névoa, e teus pecados como a nuvem; volta a mim, pois eu já te resgatei.
-Isaías 44:23	Cantai louvores, vós céus, porque o SENHOR [assim] fez; gritai de alegria, vós partes baixas da terra; vós montes, fazei ruídos de júbilo, [também] vós bosques, e todas as árvores neles; porque o SENHOR regatou a Jacó, e glorificou a si mesmo em Israel.
+Isaías 44:23	Cantai louvores, vós céus, porque o SENHOR [assim] fez; gritai de alegria, vós partes baixas da terra; vós montes, fazei ruídos de júbilo, [também] vós bosques, e todas as árvores neles; porque o SENHOR resgatou a Jacó, e glorificou a si mesmo em Israel.
 Isaías 44:24	Assim diz o SENHOR, o teu redentor, aquele que te formou desde o ventre: Eu sou o SENHOR que tudo faço; que sozinho estico os céus, e que estendo a terra por mim mesmo;
 Isaías 44:25	Que desfaço os sinais dos inventores de mentiras, e faço de todos aos adivinhos; que faço aos sábios retrocederem, e torno o conhecimento deles em loucura;
 Isaías 44:26	[Sou aquele] que confirma a palavra de seu servo, e cumpre o conselho de seus mensageiros; que diz a Jerusalém: Tu serás habitada; E às cidades de Judá: Sereis reconstruídas; e eu erguerei seus lugares arruinados.
@@ -18931,7 +18931,7 @@ Isaías 59:13	[Tais como]: transgredir e mentir contra o SENHOR, e se desviar de
 Isaías 59:14	Por isso que o direito retrocedeu, e a justiça ficou de longe; pois a verdade tropeçou na praça, e a correta decisão não pode entrar.
 Isaías 59:15	E a verdade se perde, e quem se desvia do mal corre o risco de ser saqueado; e o SENHOR o viu, pareceu mal em seus olhos, por não haver justiça.
 Isaías 59:16	E vendo que ninguém havia, maravilhou-se de que não houvesse intercessor algum; por isso seu próprio braço lhe trouxe a salvação, e sua própria justiça o susteve.
-Isaías 59:17	Pois ele se vestu de justiça como uma armadura, e [pôs] o capacete da salvação em sua cabeça; e vestiu-se de roupas de vingança [como] vestimenta, e cobriu-se de selo como uma capa.
+Isaías 59:17	Pois ele se vestiu de justiça como uma armadura, e [pôs] o capacete da salvação em sua cabeça; e vestiu-se de roupas de vingança [como] vestimenta, e cobriu-se de selo como uma capa.
 Isaías 59:18	Ele [lhes] retribuirá conforme [suas] obras: furor a seus adversários, pagamento a seus inimigos; aos litorais ele pagará de volta.
 Isaías 59:19	Então temerão o nome do SENHOR desde o ocidente, e sua glória desde o oriente; pois ele vem como uma correnteza impetuosa, empurrada pelo sopro do SENHOR.
 Isaías 59:20	E um Redentor virá a Sião, para aqueles que se arrependerem de [sua] transgressão em Jacó, diz o SENHOR.
@@ -18974,7 +18974,7 @@ Isaías 62:2	E as nações verão tua justiça, e todos os reis [verão] tua gl�
 Isaías 62:3	E serás coroa de glória na mão do SENHOR, e diadema real na mão de teu Deus.
 Isaías 62:4	Nunca mais te chamarão de abandonada, nem se referirão mais a tua terra como assolada; mas sim te chamarão de: “Nela Está Meu Prazer”, e à tua terra de “A Casada”, porque o SENHOR se agrade de ti, e tua terra se casará.
 Isaías 62:5	Porque [tal como] o rapaz se casa com a virgem, [assim também] teus filhos se casarão contigo; e [como] o noivo se alegra da noiva, [assim] o teu Deus se alegrará de ti.
-Isaías 62:6	Jerusalém, obre os teus muros eu pus guardas, que o dia todo e a noite toda continuamente não se calarão; vós que fazeis menção do SENHOR, não haja silêncio em vós;
+Isaías 62:6	Jerusalém, sobre os teus muros eu pus guardas, que o dia todo e a noite toda continuamente não se calarão; vós que fazeis menção do SENHOR, não haja silêncio em vós;
 Isaías 62:7	Nem deis descanso a ele, até que ele estabeleça, até que ele ponha a Jerusalém como louvor na terra.
 Isaías 62:8	O SENHOR jurou por sua mão direita e pelo seu forte braço: Nunca mais darei teu trigo [como] comida a teus inimigos, nem estrangeiros beberão teu suco da uva em que trabalhaste.
 Isaías 62:9	Mas sim aqueles que o ajuntarem o comerão, e louvarão ao SENHOR; e os que o colherem beberão nos pátios do meu santuário.
@@ -19147,7 +19147,7 @@ Jeremias 4:2	E jurarás, dizendo, Vive o SENHOR, com verdade, com juízo, e com 
 Jeremias 4:3	Porque assim diz o SENHOR aos homens de Judá e de Jerusalém: Fazei lavoura para vós, e não semeeis sobre espinhos.
 Jeremias 4:4	Circuncidai-vos ao SENHOR, e tirai os prepúcios de vosso coração, ó homens de Judá e moradores de Jerusalém; para que minha ira não venha a sair como fogo, e se incendeie, e não haja quem apague, pela maldade de vossas obras.
 Jeremias 4:5	Anunciai em Judá, e fazei ouvir em Jerusalém, e dizei: Tocai trombeta na terra. Clamai em alta voz, e dizei: Ajuntai-vos, e entremos nas cidades fortes.
-Jeremias 4:6	Erguei bandeia para Sião, retirai-vos, não vos detenhais; porque eu trago um mal do norte, e grande destruição.
+Jeremias 4:6	Erguei bandeira para Sião, retirai-vos, não vos detenhais; porque eu trago um mal do norte, e grande destruição.
 Jeremias 4:7	O leão já subiu de seu refúgio, e o destruidor de nações já se partiu; ele saiu de seu lugar para pôr tua terra em assolação; tuas cidades serão destruídas, de modo que não haja [nelas] morador.
 Jeremias 4:8	Por isso vesti-vos de saco, lamentai e uivai; porque o ardor da ira do SENHOR não se desviou de nós.
 Jeremias 4:9	E será naquele dia, diz o SENHOR, que o coração do rei e o coração dos príncipes desfalecerão; os sacerdotes ficarão pasmos, e os profetas se maravilharão.
@@ -19406,7 +19406,7 @@ Jeremias 13:22	E quando disseres em teu coração: Por que estas coisas me acont
 Jeremias 13:23	Pode o negro mudar a sua pele, ou o leopardo suas manchas? Assim também podeis vós fazer o bem, sendo tão acostumados a praticar o mal?
 Jeremias 13:24	Portanto eu os espalharei como os restos de palha que passam com o vento do deserto.
 Jeremias 13:25	Isto é o que terás, a porção de tuas medidas que te reservo, diz o SENHOR; pois tu te esqueceste de mim, e confiaste na mentira.
-Jeremias 13:26	Asim também eu descobrirei também tuas roupas até sobre teu rosto, e tua desonra ficará à mostra;
+Jeremias 13:26	Assim também eu descobrirei também tuas roupas até sobre teu rosto, e tua desonra ficará à mostra;
 Jeremias 13:27	Eu vi as tuas abominações: teus adultérios, teus relinchos, a maldade de tua prostituição sobre os morros no campo. Ai de ti, Jerusalém! Até quando continuarás sem te purificares?
 Jeremias 14:1	Palavra do SENHOR que veio a Jeremias, quanto à seca:
 Jeremias 14:2	Judá está de luto, e suas portas se enfraqueceram; lamentam até o chão, e o clamor de Jerusalém está a subir.
@@ -19684,7 +19684,7 @@ Jeremias 25:32	Assim diz o SENHOR dos exércitos: Eis que a calamidade sai de na
 Jeremias 25:33	E os mortos pelo SENHOR naquele dia serão desde um extremo da terra até o outro extremo; não serão lamentados, nem recolhidos, nem sepultados; serão como esterco sobre a face da terra.
 Jeremias 25:34	Uivai, pastores, e clamai; e revolvei-vos [na cinza], líderes do rebanho; porque já se cumpriram vossos dias para serdes mortos; e sereis dispersos e caireis como um vaso precioso.
 Jeremias 25:35	E não haverá meio de fuga para os pastores, nem escape para os líderes do rebanho.
-Jeremias 25:36	Haverá voz do grito dos pastores, e uivo dos lideres do rebanho; porque o SENHOR assolou os seus pastos.
+Jeremias 25:36	Haverá voz do grito dos pastores, e uivo dos líderes do rebanho; porque o SENHOR assolou os seus pastos.
 Jeremias 25:37	E as pastagens quietas serão devastadas por causa do furor da ira do SENHOR.
 Jeremias 25:38	Ele deixou seu abrigo tal como filhote de leão; pois assolada foi a terra deles, pelo furor do opressor, e pelo furor de sua ira.
 Jeremias 26:1	No princípio do reinado de Jeoaquim, filho de Josias, rei de Judá, veio esta palavra do SENHOR, dizendo:
@@ -19768,7 +19768,7 @@ Jeremias 29:15	Visto que dizeis: “O SENHOR tem nos levantado profetas na Babil
 Jeremias 29:16	por isso assim diz o SENHOR acerca do rei que se assenta sobre o trono de Davi, e de todo o povo que mora nesta cidade, os vossos irmãos que não saíram convosco ao cativeiro;
 Jeremias 29:17	Assim diz o SENHOR dos exércitos: Eis que enviarei contra eles espada, fome, e pestilência; e farei deles como a figos podres, que de tão ruins não podem ser comidos.
 Jeremias 29:18	E os perseguirei com espada, com fome e com pestilência; e os farei de horror a todos os reinos da terra, de maldição e de espanto, e de assovio e de humilhação entre todas a nações às quais eu os tiver lançado;
-Jeremias 29:19	Porque não deram ouvidos às minhas palavras, diz o SENHOR, que lhes enviei por meus servos os profetas, insistindo em os enviar; próem não escutastes, diz o SENHOR.
+Jeremias 29:19	Porque não deram ouvidos às minhas palavras, diz o SENHOR, que lhes enviei por meus servos os profetas, insistindo em os enviar; porém não escutastes, diz o SENHOR.
 Jeremias 29:20	Vós, pois, ouvi a palavra do SENHOR, todos os do cativeiro que enviei de Jerusalém à Babilônia.
 Jeremias 29:21	Assim diz o SENHOR dos exércitos, Deus de Israel, quanto a Acabe filho de Colaías, e quanto a Zedequias filho de Maaseias, que vos profetizam falsamente em meu nome: Eis que os entregarei na mão de Nabucodonosor rei da Babilônia, e ele os ferirá diante de vossos olhos.
 Jeremias 29:22	E todos os exilados de Judá que estão na Babilônia, os usarão como objeto de maldição, dizendo: Que o SENHOR faça a ti como a Zedequias e como a Acabe, aos quais o rei de Babilônia assou no fogo;
@@ -20042,7 +20042,7 @@ Jeremias 39:1	No nono ano de Zedequias rei de Judá, no décimo mês, veio Nabuc
 Jeremias 39:2	E no décimo primeiro ano de Zedequias, no quarto mês, aos nove do mês, foi rompida a cidade;
 Jeremias 39:3	E entraram [nela] todos os príncipes do rei de Babilônia, e se sentaram à porta do meio: Nergal-Sarezer, Sangar-Nebo, Sarsequim, Rabsáris, Nergal-sarezer, Rabmague, e todos os demais príncipes do rei da Babilônia.
 Jeremias 39:4	E sucedeu que, Zedequias, rei de Judá, e todos os homens de guerra, quando os viram, fugiram, e saíram de noite da cidade pelo caminho do jardim do rei, pela porta entre os dois muros; e saíram pelo caminho de Arabá.
-Jeremias 39:5	Porém o exército dos caldeus os perseguiu, e alcançaram a Zedequias nas plancíes de Jericó; e o prenderam, e o fizeram subir a Nabucodonosor rei da Babilônia, a Ribla, na terra de Hamate; e ele sentenciou.
+Jeremias 39:5	Porém o exército dos caldeus os perseguiu, e alcançaram a Zedequias nas planícies de Jericó; e o prenderam, e o fizeram subir a Nabucodonosor rei da Babilônia, a Ribla, na terra de Hamate; e ele sentenciou.
 Jeremias 39:6	E o rei da Babilônia degolou os filhos de Zedequias em Ribla diante de seus olhos; o rei da Babilônia também degolou a todos os nobres de Judá.
 Jeremias 39:7	E cegou os olhos de Zedequias, e o aprisionou com cadeias de bronze, para o levar à Babilônia.
 Jeremias 39:8	E os caldeus queimaram a casa do rei e as casas do povo a fogo, e derrubaram os muros de Jerusalém.
@@ -20230,7 +20230,7 @@ Jeremias 48:32	Com o choro de Jazer chorarei por ti, ó vide de Sibma; teus sarm
 Jeremias 48:33	Assim foram tirados a alegria e o contentamento dos campos férteis, e da terra de Moabe: pois fiz cessar o vinho das prensas; já não pisarão [uvas] com grito de júbilo; o grito não será de júbilo.
 Jeremias 48:34	Houve um grito desde Hesbom até Eleale e até Jaaz; deram sua voz desde Zoar até Horonaim e Eglate-Selísia; pois também as águas de Ninrim serão assoladas.
 Jeremias 48:35	E eu, diz o SENHOR, farei cessar de Moabe quem sacrifique no lugar alto, e quem ofereça incenso a seus deuses.
-Jeremias 48:36	Portanto meu coração ressoará como flautas por causa de Moab; também meu coração ressoará como flautas pelos homens de Quir-Heres; pois as riquezas que tinham acumulado se perderam;
+Jeremias 48:36	Portanto meu coração ressoará como flautas por causa de Moabe; também meu coração ressoará como flautas pelos homens de Quir-Heres; pois as riquezas que tinham acumulado se perderam;
 Jeremias 48:37	Pois em toda cabeça haverá calva, e toda barba será cortada; sobre todas mãos há arranhões, e sobre todos os lombos há sacos.
 Jeremias 48:38	Sobre todas os terraços de Moabe e em suas ruas, em todo ele haverá pranto; pois eu quebrantei a Moabe como a um vaso desagradável, diz o SENHOR.
 Jeremias 48:39	Como foi quebrantado! Como uivam! Como Moabe virou as costas, e se envergonhou! Assim Moabe servirá de escárnio e de espanto a todos os que estão ao seu redor.
@@ -20722,7 +20722,7 @@ Ezequiel 7:27	O rei lamentará, e o príncipe se vestirá de assolamento, e as m
 Ezequiel 8:1	E sucedeu no sexto ano, no sexto [mês], aos cinco do mês, estando eu sentado em minha casa, e os anciãos de Judá estavam sentados diante de mim, que ali a mão do Senhor DEUS caiu sobre mim.
 Ezequiel 8:2	E olhei, e eis uma semelhança, com aparência de fogo; desde a aparência de sua cintura para baixo, era fogo; e desde sua cintura para cima, com a aparência de um resplendor, como a cor de âmbar.
 Ezequiel 8:3	E estendeu a forma de uma mão, e tomou-me pelos cabelos de minha cabeça; e o espírito me levantou entre a terra e o céu, e me trouxe a Jerusalém em visões de Deus, até a entrada da porta de dentro que está voltada ao norte, onde estava o lugar da imagem do ciúme, que provoca ciúme.
-Ezequiel 8:4	E eis que a glória do Deus de Israel estavali, conforme a visão que eu tinha visto no vale.
+Ezequiel 8:4	E eis que a glória do Deus de Israel estava ali, conforme a visão que eu tinha visto no vale.
 Ezequiel 8:5	E disse-me: Filho do homem, levanta agora teus olhos para o norte. E levantei meus olhos para o norte, e eis que a imagem do ciúme estava ao lado norte, junto à porta do altar, na entrada.
 Ezequiel 8:6	Então me disse: Filho do homem, vês tu o que eles estão fazendo? As grandes abominações que a casa de Israel faz aqui, para me afastar de meu santuário? Porém ainda voltarás a ver abominações maiores.
 Ezequiel 8:7	E levou-me à porta do pátio; então olhei, e eis que havia um buraco na parede.
@@ -21559,7 +21559,7 @@ Ezequiel 38:16	E subirás contra meu povo Israel como uma nuvem para cobrir a te
 Ezequiel 38:17	Assim diz o Senhor DEUS: Não és tu aquele de quem eu disse nos tempos passados, por meio dos meus servos, os profetas de Israel, que naqueles dias profetizaram [vários] anos que eu te traria contra eles?
 Ezequiel 38:18	Porém será naquele tempo, quando Gogue vier contra a terra de Israel, diz o Senhor DEUS, que minha fúria subirá ao meu rosto.
 Ezequiel 38:19	Porque falei em meu zelo, no fogo de minha ira, que naquele dia haverá grande tremor sobre a terra de Israel;
-Ezequiel 38:20	[De tal maneira] que diante de mim tremerão os peixes do mar, as aves do céu, os animais do campo, todos os répteis andam se arrastrando sobre a terra, e todos os seres humanos que estão sobre a face da terra; e os montes serão derrubados, os precipícios cairão, e todos os muros cairão por terra.
+Ezequiel 38:20	[De tal maneira] que diante de mim tremerão os peixes do mar, as aves do céu, os animais do campo, todos os répteis andam se arrastando sobre a terra, e todos os seres humanos que estão sobre a face da terra; e os montes serão derrubados, os precipícios cairão, e todos os muros cairão por terra.
 Ezequiel 38:21	Pois chamarei contra ele a espada em todos os meus montes, diz o Senhor DEUS; a espada de cada um será contra seu irmão.
 Ezequiel 38:22	E disputarei contra ele com pestilência e com sangue; e farei haver uma grande pancada de chuva, grandes pedras de granizo, fogo e enxofre sobre ele, sobre suas tropas, e sobre os muitos povos que estiverem com ele.
 Ezequiel 38:23	Assim me engrandecerei e me santificarei, e serei conhecido em olhos de muitas nações; e saberão que eu sou o SENHOR.
@@ -22209,7 +22209,7 @@ Daniel 12:10	Muitos serão purificados, limpos, e refinados; porém os maus agir
 Daniel 12:11	E desde o tempo em que o contínuo [sacrifício] for tirado, e posta a abominação assoladora, haverá mil duzentos e noventa dias.
 Daniel 12:12	Bem-aventurado o que esperar, e chegar até mil trezentos e trinta e cinco dias.
 Daniel 12:13	Tu, porém, caminha até o fim; porque repousarás, e ressuscitarás em tua herança no fim dos dias.
-Oseias 1:1	A palavra do SENHOR que veio a Oseias, filho de Beeri, nos dias de Uzias, Jotão, Acaz, e Ezequias, reis de Judá, e nos dias de Joeroboão, filho de Joás, rei de Israel.
+Oseias 1:1	A palavra do SENHOR que veio a Oseias, filho de Beeri, nos dias de Uzias, Jotão, Acaz, e Ezequias, reis de Judá, e nos dias de Jeroboão, filho de Joás, rei de Israel.
 Oseias 1:2	O princípio da palavra do SENHOR por Oseias. Disse, pois, o SENHOR a Oseias: Vai, toma para ti uma mulher de prostituição, e filhos de prostituições; porque a terra se prostitui muito, afastando-se do SENHOR.
 Oseias 1:3	Então ele foi, e tomou a Gômer, filha de Diblaim, a qual concebeu, e lhe deu à luz um filho.
 Oseias 1:4	E o SENHOR lhe disse: Chama o nome dele de Jezreel; porque daqui a pouco farei punição pelo sangue de Jezreel sobre a casa de Jeú, e farei cessar o reino da casa de Israel.
@@ -22623,7 +22623,7 @@ Amós 9:10	Morrerão à espada todos os pecadores de meu povo, que dizem: O mal 
 Amós 9:11	Naquele dia voltarei a levantar a caída tenda de Davi; fecharei seus brechas, repararei suas ruínas, e a reconstruirei como nos dias antigos,
 Amós 9:12	Para que tomem posse do restante de Edom, e todas as nações que se chamam pelo meu nome, diz o SENHOR, que faz isto.
 Amós 9:13	Eis que vêm dias, diz o SENHOR, em que o que ara alcançará ao que colhe, e o que pisa as uvas ao que leva a semente; e os montes destilarão suco de uva, e todos os morros se derreterão.
-Amós 9:14	E restaurarei meu povo Isarael de seu infortúnio; então reconstruirão as cidades assoladas, e nelas habitarão; e plantarão vinhas, e beberão o vinho delas; e farão jardins, e comerão o fruto deles.
+Amós 9:14	E restaurarei meu povo Israel de seu infortúnio; então reconstruirão as cidades assoladas, e nelas habitarão; e plantarão vinhas, e beberão o vinho delas; e farão jardins, e comerão o fruto deles.
 Amós 9:15	Pois eu os plantarei em sua terra, e nunca mais serão arrancados de sua terra, que eu lhes dei, diz o SENHOR, teu Deus.
 Obadias 1:1	Visão de Obadias. Assim diz o Senhor DEUS quanto a Edom: Temos ouvido notícias do SENHOR, e mensageiro foi enviado entre as nações; levantai-vos, e nos levantaremos em batalha contra ela.
 Obadias 1:2	Eis que eu te faço pequeno entre as nações; tu és muito desprezado.
@@ -22820,7 +22820,7 @@ Naum 2:3	Os escudos de seus guerreiros são vermelhos, os homens valentes andam 
 Naum 2:4	As carruagens se movem furiosamente pelas ruas, percorrem as vias; sua aparência é como tochas, correm como relâmpagos.
 Naum 2:5	Seus nobres são convocados, porém tropeçam enquanto marcham; eles se apressam ao seu muro, e a proteção é preparada.
 Naum 2:6	As comportas dos rios são abertas, e o palácio é arruinado.
-Naum 2:7	Decretado está: ela será descobarta, levada cativa, e suas servas a acompanharão gemendo como pombas, batendo em seus peitos.
+Naum 2:7	Decretado está: ela será descoberta, levada cativa, e suas servas a acompanharão gemendo como pombas, batendo em seus peitos.
 Naum 2:8	Nínive foi desde antigamente como um tanque de águas, porém [agora] elas estão fugindo. [Clamam]: Parai, parai; mas ninguém olha para trás.
 Naum 2:9	Saqueai prata, saqueai ouro; não há fim das riquezas e do luxo, de todo tipo de objetos valiosos.
 Naum 2:10	Ela está esvaziada, devastada e arruinada; os corações desmaiam, os joelhos tremem, os lombos doem, e os rostos deles todos ficam abatidos.
@@ -22954,7 +22954,7 @@ Sofonias 3:16	Naquele dia se dirá a Jerusalém: Não temas, Sião, não se enfr
 Sofonias 3:17	O SENHOR está no meio de ti, guerreiro que salva; ele terá prazer em ti com alegria; ele [te] aquietará em seu amor, se encherá de alegria por causa de ti com júbilo.
 Sofonias 3:18	Ajuntarei aos que se entristecem [de saudade] das reuniões solenes; eles eram teus; para eles a humilhação dela era uma peso.
 Sofonias 3:19	Eis que naquele tempo acabarei com todos os teus opressores; e salvarei a manca, e ajuntarei a expulsa; e os tornarei louvor e renome em toda terra em que foram envergonhados.
-Sofonias 3:20	Naquele tempo eu vos trarei de volta, naquele tempo eu vos ajuntarei; pois vos tornarei renome e louvor entre todos os povos da terra, quando eu vos resutaurar de vosso infortúnio diante de vossos olhos, diz o SENHOR.
+Sofonias 3:20	Naquele tempo eu vos trarei de volta, naquele tempo eu vos ajuntarei; pois vos tornarei renome e louvor entre todos os povos da terra, quando eu vos restaurar de vosso infortúnio diante de vossos olhos, diz o SENHOR.
 Ageu 1:1	No segundo ano segundo do rei Dario, no sexto mês, no primeiro dia do mês, veio a palavra do SENHOR, por meio do profeta Ageu, a Zorobabel filho de Sealtiel, governador de Judá, e a Josué filho de Jeozadaque, sumo sacerdote, dizendo:
 Ageu 1:2	Assim fala o SENHOR dos exércitos: Este povo diz: O tempo não chegou, o tempo da casa do SENHOR ser reconstruída.
 Ageu 1:3	Veio, pois, a palavra do SENHOR por meio do profeta Ageu, dizendo:
@@ -23077,7 +23077,7 @@ Zacarias 6:12	E fala com ele, dizendo: Assim diz o SENHOR dos exércitos: Eis aq
 Zacarias 6:13	Ele mesmo edificará o templo do SENHOR, e levará sobre si majestade; e se sentará e dominará em seu trono, e será sacerdote em seu trono; e haverá conselho de paz entre ambos.
 Zacarias 6:14	E as coroas serão para Helem, Tobias, e Jedaías, e Hem, filho de Sofonias, como memorial no templo do SENHOR.
 Zacarias 6:15	E os que estão longe virão e participarão da construção do templo do SENHOR, e vós sabereis que o SENHOR dos exércitos me enviou a vós. Isto acontecerá se verdadeiramente ouvirdes à voz do SENHOR vosso Deus.
-Zacarias 7:1	Aconteceu, pois, no quarto ano do rei Dario, que a palavra do SENHOR veio a Zacarias noquarto [dia] do nono mês, [que é] Quisleu,
+Zacarias 7:1	Aconteceu, pois, no quarto ano do rei Dario, que a palavra do SENHOR veio a Zacarias no quarto [dia] do nono mês, [que é] Quisleu,
 Zacarias 7:2	Quando os de Betel enviaram Sarezer e Regém-Meleque e seus homens, para suplicarem o favor do SENHOR,
 Zacarias 7:3	E para dizerem aos sacerdotes que estavam na casa do SENHOR dos exércitos e aos profetas o seguinte: Devemos chorar e jejuar no quinto mês, como já temos feito há tantos anos?
 Zacarias 7:4	Então a palavra do SENHOR dos exércitos veio a mim, dizendo:
@@ -23089,7 +23089,7 @@ Zacarias 7:9	Assim falou o SENHOR dos exércitos, dizendo: Julgai juízo verdade
 Zacarias 7:10	Não oprimais à viúva, nem ao órfão, nem ao estrangeiro, nem ao pobre; e ninguém planeje o mal em seu coração contra seu irmão.
 Zacarias 7:11	Porém não quiseram prestar atenção; ao invés disso deram as costas e taparam suas orelhas para não ouvirem.
 Zacarias 7:12	E fizeram seus corações duros como diamante, para não ouvirem a Lei nem as palavras que o SENHOR dos exércitos enviou por seu Espírito através dos antigos profetas; por isso veio grande ira da parte do SENHOR dos exércitos.
-Zacarias 7:13	Por causa disso, tal como eles não ouviram quando eu clamei, assim tamb em quando eles clamaram eu não ouvi, diz o SENHOR dos exércitos;
+Zacarias 7:13	Por causa disso, tal como eles não ouviram quando eu clamei, assim também quando eles clamaram eu não ouvi, diz o SENHOR dos exércitos;
 Zacarias 7:14	E eu os espalhei com turbilhão entre todas as nações, que eles não conheciam, e a terra foi assolada atrás deles, de maneira que ninguém passava por ela, nem voltava; porque tornaram a terra desejada em ruínas.
 Zacarias 8:1	Depois veio a palavra do SENHOR dos exércitos, dizendo:
 Zacarias 8:2	Assim diz o SENHOR dos exércitos: Tenho grande zelo por Sião, e com grande furor zelo por ela.
@@ -23795,7 +23795,7 @@ Mateus 16:5	E vindo os seus discípulos para a outra margem, haviam-se esquecido
 Mateus 16:6	E Jesus lhes disse: “Tende atenção e cuidado com o fermento dos fariseus e saduceus”.
 Mateus 16:7	E eles comentavam entre si, dizendo: “É porque não trouxemos pão”.
 Mateus 16:8	E Jesus, entendendo, disse -lhes: Por que estais argumentando entre vós mesmos, [homens] de pouca fé, que não trouxestes pão?
-Mateus 16:9	Vós não entendeis ainda, nem vos lembrais dos cinco pães aos cinco mil, e quantos cestos vós levanstastes?
+Mateus 16:9	Vós não entendeis ainda, nem vos lembrais dos cinco pães aos cinco mil, e quantos cestos vós levantastes?
 Mateus 16:10	Nem dos sete pães aos quatro mil, e quantos cestos vós levantastes?
 Mateus 16:11	Como vós não entendeis que não foi pelo pão que eu vos disse? Mas tomai cuidado com o fermento dos fariseus e saduceus”.
 Mateus 16:12	Então entenderam que não havia dito que tomassem cuidado com o fermento do pão, mas com a doutrina dos fariseus e saduceus.
@@ -23919,7 +23919,7 @@ Mateus 20:9	E, chegando os de perto da décima primeira hora, receberam um dená
 Mateus 20:10	E, chegando os primeiros, pensaram que receberiam mais; porém também eles receberam um denário cada um.
 Mateus 20:11	E, havendo recebido, murmuravam contra o proprietário,
 Mateus 20:12	dizendo: ‘Estes últimos trabalharam só uma hora, e tu os igualaste a nós, que levamos a carga e o calor do dia’.
-Mateus 20:13	Poré ele, respondendo, disse a um deles: ‘Amigo, nada de errado faço contigo. Tu não concordaste comigo por um denário?
+Mateus 20:13	Porém ele, respondendo, disse a um deles: ‘Amigo, nada de errado faço contigo. Tu não concordaste comigo por um denário?
 Mateus 20:14	Toma o que é teu, e vai; eu quero dar a este último tanto quanto a ti.
 Mateus 20:15	Ou não me é lícito fazer do que é meu o que eu quiser? Ou teu olho é mau, porque eu sou bom?’
 Mateus 20:16	Assim os últimos serão primeiros; e os primeiros, últimos; porque muitos são chamados, mas poucos escolhidos ”.
@@ -23964,7 +23964,7 @@ Mateus 21:20	Os discípulos, vendo, maravilharam-se, dizendo: “Como a figueira
 Mateus 21:21	Porém Jesus, respondendo, disse-lhes: “Em verdade vos digo: se vós tiverdes fé, e não duvidardes, não só fareis isto à figueira, mas se até disserdes a este monte: ‘Levanta-te, e lança-te no mar’, isso se fará.
 Mateus 21:22	E tudo o que vós pedirdes em oração, crendo, recebereis”.
 Mateus 21:23	E, havendo chegado ao Templo, estando ensinando, os chefes dos sacerdotes e os anciãos do povo aproximaram-se dele, perguntando: “Com que autoridade fazes isto? E quem te deu esta autoridade?”
-Mateus 21:24	E Jesus, respondendo, dise-lhes: “Eu também vos farei uma pergunta. Se vós me disserdes, também eu vos direi com que autoridade faço isto.
+Mateus 21:24	E Jesus, respondendo, disse-lhes: “Eu também vos farei uma pergunta. Se vós me disserdes, também eu vos direi com que autoridade faço isto.
 Mateus 21:25	De onde era o batismo de João? Do céu, ou dos seres humanos?” E eles pensaram entre si, dizendo: “Se dissermos: ‘Do céu’, ele nos dirá: ‘Então por que vós não credes nele?’
 Mateus 21:26	Mas se dissermos: ‘Dos seres humanos’, temos medo da multidão, porque todos consideram João como profeta”.
 Mateus 21:27	E, respondendo a Jesus, disseram: “Não sabemos”. Ele lhes disse: “Nem eu vos digo com que autoridade faço isto.
@@ -23979,7 +23979,7 @@ Mateus 21:35	E os lavradores, agarrando seus servos, feriram um, mataram outro, 
 Mateus 21:36	Novamente enviou outros servos, em maior número que os primeiros, e fizeram-lhes o mesmo.
 Mateus 21:37	E por último enviou-lhes seu filho, dizendo: ‘Terão respeito ao meu filho’.
 Mateus 21:38	Mas os lavradores, vendo o filho, disseram entre si: ‘Este é o herdeiro. Vinde matá-lo, e tomemos sua herança’.
-Mateus 21:39	E, agarrarando-o, lançaram-no para fora da vinha, e o mataram.
+Mateus 21:39	E, agarrando-o, lançaram-no para fora da vinha, e o mataram.
 Mateus 21:40	Quando, pois, vier o senhor da vinha, que fará com aqueles lavradores?”
 Mateus 21:41	Eles lhe disseram: “Dará aos maus uma morte terrível, e arrendará a vinha a outros lavradores, que lhe deem os frutos nos tempos devidos”.
 Mateus 21:42	Jesus lhes disse: “Vós nunca lestes nas Escrituras: ‘A pedra que os construtores rejeitaram, essa se tornou a principal de esquina. Isto foi feito pelo Senhor, e é maravilhoso aos nossos olhos’?
@@ -24047,7 +24047,7 @@ Mateus 23:11	Porém o maior de vós será vosso servo.
 Mateus 23:12	E o que a si mesmo se exaltar será humilhado; e o que a si mesmo se humilhar será exaltado.
 Mateus 23:13	Mas ai de vós, escribas e fariseus, hipócritas! Porque fechais o Reino dos céus diante das pessoas; pois nem vós entrais, nem permitis a entrada do que tentam entrar.
 Mateus 23:14	Ai de vós, escribas e fariseus, hipócritas! Porque devorais as casas das viúvas, com pretexto de longas orações; por isso recebereis um castigo mais grave.
-Mateus 23:15	Ai de vós, escribas e fariseus, hipócritas! Porque rodeiais o mar e a terra para fazer um convertido; e quando é feito, vós o tornais filho do inferno em dobro que a vós mesmos.
+Mateus 23:15	Ai de vós, escribas e fariseus, hipócritas! Porque rodeais o mar e a terra para fazer um convertido; e quando é feito, vós o tornais filho do inferno em dobro que a vós mesmos.
 Mateus 23:16	Ai de vós, guias cegos, que dizeis: ‘Quem jurar pelo Templo não é nada; mas quem jurar pelo ouro do templo é devedor’.
 Mateus 23:17	Insensatos e cegos! Pois qual é maior: o ouro, ou o Templo que santifica o ouro?
 Mateus 23:18	E: ‘Quem jurar pelo altar não é nada; mas quem jurar pela oferta que está sobre ele, é devedor’.
@@ -24213,7 +24213,7 @@ Mateus 26:41	Vigiai e orai, para que não entreis em tentação. Em verdade, o e
 Mateus 26:42	E indo pela segunda vez, orou, dizendo: “Meu Pai, se este cálice não pode passar de mim sem que eu o beba, faça-se tua vontade”.
 Mateus 26:43	E voltando, achou-os outra vez dormindo, porque seus olhos estavam pesados.
 Mateus 26:44	E, deixando-os, voltou, e orou pela terceira vez, dizendo as mesmas palavras.
-Mateus 26:45	Então veio aos seus discípulos, e disse-lhes: “Agora durmi vós e descansai. Eis que chegou a hora, e o Filho do homem é entregue nas mãos dos pecadores.
+Mateus 26:45	Então veio aos seus discípulos, e disse-lhes: “Agora dormi vós e descansai. Eis que chegou a hora, e o Filho do homem é entregue nas mãos dos pecadores.
 Mateus 26:46	Levantai-vos, vamos! Eis que está chegando o que me trai”.
 Mateus 26:47	Estando ele ainda a falar, eis que chegou Judas, um dos doze, e com ele uma grande multidão, com espadas e bastões, da parte dos chefes dos sacerdotes e dos anciãos do povo.
 Mateus 26:48	E o que o traía havia lhes dado sinal, dizendo: “Ao que eu beijar, é ele. Prendei-o”.
@@ -24607,7 +24607,7 @@ Marcos 7:27	Mas Jesus lhe disse: “Deixa que primeiro os filhos se saciem; porq
 Marcos 7:28	Porém ela respondeu, e disse-lhe: “Sim Senhor; mas também os cachorrinhos comem, debaixo da mesa, as migalhas dos filhos”.
 Marcos 7:29	Então ele lhe disse: “Por causa dessa palavra, vai; o demônio já saiu de tua filha”.
 Marcos 7:30	E ela, indo para sua casa, achou a filha deitada sobre a cama, e o demônio já havia saído.
-Marcos 7:31	E [Jesus], voltando a sair da região de Tiro e de Sidom, e foi para o mar da Galilea, por meio da região de Decápolis.
+Marcos 7:31	E [Jesus], voltando a sair da região de Tiro e de Sidom, e foi para o mar da Galileia, por meio da região de Decápolis.
 Marcos 7:32	E trouxeram-lhe um surdo que falava com dificuldade, e rogaram-lhe que pusesse a mão sobre ele.
 Marcos 7:33	E, levando-o em separado da multidão, pôs-lhe os dedos nos ouvidos; e, cuspindo, tocou-lhe a língua.
 Marcos 7:34	E, levantando os olhos ao céu, suspirou, e disse: “Efatá”, (isto é, abre-te).
@@ -24920,7 +24920,7 @@ Marcos 14:49	Todos os dias eu estava convosco no Templo, ensinando, e vós não 
 Marcos 14:50	Então todos, deixando-o, fugiram.
 Marcos 14:51	E certo jovem o seguia, envolto num lençol sobre o [corpo] nu. E os jovens o agarraram.
 Marcos 14:52	Mas ele, largando o lençol, fugiu deles nu.
-Marcos 14:53	E levaram Jesus ao sumo sacerdote; e runiram-se com ele todos os chefes dos sacerdotes, os anciãos, e os escribas.
+Marcos 14:53	E levaram Jesus ao sumo sacerdote; e reuniram-se com ele todos os chefes dos sacerdotes, os anciãos, e os escribas.
 Marcos 14:54	E Pedro o seguiu de longe até dentro do pátio do sumo sacerdote, e ficou sentado com os servidores, aquecendo-se ao fogo.
 Marcos 14:55	E os chefes dos sacerdotes e todo o supremo conselho buscavam algum testemunho contra Jesus, para o matar, e não achavam.
 Marcos 14:56	Porque muitos testemunhavam falsamente contra ele, mas os testemunhos não eram concordantes.
@@ -24937,7 +24937,7 @@ Marcos 14:66	E Pedro, estando embaixo, no pátio, veio uma das servas do sumo sa
 Marcos 14:67	E ela, vendo Pedro, que se estava aquecendo, olhou para ele, e disse: “Também tu estavas com Jesus, o Nazareno”.
 Marcos 14:68	Mas ele negou, dizendo: “Não [o] conheço, nem sei o que tu estás dizendo.”; e saiu para o alpendre. E o galo cantou.
 Marcos 14:69	E a serva, vendo-o outra vez, começou a dizer aos que ali estavam: “Este é um deles”.
-Marcos 14:70	Mas ele o negou outra vez. E pouco depois, os que ali estavam disseram outra vez a Pedro: “Verdadeiramente tu és um deles; pois também és galileu, e tua fala é semelhante }”.
+Marcos 14:70	Mas ele o negou outra vez. E pouco depois, os que ali estavam disseram outra vez a Pedro: “Verdadeiramente tu és um deles; pois também és galileu, e tua fala é semelhante”.
 Marcos 14:71	Então ele começou a amaldiçoar e a jurar, [dizendo]: “Não conheço esse homem de quem falais”.
 Marcos 14:72	E o galo cantou pela segunda vez. E Pedro lembrou-se da palavra que Jesus lhe havia dito: “Antes que o galo cante duas vezes, tu me negarás três vezes”. E, retirando-se dali, chorou.
 Marcos 15:1	E logo ao amanhecer, os chefes dos sacerdotes, com os anciãos, os escribas, e todo o supremo conselho, reuniram-se para tomar uma decisão; e, amarrando Jesus, levaram-no e o entregaram a Pilatos.
@@ -25139,7 +25139,7 @@ Lucas 2:49	E ele lhes disse: “Por que vós me procuráveis? Não sabíeis que 
 Lucas 2:50	E eles não entenderam as palavras que lhes dizia.
 Lucas 2:51	Então desceu com eles, e veio a Nazaré, e lhes obedecia. E a sua mãe guardava todas essas coisas no seu coração.
 Lucas 2:52	E Jesus crescia em sabedoria, em estatura, e em graça para com Deus e as pessoas.
-Lucas 3:1	No ano quinze do império de Tibério César, sendo Pôncio Pilatos o governador da Judeia, Herodes tetraca da Galileia, e seu irmão Filipe o tetrarca da Itureia e da província de Traconites, e Lisânias o tetrarca de Abilene;
+Lucas 3:1	No ano quinze do império de Tibério César, sendo Pôncio Pilatos o governador da Judeia, Herodes tetrarca da Galileia, e seu irmão Filipe o tetrarca da Itureia e da província de Traconites, e Lisânias o tetrarca de Abilene;
 Lucas 3:2	sendo Anás e Caifás os sumos sacerdotes, a palavra de Deus veio a João, filho de Zacarias, no deserto.
 Lucas 3:3	E ele percorreu toda a região ao redor do Jordão, pregando o batismo de arrependimento, para o perdão dos pecados;
 Lucas 3:4	conforme o que está escrito no livro das palavras do profeta Isaías, que diz: “Voz do que clama no deserto: ‘Preparai o caminho do Senhor, endireitai as veredas dele.
@@ -25454,7 +25454,7 @@ Lucas 9:36	E, depois de vinda aquela voz, Jesus foi achado só; e eles ficaram c
 Lucas 9:37	E aconteceu no dia seguinte que, descendo eles do monte, uma grande multidão saiu ao encontro de Jesus.
 Lucas 9:38	E eis que um homem da multidão clamou, dizendo: “Mestre, peço-te que vejas meu filho, que é o único que tenho,
 Lucas 9:39	e eis que um espírito o toma, e de repente grita, e o convulsiona até espumar, e apenas sai dele depois de maltratá-lo severamente.
-Lucas 9:40	E roguei aos teus discípulos que o exupulsassem, mas não conseguiram”.
+Lucas 9:40	E roguei aos teus discípulos que o expulsassem, mas não conseguiram”.
 Lucas 9:41	E Jesus, respondendo, disse: “Ó geração incrédula e perversa! Até quando estarei ainda convosco, e vos suportarei? Traze aqui teu filho”.
 Lucas 9:42	E quando ainda vinha chegando, o demônio o derrubou, e o convulsionou. Porém Jesus repreendeu o espírito imundo, curou ao menino, e o devolveu ao seu pai.
 Lucas 9:43	E todos ficaram atônitos pela grandeza de Deus. E enquanto todos se maravilhavam de tudo o que Jesus fazia, ele disse aos seus discípulos:
@@ -25600,7 +25600,7 @@ Lucas 12:24	Considerai os corvos, que nem semeiam, nem colhem; não tem armazém
 Lucas 12:25	E quem de vós pode, com sua ansiedade, acrescentar um côvado à sua altura?
 Lucas 12:26	Portanto, se vós não tendes poder sequer para as coisas mínimas, por que estais ansiosos com as outras?
 Lucas 12:27	Considerai os lírios, como crescem; não trabalham, nem fiam; e eu vos digo que nem mesmo Salomão, em toda a sua glória, se vestiu como um deles.
-Lucas 12:28	E se Deus assim veste a erva, que hoje está no campo, e amanhá é lançada no forno, quanto mais a vós, pessoas de pouca fé?
+Lucas 12:28	E se Deus assim veste a erva, que hoje está no campo, e amanhã é lançada no forno, quanto mais a vós, pessoas de pouca fé?
 Lucas 12:29	Portanto, não pergunteis o que comereis, ou o que bebereis; e não andeis preocupados.
 Lucas 12:30	Pois todas essas coisas, são os gentios do mundo as buscam; mas vosso Pai sabe que vós necessitais essas coisas.
 Lucas 12:31	Antes, buscai o Reino de Deus, e todas essas coisas vos serão acrescentadas.
@@ -25805,7 +25805,7 @@ Lucas 17:37	E respondendo, disseram-lhe: “Onde, Senhor?” E ele lhes disse: �
 Lucas 18:1	E [Jesus] lhes disse também uma parábola [sobre] o dever de sempre orar, e nunca se cansar;
 Lucas 18:2	dizendo: “Havia numa cidade um juiz que não temia a Deus, nem respeitava pessoa alguma.
 Lucas 18:3	Havia também naquela mesma cidade uma viúva, que vinha até ele, dizendo: ‘Faze-me justiça contra o meu adversário’.
-Lucas 18:4	E por algum tempo ele não quis; mas depois, disse consigo mesmo: ‘Ainda que eu não tema a Deus, nem respeite ningúem,
+Lucas 18:4	E por algum tempo ele não quis; mas depois, disse consigo mesmo: ‘Ainda que eu não tema a Deus, nem respeite ninguém,
 Lucas 18:5	todavia, porque esta viúva me incomoda, eu lhe farei justiça, para que ela não me deixe exausto de tanto vir até mim’”.
 Lucas 18:6	E o Senhor disse: “Que vós ouçais o que diz o juiz injusto.
 Lucas 18:7	E Deus não fará justiça aos seus escolhidos, que clamam a ele dia e noite? Demorará para com eles?
@@ -25958,7 +25958,7 @@ Lucas 21:15	porque eu vos darei boca e sabedoria, a que todos os vossos adversá
 Lucas 21:16	E vós sereis entregues até pelos pais, irmãos, parentes, e amigos; e matarão [alguns] de vós.
 Lucas 21:17	E sereis odiados por todos por causa do meu nome.
 Lucas 21:18	Mas nem um cabelo de vossa cabeça se perderá.
-Lucas 21:19	Pela vossa perserverança ganhareis vossas vidas.
+Lucas 21:19	Pela vossa perseverança ganhareis vossas vidas.
 Lucas 21:20	Porém, quando virdes Jerusalém cercada de exércitos, então sabei que está próxima a assolação dela.
 Lucas 21:21	Então, os que estiverem na Judeia, fujam para os montes; e os que estiverem no meio dela, saiam; e os que estiverem nos campos, não entrem nela.
 Lucas 21:22	Porque estes são dias de vingança, para que todas as coisas que estão escritas se cumpram.
@@ -26116,7 +26116,7 @@ Lucas 24:8	E elas se lembraram das palavras dele.
 Lucas 24:9	E, voltando do sepulcro, elas anunciaram todas estas coisas aos onze, e a todos os outros.
 Lucas 24:10	E eram Maria Madalena, Joana, Maria [mãe] de Tiago, e as outras que [estavam] com elas, que diziam essas coisas aos apóstolos.
 Lucas 24:11	E para eles, as palavras delas pareciam um absurdo; e não creram nelas.
-Lucas 24:12	Porém Pedro, levantando-se, correu ao sepulcro; e abaixando-se, viu só os lençois de linho postos; e retirou-se admirado em si com o que havia acontecido.
+Lucas 24:12	Porém Pedro, levantando-se, correu ao sepulcro; e abaixando-se, viu só os lençóis de linho postos; e retirou-se admirado em si com o que havia acontecido.
 Lucas 24:13	E eis que naquele mesmo dia dois deles iam para uma aldeia, de nome Emaús, que ficava a sessenta estádios de Jerusalém.
 Lucas 24:14	E iam falando entre si de todas aquelas coisas que haviam sucedido.
 Lucas 24:15	E aconteceu que, indo eles falando entre si, e perguntando um ao outro, Jesus se aproximou, e foi com eles.
@@ -26175,7 +26175,7 @@ João 1:14	E aquele que é a Palavra se fez carne, e habitou entre nós (e vimos
 João 1:15	E João dele testemunhou, e clamou, dizendo: “Este é aquele de quem eu dizia: ‘O que vem após mim é antes de mim, porque era primeiro do que eu’”.
 João 1:16	E todos nós recebemos também de sua plenitude, e graça sobre graça.
 João 1:17	Pois a Lei foi dada por Moisés; a graça e a verdade vieram por Jesus Cristo.
-João 1:18	Ningúem jamais viu Deus; o unigênito Filho, que está no seio do Pai, esse é quem [o] revelou.
+João 1:18	Ninguém jamais viu Deus; o unigênito Filho, que está no seio do Pai, esse é quem [o] revelou.
 João 1:19	E este é o testemunho de João, quando os judeus enviaram de Jerusalém alguns sacerdotes e levitas, para lhe perguntarem: “Quem és tu?”
 João 1:20	E confessou, e não negou; ele confessou: “Eu não sou o Cristo”.
 João 1:21	E perguntaram-lhe: “Quem, então? Tu és Elias?” E ele disse: “Não sou”. — “Tu és o Profeta?” E ele respondeu: “Não”.
@@ -26377,7 +26377,7 @@ João 6:3	E Jesus subiu ao monte, e assentou-se ali com os seus discípulos.
 João 6:4	E a Páscoa, a festa dos judeus, já estava próxima.
 João 6:5	Então Jesus, levantando os olhos, e vendo que uma grande multidão vinha até ele, disse a Filipe: “De onde comparemos pão, para que estes comam?”
 João 6:6	(Mas ele disse isso para testá-lo; porque ele bem sabia o que ia fazer.)
-João 6:7	Felipe lhe respondeu: “Duzentos denários de pão não lhes serão suficientes, para que cada um deles pegue um pedaço”.
+João 6:7	Filipe lhe respondeu: “Duzentos denários de pão não lhes serão suficientes, para que cada um deles pegue um pedaço”.
 João 6:8	Um de seus discípulos, André, irmão de Simão Pedro, lhe disse:
 João 6:9	“Um menino está aqui que tem cinco pães de cevada e dois peixinhos; mas que é isto para tantos?”
 João 6:10	E Jesus disse: “Fazei as pessoas se assentarem”; e havia muita relva naquele lugar. Então assentaram-se os homens, em número de cerca de cinco mil.
@@ -26788,8 +26788,8 @@ João 14:3	E quando eu for, e vos preparar lugar, virei outra vez, e vos levarei
 João 14:4	E para onde eu vou, vós já sabeis, e sabeis o caminho”.
 João 14:5	Tomé lhe disse: “Senhor, não sabemos para onde vais; e como podemos saber o caminho?”
 João 14:6	Jesus lhe disse: “Eu sou o caminho, a verdade, e a vida. Ninguém vem ao Pai, senão por mim.
-João 14:7	Se vós me conhecêsseis, também conheceríes o meu Pai; e já desde agora vós o conheceis, e o tendes visto”.
-João 14:8	Filipe lhe disse: “Senhor, mostra-nos ao Pai, e isso nos é suficente”.
+João 14:7	Se vós me conhecêsseis, também conheceríeis o meu Pai; e já desde agora vós o conheceis, e o tendes visto”.
+João 14:8	Filipe lhe disse: “Senhor, mostra-nos ao Pai, e isso nos é suficiente”.
 João 14:9	Jesus lhe disse: “Estou há tanto tempo convosco, e tu não me conheces, Filipe? Quem me vê, vê o Pai; e como tu dizes: ‘Mostra-nos o Pai?’
 João 14:10	Tu não crês que eu [estou] no Pai, e que o Pai está em mim? As palavras que eu vos digo, não as digo de mim mesmo, mas o Pai que está em mim é quem faz as obras.
 João 14:11	Crede em mim que eu [estou] no Pai, e o Pai em mim; e, senão, crede em mim por causa das próprias obras.
@@ -26929,7 +26929,7 @@ João 18:27	E Pedro negou outra vez, e imediatamente o galo cantou.
 João 18:28	Depois levaram Jesus de Caifás para o palácio do governador. E era pela manhã; e não entraram no palácio do governador, para não se contaminarem, mas sim, poderem comer a Páscoa.
 João 18:29	Então Pilatos foi para fora até eles, e disse: “Que acusação vós trazeis contra este homem?”
 João 18:30	Responderam, e disseram-lhe: “Se este não fosse malfeitor, não o entregaríamos a ti”.
-João 18:31	Pilatos disse-lhes, pois: “Levai-o vós, e julguai-o conforme a vossa lei”. Os judeus disseram-lhe, pois: “Não nos é lícito matar ninguém”.
+João 18:31	Pilatos disse-lhes, pois: “Levai-o vós, e julgai-o conforme a vossa lei”. Os judeus disseram-lhe, pois: “Não nos é lícito matar ninguém”.
 João 18:32	Para que se cumprisse a palavra que Jesus tinha dito, dando a entender de que morte havia de morrer.
 João 18:33	Então Pilatos voltou a entrar no palácio, e chamou Jesus, e disse-lhe: “Tu és o Rei dos judeus?”
 João 18:34	Jesus lhe respondeu: “Dizes isso de ti mesmo, ou outros te disseram de mim?”
@@ -26943,7 +26943,7 @@ João 19:1	Por isso, Pilatos tomou Jesus, e [o] açoitou.
 João 19:2	E os soldados, entrelaçando uma coroa de espinhos, puseram-na sobre a cabeça dele, e o vestiram com uma roupa púrpura.
 João 19:3	E diziam: “Viva o Rei dos judeus!” E davam-lhe bofetadas.
 João 19:4	Então Pilatos saiu outra vez, e disse-lhes: “Eis que eu o trago para fora até vós, para que saibais que não acho nele crime algum”.
-João 19:5	Jesus foi, pois, trazido para fora, levando a coroa de espinhos, e o vestido púrpura. E [Pilatos] lhes-disse: “Vede aqui o homem”.
+João 19:5	Jesus foi, pois, trazido para fora, levando a coroa de espinhos, e o vestido púrpura. E [Pilatos] lhes disse: “Vede aqui o homem”.
 João 19:6	Quando, pois, os chefes dos sacerdotes e os guardas o viram, gritaram, dizendo: “Crucifica! Crucifica!” Pilatos lhes disse: “Vós que o tomeis, e [o] crucifiqueis; porque eu nenhum crime acho nele”.
 João 19:7	Os judeus lhe responderam: “Nós temos uma Lei, e conforme a nossa Lei ele deve morrer, porque se fez Filho de Deus”.
 João 19:8	E Pilatos, quando ouviu essa palavra, ficou mais atemorizado.
@@ -27048,7 +27048,7 @@ Atos 1:8	Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e s
 Atos 1:9	E havendo ele dito essas coisas, enquanto eles o viam, ele foi elevado às alturas, e uma nuvem o ocultou das vistas deles.
 Atos 1:10	E estando eles com os olhos fixos ao céu, enquanto ele ia, eis que junto deles se puseram dois homens vestidos de branco,
 Atos 1:11	que também disseram: “Homens galileus, por que vós estais olhando para o céu? Este Jesus, que do meio de vós foi recebido acima no céu, assim ele virá, da maneira como vós o vistes ir ao céu”.
-Atos 1:12	Então eles voltaram a Jerusalém do monte que se chama das Oliveiras, que está à disstância de Jerusalém de um caminho de sábado.
+Atos 1:12	Então eles voltaram a Jerusalém do monte que se chama das Oliveiras, que está à distância de Jerusalém de um caminho de sábado.
 Atos 1:13	E ao entrarem, subiram ao compartimento superior da casa, onde ficaram Pedro, Tiago, João, André, Filipe, Tomé, Bartolomeu, Mateus, Tiago [filho] de Alfeu, Simão Zelote e Judas [irmão] de Tiago.
 Atos 1:14	Todos estes perseveravam em comum acordo em orações e súplicas, com as mulheres, com Maria mãe de Jesus, e com os irmãos dele.
 Atos 1:15	E naqueles dias, Pedro levantou-se no meio dos discípulos, havendo uma multidão reunida de cerca de cento e vinte pessoas. Ele disse:
@@ -27288,7 +27288,7 @@ Atos 7:55	Mas Estêvão, estando cheio do Espírito Santo, e fixando os olhos no
 Atos 7:56	E disse: “Eis que vejo os céus abertos, e o Filho do homem, que está em pé, à direita de Deus.”
 Atos 7:57	Porém eles, gritando em alta voz, taparam os seus ouvidos, e lançaram-se concordantes contra ele;
 Atos 7:58	e, arrastando-o para fora da cidade, [o] apedrejavam; e as testemunhas puseram as vestes deles aos pés de um jovem chamado Saulo.
-Atos 7:59	E apedrejaram Estêvão, que clavama, dizendo: “Senhor Jesus, recebe o meu espírito!”.
+Atos 7:59	E apedrejaram Estêvão, que clamava, dizendo: “Senhor Jesus, recebe o meu espírito!”.
 Atos 7:60	E pondo-se de joelhos, exclamou em alta voz: “Senhor, não os culpes por este pecado”. E, havendo dito isso, adormeceu.
 Atos 8:1	E Saulo também consentia na morte de Estêvão. E naquele dia teve início uma grande perseguição contra a igreja que estava em Jerusalém; e todos foram dispersos pelas regiões da Judeia e de Samaria, exceto os apóstolos.
 Atos 8:2	E alguns homens devotos foram sepultar Estêvão, e fizeram grande lamentação por ele.
@@ -27477,7 +27477,7 @@ Atos 12:23	E no mesmo instante um anjo do Senhor o feriu, porque ele não deu gl
 Atos 12:24	E a palavra de Deus crescia e se multiplicava.
 Atos 12:25	E Barnabé e Saulo, havendo cumprido aquele serviço, voltaram de Jerusalém, levando também consigo João, que tinha por sobrenome Marcos.
 Atos 13:1	E havia na igreja que estava em Antioquia alguns profetas e mestres: Barnabé e Simeão, chamado Níger, Lúcio cireneu, e Manaém, que tinha sido criado com Herodes o Tetrarca, e Saulo.
-Atos 13:2	E, havendo eles servido ao Senhor, e jejuado, o Espirito Santo disse: “Separai para mim Barnabé e Saulo, para a obra a que eu os tenho chamado”.
+Atos 13:2	E, havendo eles servido ao Senhor, e jejuado, o Espírito Santo disse: “Separai para mim Barnabé e Saulo, para a obra a que eu os tenho chamado”.
 Atos 13:3	Então, jejuando, orando, e impondo as mãos sobre eles, [os] despediram.
 Atos 13:4	Estes, então, enviados pelo Espírito Santo desceram a Selêucia, e dali navegaram para o Chipre.
 Atos 13:5	E, tendo eles chegado a Salamina, anunciavam a palavra de Deus nas sinagogas dos judeus; e também tinham João como auxiliar.
@@ -27552,7 +27552,7 @@ Atos 14:21	E tendo anunciado o Evangelho àquela cidade, e feito muitos discípu
 Atos 14:22	Confirmando os ânimos dos discípulos, e exortando-os para que permanecessem na fé, e que nos é necessário entrar no Reino de Deus por meio de muitas aflições.
 Atos 14:23	E tendo escolhido por votação anciãos para cada igreja, orando com jejuns, eles foram enviados ao Senhor, no qual tinham crido.
 Atos 14:24	E tendo passado por Pisídia, vieram à Panfília.
-Atos 14:25	E tendo falado a palavra em Perges, desceram a Atália.
+Atos 14:25	E tendo falado a palavra em Perge, desceram a Atália.
 Atos 14:26	E dali navegaram para Antioquia, onde tinham sido encomendados à graça de Deus para a obra que eles [já] tinham cumprido.
 Atos 14:27	E ao chegarem, e reunirem a igreja, relataram quão grandes coisas Deus tinha feito com eles; e como ele tinha aberto a porta da fé aos gentios.
 Atos 14:28	E eles ficaram ali não pouco tempo com os discípulos.
@@ -27625,7 +27625,7 @@ Atos 16:25	E perto da meia-noite, Paulo e Silas [estavam] orando, e cantando hin
 Atos 16:26	E de repente houve um terremoto tão grande que os alicerces da prisão se moviam; e logo todas as portas se abriram, e todas as correntes [que prendiam] a todos se soltaram.
 Atos 16:27	E o carcereiro, tendo acordado e visto abertas todas as portas da prisão; puxou a espada, [e] estava a ponto de se matar, pensando que os presos tinham fugido.
 Atos 16:28	Mas Paulo clamou em alta voz, dizendo: Não te faças nenhum mal, porque todos nós estamos aqui.
-Atos 16:29	E tendo pedido luzes, saltou para dentro, e termendo muito, ele se prostrou diante de Paulo e Silas.
+Atos 16:29	E tendo pedido luzes, saltou para dentro, e tremendo muito, ele se prostrou diante de Paulo e Silas.
 Atos 16:30	E levando-os para fora, disse: Senhores, o que me é necessário fazer para eu me salvar?
 Atos 16:31	E eles [lhe] disseram: Crê no Senhor Jesus Cristo, e serás salvo, tu e a tua casa.
 Atos 16:32	E lhe falaram da palavra do Senhor, e a todos os que estavam em sua casa.
@@ -27716,7 +27716,7 @@ Atos 19:14	E eram sete filhos de Ceva, judeu, chefe dos sacerdotes, os que fazia
 Atos 19:15	Mas o espírito maligno respondeu: Eu conheço Jesus, e sei quem é Paulo; mas vós, quem sois?
 Atos 19:16	E o homem em quem estava o espírito maligno saltou sobre eles, e dominando-os, foi mais forte do que eles; de tal maneira que eles fugiram nus e feridos daquela casa.
 Atos 19:17	E isto se fez conhecido a todos que habitavam em Éfeso, tanto a judeus como a gregos; e caiu temor sobre todos eles; e [assim] foi engrandecido o nome do Senhor Jesus.
-Atos 19:18	E muitos dos que criam vinham, confessando e declararando as suas atitudes.
+Atos 19:18	E muitos dos que criam vinham, confessando e declarando as suas atitudes.
 Atos 19:19	Também muitos dos que praticavam ocultismo trouxeram seus livros, e [os] queimaram na presença de todos; e calcularam o preço deles, e acharam que [custavam] cinquenta mil [moedas] de prata.
 Atos 19:20	Assim a palavra do Senhor crescia e prevalecia poderosamente.
 Atos 19:21	E quando se cumpriram estas coisas, Paulo propôs em espírito que, passando pela Macedônia e Acaia, ir até Jerusalém, dizendo: Depois de eu estar lá, também tenho que ver Roma.
@@ -27840,7 +27840,7 @@ Atos 22:19	E eu disse: Senhor, eles sabem que eu prendia e açoitava nas sinagog
 Atos 22:20	E quando o sangue de Estêvão, tua testemunha, se derramava, eu também estava presente, e consentia em sua morte, e guardava as roupas daqueles que o matavam.
 Atos 22:21	E ele me disse: Vai, porque eu te enviarei para longe, aos gentios.
 Atos 22:22	E eles o ouviram até esta palavra, e [em seguida] levantaram suas vozes, dizendo: Extermina-o da terra! Porque não é bom que ele viva.
-Atos 22:23	E enquanto eles gritavam, tiravam [suas] capas, e lançavm pó ao ar,
+Atos 22:23	E enquanto eles gritavam, tiravam [suas] capas, e lançavam pó ao ar,
 Atos 22:24	O comandante mandou que o levassem à área fortificada, dizendo que o interrogassem com açoites, para saber por que causa clamavam assim contra ele.
 Atos 22:25	E quando estavam o atando com correias, Paulo disse ao centurião que estava ali: É lícito para vós açoitar a um homem romano, sem [ter sido] condenado?
 Atos 22:26	E o centurião, tendo ouvido [isto], foi e avisou ao comandante, dizendo: Olha o que estás a ponto de fazer, porque este homem é romano.
@@ -27874,7 +27874,7 @@ Atos 23:23	E ele, chamando a si certos dois dos centuriões, disse: Aprontai duz
 Atos 23:24	E preparem animais para cavalgarem, para que pondo neles a Paulo, levem [-no] a salvo ao governador Félix.
 Atos 23:25	E ele [lhe] escreveu uma carta, que continha este aspecto:
 Atos 23:26	Cláudio Lísias, a Félix, excelentíssimo governador, saudações.
-Atos 23:27	Este homem foi preso pelos judeus, e estando já a ponte de o matarem, eu vim com a tropa e [o] tomei, ao ser informado que ele era romano.
+Atos 23:27	Este homem foi preso pelos judeus, e estando já a ponto de o matarem, eu vim com a tropa e [o] tomei, ao ser informado que ele era romano.
 Atos 23:28	E eu, querendo saber a causa por que o acusavam, levei-o ao supremo conselho deles.
 Atos 23:29	O qual eu achei que acusavam de algumas questões da Lei deles; mas que nenhum crime digno de morte ou de prisão havia contra ele.
 Atos 23:30	E tendo sido avisado de que os judeus estavam para pôr uma cilada contra este homem, logo eu [o] enviei a ti, mandando também aos acusadores que diante de ti digam o que [tiverem] contra ele. Que tu estejas bem.
@@ -28469,7 +28469,7 @@ Romanos 16:16	Saudai-vos uns aos outros com beijo santo. As igrejas de Cristo vo
 Romanos 16:17	E rogo-vos, irmãos, que sejais cuidadosos com os que causam divisões e obstáculos contrários à doutrina que aprendestes; e afastai-vos deles;
 Romanos 16:18	pois tais pessoas não servem ao nosso Senhor Jesus Cristo, mas sim, ao próprio ventre; e com palavras suaves e elogios enganam os corações dos ingênuos.
 Romanos 16:19	Pois a vossa obediência chegou [ao conhecimento] de todos. Por isso eu me alegro por vossa causa; quero, porém, que sejais sábios no bem, e inocentes quanto ao mal.
-Romanos 16:20	E o Deus de paz esmagará Satanás em pedaços debaixo dos vossos pés. A graça de nosso Senhor Jesus} Cristo seja convosco. Amém!
+Romanos 16:20	E o Deus de paz esmagará Satanás em pedaços debaixo dos vossos pés. A graça de nosso Senhor Jesus Cristo seja convosco. Amém!
 Romanos 16:21	Saúdam-vos o meu cooperador Timóteo, e os meus parentes Lúcio, Jáson, e Sosípatro.
 Romanos 16:22	Eu, Tércio, que escrevi [esta] carta, vos saúdo no Senhor.
 Romanos 16:23	Gaio, hospedeiro meu e toda a igreja, vos saúda. Erasto, tesoureiro da cidade, vos saúda, e também o irmão Quarto.
@@ -29430,7 +29430,7 @@ Efésios 5:9	(porque o fruto do Espírito [consiste] em toda bondade, justiça, 
 Efésios 5:10	buscando descobrir o que agrada ao Senhor.
 Efésios 5:11	E não participeis das obras infrutíferas das trevas, pelo contrário, reprovai-as.
 Efésios 5:12	pois é vergonhoso até dizer o que eles fazem em segredo.
-Efésios 5:13	Mas todas essas coisas, quando são reprovadas, tornam-se visíveis pela luz, porque tudo o que se se torna visível é luz.
+Efésios 5:13	Mas todas essas coisas, quando são reprovadas, tornam-se visíveis pela luz, porque tudo o que se torna visível é luz.
 Efésios 5:14	Por isso se diz: “Desperta tu, que dormes, e levanta-te dos mortos, e Cristo te iluminará.”
 Efésios 5:15	Portanto vede cuidadosamente como vos conduzis, não como tolos, mas sim como sábios;
 Efésios 5:16	aproveitai o tempo, porque os dias são maus.
@@ -29727,7 +29727,7 @@ Colossenses 4:18	[Esta] saudação [é] da minha mão, de Paulo. Lembrai-vos das
 1 Tessalonicenses 4:8	Portanto quem rejeita [isso], rejeita não ao ser humano, mas sim a Deus, que nos deu também o seu Espírito Santo.
 1 Tessalonicenses 4:9	Mas quanto ao amor fraternal, não precisais que eu vos escreva, pois vós mesmos estais instruídos por Deus que vos ameis uns aos outros.
 1 Tessalonicenses 4:10	Pois, de fato, [já] fazeis assim a todos os irmãos de toda a Macedônia. Porém, irmãos, vos exortamos que façais [isso] ainda mais.
-1 Tessalonicenses 4:11	E procurai viver quietos, trantando dos vossos próprios assuntos, e trabalhando com as vossas próprias mãos, como já vos mandamos;
+1 Tessalonicenses 4:11	E procurai viver quietos, tratando dos vossos próprios assuntos, e trabalhando com as vossas próprias mãos, como já vos mandamos;
 1 Tessalonicenses 4:12	para que andeis de maneira respeitosa com os que estão de fora, e não necessiteis de nada.
 1 Tessalonicenses 4:13	Mas irmãos, não quero que desconheçais acerca dos que morreram, para que não vos entristeçais como os outros que não têm esperança.
 1 Tessalonicenses 4:14	Pois, se cremos que Jesus morreu e ressuscitou, assim também aos que morreram em Jesus, Deus os trará de volta com ele.
@@ -30076,7 +30076,7 @@ Filemom 1:21	Tendo confiança de tua obediência eu te escrevi, sabendo que tu f
 Filemom 1:22	E enquanto isso também me prepara um lugar para [eu] ficar; porque eu espero que por vossas orações eu seja entregue a vós.
 Filemom 1:23	Saúdam-te: Epafras (meu companheiro de prisão em Cristo Jesus),
 Filemom 1:24	Marcos, Aristarco, Demas [e] Lucas (meus cooperadores).
-Filemom 1:25	A graça de nosso Senhor Jesus Cirsto [seja] com vosso espírito. Amém! [Escrita em Roma para Filemom, e enviada pelo servo Onésimo]
+Filemom 1:25	A graça de nosso Senhor Jesus Cristo [seja] com vosso espírito. Amém! [Escrita em Roma para Filemom, e enviada pelo servo Onésimo]
 Hebreus 1:1	Deus falou antigamente muitas vezes, e de muitas maneiras, aos ancestrais pelos profetas.
 Hebreus 1:2	Mas nestes últimos falou a nós por meio do [seu] Filho, a quem constituiu por herdeiro de todas as coisas, e pelo qual também fez as eras.
 Hebreus 1:3	[O Filho] é o resplendor da [sua] glória, a expressa imagem da sua pessoa, e sustenta todas as coisas pela sua palavra de poder. E, depois de fazer por si mesmo a purificação dos nossos pecados, assentou-se à direita da Majestade nas alturas;
@@ -30439,7 +30439,7 @@ Tiago 3:3	Eis que colocamos freios nas bocas dos cavalos para nos obedecerem, e 
 Tiago 3:4	Vede também os navios, sendo tão grandes, e levados por impetuosos ventos, são manobrados com um pequeníssimo leme para onde quer que queira o impulso daquele que dirige.
 Tiago 3:5	Assim também a língua é um pequeno membro, mas se orgulha de grandes coisas. Vede como um pequeno fogo incendeia um grande bosque!
 Tiago 3:6	A língua também [é] um fogo, o mundo da injustiça; assim a língua está posta entre os nossos membros, contaminando o corpo todo, inflamando o curso da natureza humana, e sendo inflamada pelo inferno.
-Tiago 3:7	Pois toda espécie, tanto de animais selvagens como de aves, tanto de répteis como de animais marinhos, é dominível e tem sido dominada pela espécie humana;
+Tiago 3:7	Pois toda espécie, tanto de animais selvagens como de aves, tanto de répteis como de animais marinhos, é dominável e tem sido dominada pela espécie humana;
 Tiago 3:8	Mas nenhum ser humano consegue dominar a língua; ela é um mal difícil de se controlar, cheia de veneno mortal.
 Tiago 3:9	Com ela bendizemos o Deus e Pai, e com ela amaldiçoamos os seres humanos, que são feitos à semelhança de Deus.
 Tiago 3:10	Da mesma boca procedem bênção e maldição. Meus irmãos, isso não deve ser assim.

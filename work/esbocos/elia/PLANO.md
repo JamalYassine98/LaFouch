@@ -1,0 +1,72 @@
+# O PLANO DA ELIA — do esboço aprovado até ela falar (25/12/2026; espera o dono ler)
+
+O desenho: `ESBOCO.md`. O caminho em fluxograma: o circuito, quadro ELIA (`work/esbocos/sessoes-potenciadas/quadros.py`). Nada aqui cria peça ao lado de outra: cada
+parte entra no lugar que já existe. **Nenhuma linha do app nem do PC mudou ainda.**
+
+## O que já está pronto
+- O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as 229 correções de tecla no LEIA.md dali).
+- As 50 aulas da Stella sobre a Bíblia, na folha dela desde 25/12 05:37: Conhecer a Bíblia (28) e O mapa da Bíblia (22: os 1.189 capítulos).
+- O esboço das telas, com a mudança montável (entra limpa na v793).
+- Para o dono ler: o rascunho da ficha dela (`FICHA-rascunho.md`) e a primeira semana de aulas (`PRIMEIRA-SEMANA.md`).
+
+## As peças: o que já existe e o que muda
+| Para | Já existe | Muda |
+|---|---|---|
+| Conversar com ela | o atendimento único (`vigia.atende`), a leitura que diz quem responde (`aprende.pela_mesa`), o fio, a montagem pela ficha (`bibliotecaria.quem_responde`) | ela entra na lista de quem conversa (`casa.mesa`, `firestore.rules` dados.com, `chat-unico.js` já a tem) |
+| O texto exato | as consultas que trazem peças à mesa do Intelecto (`fonte/ferramentas.py`, `bibliotecaria.sabe`) | uma consulta a mais: `biblia` |
+| O versículo no balão | a marca `ARQUIVO{…}` que a ponte troca pelo arquivo (`ponte_stella.a_fala`) | a marca `VERSICULO{Romanos 13:10}`, trocada pelo texto; o balão já sabe mostrar (mudanca.patch) |
+| Chamar para a aula | a chamada com o app fechado (`stellaEntrada` → `avisarChamada`, desde a v793) | marcar o próximo aviso na hora que ele escolheu |
+| O que ela lembra dele | o caderno das conversas (`memoria/conversa.lembra`, `stellaMemoria/<robô>`: só a conta do dono e o PC dele leem) | nada |
+| A voz | o banco de falas e o estúdio do PC | a voz dela (a última parte) |
+| O PC desligado | a conversa que espera e responde depois (`fecha_pendentes`) | nada: a aula inteira mora no app e abre sem o PC |
+
+## As partes, na ordem
+**1 · A fonte da Bíblia** (por dentro). `cerebro/fonte/biblia.py`, uma função para cada pergunta: o texto de um endereço (aceita "Rm 3.31", "primeira Coríntios
+treze"), o que vem antes e depois, procurar por palavras no texto, achar o capítulo pelo mapa. Lê o arquivo uma vez e fica na memória. Entra na lista única das
+ferramentas, com o ensino dela (`ferramentas-ensino.json`). A Stella também ganha: ela já quis a Bíblia no tempo livre.
+*Cuidado:* mexer nessa lista faz a Stella refazer a prova das ferramentas (hoje 203 de 226, esperando o sim do dono).
+
+**2 · A trava do versículo** (por dentro). O Intelecto e a cabeça nunca escrevem versículo: escrevem o endereço, e o programa põe o texto. Endereço que não existe não sai.
+Frase entre aspas que diz ser da Bíblia e não está no texto não sai. Prova: endereços inventados, trocados e certos.
+
+**3 · A ficha dela** (com o dono). O rascunho está pronto para ele riscar e mudar. Aprovada, vai para `robos/elia/identidade/PERSONALIDADE-ELIA.md`.
+
+**4 · As conversas dela.** Umas 40 situações, em português e espanhol, escritas pela ficha: abrir a aula, continuar de onde parou, "o que é graça?", "onde está isso?",
+"as igrejas pensam igual?", um dia difícil, agradecer, "hoje não". Entram pela folha e pela prova, como as dos outros.
+
+**5 · As aulas do dono.** `robos/elia/aulas/<livro>.json`, um livro por vez (a primeira semana já está em amostra). Cada aula: o trecho (de 5 a 12
+versículos), as três partes, a palavra difícil, a pergunta, o que uma boa resposta tem, o versículo que liga e a ponte para a seguinte. O versículo do dia tem até umas
+30 palavras: cabe na tela. Escreve o professor (o Claude, pelo plano da semana); antes de valer: o programa confere cada citação com o texto, e um segundo leitor, que não a
+escreveu, confere o sentido e se há mais de um jeito de ler. Romanos inteiro dá umas 45 aulas.
+
+**6 · O app** (as telas aprovadas). `src/familias/elia.js` + o bloco dela no CSS. O texto vai com o app, um arquivo por livro, feito do `livre.txt` na montagem (uma cópia só para
+cuidar); abre sem internet depois da primeira vez. Onde ele está, a hora e o caderno ficam no estado do app, com o backup que já existe. Perdeu dias? Ela retoma, sem cobrar
+e sem contar sequência.
+
+**7 · Ela nasce na conversa.** A lista de quem conversa deixa de ser "quem tem corpo" (`casa.CORPOS`, lida hoje por `casa.mesa`,
+`ponte_stella`, `conversa`, `aprende` e `entrada`): ela conversa e não tem mãos. A nuvem passa a aceitar `com: 'elia'` e o trecho aberto (`dados.trecho`), para "não entendi" no meio da aula saber de qual versículo se fala. Só com o carimbo do dono; para outra pessoa, ela não responde.
+
+**8 · A hora.** Escolheu a hora, ou terminou a aula: o app deixa marcado UM aviso, o próximo (Cloud Tasks: o primeiro milhão por mês é grátis). Nada olha de tempo em tempo, e
+funciona com o PC desligado. Entre 22h e 8h chega sem som, como hoje: se a hora dele for antes das 8, esse aviso toca.
+
+**9 · A voz** (a ordem é do dono: as aulas do ouvido → o sistema de voz → a voz da Elia). Três vozes para ele ouvir às cegas, falando o mesmo versículo; escolhida uma, o PC grava
+as aulas prontas antes, e na hora ninguém espera.
+
+**10 · A prova, juntos, no celular dele** (regra 18b): uma aula inteira, uma dúvida no meio, um versículo inventado de propósito, o aviso na hora marcada, o PC desligado.
+
+## O que depende de quem
+- Só do "implementar": 1, 2, 5, 6, 8. · Do dono, junto: 3 e 10. · Depois da ficha: 4 e 7. · Depois do ouvido e da voz: 9.
+- Gasto novo: nenhum. A conversa é do Intelecto do PC; o que ele não souber vai à cabeça, pelo plano; o aviso cabe no grátis.
+
+## Os cuidados
+- **O texto é sagrado:** nunca de memória, nunca "parecido", sempre com o endereço e o nome da tradução.
+- **Onde as igrejas leem diferente**, ela diz que há mais de um jeito, conta os dois e não empurra nenhum (07/12).
+- **Num dia difícil** ela ouve antes, um versículo só, sem prometer que passa logo. Doença é com médico; perigo é com gente, na hora. Ela não toma o lugar de pessoas.
+- **O que o dono escreve é só dele:** fica na conta dele e no PC dele; nunca no projeto, que é público, nem nos exemplos das aulas da Stella.
+- **Espanhol:** se ele falar em espanhol, ela responde em espanhol; o texto é a Reina-Valera de domínio público (decisão de 08/12). A baixar na parte 1.
+
+## O que só o dono decide (com a recomendação)
+1. Por onde começar: **pelo trecho do esboço, Romanos 3** (recomendado), ou pelo começo de um evangelho.
+2. A ficha: ler o rascunho e mudar o que quiser.
+3. A hora do aviso.
+4. A Stella estuda a Bíblia assim que acabar as aulas que já estavam na frente; se ele quiser antes, é Pausar e Continuar.
