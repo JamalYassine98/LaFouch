@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o circuito sem repetição: cada informação numa caixa só",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "work/stella/memoria/fluxograma_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1798158135.355742,

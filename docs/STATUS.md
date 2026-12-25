@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o circuito sem repetição: cada informação numa caixa só | work/esbocos/sessoes-potenciadas/circuito_gera.py, work/stella/memoria/fluxograma_gera.py |
 
 ## Fila
 
