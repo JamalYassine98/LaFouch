@@ -1,0 +1,426 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "quem disse isto, e a quem",
+ "livro": "QUEM DISSE ISTO, E A QUEM\nA mesma frase muda de sentido conforme quem fala. Na Bíblia falam Deus, profetas, reis, gente boa, gente má e até o diabo. Nem tudo o que está escrito foi dito por Deus: às vezes ela conta o que alguém disse, e estava errado (como Caim). Pergunte sempre: quem fala, e a quem?\n- Rute, à sogra Noemi, que queria mandá-la de volta: \"porque de onde quer que tu fores, irei eu; e de onde quer que viveres, viverei. Teu povo será meu povo, e teu Deus meu Deus.\" (Rute 1:16)\n- Eli, ao menino Samuel, ensinando o que responder: \"E disse Eli a Samuel: Vai, e deita-te: e se te chamar, dirás: Fala, SENHOR, que teu servo ouve. Assim se foi Samuel, e deitou-se em seu lugar.\" (1 Samuel 3:9)\n- Josué, ao povo, já velho, na despedida: \"eu e minha casa serviremos ao SENHOR.\" (Josué 24:15)\n- Caim, a Deus, escondendo o que fez: \"Não sei; sou eu guarda do meu irmão?\" (Gênesis 4:9)\n- José do Egito, aos irmãos que o venderam: \"Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem, para fazer o que vemos hoje, para manter em vida muito povo.\" (Gênesis 50:20)\n- Moisés, a Deus, com medo, diante da sarça: \"Quem sou eu, para que vá a Faraó, e tire do Egito aos filhos de Israel?\" (Êxodo 3:11)\n- Natã, ao rei Davi, depois da história da ovelhinha: \"Tu és aquele homem\" (2 Samuel 12:7)\n- Davi, a Golias, antes da pedra: \"Tu vens a mim com espada e lança e escudo; mas eu venho a ti no nome do SENHOR dos exércitos, o Deus dos esquadrões de Israel, que tu provocaste.\" (1 Samuel 17:45)\n- Mardoqueu, a Ester, para que falasse com o rei: \"E quem sabe se foi para um tempo como este que chegaste a ser rainha?\" (Ester 4:14)\n- Jó, no dia em que perdeu tudo: \"Nu saí do ventre de minha mãe, e nu para lá voltarei. O SENHOR deu, e o SENHOR tomou; bendito seja o nome do SENHOR.\" (Jó 1:21)\n- Isaías, a Deus, na visão do trono: \"Eis-me aqui! Envia-me!\" (Isaías 6:8)\n- Maria, ao anjo Gabriel: \"Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra\" (Lucas 1:38)\n- João Batista, ao ver Jesus chegar: \"Eis o Cordeiro de Deus, que tira o pecado do mundo.\" (João 1:29)\n- Pedro, a Jesus, quando ele perguntou quem era: \"Tu és o Cristo, o Filho do Deus vivo”.\" (Mateus 16:16)\n- Tomé, ao ver Jesus vivo: \"Senhor meu, e Deus meu!\" (João 20:28)\n- O ladrão na cruz, a Jesus, ao lado dele: \"E disse a Jesus: “Senhor, lembra-te de mim, quando vieres em teu Reino”.\" (Lucas 23:42)\n- Jesus, na cruz, por quem o matava: \"Pai, perdoa-lhes, porque não sabem o que fazem\" (Lucas 23:34)\n- Estêvão, enquanto era apedrejado: \"Senhor, não os culpes por este pecado\" (Atos 7:60)\n- Pilatos, aos que reclamaram da placa da cruz: \"O que escrevi, escrevi”.\" (João 19:22)\n- O rei Agripa, a Paulo, que se defendia: \"Por pouco tu me convences a me tornar cristão\" (Atos 26:28)\n- Zaqueu, a Jesus, na sua casa: \"Senhor: “Senhor, eis que dou aos pobres a metade de meus bens; e se eu tomei desonestamente algo de alguém, [o] restituo quatro vezes mais”.\" (Lucas 19:8)\n- O centurião, a Jesus, que ia à sua casa: \"Senhor, não sou digno de que entres sob meu telhado; mas dize somente uma palavra, e meu servo será curado.\" (Mateus 8:8)\n- A samaritana, ao povo da cidade: \"Vinde, vede um homem que me disse tudo quanto eu fiz; acaso ele não é o Cristo?\" (João 4:29)\n- O carcereiro, a Paulo e Silas, depois do terremoto: \"Senhores, o que me é necessário fazer para eu me salvar?\" (Atos 16:30)\n- Paulo, perto da morte, a Timóteo: \"Lutei a boa luta, terminei a carreira, guardei a fé.\" (2 Timóteo 4:7)\n- Nicodemos, a Jesus, de noite: \"Como pode o homem nascer, sendo velho? Acaso pode voltar a entrar no ventre de sua mãe, e nascer?\" (João 3:4)\n- O pai do menino doente, a Jesus: \"Creio, Senhor! Ajuda minha incredulidade”.\" (Marcos 9:24)\n- Pilatos, lavando as mãos: \"Estou inocente do sangue deste justo. A responsabilidade é vossa.\" (Mateus 27:24)\n- Simeão, com o menino no colo: \"Agora, Senhor, despedes em paz o teu servo, conforme tua palavra\" (Lucas 2:29)\n- Adão, a Deus, pondo a culpa em outro: \"A mulher que me deste por companheira me deu da árvore, e eu comi”.\" (Gênesis 3:12)",
+ "pedido": "Quem disse isto na Bíblia?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"quem\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "quem",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem": {
+    "type": "string",
+    "enum": [
+     "Rute",
+     "Eli",
+     "Josué",
+     "Caim",
+     "José do Egito",
+     "Moisés",
+     "Natã",
+     "Davi",
+     "Mardoqueu",
+     "Jó",
+     "Isaías",
+     "Maria",
+     "João Batista",
+     "Pedro",
+     "Tomé",
+     "O ladrão na cruz",
+     "Jesus",
+     "Estêvão",
+     "Pilatos",
+     "O rei Agripa",
+     "Zaqueu",
+     "O centurião",
+     "A samaritana",
+     "O carcereiro",
+     "Paulo",
+     "Nicodemos",
+     "O pai do menino doente",
+     "Simeão",
+     "Adão"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"Não sei; sou eu guarda do meu irmão?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Caim"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao rei Davi, depois da história da ovelhinha: \"Tu és aquele homem\"?",
+   "gabarito": {
+    "quem": "Natã"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, aos que reclamaram da placa da cruz: \"O que escrevi, escrevi”.\"?",
+   "gabarito": {
+    "quem": "Pilatos"
+   }
+  },
+  {
+   "frase": "\"Agora, Senhor, despedes em paz o teu servo, conforme tua palavra\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Simeão"
+   }
+  },
+  {
+   "frase": "\"Senhores, o que me é necessário fazer para eu me salvar?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "O carcereiro"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, lavando as mãos: \"Estou inocente do sangue deste justo. A…\"?",
+   "gabarito": {
+    "quem": "Pilatos"
+   }
+  },
+  {
+   "frase": "\"Por pouco tu me convences a me tornar cristão\" Quem disse isto?",
+   "gabarito": {
+    "quem": "O rei Agripa"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Paulo, que se defendia: \"Por pouco tu me convences a me…\"?",
+   "gabarito": {
+    "quem": "O rei Agripa"
+   }
+  },
+  {
+   "frase": "\"Pai, perdoa-lhes, porque não sabem o que fazem\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Jesus"
+   }
+  },
+  {
+   "frase": "\"Senhor, não sou digno de que entres sob meu telhado; mas dize somente uma palavra, e meu servo será curado.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "O centurião"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, perto da morte, a Timóteo: \"Lutei a boa luta, terminei a carreira,…\"?",
+   "gabarito": {
+    "quem": "Paulo"
+   }
+  },
+  {
+   "frase": "\"Tu vens a mim com espada e lança e escudo; mas eu venho a ti no nome do SENHOR dos exércitos, o Deus dos esquadrões de Israel, que tu provocaste.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Davi"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao povo da cidade: \"Vinde, vede um homem que me disse…\"?",
+   "gabarito": {
+    "quem": "A samaritana"
+   }
+  },
+  {
+   "frase": "\"Eis o Cordeiro de Deus, que tira o pecado do mundo.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "João Batista"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus, que ia à sua casa: \"Senhor, não sou digno de que entres…\"?",
+   "gabarito": {
+    "quem": "O centurião"
+   }
+  },
+  {
+   "frase": "\"E disse Eli a Samuel: Vai, e deita-te: e se te chamar, dirás: Fala, SENHOR, que teu servo ouve. Assim se foi Samuel, e deitou-se em seu lugar.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Eli"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Paulo e Silas, depois do terremoto: \"Senhores, o que me é necessário fazer…\"?",
+   "gabarito": {
+    "quem": "O carcereiro"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, à sogra Noemi, que queria mandá-la de volta: \"porque de onde quer que tu fores,…\"?",
+   "gabarito": {
+    "quem": "Rute"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, aos irmãos que o venderam: \"Vós pensastes mal sobre mim, mas Deus…\"?",
+   "gabarito": {
+    "quem": "José do Egito"
+   }
+  },
+  {
+   "frase": "\"Estou inocente do sangue deste justo. A responsabilidade é vossa.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Pilatos"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, enquanto era apedrejado: \"Senhor, não os culpes por este pecado\"?",
+   "gabarito": {
+    "quem": "Estêvão"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao ver Jesus vivo: \"Senhor meu, e Deus meu!\"?",
+   "gabarito": {
+    "quem": "Tomé"
+   }
+  },
+  {
+   "frase": "\"Lutei a boa luta, terminei a carreira, guardei a fé.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Paulo"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, na cruz, por quem o matava: \"Pai, perdoa-lhes, porque não sabem o que…\"?",
+   "gabarito": {
+    "quem": "Jesus"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Deus, escondendo o que fez: \"Não sei; sou eu guarda do meu…\"?",
+   "gabarito": {
+    "quem": "Caim"
+   }
+  },
+  {
+   "frase": "\"Eis-me aqui! Envia-me!\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Isaías"
+   }
+  },
+  {
+   "frase": "\"Como pode o homem nascer, sendo velho? Acaso pode voltar a entrar no ventre de sua mãe, e nascer?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Nicodemos"
+   }
+  },
+  {
+   "frase": "\"Quem sou eu, para que vá a Faraó, e tire do Egito aos filhos de Israel?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Moisés"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, no dia em que perdeu tudo: \"Nu saí do ventre de minha mãe,…\"?",
+   "gabarito": {
+    "quem": "Jó"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Deus, pondo a culpa em outro: \"A mulher que me deste por companheira…\"?",
+   "gabarito": {
+    "quem": "Adão"
+   }
+  },
+  {
+   "frase": "\"Vós pensastes mal sobre mim, mas Deus o encaminhou para o bem, para fazer o que vemos hoje, para manter em vida muito povo.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "José do Egito"
+   }
+  },
+  {
+   "frase": "\"A mulher que me deste por companheira me deu da árvore, e eu comi”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Adão"
+   }
+  },
+  {
+   "frase": "\"porque de onde quer que tu fores, irei eu; e de onde quer que viveres, viverei. Teu povo será meu povo, e teu Deus meu Deus.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Rute"
+   }
+  },
+  {
+   "frase": "\"Eis aqui a serva do Senhor; cumpra-se em mim conforme a tua palavra\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Maria"
+   }
+  },
+  {
+   "frase": "\"Senhor meu, e Deus meu!\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Tomé"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao menino Samuel, ensinando o que responder: \"E disse Eli a Samuel: Vai, e…\"?",
+   "gabarito": {
+    "quem": "Eli"
+   }
+  },
+  {
+   "frase": "\"Tu és o Cristo, o Filho do Deus vivo”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Pedro"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus, quando ele perguntou quem era: \"Tu és o Cristo, o Filho do…\"?",
+   "gabarito": {
+    "quem": "Pedro"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao povo, já velho, na despedida: \"eu e minha casa serviremos ao SENHOR.\"?",
+   "gabarito": {
+    "quem": "Josué"
+   }
+  },
+  {
+   "frase": "\"O que escrevi, escrevi”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Pilatos"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"Senhor: “Senhor, eis que dou aos pobres a metade de meus bens; e se eu tomei desonestamente algo de alguém, [o] restituo quatro vezes mais”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Zaqueu"
+   }
+  },
+  {
+   "frase": "\"Creio, Senhor! Ajuda minha incredulidade”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "O pai do menino doente"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus, ao lado dele: \"E disse a Jesus: “Senhor, lembra-te de…\"?",
+   "gabarito": {
+    "quem": "O ladrão na cruz"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, com o menino no colo: \"Agora, Senhor, despedes em paz o teu…\"?",
+   "gabarito": {
+    "quem": "Simeão"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Golias, antes da pedra: \"Tu vens a mim com espada e…\"?",
+   "gabarito": {
+    "quem": "Davi"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Deus, com medo, diante da sarça: \"Quem sou eu, para que vá a…\"?",
+   "gabarito": {
+    "quem": "Moisés"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao ver Jesus chegar: \"Eis o Cordeiro de Deus, que tira…\"?",
+   "gabarito": {
+    "quem": "João Batista"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, ao anjo Gabriel: \"Eis aqui a serva do Senhor; cumpra-se…\"?",
+   "gabarito": {
+    "quem": "Maria"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus, de noite: \"Como pode o homem nascer, sendo velho?…\"?",
+   "gabarito": {
+    "quem": "Nicodemos"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Deus, na visão do trono: \"Eis-me aqui! Envia-me!\"?",
+   "gabarito": {
+    "quem": "Isaías"
+   }
+  },
+  {
+   "frase": "\"Senhor, não os culpes por este pecado\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Estêvão"
+   }
+  },
+  {
+   "frase": "\"E quem sabe se foi para um tempo como este que chegaste a ser rainha?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Mardoqueu"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus: \"Creio, Senhor! Ajuda minha incredulidade”.\"?",
+   "gabarito": {
+    "quem": "O pai do menino doente"
+   }
+  },
+  {
+   "frase": "\"eu e minha casa serviremos ao SENHOR.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Josué"
+   }
+  },
+  {
+   "frase": "\"Tu és aquele homem\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Natã"
+   }
+  },
+  {
+   "frase": "\"Nu saí do ventre de minha mãe, e nu para lá voltarei. O SENHOR deu, e o SENHOR tomou; bendito seja o nome do SENHOR.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "Jó"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Ester, para que falasse com o rei: \"E quem sabe se foi para um…\"?",
+   "gabarito": {
+    "quem": "Mardoqueu"
+   }
+  },
+  {
+   "frase": "\"Vinde, vede um homem que me disse tudo quanto eu fiz; acaso ele não é o Cristo?\" Quem disse isto?",
+   "gabarito": {
+    "quem": "A samaritana"
+   }
+  },
+  {
+   "frase": "\"E disse a Jesus: “Senhor, lembra-te de mim, quando vieres em teu Reino”.\" Quem disse isto?",
+   "gabarito": {
+    "quem": "O ladrão na cruz"
+   }
+  },
+  {
+   "frase": "Quem foi que disse, a Jesus, na sua casa: \"Senhor: “Senhor, eis que dou aos pobres…\"?",
+   "gabarito": {
+    "quem": "Zaqueu"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 520,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
