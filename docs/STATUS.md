@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Elia: implementar tudo no Teste (dono 25/12 14:53) — a página, a aula, a busca, a trava, a conversa | work/stella/robos/elia, work/stella/cerebro/fonte, src/familias/elia.js |
+| CLAUDINHO | a voz: o circuito e o codigo | work/stella/cerebro/voz |
 
 ## Fila
 
