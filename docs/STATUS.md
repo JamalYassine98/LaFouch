@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a prova de ouvir: número e palavra valem igual, e a frase em inglês sai (aprovado 25/12 00:38) | work/stella/escola/voz/estuda_voz.py |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 25/12 00:40 — CLAUDINHO: a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)
 - 25/12 00:28 — CLAUDINHO: a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova
 - 25/12 00:18 — CLAUDINHO: v791 no Teste: a Biblioteca com o Material de estudo dentro (cinco estantes, as aulas em cada caderno), um botão de estudar só, e a cena da dúvida fora; o PC conta as estantes; a lista com mais de 99 aulas passou na nuvem (sem recusa desde 00:15). Falta ver no celular do dono
 - 24/12 23:25 — CLAUDINHO: v790 no Teste: a Stella escutando e reagindo a cada resposta; a prova de ouvir contada na hora; a nuvem de teste aceita mais de 99 aulas no material (falta ver no celular do dono)
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 24/12 21:22 — CLAUDINHO: um circuito só da Stella: o ciclo de aprendizado, a memória com a bibliotecária e a ficha de cada robô dentro dele
 - 24/12 21:14 — CLAUDINHO: a aula aprovada chega à conversa pela bibliotecária (o desenho do ciclo); Óptica para o dono na folha; os dois fluxogramas em dia
 - 24/12 20:56 — CLAUDINHO: v788 (caderno), calculadora, uma prova de cada vez, 118 aulas novas na folha; esperando o dono: ligar a estante de livros a conversa
-- 24/12 19:31 — CLAUDINHO: aula das ferramentas, 4a volta medida (199 e 197 de 226): ainda nao entra; esboco do caderno espacado esperando o dono

@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a prova de ouvir: número e palavra valem igual, e a frase em inglês sai (aprovado 25/12 00:38)",
- "arquivos": [
-  "work/stella/escola/voz/estuda_voz.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798170043.6014576,
+   "r": "a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)"
+  },
   {
    "t": 1798169326.789924,
    "r": "a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova"
@@ -40,10 +42,6 @@
   {
    "t": 1798156572.0894601,
    "r": "v788 (caderno), calculadora, uma prova de cada vez, 118 aulas novas na folha; esperando o dono: ligar a estante de livros a conversa"
-  },
-  {
-   "t": 1798151472.0234628,
-   "r": "aula das ferramentas, 4a volta medida (199 e 197 de 226): ainda nao entra; esboco do caderno espacado esperando o dono"
   }
  ],
  "bateria": {
