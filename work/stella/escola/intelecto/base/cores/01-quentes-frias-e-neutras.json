@@ -1,0 +1,436 @@
+{
+ "_materia": "Cores e formas\n31\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet: só o que é consenso no ensino escolar de cores e formas. O marrom ficou de fora: uns o põem entre as quentes, outros entre as neutras.",
+ "aula": "as cores: quentes, frias e neutras",
+ "livro": "AS CORES: QUENTES, FRIAS E NEUTRAS\n\"Quente\" e \"fria\" são nomes de FAMÍLIAS de cores. Não falam da temperatura da coisa: falam do que a cor faz lembrar.\n- QUENTE: vermelho, laranja e amarelo. Lembram o fogo e o sol. O vinho e o cereja são vermelhos: também são quentes. \"Uma flor amarela.\"\n- FRIA: azul, verde e roxo. Lembram a água, a mata e a sombra. O azul-claro, o turquesa, o lilás e o violeta também são frios. \"Um barco azul.\"\n- NEUTRA: branco, preto, cinza e bege. Não puxam nem para o fogo nem para a água, e acompanham qualquer outra cor. \"Uma meia branca.\"\nOS NOMES EM ESPANHOL\nrojo = vermelho · naranja ou anaranjado = laranja · amarillo = amarelo · celeste = azul-claro · morado ou violeta = roxo · gris = cinza · negro = preto · blanco = branco.\nCuidado: \"rojo\" NÃO é roxo. Rojo é vermelho (quente). O roxo, em espanhol, é morado (fria).\nO QUE OLHAR, NESTA ORDEM\n1. Ache a COR. Se a frase não diz o nome dela, pense na coisa: canário é amarelo, sapo é verde, piche é preto, giz é branco.\n2. Se há duas cores, fique com a que a frase diz que a coisa TEM agora, e não com a que ela tinha ou a que a pessoa recusou.\n3. Ponha a cor na família: vermelho, laranja, amarelo: quente. Azul, verde, roxo: fria. Branco, preto, cinza, bege: neutra.\nCOMO NÃO ERRAR\n- Esqueça se a coisa está gelada ou fervendo, e se é de inverno ou de verão. Só a cor conta.\n- O frio do inverno não faz a cor ser fria: o branco é cor neutra.\n- Um fogão pode ter cor fria, e um sorvete pode ter cor quente.\nCASOS RESOLVIDOS\n\"A chaleira azul está apitando no fogo.\" A água ferve, mas a cor é azul: fria.\n\"O sorvete de manga, bem amarelo.\" É gelado, mas a cor é amarela: quente.\n\"El guante rojo.\" Rojo é vermelho, não roxo: quente.\n\"Um urso-polar.\" O pelo é branco: neutra.",
+ "pedido": "A cor de que esta frase fala é quente, fria ou neutra?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"familia_da_cor\": escreva UMA destas opções, igual está aqui: quente · fria · neutra.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "familia_da_cor",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "familia_da_cor": {
+    "type": "string",
+    "enum": [
+     "quente",
+     "fria",
+     "neutra"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Comprei um guarda-chuva vermelho para os dias de frio.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O girassol que a vizinha pintou tem pétalas cor de gema de ovo.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "El pollito recién nacido, de plumas amarillas.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "A xícara azul está cheia de chá fervendo.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "O tapete cor de grama recém-cortada.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "Las nubes grises antes de la tormenta.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "El jugo de uvas moradas dejó una mancha del mismo color.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "A geladeira antiga da minha avó era amarela.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O cofrinho verde ficou horas no sol e até queimou a minha mão.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El cemento seco de la vereda.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A casca arroxeada da berinjela.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "O vestido roxo da madrinha.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "A luz do semáforo que manda os carros pararem.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O pneu novo do caminhão.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A armação preta de todos os dias.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "El color de la cáscara de la banana madura.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "Los colores que usa un niño para pintar las llamas de una fogata.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "Uma parede da cor das folhas de alface.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El gato negro duerme junto a la estufa.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "El pizarrón negro de la escuela vieja.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A blusa cor de tomate maduro.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O café bem quente foi servido numa caneca bege.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A parede era azul, mas agora está branca.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "Cambió el bolso rojo por uno gris.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "La pared quedó turquesa después de dos manos de pintura.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "Un par de lentes con marco celeste.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "La arena clara, de color beige, quemaba los pies.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "O fogão branco está com as quatro bocas acesas.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "Un marco naranja con patillas rojas.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O esmalte violeta secou rápido.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El color de los gajos de la mandarina.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "El color de la espinaca fresca.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "O picolé de morango, bem vermelho, estava duro de tão congelado.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O colete laranja do operário, numa manhã gelada.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "A piscina turquesa do clube.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "O carvão da churrasqueira, antes de acender.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "La bufanda roja que usa en pleno invierno.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "Un traje negro para la ceremonia.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "El loro verde del vecino.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "Una vela lila encendida toda la noche.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "Pintó la puerta de rojo, no de morado.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "Cubitos de hielo teñidos con jugo de frutilla, bien rojos.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "La manta azul que abriga a la bebé.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "La harina sobre la mesada de la cocina.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A neve que cobre a montanha.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A luz do semáforo que deixa os carros passarem.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El color de la sal fina.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "O suco de cenoura manchou a toalha, e a mancha ficou da cor do suco.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "Uma calça cinza para o trabalho.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "Tenía un estuche rojo; ahora usa uno violeta.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El color del mar en el mapa del aula.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "La olla verde hierve desde hace una hora.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "Una sandía abierta: el color de la pulpa madura.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "La plancha negra todavía está caliente.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "O forno novo é todo azul por fora.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "A cor do leite no copo.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "Quero a armação da cor da brasa acesa.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "A cor do céu ao meio-dia, sem nenhuma nuvem.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "El abrigo morado, el más calentito que tengo.",
+   "gabarito": {
+    "familia_da_cor": "fria"
+   }
+  },
+  {
+   "frase": "A fumaça cinza que saía da chaminé.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "A cor da abóbora por dentro.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "As unhas cor de cereja madura.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "El algodón recién cosechado.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  },
+  {
+   "frase": "La tapa anaranjada del termo.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "El choclo hervido, bien amarillo.",
+   "gabarito": {
+    "familia_da_cor": "quente"
+   }
+  },
+  {
+   "frase": "O elefante que a criança pintou com a cor que ele tem de verdade.",
+   "gabarito": {
+    "familia_da_cor": "neutra"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 420
+}
