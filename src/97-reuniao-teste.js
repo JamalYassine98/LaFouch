@@ -76,7 +76,7 @@
       : '<div class="saCam cmdVaga" data-cmd="' + p.id + '" role="img" aria-label="O cômodo de ' + esc(p.nome) + (ob ? ': ' + esc(olhoObraDiz(ob)) : p.tela ? ' · em ' + esc(p.tela) : '') + '"></div>' +
         (ob ? '<p class="obEt"><i></i><b>' + esc(p.nome) + ' · ' + esc(ob.estado === 'construindo' ? 'construindo ' + ob.nome : 'testando') + '</b>' + (ob.estado === 'construindo' ? '<span>passo ' + ob.passo + ' de ' + ob.de + '</span>' : '') + olhoObraLinha(ob) + '</p>' : '') +
         (fala ? '<p class="vsBal"><small>' + esc(p.nome) + '</small>' + esc(String(fala).replace(/```/g, '')) + '</p>' : '');
-    if (el._h !== h) { [].slice.call(el.children).forEach(function (x) { if (!x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h; }   // o "‹" é da navegação: fica
+    cdPoe(el, h);
   }
   AO_ABRIR.reucam = cmdTroca; AO_SAIR.reucam = cmdTroca;   // a visita entra e sai na curva do app
   // A MESA DENTRO DO ARGUS (aprovado 12/12 19:55; work/esbocos/mesa-no-argus): sem cartão "Mesa" e sem "Abrir mesa" — a mesa abre por

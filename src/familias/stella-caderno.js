@@ -143,6 +143,11 @@
     var st = cdSt(), T = cdTem(st), e = cdProvaAgora(st); if (i !== null) i = Math.max(0, i);
     st.ver = i === null || (i >= (cdLonge(st) ? T : cdAgora(st)) && (e || st.mao !== undefined || i >= T - 1)) ? null : i >= T ? { e: e, k: i - T } : cdParte(st, i); stDesenha();
   }
+  function viraDedo(onde, vira) {   // virar com o dedo, um lugar só: o caderno dela e a aula da Elia. vira(1 | -1)
+    var x0 = null, y0 = 0;
+    document.addEventListener('touchstart', function (ev) { x0 = ev.target.closest && ev.target.closest(onde) ? ev.touches[0].clientX : null; y0 = ev.touches[0].clientY; }, { passive: true });
+    document.addEventListener('touchend', function (ev) { if (x0 === null) return; var t = ev.changedTouches[0], dx = t.clientX - x0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(t.clientY - y0)) vira(dx < 0 ? 1 : -1); }, { passive: true });
+  }
   function cdPassa(n) {   // a página do lado (1 ou -1); na prova que já passou, as perguntas dela, e nas pontas o guardado ou o agora
     var st = cdSt(), v = st.ver, k = v && v.k + n; if (!v || !v.e || v.e === cdProvaAgora(st)) return cdMuda(cdOnde(st) + n);
     if (v.e.pags[k]) { st.ver = { e: v.e, k: k }; stDesenha(); } else cdMuda(k < 0 ? cdTem(st) - 1 : null);
@@ -174,9 +179,7 @@
       var M = e.pags.map(function (u, k) { return u.pronta && !u.c && k < e.ix ? T + k : -1; }).filter(function (k) { return k >= 0; }), a = M.filter(function (k) { return k < i; });
       if (M.length) cdMuda(a.length ? a[a.length - 1] : M[M.length - 1]);
     };
-    var x0 = null, y0 = 0;   // virar com o dedo
-    document.addEventListener('touchstart', function (ev) { x0 = ev.target.closest && ev.target.closest('.cdL') ? ev.touches[0].clientX : null; y0 = ev.touches[0].clientY; }, { passive: true });
-    document.addEventListener('touchend', function (ev) { if (x0 === null) return; var t = ev.changedTouches[0], dx = t.clientX - x0; x0 = null; if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(t.clientY - y0)) cdPassa(dx < 0 ? 1 : -1); }, { passive: true });
+    viraDedo('.cdL', cdPassa);
   });
   // as linhas de lugar embaixo do caderno (›)
   function cdLugares(st) {
@@ -187,7 +190,10 @@
   function cdTopo(t, s, cls) { return '<div class="top"><div><h1>' + t + '</h1><p class="' + (cls || 'saNums') + '">' + s + '</p></div></div>'; }
   // A BIBLIOTECA: as estantes dela, cada uma com o nome na madeira. Embaixo de cada caderno, quanto ela já escreveu e o que espera por ela. O que ela usa agora tem a
   // fita à vista; a grossura é a das páginas. Em cima, o estudo
-  function cdPoe(el, h) { if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; } }
+  function cdPoe(el, h) {   // só desenha quando muda; o "‹" é da navegação: fica
+    if (el._h === h && el.firstChild) return;
+    [].slice.call(el.childNodes).forEach(function (x) { if (!x.classList || !x.classList.contains('nvVs')) x.remove(); }); el.insertAdjacentHTML('beforeend', h); el._h = h;
+  }
   // O ESTUDO tem um botão só, e é este (dono 24/12 23:56: eram dois, o outro nos Controles), ao lado do que ela estuda: Começar · Pausar · Continuar; pausado, também se cancela
   // (pergunta antes). O estado vem do PC (stCtl): quem espera por ele diz que espera, e com ele desligado o botão fica apagado, com o motivo
   function bbEstudo(st, tem) {

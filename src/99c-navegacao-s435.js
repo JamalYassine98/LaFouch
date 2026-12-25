@@ -17,7 +17,7 @@
     S.nvG = S.nvG || null;
     S.nvP = []; // pilha da aba atual (chaves: 'grp:<id>' ou a tela)
     S.nvAbas = {}; // última pilha de cada aba da barra
-    function nvRail() { return !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }
+    function nvRail() { return !semBarra(S.view) && !!(window.matchMedia && matchMedia('(min-width:760px)').matches); }   // o menu está ao lado agora? (tablet e PC; nas telas sem menu, não: nem o espaço dele, e o "‹" aparece)
     function nvChave() {
       var v = S.view;
       if (v === 'dash') return S.dTab === 'prec' && tiSetor() ? 'ti:' + S.tiSet : S.dTab || 'hoje';
