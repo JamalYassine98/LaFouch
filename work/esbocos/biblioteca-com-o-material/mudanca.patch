@@ -1,5 +1,180 @@
+diff --git a/src/40-formatos-venda.js b/src/40-formatos-venda.js
+index c82b27c43..244f9901e 100644
+--- a/src/40-formatos-venda.js
++++ b/src/40-formatos-venda.js
+@@ -81,8 +81,8 @@
+     ['robo', 'Escritório'],
+     ['central', 'Central Stella'],
+     ['stbib', 'Biblioteca'],
++    ['stcad', 'Caderno'],
+     ['stbol', 'Boletim'],
+-    ['stmat', 'Material de estudo'],
+     ['staula', 'Aula'],
+     ['caso', 'Caso'],
+     ['argus', 'Sala do Argus'],
+@@ -99,7 +99,7 @@
+   var AO_ABRIR = {}, AO_SAIR = {};
+   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
+   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
+-  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stbol', 'stmat', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
++  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stcad', 'stbol', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
+   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
+   // Uma lista só, lida pela navegação (99c, nvDesenha)
+   function voltaInicio(v) { return semBarra(v); }
+diff --git a/src/99-render-persistencia.js b/src/99-render-persistencia.js
+index 9499d059b..a98557af2 100644
+--- a/src/99-render-persistencia.js
++++ b/src/99-render-persistencia.js
+@@ -57,7 +57,7 @@
+     renderCentral();
+     renderStBib();
+     renderStBol();
+-    renderStMat();
++    renderStCad();
+     renderStAula();
+     renderCaso();
+     renderSalaArgus();
+diff --git a/src/99c-navegacao-s435.js b/src/99c-navegacao-s435.js
+index 2f3e8f32a..8543f74f0 100644
+--- a/src/99c-navegacao-s435.js
++++ b/src/99c-navegacao-s435.js
+@@ -31,6 +31,7 @@
+       if (!k) return '';
+       if (k.indexOf('grp:') === 0) { var g = grpGet(k.slice(4)); return g ? g.nome : ''; }
+       if (BARRA_NOME[k]) return BARRA_NOME[k];
++      if (k === 'stcad' && S.stella && S.stella.cad) return S.stella.cad;   // o caderno aberto da Biblioteca se chama pelo nome dele
+       var x = VIEWS.filter(function (v) { return v[0] === k; })[0];
+       return x ? x[1] : k;
+     }
+diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
+index 1c0b3073b..b6a7e3426 100644
+--- a/src/familias/stella-agora.js
++++ b/src/familias/stella-agora.js
+@@ -4,7 +4,7 @@
+   // que ela ta fazendo agora"): QUEM FAZ DIZ O QUE FAZ (o campo `faz` de escola/agora) e a tela só mostra — ST_FAZ: o que ela faz → a cena e a
+   // frase. Nada sendo feito = o TEMPO LIVRE: a cena é a do que ela ESCREVEU que quis (o caderno dela, no PC: cerebro/livre.py) — sem sorteio
+   // (a Central nova, aprovada 22/12 00:41: work/esbocos/central-viva); PC desligado = dormindo. A câmera mostra o QUARTO INTEIRO (dono 17/12
+-  // 15:28), o vídeo sem recorte. O caderno e as telas de dentro (Boletim, Caderno, Material de estudo): stella-caderno.js.
++  // 15:28), o vídeo sem recorte. O caderno e as telas de dentro (Biblioteca, Caderno, Boletim, Aula): stella-caderno.js.
+   // OS DADOS CHEGAM AO VIVO, sem relógio (o canal da presença, vivoAbre em 89-notificacoes), só com a Central aberta:
+   //   escola/agora        o que ela faz agora, contado por quem faz (work/stella/escola/ao_vivo.py): faz · o passo (pergunta · resposta) · fim
+   //   presenca/argus/pc   o PC ligado ou desligado (a aula roda nele)
+@@ -16,7 +16,7 @@
+     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'], ouvir: ['escutando', 'escutando'] };   // o que ela faz → [a cena, a frase]
+   var ST_REAGE = { escutando: ['entendeu', 'duvida'] };   // a cena em que ela REAGE quando a resposta aparece (dono 24/12 23:10): [acertou, errou]
+   var ST_ONDA = Array.from({ length: 27 }, function (_, k) { return '<i style="--a:' + (.25 + .7 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45))).toFixed(2) + ';animation-delay:-' + (k * 37 % 115 / 100).toFixed(2) + 's"></i>'; }).join('');   // o som que ela escuta, no painel
+-  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
++  var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
+   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
+   function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= u.e.length + u.r.length); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
+@@ -78,7 +78,8 @@
+   }
+   function stPoe(el, h) { if (el._h !== h) { var a = cdPagina(el); el.innerHTML = h; el._h = h; cdPronto(el, a); } }
+   function stDesenha() {
+-    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da Biblioteca
++    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da tela do caderno
++    renderStBib(); renderStCad();   // a Biblioteca diz o que ela estuda; a tela do caderno mostra ela escrevendo
+     var z = document.querySelector('#v-central .stTela');
+     if (!z || S.view !== 'central') return;
+     var st = stS(), cena = st.pc === null ? '' : stCena(st);
+@@ -98,7 +99,7 @@
+     if (ST_VIVO.letra) return;
+     ST_VIVO.letra = setInterval(function () {
+       var st = stS(), e = st.estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
+-      if (S.view !== 'central' && !CD_GR) return para();
++      if (S.view !== 'central' && S.view !== 'stcad' && !CD_GR) return para();
+       if (!stFaz(st)) return stLivre(para);
+       var ult = e.pags.length - 1, vira = function () {
+         if (st.segue) { st.estudo = st.segue; st.segue = null; } else if (e.ix < ult) { e.ix = ult; e.q = e.pags[ult]; e.letras = e.t0 = e.a0 = e.fim = 0; } else if (e.acabou) e.fase = 'fim';
+@@ -131,7 +132,7 @@
+   // O PASSO DA AULA CHEGOU (escola/agora): a mesma aula continua; outra aula (ou a mesma recomeçada) começa de novo. A pergunta da vez
+   // tem o número dela (i): o canal repete o último passo ao religar, e o repetido só reescreve a mesma pergunta.
+   function stChegou(d) {
+-    var st = stS(), e = st.segue || st.estudo, ve = (S.view === 'central' || CD_GR) && stFaz(st) && st.estudo.pags.length;   // ve = há uma página à vista: a prova nova espera ela terminar
++    var st = stS(), e = st.segue || st.estudo, ve = (S.view === 'central' || S.view === 'stcad' || CD_GR) && stFaz(st) && st.estudo.pags.length;   // ve = há uma página à vista: a prova nova espera ela terminar
+     if (!d || !d.aula) { stDesenha(); return; }
+     if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; if (ve) { st.segue = e; stEscreve(); } else { st.estudo = e; st.segue = null; } }
+     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
+@@ -145,13 +146,13 @@
+     stEscreve(); stDesenha();
+   }
+   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
+-  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); renderStAula(); }   // chegou notícia: só a tela aberta se redesenha
++  function stPinta() { stDesenha(); renderStBol(); renderStAula(); }   // chegou notícia: só a tela aberta se redesenha
+   // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
+   var ST_CHEGA = {
+     agora: stChegou, controles: stCtlChegou,
+     boletim: function (b) { stS().notas = stLista(b).map(function (x) { return { n: String(x.n || ''), v: x.v === undefined ? null : +x.v, d: String(x.d || ''), aulas: stLista(x.aulas).map(function (a) { return [String(a.n || ''), +a.v || 0, String(a.d || '')]; }) }; }); stPinta(); },
+     caderno: function (d) { d = d || {}; var st = stS(), novo = !st.indice, aqui = novo || st.ix === undefined ? null : cdParte(st, st.ix); st.indice = stLista(d.indice); st.indice.forEach(function (x) { x.c = String(x.c || 'Diário'); }); if (aqui) st.ix = cdConta(st, aqui); st.fora = String(d.fora || ''); if (novo) st.ix = cdTem(st) - 1; stEscreve(); stPinta(); },
+-    material: function (d) { stS().material = d && d.frases ? { aulas: stLista(d.aulas), frases: d.frases } : null; stPinta(); }   // sem a lista: sem notícia (não é folha vazia)
++    material: function (d) { stS().material = d && d.frases ? { aulas: stLista(d.aulas), frases: d.frases, estantes: stLista(d.estantes) } : null; stPinta(); }   // sem a lista: sem notícia (não é folha vazia)
+   };
+   function stLiga() {
+     var st = stS(), caiu = function (k) { return function (revogado) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; if (revogado && ST_TELAS.indexOf(S.view) >= 0) stLiga(); }; };
+@@ -163,24 +164,23 @@
+     if (ST_TELAS.indexOf(S.view) < 0) ['pc', 'esc'].forEach(function (k) { vivoFecha(ST_VIVO[k]); ST_VIVO[k] = null; });
+     if (S.view !== 'central') cdSolta();
+   }
+-  // ===== OS CONTROLES DA STELLA (esboço 19/12; dono: "um botão que abre a janela onde dá três opções"): as animações, as vozes e o estudo =====
+-  // O botão redondo ao lado do título abre a janela de baixo (lfJanela). Dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o estudo da
+-  // FOLHA: parado = "Iniciar estudo"; ao iniciar, o MESMO botão vira Pausar / Continuar e aparece o Cancelar (que pergunta antes, com a peça de sempre: lfConfirma).
+-  // S.stella.ctl = {anim, voz, estudo: 'parado' | 'estudando' | 'pausado', folha: quantas coisas esperam, pede, quer}.
++  // ===== OS CONTROLES DA STELLA (esboço 19/12): como ela funciona — as animações, as vozes e o PC. O estudo é o que ela estuda: o botão dele mora na Biblioteca (24/12 23:56) =====
++  // O botão redondo ao lado do título abre a janela de baixo (lfJanela): dois interruptores (ligar · desligar: o .swrow dos Ajustes) e o Religar.
++  // O estado, e a ordem que se dá, moram aqui para as duas telas. S.stella.ctl = {anim, voz, estudo: 'parado' | 'estudando' | 'pausado', pede, quer}.
+   //   · as ANIMAÇÕES são deste aparelho (as cenas da câmera andam ou ficam paradas: lf_stAnim) — mudam na hora;
+   //   · as VOZES e o ESTUDO são do PC: o estado vem dele, ao vivo (escola/controles: stCtlChegou) e a ordem vai a ele pela caixa de pedidos
+   //     da Stella (stellaPede, acao 'controle': {que, faz}).
+   // pede = a ordem que o dono deu e o PC ainda não confirmou ('voz' · 'iniciar' · 'pausar' · 'continuar' · 'cancelar'); quer = o estado que a
+-  // confirma. Quem espera mostra que espera (o interruptor apagado; o botão diz "Iniciando…") — a tela só muda de estado quando o PC confirma;
++  // confirma. Quem espera mostra que espera (o interruptor apagado; o botão diz "Começando…") — a tela só muda de estado quando o PC confirma;
+   // a nuvem recusou ou o PC não confirmou em 30 s: o aviso de erro de sempre (lfToast) e a tela volta ao que o PC diz.
+   var ST_JAN = null, ST_ESPERA = 0;
+-  var ST_PEDE = { iniciar: 'Iniciando…', pausar: 'Pausando…', continuar: 'Continuando…', cancelar: 'Cancelando…' };
++  var ST_PEDE = { iniciar: 'Começando…', pausar: 'Pausando…', continuar: 'Continuando…', cancelar: 'Cancelando…' };
+   var ST_ORDEM = { iniciar: ['inicia', 'estudando'], pausar: ['pausa', 'pausado'], continuar: ['continua', 'estudando'], cancelar: ['cancela', 'parado'] };   // a ordem → o que o PC faz e o estado que a confirma
+   function stAnim() { try { return localStorage.getItem('lf_stAnim') !== '0'; } catch (e) { return true; } }
+-  function stCtl() { var st = stS(); return st.ctl || (st.ctl = { anim: stAnim(), voz: true, estudo: 'parado', folha: 0, pede: '', quer: null }); }
+-  function stCtlChegou(d) {   // o PC contou (escola/controles): o estudo da folha, quantas coisas esperam e se as vozes são geradas
++  function stCtl() { var st = stS(); return st.ctl || (st.ctl = { anim: stAnim(), voz: true, estudo: 'parado', pede: '', quer: null }); }
++  function stCtlChegou(d) {   // o PC contou (escola/controles): o estudo da folha e se as vozes são geradas
+     var c = stCtl(); d = d || {};
+-    c.estudo = d.estudo === 'estudando' || d.estudo === 'pausado' ? d.estudo : 'parado'; c.folha = +d.folha || 0; c.voz = d.voz !== false;
++    c.estudo = d.estudo === 'estudando' || d.estudo === 'pausado' ? d.estudo : 'parado'; c.voz = d.voz !== false;
+     if (c.pede && (c.pede === 'voz' ? c.voz : c.estudo) === c.quer) { c.pede = ''; clearTimeout(ST_ESPERA); }
+     stCtlDesenha();
+   }
+@@ -188,15 +188,12 @@
+     return '<label class="swrow"><span>' + nome + '<small class="hint">' + diz + '</small></span><span class="sw"><input type="checkbox" role="switch" data-k="' + k + '"' + (on ? ' checked' : '') + (espera ? ' disabled' : '') + ' aria-label="' + nome + '"><i></i></span></label>';
+   }
+   function stCtlHtml() {
+-    var c = stCtl(), pc = stS().pc, e = c.estudo, p = c.pede, esp = ST_PEDE[p];
+-    var diz = !pc ? 'O PC está desligado. O estudo espera por ele.' : e === 'estudando' ? 'Estudando o que esperava na folha.' : e === 'pausado' ? 'Pausado. Continua de onde parou.' :
+-      c.folha ? c.folha + (c.folha === 1 ? ' coisa espera na folha.' : ' coisas esperam na folha.') : 'Nada espera na folha.';
+-    var topo = '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim, false) + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz, p === 'voz' || !pc);
+-    return topo + (e === 'parado' ? '' : '<b>Estudo</b><p class="hint">' + diz + '</p>' +   // começar um estudo mora no Material de estudo, onde se lê antes
+-        '<button type="button" class="go" data-act="stEstuda"' + (pc && !esp ? '' : ' disabled') + '>' + (esp || (e === 'estudando' ? 'Pausar' : 'Continuar')) + '</button><button type="button" class="mini stCtlX" data-act="stCancela"' + (esp ? ' disabled' : '') + '>Cancelar estudo</button>') + '<b>O PC</b><p class="hint">' + (pc ? 'Ligado. Religar resolve quando ela para de responder.' : 'Desligado. Ligue o computador para a Stella acordar.') + '</p><button type="button" class="mini stCtlX" data-act="stReliga"' + (pc ? '' : ' disabled') + '>Religar a Stella</button></div>';
++    var c = stCtl(), pc = stS().pc;
++    return '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim, false) + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz, c.pede === 'voz' || !pc) +
++      '<b>O PC</b><p class="hint">' + (pc ? 'Ligado. Religar resolve quando ela para de responder.' : 'Desligado. Ligue o computador para a Stella acordar.') + '</p><button type="button" class="mini stCtlX" data-act="stReliga"' + (pc ? '' : ' disabled') + '>Religar a Stella</button></div>';
+   }
+   function stCtlDesenha() {
+-    renderStMat();   // o botão de estudar do Material mostra o mesmo estado
++    renderStBib();   // o botão de estudar mora na Biblioteca
+     if (!ST_JAN) return;
+     ST_JAN.corpo.innerHTML = stCtlHtml();
+     [].forEach.call(ST_JAN.corpo.querySelectorAll('.sw input'), function (i) { i.onchange = function () { stCtlPede(i.getAttribute('data-k'), i.checked); }; });
+diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
+index db4bc5a2c..081c5aed0 100644
 --- a/src/familias/stella-caderno.js
 +++ b/src/familias/stella-caderno.js
+@@ -1,4 +1,4 @@
+-  // ===== O CADERNO DA STELLA, UM SÓ (aprovado 22/12 01:21: work/esbocos/caderno-unico), e as telas de dentro da Central: Boletim · Material de estudo · a Aula =====
++  // ===== O CADERNO DA STELLA, UM SÓ (aprovado 22/12 01:21: work/esbocos/caderno-unico), e as telas de dentro da Central: Biblioteca · Caderno · Boletim · Aula =====
+   // Tudo o que ela escreveu e desenhou, em ordem: as provas, os erros revistos, os desenhos, o descanso — e, no fim, a prova que ela faz AGORA. O que
+   // se mostra é o que ela escreveu: nenhuma frase daqui é nossa. O PC conta o ÍNDICE (escola/caderno: as partes, da mais velha para a mais nova) e as
+   // páginas de cada parte (escola/paginas/<id>); o app busca só a parte que está à vista.
 @@ -26,7 +26,7 @@
    function cdFolha(d, n) {
      if (n === undefined) n = Infinity;
@@ -29,8 +204,8 @@
 +  function cdSt() { return CD_GR && CD_GR.nome ? cdCad(CD_GR.nome) : S.view === 'stcad' ? cdCad(stS().cad) : cdMesa(); }   // o que está à vista
 +  // AS ESTANTES (dono 24/12 23:25: "juntar o material de estudo com a biblioteca de forma organizada"): [{e: a estante, c: os cadernos, na ordem}] — quem diz é o PC
 +  // (work/stella/escola/ESTANTES.txt), com o caderno que ainda está em branco também. Cada matéria tem UM lugar: o caderno em que ela escreve e, dentro dele, as aulas que esperam
-+  function cdEstantes(b) { return stLista(b.estantes); }
-+  function cdNomes(b) { return cdEstantes(b).reduce(function (N, x) { return N.concat(stLista(x.c)); }, []); }
++  function cdEstantes() { return stMat().estantes; }
++  function cdNomes() { return cdEstantes().reduce(function (N, x) { return N.concat(stLista(x.c)); }, []); }
 +  function cdEsperam(n) { return stMat().aulas.filter(function (x) { return x.estado !== 'ler' && (n === undefined || x.c === n); }); }   // as aulas para estudar (deste caderno, ou todas)
 +  var CD_CAPA = { 'Português': '#7a2f3d', 'Espanhol': '#b06a2c', 'Palavras': '#5d4a80', 'Interpretação de texto': '#3f6f73', 'Conversa': '#2f6650', 'Óptica': '#25527d', 'Contas da loja': '#8a4a36', 'Marketing': '#96782a', 'Ciências': '#2f7d74', 'Geografia': '#5f7a34',
 +    'História': '#8c6d45', 'O Paraguai e o mundo': '#a03a34', 'Cores e formas': '#8d5a94', 'Matemática': '#3b4f8f', 'Programação': '#2d3442', 'O computador e o celular': '#5c6b7c', 'Voz e ouvido': '#3e7ba0', 'Desenhos': '#a34f5f', 'Diário': '#6d5138' };   // o couro de cada um; a matéria nova pega um dos de reserva
@@ -60,21 +235,30 @@
        if (REDUCED || !L) return;
        j.jn.style.transitionDuration = '0s'; L.style.visibility = 'hidden';   // não sobe de baixo: cresce do lugar em que estava
        requestAnimationFrame(function () { requestAnimationFrame(function () {
-@@ -176,20 +180,30 @@
+@@ -176,20 +180,38 @@
    });
    // as linhas de lugar embaixo do caderno (›)
    function cdLugares(st) {
 -    var N = (st.notas || []).filter(function (x) { return x.v !== null; }), MA = stMat(), M = MA.aulas.filter(function (x) { return x.estado === 'ler'; }).length, Q = MA.aulas.length - M;
 -    var B = cdNomes(st).length, L = [['stbib', 'Biblioteca', B ? B + (B === 1 ? ' caderno' : ' cadernos') + ' da Stella' : 'Ainda sem caderno'], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova'], ['stmat', 'Material de estudo', M ? M + ' para o senhor ler' : Q ? stNum(Q, 'aula na folha', 'aulas na folha') : st.material ? 'Nada esperando' : 'Esperando o PC', M]];
-+    var N = (st.notas || []).filter(function (x) { return x.v !== null; }), M = stLer().length, Q = cdEsperam().length, B = cdNomes(st).length;
++    var N = (st.notas || []).filter(function (x) { return x.v !== null; }), M = stLer().length, Q = cdEsperam().length, B = cdNomes().length;
 +    var L = [['stbib', 'Biblioteca', M ? M + ' para o senhor ler' : B ? stNum(B, 'caderno', 'cadernos') + (Q ? ' · ' + stNum(Q, 'aula', 'aulas') + ' para estudar' : '') : 'Esperando o PC', M], ['stbol', 'Boletim', N.length ? N.length + ' matérias com nota' : 'Ainda sem prova']];
      return '<section class="nvLista cdLug">' + L.map(function (x) { return '<button type="button" class="nvL" data-act="view" data-id="' + x[0] + '"><span class="nvTx"><b>' + x[1] + '</b><small' + (x[3] ? ' class="cdAv"' : '') + '>' + x[2] + '</small></span><i aria-hidden="true">›</i></button>'; }).join('') + '</section>';
    }
    function cdTopo(t, s) { return '<div class="top"><div><h1>' + t + '</h1><p class="saNums">' + s + '</p></div></div>'; }
 -  // A BIBLIOTECA: a estante com os cadernos dela. O que ela usa agora tem a fita à vista; a grossura é a das páginas. Tocar abre o caderno grande
 +  // A BIBLIOTECA: as estantes dela, cada uma com o nome na madeira. Embaixo de cada caderno, quanto ela já escreveu e o que espera por ela. O que ela usa agora tem a
-+  // fita à vista; a grossura é a das páginas. Em cima, o estudo: o que ela estuda e o botão
++  // fita à vista; a grossura é a das páginas. Em cima, o estudo
 +  function cdPoe(el, h) { if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; } }
++  // O ESTUDO tem um botão só, e é este (dono 24/12 23:56: eram dois, o outro nos Controles), ao lado do que ela estuda: Começar · Pausar · Continuar; pausado, também se cancela
++  // (pergunta antes). O estado vem do PC (stCtl): quem espera por ele diz que espera, e com ele desligado o botão fica apagado, com o motivo
++  function bbEstudo(st, tem) {
++    var c = stCtl(), e = c.estudo; if (!tem && e === 'parado') return '';
++    var cima = st.pc === false ? 'O PC está desligado' : { pausado: 'Estudo pausado', estudando: 'Ela está estudando' }[e] || 'Estudo parado', baixo = st.pc === false ? '<small>O estudo espera por ele</small>' :
++      e === 'pausado' ? '<button type="button" class="bbX" data-act="stCancela"' + (c.pede ? ' disabled' : '') + '>Cancelar estudo</button>' : e === 'parado' ? '<small>Ela estuda quando o senhor mandar</small>' :
++      stFaz(st) ? '<small>' + stTit(st.estudo.nome || st.estudo.aula) + '</small>' : '';
++    return '<div class="bbEs"><span><b>' + cima + '</b>' + baixo + '</span><button type="button" class="mini" data-act="stEstuda"' + (c.pede || !st.pc ? ' disabled' : '') + '>' + (ST_PEDE[c.pede] || { estudando: 'Pausar', pausado: 'Continuar' }[e] || 'Começar') + '</button></div>';
++  }
    function renderStBib() {
      var el = $('v-stbib'); if (!el || S.view !== 'stbib') return;
 -    var st = stS(), N = cdNomes(st), ela = st.pc ? cdOndeEla(st) : '', fila = [], h;
@@ -83,11 +267,10 @@
 -      return '<div class="bbPr">' + F.map(function (n) { var p = cdTem(cdCad(n)), agora = n === ela;
 -        return '<button type="button" class="bbL" data-act="cdGrande" data-id="' + esc(n) + '" style="--capa:' + cdCor(n) + ';--g:' + Math.max(3, Math.min(12, Math.round(p / 60) + 3)) + 'px"><span class="bbC">' + (agora ? '<i class="bbF"></i>' : '') + '<b>' + esc(n) + '</b></span><small' + (agora ? ' class="cdAv"' : '') + '>' + (agora ? 'usando agora' : p.toLocaleString('pt-BR') + (p === 1 ? ' página' : ' páginas')) + '</small></button>'; }).join('') + '</div>'; }).join('') + '</section>');
 -    if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; }
-+    var st = stS(), c = stCtl(), F = stMat().frases, nF = (F.cliente || 0) + (F.dono || 0), Q = cdEsperam().length, ela = st.pc ? cdOndeEla(st) : '', E = cdEstantes(st), h;
++    var st = stS(), F = stMat().frases, nF = (F.cliente || 0) + (F.dono || 0), Q = cdEsperam().length, ela = st.pc ? cdOndeEla(st) : '', E = cdEstantes(), h;
 +    h = cdTopo('Biblioteca', Q || nF ? stNum(Q, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' para estudar' : 'os cadernos da Stella');
 +    if (!E.length) { cdPoe(el, h + lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A biblioteca aparece quando o PC contar.')); return; }
-+    h += (Q || nF ? '<div class="bbEs"><span><b>' + (c.estudo === 'pausado' ? 'Estudo pausado' : c.estudo === 'estudando' ? 'Ela está estudando' : 'Ela estuda quando o senhor mandar') + '</b>' + (c.estudo === 'estudando' && stFaz(st) ? '<small>' + stTit(st.estudo.nome || st.estudo.aula) + '</small>' : '') + '</span>' +
-+      '<button type="button" class="mini" data-act="stEstuda"' + (c.pede || !st.pc ? ' disabled' : '') + '>' + (ST_PEDE[c.pede] || { estudando: 'Pausar', pausado: 'Continuar' }[c.estudo] || 'Começar') + '</button></div>' : '') +
++    h += bbEstudo(st, Q || nF) +
 +      (stLer().length ? '<section class="nvLista cdLug">' + stLer().map(function (x) { return stLinha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
 +      '<section class="bbEst">' + E.map(function (x) {
 +        var N = stLista(x.c), fila = []; for (var i = 0; i < N.length; i += 3) fila.push(N.slice(i, i + 3));
@@ -100,14 +283,15 @@
    }
    // BOLETIM: todas as matérias; a nota é a da ÚLTIMA prova, com o dia. Tocar abre as aulas ali mesmo (⌄)
    function renderStBol() {
-@@ -202,27 +216,29 @@
+@@ -202,27 +224,29 @@
          x.aulas.map(function (a) { return '<div><span>' + esc(a[0]) + '</span><small>' + esc(a[2] || '') + '</small><b>' + (a[1] === null ? 'sem prova' : a[1]) + '</b></div>'; }).join('') + '</details>'; }).join('') + '</section>');
      if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; }   // nada mudou: as dobras abertas ficam
    }
 -  // MATERIAL DE ESTUDO: tudo o que espera por ela — o rascunho para o senhor ler e a FOLHA (as aulas por matéria e as conversas). A aula abre na tela dela
+-  function stMat() { return stS().material || { aulas: [], frases: {} }; }
 +  // UM CADERNO DA BIBLIOTECA: em cima, ele aberto onde ela parou (tocar abre grande); embaixo, as aulas que esperam por ela nele. O caderno de várias matérias mostra
 +  // cada uma na sua dobra. O material = tudo o que espera: o rascunho para o senhor ler ('ler') e a FOLHA (as aulas e as conversas). A aula abre na tela dela
-   function stMat() { return stS().material || { aulas: [], frases: {} }; }
++  function stMat() { return stS().material || { aulas: [], frases: {}, estantes: [] }; }
 +  function stLer() { return stMat().aulas.filter(function (x) { return x.estado === 'ler'; }); }
    function stTit(t) { return esc(t.charAt(0).toUpperCase() + t.slice(1)); }
    function stNum(n, um, varios) { return (n || 0).toLocaleString('pt-BR') + ' ' + (n === 1 ? um : varios); }
@@ -148,7 +332,7 @@
    }
    // A AULA: ler o que ela ensina. É tela (não janela) porque a barra da conversa fica embaixo: lê e fala com ela ao mesmo tempo. O texto vem quando se abre (a mesma busca das páginas do caderno)
    function renderStAula() {
-@@ -242,6 +258,7 @@
+@@ -242,6 +266,7 @@
    // APROVAR AQUI é a MESMA ordem do cartão da conversa (chatAulaManda + a espera única): a tela só muda quando o PC conta que foi para a folha
    var ST_APROVA = '';
    document.addEventListener('DOMContentLoaded', function () {
@@ -156,110 +340,21 @@
      ACT.stAula = function (id) { stS().aula = id; window.scrollTo(0, 0); setView('staula'); };
      ACT.stAprova = function () {
        var m = stMat().aulas.filter(function (x) { return x.id === stS().aula; })[0]; if (!m || ST_APROVA) return;
---- a/src/familias/stella-agora.js
-+++ b/src/familias/stella-agora.js
-@@ -16,7 +16,7 @@
-     recuperacao: ['olhando', 'revendo o que errou'], contas: ['calculadora', 'fazendo as contas'], ouvir: ['escutando', 'escutando'] };   // o que ela faz → [a cena, a frase]
-   var ST_REAGE = { escutando: ['entendeu', 'duvida'] };   // a cena em que ela REAGE quando a resposta aparece (dono 24/12 23:10): [acertou, errou]
-   var ST_ONDA = Array.from({ length: 27 }, function (_, k) { return '<i style="--a:' + (.25 + .7 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45))).toFixed(2) + ';animation-delay:-' + (k * 37 % 115 / 100).toFixed(2) + 's"></i>'; }).join('');   // o som que ela escuta, no painel
--  var ST_TELAS = ['central', 'stbib', 'stbol', 'stmat', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
-+  var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
-   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
-   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
-   function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= u.e.length + u.r.length); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
-@@ -78,7 +78,8 @@
+diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
+index 256f8b962..2b7c31acd 100644
+--- a/src/nucleo/chat-unico.js
++++ b/src/nucleo/chat-unico.js
+@@ -59,7 +59,7 @@
    }
-   function stPoe(el, h) { if (el._h !== h) { var a = cdPagina(el); el.innerHTML = h; el._h = h; cdPronto(el, a); } }
-   function stDesenha() {
--    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da Biblioteca
-+    if (CD_GR) stPoe(CD_GR.corpo, cdCaderno(cdSt()));   // o caderno grande, aberto da Central ou da tela do caderno
-+    if (S.view === 'stcad') renderStCad();
-     var z = document.querySelector('#v-central .stTela');
-     if (!z || S.view !== 'central') return;
-     var st = stS(), cena = st.pc === null ? '' : stCena(st);
-@@ -98,7 +99,7 @@
-     if (ST_VIVO.letra) return;
-     ST_VIVO.letra = setInterval(function () {
-       var st = stS(), e = st.estudo, u = e && e.pags[e.ix], para = function () { clearInterval(ST_VIVO.letra); ST_VIVO.letra = 0; };
--      if (S.view !== 'central' && !CD_GR) return para();
-+      if (S.view !== 'central' && S.view !== 'stcad' && !CD_GR) return para();
-       if (!stFaz(st)) return stLivre(para);
-       var ult = e.pags.length - 1, vira = function () {
-         if (st.segue) { st.estudo = st.segue; st.segue = null; } else if (e.ix < ult) { e.ix = ult; e.q = e.pags[ult]; e.letras = e.t0 = e.a0 = e.fim = 0; } else if (e.acabou) e.fase = 'fim';
-@@ -131,7 +132,7 @@
-   // O PASSO DA AULA CHEGOU (escola/agora): a mesma aula continua; outra aula (ou a mesma recomeçada) começa de novo. A pergunta da vez
-   // tem o número dela (i): o canal repete o último passo ao religar, e o repetido só reescreve a mesma pergunta.
-   function stChegou(d) {
--    var st = stS(), e = st.segue || st.estudo, ve = (S.view === 'central' || CD_GR) && stFaz(st) && st.estudo.pags.length;   // ve = há uma página à vista: a prova nova espera ela terminar
-+    var st = stS(), e = st.segue || st.estudo, ve = (S.view === 'central' || S.view === 'stcad' || CD_GR) && stFaz(st) && st.estudo.pags.length;   // ve = há uma página à vista: a prova nova espera ela terminar
-     if (!d || !d.aula) { stDesenha(); return; }
-     if (!e || e.aula !== d.aula || (+d.feitas || 0) < e.feitas) { e = { q: null, pags: [], ix: 0, letras: 0, t0: 0 }; if (ve) { st.segue = e; stEscreve(); } else { st.estudo = e; st.segue = null; } }
-     var i = d.fase === 'pergunta' ? +d.feitas || 0 : (+d.feitas || 0) - 1;
-@@ -145,7 +146,7 @@
-     stEscreve(); stDesenha();
-   }
-   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
--  function stPinta() { stDesenha(); renderStBib(); renderStBol(); renderStMat(); renderStAula(); }   // chegou notícia: só a tela aberta se redesenha
-+  function stPinta() { stDesenha(); renderStBib(); renderStCad(); renderStBol(); renderStAula(); }   // chegou notícia: só a tela aberta se redesenha
-   // A ESCOLA NUMA ESCUTA SÓ (dono 24/12 10:34): cada parte dela e quem a recebe. As páginas do caderno ficam de fora (o 'só até material'): vêm uma parte por vez (cdBusca).
-   var ST_CHEGA = {
-     agora: stChegou, controles: stCtlChegou,
-@@ -192,11 +193,11 @@
-     var diz = !pc ? 'O PC está desligado. O estudo espera por ele.' : e === 'estudando' ? 'Estudando o que esperava na folha.' : e === 'pausado' ? 'Pausado. Continua de onde parou.' :
-       c.folha ? c.folha + (c.folha === 1 ? ' coisa espera na folha.' : ' coisas esperam na folha.') : 'Nada espera na folha.';
-     var topo = '<div class="stCtl">' + stChave('anim', 'Animações', 'Desligadas, as cenas ficam paradas.', c.anim, false) + stChave('voz', 'Vozes', 'Ligadas, o PC gera a voz de quem fala.', c.voz, p === 'voz' || !pc);
--    return topo + (e === 'parado' ? '' : '<b>Estudo</b><p class="hint">' + diz + '</p>' +   // começar um estudo mora no Material de estudo, onde se lê antes
-+    return topo + (e === 'parado' ? '' : '<b>Estudo</b><p class="hint">' + diz + '</p>' +   // começar um estudo mora na Biblioteca, onde se lê antes
-         '<button type="button" class="go" data-act="stEstuda"' + (pc && !esp ? '' : ' disabled') + '>' + (esp || (e === 'estudando' ? 'Pausar' : 'Continuar')) + '</button><button type="button" class="mini stCtlX" data-act="stCancela"' + (esp ? ' disabled' : '') + '>Cancelar estudo</button>') + '<b>O PC</b><p class="hint">' + (pc ? 'Ligado. Religar resolve quando ela para de responder.' : 'Desligado. Ligue o computador para a Stella acordar.') + '</p><button type="button" class="mini stCtlX" data-act="stReliga"' + (pc ? '' : ' disabled') + '>Religar a Stella</button></div>';
-   }
-   function stCtlDesenha() {
--    renderStMat();   // o botão de estudar do Material mostra o mesmo estado
-+    renderStBib();   // o botão de estudar da Biblioteca mostra o mesmo estado
-     if (!ST_JAN) return;
-     ST_JAN.corpo.innerHTML = stCtlHtml();
-     [].forEach.call(ST_JAN.corpo.querySelectorAll('.sw input'), function (i) { i.onchange = function () { stCtlPede(i.getAttribute('data-k'), i.checked); }; });
---- a/src/40-formatos-venda.js
-+++ b/src/40-formatos-venda.js
-@@ -81,8 +81,8 @@
-     ['robo', 'Escritório'],
-     ['central', 'Central Stella'],
-     ['stbib', 'Biblioteca'],
-+    ['stcad', 'Caderno'],
-     ['stbol', 'Boletim'],
--    ['stmat', 'Material de estudo'],
-     ['staula', 'Aula'],
-     ['caso', 'Caso'],
-     ['argus', 'Sala do Argus'],
-@@ -99,7 +99,7 @@
-   var AO_ABRIR = {}, AO_SAIR = {};
-   // as telas SEM a barra de baixo e sem o logo (a família da Stella, aprovada 03/12): uma lista só (semBarra) — o setView põe html.semBarra,
-   // o CSS esconde a barra por ela e a navegação dá o "‹ Início" por ela (exercício 10: ninguém fica preso)
--  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stbol', 'stmat', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
-+  function semBarra(v) { return ['mesa', 'central', 'stbib', 'stcad', 'stbol', 'staula', 'caso', 'argus', 'argcam', 'argfotos', 'argpend'].indexOf(v) >= 0; }
-   // os lugares que se abrem pelo Início e mostram "‹ Início" em cima do título, como a Stella (regra 16): as telas sem barra.
-   // Uma lista só, lida pela navegação (99c, nvDesenha)
-   function voltaInicio(v) { return semBarra(v); }
---- a/src/99-render-persistencia.js
-+++ b/src/99-render-persistencia.js
-@@ -57,7 +57,7 @@
-     renderCentral();
-     renderStBib();
-     renderStBol();
--    renderStMat();
-+    renderStCad();
-     renderStAula();
-     renderCaso();
-     renderSalaArgus();
---- a/src/99c-navegacao-s435.js
-+++ b/src/99c-navegacao-s435.js
-@@ -31,6 +31,7 @@
-       if (!k) return '';
-       if (k.indexOf('grp:') === 0) { var g = grpGet(k.slice(4)); return g ? g.nome : ''; }
-       if (BARRA_NOME[k]) return BARRA_NOME[k];
-+      if (k === 'stcad' && S.stella && S.stella.cad) return S.stella.cad;   // o caderno aberto da Biblioteca se chama pelo nome dele
-       var x = VIEWS.filter(function (v) { return v[0] === k; })[0];
-       return x ? x[1] : k;
-     }
+   // A AULA DA STELLA: LER E APROVAR (esboço 20/12) — uma tarefa: a janela de baixo, com UM botão. Mudar = pedir a ela na conversa (ela manda o
+   // rascunho novo); aprovada, a aula entra na memória com o carimbo do dono (o fio "entra NA HORA" do fluxograma da escola).
+-  function chatAulaManda(aula) {   // a ordem "aprovar" vai ao PC → o pedido, ou '' (a nuvem recusou). Do cartão e do Material de estudo (stella-caderno.js)
++  function chatAulaManda(aula) {   // a ordem "aprovar" vai ao PC → o pedido, ou '' (a nuvem recusou). Do cartão e da tela da aula (stella-caderno.js)
+     var id = 'aula' + Date.now() + Math.floor(Math.random() * 1e6);
+     return stellaPede(id, { para: { stringValue: 'argus' }, de: { stringValue: 'dono' }, acao: { stringValue: 'controle' }, ordem: { stringValue: 'aprovar a aula da Stella' },
+       estado: { stringValue: 'novo' }, dados: { mapValue: { fields: { que: { stringValue: 'aula' }, faz: { stringValue: String(aula) } } } } }).then(function (ok) { return ok ? id : ''; });
+diff --git a/www/index.html b/www/index.html
+index 9bd2a12c4..f53c14b42 100644
 --- a/www/index.html
 +++ b/www/index.html
 @@ -158,7 +158,7 @@
@@ -271,9 +366,11 @@
    <div id="v-staula" class="view" hidden></div>
    <div id="v-caso" class="view" hidden></div>
    <div id="v-argus" class="view" hidden></div>
+diff --git a/www/style.css b/www/style.css
+index 175044230..791971454 100644
 --- a/www/style.css
 +++ b/www/style.css
-@@ -3145,13 +3145,13 @@
+@@ -3145,13 +3145,13 @@ p.cpE{margin:0 0 8px;font-size:14px}
  
  /* A MESA DE COMANDO da Stella (v15, dono 02/12 11:20): a aba inteira da Stella — a Mesa e o escritório de cada robô — no azul do
     laboratório (dono 09:40: só esta área; o resto do app segue no escuro). Uma regra só: as variáveis de cor da aba. */
@@ -290,7 +387,7 @@
  .msGlobo{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:none;border:0;padding:0;pointer-events:auto;cursor:pointer}
  .ctLados{display:flex;gap:8px;margin:16px 0 8px}
  /* os controles da Stella (esboço 19/12): três blocos na janela de baixo, o espaço de sempre (8/16/24) */
-@@ -3530,14 +3530,16 @@
+@@ -3530,14 +3530,16 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
  .cdCt{font:700 calc(24px*var(--k,1))/calc(26px*var(--k,1)) "Tinta da Stella",cursive;color:#17633b;padding-top:8px}
  .stPonta{position:absolute;margin-top:4px;width:3px;height:18px;margin-left:2px;border-radius:2px;background:#94683a;transform:rotate(24deg)}
  .cdLug .nvL{min-height:56px;padding:8px 0}.cdMt .cdLug{margin:0 0 0 16px}.cdMt .cdLug .nvL{min-height:48px;border:0}.cdMt .cdLug .nvTx b{font-size:15px;font-weight:400;color:var(--mute)}.cdAv{color:var(--accent)!important}
@@ -299,7 +396,7 @@
 +.bbEst{margin-top:24px}.bbPr{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;padding:0 0 80px 12px;margin-bottom:8px}.bbPr[data-e]:not(:first-child){margin-top:24px}
 +.bbPr::after{content:attr(data-e);position:absolute;left:-4px;right:-4px;bottom:56px;height:24px;padding-left:16px;border-radius:2px;background:linear-gradient(#8d6440 0 2px,#6b4729 3px 14px,#3a2514);box-shadow:0 12px 20px -6px rgba(0,0,0,.7);font-size:13px;line-height:24px;font-weight:600;letter-spacing:.04em;color:#f1e6cb;text-shadow:0 -1px 1px rgba(0,0,0,.7)}
 +.cdEs .nvTx>b,.cdEs .nvTx>small{white-space:normal}.cdEs .cdMat h3{margin-top:8px}.cdEs .cdMt .cdLug .nvTx b{color:var(--fg)}
-+.bbEs{display:flex;align-items:center;gap:16px;margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}.bbEs span{flex:1;min-width:0}.bbEs b{display:block;font-size:16px;font-weight:500}.bbEs small{display:block;font-size:13px;line-height:20px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.bbEs{display:flex;align-items:center;gap:16px;margin-top:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}.bbEs span{flex:1;min-width:0}.bbEs b{display:block;font-size:16px;font-weight:500}.bbEs small{display:block;font-size:13px;line-height:20px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bbX{display:block;margin:-12px 0;padding:12px 16px 12px 0;background:none;border:0;font:inherit;font-size:13px;line-height:20px;color:var(--accent);cursor:pointer}.bbX:disabled{opacity:.4}   /* o toque tem 44 px; a linha à vista, a mesma do nome da aula */
  .bbL{position:relative;z-index:1;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.bbL:active .bbC{transform:translateY(-6px)}
 -.bbC{position:relative;display:flex;align-items:flex-start;justify-content:center;aspect-ratio:148/210;margin-right:12px;padding:26% 5px 0 16px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.38) 0 1px,rgba(255,255,255,.1) 2px,rgba(0,0,0,.04) 9px,rgba(0,0,0,.34) 11px,transparent 15px),linear-gradient(155deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3)),var(--capa);transition:transform .2s}
 +.bbC{position:relative;display:flex;align-items:flex-start;justify-content:center;aspect-ratio:148/210;margin-right:12px;padding:26% 4px 0 14px;border-radius:3px 6px 6px 3px;background:linear-gradient(90deg,rgba(0,0,0,.38) 0 1px,rgba(255,255,255,.1) 2px,rgba(0,0,0,.04) 9px,rgba(0,0,0,.34) 11px,transparent 15px),linear-gradient(155deg,rgba(255,255,255,.16),transparent 42%,rgba(0,0,0,.3)),var(--capa);transition:transform .2s}

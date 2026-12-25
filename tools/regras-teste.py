@@ -486,13 +486,12 @@ def presenca():
                 'c': {'.validate': 'newData.isBoolean()'},
                 '$outro': {'.validate': False},
             },
-            # OS CONTROLES DA STELLA (dono 19/12): o que o PC conta à janela dos Controles (central/ponte_stella.conta_controles) — o estudo
-            # da folha, quantas coisas esperam nela e se as vozes são geradas. Um lugar só, sempre trocado.
+            # OS CONTROLES DA STELLA (dono 19/12): o que o PC conta da máquina (central/ponte_stella.conta_controles) — o estudo da folha (o botão da
+            # Biblioteca) e se as vozes são geradas (a janela dos Controles). Um lugar só, sempre trocado.
             'controles': {
                 '.write': "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
-                '.validate': "newData.hasChildren(['estudo', 'folha', 'voz'])",
+                '.validate': "newData.hasChildren(['estudo', 'voz'])",
                 'estudo': {'.validate': 'newData.isString() && newData.val().matches(/^(parado|estudando|pausado)$/)'},
-                'folha': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
                 'voz': {'.validate': 'newData.isBoolean()'},
                 '$outro': {'.validate': False},
             },
@@ -526,15 +525,17 @@ def presenca():
                            '$outro': {'.validate': False}},
                 },
             },
-            # o material de estudo (24/12 17:12: a folha inteira): a lista das aulas que esperam e quantas conversas
+            # o material de estudo (24/12 17:12: a folha inteira): a lista das aulas que esperam e quantas conversas, cada uma com o caderno em que fica; e as
+            # estantes da biblioteca (24/12 23:56), com os cadernos na ordem
             'material': {
                 '.write': DO_PC,
                 'aulas': {'$i': {
                     '.validate': "$i.matches(/^[0-9]{1,4}$/) && newData.hasChildren(['id', 't', 'm', 'estado', 'de', 'n'])",   # até 9.999 (24/12: eram 99, e com 157 na folha a nuvem recusava a lista inteira)
-                    'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,115}$/)'}, 't': TX(80), 'm': TX(40),
+                    'id': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z0-9][a-z0-9-]{3,115}$/)'}, 't': TX(80), 'm': TX(40), 'c': TX(40),
                     'estado': {'.validate': 'newData.isString() && newData.val().matches(/^(ler|folha)$/)'}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(stella|professor)$/)'}, 'n': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
                     '$outro': {'.validate': False}}},
-                'frases': {k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('cliente', 'dono')} | {'$outro': {'.validate': False}},
+                'frases': {k: {'.validate': 'newData.isNumber() && newData.val() >= 0'} for k in ('cliente', 'dono')} | {'c': TX(40), '$outro': {'.validate': False}},
+                'estantes': {'$i': {'.validate': N2 + " && newData.hasChildren(['e', 'c'])", 'e': TX(40), 'c': {'$j': {'.validate': N2.replace('$i', '$j') + ' && newData.isString() && newData.val().length <= 40'}}, '$outro': {'.validate': False}}},
                 '$outro': {'.validate': False},
             },
         },

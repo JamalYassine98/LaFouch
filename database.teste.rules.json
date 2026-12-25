@@ -96,12 +96,9 @@
       },
       "controles": {
         ".write": "auth != null && auth.token.robo != null && auth.token.onde === 'pc' && auth.token.ate > now",
-        ".validate": "newData.hasChildren(['estudo', 'folha', 'voz'])",
+        ".validate": "newData.hasChildren(['estudo', 'voz'])",
         "estudo": {
           ".validate": "newData.isString() && newData.val().matches(/^(parado|estudando|pausado)$/)"
-        },
-        "folha": {
-          ".validate": "newData.isNumber() && newData.val() >= 0"
         },
         "voz": {
           ".validate": "newData.isBoolean()"
@@ -298,6 +295,9 @@
             "m": {
               ".validate": "newData.isString() && newData.val().length <= 40"
             },
+            "c": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
             "estado": {
               ".validate": "newData.isString() && newData.val().matches(/^(ler|folha)$/)"
             },
@@ -319,8 +319,27 @@
           "dono": {
             ".validate": "newData.isNumber() && newData.val() >= 0"
           },
+          "c": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
           "$outro": {
             ".validate": false
+          }
+        },
+        "estantes": {
+          "$i": {
+            ".validate": "$i.matches(/^[0-9]{1,2}$/) && newData.hasChildren(['e', 'c'])",
+            "e": {
+              ".validate": "newData.isString() && newData.val().length <= 40"
+            },
+            "c": {
+              "$j": {
+                ".validate": "$j.matches(/^[0-9]{1,2}$/) && newData.isString() && newData.val().length <= 40"
+              }
+            },
+            "$outro": {
+              ".validate": false
+            }
           }
         },
         "$outro": {
