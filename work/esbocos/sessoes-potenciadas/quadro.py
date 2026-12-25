@@ -57,8 +57,9 @@ def rotas(nome, q, C, nomes):
     G[nome] = {'marca': marca, 'rotas': json.loads(r.stdout)}; json.dump(G, open(arq, 'w', encoding='utf-8')); return G[nome]['rotas']
 
 
-def _rotulo(P, t, ocupado):
-    """onde o texto da ligação fica: no trecho mais comprido em que ele cabe sem encostar em caixa nem em outro texto"""
+def _rotulo(P, t, ocupado, fios=()):
+    """onde o texto da ligação fica: no trecho mais comprido em que ele cabe sem encostar em caixa, em outro texto nem — havendo lugar — em outra linha (fios)"""
+    if fios: r = _rotulo(P, t, ocupado + fios); return r or _rotulo(P, t, ocupado)
     w = larg(t, 12) + 8; S = sorted(zip(P, P[1:]), key=lambda s: -(abs(s[0][0] - s[1][0]) + abs(s[0][1] - s[1][1]))); livre = lambda r: not any(r[0] < o[2] and r[2] > o[0] and r[1] < o[3] and r[3] > o[1] for o in ocupado)
     for (x1, y1), (x2, y2) in S:
         for f in (.5, .35, .65, .2, .8, .1, .9):
@@ -86,8 +87,9 @@ def desenha(nome, q, dentro):
     for (de, para, t, est), P in zip(q['ligacoes'], R):
         c = cor[de] if est == 'feito' else CINZA; d = 'M' + ' L'.join('%g %g' % tuple(p) for p in P); tr = '' if est == 'feito' else ' stroke-dasharray="7 6"'
         a('<g class="fio" data-de="%s" data-para="%s">' % (de, para) + ('<path d="%s" stroke="%s" stroke-width="8" opacity=".13"/>' % (d, c) if est == 'feito' else '') + '<path d="%s" stroke="%s" stroke-width="2.4"%s marker-end="url(#%s)"/></g>' % (d, c, tr, SETA[c]))
-    for (de, para, t, est), P in zip(q['ligacoes'], R):
-        r = _rotulo(P, t, ocupado) if t else None
+    trechos = [[(min(x1, x2) - 2, min(y1, y2) - 2, max(x1, x2) + 2, max(y1, y2) + 2) for (x1, y1), (x2, y2) in zip(P, P[1:])] for P in R]
+    for i, ((de, para, t, est), P) in enumerate(zip(q['ligacoes'], R)):
+        r = _rotulo(P, t, ocupado, [f for j, T in enumerate(trechos) if j != i for f in T]) if t else None
         if r: ocupado.append(r[3]); F.append('<text x="%.1f" y="%.1f" class="fala" data-de="%s" data-para="%s" text-anchor="%s" fill="%s">%s</text>' % (r[0], r[1], de, para, r[2], claro(cor[de] if est == 'feito' else CINZA), esc(t)))
         elif t: print('%s: sem lugar para o texto %s → %s (%s)' % (nome, de, para, t))
     for c in C:

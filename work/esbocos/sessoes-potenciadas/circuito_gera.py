@@ -363,47 +363,6 @@ DENTRO = {
   ('o cérebro lê, procura e monta a resposta', 'toque: o circuito', 'feito', 'unico'),
   ('a resposta volta ao pedido; o app a lê pelo sinal', 'ponte_stella.responde', 'feito'),
   ('com a mesa aberta, a fala para o Claudinho vai à mesa', 'vigia.ao_claudinho', 'feito', 'claudinho')]),
- 'mesa': ('A CONVERSA DE MESA — quem responde', ROXO, [
-  ('quem responde: a quem o senhor fala, o dono do assunto ou quem estava falando', 'aprende.pela_mesa', 'feito'),
-  ('quem mais responde: a quem o senhor falou junto, ou quem tem vontade: a ficha dele diz', 'vigia.com_vontade', 'feito'),
-  ('os balões chegam em sequência, cada um quando fica pronto', 'ponte_stella (ja)', 'feito'),
-  ('falas seguidas para a mesma pessoa viram uma só', 'a conversa', 'feito')]),
- 'intelecto': ('INTELECTO — lê, confere e monta', ROXO, [
-  ('lê a frase uma vez, sabendo quem fala: o assunto e a situação', 'intelecto.gaveta', 'feito'),
-  ('recebe na mesa dele o que a bibliotecária trouxe', 'toque: a memória', 'feito', 'memoria'),
-  ('confere: os fatos sustentam? Se ele mesmo duvida, a frase sobe', 'maior', 'feito', 'motores'),
-  ('monta a fala com palavras, sabendo o que entendeu (a aula 11)', 'maior', 'feito'),
-  ('montar frases bem elaboradas, não só colar peças: a matéria já existe, falta ele usar ao falar', 'base/frase-elaborada', 'proposto'),
-  ('a fala sem sentido ou o spam parar aqui, antes de gastar', 'o cérebro', 'afazer')]),
- 'saida': ('A SAÍDA — a fala que vai ao senhor', ROXO, [
-  ('a junção: uma fala só, dos pedaços', 'intelecto (a junção)', 'feito'),
-  ('a resposta da cabeça vai direto ao chat, sem a junção', 'fecha_pendentes', 'feito'),
-  ('a língua: quem escreveu a resposta sabe a língua dela', 'ponte_stella.a_fala', 'feito')]),
- 'motores': ('QUANDO A MEMÓRIA NÃO SABE — quem pensa, e quem paga', OURO, [
-  ('a memória responde primeiro, sem motor. Só sobe o que ela não sabe', 'vigia.atende', 'feito'),
-  ('no chat, com o PC ligado: sobe direto à cabeça, uma só para os seis. Ela responde como o robô da conversa', 'ponte_stella (20/12)', 'feito', 'cabeca'),
-  ('com as mãos, na tela ao vivo e na nuvem: a escada escolhe o motor', 'escada.decide · vigia.pela_escada', 'feito'),
-  ('pela escada, a conversa vai ao Groq, que é grátis; na dúvida, sobe mais um degrau', 'escada', 'feito'),
-  ('QUEM PAGA: 1º o plano da semana → 2º os créditos do mês → a reserva, só em emergência e com o seu sim', 'base/cotas.py', 'feito'),
-  ('as cotas e a saúde de cada degrau ficam anotadas', 'cerebro/cotas.py', 'feito'),
-  ('motor fora: o seguinte; todos fora: avisar o senhor', 'parte 3', 'afazer')]),
- 'cabeca': ('✦ A CABEÇA — do pedido à resposta', ROXO, [
-  ('o pedido chega: da conversa, pela pasta do PC, com o fio dela e o plano do assunto; do Claudinho, pelo GitHub', 'trabalho.pede_local · status.py pede-pc', 'feito'),
-  ('ele acorda o plantão na hora', 'trabalho.olha', 'feito', 'plantao'),
-  ('a pasta de trabalho já está montada: troca só o que mudou e limpa o que sobrou (24/12)', 'trabalho._monta', 'feito'),
-  ('a bateria decide: a mesma conversa continua ou, parada há 1 h ou pesada, nasce outra, que procura na memória o que o senhor decidiu', 'trabalho.continua · bateria.por_fala', 'feito'),
-  ('a sessão do Claude Code pensa e faz; os olhos ajudam', 'trabalho.instrucao', 'feito', 'argus'),
-  ('a resposta volta ao chat: o balão, o arquivo e o cartão da aula', 'fecha_pendentes · arquivo_da_fala', 'feito'),
-  ('se mexeu no projeto, o trabalho volta num ramo só dele: o olho confere e junta', 'pc/<papel>/<id>', 'feito'),
-  ('junto da resposta ela propõe a aula, para a memória fazer da próxima vez', 'toque: o como fez', 'feito', 'comofez')]),
- 'comofez': ('O COMO FEZ — ela aprende a fazer, não só a falar', ROXO, [
-  ('o senhor pede → o robô responde e faz', 'vigia.atende', 'feito'),
-  ('o caso guarda o que ele disse E o que fez (as mãos, as consultas)', 'aprende.caso', 'feito'),
-  ('o seu "bom" → a ficha guarda o como fez (o alvo que o senhor disse vira "<frase>")', 'aprende.como_fez', 'feito'),
-  ('ou a aula da cabeça, aprovada no cartão: a RECEITA — de onde tirar (gestos, consultas ou um PROGRAMA), a regra e a forma', 'ponte_stella.aula_da_fala · _passos', 'feito'),
-  ('a trava: só o programa que LÊ entra e roda sozinho; o que grava, apaga, usa a internet ou lê chave fica com a cabeça, com a sua ordem', 'fonte/programa.py', 'feito'),
-  ('da 2ª vez: o Intelecto lê a ficha → os passos são refeitos, conferindo cada um, e ele monta a fala com a regra e a forma', 'ferramentas._maos · pede_stella._monta_a_receita', 'feito'),
-  ('deu: "Feito", sem subir à cabeça e sem gastar · não deu: a conversa decide', 'pede_stella._segue_a_memoria', 'feito')]),
  'fonte': ('A FONTE — onde ela procura', OURO, [
   ('a ficha da situação diz o que resolve: uma consulta ou as mãos', 'aprende.resolve_de', 'feito'),
   ('a consulta que já é a resposta sai na hora', 'pede_stella._segue_a_memoria', 'feito'),
@@ -548,25 +507,6 @@ DENTRO = {
   ('NO GITHUB: o código, as aulas e este desenho', 'o projeto', 'feito'),
   ('a memória tem cópia: a do PC e a da nuvem, e uma antes de cada mudança grande', 'guarda.py · backup-*', 'feito'),
   ('e quando o PC está desligado?', 'toque: a nuvem', 'feito', 'nuvem')]),
- 'memoria': ('▤ A BIBLIOTECÁRIA — o que ela faz, por dentro', OURO, [
-  ('TRAZ: ela não lê, ela sabe onde está. A frase e o assunto da conversa acham as 14 fichas mais perto, em centésimos de segundo', 'bibliotecaria.proximas', 'feito'),
-  ('junto vai o fio: as 8 últimas falas, de toda a mesa, com o plano aberto do assunto na frente', 'bibliotecaria.fio', 'feito'),
-  ('e a ficha completa do robô que vai falar, com as ferramentas dele', 'bibliotecaria.quem_responde', 'feito', 'robos'),
-  ('o saber que a ficha aponta: uma consulta, feita na hora', 'bibliotecaria.sabe', 'feito', 'fonte'),
-  ('O ÍNDICE: o sentido de cada ficha e a estante dela. A memória mudou: ela relê só o que mudou', 'bibliotecaria.refaz_gavetas · ciclo: catálogo', 'feito'),
-  ('ACERTA: o “bom” vira mais um jeito daquela ficha, e o “errado” tira a resposta de uso. “Você entendeu errado” ensina que a frase não é daquela situação', 'aprende.fala_julgada · ensina_gaveta', 'feito'),
-  (['GUARDA, pelas 4 regras', '1 · diz o mesmo: não entra', '2 · é outra ideia: ficha nova, já com estante', '3 · a mesma ideia com um detalhe: a ficha cresce, uma só', '4 · corrige ou contradiz: fica a certa, nunca as duas'], 'bibliotecaria.guarda_frase · guarda_regra', 'feito'),
-  ('o que é do senhor ou de livro ela nunca reescreve', 'bibliotecaria.DO_DONO', 'feito'),
-  ('onde um erro seria grave: pendurar na ficha errada, a ficha crescer e atrair outras frases, guardar em dobro, não dar para desfazer', 'por isso a prova vem antes', 'feito'),
-  ('ARRUMA: dá estante à ficha que nasceu do uso, pelo voto das vizinhas, e mostra as estantes grandes demais. Mexer nelas é com o senhor vendo', 'bibliotecaria.arruma · estantes', 'feito'),
-  ('sem ela, na nuvem, quem acha a ficha são as palavras', 'aprende._achados', 'feito', 'nuvem'),
-  ('cada ficha diz para quem é: do senhor, do cliente ou dos dois', 'casa.ve', 'feito', 'clientes'),
-  ('trazer por DETALHE do pedido: hoje é uma ficha por frase, e dois assuntos na mesma frase só atendem um', 'esboço: bibliotecaria', 'afazer'),
-  ('responder o PEDIDO, e não o tema: “o que significa kd vc?” recebeu “a gíria não me assusta”', 'o que chega à mesa é pobre', 'afazer'),
-  ('a nota errada: ela anota como dita a 1ª das respostas sorteadas, não a que saiu, e a reclamação pode tirar a errada', 'aprende.pronta', 'afazer'),
-  ('os alarmes falsos de “estranho”: 262 enganos em 275, porque ela só conhece 5 fontes', 'visto em 19/12', 'afazer'),
-  ('a regra só vai ao motor: nunca corrige uma resposta da própria memória', 'aprende.para_o_cerebro', 'afazer'),
-  ('a regra é escolhida por palavra em comum: só 6 por pergunta, e há repetidas entre os livros', 'aprende._escolhe', 'afazer')]),
  'sabe': ('▤ O QUE ELA SABE — os números de 24/12', OURO, [
   ('10.197 situações de conversa: 5.076 em português, 5.113 em espanhol e 8 das duas', 'aprendizado/assuntos', 'feito'),
   ('129.538 jeitos de dizer e 105.190 respostas prontas, para nunca dizer sempre a mesma', 'aprendizado/licoes', 'feito'),
@@ -592,10 +532,6 @@ DENTRO = {
   ('MONTAR A FRASE · 11 aulas · cerca de 80: a mais fraca', 'base/montar-frase', 'melhorar'),
   ('NOVAS EM 24/12: ATENDIMENTO, CONTAS DA LOJA e FRASE ELABORADA · 4 aulas cada', 'base/atendimento · contas · frase-elaborada', 'feito'),
   ('VONTADE e TEMPO LIVRE: têm aula, não têm prova', 'base/vontade · base/tempo-livre', 'feito')]),
- 'custo': ('◈ QUANTO ELA GASTA', OURO, [
-  ('de 127 respostas dela desde 20/12, 93 saíram sem motor: 88 da memória e 5 de ferramentas', 'central/memoria/stella.jsonl', 'feito'),
-  ('GRÁTIS: a memória, o Intelecto, a escola e o tempo livre. É só a luz do PC', 'cerebro/intelecto', 'feito'),
-  ('GASTA só o que ela não sabe', 'toque: quem pensa e quem paga', 'feito', 'motores')]),
 }
 
 
@@ -634,9 +570,12 @@ DENTRO.update({
 })
 
 
-# O QUE AINDA FALTA: ninguém escreve aqui. Sai dos passos 'afazer' e 'proposto' de cada caixa; feito lá, some daqui
+# O QUE AINDA FALTA: ninguém escreve aqui. Sai dos passos 'afazer' e 'proposto' de cada caixa e das peças tracejadas ou vermelhas de cada fluxograma; feito lá, some daqui
 def _falta():
     P = []
+    for k, q in quadros.QUADROS.items():
+        l = ['· ' + p[3] + (': ' + ' '.join(p[4]) if p[4] else '') for p in q['pecas'].values() if (p[6].get('falta') or p[2] == quadro.VERMELHO) and not (k == 'unico' and p[5])]   # no circuito, a peça que abre outra é contada lá
+        if l: P.append(([re.sub(r'^[^\wÀ-ú]+', '', q['titulo']).split(' · ')[0]] + l, 'toque para abrir', 'afazer', k))
     for k, (tit, cor, passos) in DENTRO.items():
         l = [('· ' + (t if isinstance(t, str) else t[0]) + (' (em esboço)' if e == 'proposto' else '')) for t, _, e, *_a in passos if e in ('afazer', 'proposto')]
         if l: P.append(([re.sub(r'^[^\wÀ-ú]+', '', tit).split(' — ')[0]] + l, 'toque para abrir', 'afazer', k))
