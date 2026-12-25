@@ -1,0 +1,362 @@
+{
+ "_sobre": "Escrito pelo professor em 25/12/2026, a pedido do dono, com as próprias palavras. O texto bíblico é o da Bíblia Livre (BLIVRE, © Diego Santos, Mario Sérgio e Marco Teles, licença Creative Commons Atribuição 3.0 Brasil; os erros de digitação que corrigimos estão em robos/elia/biblia/LEIA.md), conferido palavra por palavra.",
+ "aula": "quem é quem no Novo Testamento",
+ "livro": "QUEM É QUEM NO NOVO TESTAMENTO\n- MARIA: mãe de Jesus; disse ao anjo: \"cumpra-se em mim conforme a tua palavra\". Guardava tudo no coração.\n- JOSÉ: marido de Maria; carpinteiro; avisado em sonhos.\n- ISABEL: parente de Maria; mãe de João Batista, já idosa.\n- ZACARIAS: sacerdote; ficou mudo até João Batista nascer.\n- JOÃO BATISTA: preparou o caminho; batizava no Jordão; morto por Herodes. Comia gafanhotos e mel; a cabeça dele foi pedida numa bandeja.\n- HERODES, O GRANDE: o rei que mandou matar os meninos de Belém.\n- SIMEÃO: o velho que esperava o Messias e o segurou no colo.\n- PEDRO: pescador; andou sobre a água; negou Jesus três vezes e foi perdoado; falou em Pentecostes.\n- ANDRÉ: irmão de Pedro; levou o irmão até Jesus.\n- JOÃO: irmão de Tiago; o discípulo \"a quem Jesus amava\", pela tradição; recebeu Maria em casa.\n- MATEUS: cobrador de impostos que largou tudo.\n- TOMÉ: só creria se visse e tocasse; depois disse: \"Senhor meu e Deus meu\".\n- FILIPE: explicou Isaías ao homem da Etiópia na carruagem (este é o Filipe de Atos, um dos sete).\n- JUDAS ISCARIOTES: o discípulo que entregou Jesus por trinta moedas.\n- MARIA MADALENA: seguia Jesus; a primeira a vê-lo ressuscitado, em João. Pensou que era o jardineiro.\n- MARTA: a irmã que servia e se preocupava.\n- MARIA DE BETÂNIA: sentou-se aos pés de Jesus para ouvir; derramou perfume.\n- LÁZARO: irmão de Marta e Maria; Jesus o chamou para fora do sepulcro.\n- ZAQUEU: chefe dos cobradores, baixinho; subiu na árvore; devolveu quatro vezes mais.\n- NICODEMOS: fariseu que procurou Jesus de noite; ouviu que é preciso nascer de novo.\n- BARTIMEU: cego de Jericó que gritou e foi curado.\n- PILATOS: governador romano; lavou as mãos e mandou crucificar.\n- CAIFÁS: o sumo sacerdote que julgou Jesus.\n- BARRABÁS: o preso solto no lugar de Jesus.\n- SIMÃO DE CIRENE: obrigado a carregar a cruz.\n- JOSÉ DE ARIMATEIA: homem rico que deu o próprio sepulcro.\n- ESTÊVÃO: o primeiro a morrer por crer em Jesus; perdoou quem o matava.\n- PAULO: antes perseguia os cristãos; viu Jesus no caminho de Damasco; levou a notícia aos outros povos e escreveu treze cartas.\n- ANANIAS: o discípulo de Damasco que orou por Saulo, com medo, mas foi.\n- BARNABÉ: o nome quer dizer filho da consolação; acreditou em Paulo quando ninguém acreditava.\n- SILAS: companheiro de Paulo; cantou com ele na prisão.\n- TIMÓTEO: jovem companheiro de Paulo; filho de Eunice e neto de Loide.\n- LUCAS: médico; escreveu um evangelho e Atos.\n- LÍDIA: vendia púrpura em Filipos; abriu a casa para Paulo.\n- PRISCILA E ÁQUILA: casal que fazia tendas com Paulo e ensinou Apolo.\n- CORNÉLIO: oficial romano; o primeiro de fora a receber o Espírito com a sua casa.\n- ONÉSIMO: escravo que fugiu; Paulo pediu que fosse recebido como irmão.\nCOMO NÃO ERRAR: há várias Marias (a mãe de Jesus, a Madalena, a de Betânia), vários Simões, dois Tiagos entre os doze e mais de um Judas e de um João. Olhe o que a pessoa fez.",
+ "pedido": "Quem é esta pessoa do Novo Testamento?\nEm \"pista\": o que no livro diz isso, bem curto.\nEm \"quem\": escreva a resposta, igual está no livro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "quem",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "quem": {
+    "type": "string",
+    "enum": [
+     "Maria",
+     "José",
+     "Isabel",
+     "Zacarias",
+     "João Batista",
+     "Herodes, o Grande",
+     "Simeão",
+     "Pedro",
+     "André",
+     "João",
+     "Mateus",
+     "Tomé",
+     "Filipe",
+     "Judas Iscariotes",
+     "Maria Madalena",
+     "Marta",
+     "Maria de Betânia",
+     "Lázaro",
+     "Zaqueu",
+     "Nicodemos",
+     "Bartimeu",
+     "Pilatos",
+     "Caifás",
+     "Barrabás",
+     "Simão de Cirene",
+     "José de Arimateia",
+     "Estêvão",
+     "Paulo",
+     "Ananias",
+     "Barnabé",
+     "Silas",
+     "Timóteo",
+     "Lucas",
+     "Lídia",
+     "Priscila e Áquila",
+     "Cornélio",
+     "Onésimo"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Que discípulo foi orar por Saulo, mesmo com medo dele?",
+   "gabarito": {
+    "quem": "Ananias"
+   }
+  },
+  {
+   "frase": "Que casal fazia tendas junto com Paulo?",
+   "gabarito": {
+    "quem": "Priscila e Áquila"
+   }
+  },
+  {
+   "frase": "Que rei mandou matar os meninos de Belém?",
+   "gabarito": {
+    "quem": "Herodes, o Grande"
+   }
+  },
+  {
+   "frase": "Que irmã reclamou que estava servindo sozinha?",
+   "gabarito": {
+    "quem": "Marta"
+   }
+  },
+  {
+   "frase": "Quem foi avisado em sonho para fugir com a criança?",
+   "gabarito": {
+    "quem": "José"
+   }
+  },
+  {
+   "frase": "Quem falou à multidão no dia de Pentecostes?",
+   "gabarito": {
+    "quem": "Pedro"
+   }
+  },
+  {
+   "frase": "Quem comia gafanhotos e mel silvestre?",
+   "gabarito": {
+    "quem": "João Batista"
+   }
+  },
+  {
+   "frase": "Quem teve a cabeça pedida numa bandeja?",
+   "gabarito": {
+    "quem": "João Batista"
+   }
+  },
+  {
+   "frase": "Quem entregou Jesus com um beijo?",
+   "gabarito": {
+    "quem": "Judas Iscariotes"
+   }
+  },
+  {
+   "frase": "Quem foi falar com Jesus de noite?",
+   "gabarito": {
+    "quem": "Nicodemos"
+   }
+  },
+  {
+   "frase": "Quem perseguia os cristãos e virou apóstolo?",
+   "gabarito": {
+    "quem": "Paulo"
+   }
+  },
+  {
+   "frase": "Quem ficou mudo até o filho nascer?",
+   "gabarito": {
+    "quem": "Zacarias"
+   }
+  },
+  {
+   "frase": "Que cobrador de impostos largou a mesa e seguiu Jesus?",
+   "gabarito": {
+    "quem": "Mateus"
+   }
+  },
+  {
+   "frase": "Quem só acreditaria se visse as marcas dos pregos?",
+   "gabarito": {
+    "quem": "Tomé"
+   }
+  },
+  {
+   "frase": "Quem ficou três dias cego em Damasco?",
+   "gabarito": {
+    "quem": "Paulo"
+   }
+  },
+  {
+   "frase": "Quem pediu o corpo de Jesus e o pôs no seu sepulcro novo?",
+   "gabarito": {
+    "quem": "José de Arimateia"
+   }
+  },
+  {
+   "frase": "Quem fugiu do seu senhor e voltou com uma carta de Paulo?",
+   "gabarito": {
+    "quem": "Onésimo"
+   }
+  },
+  {
+   "frase": "Quem confundiu Jesus com o jardineiro?",
+   "gabarito": {
+    "quem": "Maria Madalena"
+   }
+  },
+  {
+   "frase": "Quem levou o irmão Simão até Jesus?",
+   "gabarito": {
+    "quem": "André"
+   }
+  },
+  {
+   "frase": "Quem recebeu trinta moedas de prata e depois as devolveu?",
+   "gabarito": {
+    "quem": "Judas Iscariotes"
+   }
+  },
+  {
+   "frase": "A quem Jesus disse que é preciso nascer de novo?",
+   "gabarito": {
+    "quem": "Nicodemos"
+   }
+  },
+  {
+   "frase": "Quem guardava todas aquelas coisas no coração?",
+   "gabarito": {
+    "quem": "Maria"
+   }
+  },
+  {
+   "frase": "Que sumo sacerdote rasgou as roupas no julgamento de Jesus?",
+   "gabarito": {
+    "quem": "Caifás"
+   }
+  },
+  {
+   "frase": "Quem batizou Jesus?",
+   "gabarito": {
+    "quem": "João Batista"
+   }
+  },
+  {
+   "frase": "Quem saiu do sepulcro depois de quatro dias?",
+   "gabarito": {
+    "quem": "Lázaro"
+   }
+  },
+  {
+   "frase": "Quem subiu numa árvore porque era baixo?",
+   "gabarito": {
+    "quem": "Zaqueu"
+   }
+  },
+  {
+   "frase": "Quem sentiu o bebê pular no ventre ao ouvir Maria?",
+   "gabarito": {
+    "quem": "Isabel"
+   }
+  },
+  {
+   "frase": "Quem era o carpinteiro que criou Jesus?",
+   "gabarito": {
+    "quem": "José"
+   }
+  },
+  {
+   "frase": "Que médico escreveu dois livros do Novo Testamento?",
+   "gabarito": {
+    "quem": "Lucas"
+   }
+  },
+  {
+   "frase": "Que jovem companheiro de Paulo aprendeu a fé com a mãe e a avó?",
+   "gabarito": {
+    "quem": "Timóteo"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Que cego gritou na beira da estrada até ser ouvido?",
+   "gabarito": {
+    "quem": "Bartimeu"
+   }
+  },
+  {
+   "frase": "Quem se sentou aos pés de Jesus para ouvir enquanto a irmã trabalhava?",
+   "gabarito": {
+    "quem": "Maria de Betânia"
+   }
+  },
+  {
+   "frase": "Quem foi o primeiro a morrer por causa da fé em Jesus?",
+   "gabarito": {
+    "quem": "Estêvão"
+   }
+  },
+  {
+   "frase": "Quem recebeu do anjo a notícia de que seria mãe de Jesus?",
+   "gabarito": {
+    "quem": "Maria"
+   }
+  },
+  {
+   "frase": "Quem, pela tradição, é o discípulo \"a quem Jesus amava\"?",
+   "gabarito": {
+    "quem": "João"
+   }
+  },
+  {
+   "frase": "Quem foi obrigado a ajudar a carregar a cruz?",
+   "gabarito": {
+    "quem": "Simão de Cirene"
+   }
+  },
+  {
+   "frase": "Quem escreveu treze cartas do Novo Testamento?",
+   "gabarito": {
+    "quem": "Paulo"
+   }
+  },
+  {
+   "frase": "Quem negou Jesus três vezes antes de o galo cantar?",
+   "gabarito": {
+    "quem": "Pedro"
+   }
+  },
+  {
+   "frase": "Que preso foi solto no lugar de Jesus?",
+   "gabarito": {
+    "quem": "Barrabás"
+   }
+  },
+  {
+   "frase": "Quem cantava hinos com Paulo na prisão de Filipos?",
+   "gabarito": {
+    "quem": "Silas"
+   }
+  },
+  {
+   "frase": "Que pescador se chamava Simão antes?",
+   "gabarito": {
+    "quem": "Pedro"
+   }
+  },
+  {
+   "frase": "Quem lavou as mãos diante da multidão?",
+   "gabarito": {
+    "quem": "Pilatos"
+   }
+  },
+  {
+   "frase": "Quem subiu na carruagem do etíope para explicar Isaías?",
+   "gabarito": {
+    "quem": "Filipe"
+   }
+  },
+  {
+   "frase": "Quem apresentou Paulo aos apóstolos quando todos tinham medo dele?",
+   "gabarito": {
+    "quem": "Barnabé"
+   }
+  },
+  {
+   "frase": "Que oficial romano mandou chamar Pedro depois de ver um anjo?",
+   "gabarito": {
+    "quem": "Cornélio"
+   }
+  },
+  {
+   "frase": "Que vendedora de tecidos caros abriu a casa para os missionários?",
+   "gabarito": {
+    "quem": "Lídia"
+   }
+  },
+  {
+   "frase": "Quem prometeu devolver quatro vezes mais?",
+   "gabarito": {
+    "quem": "Zaqueu"
+   }
+  },
+  {
+   "frase": "Que homem idoso segurou o menino no templo e disse que já podia partir em paz?",
+   "gabarito": {
+    "quem": "Simeão"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 514,
+ "_materia": "Conhecer a Bíblia\n18\n"
+}
