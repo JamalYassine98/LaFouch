@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a prova de ouvir: número e palavra valem igual, e a frase em inglês sai (aprovado 25/12 00:38) | work/stella/escola/voz/estuda_voz.py |
 
 ## Fila
 
