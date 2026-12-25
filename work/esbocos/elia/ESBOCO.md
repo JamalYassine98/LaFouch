@@ -1,6 +1,7 @@
 # A ELIA — a professora da Bíblia (APROVADO pelo dono 25/12/2026 05:11)
 
 Só do dono. As telas: `1-a-pagina-da-elia.jpg` (Hoje × a página dela) e `2-ela-le-e-explica.jpg` (ela explica por partes · ela pergunta, e conversam).
+Depois da aprovação, a pedido do dono (25/12 14:46), `3-ela-procura-e-nao-inventa.jpg`: a busca e a trava do versículo vistas no celular, dentro da conversa (exemplo; espera o dono).
 A mudança montável: `mudanca.patch` (sobre a v793) + `elia-169.jpg` (o retrato aprovado, 16:9 → `www/img/stella/`). O plano de tudo: `PLANO.md`.
 
 ## O que foi aprovado
