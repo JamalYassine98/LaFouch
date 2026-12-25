@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a voz e o ouvido como matérias da escola da Stella + esboço dela escutando | work/stella/escola |
 
 ## Fila
 
