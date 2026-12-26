@@ -226,7 +226,13 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
     import livre, tempfile, shutil; CX_ = tempfile.mkdtemp(); shutil.copy(livre._arq(casa.pc_central()), livre._arq(CX_))   # o caderno desta prova é uma cópia: o dela não muda
     def _escreve(CX, x, log=print):
         with _open(livre._arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(x, ensure_ascii=False) + '\n')
-    livre._escreve = _escreve
+    livre._escreve = _escreve; QUIS_, quer_ = [], maior.quer
+    def _quer(*a, **k):
+        g = quer_(*a, **k)
+        if not k.get('conversa'): QUIS_.append(g)
+        return g
+    maior.quer = _quer; livre.chama = lambda *a, **k: None; livre._estuda = lambda *a, **k: None   # aqui nada vai ao chat, e a aula não abre: só se vê que ela quis
+    import dono; dono.ultima = lambda CX: (len([f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos]) + len(QUIS_) // 8, 'prova')   # ela para se ele fala (um pedido novo), ou depois de oito vontades
     def _decide(r, fr, o):
         """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura só ouviu; aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
         que veio; a que FAZ não roda aqui, só se diz qual é"""
@@ -262,7 +268,8 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         except Exception as e: o['erro'] = traceback.format_exc()[-900:]
         o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
         if d.get('ela_decide') and o.get('fala'):   # respondeu; agora, sem ele esperar, ela escolhe o que quer fazer (n.depois.json)
-            try: q_, p_ = livre.depois(o['entendeu'] or '', o['fala'], CX_, print, maior); x_ = {'quis': q_, 'pagina': p_}
+            QUIS_.clear()
+            try: x_ = {'fim': livre.vive(CX_, print, maior, (o['entendeu'] or '', o['fala'])), 'fez': list(QUIS_), 'paginas': livre.paginas(CX_)[-len(QUIS_) or None:]}
             except Exception: x_ = {'erro': traceback.format_exc()[-900:]}
             json.dump(x_, _open(s_[:-9] + '.depois.json', 'w', encoding='utf-8'), ensure_ascii=False)
     os.remove(os.path.join(P_, 'pronta')); shutil.rmtree(CX_, True); print('fechou', flush=True)
