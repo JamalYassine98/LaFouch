@@ -68,3 +68,4 @@ Dono, 25/12, 20:29: "o que eu preciso fazer, para ela não depender quase nunca 
 
 ## A EXPERIÊNCIA DE 26/12 à tarde (nada disto vale na conversa)
 novo/ = o Intelecto sem as ordens que se contradizem (a situação 07, a montagem 13 e o código que as segue). `prova.py varias "hoje caminho 2026-12-23 40" "caminho 2026-12-23 40"` põe as mesmas falas nos dois.
+Medidas, 26/12 17:08–17:27 (40 falas · 29 perguntas da prova de falar): hoje fala 4, sobe 30, faz 6 · prova 22. 1ª versão: fala 21, sobe 13, faz 6 · prova 18: NÃO passou (o cartão continuou na mesa e ela o copiou; a parte dos fatos foi reescrita demais). 2ª versão: conversa sem cartão na mesa, "penso" antes da fala, a parte dos fatos quase como era.
