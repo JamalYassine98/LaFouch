@@ -279,7 +279,8 @@ def vive(CX=None, log=print, I=None, conversa=None):
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         a = aberto(P); ainda = '"%s" (pedi ao senhor em %s/%s, e ele %s)' % (a['tinta'], a['em'][8:10], a['em'][5:7], 'respondeu: ainda não' if a.get('resposta') else 'ainda não respondeu') if a else ''   # o desejo que fica: ela o lê antes de cada escolha
-        dá = {k: f(P) if f and not (k == 'riscar' and a in feito) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
+        espera = any(p['escolha'] == 'falar' and time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')) > t0 for p in P[-30:])   # disse uma coisa ao senhor, e ele ainda não falou: espera, como quando pergunta (sem isso ela repetia, 26/12)
+        dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
         pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
         if A: pode['estudar'] += '. As aulas: ' + ' · '.join('%s (na prova errei %d de %d)' % (t, x['erros'], x['total']) for t, x in A.items())
         q = I.quer(ficha, ficou(P), diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A), ainda); e = q.get('escolha')

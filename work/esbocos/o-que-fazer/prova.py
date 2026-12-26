@@ -232,7 +232,7 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         if not k.get('conversa'): QUIS_.append(g)
         return g
     maior.quer = _quer; livre.chama = lambda *a, **k: None; livre._estuda = lambda *a, **k: None   # aqui nada vai ao chat, e a aula não abre: só se vê que ela quis
-    import dono; dono.ultima = lambda CX: (len([f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos]) + len(QUIS_) // 8, 'prova')   # ela para se ele fala (um pedido novo), ou depois de oito vontades
+    import dono; dono.ultima = lambda CX: (parado if not [f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos] and len(QUIS_) < 8 else time.time(), 'prova')   # a hora da última fala dele; ela para se chega outra, ou depois de oito vontades
     def _decide(r, fr, o):
         """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura só ouviu; aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
         que veio; a que FAZ não roda aqui, só se diz qual é"""
