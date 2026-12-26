@@ -162,6 +162,11 @@ elif args[:1] == ['perto']:   # perto DESDE: das falas de verdade dele que saír
                 print(nome, so, ' · '.join('%.2f: tira %d que não serviam e %d que serviam' % (c, sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'W'), sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'R')) for c in (.6, .65, .7, .72, .75, .78, .8)))
         print('sem o saber: %d não serviam, %d serviam · copiadas: %d não serviam, %d serviam' % tuple(sum(1 for y in X_ if not y[4] and y[5] == r and (y[3] >= .5 or not c)) for c in (0, 1) for r in 'WR'))
         for y, x in zip(X_, S): print('%s %.2f → sem o nome %.2f%s | %s' % (y[5], y[0], y[1], ' SABER' if y[4] else ' copia' if y[3] >= .5 else '', x[6][:70].replace('\n', ' ')))
+elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
+    import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
+    for fr in args[1:]:
+        if fr.startswith('robo='): continue
+        t = time.time(); L_ = b.lembrancas(r_, fr, 4); print('\n"%s" · %.2f s' % (fr, time.time() - t)); [print('   %.2f %s | %s → %s' % (s, d, p[:130], q[:170])) for s, d, p, q in L_]
 elif args[:1] == ['distancia']:   # distancia "R|a frase|a situação" …: quão perto a frase está das perguntas dessa ficha (bibliotecaria.parecida: o centro), e do jeito mais próximo — R = a resposta servia, W = não
     import aprende, bibliotecaria as b, numpy as np; L = b.ligado(); m_ = L['m']; A = aprende._mapa_fichas()['A']; X_ = []
     for r, fr, sit in (x.split('|') for x in args[1:]):

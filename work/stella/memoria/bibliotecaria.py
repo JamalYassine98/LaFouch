@@ -365,6 +365,18 @@ def fio(robo, frase=None, aula=None):
     except Exception: return ()
 
 
+def lembrancas(robo, frase, n=2):
+    """AS LEMBRANÇAS VÊM JUNTO (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que esta fala faz lembrar, pelo sentido, no leitor que ela já tem ligado
+    → [(quão perto, o dia, a fala dele, a resposta)], a mais perto primeiro. Só o caderno do próprio robô, e o que já saiu do fio. O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
+    import conversa, numpy as np
+    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta')][:-FIO // 2] if L else []
+    if not C: return []
+    V = _VIVO.setdefault('lembrancas', {}); diz = lambda c: cl('%s. %s' % (' '.join(c['pedido'].split())[:400], ' '.join(c['resposta'].split())[:400])); novas = [c for c in C if (robo, c['em']) not in V]
+    for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e
+    s = np.stack([V[robo, c['em']] for c in C]) @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
+    return [(float(s[i]), '%s/%s' % (C[i]['em'][8:10], C[i]['em'][5:7]), ' '.join(C[i]['pedido'].split())[:400], ' '.join(C[i]['resposta'].split())[:600]) for i in np.argsort(-s)[:n]]
+
+
 def _plano_do_assunto(assunto):
     """O CARTÃO DO PLANO NO FIO (o ponto 2, itens 3 e 4 — aprovado pelo dono 21/12 17:48, work/esbocos/planos-fio): o plano ABERTO cujo
     assunto é o da fala (o que o Intelecto leu) → (('o plano', o cartão dele),) ou (). O plano fechado (implementada, publicada, recusada,
