@@ -382,7 +382,15 @@ def _trecho(r, lg='pt'):   # os versículos de um endereço como a fonte o escre
     l, c, d, a = re.fullmatch(r'(.+) (\d+):(\d+)(?:-(\d+))?', r).groups(); V = _livro(lg)[l].get(int(c), {}); return [(_r(l, int(c), v), V.get(v) or '') for v in range(int(d), int(a or d) + 1)]
 
 
-@functools.lru_cache(maxsize=1)
+def _da_pasta(n=1):
+    """guarda o que a função fez enquanto as aulas da pasta são as mesmas: a aula nova (ou escrita de novo) vale na hora, sem a ponte recomeçar"""
+    def guardada(f):
+        g = functools.lru_cache(n)(lambda _, *a, **k: f(*a, **k))
+        return functools.wraps(f)(lambda *a, **k: g(tuple((x, os.path.getmtime(x)) for x in sorted(glob.glob(casa.robo('elia', 'aulas', '*.json')))), *a, **k))
+    return guardada
+
+
+@_da_pasta()
 def _aulas():
     """TODAS AS AULAS (robos/elia/aulas/<livro>.json), lidas uma vez → {o nome da aula: ela}, {o versículo: a parte da aula que o explica}"""
     A, V = {}, {}
@@ -394,7 +402,7 @@ def _aulas():
     return A, V
 
 
-@functools.lru_cache(maxsize=1)
+@_da_pasta()
 def _historias():
     """todas as aulas num índice, para achar a que conta o que ele pergunta (o título pesa 4, o nome de cada parte 3, a explicação e as dúvidas 2, os versículos 1) → (o índice, as palavras de cada
     aula contadas, quantas são)"""
@@ -409,7 +417,7 @@ _CONTANDO = set('dono pergunta perguntou pede parte contexto entender parabola a
 def _limpo(t): return ' '.join(w for w in _tudo(t) if w not in _CONTANDO)
 
 
-@functools.lru_cache(maxsize=256)
+@_da_pasta(256)
 def conta(assunto, passagem=None, este=None, n=2):
     """QUE AULA CONTA ISSO ("o que Jesus respondeu à mãe quando faltou o vinho") → ((a nota, a aula), …), a melhor primeiro. Pesam as palavras raras, a passagem que o Intelecto reconheceu ('João 2'), o
     nome que o povo dá à história e o versículo de que se vinha falando (este). A passagem que ainda não tem aula não vira outra parecida."""
