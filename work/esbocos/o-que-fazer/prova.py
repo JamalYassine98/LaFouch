@@ -91,6 +91,8 @@ if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começ
     if O:
         sys.path.insert(0, casa.central()); import trabalho
         for n, (q, o) in enumerate(O): p = {'id': '%s-1226-00000%d-000' % (q, n + 1), 'papel': q.upper(), 'robo': q, 'fala': o, 'trabalho': True, 'quem': 'chat'}; trabalho._RODANDO[p['id']] = {'p': p, 'P': [p], 'feitos': set(), 't': time.time()}
+        P_ = [x[9:] for x in args if x.startswith('pergunta=')]; args = [x for x in args if not x.startswith('pergunta=')]   # pergunta=… : outra maneira de perguntar (os trabalhos no %s; "campo|depois de qual linha|texto")
+        if P_: c_, d_, x_ = P_[0].split('|', 2); (n_, E_, t_), = trabalho.leitura(); L_ = t_.split('AGORA: ', 1)[1].split('. A fala manda', 1)[0]; trabalho.leitura = lambda: ((c_, E_, x_.replace('%s', L_), d_),)
     for x in args[1:] + ['robo=']:
         if not x.startswith('robo='): L.append(x); continue
         if L:
