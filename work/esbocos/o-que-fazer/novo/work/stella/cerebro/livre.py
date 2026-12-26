@@ -139,13 +139,19 @@ def _conversa():
     return '\n'.join(reversed(L))
 
 
-def guarda(q, entendi='', CX=None, log=print):
-    """O DIÁRIO É DELA (o dono, 26/12): a mesma vontade que ouviu e respondeu (q: intelecto.quer) diz o que quer guardar ('guardo'), e é isso que vai à página, com o que ela entendeu. Não quis guardar nada:
-    não há página. Ninguém lê a conversa de novo no lugar dela. → a página, ou None"""
-    CX = CX or casa.pc_central()
-    if not inteira(q.get('guardo')): return None
-    P = paginas(CX); p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque'), 'lapis': entendi, 'tinta': q['guardo']}
-    _escreve(CX, p, log); log('ela guardou no diário: "%s"' % p['tinta']); return p
+DIARIO = {'escrever no diário': 'escrever no meu diário alguma coisa do que acabou de acontecer', 'descansar': 'descansar, até acontecer algo'}
+
+
+def depois(entendi, fala, CX=None, log=print, I=None):
+    """DEPOIS DE FALAR COM O SENHOR (o dono, 26/12: o diário é dela, se ela quer fazer): a mesma vontade do tempo livre, com o que acabou de acontecer — ela escolhe escrever no diário ou descansar. Só se escolheu, o
+    diário abre (intelecto.caderno), com o que ela entendeu, quis e disse: ninguém lê a conversa de novo. → (o que ela quis, a página ou None)"""
+    CX = CX or casa.pc_central(); P = paginas(CX); ficha = casa.personalidade(casa.STELLA, falar=True)
+    if I is None: import intelecto as I
+    q = I.quer(ficha, ficou(P), 'O senhor falou comigo. ' + entendi, '- falei com ele: "%s"' % fala, DIARIO)
+    if q.get('escolha') != 'escrever no diário': return q, None
+    c = I.caderno(ficha, 'escrever no meu diário', 'O QUE ACONTECEU: %s\nO QUE VOCÊ DISSE A ELE: %s\nO QUE VOCÊ QUIS ESCREVER: %s\nPOR QUÊ: %s' % (entendi, fala, q.get('quero'), q.get('porque')))
+    p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque'), 'lapis': c.get('lapis'), 'tinta': c.get('tinta')}
+    _escreve(CX, p, log); log('ela quis escrever no diário: "%s"' % p['tinta']); return q, p
 
 
 FEZ = {'viver': 'vivi', 'reler': 'vivi', 'anotar': 'vivi', 'desenhar': 'desenhei', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei', 'pedir': 'pedi', 'riscar': 'risquei'}

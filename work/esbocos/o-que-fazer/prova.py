@@ -235,7 +235,6 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             pode = {'falar': 'dizer alguma coisa a ele', **{n: x[0] for n, x in T_.items() if n not in [y[0] for y in fez]}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
             g = maior.quer(casa.personalidade(r, falar=True), F_, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % y for y in fez), pode, conversa=maior.a_conversa(fr, tuple(map(tuple, C[-b.FIO:])), 'dono'), entendi=intelecto.entendeu(fr) or '')
             e = g['escolha']; passos.append(g); o.update(passos=passos, disse=e, com=e); G.update(penso='%s · %s · %s' % (g.get('importa'), g.get('quero'), g.get('porque')))
-            if e in ('falar', 'pedir ajuda') or not ferramentas.so_consulta(e, r): o['pagina'] = livre.guarda(g, intelecto.entendeu(fr) or '', CX_)   # o diário é dela: só se ela quis
             if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
             if e == 'pedir ajuda': return 'SOBE', ''
             if not ferramentas.so_consulta(e, r): return 'FAZ', ''
@@ -262,6 +261,10 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             C.extend([('dono', fr), ('robô', fala or d.get('fala_da_cabeca') or ('Faço agora, senhor.' if fez == 'FAZ' else 'Vou pensar melhor nisso, senhor.'))])
         except Exception as e: o['erro'] = traceback.format_exc()[-900:]
         o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
+        if d.get('ela_decide') and o.get('fala'):   # respondeu; agora, sem ele esperar, ela escolhe o que quer fazer (n.depois.json)
+            try: q_, p_ = livre.depois(o['entendeu'] or '', o['fala'], CX_, print, maior); x_ = {'quis': q_, 'pagina': p_}
+            except Exception: x_ = {'erro': traceback.format_exc()[-900:]}
+            json.dump(x_, _open(s_[:-9] + '.depois.json', 'w', encoding='utf-8'), ensure_ascii=False)
     os.remove(os.path.join(P_, 'pronta')); shutil.rmtree(CX_, True); print('fechou', flush=True)
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
