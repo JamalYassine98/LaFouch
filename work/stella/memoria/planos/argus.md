@@ -880,3 +880,6 @@
 
 ## aprovação por imagem antes e depois
 - [aprovada] decisão (2026-12-26 13:12 · dono) “Rapaz eu to muito feliz que você reparou nos detalhes, aprovado”
+
+## as câmeras não mostram os olhos
+- [aprovada] decisão (2026-12-26 13:26 · dono) “Eu sei que é. Mas não custa nada você me falar o que  esta trabalhando, já que eu não consigo ver as câmeras por que esta BUGADO”

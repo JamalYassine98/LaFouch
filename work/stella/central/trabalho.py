@@ -622,12 +622,15 @@ def passo(pid, olho=''):
 
 def _olhos_do_argus(e):
     """os olhos que o Argus pôs para trabalhar e ainda não terminaram: cada chamada de olho (Agent/Task com o nome dele) sem a resposta
-    no registro do Claude Code → {SESSÃO: o que ele faz}. Só lê o registro (nenhum custo)."""
+    no registro do Claude Code → {SESSÃO: o que ele faz}. Só lê o registro (nenhum custo). Cada linha é lida UMA vez e o que está aberto fica
+    guardado em `e` (26/12, dono "as câmeras estão BUGADAS": a leitura de só o fim do registro perdia a chamada do olho — um olho trabalhando
+    enche megas depois dela, e as câmeras diziam "8 olhos livres")."""
     try:
-        with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max(0, n - 200000)); txt = f.read()
+        with open(e['log'].name, 'rb') as f: f.seek(e.get('lido', 0)); novo = f.read()
     except (OSError, KeyError, AttributeError): return {}
-    abertos = {}
-    for l in txt.splitlines():
+    novo = novo[:novo.rfind(b'\n') + 1]; e['lido'] = e.get('lido', 0) + len(novo)   # a linha pela metade fica para a próxima
+    abertos = e.setdefault('abertos', {})
+    for l in novo.decode('utf-8', 'ignore').splitlines():
         try: x = json.loads(l)
         except ValueError: continue
         m = x.get('message') if isinstance(x, dict) else None
