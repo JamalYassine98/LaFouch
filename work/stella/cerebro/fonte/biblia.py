@@ -7,7 +7,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   O TEXTO      versiculo('Romanos 13:10') → {'r', 't'}, em português ou em espanhol (TRADUCAO) · vizinho(r, 1 | -1) · capitulo(livro, n)
 #   A BUSCA      procura(um pedaço lembrado) → os versículos, o melhor primeiro, mesmo com palavras trocadas · sabe(o assunto) → as linhas das aulas da
 #                Bíblia que falam daquilo (escola/intelecto: o mapa dos capítulos e as outras — lidas de lá, nunca copiadas)
-#   A MESA       LEITURA = o que o Intelecto anota a mais ao ler (de que versículo, em que língua) · FAZ = a situação que ele leu → o que a fonte faz · pecas(…) → o que ela
+#   A MESA       LEITURA = o que o Intelecto anota a mais ao ler (em que língua ele quer os versículos) · FAZ = a situação que ele leu → o que a fonte faz · pecas(…) → o que ela
 #                responde (memoria/bibliotecaria.para_montar). Quem entende é ele; aqui nenhuma palavra adivinha o que o dono quer · mostra(frase,
 #                aula) → o que a fonte tem para uma fala que subiu à cabeça (central/ponte_stella)
 #   A AULA       aula('rm-3-27') → a aula do dono (robos/elia/aulas) aberta na tela dele
@@ -396,13 +396,10 @@ def aula(id_, trecho='', ditas=()):
 def pergunta_no_ar(a): return bool(a and a.get('id') and not a.get('respondida'))
 
 
-# O QUE O INTELECTO ANOTA A MAIS QUANDO QUEM RESPONDE É A ELIA (dono 25/12 20:43, a raiz): de que versículo ele fala e em que língua o quer, lidos com a conversa inteira,
-# na mesma leitura que acha a situação. Quem faz (pecas) só cumpre: nenhuma palavra dele é procurada para adivinhar isso outra vez
-LEITURA = (('versiculo', ('nenhum', 'o que ele diz agora', 'o último que apareceu', 'o que vem depois', 'o que vem antes', 'outro', 'o de hoje'),
-            'de que versículo da Bíblia ele fala nesta fala. "o que ele diz agora": deu o endereço (João 3:16) ou palavras do texto · "o último que apareceu": o que ela acabou de mostrar (isso, esse, de novo, explica) · '
-            '"o que vem depois" · "o que vem antes" · "outro": quer outro versículo, mais um, no lugar do que apareceu (também "outro, por favor") · "o de hoje": o da aula de hoje · "nenhum": a fala não é sobre um versículo.'),
-           ('lingua_dos_versiculos', ('não falou disso', 'espanhol', 'português'),
-            'em que língua ele quer os versículos. "espanhol": pediu em espanhol, ou reclamou que veio em português · "português": pediu para voltar, ou reclamou que veio em espanhol · "não falou disso": o resto, também quando só fala nessa língua.'))
+# O QUE O INTELECTO ANOTA A MAIS QUANDO QUEM RESPONDE É A ELIA (dono 25/12 20:43, a raiz), lido com a conversa inteira, na mesma leitura que acha a situação: em que língua
+# ele quer os versículos. Nenhuma palavra dele é procurada para adivinhar isso outra vez
+LEITURA = (('lingua_dos_versiculos', ('não falou disso', 'espanhol', 'português'),
+            'em que língua ele quer os versículos. "espanhol": pediu em espanhol, ou reclamou que veio em português · "português": pediu para voltar, ou reclamou que veio em espanhol · "não falou disso": o resto, também quando só fala nessa língua.'),)
 
 
 def situacoes(a):
@@ -450,7 +447,7 @@ _OFERTA = re.compile(r'\s*Quer [^.?!]*\?$')   # "Quer ver o que vem depois?", no
 _LINGUA = {'espanhol': 'es', 'português': 'pt'}
 _PRONTO = {('es', 'pt'): 'Pronto, senhor. Os versículos agora saem em espanhol, na Reina-Valera de 1909. Para voltar ao português, é só me pedir.', ('pt', 'pt'): 'Pronto, senhor. Os versículos saem em português, na Bíblia Livre.',
            ('es', 'es'): 'Listo, señor. Los versículos ahora salen en español, en la Reina-Valera de 1909. Para volver al portugués, basta con pedírmelo.', ('pt', 'es'): 'Listo, señor. Los versículos salen en portugués, en la Bíblia Livre.'}
-Pedido = collections.namedtuple('Pedido', 'frase fio aula versiculo entendeu E vem lg')   # o que ele disse · a conversa até aqui · a aula aberta · o que o Intelecto anotou do versículo e entendeu da fala · os endereços de que se fala ('depois de João 3:16') · a língua dele
+Pedido = collections.namedtuple('Pedido', 'frase fio aula entendeu E este lg')   # o que ele disse · a conversa até aqui · a aula aberta · o que o Intelecto entendeu · os endereços ditos na fala · o versículo de que se vinha falando · a língua dele
 
 
 def pecas(frase, fio=(), a=None, f=None, anotou=None, entendeu=''):
@@ -458,18 +455,19 @@ def pecas(frase, fio=(), a=None, f=None, anotou=None, entendeu=''):
     explicação que ninguém escreveu, um texto que a busca não achou, a resposta dele à aula com as palavras dele): sobe a quem pensa. frase = a fala dele · fio = a
     conversa até aqui · a = a aula aberta · f = a situação que o Intelecto leu (da memória, ou da aula: situacoes) ou None · anotou = o que ele anotou (LEITURA) ·
     entendeu = o que ele escreveu que entendeu."""
-    anotou = anotou or {}; no_ar = pergunta_no_ar(a); q = (f or {}).get('da_aula') or ('ajuda' if no_ar and (f or {}).get('categoria') == 'nao entendi' else None); lg = lingua_de(frase, *_dele(fio)); E, vem = de_qual(frase, fio, a, anotou, entendeu)
-    c = Pedido(frase, fio, a, anotou.get('versiculo'), entendeu, E, vem, lg); faz = FAZ.get((f or {}).get('situacao')); l = _LINGUA.get(anotou.get('lingua_dos_versiculos'))
+    no_ar = pergunta_no_ar(a); q = (f or {}).get('da_aula') or ('ajuda' if no_ar and (f or {}).get('categoria') == 'nao entendi' else None)
+    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); c = Pedido(frase, fio, a, entendeu, E, este, lg)
+    faz = FAZ.get((f or {}).get('situacao')); l = _LINGUA.get((anotou or {}).get('lingua_dos_versiculos'))
     if no_ar and q in ('resposta', None) and _acertou(a, frase): return _resposta_da_aula(a)
     if no_ar and q == 'resposta': return None   # ele respondeu com as palavras dele: quem pensa as lê, com a aula na mesa (mostra), e acolhe o que ele disse — certo, curto ou errado
-    if l and not enderecos(frase) and faz not in (_para_a_hora, _achar):   # só a língua: ela diz que trocou, e o versículo de que se fala vem na outra
-        return Mesa('a língua dos versículos', [' '.join([_PRONTO[l, lg]] + [marca(r) for r in ([e['r'] for e in E if e['de'] and not e['porque']] or _ditos(fio))[-1:]]) + ' BIBLIA{%s}' % l], [], True)
-    if faz or c.vem or c.versiculo == 'outro': m = (faz or _mostrar)(c)   # (o que vem depois, o de antes, outro: é um pedido, seja qual for a ficha parecida)
+    if l and not E and faz not in (_para_a_hora, _achar):   # só a língua: ela diz que trocou, e mostra na outra o último versículo da conversa
+        return Mesa('a língua dos versículos', [' '.join([_PRONTO[l, lg]] + [marca(r) for r in _ditos(fio)[-1:]]) + ' BIBLIA{%s}' % l], [], True)
+    if faz: m = faz(c)
     elif q == 'ajuda': m = _resposta_da_aula(a, ajuda=True); no_ar = False
     elif q == 'esperada': x = f['mais']; m = Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True)
-    elif q == 'pergunta': m = _explicar(c); m = m if m and m.certa else None   # só o que já está escrito; o resto, quem pensa responde, com a aula na mesa dele
+    elif q == 'pergunta': m = _explicar(c) if E else _palavra(c); m = m if m and m.certa else None   # só o que já está escrito; o resto, quem pensa responde, com a aula na mesa dele
     elif f: m = NADA   # é conversa: as falas são as da ficha
-    else: m = _mostrar(c) if enderecos(frase, (a or {}).get('trecho')) or _outro_livro(frase) else None   # ele não achou a situação, mas o endereço está dito
+    else: m = _mostrar(c) if E or _outro_livro(frase) else None   # ele não achou a situação, mas o endereço está dito
     if not m: return None
     if m.falas and no_ar: m = m._replace(falas=[_OFERTA.sub('', x) + continua(a, m.situacao in (ORAR, EXPLICAR)) for x in m.falas])   # uma pergunta só por fala: a oferta de seguir dá lugar à da aula
     if l and m.certa: m = m._replace(falas=[x + ' BIBLIA{%s}' % l for x in m.falas])
@@ -481,40 +479,42 @@ def _dele(fio): return [t for q, t in reversed(fio) if q in ('dono', 'cliente')]
 def _ditos(fio): return [r for q, t in fio if q == 'robô' for r in marcados(t)]   # os versículos que ela mostrou nesta conversa, na ordem
 
 
-def de_qual(frase, fio=(), a=None, anotou=None, entendeu=''):
-    """DE QUE VERSÍCULO ELE FALA → (os endereços, '' | 'depois de João 3:16' | 'antes de …'). O endereço que está na fala é um dado, e vale primeiro ("o versículo 29" é do trecho
-    aberto, ou do último que ela mostrou); sem ele, o que o Intelecto anotou. O mesmo para a mesa do Intelecto (pecas) e para a cabeça (mostra)"""
-    v = (anotou or {}).get('versiculo'); aberto, hoje = (a or {}).get('trecho'), (a or {}).get('hoje'); mostrado = next(iter(_ditos(fio)[-1:]), None)
-    E = enderecos(frase, aberto or mostrado); este = mostrado or aberto
-    if E: return E, ''
-    if v in ('o que vem depois', 'o que vem antes') and este:
-        r = _segue(este, 1 if v == 'o que vem depois' else -1); return (enderecos(r), '%s de %s' % (v[10:], este)) if r else ([], '')
-    r = (mostrado or hoje) if v == 'o último que apareceu' else hoje if v == 'o de hoje' else None
-    return enderecos(r) if r else enderecos(entendeu, mostrado) if v == 'o que ele diz agora' else [], ''
+def de_qual(frase, fio=(), a=None):
+    """DE QUE VERSÍCULO SE FALA → (os endereços ditos na fala, o versículo de que se vinha falando: o último que ela mostrou, ou o de hoje, na aula aberta). "O versículo 29"
+    é do trecho aberto, ou do último que ela mostrou"""
+    mostrado = next(iter(_ditos(fio)[-1:]), None); return enderecos(frase, (a or {}).get('trecho') or mostrado), mostrado or (a or {}).get('hoje')
 
 
+# O QUE A FONTE FAZ: cada um recebe o Pedido → a Mesa, ou None (não tem: quem pensa)
 def _mostrar(c):
-    """um endereço · o que vem depois, ou antes · de novo · outro no lugar"""
-    if c.vem: return Mesa('mostrar o que vem ' + c.vem, [marca(c.E[0]['r'])], [('o-texto', [diz(c.E[0]['r'], c.lg)])], True)
-    if c.E: return _do_endereco(c.E, c.aula, False, c.lg)
-    if c.versiculo == 'outro': return _para_a_hora(c)
-    if c.versiculo == 'o de hoje': return Mesa('ele quer o versículo de hoje', ['O de hoje está no alto da minha página, senhor: é o da próxima aula.'], [], True)
-    outro = _outro_livro(c.frase)
-    return Mesa('esse versículo não existe', ['Esse não existe: %s.' % outro], [], True) if outro else _achar(c)
+    """um endereço, o que não existe, ou as palavras de um versículo"""
+    E = c.E or enderecos(c.entendeu)
+    if E: return _do_endereco(E, c.aula, False, c.lg)
+    outro = _outro_livro(c.frase); return Mesa('esse versículo não existe', ['Esse não existe: %s.' % outro], [], True) if outro else _achar(c)
 
 
-def _explicar(c): return _do_endereco(c.E, c.aula, True, c.lg) if c.E else _palavra(c)
+def _ao_lado(passo):
+    """o que vem depois (1), ou antes (-1), do que ele disse ou do que se vinha lendo"""
+    def faz(c):
+        r = c.E[0]['r'] if c.E and c.E[0]['de'] and not c.E[0]['porque'] else c.este; v = r and _segue(r, passo)
+        return v and Mesa('mostrar o que vem %s de %s' % ('depois' if passo > 0 else 'antes', r), [marca(v)], [('o-texto', [diz(v, c.lg)])], True)
+    return faz
+
+
+def _de_novo(c): return _do_endereco(c.E or enderecos(c.este), c.aula, False, c.lg) if c.E or c.este else None
+def _de_hoje(c): return Mesa('ele quer o versículo de hoje', [marca(c.aula['hoje']) if (c.aula or {}).get('hoje') else 'O de hoje está no alto da minha página, senhor: é o da próxima aula.'], [], True)
+def _explicar(c): return _do_endereco(c.E or enderecos(c.este), c.aula, True, c.lg) if c.E or c.este else None
 
 
 def _achar(c):
-    """UM PEDAÇO LEMBRADO, mesmo com palavras trocadas: é aquele · são estes, parecidos · é um ditado, e não está na Bíblia · não achou (None: quem pensa)"""
+    """UM PEDAÇO LEMBRADO, mesmo com palavras trocadas: é aquele · são estes, parecidos · é um ditado, e não está na Bíblia"""
     if c.E: return _do_endereco(c.E, c.aula, False, c.lg)
-    d, dd, V = _dito(c.frase), ditado(c.frase), procura(c.frase)
+    d, dd, V = _dito(c.frase), ditado(c.frase), procura(c.frase); w = set(lista(_miolo(c.frase))) - _PEDE
     if dd: return Mesa('essa frase é um ditado, e não está na Bíblia', [('Essa frase não está na Bíblia, senhor. É um ditado. O que está escrito é isto: %s %s' % (marca(dd[0]), dd[1])).strip()], [('o-texto', [diz(dd[0], c.lg)])], True)
-    if V and V[0][0] >= CERTO:
+    if V and V[0][0] >= CERTO and (d or len(w & set(lista(V[0][2]))) >= 0.6 * len(w)):   # ("quem ama perdoa" não é "quem ama a sua vida a perderá": quase todas as palavras têm de estar lá)
         r = V[0][1]; tipo = d and d[1] == r and _versiculos(lingua_de(c.frase)).regua(_miolo(c.frase))[2](V[0][2]) < CERTO and d[2]   # ele o lembra de outra tradução, ou pelo nome da história
         return Mesa('mostrar o versículo que ele lembra', [({'ESTÁ': 'É este, senhor. Na ' + TRADUCAO[c.lg][1] + ' está assim: %s', 'PASSAGEM': 'É aqui, senhor: %s Quer que eu continue?'}.get(tipo) or '%s Quer ver o que vem depois?') % marca(r)], [('o-texto', [diz(r, c.lg)])], True)
-    return Mesa('achar o versículo que ele lembra', ['Acho que é este, senhor: ' + marca(r) for _, r, _ in V], [('o-texto', [diz(r, c.lg) for _, r, _ in V])], False) if V and V[0][0] >= PARECE else None
+    return Mesa('achar o versículo que ele lembra', ['Acho que é este, senhor: ' + marca(r) for _, r, _ in V], [('o-texto', [diz(r, c.lg) for _, r, _ in V])], False) if V and V[0][0] >= PARECE and len(w) > 2 else None
 
 
 def _para_a_hora(c):
@@ -525,15 +525,28 @@ def _para_a_hora(c):
 
 
 def _palavra(c):
-    """uma palavra, uma pessoa, um lugar, um livro: a palavra do dia, na aula aberta, e a linha das aulas da Bíblia que explica a própria palavra perguntada saem como
-    estão ("GRAÇA: um presente que não se merece"); as linhas que só a mencionam vão à montagem"""
-    w = set(lista(c.frase)) - _PEDE - {'dizer', 'aqui', 'nao', 'entendi', 'entendo'}; mesma = lambda p, q: p == q or len(os.path.commonprefix((p, q))) >= max(4, 0.7 * max(len(p), len(q)))   # "interceder" · "intercede"
-    x = next((x for x in (c.aula or {}).get('palavras') or () if w and all(any(mesma(p, q) for q in lista(x[0])) for p in w)), None)
+    """uma palavra, uma pessoa, um lugar: a palavra do dia, na aula aberta, e a linha das aulas da Bíblia que explica a própria palavra perguntada saem como estão
+    ("GRAÇA: um presente que não se merece"); as linhas que só a mencionam vão à montagem. Sem palavra nenhuma ("e o que significa?"), é do versículo que ele fala"""
+    w = set(lista(c.frase)) - _PEDE - {'dizer', 'decir', 'aqui', 'nao', 'entendi', 'entendo'}; mesma = lambda p, q: p == q or len(os.path.commonprefix((p, q))) >= max(4, 0.7 * max(len(p), len(q)))   # "interceder" · "intercede"
+    if not w: return _explicar(c)
+    x = next((x for x in (c.aula or {}).get('palavras') or () if all(any(mesma(p, q) for q in lista(x[0])) for p in w)), None)
     if x: return Mesa('o que quer dizer ' + x[0], ['“%s”, senhor: %s.' % (x[0][:1].upper() + x[0][1:], x[1])], [], True)
-    S = sabe(c.frase); m = S and S[0][0] >= 1.2 and re.match(r'([^\W\d][^:\d]*): (.+)', S[0][2])
-    if m: return Mesa('o que é ' + m.group(1).lower(), ['“%s”, senhor: %s' % (m.group(1).capitalize(), re.sub(r': (?=[A-ZÀ-Ý])', '. ', m.group(2)))], [], True)
-    L = [x for e in c.E if e['cap'] for n, x in _linhas().L if n == _r(e['livro'], e['cap'])] or [x for _, _, x in S]
-    return Mesa('responder a pergunta dele pelas aulas da Bíblia', [trava(x) for x in L], [], False) if L else None
+    S = sabe(c.frase)
+    if S and S[0][0] >= 1.2 and not re.search(r'\d', S[0][1]): return _linha(S[0][2])
+    return Mesa('responder a pergunta dele pelas aulas da Bíblia', [trava(x) for _, _, x in S], [], False) if S else None
+
+
+def _linha(x):
+    """uma linha das aulas da Bíblia, como ela a diz: "GRAÇA: um presente…" → “Graça”, senhor: um presente…"""
+    n, _, t = x.partition(': '); n = n if re.search(r'\d', n) and not n.isupper() else ' '.join(w.capitalize() for w in n.split())
+    return Mesa('o que é ' + n, ['“%s”, senhor: %s' % (n, re.sub(r': (?=[A-ZÀ-Ý])', '. ', t))], [], True)
+
+
+def _do_livro(c):
+    """do que fala um capítulo, ou um livro: a linha dele nas aulas da Bíblia (cada livro e cada um dos 1.189 capítulos tem a sua)"""
+    f = casa.sem_acento(c.frase).lower(); N = [_r(e['livro'], e['cap']) for e in c.E if e['cap'] and not e['porque']] or [
+        e['livro'].upper() for x in _molde()[2]['livro'].finditer(f) for e in enderecos(c.frase[x.start():x.end()] + ' 1')]
+    x = next((x for n in N[:1] for k, x in _linhas().L if k == n), None); return _linha(x) if x else _palavra(c)
 
 
 def _oracao(c):
@@ -541,9 +554,9 @@ def _oracao(c):
     O = casa.da_ficha('elia', 'Orações'); O = [x for x in O if lingua(x) == c.lg] or O; return Mesa(ORAR, random.sample(O, min(3, len(O))), [], False)
 
 
-FAZ = {'biblia-mostrar-um-endereco': _mostrar, 'biblia-mostrar-mais': _mostrar, 'de-novo-por-favor': _mostrar, 'biblia-noutra-lingua': _mostrar, 'biblia-explicar-um-versiculo': _explicar,
-       'biblia-achar-o-que-lembra': _achar, 'biblia-um-versiculo-para-a-hora': _para_a_hora, 'biblia-o-que-quer-dizer-a-palavra': _palavra, 'biblia-quem-foi': _palavra,
-       'biblia-do-que-fala-o-livro': _palavra, 'biblia-pedir-oracao': _oracao}   # a situação que o Intelecto leu → o que a fonte faz
+FAZ = {'biblia-mostrar-um-endereco': _mostrar, 'biblia-o-que-vem-depois': _ao_lado(1), 'biblia-o-que-vem-antes': _ao_lado(-1), 'biblia-mostrar-de-novo': _de_novo, 'biblia-outro-versiculo': _para_a_hora,
+       'biblia-o-de-hoje': _de_hoje, 'biblia-noutra-lingua': _de_novo, 'biblia-explicar-um-versiculo': _explicar, 'biblia-achar-o-que-lembra': _achar, 'biblia-um-versiculo-para-a-hora': _para_a_hora,
+       'biblia-o-que-quer-dizer-a-palavra': _palavra, 'biblia-quem-foi': _palavra, 'biblia-do-que-fala-o-livro': _do_livro, 'biblia-pedir-oracao': _oracao}   # a situação que o Intelecto leu → o que a fonte faz
 
 
 def _do_endereco(E, a, explica, lg):
@@ -702,16 +715,16 @@ def baloes(fala, na_lingua=None):
     return out
 
 
-def mostra(frase, a=None, fio=(), entendeu='', anotou=None):
+def mostra(frase, a=None, fio=()):
     """O QUE A FONTE TEM PARA UMA FALA, escrito para quem vai pensar a resposta: a cabeça o recebe com o pedido dele (central/ponte_stella) e, se precisar de
     mais, roda este programa. O endereço dito vem com o versículo de antes e o de depois; o capítulo, inteiro"""
-    lg = lingua_de(frase, *_dele(fio)); E = de_qual(frase, fio, a, anotou, entendeu)[0]; L = []; um = lambda v: [(v, versiculo(v, lg)['t'])] if v else []; hoje = bool(a and a.get('id'))
+    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); L = []; um = lambda v: [(v, versiculo(v, lg)['t'])] if v else []; hoje = bool(a and a.get('id'))
     if hoje:
         L.append('uma boa resposta à pergunta da aula tem: ' + ' · '.join(a['boa']) if a.get('boa') else 'a pergunta da aula não tem resposta errada: ouça e agradeça')
         if a.get('cuidado'): L.append('o cuidado de hoje (só para você: nunca diga): ' + a['cuidado'])
         if pergunta_no_ar(a): L.append('A PERGUNTA ESTÁ NO AR. O que ele disse foi a resposta, certa, curta ou errada? Comece pelo que ele disse, complete, mostre %s, diga que guardou a resposta no caderno e o que vem amanhã (“%s”). Não foi? Responda, faça a pergunta de novo em palavras mais simples (%s) e termine com PERGUNTA{%s}. Ele não está bem? Só ouça, e termine com a marca.'
                                        % (marca(a['liga']), a['amanha'], a.get('ajuda') or a['pergunta'], a['id']))
-    for e in E:
+    for e in E or (enderecos(este) if _ditos(fio) else []):   # o que ele disse, ou o último que ela mostrou
         if e['porque']: L.append('%s não existe: %s' % (e['r'], e['porque'])); continue
         L += ['%s: %s' % x for x in (um(vizinho(e['r'], -1)) + _trecho(e['r'], lg) + um(vizinho(e['r'], 1)) if e['de'] else capitulo(e['livro'], e['cap']))]
         L += ['do que fala esse capítulo: ' + x for c, x in _linhas().L if c == _r(e['livro'], e['cap'])]

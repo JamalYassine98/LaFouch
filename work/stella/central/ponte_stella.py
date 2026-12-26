@@ -750,7 +750,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         # À ELIA vai o que a fonte dela tem para esta fala (e ela também aprende: quando a pergunta serve para outro dia, a cabeça propõe a ficha — trabalho._pedidos_txt) — o texto, a aula aberta (biblia.mostra) —, no espaço que sobra
         # do pedido (8.000 letras: trabalho.valida)
         if eu in casa.SO_DO_DONO:
-            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_, intelecto.entendeu(texto), intelecto.anotou(texto)) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
+            try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
             except Exception as e: log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
         else:
             f_ = None
