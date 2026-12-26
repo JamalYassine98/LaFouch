@@ -84,7 +84,7 @@
 - **146-busca-pisca-ao-digitar** — PARA DEPOIS (dono 08/12) — corrigir no laboratório, com os bugs do app; falta ainda o ícone do lote (ESBOCO.md)
 - **147-olhos-na-nuvem** — LIGADO 09/12 (GitHub Actions; a chave lida do cofre da casa) — 1ª rodada ok
 - **148-caderno-circulo** — feito (v799)
-- **149-elia-livros** — aprovado — implementando
+- **149-elia-livros** — feito (v799)
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
