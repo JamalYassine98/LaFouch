@@ -463,15 +463,15 @@ COMO_FOI = {'certa': A_RESPOSTA[0], 'só um pedaço': A_RESPOSTA[0], 'errada': A
 
 
 def leitura(a=None):
-    """o que ele anota nesta leitura: o de sempre e, com a pergunta da aula no ar, COMO FOI A RESPOSTA dele. Quem sabe se a resposta é a certa é ele, comparando com a da aula, que vai escrita ao lado; a
-    pergunta que não tem resposta certa ("que dom o senhor vê em si?") só quer saber se ele respondeu"""
+    """o que ele anota nesta leitura: o de sempre e, com a pergunta da aula no ar, O QUE ele respondeu a ela e COMO FOI. Quem sabe se a resposta é a certa é ele, comparando com a da aula, que vai
+    escrita ao lado; a pergunta que não tem resposta certa ("que dom o senhor vê em si?") só quer saber se ele respondeu"""
     if not pergunta_no_ar(a): return LEITURA
     boa = a.get('boa') and ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))
-    como = ('compare o que ele disse com a resposta certa da pergunta da aula. A pergunta: "%s" A resposta certa: %s. "certa": ele disse isso, mesmo com outras palavras, ou em poucas · "só um pedaço": falta uma parte do que ela '
-            'diz · "errada": ele respondeu outra coisa, mesmo com uma palavra só' % (a['pergunta'], boa) if boa else
-            'ele respondeu à pergunta da aula ("%s")? Ela não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso' % a['pergunta'])
-    return LEITURA + (('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não é resposta')),
-                       como + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não é resposta": ele fez uma pergunta, pediu outra coisa, cumprimentou, agradeceu, ou contou como está.'),)
+    return LEITURA + (
+        ('o_que_ele_respondeu', 80, 'em poucas palavras, a resposta dele à pergunta da aula: "%s" Vazio, se a fala dele não responde a ela: é uma pergunta, um pedido, um cumprimento, um agradecimento, ou ele conta como está.' % a['pergunta']),
+        ('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não é resposta')),
+         ('compare o que ele respondeu com a resposta certa: %s. "certa": diz isso, mesmo com outras palavras, ou em poucas · "só um pedaço": falta uma parte do que ela diz · "errada": diz outra coisa, mesmo com uma palavra só' % boa if boa else
+          'essa pergunta não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso') + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não é resposta": não respondeu a ela.'))
 
 
 def mais_simples(a): x = a.get('ajuda') or ''; return x if '?' in x else (x + ' ' + a['pergunta']).strip()   # a pergunta de hoje de outro jeito: a ajuda da aula, com a pergunta, quando ela só diz onde olhar
