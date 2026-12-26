@@ -45,11 +45,11 @@ from fonte import ferramentas; ferramentas.PROVADAS = 'ferramentas-provadas-do-n
 print('o código e as aulas de %s' % ('HOJE' if HOJE else 'novo/: ' + ', '.join(sorted(TROCA))), flush=True)
 import time; from intelecto import maior; _pede = maior._pede
 def _da_vez(*a, **k):
-    """a conversa do dono vem primeiro: enquanto ele fala com um robô (uma resposta em curso, ou uma fala há menos de um minuto), a prova espera — três leituras juntas não cabem no Intelecto"""
+    """a conversa do dono vem primeiro: enquanto um robô responde a ele, a prova espera — três leituras juntas não cabem no Intelecto"""
     c = casa.pc_central(); n = 0
-    while (os.path.isdir(os.path.join(c, 'em-curso')) and os.listdir(os.path.join(c, 'em-curso'))) or any(time.time() - os.path.getmtime(p) < 60 for p in _glob(os.path.join(c, 'memoria', '*.jsonl'))):
+    while (os.path.isdir(os.path.join(c, 'em-curso')) and os.listdir(os.path.join(c, 'em-curso'))) or any(time.time() - os.path.getmtime(p) < 6 for p in _glob(os.path.join(c, 'memoria', '*.jsonl'))):
         if not n: print('… ele está conversando: espero', flush=True)
-        n = 1; time.sleep(3)
+        n = 1; time.sleep(1)
     return _pede(*a, **k)
 maior._pede = _da_vez
 if FIM:
