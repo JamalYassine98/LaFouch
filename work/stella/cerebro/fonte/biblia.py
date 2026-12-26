@@ -470,8 +470,8 @@ COMO_FOI = {'certa': A_RESPOSTA[0], 'só um pedaço': A_RESPOSTA[0], 'errada': A
 def leitura(a=None, fio=()):
     """o que ele anota nesta leitura: o de sempre · se ela acabou de oferecer as partes de um capítulo, QUAL ele quer · com a pergunta da aula no ar, O QUE ele respondeu a ela e COMO FOI. Quem sabe se a
     resposta é a certa é ele, comparando com a da aula, que vai escrita ao lado; a pergunta que não tem resposta certa ("que dom o senhor vê em si?") só quer saber se ele respondeu"""
-    P = _oferecidas(fio); sempre = LEITURA + ((('a_parte', (NENHUMA, *P), 'das partes que a professora acabou de oferecer, qual ele quer que ela explique: a que ele disse pelo número ("a terceira", "a última"), pelo nome ou pelo assunto '
-                                               'dela. Se ele só aceitou ("sim", "quero"), a primeira. "%s": ele fala de outra coisa.' % NENHUMA),) if P else ())
+    P = [*_oferecidas(fio)]; sempre = LEITURA + ((('a_parte', (*P, NENHUMA), 'qual das partes que a professora acabou de oferecer ele quer: %s, que é a última. Ele a diz pelo número, pelo nome ou pelo assunto dela; se só '
+                                                  'aceitou ("sim", "quero"), é a 1. "%s": não quer nenhuma, ou fala de outra coisa.' % (' · '.join('"%s"' % x for x in P), NENHUMA)),) if P else ())
     if not pergunta_no_ar(a): return sempre
     boa = a.get('boa') and ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))
     return sempre + (
@@ -659,9 +659,9 @@ def _partes(a): return ['%s %s' % (marca(a['trecho'].split(':')[0] + ':' + x[2] 
 
 
 def _linha(x):
-    """uma linha das aulas da Bíblia, como ela a diz: "GRAÇA: um presente…" → “Graça”, senhor: um presente…"""
+    """uma linha das aulas da Bíblia, como ela a diz: "GRAÇA: um presente…" → “Graça”, senhor: um presente… (o endereço vai sem aspas: "Rute 2, senhor: …")"""
     n, _, t = x.partition(': '); n = n if re.search(r'\d', n) and not n.isupper() else ' '.join(w.capitalize() for w in n.split())
-    return Mesa('o que é ' + n, ['“%s”, senhor: %s' % (n, re.sub(r': (?=[A-ZÀ-Ý])', '. ', t) if len(t) < 160 else t)], [], True)
+    return Mesa('o que é ' + n, ['%s, senhor: %s' % (n if re.search(r'\d', n) else '“%s”' % n, re.sub(r': (?=[A-ZÀ-Ý])', '. ', t) if len(t) < 160 else t)], [], True)
 
 
 def _do_livro(c):
@@ -676,9 +676,9 @@ def _em_partes(A):   # as aulas de um capítulo, ou de um trecho comprido, pelo 
     return 'São %s partes: %s. Quer que eu explique uma delas?' % (n, ' · '.join(map(_parte, A))) if n else ''
 def _parte(a): return '%s (%s)' % (a['titulo'], a['trecho'].split(':')[1].replace('-', ' a '))   # "A oliveira (17 a 24)"
 def _oferecidas(fio):
-    """AS PARTES QUE ELA ACABOU DE OFERECER, na última fala da conversa (em espanhol também: os versículos de cada uma são os mesmos) → {o nome da parte: a aula}, na ordem, ou {}"""
+    """AS PARTES QUE ELA ACABOU DE OFERECER, na última fala da conversa (em espanhol também: os versículos de cada uma são os mesmos) → {"1, Nascer de novo (1 a 15)": a aula}, na ordem, ou {}"""
     t = fio[-1][1] if fio and fio[-1][0] == 'robô' else ''; cap = next(iter(marcados(t) or [_r(e['livro'], e['cap']) for e in enderecos(t) if e['cap'] and not e['porque']]), '').split(':')[0]
-    return {_parte(a): a for a in _do_capitulo(cap) if _parte(a)[len(a['titulo']):] in t}
+    return {'%d, %s' % (i + 1, _parte(a)): a for i, a in enumerate(a for a in _do_capitulo(cap) if _parte(a)[len(a['titulo']):] in t)}
 
 
 def _oracao(c):
