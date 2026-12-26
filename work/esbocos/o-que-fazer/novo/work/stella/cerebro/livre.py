@@ -154,14 +154,14 @@ def _ja_vivi(CX):
 
 def viveu(CX=None, log=print, I=None, T=None):
     """VIVER É A TODA HORA, e não só no tempo livre (o dono, 26/12): depois de cada fala dele com ela, já respondida (o mesmo lugar de `ouviu`: central/vigia), e no começo do tempo livre, para o que ficou por viver.
-    Ela lê o que aconteceu e diz SE ALGO FICOU: ficou = uma página (o que aconteceu, e o que ficou para ela); não ficou = só a marca de que já passou por ali. → a página, ou None"""
+    Ela lê o que aconteceu e escreve o que ficou: há tinta = uma página; a tinta vazia = nada ficou, só a marca de que já passou por ali. → a página, ou None"""
     CX = CX or casa.pc_central()
     with _OUVE:
         P = paginas(CX); c = _conversa(P, _ja_vivi(CX), T)
         if not c: return None
         if I is None: import intelecto as I
-        t = time.time(); d = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'viver: conversei com o senhor', c[1], vive=True); p = None
-        if d.get('ficou') == 'sim' and inteira(d.get('tinta')):
+        t = time.time(); d = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'viver: conversei com o senhor', c[1]); p = None
+        if inteira(d.get('tinta')):
             p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'sobre': 'conversa: ' + c[0], 'lapis': d.get('lapis'), 'tinta': d.get('tinta'), 's': round(time.time() - t, 1)}
             _escreve(CX, p, log); log('ficou nela: "%s"' % p['tinta'])
         _escreve(CX, {'marca': 'viver', 'viveu': c[0]}); return p

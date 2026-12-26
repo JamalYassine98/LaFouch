@@ -270,11 +270,10 @@ def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='',
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500)[0]
 
 
-def caderno(ficha, fez, material, recado=False, vive=False, porta=PORTA):
+def caderno(ficha, fez, material, recado=False, porta=PORTA):
     """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela} e, com recado (o pedido e a pergunta, que vão ao
     chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', capítulo 2."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
-    if vive: forma = dict(forma, required=['lapis', 'ficou', 'tinta'], properties={'lapis': forma['properties']['lapis'], 'ficou': {'type': 'string', 'enum': ['sim', 'não']}, 'tinta': forma['properties']['tinta']})   # viver: primeiro o que aconteceu, depois se algo ficou
     if recado: forma = dict(forma, required=forma['required'] + ['recado'], properties=dict(forma['properties'], recado={'type': 'string', 'maxLength': 300}))
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 700)[0]
 
