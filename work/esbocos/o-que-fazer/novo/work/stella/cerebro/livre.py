@@ -140,7 +140,7 @@ def _conversa(P=(), ja='', T=None):
         if n > LIVRO: break
         L.append(f)
     antes = [x for x in T if str(x.get('em')) <= ja][-ANTES:] if ja else []
-    return (str(N[-1].get('em')), ('O QUE VEIO ANTES (já vivido):\n%s\n\nO QUE ACONTECEU AGORA:\n' % '\n'.join('%s: %s' % (_quem(x), ' '.join(x['texto'].split())[:300]) for x in antes) if antes else '') + '\n'.join(reversed(L))) if any(x.get('de') == 'dono' for x in N) else None   # só ela falou (chamou): ainda não é conversa
+    return (str(N[-1].get('em')), ('O QUE VEIO ANTES (já vivido):\n%s\n\n' % '\n'.join('%s: %s' % (_quem(x), ' '.join(x['texto'].split())[:300]) for x in antes) if antes else '') + 'O QUE ACONTECEU AGORA:\n' + '\n'.join(reversed(L))) if any(x.get('de') == 'dono' for x in N) else None   # só ela falou (chamou): ainda não é conversa
 
 
 ANTES = 6   # quantas falas já vividas vão junto, só para ela saber de que se falava
@@ -160,7 +160,8 @@ def viveu(CX=None, log=print, I=None, T=None):
         P = paginas(CX); c = _conversa(P, _ja_vivi(CX), T)
         if not c: return None
         if I is None: import intelecto as I
-        t = time.time(); d = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'viver: conversei com o senhor', c[1]); p = None
+        ja = [p['tinta'] for p in P if p['escolha'] in ('viver', 'anotar') and p.get('tinta')][-ANTES:]   # para não escrever de novo o que já está escrito
+        t = time.time(); d = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'viver: conversei com o senhor', ('O QUE VOCÊ JÁ ESCREVEU NO CADERNO:\n%s\n\n' % '\n'.join('- ' + x for x in ja) if ja else '') + c[1]); p = None
         if inteira(d.get('tinta')):
             p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'sobre': 'conversa: ' + c[0], 'lapis': d.get('lapis'), 'tinta': d.get('tinta'), 's': round(time.time() - t, 1)}
             _escreve(CX, p, log); log('ficou nela: "%s"' % p['tinta'])
