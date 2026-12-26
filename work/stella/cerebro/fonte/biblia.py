@@ -596,9 +596,10 @@ def _de_hoje(c):
     return Mesa('ele quer a aula, ou o versículo, de hoje', ['A de hoje é “%s”, senhor, em %s. %s' % (a['titulo'], a['trecho'], marca(a['hoje'])) if a else 'A de hoje está no alto da minha página, senhor: o versículo, e logo abaixo a aula.'], [], True)
 def _uma_aula(a, lg): return Mesa(EXPLICAR, ['%s %s' % (marca(a['hoje']), ' '.join(x[1] for x in a['explica']))], [('o-texto', [diz(r, lg) for r, _ in _trecho(a['trecho'])])], True)   # o que uma aula explica, inteiro
 def _explicar(c):
-    """a parte que ele escolheu ("a terceira"); o versículo que ele disse, ou aquele de que se vinha falando; o capítulo inteiro, as partes dele; se ele fala de outra passagem ("me explica a
-    parábola do semeador"), a história"""
-    if c.parte: return _uma_aula(c.parte, c.lg)
+    """a parte que ele escolheu ("a terceira"), ou a primeira, se ela acabou de oferecer as de um capítulo e ele só aceitou; o versículo que ele disse, ou aquele de que se vinha falando; o capítulo
+    inteiro, as partes dele; se ele fala de outra passagem ("me explica a parábola do semeador"), a história"""
+    p = c.parte or next((a for a in _oferecidas(c.fio).values() if not c.E and (c.passagem or a['trecho'].split(':')[0]) == a['trecho'].split(':')[0]), None)
+    if p: return _uma_aula(p, c.lg)
     E = c.E or (enderecos(c.este) if c.este and (not c.passagem or c.este.startswith(c.passagem + ':')) else ())
     A = [a for a in _do_capitulo(E[0]['todo'].split(':')[0]) if not E[0]['de'] or a['trecho'] == E[0]['todo']] if len(E) == 1 and not E[0]['porque'] else ()   # o capítulo, ou uma aula inteira
     return _uma_aula(A[0], c.lg) if len(A) == 1 else _do_livro(c) if A else _do_endereco(E, True, c.lg) if E else _historia(c) if c.passagem else None   # (sem versículo nem passagem não há o que explicar: "não entendi nada")

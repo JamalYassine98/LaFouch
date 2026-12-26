@@ -295,7 +295,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     if por != 'ferramenta' and f and robo == casa.STELLA and f.get('grupo') in DA_VIDA: por, nome = 'ferramenta', VIDA   # o que ela gosta, faz no descanso, quer (dono 24/12 13:09: "eu vi que você costuma desenhar, não?")
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
-        v = ferramentas.viva(nome, robo, frase, aula); so_dela = dela and f.get('categoria') in biblia.DIA_A_DIA and sit not in biblia.FAZ
+        v = ferramentas.viva(nome, robo, frase, aula); so_dela = dela and f.get('categoria') in biblia.DIA_A_DIA and sit not in biblia.FAZ and nome not in biblia.A_RESPOSTA   # (à pergunta da aula, "os que choram" é resposta, e não choro)
         if not v and not so_dela: return None   # não trouxe nada: as palavras da ficha só prometeriam ("vou ver e lhe digo"); as do dia a dia da Elia perguntam ("qual versículo travou?") e acolhem
         acolhe = [x for x in (re.split(r'(?<=[.!?])\s', r)[0] for r in R) if x[-1:] != '?'] if v and so_dela and nome == biblia.PARA_A_HORA else ()
         if acolhe: v = v._replace(falas=[x.replace('Este, senhor:', random.choice(acolhe)) for x in v.falas])   # "estou triste, lê alguma coisa para mim": primeiro ela ouve

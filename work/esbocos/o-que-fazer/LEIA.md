@@ -48,6 +48,20 @@ Dono, 25/12, 20:29: "o que eu preciso fazer, para ela não depender quase nunca 
 - **A língua da Bíblia só troca quando ele fala dela:** um "sí" numa conversa em espanhol era anotado como pedido, e a Bíblia dele ficava em espanhol.
 - **O que continua subindo:** o que ele conta da vida, uma dúvida nova, a pergunta sem resposta certa.
 
+## O resto do dia (26/12, das 8h às 12h)
+| | antes | agora |
+|---|---|---|
+| As partes de um capítulo, e a que ele escolhe ("a primeira", "sim", "a última": 9) | "a primeira" abria a última | 9 |
+| Perguntas de sempre: os doze apóstolos, quem traiu Jesus, quem escreveu Hebreus (23) | 3 certas, 10 com outra coisa, 10 subiam | 22 certas, 1 sobe |
+| "Anota isso", "me avisa se der problema" (todos os robôs) | 3 em 10 prometiam, e nada era feito | nenhuma em 5: sobem a quem pensa |
+| Discordar, se ver na história, achar injusto ou difícil, no meio da aula (9) | 5 recebiam "a resposta da aula é esta" | nenhuma: 5 com palavras da memória, 4 sobem |
+| Dúvidas no meio da aula: "quem era essa mulher?", "foram dias de 24 horas?", "qual é a próxima aula?" (12) | 4 certas, 5 com outra coisa, 3 subiam | 9 certas, 1 com outra coisa, 2 sobem |
+
+- **A raiz, outra vez:** o Intelecto escreveu certo ("o dono discorda", "comentou"), e o programa só olhava o campo da resposta. Agora olha os dois.
+- **Tentado e recusado:** explicar melhor o campo no formulário (piorou duas respostas de aula, não consertou nenhuma); e escrever ao lado da ficha que a memória já guarda aquela fala, palavra por palavra (em 19 falas de todos os
+  robôs, uma melhorou e uma piorou, e ele copiava o aviso nas anotações dele).
+- **O preço:** uma resposta de uma palavra só que não é a certa ("flores", "um camelo") às vezes sobe a quem pensa, porque ele a leu como comentário ou pergunta (3 em 25).
+
 ## Como se mede
 `prova.py` roda, no PC, os programas da escola e a conferência da conversa com o código e as aulas de uma pasta `novo/` só dentro daquele processo: a conversa de verdade e a memória não mudam. Pedido na caixa do PC
 (`acao: estuda`), e o resultado em `Stella/central/resultados`. A pasta `novo/` só existe enquanto há o que comparar.

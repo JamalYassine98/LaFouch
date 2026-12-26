@@ -27,6 +27,7 @@ caso('2 "me conta a história do Natal" é Lucas 2 (era a de Natã, pelo nome pa
 # as partes que ela oferece, e a que ele escolhe
 c3 = traz('biblia-do-que-fala-o-livro', 'me explica João 3'); fio3 = (('dono', 'me explica João 3'), ('robô', c3[1])); T3 = list(B._oferecidas(fio3))
 caso('3 o capítulo inteiro oferece as partes, e "a primeira" é a primeira', len(T3) == 3 and tem(traz('biblia-explicar-um-versiculo', 'a primeira', fio3, parte=T3[0]), 'VERSICULO{João 3:3}') and B.leitura(None, fio3)[-1][0] == 'a_parte' and len(B.leitura()) == 2, T3)
+caso('3b só aceitou ("sim"): é a primeira; e outra passagem é outra passagem', tem(traz('biblia-explicar-um-versiculo', 'sim', fio3, passagem='João 3'), 'VERSICULO{João 3:3}') and tem(traz('biblia-explicar-um-versiculo', 'me explica a parábola do semeador', fio3, passagem='Mateus 13', entendeu='O dono quer a explicação da parábola do semeador'), 'Mateus 13:1-17') and tem(traz('biblia-explicar-um-versiculo', 'explica Romanos 8:28', fio3, passagem='Romanos 8'), 'Romanos 8:28'))
 caso('4 "sim" depois de um versículo explica o versículo', tem(traz('biblia-explicar-um-versiculo', 'sim', (('robô', 'Este, senhor: VERSICULO{Romanos 8:28} Quer que eu explique?'),)), 'VERSICULO{Romanos 8:28}'))
 # de que se fala
 caso('5 "qual é o contexto?" é do versículo de que se falava', tem(traz('biblia-pergunta-de-uma-historia', 'qual é o contexto?', mostrou('João 3:16'), entendeu='O dono quer saber o contexto do versículo que foi mostrado.'), 'João 3:16'))
@@ -52,4 +53,10 @@ caso('16 um versículo para a hora dele; de um assunto que não é uma hora, que
 # a trava
 caso('17 o versículo que não existe não sai, e o texto quem põe é o programa', 'VERSICULO' not in B.trava('Está em João 3:99, senhor.', 'onde está?') and 'VERSICULO{João 11:35}' in B.trava('João 11:35 diz: "Jesus chorou".', 'qual é o versículo mais curto?'))
 caso('18 todo versículo de Romanos tem a sua explicação, e os outros livros a da aula', all(B.explicacao('Romanos %d:%d' % (c, v)) for c, V in B._livro()['Romanos'].items() for v in V if v) and all(B.explicacao(r) for r in ('Gênesis 1:3', 'Salmos 23:4', 'Apocalipse 22:20')))
+# o caminho até a fala (memoria/bibliotecaria.para_montar), com a leitura dele escrita aqui
+sys.path.insert(0, L + '/work/stella/memoria'); import intelecto, bibliotecaria
+def leu_assim(frase, faz): u = intelecto.maior._ULT; u.clear(); u.update(frase=frase, decidiu=faz, anotou={'a_resposta_da_aula': 'respondeu'}, entendido='')
+chora = {'situacao': 'esta-chorando', 'assunto': 'esta-chorando (elia · português · para dono)', 'oficio': 'elia', 'categoria': 'o dia a dia', 'grupo': 'com a Elia'}; leu_assim('os que choram', 'aula-a-resposta-dele')
+caso('19 "os que choram", à pergunta da aula que não tem resposta certa, sobe a quem pensa (dizia "pode chorar, senhor")', bibliotecaria.para_montar('os que choram', chora, ['Pode chorar, senhor. Eu fico aqui.'], 'elia', aberta('mt-5-1')) is None)
+leu_assim('estou chorando', 'conversar'); caso('20 e quem está chorando é ouvido', bibliotecaria.para_montar('estou chorando', chora, ['Pode chorar, senhor. Eu fico aqui.'], 'elia', aberta('mt-5-1'))[1] == ['Pode chorar, senhor. Eu fico aqui.'])
 print('\n'.join(casos)); print('prova_elia: %d/%d' % (ok, len(casos))); sys.exit(ok != len(casos))
