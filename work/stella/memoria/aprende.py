@@ -723,6 +723,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
         if dela: from fonte import biblia
         so = certa and biblia.sozinha(certa, pergunta, fio)
         if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
+        if certa and dela: return biblia.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')), 'resposta'   # está escrita, e em português: em espanhol, a mesma, sem montar de novo
         m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha and not dela else None,
                             fio=fio, quem=quem)
         if not dela: return m
@@ -736,7 +737,29 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
     except Exception as e: intelecto.maior._MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:120]); return None
 
 
+def _resolve(robo, pergunta, fala, quem, aula):
+    """a fala que vai sair resolve o que o Intelecto entendeu? (intelecto.resolve) Sem a leitura dele (desligado, ou a frase respondida pelas palavras), vale a fala"""
+    try:
+        import intelecto, bibliotecaria; quer = intelecto.entendeu(pergunta)
+        if not quer or quem != 'dono': return True
+        antes = next((t for q, t in reversed(bibliotecaria.fio(robo, aula=aula)) if q == 'robô'), '')
+        if robo in casa.SO_DO_DONO: from fonte import biblia; fala, antes = biblia.por_extenso(fala), biblia.por_extenso(antes)
+        return intelecto.resolve(pergunta, quer, antes, fala)
+    except Exception: return True
+
+
 def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
+    """A RESPOSTA DA MEMÓRIA QUE RESOLVE (_pronta, abaixo, com a mesma volta). NENHUMA FALA SAI SEM RESOLVER O QUE ELE PEDIU, em nenhum robô (dono 25/12 22:06: "frase pronta mas sem resolver
+    completamente o contexto da frase, e o mais chato é que ELES SABEM"): a que só promete, pede que ele repita ou responde outra coisa não sai. A Elia procura então na fonte dela o que ele entendeu; não
+    achou, ou é outro robô: None — sobe, com o fio, a quem pensa."""
+    r = _pronta(robo, pergunta, minimo, conta, quem=quem, aula=aula)
+    if not (r and r.get('resposta')) or resolve_de(lida(pergunta, robo, quem=quem, aula=aula))[0] == 'sessao' or _resolve(robo, pergunta, r['resposta'], quem, aula): return r   # ('sessao': a fala é o "recebido" de um trabalho que sobe junto: _segue_a_memoria)
+    if robo not in casa.SO_DO_DONO or not (r.get('licao') or {}).get('resposta'): return None
+    m = _intelecto_monta(pergunta, {'assunto': 'o que ele pede do que se vinha falando', 'resolve': {'por': 'fio'}}, (), robo, quem=quem, aula=aula)
+    return {'resposta': m[0], 'licao': None} if m and _resolve(robo, pergunta, m[0], quem, aula) else None
+
+
+def _pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra

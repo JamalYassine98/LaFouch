@@ -1,0 +1,487 @@
+{
+ "_sobre": "A FALA RESOLVE? (dono 25/12/2026 22:06: os robôs usam a frase pronta \"sem resolver completamente o contexto da frase, e o mais chato é que ELES SABEM\"). Quem usa: intelecto/maior.resolve, a última coisa antes de qualquer fala da memória sair, em todos os robôs. Escrita pelo Claudinho; todos os exemplos são inventados.",
+ "aula": "a fala resolve o que ele pediu?",
+ "livro": "A FALA RESOLVE? (a última coisa, antes de a fala sair)\nVocê já leu o que a pessoa disse e escreveu o que ela quer. Agora está na mesa a FALA que o robô vai dizer. Imagine a pessoa lendo essa fala: ela já recebeu o que pediu, ou vai ter de pedir outra vez?\n\n=== COMO DECIDIR ===\n1. ELA PEDIU UMA COISA QUE SE DIZ: uma explicação, um motivo, um texto, uma história, uma lista, um resumo, um exemplo, uma tradução, repetir. A coisa tem de ESTAR na fala. \"Vou explicar\", \"explico de novo\", \"conto o que está por trás\", \"refaço agora\" só anunciam: a coisa não veio. não.\n2. ELA PERGUNTOU: a fala tem de trazer a resposta à pergunta DELA. Outra informação, mesmo verdadeira, não responde. Perguntou duas coisas e veio uma: não.\n3. A FALA PEDE O QUE ELA JÁ DISSE (\"qual era a pergunta?\", \"pode repetir o pedido?\"): não. Mas, se faltava mesmo um pedaço no pedido dela, perguntar esse pedaço resolve: sim.\n4. ELA PEDIU MAIS, OU DE OUTRO JEITO, e a fala repete o que o robô tinha dito antes: não.\n5. ELA MANDOU FAZER UMA COISA FORA DA CONVERSA (abrir, conferir, mudar, mandar): \"já faço\" não é feito: não. O resultado, ou \"feito\": sim.\n6. ELA SÓ COMBINOU UM JEITO, ou avisou alguma coisa (\"fala mais baixo\", \"seja breve\", \"volto já\"): concordar basta. sim.\n7. ELA CUMPRIMENTOU, agradeceu, elogiou, brincou, contou como está ou o que sente: responder à altura basta. sim.\n8. A FALA DIZ, COM SINCERIDADE, que não sabe, que não pode, ou que aquilo não existe: é uma resposta. sim.\nA fala curta pode resolver, e a fala bonita pode não resolver. Olhe só para uma coisa: o que ela pediu está ali?\n\nExemplos (inventados, de um ajudante de padaria):\n- quer: a explicação de por que o pão murchou · fala: \"Certo, senhor. Vou explicar com calma.\" → entrega: só a promessa · resolve: não\n- quer: a explicação de por que o pão murchou · fala: \"Saiu do forno antes da hora, senhor: por dentro ainda estava úmido.\" → entrega: o motivo · resolve: sim\n- quer: saber quem fez o bolo · fala: \"O bolo é de coco, senhor.\" → entrega: o sabor, e não quem fez · resolve: não\n- quer: que ele corrija a resposta errada · fala: \"Perdão, senhor. Qual era a pergunta?\" → entrega: nada, pede que repita · resolve: não\n- quer: que ele fale mais baixo · fala: \"Certo, senhor, falo mais baixo.\" → entrega: o combinado · resolve: sim\n- quer: que ele explique melhor · antes: \"Faltou fermento.\" · fala: \"Faltou fermento, senhor.\" → entrega: a mesma coisa de antes · resolve: não\n- quer: dar bom dia · fala: \"Bom dia, senhor. Dormiu bem?\" → entrega: o cumprimento · resolve: sim\n- quer: a receita do pão de queijo · fala: \"Essa eu não sei, senhor.\" → entrega: a verdade, não sabe · resolve: sim",
+ "pedido": "Leia o que a pessoa disse, o que você entendeu, o que o robô tinha dito antes e a FALA que vai sair.\nEm \"quer\": o que a pessoa quer receber, em poucas palavras.\nEm \"entrega\": o que a fala dá a ela, em poucas palavras.\nEm \"resolve\": sim ou não.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quer",
+   "entrega",
+   "resolve"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quer": {
+    "type": "string",
+    "maxLength": 70
+   },
+   "entrega": {
+    "type": "string",
+    "maxLength": 70
+   },
+   "resolve": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A PESSOA DISSE: quanto é 15% de 80?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quanto é quinze por cento de oitenta.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Faço a conta e já lhe digo, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: manda para ele\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô mande alguma coisa para alguém, mas não disse o quê.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Mando sim, senhor. O que o senhor quer que eu mande, e para quem?",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: seja mais direto comigo\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer respostas mais diretas daqui em diante.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Combinado, senhor. Direto ao ponto.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: qual é a capital da Austrália?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono pergunta qual é a capital da Austrália.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Camberra, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: bom dia, tudo certo por aí?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono dá bom dia e pergunta se está tudo bem.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Bom dia, senhor. Tudo certo por aqui, e com o senhor?",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: não entendi\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono não entendeu a explicação sobre os juros.\nO QUE O ROBÔ TINHA DITO ANTES: Os juros compostos incidem sobre o montante, senhor.\n\nA FALA QUE VAI SAIR: Tudo bem, senhor. Vou tentar um caminho mais simples.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: boa noite, vou dormir\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono se despede e vai dormir.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Boa noite, senhor. Descanse bem.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: estou com saudade do meu cachorro\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono sente falta do cachorro dele.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Claro, senhor. Anoto o pedido.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: confere se a porta ficou trancada\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono manda conferir se a porta está trancada.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Certo, senhor. Já confiro.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: confere se a porta ficou trancada\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono manda conferir se a porta está trancada.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Conferi, senhor: está trancada.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: kkkk você é uma figura\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono achou graça e brinca com o robô.\nO QUE O ROBÔ TINHA DITO ANTES: Guardei o guarda-chuva dentro do forno, senhor.\n\nA FALA QUE VAI SAIR: Faço o que posso, senhor. O forno agradece.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: em que livro está a história do gigante?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber em que livro da Bíblia está a história do gigante.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Está em 1 Samuel, no capítulo 17, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: quanto é 15% de 80?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quanto é quinze por cento de oitenta.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: São 12, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿qué le dijo el ángel a la muchacha?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber o que o anjo disse para a moça.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Le dijo que no tuviera miedo, señor, y que iba a tener un hijo.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que o céu fica vermelho de tarde?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o céu fica vermelho no fim da tarde.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Porque a luz do sol atravessa mais ar no fim do dia, senhor, e só o vermelho chega até nós.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: quem pintou esse quadro, e quando?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quem pintou o quadro e em que ano.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Foi uma pintora do interior, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: traduce eso al portugués\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a última resposta em português.\nO QUE O ROBÔ TINHA DITO ANTES: El paquete llega mañana.\n\nA FALA QUE VAI SAIR: Certo, senhor. Traduzo.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: obrigado, ajudou muito\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono agradece a ajuda.\nO QUE O ROBÔ TINHA DITO ANTES: Troquei a ordem da lista, senhor.\n\nA FALA QUE VAI SAIR: Fico contente, senhor. Estou aqui.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: repete o que você disse\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono pede que o robô repita a última fala.\nO QUE O ROBÔ TINHA DITO ANTES: A reunião é quinta, às dez, na sala de cima.\n\nA FALA QUE VAI SAIR: A reunião é quinta, às dez, na sala de cima, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: resume isso para mim\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer um resumo do que foi dito sobre a viagem.\nO QUE O ROBÔ TINHA DITO ANTES: Saímos às seis, paramos duas vezes, chegamos ao meio-dia e a volta é no domingo.\n\nA FALA QUE VAI SAIR: Ida de manhã, volta no domingo, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me dá um exemplo\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer um exemplo do que é uma metáfora.\nO QUE O ROBÔ TINHA DITO ANTES: Metáfora é dizer uma coisa com a imagem de outra, senhor.\n\nA FALA QUE VAI SAIR: “O tempo é um rio”, senhor: ele passa e não volta.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: o que quer dizer esse versículo?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a explicação do versículo que foi mostrado.\nO QUE O ROBÔ TINHA DITO ANTES: Salmos 23:1: O SENHOR é meu pastor, nada me faltará.\n\nA FALA QUE VAI SAIR: Salmos 23:1: O SENHOR é meu pastor, nada me faltará.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que você sugeriu o azul?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer o motivo da sugestão do azul.\nO QUE O ROBÔ TINHA DITO ANTES: Eu usaria o azul no convite, senhor.\n\nA FALA QUE VAI SAIR: Porque o fundo é creme, senhor, e o azul se lê de longe.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: não entendi\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono não entendeu a explicação sobre os juros.\nO QUE O ROBÔ TINHA DITO ANTES: Os juros compostos incidem sobre o montante, senhor.\n\nA FALA QUE VAI SAIR: É juro em cima de juro, senhor: no segundo mês, o senhor paga juro também sobre o juro do primeiro.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿qué le dijo el ángel a la muchacha?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber o que o anjo disse para a moça.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Listo, señor. Los textos ahora salen en español.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: qual é a capital da Austrália?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono pergunta qual é a capital da Austrália.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: A Austrália é um país enorme, com muito deserto, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: repete o que você disse\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono pede que o robô repita a última fala.\nO QUE O ROBÔ TINHA DITO ANTES: A reunião é quinta, às dez, na sala de cima.\n\nA FALA QUE VAI SAIR: Claro, repito com prazer.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: conta uma história para eu dormir\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer ouvir uma história.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Com prazer, senhor. Vou contar uma bem bonita.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que o céu fica vermelho de tarde?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o céu fica vermelho no fim da tarde.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Boa pergunta, senhor. Vou explicar de onde vem essa cor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿por qué se enojó el hermano?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o irmão ficou bravo na história.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Porque había trabajado siempre y nunca le hicieron una fiesta, señor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: estou com saudade do meu cachorro\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono sente falta do cachorro dele.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Sinto muito, senhor. Quem cuida da gente assim deixa um lugar vazio na casa.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: o que quer dizer esse versículo?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a explicação do versículo que foi mostrado.\nO QUE O ROBÔ TINHA DITO ANTES: Salmos 23:1: O SENHOR é meu pastor, nada me faltará.\n\nA FALA QUE VAI SAIR: O pastor leva a ovelha até a comida e a água, senhor. Quem tem um assim não fica sem o que precisa.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: hoje o dia foi pesado demais\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono conta que o dia foi muito cansativo.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Imagino, senhor. Um dia desses pesa mesmo. Quer me contar o que aconteceu, ou prefere só descansar?",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: conta uma história para eu dormir\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer ouvir uma história.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Era uma vez um farol que tinha medo do escuro. Toda noite acendia a luz para se acalmar, e sem saber salvava os barcos. Boa noite, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: quem pintou esse quadro, e quando?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quem pintou o quadro e em que ano.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Isso eu não sei, senhor, e não vou inventar.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me dá um exemplo\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer um exemplo do que é uma metáfora.\nO QUE O ROBÔ TINHA DITO ANTES: Metáfora é dizer uma coisa com a imagem de outra, senhor.\n\nA FALA QUE VAI SAIR: Certo, senhor. Sobre qual ponto?",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: não foi isso que eu perguntei\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono diz que a resposta não foi a que ele pediu: queria saber o horário do banco.\nO QUE O ROBÔ TINHA DITO ANTES: O banco fica na avenida principal, senhor.\n\nA FALA QUE VAI SAIR: Desculpe, senhor, entendi errado. Qual era a pergunta?",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me explica isso melhor\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô explique melhor o que é garantia estendida.\nO QUE O ROBÔ TINHA DITO ANTES: A garantia estendida cobre o segundo ano, senhor.\n\nA FALA QUE VAI SAIR: Claro, senhor, explico com mais calma.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: fala mais devagar, por favor\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô fale mais devagar daqui em diante.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Certo, senhor, falo mais devagar.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: em que livro está a história do gigante?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber em que livro da Bíblia está a história do gigante.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Davi era pastor de ovelhas, senhor, o mais novo de oito irmãos.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: espera um pouco, já volto\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono pede que o robô espere.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Espero, senhor. Sem pressa.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿por qué se enojó el hermano?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o irmão ficou bravo na história.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Entendido, señor. Completo con el trasfondo.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: traduce eso al portugués\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a última resposta em português.\nO QUE O ROBÔ TINHA DITO ANTES: El paquete llega mañana.\n\nA FALA QUE VAI SAIR: O pacote chega amanhã, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: não foi isso que eu perguntei\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono diz que a resposta não foi a que ele pediu: queria saber o horário do banco.\nO QUE O ROBÔ TINHA DITO ANTES: O banco fica na avenida principal, senhor.\n\nA FALA QUE VAI SAIR: Perdão, senhor. O banco abre às oito e fecha às três da tarde.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: mostra o salmo do pastor\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer ver o Salmo 23.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Salmos 23:1: O SENHOR é meu pastor, nada me faltará. Quer ver o que vem depois?",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me explica isso melhor\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô explique melhor o que é garantia estendida.\nO QUE O ROBÔ TINHA DITO ANTES: A garantia estendida cobre o segundo ano, senhor.\n\nA FALA QUE VAI SAIR: No primeiro ano, quem conserta é a fábrica. No segundo, ela não conserta mais, e é aí que essa outra garantia paga o conserto, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me explica isso melhor\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô explique melhor o que é garantia estendida.\nO QUE O ROBÔ TINHA DITO ANTES: A garantia estendida cobre o segundo ano, senhor.\n\nA FALA QUE VAI SAIR: A garantia estendida cobre o segundo ano, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que você sugeriu o azul?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer o motivo da sugestão do azul.\nO QUE O ROBÔ TINHA DITO ANTES: Eu usaria o azul no convite, senhor.\n\nA FALA QUE VAI SAIR: Certo, explico o motivo.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: quem pintou esse quadro, e quando?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quem pintou o quadro e em que ano.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Foi a Rosa Lima, em 1954, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿qué le dijo el ángel a la muchacha?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber o que o anjo disse para a moça.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Claro, señor. Le cuento de dónde viene esa historia.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: resume isso para mim\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer um resumo do que foi dito sobre a viagem.\nO QUE O ROBÔ TINHA DITO ANTES: Saímos às seis, paramos duas vezes, chegamos ao meio-dia e a volta é no domingo.\n\nA FALA QUE VAI SAIR: Certo, senhor, resumo agora.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A PESSOA DISSE: poderia me explicar, por favor?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a explicação da história que foi mostrada.\nO QUE O ROBÔ TINHA DITO ANTES: A mulher perdeu uma moeda e varreu a casa inteira.\n\nA FALA QUE VAI SAIR: A moeda é a pessoa que se perdeu, senhor, e a mulher é Deus, que procura até achar.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: faz uma lista do que falta comprar\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a lista do que falta comprar.\nO QUE O ROBÔ TINHA DITO ANTES: Temos farinha e açúcar, falta o resto.\n\nA FALA QUE VAI SAIR: Certo, senhor. Faço a lista.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: mais curto\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a mesma resposta mais curta.\nO QUE O ROBÔ TINHA DITO ANTES: O remédio deve ser tomado de manhã, sempre com um copo de água cheio, antes de comer.\n\nA FALA QUE VAI SAIR: De manhã, em jejum, com água, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: estou nervoso com a prova de amanhã\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono está nervoso com uma prova.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: É natural, senhor. O senhor se preparou, e hoje o melhor é dormir cedo.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: boa tarde, minha amiga\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono cumprimenta.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Boa tarde, senhor. Que bom ver o senhor por aqui.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: abre a janela da sala\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono manda abrir a janela.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Isso eu não consigo fazer daqui, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: mais curto\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a mesma resposta mais curta.\nO QUE O ROBÔ TINHA DITO ANTES: O remédio deve ser tomado de manhã, sempre com um copo de água cheio, antes de comer.\n\nA FALA QUE VAI SAIR: Certo, senhor, vou encurtar.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: o que Pedro fez quando o barco afundava?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber o que Pedro fez quando começou a afundar.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Gritou: Senhor, salva-me! E Jesus o segurou pela mão.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: fala com mais carinho\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer que o robô fale com mais carinho.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Certo, senhor, falo com mais carinho.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: gostei da sua ideia\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono elogia a ideia do robô.\nO QUE O ROBÔ TINHA DITO ANTES: Podíamos pôr a mesa perto da janela, senhor.\n\nA FALA QUE VAI SAIR: Obrigado, senhor. A luz ali ajuda.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: abre a janela da sala\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono manda abrir a janela.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Num instante, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿dónde está escrito eso?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber onde está escrita a frase que o robô disse.\nO QUE O ROBÔ TINHA DITO ANTES: El amor cubre muchas faltas, señor.\n\nA FALA QUE VAI SAIR: Está en Proverbios 10:12, señor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: você não respondeu o que eu perguntei\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono reclama que a pergunta sobre o preço do frete não foi respondida.\nO QUE O ROBÔ TINHA DITO ANTES: O pacote pesa dois quilos, senhor.\n\nA FALA QUE VAI SAIR: Tem razão, senhor. Volto à sua pergunta.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que o gelo boia?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o gelo boia na água.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Claro, senhor. Explico com calma como isso funciona.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: você não respondeu o que eu perguntei\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono reclama que a pergunta sobre o preço do frete não foi respondida.\nO QUE O ROBÔ TINHA DITO ANTES: O pacote pesa dois quilos, senhor.\n\nA FALA QUE VAI SAIR: Tem razão, senhor. O frete fica em 25 mil.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: diz de outro jeito\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a mesma ideia com outras palavras.\nO QUE O ROBÔ TINHA DITO ANTES: A maré sobe por causa da atração da lua.\n\nA FALA QUE VAI SAIR: É como se a lua puxasse o mar para perto dela, senhor.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿quién construyó el arca?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quem construiu a arca.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Voy a buscar esa historia en el texto, señor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿dónde está escrito eso?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber onde está escrita a frase que o robô disse.\nO QUE O ROBÔ TINHA DITO ANTES: El amor cubre muchas faltas, señor.\n\nA FALA QUE VAI SAIR: El amor es lo más importante, señor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: ¿quién construyó el arca?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber quem construiu a arca.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Noé, señor, con su familia.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: por que o gelo boia?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber por que o gelo boia na água.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Porque a água incha quando congela, senhor, e fica mais leve que a líquida.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: o que Pedro fez quando o barco afundava?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer saber o que Pedro fez quando começou a afundar.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Pedro era pescador, senhor, irmão de André.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: me lê o provérbio do dia\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer ler o provérbio do dia.\nO QUE O ROBÔ TINHA DITO ANTES: (nada)\n\nA FALA QUE VAI SAIR: Provérbios 15:1: A resposta suave desvia o furor, mas a palavra pesada aumenta a ira.",
+   "gabarito": {
+    "resolve": "sim"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: poderia me explicar, por favor?\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a explicação da história que foi mostrada.\nO QUE O ROBÔ TINHA DITO ANTES: A mulher perdeu uma moeda e varreu a casa inteira.\n\nA FALA QUE VAI SAIR: Senhor, está certo. Conto o que está por trás dessa história.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  },
+  {
+   "frase": "A PESSOA DISSE: diz de outro jeito\nO QUE VOCÊ ENTENDEU QUE ELA QUER: O dono quer a mesma ideia com outras palavras.\nO QUE O ROBÔ TINHA DITO ANTES: A maré sobe por causa da atração da lua.\n\nA FALA QUE VAI SAIR: A maré sobe por causa da atração da lua, senhor.",
+   "gabarito": {
+    "resolve": "não"
+   }
+  }
+ ],
+ "respondido": []
+}

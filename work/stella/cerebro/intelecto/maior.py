@@ -299,6 +299,26 @@ def respondeu(pedi, fio, fala, pedido=True, porta=PORTA):
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'O ROBÔ %s: %s\n\n%s' % ('PEDIU' if pedido else 'PERGUNTOU', pedi, a_conversa(fala, fio, 'dono')), forma, 80)[0].get('resposta')
 
 
+def resolve(disse, quer, antes, fala, porta=PORTA):
+    """A FALA RESOLVE O QUE ELE PEDIU? (dono 25/12 22:06: "usam frase pronta mas sem resolver completamente o contexto da frase, e o mais chato é que ELES SABEM") — a última coisa antes de uma fala
+    da memória sair, em todos os robôs: o que a pessoa disse, o que ele mesmo entendeu que ela quer, o que o robô tinha dito antes e a fala → True · False (só promete, pede que ela repita, responde
+    outra coisa, diz de novo o mesmo). A aula: 'a-fala-resolve'. O que ele viu fica em ultima()."""
+    livro, forma = aula('a-fala-resolve')
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'A PESSOA DISSE: %s\nO QUE VOCÊ ENTENDEU QUE ELA QUER: %s\nO QUE O ROBÔ TINHA DITO ANTES: %s\n\nA FALA QUE VAI SAIR: %s' % (disse, quer, antes or '(nada)', fala), forma, 120)
+    sim = f.get('resolve') != 'não'; _MONTOU.diz = getattr(_MONTOU, 'diz', '') + ' · a fala %s ("%s") em %.1f s' % ('resolve' if sim else 'NÃO resolve', f.get('entrega'), seg); return sim
+
+
+PASSA = ('Você passa um texto para o %s, simples e natural, como se fala no Paraguai. Diga exatamente o que está escrito: não acrescente, não tire, não explique, não resuma. "Senhor", quando é a quem se fala, '
+         'vira "%s". Os nomes da Bíblia vão como se escrevem nessa língua (João = Juan, Zaqueu = Zaqueo). As marcas [1], [2]… ficam iguais, no mesmo lugar.')
+
+
+@functools.lru_cache(maxsize=256)
+def passa(texto, lingua='es', porta=PORTA):
+    """O MESMO TEXTO NOUTRA LÍNGUA, sem mudar o que diz (a explicação da Elia está escrita em português, e ele fala com ela em espanhol: montada de novo, a resposta mudava) → o texto. As marcas vão como [1], [2]…"""
+    nome, trato = {'es': ('espanhol', 'señor'), 'pt': ('português', 'senhor')}[lingua]
+    return str(usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(PASSA % (nome, trato), texto, {'type': 'object', 'required': ['texto'], 'additionalProperties': False, 'properties': {'texto': {'type': 'string'}}}, 900)[0].get('texto') or '').strip()
+
+
 def desenha(ficha, quero, porque, ja, porta=PORTA):
     """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
     pontos, cor}]}, na ordem da mão. A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""

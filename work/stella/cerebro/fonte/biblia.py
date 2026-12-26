@@ -420,10 +420,10 @@ def conta(assunto, passagem=None, este=None, n=2):
         for v, x in F.items():
             for i in I.onde[v]: vezes[i] += C[i][v] * x
         for i, k in vezes.items(): S[i] += p * k / (k + 0.5 + 0.7 * T[i] * N / sum(T))
-    d = _dito(_limpo(assunto)); nome = d and d[2] == 'PASSAGEM' and _trecho(d[1])[0][0]; R = []
+    w = set(lista(assunto)); nome = max(((len(P), _trecho(d[0])[0][0]) for n, d in _povo()[1].items() if d[1] == 'PASSAGEM' for P in [set(lista(n)) - {'parabola'}] if P and P <= w), default=(0, None))[1]; R = []
     if passagem and not any(a['trecho'].split(':')[0] == passagem for a in A.values()): return ()
     for i, (k, _) in enumerate(I.L):
-        V = {r for r, _ in _trecho(A[k]['trecho'])}; x = (S[i] / tudo if tudo else 0) + 0.5 * (nome in V) + 0.4 * (A[k]['trecho'].split(':')[0] == passagem) + 0.2 * (este in V)
+        V = {r for r, _ in _trecho(A[k]['trecho'])}; x = (S[i] / tudo if tudo else 0) + 0.6 * (nome in V) + 0.6 * (A[k]['trecho'].split(':')[0] == passagem) + 0.2 * (este in V)
         if x >= HISTORIA: R.append((round(x, 2), k))
     return tuple((x, A[k]) for x, k in sorted(R, reverse=True)[:n])
 
@@ -779,6 +779,18 @@ def sozinha(certa, frase, fio=(), sem_quem_monte=False):
     if lingua(MARCA.sub(' ', certa)) == lg: return MARCA.sub(lambda m: ' '.join(marca(e['r'], lg) for e in enderecos(m.group(1))[:1]), certa)
     diz_ = ' '.join(MARCA.sub('', certa).split()); oferta = _EM_ESPANHOL.get(diz_, '')
     return ' '.join([marca(r, 'es') for r in marcados(certa)] + [oferta]).strip() if oferta or not diz_ or sem_quem_monte else ''
+
+
+def noutra_lingua(certa, passa):
+    """a resposta escrita em português, dita em espanhol: as marcas saem de vista enquanto o texto passa de uma língua à outra, e voltam com o cartão na língua dela"""
+    M = []; t = passa(re.sub(r'(?:%s|%s|%s)' % tuple(x.pattern for x in (MARCA, NO_AR, NA_LINGUA)), lambda m: M.append(m.group()) or ' [%d] ' % len(M), certa, flags=re.I))
+    t = re.sub(r'\[(\d+)\]', lambda m: ' %s ' % M[int(m.group(1)) - 1] if int(m.group(1)) <= len(M) else '', t); t += ''.join(' ' + x for x in M if x not in t)
+    return re.sub(r'\s+([.,;!?])', r'\1', ' '.join(MARCA.sub(lambda m: marca(enderecos(m.group(1))[0]['r'], 'es'), t).split()))
+
+
+def por_extenso(fala):
+    """a fala como ele a lê na tela: no lugar de cada marca, o versículo"""
+    return ' '.join(MARCA.sub(lambda m: ' '.join('%s: “%s”' % (v['r'], v['t']) for e in enderecos(m.group(1))[:1] for v in [versiculo(e['r'], 'es' if '· es' in m.group(1) else 'pt')] if v), NA_LINGUA.sub('', NO_AR.sub('', fala))).split())
 
 
 def baloes(fala, na_lingua=None):
