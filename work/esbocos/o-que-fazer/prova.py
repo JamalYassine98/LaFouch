@@ -77,6 +77,10 @@ if FIM:
             return anota(sistema, frase[:m.start()] + frase[m.end():] + '\n\n' + m.group().strip().replace('### Quais ferramentas pode usar', 'QUAIS FERRAMENTAS QUEM RESPONDE PODE USAR') if m else frase, *b, **c)
         return f
     maior.usa = _lista_no_fim
+if args[:1] == ['le'] and os.name == 'nt':   # a receita que só lê roda no Ubuntu do PC; aqui, no Windows, é o mesmo programa debaixo da mesma trava, só sem o limite de processador
+    import types, tempfile, subprocess; d_ = tempfile.mkdtemp(); _open(os.path.join(d_, 'resource.py'), 'w').write('RLIMIT_CPU = 0\ndef setrlimit(*a): pass\n')
+    os.environ['PYTHONPATH'] = d_; sys.path.append(d_); sys.modules['aparelho'] = types.SimpleNamespace(pede=lambda *a, **k: 'sem o meu corpo', guarda_foto=lambda *a: None)
+    from fonte import programa; _run = subprocess.run; programa.subprocess = types.SimpleNamespace(DEVNULL=subprocess.DEVNULL, run=lambda *a, preexec_fn=None, **k: _run(*a, **k))
 if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começa outra conversa)
     import medir, aula_ao_vivo; robo, L = 'argus', []
     for x in args[1:] + ['robo=']:
