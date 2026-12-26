@@ -610,12 +610,12 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     _DA_MESA.clear(); na_mesa = tuple(na_mesa)
     f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=na_mesa, aula=aula)
     _DA_MESA['leu'] = ((pergunta, quem), na_mesa, f, robo)
-    para = ()
+    para, volta = (), None
     if len(na_mesa) > 1:
-        try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ()))
+        try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ())); volta = intelecto.anotou(pergunta).get('volta')
         except Exception: para = ()
     dono_ = f.get('oficio') if f and not aula else None
-    if robo in casa.SO_DO_DONO:   # O QUE ELE CONTA À ELIA NÃO VAI AOS OUTROS: falando com ela, só entra quem ele chama pelo NOME ("mostra de novo", lido como para a mesa inteira, foi aos três)
+    if robo in casa.SO_DO_DONO or volta:   # O QUE ELE CONTA À ELIA NÃO VAI AOS OUTROS, e A RESPOSTA É DE QUEM PERGUNTOU: só entra quem ele chama pelo NOME ("mostra de novo" e "sim", lidos como para a mesa inteira, iam aos três)
         ditos = set(re.findall(r'\w+', casa.sem_acento(pergunta).lower())); para = tuple(n for n in para if n == robo or n in ditos); dono_ = None
     return (para or ((dono_ if dono_ in na_mesa else robo),)), para
 
@@ -637,15 +637,16 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     resolve_de junta com a marca da ficha). A Elia tem as dela, a Bíblia e a aula: chamada pelo nome no meio da conversa de outro (ou outro no meio da dela), a leitura que disse uma ferramenta que
     não é de quem responde não serve, e ele lê outra vez com as dele.
     aula = a da Elia, aberta na tela dele: as ferramentas da pergunta de hoje (ele respondeu · ele pede ajuda · as dúvidas que ela espera) vão com as outras — quem sabe se aquilo foi a resposta é
-    ele, que lê."""
+    ele, que lê. pensada = a última fala deste robô, quando foi de QUEM PENSA (a cabeça, um motor: o degrau do caso), e não da memória nem de uma ferramenta: o que ele responde volta a quem está
+    elaborando com ele (ferramentas.conclui)."""
     import intelecto, bibliotecaria; from fonte import biblia, ferramentas; dela = robo in casa.SO_DO_DONO; L_ = _DA_MESA.get('leu')
     if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)) and (intelecto.decidiu(pergunta) in (None, ferramentas.CONVERSAR) or dela == (L_[3] in casa.SO_DO_DONO)): return a_dele(L_[2], robo)
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
-        C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula)
+        C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula); u = (casos(robo) or [{}])[-1]
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=len(C), fio=fio, mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
-                             faz=ferramentas.saidas(robo, aula), anota=biblia.leitura(aula, fio) if dela else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+                             faz=ferramentas.saidas(robo, aula), anota=biblia.leitura(aula, fio) if dela else (), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

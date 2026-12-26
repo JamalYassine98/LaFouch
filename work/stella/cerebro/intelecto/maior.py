@@ -334,7 +334,7 @@ def forma_da_leitura(forma, candidatas, faz=(), mesa=(), anota=()):
 
 
 @functools.lru_cache(maxsize=256)
-def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=()):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
+def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=(), pensada=''):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao'); forma = forma_da_leitura(forma, len(cands), faz, mesa, anota)
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + ('\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
     corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois d%s %s): %s' % (n, 'a' if onde.endswith('cao') else 'o', onde, t) for n, _, t, onde in sorted(_onde(anota, faz), key=lambda x: [*forma['properties']].index(x[0])))
@@ -345,11 +345,11 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=
         m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
         if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 360, forcas={'mais_proxima': r'\d'}, ve=ve if ouve else None)
-    f = _fonte().conclui(f); lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
+    f = _fonte().conclui(f, pensada); lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
 
-def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), faz=(), anota=(), *, quem):
+def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), faz=(), anota=(), pensada='', *, quem):
     """A LEITURA DA FRASE: O QUE FAZER com ela (→ decidiu(): uma das saídas de `faz`, as de quem responde — fonte/ferramentas.saidas) e QUAL DAS CANDIDATAS é a situação dela
     → a posição da candidata (0…) · False · None. candidatas = [(o nome da situação, o assunto dela)]: as
     que a bibliotecária pôs na mesa (memoria/aprende._do_intelecto; até teto). quem_responde = a ficha do robô que vai responder, que ela traz
@@ -360,20 +360,20 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     quem chama (as palavras). O que aconteceu fica em ultima().
     mesa = os nomes de quem está na conversa (a conversa de mesa, 20/12; dono: "o intelecto é mais que suficiente para entender com quem eu
     estou falando" — nada de comando por palavra, "hey siri"): na MESMA leitura ele diz PARA QUEM é a fala → para_quem().
-    anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou().
+    anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou(). pensada = a última fala do robô, se foi de quem pensa (_do_intelecto).
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
     _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'mandou', 'entendido')]   # o que ele disse é desta leitura: o de antes não fica
     if not cands and not faz: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota))
+    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     _ULT['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
-    _ULT['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in ('mexer', 'criar', 'entregar')
-    _ULT['anotou'] = {x[0]: f.get(x[0]) for x in anota}
+    _ULT['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO
+    _ULT['anotou'] = {**{x[0]: f.get(x[0]) for x in anota}, **({'volta': 'a quem perguntou'} if f.get('volta') else {})}
     if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
     if not cands: _ULT['ultima'] = 'o Intelecto leu, sem candidata da memória, em %.1f s ("%s")' % (seg, str(f.get('interpretacao'))[:80]); return None   # (o que fazer ele disse; qual ficha, as palavras)
     n = str(f.get('mais_proxima') or '')
@@ -479,7 +479,7 @@ def mandou(frase):
 
 
 def anotou(frase):
-    """o que ele anotou a mais na leitura desta frase (gaveta: anota) → {o campo: a saída}, ou {} (ele não leu esta, ou nada mais foi pedido)."""
+    """o que ele anotou a mais na leitura desta frase (gaveta: anota) → {o campo: a saída}, ou {} (ele não leu esta, ou nada mais foi pedido) · 'volta' = a fala volta a quem perguntou (ferramentas.conclui)."""
     return _ULT.get('anotou') or {} if _ULT.get('frase') == (frase or '') else {}
 
 

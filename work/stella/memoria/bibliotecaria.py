@@ -267,6 +267,18 @@ def proximas(frase, robo, quem, n=14, da_conversa=True):
     return list(N)
 
 
+PARECIDA = 0.65   # medido em 79 falas de verdade (22 a 26/12): das 38 frases copiadas que não respondiam, 35 ficam abaixo; das 19 que respondiam, 6
+
+
+def parecida(frase, f, robo):
+    """A FALA DELE É UMA DAS PERGUNTAS DESTA FICHA? Uma frase pronta responde à pergunta para a qual foi escrita: ser do mesmo assunto não basta (dono 26/12: "ele pega uma gaveta que acha que
+    ta certo e não resolve"). É um dos jeitos dela, ou chega perto do centro deles, no índice que ela já tem. Sem ela nesta máquina, ou sem a ficha no índice: sim."""
+    import aprende, numpy as np
+    if aprende._chave(aprende.sem_nome(robo, frase)) in map(aprende._chave, f.get('nomes') or ()): return True
+    L = ligado(); V = (L or {}).get('gavetas', {}).get(f.get('lingua') or lingua(frase) or 'pt'); i = np.flatnonzero(V['nomes'] == f['assunto']) if V is not None else ()
+    return not len(i) or float(V['centro'][i[0]] @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]) >= PARECIDA
+
+
 VIDA, DA_VIDA = 'minha_vida', ('gostos e vida pessoal', 'trabalho e descanso')   # a ferramenta que conta o que a Stella viveu, e os grupos da estante "sobre o robô" em que é dela que se fala
 
 
@@ -285,6 +297,8 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     """O QUE VAI À MESA DA MONTAGEM (maior.monta), um lugar só, para todos os robôs. f = a ficha que o Intelecto leu na frase (None = nenhuma) · R = as respostas dela · aula = a da Elia
     aberta na tela dele → (a situação, as falas, o saber, a fala que responde sozinha, ou ''), ou None: não há o que montar, sobe. QUEM DIZ O QUE FAZER É A LEITURA (aprende.resolve_de; dono 26/12 00:37):
       · UMA FERRAMENTA: o que ela trouxe agora, com a frase do dono (ferramentas.viva), vai à mesa, e as respostas da ficha dão o jeito — é o saber que a memória tem além delas (dono 19/12). A fonte da ELIA (a Bíblia, a aula) já traz as falas escritas (biblia.Mesa);
+      · AS RESPOSTAS DA FICHA só vão à mesa quando a fala é a pergunta para a qual foram escritas (parecida) e elas não são só promessa (a marca 'fio' ou 'sobe'): escrita para outra, uma frase pronta corta o
+        assunto. Sem elas, ou fala o que a ferramenta trouxe, ou sobe;
       · CONVERSAR: as respostas da ficha. A vida da STELLA é o caderno dela, e não as frases feitas para os robôs ("folga é para quem cansa"). Com a aula da ELIA aberta, a pergunta de hoje que ficou no ar
         volta com elas; quando ele conta o que SENTE (DELICADOS), não: ela ouve; no PERIGO, também: é com gente, agora;
       · o resto sobe: o que nenhuma ferramenta dele faz, e o que está no FIO ("me explica", "repete"; dono 25/12 21:56: "é literalmente o fio da conversa que JÁ EXISTE"), onde as frases prontas só prometem."""
@@ -292,6 +306,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     sit = f and (f.get('situacao') or f['assunto']); dela = f and f.get('oficio') == robo; por, nome = aprende.resolve_de(f, frase if quem == 'dono' else None)
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     if por == 'sobe' or por == 'fio' and quem == 'dono' or por == 'sessao' and robo in casa.SO_DO_DONO: return None
+    if f and R and ((f.get('resolve') or {}).get('por') in ('fio', 'sobe') or not parecida(frase, f, robo)): R = []; intelecto.maior._MONTOU.diz = ' · as frases prontas de %s não são para esta fala' % sit
     if por != 'ferramenta' and f and robo == casa.STELLA and f.get('grupo') in DA_VIDA: por, nome = 'ferramenta', VIDA   # o que ela gosta, faz no descanso, quer (dono 24/12 13:09: "eu vi que você costuma desenhar, não?")
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
@@ -301,8 +316,8 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
         if acolhe: v = v._replace(falas=[x.replace('Este, senhor:', random.choice(acolhe)) for x in v.falas])   # "estou triste, lê alguma coisa para mim": primeiro ela ouve
         if isinstance(v, biblia.Mesa): return (v.situacao, v.falas, v.saber, v.falas[0] if v.certa else '') if v.falas else (v.saber[0][0], v.saber[0][1], v.saber[1:], '') if v.saber else None
         if v: P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R and nome != VIDA else (sit if nome == VIDA and sit else 'saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
-    if robo not in casa.SO_DO_DONO: return sit, R, [], ''
-    if f and f.get('categoria') in DELICADOS: return sit, R, [], ''
+    if not R: return None
+    if robo not in casa.SO_DO_DONO or f and f.get('categoria') in DELICADOS: return sit, R, [], ''
     if not dela:   # a ficha é de todos os robôs: as falas prontas não sabem de fé, e as que falam da loja não são dela
         if not f or f.get('categoria') == FORA: return None
         R = [r for r in R if not DA_LOJA.search(r)]

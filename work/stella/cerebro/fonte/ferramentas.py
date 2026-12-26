@@ -403,6 +403,7 @@ FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho')  
 # a dela (maior.gaveta → intelecto.decidiu) — o NOME de uma ferramenta de quem responde · CONVERSAR (basta falar) · OUTRA (quer uma coisa que nenhuma delas faz: sobe a quem pensa). Assim uma
 # fala bonita nunca passa por feito: ou uma ferramenta rodou, ou era só conversa, ou subiu.
 CONVERSAR, OUTRA = 'conversar', 'outra coisa'
+ACAO = ('mexer', 'criar', 'entregar')   # as ações que mudam alguma coisa ("que_acao" da leitura): olhar e nenhuma não são trabalho (intelecto.mandou)
 
 
 def de_quem(robo='argus', aula=None):
@@ -450,20 +451,29 @@ def so_le(passos):
     return bool(passos) and all(p.get('programa') or p.get('faz') == 'olha' or p.get('ferramenta') and p['ferramenta'] not in FAZEM for p in passos)
 
 
-def conclui(f):
-    """o que o Intelecto disse na leitura tem CONSEQUÊNCIA (24/12): deu uma ideia, ou só comentou = nenhuma ferramenta que MEXE ou CRIA roda: é conversa · quer que se CRIE ou mude algo
+def conclui(f, pensada=''):
+    """o que o Intelecto disse na leitura tem CONSEQUÊNCIA (24/12): A LINHA QUE ELE COPIOU NÃO É DA FERRAMENTA QUE ELE ESCREVEU = não é ela, é a situação que ele achou (26/12: "pode ser" achou "pode-seguir"
+    e saiu parar_trabalho; nas 251 leituras do dia, as 29 assim estavam todas erradas) · deu uma ideia, ou só comentou = nenhuma ferramenta que MEXE ou CRIA roda: é conversa · quer que se CRIE ou mude algo
     ("que_acao") = nenhuma que só olha ou mexe (consultar não escreve o resumo, tocar não conserta): sobe a quem faz · quer que alguma coisa se MEXA (guarda, começa, troca) = nenhuma que só consulta
     (procurar na memória não guarda nada: "Guarda sim" saía "Vou guardar"): sobe também · mandou PARAR = para, seja qual for a palavra que ele usou para a ação (26/12: "pare agora mesmo" lido como "criar" subia) · só quer SABER = nenhuma que mexe ("o que acontece quando eu aperto Vender?" apertava) · PERGUNTOU, e a situação de uma candidata é exatamente essa ("bate") = a memória
-    já responde: é conversa (26/12) · com a aula da ELIA no ar, o que ele anotou da resposta diz o que ela pede: acolher, ou ajudar (biblia.ouviu) · só COMENTOU (cumprimentou, agradeceu, contou o que sente) = nenhum
+    já responde: é conversa (26/12) · MANDOU FAZER, ou disse sim ao que o robô propôs, e nenhuma ferramenta é a disso = conversar não basta (26/12 15:23: "Concordo plenamente, vamos fazer" saiu "Alegra ouvir isso", e nada começou): sobe ·
+    A RESPOSTA VOLTA A QUEM PERGUNTOU ("volta": ele respondeu, ou quem pensa deixou uma pergunta e a fala dele continua o assunto): não é para a mesa inteira (aprende.pela_mesa), e, se quem falou foi
+    quem pensa (pensada: a última fala do robô, quando foi a cabeça), sobe a ela, e não a uma frase pronta (26/12 15:26: "o fio da conversa não adianta nada, pq ela simplesmente corta o assunto") · com a aula da ELIA no ar, o que ele anotou da resposta diz o que ela pede: acolher, ou ajudar (biblia.ouviu) · só COMENTOU (cumprimentou, agradeceu, contou o que sente) = nenhum
     versículo que ele não pediu. O tipo de cada ferramenta é do registro dela (ensino: "acao").
     Um lugar só, para a conversa (intelecto/maior._entende) e para a prova da escola (treina.aula)."""
     if not isinstance(f, dict): return f
     from fonte import biblia
     if biblia.ouviu(f): return f
-    tipo = ensino(str(f.get('o_que_fazer') or '')).get('acao'); ele = f.get('ele')
+    faz = str(f.get('o_que_fazer') or ''); linha = (FERRAMENTAS.get(faz) or biblia.FAZ.get(faz) or ('',))[0]
+    if linha and 'a_linha' in f:
+        de = lambda t: {w for w in re.findall(r'[^\W_]{3,}', casa.sem_acento(t).lower())}; w = de(str(f['a_linha']))
+        if len(w & de(faz + ' ' + linha)) * 2 < max(len(w), 1): f['o_que_fazer'] = CONVERSAR
+    tipo = ensino(str(f.get('o_que_fazer') or '')).get('acao'); ele = f.get('ele'); volta = ele == 'respondeu' or '?' in pensada and f.get('continua') == 'continua'
+    if volta: f['volta'] = True
     if tipo and (ele == 'deu uma ideia' or ele == 'comentou' and tipo != 'olha') or ele == 'comentou' and f.get('o_que_fazer') in biblia.FAZ: f['o_que_fazer'] = CONVERSAR
     elif f.get('que_acao') == 'criar' and tipo in ('olha', 'mexe') or f.get('que_acao') == 'mexer' and tipo == 'olha' and so_consulta(f['o_que_fazer']) or f.get('que_acao') == 'olhar' and tipo in ('mexe', 'para'): f['o_que_fazer'] = OUTRA
     elif f.get('o_que_fazer') == OUTRA and ele == 'perguntou' and f.get('bate') == 'sim': f['o_que_fazer'] = CONVERSAR
+    elif f.get('o_que_fazer') == CONVERSAR and (ele in ('mandou', 'respondeu') and f.get('que_acao') in ACAO or volta and pensada): f['o_que_fazer'] = OUTRA
     return f
 
 
