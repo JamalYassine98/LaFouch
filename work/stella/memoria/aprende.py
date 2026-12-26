@@ -250,7 +250,7 @@ def resolve_de(f, frase=None, dito=None):
       · a ficha PRÓPRIA de quem é só do dono (as da Elia, escritas uma a uma com o que as resolve: sem marca, são as palavras dela que respondem). A que já é a resposta (as dúvidas, por onde começar, quem ela é) sabe mais
         do que a lista: "por onde eu começo a ler?" tem resposta escrita, e não é mostrar um versículo. A do DIA A DIA (biblia.DIA_A_DIA: triste, não entendi) cede à ferramenta que ele disse: "estou triste, lê alguma coisa
         para mim" pede um versículo (26/12). A marcada 'conversa' nunca cede: quem cumprimenta, agradece ou diz amém não pediu nada, nem respondeu à aula. Fora dessa, a resposta dele à aula aberta passa na
-        frente. Entre as ferramentas dela, vale a que ele disse.
+        frente. Entre as ferramentas dela, vale a que ele disse; menos quando a ficha que ele achou é a de quem pede AJUDA com a pergunta da aula ("me dá uma pista" recebia a resposta inteira, 26/12).
     dito = o que o Intelecto disse, quando quem pergunta já o tem (a escola: treina.aula)."""
     r = (f or {}).get('resolve') or {}; dela = bool(f) and f.get('oficio') in casa.SO_DO_DONO
     marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio', 'sobe') else ('conversa', None) if dela else (None, None)
@@ -260,6 +260,7 @@ def resolve_de(f, frase=None, dito=None):
     if r.get('passos') and not (d and ferramentas.so_consulta(d)): return marca
     if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or marca[0] == 'fio' and ferramentas.da_sessao(d) or dela and marca[0] != 'ferramenta' and not d.startswith('aula-duvida-') and (
             r.get('por') == 'conversa' or d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or f.get('categoria') not in biblia.DIA_A_DIA and d not in biblia.A_RESPOSTA): return marca
+    if dela and f.get('situacao') == biblia.A_RESPOSTA[1] and d != biblia.A_RESPOSTA[0]: return 'ferramenta', f['situacao']
     if dela and marca[0] == 'ferramenta' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return ('ferramenta', f['situacao']) if f.get('situacao') in biblia.FAZ else ('sobe', None)
     if d == ferramentas.OUTRA or d == ferramentas.CONVERSAR and marca[0] == 'ferramenta' and not ferramentas.so_consulta(marca[1]): return 'sobe', None
     return marca if d == ferramentas.CONVERSAR else ('ferramenta', d)

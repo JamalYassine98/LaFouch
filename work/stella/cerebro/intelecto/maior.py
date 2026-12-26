@@ -314,24 +314,30 @@ DO_FAZER = ('ele', 'acao', 'que_acao', 'a_linha', 'o_que_fazer')   # as linhas d
 DA_FICHA = ('mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')   # e as em que diz qual das candidatas é a da fala: só quando a memória trouxe alguma
 
 
+def _onde(anota, faz):
+    """O QUE MAIS ELE ANOTA, e DEPOIS DE QUAL LINHA do formulário: a que o pedido diz (o 4º), ou a do que fazer. O que ele acabou de dizer é o que ele compara: a resposta do dono à pergunta da aula vai
+    logo depois da interpretação, antes de ele escolher a situação e a ferramenta (26/12: work/esbocos/o-que-fazer/LEIA.md)"""
+    return [(n, E, t, (mais or ('o_que_fazer' if faz else 'assunto_do_pedido',))[0]) for n, E, t, *mais in anota]
+
+
 def forma_da_leitura(forma, candidatas, faz=(), mesa=(), anota=()):
     """O FORMULÁRIO DA LEITURA com o que ESTA fala permite, e nada mais — um lugar só, para a conversa e para a escola (treina.aula): os números das candidatas que existem · O QUE FAZER, com as
     saídas de quem responde (faz: fonte/ferramentas.saidas; sem elas, como sem candidata, as linhas não são pedidas) · com a mesa posta, PARA QUEM é a fala (dono 20/12), logo depois de interpretar, só com os nomes que
-    estão nela · O QUE MAIS ELE ANOTA quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"), só com as saídas de cada linha (um número = as palavras dele, até essas letras; None = até 24)."""
-    P = {}
+    estão nela · O QUE MAIS ELE ANOTA (anota: _onde) quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"), só com as saídas de cada linha (um número = as palavras dele, até essas letras; None = até 24)."""
+    P = {}; anota = _onde(anota, faz)
     for c, x in forma['properties'].items():
         if c in DO_FAZER and not faz or c in DA_FICHA and not candidatas: continue
         P[c] = {'type': 'string', 'enum': [str(i + 1) for i in range(candidatas)]} if c == 'mais_proxima' else {'type': 'string', 'enum': list(faz)} if c == 'o_que_fazer' else x
         if c == 'interpretacao' and mesa: P['para'] = {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}}
-        if c == ('o_que_fazer' if faz else 'assunto_do_pedido'): P.update((n, {'type': 'string', **({'enum': list(E)} if isinstance(E, tuple) else {'maxLength': E or 24})}) for n, E, _ in anota)
-    return dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para' or k in [n for n, _, _ in anota]])
+        P.update((n, {'type': 'string', **({'enum': list(E)} if isinstance(E, tuple) else {'maxLength': E or 24})}) for n, E, _, onde in anota if onde == c)
+    return dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para' or k in [x[0] for x in anota]])
 
 
 @functools.lru_cache(maxsize=256)
 def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=()):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao'); forma = forma_da_leitura(forma, len(cands), faz, mesa, anota)
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + ('\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
-    corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois do o_que_fazer): %s' % (n, t) for n, _, t in anota)
+    corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois d%s %s): %s' % (n, 'a' if onde.endswith('cao') else 'o', onde, t) for n, _, t, onde in sorted(_onde(anota, faz), key=lambda x: [*forma['properties']].index(x[0])))
     # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
     # para ouvir (escada.escrevendo: a ponte) fica sabendo quando essa linha FECHA, não quando a ficha inteira volta. Uma vez por leitura.
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []
@@ -365,7 +371,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     _ULT['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
-    _ULT['anotou'] = {n: f.get(n) for n, _, _ in anota}
+    _ULT['anotou'] = {x[0]: f.get(x[0]) for x in anota}
     if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
     if not cands: _ULT['ultima'] = 'o Intelecto leu, sem candidata da memória, em %.1f s ("%s")' % (seg, str(f.get('interpretacao'))[:80]); return None   # (o que fazer ele disse; qual ficha, as palavras)
     n = str(f.get('mais_proxima') or '')

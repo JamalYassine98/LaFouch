@@ -92,26 +92,28 @@ if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começ
         if L:
             with aula_ao_vivo.a_vez(log=lambda t: None): print('\n######## %s' % robo.upper(), flush=True); medir.le(L, robo=robo)
         robo, L = x[5:], []
-elif args[:1] == ['aula-lida']:   # as respostas à pergunta da aula: a leitura só até onde ele diz como foi, com as linhas da aula em cada lugar do formulário e com cada texto · aula-lida [so antes,interpretacao]
+elif args[:1] == ['aula-lida']:   # as respostas à pergunta da aula (respostas-da-aula.txt: a aula | a fala inventada | o que ela é): como ele lê cada uma, sem o resto da conversa
     import aprende, conversa, aula_ao_vivo, collections; from fonte import biblia
     conversa._arq, conversa._todas = (lambda r: ''), (lambda r: []); L = [l.rstrip('\n').split('|') for l in _open(os.path.join(AQUI, 'respostas-da-aula.txt'), encoding='utf-8') if l.strip()]
-    TEXTO = {'novo': lambda a: {'o_que_ele_respondeu': 'a resposta dele à pergunta da aula: "%s", com as palavras dele, certa ou errada. Vazio, se a fala dele não responde a ela: é uma pergunta, um pedido, um cumprimento, um agradecimento, um amém, ou ele fala de si ou do que achou.' % a['pergunta'],
-                                'a_resposta_da_aula': lambda t: t.replace('quer uma dica, ou quer que a repita', 'quer uma dica ou uma pista, ou quer que a repita').replace('"não respondeu": o_que_ele_respondeu ficou vazio.', '"não respondeu": fala de outra coisa.')}}
-    V = [('hoje', '', ''), ('depois da interpretacao', 'interpretacao', ''), ('antes de tudo', 'antes', ''), ('depois, texto novo', 'interpretacao', 'novo'), ('antes, texto novo', 'antes', 'novo')]
-    if 'so' in args: V = [V[int(i)] for i in args[args.index('so') + 1].split(',')]
-    S = dict(zip('c p e a n r'.split(), ('certa', 'só um pedaço', 'errada', 'pediu ajuda', 'não respondeu', 'respondeu'))); K = {v[0]: collections.Counter() for v in V}; _entende = maior._entende; agora = {}
-    def as_varias(frase, cands, quem, fio, porta, mesa, q, faz=(), anota=()):
-        r = None
-        for nome, lugar, texto in V:
-            an = tuple((n, E, TEXTO[texto](agora['a']).get(n, t) if texto and n == 'o_que_ele_respondeu' else TEXTO[texto](agora['a'])[n](t) if texto and n in TEXTO[texto](agora['a']) else t) for n, E, t in anota)
-            maior.LUGAR = lugar; _entende.cache_clear(); f, seg = _entende(frase, cands, quem, fio, porta, mesa, q, faz, an); foi = f.get('a_resposta_da_aula'); certo = foi in [S[c] for c in agora['certo']]
-            K[nome][certo] += 1; K[nome]['seg'] += seg; K[nome][agora['certo'][0], certo] += 1; print('  %s %-26s %-14s %.1f s · %s · ele: %s · %s · ficha %s %s' % ('ok ' if certo else 'NAO', nome, foi, seg, (f.get('interpretacao') or '')[:90], f.get('ele'), f.get('o_que_fazer'), f.get('mais_proxima'), f.get('bate')), flush=True); r = r or (f, seg)
-        return r
-    maior._entende = as_varias
+    S = dict(zip('c p e a n r'.split(), ('certa', 'só um pedaço', 'errada', 'pediu ajuda', 'não respondeu', 'respondeu'))); K = collections.Counter()
     with aula_ao_vivo.a_vez(log=lambda t: None):
         for id_, frase, certo in L:
-            agora.update(a=biblia.aula(id_), certo=certo); print('\n%s "%s" → %s · %s' % (id_, frase, certo, agora['a']['pergunta']), flush=True); aprende.pela_mesa(frase, 'elia', casa.mesa('dono'), quem='dono', aula=agora['a'])
-    for n, k in K.items(): print('%-26s certas %d de %d · %.1f s cada · ' % (n, k[True], k[True] + k[False], k['seg'] / max(1, k[True] + k[False])) + ' · '.join('%s %d/%d' % (S[c], k[c, True], k[c, True] + k[c, False]) for c in S), flush=True)
+            a = biblia.aula(id_); t = time.time(); aprende._DA_MESA.clear(); aprende.pela_mesa(frase, 'elia', casa.mesa('dono'), quem='dono', aula=a); foi = (maior.anotou(frase) or {}).get('a_resposta_da_aula'); ok = foi in [S[c] for c in certo]; K[certo[0], ok] += 1; K[ok] += 1
+            print('%s %s "%s" → %s · %s · %s · faz %s · %.1f s' % ('ok ' if ok else 'NAO', id_, frase, certo, foi, maior.entendeu(frase)[:90], maior.decidiu(frase), time.time() - t), flush=True)
+    print('certas %d de %d · ' % (K[True], len(L)) + ' · '.join('%s %d/%d' % (S[c], K[c, True], K[c, True] + K[c, False]) for c in S), flush=True)
+elif args[:1] == ['mesas']:   # a mesa de hoje e a mesa sem as fichas que só repetem uma ferramenta que já está na lista de quem responde: o que ele diz para fazer em cada uma
+    import aprende, conversa, aula_ao_vivo, collections; from fonte import biblia
+    conversa._arq, conversa._todas = (lambda r: ''), (lambda r: []); L = [l.rstrip('\n').split('|') for l in _open(os.path.join(AQUI, 'frases-da-elia.txt'), encoding='utf-8') if l.strip()]; _mesa = aprende.mesa; K = collections.Counter()
+    MESAS = {'hoje': _mesa, 'sem': lambda *a, **k: [f for f in _mesa(*a, **k) if f.get('situacao') not in biblia.FAZ]}
+    with aula_ao_vivo.a_vez(log=lambda t: None):
+        for fr, certo in L:
+            C = ['biblia-' + c for c in certo.split(',')] + certo.split(','); R = {}
+            for nome, m in MESAS.items():
+                aprende.mesa = m; aprende._DA_MESA.clear(); maior._entende.cache_clear(); t = time.time(); aprende.pela_mesa(fr, 'elia', casa.mesa('dono'), quem='dono'); x = aprende.lida(fr, 'elia', quem='dono'); por, fz = aprende.resolve_de(x, fr)
+                fi = (x or {}).get('situacao'); que = fz if por == 'ferramenta' else 'sobe' if por in ('sobe', 'fio', 'sessao') or not x else fi; ok = que in C or 'todos' in C and bool(x) and por != 'ferramenta' or 'sobe' in C and que == 'sobe'
+                R[nome] = ok, que, fi, (maior._ULT.get('decidiu') or ''), time.time() - t; K[nome, ok] += 1; K[nome, 'sobe'] += que == 'sobe'
+            print('%s %s → %s\n%s' % ('=' if R['hoje'][1] == R['sem'][1] else '≠', fr, certo, '\n'.join('     %-4s %s %s · ficha %s · disse %s · %.1f s' % (n, 'ok ' if r[0] else 'NAO', r[1], r[2], r[3], r[4]) for n, r in R.items())), flush=True)
+    for n in MESAS: print('%-5s certas %d de %d · sobe %d' % (n, K[n, True], len(L), K[n, 'sobe']), flush=True)
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
     def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro

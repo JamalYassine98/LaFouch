@@ -288,7 +288,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
       · CONVERSAR: as respostas da ficha. A vida da STELLA é o caderno dela, e não as frases feitas para os robôs ("folga é para quem cansa"). Com a aula da ELIA aberta, a pergunta de hoje que ficou no ar
         volta com elas; quando ele conta o que SENTE (DELICADOS), não: ela ouve; no PERIGO, também: é com gente, agora;
       · o resto sobe: o que nenhuma ferramenta dele faz, e o que está no FIO ("me explica", "repete"; dono 25/12 21:56: "é literalmente o fio da conversa que JÁ EXISTE"), onde as frases prontas só prometem."""
-    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende; from fonte import biblia, ferramentas
+    sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia, ferramentas
     sit = f and (f.get('situacao') or f['assunto']); dela = f and f.get('oficio') == robo; por, nome = aprende.resolve_de(f, frase if quem == 'dono' else None)
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     if por == 'sobe' or por == 'fio' and quem == 'dono' or por == 'sessao' and robo in casa.SO_DO_DONO: return None
@@ -307,6 +307,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
         if not f or f.get('categoria') == FORA: return None
         R = [r for r in R if not DA_LOJA.search(r)]
     X = [r for r in R if biblia.MARCA.search(r)] if dela else []   # a ficha dela que já traz o versículo é uma dúvida respondida por escrito: sai como está, e não a que ela acabou de dizer
+    if X and aula and biblia.duvida([aula], frase, intelecto.entendeu(frase)): v = ferramentas.viva('aula-duvida-1', robo, frase, aula); return v.situacao, v.falas, v.saber, v.falas[0]   # a aula aberta já espera essa mesma dúvida ("a mulher precisa usar véu?"): a resposta dela, que é do trecho, vem antes da geral
     if X: x = random.choice([r for r in X if not any(q == 'robô' and biblia.marcados(r) == biblia.marcados(t) for q, t in fio(robo))] or X); return sit, X, [], x + (biblia.continua(aula) if biblia.pergunta_no_ar(aula) else '')
     return (sit, [r + biblia.continua(aula) for r in R] if biblia.pergunta_no_ar(aula) and not dela else R, [], '') if R else None   # (as dela já sabem da aula: em "hoje não" a pergunta não se repete)
 

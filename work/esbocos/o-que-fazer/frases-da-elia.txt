@@ -1,0 +1,123 @@
+abre Mateus 5 para mim|mostrar-um-endereco
+quero ler o capítulo 2 de Filipenses|mostrar-um-endereco
+mostra Isaías 40 versículo 31|mostrar-um-endereco
+lê o salmo 91|mostrar-um-endereco
+¿me muestra Proverbios 16:3?|mostrar-um-endereco
+o que quer dizer Mateus 5:3?|explicar-um-versiculo
+não entendi Gálatas 2:20, me ajuda|explicar-um-versiculo
+me explica o capítulo 8 de Romanos|do-que-fala-o-livro,explicar-um-versiculo
+explíqueme Santiago 1:2|explicar-um-versiculo
+me conta a história de José e os irmãos|contar-uma-historia
+conta aquela da viúva das duas moedas|contar-uma-historia
+como é a história de Ester?|contar-uma-historia
+cuénteme lo de Daniel y los leones|contar-uma-historia
+em que livro está a história de Sansão?|contar-uma-historia
+quero ouvir a parábola do semeador|contar-uma-historia
+por que Jonas não queria ir para Nínive?|pergunta-de-uma-historia
+o que Pedro fez quando o galo cantou?|pergunta-de-uma-historia,pergunta-pedro-negou
+quem rolou a pedra do túmulo?|pergunta-de-uma-historia
+por que os irmãos de José tinham inveja dele?|pergunta-de-uma-historia
+o que aconteceu com o rico que não ajudou Lázaro?|pergunta-de-uma-historia
+¿por qué lloró Jesús?|pergunta-de-uma-historia
+o que a mulher fez com o perfume caro?|pergunta-de-uma-historia
+o que Moisés fez quando viu o bezerro de ouro?|pergunta-de-uma-historia
+quantos dias Lázaro ficou no túmulo?|pergunta-de-uma-historia
+quem foi Priscila?|quem-foi
+quem era Nabucodonosor?|quem-foi
+¿quién era Nicodemo?|quem-foi
+onde fica Nínive?|quem-foi
+quem era a mãe de Samuel?|quem-foi,pergunta-de-uma-historia
+o que quer dizer hosana?|o-que-quer-dizer-a-palavra
+o que é propiciação?|o-que-quer-dizer-a-palavra
+o que significa Messias?|o-que-quer-dizer-a-palavra,pergunta-nome-de-jesus
+¿qué es un profeta?|o-que-quer-dizer-a-palavra
+o que é maná?|o-que-quer-dizer-a-palavra
+sobre o que é o livro de Daniel?|do-que-fala-o-livro
+resume o capítulo 1 de João|do-que-fala-o-livro
+do que trata a carta aos Efésios?|do-que-fala-o-livro
+¿de qué habla el libro de Job?|do-que-fala-o-livro
+onde está "o amor cobre uma multidão de pecados"?|achar-o-que-lembra
+tem um que fala de renovar as forças como águia, qual é?|achar-o-que-lembra
+"a voz do povo é a voz de Deus" é da Bíblia?|achar-o-que-lembra
+como é aquele: não andeis ansiosos?|achar-o-que-lembra
+¿dónde dice "todo lo puedo en Cristo"?|achar-o-que-lembra
+preciso de um versículo de paciência|um-versiculo-para-a-hora
+me dá uma palavra para quem perdeu o emprego|um-versiculo-para-a-hora
+um versículo para começar bem o dia|um-versiculo-para-a-hora
+tem algum versículo para um casamento?|um-versiculo-para-a-hora
+deme un versículo para estar tranquilo|um-versiculo-para-a-hora
+o que a Bíblia diz para quem está sem esperança?|um-versiculo-para-a-hora
+quem escreveu o Apocalipse?|quem-escreveu-o-livro
+quando foi escrito o evangelho de Marcos?|quem-escreveu-o-livro
+¿quién escribió Romanos?|quem-escreveu-o-livro
+em que língua escreveram o Novo Testamento?|quem-escreveu-o-livro
+faz uma oração por mim|pedir-oracao
+vamos orar antes de dormir?|pedir-oracao
+¿puede orar conmigo?|pedir-oracao
+quero os versículos em espanhol|em-espanhol,noutra-lingua
+pode voltar para o português?|em-portugues,noutra-lingua
+qual é o versículo do dia?|o-de-hoje
+por que coisas ruins acontecem com gente boa?|duvida-sofrimento
+existe vida depois da morte?|duvida-depois-da-morte
+é pecado ficar rico?|duvida-riqueza
+cristão pode fazer tatuagem?|duvida-tatuagem
+a Bíblia foi traduzida direito?|duvida-foi-mudada
+Jesus era casado?|sobe
+o que Jesus fazia antes de ensinar?|pergunta-profissao-de-jesus
+quantos anos Jesus tinha quando morreu?|pergunta-idade-de-jesus
+por que Jesus teve que morrer?|pergunta-por-que-jesus-morreu
+por que Jesus morreu na cruz?|pergunta-por-que-jesus-morreu
+o que preciso fazer para ir para o céu?|pergunta-como-ser-salvo,duvida-fe-e-obras
+quais foram as pragas do Egito?|pergunta-pragas-do-egito
+quem negou Jesus três vezes?|pergunta-pedro-negou
+o que é a ceia do Senhor?|pergunta-santa-ceia
+quem foi para o céu num carro de fogo?|pergunta-quem-nao-morreu,pergunta-de-uma-historia
+onde foi parar a arca da aliança?|pergunta-arca-da-alianca
+quais são os livros de Moisés?|pergunta-cinco-primeiros-livros
+Deus já sabe quem vai ser salvo?|duvida-destino,sobe
+¿los perros van al cielo?|duvida-bichos-no-ceu
+¿cuándo es el fin del mundo?|duvida-fim-do-mundo
+¿qué es la Trinidad?|duvida-trindade
+quem criou Deus?|duvida-quem-criou-deus
+onde Jesus nasceu?|pergunta-onde-jesus-nasceu
+quem matou Golias?|pergunta-quem-matou-golias
+qual era a profissão de Jesus?|pergunta-profissao-de-jesus
+quem traiu Jesus?|pergunta-quem-traiu-jesus
+quem lavou as mãos no julgamento de Jesus?|pergunta-quem-condenou-jesus
+Jesus volta quando?|duvida-fim-do-mundo
+a gente vai se reconhecer no céu?|duvida-como-e-o-ceu,duvida-depois-da-morte
+o que Deus acha de quem mente?|duvida-mentira
+por que a Bíblia tem duas partes?|pergunta-novo-testamento,duvida-antigo-testamento
+como foi que Paulo virou cristão?|pergunta-conversao-de-paulo
+qual parte da Bíblia você acha mais bonita?|versiculo-preferido-do-robo
+me ensina a ler a Bíblia|como-comecar
+oi professora|oi-simples,todos
+bom dia, dormiu bem?|cumprimentar-de-manha,como-o-robo-esta,todos
+tchau, Elia|despedir-ate-logo-mais,despedir-ate-amanha,despedir-tenho-que-ir,todos
+hoje foi corrido demais|dizer-que-foi-um-dia-puxado,esta-cansado,todos
+estou com o coração apertado|esta-triste,esta-preocupado,esta-ansioso,todos
+estou bravo com meu irmão|esta-magoado,esta-com-rancor,todos
+não tenho vontade de fazer nada|esta-desanimado,todos
+hoje eu consegui terminar tudo!|esta-feliz,dizer-que-foi-um-dia-bom,todos
+obrigado por me ouvir|agradecer-de-leve,todos
+você explica muito bem|elogiar-o-robo,agradecer-por-explicar-bem,todos
+acho que Deus me esqueceu|deus-parece-longe
+não sei se ainda acredito|perdendo-a-fe
+você é de verdade?|quem-e-o-robo,todos
+você reza também?|robo-tem-religiao
+ninguém mais vai ler isso que eu escrevo?|quem-ve-o-que-conto,robo-guarda-segredo
+me avisa amanhã cedo para a gente ler|adiar-e-me-lembrar,aula-me-chamar
+fala em voz alta|ler-em-voz-alta
+essa resposta está errada, Elia|ela-errou,dono-discorda
+estoy cansado, profe|esta-cansado
+hoy fue un buen día|dizer-que-foi-um-dia-bom,todos
+kkkk boa|todos
+tô com dor de cabeça|todos
+quantos óculos vendi hoje?|assunto-da-loja
+publica o app para mim|assunto-da-loja
+qual é a capital da França?|sobe,todos
+conta uma piada|todos,sobe
+ficou claro, pode seguir|confirma-que-entendeu,o-que-vem-depois
+hoje não vou conseguir estudar|aula-hoje-nao
+amanhã a gente vê isso|despedir-deixando-o-assunto-para-depois,aula-hoje-nao,explica-so-depois,todos
+guarda esse versículo para mim|anota-isso-para-depois

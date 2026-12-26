@@ -130,37 +130,37 @@ Habacuque 3:18	Ainda que a figueira não floresça, eu me alegrarei no Senhor ·
 Gênesis 1:1-3	A criação · A criação do mundo · La creación
 Gênesis 2:16-17	A árvore do conhecimento do bem e do mal · El árbol del conocimiento del bien y del mal
 Gênesis 3:6	Adão e Eva comeram o fruto · O fruto proibido · El fruto prohibido · Adão e Eva no jardim · A serpente no jardim · A cobra que falou · Adão, Eva e a serpente · Adán y Eva · La serpiente en el jardín
-Gênesis 4:9	Caim e Abel · Caín y Abel
+Gênesis 4:9	Caim e Abel · Caín y Abel · Caim matou o irmão · Caim matou Abel · Caín mató a su hermano
 Gênesis 7:1	A arca de Noé · O dilúvio · El arca de Noé · El diluvio
 Gênesis 9:13	O arco-íris de Noé · O arco-íris depois do dilúvio · El arco iris de Noé
 Gênesis 11:4	A torre de Babel · La torre de Babel
 Gênesis 12:1	O chamado de Abraão · Abraão deixa a sua terra · El llamado de Abraham
 Gênesis 18:14	A visita dos três homens a Abraão · Sara riu da promessa · Sara se rió
-Gênesis 19:26	A mulher de Ló · A estátua de sal · Sodoma e Gomorra · La mujer de Lot · La estatua de sal · Sodoma y Gomorra
-Gênesis 22:2	O sacrifício de Isaque · Abraão e Isaque no monte · El sacrificio de Isaac
+Gênesis 19:26	A mulher de Ló · A estátua de sal · Sodoma e Gomorra · La mujer de Lot · La estatua de sal · Sodoma y Gomorra · A destruição de Sodoma · La destrucción de Sodoma
+Gênesis 22:2	O sacrifício de Isaque · Abraão e Isaque no monte · El sacrificio de Isaac · Abraão quase sacrificou o filho · Abraão e o filho no altar · Abraham casi sacrifica a su hijo
 Gênesis 25:33	Esaú vendeu a primogenitura · O prato de lentilhas · Esaú e Jacó · El plato de lentejas · Esaú y Jacob
 Gênesis 27:22	Jacó enganou o pai · Jacó roubou a bênção · Jacob engaña a Isaac
 Gênesis 28:12	A escada de Jacó · O sonho de Jacó · La escalera de Jacob
 Gênesis 32:26	Jacó lutou com o anjo · A luta de Jacó · Jacob lucha con el ángel
 Gênesis 37:3	A túnica de José · A túnica colorida de José · José e os irmãos · José y sus hermanos
-Gênesis 37:28	José vendido pelos irmãos · José vendido como escravo · José vendido por sus hermanos
+Gênesis 37:28	José vendido pelos irmãos · José vendido como escravo · José vendido por sus hermanos · José foi parar no Egito · José foi levado para o Egito · José jogado no poço pelos irmãos · José terminó en Egipto
 Gênesis 41:29-30	Os sonhos de Faraó · As vacas gordas e as vacas magras · As sete vacas magras · Las vacas gordas y las vacas flacas
 Gênesis 45:4-5	José perdoa os irmãos · José se dá a conhecer aos irmãos · José perdona a sus hermanos
 Êxodo 2:3	Moisés no cesto · O bebê Moisés no rio · Moisés salvo das águas · Moisés en la canasta
 Êxodo 3:2	A sarça ardente · La zarza ardiente
 Êxodo 7:20	As dez pragas · As pragas do Egito · Las diez plagas · Las plagas de Egipto
 Êxodo 12:13	A primeira Páscoa · A noite da Páscoa no Egito · La primera Pascua
-Êxodo 14:21	A travessia do mar Vermelho · O mar que se abriu · El paso del mar Rojo
+Êxodo 14:21	A travessia do mar Vermelho · O mar que se abriu · El paso del mar Rojo · O mar se abriu · Moisés abriu o mar · El mar se abrió · Moisés abrió el mar
 Êxodo 16:15	O maná · O maná do deserto · O pão que caiu do céu · El maná
-Êxodo 17:6	A água da rocha · Moisés tirou água da rocha · El agua de la roca
+Êxodo 17:6	A água da rocha · Moisés tirou água da rocha · El agua de la roca · A água que saiu da pedra · El agua que salió de la piedra
 Êxodo 20:1-6	Os dez mandamentos · Los diez mandamientos
-Êxodo 32:4	O bezerro de ouro · El becerro de oro
-Números 13:27	Os doze espias · Os espias na terra prometida · Los doce espías
+Êxodo 32:4	O bezerro de ouro · El becerro de oro · Moisés quebrou as pedras da lei · Moisés quebrou as tábuas da lei · As tábuas quebradas · Moisés rompió las tablas
+Números 13:27	Os doze espias · Os espias na terra prometida · Los doce espías · Os doze espiões · Os espiões na terra prometida
 Números 21:9	A serpente de bronze · La serpiente de bronce
 Números 22:28	A jumenta de Balaão · A jumenta que falou · A mula que falou · La burra de Balaam
-Josué 2:4	Raabe e os espias · Raabe escondeu os espias · Rahab y los espías
+Josué 2:4	Raabe e os espias · Raabe escondeu os espias · Rahab y los espías · Raabe escondeu os espiões · Raabe e os espiões
 Josué 3:17	A travessia do Jordão · El cruce del Jordán
-Josué 6:20	As muralhas de Jericó · A queda de Jericó · Los muros de Jericó
+Josué 6:20	As muralhas de Jericó · A queda de Jericó · Los muros de Jericó · O muro de Jericó caiu · A queda do muro de Jericó
 Josué 10:13	O dia em que o sol parou · El día en que el sol se detuvo
 Juízes 4:4	Débora, a juíza · Débora e Baraque · Débora y Barac
 Juízes 6:37	A lã de Gideão · El vellón de Gedeón
@@ -169,18 +169,22 @@ Juízes 14:6	Sansão e o leão · Sansón y el león
 Juízes 16:19	Sansão e Dalila · Sansón y Dalila
 Rute 1:16	Rute e Noemi · Rut y Noemí
 Rute 2:8	Rute e Boaz · Rut y Booz
-1 Samuel 1:11	A oração de Ana · Ana pediu um filho · La oración de Ana
+1 Samuel 1:11	A oração de Ana · Ana pediu um filho · La oración de Ana · A mãe de Samuel pediu um filho · A mãe de Samuel orou
 1 Samuel 3:10	O chamado de Samuel · O menino Samuel · Deus chamou Samuel · El llamado de Samuel
-1 Samuel 16:12	Davi ungido rei · Samuel ungiu Davi · David ungido rey
-1 Samuel 17:45	Davi e Golias · David y Goliat
+1 Samuel 16:12	Davi ungido rei · Samuel ungiu Davi · David ungido rey · A unção de Davi
+1 Samuel 17:45	Davi e Golias · David y Goliat · Davi e o gigante · O gigante Golias · David y el gigante
 1 Samuel 18:3	Davi e Jônatas · A amizade de Davi e Jônatas · David y Jonatán
 1 Samuel 24:10	Davi poupou Saul na caverna · Davi poupou a vida de Saul · David perdona la vida a Saúl
 1 Samuel 25:18	Abigail e Nabal · Davi e Abigail · Abigail y Nabal
+1 Samuel 28:7	Saul e a feiticeira · Saul consultou uma feiticeira · Saúl y la adivina
 2 Samuel 9:7	Davi e Mefibosete · Mefibosete na mesa do rei · David y Mefiboset
-2 Samuel 11:27	Davi e Bate-Seba · David y Betsabé
+2 Samuel 11:27	Davi e Bate-Seba · David y Betsabé · Davi e a mulher do soldado · Davi e a mulher de Urias · David y la mujer de Urías
 2 Samuel 12:7	Natã e Davi · A ovelhinha do pobre · Natán y David
+2 Samuel 15:10	A rebelião de Absalão · La rebelión de Absalón
 2 Samuel 18:5	Davi e Absalão · A morte de Absalão · David y Absalón
-1 Reis 3:25	O julgamento de Salomão · El juicio de Salomón
+1 Reis 3:9	O pedido de Salomão · Salomão pediu sabedoria · Salomão pediu a Deus · El pedido de Salomón
+1 Reis 3:25	O julgamento de Salomão · El juicio de Salomón · As duas mães e o bebê · As duas mulheres e o bebê · Las dos madres y el bebé
+1 Reis 6:1	O templo de Salomão · A construção do templo de Salomão · El templo de Salomón
 1 Reis 10:1	A rainha de Sabá · Salomão e a rainha de Sabá · La reina de Saba
 1 Reis 17:6	Elias e os corvos · Elías y los cuervos
 1 Reis 17:16	A viúva de Sarepta · A farinha que não acabou · La viuda de Sarepta
@@ -188,16 +192,19 @@ Rute 2:8	Rute e Boaz · Rut y Booz
 1 Reis 19:12	Elias na caverna · A voz suave de Elias · Elías en la cueva
 1 Reis 21:3	A vinha de Nabote · La viña de Nabot
 2 Reis 2:11	O carro de fogo · Elias subiu ao céu · El carro de fuego
-2 Reis 4:6	O azeite da viúva · A viúva e o azeite · El aceite de la viuda
+2 Reis 4:6	O azeite da viúva · A viúva e o azeite · El aceite de la viuda · A viúva e as vasilhas de azeite
 2 Reis 4:35	Eliseu e a sunamita · O filho da sunamita · Eliseo y la sunamita
 2 Reis 5:14	A cura de Naamã · Naamã no Jordão · La curación de Naamán
 2 Reis 6:6	O machado que flutuou · El hacha que flotó
+2 Reis 20:5-6	O rei que ganhou mais quinze anos · Ezequias doente · Los quince años de Ezequías
 2 Crônicas 20:21	Josafá e os cantores · Os cantores na frente do exército · Josafat y los cantores
 Esdras 3:11	A reconstrução do templo · O templo reconstruído · La reconstrucción del templo
 Neemias 2:18	Neemias e os muros · Os muros de Jerusalém reconstruídos · Nehemías y los muros
-Ester 4:14	A rainha Ester · Ester salvou o povo · La reina Ester
+Ester 4:14	A rainha Ester · Ester salvou o povo · La reina Ester · A rainha que salvou o povo · La reina que salvó a su pueblo
 Jó 1:21	A paciência de Jó · Jó perdeu tudo · O sofrimento de Jó · La paciencia de Job
+Provérbios 31:10	A mulher virtuosa · La mujer virtuosa
 Isaías 6:8	O chamado de Isaías · El llamado de Isaías
+Isaías 53:4-5	O servo sofredor · El siervo sufriente
 Jeremias 18:6	O vaso do oleiro · O oleiro e o barro · El alfarero y el barro
 Jeremias 38:6	Jeremias no poço · Jeremias na cisterna · Jeremías en la cisterna
 Ezequiel 37:4-5	O vale dos ossos secos · Os ossos secos · El valle de los huesos secos
@@ -215,14 +222,18 @@ Mateus 4:3-4	A tentação no deserto · Jesus tentado no deserto · Las tentacio
 Mateus 5:1-3	O sermão da montanha · O sermão do monte · El sermón del monte
 Mateus 5:3-12	As bem-aventuranças · Las bienaventuranzas
 Mateus 6:9-13	A oração do Pai Nosso · O Pai Nosso · El Padre Nuestro
+Mateus 8:8	O centurião e o servo · O servo do centurião · El siervo del centurión
 Mateus 13:3-4	A parábola do semeador · La parábola del sembrador
 Mateus 13:30	O joio e o trigo · El trigo y la cizaña
 Mateus 13:31-32	O grão de mostarda · A semente de mostarda · El grano de mostaza
 Mateus 13:44	O tesouro escondido no campo · El tesoro escondido
 Mateus 13:45-46	A pérola de grande valor · La perla de gran valor
+Mateus 14:10	A morte de João Batista · João Batista na prisão · La muerte de Juan el Bautista
 Mateus 14:17-19	A multiplicação dos pães · A multiplicação dos pães e dos peixes · La multiplicación de los panes
 Mateus 14:25	Jesus anda sobre as águas · Jesus andando sobre a água · Jesús camina sobre las aguas
+Mateus 14:29	Pedro andou sobre a água · Pedro afundou na água · Pedro caminó sobre el agua · Pedro se hundió
 Mateus 17:2	A transfiguração · A transfiguração de Jesus · La transfiguración
+Mateus 18:21-22	Perdoar setenta vezes sete · Quantas vezes perdoar · Perdoar quem magoou · Perdonar setenta veces siete
 Mateus 18:33	O servo que não perdoou · O devedor que não perdoou · El siervo que no perdonó
 Mateus 20:14	Os trabalhadores da vinha · Los obreros de la viña
 Mateus 21:9	A entrada em Jerusalém · Jesus no jumentinho · O Domingo de Ramos · La entrada en Jerusalén · El Domingo de Ramos
@@ -231,7 +242,8 @@ Mateus 25:1-2	As dez virgens · As dez moças · Las diez vírgenes
 Mateus 25:14-15	A parábola dos talentos · La parábola de los talentos
 Mateus 26:39	Jesus no Getsêmani · A oração no Getsêmani · Jesús en Getsemaní
 Mateus 27:24	Pilatos lavou as mãos · Pilato se lavó las manos
-Mateus 28:5-6	A ressurreição de Jesus · O sepulcro vazio · La resurrección de Jesús
+Mateus 27:29	A coroa de espinhos · La corona de espinas
+Mateus 28:5-6	A ressurreição de Jesus · O sepulcro vazio · La resurrección de Jesús · A pedra do túmulo · Quem rolou a pedra · La piedra del sepulcro
 Marcos 2:4	O paralítico descido pelo telhado · O paralítico do telhado · El paralítico del techo
 Marcos 4:39	A tempestade acalmada · Jesus acalmou a tempestade · Jesús calma la tempestad
 Marcos 5:34	A mulher que tocou no manto · A mulher que tocou a roupa de Jesus · La mujer que tocó el manto
@@ -245,13 +257,14 @@ Lucas 1:30-31	A anunciação · O anjo Gabriel e Maria · O anjo visitou Maria �
 Lucas 2:7	O nascimento de Jesus · Jesus nasce em Belém · A história do Natal · O primeiro Natal · El nacimiento de Jesús · La historia de la Navidad · La primera Navidad
 Lucas 2:46	Jesus menino no templo · Jesus entre os doutores · El niño Jesús en el templo
 Lucas 5:5-6	A pesca milagrosa · A pesca maravilhosa · La pesca milagrosa
-Lucas 10:33-34	O bom samaritano · El buen samaritano
+Lucas 7:38	A mulher que lavou os pés de Jesus · A mulher das lágrimas e do perfume · La mujer que lavó los pies de Jesús
+Lucas 10:33-34	O bom samaritano · El buen samaritano · O homem machucado na estrada · O homem ferido no caminho · El hombre herido en el camino
 Lucas 10:41-42	Marta e Maria · Marta y María
 Lucas 12:18	O rico dos celeiros · O rico insensato · El rico insensato
 Lucas 14:16-17	A grande ceia · A parábola da ceia · La gran cena
 Lucas 15:4	A ovelha perdida · La oveja perdida
 Lucas 15:8	A moeda perdida · A dracma perdida · La moneda perdida
-Lucas 15:11-13	O filho pródigo · A volta do filho pródigo · El hijo pródigo
+Lucas 15:11-13	O filho pródigo · A volta do filho pródigo · El hijo pródigo · O filho que pediu a herança · O filho que foi embora e voltou · El hijo que volvió a casa
 Lucas 16:20-21	O rico e Lázaro · O mendigo Lázaro · El rico y Lázaro
 Lucas 17:15-16	Os dez leprosos · Los diez leprosos
 Lucas 18:3	A viúva insistente · O juiz e a viúva · La viuda insistente
@@ -270,27 +283,35 @@ João 5:8	O paralítico de Betesda · O tanque de Betesda · El paralítico de B
 João 8:7	A mulher adúltera · La mujer adúltera
 João 9:7	O cego de nascença · El ciego de nacimiento
 João 10:11	O bom pastor · El buen pastor
-João 11:43-44	A ressurreição de Lázaro · Lázaro sai do túmulo · La resurrección de Lázaro
+João 11:35	Jesus chorou · Jesús lloró
+João 11:43-44	A ressurreição de Lázaro · Lázaro sai do túmulo · La resurrección de Lázaro · Quantos dias Lázaro ficou no túmulo · Quatro dias no túmulo
 João 13:5	Jesus lava os pés dos discípulos · O lava-pés · Jesús lava los pies
+João 18:10	A orelha cortada · O soldado da orelha cortada · Pedro cortou a orelha · La oreja cortada
 João 20:16	Maria Madalena no túmulo · María Magdalena en el sepulcro
-João 20:27-28	A dúvida de Tomé · Tomé duvidou · Tomé e as marcas dos pregos · La duda de Tomás
+João 20:27-28	A dúvida de Tomé · Tomé duvidou · Tomé e as marcas dos pregos · La duda de Tomás · Tomé viu Jesus · Tomás vio a Jesús
 João 21:15	Pedro, tu me amas · Jesus perguntou se Pedro o amava · Pedro, me amas
 Atos 1:9	A ascensão de Jesus · Jesus subiu ao céu · La ascensión de Jesús
-Atos 2:1-4	O dia de Pentecostes · A vinda do Espírito Santo · El día de Pentecostés
+Atos 2:1-4	O dia de Pentecostes · A vinda do Espírito Santo · As línguas de fogo · El día de Pentecostés
 Atos 3:6	O coxo da porta do templo · Pedro e o homem que não andava · El cojo de la puerta del templo
-Atos 5:4	Ananias e Safira · Ananías y Safira
+Atos 5:4	Ananias e Safira · Ananías y Safira · O casal que mentiu · La pareja que mintió
 Atos 7:60	A morte de Estêvão · La muerte de Esteban
 Atos 8:30-31	Filipe e o etíope · Felipe y el etíope
-Atos 9:3-5	A conversão de Paulo · Paulo no caminho de Damasco · La conversión de Pablo
+Atos 9:3-5	A conversão de Paulo · Paulo no caminho de Damasco · La conversión de Pablo · Paulo caiu na estrada · Paulo caiu do cavalo · Pablo cayó del caballo
+Atos 10:11-12	O lençol cheio de bichos · O lençol que Pedro viu · La sábana de Pedro
 Atos 10:34-35	Pedro e Cornélio · Pedro y Cornelio
 Atos 12:7	Pedro solto da prisão · O anjo soltou Pedro · Pedro liberado de la cárcel
 Atos 16:25-26	Paulo e Silas na prisão · Pablo y Silas en la cárcel
 Atos 27:41	O naufrágio de Paulo · El naufragio de Pablo
+Atos 28:3	A cobra que mordeu Paulo · La víbora que mordió a Pablo
+1 Coríntios 13:4	O capítulo do amor · O hino ao amor · Paulo fala do amor · El himno al amor
 Gálatas 5:22-23	O fruto do Espírito · Os frutos do Espírito · El fruto del Espíritu
+Efésios 6:4	Educar os filhos · Criar os filhos · Educar a los hijos
 Efésios 6:13-17	A armadura de Deus · La armadura de Dios
 Hebreus 11:8	A galeria da fé · Os heróis da fé · Los héroes de la fe
+Tiago 3:6	Cuidar da língua · Cuidado com a língua · Cuidado com o que se fala · Cuidar la lengua
 Apocalipse 6:2	Os quatro cavaleiros do Apocalipse · Os quatro cavaleiros · Los cuatro jinetes del Apocalipsis
 Apocalipse 21:1	O novo céu e a nova terra · El cielo nuevo y la tierra nueva
+Apocalipse 21:2	A nova Jerusalém · La nueva Jerusalén
 
 == PARA A HORA que ele vive ("um versículo para quem está com medo"). O tema, em português e espanhol, e depois os lugares: ela mostra um por vez, sem repetir. "qualquer" = quando ele não diz para quê, com as palavras que ele usa sem dizer.
 medo · medroso · assustado · assustada · coragem · miedo · asustado · valor	Isaías 41:10 · Salmos 23:4 · Josué 1:9 · Salmos 27:1 · Salmos 56:3
@@ -327,4 +348,14 @@ aniversário · cumpleaños	Salmos 90:12 · Números 6:24-26 · Salmos 71:17
 bênção · abençoar · bendición · bendecir	Números 6:24-26 · Salmos 67:1 · Salmos 115:14-15
 recomeço · recomeçar · mudança · mudar · cambio · cambiar	Isaías 43:18-19 · 2 Coríntios 5:17 · Filipenses 3:13-14 · Ezequiel 36:26
 humildade · humilde · orgulho · humildad · orgullo	Filipenses 2:3 · Miqueias 6:8 · Provérbios 11:2 · Tiago 4:6
+oração · orar · rezar · oración	1 Tessalonicenses 5:17 · Mateus 6:6 · Jeremias 29:12 · Salmos 145:18 · Filipenses 4:6
+cuida · cuidar · cuidado	1 Pedro 5:7 · Mateus 10:31 · Isaías 49:15 · Salmos 121:3-4
+desistir · desisto · perseverança · perseverancia · rendirme	Gálatas 6:9 · Filipenses 3:14 · Isaías 40:31
+inveja · invejoso · ciúme · ciúmes · envidia · celos	Provérbios 14:30 · Gálatas 5:26 · Tiago 3:16
+mentira · mentir · mentiras · sinceridade · sinceridad	Efésios 4:25 · Provérbios 12:22 · João 8:32
+generosidade · pobre · pobres · doar · generosidad	Provérbios 19:17 · 2 Coríntios 9:7 · Mateus 25:40 · Atos 20:35
+justiça · injustiça · justicia · injusticia	Miqueias 6:8 · Amós 5:24 · Mateus 5:6
+tentação · tentações · provação · tentación	1 Coríntios 10:13 · Mateus 26:41 · Tiago 1:12
+fofoca · fofocas · chisme · chismes	Efésios 4:29 · Provérbios 18:21 · Salmos 141:3
+preguiça · preguiçoso · pereza	Provérbios 6:6 · Provérbios 10:4 · Colossenses 3:23
 qualquer · cualquiera · cualquier · hoje · hoy · dia · agora · ahora · então · entonces · mais · outro · outra · otro · otra · algum · alguma · algún · alguna · um · uma · uno · una · algo · coisa · cosa · palavra · palabra · bonito · bonita · lindo · linda · bom · boa · bueno · buena · bello · bella · Deus · Dios · para · ouvir · oír · escutar · escuchar · preciso · necesito · manda · mande · mándame · mándeme · dame · deme · lê · leia · lea · léame · léeme · muéstrame · muéstreme · surpreende · sorpréndame · professora · profesora · espanhol · español · português · portugués	Salmos 118:24 · Provérbios 3:5-6 · Lamentações 3:22-23 · Josué 1:9 · Salmos 119:105 · João 14:27 · Romanos 12:12 · Mateus 11:28 · Miqueias 6:8
