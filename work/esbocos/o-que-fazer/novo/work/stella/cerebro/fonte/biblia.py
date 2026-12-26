@@ -442,10 +442,10 @@ def conta(assunto, passagem=None, este=None, n=2):
 
 def aula(id_, trecho='', ditas=()):
     """A AULA ABERTA NA TELA DELE (o pedido do app traz dados.aula 'rm-3-27' e dados.trecho 'Romanos 3:27-31') → a aula. ditas = as falas dela de hoje: a que acolheu
-    a resposta mostra o versículo que liga, sem a marca da pergunta no ar ('respondida'). Um id que não existe não é erro: fica só o trecho aberto ("o versículo
-    29" é dele), ou None"""
-    a = _aulas()[0].get(id_)
-    if a: return dict(a, respondida=any(a['liga'] in marcados(t) and not NO_AR.search(t) for t in ditas))
+    a resposta mostra o versículo que liga, sem a marca da pergunta no ar ('respondida'); nenhuma traz a marca = ela só fez a pergunta na página ('na_pagina'). Um id que não existe não é erro:
+    fica só o trecho aberto ("o versículo 29" é dele), ou None"""
+    a = _aulas()[0].get(id_); feita = any(NO_AR.search(t) for t in ditas); respondida = a and any(a['liga'] in marcados(t) and not NO_AR.search(t) for t in ditas)
+    if a: return dict(a, respondida=respondida, na_pagina=not (feita or respondida))
     v = versiculo(str(trecho)) if trecho else None
     return {'trecho': v['r']} if v else None
 
@@ -467,10 +467,11 @@ def leitura(a=None):
     pergunta que não tem resposta certa ("que dom o senhor vê em si?") só quer saber se ele respondeu"""
     if not pergunta_no_ar(a): return LEITURA
     boa = a.get('boa') and ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))
-    diz = ('compare com a resposta certa: %s. "certa": ele disse isso, mesmo com outras palavras · "só um pedaço": disse uma parte · "errada": deu outra resposta a essa pergunta, mesmo de uma palavra só ("Quem veio?" — "o padeiro") · ' % boa
-           if boa else '"respondeu": disse o que pensa, ou o que vive, sobre isso (não há resposta errada) · ')
+    como = ('compare o que ele disse com a resposta certa da pergunta da aula. A pergunta: "%s" A resposta certa: %s. "certa": ele disse isso, mesmo com outras palavras, ou em poucas · "só um pedaço": falta uma parte do que ela '
+            'diz · "errada": ele respondeu outra coisa, mesmo com uma palavra só' % (a['pergunta'], boa) if boa else
+            'ele respondeu à pergunta da aula ("%s")? Ela não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso' % a['pergunta'])
     return LEITURA + (('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não é resposta')),
-                       'o que ele disse é a resposta dele à pergunta da aula? A pergunta: "%s" %s"pediu ajuda": não sabe, não entendeu a pergunta ou quer uma dica · "não é resposta": perguntou, pediu outra coisa, cumprimentou, agradeceu ou contou da vida dele.' % (a['pergunta'], diz)),)
+                       como + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não é resposta": ele fez uma pergunta, pediu outra coisa, cumprimentou, agradeceu, ou contou como está.'),)
 
 
 def mais_simples(a): x = a.get('ajuda') or ''; return x if '?' in x else (x + ' ' + a['pergunta']).strip()   # a pergunta de hoje de outro jeito: a ajuda da aula, com a pergunta, quando ela só diz onde olhar
