@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "Elia: a Bíblia inteira em aulas e os erros de tecla da Bíblia Livre",
+ "arquivos": [
+  "work/stella/robos/elia/aulas",
+  "work/stella/robos/elia/biblia/livre.txt"
+ ],
  "ultimas": [
   {
    "t": 1798267934.8801024,

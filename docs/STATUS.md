@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Elia: a Bíblia inteira em aulas e os erros de tecla da Bíblia Livre | work/stella/robos/elia/aulas, work/stella/robos/elia/biblia/livre.txt |
 
 ## Fila
 
