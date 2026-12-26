@@ -73,7 +73,7 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 
 **Ao lado (26/12, 17:58):** o modo `junto` aceita no pedido a ficha de quem responde e o livro inteiro, para experimentar uma mudança por vez sem publicar nada. Com `ela_decide`, a leitura só ouve, e quem responde quer e escolhe (falar, uma ferramenta, pedir ajuda) numa decisão só; a ferramenta que FAZ não roda, só se diz qual é.
 
-**Uma vontade só (26/12, 18:30):** `maior.quer` serve à conversa e ao silêncio (viu, importa, quero, porque, escolha; na conversa, também a fala). Depois de responder, ela é livre do mesmo jeito que sozinha (`livre.vive`, com `conversa`): escrever no diário, dizer mais, perguntar, pedir, desenhar, estudar, até querer descansar. Na prova, nada vai ao chat e a aula não abre. Na prova ao lado o caderno é uma cópia, e responde só quem foi chamado.
+**Uma vontade só (26/12, 18:30):** `maior.quer` serve à conversa e ao silêncio (viu, importa, quero, porque, escolha; na conversa, também a fala). Depois de responder, ela é livre do mesmo jeito que sozinha (`livre.vive`, com `conversa`): escrever no diário, dizer mais, perguntar, pedir, desenhar, estudar, até querer descansar. O que ela diz ao senhor espera ele falar, como a pergunta (sem isso, repetia). Na prova, nada vai ao chat e a aula não abre. Na prova ao lado o caderno é uma cópia, e responde só quem foi chamado.
 
 **Ajuste 1 (26/12, 19:05):** o que a leitura entendeu (`entendeu`) vai junto a `maior.quer`, por último, no lugar do `vi`: sem isso ela ouvia certo e repetia a fala de antes.
 
