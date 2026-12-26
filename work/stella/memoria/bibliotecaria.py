@@ -320,7 +320,7 @@ def fio(robo, frase=None, aula=None):
     A conversa é uma só: os cadernos de quem já conversou (conversa._todas) são lidos juntos, pela hora; nada muda de lugar nem é copiado.
     A fala que chega agora ainda não está guardada (a conversa a lembra depois de responder). frase = a fala de agora já lida pelo Intelecto:
     só para achar o plano aberto do assunto dela. aula = a da Elia, aberta na tela dele: vai na frente, com a pergunta de hoje, para a resposta dele ser lida como
-    resposta. Ela só traz; quem lê é o Intelecto (maior.a_conversa).
+    resposta; enquanto ela só a fez na página (biblia.aula: 'na_pagina'), a pergunta é a última fala dela. Ela só traz; quem lê é o Intelecto (maior.a_conversa).
     → (('o plano', o cartão)? | ('a aula de hoje', …)?, (quem, o texto), …) ou () — quem = QUEM FALOU DE VERDADE: 'dono' ou 'cliente' (a pessoa: o que a porta disse
     daquela fala e o caso guardou — aprende.caso, quem=; fala sem caso: 'cliente', ninguém vira dono por esquecimento) · 'robô' (quem vai
     responder: `robo`) · o NOME de outro da mesa ('Stella', 'Argus')."""
@@ -330,7 +330,8 @@ def fio(robo, frase=None, aula=None):
             sys.path.insert(0, casa.cerebro()); import intelecto
             a_ = intelecto.assunto(frase)
         plano = _plano_do_assunto(a_[0]) if a_ and robo not in casa.SO_DO_DONO else ()   # O CARTÃO DO PLANO VEM PRIMEIRO (o ponto 2, item 4)
-        if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s". A pergunta que a %s faz a ele: "%s"%s' % (aula['trecho'], aula['titulo'], robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else '')),)
+        fez = aula and aula.get('pergunta') and aula.get('na_pagina') and (('robô', aula['pergunta']),) or ()
+        if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s"' % (aula['trecho'], aula['titulo']) + ('' if fez else '. A pergunta que a %s faz a ele: "%s"%s' % (robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else ''))),)
         sys.path.insert(0, casa.memoria()); import conversa
         L = []
         for r in _cadernos(robo):   # só quem já conversou tem caderno
@@ -342,7 +343,7 @@ def fio(robo, frase=None, aula=None):
         T_, soma = [], 0
         for _, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
             tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_.append((q, tx))
-        return plano + tuple(reversed(T_))
+        return plano + tuple(reversed(T_)) + fez
     except Exception: return ()
 
 

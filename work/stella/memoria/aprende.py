@@ -632,7 +632,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     try:
         C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=len(C), fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
-                             faz=ferramentas.saidas(robo, aula), anota=biblia.LEITURA if dela else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+                             faz=ferramentas.saidas(robo, aula), anota=biblia.leitura(aula) if dela else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

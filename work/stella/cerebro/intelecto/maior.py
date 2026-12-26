@@ -317,13 +317,13 @@ DA_FICHA = ('mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')   #
 def forma_da_leitura(forma, candidatas, faz=(), mesa=(), anota=()):
     """O FORMULÁRIO DA LEITURA com o que ESTA fala permite, e nada mais — um lugar só, para a conversa e para a escola (treina.aula): os números das candidatas que existem · O QUE FAZER, com as
     saídas de quem responde (faz: fonte/ferramentas.saidas; sem elas, como sem candidata, as linhas não são pedidas) · com a mesa posta, PARA QUEM é a fala (dono 20/12), logo depois de interpretar, só com os nomes que
-    estão nela · O QUE MAIS ELE ANOTA quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"), só com as saídas de cada linha (None = poucas palavras dele)."""
+    estão nela · O QUE MAIS ELE ANOTA quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"), só com as saídas de cada linha (um número = as palavras dele, até essas letras; None = até 24)."""
     P = {}
     for c, x in forma['properties'].items():
         if c in DO_FAZER and not faz or c in DA_FICHA and not candidatas: continue
         P[c] = {'type': 'string', 'enum': [str(i + 1) for i in range(candidatas)]} if c == 'mais_proxima' else {'type': 'string', 'enum': list(faz)} if c == 'o_que_fazer' else x
         if c == 'interpretacao' and mesa: P['para'] = {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}}
-        if c == ('o_que_fazer' if faz else 'assunto_do_pedido'): P.update((n, {'type': 'string', **({'enum': list(E)} if E else {'maxLength': 24})}) for n, E, _ in anota)
+        if c == ('o_que_fazer' if faz else 'assunto_do_pedido'): P.update((n, {'type': 'string', **({'enum': list(E)} if isinstance(E, tuple) else {'maxLength': E or 24})}) for n, E, _ in anota)
     return dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para' or k in [n for n, _, _ in anota]])
 
 

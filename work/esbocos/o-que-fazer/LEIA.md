@@ -28,6 +28,26 @@ uma frase pronta no lugar do que ele pediu.
 - **Um segundo a mais na leitura** (1,7 → 2,5 s), e uma leitura a menos: quem fazia a ação era uma segunda pergunta ao Intelecto.
 - **Tentado e recusado:** trocar "não" por "falta" em `serve` (melhor nas perguntas da aula, pior nas sorteadas: "falta" virava "falta perguntar").
 
+## A Elia sem motor (26/12, das 4h às 7h30)
+Dono, 25/12, 20:29: "o que eu preciso fazer, para ela não depender quase nunca do motor?"; 20:43: "o intelecto da Stella ja ENTENDE". O Intelecto já lia a fala dele; faltava ele ter com o que comparar, e ela ter o que dizer.
+
+| | antes | agora |
+|---|---|---|
+| A resposta dele à pergunta da aula (29 respostas inventadas: certas, pela metade e erradas) | só a que repetia as palavras da aula | 27 saem na hora, ~5 s |
+| Dúvidas sobre a Bíblia e a fé, em português (49) | subiam | 45 |
+| As mesmas dúvidas em espanhol (22 perguntadas) | subiam | 20 |
+| Histórias pelo nome que o povo dá (466) | 448 de 463 | 466 |
+| Escolher a ferramenta da Bíblia (76) | 66 | 65 |
+| O dia a dia: chegar, agradecer, "que bonita essa parte", o que ele sente (43 falas, ditas de outro jeito) | a frase geral dos robôs, ou subia | 37 na hora, ~5 s |
+
+- **"Isso, senhor" para uma resposta errada:** aconteceu uma vez em 17 ("o que Deus não pode fazer?" → "cair em tentação"; a aula diz "mentir"). O contrário não preocupa: na dúvida ele diz "só um pedaço", e ela mostra a resposta da aula.
+- **Tentado e recusado:** perguntar primeiro "isto é uma resposta?" (certas viravam "não é resposta"); comparar sem escrever antes o que ele respondeu ("a Orfa", "flores" viravam conversa).
+- **As descrições de todos os robôs** (296, folha 2026-12-26b): medidas em 70 falas, dão no mesmo que as de antes (24 e 21 lidas exatamente como a ficha de onde a fala saiu; nas que mudaram, três ficaram melhores e quatro piores). Ficaram porque
+  dizem a verdade: "está cansado", e não "cliente está cansado", para o dono cansado. As quatro que pioraram foram reescritas.
+- **O que ela oferece ela sabe cumprir:** "Quer que eu escolha um versículo para a noite?" → "quero" → o versículo. A oferta que não tinha quem a cumprisse saiu.
+- **A língua da Bíblia só troca quando ele fala dela:** um "sí" numa conversa em espanhol era anotado como pedido, e a Bíblia dele ficava em espanhol.
+- **O que continua subindo:** o que ele conta da vida, uma dúvida nova, a pergunta sem resposta certa.
+
 ## Como se mede
 `prova.py` roda, no PC, os programas da escola e a conferência da conversa com o código e as aulas de uma pasta `novo/` só dentro daquele processo: a conversa de verdade e a memória não mudam. Pedido na caixa do PC
 (`acao: estuda`), e o resultado em `Stella/central/resultados`. A pasta `novo/` só existe enquanto há o que comparar.

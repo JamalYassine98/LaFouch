@@ -602,6 +602,12 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
 - **As mãos tiram a foto que a frase pede** (`ferramentas._maos`): iam à tela, e a foto ficava para a sessão.
 - **A língua**: cada palavra pesa pelo que a memória mostra (`intelecto.lingua`; eram duas listas à mão, e "algo" era só espanhol); a fala que não diz língua nenhuma ("ok", "Romanos 3:31") segue a última dele que disse. As fichas "X em
   português (espanhol)" e "X em espanhol (português)" tinham a mesma chave e viravam uma só: o endereço da ficha entra inteiro na chave (`intelecto.chave`).
+- **A resposta à pergunta da aula da Elia, na mesma leitura** (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"): com a aula aberta, ele escreve em poucas palavras o que o dono respondeu e o compara com a
+  resposta que a aula já traz (`biblia.leitura`: certa · só um pedaço · outra · pediu ajuda · não respondeu). O que ele anotou tem consequência no mesmo lugar das outras (`ferramentas.conclui`, por `biblia.ouviu`): sai a
+  resposta da aula, como está escrita, ou a pergunta de outro jeito. A pergunta que só está na página entra na conversa como a última fala dela (`biblia.aula`: 'na_pagina'; `bibliotecaria.fio`). Quem lia a resposta era
+  uma conta de palavras (`_acertou`): saiu. Só a pergunta que não tem resposta certa ("que dom o senhor vê em si?") vai à cabeça.
+- **A situação diz o que é, e não quem a colheu** (26/12): "cliente está cansado", "preguntar si Argus tiene miedo" faziam um robô recusar a ficha que era de todos; 296 descrições de todos os robôs foram reescritas
+  (`escola/intelecto/folha/2026-12-26b`).
 - **Medido no PC antes de entrar** (hoje × novo, o Intelecto de verdade): work/esbocos/o-que-fazer/LEIA.md. O que saiu está em work/obsoletos/o-que-fazer-26-12.
 
 ## 6. O que NÃO sei / não conferi
