@@ -213,14 +213,14 @@ elif args[:1] == ['caminho']:   # caminho DESDE N: falas de verdade dele ao Argu
             print('VER ' + json.dumps({'n': n + 1, 'em': d['em'], 'robo': q, 'ele': fr, 'antes': list(fio[-1]) if fio else [], 'entendeu': e_, 'disse': d_, 'fez': fez, 'com': nome or por or '', 'fala': fala, 's': round(time.time() - t, 1), 'penso': G.get('penso'), 'lembrou': G.get('lembrou'), 'nao_saiu': '' if fala else G.get('fala')}, ensure_ascii=False), flush=True)
     print('TOTAL', K)
 elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé e responde uma fala por vez, com a conversa que vai se formando. O pedido é um arquivo em Stella/Claude outputs/junto/<n>.json
-    # {robo, frase, zera, livros: {materia: [[o que estava, o que fica], …]}} e a resposta sai em <n>.out.json. As mudanças dos livros vêm no pedido: valem só aqui. A ferramenta que FAZ não roda, só se diz qual é
+    # {robo, frase, zera, livros: {materia: [[o que estava ('*' = o livro inteiro), o que fica], …]}, ficha: {robo: quem ele é}} e a resposta sai em <n>.out.json. As mudanças dos livros vêm no pedido: valem só aqui. A ferramenta que FAZ não roda, só se diz qual é
     import re, aprende, intelecto, bibliotecaria as b, traceback; P_ = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto'); os.makedirs(P_, exist_ok=True); os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(AQUI, 'nao-existe', 'x')
-    C, G, TR, feitos, parado = [], {}, {}, {f for f in os.listdir(P_)}, time.time(); aula_, monta_ = maior.aula, maior._monta
+    C, G, TR, FI, feitos, parado = [], {}, {}, {}, {f for f in os.listdir(P_)}, time.time(); aula_, monta_, pers_ = maior.aula, maior._monta, casa.personalidade; casa.personalidade = lambda n, *a, **k: FI.get(n) or pers_(n, *a, **k)
     def _aula(m):
         l, f = aula_(m)
         for a_, z_ in TR.get(m, ()):
-            if a_ not in l: raise ValueError('não achei no livro %s: %s' % (m, a_[:80]))
-            l = l.replace(a_, z_)
+            if a_ != '*' and a_ not in l: raise ValueError('não achei no livro %s: %s' % (m, a_[:80]))
+            l = z_ if a_ == '*' else l.replace(a_, z_)
         return l, f
     def _ve(*a, **k): x = monta_(*a, **k); G.update(x[0], lembrou=list(a[9]) if len(a) > 9 else []); return x
     maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
@@ -234,7 +234,7 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         if d.get('fim'): break
         if d.get('zera'): C.clear()
         if d.get('de_novo') and len(C) > 1: del C[-2:]
-        TR = d.get('livros') or {}; G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
+        TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
         try:
             Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
             fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''; fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'
