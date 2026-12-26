@@ -246,9 +246,10 @@ def resolve_de(f, frase=None, dito=None):
       · ele pede alguma coisa do que já foi dito (a ficha é do fio) e disse uma ferramenta da SESSÃO → é do fio: ninguém abre um trabalho para dizer melhor o que acabou de dizer;
       · a RECEITA que o dono aprovou para esta situação (resolve.passos) é a ferramenta dela, e vale sempre; só a que MEXE (vai, toca) não anda quando ele disse uma ferramenta que consulta: "para que serve o
         botão Registrar troca?" quer saber, e a receita apertava · ele não leu (a nuvem, o PC sem ele): vale a marca;
-      · a ficha PRÓPRIA de quem é só do dono (as da Elia, escritas uma a uma com o que as resolve: sem marca, são as palavras dela que respondem) sabe mais do que a lista: "por onde eu começo a ler?" tem
-        resposta escrita, e não é mostrar um versículo. Só a resposta dele à aula aberta passa na frente, menos quando a ficha está marcada 'conversa': quem cumprimenta, agradece ou diz amém não respondeu.
-        Entre as ferramentas dela, vale a que ele disse.
+      · a ficha PRÓPRIA de quem é só do dono (as da Elia, escritas uma a uma com o que as resolve: sem marca, são as palavras dela que respondem). A que já é a resposta (as dúvidas, por onde começar, quem ela é) sabe mais
+        do que a lista: "por onde eu começo a ler?" tem resposta escrita, e não é mostrar um versículo. A do DIA A DIA (biblia.DIA_A_DIA: triste, não entendi) cede à ferramenta que ele disse: "estou triste, lê alguma coisa
+        para mim" pede um versículo (26/12). A marcada 'conversa' nunca cede: quem cumprimenta, agradece ou diz amém não pediu nada, nem respondeu à aula. Fora dessa, a resposta dele à aula aberta passa na
+        frente. Entre as ferramentas dela, vale a que ele disse.
     dito = o que o Intelecto disse, quando quem pergunta já o tem (a escola: treina.aula)."""
     r = (f or {}).get('resolve') or {}; dela = bool(f) and f.get('oficio') in casa.SO_DO_DONO
     marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else ('conversa', None) if dela else (None, None)
@@ -256,7 +257,8 @@ def resolve_de(f, frase=None, dito=None):
     if frase is None and dito is None or ferramentas.so_le(r.get('passos')): return marca
     d = dito or intelecto.decidiu(frase)
     if r.get('passos') and not (d and ferramentas.so_consulta(d)): return marca
-    if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or marca[0] == 'fio' and ferramentas.da_sessao(d) or dela and marca[0] != 'ferramenta' and (d not in biblia.A_RESPOSTA or r.get('por') == 'conversa') and not d.startswith('aula-duvida-'): return marca
+    if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or marca[0] == 'fio' and ferramentas.da_sessao(d) or dela and marca[0] != 'ferramenta' and not d.startswith('aula-duvida-') and (
+            r.get('por') == 'conversa' or d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or f.get('categoria') not in biblia.DIA_A_DIA and d not in biblia.A_RESPOSTA): return marca
     if dela and marca[0] == 'ferramenta' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return ('ferramenta', f['situacao']) if f.get('situacao') in biblia.FAZ else ('sobe', None)
     if d == ferramentas.OUTRA or d == ferramentas.CONVERSAR and marca[0] == 'ferramenta' and not ferramentas.so_consulta(marca[1]): return 'sobe', None
     return marca if d == ferramentas.CONVERSAR else ('ferramenta', d)

@@ -295,10 +295,12 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     if por != 'ferramenta' and f and robo == casa.STELLA and f.get('grupo') in DA_VIDA: por, nome = 'ferramenta', VIDA   # o que ela gosta, faz no descanso, quer (dono 24/12 13:09: "eu vi que você costuma desenhar, não?")
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
-        v = ferramentas.viva(nome, robo, frase, aula)
-        if not v: return None   # não trouxe nada: as palavras da ficha só prometeriam ("vou ver e lhe digo")
+        v = ferramentas.viva(nome, robo, frase, aula); so_dela = dela and f.get('categoria') in biblia.DIA_A_DIA and sit not in biblia.FAZ
+        if not v and not so_dela: return None   # não trouxe nada: as palavras da ficha só prometeriam ("vou ver e lhe digo"); as do dia a dia da Elia perguntam ("qual versículo travou?") e acolhem
+        acolhe = [x for x in (re.split(r'(?<=[.!?])\s', r)[0] for r in R) if x[-1:] != '?'] if v and so_dela and nome == biblia.PARA_A_HORA else ()
+        if acolhe: v = v._replace(falas=[x.replace('Este, senhor:', random.choice(acolhe)) for x in v.falas])   # "estou triste, lê alguma coisa para mim": primeiro ela ouve
         if isinstance(v, biblia.Mesa): return (v.situacao, v.falas, v.saber, v.falas[0] if v.certa else '') if v.falas else (v.saber[0][0], v.saber[0][1], v.saber[1:], '') if v.saber else None
-        P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R and nome != VIDA else (sit if nome == VIDA and sit else 'saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
+        if v: P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R and nome != VIDA else (sit if nome == VIDA and sit else 'saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
     if robo not in casa.SO_DO_DONO: return sit, R, [], ''
     if f and f.get('categoria') in DELICADOS: return sit, R, [], ''
     if not dela:   # a ficha é de todos os robôs: as falas prontas não sabem de fé, e as que falam da loja não são dela
