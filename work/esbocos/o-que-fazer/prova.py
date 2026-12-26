@@ -226,7 +226,9 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
     import livre, tempfile, shutil; CX_ = tempfile.mkdtemp(); shutil.copy(livre._arq(casa.pc_central()), livre._arq(CX_))   # o caderno desta prova é uma cópia: o dela não muda
     def _escreve(CX, x, log=print):
         with _open(livre._arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(x, ensure_ascii=False) + '\n')
-    livre._escreve = _escreve; FALAS = []
+    livre._escreve = _escreve; FALAS, PAG, caderno_ = [], {}, maior.caderno
+    def _caderno(f, z, m, *a, **k): x = caderno_(f, z, m, *a, **k); PAG.clear(); PAG.update(leu=m, escreveu=x); return x
+    maior.caderno = _caderno   # o que ela leu e o que escreveu ao viver, também quando nada fica
     def _decide(r, fr, o):
         """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura só ouviu; aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
         que veio; a que FAZ não roda aqui, só se diz qual é"""
@@ -263,7 +265,8 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
         if d.get('ela_decide') and not o.get('erro'):   # respondeu; agora, sem ele esperar, vive o que aconteceu (n.viveu.json)
             em = time.strftime('%Y-%m-%dT%H:%M:%S.') + '%03d' % (len(FALAS) % 1000); FALAS.extend([{'em': em, 'de': 'dono', 'texto': fr}, {'em': em, 'de': o['robo'], 'texto': o['fala']}])
-            try: p_ = livre.viveu(CX_, print, maior, [x for x in FALAS if x['texto']]) or {'ficou': 'nada'}
+            PAG.clear()
+            try: p_ = {'pagina': livre.viveu(CX_, print, maior, [x for x in FALAS if x['texto']]), **PAG}
             except Exception: p_ = {'erro': traceback.format_exc()[-900:]}
             json.dump(p_, _open(s_[:-9] + '.viveu.json', 'w', encoding='utf-8'), ensure_ascii=False)
     os.remove(os.path.join(P_, 'pronta')); shutil.rmtree(CX_, True); print('fechou', flush=True)
