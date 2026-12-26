@@ -989,16 +989,21 @@ def _material_da_fala(dito, j, pid, CX):
         'situacao': 'Material escolar. Aprovado, vai para a folha; ela estuda quando o senhor mandar.', 'jeitos': novas, 'respostas': ensina}
 
 
+CAMPO = {'respuestas': 'respostas', 'asunto': 'assunto', 'situacion': 'situacao', 'idioma': 'lingua', 'de_quien': 'de_quem', 'maneras': 'jeitos'}   # falando em espanhol, a cabeça às vezes escreve em espanhol também o nome do campo
+
+
 def aula_da_fala(txt, pid, CX, de=None):
     """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
     (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
-    PC como RASCUNHO (<caixa>/aulas/<id>.json) até o dono aprovar: é dali que ela entra na memória (atende 'controle' que 'aula'). O bloco
-    torto ou incompleto = não há cartão: a fala vai como veio. de = quem é só do dono (a Elia): a ficha é dela, e o versículo entra conferido."""
-    m = re.search(r'AULA\s*(\{.*\})', txt or '', re.S)
+    PC como RASCUNHO (<caixa>/aulas/<id>.json) até o dono aprovar: é dali que ela entra na memória (atende 'controle' que 'aula'). O BLOCO NUNCA É
+    FALA (dono 25/12 21:40, a print: ele apareceu cru no balão da Elia): sai dela sempre, vire cartão ou não. de = quem é só do dono (a Elia): a ficha é
+    dela, e o versículo entra conferido."""
+    m = re.search(r'AULA\s*(?=\{)', txt or '')
     if not m: return txt, None
-    try: j = json.loads(m.group(1))
-    except ValueError: return txt, None
-    if j.get('material'): return _material_da_fala(txt[:m.start()].strip(), j, pid, CX)
+    try: j, fim = json.JSONDecoder().raw_decode(txt, m.end())
+    except ValueError: j, fim = {}, len(txt)   # cortado ou torto: vai do começo dele até o fim
+    txt = (txt[:m.start()].rstrip() + '\n' + txt[fim:].lstrip()).strip(); j = {CAMPO.get(casa.sem_acento(k).lower(), k): v for k, v in j.items()}
+    if j.get('material'): return _material_da_fala(txt, j, pid, CX)
     frases = lambda L, n, t: [' '.join(str(x).split())[:t] for x in (L if isinstance(L, list) else []) if isinstance(x, str) and x.strip()][:n]
     porque = []
     a = {'id': pid, 'estado': 'rascunho', 'titulo': ' '.join(str(j.get('titulo') or '').split())[:80], 'de_quem': str(j.get('de_quem') or '').strip().lower(),
@@ -1010,12 +1015,14 @@ def aula_da_fala(txt, pid, CX, de=None):
          'regra': ' '.join(str(j.get('regra') or '').split()) or None, 'forma': ' '.join(str(j.get('forma') or '').split()) or None}   # e as consultas, em ordem), o que fazer com o que veio, como entregar
     if a['resolve'] == 'receita' and not a['passos']: a['resolve'] = 'sessao'; a['porque'] = '; '.join(porque)[:200] or None; print('a receita não entrou: %s' % (a['porque'] or 'passos fora do combinado'), flush=True)   # sem de onde tirar (ou com um programa que muda coisas), não há o que seguir sozinho: fica com a cabeça
     if de: B = _biblia(); a.update(de_quem=de, para='dono', resolve='conversa', passos=None, respostas=[r for r in map(B.trava, a['respostas']) if r])
-    if not (a['titulo'] and a['situacao'] and a['assunto'] and a['jeitos'] and a['respostas'] and a['de_quem'] in casa.oficios()): return txt, None
+    falta = [k for k in ('titulo', 'situacao', 'assunto', 'jeitos', 'respostas') if not a[k]] + ([] if a['de_quem'] in casa.oficios() else ['de_quem'])
+    if falta:   # incompleto: não há cartão. O que ele pediu e não veio é dito, nunca calado; o que a Elia guardaria sozinha fica só no registro
+        print('a aula não virou cartão: falta %s' % ', '.join(falta), flush=True); return (txt if de else (txt + '\n\n(O rascunho da aula veio incompleto e não virou cartão. Me peça de novo.)').strip()), None
     nome = 'todos os robôs' if a['de_quem'] == casa.TODOS else a['de_quem'].capitalize()
     os.makedirs(os.path.join(CX, AULAS), exist_ok=True); json.dump(a, open(os.path.join(CX, AULAS, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     cartao = {'id': pid, 'estado': 'rascunho', 'titulo': a['titulo'], 'situacao': a['assunto'], 'quem': '%s, para %s%s' % (nome, {'dono': 'o dono', 'cliente': 'o cliente', 'todos': 'todos'}[a['para']], ' · faz sozinho seguindo a receita: ' + ' → '.join(_diz_passo(g) for g in a['passos']) + (' · a regra: ' + a['regra'] if a.get('regra') else '') + (' · entrega: ' + a['forma'] if a.get('forma') else '') if a['resolve'] == 'receita' else ' · responde pela conversa, sem subir' if a['resolve'] == 'conversa' else ' · é trabalho: sobe à cabeça' + (' (%s)' % a['porque'] if a.get('porque') else '') if a['resolve'] else ''),
               'jeitos': a['jeitos'], 'respostas': a['respostas']}
-    return (txt[:m.start()].strip() or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
+    return (txt or 'Preparei o rascunho, senhor. Leia e me diga o que mudar.'), cartao
 
 
 # A ENTREGA ÚNICA NA CONVERSA (aprovado 20/12, work/esbocos/entrega-na-conversa; dono: "o sistema consegue me enviar vídeo de animações e
@@ -1133,8 +1140,8 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         cartao, dela = None, (c.get('fala') or {}).get('quem') in casa.SO_DO_DONO   # dela = a fala é da ELIA: é conversa, e não trabalho — sem arquivo a conferir
         try:
             if R and R[0][1].get('estado') == 'pronto':
-                import vigia; dito, cartao = aula_da_fala(vigia.para_o_dono(R[0][1].get('resumo')), R[0][0]['id'], CX, c['fala']['quem'] if dela else None)
-                if cartao: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
+                import vigia; veio = vigia.para_o_dono(R[0][1].get('resumo')); dito, cartao = aula_da_fala(veio, R[0][0]['id'], CX, c['fala']['quem'] if dela else None)
+                if dito != veio: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
                 if cartao and dela: threading.Thread(target=_aprende_sozinha, args=(CX, cartao['id'], log), daemon=True).start(); cartao = None   # a ELIA aprende sem cartão (dono 25/12 20:36: "gostaria que o aprendizado fosse mais autônomo")
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         falas = []

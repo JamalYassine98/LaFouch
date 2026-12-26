@@ -388,7 +388,7 @@ def instrucao(P, continua_=False, aberto=True):
             'na aula e não proponha AULA{…} para este pedido. A MEMÓRIA CRESCE COM O USO (dono 20/12: "se eu explicar, ele sobe à cabeça, a cabeça faz o solicitado, '
             'guarda na memória e o intelecto aprende"): quando o dono pede uma AULA DE MEMÓRIA (o que alguém diz numa situação), OU quando o pedido diz '
             'A MEMÓRIA NÃO TINHA ESTA FALA (ela subiu a você por isso — tenha o dono explicado ou não) e você a fez, a parte "PARA O DONO" é curta e TERMINA com a proposta do que a memória '
-            'deve aprender, neste bloco exato, numa linha só — o app o mostra como um cartão para ele ler e APROVAR (só aprovada ela entra; você '
+            'deve aprender, neste bloco exato (os nomes dos campos em português, também quando a fala é em espanhol), numa linha só — o app o mostra como um cartão para ele ler e APROVAR (só aprovada ela entra; você '
             'nunca põe nada na memória por conta própria): AULA{"titulo": "<o nome>", "de_quem": "<todos|argus|stella|semp|titan|elia|lulinet|laulinet '
             '— um PODER ou pedido de trabalho é de todos; o jeito de falar de alguém é dele>", "para": "<dono|cliente|todos>", "lingua": "<pt|es>", '
             '"situacao": "<o-nome-curto-com-hifens>", "assunto": "<a situação em uma frase>", "jeitos": [<5 a 12 jeitos de a pessoa dizer, como gente '

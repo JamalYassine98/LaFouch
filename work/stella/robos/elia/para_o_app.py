@@ -33,8 +33,9 @@ def confere(x):   # todos os endereços citados num texto da aula
 
 
 def versos(r, lg='pt'):   # 'Romanos 3:27-31' → [('3:27', o texto), …], os mesmos versículos nas duas línguas
-    existe(r, True); T = dict(biblia._trecho(r, lg))
-    return [(k.rsplit(' ', 1)[1], T[k]) for k, t in biblia._trecho(r) if t]
+    V = biblia._trecho(r)
+    if not V or not V[0][1] or not V[-1][1]: raise SystemExit('%s: não existe' % r)
+    T = dict(biblia._trecho(r, lg)); return [(k.rsplit(' ', 1)[1], T[k]) for k, t in V if t]
 
 
 def cartao(r, lg='pt'): existe(r, True); return biblia.versiculo(r, lg)

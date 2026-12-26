@@ -377,18 +377,28 @@ ORAR, EXPLICAR = 'orar com ele agora, em poucas frases simples como estas, pelo 
 def marca(r, lg='pt'): return 'VERSICULO{%s%s}' % (r, '' if lg == 'pt' else ' · ' + lg)
 def marcados(t): return [e['r'] for x in MARCA.findall(str(t or '')) for e in enderecos(x)[:1] if e['de'] and not e['porque']]   # os versículos que uma fala mostra
 def diz(r, lg='pt'): return '%s diz: %s' % (marca(r), versiculo(r, lg)['t'])   # como o versículo vai à mesa: a marca, que se escreve, e o texto, que se lê para explicar
-def _trecho(r, lg='pt'): e = enderecos(r)[0]; return [(_r(e['livro'], e['cap'], v), _livro(lg)[e['livro']].get(e['cap'], {}).get(v) or '') for v in range(e['de'], e['ate'] + 1)]
+def _trecho(r, lg='pt'):   # os versículos de um endereço como a fonte o escreve ("Romanos 3:27-31"), sem o limite da marca: a aula de uma história tem mais de doze
+    l, c, d, a = re.fullmatch(r'(.+) (\d+):(\d+)(?:-(\d+))?', r).groups(); V = _livro(lg)[l].get(int(c), {}); return [(_r(l, int(c), v), V.get(v) or '') for v in range(int(d), int(a or d) + 1)]
+
+
+@functools.lru_cache(maxsize=1)
+def _aulas():
+    """TODAS AS AULAS (robos/elia/aulas/<livro>.json), lidas uma vez → {o nome da aula: ela}, {o versículo: a parte da aula que o explica}"""
+    A, V = {}, {}
+    for arq in sorted(glob.glob(casa.robo('elia', 'aulas', '*.json'))):
+        for a in json.load(open(arq, encoding='utf-8'))['aulas']:
+            A[a['id']] = a
+            for x in a['explica']:
+                if len(x) > 2: V.update((r, x[1]) for r, _ in _trecho(a['trecho'].split(':')[0] + ':' + x[2]))   # (o assunto, o texto, os versículos dele)
+    return A, V
 
 
 def aula(id_, trecho='', ditas=()):
-    """A AULA ABERTA NA TELA DELE (o pedido do app traz dados.aula 'rm-3-27' e dados.trecho 'Romanos 3:27-31') → a aula (robos/elia/aulas/<livro>.json).
-    ditas = as falas dela de hoje: a que acolheu a resposta mostra o versículo que liga, sem a marca da pergunta no ar ('respondida'). Um id que não existe não
-    é erro: fica só o trecho aberto ("o versículo 29" é dele), ou None"""
-    try:
-        for arq in sorted(glob.glob(casa.robo('elia', 'aulas', '*.json'))) if id_ else ():
-            for a in json.load(open(arq, encoding='utf-8'))['aulas']:
-                if a['id'] == id_: return dict(a, respondida=any(a['liga'] in marcados(t) and not NO_AR.search(t) for t in ditas))
-    except (OSError, ValueError, KeyError): pass
+    """A AULA ABERTA NA TELA DELE (o pedido do app traz dados.aula 'rm-3-27' e dados.trecho 'Romanos 3:27-31') → a aula. ditas = as falas dela de hoje: a que acolheu
+    a resposta mostra o versículo que liga, sem a marca da pergunta no ar ('respondida'). Um id que não existe não é erro: fica só o trecho aberto ("o versículo
+    29" é dele), ou None"""
+    a = _aulas()[0].get(id_)
+    if a: return dict(a, respondida=any(a['liga'] in marcados(t) and not NO_AR.search(t) for t in ditas))
     v = versiculo(str(trecho)) if trecho else None
     return {'trecho': v['r']} if v else None
 
@@ -421,7 +431,7 @@ def continua(a, so_marca=False):
 
 def _da_aula(a):
     """a aula de hoje inteira, para explicar → o saber da mesa. O cuidado não vem aqui: é só para ela ler, com a ficha (bibliotecaria.quem_responde)"""
-    return [('a-aula-de-hoje', ['%s: %s' % tuple(x) for x in a['explica']] + ['“%s” quer dizer %s' % tuple(x) for x in a['palavras']] + ['%s: %s' % x for x in _trecho(a['trecho'])])] + (
+    return [('a-aula-de-hoje', ['%s: %s' % tuple(x[:2]) for x in a['explica']] + ['“%s” quer dizer %s' % tuple(x) for x in a['palavras']] + ['%s: %s' % x for x in _trecho(a['trecho'])])] + (
         [('o-que-ele-pode-perguntar-da-aula', ['%s %s %s' % (x['se'], marca(x['versiculo']), x['diz']) for x in a['mais']])] if a.get('mais') else [])
 
 
@@ -539,7 +549,7 @@ def _palavra(c):
 def _linha(x):
     """uma linha das aulas da Bíblia, como ela a diz: "GRAÇA: um presente…" → “Graça”, senhor: um presente…"""
     n, _, t = x.partition(': '); n = n if re.search(r'\d', n) and not n.isupper() else ' '.join(w.capitalize() for w in n.split())
-    return Mesa('o que é ' + n, ['“%s”, senhor: %s' % (n, re.sub(r': (?=[A-ZÀ-Ý])', '. ', t))], [], True)
+    return Mesa('o que é ' + n, ['“%s”, senhor: %s' % (n, re.sub(r': (?=[A-ZÀ-Ý])', '. ', t) if len(t) < 160 else t)], [], True)
 
 
 def _do_livro(c):
@@ -578,10 +588,12 @@ def _do_endereco(E, a, explica, lg):
 @functools.lru_cache(maxsize=1)
 def _explicados(): return dict(l.rstrip('\n').split('\t', 1) for l in open(casa.robo('elia', 'biblia', 'explica.txt'), encoding='utf-8') if '\t' in l)
 def explicacao(r):
-    """O QUE UM VERSÍCULO QUER DIZER, nas palavras dela (robos/elia/biblia/explica.txt: o endereço e a explicação) → o texto, ou None (ninguém o escreveu ainda). De um
-    trecho de dois ou três, a de cada um, com o número"""
-    X = _explicados(); V = [v for v, t in _trecho(r) if t]
-    return X.get(r) or (' '.join(X[v] if len(V) == 1 else '%s: %s' % (v.split(':')[1], X[v]) for v in V) if V and len(V) <= 3 and all(v in X for v in V) else None)
+    """O QUE UM VERSÍCULO QUER DIZER, nas palavras dela → o texto, ou None. O que foi escrito para ele (robos/elia/biblia/explica.txt; de um trecho de dois ou três, o de
+    cada um, com o número) ou, nos outros livros, a parte da aula que fala dele"""
+    X, P = _explicados(), _aulas()[1]; V = [v for v, t in _trecho(r) if t]
+    if X.get(r) or not V: return X.get(r)
+    if len(V) <= 3 and all(v in X for v in V): return ' '.join(X[v] if len(V) == 1 else '%s: %s' % (v.split(':')[1], X[v]) for v in V)
+    T = list(dict.fromkeys(P.get(v) for v in V)); return ' '.join(T) if None not in T and len(T) <= 2 else None
 
 
 def _segue(r, passo):
