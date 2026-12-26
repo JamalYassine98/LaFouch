@@ -422,9 +422,12 @@ def _da_folha_da_elia():
         elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else F.OUTRA if r.get('por') == 'sessao' else F.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
 
 
+CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam, e assim entram os dois)
+
+
 def gerar_ferramentas(so=None, da_elia=2):
     """as perguntas da prova das ferramentas, como a conversa as põe na mesa (a ficha de quem responde, a fala, as fichas mais próximas da memória) → [{frase, gabarito, o_que_olhar, de: a ferramenta}];
-    so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um)"""
+    so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um, e só de uma em cada CONVERSA_DA_ELIA: a prova é das ferramentas)"""
     sys.path[:0] = [casa.cerebro(), casa.memoria()]; from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
         F_ = aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
@@ -439,8 +442,8 @@ def gerar_ferramentas(so=None, da_elia=2):
         if so and n not in so: continue
         linha = '\n"%s" = %s · NÃO FAZ: %s' % (n, faz, nao)
         for f, c in [[f, n] for f in usa] + nao_usa: mesa(casa.STELLA, n + ' (ainda não existe)', f, c, linha)
-    for n, lg, J, certo in _da_folha_da_elia():
-        if so and n not in so: continue
+    for i, (n, lg, J, certo) in enumerate(_da_folha_da_elia()):
+        if n not in so if so else certo == F.CONVERSAR and i % CONVERSA_DA_ELIA: continue
         k = 1 if certo == F.CONVERSAR else da_elia
         for f in J[::max(1, len(J) // k)][:k]: mesa('elia', 'elia: ' + n, f.replace('{robo}', 'Elia'), certo)
     return P
