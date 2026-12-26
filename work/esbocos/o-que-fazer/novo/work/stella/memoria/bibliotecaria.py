@@ -235,9 +235,9 @@ def ligado():
 
 
 @functools.lru_cache(maxsize=256)
-def _proximas(frase, robo, quem, n, marca, assunto=None):
+def _proximas(frase, robo, quem, n, marca, assunto=None, lg='pt'):
     import numpy as np, time
-    L = _VIVO['intelecto']; V = L['gavetas'].get(lingua(frase) or 'pt'); t = time.time()
+    L = _VIVO['intelecto']; V = L['gavetas'].get(lg); t = time.time()
     if V is None: return (), 0.0
     E = L['m'].encode([cl(frase)] + ([cl(assunto)] if assunto else []), normalize_embeddings=True, show_progress_bar=False)
     s = notas(V, E[0], robo, quem)
@@ -247,7 +247,7 @@ def _proximas(frase, robo, quem, n, marca, assunto=None):
 
 def proximas(frase, robo, quem, n=14):
     """ELA TRAZ (o catálogo da memória — dono 17/12 13:48–14:06: "uma biblioteca organizada, de fácil acesso e que é fácil de se guiar"): a frase é
-    comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua dela, de uma vez e sem leitura → os nomes das
+    comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua em que ele fala (empate = português: a que o dono mais fala), de uma vez e sem leitura → os nomes das
     n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem ela nesta máquina (a nuvem, o PC sem o torch)."""
     if not ligado(): _VIVO['ultima'] = 'sem a bibliotecária' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else '') + ' · '; return None
     # O INTELECTO DIZ À BIBLIOTECÁRIA O FIO (dono 21/12 21:08 "o intelecto fala para a bibliotecária o fio da conversa"): o assunto que ELE
@@ -259,7 +259,7 @@ def proximas(frase, robo, quem, n=14):
                  for x in conversa._todas(r)[-2:] if (x.get('caso') or {}).get('assunto')), default=None)
         a_ = U[1][0] if U else None
     except Exception: a_ = None
-    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'), a_)
+    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'), a_, lingua(frase, fio(robo)) or 'pt')
     _VIVO['ultima'] = 'a bibliotecária trouxe %d em %.2f s%s · ' % (len(N), seg, ' (pela frase e pelo assunto "%s")' % a_[:50] if a_ else '')
     return list(N)
 
@@ -293,7 +293,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
         v = ferramentas.viva(nome, robo, frase, aula)
-        if not v: return (sit, R, [], '') if R and robo not in casa.SO_DO_DONO else None   # não trouxe nada: as palavras da ficha, se servem (quem o diz é a montagem), ou sobe
+        if not v: return None   # não trouxe nada: as palavras da ficha só prometeriam ("vou ver e lhe digo")
         if isinstance(v, biblia.Mesa): return (v.situacao, v.falas, v.saber, v.falas[0] if v.certa else '') if v.falas else (v.saber[0][0], v.saber[0][1], v.saber[1:], '') if v.saber else None
         P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R and nome != VIDA else (sit if nome == VIDA and sit else 'saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
     if robo not in casa.SO_DO_DONO: return sit, R, [], ''

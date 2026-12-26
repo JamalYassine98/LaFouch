@@ -560,8 +560,9 @@ def _achar(c):
 
 def _para_a_hora(c):
     """UM VERSÍCULO PARA A HORA dele ("para quem está com medo" · "outro"); de um assunto que não é uma hora ("um que fale de José"), quem escolhe é quem pensa"""
-    tema, R = para_a_hora([c.frase, c.entendeu or ''] + _dele(c.fio), _ditos(c.fio)); r = random.choice(R)
-    if tema == 'qualquer' and set(lista(c.frase)) - _PEDE - _LIGA - {'hoje', 'dia', 'agora', 'hoy', 'ahora', 'bonito', 'lindo', 'bom', 'outro', 'otro', 'algum', 'algun', 'mais', 'deus', 'dios', 'para', 'uma', 'una', 'espanhol', 'espanol', 'portugues'}: return None
+    outra = set(lista(c.frase)) - _PEDE - _LIGA - {'hoje', 'dia', 'agora', 'entao', 'hoy', 'ahora', 'entonces', 'bonito', 'lindo', 'bom', 'outro', 'otro', 'algum', 'algun', 'mais', 'deus', 'dios', 'para', 'uma', 'una', 'espanhol', 'espanol', 'portugues'}   # ele disse para quê, ou de quê: o que falava antes não conta
+    tema, R = para_a_hora([c.frase, c.entendeu or ''] + ([] if outra else _dele(c.fio)), _ditos(c.fio)); r = random.choice(R)
+    if tema == 'qualquer' and outra: return None
     return Mesa('mostrar um versículo' + ('' if tema == 'qualquer' else ' para esta hora dele: ' + tema), ['Este, senhor: %s Quer outro?' % marca(r)], [('o-texto', [diz(r, c.lg)])], True)
 
 
@@ -630,13 +631,13 @@ FAZ = {
     'biblia-em-espanhol': ('pôr a Bíblia em ESPANHOL: os versículos, a leitura e as aulas passam a sair em espanhol', _noutra_lingua),
     'biblia-em-portugues': ('pôr a Bíblia em PORTUGUÊS: os versículos, a leitura e as aulas passam a sair em português', _noutra_lingua),
     'biblia-explicar-um-versiculo': ('EXPLICAR o que um versículo ou um trecho quer dizer: o que ele disse, ou aquele de que se falava', _explicar),
-    'biblia-achar-o-que-lembra': ('ACHAR onde está escrito um pedaço que ele lembra, ou dizer se uma frase está na Bíblia', _achar),
+    'biblia-achar-o-que-lembra': ('ACHAR onde está escrito um pedaço que ele lembra, ou dizer SE UMA FRASE ESTÁ NA BÍBLIA ou é só um ditado do povo', _achar),
     'biblia-um-versiculo-para-a-hora': ('ESCOLHER um versículo, quando ele PEDE um para o que está vivendo (medo, tristeza, gratidão, trabalho, família) · NÃO FAZ: contar o que sente, sem pedir versículo, é conversa', _para_a_hora),
     'biblia-o-que-quer-dizer-a-palavra': ('dizer o que quer dizer uma PALAVRA da Bíblia (graça, profeta, aliança)', _palavra),
-    'biblia-quem-foi': ('dizer QUEM FOI uma pessoa da Bíblia, ou que lugar é um LUGAR dela', _palavra),
+    'biblia-quem-foi': ('dizer QUEM FOI uma pessoa da Bíblia, ou ONDE FICA e o que é um LUGAR dela', _palavra),
     'biblia-contar-uma-historia': ('CONTAR uma história ou uma parábola da Bíblia, ou dizer onde ela está', _historia),
     'biblia-pergunta-de-uma-historia': ('RESPONDER uma pergunta sobre uma história da Bíblia: o que alguém disse, respondeu ou fez, por quê, quem estava ali, onde foi', _da_historia),
-    'biblia-do-que-fala-o-livro': ('dizer DO QUE FALA um livro ou um capítulo da Bíblia', _do_livro),
+    'biblia-do-que-fala-o-livro': ('dizer DO QUE FALA um livro ou um capítulo da Bíblia, ou RESUMIR um deles', _do_livro),
     'biblia-pedir-oracao': ('ORAR com ele agora: uma oração curta, quando ele pede ou aceita', _oracao)}
 
 

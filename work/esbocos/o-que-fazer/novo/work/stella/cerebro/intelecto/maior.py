@@ -393,7 +393,7 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     # A LÍNGUA DA PESSOA VAI ESCRITA (24/12): a ficha e o saber chegam em português, e a regra 3 da aula 11 (uma língua só) ficava sem o fato — quem reconhece a língua é porta.lingua
-    lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase))
+    lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase, fio))
     if lg: corpo += '\n\nLÍNGUA DA PESSOA: %s — a fala inteira sai em %s.' % (lg, lg)
     # A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir
     # (escada.escrevendo) recebe a fala letra a letra. Só a que serve; até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela

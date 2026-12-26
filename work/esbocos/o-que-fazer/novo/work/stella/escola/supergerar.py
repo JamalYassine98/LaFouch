@@ -625,21 +625,9 @@ def gerar_real(n, provas=(), semente=1, livro='', parte='prova'):
 
 
 # ---- A CAMADA 1 (língua certa): português ou espanhol? ----
-def _vocab_lingua():
-    """As palavras que só aparecem (≥15 vezes, ≤3% na outra) num dos lados da colheita: o vocabulário que o PROGRAMA usa para limpar o rótulo (frases de rótulo errado saem) e para dar o gabarito das frases misturadas."""
-    import collections
-    c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
-    for r in medir.situacoes():
-        if r.get('lingua') in c:
-            for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
-    ou = lambda a, b: {w for w, n in c[a].items() if n >= 15 and c[b][w] <= n * .03}
-    return ou('pt', 'es'), ou('es', 'pt')
-
-
 def gerar_lingua(n, provas=(), semente=1, livro=''):
     """CAMADA 1 (dono 16/12 03:11): o SITE tem seletor de idioma, então a conversa começa na língua do seletor e só muda quando o cliente escreve claramente em outra. 60% a fala é na língua do seletor (limpa ou suja) · 25% o cliente MUDA (≥2 palavras só da outra língua e nenhuma da do seletor; limpa ou suja) · 15% frase curta SEM sinal (nenhuma palavra distintiva) → fica a língua do seletor. Rótulo da colheita conferido pelo vocabulário."""
-    R = random.Random(semente); PT, ES = _vocab_lingua(); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
-    cont = lambda s: (sum(w in PT for w in tok(s)), sum(w in ES for w in tok(s)))
+    R = random.Random(semente); from intelecto import lingua
     lim = {'pt': [], 'es': []}; neutra = ['ok', 'OK', 'ok ok', 'oi', 'Luna', 'Lana', 'Luna?', 'Lana!', 'jajaja', 'kkkkk', 'haha', 'hmm', 'ah', 'uhum', 'ok Luna', 'ok Lana', '???', '!!!', '10', '25 mil', 'Argus', 'Semp, Titan', 'jaja', 'k', 'ok!', 'Lana ok', 'Luna jaja', '👍', '1', '2 y 3'][:-1]
     for r in medir.situacoes():
         L = r.get('lingua')
@@ -647,8 +635,7 @@ def gerar_lingua(n, provas=(), semente=1, livro=''):
         for j in r.get('jeitos') or []:
             j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
             if '{' in j: continue
-            a, b = cont(j)
-            if len(j.split()) >= 3 and ((L == 'pt' and a >= 2 and b == 0) or (L == 'es' and b >= 2 and a == 0)): lim[L].append(j)
+            if len(j.split()) >= 3 and lingua(j) == L: lim[L].append(j)   # a frase escrita na ficha da outra língua não serve de gabarito
     nome = {'pt': 'português', 'es': 'espanhol'}; norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
         site = R.choice(['pt', 'es']); x = R.random()

@@ -429,12 +429,14 @@ def so_consulta(nome, robo='argus', aula=None):
 
 def conclui(f):
     """o que o Intelecto disse na leitura tem CONSEQUÊNCIA (24/12): deu uma ideia, ou só comentou = nenhuma ferramenta que MEXE ou CRIA roda: é conversa · quer que se CRIE ou mude algo
-    ("que_acao") = nenhuma que só olha ou mexe (consultar não escreve o resumo, tocar não conserta): sobe a quem faz. O tipo de cada ferramenta é do registro dela (ensino: "acao").
+    ("que_acao") = nenhuma que só olha ou mexe (consultar não escreve o resumo, tocar não conserta): sobe a quem faz · PERGUNTOU, e a situação de uma candidata é exatamente essa ("bate") = a memória
+    já responde: é conversa (26/12). O tipo de cada ferramenta é do registro dela (ensino: "acao").
     Um lugar só, para a conversa (intelecto/maior._entende) e para a prova da escola (treina.aula)."""
     if not isinstance(f, dict): return f
     tipo = ensino(str(f.get('o_que_fazer') or '')).get('acao'); ele = f.get('ele')
     if tipo and (ele == 'deu uma ideia' or ele == 'comentou' and tipo in ('mexe', 'cria')): f['o_que_fazer'] = CONVERSAR
     elif f.get('que_acao') == 'criar' and tipo in ('olha', 'mexe'): f['o_que_fazer'] = OUTRA
+    elif f.get('o_que_fazer') == OUTRA and ele == 'perguntou' and f.get('bate') == 'sim': f['o_que_fazer'] = CONVERSAR
     return f
 
 
