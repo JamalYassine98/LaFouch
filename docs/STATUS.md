@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | cada um tem a sua vez no chat: ninguém espera o trabalho de ninguém (dono 26/12 14:19, 14:33) | work/stella/central/trabalho.py, work/stella/central/ponte_stella.py, work/stella/cerebro/fonte/ferramentas.py |
+| CLAUDINHO | Stella (cópia de prova): o que ela aprendeu anda com ela do ouvir ao fazer | work/esbocos/o-que-fazer/prova.py |
 
 ## Fila
 
