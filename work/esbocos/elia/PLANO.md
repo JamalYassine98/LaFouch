@@ -3,13 +3,16 @@
 O desenho: `ESBOCO.md`. O caminho em fluxograma: o circuito, quadro ELIA (`work/esbocos/sessoes-potenciadas/quadros.py`). Nada aqui cria peça ao lado de outra: cada
 parte entra no lugar que já existe.
 
-## Onde está (25/12, 20h30)
-- **Feitas, no LaFouch Teste (v797):** 1 a fonte (`cerebro/fonte/biblia.py`: a Bíblia Livre e, em espanhol, a Reina-Valera de 1909) · 2 a trava · 5 as aulas de Romanos inteiro (55; os 433 versículos) ·
-  6 as quatro telas, divididas em 25/12 (`divisao/`) · 7 ela na conversa, só para o dono.
+## Onde está (26/12, 7h)
+- **Feitas, no LaFouch Teste (v798):** 1 a fonte (`cerebro/fonte/biblia.py`: a Bíblia Livre e, em espanhol, a Reina-Valera de 1909) · 2 a trava · 5 as aulas da **Bíblia inteira** (66 livros, 2.156 aulas; cada um dos
+  31.102 versículos está em uma aula, e só em uma) · 6 as quatro telas, divididas em 25/12 (`divisao/`) · 7 ela na conversa, só para o dono.
+- **Na conversa** ela já usa todas: conta qualquer história, diz o que quer dizer uma palavra, e responde sem motor a 49 dúvidas (o sofrimento, o batismo, quem escreveu…). **No app** só estão as 55 de Romanos: as outras
+  entram com a tela dos capítulos, que o dono vai desenhar junto (25/12 20:27: "mais simples, e menos poluído").
+- **A resposta à pergunta da aula** ela mesma acolhe: o Intelecto compara com a da aula (certa, só um pedaço, outra), e ela mostra o que está escrito. Só a pergunta sem resposta certa ("que dom o senhor vê em si?") vai à cabeça.
 - **3 · A ficha** já vale (`robos/elia/identidade/PERSONALIDADE-ELIA.md`): falta o dono ler e mudar o que quiser (a página "As aulas da Elia", no fim).
-- **4 · As conversas:** `escola/intelecto/folha/2026-12-25b` e `-25c`; entram na memória as que passam na prova da escola.
+- **4 · As conversas:** `escola/intelecto/folha/2026-12-25b`, `-25c`, `-25e`, `-25f` e `-26a`: na memória do PC.
 - **8 · A hora:** no app (v795) e na nuvem de teste desde 25/12 19h15, com a permissão que o dono deu. Falta ele ver o aviso chegar.
-- **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · o livro seguinte.
+- **Faltam:** 9 a voz, com o sistema de voz de todos · 10 a prova junto, no celular dele · a tela dos capítulos.
 
 ## O que já está pronto
 - O texto inteiro: `work/stella/robos/elia/biblia/livre.txt` (Bíblia Livre, 31.100 versículos com texto; a origem, o crédito e as correções de tecla, uma a uma, no LEIA.md dali).

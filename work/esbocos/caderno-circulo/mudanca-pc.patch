@@ -1,0 +1,115 @@
+--- a/work/stella/escola/aula_ao_vivo.py
++++ b/work/stella/escola/aula_ao_vivo.py
+@@ -62,6 +62,21 @@
+     return {ferramentas.CONVERSAR: 'Só respondeu', ferramentas.OUTRA: 'Pediu ajuda ao motor'}.get(n) or ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n
+ 
+ 
++OPCOES = 4   # quantas opções cabem na página do caderno
++
++
++def opcoes(q, a=None, D=None):
++    """AS OPÇÕES QUE ELA TINHA (dono 26/12 03:08 e 03:15: na múltipla escolha, "em vez dela escrever a opção ela marca com um circulo"): as situações que estavam na mesa, ou a lista do formulário da
++    aula → (o campo que ela preenche, [(o valor, o que se lê na página)]). Vão até OPCOES, na ordem delas: a certa, a que ela marcou e as primeiras das outras. A pergunta que já as traz escritas
++    ("1) …") fica como está, e a de resposta livre não tem nenhuma → (None, [])"""
++    g = q.get('gabarito') or {}; t = str(q.get('frase') or ''); P = ((a or {}).get('formulario') or {}).get('properties') or {}
++    if 'numero' in g and 'SITUAÇÕES CANDIDATAS:\n' in t: c, L = 'numero', re.findall(r'(?m)^\[(\d+)\] .*? — (.+)$', t.split('SITUAÇÕES CANDIDATAS:\n')[1]) + [('0', 'nenhuma destas')]
++    else: c = next((k for k, v in g.items() if isinstance(v, str) and v in (P.get(k) or {}).get('enum', ())), None) if not re.search(r'(?m)^\s*(?:\[\d+\]|\d+\)) ', t) else None; L = [(v, v) for v in P[c]['enum'] if v] if c else []
++    fica = list(dict.fromkeys([str(g.get(c)), *([str(D[c])] if D and D.get(c) else []), *(v for v, _ in L)]))[:OPCOES]
++    curta = lambda s: s if len(s) <= 64 else s[:63].rsplit(' ', 1)[0] + '…'
++    return c, [(v, curta(_texto(s))) for v, s in L if v in fica]
++
++
+ def do_gabarito(gabarito, de):
+     """os campos que o gabarito corrige, lidos em `de` (a resposta dela ou o próprio gabarito); o '*' (basta dizer algo) não é um certo a mostrar."""
+     T = [_texto(de.get(k)) for k, v in (gabarito or {}).items() if v != '*' and isinstance(de, dict)]
+@@ -246,9 +261,9 @@
+     for x in C:
+         x['t'] = x['paginas'][0].pop('t', x['t'])
+         if x['paginas'][0].get('desenho'): x['t'] = 'Desenhou: ' + x['paginas'][0]['desenho']['nome']
+-    PD = {}   # a pergunta das provas de antes de 24/12 (o resultado ainda não a guardava): a da aula que está na escola
++    PD = {}   # o que cada aula da escola pergunta, e o formulário dela (as opções)
+     for f in glob.glob(casa.escola('intelecto', 'base', '*', '*.json')):
+-        try: PD[os.path.basename(os.path.dirname(f)), nome_da_aula(f)] = pedido(json.load(open(f, encoding='utf-8')))
++        try: PD[os.path.basename(os.path.dirname(f)), nome_da_aula(f)] = {k: v for k, v in json.load(open(f, encoding='utf-8')).items() if k in ('pedido', 'formulario')}
+         except (OSError, ValueError): pass
+     for f in feitas():
+         e = os.path.getmtime(f)
+@@ -258,9 +273,10 @@
+         L = r.get('linhas') or []
+         if dela(r.get('arquivo')): ERROU.update({livre.nome_do_erro(q): r.get('materia') for q in L if not all(q['certo'].values())})
+         if not dela(r.get('arquivo')) or len(L) < ENSAIO: continue
++        au = dict(PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))) or {}, **({'pedido': r['pedido']} if r.get('pedido') else {}))   # (a prova guarda a pergunta de quando foi feita)
+         nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L)
+         C.append({'c': caderno_de(r.get('materia')), 'id': 'p-' + re.sub(r'\D', '', time.strftime('%Y%m%d%H%M%S', time.localtime(e))), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando(e), certas, len(L)),
+-                  'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), r.get('pedido') or PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))))) for q in L]})
++                  'paginas': [dict({'faz': 'prova', 'h': quando(e)[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), au)) for q in L]})
+     for x in C:
+         p = x.get('p')
+         if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = DESENHOS if p['escolha'] == 'desenhar' else caderno_de(m) if m else DIARIO
+@@ -379,16 +395,19 @@
+     except Exception as x: log('ao vivo: não consegui contar o fim ao app (%s)' % str(x)[:120]); return False
+ 
+ 
+-def da_frase(q, pd=''):
+-    """de quem é a frase, a frase e — só no exercício — a pergunta da aula → {f, de} | {f, p}"""
+-    de, t = fala(q.get('frase')); return dict({'f': t}, **({'de': de} if de else {'p': pd} if pd else {}))
++def da_frase(q, a=None, D=None):
++    """de quem é a frase, a frase com as opções que ela tinha (D = o que ela respondeu) e — só no exercício — a pergunta da aula (a) → {f, de} | {f, p}"""
++    de, t = fala(q.get('frase')); O = ''.join(' · %d) %s' % (i + 1, s) for i, (_, s) in enumerate(opcoes(q, a, D)[1])); p = pedido(a)
++    return dict({'f': t[:TETO - len(O)] + O}, **({'de': de} if de else {'p': p} if p else {}))
+ 
+ 
+-def da_resposta(q, f, certo, pd=''):
+-    """uma pergunta respondida, como a página do caderno a mostra — a da prova ao vivo (Aula) e a guardada (caderno) → {de | p, f, e, r, fez, g, c}"""
+-    g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D
++def da_resposta(q, f, certo, a=None):
++    """uma pergunta respondida, como a página do caderno a mostra — a da prova ao vivo (Aula) e a guardada (caderno) → {de | p, f, e, r, fez, g, c}. O que ela escolheu de uma lista vai pelo número da
++    opção na página: é ela que o caderno marca com o círculo"""
++    g = q.get('gabarito'); D = f if isinstance(f, dict) else {}; dela = 'fala' in D; c, O = opcoes(q, a, D); N = {v: str(i + 1) for i, (v, _) in enumerate(O)}
++    if c and D and not dela: g, f = (dict(x, **{c: N.get(str(x.get(c)), x.get(c))}) for x in (g, D))
+     corrige = _texto(q.get('o_que_olhar')) if dela and q.get('o_que_olhar') else do_gabarito(g, g)
+-    return {**da_frase(q, pd), 'e': _texto(D.get('interpretacao') or (D.get('calculadora') and '%s = %s' % (D.get('conta') or D.get('contagem'), D['calculadora']))), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
++    return {**da_frase(q, a, D), 'e': _texto(D.get('interpretacao') or (D.get('calculadora') and '%s = %s' % (D.get('conta') or D.get('contagem'), D['calculadora']))), 'r': _texto(D.get('fala')) if dela else do_gabarito(g, f), 'fez': fez(D), 'g': corrige[:1].upper() + corrige[1:], 'c': bool(certo)}
+ 
+ 
+ class Aula:
+@@ -396,8 +415,8 @@
+     de corrigir — o quadro escreve a pergunta de verdade (dono 17/12 16:34: na prova "o quadro não atualiza"); na AULA, errou = ela lê a
+     correção. Sem perguntas (faz='treino'): passo(feitas) a cada passo. fim() no fim."""
+ 
+-    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {pedido: o que a aula pergunta, nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
+-        faz = faz_de(materia, faz); self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'cad': caderno_de(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.pd = (mais or {}).get('pedido') or ''
++    def __init__(self, materia, nome, total, log=print, grava=_grava, faz='aula', mais=None):   # mais = {aula: a aula da prova (o que ela pergunta, e as opções), nome, rodada, antes: [acertou? de cada pergunta na 1ª rodada]} (a prova da folha: entrada.prova_aula)
++        faz = faz_de(materia, faz); self.faz = faz; self.e = {'aula': _texto(nome), 'faz': faz, 'materia': _texto(materia), 'cad': caderno_de(materia), 'total': int(total), 'feitas': 0, **{k: v for k, v in (mais or {}).items() if k in ('nome', 'rodada')}}; self.antes = (mais or {}).get('antes'); self.a = (mais or {}).get('aula')
+         self.log = log; self.grava = grava; self.calou = False
+         self.fila = queue.Queue(); threading.Thread(target=self._anda, daemon=True).start()
+ 
+@@ -414,7 +433,7 @@
+     def _conta(self, fase, **mais):
+         self.fila.put(dict(self.e, fase=fase, em={'.sv': 'timestamp'}, **mais))
+ 
+-    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', **da_frase(q, self.pd))
++    def pergunta(self, q): self.e['faz'] = self.faz; self.e.setdefault('certas', 0); self._conta('pergunta', **da_frase(q, self.a))
+ 
+     def passo(self, feitas): self.e['feitas'] = int(feitas); self._conta('passo')
+ 
+@@ -422,7 +441,7 @@
+         self.e['feitas'] += 1; self.e['certas'] = self.e.get('certas', 0) + bool(certo)
+         self.e['faz'] = 'correcao' if self.faz == 'aula' and not certo else self.faz   # na aula, errou: ela lê a correção (dono 16/12 22:26)
+         if self.antes: self.e['antes'] = sum(map(bool, self.antes[:self.e['feitas']]))
+-        self._conta('resposta', **da_resposta(q, f, certo, self.pd), **({'s': round(float(s), 2)} if s else {}))
++        self._conta('resposta', **da_resposta(q, f, certo, self.a), **({'s': round(float(s), 2)} if s else {}))
+ 
+     def fim(self):
+         self._conta('fim'); self.fila.put(None)
+--- a/work/stella/escola/treina.py
++++ b/work/stella/escola/treina.py
+@@ -392,7 +392,7 @@
+     R = []
+     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
+     forma2 = {'type': 'object', 'required': ['situacao_do_cliente', 'situacao_da_candidata', 'mesma_situacao'], 'additionalProperties': False, 'properties': {'situacao_do_cliente': {'type': 'string', 'maxLength': 80}, 'situacao_da_candidata': {'type': 'string', 'maxLength': 80}, 'mesma_situacao': {'type': 'string', 'enum': ['sim', 'não']}}}
+-    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log, mais=dict((dada or {}).get('conta') or {}, pedido=aula_ao_vivo.pedido(a)), **({'faz': 'prova'} if dada and dada.get('conta') else {}))   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
++    import aula_ao_vivo; vivo = aula_ao_vivo.Aula(materia, a.get('aula'), len(prova), log, mais=dict((dada or {}).get('conta') or {}, aula=a), **({'faz': 'prova'} if dada and dada.get('conta') else {}))   # a aula contada ao app (escola/aula_ao_vivo.py): contar nunca muda a nota nem para a aula
+     with aula_ao_vivo.a_vez((dada or {}).get('para'), log) as minha, _maior_ligado(log) as anota:
+         if not minha: vivo.fila.put(None); return None   # a tela é de quem tem a vez
+         for q in prova:

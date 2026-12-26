@@ -471,7 +471,7 @@ def leitura(a=None):
         ('o_que_ele_respondeu', 80, 'em poucas palavras, a resposta dele à pergunta da aula: "%s" Vazio, se a fala dele não responde a ela: é uma pergunta, um pedido, um cumprimento, um agradecimento, ou ele conta como está.' % a['pergunta']),
         ('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não respondeu')),
          ('compare o que ele respondeu com a resposta certa: %s. "certa": diz o mesmo, com as palavras dele, ou em poucas · "só um pedaço": falta uma parte do que ela diz · "errada": diz outra coisa, mesmo que pareça verdade, ou '
-          'com uma palavra só' % boa if boa else 'essa pergunta não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso') + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não respondeu": o_que_ele_respondeu ficou vazio.'))
+          'com uma palavra só' % boa if boa else 'essa pergunta não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso') + ' · "pediu ajuda": não sabe, não entendeu a pergunta, quer uma dica, ou quer que a repita · "não respondeu": o_que_ele_respondeu ficou vazio.'))
 
 
 def ouviu(f):
@@ -694,7 +694,7 @@ def _faz(a=None):
                        for i, x in enumerate((a or {}).get('mais') or ())}
     if pergunta_no_ar(a): F.update({
         'aula-a-resposta-dele': ('ACOLHER a resposta dele, com as palavras dele, à pergunta da aula: "%s" — certa, errada ou curta' % a['pergunta'], _a_resposta),
-        'aula-uma-ajuda': ('AJUDAR com a pergunta da aula: ele diz que não sabe, que não entendeu a pergunta, ou pede uma dica', _uma_ajuda)}, **D, **{
+        'aula-uma-ajuda': ('AJUDAR com a pergunta da aula: ele diz que não sabe, que não entendeu a pergunta, pede uma dica, ou pede para repetir', _uma_ajuda)}, **D, **{
         'aula-outra-pergunta': ('RESPONDER outra pergunta dele sobre o que está na aula aberta (uma pessoa, uma coisa, um porquê), que não é nenhuma das dúvidas de cima', _outra_da_aula)})
     else: F.update(D)
     return F

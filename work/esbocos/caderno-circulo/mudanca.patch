@@ -1,0 +1,120 @@
+diff --git a/src/familias/stella-agora.js b/src/familias/stella-agora.js
+index 12a6abd..4a265c4 100644
+--- a/src/familias/stella-agora.js
++++ b/src/familias/stella-agora.js
+@@ -19,7 +19,7 @@
+   var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
+   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
+   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
+-  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= u.e.length + u.r.length); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
++  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= cdDaResposta(u)[0]); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
+   function stCena(st) {
+     var f = stFaz(st), c = f && ST_FAZ[f][0], r = ST_REAGE[c];
+     if (!st.pc) return 'dormindo';
+@@ -33,7 +33,7 @@
+     if (!stFaz(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
+     var fim = stSaiu(e), k = u.c ? 'ok' : 'mau';   // o quadro: a pergunta e o que ela fez; o que ela escreve mora no caderno (stella-caderno.js)
+     if (cena === 'escutando' && !fim) return '<span class="stHolo"><small>' + esc(u.p) + '</small><span class="stOnda' + (stAnim() ? '' : ' para') + '">' + ST_ONDA + '</span></span>';   // a pergunta é um som: o painel mostra a onda, e o que ela ouviu aparece quando ela responde
+-    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.f) + '</i>' +
++    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.de ? cdMarca(u).q.join(' ') : u.f) + '</i>' +
+       (fim ? '<small class="' + k + '">' + (u.fez ? 'O que ela fez' : 'Ela respondeu') + '</small><i class="r ' + k + '">' + esc(u.fez || (u.c ? 'certo' : 'errou')) + (u.c ? ' ✓' : '') + '</i>' : '') + '</span>';
+   }
+   // o que ela faz e por quê, a conta sempre à vista (certas · erradas · quantas faltam, e as mesmas perguntas antes da aula) e o caderno dela
+@@ -94,7 +94,7 @@
+   // A prova que acabou, ou a seguinte que já começou, esperam a página da vez terminar (e.acabou, st.segue).
+   // No tempo livre é a mesma caneta: a página que chega com a Central aberta (a escrita ou o desenho) é feita à vista, no tempo que ela levou (st.mao).
+   var ST_LE = 700, ST_LETRA = 55, ST_FICA = 1100, ST_FICA_MAU = 1900, ST_FICA_REAGE = 3000;   // ms: a pergunta à vista antes de a caneta andar · cada letra · o acertou à vista · o errou com o certo à vista · a reação dela à vista
+-  function stAlvo(u) { return u.pronta ? u.e.length + u.r.length + (u.c ? 0 : u.g.length) : 0; }   // quantas letras ela escreve nesta página
++  function stAlvo(u) { return u.pronta ? cdDaResposta(u)[1] : 0; }   // quantas letras ela escreve nesta página
+   function stEscreve() {
+     if (ST_VIVO.letra) return;
+     ST_VIVO.letra = setInterval(function () {
+@@ -142,7 +142,7 @@
+     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
+     if (!de) { de = { i: i, f: String(d.f || ''), de: String(d.de || ''), p: String(d.p || ''), e: '', r: '', g: '', fez: '', c: false, s: 0, pronta: false }; e.pags.push(de); e.q = e.pags[e.ix]; }
+     de.faz = e.faz;   // o que ela faz NESTA pergunta (a aula que errou vira 'correcao' na resposta): a cena troca quando o quadro chega nela
+-    if (d.fase === 'resposta') { de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
++    if (d.fase === 'resposta') { if (d.f) de.f = String(d.f); de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
+     stEscreve(); stDesenha();
+   }
+   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
+diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
+index fb21e2b..7f83ade 100644
+--- a/src/familias/stella-caderno.js
++++ b/src/familias/stella-caderno.js
+@@ -19,15 +19,28 @@
+   // A PERGUNTA ARRUMADA (dono 24/12 19:14: "Algumas perguntas podiam ficar melhores espaçadas"): cada linha do exercício na sua linha, as opções uma embaixo da
+   // outra (na página pequena da Central não cabem: seguem lado a lado), e uma linha em branco entre o que se pede, a frase, as opções e a resposta (--v). A página comprida ganha linha mais fina, depois perde as
+   // brancas e só então a letra desce (cdPronto)
+-  function cdLinhas(q) {
+-    var op = /^(\[\d\]|\d\)) /; q = stLista(q);
+-    return q.length ? '<p class="cdQ">' + q.map(function (l, i) { return '<span' + (op.test(l) ? ' class="op' + (i && !op.test(q[i - 1]) ? ' cdV' : '') + '"' : '') + '>' + esc(l) + '</span>'; }).join(' ') + '</p>' : '';
++  // ELA MARCA COM UM CÍRCULO (dono 26/12 03:15: "em vez dela escrever a opção ela marca com um circulo"): a resposta que é o número de uma opção da página não se escreve; a opção ganha o
++  // círculo dela, feito à vista como um traço do desenho (CD_TRACO), e, se errou, a certa ganha o da correção. As opções vêm depois do que ela pensou, onde ela responde
++  var CD_OP = /^(\[(\d+)\]|(\d+)\)) /;
++  function cdMarca(u) {   // a página de uma prova → {q: a pergunta, op: as opções, r e g: [a opção marcada ou 0, o que se escreve]} da resposta dela e da certa
++    var L = String(u.f || '').split(u.de ? / · (?=\d+\) )/ : ' · '), k = 0; while (k < L.length && !CD_OP.test(L[k])) k++;
++    var N = L.slice(k).map(function (l) { var m = CD_OP.exec(l); return m ? m[2] || m[3] : ''; }), le = function (t) { var m = /^(\d+)( · |$)/.exec(t = t || ''); return m && N.indexOf(m[1]) >= 0 ? [m[1], t.slice(m[0].length)] : [0, t]; };
++    return { q: L.slice(0, k), op: L.slice(k), r: le(u.r), g: le(u.pronta !== false && !u.c ? u.g : '') };
++  }
++  function cdAnda(m) { return (m[0] ? CD_TRACO : 0) + m[1].length; }   // quanto a mão anda para dar uma resposta: o círculo e as letras
++  function cdLinhas(q, marcas) {   // marcas = {o número da opção: [quanto do círculo já está feito, de quem é]}
++    q = stLista(q);
++    return q.length ? '<p class="cdQ' + (marcas ? ' cdOp' : '') + '">' + q.map(function (l) {
++      var m = CD_OP.exec(l), c = m && marcas && marcas[m[2] || m[3]];
++      return m ? '<span class="op"><b>' + (m[2] || m[3]) + ')' + (c && c[0] ? '<svg class="cdMa ' + c[1] + '" viewBox="0 0 44 32" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - c[0]) + '" d="M29 4C17 0 3 5 2 16c-1 10 11 15 23 13 12-1 18-7 17-15C41 6 31 2 18 5"/></svg>' : '') + '</b>' + esc(l.slice(m[0].length)) + '</span>' : '<span>' + esc(l) + '</span>';
++    }).join(' ') + '</p>' : '';
+   }
+   function cdFolha(d, n) {
+     if (n === undefined) n = Infinity;
+-    var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
+-    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
+-      (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
++    var a = (d.lapis || '').length, r = a + (d.marca ? CD_TRACO : 0), b = r + (d.tinta || '').length, fim = n >= b, feito = function (de) { return Math.max(0, Math.min(1, (n - de) / CD_TRACO)); }, M = {};
++    if (d.marca) M[d.marca] = [feito(a), d.mau && fim ? 'x' : '']; if (d.certa) M[d.certa] = [feito(b), 'ok'];
++    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
++      (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
+   }
+   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
+   // parte por parte, o vaivém do lápis de cor dentro do contorno. Nada é retocado. n = quanto a mão já andou (cdMao = o desenho inteiro)
+@@ -64,7 +77,7 @@
+   }
+   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
+   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
+-  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.de ? [u.f] : String(u.f || '').split(' · '), lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
++  function cdDaProva(u, num, i, aula) { var m = cdMarca(u); return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: m.q, op: m.op, vaga: u.pronta === false && u.de && m.op.length, lapis: u.e, marca: m.r[0], tinta: m.r[1], fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certa: m.g[0], certo: m.g[1] }; }
+   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
+   function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
+   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
+@@ -121,7 +134,8 @@
+     d = !a.p ? { n: i, topo: 'Abrindo a página…' } : a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t); d.k = a.x.id + '.' + a.k;
+     return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo, cor);
+   }
+-  function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
++  function cdDaResposta(u) { var m = cdMarca(u), a = (u.e || '').length + cdAnda(m.r); return [a, a + cdAnda(m.g)]; }   // quanto a mão anda até ela acabar a resposta, e até a página acabar (com a correção)
++  function cdAlvo(p) { return p.faz === 'prova' ? cdDaResposta(p)[1] : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
+   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
+   function cdPronto(el, antes) {
+     var L = el.querySelector('.cdL'); if (!L) return;
+diff --git a/www/style.css b/www/style.css
+index bffcac4..1cd1bb0 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3515,14 +3515,15 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .cdCapa{position:absolute;inset:-4px -6px -8px;border-radius:7px 10px 10px 7px;background:linear-gradient(160deg,transparent 20%,rgba(0,0,0,.42)),var(--capa,#6d5138);box-shadow:0 14px 34px rgba(0,0,0,.55)}
+ .cdLado{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#d8c9a6,#efe3c6 55%,#a8956d);border-radius:4px 0 0 4px}
+ .cdFl,.cdPg{border-radius:1px 7px 7px 1px}.cdFl{position:absolute;left:14px;right:0;top:0;bottom:0;background:#dccfae;border-right:1px solid #b7a67f;border-bottom:1px solid #b7a67f}.cdFl.a{transform:translate(3px,4px)}.cdFl.b{transform:translate(1.5px,2px)}
+-.cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),rgba(92,112,150,.15) calc(var(--ln) - 1px) var(--ln)),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden}.cdIn{visibility:hidden}
++.cdPg{position:absolute;left:14px;right:0;top:0;bottom:0;display:flex;padding:12px 16px 40px 24px;color:#2b2a33;background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),repeating-linear-gradient(transparent 0 calc(var(--ln) - 1px),rgba(92,112,150,.15) calc(var(--ln) - 1px) var(--ln)),#ecdfc1}.cdPg.vira{z-index:2;transform-origin:0 50%;backface-visibility:hidden}.cdTx{flex:1;min-width:0;min-height:0;overflow:hidden;margin-left:-12px;padding-left:12px}.cdIn{visibility:hidden}
+ .cdPe{position:absolute;z-index:3;left:14px;right:0;bottom:0;height:40px;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#75623b;font-variant-numeric:tabular-nums}.cdPe button{min-width:56px;height:44px;background:none;border:0;padding:0;font:inherit;font-size:24px;color:#75623b;cursor:pointer}.cdPe button:disabled{opacity:.25}.cdPe .cdIr{font-size:13px;min-width:140px}.cdDs{display:block;width:100%;height:auto;margin-top:4px}.cdIrJn .nvLista{max-height:60vh;overflow-y:auto}.cdPe .cdVivo{font-size:13.5px;font-weight:600;color:#1d2b57}
+ .cdPg p{margin:0}.cdPg small{display:block;font-size:12.5px;line-height:16px;font-weight:600;color:#75623b}
+ .cdGr{top:0;max-width:none;max-height:none;border:0;border-radius:0;box-shadow:none;background:var(--bg);padding:calc(24px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));--k:1.1}.cdGr .ljPuxa{display:none}.cdGr .nvVs{display:inline-flex;margin:0}.cdGr .ljCorpo{flex:1;min-height:0;overflow:visible;display:flex;align-items:center;justify-content:center}
+ .cdGr .cdL{margin:0;height:auto;aspect-ratio:148/210;width:min(100%,560px,calc((100dvh - 132px)*.7048))}.cdGr .cdPg{padding:30px 16px 56px 24px;background-position:0 0,0 0,0 -7px,0 0}.cdGr .cdPg p,.cdGr .cdPg small{line-height:var(--ln);padding-top:0}.cdGr .cdPg p.cdFz{display:table;line-height:20px;margin:2px 0!important;padding:2px 12px}.cdGr .cdPe{height:52px}
+ .cdPq{font-size:calc(14.5px*var(--k,1));line-height:calc(20px*var(--k,1));color:#4d4636;padding-top:2px}
+ .cdQ{font-size:calc(17px*var(--k,1));line-height:calc(22px*var(--k,1));font-weight:600;color:#26262f;padding-top:4px}
+-.cdPg{--v:8px;--ln:30px}.cdGr .cdPg{--v:var(--ln)}.cdPg.cdCheia,.cdGr .cdPg.cdCheia{--v:0px}.cdGr .cdPg.cdFina{--ln:24px;background-position:0 0,0 0,0 1px,0 0}.cdGr .cdPg.cdFina p.cdFz{margin:1px 0!important;padding-block:0}.cdQ .cdV,.cdPg .cdPq+.cdQ,.cdPg .cdQ+.cdLp,.cdPg .cdQ+.cdTt{margin-top:var(--v)}.cdQ span+span::before{content:"· "}.cdGr .cdQ span+span::before{content:none}.cdGr .cdQ span{display:block}.cdGr .cdQ .op{padding-left:1.15em;text-indent:-1.15em}
++.cdPg{--v:8px;--ln:30px}.cdGr .cdPg{--v:var(--ln)}.cdPg.cdCheia,.cdGr .cdPg.cdCheia{--v:0px}.cdGr .cdPg.cdFina{--ln:24px;background-position:0 0,0 0,0 1px,0 0}.cdGr .cdPg.cdFina p.cdFz{margin:1px 0!important;padding-block:0}.cdPg .cdPq+.cdQ,.cdPg .cdQ+.cdLp,.cdPg .cdQ+.cdTt,.cdPg p+.cdOp{margin-top:var(--v)}.cdQ span+span::before{content:"· "}.cdGr .cdQ span+span::before{content:none}.cdGr .cdQ span{display:block}
++.cdOp{display:flex;flex-wrap:wrap;column-gap:22px}.cdGr .cdOp{display:block}.cdOp span+span::before{content:none}.cdOp .op{padding-left:1.6em}.cdOp b{position:relative;display:inline-block;width:1.6em;margin-left:-1.6em;font-weight:inherit}.cdMa{position:absolute;left:-9px;top:-1px;width:calc(100% + 8px);height:calc(100% + 1px);overflow:visible;fill:none;stroke:#1d2b57;stroke-width:2.3;stroke-linecap:round;text-indent:0}.cdMa.x{opacity:.55}.cdMa.ok{stroke:#17633b}
+ .cdLp{font:500 calc(21px*var(--k,1))/calc(23px*var(--k,1)) "Lápis da Stella",cursive;color:#6b6659;padding-top:8px}
+ .cdTt{font:700 calc(26px*var(--k,1))/calc(28px*var(--k,1)) "Tinta da Stella",cursive;color:#1d2b57;padding-top:8px}
+ .cdTt.x span:first-child{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px;opacity:.6}
