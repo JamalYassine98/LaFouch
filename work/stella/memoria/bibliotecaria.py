@@ -291,17 +291,20 @@ def sabe(frase, f, robo, nome=None):
 
 
 FORA, DA_LOJA = 'fora do limite', re.compile(r'\b(?:lojas?|tiendas?|estoque|stock|client[ea]s?|[óo]culos|lentes|lafouch|vendas?|ventas?|pedidos?)\b', re.I)   # a estante do que os robôs da loja não comentam (a fé é uma delas, e com a Elia é o assunto), e as falas que são da loja
-DELICADOS, PERIGO, NAO_ERA = ('momentos delicados', 'sentimento'), 'perigo, violência e vício', 'entendeu errado'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · o grupo em que é com gente, agora · e o de "não foi isso que perguntei"
+DELICADOS, PERIGO, NAO_ERA = ('momentos delicados', 'sentimento'), 'perigo, violência e vício', 'entendeu errado'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · o grupo em que é com gente, agora · e o de "não foi isso que eu perguntei"
 
 
 def para_montar(frase, f, R, robo, aula=None):
     """O QUE VAI À MESA DA MONTAGEM (maior.monta), um lugar só. f = a ficha que o Intelecto leu na frase (None = nenhuma) · R = as respostas dela · aula = a da Elia
     aberta na tela dele → (a situação, as falas, o saber, a fala que responde sozinha se ninguém montar, ou ''), ou None: não há o que montar, sobe.
+      · "NÃO FOI ISSO QUE EU PERGUNTEI" (o dono, a qualquer robô): a pergunta está no fio da conversa, que já existe (dono 25/12 21:56: "todos os robôs deviam entender isso, é literalmente o fio
+        da conversa que JÁ EXISTE") — ninguém pede que ele a repita: sobe, com o fio, e quem pensa a responde de novo;
       · perguntam da vida da STELLA: as falas são o que ela viveu, e não as frases feitas para os robôs ("folga é para quem cansa");
       · a ELIA tem fonte própria — a Bíblia e a aula do dono (cerebro/fonte/biblia.pecas): quando é isso que ele pede, as falas são as que a fonte trouxe;
         numa conversa, as da ficha, e a pergunta da aula que ficou no ar volta com elas. Quando ele conta o que SENTE (DELICADOS), a aula sai da mesa: ela ouve,
         com as palavras da casa (o versículo, ou a oração, é outro pedido, com a ficha dele); no PERIGO, também: é com gente, agora."""
     sit = f and (f.get('situacao') or f['assunto'])
+    if f and f.get('grupo') == NAO_ERA and f.get('para') == 'dono': return None   # a pergunta dele está no fio: quem pensa a lê ali e responde
     if robo not in casa.SO_DO_DONO:
         mais = sabe(frase, f, robo) if f else []
         return (sit, mais[0][1], [], '') if mais and mais[0][0] == VIDA else (sit, R, mais, '')
@@ -309,7 +312,7 @@ def para_montar(frase, f, R, robo, aula=None):
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia
     if f and f.get('categoria') in DELICADOS: return sit, R, [], ''
     dela = f and f.get('oficio') == robo; por, fonte = aprende.resolve_de(f) if f else (None, None); da_fonte = fonte == 'biblia'   # a ficha é dela e diz quem responde: o que está escrito (não achou, sobe), ou quem pensa
-    if dela and por == 'sessao' or f and f.get('grupo') == NAO_ERA: return None   # (a resposta não foi a que ele pediu: a pergunta está na conversa, e quem pensa a responde — "pode me dizer de novo o que queria?" a fazia perguntar três vezes)
+    if dela and por == 'sessao': return None
     m = biblia.pecas(frase, fio(robo), aula, f, intelecto.anotou(frase), intelecto.entendeu(frase))
     if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
     if not dela:   # a ficha é de todos os robôs
