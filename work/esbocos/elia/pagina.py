@@ -43,7 +43,12 @@ for livro in biblia._livro():   # na ordem da Bíblia
     d = json.load(open(nome[livro], encoding='utf-8')); A = sorted((aula(a) for a in d['aulas']), key=lambda a: [int(v) for v in re.findall(r'\d+', a['trecho'].rsplit(' ', 1)[1])[:2]]); arq = os.path.basename(nome[livro]); n += len(A)
     open(os.path.join(onde, 'livros', arq), 'w', encoding='utf-8').write('[\n' + ',\n'.join(json.dumps(a, ensure_ascii=False, separators=(',', ':')) for a in A) + '\n]\n')
     L.append([livro, arq[:-5], A[0]['id'].split('-')[0], [sum(a['trecho'].rsplit(' ', 1)[1].split(':')[0] == str(c) for a in A) for c in range(1, d['capitulos'] + 1)]])   # o nome · o arquivo · o começo do nome das aulas · quantas tem cada capítulo
-fontes = ''.join('<p>%s</p>' % re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1">\1</a>', tx(re.sub(r', `[^`]+`', '', l.strip()[2:]))) for l in le('FONTES.md').split('\n') if l.strip().startswith('- '))
+limpa = lambda t: re.sub(r'(https://[^\s)]+[^\s).])', r'<a href="\1">\1</a>', tx(re.sub(r',? ?\(?`[^`]+`\)?', '', t)))
+linhas = []
+for l in le('FONTES.md').split('\n'):   # cada item inteiro numa linha
+    if (s := l.strip()) and not s.startswith(('#', '- ')) and linhas and linhas[-1] and linhas[-1][0] != '#': linhas[-1] += ' ' + s
+    else: linhas.append(s)
+fontes = ''.join('<h3>%s</h3>' % limpa(l[3:]) if l.startswith('## ') else '<p>%s</p>' % limpa(re.sub(r'^- ', '', l)) for l in linhas if l.startswith(('- ', '## ')) or '**' in l)   # o parágrafo comum é de quem mexe aqui; o que tem um aviso em negrito é também do dono
 PAG = '''<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>As aulas da Elia</title>
 <meta name="claude:search" content="Aulas curtas sobre a Bíblia inteira: escolhe-se o livro e o capítulo, e cada aula traz o trecho para ler, a explicação em partes, uma pergunta e outro versículo. Há também uma lista de dúvidas com as respostas, e a ficha da professora. Fundo escuro, letra de livro e um fio dourado ao lado dos versículos. Também chamada de plano de leitura ou estudo bíblico.">
