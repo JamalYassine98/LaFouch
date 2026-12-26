@@ -291,7 +291,7 @@ def sabe(frase, f, robo, nome=None):
 
 
 FORA, DA_LOJA = 'fora do limite', re.compile(r'\b(?:lojas?|tiendas?|estoque|stock|client[ea]s?|[óo]culos|lentes|lafouch|vendas?|ventas?|pedidos?)\b', re.I)   # a estante do que os robôs da loja não comentam (a fé é uma delas, e com a Elia é o assunto), e as falas que são da loja
-DELICADOS, PERIGO = ('momentos delicados', 'sentimento'), 'perigo, violência e vício'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · e o grupo em que é com gente, agora
+DELICADOS, PERIGO, NAO_ERA = ('momentos delicados', 'sentimento'), 'perigo, violência e vício', 'entendeu errado'   # as estantes em que ele conta o que sente: ali a Elia larga a aula e ouve · o grupo em que é com gente, agora · e o de "não foi isso que perguntei"
 
 
 def para_montar(frase, f, R, robo, aula=None):
@@ -309,7 +309,7 @@ def para_montar(frase, f, R, robo, aula=None):
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia
     if f and f.get('categoria') in DELICADOS: return sit, R, [], ''
     dela = f and f.get('oficio') == robo; por, fonte = aprende.resolve_de(f) if f else (None, None); da_fonte = fonte == 'biblia'   # a ficha é dela e diz quem responde: o que está escrito (não achou, sobe), ou quem pensa
-    if dela and por == 'sessao': return None
+    if dela and por == 'sessao' or f and f.get('grupo') == NAO_ERA: return None   # (a resposta não foi a que ele pediu: a pergunta está na conversa, e quem pensa a responde — "pode me dizer de novo o que queria?" a fazia perguntar três vezes)
     m = biblia.pecas(frase, fio(robo), aula, f, intelecto.anotou(frase), intelecto.entendeu(frase))
     if m and m.falas: return m.situacao, m.falas, m.saber, m.falas[0] if m.certa else ''
     if not dela:   # a ficha é de todos os robôs

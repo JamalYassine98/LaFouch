@@ -457,7 +457,7 @@ _OFERTA = re.compile(r'\s*Quer [^.?!]*\?$')   # "Quer ver o que vem depois?", no
 _LINGUA = {'espanhol': 'es', 'português': 'pt'}
 _PRONTO = {('es', 'pt'): 'Pronto, senhor. Os versículos agora saem em espanhol, na Reina-Valera de 1909. Para voltar ao português, é só me pedir.', ('pt', 'pt'): 'Pronto, senhor. Os versículos saem em português, na Bíblia Livre.',
            ('es', 'es'): 'Listo, señor. Los versículos ahora salen en español, en la Reina-Valera de 1909. Para volver al portugués, basta con pedírmelo.', ('pt', 'es'): 'Listo, señor. Los versículos salen en portugués, en la Bíblia Livre.'}
-Pedido = collections.namedtuple('Pedido', 'frase fio aula entendeu E este lg')   # o que ele disse · a conversa até aqui · a aula aberta · o que o Intelecto entendeu · os endereços ditos na fala · o versículo de que se vinha falando · a língua dele
+Pedido = collections.namedtuple('Pedido', 'frase fio aula entendeu E este lg na')   # o que ele disse · a conversa até aqui · a aula aberta · o que o Intelecto entendeu · os endereços ditos na fala · o versículo de que se vinha falando · a língua dele · a língua em que quer os versículos
 
 
 def pecas(frase, fio=(), a=None, f=None, anotou=None, entendeu=''):
@@ -466,12 +466,10 @@ def pecas(frase, fio=(), a=None, f=None, anotou=None, entendeu=''):
     conversa até aqui · a = a aula aberta · f = a situação que o Intelecto leu (da memória, ou da aula: situacoes) ou None · anotou = o que ele anotou (LEITURA) ·
     entendeu = o que ele escreveu que entendeu."""
     no_ar = pergunta_no_ar(a); q = (f or {}).get('da_aula') or ('ajuda' if no_ar and (f or {}).get('categoria') == 'nao entendi' else None)
-    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); c = Pedido(frase, fio, a, entendeu, E, este, lg)
-    faz = FAZ.get((f or {}).get('situacao')); l = _LINGUA.get((anotou or {}).get('lingua_dos_versiculos'))
+    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); l = _LINGUA.get((anotou or {}).get('lingua_dos_versiculos')); c = Pedido(frase, fio, a, entendeu, E, este, lg, l)
+    faz = FAZ.get((f or {}).get('situacao'))
     if no_ar and q in ('resposta', None) and _acertou(a, frase): return _resposta_da_aula(a)
     if no_ar and q == 'resposta': return None   # ele respondeu com as palavras dele: quem pensa as lê, com a aula na mesa (mostra), e acolhe o que ele disse — certo, curto ou errado
-    if l and not E and faz not in (_para_a_hora, _achar):   # só a língua: ela diz que trocou, e mostra na outra o último versículo da conversa
-        return Mesa('a língua dos versículos', [' '.join([_PRONTO[l, lg]] + [marca(r) for r in _ditos(fio)[-1:]]) + ' BIBLIA{%s}' % l], [], True)
     if faz: m = faz(c)
     elif q == 'ajuda': m = _resposta_da_aula(a, ajuda=True); no_ar = False
     elif q == 'esperada': x = f['mais']; m = Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True)
@@ -512,6 +510,13 @@ def _ao_lado(passo):
 
 
 def _de_novo(c): return _do_endereco(c.E or enderecos(c.este), c.aula, False, c.lg) if c.E or c.este else None
+def _noutra_lingua(c):
+    """ELE QUER OS VERSÍCULOS NOUTRA LÍNGUA: ela diz que trocou e mostra na outra o que ele pediu, ou o último da conversa. QUE ele pede isso é a situação que o Intelecto leu; QUAL a língua é o que
+    ele anotou. (até 25/12 o anotado valia como o pedido: ele escrevia em espanhol, e toda pergunta dele recebia "os versículos agora saem em espanhol")"""
+    if c.E or not c.na: return _de_novo(c)
+    return Mesa('a língua dos versículos', [' '.join([_PRONTO[c.na, c.lg]] + [marca(r) for r in _ditos(c.fio)[-1:]])], [], True)
+
+
 def _de_hoje(c): return Mesa('ele quer o versículo de hoje', [marca(c.aula['hoje']) if (c.aula or {}).get('hoje') else 'O de hoje está no alto da minha página, senhor: é o da próxima aula.'], [], True)
 def _explicar(c): return _do_endereco(c.E or enderecos(c.este), c.aula, True, c.lg) if c.E or c.este else None
 
@@ -565,7 +570,7 @@ def _oracao(c):
 
 
 FAZ = {'biblia-mostrar-um-endereco': _mostrar, 'biblia-o-que-vem-depois': _ao_lado(1), 'biblia-o-que-vem-antes': _ao_lado(-1), 'biblia-mostrar-de-novo': _de_novo, 'biblia-outro-versiculo': _para_a_hora,
-       'biblia-o-de-hoje': _de_hoje, 'biblia-noutra-lingua': _de_novo, 'biblia-explicar-um-versiculo': _explicar, 'biblia-achar-o-que-lembra': _achar, 'biblia-um-versiculo-para-a-hora': _para_a_hora,
+       'biblia-o-de-hoje': _de_hoje, 'biblia-noutra-lingua': _noutra_lingua, 'biblia-explicar-um-versiculo': _explicar, 'biblia-achar-o-que-lembra': _achar, 'biblia-um-versiculo-para-a-hora': _para_a_hora,
        'biblia-o-que-quer-dizer-a-palavra': _palavra, 'biblia-quem-foi': _palavra, 'biblia-do-que-fala-o-livro': _do_livro, 'biblia-pedir-oracao': _oracao}   # a situação que o Intelecto leu → o que a fonte faz
 
 
@@ -730,7 +735,7 @@ def baloes(fala, na_lingua=None):
 def mostra(frase, a=None, fio=()):
     """O QUE A FONTE TEM PARA UMA FALA, escrito para quem vai pensar a resposta: a cabeça o recebe com o pedido dele (central/ponte_stella) e, se precisar de
     mais, roda este programa. O endereço dito vem com o versículo de antes e o de depois; o capítulo, inteiro"""
-    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); L = []; um = lambda v: [(v, versiculo(v, lg)['t'])] if v else []; hoje = bool(a and a.get('id'))
+    lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a); L = ['se é a língua dos versículos que ele quer trocar, termine a fala com BIBLIA{es} (a Reina-Valera de 1909) ou BIBLIA{pt} (a Bíblia Livre): o app passa a mostrá-los nela']; um = lambda v: [(v, versiculo(v, lg)['t'])] if v else []; hoje = bool(a and a.get('id'))
     if hoje:
         L.append('uma boa resposta à pergunta da aula tem: ' + ' · '.join(a['boa']) if a.get('boa') else 'a pergunta da aula não tem resposta errada: ouça e agradeça')
         if a.get('cuidado'): L.append('o cuidado de hoje (só para você: nunca diga): ' + a['cuidado'])
