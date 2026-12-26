@@ -65,3 +65,6 @@ Dono, 25/12, 20:29: "o que eu preciso fazer, para ela não depender quase nunca 
 ## Como se mede
 `prova.py` roda, no PC, os programas da escola e a conferência da conversa com o código e as aulas de uma pasta `novo/` só dentro daquele processo: a conversa de verdade e a memória não mudam. Pedido na caixa do PC
 (`acao: estuda`), e o resultado em `Stella/central/resultados`. A pasta `novo/` só existe enquanto há o que comparar.
+
+## A EXPERIÊNCIA DE 26/12 à tarde (nada disto vale na conversa)
+novo/ = o Intelecto sem as ordens que se contradizem (a situação 07, a montagem 13 e o código que as segue). `prova.py varias "hoje caminho 2026-12-23 40" "caminho 2026-12-23 40"` põe as mesmas falas nos dois.
