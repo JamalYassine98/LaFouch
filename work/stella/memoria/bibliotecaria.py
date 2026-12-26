@@ -367,9 +367,9 @@ def fio(robo, frase=None, aula=None):
 
 def lembrancas(robo, frase, n=2):
     """AS LEMBRANÇAS VÊM JUNTO (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que esta fala faz lembrar, pelo sentido, no leitor que ela já tem ligado
-    → [(quão perto, o dia, a fala dele, a resposta)], a mais perto primeiro. Só o caderno do próprio robô, e o que já saiu do fio. O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
+    → [(quão perto, o dia, a fala dele, a resposta)], a mais perto primeiro. Só o caderno do próprio robô, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa). O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
     import conversa, numpy as np
-    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta')][:-FIO // 2] if L else []
+    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta')][:-FIO // 2] if L else []
     if not C: return []
     V = _VIVO.setdefault('lembrancas', {}); diz = lambda c: cl('%s. %s' % (' '.join(c['pedido'].split())[:400], ' '.join(c['resposta'].split())[:400])); novas = [c for c in C if (robo, c['em']) not in V]
     for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e

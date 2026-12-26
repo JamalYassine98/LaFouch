@@ -162,6 +162,33 @@ elif args[:1] == ['perto']:   # perto DESDE: das falas de verdade dele que saír
                 print(nome, so, ' · '.join('%.2f: tira %d que não serviam e %d que serviam' % (c, sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'W'), sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'R')) for c in (.6, .65, .7, .72, .75, .78, .8)))
         print('sem o saber: %d não serviam, %d serviam · copiadas: %d não serviam, %d serviam' % tuple(sum(1 for y in X_ if not y[4] and y[5] == r and (y[3] >= .5 or not c)) for c in (0, 1) for r in 'WR'))
         for y, x in zip(X_, S): print('%s %.2f → sem o nome %.2f%s | %s' % (y[5], y[0], y[1], ' SABER' if y[4] else ' copia' if y[3] >= .5 else '', x[6][:70].replace('\n', ' ')))
+elif args[:1] == ['copia']:   # copia DESDE N: falas de verdade que saíram com um cartão, montadas de novo tirando ou mudando UMA peça de cada vez: qual delas faz o Intelecto copiar? Só lê; o resultado fica no PC
+    import re, datetime, aprende, conversa, bibliotecaria as b; D, N = args[1], int(args[2]); le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
+    DE = {}
+    for r in ('argus', 'stella'):
+        for x in le(os.path.join(casa.pc_central(), 'memoria', r + '.jsonl')):
+            if x.get('de') == 'dono': DE.setdefault(x['texto'], r)
+    vis, S = set(), []
+    for d in le(casa.pc_cerebro('maior', 'leituras.jsonl')):
+        m = d.get('mesa') or {}
+        if d.get('passo') == 'montar' and d.get('em', '') >= D and d['frase'] in DE and d['frase'] not in vis and d['pensou'].get('serve') == 'sim' and not m.get('saber') and len(d['frase'].split()) > 3 and d.get('fio'): vis.add(d['frase']); S.append(d)
+    S = S[::max(1, len(S) // N)][:N]; livro, forma = maior.aula('montar-frase'); CASOS = conversa.casos
+    sem = dict(forma, properties={k: v for k, v in forma['properties'].items() if k != 'a_mesa_diz'}, required=[k for k in forma['required'] if k != 'a_mesa_diz']); livro_sem = re.sub(r'(?m)^3\. "a_mesa_diz".*$', '', livro).replace('"a_mesa_diz" (o pedaço da mesa que responde), ', '')
+    copia = lambda f, P: max([len(set(f.lower().split()) & set(p.lower().split())) / (len(set(f.lower().split())) or 1) for p in P] or [0]) >= .5; K = {}
+    with aula_ao_vivo.a_vez(log=lambda t: None):
+        for d in S:
+            r, P, sit = DE[d['frase']], d['mesa']['pecas'], d['mesa']['situacao']; ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat(); conversa.casos = lambda q: [c for c in CASOS(q) if c['em'] < ate[:16]]
+            topo = maior.na_mesa(b.quem_responde(r)) + maior.a_conversa(d['frase'], d['fio'], 'dono') + '\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): ' + str(d['pensou'].get('interpretacao')); lin = lambda P: '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (sit, ' | '.join(P)); pt = '\n\nLÍNGUA DA PESSOA: português — a fala inteira sai em português.'
+            L = ['em %s ele disse "%s", e você respondeu "%s"' % (x[1], x[2], x[3]) for x in b.lembrancas(r, d['frase'], 2) if x[0] > .5]
+            V = {'hoje': (livro, topo + lin(P) + pt, forma), 'sem a linha que copia da mesa': (livro_sem, topo + lin(P) + pt, sem), 'sem cartão': (livro, topo + '\n\nMEMÓRIA: (nada)' + pt, forma),
+                 'cartão antes da conversa, só como jeito': (livro, 'O SEU JEITO DE FALAR (frases suas de outras conversas, só para o tom: nenhuma responde a esta): %s\n\n' % ' | '.join(P) + topo + '\n\nMEMÓRIA: (nada)' + pt, forma),
+                 'lembranças, e o cartão só como jeito': (livro, 'O SEU JEITO DE FALAR (frases suas de outras conversas, só para o tom: nenhuma responde a esta): %s\n\n' % ' | '.join(P) + topo + '\n\nMEMÓRIA:' + (''.join('\n[%d] o que você lembra: %s' % (i + 1, x) for i, x in enumerate(L)) or ' (nada)') + pt, forma)}
+            print('\n%s · %s | %s | fio %d | entendeu: %s' % (d['em'][5:16], r, d['frase'].replace('\n', ' ')[:300], len(d['fio']), d['pensou'].get('interpretacao')), flush=True)
+            for nome, (l_, c_, f_) in V.items():
+                g, seg, *_ = maior.usa(prazo=60)(l_, c_, f_, 700); f = str(g.get('fala') or ''); q = 'SUBIU' if g.get('serve') == 'não' or not f else 'COPIOU' if copia(f, P) else 'escreveu'; K.setdefault(nome, []).append(q)
+                print('   %-40s %-8s %.1f s | mesa diz: %s | %s | promete %s' % (nome, q, seg, str(g.get('a_mesa_diz'))[:110], f.replace('\n', ' ')[:330], g.get('promete')), flush=True)
+    for n, L in K.items(): print('%-42s copiou %d · escreveu %d · subiu %d' % (n, L.count('COPIOU'), L.count('escreveu'), L.count('SUBIU')))
+    print('letras: o livro %d · a mesa da última fala %d' % (len(livro), len(topo)))
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
     for fr in args[1:]:
