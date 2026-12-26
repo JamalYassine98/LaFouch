@@ -1,2 +1,2 @@
-aprovado — implementando
-O circulo no caderno: ela marca a opcao em vez de escrever o numero (aprovado 26/12 12:49)
+feito (v799)
+o circulo no caderno: as opcoes na pagina, ela marca a dela com um circulo; aprovado 26/12 12:49
