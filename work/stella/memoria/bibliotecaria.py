@@ -279,9 +279,6 @@ def parecida(frase, f, robo):
     return not len(i) or float(V['centro'][i[0]] @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]) >= PARECIDA
 
 
-VIDA, DA_VIDA = 'minha_vida', ('gostos e vida pessoal', 'trabalho e descanso')   # a ferramenta que conta o que a Stella viveu, e os grupos da estante "sobre o robô" em que é dela que se fala
-
-
 def _cadernos(robo):
     """de quem são os cadernos de conversa que quem responde (robo: um nome, ou a mesa inteira) pode abrir: os de quem já conversou, menos o de quem é só do dono
     (casa.SO_DO_DONO: a Elia) — esse, só ela mesma: o que ele lhe conta não vai a outro robô"""
@@ -299,7 +296,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
       · UMA FERRAMENTA: o que ela trouxe agora, com a frase do dono (ferramentas.viva), vai à mesa, e as respostas da ficha dão o jeito — é o saber que a memória tem além delas (dono 19/12). A fonte da ELIA (a Bíblia, a aula) já traz as falas escritas (biblia.Mesa);
       · AS RESPOSTAS DA FICHA só vão à mesa quando a fala é a pergunta para a qual foram escritas (parecida) e elas não são só promessa (a marca 'fio' ou 'sobe'): escrita para outra, uma frase pronta corta o
         assunto. Sem elas, ou fala o que a ferramenta trouxe, ou sobe;
-      · CONVERSAR: as respostas da ficha. A vida da STELLA é o caderno dela, e não as frases feitas para os robôs ("folga é para quem cansa"). Com a aula da ELIA aberta, a pergunta de hoje que ficou no ar
+      · CONVERSAR: as respostas da ficha. Com a aula da ELIA aberta, a pergunta de hoje que ficou no ar
         volta com elas; quando ele conta o que SENTE (DELICADOS), não: ela ouve; no PERIGO, também: é com gente, agora;
       · o resto sobe: o que nenhuma ferramenta dele faz, e o que está no FIO ("me explica", "repete"; dono 25/12 21:56: "é literalmente o fio da conversa que JÁ EXISTE"), onde as frases prontas só prometem."""
     sys.path[:0] = [casa.memoria(), casa.cerebro()]; import aprende, intelecto; from fonte import biblia, ferramentas
@@ -307,7 +304,6 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
     if f and f.get('grupo') == PERIGO: return sit, R, [], ''
     if por == 'sobe' or por == 'fio' and quem == 'dono' or por == 'sessao' and robo in casa.SO_DO_DONO: return None
     if f and R and ((f.get('resolve') or {}).get('por') in ('fio', 'sobe') or not parecida(frase, f, robo)): R = []; intelecto.maior._MONTOU.diz = ' · as frases prontas de %s não são para esta fala' % sit
-    if por != 'ferramenta' and f and robo == casa.STELLA and f.get('grupo') in DA_VIDA: por, nome = 'ferramenta', VIDA   # o que ela gosta, faz no descanso, quer (dono 24/12 13:09: "eu vi que você costuma desenhar, não?")
     if por == 'ferramenta':
         if not ferramentas.so_consulta(nome, robo, aula): return None   # a que FAZ e a da sessão, quem atende as põe para rodar (pede_stella._segue_a_memoria)
         v = ferramentas.viva(nome, robo, frase, aula); so_dela = dela and f.get('categoria') in biblia.DIA_A_DIA and sit not in biblia.FAZ and nome not in biblia.A_RESPOSTA   # (à pergunta da aula, "os que choram" é resposta, e não choro)
@@ -315,7 +311,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
         acolhe = [x for x in (re.split(r'(?<=[.!?])\s', r)[0] for r in R) if x[-1:] != '?'] if v and so_dela and nome == biblia.PARA_A_HORA else ()
         if acolhe: v = v._replace(falas=[x.replace('Este, senhor:', random.choice(acolhe)) for x in v.falas])   # "estou triste, lê alguma coisa para mim": primeiro ela ouve
         if isinstance(v, biblia.Mesa): return (v.situacao, v.falas, v.saber, v.falas[0] if v.certa else '') if v.falas else (v.saber[0][0], v.saber[0][1], v.saber[1:], '') if v.saber else None
-        if v: P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R and nome != VIDA else (sit if nome == VIDA and sit else 'saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
+        if v: P = [p.strip() for p in v.split(' | ') if p.strip()]; return (sit, R, [(nome, P)], '') if R else ('saber-da-memoria-sobre-' + nome, P, [], '')   # (sem ficha, o que ela trouxe é a única peça, com o nome que o livro da montagem dá a isso)
     if not R: return None
     if robo not in casa.SO_DO_DONO or f and f.get('categoria') in DELICADOS: return sit, R, [], ''
     if not dela:   # a ficha é de todos os robôs: as falas prontas não sabem de fé, e as que falam da loja não são dela
@@ -367,14 +363,14 @@ def fio(robo, frase=None, aula=None):
 
 def lembrancas(robo, frase, n=2):
     """AS LEMBRANÇAS VÊM JUNTO (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que esta fala faz lembrar, pelo sentido, no leitor que ela já tem ligado
-    → [(quão perto, o dia, a fala dele, a resposta)], a mais perto primeiro. Só o caderno do próprio robô, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa). O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
+    → [uma frase por lembrança], a mais perto primeiro: vão à vontade da Stella (cerebro/livre.responde). Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa). O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
     import conversa, numpy as np
-    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta')][:-FIO // 2] if L else []
+    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente'][:-FIO // 2] if L else []
     if not C: return []
     V = _VIVO.setdefault('lembrancas', {}); diz = lambda c: cl('%s. %s' % (' '.join(c['pedido'].split())[:400], ' '.join(c['resposta'].split())[:400])); novas = [c for c in C if (robo, c['em']) not in V]
     for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e
     s = np.stack([V[robo, c['em']] for c in C]) @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
-    return [(float(s[i]), '%s/%s' % (C[i]['em'][8:10], C[i]['em'][5:7]), ' '.join(C[i]['pedido'].split())[:400], ' '.join(C[i]['resposta'].split())[:600]) for i in np.argsort(-s)[:n]]
+    return ['em %s/%s o senhor disse "%s", e eu respondi "%s"' % (C[i]['em'][8:10], C[i]['em'][5:7], ' '.join(C[i]['pedido'].split())[:300], ' '.join(C[i]['resposta'].split())[:400]) for i in np.argsort(-s)[:n] if s[i] > .5]
 
 
 def _plano_do_assunto(assunto):

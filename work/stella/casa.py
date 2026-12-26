@@ -180,8 +180,12 @@ def personalidade(nome, falar=False):
     (OFICINA 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha.
     falar=True (dono 19/12: "a memória tem as palavras, a ficha fica com as regras dos robôs"): só a parte "## Para falar" — quem ele é, o
     que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem_responde); os freios do motor ficam de
-    fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes)."""
+    fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes). A DA STELLA para falar tem as palavras do dono, que são pessoais: mora só na caixa do PC (26/12);
+    sem ela (a nuvem), vale a parte da ficha da casa."""
     import re
+    if falar and nome == STELLA:
+        try: return open(pc_central('quem-e-a-stella.md'), encoding='utf-8').read().strip()
+        except OSError: pass
     try: t = open(ficha(nome), encoding='utf-8').read()
     except (OSError, KeyError): return ''
     t = re.sub(r'"([^"\n]*)"', lambda m: '(um exemplo do jeito de falar)' if len(m.group(1)) >= 28 else m.group(), t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])   # aspa com aspa, em ordem (26/12: a que fecha "senhor" casava com a que abre "Deus", e a regra entre as duas sumia)

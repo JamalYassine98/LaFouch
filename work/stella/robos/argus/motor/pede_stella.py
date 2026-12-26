@@ -193,7 +193,7 @@ def _leva_o_dado(fala, veio, caminho):
     caminho.append('a receita: a fala saiu sem o que foi lido — vai junto'); return fala.rstrip() + '\n' + veio.strip()
 
 
-def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS'):
+def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS', dito=None):
     """O QUE O INTELECTO DISSE, CUMPRIDO (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
     ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; dono 26/12 00:37, em todos os robôs; o circuito: ferramenta → conversa → a sessão): o
     que ele disse na leitura que se faz com a fala, junto com a marca da ficha (aprende.resolve_de; ficha_ = a que ele leu, ou None: ela não é preciso). FERRAMENTA
@@ -201,9 +201,11 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     Claude do plano, com os olhos), pelo "chama" de sempre, já com o comando dela. A DÚVIDA entre situações que só a sessão faz = a sessão decide; a dúvida com
     outra situação segue para a conversa. → o resultado, ou None (o que se consulta, a conversa e o que sobe: a memória e quem pensa).
     UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
-    atendimento (vigia.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (vigia.cabeca)."""
+    atendimento (vigia.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (vigia.cabeca). dito = a ferramenta que a STELLA escolheu pela vontade dela
+    (cerebro/livre.responde): é ela que se cumpre, e a marca da ficha não a troca por outra (26/12); a ficha só dá o como fez, se foi com essa ferramenta que ela o aprendeu."""
     ap = aprende_(); r_ = (ficha_ or {}).get('resolve') or {}
-    por, nome = ap.resolve_de(ficha_, mensagem); lido = (ficha_ or {}).get('situacao') or (ficha_ or {}).get('assunto') or mensagem[:60]
+    if dito and r_.get('ferramenta') != dito: ficha_, r_ = None, {}
+    por, nome = ('ferramenta', dito) if dito else ap.resolve_de(ficha_, mensagem); lido = (ficha_ or {}).get('situacao') or (ficha_ or {}).get('assunto') or mensagem[:60]
     if not por and not ficha_ and hesitou:
         A = ap.fichas(); R = [ap.resolve_de(ap._ficha(A, n)) for n in hesitou]
         if R and all(r[0] == 'sessao' for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações que só a sessão faz: a sessão decide')

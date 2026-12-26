@@ -145,7 +145,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
 
 
 NINGUEM = 'ninguém'   # o 'degrau' do caso em que o cérebro não respondeu (estava fora): dito no caso, nunca deduzido (14/12)
-SEM_MOTOR = ('Memória', NINGUEM, 'Escada', 'Ferramenta')   # quem respondeu SEM pensar (a memória, ninguém, a escada que mandou à sessão, o código de uma ferramenta): não ensina motor nem vira resposta pronta
+SEM_MOTOR = ('Memória', NINGUEM, 'Escada', 'Ferramenta', 'Vontade')   # quem respondeu SEM motor (a memória, ninguém, a escada que mandou à sessão, o código de uma ferramenta, a Stella pela vontade dela): não ensina motor nem vira resposta pronta
 
 
 def casos(robo=None):

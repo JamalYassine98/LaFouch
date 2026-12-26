@@ -325,10 +325,6 @@ def _parar_trabalho(busca, robo, quem=None):
     return '; '.join(x for x in ('parei %s, e o que já estava feito ficou guardado' % diz(saiu) if saiu else '', e, 'continua %s' % diz(segue) if segue else '') if x)
 
 
-def _minha_vida(busca, robo):   # o caderno dela (cerebro/livre.py): só quando é ela quem responde
-    sys.path.insert(0, casa.cerebro()); import livre; return ' | '.join(livre.vida()) if robo == casa.STELLA else ''
-
-
 def _calculadora(busca, robo):   # ela monta a conta, o programa a faz (fonte/calculadora.py)
     from fonte import calculadora; return calculadora.responde(busca, robo)
 
@@ -351,7 +347,6 @@ FERRAMENTAS = {
     'calculadora': ('FAZER UMA CONTA com os números que a pessoa disse: parcelas, desconto, porcentagem, troco, quanto dá no total, dólar em guarani com a cotação dita — nunca calcule de cabeça', _calculadora, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a pergunta, com os números>"' % 'calculadora'),
     'casos': ('o que já deu certo ou errado das outras vezes, em pedidos parecidos, e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
     'andamento': ('o que o PC está RODANDO agora e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
-    'minha_vida': ('o que a STELLA viveu no tempo livre dela, do próprio caderno: o que mais escolhe fazer, os desenhos que fez, o que estudou, o que pediu ao senhor — é o que responde "o que você gosta de fazer?", "o que faz quando descansa?", "tem algum hobby?"', _minha_vida, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'minha_vida'),
     'mudou_hoje': ('o que MUDOU no projeto hoje (o que foi enviado) e o que o Claudinho está fazendo nele (o status)', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz e onde ele fica', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
@@ -430,10 +425,15 @@ def viva(nome, robo='argus', busca='', aula=None):
     return (t or '').strip()[:TAM] or None if isinstance(t, (str, type(None))) else t
 
 
+def linha(nome, robo='argus', aula=None):
+    """o que uma ferramenta faz e o que ela NÃO faz (o ensino dela), como quem escolhe a lê: na ficha (lista) e na vontade da Stella (livre.responde)"""
+    nao = ensino(nome).get('nao'); return de_quem(robo, aula)[nome][0] + (' · NÃO FAZ: ' + nao if nao else '')
+
+
 def lista(entre='; ', robo='argus', aula=None):
     """a frase das ferramentas para a pergunta: TODAS as de quem responde, sempre (dono 15/12), com o que cada uma NÃO faz (o ensino dela). entre = o que separa uma da outra (a ficha do
     robô que a bibliotecária leva ao Intelecto traz cada ferramenta na sua linha: bibliotecaria.quem_responde)."""
-    return entre.join('"%s" = %s%s' % (n, f[0], ' · NÃO FAZ: ' + ensino(n)['nao'] if ensino(n).get('nao') else '') for n, f in de_quem(robo, aula).items())
+    return entre.join('"%s" = %s' % (n, linha(n, robo, aula)) for n in de_quem(robo, aula))
 
 
 def da_sessao(nome):

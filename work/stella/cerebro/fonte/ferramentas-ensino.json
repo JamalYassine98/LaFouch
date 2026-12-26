@@ -154,31 +154,6 @@
    ]
   ]
  },
- "minha_vida": {
-  "fez": "Leu o próprio caderno",
-  "acao": "olha",
-  "nao": "muda o caderno nem escolhe o que fazer agora: conta o que já foi vivido nele",
-  "usa": [
-   "o que você mais gosta de desenhar?",
-   "você tem algum passatempo?",
-   "o que costuma fazer quando está descansando?",
-   "¿cuál es tu pasatiempo favorito?"
-  ],
-  "nao_usa": [
-   [
-    "faz um desenho novo para mim",
-    "subir"
-   ],
-   [
-    "que tal você aprender a pintar?",
-    "falar"
-   ],
-   [
-    "apaga a última página do seu caderno",
-    "subir"
-   ]
-  ]
- },
  "mudou_hoje": {
   "fez": "Viu o que mudou hoje",
   "acao": "olha",

@@ -178,10 +178,26 @@ def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebr
     return conversa
 
 
-def _ela_ouviu(CX, log):
-    """a Stella pediu ou perguntou uma coisa ao dono no chat (dono 25/12 04:22)? A fala que acabou de chegar pode ser a resposta: ela lê e anota no caderno (cerebro/livre.ouviu), sem atrasar a conversa"""
-    try: import livre; livre.ouviu(CX, log)
-    except Exception as e: log('a resposta que ela espera (segue): %s' % str(e)[:160])
+def _ela_segue(CX, log, conversa=None):
+    """DEPOIS DE RESPONDER, A STELLA SEGUE LIVRE (cerebro/livre.vive; dono 26/12), sem atrasar a conversa: o que ela pediu ou perguntou pode ter sido respondido agora (livre.ouviu, que vem antes), e então ela escolhe
+    o que quer fazer. conversa = (o que ela entendeu, o que respondeu); None = não foi a vontade dela que respondeu (a reserva): só ouve"""
+    try:
+        import livre; r = livre.vive(CX, log, conversa=conversa) if conversa else livre.ouviu(CX, log)
+        if r: log(r)
+    except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
+
+
+def _pela_vontade(ap, texto, quem, log, para=lambda: False):
+    """A STELLA RESPONDE PELA VONTADE DELA (dono 26/12; o desenho: o circuito, COMO FICARIA): o cartão, a frase pronta e a marca da ficha não decidem por ela → o que ela quis (cerebro/livre.responde), ou None = o caminho de
+    reserva: não é o dono (a vontade e o diário são só para ele), o Intelecto não leu esta fala (a nuvem, o PC sem ele), ou a fala é de PERIGO, e aí a resposta é a que já está escrita, com quem chamar."""
+    try:
+        sys.path[:0] = [casa.cerebro(), casa.memoria()]; import intelecto, bibliotecaria, livre
+        if quem != 'dono' or not intelecto.entendeu(texto): return None
+        f = ap.lida(texto, casa.STELLA, quem=quem)
+        if f and f.get('grupo') == bibliotecaria.PERIGO: return None
+        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), r.get('ferramenta') if r.get('passos') else '', log=log, para=para)
+        return q and dict(q, entendeu=intelecto.entendeu(texto), lida=f)
+    except Exception as e: log('a vontade dela não veio (segue pela reserva): %s' % str(e)[:200]); return None
 
 
 # O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
@@ -267,6 +283,10 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
     → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
     ap = _aprende(CX)
     try:
+        ela = _pela_vontade(ap, texto, quem, log) if ap and v == casa.STELLA else None
+        if ela:   # a Stella fala se quis falar; o resto é de quem respondeu primeiro
+            if ela['escolha'] != 'falar' or vale and not vale(): return None
+            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
         pr = ap.pronta(v, texto, quem=quem) if ap else None
         if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _no_registro(v, _ultima_do_intelecto()))); return None
@@ -300,7 +320,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     (casa.SO_DO_DONO: ela) não tem mãos, as ferramentas dela são a Bíblia e a aula, e o que ele lhe diz não vira veredito, jeito de dizer nem ordem de aprender."""
     q = (responde or QUEM).lower(); dono_ = quem == 'dono'
     if not dono_: pedidos = tela = None   # sem o carimbo de dono: nem as mãos nem a tela
-    disse, elogio = [], None
+    disse, elogio, ela = [], None, None
     def diz(t): disse.append(t); fala(t)
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': [], 'para': (), 'tambem': []}
     t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
@@ -355,11 +375,22 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             # das três saídas (aprende.resolve_de), e quem a cumpre é um lugar só, para a memória e para o motor (pede_stella._segue_a_memoria): a ferramenta
             # que FAZ roda já e o que ela fez é a resposta (a memória não fala por cima); a da SESSÃO sobe à cabeça de quem responde, com o "recebido" da
             # memória. A que só CONSULTA entra na mesa da montagem (bibliotecaria.para_montar): a fala sai com o que ela trouxe. O resto é conversa, ou sobe
-            seguiu, aula_ = None, aula if q in casa.SO_DO_DONO else None
-            if dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
+            # A STELLA NÃO PASSA POR AQUI (dono 26/12): ela quer e escolhe (_pela_vontade), e o que escolheu se cumpre no mesmo lugar (_segue_a_memoria, com o que ela disse)
+            seguiu, aula_ = None, aula if q in casa.SO_DO_DONO else None; ela = _pela_vontade(ap, texto, quem, log, levada) if q == casa.STELLA else None
+            if levada(): return rp
+            if ela:
+                rp['lida'] = (ela['lida'] or {}).get('assunto'); e_, como = ela['escolha'], ['a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto())]; pr = hes = None
+                if e_ == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']]}
+                elif e_ != 'pedir ajuda':
+                    try: sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; seguiu = pede_stella._segue_a_memoria(texto, ela['lida'], None, como, quem=QUEM, sessao=cabeca(q), dito=e_)
+                    except Exception as e: log('o que ela escolheu fazer (segue): %s' % str(e)[:160])
+                    if seguiu: pensa = lambda *a: seguiu
+                # pediu ajuda, ou a ferramenta não achou o que fazer: sobe a quem pensa (pensa, o de quem chamou)
+            elif dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
                 try: sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; seguiu = pede_stella._segue_a_memoria(texto, ap.lida(texto, q, quem=quem, aula=aula_), None, [], quem=QUEM, sessao=cabeca(q))
                 except Exception as e: log('o que o Intelecto disse para fazer (segue): %s' % str(e)[:160])
-            if seguiu and seguiu.get('degrau') == 'Ferramenta': pr = hes = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
+            if ela: pass
+            elif seguiu and seguiu.get('degrau') == 'Ferramenta': pr = hes = None; pensa = lambda *a: dict(seguiu, caminho=list(seguiu.get('caminho') or []) + ['o intelecto: %s' % _ultima_do_intelecto()])
             else:
                 try: pr = ap.pronta(q, texto, quem=quem, aula=aula_); hes = ap.hesitou(q)   # a dúvida do intelecto nesta frase (as palavras podem ter respondido no lugar dele)
                 except Exception as e: pr = hes = None; log('memória (segue para o cérebro): %s' % str(e)[:160])
@@ -369,14 +400,15 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             if pr and pr.get('resposta'): pensa = lambda *a: {'texto': pr['resposta'], 'degrau': 'Memória', 'juntou': pr.get('juntou'), **({'chama': sobe} if sobe else {}), 'caminho': ['a memória respondeu (resposta pronta), sem pensar · o intelecto: %s' % _ultima_do_intelecto()],
                                                               'gaveta': None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), 'licao': pr.get('licao'), 'consultas': pr.get('consultas') or [], 'hesitou': hes}   # a gaveta que respondeu (F1: o veredito ensina a ela)
         if not dono_ and not (pr and pr.get('resposta')): pensa = lambda *a: {'texto': None, 'degrau': None, 'caminho': ['sem o carimbo de dono: só a memória responde (nem a escada nem a cabeça)']}   # (pr: só existe com a memória ligada)
-        if ap and not com_foto and ouve_ and not (pr and pr.get('resposta')): ouve_('Memória', '')   # a fala que ele começou a escrever não é a que sai (prometia, ou sobe): o balão a tira (24/12)
+        falou = bool(ap and not com_foto and (pr and pr.get('resposta') or ela and ela['escolha'] == 'falar'))   # já há fala: ninguém mais pensa, nem olha a tela
+        if ap and not com_foto and ouve_ and not falou: ouve_('Memória', '')   # a fala que ele começou a escrever não é a que sai (prometia, ou sobe): o balão a tira (24/12)
         marca('resposta pronta')
         # A TELA SÓ QUANDO ALGUÉM A USA (dono 21/12 00:05–00:11: "não faz sentido a mesa fazer ele mais lento só por que tá aberta" · "isso é por
         # lógica né? … o intelecto entende perfeitamente o que tô pedindo, não precisa de comandos"): até aqui ele olhava a tela do aparelho dele
         # em TODA fala, antes de saber para onde ela ia — com a mesa aberta, uma volta pela nuvem até o celular do dono, de até 5 s, num "pode
         # fazer". Agora primeiro entende e só então olha: a memória respondeu → ninguém usa a tela, não olha; a fala segue para quem toca ou
         # confere (a escada) → olha agora, uma vez. Quem chama só passa `tela` quando o caminho dele a usa (a ponte: junto com a escada).
-        if tela and not (pr and pr.get('resposta')): tl, tx = tela() or (None, []); marca('a tela')
+        if tela and not falou: tl, tx = tela() or (None, []); marca('a tela')
         rp['tela'], rp['textos'] = tl, tx
         # O MESMO FIO PARA TODOS (o ponto 2, item 5 — dono 21/12: "o fio da conversa parece que tem duas ou mais saídas, se fosse uma única
         # lógica CORRETA, ele se confundiria menos"): o motor recebe o MESMO fio da leitura, da montagem e da cabeça — as falas do assunto de
@@ -433,7 +465,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if not rp.get('trocada'):
             try: _memoria(CX).lembra(q, lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
             except Exception as e: log('memória: %s' % str(e)[:160])
-            if dono_ and q == casa.STELLA: threading.Thread(target=_ela_ouviu, args=(CX, log), daemon=True).start()
+            if dono_ and q == casa.STELLA: threading.Thread(target=_ela_segue, args=(CX, log, ela and (ela['entendeu'], ' '.join(disse) or 'pedi ajuda a quem pensa mais fundo')), daemon=True).start()
         marca('guardou'); log('tempos (s, somados desde a chegada): ' + ' · '.join(TT))
 
 
