@@ -180,7 +180,7 @@ def personalidade(nome, falar=False):
     import re
     try: t = open(ficha(nome), encoding='utf-8').read()
     except (OSError, KeyError): return ''
-    t = re.sub(r'"[^"\n]{28,}"', '(um exemplo do jeito de falar)', t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])
+    t = re.sub(r'"([^"\n]*)"', lambda m: '(um exemplo do jeito de falar)' if len(m.group(1)) >= 28 else m.group(), t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])   # aspa com aspa, em ordem (26/12: a que fecha "senhor" casava com a que abre "Deus", e a regra entre as duas sumia)
     if not falar: return t
     m = re.search(r'^## Para falar\n(.*?)(?=^## |\Z)', t, re.M | re.S)
     return m.group(1).strip() if m else ''

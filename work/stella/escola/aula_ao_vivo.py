@@ -56,10 +56,10 @@ def pedido(a):
 
 def fez(f):
     """o que ela FEZ com o pedido, em palavras simples ('' = esta matéria não pede ação)"""
-    if not isinstance(f, dict) or 'ferramenta' not in f: return ''
-    n = str(f.get('ferramenta') or '').strip()
+    if not isinstance(f, dict) or 'o_que_fazer' not in f: return ''
+    n = str(f.get('o_que_fazer') or '').strip()
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas   # como se conta cada uma: o registro dela (ferramentas-ensino.json)
-    return ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n if n else 'Pediu ajuda ao motor' if f.get('tipo') == 'subir' else 'Só respondeu'
+    return {ferramentas.CONVERSAR: 'Só respondeu', ferramentas.OUTRA: 'Pediu ajuda ao motor'}.get(n) or ferramentas.ensino(n).get('fez') or 'Usou "%s"' % n
 
 
 def do_gabarito(gabarito, de):

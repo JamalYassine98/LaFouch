@@ -72,12 +72,15 @@ cliente nunca vê uma gaveta do dono — nem o dono uma do cliente (18/12: quem 
 **O INTELECTO NA CONVERSA — DESDE 16/12 É O MAIOR** (dono 16/12 19:15: "instalar o intelecto maior no lugar do intelecto menor"; plano
 `work/esbocos/intelecto-maior-no-cerebro/PLANO.md`). A ORDEM (dono 16/12 21:16 — a regra A: ele lê primeiro; a memória não fica na frente dele),
 em `memoria/aprende._do_intelecto`, dentro de `_achados`:
-1. (`intelecto.interpreta(frase)`, a leitura da aula `limites` — o que a frase quer e se pede o que não pode — saiu do caminho da conversa em 17/12: a leitura do endereço já diz o que a frase quer; fica pronta para os limites);
+1. (saiu: `intelecto.interpreta`, a leitura da aula `limites` — fora da conversa desde 17/12, e do código em 26/12: a leitura já diz o que a frase quer e o que fazer com ela);
 2. `intelecto.proximas(frase, robô, quem)` — O CATÁLOGO DA MEMÓRIA (17/12; `modelo.py`): o menor compara a frase pelo sentido com todas as fichas
    de uma vez, sem leitura, e põe as mais próximas na mesa. O catálogo é feito da memória e refeito quando ela muda (`escola/treina.refaz_gavetas`,
    pelo motivo "catálogo" do `cerebro/ciclo.py`); trabalho segue o caminho de antes;
-3. `intelecto.gaveta(frase, as fichas que o catálogo trouxe)` — ele lê UMA vez e diz qual é a situação da frase (a aula `situacao`) ou nenhuma (valem as palavras e a escada);
-4. `intelecto.monta(frase, situação, respostas)` — em `aprende.pronta`, ele monta a fala com as respostas da situação (a aula `montar-frase`) ou manda subir.
+3. `intelecto.gaveta(frase, as fichas que o catálogo trouxe, faz=as saídas de quem responde)` — ele lê UMA vez e diz qual é a situação da frase (a aula `situacao`) ou nenhuma, e, na MESMA leitura, O QUE
+   FAZER com ela (dono 26/12, em todos os robôs; o capítulo 4 da aula 06): uma ferramenta de quem responde · conversar · outra coisa. `intelecto.decidiu(frase)` diz a quem perguntar; quem junta com a marca da ficha é
+   `aprende.resolve_de`, e o caminho inteiro está em memoria/LEIA.md §9.47;
+4. `intelecto.monta(frase, situação, respostas, o que a ferramenta trouxe)` — em `aprende.pronta`, ele escreve a fala com as respostas da situação e com o que a ferramenta trouxe (a aula `montar-frase`, desde a 12 só a
+   fala: "que ferramenta falta?" foi para a leitura) ou manda subir.
    A FALA CUMPRE O QUE ELE ENTENDEU (dono 21/12 08:43, `work/esbocos/fala-acao`, parte 1): o que ele escreveu na leitura (`gaveta` → `interpretacao`) vai à mesa da montagem ("O QUE VOCÊ ENTENDEU DA ÚLTIMA FALA"); a aula 07 pede que a fala cumpra isso, use o que a ferramenta trouxe e diga em `promete` o que ela promete fazer — prometeu algo (nada roda na montagem) = SOBE, em vez de sair um "verifico" que ninguém faz.
 `intelecto.ultima()` conta no registro o que ele fez. Só a conversa do DONO por enquanto. O menor (`modelo.py`) ficou só para a escola comparar.
 
@@ -112,7 +115,7 @@ a mesma resposta, mais devagar; o prazo de cada leitura passa de 20 a 30 s — `
 ## O dicionário de gírias e abreviações (dono 17/12 18:53–18:55, aprovado)
 UM dicionário, DADO e não programa: `escola/intelecto/palavras.jsonl` — uma linha por escrita do cliente: `{escrita, tipo (abreviação · gíria ·
 escrita), pt, es}`, só as línguas em que a escrita existe. `escola/lingua_vocab.py` o leva ao cérebro em `lingua.json` (junto com as palavras de
-cada língua) e a porta lê: `inteira(w, lg)` (a palavra inteira, na língua da frase) · `por_extenso(frase)` (A LÍNGUA PRIMEIRO, a troca depois:
+cada língua: desde 26/12 o PESO de cada uma, contado nas frases da memória — `lingua(frase, fio)`) e a porta lê: `inteira(w, lg)` (a palavra inteira, na língua da frase) · `por_extenso(frase)` (A LÍNGUA PRIMEIRO, a troca depois:
 "Bn y tb" → "bien y también") · `lista` (as chaves, sem língua). Palavra nova: uma linha no arquivo e rodar `lingua_vocab.py`.
 Saíram as duas listas escritas no programa (`porta._ABREV`, só português, e `ABREV_PT/ES` do lingua_vocab).
 FALTA (parte 4, com o ciclo de aprender sozinha): a palavra que o dicionário não tem e ela nunca viu acender a luz e ser perguntada uma vez.

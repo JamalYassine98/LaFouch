@@ -68,19 +68,26 @@ def mede(guarda_pct=GUARDA, log=print):
 
 
 def le(frases, robo='argus', aula='', log=print):
-    """A CONFERÊNCIA RÁPIDA DA CONVERSA (17/12, a busca pelo endereço; 25/12: também a fala, e não só a leitura): as frases, ditas pelo dono ao robô uma
-    depois da outra, passam pela memória DE VERDADE → quem responde, a ficha que o Intelecto leu, o caminho dele (intelecto.ultima) e a fala que sairia.
-    SÓ LÊ: a conversa é a desta lista (nada vai ao caderno dele nem vem de lá) e nenhum uso se conta. aula = a da Elia aberta na tela ('rm-3-27').
-    "==" começa outra conversa; "rm-3-27| a frase" abre essa aula só para ela. Uso: medir.py le [robo=elia] [aula=rm-3-27] "frase" "frase"…"""
-    import re, time, intelecto, conversa; from fonte import biblia
+    """A CONFERÊNCIA RÁPIDA DA CONVERSA (17/12, a busca pelo endereço; 25/12: também a fala, e não só a leitura; 26/12: e o que ele disse para fazer): as frases, ditas pelo dono ao robô uma
+    depois da outra, passam pela memória DE VERDADE → quem responde, o que se faz, a ficha que o Intelecto leu, o caminho dele (intelecto.ultima) e a fala que sairia.
+    SÓ LÊ: a ferramenta que FAZ não roda aqui (só se diz qual é), a conversa é a desta lista (nada vai ao caderno dele nem vem de lá) e nenhum uso se conta. aula = a da Elia aberta na tela ('rm-3-27').
+    A RECEITA que só lê roda, e a fala é a que sairia com o que ela trouxe (26/12). "==" começa outra conversa; "robô: a fala" = a última do robô foi esta, e não a daqui; "rm-3-27| a frase" abre essa aula só para ela.
+    Uso: medir.py le [robo=elia] [aula=rm-3-27] "frase" "frase"…"""
+    import re, time, intelecto, conversa; from fonte import biblia, ferramentas
     C = []; conversa._arq, conversa._todas = (lambda r: __file__ if r == robo else ''), (lambda r: C if r == robo else [])
     for i, f in enumerate(frases):
         if f == '==': C.clear(); log('\n— outra conversa —'); continue
+        if f.startswith('robô: '):
+            if C and C[-1]['de'] == robo: C.pop()
+            C.append({'em': '%06d' % i, 'lugar': 'sala', 'de': robo, 'texto': f[6:], 'caso': {'quem': 'dono'}}); log('     (o robô tinha dito: %s)' % f[6:]); continue
         m = re.match(r'([a-z0-9]+-\d+-\d+)\|\s*(.*)', f); id_, f = m.groups() if m else (aula, f)
         a = biblia.aula(id_, '', [x['texto'] for x in C if x['de'] == robo]) if id_ else None
         t = time.time(); Q, _ = aprende.pela_mesa(f, robo, casa.mesa('dono'), quem='dono', aula=a); x = aprende.lida(f, Q[0], quem='dono', aula=a); d = intelecto.ultima()
-        r = aprende.pronta(Q[0], f, conta=False, quem='dono', aula=a); fala = (r or {}).get('resposta') or ''
-        log('\n"%s"%s → %s · %s · %.1f s\n     %s\n     %s' % (f, ' [%s]' % id_ if id_ else '', ' e '.join(Q).upper(), x['assunto'] if x else 'nenhuma ficha', time.time() - t, d, fala or 'SOBE à cabeça (%s)' % intelecto.ultima()[-160:]))
+        por, nome = aprende.resolve_de(x, f); r = aprende.pronta(Q[0], f, conta=False, quem='dono', aula=a if Q[0] in casa.SO_DO_DONO else None); fala = (r or {}).get('resposta') or ''
+        if not fala and x and ferramentas.so_le((x.get('resolve') or {}).get('passos')):
+            sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; K = []; fala = (pede_stella._segue_a_memoria(f, x, None, K, quem='ARGUS') or {}).get('texto') or ''; d += ' | ' + ' | '.join(K); por = por if fala else 'sobe'
+        fez = '' if por != 'ferramenta' or fala or ferramentas.so_consulta(nome, Q[0], a) else ('A SESSÃO FAZ, com %s' if ferramentas.da_sessao(nome) else 'FAZ JÁ: %s') % nome
+        log('\n"%s"%s → %s · %s · %s · %.1f s\n     %s\n     %s' % (f, ' [%s]' % id_ if id_ else '', ' e '.join(Q).upper(), nome or por or 'sem marca', x['assunto'] if x else 'nenhuma ficha', time.time() - t, d, fez or fala or 'SOBE à cabeça (%s)' % intelecto.ultima()[-160:]))
         C += [{'em': '%06d' % i, 'lugar': 'sala', 'de': q, 'texto': tx, 'caso': {'quem': 'dono'}} for q, tx in (('dono', f), (robo, fala or 'Já volto com a resposta, senhor.'))]
 
 

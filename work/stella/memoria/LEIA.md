@@ -534,6 +534,7 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O que foi montado (sem função repetida; cada coisa no lugar que já existia):**
   1. `bibliotecaria.quem_responde(robo)` leva a ficha COMPLETA: a parte de falar + "Quais ferramentas pode usar", que não é escrita na ficha — vem da Fonte, `ferramentas.lista` (a mesma lista de sempre, agora podendo vir uma por linha).
   2. O formulário da aula 03 ganhou UM campo, "ferramenta": o Intelecto escreve o nome da que a frase pede, ou nada.
+  (os itens 2, 3 e 4 saíram em 26/12: quem diz a ferramenta é a LEITURA, antes da fala — §9.47)
   3. `maior.monta(…, traz=)`: se ele nomeou uma ferramenta que ainda não está na mesa, a bibliotecária busca o saber dela e ele monta de novo com ele, uma vez só. O registro diz "ele pediu a ferramenta X".
   4. `bibliotecaria.sabe(…, nome=)`: a MESMA função que já trazia o saber apontado pela ficha da situação traz o da ferramenta que ele determinou. A que FAZ (tocar, conferir) e a que é da sessão continuam fora: só o que se consulta vai à mesa.
 - **O caso real que isto alcança:** "o que significa kd vc?" foi lido hoje como `palavra-dificil`, ficha sem o saber, e saiu "quer dizer o seguinte." sem dizer nada. Agora ele pode pedir "girias" sozinho, sem a ficha precisar apontar.
@@ -585,6 +586,23 @@ Não inventou nada: toda a informação veio da mesa; as palavras de ligação s
 - **O risco que o dono assumiu ("confia em mim"):** a simulação de §9.21 (indício, não prova) sugeria que a certeza dele também erra — "Interessante, poderia me mostrar uma foto?" lida como `pedir-um-exemplo` com 0,88. Com a decisão dele, respostas erradas seguras podem sair; quem as corrige é o veredito do dono e a escola. Voltar: o ramo de cópia.
 - **NÃO testado:** nada rodou na conversa. Conferi que os arquivos abrem e, com leituras inventadas, que a decisão sai como descrito (seguro → responde; abaixo da metade → dúvida; "não bate" → nenhuma). A prova `provas/prova_aprende.py` foi reescrita nesse bloco e NÃO foi rodada.
 - **Sobra anotada:** a leitura ainda pede o estado de dentro ao programa (cerca de 0,7 s por leitura) só para guardá-lo; se as aulas do uso não o usarem, sai.
+
+### 9.47 · O que fazer com a fala, dito na 1ª leitura, em TODOS os robôs (dono 26/12 00:37: "TRABALHE com o que já existe, e não crie funções repetidas"; work/esbocos/o-que-fazer)
+O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se perdia depois. "Quero as aulas em português" era lido certo, a ficha escolhida era a geral ("voltar ao português"), sem ferramenta marcada, e saía
+"Entendido": quem perguntava "que ferramenta falta?" era a MONTAGEM, já com uma frase bonita na mesa, e a Elia andava num caminho só dela, que dependia do nome da ficha.
+- **Uma leitura, duas respostas**: o que ele quis dizer e O QUE FAZER (situacao/06, capítulo 4), com três saídas: **uma ferramenta** de quem responde (a lista vem da Fonte e muda sozinha: `ferramentas.saidas`; a Elia tem as dela, a Bíblia
+  e a aula aberta: `biblia.ferramentas`) · **conversar** (basta falar, e a memória tem as palavras) · **outra coisa** (nenhuma faz: sobe à cabeça, nunca "entendido"). As consequências são do código (`ferramentas.conclui`): ideia não roda
+  ferramenta; criar não é com ferramenta que só olha, nem mexer com a que só consulta ("Guarda sim" não é procurar na memória); pergunta que uma ficha já responde é conversa.
+- **Um lugar para cumprir** (`aprende.resolve_de`): a RECEITA que o dono aprovou vale sempre · a ferramenta dita vale, com ou sem ficha · a marca da ficha é só a dica, e vale sozinha quando ele não leu (a nuvem).
+  A que FAZ roda antes de qualquer fala (`pede_stella._segue_a_memoria`); a da SESSÃO sobe à cabeça com o comando dela; a que só CONSULTA põe o que trouxe na mesa (`bibliotecaria.para_montar`), e a que nada trouxe sobe.
+- **A montagem só fala** (montar-frase/12): escreve a resposta com o que está na mesa, e a fala que promete não sai. Saíram a 2ª montagem, a pergunta "a fala resolve?" (a aula a-fala-resolve) e o caminho só da Elia.
+- **Só confirma o que está na mesa** (dono 26/12 02:05, "ISSO é grave": a memória disse "Correto, senhor…" a "ou seja, é assim?", sem ninguém ter visto; `montar-frase/12`, o capítulo com esse nome): ela copia o
+  pedaço da mesa que responde (`a_mesa_diz`) antes de decidir se serve; diz a mesma coisa → confirma; diz outra → corrige; não diz → sobe. O que a RECEITA leu também passa por aí: não responde a esta fala → sobe
+  (`pede_stella._monta_a_receita`), em vez de sair o número cru no lugar da resposta. A que fez alguma coisa conta o que fez, sempre.
+- **As mãos tiram a foto que a frase pede** (`ferramentas._maos`): iam à tela, e a foto ficava para a sessão.
+- **A língua**: cada palavra pesa pelo que a memória mostra (`intelecto.lingua`; eram duas listas à mão, e "algo" era só espanhol); a fala que não diz língua nenhuma ("ok", "Romanos 3:31") segue a última dele que disse. As fichas "X em
+  português (espanhol)" e "X em espanhol (português)" tinham a mesma chave e viravam uma só: o endereço da ficha entra inteiro na chave (`intelecto.chave`).
+- **Medido no PC antes de entrar** (hoje × novo, o Intelecto de verdade): work/esbocos/o-que-fazer/LEIA.md. O que saiu está em work/obsoletos/o-que-fazer-26-12.
 
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior

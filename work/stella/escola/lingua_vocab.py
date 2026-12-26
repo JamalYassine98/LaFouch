@@ -1,6 +1,7 @@
 """AS PALAVRAS QUE O INTELECTO LEVA AO CÉREBRO (cerebro/intelecto/lingua.json, que o porta.py lê), feitas do material da escola:
-  pt · es    as palavras que só existem em português ou só em espanhol (dono 16/12 07:18: o detector serve também ao Intelecto maior), tiradas
-             da COLHEITA (≥8 vezes de um lado e ≤3% do outro) + as escritas do dicionário que só uma língua tem;
+  pesos      A LÍNGUA DE CADA PALAVRA (dono 16/12 07:18: o detector serve também ao Intelecto maior): o quanto ela é mais do português (a mais) ou do espanhol (a menos),
+             contado nos jeitos e nas respostas da MEMÓRIA. A frase escrita na ficha da outra língua sai da conta, e a conta se refaz sem ela (até 26/12, uma palavra só era
+             marca se quase não aparecesse do outro lado, e essas frases apagavam as mais comuns: "quero", "muy", "cuando");
   palavras   O DICIONÁRIO DE GÍRIAS E ABREVIAÇÕES (dono 17/12 18:53–18:55, aprovado: "é só fazer um dicionario de girias e abreviações"): UM lugar
              só — escola/intelecto/palavras.jsonl, uma linha por escrita do cliente {escrita, tipo (abreviação · gíria · escrita), pt, es} —, nas
              duas línguas. Antes eram duas listas escritas no programa (porta._ABREV, só português; ABREV_PT/ES aqui).
@@ -11,8 +12,8 @@
              ao cérebro: a parte que liga o catálogo a eles vem depois, com o dono (as palavras por família também).
 Uso: python3 work/stella/escola/lingua_vocab.py           (rodar de novo quando o dicionário ou a colheita mudar)
      python3 work/stella/escola/lingua_vocab.py moldes [es|pt] ["o começo ou o molde, com _ na lacuna"]   (ver os moldes; só lê)"""
-import sys, json, os, re, collections
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import medir   # as situações vêm da MEMÓRIA (medir.situacoes; até 18/12: os arquivos da colheita)
+import sys, json, os, re, math, collections
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import medir, intelecto   # as situações vêm da MEMÓRIA (medir.situacoes; até 18/12: os arquivos da colheita)
 AQUI = os.path.dirname(os.path.abspath(__file__)); DICIONARIO = os.path.join(AQUI, 'intelecto', 'palavras.jsonl')
 SAIDA = os.path.join(AQUI, '..', 'cerebro', 'intelecto', 'lingua.json')
 
@@ -25,15 +26,19 @@ def dicionario():
     return D
 
 
-def monta():
-    c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
-    for r in medir.situacoes():
-        if r.get('lingua') in c:
-            for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
-    ou = lambda a, b: sorted(w for w, n in c[a].items() if n >= 8 and c[b][w] <= n * .03 and len(w) >= 2)
-    pt, es = ou('pt', 'es'), ou('es', 'pt')
-    D = dicionario(); so = lambda a, b: {w for w, p in D.items() if a in p and b not in p and len(w) >= 2 and c[b][w] <= c[a][w] * .03}   # a escrita que só uma língua tem é marca dela, pela mesma conta das outras palavras (quase nunca do outro lado)
-    return {'pt': sorted(set(pt) | so('pt', 'es')), 'es': sorted(set(es) | so('es', 'pt')), 'palavras': D}
+def pesos(voltas=3, vezes=8):
+    """{palavra: o peso dela} — o logaritmo de quantas vezes mais ela aparece numa língua do que na outra, de -6 a 6. Só as que apareceram `vezes` vezes e pesam ao menos 1"""
+    F = [(1 if r['lingua'] == 'pt' else -1, intelecto.as_palavras(t)) for r in medir.situacoes() if r.get('lingua') in ('pt', 'es') for t in (r.get('jeitos') or []) + (r.get('respostas') or [])]; P = {}
+    for _ in range(voltas + 1):
+        c = {1: collections.Counter(), -1: collections.Counter()}
+        for lado, W in F:
+            if lado * sum(P.get(w, 0) for w in W) >= -1.5: c[lado].update(W)
+        T = {k: sum(x.values()) for k, x in c.items()}
+        P = {w: round(max(-6, min(6, math.log((c[1][w] + .5) / T[1]) - math.log((c[-1][w] + .5) / T[-1]))), 1) for w in c[1].keys() | c[-1].keys() if c[1][w] + c[-1][w] >= vezes}
+    return {w: p for w, p in sorted(P.items()) if abs(p) >= 1}
+
+
+def monta(): return {'pesos': pesos(), 'palavras': dicionario()}
 
 
 def moldes(comeco=(5, 3), lacuna=3):
@@ -65,4 +70,4 @@ if __name__ == '__main__':
         for l, m, v in V[:1 if qual else 15]:   # um molde pedido: tudo o que cabe nele; sem pedir: os 15 maiores, com 4 exemplos
             print('%s · %s ← %d: %s' % (l, m, len(v), ' | '.join('%s → %s' % (c, ', '.join(s)) for c, s in sorted(v.items())[:len(v) if qual else 4])))
         sys.exit()
-    d = monta(); json.dump(d, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('pt %d · es %d · dicionário %d → %s' % (len(d['pt']), len(d['es']), len(d['palavras']), os.path.normpath(SAIDA)))
+    d = monta(); json.dump(d, open(SAIDA, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':')); print('pt %d · es %d · dicionário %d → %s' % (sum(p > 0 for p in d['pesos'].values()), sum(p < 0 for p in d['pesos'].values()), len(d['palavras']), os.path.normpath(SAIDA)))

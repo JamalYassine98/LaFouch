@@ -236,14 +236,30 @@ def como_fez(c):
     return P
 
 
-def resolve_de(f):
+def resolve_de(f, frase=None, dito=None):
     """O QUE RESOLVE A SITUAÇÃO (dono 15/12 01:07–01:14, juntar o Argus: "a memória sabe qual ferramenta resolve"; o circuito: a escada
-    segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · ('fio', None) · (None, None) sem marca. 'fio' =
+    segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · ('fio', None) · ('sobe', None) · (None, None) sem marca. 'fio' =
     ele pede alguma coisa do que já foi dito ("me explica", "repete", "não foi isso que perguntei"): está na conversa, e uma frase pronta ("vou explicar") não a cumpre (dono 25/12 21:56). A marca do professor vem da
-    colheita (resolve.por); a do veredito do dono (o jeito que resolveu: resolve.ferramenta com o caso) é uma ferramenta e vale mais."""
-    r = (f or {}).get('resolve') or {}
-    if r.get('ferramenta'): return 'ferramenta', r['ferramenta']
-    return (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else (None, None)
+    colheita (resolve.por); a do veredito do dono (o jeito que resolveu: resolve.ferramenta com o caso) é uma ferramenta e vale mais.
+    frase = a fala do dono: QUEM DIZ O QUE FAZER É O INTELECTO, na leitura (dono 26/12 00:37, em todos os robôs; intelecto.decidiu), e a marca é só a dica —
+      · ele disse uma ferramenta → é ela · ele disse "outra coisa" → sobe (a ficha marcada "sessão" ainda traz o "recebido") · ele disse "conversar" → as palavras da ficha, com o que ela manda
+        consultar; se ela é de um TRABALHO (marcada com uma ferramenta que faz, ou com a sessão), as palavras dela só prometem: sobe também;
+      · ele pede alguma coisa do que já foi dito (a ficha é do fio) e disse uma ferramenta da SESSÃO → é do fio: ninguém abre um trabalho para dizer melhor o que acabou de dizer;
+      · a RECEITA que o dono aprovou para esta situação (resolve.passos) é a ferramenta dela, e vale sempre; só a que MEXE (vai, toca) não anda quando ele disse uma ferramenta que consulta: "para que serve o
+        botão Registrar troca?" quer saber, e a receita apertava · ele não leu (a nuvem, o PC sem ele): vale a marca;
+      · a ficha PRÓPRIA de quem é só do dono (as da Elia, escritas uma a uma com o que as resolve: sem marca, são as palavras dela que respondem) sabe mais do que a lista: "por onde eu começo a ler?" tem
+        resposta escrita, e não é mostrar um versículo. Só a resposta dele à aula aberta passa na frente. Entre as ferramentas dela, vale a que ele disse.
+    dito = o que o Intelecto disse, quando quem pergunta já o tem (a escola: treina.aula)."""
+    r = (f or {}).get('resolve') or {}; dela = bool(f) and f.get('oficio') in casa.SO_DO_DONO
+    marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else ('conversa', None) if dela else (None, None)
+    import intelecto; from fonte import biblia, ferramentas
+    if frase is None and dito is None or ferramentas.so_le(r.get('passos')): return marca
+    d = dito or intelecto.decidiu(frase)
+    if r.get('passos') and not (d and ferramentas.so_consulta(d)): return marca
+    if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or marca[0] == 'fio' and ferramentas.da_sessao(d) or dela and marca[0] != 'ferramenta' and d not in biblia.A_RESPOSTA and not d.startswith('aula-duvida-'): return marca
+    if dela and marca[0] == 'ferramenta' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return ('ferramenta', f['situacao']) if f.get('situacao') in biblia.FAZ else ('sobe', None)
+    if d == ferramentas.OUTRA or d == ferramentas.CONVERSAR and marca[0] == 'ferramenta' and not ferramentas.so_consulta(marca[1]): return 'sobe', None
+    return marca if d == ferramentas.CONVERSAR else ('ferramenta', d)
 
 
 JEITO = 200   # o tamanho máximo de um jeito de dizer: uma frase INTEIRA. O que passa disso não é jeito e não entra — frase nunca é cortada ao meio
@@ -521,7 +537,7 @@ def _achados(pergunta, robo=None, quem=None, aula=None):
     todos (o filtro do ofício aprovado em 10/12, que só as lições tinham), na língua da frase; quem = quem fala (_para). robo None = todas
     (o dono ensinando)."""
     if robo and quem is None: raise TypeError('diga QUEM FALA (quem=): quem sabe é a porta por onde a fala chegou — ninguém vira dono por esquecimento')
-    L = _intelecto_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta) or 'pt') if robo else None   # empate = português (a regra da ponte: a língua em que o dono mais fala)
+    import bibliotecaria; L = _intelecto_lista(pergunta); q = set(L); out = []; M = _mapa_fichas(); lg = (_lingua(pergunta, bibliotecaria.fio(robo)) or 'pt') if robo else None   # a mesma conta da mesa (bibliotecaria.proximas)
     f = _do_intelecto(pergunta, robo, quem, M, aula=aula) if robo else None
     if f: return [(0, f, q)]   # O INTELECTO ENTENDEU A FRASE INTEIRA (C2): a gaveta dele cobre todas as palavras
     for i in sorted({i for w in q for i in M['por'].get(w, ())}):   # só as fichas que têm alguma palavra dita (pelo mapa)
@@ -533,14 +549,14 @@ def _achados(pergunta, robo=None, quem=None, aula=None):
     return sorted(out, key=lambda x: x[0])
 
 
-def mesa(pergunta, robo, quem, M=None):
+def mesa(pergunta, robo, quem, M=None, da_conversa=True):
     """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
     gerar_situacao): as fichas que a BIBLIOTECÁRIA traz, as mais próximas da frase pelo sentido (bibliotecaria.proximas), só as que vão à mesa
     do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
     (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
-    não vai — vai a de todos, com o mesmo nome."""
+    não vai — vai a de todos, com o mesmo nome. da_conversa = False: a escola (bibliotecaria.proximas)."""
     import intelecto, bibliotecaria; M = M or _mapa_fichas()
-    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
+    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO, da_conversa) or ())
             if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)]
 
 
@@ -565,7 +581,7 @@ def candidata(f):
     return f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])
 
 
-_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None), 'pegas': as respostas da ficha que alguém já pegou para montar a sua (pronta)}
+_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None, quem estava falando: com as ferramentas dele), 'pegas': as respostas da ficha que alguém já pegou para montar a sua (pronta)}
 _PEGA = threading.Lock()   # um de cada vez só para ESCOLHER as palavras; montar, todos juntos
 
 
@@ -580,7 +596,7 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     → (quem responde, na ordem — o primeiro pelo circuito inteiro; a quem o dono falou: () = ninguém em especial)."""
     _DA_MESA.clear(); na_mesa = tuple(na_mesa)
     f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=na_mesa, aula=aula)
-    _DA_MESA['leu'] = ((pergunta, quem), na_mesa, f)
+    _DA_MESA['leu'] = ((pergunta, quem), na_mesa, f, robo)
     para = ()
     if len(na_mesa) > 1:
         try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ()))
@@ -604,22 +620,21 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     escolhe a ferramenta). POR ENQUANTO SÓ A CONVERSA DO DONO (dono 16/12 20:14): o cliente do site continua como estava até ele mandar.
     A LEITURA É UMA SÓ POR FRASE (a conversa de mesa, 20/12): quando a mesa já leu esta frase (pela_mesa), quem responde usa a MESMA leitura.
     de = de quem são as fichas que vão à mesa dele (pela_mesa passa a mesa inteira); sem ele, as de quem responde.
-    aula = a da Elia, aberta na tela dele: com a pergunta de hoje no ar, vão à mesa também as três situações dela (biblia.situacoes: ele respondeu · ele faz outra pergunta · ele pede
-    ajuda) — quem sabe se aquilo foi a resposta é ele, que lê."""
-    L_ = _DA_MESA.get('leu')
-    if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)): return a_dele(L_[2], robo)
+    NA MESMA LEITURA ELE DIZ O QUE FAZER (dono 26/12 00:37, em todos os robôs): uma das ferramentas de quem responde, que estão na ficha dele, conversar, ou outra coisa (ferramentas.saidas;
+    resolve_de junta com a marca da ficha). A Elia tem as dela, a Bíblia e a aula: chamada pelo nome no meio da conversa de outro (ou outro no meio da dela), a leitura que disse uma ferramenta que
+    não é de quem responde não serve, e ele lê outra vez com as dele.
+    aula = a da Elia, aberta na tela dele: as ferramentas da pergunta de hoje (ele respondeu · ele pede ajuda · as dúvidas que ela espera) vão com as outras — quem sabe se aquilo foi a resposta é
+    ele, que lê."""
+    import intelecto, bibliotecaria; from fonte import biblia, ferramentas; dela = robo in casa.SO_DO_DONO; L_ = _DA_MESA.get('leu')
+    if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)) and (intelecto.decidiu(pergunta) in (None, ferramentas.CONVERSAR) or dela == (L_[3] in casa.SO_DO_DONO)): return a_dele(L_[2], robo)
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
-        import intelecto, bibliotecaria; n = intelecto.maior.DO_CATALOGO
-        from fonte import biblia; A = biblia.situacoes(aula) if aula and aula.get('id') else []
-        # O QUE A ELIA SABE FAZER ESTÁ SEMPRE À MESA (25/12: com a ficha certa na frente dele, ele acerta; "onde está escrito…?" não a tinha entre as catorze mais próximas): as situações que a fonte dela cumpre, na língua dele, e as mais próximas da memória
-        lg = biblia.lingua_de(pergunta, *(t for q, t in reversed(bibliotecaria.fio(robo, aula=aula)) if q == 'dono')) if robo in casa.SO_DO_DONO else ''
-        S = [f for f in M['chave'].values() if f.get('oficio') == robo and f.get('situacao') in biblia.FAZ and str(f.get('lingua') or '')[:2] == lg] if lg else []
-        C = A + S + [f for f in mesa(pergunta, de or robo, quem, M) if f not in S][:10 if S else n - len(A)]
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=len(C), fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (), anota=biblia.LEITURA if robo in casa.SO_DO_DONO else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula), teto=len(C), fio=bibliotecaria.fio(robo, aula=aula), mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
+                             faz=ferramentas.saidas(robo, aula), anota=biblia.LEITURA if dela else (), quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
-        if H and robo not in casa.SO_DO_DONO: _HESITOU[robo] = [C[k]['assunto'] for k in H]
+        if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
     return i if i is None or i is False else C[i] if de else a_dele(C[i], robo)   # (a mesa inteira ouve: quem responde, com as palavras dele, só se sabe depois)
 
@@ -708,58 +723,30 @@ def _so_faz(f, l):
 
 
 def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
-    """a fala que o INTELECTO monta com o que a bibliotecária põe na mesa (bibliotecaria.para_montar: as respostas da ficha que ele leu e o saber que a
-    completa — as palavras que a memória tem, 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12);
-    a ferramenta que ELE determinar ao ler a ficha, a bibliotecária busca na hora (traz) → (a fala, o tipo) · False (subir) · None (sem o maior).
+    """a fala que o INTELECTO monta com o que a bibliotecária põe na mesa (bibliotecaria.para_montar: o que a ferramenta que ele disse trouxe agora, e as respostas da
+    ficha que ele leu — as palavras que a memória tem, 19/12) E sabendo quem ele é (bibliotecaria.quem_responde: a ficha completa do robô que vai responder — 19/12)
+    → (a fala, o tipo) · False (subir) · None (sem o maior).
     quem = quem fala ('dono' · 'cliente'): ele monta sabendo a quem responde (a conversa na mesa dele diz: maior.a_conversa).
-    A ELIA (casa.SO_DO_DONO): não tem ferramentas, e a fala dela passa pela TRAVA do versículo antes de sair (biblia.trava). O QUE A FONTE JÁ TEM ESCRITO E INTEIRO
+    A ELIA (casa.SO_DO_DONO): a fala dela passa pela TRAVA do versículo antes de sair (biblia.trava). O QUE A FONTE JÁ TEM ESCRITO E INTEIRO
     (o versículo, a pergunta que a aula espera, a ajuda, a palavra do dia) SAI COMO ESTÁ: montada de novo, "intercede: pede por outra pessoa" virou "Deus pede
     por outra pessoa" (a conferência de 25/12, 20:16). Ele lê e escolhe; e monta a conversa, que é onde as palavras são dela. aula = a que está aberta na tela dele."""
     import intelecto, bibliotecaria
     try:
         ficha = bibliotecaria.quem_responde(robo, aula); P = bibliotecaria.para_montar(pergunta, f, [l['resposta'] for l in licoes], robo, aula, quem)
-        if not P: return False   # ele pede o que a fonte dela não tem: quem pensa responde
+        if not P: return False   # nada na mesa responde (a ferramenta não trouxe, ou não é com ele): quem pensa responde
         sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO; fio = bibliotecaria.fio(robo, pergunta, aula)
         if dela: from fonte import biblia
         so = certa and biblia.sozinha(certa, pergunta, fio)
         if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
         if certa and dela: return biblia.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')), 'resposta'   # está escrita, e em português: em espanhol, a mesma, sem montar de novo
-        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, traz=(lambda nome: bibliotecaria.sabe(pergunta, f, robo, nome)) if ficha and not dela else None,
-                            fio=fio, quem=quem)
-        if not dela: return m
-        if isinstance(m, dict): m = False
-        if not m:   # ninguém montou: em espanhol, fica o cartão
-            so = certa and biblia.sozinha(certa, pergunta, fio, sem_quem_monte=True)
-            if not so: return m
-            m = (so, 'resposta')
-        t = biblia.trava(m[0], pergunta, certa, aula, segue=bool(f or certa))
+        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem)
+        if not dela or not m: return m
+        t = biblia.trava(m[0], pergunta, a=aula, segue=True)
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe
     except Exception as e: intelecto.maior._MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:120]); return None
 
 
-def _resolve(robo, pergunta, fala, quem, aula):
-    """a fala que vai sair resolve o que o Intelecto entendeu? (intelecto.resolve) Sem a leitura dele (desligado, ou a frase respondida pelas palavras), vale a fala"""
-    try:
-        import intelecto, bibliotecaria; quer = intelecto.entendeu(pergunta)
-        if not quer or quem != 'dono': return True
-        antes = next((t for q, t in reversed(bibliotecaria.fio(robo, aula=aula)) if q == 'robô'), '')
-        if robo in casa.SO_DO_DONO: from fonte import biblia; fala, antes = biblia.por_extenso(fala), biblia.por_extenso(antes)
-        return intelecto.resolve(pergunta, quer, antes, fala)
-    except Exception: return True
-
-
 def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
-    """A RESPOSTA DA MEMÓRIA QUE RESOLVE (_pronta, abaixo, com a mesma volta). NENHUMA FALA SAI SEM RESOLVER O QUE ELE PEDIU, em nenhum robô (dono 25/12 22:06: "frase pronta mas sem resolver
-    completamente o contexto da frase, e o mais chato é que ELES SABEM"): a que só promete, pede que ele repita ou responde outra coisa não sai. A Elia procura então na fonte dela o que ele entendeu; não
-    achou, ou é outro robô: None — sobe, com o fio, a quem pensa."""
-    r = _pronta(robo, pergunta, minimo, conta, quem=quem, aula=aula)
-    if not (r and r.get('resposta')) or resolve_de(lida(pergunta, robo, quem=quem, aula=aula))[0] == 'sessao' or _resolve(robo, pergunta, r['resposta'], quem, aula): return r   # ('sessao': a fala é o "recebido" de um trabalho que sobe junto: _segue_a_memoria)
-    if robo not in casa.SO_DO_DONO or not (r.get('licao') or {}).get('resposta'): return None
-    m = _intelecto_monta(pergunta, {'assunto': 'o que ele pede do que se vinha falando', 'resolve': {'por': 'fio'}}, (), robo, quem=quem, aula=aula)
-    return {'resposta': m[0], 'licao': None} if m and _resolve(robo, pergunta, m[0], quem, aula) else None
-
-
-def _pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     """A MEMÓRIA RESPONDE POR PEDAÇOS (dono 10/12 10:03: "Bom dia" · "Oi, cade você?" · "Salve, kd vc?" — "tudo isso são interações que
     um ser humano faz"): a frase é desmontada nos assuntos que a memória reconhece (cumprimento + onde você está), cada um responde com
     a lição dele e as respostas saem juntas, na ordem em que foi dito. Só responde se entendeu a frase TODA (sobrar mais que uma palavra
@@ -768,18 +755,21 @@ def _pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     pedaço, a do dono junto com as colhidas (fala 330) — e uma sorteada, nunca a mesma da última vez (se só há uma, ela). Desde 16/12, quando
     o INTELECTO leu a frase inteira, é ele quem MONTA a fala com essas respostas (intelecto.monta) em vez do sorteio — ou manda subir. conta=False:
     só conferir (aprender com o uso) — não conta uso nem a última. quem = quem fala ('dono' · 'cliente': o site e o modo visita).
-    A ELIA (casa.SO_DO_DONO): a fala também se monta quando nenhuma ficha é a da frase, com o que a fonte dela traz (a Bíblia, a aula: _intelecto_monta).
-    → {'resposta': texto, 'licao'} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · {'resposta': None, 'faz': a ferramenta que o
-    Intelecto determinou e que FAZ, 'licao'} · None (não há pronta)"""
+    NENHUMA FALA SAI NO LUGAR DO QUE ELE PEDIU, em nenhum robô (dono 25/12 22:06: "frase pronta mas sem resolver completamente o contexto da frase"; 26/12 00:37): o que o Intelecto disse que se
+    faz com a frase (resolve_de) vem antes das palavras. Uma ferramenta que CONSULTA traz o que dizer, com ou sem ficha na memória; a que FAZ e a da sessão, quem atende as põe para rodar
+    (vigia.atende), e aqui não há fala; o que nenhuma faz sobe.
+    → {'resposta': texto, 'licao', 'consultas': [a ferramenta que trouxe a resposta] | None} · {'resposta': None, 'falta': [fatos que a loja ainda não sabe], 'licao'} · None (não há pronta)"""
     achados = _achados(pergunta, robo, quem, aula)
     lido = lida(pergunta, robo, quem=quem, aula=aula) if len(achados) == 1 else None; montada = {}   # a ficha que o INTELECTO leu na frase inteira (a mesma leitura do _achados: não pergunta de novo)
     if achados and lido is not achados[0][1]: lido = None
-    if robo in casa.SO_DO_DONO and (not lido or lido.get('da_aula')):   # nenhuma ficha da memória: o que ele disse é da fonte dela, ou sobe. Ela nunca responde pelas palavras soltas (um dia difícil lido por palavra sai errado)
+    from fonte import ferramentas; por, nome = resolve_de(lido, pergunta) if quem == 'dono' else (None, None); R = _mapa_licoes(robo)['resp']
+    if por == 'sobe' or por == 'ferramenta' and not ferramentas.so_consulta(nome, robo, aula): return None
+    if por == 'ferramenta' and not (lido and R.get(_chave(lido['assunto']))):   # nenhuma ficha da memória é a da frase, e nem precisa: a ferramenta que ele disse traz o que dizer
         m = _intelecto_monta(pergunta, lido, (), robo, quem=quem, aula=aula); texto = junta([m[0]], {'lingua': _lingua(pergunta)}, pergunta) if m else None
-        return {'resposta': texto, 'licao': None} if texto else None
-    if not achados: return None
+        return {'resposta': texto, 'licao': None, 'consultas': [nome]} if texto else None
+    if not achados or robo in casa.SO_DO_DONO and not lido: return None   # a Elia nunca responde pelas palavras soltas (um dia difícil lido por palavra sai errado)
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
-    R = _mapa_licoes(robo)['resp']; usadas, cobre, de = [], set(), []
+    usadas, cobre, de = [], set(), []
     for _, F, p, k in _pedacos(achados):
         boas = []
         for l, P in (x for f in F for x in R.get(_chave(f['assunto']), ()) if not _so_faz(f, x[0])):
@@ -791,14 +781,14 @@ def _pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         # frases em vez de variar"): as peças são sorteadas e nunca a da última vez — as dele e as colhidas de todos, sem passar por motor nenhum (18/12: o
         # jeito fica na memória); sem peça nova, o sorteio de sempre. QUEM RESPONDE JUNTO NÃO REPETE (25/12: os da mesa montam ao mesmo tempo, sem um
         # ouvir o outro): as palavras que alguém já pegou para esta fala vão para o fim da fila
-        suas = [b[1] for b in boas if b[1].get('resposta') != ult] if lido else []
+        suas = [b[1] for b in boas if b[1].get('resposta') != ult or por == 'ferramenta'] if lido else []   # (com uma ferramenta, o que se diz é o que ela trouxe: as peças só dão o jeito)
+        if lido and len(boas) == 1 and por != 'ferramenta' and (casos(robo) or [{}])[-1].get('gaveta') == lido['assunto']: return None   # a única resposta desta ficha acabou de ser dada, e ele voltou ao assunto: não era ela (26/12)
         random.shuffle(suas)
         if suas and conta:
             import intelecto
             with _PEGA: J = _DA_MESA.setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.maior.PECAS])
         m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem, aula=aula) if suas else None
-        if m is False: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
-        if isinstance(m, dict): return {'resposta': None, 'faz': m['faz'], 'licao': suas[0]}   # ele determinou a ferramenta que FAZ: quem atende a faz (vigia.atende)
+        if m is False or por == 'ferramenta' and not m: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre
         if m: montada[id(l)] = m[0]
         cobre |= p; cobre.update(*(b[2] for b in boas))
@@ -814,14 +804,14 @@ def _pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         return str(v or '')
     pedacos = [re.sub(r'(?<!VERSICULO)(?<!PERGUNTA)(?<!BIBLIA)\{([^{}]+)\}', poe, montada.get(id(l)) or l['resposta']) for l in usadas]   # (as marcas da Elia não são lacunas: biblia.baloes)
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
-    texto = junta(pedacos, {'lingua': _lingua(pergunta)}, pergunta)
+    texto = junta(pedacos, {'lingua': None if all(l.get('de') == 'dono' for l in usadas) else _lingua(pergunta)}, pergunta)   # (o que o dono ensinou sai como ele ensinou, seja qual for a língua da fala)
     if not texto: return None   # os pedaços são de línguas diferentes: a memória não mistura — vai pensar
     if robo in casa.SO_DO_DONO and not montada: from fonte import biblia; texto = biblia.trava(texto, pergunta, a=aula, segue=True)   # sem o maior, as palavras da ficha também passam por ela
     if not texto: return None
     if conta:
         _usou(usadas)
         for k, l in de: _ULTIMA[(robo, k)] = l
-    return {'resposta': texto, 'licao': usadas[0], 'juntou': pedacos if len(pedacos) > 1 else None}
+    return {'resposta': texto, 'licao': usadas[0], 'juntou': pedacos if len(pedacos) > 1 else None, 'consultas': [nome] if por == 'ferramenta' else None}
 
 
 # A JUNÇÃO e a LÍNGUA DA FRASE são do sistema de comunicação (cerebro/intelecto — dono 12/12, fala 344: "atualmente não é uma única ferramenta?";

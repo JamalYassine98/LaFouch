@@ -149,14 +149,15 @@ def aprende_():
 
 
 def _o_que_pede(mensagem):
-    """o que o intelecto leu na frase (com certeza, pela régua) → (a situação, é TRABALHO?) — ou (None, False): dúvida, sem o intelecto (a nuvem)"""
+    """o que o intelecto leu na frase → (a situação, ou None: dúvida, nenhuma, sem o intelecto (a nuvem); é TRABALHO: há o que FAZER, e não só o que falar — aprende.resolve_de)"""
     try:
         aprende = aprende_(); f = aprende.lida(mensagem, 'argus', quem='dono')
         _o_que_pede.hesitou = None if f else aprende.hesitou('argus')   # a dúvida do intelecto (as duas fichas): o caso guarda, o Estuda pergunta "é a X ou a Y?"
         sg = aprende.segue('argus', f, quem='dono')   # o intelecto leu que a frase CONTINUA a conversa: o assunto é o do caso anterior (F4 parte 1)
         if sg: f = sg; _o_que_pede.herdou = True   # a única herança: a que o intelecto LEU (a ponte F3, que herdava na dúvida, saiu em 15/12: dono 00:56 "tira essa ponte")
         _o_que_pede.ficha = f
-        return ((f.get('situacao') or f['assunto']).replace('-', ' '), f.get('categoria') == aprende.TRABALHO) if f else (None, False)
+        por = aprende.resolve_de(f, mensagem)[0]
+        return (f.get('situacao') or f['assunto']).replace('-', ' ') if f else None, por in ('ferramenta', 'sessao', 'sobe') or not por and (f or {}).get('categoria') == aprende.TRABALHO
     except Exception as e:
         _o_que_pede.erro = '%s: %s' % (type(e).__name__, str(e)[:120]); return None, False   # o registro mostra (a mesa de 14/12 07:57 não dizia)
 
@@ -167,8 +168,9 @@ SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e 
 def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
     """A RECEITA SEGUIDA, A FALA PELO INTELECTO (dono 21/12 21:29–21:35: o motor ensina de onde tirar, o que fazer com o que veio e como entregar —
     a aula que a cabeça propõe, aprovada no cartão: ponte_stella.aprova_aula): o que os passos trouxeram (`veio`) vai à MESMA montagem da conversa
-    (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala, ou None (a ficha não tem
-    regra nem forma — a receita antiga, só os passos —, o Intelecto não está de pé, ou ele subiu: vale o que os passos disseram, como antes)."""
+    (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala · None (a ficha não tem
+    regra nem forma — a receita antiga, só os passos —, ou o Intelecto não está de pé: vale o que os passos disseram, como antes) · False = ELE SUBIU: a receita
+    só leu, e o que leu não responde ao que o dono perguntou (dono 26/12 02:05, os números no lugar da resposta: "ISSO é grave") — quem pensa responde."""
     r = (ficha_ or {}).get('resolve') or {}
     if not (r.get('regra') or r.get('forma')): return None
     try:
@@ -178,6 +180,7 @@ def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
         m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
                             fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
         if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return _leva_o_dado(m[0], veio, caminho)
+        if m is False and ferramentas_().so_le(r.get('passos')): caminho.append('a receita: o que ela leu não responde a esta fala'); return False   # (a que fez alguma coisa conta o que fez, sempre)
     except Exception as e: caminho.append('a receita: a montagem não saiu (%s) — vale o que os passos disseram' % str(e)[:80])
     return None
 
@@ -191,16 +194,17 @@ def _leva_o_dado(fala, veio, caminho):
 
 
 def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGUS'):
-    """A ESCADA SEGUE A MEMÓRIA (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
-    ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; o circuito: memória → ferramenta → conversa → a sessão): a situação
-    que o intelecto leu diz o que a resolve (aprende.resolve_de). FERRAMENTA = o código faz (a Fonte), sem motor; não achou o que fazer (a
-    tela sem retrato) = a sessão. SESSÃO = o Argus de verdade (o Claude do plano, com os olhos), pelo "chama" de sempre. A DÚVIDA entre
-    situações que só a sessão faz = a sessão decide; a dúvida com outra situação segue para a conversa. → o resultado, ou None (a conversa).
+    """O QUE O INTELECTO DISSE, CUMPRIDO (juntar o Argus, parte 1 — dono 15/12 01:07: "a Stella entende o contexto pela memória, deduz quais
+    ferramentas usar e, só se não tiver ferramenta, vai ao Argus no PC"; dono 26/12 00:37, em todos os robôs; o circuito: ferramenta → conversa → a sessão): o
+    que ele disse na leitura que se faz com a fala, junto com a marca da ficha (aprende.resolve_de; ficha_ = a que ele leu, ou None: ela não é preciso). FERRAMENTA
+    QUE FAZ = o código a roda (a Fonte), sem motor; não achou o que fazer (a tela sem retrato) = a sessão. A DA SESSÃO, ou um trabalho = o Argus de verdade (o
+    Claude do plano, com os olhos), pelo "chama" de sempre, já com o comando dela. A DÚVIDA entre situações que só a sessão faz = a sessão decide; a dúvida com
+    outra situação segue para a conversa. → o resultado, ou None (o que se consulta, a conversa e o que sobe: a memória e quem pensa).
     UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
     atendimento (vigia.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (vigia.cabeca)."""
-    ap = aprende_()
-    por, nome = ap.resolve_de(ficha_) if ficha_ else (None, None)
-    if not ficha_ and hesitou:
+    ap = aprende_(); r_ = (ficha_ or {}).get('resolve') or {}
+    por, nome = ap.resolve_de(ficha_, mensagem); lido = (ficha_ or {}).get('situacao') or (ficha_ or {}).get('assunto') or mensagem[:60]
+    if not por and not ficha_ and hesitou:
         A = ap.fichas(); R = [ap.resolve_de(ap._ficha(A, n)) for n in hesitou]
         if R and all(r[0] == 'sessao' for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações que só a sessão faz: a sessão decide')
         # (15/12: "Toca na aba ajustes" ficou entre conferir uma tela e tocar — e ia à sessão por haver UMA de trabalho; a dúvida que não é
@@ -208,17 +212,19 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': getattr(_o_que_pede, 'herdou', False), 'tipo': None, 'lingua': None, 'estranhos': []}
     if por == 'ferramenta' and nome in ferramentas_().FAZEM:   # a que FAZ: o resultado dela é a resposta
-        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': ((ficha_ or {}).get('resolve') or {}).get('passos')}, 'argus')   # quem = de quem são as mãos; passos = o como fez que a aula guardou
-        caminho.append('a memória: "%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (ficha_.get('situacao') or ficha_.get('assunto'), nome, time.time() - t_))
+        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': r_.get('passos')}, 'argus')   # quem = de quem são as mãos; passos = o como fez que a aula guardou
+        caminho.append('"%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (lido, nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
+            if fala_ is False: return None
             return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Senhor, ' if res.startswith(('não ', 'já ')) else 'Feito, senhor: ') + res), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
-        caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por = 'sessao'
-    if por == 'sessao':
-        caminho.append('a memória: trabalho para a sessão do Argus (o plano primeiro)')
-        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': sessao, 'tarefa': (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
+        caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por, nome = 'sessao', None
+    dela = nome if por == 'ferramenta' and ferramentas_().da_sessao(nome) else None   # a ferramenta que quem roda é a sessão (conferir o app, o esboço…)
+    if por == 'sessao' or dela:
+        caminho.append('trabalho para a sessão (o plano primeiro)' + (', com a ferramenta %s' % dela if dela else ''))
+        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': sessao, 'tarefa': ferramentas_().para_sessao({'onde': dela, 'busca': lido}, mensagem) if dela else (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
     return None
 
 
@@ -314,17 +320,17 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
     seguiu, lido, trabalho, ficha_ = pela_memoria(mensagem, maos_de, caminho)   # maos_de = de quem são as mãos que a ferramenta usa
     if seguiu: return seguiu   # a memória disse o que resolve: a ferramenta (o código) ou a sessão do Argus — nenhum motor adivinha
+    trabalho_[0] = trabalho   # há o que FAZER (o Intelecto disse, na leitura): só falar não serve
     if lido:   # O QUE A FRASE PEDE (G1, dono 14/12 07:44): o intelecto leu a frase inteira — no lugar da pré-consulta por palavras soltas
-        trabalho_[0] = trabalho and aprende_().resolve_de(ficha_)[0] is None   # o trabalho que a memória marcou como conversa se responde falando
         p += ('\n\nO QUE A FRASE PEDE (o intelecto entendeu a frase inteira; é a situação da colheita): "%s"%s. Se é um TRABALHO (conferir, '
               'resumir, abrir, ver o que mudou…), FAÇA-O com a ferramenta que faz isso — nunca responda de memória o que se confere.' % (lido, ' — é um PEDIDO DE TRABALHO' if trabalho_[0] else ''))
-    por_, nome_ = aprende_().resolve_de(ficha_) if lido else (None, None)
-    if por_ == 'ferramenta' and nome_ in ferramentas.FERRAMENTAS and nome_ not in ferramentas.FAZEM and not ferramentas.da_sessao(nome_):
-        # A MEMÓRIA SABE QUAL CONSULTA RESPONDE (o circuito: memória → ferramenta): o código consulta ANTES de pensar — o motor já recebe o
+    por_, nome_ = aprende_().resolve_de(ficha_, mensagem)
+    if por_ == 'ferramenta' and ferramentas.so_consulta(nome_):
+        # O INTELECTO DISSE QUAL CONSULTA RESPONDE (o circuito: ferramenta → conversa): o código consulta ANTES de pensar — o motor já recebe o
         # que ela achou e só diz ao dono (uma volta só, sem gastar uma para pedir a consulta)
         t_ = time.time(); n_cons[0] = 1; res = ferramentas.consulta({'onde': nome_, 'busca': mensagem}, 'argus'); usou.append(nome_); achou.append(res)
-        caminho.append('a memória: "%s" se responde com a consulta %s — o código consultou antes de pensar (⏱ %.1f s)' % (lido, nome_, time.time() - t_))
-        p += '\n\nCONSULTA 1 (%s · a memória sabe que é ela que responde isto) — O QUE ACHOU (fonte "consulta"):\n%s\nResponda com isto, ou peça mais UMA consulta se ainda faltar.' % (nome_, res)
+        caminho.append('"%s" se responde com a consulta %s — o código consultou antes de pensar (⏱ %.1f s)' % (lido or mensagem[:60], nome_, time.time() - t_))
+        p += '\n\nCONSULTA 1 (%s · é ela que responde isto) — O QUE ACHOU (fonte "consulta"):\n%s\nResponda com isto, ou peça mais UMA consulta se ainda faltar.' % (nome_, res)
     duvida = aprende_().escolhas(_o_que_pede.hesitou)[0] if not lido and _o_que_pede.hesitou else None
     if duvida:   # A DÚVIDA DO INTELECTO NA MESMA CHAMADA (dono 15/12 00:24: "se a escada vai de todos modos para o Claude, qual a lógica de não
         # aproveitar para atender a dúvida?"): quem responde ao dono diz também qual das duas situações a mensagem é — a aula sai na hora

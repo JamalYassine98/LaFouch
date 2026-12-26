@@ -41,14 +41,18 @@ def palavras(t):
     return frozenset(lista(t))
 
 
-def chave(nome): return ' '.join(sorted(palavras(nome)))   # a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto")
+_ENDERECO = re.compile(r'(.*\S) (\([^()]* · [^()]* · [^()]*\))')
+def chave(nome):
+    """a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto"). O endereço de uma ficha, "(ofício · língua · para quem)", não é palavra do nome e fica inteiro no fim:
+    "atender-em-portugues (todos · espanhol · …)" não é "atender-em-espanhol (todos · português · …)" (até 26/12 era, e as duas viravam uma ficha só)"""
+    m = _ENDERECO.fullmatch(str(nome or '').strip()); return ' '.join(sorted(palavras(m.group(1) if m else nome))) + (' ' + m.group(2) if m else '')
 
 
 def inteira(w, lg=None):
     """a escrita rápida de quem fala → a palavra inteira, pelo dicionário de gírias e abreviações ("vc" → "você", "bn" → "bien"). lg = a língua
     da frase: a palavra sai NESSA língua e a escrita que essa língua não tem fica como veio ("tu" numa frase em espanhol é "tu"); sem lg
     (a chave de um nome, a frase sem marca de língua), a do dicionário — o português primeiro. O que não é do dicionário volta como veio."""
-    p = _vocabulario()[2].get(casa.sem_acento(w.lower()))
+    p = _vocabulario()[1].get(casa.sem_acento(w.lower()))
     return w if not p else (p.get(lg) or w) if lg else (p.get('pt') or p.get('es'))
 
 
@@ -85,20 +89,16 @@ def semelhanca(a, b):
 def mesma_coisa(a, b, minimo=MESMA): return min(semelhanca(a, b), semelhanca(b, a)) >= minimo   # nos dois sentidos: uma não cabe só por ser maior
 
 
-# A LÍNGUA DA FRASE (a fazer no plano do intelecto; a conta das marcas morava em central/ponte_stella.py até 12/12): as palavras que só o espanhol
-# tem contra as que só o português tem, e a escrita própria de cada um (¿ ¡ ñ · ã õ ç). Frase sem marca nenhuma ("Pronto.") = None.
-_ES = set('el los las y usted señor señora buenos buenas días día hola qué cuando cuándo quiera con en es soy estoy le lo del muy gracias aquí pero también hay mi su al un hablaré hablaremos diré puedo puede quiere tengo tiene ahora hoy mañana bien entendido gusto casa ojos abiertos ayudo nada sí quedo atento necesita necesite algo usted saludo respeto nombre conocer amiga amigo'.split())
-_PT = set('o os as e você senhor senhora bom boa dia olá que quando quiser com em é sou estou lhe do da muito obrigado aqui mas também há meu seu ao um uma falarei direi posso pode quer tenho tem agora hoje amanhã bem entendi prazer não sim só já isso está'.split())
-
-
+# A LÍNGUA DA FRASE: cada palavra PESA pelo quanto aparece numa língua e na outra, contado em todas as frases da memória (lingua.json, "pesos": a mais = português, a menos = espanhol; escola/
+# lingua_vocab.py), e a escrita própria de cada uma (ã õ ç · ¿ ¡ ñ). Frase sem marca de nenhuma ("ok", "Romanos 3:31") = None: quem usa decide o empate. Até 26/12 eram duas listas escritas à mão:
+# "algo", "casa" e "nada" só contavam para o espanhol, e uma pergunta em português com "algo" voltava em espanhol.
 def _vocabulario():
-    """(as palavras só do espanhol, as só do português, o dicionário de gírias e abreviações) — lingua.json, feito do material da escola por
-    escola/lingua_vocab.py; sem o arquivo, só as listas pequenas daqui e nenhuma abreviação"""
+    """(o peso de cada palavra, o dicionário de gírias e abreviações) — lingua.json, feito do material da escola por escola/lingua_vocab.py"""
     global _VOC
     if _VOC is None:
         try:
-            import json, os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingua.json'), encoding='utf-8')); _VOC = (set(d['es']), set(d['pt']), d.get('palavras') or {})
-        except Exception: _VOC = (set(), set(), {})
+            import json, os; d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lingua.json'), encoding='utf-8')); _VOC = (d['pesos'], d['palavras'])
+        except Exception: _VOC = ({}, {})
     return _VOC
 
 
@@ -108,18 +108,19 @@ _VOC = None
 def girias(lg='pt'):
     """O DICIONÁRIO DE GÍRIAS E ABREVIAÇÕES como a memória o guarda → {a escrita rápida: a palavra inteira}, nesta língua (o mesmo que
     inteira() e por_extenso() usam para ENTENDER; a Fonte o entrega para RESPONDER: fonte/ferramentas, a consulta "girias" — 19/12)."""
-    return {w: v[lg] for w, v in _vocabulario()[2].items() if v.get(lg)}
+    return {w: v[lg] for w, v in _vocabulario()[1].items() if v.get(lg)}
 
 
-def lingua_marcas(frase):
-    """(as marcas do espanhol, as do português) na frase"""
-    f = re.sub(r'[A-ZÍ]+\{[^{}]*\}', ' ', str(frase or '')).lower(); P = set(re.findall(r"[a-záàâãéêíóôõúüçñ]+", f))   # (a marca não é palavra da frase: VERSICULO{1 João 4:8} vale nas duas línguas)
-    VE, VP = _vocabulario()[:2]; E, T = _ES | VE, _PT | VP   # só de um lado: está numa lista e não está na da outra língua
-    es = len(P & (E - T)) + 2 * len(re.findall('[¿¡ñ]', f)) + len(re.findall(r'(?:ción|ciones|mente la|é[ms]ela|uste|[áéíóú][a-zñ]{1,8}me(?:l[oa]s?)?)\b', f))   # muéstrame, cuéntamelo: em português o pronome vem com traço
-    pt = len(P & (T - E)) + 2 * len(re.findall('[ãõç]', f)) + len(re.findall(r'(?:ção|ções|nh[oa]s?)\b', f))
-    return es, pt
+def as_palavras(frase):
+    """as palavras da frase como foram escritas, em minúsculas e uma vez cada (a conta dos pesos da língua: aqui e na escola/lingua_vocab.py). A marca não é palavra da frase:
+    VERSICULO{1 João 4:8} vale nas duas línguas, e o {robo} dos jeitos também"""
+    return set(re.findall(r"[a-zàáâãäéêíóôõöúüçñ]+", re.sub(r'[A-ZÍ]*\{[^{}]*\}', ' ', str(frase or '')).lower()))
 
 
-def lingua(frase):
-    """'pt', 'es' ou None (sem marca de língua nenhuma — quem usa decide o empate)"""
-    es, pt = lingua_marcas(frase); return 'es' if es > pt else 'pt' if pt > es else None
+def lingua(frase, fio=()):
+    """em que língua ele fala → 'pt', 'es' ou None (marca nenhuma: quem usa decide o empate). É a desta frase; a que não diz ("ok", "Romanos 3:31") segue a última fala dele que disse
+    (fio = a conversa até aqui, memoria/bibliotecaria.fio)"""
+    V = _vocabulario()[0]
+    for t in [frase] + [x for q, x in reversed(fio) if q in ('dono', 'cliente')]:
+        f = str(t or '').lower(); n = sum(V.get(w, 0) for w in as_palavras(t)) + 3 * len(re.findall('[ãõç]', f)) - 3 * len(re.findall('[¿¡ñ]', f))
+        if abs(n) >= 1: return 'pt' if n > 0 else 'es'

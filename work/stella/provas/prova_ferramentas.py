@@ -162,5 +162,11 @@ ok('as que rodam na conversa têm pelo menos 3 falas que pedem e 3 parecidas que
 ok('o certo de cada fala parecida é "falar", "subir" ou uma ferramenta da lista', not [c for e in _EN.values() for _, c in e['nao_usa'] if c not in ('falar', 'subir') and c not in ferramentas.FERRAMENTAS])
 import casa; sys.path.insert(0, casa.escola()); import supergerar; from intelecto import maior
 _FALAS = [f for e in _EN.values() for f in e['usa'] + [x[0] for x in e['nao_usa']]] + [f for x in supergerar.AINDA_NAO_EXISTEM.values() for f in x[2] + [y[0] for y in x[3]]]
-ok('nenhuma fala da prova está no livro da aula (nunca ensinar o gabarito)', not [f for f in _FALAS if f.lower() in maior.aula('montar-frase')[0].lower()], [f for f in _FALAS if f.lower() in maior.aula('montar-frase')[0].lower()])
+ok('nenhuma fala da prova está no livro da aula (nunca ensinar o gabarito)', not [f for f in _FALAS if f.lower() in maior.aula('situacao')[0].lower()], [f for f in _FALAS if f.lower() in maior.aula('situacao')[0].lower()])
+# A CONSEQUÊNCIA DO QUE ELE DISSE NA LEITURA (ferramentas.conclui, 26/12): um lugar só, para a conversa e para a prova da escola
+K = lambda **k: ferramentas.conclui(dict({'ele': 'mandou', 'que_acao': 'mexer', 'o_que_fazer': 'maos'}, **k))['o_que_fazer']
+ok('mandou mexer: as mãos vão', K() == 'maos' and K(o_que_fazer='confere_tela') == 'confere_tela')
+ok('só quer saber ("o que acontece quando eu aperto Vender?"): nada é apertado, sobe', K(ele='perguntou', que_acao='olhar') == ferramentas.OUTRA and K(ele='perguntou', que_acao='olhar', o_que_fazer='botao') == 'botao')
+ok('mandou guardar ou criar: procurar e tocar não cumprem, sobe', K(o_que_fazer='memoria') == ferramentas.OUTRA and K(que_acao='criar') == ferramentas.OUTRA)
+ok('só comentou, ou deu uma ideia: nada roda, é conversa', K(ele='comentou') == ferramentas.CONVERSAR and K(ele='deu uma ideia', o_que_fazer='botao') == ferramentas.CONVERSAR)
 print('RESULTADO: %d/%d' % (ok_, tot)); sys.exit(0 if ok_ == tot else 1)

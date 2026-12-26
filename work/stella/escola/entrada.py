@@ -124,7 +124,7 @@ VIZINHAS = 2     # de cada situação nova, as fichas de hoje mais perto dela: u
 def _le_a_mesa(frase, fichas, robo, quem):
     """o Intelecto lê a frase com estas fichas na mesa, como na conversa (aprende._do_intelecto) → a ficha que ele escolheu, ou None (nenhuma, ou dúvida)"""
     import bibliotecaria; from intelecto import maior
-    i = maior.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=maior.DO_CATALOGO, quem=quem)
+    from fonte import ferramentas; i = maior.gaveta(frase, [aprende.candidata(f) for f in fichas], quem_responde=bibliotecaria.quem_responde(robo), teto=maior.DO_CATALOGO, faz=ferramentas.saidas(robo) if quem == 'dono' else (), quem=quem)   # (cliente não tem ferramentas: só a situação dele)
     if i is None: raise RuntimeError('o Intelecto não leu (%s)' % maior.ultima())
     return None if i is False else fichas[i]
 
@@ -323,16 +323,16 @@ def sem_o_livro(pasta, faz=None, log=print, livro=False):
 
 
 def prova_ferramentas(faz=None, log=print):
-    """ELA SE ADAPTA ÀS FERRAMENTAS NOVAS (dono 24/12 16:40): com a aula de hoje, ela responde às falas do registro de cada ferramenta da lista de hoje
-    (supergerar.gerar_ferramentas) e às de ferramentas que ainda não existem. Quem pede é o ciclo, quando a lista muda. Fica guardado
+    """ELA SE ADAPTA ÀS FERRAMENTAS NOVAS (dono 24/12 16:40): com a aula de hoje da leitura (a que diz o que fazer), ela responde às falas do registro de cada ferramenta da lista de hoje, às da
+    Elia (supergerar.gerar_ferramentas) e às de ferramentas que ainda não existem. Quem pede é o ciclo, quando a lista muda. Fica guardado
     (ferramentas.PROVADAS) quanto ela acertou de cada uma e o que errou: ferramenta fraca = a linha dela não está clara, e é a linha que se conserta."""
     sys.path.insert(0, casa.cerebro()); import supergerar; from fonte import ferramentas
-    if faz is None: import treina; faz = lambda **k: treina.aula('montar-frase', log=log, **k)
-    m = ferramentas.marca(); arq = _aulas('montar-frase')[-1]; Q = supergerar.gerar_ferramentas(); N = {}; errou = []
+    if faz is None: import treina; faz = lambda **k: treina.aula('situacao', log=log, **k)
+    m = ferramentas.marca(); arq = _aulas('situacao')[-1]; Q = supergerar.gerar_ferramentas(); N = {}; errou = []
     r = faz(dada={'aula': json.load(open(arq, encoding='utf-8')), 'arquivo': 'as-ferramentas.json', 'prova': Q, 'para': None, 'conta': {'nome': 'as ferramentas que ela tem', 'rodada': 1}})
     for l in r['linhas']:
         ok = all(l['certo'].values()); n = N.setdefault(l['de'], [0, 0]); n[0] += ok; n[1] += 1
-        if not ok: errou.append({'de': l['de'], 'caso': _fala(l), 'certo': l['o_que_olhar'], 'disse': (l.get('resposta') or {}).get('ferramenta') or (l.get('resposta') or {}).get('tipo')})
+        if not ok: errou.append({'de': l['de'], 'caso': _fala(l), 'certo': l['o_que_olhar'], 'disse': (l.get('resposta') or {}).get('o_que_fazer')})
     R = {'marca': m, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'certas': len(Q) - len(errou), 'de': len(Q), 'notas': N, 'errou': errou}
     json.dump(R, open(os.path.join(casa.pc_central(), ferramentas.PROVADAS), 'w', encoding='utf-8'), ensure_ascii=False, indent=1); return R
 

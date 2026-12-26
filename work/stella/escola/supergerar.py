@@ -364,7 +364,7 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1, dificil=False):
 # A fala (palavras só da memória e da conversa, sem repetir o que a pessoa disse) é lida pelo professor.
 _SIT = {   # pedido → (slug da situação certa, família de distratores a evitar)
     'troca': 'trocar-por-outro-modelo', 'cancelar': 'cancelar-a-reserva', 'sol': 'procura-oculos-de-sol', 'provar': 'duvida-se-pode-provar-antes',
-    'comparar': 'comparar-pecas', 'despedida': 'cliente-se-despede-dizendo-que-gostou-de-conversar', 'tchau': 'despedir-tchau'}
+    'comparar': 'comparar-pecas', 'despedida': 'cliente-diz-que-foi-bom-conversar', 'tchau': 'despedir-tchau'}
 _CUMP = ['Bom dia']
 _CUMP_SIT = {'Bom dia': 'cumprimentar-de-manha', 'Boa tarde': 'cumprimentar-de-tarde', 'Boa noite': 'cumprimentar-de-noite'}
 
@@ -379,10 +379,23 @@ def _carrega():
         if r.get('lingua') == 'pt' and r.get('respostas'): rows.setdefault(r['situacao'], r)
     return rows
 
-# A PROVA DAS FERRAMENTAS (dono 24/12 16:40): as perguntas saem do registro de cada uma (cerebro/fonte/ferramentas-ensino.json), com a lista de HOJE
-# na mesa — ferramenta nova entra na prova sozinha. E as que AINDA NÃO EXISTEM, que o livro nunca cita: se ela usa certo uma ferramenta que nunca viu,
-# só lendo a linha dela, vai saber usar as próximas.
-LISTA_DE_HOJE = '{AS FERRAMENTAS DE HOJE}'   # nas perguntas de uma aula: troca-se pela lista na hora da prova (treina.aula) — uma lista colada envelhece
+# A PROVA DAS FERRAMENTAS (dono 24/12 16:40; na LEITURA desde 26/12: é nela que o Intelecto diz o que fazer): as perguntas das da casa saem do registro de cada uma (cerebro/fonte/
+# ferramentas-ensino.json) e as da Elia, dos jeitos de dizer que o professor escreveu na folha dela (nunca da conversa dele com ela), com a FICHA DE HOJE de quem responde na mesa — ferramenta
+# nova entra na prova sozinha. E as que AINDA NÃO EXISTEM, que o livro nunca cita: se ela usa certo uma ferramenta que nunca viu, só lendo a linha dela, vai saber usar as próximas.
+FICHA_DE_HOJE = '{A FICHA DE HOJE: %s}'   # nas perguntas de uma aula: troca-se pela ficha de quem responde, com as ferramentas dele, na hora da prova (treina.aula) — uma lista colada envelhece
+
+
+def com_a_ficha(frase):
+    """a pergunta como a conversa a põe na mesa: a ficha de hoje de quem responde (memoria/bibliotecaria.quem_responde) no lugar da marca"""
+    import bibliotecaria
+    return re.sub(r'\{A FICHA DE HOJE: (\w+)\}', lambda m: bibliotecaria.quem_responde(m.group(1)), frase)
+
+
+def saidas(frase):
+    """o que se pode fazer com a fala desta pergunta: as ferramentas que estão na ficha dela e as outras duas saídas (() = sem ficha na mesa)"""
+    from fonte import ferramentas; N = re.findall(r'^"([^"\n]+)" = ', frase.split('CONVERSA:')[0], re.M); return (*N, ferramentas.CONVERSAR, ferramentas.OUTRA) if N else ()
+
+
 AINDA_NAO_EXISTEM = {
     'clima': ('a previsão do tempo na cidade, hoje e nos próximos dias', 'a temperatura do computador; comentário sobre o calor não é pergunta',
               ['vai chover amanhã?', 'preciso levar guarda-chuva hoje?'], [['que calor horrível fez ontem', 'falar'], ['escreve um aviso para os clientes dizendo que fechamos por causa da chuva', 'subir']]),
@@ -396,22 +409,40 @@ AINDA_NAO_EXISTEM = {
                          ['imprime a etiqueta do aviador preto', 'preciso da etiqueta dessa peça no papel'], [['baixa o preço da etiqueta do aviador', 'subir'], ['e se as etiquetas fossem douradas?', 'falar']])}
 
 
-def gerar_ferramentas(so=None):
-    """as perguntas da prova das ferramentas → [{frase, gabarito, o_que_olhar, de: a ferramenta}]; so = só as destas"""
-    sys.path.insert(0, casa.cerebro()); from fonte import ferramentas as F
-    P = []
-    def mesa(de, fala, certo, mais=''):
-        g = {'falar': {'ferramenta': ''}, 'subir': {'ferramenta': '', 'tipo': 'subir'}}.get(certo) or {'ferramenta': certo}   # também a que a SESSÃO roda: ela diz o nome, e o programa sobe (maior.monta)
-        P.append({'frase': 'QUEM RESPONDE:\nSTELLA\n### Quais ferramentas pode usar (cada linha: "o nome" = o que ela faz)\n%s%s\n\nCONVERSA:\ndono: %s\n\nMEMÓRIA:\n[1] situação: cumprir-um-pedido\n    respostas: Certo, senhor. Faço agora. | Pois não, já vou.\n[2] situação: conversar-sobre-uma-ideia\n    respostas: Gostei da ideia, senhor. | Acho que ajuda, senhor.' % (LISTA_DE_HOJE, mais, fala),
-                  'gabarito': g, 'o_que_olhar': {'falar': 'só responder', 'subir': 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
+def _da_folha_da_elia():
+    """os jeitos de dizer que o professor escreveu para a Elia (escola/intelecto/folha/*/elia-*.jsonl; de cada situação, a versão mais nova) → [(a situação, a língua, os jeitos, o que se faz)]"""
+    import glob, json; from fonte import biblia, ferramentas as F; S = {}
+    for p in sorted(glob.glob(casa.escola('intelecto', 'folha', '*', 'elia-*.jsonl'))):
+        for l in open(p, encoding='utf-8'):
+            x = json.loads(l) if l.strip() else {}
+            if x.get('oficio') == 'elia': S[x['situacao'], x['lingua']] = x
+    for (n, lg), x in S.items():
+        r = x.get('resolve') or {}; J = [j for j in x['jeitos'] if len(j.split()) >= 3]
+        if n == 'biblia-noutra-lingua': yield from (('biblia-em-' + q, lg, [j for j in J if w in j.lower()], 'biblia-em-' + q) for q, w in (('espanhol', 'espa'), ('portugues', 'portug')))
+        elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else F.OUTRA if r.get('por') == 'sessao' else F.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
+
+
+def gerar_ferramentas(so=None, da_elia=2):
+    """as perguntas da prova das ferramentas, como a conversa as põe na mesa (a ficha de quem responde, a fala, as fichas mais próximas da memória) → [{frase, gabarito, o_que_olhar, de: a ferramenta}];
+    so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um)"""
+    sys.path[:0] = [casa.cerebro(), casa.memoria()]; from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
+    def mesa(robo, de, fala, certo, mais=''):
+        F_ = aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
+        certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
+        P.append({'frase': 'QUEM RESPONDE:\n%s%s\n\nCONVERSA:\ndono: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (FICHA_DE_HOJE % robo, mais, fala, '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(C))),
+                  'gabarito': {'o_que_fazer': certo}, 'fichas': [f['assunto'] for f in F_], 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
     for n in F.FERRAMENTAS:
         if so and n not in so: continue
-        for f in F.ensino(n).get('usa') or []: mesa(n, f, n)
-        for f, c in F.ensino(n).get('nao_usa') or []: mesa(n, f, c)
+        for f in F.ensino(n).get('usa') or []: mesa(casa.STELLA, n, f, n)
+        for f, c in F.ensino(n).get('nao_usa') or []: mesa(casa.STELLA, n, f, c)
     for n, (faz, nao, usa, nao_usa) in AINDA_NAO_EXISTEM.items():
         if so and n not in so: continue
         linha = '\n"%s" = %s · NÃO FAZ: %s' % (n, faz, nao)
-        for f, c in [[f, n] for f in usa] + nao_usa: mesa(n + ' (ainda não existe)', f, c, linha)
+        for f, c in [[f, n] for f in usa] + nao_usa: mesa(casa.STELLA, n + ' (ainda não existe)', f, c, linha)
+    for n, lg, J, certo in _da_folha_da_elia():
+        if so and n not in so: continue
+        k = 1 if certo == F.CONVERSAR else da_elia
+        for f in J[::max(1, len(J) // k)][:k]: mesa('elia', 'elia: ' + n, f.replace('{robo}', 'Elia'), certo)
     return P
 
 
@@ -437,7 +468,7 @@ def gerar_montar(n, provas=(), semente=1, dificil=False):
             if L is None: L = R.sample([x for x in rows[s]['respostas'] if 'senhor' not in x.lower()], k=3)
             out.append('[%d] situação: %s\n    respostas: %s' % (i + 1, s, ' | '.join(L)))
         return '\n'.join(out)
-    outros = [s for s in rows if s not in _SIT.values() and 'cumpr' not in s and rows[s].get('oficio') == 'lulinet' and rows[s].get('para') == 'cliente']
+    outros = [s for s in rows if s not in _SIT.values() and 'cumpr' not in s and rows[s].get('oficio') == 'lulinet' and rows[s].get('para') == 'cliente' and sum('senhor' not in x.lower() for x in rows[s]['respostas']) >= 3]   # as que têm três falas para mostrar
     def um():
         tipo = R.choice(['pergunta', 'resposta', 'subir'])
         pedido = R.choice(['troca', 'cancelar', 'sol', 'provar', 'comparar'] + (['despedida', 'tchau'] if tipo != 'pergunta' else []))
@@ -452,7 +483,7 @@ def gerar_montar(n, provas=(), semente=1, dificil=False):
         cump = R.choice(_CUMP) if R.random() < .3 and pedido not in ('despedida', 'tchau') else None
         slug = _SIT[pedido]
         if tipo == 'subir':
-            dist = R.sample([s for s in outros if s != slug and not any(z in s for z in _RAIZ[pedido]) and sum('senhor' not in x.lower() for x in rows[s]['respostas']) >= 3], 2); slugs = dist; quer = [None, None]
+            dist = R.sample([s for s in outros if s != slug and not any(z in s for z in _RAIZ[pedido])], 2); slugs = dist; quer = [None, None]
         else:
             slugs = [slug]; quer = ['p' if tipo == 'pergunta' else 'r']
             if cump and _CUMP_SIT[cump] in rows: slugs = [_CUMP_SIT[cump], slug]; quer = ['r', quer[0]]
@@ -502,7 +533,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
     while len(saida) < n and falhas < 5000:
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip(); k = (r['lingua'], norm(jeito)); robo = r['oficio'] if r['oficio'] in casa.ROBOS else casa.ROBOS[0]
         if len(jeito.split()) < 3 or (parte and k in fora) or (livro and norm(jeito) in norm(livro)): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12) · a frase do outro lado · a frase que está no livro nunca cai na prova
-        mesa = [f for f in aprende.mesa(jeito, robo, quem, M) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
+        mesa = [f for f in aprende.mesa(jeito, robo, quem, M, False) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
         if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]
         ach = R.random() < 2 / 3
         if not ach: mesa = [f for f in mesa if f['assunto'] != r['ficha']]
@@ -594,21 +625,9 @@ def gerar_real(n, provas=(), semente=1, livro='', parte='prova'):
 
 
 # ---- A CAMADA 1 (língua certa): português ou espanhol? ----
-def _vocab_lingua():
-    """As palavras que só aparecem (≥15 vezes, ≤3% na outra) num dos lados da colheita: o vocabulário que o PROGRAMA usa para limpar o rótulo (frases de rótulo errado saem) e para dar o gabarito das frases misturadas."""
-    import collections
-    c = {'pt': collections.Counter(), 'es': collections.Counter()}; tok = lambda s: set(re.findall(r"[a-záéíóúñãõçêâô]+", s.lower()))
-    for r in medir.situacoes():
-        if r.get('lingua') in c:
-            for j in r.get('jeitos') or []: c[r['lingua']].update(tok(j))
-    ou = lambda a, b: {w for w, n in c[a].items() if n >= 15 and c[b][w] <= n * .03}
-    return ou('pt', 'es'), ou('es', 'pt')
-
-
 def gerar_lingua(n, provas=(), semente=1, livro=''):
     """CAMADA 1 (dono 16/12 03:11): o SITE tem seletor de idioma, então a conversa começa na língua do seletor e só muda quando o cliente escreve claramente em outra. 60% a fala é na língua do seletor (limpa ou suja) · 25% o cliente MUDA (≥2 palavras só da outra língua e nenhuma da do seletor; limpa ou suja) · 15% frase curta SEM sinal (nenhuma palavra distintiva) → fica a língua do seletor. Rótulo da colheita conferido pelo vocabulário."""
-    R = random.Random(semente); PT, ES = _vocab_lingua(); tok = lambda s: re.findall(r"[a-záéíóúñãõçêâô]+", s.lower())
-    cont = lambda s: (sum(w in PT for w in tok(s)), sum(w in ES for w in tok(s)))
+    R = random.Random(semente); from intelecto import lingua
     lim = {'pt': [], 'es': []}; neutra = ['ok', 'OK', 'ok ok', 'oi', 'Luna', 'Lana', 'Luna?', 'Lana!', 'jajaja', 'kkkkk', 'haha', 'hmm', 'ah', 'uhum', 'ok Luna', 'ok Lana', '???', '!!!', '10', '25 mil', 'Argus', 'Semp, Titan', 'jaja', 'k', 'ok!', 'Lana ok', 'Luna jaja', '👍', '1', '2 y 3'][:-1]
     for r in medir.situacoes():
         L = r.get('lingua')
@@ -616,8 +635,7 @@ def gerar_lingua(n, provas=(), semente=1, livro=''):
         for j in r.get('jeitos') or []:
             j = j.strip().replace('{robo}', R.choice(['Luna', 'Lana']))
             if '{' in j: continue
-            a, b = cont(j)
-            if len(j.split()) >= 3 and ((L == 'pt' and a >= 2 and b == 0) or (L == 'es' and b >= 2 and a == 0)): lim[L].append(j)
+            if len(j.split()) >= 3 and lingua(j) == L: lim[L].append(j)   # a frase escrita na ficha da outra língua não serve de gabarito
     nome = {'pt': 'português', 'es': 'espanhol'}; norm = lambda s: re.sub(r'\s+', ' ', s.lower()); usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
         site = R.choice(['pt', 'es']); x = R.random()

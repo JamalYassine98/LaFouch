@@ -6,10 +6,11 @@ TELAS = {'inicio': ['Início', 'Marketing', 'Ajustes'], 'ajustes': ['Início', '
 aqui = ['marketing']; feito = []
 def pede(quem, g):
     if g['faz'] == 'olha': return {'tela': aqui[0], 'textos': TELAS[aqui[0]]}
+    if g['faz'] == 'foto': feito.append(('foto', aqui[0])); return {'jpg': b'x'}
     alvo = g.get('tela') or g.get('texto'); feito.append((g['faz'], alvo)); n = {'Início': 'inicio', 'Ajustes': 'ajustes', 'Marketing': 'marketing'}.get(alvo)
     if n: aqui[0] = n
     return ('cheguei em %s' if g['faz'] == 'vai' else 'toquei em "%s"') % alvo
-sys.modules['aparelho'] = types.SimpleNamespace(pede=pede, guarda_foto=lambda *a: False)
+sys.modules['aparelho'] = types.SimpleNamespace(pede=pede, guarda_foto=lambda r, onde: True)
 from fonte import ferramentas as F
 import pede_stella as P
 R = []
@@ -23,6 +24,15 @@ for nome, frase, passos, quer in (
     aqui[0] = 'marketing' if quer[0] != 'Marketing' else 'ajustes'; del feito[:]
     r = F.consulta({'onde': 'maos', 'busca': frase, 'quem': 'ARGUS', 'passos': passos}, 'argus')
     ok(nome, [a for _, a in feito] == quer, (feito, r))
+# A FOTO QUE A FRASE PEDE (26/12): vai à tela, fotografa e a manda no balão; a palavra "foto" que é o nome de um botão é o toque, e não uma foto
+for nome, frase, quer in (('vai e fotografa', 'Argus, vai na tela de marketing e tira uma foto por favor', [('vai', 'Marketing'), ('foto', 'marketing')]),
+                          ('a foto dita antes da tela', 'me mostra uma foto da tela de Marketing', [('vai', 'Marketing'), ('foto', 'marketing')]),
+                          ('a foto da tela de agora', 'tira uma foto', [('foto', 'inicio')]),
+                          ('o botão que se chama Fotos', 'toca em fotos', [('toca', 'Fotos')])):
+    TELAS['inicio'] = ['Início', 'Marketing', 'Ajustes', 'Fotos'] if 'Fotos' in str(quer) else ['Início', 'Ajustes']; aqui[0] = 'inicio'; del feito[:]
+    r = F.consulta({'onde': 'maos', 'busca': frase, 'quem': 'ARGUS'}, 'argus')
+    ok(nome, feito == quer and r.startswith('ARQUIVO{fotos/') == ('foto' in str(quer[-1][0])), (feito, r))
+TELAS['inicio'] = ['Início', 'Marketing', 'Ajustes']
 lista = '25/12 04:42:03 · "tenta de novo" · motor: Groq\ntotal: 0 pela memória, 1 pelo motor'
 ok('a fala que é só a abertura leva a lista junto', P._leva_o_dado('Aqui está uma por uma.', lista, []).endswith(lista))
 ok('a fala que já diz o dado fica como está', P._leva_o_dado('Foi 1 pelo motor, senhor.', lista, []) == 'Foi 1 pelo motor, senhor.')

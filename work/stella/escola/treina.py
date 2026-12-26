@@ -386,8 +386,8 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         provas = [q['frase'] for x in L for k in ('prova', 'paralela') for q in x.get(k) or []]
         prova = [dict(q, lingua=lg) for q in supergerar.gerar(super_n, {lg: livro}, provas, semente=int(time.time()) % 100000 if materia in ('portugues', 'espanhol') else super_n, lg_lista=(lg,), chave=list(a['formulario']['properties'])[0])]; log('o super teste (%s): %d frases novas' % (materia, len(prova)))
     else: prova = [dict(q, lingua=lg) for q in next(x for x in reversed(L) if (paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova') in x)[paralela if isinstance(paralela, str) else 'paralela' if paralela else 'prova']]   # a prova pedida é a da aula mais nova que a tem: um teste grande (ex.: paralela400) mora numa aula só e vale para o livro de qualquer aula depois dela   # paralela = True (a 'paralela') ou o NOME da prova (ex.: 'paralela2': frases novas, escritas depois de responder as dúvidas)
-    import supergerar; from fonte import calculadora, ferramentas; hoje = ferramentas.lista('\n', nao=True)   # a lista de ferramentas de HOJE entra na mesa na hora da prova (24/12: a que estava colada nas perguntas já era outra)
-    prova = [dict(q, frase=q['frase'].replace(supergerar.LISTA_DE_HOJE, hoje)) for q in prova]
+    import supergerar; from fonte import calculadora, ferramentas; from intelecto import maior
+    prova = [dict(q, frase=supergerar.com_a_ficha(q['frase'])) for q in prova]   # a ficha de HOJE de quem responde entra na mesa na hora da prova (24/12: a lista de ferramentas colada nas perguntas já era outra)
     forma, conta_acento, da_conta = _como_corrige(a['formulario'], prova); limpa_ = limpa; limpa = limpa_ if conta_acento else lambda x: casa.sem_acento(limpa_(x))
     R = []
     livro2 = ('O CONFERENTE. Você recebe a fala de um cliente e UMA situação candidata. Escreva a situação concreta do cliente (quem faz ou sente o quê) e a da candidata, cada uma com suas palavras, e diga se são a MESMA situação da vida do cliente. Seja exigente: só "sim" se conseguir dizer, com uma situação concreta, o que os dois têm em comum. Categoria larga (escolha de óculos, dúvida, pedido, modelo, cor, compra, atendimento) NÃO é assunto em comum. Mesma área com outra ação, outro momento ou outro produto é "não". Mesma coisa com outras palavras é "sim".\n\n' + (livro.split('=== CAPÍTULO 2')[1].replace('complete a frase: "o cliente e a candidata falam da MESMA situação: ___".', 'diga a situação em comum numa frase curta.') if '=== CAPÍTULO 2' in livro else '')) if materia == 'situacao' else ''
@@ -400,7 +400,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
             vivo.pergunta(q)
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
-            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 300)   # a dada: o tamanho da conversa (maior._monta)
+            else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], maior.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
                     cand = re.search(r'^\[%s\] (.*)$' % re.escape(str(f.get('mais_proxima'))), q['frase'], flags=re.M); fala = re.search(r'cliente: (.*)', q['frase'])
@@ -410,7 +410,11 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
                 f['numero'] = f['mais_proxima'] if f.get('bate') == 'sim' else '0'
             if materia == 'lingua-certa' and isinstance(f, dict) and 'lingua_da_fala' in f:   # a língua final é CONSEQUÊNCIA: a da fala se ela tem sinal; senão a do site (seletor)
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
-            if materia == 'montar-frase': f = ferramentas.conclui(f)
+            if materia == 'situacao': f = ferramentas.conclui(f)   # o que fazer, com a consequência do que ele disse (como na conversa: maior._entende)
+            if q.get('fichas') and isinstance(f, dict) and f.get('o_que_fazer'):   # e com a ficha que ele escolheu, também como na conversa (aprende.resolve_de)
+                import aprende; i = int(f.get('numero') or 0); ficha_ = aprende._mapa_fichas()['chave'].get(aprende._chave(q['fichas'][i - 1])) if i else None
+                if ficha_ and not (ficha_.get('resolve') or {}).get('passos'):
+                    por, qual = aprende.resolve_de(ficha_, dito=f['o_que_fazer']); f['disse'] = f['o_que_fazer']; f['o_que_fazer'] = qual if por == 'ferramenta' else ferramentas.CONVERSAR if por in ('conversa', None) else ferramentas.OUTRA
             if da_conta and isinstance(f, dict):
                 r = calculadora.faz(f.get('conta') or f.get('contagem'), q['frase'])
                 if r: f.update({k: r['valor'] for k in da_conta}, calculadora=calculadora.escreve(r))

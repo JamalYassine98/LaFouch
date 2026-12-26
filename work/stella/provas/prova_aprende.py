@@ -312,7 +312,7 @@ v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida co
 _era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-pede-cafe', 'colhido': {'jeitos': ['quero um café'], 'respostas': ['Já levo, senhor.']}}])
 _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-dia', 'dono-pede-cafe')]
-_bib.proximas = lambda frase, robo, quem='dono', n=14: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
+_bib.proximas = lambda frase, robo, quem='dono', n=14, da_conversa=True: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus', quem='dono') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
 _viu = []; _it.gaveta = lambda frase, c, **k: (_viu.append(list(c)), None)[1]
 _Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._grava('assuntos.jsonl', _Fz); A.lida('o que ela lê', 'argus', quem='dono')
@@ -414,6 +414,9 @@ v(A.resolve_de(_fm) == ('sessao', None), 'a marca do professor chega à ficha: a
 _F = A.fichas(); next(f for f in _F if f['assunto'].startswith('publicar-marca-p1'))['resolve'] = {'ferramenta': 'confere_tela', 'em': '2026-12-15', 'caso': 'x'}; A._grava('assuntos.jsonl', _F)
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
 v(A.resolve_de(next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))) == ('ferramenta', 'confere_tela'), 'o que o veredito do dono ensinou (o caso) não é trocado pela colheita')
+_rm = lambda *P: {'resolve': {'ferramenta': 'maos', 'passos': list(P)}}; _vai = _rm({'faz': 'vai', 'tela': '<frase>'}, {'faz': 'toca', 'texto': '<frase>'})
+v(A.resolve_de(_vai, dito='maos') == A.resolve_de(_vai, dito='outra coisa') == A.resolve_de(_vai) == ('ferramenta', 'maos') and A.resolve_de(_vai, dito='botao') == ('ferramenta', 'botao'), 'a receita que mexe não anda quando ele só quer saber (26/12: "para que serve o botão Registrar troca?" apertava)')
+v(A.resolve_de(_rm({'ferramenta': 'andamento'}), dito='botao') == A.resolve_de(_rm({'faz': 'olha'}), dito='tela') == ('ferramenta', 'maos'), 'a receita que só lê, ou só olha, vale sempre')
 v('Escada' in A.SEM_MOTOR and 'Ferramenta' in A.SEM_MOTOR, 'a escada que manda à sessão e o código de uma ferramenta não pensaram: não viram resposta pronta nem ensinam motor')
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
 _n0 = len(placar.linhas('escada'))
