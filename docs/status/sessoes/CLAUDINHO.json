@@ -1,8 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella (cópia de prova): o que ela aprendeu anda com ela do ouvir ao fazer",
+ "agora": "Stella: a vontade dela na conversa (o circuito novo no código)",
  "arquivos": [
-  "work/esbocos/o-que-fazer/prova.py"
+  "work/stella/central/vigia.py",
+  "work/stella/cerebro/livre.py",
+  "work/stella/cerebro/intelecto/maior.py"
  ],
  "ultimas": [
   {

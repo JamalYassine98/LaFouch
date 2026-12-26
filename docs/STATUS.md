@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella (cópia de prova): o que ela aprendeu anda com ela do ouvir ao fazer | work/esbocos/o-que-fazer/prova.py |
+| CLAUDINHO | Stella: a vontade dela na conversa (o circuito novo no código) | work/stella/central/vigia.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
