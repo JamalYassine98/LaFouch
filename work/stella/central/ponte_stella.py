@@ -1224,7 +1224,8 @@ def aquece(CX, log=print):
         if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa('dono')]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
-        log('a ponte está quente (o intelecto, a memória e o Haiku pelo plano prontos) em %.1f s' % (time.time() - t))
+        B = _biblia(); B._historias(); B._versiculos()   # e a Bíblia da Elia: a 1ª história do dia não paga a leitura das aulas e dos versículos
+        log('a ponte está quente (o intelecto, a memória, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 

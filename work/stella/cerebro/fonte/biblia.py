@@ -220,11 +220,11 @@ def _em_ordem(A, B):
 
 
 class _Indice:
-    """textos com nome, prontos para achar por palavras: L = [(o nome, o texto)]"""
-    def __init__(s, L):
+    """textos com nome, prontos para achar por palavras: L = [(o nome, o texto)] · P = as palavras de cada texto, quando quem chama já as leu"""
+    def __init__(s, L, P=None):
         s.L = L; s.onde, s.raiz = {}, {}
         for i, (_, t) in enumerate(L):
-            for w in set(lista(t)): s.onde.setdefault(w, []).append(i)
+            for w in P[i] if P else set(lista(t)): s.onde.setdefault(w, []).append(i)
         for w in s.onde: s.raiz.setdefault(w[:4], []).append(w)
 
     def formas(s, w):
@@ -405,9 +405,12 @@ def _aulas():
 def _historias():
     """todas as aulas num índice, para achar a que conta o que ele pergunta (o título pesa 4, o nome de cada parte 3, a explicação e as dúvidas 2, os versículos 1) → (o índice, as palavras de cada
     aula contadas, quantas são)"""
-    L = [(a['id'], ' '.join([a['titulo']] * 4 + [x[0] for x in a['explica']] * 3 + ([x[1] for x in a['explica']] + [m['se'] for m in a.get('mais') or ()]) * 2 + [t for _, t in _trecho(a['trecho'])]))
-         for a in _aulas()[0].values()]
-    C = [collections.Counter(lista(t)) for _, t in L]; return _Indice(L), C, [sum(c.values()) for c in C]
+    A, C = _aulas()[0], []
+    for a in A.values():
+        c = collections.Counter(); C.append(c)
+        for peso, T in ((4, [a['titulo']]), (3, [x[0] for x in a['explica']]), (2, [x[1] for x in a['explica']] + [m['se'] for m in a.get('mais') or ()]), (1, [t for _, t in _trecho(a['trecho'])])):
+            for w in lista(' '.join(T)): c[w] += peso
+    return _Indice([(k, '') for k in A], C), C, [sum(c.values()) for c in C]
 
 
 _CONTANDO = set('dono pergunta perguntou pede parte contexto entender parabola aconteceu respondeu responder resposta momento motivo jesus cristo deus dizer falou disse quis fez fazer quando porque como sobre detalhe explique explicacao entenda entendeu mostre conte diga saiba fale'.split())   # como o Intelecto conta uma pergunta: não é da história
