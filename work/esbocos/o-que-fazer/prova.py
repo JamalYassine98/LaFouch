@@ -15,7 +15,7 @@ if args[:1] == ['varias']:   # várias provas num pedido só, uma depois da outr
         for x in args[1:]: print('\n#### prova.py', x, flush=True); subprocess.run([sys.executable, os.path.abspath(__file__), *shlex.split(x)], env=dict(os.environ, STELLA_COM_A_VEZ='1'))
     sys.exit()
 HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
-COM = [x[4:] for x in args if x.startswith('com=')]; FIM = 'fim' in args; args = [x for x in args if not x.startswith('com=') and x != 'fim']   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa
+COM = [x[4:] for x in args if x.startswith('com=')]; FIM = 'fim' in args; TUDO = 'tudo' in args; args = [x for x in args if not x.startswith('com=') and x not in ('fim', 'tudo')]   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa
 TROCA = {}   # o nome do módulo → (o arquivo novo, o lugar dele de verdade)
 for p in glob.glob(os.path.join(NOVO, '**', '*.py'), recursive=True) if not HOJE else ():
     onde = os.path.relpath(p, NOVO).replace('\\', '/'); n = os.path.basename(p)[:-3]
@@ -62,6 +62,10 @@ def _da_vez(*a, **k):
         n = 1; time.sleep(1)
     return _pede(*a, **k)
 maior._pede = _da_vez
+if TUDO:   # tudo: cada leitura dele, inteira, como ele a escreveu
+    _entende = maior._entende
+    def _mostra(*a, **k): f, seg = _entende(*a, **k); print('     ele anotou: ' + json.dumps({c: v for c, v in f.items() if c != '_forca'}, ensure_ascii=False), flush=True); return f, seg
+    maior._entende = _mostra
 import aula_ao_vivo; _dorme = time.sleep; aula_ao_vivo.time = type('T', (), dict(vars(time), sleep=staticmethod(lambda s: _dorme(min(s, .05)))))   # a vez da prova: quem a solta a pega de novo em menos de 2 s (a escola emenda uma prova na outra), e esta nunca entrava
 if os.environ.get('STELLA_COM_A_VEZ'):   # quem chamou (varias) já tem a vez
     import contextlib
