@@ -1,0 +1,462 @@
+{
+ "_materia": "Trabalho organizado\n25\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de atendimento e de trabalho da casa: o que um pedido precisa ter antes de começar. Em cada pergunta falta no máximo uma coisa.",
+ "aula": "o pedido está completo?",
+ "livro": "O PEDIDO ESTÁ COMPLETO?\nAntes de começar, veja se o pedido diz tudo o que a tarefa precisa. Se falta algo, pergunte só o que falta. Se não falta, comece: não faça pergunta à toa.\nO QUE OLHAR, NESTA ORDEM (pare na primeira que faltar)\n1. O QUÊ. A frase diz o nome da coisa e da ação? \"Isso\", \"aquilo\", \"a coisa\", \"o negócio\", \"um assunto\", \"lo de siempre\", sem explicar, não dizem nada. Então: falta dizer o quê. \"Me passe aquela coisa ali\": que coisa?\nCuidado: \"esta caixa\", \"esta foto\", \"este recado\" têm nome, e a pessoa está mostrando. Aí o quê já foi dito.\n2. A QUEM. Só para tarefas de mandar, entregar, levar a alguém, escrever a alguém, avisar, ligar, devolver, pedir emprestado. A frase diz a pessoa? Se não: falta dizer a quem. \"Entregue este envelope\": a quem?\n3. QUANDO. Só para tarefas que não existem sem dia ou hora: marcar, agendar, reservar, alugar, anotar no calendário, pôr alarme, lembrar alguém de algo, chamar um carro para mais tarde. Se não há dia nem hora: falta dizer quando. \"Marque o exame de vista do Caio\": para quando?\n4. QUANTOS. Só para comprar, encomendar, imprimir, copiar, preparar, encher, pôr, levar, trazer ou separar coisas que se contam. A frase traz o número? Se não: falta dizer quantos. \"Compre pilhas\": quantas?\n5. Nada faltou: dá para começar.\nCOMO NÃO ERRAR\n- Não cobre o que a tarefa não precisa. \"Varra a sala\" não tem hora, e não faz falta: faz-se agora. \"Compre dois limões\" não diz a quem, e não precisa.\n- Hora não tapa outro buraco. \"Compre botões até as duas\" tem a hora, mas não tem o número: falta dizer quantos.\n- \"Uma mesa\", \"um táxi\": um e uma já são a quantidade.\n- \"Mais tarde\", \"ainda não é para já\", \"outro dia\" não são hora: continua faltando quando.\n- Número de convidados não é a data. \"Reserve o salão para trinta pessoas\": falta o quando.\nCASOS RESOLVIDOS\n\"Mande este vídeo ainda hoje.\" O quê: este vídeo. A quem? Não diz. Resposta: falta dizer a quem.\n\"Lavá los vasos.\" O quê: lavar os copos. Não é de entregar, nem de marcar, nem de comprar. Resposta: dá para começar.\n\"Reserve duas passagens para Encarnación.\" O quê: passagens. Quantas: duas. Quando? Não diz. Resposta: falta dizer quando.\n\"Traga guardanapos para o piquenique de amanhã.\" O quê: guardanapos. Quando: amanhã. Quantos? Não diz. Resposta: falta dizer quantos.",
+ "pedido": "Dá para começar este pedido, ou falta dizer alguma coisa? O quê?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"o_que_falta\": escreva UMA destas opções, igual está aqui: dá para começar · falta dizer o quê · falta dizer quando · falta dizer a quem · falta dizer quantos.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "o_que_falta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_falta": {
+    "type": "string",
+    "enum": [
+     "dá para começar",
+     "falta dizer o quê",
+     "falta dizer quando",
+     "falta dizer a quem",
+     "falta dizer quantos"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Entregue estas chaves hoje à tarde.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Cortá cuatro rodajas de pan.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Devolvé el paraguas que me prestaron.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Escribí un mensaje para dar las gracias por el regalo.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Reserve a quadra para dez jogadores.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Prepará aquello para el domingo.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Reservá dos entradas para la obra de teatro; hay función todos los días.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Cerrá la ventana del baño.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Recordame el jueves a las nueve que tengo que llamar al contador.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Reenviá la dirección de la fiesta.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Ligue e diga que eu vou me atrasar dez minutos.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Me lembre de tirar o bolo do forno.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Faça aquilo hoje às três.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Anotá en el calendario la fiesta de la escuela.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Agendá una reunión con Silvia en la oficina.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Dale a mi hermana lo que ya sabés.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Encaminhe este e-mail agora.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Pasá este recado hoy antes de las seis.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Regue as plantas da varanda.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Comprá tres de esos.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Poné ocho platos en la mesa.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Pedí empanadas de carne para el almuerzo de hoy.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Agende a visita do eletricista aqui em casa.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Traeme la cosa esa, por favor.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Compre duas daquelas coisas.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Me acorde amanhã às seis e meia.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Mandale esta foto a Lucía.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Reserve um quarto de hotel para duas pessoas, por uma noite.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Avisame, más tarde, que tengo que sacar la ropa del lavarropas.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Comprá velas blancas para la cena.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Ponha pratos na mesa do jantar; hoje vem gente.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Alquilá el salón del club por un día para cuarenta invitados.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Preciso que você resolva um assunto até sexta.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Pegue aquele negócio para mim, por favor.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Encomende salgadinhos para o aniversário, sábado às três.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Inflá globos rojos para la fiesta de Mara.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Prepará sándwiches de jamón para llevar al paseo.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Separe cadeiras para os convidados de domingo às cinco.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Entregue o troço ao porteiro.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Dejá dicho que no voy a cenar.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Agendá la visita del plomero para el martes a las diez.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Imprima três cópias desta página.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Poné vasos en la bandeja para las visitas.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Mandá este audio ahora mismo.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Traé sillas del depósito para la charla de las cuatro.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Sacá fotocopias de esta hoja.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Compre seis ovos.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Hacé lo del otro día, pero mejor.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Marque o corte de cabelo da Júlia no salão da esquina.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Me traga um daqueles que a gente viu.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Llevale esto que te dije a Andrés.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Reserve uma mesa para cinco pessoas no sábado às oito da noite.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Avise que a festa foi cancelada.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Entregá esta invitación mañana a la mañana.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Decile a Ramón que ya llegó su paquete.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Chame um táxi para me buscar em casa e me levar ao aeroporto; ainda não é para já.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Necesito que hagas algo para mí el lunes a la mañana.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Entregue este prato de comida ao meio-dia, antes que esfrie.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Compre parafusos iguais a este.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Compre laranjas para o suco da festa.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Muda isso aí para mim antes do almoço.",
+   "gabarito": {
+    "o_que_falta": "falta dizer o quê"
+   }
+  },
+  {
+   "frase": "Pedí turno con el dentista para Tomás.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Leve garrafas de água para o time do Rui no treino das sete.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Envie duas fotos do sofá por mensagem.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Imprima cópias deste aviso para pôr nas portas.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quantos"
+   }
+  },
+  {
+   "frase": "Leve esta caixa para o seu Jorge, da portaria.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Peça emprestada uma escada para amanhã cedo.",
+   "gabarito": {
+    "o_que_falta": "falta dizer a quem"
+   }
+  },
+  {
+   "frase": "Ligue para a Marta hoje às quatro e avise que a reunião mudou de sala.",
+   "gabarito": {
+    "o_que_falta": "dá para começar"
+   }
+  },
+  {
+   "frase": "Ponha o despertador para mim.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  },
+  {
+   "frase": "Poneme una alarma para tomar la pastilla.",
+   "gabarito": {
+    "o_que_falta": "falta dizer quando"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 331
+}
