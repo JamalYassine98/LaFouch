@@ -1,0 +1,12 @@
+--- a/work/stella/robos/elia/para_o_app.py
++++ b/work/stella/robos/elia/para_o_app.py
+@@ -66,7 +66,9 @@
+     for f in sorted(os.listdir(de)):
+         if f.endswith('.json'):
+             with open(os.path.join(de, f), encoding='utf-8') as h: feito.append((f, livro(json.load(h))))
++    lista = {d['livro']: [f[:-5], d['livro'], d['capitulos'], len(d['aulas']), d['aulas'][0]['id'].split('-')[0]] for f, d in feito}   # os 66, na ordem da Bíblia: [o arquivo, o nome, os capítulos, as aulas, a sigla dos nomes das aulas]
+     os.makedirs(para, exist_ok=True)   # tudo conferido: só agora grava
++    with open(os.path.join(para, 'livros.json'), 'w', encoding='utf-8') as h: h.write(json.dumps([lista[l] for l in biblia._livro() if l in lista], ensure_ascii=False, separators=(',', ':')) + '\n')
+     for f, d in feito:
+         with open(os.path.join(para, f), 'w', encoding='utf-8') as h: h.write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
+         print('www/elia/%s: %d aulas, %d versículos, todos os endereços conferidos' % (f, len(d['aulas']), sum(len(a['versos']) for a in d['aulas'])))
