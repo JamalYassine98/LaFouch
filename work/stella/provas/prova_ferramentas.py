@@ -79,7 +79,7 @@ class _Nuvem:
     def le(self, *a, **k): return None
     def grava(self, *a, **k): return False
 guarda.NUVEM = _Nuvem(); _A.PASTA = os.path.join(tempfile.mkdtemp(prefix='duvida_'), 'aprendizado')
-_A._grava('assuntos.jsonl', [{'assunto': 'avisar-por-escrito', 'oficio': 'argus', 'nomes': ['me avisa por escrito'], 'fatos': {}},
+_A._muda('assuntos.jsonl', lambda _: [{'assunto': 'avisar-por-escrito', 'oficio': 'argus', 'nomes': ['me avisa por escrito'], 'fatos': {}},
                              {'assunto': 'avisar-com-voz', 'oficio': 'argus', 'nomes': ['me avisa falando'], 'fatos': {}}])
 _A.lida = lambda f, robo, quem='dono': None; _hes = _A.hesitou; _A.hesitou = lambda robo, quem='dono': ['avisar-por-escrito', 'avisar-com-voz']
 def _soma(degrau): return lambda q, aceita=None, prazo=None, compara=None, **k: (P.append(q), {'resposta': ROTEIRO.pop(0), 'degrau': degrau, 'caminho': ['mentira']})[1]
@@ -107,7 +107,7 @@ ok('"é esta": a frase vira mais um jeito de dizer a ficha em que ele pensou', '
 _A.lida, _A.hesitou, escada.soma = _lida, _hes, soma_mentira
 # JUNTAR O ARGUS, parte 1 (dono 15/12 01:07–01:14): A ESCADA SEGUE A MEMÓRIA — a situação diz o que a resolve: a ferramenta (o código, sem
 # motor), a sessão do Argus (o chama de sempre) ou a conversa (o motor); a dúvida entre situações que SÓ a sessão faz vai à sessão (15/12)
-_A._grava('assuntos.jsonl', _A.fichas() + [
+_A._muda('assuntos.jsonl', lambda _: _A.fichas() + [
     {'assunto': 'publicar-no-teste', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'sessao', 'de': 'professor'}},
     {'assunto': 'consertar-o-app', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'sessao', 'de': 'professor'}},
     {'assunto': 'conferir-so-uma-tela', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'confere_tela', 'de': 'professor'}},
@@ -143,7 +143,7 @@ def _pede(quem, g, log=None, prazo=240):
     if g.get('texto') == 'Ajustes': TELA['v'] = ['Ajustes', 'Instagram não ligado', 'Atualização 5.86.22', 'Início', 'Ajustes']
     return 'toquei em "%s": fiquei em ajustes' % g.get('texto') if g['faz'] == 'toca' else 'cheguei em %s: ok' % g.get('tela')
 sys.modules['aparelho'] = types.SimpleNamespace(pede=_pede)
-_A._grava('assuntos.jsonl', _A.fichas() + [{'assunto': 'tocar-um-botao', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'maos', 'de': 'professor'}}])
+_A._muda('assuntos.jsonl', lambda _: _A.fichas() + [{'assunto': 'tocar-um-botao', 'oficio': 'argus', 'nomes': [], 'categoria': 'trabalho', 'fatos': {}, 'resolve': {'por': 'ferramenta', 'ferramenta': 'maos', 'de': 'professor'}}])
 P.clear(); _A.lida = _le('tocar-um-botao'); _A.hesitou = lambda robo, quem='dono': None
 r = pede_stella.conversa('Retratos, aperta ajustes e depois em atualização', 'Início', ['Início'], [], maos_de='RETRATOS')
 ok('as mãos são ferramenta: dois toques em ordem, no aparelho do olho chamado, SEM motor', not P and r['degrau'] == 'Ferramenta' and GESTOS == [('RETRATOS', {'faz': 'toca', 'texto': 'Ajustes'}), ('RETRATOS', {'faz': 'toca', 'texto': 'Atualização 5.86.22'})], (len(P), GESTOS, r['caminho'][-2:]))

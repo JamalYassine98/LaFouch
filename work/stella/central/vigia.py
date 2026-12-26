@@ -76,6 +76,11 @@ def _anota(pasta, log):   # POR MOTIVO (10/12): a conversa foi guardada → a li
     except Exception as e: log('fila do estudo (segue): %s' % str(e)[:160])
 
 
+def _elogio(ap, q, texto, em, log):   # o elogio ensina (aprende.veredito) ao caso que era o último ANTES desta fala, com a resposta já dada: gravar os cadernos (dezenas de MB) levava segundos na espera de um "obrigado"
+    try: ap.veredito(q, texto, cita=em)
+    except Exception as e: log('aprendizado: %s' % str(e)[:160])
+
+
 EXERCICIO = re.compile(r'^\s*(?:argus[\s,:]+)?(?:faz|faça|faca|começa|comece)?\s*(?:o|um)?\s*(exerc[ií]cio|estuda|estude)\b', re.I)
 
 
@@ -295,7 +300,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     (casa.SO_DO_DONO: ela) não tem mãos, as ferramentas dela são a Bíblia e a aula, e o que ele lhe diz não vira veredito, jeito de dizer nem ordem de aprender."""
     q = (responde or QUEM).lower(); dono_ = quem == 'dono'
     if not dono_: pedidos = tela = None   # sem o carimbo de dono: nem as mãos nem a tela
-    disse = []
+    disse, elogio = [], None
     def diz(t): disse.append(t); fala(t)
     rp = {'texto': None, 'degrau': None, 'caminho': [], 'tela': None, 'textos': [], 'para': (), 'tambem': []}
     t0 = time.time(); TT = []   # O CRONÔMETRO (dono 14/12 11:54: "por que o Argus demora TANTO?"): o tempo de cada etapa vai ao registro
@@ -327,7 +332,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             if ouve_: ouve_('para', Q or (q,))
         if ap and dono_ and not {q, *(Q or ())} <= set(casa.SO_DO_DONO):   # julgar e ensinar são do DONO — do último caso de quem ESTAVA falando (q ainda é ele)
             try:
-                if q not in casa.SO_DO_DONO: ap.veredito(q, texto, cita=cita)   # citou uma fala dele: o veredito vai a ELA
+                if q not in casa.SO_DO_DONO and ap.julga(texto, q) == 'bom': elogio = (q, texto, cita or (ap.casos(q) or [{}])[-1].get('em'))   # o elogio não muda esta resposta: ensina depois dela (_elogio)
+                elif q not in casa.SO_DO_DONO: ap.veredito(q, texto, cita=cita)   # citou uma fala dele: o veredito vai a ELA. A reclamação vem antes: o que ela desfaz não pode voltar já nesta resposta
                 marca('veredito'); ensinou = ap.comando(q if q not in casa.SO_DO_DONO else Q[0], texto)
             except Exception as e: ensinou = None; log('aprendizado: %s' % str(e)[:160])
             if ensinou: diz(ensinou); return rp
@@ -423,6 +429,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
     finally:
+        if elogio and elogio[2]: threading.Thread(target=_elogio, args=(ap, *elogio, log), daemon=True).start()
         if not rp.get('trocada'):
             try: _memoria(CX).lembra(q, lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
             except Exception as e: log('memória: %s' % str(e)[:160])

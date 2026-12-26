@@ -612,9 +612,12 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
 
 ### 9.48 · A memória não perde o que entrou (26/12, achado ao pôr as fichas da Elia; provas/prova_cerebro_nuvem.py, 4c)
 - **Dois gravando ao mesmo tempo:** a escola pôs quatro fichas da Elia, e a ponte, que acabava de religar, gravou o caderno inteiro com o que tinha lido antes: as quatro sumiram. A guarda já sabia gravar "pela vez" desde 18/12
-  (`guarda.muda`: se outro mexeu, lê de novo e refaz), mas três lugares ainda gravavam por cima. Agora gravam pela vez: `aprende.ficha`, `aprende.colhe` e `aprende.tira_colhida`.
+  (`guarda.muda`: se outro mexeu, lê de novo e refaz), mas quase tudo no aprendizado ainda gravava por cima. Agora há um jeito só de gravar as fichas, as lições e a fila do estudo: pela vez
+  (`aprende._muda`, `aprende._muda_fichas`, `estudo.muda`). Saíram `aprende._grava` e `estudo.grava`; a ficha nova nasce num lugar só (`aprende._nasce`).
 - **A ficha mudada no lugar não chegava à nuvem:** a guarda comparava a página nova com a lida, e quem muda uma ficha muda a lida junto; "igual", e não mandava. Agora ela compara pela conta de quando leu.
-- **Falta:** o que o dono ensina na conversa ("bom", "errado", um fato: `ensina_gaveta`, `fato`) ainda grava por cima; é uma gravação curta, e trocar custa ler o caderno de novo (~2 s) na hora da resposta.
+- **O que grava não entra na espera da resposta:** o elogio ensina depois de o robô responder, ao caso que era o último antes dele (`vigia._elogio`); a reclamação continua antes, porque o que ela desfaz não pode voltar já
+  nesta resposta. A conta de uso das lições vai ao caderno depois da conversa (`ciclo.conversa_guardada`; antes, a cada 10 minutos uma resposta esperava por ela), e só conta lição: a resposta colhida ninguém olhava.
+- **As provas** prova_estudo e prova_entrada estavam paradas desde 19/12 (chamavam o que tinha saído): voltaram a rodar, 74 de 74 e 18 de 18.
 
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
@@ -929,4 +932,4 @@ Medido numa fala a todos da mesa às 03:12 (ponte.log + o registro do servidor d
 - **O conserto**: quem lembra é a porta de ler (`intelecto/porta.palavras`, um lugar só, para todos: a conversa, o Estuda, a escola); `_pal` e `_PAL` saíram. `casa.sem_acento` devolve na hora o texto que não tem acento. Os mapas saem idênticos (252.943 textos e os mapas de cinco combinações de robôs, o mesmo resumo); refazer os três caiu de 11–15 s para 2,2 s (fora do PC); 21 MB a mais de memória.
 - **A ponte liga com os mapas de quem está na mesa** (`ponte_stella.aquece`): a primeira fala não os paga.
 - **Quem o dono chamou responde junto** (`ponte_stella._conversa.junta` → `vigia.tambem`, ao lado do primeiro; o servidor do Intelecto atende 4 ao mesmo tempo): sem um ouvir o outro, cada um pega da ficha as palavras que ninguém pegou (`aprende.pronta`, 'pegas'); o que cada um montou é dele (`maior._MONTOU`); a fala do primeiro levada por outra = os outros não guardam nada (`vale`). Quem entra por VONTADE segue depois, para comentar. As falas juntadas também: ali respondem um depois do outro.
-- **Falta**: o livro da aula relido a cada pedido (~2,6 s: 1,05 na leitura, 1,6 na montagem — o servidor esvazia os lugares parados); a contagem de uso das lições (`guarda_usos`: 2,4 s dentro da conversa, a cada 10 minutos, e desfaz o mapa delas); a escola avisar o plantão quando põe ficha.
+- **Falta**: o livro da aula relido a cada pedido (~2,6 s: 1,05 na leitura, 1,6 na montagem — o servidor esvazia os lugares parados); a contagem de uso das lições desfaz o mapa delas a cada vez que vai ao caderno (a gravação saiu da conversa em 26/12, §9.48); a escola avisar o plantão quando põe ficha.

@@ -263,11 +263,15 @@ def conversa_guardada(pasta=None):
     na hora, no corpo que atendeu (PC ou nuvem). pasta = a caixa do aprendizado de quem atendeu (a mesma dos casos)."""
     with _TRAVA_LISTA:
         if pasta and estudo.PASTA != pasta: estudo.PASTA = pasta
-        fila = estudo.le(); r = {'novos': estudo.lista(fila)}
-        try:
-            sys.path.insert(0, casa.escola()); import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
-        except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
-        if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)): estudo.grava(fila)
+        r = {}
+        def anota(fila):
+            r['novos'] = estudo.lista(fila)
+            try: sys.path.insert(0, casa.escola()); import placar; r['exercicios'] = sum(placar.exercicios(fila, x) for x in ('argus',))   # B6: a habilidade fraca vira exercício
+            except Exception as e: r['exercicios'] = 'erro: %s' % str(e)[:80]
+            return fila if r['novos'] or (r['exercicios'] and not isinstance(r['exercicios'], str)) else None
+        if anota(estudo.le()) is not None: estudo.muda(anota)   # olha antes; só quando tem o que pôr pede a vez (a escola mexe na mesma fila enquanto ele conversa)
+        import aprende
+        if aprende.usos_cheios(): aprende.guarda_usos()   # a conta de uso das lições vai ao caderno aqui, com a resposta já dada
         return r
 
 

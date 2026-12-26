@@ -23,7 +23,7 @@ def resp(certo):   # quem responde de mentira: certo(área, caso, a memória tem
     def r(a, c):
         tem = MAE in aprende.licoes(a, c['msg'], quem='dono'); PERG.append((c['id'], tem)); return bool(certo(c, tem)), 'disse %s' % c['id']
     return r
-def poe(*itens): aprende._grava('licoes.jsonl', []); estudo.grava(list(itens)); PERG.clear()
+def poe(*itens): aprende._muda('licoes.jsonl', lambda _: []); estudo.muda(lambda _: list(itens)); PERG.clear()
 
 # 1 · a folha não lida pelo professor não entra
 poe(item('r1', MAE))
@@ -41,7 +41,7 @@ caso('2 o ensaio não deixou nada para trás nem tocou a memória antes da hora 
 G = entrada.guardado()
 caso('3 a resposta de cada caso fica guardada com a marca das lições escolhidas', ('argus', 'mae') in G and G[('argus', 'mae')]['ok'] is True and G[('argus', 'mae')]['com'] == entrada.marca(entrada.escolhidas('argus', BANCO['argus'][0])), G)
 OUTRA = 'Ao apresentar a mãe do dono, diga o seu nome: Argus.'
-estudo.grava([item('r2', OUTRA, lido='serve')]); PERG.clear(); _junta = estudo.parecida; estudo.parecida = lambda *a, **k: None
+estudo.muda(lambda _: [item('r2', OUTRA, lido='serve')]); PERG.clear(); import bibliotecaria; _junta = bibliotecaria.vizinha; bibliotecaria.vizinha = lambda *a, **k: None
 r = entrada.entrada(responde=resp(lambda c, tem: True))
 caso('3 O ANTES NÃO SE PAGA DUAS VEZES: a regra seguinte no mesmo caso pergunta só 1 vez (o ensaio)', [p[0] for p in PERG] == ['mae'] and r['perguntas'] == 1 and len(aprende._le('licoes.jsonl')) == 2, (PERG, r))
 # 4 · piorou de verdade (2 de 3): a regra volta ao professor com o que ela errou; a outra entra
@@ -65,8 +65,8 @@ r = entrada.entrada(responde=resp(lambda c, tem: 1 / 0))
 Li = {l['robo']: l for l in aprende._le('licoes.jsonl')}
 caso('7 a regra que não toca caso nenhum: ZERO perguntas, entra provada; a da área SEM prova (Titan) entra PENDENTE para o dono', r['perguntas'] == 0 and r['entram'] == 2 and Li['argus']['estado'] == 'provada' and Li['titan']['estado'] == 'pendente', (r, Li))
 # 8 · a lição do dono manda; só ver não grava
-estudo.parecida = _junta
-aprende._grava('licoes.jsonl', [{'robo': 'argus', 'texto': 'Quando o dono apresentar a mãe, cumprimente a mãe com calor e respeito.', 'de': 'dono', 'estado': 'aprovada'}]); estudo.grava([item('dd', MAE, lido='serve')])
+bibliotecaria.vizinha = _junta
+aprende._muda('licoes.jsonl', lambda _: [{'robo': 'argus', 'texto': 'Quando o dono apresentar a mãe, cumprimente a mãe com calor e respeito.', 'de': 'dono', 'estado': 'aprovada'}]); estudo.muda(lambda _: [item('dd', MAE, lido='serve')])
 r = entrada.entrada(responde=resp(lambda c, tem: True)); F = estudo.le()
 caso('8 parece com uma lição do DONO: não entra, sai da folha e o item vai para o dono', len(aprende._le('licoes.jsonl')) == 1 and F[0]['estado'] == 'dono' and 'novo' not in F[0] and r['ficam'] == 1, (r, F))
 poe(item('ver', MAE, lido='serve'))

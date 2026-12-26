@@ -27,13 +27,9 @@ def _le(nome):   # o cérebro mora na NUVEM (guarda.py; dono 07/12 04:47); o arq
     import guarda; return guarda.le('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome))
 
 
-def _grava(nome, linhas):
-    import guarda; guarda.grava('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), linhas)
-
-
 def _muda(nome, mudanca):
-    """muda um caderno PELA VEZ (guarda.muda): mudanca(as linhas de agora) → as novas, ou None. Quem segura o caderno por muito tempo, ou
-    muda só uma parte dele, grava por aqui — o que outro mexeu no meio fica."""
+    """O ÚNICO JEITO DE GRAVAR UM CADERNO: PELA VEZ (guarda.muda) — mudanca(as linhas de AGORA) → as novas, ou None (nada a mudar). A conversa, a escola
+    e o Estuda gravam os mesmos cadernos: o que outro mexeu no meio fica. (Até 26/12 havia também um _grava, que punha o caderno inteiro por cima.)"""
     import guarda; return guarda.muda('stellaAprendizado', nome.replace('.jsonl', ''), pasta(nome), mudanca)
 
 
@@ -211,9 +207,12 @@ def veredito(robo, texto_do_dono, cita=None):
             except Exception: pass   # sem o caderno: o resto do veredito vale (nunca para a conversa)
         if c.get('gaveta') and (c.get('consultas') or c.get('acao')):   # O JEITO QUE RESOLVEU (C, o fim; dono 14/12 08:11 "Sim"): o veredito vai à ficha
             # — com O COMO FEZ (dono 21/12 18:53, work/esbocos/como-fez): o que ele FEZ (as mãos, em ordem) e não só a consulta que leu
-            A = fichas(); f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}; P = como_fez(c)
-            if f and v == 'bom': f['resolve'] = dict({'ferramenta': 'maos', 'passos': P} if P else {'ferramenta': c['consultas'][-1]}, em=(c.get('em') or '')[:10], caso=c['id']); _grava('assuntos.jsonl', A)
-            elif f and v == 'ruim' and r.get('caso') and (r.get('ferramenta') in (c.get('consultas') or []) or r.get('passos')): f.pop('resolve'); _grava('assuntos.jsonl', A)   # errou com ela: a ficha esquece (o misto não mexe)
+            P = como_fez(c)
+            def na_ficha(A):
+                f = _ficha(A, c['gaveta']); r = (f or {}).get('resolve') or {}
+                if f and v == 'bom': f['resolve'] = dict({'ferramenta': 'maos', 'passos': P} if P else {'ferramenta': c['consultas'][-1]}, em=(c.get('em') or '')[:10], caso=c['id']); return A
+                if f and v == 'ruim' and r.get('caso') and (r.get('ferramenta') in (c.get('consultas') or []) or r.get('passos')): f.pop('resolve'); return A   # errou com ela: a ficha esquece (o misto não mexe)
+            if v == 'bom' or v == 'ruim' and ((_ficha(fichas(), c['gaveta']) or {}).get('resolve') or {}).get('caso'): _muda_fichas(na_ficha)
         return v
     return None
 
@@ -312,14 +311,15 @@ def ensina_gaveta(frase, certa=None, nao=(), *, de):
     (aulas_de). → quantas mudaram"""
     fr = (frase or '').strip()[:120]
     if not fr: return 0
-    A = fichas(); n = 0
-    f = _ficha(A, certa) if certa else None
-    if f and _poe_jeitos(f, [fr]): n += 1; _aula(f, de)
-    for g in nao:
-        f = _ficha(A, g)
-        if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; n += 1; _aula(f, de)
-    if n: _grava('assuntos.jsonl', A)
-    return n
+    n = [0]
+    def nas_fichas(A):
+        f = _ficha(A, certa) if certa else None; n[0] = 0
+        if f and _poe_jeitos(f, [fr]): n[0] += 1; _aula(f, de)
+        for g in nao:
+            f = _ficha(A, g)
+            if f and fr not in (f.get('nao_e') or []): f['nao_e'] = ((f.get('nao_e') or []) + [fr])[-30:]; n[0] += 1; _aula(f, de)
+        return A if n[0] else None
+    _muda_fichas(nas_fichas); return n[0]
 
 
 def na_escola(f): return bool(f.get('de') == 'colheita' and f.get('situacao'))   # as fichas que são GAVETA na escola do intelecto (escola/treina._da_conversa lê só estas): a aula só conta onde ele estuda
@@ -333,8 +333,7 @@ def aulas_pendentes():
 
 def aulas_estudadas():
     """o estudo do intelecto terminou (entregue ou barrado pela trava): a conta zera — o próximo estudo espera aulas novas"""
-    A = fichas(); mexeu = [f.pop('aulas') for f in A if f.get('aulas')]
-    if mexeu: _grava('assuntos.jsonl', A)
+    _muda_fichas(lambda A: A if [f.pop('aulas') for f in A if f.get('aulas')] else None)
 
 
 _HESITOU = {}   # robô → as duas fichas entre as quais o intelecto hesitou na última frase que leu para ele (_do_intelecto anota)
@@ -409,14 +408,13 @@ def ensina(robo, texto, *, de, assunto='', fonte='', L=None, **mais):
     "seus conhecimentos de IA… você ser como uma espécie de professor para ele" — a sessão escreve a lição a partir de um caso real da
     fila do estudo e o dono aprova o texto antes: de='professor', com a fonte). A mesma lição ensinada de novo troca a anterior.
     de = O CARIMBO de quem ensina (dono · professor · livro · stella…): obrigatório — até 18/12 quem esquecia de dizer virava 'dono'."""
-    texto = (texto or '').strip()[:400]; junto = L is not None   # L dado = várias de uma vez: quem chamou grava no fim
-    if not junto: L = _le('licoes.jsonl')
-    L[:] = [l for l in L if not (l.get('robo') == robo and l.get('texto', '').lower() == texto.lower())]
+    texto = (texto or '').strip()[:400]
     l = dict({'robo': robo, 'texto': texto, 'de': de, 'estado': 'aprovada', 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}, **mais)
     if assunto: l['assunto'] = assunto
     if fonte: l['fonte'] = fonte[:300]
-    L.append(l)
-    if not junto: _grava('licoes.jsonl', L)
+    def poe(L): L[:] = [x for x in L if not (x.get('robo') == robo and x.get('texto', '').lower() == texto.lower())] + [l]; return L
+    if L is None: _muda('licoes.jsonl', poe)
+    else: poe(L)   # L dado = quem chamou já está na vez de gravar (as linhas de um livro, uma regra da folha)
     return l
 
 
@@ -432,33 +430,35 @@ LIVRO_LINHA = re.compile(r'^- (.*?)\s*(?:_\(fonte: (.*)\)_)?\s*$')
 
 
 def le_livros(pasta_=None):
-    """→ {'novas': n, 'sairam': n, 'livros': n}"""
+    """→ {'novas': n, 'sairam': n, 'livros': n}. As lições entram primeiro e só depois a ficha diz que a linha foi lida: parou no meio, a linha se lê de novo (e troca a igual)"""
     import glob, zlib
-    feito = {'novas': 0, 'sairam': 0, 'livros': 0}; L = None; A = None
+    livros, A = [], fichas()   # cada livro: (o nome, o ofício, o assunto, as linhas dele, as que a ficha já leu)
     for p in sorted(glob.glob(os.path.join(pasta_ or casa.memoria('conhecimentos'), '*.md'))):
         t = open(p, encoding='utf-8').read(); m = LIVRO_OFICIO.search(t)
         if not m: continue
-        feito['livros'] += 1; nome = os.path.basename(p)[:-3]; oficio = m.group(1).lower()
+        nome = os.path.basename(p)[:-3]; oficio = m.group(1).lower()
         titulo = next((l.lstrip('# ').strip() for l in t.splitlines() if l.startswith('#')), nome)
         assunto = (titulo.split('(')[0].strip().lower() or nome)[:60]
         linhas = {}
         for l in t.splitlines():
             x = LIVRO_LINHA.match(l)
             if x and len(x.group(1)) > 10: linhas[str(zlib.crc32(x.group(1).encode()))] = (x.group(1), x.group(2) or '')
-        if A is None: A = fichas(); L = _le('licoes.jsonl')
-        f = _ficha(A, assunto)
-        if not f: f = {'assunto': assunto, 'oficio': oficio, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
-        f['oficio'], f['fonte'] = oficio, 'livro: %s' % nome
-        lidas = set(f.get('lidas') or [])
-        for h, (txt, fonte) in linhas.items():
-            if h in lidas: continue
-            ensina(oficio, txt, de='livro', assunto=assunto, fonte=('%s — %s' % (nome, fonte)).strip(' —'), L=L, livro=nome, linha=h)
-            lidas.add(h); feito['novas'] += 1
-        fora = [l for l in L if l.get('livro') == nome and l.get('linha') not in linhas and l.get('estado') in ('aprovada', 'provada')]
-        if fora: L[:] = [l for l in L if not any(l is x for x in fora)]; feito['sairam'] += len(fora)   # a linha que saiu do livro é APAGADA (19/12)
-        f['lidas'] = sorted(lidas)
-    if feito['novas'] or feito['sairam']: _grava('assuntos.jsonl', A); _grava('licoes.jsonl', L)
-    return feito
+        livros.append((nome, oficio, assunto, linhas, set((_ficha(A, assunto) or {}).get('lidas') or [])))
+    feito = {'novas': 0, 'sairam': 0, 'livros': len(livros)}
+    def nas_licoes(L):
+        feito.update(novas=0, sairam=0)
+        for nome, oficio, assunto, linhas, lidas in livros:
+            for h, (txt, fonte) in linhas.items():
+                if h not in lidas: ensina(oficio, txt, de='livro', assunto=assunto, fonte=('%s — %s' % (nome, fonte)).strip(' —'), L=L, livro=nome, linha=h); feito['novas'] += 1
+            fica = [l for l in L if not (l.get('livro') == nome and l.get('linha') not in linhas and l.get('estado') in ('aprovada', 'provada'))]
+            feito['sairam'] += len(L) - len(fica); L[:] = fica   # a linha que saiu do livro é APAGADA (19/12)
+        return L if feito['novas'] or feito['sairam'] else None
+    if nas_licoes(_le('licoes.jsonl')) is None: return feito   # nada mudou nos livros: não pede a vez
+    def nas_fichas(A):
+        for nome, oficio, assunto, linhas, _ in livros:
+            f = _ficha(A, assunto) or _nasce(A, assunto); f.update(oficio=oficio, fonte='livro: %s' % nome, lidas=sorted({*(f.get('lidas') or []), *linhas}))
+        return A
+    _muda('licoes.jsonl', nas_licoes); _muda_fichas(nas_fichas); return feito
 
 
 def comando(robo, texto):
@@ -492,13 +492,15 @@ def comando(robo, texto):
     verbo, o_que = m.group(1).lower(), m.group(2).strip()[:400]
     if verbo.startswith('aprend'):
         ensina(robo, o_que, de='dono'); return 'Aprendi, senhor: %s' % o_que[:200]
-    q = palavras(o_que); L = _le('licoes.jsonl'); fica, saiu = [], []
-    for l in L:
-        p = palavras(l.get('texto'))
-        igual = l.get('robo') == robo and (o_que.lower() in l.get('texto', '').lower() or (q and len(q & p) >= max(2, int(.6 * len(q)))))
-        (saiu if igual else fica).append(l)
+    q = palavras(o_que); saiu = []
+    def tira(L):
+        fica = []; saiu.clear()
+        for l in L:
+            igual = l.get('robo') == robo and (o_que.lower() in l.get('texto', '').lower() or (q and len(q & palavras(l.get('texto'))) >= max(2, int(.6 * len(q)))))
+            (saiu if igual else fica).append(l)
+        return fica if saiu else None
+    _muda('licoes.jsonl', tira)
     if not saiu: return 'Não achei essa lição, senhor. Diga com as palavras dela.'
-    _grava('licoes.jsonl', fica)
     return 'Esqueci, senhor: %s' % '; '.join(l['texto'][:120] for l in saiu)[:300]
 
 
@@ -511,10 +513,15 @@ TODOS = casa.TODOS   # o que vale para os seis: a palavra é a da casa, uma só
 
 
 
-def fichas(): return [a for a in _le('assuntos.jsonl') if isinstance(a, dict) and a.get('assunto')]
+def _so_fichas(L): return [a for a in L if isinstance(a, dict) and a.get('assunto')]
+def fichas(): return _so_fichas(_le('assuntos.jsonl'))
+def _muda_fichas(mudanca): return _muda('assuntos.jsonl', lambda L: mudanca(_so_fichas(L)))   # muda as fichas pela vez: mudanca(as de agora) → as novas, ou None
 
 
 def _ficha(A, nome): return next((a for a in A if _chave(a['assunto']) == _chave(nome)), None)
+def _nasce(A, nome, oficio=TODOS, fonte=''):   # a ficha nova, num lugar só: entra em A e volta
+    if not _chave(nome): raise ValueError('o assunto precisa de um nome')
+    A.append({'assunto': nome, 'oficio': oficio, 'nomes': [], 'muda': False, 'fonte': fonte, 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}); return A[-1]
 
 
 def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
@@ -522,17 +529,15 @@ def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
     não foi dito fica como estava). Nova: de todos, fixa. endereco = (a categoria, o grupo): a ESTANTE que a bibliotecária deu à ficha que
     nasceu do uso (memoria/bibliotecaria.arruma, 19/12) — fica dito que foi ela ('estante_de'), para se poder rever. Pela vez (_muda): o que a
     escola pôs enquanto isso fica (26/12: a ponte religou e, dando estante a uma ficha, gravou por cima quatro que tinham acabado de entrar)."""
-    if not _chave(nome): raise ValueError('o assunto precisa de um nome')
     feita = {}
     def poe(A):
-        A = [a for a in A if isinstance(a, dict) and a.get('assunto')]; f = _ficha(A, nome)
-        if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
+        f = _ficha(A, nome) or _nasce(A, nome.strip()[:60])
         if oficio is not None: f['oficio'] = oficio
         if muda is not None: f['muda'] = bool(muda)
         if fonte: f['fonte'] = fonte[:300]
         if endereco: f['categoria'], f['grupo'], f['estante_de'] = endereco[0], endereco[1], 'bibliotecaria'
         _poe_jeitos(f, nomes); feita['f'] = f; return A
-    _muda('assuntos.jsonl', poe); return feita['f']
+    _muda_fichas(poe); return feita['f']
 
 
 def _achados(pergunta, robo=None, quem=None, aula=None):
@@ -693,11 +698,12 @@ def fato(nome, valor=None, assunto=None):
     """guarda UM fato na ficha do assunto dele (o assunto dito; senão o que o nome do fato acha; senão um assunto com o nome do fato).
     valor None = ainda não sei. Volta (ficha, nome do fato)."""
     a = assunto or next(iter(do_assunto(nome)), None) or nome
-    if not _ficha(fichas(), a): ficha(a)
-    A = fichas(); f = _ficha(A, a); F = f.setdefault('fatos', {})
-    k = next((n for n in F if _chave(n) == _chave(nome)), nome.strip().lower()[:60])
-    F[k] = {'valor': (str(valor).strip()[:300] or None) if valor is not None else None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}
-    _grava('assuntos.jsonl', A); return f, k
+    feito = []
+    def na_ficha(A):
+        f = _ficha(A, a) or _nasce(A, a.strip()[:60]); F = f.setdefault('fatos', {})
+        k = next((n for n in F if _chave(n) == _chave(nome)), nome.strip().lower()[:60]); feito[:] = f, k
+        F[k] = {'valor': (str(valor).strip()[:300] or None) if valor is not None else None, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; return A
+    _muda_fichas(na_ficha); return tuple(feito)
 
 
 def fatos(pergunta, robo=None, quem=None):
@@ -833,23 +839,27 @@ JUNTA, ESPERA = 20, 600
 
 
 def _usou(L):
-    for l in L: k = (l.get('robo'), l.get('texto')); _USOS[k] = _USOS.get(k, 0) + 1
-    if L and not _DESDE[0]: _DESDE[0] = time.time()
-    if sum(_USOS.values()) >= JUNTA or (_DESDE[0] and time.time() - _DESDE[0] >= ESPERA): guarda_usos()
+    for l in L:
+        if l.get('estado') == 'colhida': continue   # quem olha a conta (paradas) olha as lições, e não as respostas colhidas
+        k = (l.get('robo'), l.get('texto')); _USOS[k] = _USOS.get(k, 0) + 1; _DESDE[0] = _DESDE[0] or time.time()
+
+
+def usos_cheios(): return sum(_USOS.values()) >= JUNTA or bool(_USOS) and time.time() - _DESDE[0] >= ESPERA   # é hora de levar a conta ao caderno?
 
 
 def guarda_usos():
-    """as contagens juntadas vão para as lições (a que foi esquecida no meio do caminho só deixa de contar)"""
-    import guarda
+    """as contagens juntadas vão para as lições (a que foi esquecida no meio do caminho só deixa de contar). Quem chama é quem atendeu, DEPOIS de responder
+    (ciclo.conversa_guardada): o caderno tem dezenas de MB, e até 26/12 a gravação dele entrava na espera de uma resposta, a cada 10 minutos"""
     if not _USOS: return 0
-    with guarda._TRAVA:
-        L = _le('licoes.jsonl'); hoje = time.strftime('%Y-%m-%d'); n = 0
+    U = {}; _DESDE[0] = 0; hoje = time.strftime('%Y-%m-%d'); n = [0]
+    while _USOS: k, v = _USOS.popitem(); U[k] = v   # uma a uma: a que a conversa contar agora fica para a próxima
+    def conta(L):
+        n[0] = 0
         for l in L:
-            v = _USOS.get((l.get('robo'), l.get('texto')))
-            if v: l['usos'], l['usada_em'] = l.get('usos', 0) + v, hoje; n += 1
-        _USOS.clear(); _DESDE[0] = 0
-        if n: _grava('licoes.jsonl', L)
-    return n
+            v = U.get((l.get('robo'), l.get('texto')))
+            if v: l['usos'], l['usada_em'] = l.get('usos', 0) + v, hoje; n[0] += 1
+        return L if n[0] else None
+    _muda('licoes.jsonl', conta); return n[0]
 
 
 def paradas(dias=60, agora=None):
@@ -883,16 +893,19 @@ def ensina_pronta(robo, pergunta, resposta, oficio=None, *, de, prova=None, assu
     """O DONO ENSINA A RESPOSTA PRONTA ("Argus, resposta: bom dia = Bom dia, senhor."): a lição dele, já valendo, com a pergunta e a
     resposta escritas; a mesma resposta ensinada de novo com outra pergunta soma a pergunta. O assunto é o que a pergunta acha — ou a
     própria pergunta vira o assunto (a ficha nasce com ela). assunto = a ficha que já se sabe qual é (a que o intelecto leu no caso)."""
-    pergunta, resposta = pergunta.strip()[:120], resposta.strip()[:400]; L = _le('licoes.jsonl')
-    l = next((x for x in L if x.get('de') == de and x.get('robo') == (oficio or robo) and x.get('resposta') == resposta and x.get('estado') != 'aposentada'), None)
+    pergunta, resposta = pergunta.strip()[:120], resposta.strip()[:400]
+    acha = lambda L: next((x for x in L if x.get('de') == de and x.get('robo') == (oficio or robo) and x.get('resposta') == resposta and x.get('estado') != 'aposentada'), None)
+    l = acha(_le('licoes.jsonl')); feita = []
     a = l['assunto'] if l else ((assunto if assunto and _ficha(fichas(), assunto) else None) or next(iter(do_assunto(pergunta)), None) or pergunta)   # a mesma resposta = o mesmo assunto, dito de outro jeito
     ficha(a, None if _ficha(fichas(), a) else (oficio or robo), nomes=[pergunta])     # o jeito de dizer vira um nome da ficha
-    if not l:
-        l = {'robo': oficio or robo, 'texto': 'Quando disserem "%s", responda: %s' % (pergunta, resposta), 'de': de, 'estado': 'aprovada' if de == 'dono' else 'provada',
-             'assunto': a, 'perguntas': [], 'resposta': resposta, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; L.append(l)
-        if prova: l['prova'] = prova
-    if not any(_chave(p) == _chave(pergunta) for p in l['perguntas']): l['perguntas'].append(pergunta)
-    _grava('licoes.jsonl', L); return l
+    def poe(L):
+        l = acha(L)
+        if not l:
+            l = {'robo': oficio or robo, 'texto': 'Quando disserem "%s", responda: %s' % (pergunta, resposta), 'de': de, 'estado': 'aprovada' if de == 'dono' else 'provada',
+                 'assunto': a, 'perguntas': [], 'resposta': resposta, 'em': time.strftime('%Y-%m-%dT%H:%M:%S'), **({'prova': prova} if prova else {})}; L.append(l)
+        if not any(_chave(p) == _chave(pergunta) for p in l['perguntas']): l['perguntas'].append(pergunta)
+        feita[:] = [l]; return L
+    _muda('licoes.jsonl', poe); return feita[0]
 
 
 # A COLHEITA NA MEMÓRIA (dono 12/12: "colocar a colheita na memória devidamente organizado"; "você não vai criar função duplicada"): a
@@ -938,12 +951,10 @@ def colhe(itens):
         if juntos: duvidas.append({'jeito': next(iter(O.values())), 'lingua': lg, 'area': next((of for of, n in O if of != TODOS), TODOS), 'fichas': sorted(juntos)})
     novas, nome_de = {'fichas': 0, 'licoes': 0}, {}   # quantas entraram · a chave → o nome da ficha na memória
     def nas_fichas(A):
-        A = [a for a in A if isinstance(a, dict) and a.get('assunto')]; porchave = {_chave(a['assunto']): a for a in A}; novas['fichas'] = 0
+        porchave = {_chave(a['assunto']): a for a in A}; novas['fichas'] = 0
         for x, nome, J in S:
             k = _chave(nome); f = porchave.get(k)
-            if not f:
-                f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
-                A.append(f); porchave[k] = f; novas['fichas'] += 1
+            if not f: f = porchave[k] = _nasce(A, nome[:120], x['area'], 'colheita'); novas['fichas'] += 1
             f.update({c: x[c] for c in DA_COLHEITA if x.get(c) and not (c == 'resolve' and (f.get('resolve') or {}).get('caso'))}); f['de'] = 'colheita'   # o que resolve: o que o veredito do dono ensinou (tem o caso) vale mais que a marca do professor
             _poe_jeitos(f, [j for j in J if _chave(j) not in tira.get(nome, ())]); nome_de[k] = f['assunto']
         return A
@@ -957,7 +968,7 @@ def colhe(itens):
                 tem.add(t); novas['licoes'] += 1
                 L.append({'robo': x['area'], 'texto': r.strip(), 'de': 'colheita', 'estado': 'colhida', 'assunto': nome_de[k], 'perguntas': [], 'resposta': r.strip(), 'em': agora})
         return L if novas['licoes'] else None
-    if S: _muda('assuntos.jsonl', nas_fichas); _muda('licoes.jsonl', nas_licoes)
+    if S: _muda_fichas(nas_fichas); _muda('licoes.jsonl', nas_licoes)
     return dict(novas, duvidas=duvidas)
 
 
@@ -973,7 +984,7 @@ def tira_colhida(nomes):
         c = os.path.join(os.path.dirname(pasta('licoes.jsonl')), 'backup-%s-%s.jsonl' % (nome, hora)); copias.append(c)
         open(c, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in X)
     def sem_elas(X): Y = [x for x in X if not (_chave(x.get('assunto')) in K and x.get('de') == 'colheita')]; return Y if len(Y) != len(X) else None
-    return {'fichas': (len(A), len(_muda('assuntos.jsonl', sem_elas))), 'licoes': (len(L), len(_muda('licoes.jsonl', sem_elas))), 'copias': copias}
+    return {'fichas': (len(A), len(_muda_fichas(sem_elas))), 'licoes': (len(L), len(_muda('licoes.jsonl', sem_elas))), 'copias': copias}
 
 
 # APRENDER COM O USO = O ELOGIO DO DONO (dono 18/12: o "bom" que o Intelecto leu ensina a resposta — veredito()). A pergunta que o cérebro
@@ -1048,11 +1059,12 @@ def desaprende(robo, caso):
     variação, conferir de novo podia sortear outra) nem a lembrança do programa (18/12: religado, ou no outro corpo, a reclamação não desfazia nada)."""
     k = (caso or {}).get('licao')
     if not k: return None
-    L = _le('licoes.jsonl')
-    alvo = next((l for l in L if _de_quem(l, robo) and l.get('de') in ('uso', 'colheita') and l.get('estado') != 'aposentada' and _chave_licao(l) == list(k)), None)
-    if not alvo: return None
-    alvo['estado'], alvo['aposentada_em'], alvo['motivo'] = 'aposentada', time.strftime('%Y-%m-%dT%H:%M:%S'), 'o dono reclamou da resposta'
-    _grava('licoes.jsonl', L); return alvo
+    alvo = []
+    def tira(L):
+        alvo[:] = [l for l in L if _de_quem(l, robo) and l.get('de') in ('uso', 'colheita') and l.get('estado') != 'aposentada' and _chave_licao(l) == list(k)][:1]
+        for l in alvo: l.update(estado='aposentada', aposentada_em=time.strftime('%Y-%m-%dT%H:%M:%S'), motivo='o dono reclamou da resposta')
+        return L if alvo else None
+    _muda('licoes.jsonl', tira); return alvo[0] if alvo else None
 
 
 APRENDEU = re.compile(r'^\s*(?:argus[\s,:]+)?o\s+que\s+(?:voc[eê]|vc|tu|c[eê])\s+(?:j[aá]\s+)?aprendeu\b', re.I)

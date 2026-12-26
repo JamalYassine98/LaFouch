@@ -18,7 +18,7 @@ class M:   # o leitor de mentira: um saco de palavras
         return E / (np.linalg.norm(E, axis=1, keepdims=True) + 1e-9)
 def sit(nome, assunto, J, R, **k): return dict({'oficio': 'todos', 'lingua': 'pt', 'para': 'todos', 'categoria': 'dia a dia', 'grupo': 'x', 'situacao': nome, 'assunto': assunto, 'jeitos': J, 'respostas': R}, **k)
 chuva = sit('falar-da-chuva', 'a chuva', ['que chuva forte hoje', 'essa chuva molhou tudo', 'chuva demais na cidade', 'a chuva parou agora'], ['A chuva refresca.', 'Que chuva mesmo.', 'Cuidado na chuva.', 'Logo a chuva passa.'])
-aprende._grava('licoes.jsonl', []); aprende._grava('assuntos.jsonl', []); estudo.grava([]); estudo.junta_colhido([dict(chuva, area='todos', colhido={'jeitos': chuva['jeitos'], 'respostas': chuva['respostas']})])
+aprende._muda('licoes.jsonl', lambda _: []); aprende._muda('assuntos.jsonl', lambda _: []); estudo.muda(lambda _: []); estudo.junta_colhido([dict(chuva, area='todos', colhido={'jeitos': chuva['jeitos'], 'respostas': chuva['respostas']})])
 def indice():
     tr = B._fichas('pt'); V = B.gavetas(M(), tr); return {'m': M(), 'gavetas': {'pt': V}, 'regua': {}}
 B.ligado = indice
@@ -41,7 +41,7 @@ estudo.poe_frases([ladra]); estudo.leu([estudo.folha()[0]['id']])
 rouba = lambda j, D, robo, quem: next((x for x in D if 'ladra' in x['assunto']), None) or next((x for x in D if 'falar-da-chuva' in x['assunto']), None)
 r = entrada.entrada(le=rouba, log=lambda t: None)
 caso('6 a nova que ROUBA a frase de uma ficha de hoje não entra', r['frases']['entram'] == 0 and 'era de' in str(estudo.folha()[0]['novo']['errou']), r)
-estudo.grava([]); arq = os.path.join(T, 'aula.json'); json.dump({'conversa': [horta]}, open(arq, 'w', encoding='utf-8')); _g, entrada.guarda_aula = entrada.guarda_aula, lambda n: '01-x'
+estudo.muda(lambda _: []); arq = os.path.join(T, 'aula.json'); json.dump({'conversa': [horta]}, open(arq, 'w', encoding='utf-8')); _g, entrada.guarda_aula = entrada.guarda_aula, lambda n: '01-x'
 r = estudo.entra({'id': 'a', 'area': 'stella', 'novo': {'tipo': 'aula', 'materia': 'x', 'nome': 'x', 'arquivo': arq, 'de': 'stella'}}); entrada.guarda_aula = _g; F = estudo.folha()
 caso('7 a aula que passou: as situações de conversa dela vão para a folha, para a bibliotecária (24/12)', r['estado'] == 'feito' and len(F) == 1 and F[0]['novo']['tipo'] == 'frase' and F[0]['novo']['de'] == 'stella' and F[0]['para'] == 'todos', (r, F))
 print('\n'.join(casos)); print('prova_frase: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

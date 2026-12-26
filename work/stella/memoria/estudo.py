@@ -37,16 +37,12 @@ def le():
     if outros:
         sys.path.insert(0, casa.escola()); import placar
         placar.anota('exercicio', 'argus', *outros)   # numa gravação só
-        grava(fila)
+        muda(lambda F: [x for x in F if isinstance(x, dict) and 'pergunta' in x])
     return fila
 
 
-def grava(fila):
-    import guarda; guarda.grava('stellaAprendizado', 'estudo', _arq(), fila)
-
-
 def muda(mudanca):
-    """muda a fila PELA VEZ (guarda.muda): mudanca(a fila de agora) → a nova, ou None — o que outro mexeu no meio fica"""
+    """O ÚNICO JEITO DE GRAVAR A FILA: PELA VEZ (guarda.muda) — mudanca(a fila de agora) → a nova, ou None. O que outro mexeu no meio fica"""
     import guarda; return guarda.muda('stellaAprendizado', 'estudo', _arq(), mudanca)
 
 
@@ -80,19 +76,23 @@ def mudou(assunto, nota=''):
     e os itens dele voltam à fila levando a nota do que mudou. Só esse assunto: o resto da memória não é tocado. A lição que o DONO
     ensinou não cai sozinha (ele manda): volta na lista 'do_dono' para ele decidir. → {'aposentadas', 'do_dono', 'voltam'}"""
     import aprende
-    a = _normal(assunto); L = aprende._le('licoes.jsonl'); fila = le(); sai, dono, voltam = [], [], []
+    a = _normal(assunto); sai, dono, voltam = [], [], []
     if not a: return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
-    for l in L:
-        if _normal(l.get('assunto')) != a or l.get('estado') not in ('aprovada', 'provada', 'pendente'): continue
-        if l.get('de') == 'dono': dono.append(l); continue
-        l['estado_antes'], l['estado'] = l['estado'], 'aposentada'
-        l['aposentada_em'], l['mudou'] = time.strftime('%Y-%m-%dT%H:%M:%S'), (nota or '')[:200]; sai.append(l)
-    for x in fila:
-        if _normal(x.get('assunto')) != a: continue
-        if nota: x['mudou'] = nota[:200]
-        if x['estado'] in ('feito', 'dono', 'folha'): x['estado'], x['tentativas'], x['onde_parou'] = 'fila', 0, None; x.pop('novo', None); voltam.append(x)   # o que esperava na folha era do assunto velho: sai
-    if sai: aprende._grava('licoes.jsonl', L)
-    if voltam or (nota and any(_normal(x.get('assunto')) == a for x in fila)): grava(fila)
+    def aposenta(L):
+        sai.clear(); dono.clear()
+        for l in L:
+            if _normal(l.get('assunto')) != a or l.get('estado') not in ('aprovada', 'provada', 'pendente'): continue
+            if l.get('de') == 'dono': dono.append(l); continue
+            l['estado_antes'], l['estado'] = l['estado'], 'aposentada'
+            l['aposentada_em'], l['mudou'] = time.strftime('%Y-%m-%dT%H:%M:%S'), (nota or '')[:200]; sai.append(l)
+        return L if sai else None
+    def volta(F):
+        dele = [x for x in F if _normal(x.get('assunto')) == a]; voltam.clear()
+        for x in dele:
+            if nota: x['mudou'] = nota[:200]
+            if x['estado'] in ('feito', 'dono', 'folha'): x['estado'], x['tentativas'], x['onde_parou'] = 'fila', 0, None; x.pop('novo', None); voltam.append(x)   # o que esperava na folha era do assunto velho: sai
+        return F if voltam or nota and dele else None
+    aprende._muda('licoes.jsonl', aposenta); muda(volta)
     return {'aposentadas': sai, 'do_dono': dono, 'voltam': voltam}
 
 
@@ -318,6 +318,7 @@ def leu(ids, serve=True, guarda=None):
     quem lê: bibliotecaria.lugar(item). → quantos marcou"""
     ids = set(ids); n = [0]
     def marca(F):
+        n[0] = 0
         for x in F:
             if x.get('id') in ids and x.get('estado') == 'folha' and x.get('novo'):
                 n[0] += 1
@@ -430,16 +431,17 @@ def entra(item, estado='provada'):
     if novo.get('tipo') == 'gaveta':    # a dúvida respondida: a aula ao intelecto (a frase É da certa e NÃO É das outras)
         n = aprende.ensina_gaveta(novo['jeito'], novo.get('certa'), list(novo.get('nao') or []), de=novo['de'])
         return {'estado': 'feito', 'onde_parou': '%s — %d aula(s) ao intelecto' % ('é "%s"' % novo['certa'] if novo.get('certa') else 'nenhuma delas', n)}
-    L = aprende._le('licoes.jsonl')
-    faz, velha, texto, porque = bibliotecaria.guarda_regra(L, item['area'], novo['texto'], novo.get('guarda'))
-    if faz != 'entra' and faz != 'troca': return {'estado': {'fica': 'recusada', 'dono': 'dono'}.get(faz, 'pulou'), 'onde_parou': porque}
-    fonte, mais = novo.get('fonte', ''), {}
-    if faz == 'troca':   # a nova entra no lugar da velha: o texto da velha segue na nova ('aprimora' — dá para desfazer) e a fonte nova vem primeiro
-        mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')
-        if estado == 'provada': L[:] = [l for l in L if l is not velha]
-    nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=list(novo.get('toca') or []), item=item['id'], estado=estado, **mais)
-    aprende._grava('licoes.jsonl', L)
-    return {'estado': 'feito', 'licao': nova['texto'], 'onde_parou': ('pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola') + ' · ' + porque}
+    r = {}
+    def guarda_(L):
+        faz, velha, texto, porque = bibliotecaria.guarda_regra(L, item['area'], novo['texto'], novo.get('guarda')); r.clear()
+        if faz != 'entra' and faz != 'troca': r.update(estado={'fica': 'recusada', 'dono': 'dono'}.get(faz, 'pulou'), onde_parou=porque); return None
+        fonte, mais = novo.get('fonte', ''), {}
+        if faz == 'troca':   # a nova entra no lugar da velha: o texto da velha segue na nova ('aprimora' — dá para desfazer) e a fonte nova vem primeiro
+            mais['aprimora'] = velha['texto']; fonte = fonte + ' | ' + velha.get('fonte', '')
+            if estado == 'provada': L[:] = [l for l in L if l is not velha]
+        nova = aprende.ensina(item['area'], texto, de=novo['de'], assunto=item.get('assunto', ''), fonte=fonte, L=L, toca=list(novo.get('toca') or []), item=item['id'], estado=estado, **mais)
+        r.update(estado='feito', licao=nova['texto'], onde_parou=('pendente: a área sem prova' if estado == 'pendente' else 'provada pela escola') + ' · ' + porque); return L
+    aprende._muda('licoes.jsonl', guarda_); return r
 
 
 def entra_frases(itens):
@@ -487,19 +489,21 @@ def junta_colhido(novos):
     """as situações colhidas → a memória (aprende.colhe) e o que ela não decide → o Estuda. → {'fichas', 'licoes', 'duvidas', 'estudo'}"""
     import aprende
     fica = [x for x in novos if not x.get('ao_dono') and x.get('categoria') != 'sem-etiqueta']
-    r = aprende.colhe(fica); fila = le(); n = 0
-    for d in r['duvidas']:
-        it = poe(fila, d['area'], 'O jeito "%s" serve a %d situações (%s): %s. Qual é a certa?' % (d['jeito'], len(d['fichas']), d['lingua'], ' · '.join(d['fichas'])[:400]),
-                 'medio', 3, 'colheita', tipo='frase')
-        if it: it.update(estado='duvida', jeito=d['jeito'], lingua=d['lingua'], fichas=d['fichas']); n += 1
-    for x in novos:
-        if x in fica: continue
-        it = poe(fila, x['area'], 'A situação colhida "%s" (%s, para %s) %s.' % (x.get('situacao') or x.get('assunto'), x.get('lingua'), x.get('para'),
-                 'foi marcada para o dono olhar' if x.get('ao_dono') else 'não tem etiqueta: a que categoria ela pertence?'), 'medio', 3, 'colheita',
-                 x.get('assunto') or '', tipo='frase')
-        if it: it.update(estado='dono' if x.get('ao_dono') else 'duvida', lingua=x.get('lingua'), para=x.get('para'), colhido=x.get('colhido')); n += 1
-    if n: grava(fila)
-    r['estudo'] = n; return r
+    r = aprende.colhe(fica); fora = [x for x in novos if x not in fica]; n = [0]
+    def poe_(fila):
+        n[0] = 0
+        for d in r['duvidas']:
+            it = poe(fila, d['area'], 'O jeito "%s" serve a %d situações (%s): %s. Qual é a certa?' % (d['jeito'], len(d['fichas']), d['lingua'], ' · '.join(d['fichas'])[:400]),
+                     'medio', 3, 'colheita', tipo='frase')
+            if it: it.update(estado='duvida', jeito=d['jeito'], lingua=d['lingua'], fichas=d['fichas']); n[0] += 1
+        for x in fora:
+            it = poe(fila, x['area'], 'A situação colhida "%s" (%s, para %s) %s.' % (x.get('situacao') or x.get('assunto'), x.get('lingua'), x.get('para'),
+                     'foi marcada para o dono olhar' if x.get('ao_dono') else 'não tem etiqueta: a que categoria ela pertence?'), 'medio', 3, 'colheita',
+                     x.get('assunto') or '', tipo='frase')
+            if it: it.update(estado='dono' if x.get('ao_dono') else 'duvida', lingua=x.get('lingua'), para=x.get('para'), colhido=x.get('colhido')); n[0] += 1
+        return fila if n[0] else None
+    if r['duvidas'] or fora: muda(poe_)
+    r['estudo'] = n[0]; return r
 
 
 def faz_frase(item, pensa=None):

@@ -31,6 +31,7 @@ class NuvemFalsa:   # como a de verdade: cada página guarda a HORA em que mudou
 
 N = NuvemFalsa(); guarda.NUVEM = N
 PC, NV = tempfile.mkdtemp(), tempfile.mkdtemp()
+def _grava(nome, linhas): guarda.grava('stellaAprendizado', nome[:-6], aprende.pasta(nome), linhas)   # o caderno inteiro de uma vez, como quem é o único a gravar um (a conversa, a escada): os cadernos do aprendizado só mudam pela vez (_muda)
 
 
 def corpo(cx):   # o corpo que está trabalhando agora (cada um com a sua cópia, como o PC e a máquina da nuvem)
@@ -53,7 +54,7 @@ open(os.path.join(VE, 'aprendizado', 'casos.jsonl'), 'w').write('{"robo": "argus
 N2 = NuvemFalsa(); guarda.NUVEM = N2; corpo(VE); aprende._le('casos.jsonl')
 caso('a primeira vez, o que estava no disco do PC sobe para a nuvem', N2.docs.get(('stellaAprendizado', 'casos')) == [{'robo': 'argus', 'pedido': 'caso antigo'}], N2.docs)
 # 4 · o que o dono apagou não volta
-aprende._grava('casos.jsonl', []); guarda._VISTO.clear()
+_grava('casos.jsonl', []); guarda._VISTO.clear()
 caso('o que foi apagado não volta da cópia velha', aprende._le('casos.jsonl') == [] and N2.docs[('stellaAprendizado', 'casos')] == [])
 # 6 · a nuvem RECUSA (403): o erro fica no registro e nada se perde (dono 07/12 11:23: "o cérebro não pode falhar calado")
 import io, json, urllib.error
@@ -62,7 +63,7 @@ class NuvemRecusa:
     def le(s, col, doc): raise s._nao()
     def grava(s, col, doc, linhas): raise s._nao()
 RE = tempfile.mkdtemp(); guarda.NUVEM = NuvemRecusa(); corpo(RE)
-aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'segredo da lição'}])
+_grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'segredo da lição'}])
 arq = os.path.join(RE, 'aprendizado', 'licoes.jsonl'); reg = os.path.join(RE, 'sala', 'vigia.log')
 txt = open(reg, encoding='utf-8').read() if os.path.exists(reg) else ''
 caso('a recusa ao mandar fica no registro, com a coleção, o documento e o motivo da nuvem',
@@ -75,7 +76,7 @@ caso('a recusa ao ler também fica no registro (e a Stella segue com a cópia)',
 # 7 · O CADERNO NÃO TEM TETO (dono 10/12): enche uma página, segue na próxima; nada cai, e só a página que mudou é mandada
 guarda.PAGINA = 2000; N3 = NuvemFalsa(); guarda.NUVEM = N3; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
 MUITAS = [{'robo': 'argus', 'licao': 'lição número %d, com acento e ção' % i} for i in range(5000)]
-corpo(A); aprende._grava('licoes.jsonl', MUITAS)
+corpo(A); _grava('licoes.jsonl', MUITAS)
 pags = sorted(d for (c, d) in N3.docs if d.startswith('licoes'))
 caso('5.000 lições (mais que o teto antigo de 1.500) ficam todas na nuvem, em páginas', len(pags) > 3 and sum(len(N3.docs[('stellaAprendizado', d)]) for d in pags) == 5000, len(pags))
 caso('nenhuma página passa do que um documento da nuvem aceita', all(guarda._tam(N3.docs[('stellaAprendizado', d)]) < guarda.PAGINA + 200 for d in pags))
@@ -83,16 +84,16 @@ corpo(B); caso('o outro corpo lê as 5.000, na mesma ordem', aprende._le('licoes
 antes = N3.escritas; aprende._soma('licoes.jsonl', {'robo': 'argus', 'licao': 'mais uma'})
 caso('uma lição nova manda só a última página (não o caderno inteiro)', N3.escritas - antes == 1, N3.escritas - antes)
 corpo(A); caso('e o primeiro corpo vê a lição nova no fim', aprende._le('licoes.jsonl') == MUITAS + [{'robo': 'argus', 'licao': 'mais uma'}])
-aprende._grava('licoes.jsonl', MUITAS[:3]); corpo(B)
+_grava('licoes.jsonl', MUITAS[:3]); corpo(B)
 caso('o caderno que encolheu não traz de volta as páginas velhas', aprende._le('licoes.jsonl') == MUITAS[:3])
-aprende._grava('licoes.jsonl', MUITAS[:3] + MUITAS[100:160]); corpo(A)
+_grava('licoes.jsonl', MUITAS[:3] + MUITAS[100:160]); corpo(A)
 caso('e volta a crescer por cima delas sem misturar', aprende._le('licoes.jsonl') == MUITAS[:3] + MUITAS[100:160])
-N3.fora = True; aprende._grava('licoes.jsonl', MUITAS); N3.fora = False; corpo(A); aprende._le('licoes.jsonl'); corpo(B)
+N3.fora = True; _grava('licoes.jsonl', MUITAS); N3.fora = False; corpo(A); aprende._le('licoes.jsonl'); corpo(B)
 caso('sem internet, o caderno grande fica por mandar e sobe inteiro depois', aprende._le('licoes.jsonl') == MUITAS)
 guarda.PAGINA = 400000
 # 8 · A CÓPIA ESTRAGADA (10/12: no PC, licoes.jsonl virou só zeros numa queda e o Argus do PC não pensava mais): não é cópia — a nuvem refaz
 N4 = NuvemFalsa(); guarda.NUVEM = N4; Z = tempfile.mkdtemp(); corpo(Z)
-aprende._grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'a lição boa'}]); arqz = os.path.join(Z, 'aprendizado', 'licoes.jsonl')
+_grava('licoes.jsonl', [{'robo': 'argus', 'licao': 'a lição boa'}]); arqz = os.path.join(Z, 'aprendizado', 'licoes.jsonl')
 open(arqz, 'wb').write(b'\x00' * 5005); guarda._VISTO.clear(); guarda._NA_NUVEM.clear()   # o corpo religou
 caso('a cópia de zeros não derruba a leitura: vale a nuvem', aprende._le('licoes.jsonl') == [{'robo': 'argus', 'licao': 'a lição boa'}])
 caso('e a cópia é refeita, inteira', 'a lição boa' in open(arqz, encoding='utf-8').read())
@@ -104,7 +105,7 @@ N4.fora = False
 # 9 · O CARIMBO (dono 12/12, a colheita valendo — parte 1, o peso): caderno que não mudou não é baixado de novo; mudou uma página,
 # só ela desce; o corpo que religa pergunta só as horas; e o sinal do caderno (versao) só muda quando o caderno muda
 guarda.PAGINA = 2000; guarda.FRESCO = 0; N5 = NuvemFalsa(); guarda.NUVEM = N5; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
-corpo(A); aprende._grava('licoes.jsonl', MUITAS); corpo(B); aprende._le('licoes.jsonl'); arqb = aprende.pasta('licoes.jsonl')
+corpo(A); _grava('licoes.jsonl', MUITAS); corpo(B); aprende._le('licoes.jsonl'); arqb = aprende.pasta('licoes.jsonl')
 v1 = guarda.versao('stellaAprendizado', 'licoes', arqb); antes = N5.lidas
 caso('o outro corpo lê de novo sem baixar nenhuma página (só as horas)', aprende._le('licoes.jsonl') == MUITAS and N5.lidas == antes, N5.lidas - antes)
 caso('e o sinal do caderno não muda', guarda.versao('stellaAprendizado', 'licoes', arqb) == v1)
@@ -113,7 +114,7 @@ caso('mudou a última página: só ela desce', aprende._le('licoes.jsonl') == MU
 caso('e o sinal do caderno muda', guarda.versao('stellaAprendizado', 'licoes', arqb) != v1)
 corpo(A); X = aprende._le('licoes.jsonl'); n = len(guarda._paginas_conta(X)[0]); i = 0
 while len(guarda._paginas_conta(X)[0]) == n: X = X + [{'robo': 'argus', 'licao': 'enchendo %d' % i}]; i += 1
-aprende._grava('licoes.jsonl', X); corpo(B)
+_grava('licoes.jsonl', X); corpo(B)
 caso('a página nova no fim (a de antes, cheia, não mudou) também desce', aprende._le('licoes.jsonl') == X)
 guarda._NA_NUVEM.clear(); guarda._VISTO.clear(); antes = N5.lidas
 caso('o corpo que religa não baixa o caderno inteiro: pergunta as horas e usa a cópia', aprende._le('licoes.jsonl') == X and N5.lidas == antes, N5.lidas - antes)
@@ -123,7 +124,7 @@ guarda.PAGINA = 400000; guarda.FRESCO = 3
 # 4b · DOIS GRAVANDO A MESMA MEMÓRIA, PELA VEZ (dono 18/12: "é só uma não brigar com a outra"; guarda.muda): quem muda diz a MUDANÇA; se outro
 # gravou no meio, lê de novo e refaz em cima do que está lá — nada some
 guarda.FRESCO = 0; N6 = NuvemFalsa(); guarda.NUVEM = N6; A, B = tempfile.mkdtemp(), tempfile.mkdtemp()
-corpo(A); aprende._grava('estudo.jsonl', [{'id': i, 'estado': 'fila'} for i in range(6)])
+corpo(A); _grava('estudo.jsonl', [{'id': i, 'estado': 'fila'} for i in range(6)])
 corpo(B); velha = aprende._le('estudo.jsonl')                                  # o corpo B leu a fila e segura (o Estuda no meio de um item)
 corpo(A); aprende._muda('estudo.jsonl', lambda F: [x for x in F if x['id'] not in (1, 2)])   # enquanto isso A tira dois itens (a limpeza)
 corpo(B); aprende._muda('estudo.jsonl', lambda F: [dict(x, estado='feito') if x['id'] == 4 else x for x in F])   # B devolve SÓ o item que estudou
@@ -139,17 +140,17 @@ caso('4b mudança que não muda nada (None) não grava', aprende._muda('estudo.j
 N6.fora = True; F8 = aprende._muda('estudo.jsonl', lambda F: F + [{'id': 10, 'estado': 'fila'}])
 caso('4b sem a nuvem a mudança fica na cópia, por mandar (como sempre)', F8[-1]['id'] == 10 and os.path.exists(aprende.pasta('estudo.jsonl') + '.por-mandar'))
 # 4c · A MEMÓRIA NÃO PERDE O QUE ENTROU (26/12: quatro fichas da Elia sumiram quando a ponte religou): a ficha mudada NO LUGAR chega à nuvem, e quem mexe numa ficha não desfaz o que a escola pôs no meio
-class NuvemComOutro(NuvemFalsa):   # outro corpo grava logo depois de este ler as horas, uma vez
-    outro = None
+class NuvemComOutro(NuvemFalsa):   # outro corpo grava logo depois de este ler as horas (deste caderno), uma vez
+    outro = quando = None
     def horas(s, col, docs):
         h = super().horas(col, docs)
-        if s.outro: f, s.outro = s.outro, None; f()
+        if s.outro and (not s.quando or s.quando in docs): f, s.outro = s.outro, None; f()
         return h
 
 
 N7 = NuvemComOutro(); guarda.NUVEM = N7; corpo(A := tempfile.mkdtemp()); da = ('stellaAprendizado', 'assuntos')
-aprende._grava('assuntos.jsonl', [{'assunto': 'entrega', 'oficio': 'todos', 'nomes': ['frete']}, {'assunto': 'troca', 'oficio': 'todos', 'nomes': []}])
-_F = aprende.fichas(); _F[0]['nomes'] = ['envio', 'frete']; aprende._grava('assuntos.jsonl', _F)
+_grava('assuntos.jsonl', [{'assunto': 'entrega', 'oficio': 'todos', 'nomes': ['frete']}, {'assunto': 'troca', 'oficio': 'todos', 'nomes': []}])
+_F = aprende.fichas(); _F[0]['nomes'] = ['envio', 'frete']; _grava('assuntos.jsonl', _F)
 caso('4c a ficha mudada no lugar chega à nuvem', json.dumps(N7.docs[da][0]['nomes']) == '["envio", "frete"]' and N7.escritas == 2, (N7.docs[da], N7.escritas))
 def _a_escola(): N7.grava(*da, json.loads(json.dumps(N7.docs[da])) + [{'assunto': 'natal (elia)', 'oficio': 'elia', 'nomes': ['feliz natal, elia']}])
 N7.outro = _a_escola; aprende.ficha('troca', endereco=('a loja', 'trocas'))
@@ -157,6 +158,13 @@ caso('4c a escola pôs uma ficha enquanto a ponte dava estante a outra: ficam as
 def _o_dono(): N7.grava(*da, [dict(f, nomes=['trocar']) if f['assunto'] == 'troca' else f for f in json.loads(json.dumps(N7.docs[da]))])
 N7.outro = _o_dono; _R = aprende.colhe([{'area': 'elia', 'lingua': 'pt', 'para': 'dono', 'situacao': 'pascoa', 'em_palavras': 'deseja feliz páscoa', 'colhido': {'jeitos': ['feliz páscoa, elia'], 'respostas': ['Feliz Páscoa, senhor.']}}])
 caso('4c e a colheita não desfaz o que ele ensinou no meio', _R['fichas'] == _R['licoes'] == 1 and N7.docs[da][1]['nomes'] == ['trocar'] and N7.docs[da][1].get('grupo') == 'trocas' and len(N7.docs[da]) == 4 and [f['assunto'] for f in aprende.fichas()] == [f['assunto'] for f in N7.docs[da]], N7.docs[da])
+_F4 = []   # e o mesmo com todos os que gravam um caderno (26/12: ninguém mais o grava inteiro por cima): o que ele ensina, o fato, a regra, a resposta pronta, a conta dos usos, o esquecer
+for _i, (_cad, _faz) in enumerate((('assuntos', lambda: aprende.ensina_gaveta('quero trocar', 'troca', de='dono')), ('assuntos', lambda: aprende.fato('prazo', '3 dias', 'entrega')), ('licoes', lambda: aprende.ensina('argus', 'a regra nova', de='dono')),
+        ('licoes', lambda: aprende.ensina_pronta('argus', 'tudo certo', 'Tudo certo, senhor.', de='dono')), ('licoes', lambda: (aprende._usou([{'robo': 'argus', 'texto': 'a regra nova', 'estado': 'aprovada'}]), aprende.guarda_usos())), ('licoes', lambda: aprende.comando('argus', 'Argus, esquece: a regra nova')))):
+    _d = ('stellaAprendizado', _cad); _l = {'assunto': 'no meio %d' % _i, 'oficio': 'elia', 'nomes': []} if _cad == 'assuntos' else {'robo': 'elia', 'texto': 'no meio %d' % _i, 'de': 'dono', 'estado': 'aprovada'}
+    N7.quando = _cad; N7.outro = lambda: N7.grava(*_d, json.loads(json.dumps(N7.docs[_d])) + [_l]); _faz(); _F4.append(N7.outro is None and _l in N7.docs[_d])
+N7.quando = None; caso('4c e com todos os que gravam: a linha que outro pôs no meio continua lá', all(_F4) and N7.docs[da][1]['nomes'] == ['quero trocar', 'trocar'] and N7.docs[da][0]['fatos']['prazo']['valor'] == '3 dias' and not any(x.get('texto') == 'a regra nova' for x in N7.docs[('stellaAprendizado', 'licoes')]), (_F4, N7.docs))
+aprende._muda('assuntos.jsonl', lambda F: [f for f in F if not f['assunto'].startswith(('no meio', 'tudo'))]); aprende._muda('licoes.jsonl', lambda X: [x for x in X if x.get('de') == 'colheita'])
 _T = aprende.tira_colhida([N7.docs[da][3]['assunto']]); caso('4c a ficha colhida que sai leva as respostas dela', _T['fichas'] == (4, 3) and _T['licoes'] == (1, 0) and len(N7.docs[da]) == 3, _T)
 guarda.FRESCO = 3
 # 5 · prova nunca escreve na nuvem de verdade

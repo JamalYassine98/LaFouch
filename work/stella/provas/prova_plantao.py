@@ -420,7 +420,7 @@ def passo(**k):   # o ciclo DE VERDADE, de noite, com o que o plantão passou; g
     VIU.update(dono=k['dono_ocupado'](), placa=k['placa_ocupada'](), passou=sorted(k))
     return ciclo.passo(NOITE, fazer=lambda it: FEZ.append(estudo.uso(it)) or {'estado': 'feito'}, forca=True, **k)
 def volta():
-    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.grava(F); FEZ.clear(); VIU.clear(); CONTOU.clear(); LOG = []
+    F = []; estudo.poe(F, 'argus', 'uma difícil', 'dificil'); estudo.muda(lambda _: F); FEZ.clear(); VIU.clear(); CONTOU.clear(); LOG = []
     t = PL.estudo_sozinho(LOG.append, passo, cada=0); t.join(30)
     return {'fez': list(FEZ), 'viu': dict(VIU), 'log': LOG, 'ciclo': json.load(open(os.path.join(PL.CX, 'ciclo.json'))), 'contou': list(CONTOU)}
 R = {}

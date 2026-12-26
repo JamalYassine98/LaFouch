@@ -62,10 +62,10 @@ caso('o dono chamou: o estudo para na hora e nada roda', not r['rodou'] and F[0]
 _livre[0] = False; _bolso = escada.bolso; _pagou = []; escada.bolso = lambda *a, **k: (_pagou.append(1), 'mes')[1]; _r = escada.pensa('{}', uso='estudo'); escada.bolso = _bolso; _livre[0] = True
 caso('na ESCADA o estudo paga só pelo plano: cheio, todo degrau é pulado e os créditos do mês nem são consultados (a reserva nunca)', _r['resposta'] is None and not _pagou and _r['caminho'] and all('o estudo só usa o plano da semana' in c for c in _r['caminho']), _r['caminho'])
 # estuda() inteiro: guarda a fila na nuvem a cada rodada e diz por que parou
-cotas.poe_plano('max', 12, 10); estudo.grava([]); F = estudo.le(); estudo.poe(F, 'argus', 'a', 'medio'); estudo.poe(F, 'titan', 'b', 'repetitivo'); estudo.grava(F)
+cotas.poe_plano('max', 12, 10); estudo.muda(lambda _: []); F = estudo.le(); estudo.poe(F, 'argus', 'a', 'medio'); estudo.poe(F, 'titan', 'b', 'repetitivo'); estudo.muda(lambda _: F)
 r = estudo.estuda(fazer, AMANHA + 86400)
 caso('estuda(): acaba a fila e guarda tudo na nuvem do cérebro', r['fim'] == 'a fila acabou' and all(x['estado'] == 'feito' for x in guarda.NUVEM.d[('stellaAprendizado', 'estudo')]), r['fim'])
-F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.grava(F); _livre[0] = False
+F = estudo.le(); estudo.poe(F, 'semp', 'c', 'dificil'); estudo.muda(lambda _: F); _livre[0] = False
 r = estudo.estuda(fazer, AMANHA + 86400); _livre[0] = True
 caso('não pode estudar (o plano cheio): para, guarda o item na fila e diz o porquê', r['fim'].startswith('o estudo não pode agora') and 'plano da semana' in r['fim'] and estudo.le()[-1]['estado'] == 'fila', r['fim'])
 cotas.poe_plano('max', 12, 10)
@@ -86,9 +86,9 @@ _FM = []; estudo.lista(_FM, [{'id': 'm1', 'robo': 'argus', 'pedido': 'Argus, res
                              {'id': 'm2', 'robo': 'argus', 'pedido': 'Argus, bom dia', 'resposta': 'Bom dia, senhor.'}])
 caso('o misto vai ao estudo (o que faltou), o caso sem veredito não', [x.get('de') for x in _FM] == ['caso:m1:misto'] and 'o que faltou' in _FM[0]['pergunta'])
 # P3 · estudar UM item: 3 respostas iguais, o trecho existe nas fontes, o exame da área não piora
-def faz_e_entra(it, pensa=None, exame=None, fontes_=None):   # o caminho inteiro da REGRA (19/12): o Estuda acha (fica na folha) e o entra a põe na memória — a PROVA antes de entrar é da escola (prova_entrada.py)
+def faz_e_entra(it, pensa=None, exame=None, fontes_=None, guarda=None):   # o caminho inteiro da REGRA (19/12): o Estuda acha (fica na folha) e o entra a põe na memória — a PROVA antes de entrar é da escola (prova_entrada.py)
     r = estudo.faz(it, pensa=pensa, fontes_=fontes_)
-    return estudo.entra(dict(it, novo=r['novo']), pensa=pensa) if r['estado'] == 'folha' else r
+    return estudo.entra(dict(it, novo=dict(r['novo'], guarda=guarda))) if r['estado'] == 'folha' else r   # guarda = o que o PROFESSOR decidiu ao ler a folha (19/12: ninguém junta sozinho)
 import aprende; aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_'), 'aprendizado')
 IT = {'id': 'argus-x', 'area': 'argus', 'pergunta': 'o dono apresentou a mãe: o que fazer?', 'dificuldade': 'dificil'}
 FON = lambda it: ['Ficha do Argus: quando o dono apresenta alguém da família, cumprimente com educação e calor; não peça tela nem dados.']
@@ -98,9 +98,9 @@ _r = estudo.faz(IT, pensa=lambda t: {'resposta': BOA}, fontes_=FON)
 caso('A FOLHA (19/12): a regra que o Estuda acha NÃO entra na memória — volta "folha" com o novo (regra, o carimbo stella, o texto, a fonte)', _r['estado'] == 'folha' and _r['novo']['tipo'] == 'regra' and _r['novo']['de'] == 'stella' and 'família' in _r['novo']['texto'] and _r['novo']['fonte'].startswith('quando o dono apresenta') and not aprende._le('licoes.jsonl'), _r)
 _FF = [dict(IT, prioridade=1, estado='fila', tentativas=0, assunto='a mãe')]; estudo.rodada(_FF, lambda it: estudo.faz(it, pensa=lambda t: {'resposta': BOA}, fontes_=FON), AMANHA)
 caso('A FOLHA: na fila o item fica em "folha" com o novo, a folha() o mostra e o Estuda não o pega de novo', _FF[0]['estado'] == 'folha' and estudo.folha(_FF) == _FF and estudo.escolhe(_FF) is None and not aprende._le('licoes.jsonl'), _FF)
-estudo.grava(_FF); _m = estudo.mudou('a mãe', 'mudou'); _FF = estudo.le()
+estudo.muda(lambda _: _FF); _m = estudo.mudou('a mãe', 'mudou'); _FF = estudo.le()
 caso('A FOLHA: o assunto mudou — o que esperava na folha volta à fila sem o novo', [x['id'] for x in _m['voltam']] == ['argus-x'] and _FF[0]['estado'] == 'fila' and 'novo' not in _FF[0] and not estudo.folha(_FF), _FF)
-estudo.grava([])
+estudo.muda(lambda _: [])
 r = faz_e_entra(IT, pensa=lambda t: {'resposta': BOA}, exame=lambda a: next(NOTAS), fontes_=FON)
 caso('a lição com fonte e 3 vezes igual: pelo entra, fica VALENDO (a prova antes de entrar é da escola: prova_entrada)', r['estado'] == 'feito' and any(l.get('estado') == 'provada' and 'família' in l['texto'] for l in aprende._le('licoes.jsonl')), r)
 caso('a lição guarda a FONTE (o trecho) e de qual item veio', any(l.get('fonte', '').startswith('quando o dono apresenta') and l.get('item') == 'argus-x' for l in aprende._le('licoes.jsonl')))
@@ -120,30 +120,30 @@ r = estudo.faz(dict(IT, id='argus-v'), pensa=lambda t: {'resposta': None, 'camin
 caso('o motor não respondeu (cota): o item VOLTA à fila (pulou), sem contar tentativa', r['estado'] == 'pulou')
 # (c) A LIÇÃO NOVA APRIMORA A VELHA · a do DONO manda · as ÁREAS não se misturam (08/12)
 aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende2_'), 'aprendizado')
-aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, responda com cortesia e diga o prazo de entrega.', 'de': 'stella', 'estado': 'provada', 'fonte': 'ficha da Lulinet'}])
+aprende._muda('licoes.jsonl', lambda _: [{'robo': 'lulinet', 'texto': 'Ao cliente, responda com cortesia e diga o prazo de entrega.', 'de': 'stella', 'estado': 'provada', 'fonte': 'ficha da Lulinet'}])
 FON2 = lambda it: ['Ficha da Lulinet: ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.']
 NOVA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e a transportadora.', 'trecho': 'diga o prazo de entrega e o nome da transportadora', 'certeza': 0.9}
 JUNTADA = {'licao': 'Ao cliente, responda com cortesia, diga o prazo de entrega e o nome da transportadora.'}
-RESP = iter([{'resposta': NOVA}] * 3 + [{'resposta': JUNTADA}])
-r = faz_e_entra({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2)
+RESP = iter([{'resposta': NOVA}] * 3)
+r = faz_e_entra({'id': 'lu-1', 'area': 'lulinet', 'pergunta': 'o que dizer da entrega?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=FON2, guarda={'regra': 3, 'texto': JUNTADA['licao']})
 L = aprende._le('licoes.jsonl')
-caso('a parecida da mesma área é APRIMORADA: a nova junta a velha + o novo e SUBSTITUI a velha (apagada: 19/12)', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and len(L) == 1, [(l['texto'][:40], l['estado']) for l in L])
-aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, diga o prazo de entrega só depois de conferir o estoque.', 'de': 'dono', 'estado': 'aprovada'}])
+caso('a parecida da mesma área é APRIMORADA: o professor escreve a regra única (a velha + o novo) e ela SUBSTITUI a velha (apagada: 19/12)', r['estado'] == 'feito' and any(l.get('aprimora', '').startswith('Ao cliente') and l['estado'] == 'provada' for l in L) and len(L) == 1, [(l['texto'][:40], l['estado']) for l in L])
+aprende._muda('licoes.jsonl', lambda _: [{'robo': 'lulinet', 'texto': 'Ao cliente, diga o prazo de entrega só depois de conferir o estoque.', 'de': 'dono', 'estado': 'aprovada'}])
 RESP = iter([{'resposta': dict(NOVA, licao='Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.', trecho='diga o prazo de entrega na hora')}] * 3)
-r = faz_e_entra({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'])
+r = faz_e_entra({'id': 'lu-2', 'area': 'lulinet', 'pergunta': 'quando dizer o prazo?'}, pensa=lambda t: next(RESP), exame=lambda a: 1.0, fontes_=lambda it: ['Ao cliente, diga o prazo de entrega na hora, sem conferir o estoque.'], guarda={'regra': 3, 'texto': 'Ao cliente, diga o prazo.'})
 caso('bate com uma lição do DONO: a dele manda — a da Stella não entra e o item vai para o dono', r['estado'] == 'dono' and len(aprende._le('licoes.jsonl')) == 1, r)
 F3 = [{'id': 'lu-3', 'area': 'lulinet', 'pergunta': 'x', 'dificuldade': 'medio', 'prioridade': 1, 'estado': 'fila', 'tentativas': 0}]
 estudo.rodada(F3, lambda i: {'estado': 'dono'}, AMANHA)
 caso('na fila, o item "dono" fica para ele decidir (não insiste)', F3[0]['estado'] == 'dono')
-aprende._grava('licoes.jsonl', [{'robo': 'lulinet', 'texto': 'Ao cliente, cortesia sempre.', 'de': 'stella', 'estado': 'provada'},
+aprende._muda('licoes.jsonl', lambda _: [{'robo': 'lulinet', 'texto': 'Ao cliente, cortesia sempre.', 'de': 'stella', 'estado': 'provada'},
                                 {'robo': 'argus', 'toca': ['titan'], 'texto': 'Preço diferente do aprovado na tela: avise o Titan.', 'de': 'stella', 'estado': 'provada'}])
 caso('AS ÁREAS NÃO SE MISTURAM: a lição do atendimento não aparece para o código do app', 'cortesia' not in aprende.licoes('app', 'o botão Salvar', quem='dono') and 'cortesia' in aprende.licoes('lulinet', 'cliente', quem='dono'))
 caso('a lição que TOCA outra área (o preço na tela: conferência E finanças) vale para as duas', 'Titan' in aprende.licoes('titan', 'preço', quem='dono') and 'Titan' in aprende.licoes('argus', 'preço', quem='dono'))
-aprende._grava('licoes.jsonl', [])
+aprende._muda('licoes.jsonl', lambda _: [])
 # 08/12 (achado do PC): as notas dos exercícios do Argus caíam na fila (os dois usavam estudo.jsonl na mesma pasta) e o ciclo
 # quebrava (KeyError 'area' em estudo.poe). A fila só aceita itens dela; as notas voltam ao placar deles, sem perder nenhuma.
 import json as _j
-estudo.grava([{'id': 'argus-1', 'area': 'argus', 'pergunta': 'p?', 'dificuldade': 'medio', 'prioridade': 3, 'estado': 'novo', 'de': ''},
+estudo.muda(lambda _: [{'id': 'argus-1', 'area': 'argus', 'pergunta': 'p?', 'dificuldade': 'medio', 'prioridade': 3, 'estado': 'novo', 'de': ''},
               {'em': '2026-12-08T03:00:00', 'exercicio': 'ex-1', 'habilidade': 'tela', 'acertou': True, 'achou': []}])
 F2 = estudo.le(); estudo.poe(F2, 'titan', 'nova?')
 EX = placar.linhas('exercicio')
@@ -158,16 +158,16 @@ aprende.PASTA = os.path.join(tempfile.mkdtemp(prefix='aprende_mudou_'), 'aprendi
 FM = []
 i1 = estudo.poe(FM, 'lulinet', 'como funciona a tela descubra seu formato?', 'medio', 2, assunto='descubra seu formato')
 i2 = estudo.poe(FM, 'lulinet', 'qual armação combina com rosto redondo?', 'medio', 2, assunto='formato de rosto')
-estudo.grava(FM)
+estudo.muda(lambda _: FM)
 def estuda_um(it, licao, trecho):
     return faz_e_entra(it, pensa=lambda t: (VISTO.append(t), {'resposta': {'licao': licao, 'trecho': trecho, 'certeza': 0.9}})[1], exame=lambda a: 1.0, fontes_=lambda x: [trecho])
 VISTO = []
 estuda_um(i1, 'No descubra seu formato o cliente responde três perguntas e vê as armações do rosto dele.', 'o cliente responde três perguntas')
 estuda_um(i2, 'Rosto redondo pede armação quadrada ou retangular, que alonga.', 'rosto redondo pede armação quadrada')
 for x in FM: x['estado'] = 'feito'
-estudo.grava(FM); guarda._VISTO.clear()
+estudo.muda(lambda _: FM); guarda._VISTO.clear()
 aprende.comando('argus', 'Argus, aprende: no descubra seu formato nunca peça foto do cliente')
-Ld = aprende._le('licoes.jsonl'); Ld[-1]['assunto'] = 'descubra seu formato'; aprende._grava('licoes.jsonl', Ld)
+Ld = aprende._le('licoes.jsonl'); Ld[-1]['assunto'] = 'descubra seu formato'; aprende._muda('licoes.jsonl', lambda _: Ld)
 caso('a lição estudada herda o assunto do item', sorted(l.get('assunto') for l in aprende._le('licoes.jsonl') if l.get('de') == 'stella') == ['descubra seu formato', 'formato de rosto'])
 caso('"o que mudou hoje?" continua conversa (não é a ordem)', aprende.comando('argus', 'Argus, o que mudou hoje?') is None and aprende.comando('argus', 'mudou algo hoje?') is None)
 r = aprende.comando('argus', 'Argus, mudou: o descubra seu formato virou o provador virtual')

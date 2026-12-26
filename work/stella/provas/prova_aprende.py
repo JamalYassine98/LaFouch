@@ -35,7 +35,7 @@ v(A.julga('Excelente mas você não apertou') == 'ruim', 'elogio com bronca = br
 # ESTUDO deixa pendente (área sem prova) e para o "guardo?" — e saiu de vez em 19/12 (ninguém aprova o que não viu).
 _vg = open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(A.__file__))), 'central', 'vigia.py'), encoding='utf-8').read()
 v(not hasattr(A, 'rascunha') and 'Argus, aprova' not in _vg and 'rascunha(' not in _vg and 'Anotei o meu erro' not in _vg, 'o Argus não rascunha lição do erro nem pede "Argus, aprova / Argus, recusa"')
-_pend = lambda t: A._grava('licoes.jsonl', A._le('licoes.jsonl') + [{'robo': 'argus', 'texto': t, 'de': 'stella', 'estado': 'pendente', 'em': '2026-12-18T10:00:00'}])
+_pend = lambda t: A._muda('licoes.jsonl', lambda _: A._le('licoes.jsonl') + [{'robo': 'argus', 'texto': t, 'de': 'stella', 'estado': 'pendente', 'em': '2026-12-18T10:00:00'}])
 _pend('Quando não achar o botão, diga o nome que eu vejo e pergunte.')
 v('Quando não achar' not in A.licoes('argus', 'botão câmbio', quem='dono'), 'a lição PENDENTE (a do estudo numa área sem prova) não vale nada ainda')
 v(not hasattr(A, 'decide') and not hasattr(A, 'DECIDE') and 'decide(' not in _vg.replace('escada.decide(', ''), 'o comando "aprova / recusa" saiu de vez (19/12): ninguém aprova o que não viu')
@@ -53,7 +53,7 @@ poe('lulinet', 'Sem o prazo confirmado, diga que vai confirmar e passe para o Wh
 poe('todos', 'Quem tem a face arredondada fica bem com armação quadrada ou retangular.', 'formato de rosto')
 poe('lulinet', 'Lição aposentada sobre o correio antigo.', 'entrega', 'aposentada')
 for i in range(40): poe('lulinet', 'Lição %d sobre a vitrine e as cores da coleção.' % i, 'vitrine')
-A._grava('licoes.jsonl', LL)
+A._muda('licoes.jsonl', lambda _: LL)
 v(A.do_assunto('quanto custa o frete para Assunção?') == ['entrega'], 'o cliente escreve "frete": a ficha acha o assunto "entrega" (sem IA)')
 r = A.licoes('lulinet', 'quanto custa o frete para Assunção?', quem='dono')
 v('passe para o WhatsApp' in r and 'vitrine' not in r, 'a lição do assunto vem mesmo sem palavra igual, e as 40 de outro assunto ficam de fora')
@@ -71,7 +71,7 @@ LL.append({'robo': 'lulinet', 'texto': 'O prazo de entrega é o do fato da loja.
            'perguntas': ['qual o prazo de entrega?', 'em quantos dias chega a entrega?'], 'resposta': 'Chega em {prazo de entrega}. Qualquer coisa, estou aqui.'})
 LL.append({'robo': 'todos', 'texto': 'Rosto redondo: armação quadrada.', 'de': 'stella', 'estado': 'provada', 'assunto': 'formato de rosto', 'em': '2026-12-10T08:00:00',
            'perguntas': ['qual armação combina com rosto redondo?'], 'resposta': 'Para rosto redondo, as armações quadradas ou retangulares alongam e ficam lindas.'})
-A._grava('licoes.jsonl', LL)
+A._muda('licoes.jsonl', lambda _: LL)
 p = A.pronta('lulinet', 'qual o prazo do frete?', quem='dono')
 v(p and p['resposta'] is None and p['falta'] == ['prazo de entrega'], 'a resposta pronta que aponta para um fato que a loja ainda NÃO SABE não é dada (diz o que falta)')
 A.comando('argus', 'fato: Prazo de Entrega = 3 dias úteis'); p = A.pronta('lulinet', 'qual o prazo do frete?', quem='dono')
@@ -85,9 +85,9 @@ v(A.comando('argus', 'Argus, é fato que 2 + 2 = 4?') is None, '"é fato que…"
 # o CONTADOR DE USO (dono 10/12 08:10) e os três cuidados: grava juntando · mostra uso, não qualidade · nunca apaga sozinho
 import guarda
 class Conta:
-    def __init__(s): s.n = 0; s._g = A._grava
-    def __call__(s, nome, linhas): s.n += nome == 'licoes.jsonl'; s._g(nome, linhas)
-A.guarda_usos(); C = Conta(); A._grava = C
+    def __init__(s): s.n = 0; s._g = A._muda
+    def __call__(s, nome, mudanca): s.n += nome == 'licoes.jsonl'; return s._g(nome, mudanca)
+A.guarda_usos(); C = Conta(); A._muda = C
 usos = lambda t: next((l.get('usos', 0) for l in A._le('licoes.jsonl') if t in l['texto']), None)
 u0 = usos('passe para o WhatsApp')
 for _ in range(5): A.para_o_cerebro('lulinet', 'quanto é o frete?', quem='dono')
@@ -98,18 +98,19 @@ v(C.n == 1 and usos('passe para o WhatsApp') == u0 + 5, 'ao juntar, UMA gravaç�
 v(usos('Lição 3 sobre a vitrine') == 0 and usos('nunca diga') == 0, 'lição que não tinha a ver com a pergunta não conta uso')
 A.JUNTA = 3; r0 = usos('Rosto redondo: armação quadrada')
 for _ in range(3): A.pronta('laulinet', 'qual armação combina com rosto redondo?', quem='dono')
-v(usos('Rosto redondo: armação quadrada') == r0 + 3, 'a resposta pronta dada conta uso, e ao chegar ao limite grava sozinha')
+v(C.n == 1 and A.usos_cheios() and usos('Rosto redondo: armação quadrada') == r0, 'a resposta pronta dada conta uso, e ao chegar ao limite NÃO grava no meio da conversa (26/12): só diz que é hora')
+A.guarda_usos(); v(usos('Rosto redondo: armação quadrada') == r0 + 3 and not A.usos_cheios(), 'quem atendeu leva a conta ao caderno depois de responder (ciclo.conversa_guardada)')
 A.JUNTA = 20
 LL = A._le('licoes.jsonl')
 for l in LL:
     if 'vitrine' in l['texto']: l['em'] = '2026-09-01T10:00:00'
     if 'nunca diga' in l['texto']: l['em'] = '2026-01-01T10:00:00'
-A._grava('licoes.jsonl', LL); antes = len(A._le('licoes.jsonl'))
+A._muda('licoes.jsonl', lambda _: LL); antes = len(A._le('licoes.jsonl'))
 P = A.paradas()
 v(len(P) == 40 and all('vitrine' in l['texto'] for l in P), 'paradas(): só as que a Stella estudou e ninguém usou em 60 dias (a do dono e as usadas ficam de fora)')
 r = A.comando('argus', 'Argus, lições paradas')
 v('40 lição' in r and 'Não tirei nenhuma' in r and len(A._le('licoes.jsonl')) == antes and 'vitrine' in A.licoes('lulinet', 'a vitrine e as cores', quem='dono'), '"lições paradas": ele lista e NÃO tira nem apaga nenhuma')
-A._grava = C._g
+A._muda = C._g
 # ENTENDER O JEITO DE ESCREVER (dono 10/12 09:02–09:05: o "tá"): abreviações e erro de digitação, sem IA — a lista é atalho, nunca porta
 sys.path.insert(0, os.path.join(R, 'cerebro')); import intelecto
 v(intelecto.palavras('qnto sai pra hj?') == intelecto.palavras('quanto sai para hoje?') and 'whatsapp' in intelecto.palavras('me chama no zap'), 'as abreviações de quem escreve rápido viram a palavra inteira (qnto, pra, hj, zap)')
@@ -201,6 +202,14 @@ F3 = [conv('Argus, onde fica a loja?', 'Fica na nuvem, na Sala do Argus, senhor.
 v(all('Guardo' not in f for f in F3) and not [l for l in A3._le('licoes.jsonl') if l.get('estado') == 'pendente'], 'o fato repetido não vira a pergunta "Guardo essa resposta?" nem lição pendente')
 n = len(pensou); v(conv('Sim', 'Sim o quê, senhor?')[1] == 'Groq' and len(pensou) == n + 1 and not hasattr(A3, 'APRENDE_EM'), 'um "sim" solto vai ao cérebro como qualquer frase (não há mais o "sim/não" ao "guardo?")')
 v(all(c.get('degrau') for c in A3.casos('argus')[-3:]), 'o caso guarda quem respondeu (Memória · Groq…)')
+# O ELOGIO ENSINA DEPOIS DA RESPOSTA (26/12: gravar os cadernos levava segundos na espera de um "obrigado"), e ao caso certo: o que era o último antes dele; a reclamação continua antes
+conv('Argus, qual a cor do botão salvar', 'Vinho, senhor.'); conv('Perfeito, muito bem', 'Às ordens, senhor.')
+for _ in range(60):
+    if A3.casos('argus')[-2].get('veredito'): break
+    time.sleep(0.1)
+v([c.get('veredito') for c in A3.casos('argus')[-2:]] == ['bom', None], 'o elogio vai ao caso de antes, com a resposta já dada, e não ao da própria frase')
+conv('Argus, qual a cor do botão voltar', 'Azul, senhor.'); conv('Errado, não é isso', 'Vou ver, senhor.')
+v([c.get('veredito') for c in A3.casos('argus')[-2:]] == ['ruim', None], 'a reclamação vale já, antes da resposta')
 # O PROFESSOR (dono 10/12 11:58): a sessão ensina pelo MESMO caminho do dono, marcada de='professor', com a fonte
 A3.ficha('apresentação', 'argus', nomes=['apresentar', 'apresento'])
 lp = A3.ensina('argus', 'Quando o dono apresenta alguém, é conversa: cumprimente a pessoa e diga quem você é em uma frase.', de='professor', assunto='apresentação', fonte='caso: "Quero lhe apresentar a minha mãe"')
@@ -315,7 +324,7 @@ _nm = [f['assunto'] for f in A.fichas() if f.get('situacao') in ('dono-diz-bom-d
 _bib.proximas = lambda frase, robo, quem='dono', n=14, da_conversa=True: list(_nm); _it.gaveta = lambda frase, c, **k: False; _it.hesitou = lambda: (0, 1)
 v(len(_nm) == 2 and A.lida('estou entre as duas', 'argus', quem='dono') is None and sorted(A.hesitou('argus') or []) == sorted(_nm), 'a memória sabe que FICHAS são as duas da dúvida e as entrega ao caso → o Estuda pergunta "é a X ou a Y?" (%s)' % A.hesitou('argus'))
 _viu = []; _it.gaveta = lambda frase, c, **k: (_viu.append(list(c)), None)[1]
-_Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._grava('assuntos.jsonl', _Fz); A.lida('o que ela lê', 'argus', quem='dono')
+_Fz = A.fichas(); next(f for f in _Fz if f['assunto'] == _nm[0])['em_palavras'] = 'o dono cumprimenta de manhã'; A._muda('assuntos.jsonl', lambda _: _Fz); A.lida('o que ela lê', 'argus', quem='dono')
 v(len(_viu[-1]) == 2 and _viu[-1][0][1] == 'o dono cumprimenta de manhã' and '·' not in _viu[-1][0][1] and _viu[-1][1][1] and _viu[-1][1][1] != 'o dono cumprimenta de manhã', 'cada candidata chega ao Intelecto como na ESCOLA: o nome e o ASSUNTO EM PALAVRAS; a ficha sem ele mostra os jeitos, como antes (%s)' % (_viu[-1],))
 _it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: (1,)
@@ -329,7 +338,7 @@ _it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: None
 v(A.lida('outra frase', 'argus', quem='dono') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
 _mm.vivo, _mm._entende, _bib.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
-A._grava('licoes.jsonl', _era[0]); A._grava('assuntos.jsonl', _era[1]); A._HESITOU.clear()
+A._muda('licoes.jsonl', lambda _: _era[0]); A._muda('assuntos.jsonl', lambda _: _era[1]); A._HESITOU.clear()
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')
 _p = A.pronta('argus', 'Bom dia Argus', quem='dono'); r = _p['resposta']; A.desaprende('argus', {'licao': A._chave_licao(_p['licao'])})
@@ -393,7 +402,7 @@ A.lida = _lida
 # A HERANÇA SÓ PELO QUE O INTELECTO LEU (a ponte F3, que herdava o trabalho aberto na dúvida, saiu em 15/12: dono 00:56 "tira essa ponte" — ela
 # prendia "espera eu voltar da janta" a uma conferência de ontem): o caso herdado (herdou) aprovado não vira jeito de dizer o trabalho
 A.lida = lambda t, robo, quem='dono': None
-_F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
+_F = A.fichas(); _F += [{'assunto': 'conferir-uma-tela-f3', 'oficio': 'todos', 'nomes': [], 'categoria': A.TRABALHO, 'fatos': {}}]; A._muda('assuntos.jsonl', lambda _: _F)
 _lig = _bib.ligado; _bib.ligado = lambda: True
 v(not hasattr(A, 'em_aberto'), 'a ponte F3 saiu: na dúvida do intelecto, nada é herdado sozinho (a dúvida vai à escada)')
 A.caso('argus', 'confere a tela de configurações', 'Início', 'Se for a Ajustes, posso conferi-la.', degrau='Groq', gaveta='conferir-uma-tela-f3', em=_em(20), quem='dono')
@@ -401,7 +410,7 @@ A.caso('argus', 'sim, é a tela de ajustes', 'Início', 'Encontrei 6 diferenças
 A.veredito('argus', 'muito bem')
 v('sim, é a tela de ajustes' not in (A._ficha(A.fichas(), 'conferir-uma-tela-f3') or {}).get('nomes', []), 'o "sim" herdado aprovado NÃO vira jeito de dizer o trabalho (F1 só na frase que o intelecto leu)')
 # F4 parte 1 (dono 14/12 11:04): a frase que o INTELECTO leu como continuação segue o ASSUNTO do caso anterior, qualquer que seja
-_F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._grava('assuntos.jsonl', _F)
+_F = A.fichas(); _F += [{'assunto': 'opinar-sobre-um-jogo-f4', 'oficio': 'todos', 'nomes': [], 'fatos': {}}]; A._muda('assuntos.jsonl', lambda _: _F)
 A.caso('argus', 'mi primo me dijo para descargar wow', 'Início', 'Si es otro wow, dígame cuál.', degrau='Haiku', gaveta='opinar-sobre-um-jogo-f4', em=_em(28), quem='dono')
 v((A.segue('argus', {'assunto': 'esclarecer-o-que-pedi', 'continua': True}, quem='dono') or {}).get('assunto') == 'opinar-sobre-um-jogo-f4', '"é o World of Warcraft" (continua) segue o assunto do WoW, não um trabalho')
 _t.sleep(0.05)   # os casos seguintes (com a hora de agora) vêm depois destes
@@ -411,7 +420,7 @@ _bib.ligado = _lig; A.lida = _lida
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
 _fm = next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))
 v(A.resolve_de(_fm) == ('sessao', None), 'a marca do professor chega à ficha: a sessão resolve (%s)' % _fm.get('resolve'))
-_F = A.fichas(); next(f for f in _F if f['assunto'].startswith('publicar-marca-p1'))['resolve'] = {'ferramenta': 'confere_tela', 'em': '2026-12-15', 'caso': 'x'}; A._grava('assuntos.jsonl', _F)
+_F = A.fichas(); next(f for f in _F if f['assunto'].startswith('publicar-marca-p1'))['resolve'] = {'ferramenta': 'confere_tela', 'em': '2026-12-15', 'caso': 'x'}; A._muda('assuntos.jsonl', lambda _: _F)
 A.colhe([{'area': 'argus', 'lingua': 'pt', 'situacao': 'publicar-marca-p1', 'categoria': 'trabalho', 'resolve': {'por': 'sessao', 'de': 'professor'}, 'colhido': {'jeitos': ['sobe pro teste marca'], 'respostas': []}}])
 v(A.resolve_de(next(f for f in A.fichas() if f['assunto'].startswith('publicar-marca-p1'))) == ('ferramenta', 'confere_tela'), 'o que o veredito do dono ensinou (o caso) não é trocado pela colheita')
 _rm = lambda *P: {'resolve': {'ferramenta': 'maos', 'passos': list(P)}}; _vai = _rm({'faz': 'vai', 'tela': '<frase>'}, {'faz': 'toca', 'texto': '<frase>'})
