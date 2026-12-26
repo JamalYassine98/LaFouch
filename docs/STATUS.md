@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Elia: a explicacao de cada versiculo de Romanos e a memoria sem perder ficha | work/stella/robos/elia/biblia/explica.txt, work/stella/memoria/aprende.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 26/12 12:50 — CLAUDINHO: a Elia: as situacoes que nunca passavam, a memoria sem perder ficha, a conversa no meio da aula, o esboco dos livros
 - 26/12 03:52 — CLAUDINHO: o Intelecto diz o que fazer na 1a leitura em todos os robos e so confirma o que esta na mesa; no PC desde 03:51 (e9766ff7d), circuito atualizado; falta o dono testar no celular dele
 - 25/12 05:58 — CLAUDINHO: a Elia: o esboco aprovado guardado, as 50 aulas da Biblia na folha da Stella, o plano, a primeira semana de aulas e o rascunho da ficha para o dono ler
 - 25/12 04:54 — CLAUDINHO: a Stella chama o dono no chat: o pedido e a pergunta dela levam o recado, o celular avisa e ela anota a resposta (PC 80cf15f92, nuvem de teste, app v793); falta ver no celular dele
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 25/12 02:43 — CLAUDINHO: o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono
 - 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
 - 25/12 01:26 — CLAUDINHO: aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)
-- 25/12 00:40 — CLAUDINHO: a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)
