@@ -254,7 +254,7 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         if d.get('de_novo') and len(C) > 1: del C[-2:]
         TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); ferramentas.saidas = (lambda *a, **k: ()) if d.get('ela_decide') else saidas_; o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
         try:
-            Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
+            Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = r if d.get('ela_decide') else Q[0] if Q[0] not in casa.SO_DO_DONO else r; o['para'] = [list(Q), list(intelecto.para_quem() or ())]; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
             if d.get('ela_decide'): fez, fala = _decide(q, fr, o)
             else: fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''; fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'
             o.update(fez=fez, com=o.get('com') or nome or por or '', fala=fala, penso=G.get('penso'), mesa_diz=G.get('a_mesa_diz'), lembrou=G.get('lembrou'), nao_saiu='' if fala else G.get('fala'), por_que=getattr(maior._MONTOU, 'diz', ''))
