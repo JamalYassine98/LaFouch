@@ -534,7 +534,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
         for j in x['jeitos']: de.setdefault((x['lingua'], norm(j)), set()).add(x['ficha'])
     usadas = {norm(p) for p in provas}; visto = set(); saida = []; falhas = 0
     while len(saida) < n and falhas < 5000:
-        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip(); k = (r['lingua'], norm(jeito)); robo = r['oficio'] if r['oficio'] in casa.ROBOS else casa.ROBOS[0]
+        r = R.choice(rows); jeito = R.choice(r['jeitos']).strip(); k = (r['lingua'], norm(jeito)); robo = casa.quem_le(r['oficio'])
         if len(jeito.split()) < 3 or (parte and k in fora) or (livro and norm(jeito) in norm(livro)): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12) · a frase do outro lado · a frase que está no livro nunca cai na prova
         mesa = [f for f in aprende.mesa(jeito, robo, quem, M, False) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
         if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]

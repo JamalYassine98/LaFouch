@@ -44,4 +44,7 @@ caso('6 a nova que ROUBA a frase de uma ficha de hoje não entra', r['frases']['
 estudo.muda(lambda _: []); arq = os.path.join(T, 'aula.json'); json.dump({'conversa': [horta]}, open(arq, 'w', encoding='utf-8')); _g, entrada.guarda_aula = entrada.guarda_aula, lambda n: '01-x'
 r = estudo.entra({'id': 'a', 'area': 'stella', 'novo': {'tipo': 'aula', 'materia': 'x', 'nome': 'x', 'arquivo': arq, 'de': 'stella'}}); entrada.guarda_aula = _g; F = estudo.folha()
 caso('7 a aula que passou: as situações de conversa dela vão para a folha, para a bibliotecária (24/12)', r['estado'] == 'feito' and len(F) == 1 and F[0]['novo']['tipo'] == 'frase' and F[0]['novo']['de'] == 'stella' and F[0]['para'] == 'todos', (r, F))
+estudo.muda(lambda _: []); dela = sit('nota-boa-dela', 'a nota boa que ela tirou', ['parabéns pela nota alta', 'tirou nota alta parabéns', 'nota alta merece parabéns', 'nota alta outra vez', 'essa nota alta alegrou'], ['Obrigada, senhor.', 'Estudei muito.', 'Fico contente.', 'Quero mais uma.'], oficio='stella', para='dono')
+estudo.poe_frases([dela]); estudo.leu([estudo.folha()[0]['id']]); leram = set(); r = entrada.entrada(le=lambda j, D, robo, quem: leram.add(robo) or le(j, D, robo, quem), log=lambda t: None)
+caso('8 a situação da própria Stella é ela quem lê (era o Argus, que não vê a ficha dela: nenhuma passava)', r['frases']['entram'] == 1 and leram == {'stella'}, (r, leram))
 print('\n'.join(casos)); print('prova_frase: %d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

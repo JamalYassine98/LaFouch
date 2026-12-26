@@ -133,7 +133,7 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
     """A PROVA DA FRASE (o desenho do dono, 19/12; feita 24/12): uma situação de conversa só entra se ela a RECONHECE. O ensaio aqui é o ÍNDICE da
     bibliotecária com as situações novas dentro (só nesta conta: nem a memória nem o índice de verdade são tocados).
       · A PROVA DO NOVO: GUARDADOS jeitos de cada uma ficam fora do ensaio; cada um é lido com a mesa que a conversa montaria, em ordem
-        sorteada — ela tem de escolher a situação nova na maioria.
+        sorteada — ela tem de escolher a situação nova na maioria. Quem lê é o dono da situação: a da própria Stella, ela (até 26/12 era o Argus, que não a vê: nenhuma das 112 passou).
       · A PROVA DE TUDO = só o que o novo toca: as VIZINHAS fichas de hoje mais perto de cada nova. Se a nova foi à mesa de uma frase da velha
         que ela acertava, e agora ela escolhe a nova, a nova VOLTA à folha com a frase que roubou.
     → {'entram': [os itens no lugar deles], 'voltam': {id: [{'caso', 'disse'}]}, 'perguntas': n}, ou None se mandaram parar. le = a prova troca."""
@@ -146,7 +146,7 @@ def prova_frases(linhas, le=_le_a_mesa, para=None, log=print):
         J = [j for j in map(aprende._jeito, x['colhido'].get('jeitos') or []) if j]; bons = [j for j in J if len(j.split()) >= 3]
         prova_ = bons[::max(1, len(bons) // GUARDADOS)][:GUARDADOS]; nome = aprende._nome_colhido(x); velha = M['chave'].get(chave(nome))
         f = {'assunto': nome, 'oficio': x['area'], 'nomes': sorted({*(velha or {}).get('nomes', ()), *(j for j in J if j not in prova_)}), **{c: x[c] for c in aprende.DA_COLHEITA if x.get(c)}}
-        novas[it['id']] = {'item': it, 'ficha': f, 'prova': prova_, 'robo': x['area'] if x['area'] in casa.ROBOS else casa.ROBOS[0], 'quem': 'cliente' if x.get('para') == 'cliente' else 'dono', 'errou': [], 'certas': 0}
+        novas[it['id']] = {'item': it, 'ficha': f, 'prova': prova_, 'robo': casa.quem_le(x['area']), 'quem': 'cliente' if x.get('para') == 'cliente' else 'dono', 'errou': [], 'certas': 0}
     lidas = {}   # língua → (o índice de hoje, o do ensaio, as novas nele)
     for lg in {v['ficha'].get('lingua') or 'pt' for v in novas.values()}:
         do_lg = [v for v in novas.values() if (v['ficha'].get('lingua') or 'pt') == lg]; H = L['gavetas'][lg]

@@ -165,6 +165,7 @@ def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
 STELLA = 'stella'   # ela mesma: o nome pelo qual o dono a chama na conversa (dono 20/12: "ela é literalmente um claude")
+def quem_le(oficio): return ROBOS[0] if oficio == TODOS else oficio   # quem lê a frase de uma situação deste ofício, na escola: o dono dela (a da Stella, ela); a de todos, o Argus
 def ficha(nome):
     """o arquivo da ficha de personalidade (um lugar só para quem a lê): a de um robô mora com ele (robos/<robô>/identidade); a da STELLA mora
     na casa (identidade/) — ela não é um robô: é dela que eles nascem (20/12)."""

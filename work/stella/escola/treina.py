@@ -486,7 +486,7 @@ def gerador(log=print, por_categoria=4, porta=8137):
         anota(sistema, 'bom dia', forma)   # a 1ª leitura esquenta
         reais = [(None, 'argus', 'Argus, toque em Ajustes', 'dono'), (None, 'lulinet', 'Boa tarde, eu quero óculos polarizado', 'cliente')]   # as duas frases da conversa de 15/12 (sem gabarito: só para o dono ler)
         for g, of, j, *q in [(g, of, j) for g, of, j in P] + reais:
-            x = tr[g][0] if g else {}; robo = casa.ROBOS[0] if of == casa.TODOS else of; quem = q[0] if q else ('cliente' if x.get('para') == 'cliente' else 'dono')
+            x = tr[g][0] if g else {}; robo = casa.quem_le(of); quem = q[0] if q else ('cliente' if x.get('para') == 'cliente' else 'dono')
             frase = j.replace('{robo}', robo.capitalize()).strip(' ,')
             f, seg, n, tm = anota(sistema, frase, forma, 600)
             linha = {'frase': frase, 'robo': robo, 'quem': quem, 'categoria': x.get('categoria'), 'situacao': x.get('situacao'), 'ficha': f, 's': seg, 'pedacos_escritos': n,
