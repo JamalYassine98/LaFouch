@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Elia: a conferencia da conversa com a memoria nova | work/stella/robos/elia |
+| CLAUDINHO | o Intelecto diz o que fazer na 1ª leitura, em todos os robôs | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/fonte/biblia.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola |
 
 ## Fila
 

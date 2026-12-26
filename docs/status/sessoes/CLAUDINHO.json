@@ -1,8 +1,15 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a Elia: a conferencia da conversa com a memoria nova",
+ "agora": "o Intelecto diz o que fazer na 1ª leitura, em todos os robôs",
  "arquivos": [
-  "work/stella/robos/elia"
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/cerebro/fonte/biblia.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/central/vigia.py",
+  "work/stella/robos/argus/motor/pede_stella.py",
+  "work/stella/escola"
  ],
  "ultimas": [
   {
