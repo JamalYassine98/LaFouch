@@ -733,14 +733,14 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if t_: mais.append(_fala_de(v, t_))
             if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
-    fio_, F_, mandou_, segue_ = '', (), None, None   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
+    fio_, F_, mandou_ = '', (), None   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
     if ch:
         try:
             for p_ in (casa.memoria(), casa.cerebro()):
                 if p_ not in sys.path: sys.path.insert(0, p_)
             import bibliotecaria; F_ = bibliotecaria.fio(eu, texto, aula)
             if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('você' if q_ == 'robô' else q_, t_) for q_, t_ in F_) + '.'
-            import intelecto; mandou_, segue_ = intelecto.mandou(texto), intelecto.anotou(texto).get('muda_o_trabalho'); a_ = intelecto.assunto(texto) if eu not in casa.SO_DO_DONO else None   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
+            import intelecto; mandou_ = intelecto.mandou(texto); a_ = intelecto.assunto(texto) if eu not in casa.SO_DO_DONO else None   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
             if a_: fio_ += ' O assunto (o Intelecto leu): "%s".' % a_[0]
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
         # TODA SUBIDA ENSINA (dono 20/12 "Sim"; 21/12 20:51 "a própria sessão da cabeça não ensina como fazer para ele aprender"): a cabeça faz e
@@ -763,7 +763,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             ([(ch['sessao'], vigia.pedido_do_olho(ch, texto, junto + fio_))] if ch else [])
     if pedir:
         try:
-            T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat', modelo=escada.modelo_sessao(texto, s)[0] if escada and s in trabalho.SO_DO_DONO else None, robo=eu, trabalho=mandou_, segue=segue_, fala=texto)} for s, t in pedir]   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
+            T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat', modelo=escada.modelo_sessao(texto, s)[0] if escada and s in trabalho.SO_DO_DONO else None, robo=eu, trabalho=mandou_, fala=texto)} for s, t in pedir]   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
             _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] in (trabalho.STELLA, *trabalho.SO_DO_DONO)), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
             if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))

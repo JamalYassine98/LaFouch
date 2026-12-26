@@ -131,23 +131,14 @@ def o_que(p): return 'a conversa com o senhor' if _de(p) in casa.SO_DO_DONO else
 
 
 def _reparte(grupo):
-    """em que vaga entra cada pedido que chegou → [(a chave do que já roda ali, ou None, [os pedidos])], na ordem: a 1ª livre de quem responde — a última, só quem veio conversar (trabalho=False). O que MUDA um
-    trabalho que está sendo feito (o Intelecto disse qual, na leitura: segue) vai à conversa dele, que o recebe no meio do caminho. O das sessões (status.py pede-pc) vai junto, na 1ª: o Argus o reparte
-    entre os olhos."""
+    """em que vaga entra cada pedido que chegou → [(a chave do que já roda ali, ou None, [os pedidos])], na ordem: a 1ª livre de quem responde — a última, só quem veio conversar (trabalho=False). O que
+    MUDA um trabalho que está sendo feito, quem o pegou passa à conversa dele (_ao_lado, acompanha). O das sessões (status.py pede-pc) vai junto, na 1ª: o Argus o reparte entre os olhos."""
     roda = {_lugar(e['p']): (k, e) for k, e in _nos_lugares()}; vao = {}
     livre = lambda l: l not in vao and (l not in roda or aberto_(roda[l][1]) and not _espera(roda[l][1]))
     for p in grupo:
-        L, g = _vagas(_de(p)), _grupo(p.get('segue'))
-        l = L[0] if not conversa(p) else _lugar(_RODANDO[g]['p']) if g else next((l for l in (L if p.get('trabalho') is False else L[:-1]) if livre(l)), L[0])
+        L = _vagas(_de(p)); l = L[0] if not conversa(p) else next((l for l in (L if p.get('trabalho') is False else L[:-1]) if livre(l)), L[0])
         vao.setdefault(l, []).append(dict(p, lugar=l))
     return [(roda[l][0] if l in roda else None, P) for l, P in vao.items()]
-
-
-def leitura():
-    """O QUE O INTELECTO ANOTA A MAIS enquanto há trabalho sendo feito (maior.gaveta: anota, como a biblia.leitura na aula da Elia): a fala muda ou corrige um deles? → o campo, ou (): nenhum trabalho agora"""
-    L = [p for _, e in _nos_lugares() for p in _espera(e) if p.get('trabalho')]
-    return (('muda_o_trabalho', ('nenhum',) + tuple(p['id'] for p in L), 'TRABALHOS SENDO FEITOS AGORA: %s. A fala manda mudar, corrigir ou completar um DESSES trabalhos? O nome dele. Pergunta como está, manda parar, '
-             'pede outra coisa ou só conversa: "nenhum"' % ' · '.join('%s = %s faz "%s"' % (p['id'], casa.o_a(_de(p)), o_que(p)) for p in L)),) if L else ()
 
 
 def _ao_lado(P):
@@ -157,8 +148,9 @@ def _ao_lado(P):
         for p in _espera(e) if _lugar(e['p']) != _lugar(P[0]) else ():
             if p.get('trabalho') is False: continue
             disse = '' if _de(p) in casa.SO_DO_DONO else ' '.join((_falas(_le_saida(e)) or [''])[-1].split())[-300:]
-            L.append('%s: "%s", desde %s; agora, %s%s' % (_de(p).capitalize(), o_que(p), time.strftime('%H:%M', time.localtime(e['t'])), passo(p['id'], p['papel']), '; a última coisa que disse: "%s"' % disse if disse else ''))
+            L.append('%s [%s]: "%s", desde %s; agora, %s%s' % (_de(p).capitalize(), p['id'], o_que(p), time.strftime('%H:%M', time.localtime(e['t'])), passo(p['id'], p['papel']), '; a última coisa que disse: "%s"' % disse if disse else ''))
     return ('CADA UM TEM A SUA VEZ: nesta mesma hora, em outra conversa desta mesma cabeça — %s. Aquilo é deles: não refaça, não mexa nos mesmos arquivos nem no corpo do celular; se o dono perguntar, conte em que ponto está. '
+            'Se o que ele disse agora MUDA, corrige ou completa um desses trabalhos, não faça nada com ele: a linha do pedido é só "PEDIDO <id>: É DE <o nome daquele trabalho, o que está entre colchetes>", e ele chega na hora a quem o está fazendo. '
             % ' · '.join(L) if L else '') + ('NESTA VEZ O DONO SÓ CONVERSA OU PERGUNTA: responda já, em poucas frases, com o que você sabe ou com uma consulta curta; não comece um trabalho que ele não mandou. '
             if all(p.get('trabalho') is False for p in P) else '')
 
@@ -254,7 +246,7 @@ LOCAIS = os.path.join(SESSOES, 'pedidos')
 def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None, **mais):
     """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo` = já escolhido por quem pede (o ouvido
     da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa. mais = o que diz a VAGA dele (_reparte): robo = quem responde ao dono · trabalho = o que o
-    Intelecto leu (intelecto.mandou): True = mandou fazer; False = só conversa ou pergunta; None = pediu para olhar, ou ele não leu · segue = o trabalho em curso que ela muda (leitura) · fala = as palavras do dono."""
+    Intelecto leu (intelecto.mandou): True = mandou fazer; False = só conversa ou pergunta; None = pediu para olhar, ou ele não leu · fala = as palavras do dono."""
     raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
     _g(raiz, 'fetch', '-q', 'origin', 'main')
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
@@ -629,6 +621,12 @@ def acompanha(chave):
     saida = _le_saida(e); por = resumos(_falas(saida))
     for x in e['P']:
         if x['id'] in e['feitos'] or x['id'] not in por: continue
+        dele = re.match(r'É DE\W+([a-z0-9-]+)', por[x['id']]['resumo'])
+        if dele:   # muda um trabalho que está sendo feito noutra vaga (_ao_lado): vai à conversa dele; se ele acabou agora mesmo, quem pegou faz
+            g = _grupo(dele.group(1)); la = _RODANDO.get(g)
+            if la and g != chave and aberto_(la) and entrega(g, [dict(x, lugar=_lugar(la['p']))]): e['feitos'].add(x['id'])
+            elif x['id'] not in e.setdefault('volta', set()): e['volta'].add(x['id']); _diz(e, 'PEDIDO %s: aquele trabalho já terminou. Faça você o que o dono pediu.' % x['id'])
+            continue
         d = _confere(e['pasta'], x, dict(por[x['id']], estado='pronto', fim=_agora()), saida, [y['id'] for y in e['P']])
         _conta(e['pasta'], [x], dict(e['info'], id=x['id']), '', {x['id']: d}); e['feitos'].add(x['id']); e['ultimo'] = time.time(); entregou = True
     ultima = {}

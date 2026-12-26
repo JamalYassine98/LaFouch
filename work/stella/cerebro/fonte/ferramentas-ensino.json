@@ -1,5 +1,5 @@
 {
- "_sobre": "O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: ferramenta nova, ela já vai se adaptando). A lista é a de ferramentas.py; aqui, por ferramenta: \"nao\" = o que ela NÃO faz (vai na linha que a Stella lê em toda conversa) · \"usa\" = falas que a pedem · \"nao_usa\" = falas parecidas que não, com o certo: \"falar\" (só responder), \"subir\" (nenhuma faz: quem pensa faz) ou o nome de outra · \"fez\" = como a Central conta · \"acao\" = o tipo dela: \"olha\" (consulta ou confere), \"mexe\" (toca, vai, começa, para) ou \"cria\" (faz, muda ou entrega uma coisa nova): pedido de criar não passa por uma que só olha ou mexe (ferramentas.conclui). A prova das ferramentas sai daqui (escola/entrada.py ferramentas); as falas da prova nunca vão ao livro. Ferramenta nova sem estes cinco não passa na prova do código (provas/prova_ferramentas.py).",
+ "_sobre": "O ENSINO DE CADA FERRAMENTA (dono 24/12 16:40: ferramenta nova, ela já vai se adaptando). A lista é a de ferramentas.py; aqui, por ferramenta: \"nao\" = o que ela NÃO faz (vai na linha que a Stella lê em toda conversa) · \"usa\" = falas que a pedem · \"nao_usa\" = falas parecidas que não, com o certo: \"falar\" (só responder), \"subir\" (nenhuma faz: quem pensa faz) ou o nome de outra · \"fez\" = como a Central conta · \"acao\" = o tipo dela: \"olha\" (consulta ou confere), \"mexe\" (toca, vai, começa), \"para\" (interrompe o que está sendo feito) ou \"cria\" (faz, muda ou entrega uma coisa nova): pedido de criar não passa por uma que só olha ou mexe (ferramentas.conclui). A prova das ferramentas sai daqui (escola/entrada.py ferramentas); as falas da prova nunca vão ao livro. Ferramenta nova sem estes cinco não passa na prova do código (provas/prova_ferramentas.py).",
  "onde_estou": {
   "fez": "Viu onde está",
   "acao": "olha",
@@ -315,7 +315,7 @@
  },
  "parar_estudos": {
   "fez": "Parou os estudos",
-  "acao": "mexe",
+  "acao": "para",
   "nao": "apaga o que foi estudado nem tira aula da escola",
   "usa": [
    "pode parar os estudos por enquanto",
@@ -343,7 +343,7 @@
  },
  "parar_trabalho": {
   "fez": "Parou o trabalho",
-  "acao": "mexe",
+  "acao": "para",
   "nao": "desfaz o que já foi feito nem cancela coisa da loja; parar SÓ os estudos é de parar_estudos",
   "usa": [
    "pare agora mesmo",
