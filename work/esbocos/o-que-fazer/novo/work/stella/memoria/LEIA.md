@@ -592,10 +592,14 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
 "Entendido": quem perguntava "que ferramenta falta?" era a MONTAGEM, já com uma frase bonita na mesa, e a Elia andava num caminho só dela, que dependia do nome da ficha.
 - **Uma leitura, duas respostas**: o que ele quis dizer e O QUE FAZER (situacao/06, capítulo 4), com três saídas: **uma ferramenta** de quem responde (a lista vem da Fonte e muda sozinha: `ferramentas.saidas`; a Elia tem as dela, a Bíblia
   e a aula aberta: `biblia.ferramentas`) · **conversar** (basta falar, e a memória tem as palavras) · **outra coisa** (nenhuma faz: sobe à cabeça, nunca "entendido"). As consequências são do código (`ferramentas.conclui`): ideia não roda
-  ferramenta; criar não é com ferramenta que só olha; pergunta que uma ficha já responde é conversa.
+  ferramenta; criar não é com ferramenta que só olha, nem mexer com a que só consulta ("Guarda sim" não é procurar na memória); pergunta que uma ficha já responde é conversa.
 - **Um lugar para cumprir** (`aprende.resolve_de`): a RECEITA que o dono aprovou vale sempre · a ferramenta dita vale, com ou sem ficha · a marca da ficha é só a dica, e vale sozinha quando ele não leu (a nuvem).
   A que FAZ roda antes de qualquer fala (`pede_stella._segue_a_memoria`); a da SESSÃO sobe à cabeça com o comando dela; a que só CONSULTA põe o que trouxe na mesa (`bibliotecaria.para_montar`), e a que nada trouxe sobe.
 - **A montagem só fala** (montar-frase/12): escreve a resposta com o que está na mesa, e a fala que promete não sai. Saíram a 2ª montagem, a pergunta "a fala resolve?" (a aula a-fala-resolve) e o caminho só da Elia.
+- **Só confirma o que está na mesa** (dono 26/12 02:05, "ISSO é grave": a memória disse "Correto, senhor…" a "ou seja, é assim?", sem ninguém ter visto; `montar-frase/12`, o capítulo com esse nome): ela copia o
+  pedaço da mesa que responde (`a_mesa_diz`) antes de decidir se serve; diz a mesma coisa → confirma; diz outra → corrige; não diz → sobe. O que a RECEITA leu também passa por aí: não responde a esta fala → sobe
+  (`pede_stella._monta_a_receita`), em vez de sair o número cru no lugar da resposta. A que fez alguma coisa conta o que fez, sempre.
+- **As mãos tiram a foto que a frase pede** (`ferramentas._maos`): iam à tela, e a foto ficava para a sessão.
 - **A língua**: cada palavra pesa pelo que a memória mostra (`intelecto.lingua`; eram duas listas à mão, e "algo" era só espanhol); a fala que não diz língua nenhuma ("ok", "Romanos 3:31") segue a última dele que disse. As fichas "X em
   português (espanhol)" e "X em espanhol (português)" tinham a mesma chave e viravam uma só: o endereço da ficha entra inteiro na chave (`intelecto.chave`).
 - **Medido no PC antes de entrar** (hoje × novo, o Intelecto de verdade): work/esbocos/o-que-fazer/LEIA.md. O que saiu está em work/obsoletos/o-que-fazer-26-12.
