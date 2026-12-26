@@ -198,15 +198,19 @@ elif args[:1] == ['caminho']:   # caminho DESDE N: falas de verdade dele ao Argu
         fr = d.get('frase') or ''
         if d.get('passo') == 'ler' and D <= d.get('em', '') < ATE and fr[:300] in DE and fr not in vis and len(fr.split()) > 2 and any(q == 'dono' for q, _ in d.get('fio') or ()): vis.add(fr); S.append(d)
     S = S[::max(1, len(S) // N)][-N:]; K = {}; os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(AQUI, 'nao-existe', 'x')   # a prova não entra no que ele pensou de verdade
+    G = {}; monta_ = maior._monta
+    def _ve(*a, **k): x = monta_(*a, **k); G.update(x[0], lembrou=list(a[9]) if len(a) > 9 else []); return x
+    maior._monta = _ve
     with aula_ao_vivo.a_vez(log=lambda t: None):
         for n, d in enumerate(S):
-            fr, r, fio = d['frase'], DE[d['frase'][:300]], tuple(tuple(x) for x in d['fio']); ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat()[:16]
+            G.clear(); fr, r, fio = d['frase'], DE[d['frase'][:300]], tuple(tuple(x) for x in d['fio']); ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat()[:16]
             b.fio = lambda *a, **k: fio; conversa._todas = lambda q: [x for x in T_.setdefault(q, TODAS(q)) if str(x.get('em')) < ate]; t = time.time()
             try:
                 Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); d_ = intelecto.decidiu(fr); e_ = intelecto.entendeu(fr); fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''
             except Exception as e: print('[%d] ERRO %s: %s' % (n + 1, type(e).__name__, e), flush=True); continue
             fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'; K[fez] = K.get(fez, 0) + 1
             print('\n[%d] %s %s | %s\n   entendeu: %s | disse %s | ficha %s\n   %s %s · %.1f s | %s%s' % (n + 1, d['em'][5:16], q, fr.replace('\n', ' ')[:420], e_, d_, x and (x.get('situacao') or x['assunto']), fez, nome or por or '', time.time() - t, fala.replace('\n', ' ')[:900], '' if fala else getattr(maior._MONTOU, 'diz', '')[:200]), flush=True)
+            print('VER ' + json.dumps({'n': n + 1, 'em': d['em'], 'robo': q, 'ele': fr, 'antes': list(fio[-1]) if fio else [], 'entendeu': e_, 'disse': d_, 'fez': fez, 'com': nome or por or '', 'fala': fala, 's': round(time.time() - t, 1), 'penso': G.get('penso'), 'lembrou': G.get('lembrou'), 'nao_saiu': '' if fala else G.get('fala')}, ensure_ascii=False), flush=True)
     print('TOTAL', K)
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')

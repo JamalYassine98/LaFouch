@@ -782,9 +782,8 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     if por == 'ferramenta' and not (lido and R.get(_chave(lido['assunto']))):   # nenhuma ficha da memória é a da frase, e nem precisa: a ferramenta que ele disse traz o que dizer
         m = _intelecto_monta(pergunta, lido, (), robo, quem=quem, aula=aula); texto = junta([m[0]], {'lingua': _lingua(pergunta)}, pergunta) if m else None
         return {'resposta': texto, 'licao': None, 'consultas': [nome]} if texto else None
-    if por == 'conversa' and quem == 'dono' and robo not in casa.SO_DO_DONO:   # ele leu, e é conversa: pensa e responde, com ou sem cartão (as peças, se houver, só dão o jeito)
-        S = [l['resposta'] for l, _ in R.get(_chave(lido['assunto']), ())] if lido else []; random.shuffle(S)
-        m = _intelecto_monta(pergunta, lido, [{'resposta': x} for x in S], robo, quem=quem, aula=aula)
+    if por == 'conversa' and quem == 'dono' and robo not in casa.SO_DO_DONO:   # ele leu, e é conversa: pensa e responde, o cartão só serviu para reconhecer
+        m = _intelecto_monta(pergunta, None, (), robo, quem=quem, aula=aula)
         if m is not None: texto = junta([m[0]], {'lingua': _lingua(pergunta)}, pergunta) if m else None; return {'resposta': texto, 'licao': None, 'consultas': None} if texto else None
     if not achados or robo in casa.SO_DO_DONO and not lido: return None   # a Elia nunca responde pelas palavras soltas (um dia difícil lido por palavra sai errado)
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"

@@ -363,7 +363,8 @@ def lembrancas(robo, frase, n=2):
     V = _VIVO.setdefault('lembrancas', {}); diz = lambda c: cl('%s. %s' % (' '.join(c['pedido'].split())[:400], ' '.join(c['resposta'].split())[:400])); novas = [c for c in C if (robo, c['em']) not in V]
     for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e
     s = np.stack([V[robo, c['em']] for c in C]) @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
-    return ['em %s/%s ela disse "%s", e você respondeu "%s"' % (C[i]['em'][8:10], C[i]['em'][5:7], ' '.join(C[i]['pedido'].split())[:300], ' '.join(C[i]['resposta'].split())[:400]) for i in np.argsort(-s)[:n] if s[i] > .5]
+    import livre; vida = ['no seu caderno: ' + x for x in livre.vida()] if robo == casa.STELLA else []
+    return vida + ['em %s/%s ela disse "%s", e você respondeu "%s"' % (C[i]['em'][8:10], C[i]['em'][5:7], ' '.join(C[i]['pedido'].split())[:300], ' '.join(C[i]['resposta'].split())[:400]) for i in np.argsort(-s)[:n] if s[i] > .5]
 
 
 def _plano_do_assunto(assunto):
