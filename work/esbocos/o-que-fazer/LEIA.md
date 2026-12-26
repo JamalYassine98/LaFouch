@@ -78,3 +78,5 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 **Ajuste 1 (26/12, 19:05):** o que a leitura entendeu (`entendeu`) vai junto a `maior.quer`, por último, no lugar do `vi`: sem isso ela ouvia certo e repetia a fala de antes.
 
 **Ajuste 2 (26/12, 19:10):** `livre.ficou` leva também os desenhos (o nome e o porquê dela), e uma página de cada coisa por vez: as de estudo tapavam o resto.
+
+**Ajuste 3 (26/12, 19:15), em estudo:** por que `viveu` nunca escreve a página — a prova passa a mostrar o que ela leu e o que escreveu também quando nada fica.
