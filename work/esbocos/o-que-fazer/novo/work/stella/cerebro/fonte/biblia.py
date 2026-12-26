@@ -457,14 +457,19 @@ def pergunta_no_ar(a): return bool(a and a.get('id') and not a.get('respondida')
 LEITURA = (('lingua_dos_versiculos', ('não falou disso', 'espanhol', 'português'),
             'em que língua ele quer a Bíblia (os versículos, a leitura, as aulas). "espanhol": pediu em espanhol, ou reclamou que veio em português · "português": pediu para voltar, ou reclamou que veio em espanhol · "não falou disso": o resto, também quando só fala nessa língua.'),
            ('passagem', None, 'o livro e o capítulo onde está a história, a cena ou a parábola de que ele fala, mesmo que ele não diga onde: Davi e Golias = "1 Samuel 17" · o dilúvio = "Gênesis 7" · a tempestade no mar = "Marcos 4". Vazio, se ele não fala de nenhuma.'))
-COMO_FOI = ('não respondeu', 'certa', 'só um pedaço', 'errada')
+A_RESPOSTA = ('aula-a-resposta-dele', 'aula-uma-ajuda')   # o que ele diz à pergunta da aula que está no ar
+COMO_FOI = {'certa': A_RESPOSTA[0], 'só um pedaço': A_RESPOSTA[0], 'errada': A_RESPOSTA[0], 'respondeu': A_RESPOSTA[0], 'pediu ajuda': A_RESPOSTA[1], 'não é resposta': None}   # o que ele anota → o que isso pede (ferramentas.conclui)
 
 
 def leitura(a=None):
-    """o que ele anota nesta leitura: o de sempre e, com a pergunta da aula no ar, COMO FOI A RESPOSTA dele — comparada com a da aula, que vai escrita ao lado (a que não tem resposta certa, não)"""
-    if not pergunta_no_ar(a) or not a.get('boa'): return LEITURA
-    return LEITURA + (('a_resposta_da_aula', COMO_FOI, 'compare o que ele disse com a resposta da pergunta da aula. A pergunta: "%s" A resposta certa: %s. "certa": ele disse isso, mesmo com outras palavras · "só um pedaço": falta uma parte do que '
-                       'ela diz · "errada": ele respondeu outra coisa, que não é isso · "não respondeu": o que ele disse não é uma resposta a essa pergunta (perguntou, contou, pediu).' % (a['pergunta'], ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))),),)
+    """o que ele anota nesta leitura: o de sempre e, com a pergunta da aula no ar, COMO FOI A RESPOSTA dele. Quem sabe se a resposta é a certa é ele, comparando com a da aula, que vai escrita ao lado; a
+    pergunta que não tem resposta certa ("que dom o senhor vê em si?") só quer saber se ele respondeu"""
+    if not pergunta_no_ar(a): return LEITURA
+    boa = a.get('boa') and ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))
+    diz = ('compare com a resposta certa: %s. "certa": ele disse isso, mesmo com outras palavras · "só um pedaço": disse uma parte · "errada": deu outra resposta a essa pergunta, mesmo de uma palavra só ("Quem veio?" — "o padeiro") · ' % boa
+           if boa else '"respondeu": disse o que pensa, ou o que vive, sobre isso (não há resposta errada) · ')
+    return LEITURA + (('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não é resposta')),
+                       'o que ele disse é a resposta dele à pergunta da aula? A pergunta: "%s" %s"pediu ajuda": não sabe, não entendeu a pergunta ou quer uma dica · "não é resposta": perguntou, pediu outra coisa, cumprimentou, agradeceu ou contou da vida dele.' % (a['pergunta'], diz)),)
 
 
 def mais_simples(a): x = a.get('ajuda') or ''; return x if '?' in x else (x + ' ' + a['pergunta']).strip()   # a pergunta de hoje de outro jeito: a ajuda da aula, com a pergunta, quando ela só diz onde olhar
@@ -660,7 +665,6 @@ FAZ = {
     'biblia-pedir-oracao': ('ORAR com ele agora: uma oração curta, quando ele pede ou aceita', _oracao)}
 
 
-A_RESPOSTA = ('aula-a-resposta-dele', 'aula-uma-ajuda')   # o que ele diz à pergunta da aula que está no ar
 def _a_resposta(c):
     """ele respondeu, com as palavras dele: quem as comparou com a da aula foi o Intelecto (leitura). A pergunta que não tem resposta certa ("que dom o senhor vê em si?"): quem pensa lê o que ele contou,
     com a aula na mesa (mostra), e o acolhe"""
