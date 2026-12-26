@@ -5,6 +5,8 @@ Ela usa o circuito de todos — a mesma leitura, a mesma montagem, a mesma cabe�
 
 - `identidade/PERSONALIDADE-ELIA.md` — a ficha: o jeito, as orações, o que ela diz sem motor. Na mesma pasta, o retrato e a cena dela lendo.
 - `biblia/` — o texto (a Bíblia Livre, e o que mudamos nele) e como o povo diz. Quem lê é a fonte dela, uma só: `cerebro/fonte/biblia.py` (o endereço, a busca, a mesa, a trava do versículo).
-- `aulas/<livro>.json` — as aulas do dono, só com os endereços; `para_o_app.py` junta o texto e grava o arquivo do app (`www/elia/`).
+- `aulas/<livro>.json` — as aulas do dono, a Bíblia inteira (66 livros, 2.156 aulas), só com os endereços; `para_o_app.py` junta o texto e grava o arquivo do app (`www/elia/`). Cada aula: `trecho` · `titulo` · `hoje` (o
+  versículo do dia) · `explica` (as partes) · `palavras` · `pergunta`, `boa` e `resposta` (como o dono pode acertar, e o que ela mostra) · `ajuda` · `liga` e `depois` (o versículo que acolhe) · `amanha` · `mais` (as dúvidas que
+  ela já espera) · `cuidado` (só para ela ler). A que não tem resposta certa não traz `boa` nem `resposta`.
 
 Quem a separa dos outros é a casa (`casa.SO_DO_DONO`): só responde ao dono, não tem mãos nem as ferramentas da loja, e o que ele lhe diz não vira aula, exemplo nem vai a outro robô.
