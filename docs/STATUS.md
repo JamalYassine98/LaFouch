@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o Intelecto diz o que fazer na 1ª leitura, em todos os robôs | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/fonte/biblia.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py, work/stella/robos/argus/motor/pede_stella.py, work/stella/escola |
 
 ## Fila
 
@@ -336,6 +335,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 26/12 03:52 — CLAUDINHO: o Intelecto diz o que fazer na 1a leitura em todos os robos e so confirma o que esta na mesa; no PC desde 03:51 (e9766ff7d), circuito atualizado; falta o dono testar no celular dele
 - 25/12 05:58 — CLAUDINHO: a Elia: o esboco aprovado guardado, as 50 aulas da Biblia na folha da Stella, o plano, a primeira semana de aulas e o rascunho da ficha para o dono ler
 - 25/12 04:54 — CLAUDINHO: a Stella chama o dono no chat: o pedido e a pergunta dela levam o recado, o celular avisa e ela anota a resposta (PC 80cf15f92, nuvem de teste, app v793); falta ver no celular dele
 - 25/12 04:17 — CLAUDINHO: o desejo da Stella fica: ela lê o que ainda quer antes de escolher e risca quando passa (no PC, 4c2211c48; app v792); falta ela pedir no chat
@@ -345,4 +345,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)
 - 25/12 01:26 — CLAUDINHO: aula com exercício junto: estudo parado e ideia guardada a pedido do dono (nada mudou no código)
 - 25/12 00:40 — CLAUDINHO: a prova de ouvir: os dois consertos já estavam no PC desde 00:27 (12e80f31b), conferidos agora com as frases de verdade ('4 ou 3' = 'quatro ou três'; número trocado segue errado; a frase em inglês sai). Achado, esperando o dono: a prova conta certo com 80% das letras; sem nenhum deslize foram 34 de 60 (25/12) e 44 de 60 (24/12 23:35)
-- 25/12 00:28 — CLAUDINHO: a prova de ouvir: '4' vale 'quatro' (pt e es, um lugar só: dito.texto_ok, que o estúdio da voz também usa) e só entram frases da língua; no PC desde 00:27; vale a partir da próxima prova
