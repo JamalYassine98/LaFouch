@@ -19,7 +19,7 @@
   var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
-  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= u.e.length + u.r.length); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
+  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= cdDaResposta(u)[0]); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
   function stCena(st) {
     var f = stFaz(st), c = f && ST_FAZ[f][0], r = ST_REAGE[c];
     if (!st.pc) return 'dormindo';
@@ -33,7 +33,7 @@
     if (!stFaz(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
     var fim = stSaiu(e), k = u.c ? 'ok' : 'mau';   // o quadro: a pergunta e o que ela fez; o que ela escreve mora no caderno (stella-caderno.js)
     if (cena === 'escutando' && !fim) return '<span class="stHolo"><small>' + esc(u.p) + '</small><span class="stOnda' + (stAnim() ? '' : ' para') + '">' + ST_ONDA + '</span></span>';   // a pergunta é um som: o painel mostra a onda, e o que ela ouviu aparece quando ela responde
-    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.f) + '</i>' +
+    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.de ? cdMarca(u).q.join(' ') : u.f) + '</i>' +
       (fim ? '<small class="' + k + '">' + (u.fez ? 'O que ela fez' : 'Ela respondeu') + '</small><i class="r ' + k + '">' + esc(u.fez || (u.c ? 'certo' : 'errou')) + (u.c ? ' ✓' : '') + '</i>' : '') + '</span>';
   }
   // o que ela faz e por quê, a conta sempre à vista (certas · erradas · quantas faltam, e as mesmas perguntas antes da aula) e o caderno dela
@@ -94,7 +94,7 @@
   // A prova que acabou, ou a seguinte que já começou, esperam a página da vez terminar (e.acabou, st.segue).
   // No tempo livre é a mesma caneta: a página que chega com a Central aberta (a escrita ou o desenho) é feita à vista, no tempo que ela levou (st.mao).
   var ST_LE = 700, ST_LETRA = 55, ST_FICA = 1100, ST_FICA_MAU = 1900, ST_FICA_REAGE = 3000;   // ms: a pergunta à vista antes de a caneta andar · cada letra · o acertou à vista · o errou com o certo à vista · a reação dela à vista
-  function stAlvo(u) { return u.pronta ? u.e.length + u.r.length + (u.c ? 0 : u.g.length) : 0; }   // quantas letras ela escreve nesta página
+  function stAlvo(u) { return u.pronta ? cdDaResposta(u)[1] : 0; }   // quantas letras ela escreve nesta página
   function stEscreve() {
     if (ST_VIVO.letra) return;
     ST_VIVO.letra = setInterval(function () {
@@ -142,7 +142,7 @@
     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
     if (!de) { de = { i: i, f: String(d.f || ''), de: String(d.de || ''), p: String(d.p || ''), e: '', r: '', g: '', fez: '', c: false, s: 0, pronta: false }; e.pags.push(de); e.q = e.pags[e.ix]; }
     de.faz = e.faz;   // o que ela faz NESTA pergunta (a aula que errou vira 'correcao' na resposta): a cena troca quando o quadro chega nela
-    if (d.fase === 'resposta') { de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
+    if (d.fase === 'resposta') { if (d.f) de.f = String(d.f); de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
     stEscreve(); stDesenha();
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto

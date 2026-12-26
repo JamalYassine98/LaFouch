@@ -2103,25 +2103,25 @@
   });
   // ===== A ELIA, A PROFESSORA DA BÍBLIA (aprovada 25/12/2026 05:11 · "pode implementar tudo" 14:53: work/esbocos/elia) — só do dono =====
   // Quatro telas da família da Stella: a PÁGINA dela (elia) · a AULA (elaula: Ler · Entender · Conversar) · as AULAS do livro (ellivro) · O MEU CADERNO (elcad).
-  // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
+  // Conversar é no chat único. As aulas vêm prontas em www/elia/<livro>.json, um arquivo por livro, e a lista dos 66 em livros.json (work/stella/robos/elia/para_o_app.py): o texto da Bíblia Livre, palavra por palavra,
   // com cada endereço conferido. Vai junto com o app: abre sem internet e com o PC desligado.
-  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele}], hora: a de chamar, biblia: 'es' quando ele pediu os versículos em espanhol} — guardado e na cópia de segurança.
-  var EL = { livro: null, erro: false, id: '', passo: 0, peca: 0, telas: [0], desde: '' };   // o livro e onde ele está na aula aberta (peca = a primeira à vista · telas = a primeira de cada tela · desde = a hora em que a abriu): só na memória
+  // O QUE É DELE mora em S.elia = {feitas: {a aula: quando}, caderno: [{a: a aula, em, r: a resposta, com as palavras dele, t: o trecho, p: a pergunta}], livro: o que ele está lendo, hora: a de chamar, biblia: 'es' ou 'pt', a língua dos versículos que ele pediu} — guardado e na cópia de segurança.
+  var EL = { livro: null, livros: null, erro: false, id: '', passo: 0, peca: 0, telas: [0], desde: '' };   // o livro e onde ele está na aula aberta (peca = a primeira à vista · telas = a primeira de cada tela · desde = a hora em que a abriu): só na memória
   var EL_TELA = { elia: elPagina, elaula: elAula, ellivro: elLista, elcad: elCaderno }, EL_PASSOS = ['Ler', 'Entender', 'Conversar'];
   var EL_ABERTO = '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5v13"/>';   // o livro aberto (as telas vazias dela)
   var EL_NOME = cdTopo('Elia', 'Eterno Legado de Inspiração e Amor', 'msSub stLema'), EL_RETRATO = '<div class="elCam"><img src="img/stella/elia-lendo.webp" alt="A Elia lendo a Bíblia"></div>';
   function elS() { return S.elia || (S.elia = { feitas: {}, caderno: [] }); }
   function elNaTela() { return !!EL_TELA[S.view]; }   // numa tela dela é com ela que se fala (chat-unico.js: chatPara e o que a caixa diz)
   function elBusca() {   // o livro, uma vez por abertura do app; se não veio, tenta de novo na próxima tela dela
-    if (EL.livro) return elMarca();
+    var qual = elS().livro || 'romanos', le = function (n) { return fetch('elia/' + n + '.json').then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); }); };
+    if (EL.livro && EL.qual === qual) return elMarca();
     EL.erro = false;
-    fetch('elia/romanos.json').then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (d) { EL.livro = d; elMarca(); }, function () { EL.erro = true; }).then(renderElia);
+    Promise.all([le(qual), EL.livros || le('livros')]).then(function (d) { EL.livro = d[0]; EL.livros = d[1]; EL.qual = qual; EL.id = ''; elS().caderno.forEach(function (x) { var a = !x.p && elDe(x.a); if (a) { x.t = a.trecho; x.p = a.pergunta; } }); elMarca(); }, function () { EL.erro = true; }).then(renderElia);
   }
   function elAulas() { return EL.livro.aulas; }
   // A BÍBLIA EM ESPANHOL (dono 25/12 20:10): ele pede a ela, na conversa, e ela troca (o PC manda `biblia` com a fala); as aulas continuam em português, os versículos mudam
   function elNaLingua(a) { return elS().biblia === 'es' && a.es || a; }   // de uma aula, o que é da Bíblia (hoje, versos, liga), na língua que ele escolheu
-  function elBiblia(l) { if (l === 'es') elS().biblia = l; else delete elS().biblia; saveSoon(); renderElia(); }
+  function elBiblia(l) { elS().biblia = l; saveSoon(); renderElia(); }
   function elDe(id) { return elAulas().filter(function (a) { return a.id === id; })[0]; }
   function elProxima() { return elAulas().filter(function (a) { return !elS().feitas[a.id]; })[0]; }   // a primeira que ele ainda não fez
   function elUltima() { var f = elS().feitas; return Object.keys(f).sort(function (a, b) { return f[a] < f[b] ? 1 : -1; })[0]; }   // a última que ele fez
@@ -2141,8 +2141,8 @@
   }
   function elPagina() {
     var a = elProxima(), u = elUltima(), v = a || elAulas()[elAulas().length - 1], hoje = u && cvDia(elS().feitas[u]) === cvDia();
-    return '<div class="elCb">' + EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Já fizemos todas as aulas prontas.' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p></div>' + elVers(elNaLingua(v).hoje) +
-      '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
+    return '<div class="elCb">' + EL_NOME + EL_RETRATO + '<p class="elOi">' + rbSauda() + ', senhor. ' + (!a ? 'Terminamos ' + esc(EL.livro.livro) + '. Que livro agora?' : hoje ? 'A próxima aula é sobre este.' : 'A aula de hoje é sobre este.') + '</p></div>' + elVers(elNaLingua(v).hoje) +
+      '<div class="elAc">' + (a ? '<button type="button" class="elB" data-act="elAbre" data-id="' + a.id + '">' + CV_ICO(CV_TOCA) + 'Começar a aula</button>' : '<button type="button" class="elB" data-act="elLivros">Escolher o livro</button>') + '<button type="button" class="elLk" data-act="elNvi" data-id="' + esc(v.hoje.r) + '">Ver na NVI ›</button></div>' +
       '<div class="elPe">' + elBt(EL.livro.livro, 'capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'view', 'ellivro', Math.round(elOnde() / EL.livro.capitulos * 100)) +
       elBt('Caderno', elS().caderno.length ? elS().caderno.length + (elS().caderno.length > 1 ? ' respostas' : ' resposta') : 'em branco', 'view', 'elcad') + elBt('Me chamar', elS().hora ? 'às ' + elS().hora.replace(/^0/, '') : 'escolha a hora', 'elHora') + '</div>';
   }
@@ -2157,16 +2157,19 @@
     k = JSON.stringify(v); if (k === E.foi) return;
     nvApi('PATCH', 'stellaHora/elia', vBody(v)).then(function () { E.foi = k; saveSoon(); }, function () { if (diz) lfToast('Salvo. O aviso é marcado quando houver internet', 'atencao'); });
   }
+  // O LIVRO: um número para cada capítulo, e mais nada. Dourado = já fez · com o anel = é aqui que ele está. Tocar num capítulo abre as aulas dele embaixo (uma só: vai direto para ela);
+  // tocar no nome do livro abre os 66, para escolher outro
+  function elNumero(a) { return +elCap(a).split(' ').pop(); }
+  function elDoCap(c) { return elAulas().filter(function (a) { return elNumero(a) === c; }); }
   function elLista() {
-    var f = elS().feitas;
-    return cdTopo(esc(EL.livro.livro), 'Capítulo ' + elOnde() + ' de ' + EL.livro.capitulos, 'msSub stLema') +
-      '<section class="nvLista">' + elAulas().map(function (a) { return elLinha(a.titulo, a.trecho + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section><p class="hint">' + esc(elNaLingua(EL.livro).credito) + '</p>';
+    var f = elS().feitas, T = elAulas(), p = elProxima(), aqui = p ? elNumero(p) : 0, q = T.filter(function (a) { return f[a.id]; }).length, h = '';
+    for (var c = 1; c <= EL.livro.capitulos; c++) h += '<button type="button" data-act="elCapitulo" data-id="' + c + '" aria-label="Capítulo ' + c + '"' + (c === aqui ? ' class="aqui" aria-current="true"' : elDoCap(c).every(function (a) { return f[a.id]; }) ? ' class="foi"' : '') + '>' + c + '</button>';
+    return cdTopo('<button type="button" class="elLv" data-act="elLivros">' + esc(EL.livro.livro) + '<i aria-hidden="true">⌄</i></button>', (q ? q + ' de ' : '') + T.length + (T.length > 1 ? ' aulas' : ' aula') + (q ? (q > 1 ? ' feitas' : ' feita') : ''), 'msSub stLema') + '<div class="elCs">' + h + '</div>';
   }
   function elCaderno() {   // a resposta mais nova em cima
     var N = elS().caderno.slice().reverse();
     return cdTopo('O meu caderno', 'O que eu já entendi, com as minhas palavras', 'msSub stLema') + (N.length ? '<section>' + N.map(function (x) {
-      var a = elDe(x.a);
-      return '<article class="elNt"><span class="elVr">' + fd(x.em) + (a ? ' · ' + esc(a.trecho) : '') + '</span>' + (a ? '<p>' + esc(a.pergunta) + '</p>' : '') + '<p class="eu">' + esc(x.r) + '</p></article>';
+      return '<article class="elNt"><span class="elVr">' + fd(x.em) + (x.t ? ' · ' + esc(x.t) : '') + '</span>' + (x.p ? '<p>' + esc(x.p) + '</p>' : '') + '<p class="eu">' + esc(x.r) + '</p></article>';
     }).join('') + '</section>' : lfVazioHtml(EL_ABERTO, 'Ainda em branco', 'As suas respostas das aulas ficam guardadas aqui.'));
   }
   // A AULA. Ler: o trecho inteiro, com os números (tocar num versículo pede a explicação dele) · Entender: o versículo de hoje e as partes, uma acesa de cada vez, no toque
@@ -2244,7 +2247,7 @@
   function elResposta(t) {
     var q = elNoAr(), na = S.view === 'elaula' && !!EL.livro, em = new Date().toISOString();
     if (!t || !q || !(na || cvDia(q.em) === cvDia())) return na ? elAberta() : null;
-    elS().caderno.push({ a: q.el.id, em: em, r: t }); elS().feitas[q.el.id] = em; saveSoon(); renderElia(); elMarca();
+    elS().caderno.push({ a: q.el.id, em: em, r: t, t: q.el.trecho, p: (EL.livro && elDe(q.el.id) || {}).pergunta }); elS().feitas[q.el.id] = em; saveSoon(); renderElia(); elMarca();
     return q.el;
   }
   // NÃO FOI RESPOSTA ("não entendi", outra pergunta): quem sabe é ela, e a fala dela volta com a aula (el). O que tinha entrado sai do caderno, a aula volta a como estava
@@ -2267,6 +2270,31 @@
           (PUSH.tok ? '' : ' Neste aparelho os avisos estão desligados: ela chama no celular que recebe os avisos dos pedidos.') + '</p><button type="button" class="go">Salvar</button>' + (antes ? '<button type="button" class="elLk">Não me chamar mais</button>' : '') + '</div>';
         c.querySelector('.go').onclick = function () { if ($('elHr').value) poe($('elHr').value); };
         if (antes) c.querySelector('.elLk').onclick = function () { poe(''); };
+      } });
+    };
+    ACT.elCapitulo = function (c) {
+      var L = elDoCap(+c), f = elS().feitas;
+      if (L.length === 1) return ACT.elAbre(L[0].id);
+      lfJanela({ titulo: EL.livro.livro + ' ' + c, monta: function (cx, j) {
+        cx.innerHTML = '<section class="nvLista">' + L.map(function (a) { return elLinha(a.titulo, 'versículos ' + a.trecho.split(':')[1].replace('-', ' a ') + (f[a.id] ? ' · feita em ' + fd(f[a.id]) : ''), 'elAbre', a.id); }).join('') + '</section>';
+        cx.addEventListener('click', function (e) { if (e.target.closest('.nvL')) j.fecha(true); });
+      } });
+    };
+    ACT.elLivros = function () {
+      lfJanela({ titulo: 'Escolha o livro', monta: function (cx, j) {
+        var meio = EL.livros.map(function (x) { return x[0]; }).indexOf('mateus'), lado = +(EL.livros.map(function (x) { return x[0]; }).indexOf(EL.qual) >= meio), f = Object.keys(elS().feitas);
+        var poe = function () {
+          var L = EL.livros.filter(function (x, i) { return +(i >= meio) === lado; });   // na ordem do índice de uma Bíblia: de cima para baixo, em três colunas
+          cx.innerHTML = '<div class="lfAbas n2 elAb" role="tablist">' + ['Antigo Testamento', 'Novo Testamento'].map(function (t, i) { return '<button type="button" role="tab" data-lado="' + i + '" aria-selected="' + (i === lado) + '"' + (i === lado ? ' class="on"' : '') + '>' + t + '</button>'; }).join('') + '</div><div class="elLs" style="grid-template-rows:repeat(' + Math.ceil(L.length / 3) + ',44px)">' +
+            L.map(function (x) {   // [o arquivo, o nome, os capítulos, as aulas, a sigla dos nomes das aulas]
+              var q = f.filter(function (id) { return id.split('-')[0] === x[4]; }).length;
+              return '<button type="button" data-livro="' + x[0] + '"' + (x[0] === EL.qual ? ' class="aqui" aria-current="true"' : q >= x[3] ? ' class="foi"' : '') + '>' + esc(x[1]) + '</button>';
+            }).join('') + '</div><p class="hint">' + esc(elNaLingua(EL.livro).credito) + '</p>';
+        };
+        poe(); cx.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          if (b.dataset.lado) { lado = +b.dataset.lado; poe(); } else { j.fecha(true); elS().livro = b.dataset.livro; saveSoon(); elBusca(); }
+        });
       } });
     };
     ACT.elAbre = function (id) { EL.id = id; EL.passo = EL.peca = 0; EL.desde = new Date().toISOString(); setView('elaula'); };
@@ -2297,7 +2325,7 @@
   var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
-  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= u.e.length + u.r.length); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
+  function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= cdDaResposta(u)[0]); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
   function stCena(st) {
     var f = stFaz(st), c = f && ST_FAZ[f][0], r = ST_REAGE[c];
     if (!st.pc) return 'dormindo';
@@ -2311,7 +2339,7 @@
     if (!stFaz(st) || !u) return '<span class="stHolo lema"><i>Señor, Tú Eres La Luz.</i><i>Amén.</i></span>';
     var fim = stSaiu(e), k = u.c ? 'ok' : 'mau';   // o quadro: a pergunta e o que ela fez; o que ela escreve mora no caderno (stella-caderno.js)
     if (cena === 'escutando' && !fim) return '<span class="stHolo"><small>' + esc(u.p) + '</small><span class="stOnda' + (stAnim() ? '' : ' para') + '">' + ST_ONDA + '</span></span>';   // a pergunta é um som: o painel mostra a onda, e o que ela ouviu aparece quando ela responde
-    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.f) + '</i>' +
+    return '<span class="stHolo' + (u.f.length > 60 ? ' cheio' : '') + '"><small>' + (u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : esc(u.p || cdNome(e.nome || e.aula))) + '</small><i>' + esc(u.de ? cdMarca(u).q.join(' ') : u.f) + '</i>' +
       (fim ? '<small class="' + k + '">' + (u.fez ? 'O que ela fez' : 'Ela respondeu') + '</small><i class="r ' + k + '">' + esc(u.fez || (u.c ? 'certo' : 'errou')) + (u.c ? ' ✓' : '') + '</i>' : '') + '</span>';
   }
   // o que ela faz e por quê, a conta sempre à vista (certas · erradas · quantas faltam, e as mesmas perguntas antes da aula) e o caderno dela
@@ -2372,7 +2400,7 @@
   // A prova que acabou, ou a seguinte que já começou, esperam a página da vez terminar (e.acabou, st.segue).
   // No tempo livre é a mesma caneta: a página que chega com a Central aberta (a escrita ou o desenho) é feita à vista, no tempo que ela levou (st.mao).
   var ST_LE = 700, ST_LETRA = 55, ST_FICA = 1100, ST_FICA_MAU = 1900, ST_FICA_REAGE = 3000;   // ms: a pergunta à vista antes de a caneta andar · cada letra · o acertou à vista · o errou com o certo à vista · a reação dela à vista
-  function stAlvo(u) { return u.pronta ? u.e.length + u.r.length + (u.c ? 0 : u.g.length) : 0; }   // quantas letras ela escreve nesta página
+  function stAlvo(u) { return u.pronta ? cdDaResposta(u)[1] : 0; }   // quantas letras ela escreve nesta página
   function stEscreve() {
     if (ST_VIVO.letra) return;
     ST_VIVO.letra = setInterval(function () {
@@ -2420,7 +2448,7 @@
     var de = e.pags.filter(function (x) { return x.i === i; })[0];   // a página deste passo
     if (!de) { de = { i: i, f: String(d.f || ''), de: String(d.de || ''), p: String(d.p || ''), e: '', r: '', g: '', fez: '', c: false, s: 0, pronta: false }; e.pags.push(de); e.q = e.pags[e.ix]; }
     de.faz = e.faz;   // o que ela faz NESTA pergunta (a aula que errou vira 'correcao' na resposta): a cena troca quando o quadro chega nela
-    if (d.fase === 'resposta') { de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
+    if (d.fase === 'resposta') { if (d.f) de.f = String(d.f); de.e = String(d.e || ''); de.r = String(d.r || ''); de.fez = String(d.fez || ''); de.g = String(d.g || ''); de.c = !!d.c; de.s = +d.s || 0; de.pronta = true; }
     stEscreve(); stDesenha();
   }
   function stLista(b) { return Array.isArray(b) ? b.filter(Boolean) : b && typeof b === 'object' ? Object.keys(b).map(function (k) { return b[k]; }) : []; }   // a nuvem devolve a lista com buraco como objeto
@@ -2529,15 +2557,28 @@
   // A PERGUNTA ARRUMADA (dono 24/12 19:14: "Algumas perguntas podiam ficar melhores espaçadas"): cada linha do exercício na sua linha, as opções uma embaixo da
   // outra (na página pequena da Central não cabem: seguem lado a lado), e uma linha em branco entre o que se pede, a frase, as opções e a resposta (--v). A página comprida ganha linha mais fina, depois perde as
   // brancas e só então a letra desce (cdPronto)
-  function cdLinhas(q) {
-    var op = /^(\[\d\]|\d\)) /; q = stLista(q);
-    return q.length ? '<p class="cdQ">' + q.map(function (l, i) { return '<span' + (op.test(l) ? ' class="op' + (i && !op.test(q[i - 1]) ? ' cdV' : '') + '"' : '') + '>' + esc(l) + '</span>'; }).join(' ') + '</p>' : '';
+  // ELA MARCA COM UM CÍRCULO (dono 26/12 03:15: "em vez dela escrever a opção ela marca com um circulo"): a resposta que é o número de uma opção da página não se escreve; a opção ganha o
+  // círculo dela, feito à vista como um traço do desenho (CD_TRACO), e, se errou, a certa ganha o da correção. As opções vêm depois do que ela pensou, onde ela responde
+  var CD_OP = /^(\[(\d+)\]|(\d+)\)) /;
+  function cdMarca(u) {   // a página de uma prova → {q: a pergunta, op: as opções, r e g: [a opção marcada ou 0, o que se escreve]} da resposta dela e da certa
+    var L = String(u.f || '').split(u.de ? / · (?=\d+\) )/ : ' · '), k = 0; while (k < L.length && !CD_OP.test(L[k])) k++;
+    var N = L.slice(k).map(function (l) { var m = CD_OP.exec(l); return m ? m[2] || m[3] : ''; }), le = function (t) { var m = /^(\d+)( · |$)/.exec(t = t || ''); return m && N.indexOf(m[1]) >= 0 ? [m[1], t.slice(m[0].length)] : [0, t]; };
+    return { q: L.slice(0, k), op: L.slice(k), r: le(u.r), g: le(u.pronta !== false && !u.c ? u.g : '') };
+  }
+  function cdAnda(m) { return (m[0] ? CD_TRACO : 0) + m[1].length; }   // quanto a mão anda para dar uma resposta: o círculo e as letras
+  function cdLinhas(q, marcas) {   // marcas = {o número da opção: [quanto do círculo já está feito, de quem é]}
+    q = stLista(q);
+    return q.length ? '<p class="cdQ' + (marcas ? ' cdOp' : '') + '">' + q.map(function (l) {
+      var m = CD_OP.exec(l), c = m && marcas && marcas[m[2] || m[3]];
+      return m ? '<span class="op"><b>' + (m[2] || m[3]) + ')' + (c && c[0] ? '<svg class="cdMa ' + c[1] + '" viewBox="0 0 44 32" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - c[0]) + '" d="M29 4C17 0 3 5 2 16c-1 10 11 15 23 13 12-1 18-7 17-15C41 6 31 2 18 5"/></svg>' : '') + '</b>' + esc(l.slice(m[0].length)) + '</span>' : '<span>' + esc(l) + '</span>';
+    }).join(' ') + '</p>' : '';
   }
   function cdFolha(d, n) {
     if (n === undefined) n = Infinity;
-    var a = (d.lapis || '').length, b = a + (d.tinta || '').length, fim = n >= b;
-    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + cdTexto('cdLp', d.lapis, n, 0) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, a) +
-      (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b) + '</div></div>';
+    var a = (d.lapis || '').length, r = a + (d.marca ? CD_TRACO : 0), b = r + (d.tinta || '').length, fim = n >= b, feito = function (de) { return Math.max(0, Math.min(1, (n - de) / CD_TRACO)); }, M = {};
+    if (d.marca) M[d.marca] = [feito(a), d.mau && fim ? 'x' : '']; if (d.certa) M[d.certa] = [feito(b), 'ok'];
+    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
+      (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
   }
   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
   // parte por parte, o vaivém do lápis de cor dentro do contorno. Nada é retocado. n = quanto a mão já andou (cdMao = o desenho inteiro)
@@ -2574,7 +2615,7 @@
   }
   // uma página, como o caderno a desenha: a da prova (a de agora e a guardada têm os mesmos campos) e a do tempo livre
   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
-  function cdDaProva(u, num, i, aula) { return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: u.de ? [u.f] : String(u.f || '').split(' · '), lapis: u.e, tinta: u.r, fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certo: u.pronta !== false && !u.c ? u.g : '' }; }
+  function cdDaProva(u, num, i, aula) { var m = cdMarca(u); return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: m.q, op: m.op, vaga: u.pronta === false && u.de && m.op.length, lapis: u.e, marca: m.r[0], tinta: m.r[1], fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certa: m.g[0], certo: m.g[1] }; }
   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
   function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz]) + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
@@ -2631,7 +2672,8 @@
     d = !a.p ? { n: i, topo: 'Abrindo a página…' } : a.p.faz === 'prova' ? cdDaProva(a.p, a.k + 1, i, a.x.t) : cdDoLivre(a.p, i, a.x.t); d.k = a.x.id + '.' + a.k;
     return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo, cor);
   }
-  function cdAlvo(p) { return p.faz === 'prova' ? (p.e || '').length + (p.r || '').length + (p.c ? 0 : (p.g || '').length) : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
+  function cdDaResposta(u) { var m = cdMarca(u), a = (u.e || '').length + cdAnda(m.r); return [a, a + cdAnda(m.g)]; }   // quanto a mão anda até ela acabar a resposta, e até a página acabar (com a correção)
+  function cdAlvo(p) { return p.faz === 'prova' ? cdDaResposta(p)[1] : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
   function cdPronto(el, antes) {
     var L = el.querySelector('.cdL'); if (!L) return;
@@ -3880,9 +3922,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 798;
+  var APP_BUILD = 799;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.87.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.88.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
