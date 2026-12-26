@@ -54,7 +54,7 @@ def _prova(materia, n, nome, pedido, total):
         def resposta(s, frase, gabarito, disse, certo, seg=None):
             q = {'frase': frase, 'gabarito': gabarito, 'resposta': disse, 'certo': certo}; s.L.append(q); vivo.resposta(q, disse, all(certo.values()), seg)
     with V.a_vez():
-        vivo = V.Aula(materia, aula, total, faz='prova', mais={'nome': nome, 'pedido': pedido}); p = P()
+        vivo = V.Aula(materia, aula, total, faz='prova', mais={'nome': nome, 'aula': {'pedido': pedido}}); p = P()
         try: yield p
         finally: vivo.fim()
     d = casa.pc_escola('candidatos', 'estuda_voz', materia='voz'); os.makedirs(d, exist_ok=True); certas = sum(all(q['certo'].values()) for q in p.L)

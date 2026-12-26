@@ -1,4 +1,4 @@
-# A ELIA: OS LIVROS E OS CAPÍTULOS (esboço, 26/12/2026, esperando o dono)
+# A ELIA: OS LIVROS E OS CAPÍTULOS (aprovado 26/12/2026 12:49; no Teste desde a v799)
 
 No lugar de `../capitulos` (25/12), que ele achou poluído: "podia ser mais simples, e menos poluído" (25/12 20:27). Agora com os 66 livros. Hoje × Proposta: `1`; mais telas: `2`.
 Montável: `mudanca.patch`, sobre a v798 (src/familias/elia.js e www/style.css); `mudanca-stella.patch` (robos/elia/para_o_app.py grava também a lista dos livros, `livros.json`).

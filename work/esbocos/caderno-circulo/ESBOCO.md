@@ -1,4 +1,4 @@
-# O círculo no caderno (esboço)
+# O círculo no caderno (aprovado 26/12/2026 12:49; no Teste desde a v799)
 
 Dono, 26/12, 03:15: "Essa página ja existe, a unica diferença é que em vez dela escrever a opção ela marca com um circulo." A página é a de hoje; muda só a pergunta de múltipla escolha.
 
