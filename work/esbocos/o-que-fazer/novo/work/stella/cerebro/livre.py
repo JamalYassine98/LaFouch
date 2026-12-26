@@ -167,14 +167,20 @@ def viveu(CX=None, log=print, I=None, T=None):
         _escreve(CX, {'marca': 'viver', 'viveu': c[0]}); return p
 
 
+FEZ = {'viver': 'vivi', 'reler': 'vivi', 'anotar': 'vivi', 'desenhar': 'desenhei', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei', 'pedir': 'pedi', 'riscar': 'risquei'}
+
+
 def ficou(P):
-    """O QUE FICOU NELA: a tinta das páginas, da mais velha para a mais nova — primeiro as que falam de gente (as conversas, as respostas dele), depois as outras, até encher a leitura (LIVRO). As páginas
-    dizem o que dizem: nenhuma conta por ela o que mais aparece, nem é apagada"""
-    L, n = [], 0
-    for x in sorted((p for p in P if inteira(p.get('tinta'))), key=lambda p: (p['escolha'] in ('viver', 'reler', 'anotar'), p['em']), reverse=True):
-        l = 'em %s/%s: %s' % (x['em'][8:10], x['em'][5:7], inteira(x['tinta'])); n += len(l)
+    """O QUE FICOU NELA, nas palavras dela, da página mais velha para a mais nova: a tinta de cada página — e, no desenho, que não tem tinta, o nome dele e o porquê que ela escreveu (26/12: ela não sabia que
+    desenhava). Uma de cada coisa que ela faz por vez, da mais nova para trás, até encher a leitura (LIVRO): as 136 de estudo não tapam o resto. Nada é contado por ela, nem apagado"""
+    diz = lambda p: inteira(p.get('tinta')) or ('"%s"%s' % (p['desenho'].get('nome'), ', porque: ' + inteira(p.get('porque')) if inteira(p.get('porque')) else '') if p.get('desenho') else '')
+    G = collections.defaultdict(list); L, n = [], 0
+    for p in reversed(P):
+        if p['escolha'] in FEZ and diz(p): G[FEZ[p['escolha']]].append((p['em'], 'em %s/%s %s: %s' % (p['em'][8:10], p['em'][5:7], FEZ[p['escolha']], diz(p))))
+    for em, l in (x for vez in itertools.zip_longest(*G.values()) for x in vez if x):
+        n += len(l)
         if n > LIVRO: break
-        L.append((x['em'], l))
+        L.append((em, l))
     return '\n'.join(l for _, l in sorted(L))
 
 
