@@ -238,7 +238,8 @@ def como_fez(c):
 def resolve_de(f, frase=None, dito=None):
     """O QUE RESOLVE A SITUAÇÃO (dono 15/12 01:07–01:14, juntar o Argus: "a memória sabe qual ferramenta resolve"; o circuito: a escada
     segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · ('fio', None) · ('sobe', None) · (None, None) sem marca. 'fio' =
-    ele pede alguma coisa do que já foi dito ("me explica", "repete", "não foi isso que perguntei"): está na conversa, e uma frase pronta ("vou explicar") não a cumpre (dono 25/12 21:56). A marca do professor vem da
+    ele pede alguma coisa do que já foi dito ("me explica", "repete", "não foi isso que perguntei"): está na conversa, e uma frase pronta ("vou explicar") não a cumpre (dono 25/12 21:56). 'sobe' também é marca: as palavras da ficha
+    só prometem ("Aviso na hora"), e ninguém as cumpre (dono 26/12 02:38: dizer que faz, e não fazer) → quem pensa. A marca do professor vem da
     colheita (resolve.por); a do veredito do dono (o jeito que resolveu: resolve.ferramenta com o caso) é uma ferramenta e vale mais.
     frase = a fala do dono: QUEM DIZ O QUE FAZER É O INTELECTO, na leitura (dono 26/12 00:37, em todos os robôs; intelecto.decidiu), e a marca é só a dica —
       · ele disse uma ferramenta → é ela · ele disse "outra coisa" → sobe (a ficha marcada "sessão" ainda traz o "recebido") · ele disse "conversar" → as palavras da ficha, com o que ela manda
@@ -252,7 +253,7 @@ def resolve_de(f, frase=None, dito=None):
         frente. Entre as ferramentas dela, vale a que ele disse.
     dito = o que o Intelecto disse, quando quem pergunta já o tem (a escola: treina.aula)."""
     r = (f or {}).get('resolve') or {}; dela = bool(f) and f.get('oficio') in casa.SO_DO_DONO
-    marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else ('conversa', None) if dela else (None, None)
+    marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio', 'sobe') else ('conversa', None) if dela else (None, None)
     import intelecto; from fonte import biblia, ferramentas
     if frase is None and dito is None or ferramentas.so_le(r.get('passos')): return marca
     d = dito or intelecto.decidiu(frase)

@@ -426,6 +426,7 @@ v(A.resolve_de(next(f for f in A.fichas() if f['assunto'].startswith('publicar-m
 _rm = lambda *P: {'resolve': {'ferramenta': 'maos', 'passos': list(P)}}; _vai = _rm({'faz': 'vai', 'tela': '<frase>'}, {'faz': 'toca', 'texto': '<frase>'})
 v(A.resolve_de(_vai, dito='maos') == A.resolve_de(_vai, dito='outra coisa') == A.resolve_de(_vai) == ('ferramenta', 'maos') and A.resolve_de(_vai, dito='botao') == ('ferramenta', 'botao'), 'a receita que mexe não anda quando ele só quer saber (26/12: "para que serve o botão Registrar troca?" apertava)')
 v(A.resolve_de(_rm({'ferramenta': 'andamento'}), dito='botao') == A.resolve_de(_rm({'faz': 'olha'}), dito='tela') == ('ferramenta', 'maos'), 'a receita que só lê, ou só olha, vale sempre')
+v(A.resolve_de({'resolve': {'por': 'sobe'}}, dito='conversar') == A.resolve_de({'resolve': {'por': 'sobe'}}, dito='outra coisa') == ('sobe', None), 'a ficha que só promete ("Aviso na hora") não responde: quem pensa (26/12)')
 v('Escada' in A.SEM_MOTOR and 'Ferramenta' in A.SEM_MOTOR, 'a escada que manda à sessão e o código de uma ferramenta não pensaram: não viram resposta pronta nem ensinam motor')
 # G3 · uma lição ensina toda a Stella: o veredito do dono vai também ao caderno da escada (o dono é o conferente de cima)
 _n0 = len(placar.linhas('escada'))

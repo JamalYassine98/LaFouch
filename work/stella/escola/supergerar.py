@@ -419,7 +419,7 @@ def _da_folha_da_elia():
     for (n, lg), x in S.items():
         r = x.get('resolve') or {}; J = [j for j in x['jeitos'] if len(j.split()) >= 3]
         if n == 'biblia-noutra-lingua': yield from (('biblia-em-' + q, lg, [j for j in J if w in j.lower()], 'biblia-em-' + q) for q, w in (('espanhol', 'espa'), ('portugues', 'portug')))
-        elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else F.OUTRA if r.get('por') == 'sessao' else F.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
+        elif not r.get('ferramenta') or n in biblia.FAZ: yield n, lg, J, n if n in biblia.FAZ else F.OUTRA if r.get('por') in ('sessao', 'sobe') else F.CONVERSAR   # (a situação que uma mais nova substituiu fica fora)
 
 
 CONVERSA_DA_ELIA = 5   # (ímpar: na folha o português e o espanhol se alternam, e assim entram os dois)
