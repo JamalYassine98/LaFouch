@@ -1039,7 +1039,8 @@ DOC_TIPO = {'pdf': 'application/pdf', 'docx': 'application/vnd.openxmlformats-of
 def arquivo_da_fala(txt, pid, CX, ff, log=print):
     """O ARQUIVO QUE A CABEÇA MANDA NA CONVERSA: a fala traz ARQUIVO{o caminho do arquivo na pasta da sessão} (a regra geral: trabalho.
     instrucao) → (a fala sem a marca, {cam, tipo, nome, tam, seg} — o endereço na nuvem, stellaFotos/r-<pedido>.<ext>, e o que o app precisa
-    para mostrar — ou None). O arquivo tem de estar DENTRO da pasta da sessão (nunca fora dela) e ser de um tipo da lista (ENTREGA: nunca um
+    para mostrar — ou None). O arquivo tem de estar DENTRO da pasta da sessão — ou ser uma IMAGEM da gaveta das fotos dos olhos
+    (aparelho.OLHOS_PEDIDOS, onde o `olho.py foto` grava; dono 26/12 02:27 "Pode fazer, aprovado") — e ser de um tipo da lista (ENTREGA: nunca um
     programa). A IMAGEM vira JPEG de até 1.600 px; o VÍDEO, MP4 que o celular toca, até 720 de altura (o ffmpeg que a ponte já usa); o
     documento vai como está. Sobe com o crachá do Argus; a nuvem só deixa CRIAR (não troca nem apaga). Não deu = a fala vai sem o arquivo,
     dizendo que não deu."""
@@ -1050,7 +1051,9 @@ def arquivo_da_fala(txt, pid, CX, ff, log=print):
         import trabalho
         base = os.path.realpath(os.path.join(trabalho.SESSOES, 'argus')); arq = os.path.realpath(os.path.join(base, m.group(1).strip().strip('"\'')))
         e0 = os.path.splitext(arq)[1].lower(); tipo = next((k for k, v in ENTREGA.items() if e0 in v[0]), None)
-        if not arq.startswith(base + os.sep) or not os.path.isfile(arq) or not tipo: raise ValueError('o arquivo não está na pasta da sessão ou não é de um tipo que a conversa entrega')
+        sys.path.insert(0, casa.maos()); import aparelho
+        foto_do_olho = tipo == 'imagem' and arq.startswith(os.path.realpath(aparelho.OLHOS_PEDIDOS) + os.sep)
+        if not (arq.startswith(base + os.sep) or foto_do_olho) or not os.path.isfile(arq) or not tipo: raise ValueError('o arquivo não está na pasta da sessão (nem é foto de um olho) ou não é de um tipo que a conversa entrega')
         _, ext, conteudo, teto = ENTREGA[tipo]; ext = ext or e0[1:]; conteudo = conteudo or DOC_TIPO[ext]
         pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); pronto = os.path.join(pasta, 'r-%s.%s' % (pid, ext)); seg = 0
         roda = lambda *a: subprocess.run([ff, '-loglevel', 'error', '-y', '-i', arq] + list(a) + [pronto], check=True, timeout=600)

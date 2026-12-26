@@ -874,3 +874,6 @@
 - [aprovada] princípio (21/12/2026 18:53 · chat do Claudinho) “Lembra que eu te falei que quando ele sobe o motor, ele devolve uma aula das frases mas não devolve como fazer e o que tem que fazer?” · fonte: work/esbocos/como-fez
 - [aprovada] decisão (21/12/2026 18:53 · chat do Claudinho) “Aprovado, e lembrando já existem todas essas funções, nada de funções repetidas ou duplicadas, você vai trabalhar com o que já existe. (ao fluxograma work/esbocos/como-fez: a aula leva o como fez que o caso já guardou, qualquer ferramenta, nas duas aulas — a do motor e a da cabeça; aprovada, a memória faz sozinha; a câmera do olho que trabalha mostra o corpo; as câmeras pelo sinal, sem relógio)” · fonte: work/esbocos/como-fez
 - [aprovada] decisão (21/12/2026 19:35 · chat do Claudinho) “Prefiro o 2. E detalhe você consegue religar a central (ao travado: nenhum limite — o PC mostra na Central o que está fazendo e desde quando, e quem decide religar é o dono)”
+
+## entrega da foto do olho na conversa
+- [implementada] decisão (2026-12-26 02:27 · dono) “Pode fazer, aprovado”

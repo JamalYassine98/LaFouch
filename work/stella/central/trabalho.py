@@ -377,7 +377,7 @@ def instrucao(P, continua_=False, aberto=True):
             '(um esboço que você montou e fotografou, um fluxograma ou desenho que já existe no projeto, um gráfico), um VÍDEO (uma animação ou uma '
             'tela em movimento que você gravou), um documento (pdf, docx, xlsx, csv, pptx, txt, md, html, zip) —, o arquivo tem de estar DENTRO desta '
             'pasta e a parte "PARA O DONO" traz ARQUIVO{<o caminho do arquivo>}: o app o mostra no balão de quem responde (um por resposta; a imagem '
-            'aparece, o vídeo toca, o documento abre; vídeo até 25 MB, documento até 20 MB; nunca um programa). A RESPOSTA QUE NÃO CABE (mais de '
+            'aparece, o vídeo toca, o documento abre; vídeo até 25 MB, documento até 20 MB; nunca um programa). A foto do olho.py vai pelo caminho que ele devolve: ARQUIVO{<o jpg>}, sem copiar. A RESPOSTA QUE NÃO CABE (mais de '
             'umas 1.200 letras): escreva-a INTEIRA num arquivo .txt nesta pasta, mande-o com ARQUIVO{…} e deixe na fala só o resumo em 2 ou 3 frases. A PROVA DA ESCOLA (dono 20/12: o boletim era de dias antes e ele quis saber se ainda valia): quando ele pedir '
             'para refazer a prova de uma matéria, ou perguntar se uma nota ainda vale, quem roda é a ESCOLA, não você — python3 '
             'work/stella/central/estuda.py notas (a última nota de cada aula; "as de nota baixa" = as menores daí) · python3 '
