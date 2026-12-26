@@ -122,6 +122,7 @@ def _confere_tela(busca, robo, quem=None):   # quem: as mãos de quem pediu (a m
 # mapa conhece (caminhos) e os botões que estão NA TELA do aparelho daquele olho (aparelho.olha) — o que a frase nomeia, em ordem ("aperta
 # ajustes e depois atualização" = dois toques). Nada achado = '' (o cérebro decide). As mãos são as do aparelho (aparelho.pede), as mesmas
 # do maos/olho.py da sessão.
+_FOTO = {'foto', 'fotos', 'fotografa', 'fotografar', 'fotografe', 'fotografia', 'print', 'captura'}   # o gesto da foto, dito na frase (_maos)
 _SO_LIGA = {'e', 'o', 'a', 'os', 'as', 'de', 'do', 'da', 'em', 'no', 'na', 'y', 'el', 'la', 'en'}
 
 
@@ -177,11 +178,11 @@ def _maos(busca, robo, quem=None, passos=None):
     """passos = O COMO FEZ que a ficha guardou (dono 21/12 18:47–18:53: a aula — a da cabeça ou o "bom" do dono, aprende.como_fez — diz
     "resolve com as mãos" e o que ele fez, em ordem): qualquer gesto do corpo (aparelho.GESTOS) ou consulta da lista; o alvo "<frase>" é o
     da frase de agora (a tela, o botão); o que o corpo VIU (a foto, a tela) vai no balão. Sem passos, o de sempre: os alvos que a frase
-    nomeia, em ordem (até 4)."""
+    nomeia, em ordem (até 4), e a FOTO, se a frase a pede ("vai na tela de Clientes e tira uma foto": até 26/12 ele ia, e a foto ficava para a sessão)."""
     if not quem: return ''
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit(), casa.central()]; import aparelho
     from fonte import caminhos, programa
-    resto = _ditas(busca); feitos = []
+    resto = _ditas(busca); feitos = []; usadas = []
     telas = sorted(caminhos.mapa().values(), key=lambda v: -len(caminhos._n(v['tela'])))
     if passos:   # os passos, um de cada vez, conferidos (vigia.executa: o mesmo dos vários passos — para no primeiro que não deu e conta onde)
         import vigia; marcas, leu = [], []
@@ -222,9 +223,13 @@ def _maos(busca, robo, quem=None, passos=None):
             t = _tela_da_frase(resto, telas)
             if not t: break
             g, usou = {'faz': 'vai', 'tela': t['tela']}, _ditas(t['tela'])
-        r = str(aparelho.pede(quem, g)); feitos.append(r)
+        r = str(aparelho.pede(quem, g)); feitos.append(r); usadas += usou
         if not (r.startswith('toquei') or r.startswith('cheguei')): break
         resto = _depois(resto, usou)
+    if any(w in _FOTO and w not in usadas for w in _ditas(busca)) and all(r.startswith(('toquei', 'cheguei')) for r in feitos):   # (a palavra que é o nome de um botão já foi usada por ele)
+        r = aparelho.pede(quem, {'faz': 'foto'}); m = _foto(r) if isinstance(r, dict) and r.get('jpg') else None
+        if m: return m + ' ' + '; '.join(feitos + ['tirei a foto'])
+        feitos.append('não deu a foto: %s' % str(r.get('erro') if isinstance(r, dict) else r)[:120])
     return '; '.join(feitos)
 
 
@@ -333,7 +338,7 @@ FERRAMENTAS = {
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'calculadora': ('FAZER UMA CONTA com os números que a pessoa disse: parcelas, desconto, porcentagem, troco, quanto dá no total, dólar em guarani com a cotação dita — nunca calcule de cabeça', _calculadora, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a pergunta, com os números>"' % 'calculadora'),
     'casos': ('o que já deu certo ou errado em pedidos parecidos e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
-    'andamento': ('o que o PC está fazendo AGORA: os pedidos rodando e o passo de cada um, os olhos trabalhando, como terminaram os últimos (terminou, parou com erro, foi parado) e O ESTUDO da folha (se está estudando; a nota da prova e o que errou) — e O TEMPO LIVRE da Stella (o que ela quis fazer, por quê e o que escreveu no caderno) — é o que responde "como foi a prova?", "o que você fez no tempo livre?", "terminou?", "o que você está fazendo?", "já acabou?"; nunca diga que vai olhar: olhe com ela', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
+    'andamento': ('o que o PC está fazendo AGORA e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
     'minha_vida': ('o que a STELLA viveu no tempo livre dela, do próprio caderno: o que mais escolhe fazer, os desenhos que fez, o que estudou, o que pediu ao senhor — é o que responde "o que você gosta de fazer?", "o que faz quando descansa?", "tem algum hobby?"', _minha_vida, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'minha_vida'),
     'mudou_hoje': ('o que o Claudinho está fazendo no projeto (o status) e o que foi enviado hoje', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
@@ -425,6 +430,11 @@ def da_sessao(nome):
 def so_consulta(nome, robo='argus', aula=None):
     """a ferramenta dele que só TRAZ o que dizer (a resposta sai com o que ela trouxe)? As outras FAZEM (FAZEM), ou quem as roda é a sessão"""
     return nome in de_quem(robo, aula) and nome not in FAZEM and not da_sessao(nome)
+
+
+def so_le(passos):
+    """a receita de uma ficha (os passos que o dono aprovou) só LÊ — programas que só leem e consultas —, e não mexe no aparelho nem começa nada?"""
+    return bool(passos) and all(p.get('programa') or p.get('ferramenta') and p['ferramenta'] not in FAZEM for p in passos)
 
 
 def conclui(f):

@@ -180,7 +180,7 @@ def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
         m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
                             fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
         if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return _leva_o_dado(m[0], veio, caminho)
-        if m is False and all(p.get('ferramenta') or p.get('programa') for p in r.get('passos') or []): caminho.append('a receita: o que ela leu não responde a esta fala'); return False   # (a que mexeu no aparelho conta o que fez, sempre)
+        if m is False and ferramentas_().so_le(r.get('passos')): caminho.append('a receita: o que ela leu não responde a esta fala'); return False   # (a que fez alguma coisa conta o que fez, sempre)
     except Exception as e: caminho.append('a receita: a montagem não saiu (%s) — vale o que os passos disseram' % str(e)[:80])
     return None
 

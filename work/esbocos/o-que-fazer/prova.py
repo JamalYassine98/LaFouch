@@ -10,11 +10,12 @@ import os, json, glob, importlib.abc, importlib.util
 AQUI = os.path.dirname(os.path.abspath(__file__)); NOVO = os.path.join(AQUI, 'novo'); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
 args = sys.argv[1:]
 if args[:1] == ['varias']:   # várias provas num pedido só, uma depois da outra: prova.py varias "hoje com=11a aula montar-frase duas" "com=12b aula montar-frase duas"
-    import shlex, subprocess
-    for x in args[1:]: print('\n#### prova.py', x, flush=True); subprocess.run([sys.executable, os.path.abspath(__file__), *shlex.split(x)])
+    import shlex, subprocess, time, casa; sys.path.insert(0, casa.escola()); import aula_ao_vivo; _d = time.sleep; aula_ao_vivo.time = type('T', (), dict(vars(time), sleep=staticmethod(lambda s: _d(min(s, .05)))))
+    with aula_ao_vivo.a_vez(log=lambda t: print(t, flush=True)):   # a vez é uma só para todas: sem soltá-la entre uma e outra
+        for x in args[1:]: print('\n#### prova.py', x, flush=True); subprocess.run([sys.executable, os.path.abspath(__file__), *shlex.split(x)], env=dict(os.environ, STELLA_COM_A_VEZ='1'))
     sys.exit()
 HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
-COM = [x[4:] for x in args if x.startswith('com=')]; FIM, CURTA = 'fim' in args, 'curta' in args; args = [x for x in args if not x.startswith('com=') and x not in ('fim', 'curta')]   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa · curta: a linha do andamento sem as perguntas de exemplo
+COM = [x[4:] for x in args if x.startswith('com=')]; FIM = 'fim' in args; args = [x for x in args if not x.startswith('com=') and x != 'fim']   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa
 TROCA = {}   # o nome do módulo → (o arquivo novo, o lugar dele de verdade)
 for p in glob.glob(os.path.join(NOVO, '**', '*.py'), recursive=True) if not HOJE else ():
     onde = os.path.relpath(p, NOVO).replace('\\', '/'); n = os.path.basename(p)[:-3]
@@ -51,7 +52,6 @@ glob.glob = _aulas_novas
 if not HOJE: import builtins; builtins.open = _o_novo
 import casa; sys.path[:0] = [casa.escola(), casa.memoria(), casa.cerebro()]
 from fonte import ferramentas; ferramentas.PROVADAS = 'ferramentas-provadas-do-novo.json'
-if CURTA: ferramentas.FERRAMENTAS['andamento'] = ('o que o PC está fazendo AGORA e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', *ferramentas.FERRAMENTAS['andamento'][1:])
 print('o código e as aulas de %s' % ('HOJE' if HOJE else 'novo/: ' + ', '.join(sorted(TROCA))), flush=True)
 import time; from intelecto import maior; _pede = maior._pede
 def _da_vez(*a, **k):
@@ -63,6 +63,11 @@ def _da_vez(*a, **k):
     return _pede(*a, **k)
 maior._pede = _da_vez
 import aula_ao_vivo; _dorme = time.sleep; aula_ao_vivo.time = type('T', (), dict(vars(time), sleep=staticmethod(lambda s: _dorme(min(s, .05)))))   # a vez da prova: quem a solta a pega de novo em menos de 2 s (a escola emenda uma prova na outra), e esta nunca entrava
+if os.environ.get('STELLA_COM_A_VEZ'):   # quem chamou (varias) já tem a vez
+    import contextlib
+    @contextlib.contextmanager
+    def _ja_tenho(*a, **k): yield True
+    aula_ao_vivo.a_vez = _ja_tenho
 if FIM:
     import re; _usa = maior.usa
     def _lista_no_fim(*a, **k):
