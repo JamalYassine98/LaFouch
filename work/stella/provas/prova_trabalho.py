@@ -162,10 +162,11 @@ caso('a Stella responde na hora, no lugar dela, com o Argus trabalhando', r.get(
 caso('…e sabe o que o Argus está fazendo, e que ali é só conversa', 'conserta as cameras' in E['texto'] and 'SÓ CONVERSA OU PERGUNTA' in E['texto'], E['texto'][:400])
 a1 = diz('ARGUS', 'outra pergunta', trabalho=False); r = volta(a1)
 caso('o próprio Argus responde enquanto trabalha (o Arauto)', r.get('estado') == 'pronto' and r.get('lugar') == 'argus-2' and T.rodando(obra), r)
-a2 = diz('ARGUS', 'DEMORA: a proposta das telas', trabalho=True, segue=False); olha(); time.sleep(0.5)
+a2 = diz('ARGUS', 'DEMORA: a proposta das telas', trabalho=True, segue='nenhum'); olha(); time.sleep(0.5)
 caso('outro trabalho do Argus anda ao mesmo tempo, sem atropelar o primeiro', onde(a2) == 'argus-2' and onde(obra) == 'argus' and T._grupo(a2) != obra, T._grupo(a2))
-a3 = diz('ARGUS', 'usa o azul', trabalho=True, segue=True); olha()
-caso('o que MUDA o trabalho que ele está fazendo chega à conversa dele', T._grupo(a3) == T._grupo(a2), T._grupo(a3))
+caso('na leitura, o Intelecto vê os trabalhos em curso e diz se a fala muda um deles', T.leitura()[0][:2] == ('muda_o_trabalho', ('nenhum', obra, a2)) and 'o Argus faz "conserta as cameras"' in T.leitura()[0][2], T.leitura())
+a3 = diz('ARGUS', 'usa o azul', trabalho=True, segue=obra); olha()
+caso('o que MUDA um trabalho chega à conversa dele', T._grupo(a3) == obra, T._grupo(a3))
 s2, s3 = diz('STELLA', 'DEMORA: pensa', trabalho=False), diz('STELLA', 'mais uma', trabalho=False); olha(); time.sleep(0.3)
 caso('duas perguntas à mesma: uma não espera a outra', onde(s2) == 'stella' and volta(s3).get('lugar') == 'stella-2')
 e1 = diz('ELIA', 'DEMORA: ora comigo', trabalho=None); olha(); caso('a Elia também, no lugar dela; e o que ele diz a ela não se conta a mais ninguém', onde(e1) == 'elia' and T.o_que(T._RODANDO[e1]['p']) == 'a conversa com o senhor')
@@ -173,7 +174,7 @@ R_ = [dict(T.valida(dict(id='argus-1226-99999%d' % n, papel='ARGUS', tarefa='x',
 caso('a última vaga é só para ele responder: nenhum trabalho a ocupa', [x[1][0]['lugar'] for x in T._reparte(R_)] == ['argus', 'argus-2', 'argus-3'] and all(l in T._vagas('argus')[:-1] or P == [R_[1]] for l, P in ((x[1][0]['lugar'], x[1]) for x in T._reparte([dict(R_[1], id='argus-1226-88888%d' % n) for n in range(5)])))); T._nos_lugares = _nos
 caso('as câmeras: o olho que conversa é o Arauto', 'ARAUTO' not in T.olhos_agora() and (diz('ARGUS', 'DEMORA: fala', trabalho=False), olha(), T.olhos_agora().get('ARAUTO') or {})[2].get('faz') == 'conversando com o senhor')
 P_, S_ = T.para_tudo(['argus']); caso('"Argus, para": para o que é dele, na hora, e diz o que era; os outros seguem', {x[0] for x in P_} == {'argus'} and ('argus', 'conserta as cameras') in P_ and {x[0] for x in S_} == {'stella', 'elia'} and not any(map(T.rodando, (obra, a2, a3))) and T.rodando(s2) and T.resultado(RAIZ, {'id': obra, 'papel': 'ARGUS'})['estado'] == 'parado', (P_, S_))
-T.para_tudo(); caso('"parem": todos param', not T._nos_lugares(), list(T._RODANDO))
+T.para_tudo(); caso('"parem": todos param', not T._nos_lugares() and T.leitura() == (), list(T._RODANDO))
 open(os.path.join(SES, 'stella', 'x.txt'), 'w').write('x'); caso('o arquivo que ela deixou é achado no lugar dela, e nada de fora', (T.no_lugar(s1, 'x.txt') or '').endswith('stella/x.txt') and T.no_lugar(s1, '../argus-sessao.json') is None)
 for pid in list(T._RODANDO): T.para(pid)
 print('\n'.join(casos)); # 09/12: o recomeço do plantão (código novo no main) NUNCA no meio de um trabalho — app-1209-023728 morreu assim

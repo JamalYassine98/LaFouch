@@ -87,6 +87,10 @@ if args[:1] == ['le'] and os.name == 'nt':   # a receita que só lê roda no Ubu
     from fonte import programa; _run = subprocess.run; programa.subprocess = types.SimpleNamespace(DEVNULL=subprocess.DEVNULL, run=lambda *a, preexec_fn=None, **k: _run(*a, **k))
 if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começa outra conversa)
     import medir, aula_ao_vivo; robo, L = 'argus', []
+    O = [x[5:].split(':', 1) for x in args if x.startswith('obra=')]; args = [x for x in args if not x.startswith('obra=')]   # obra=argus:conserta as câmeras: com um trabalho em curso (o que ele anota a mais: trabalho.leitura)
+    if O:
+        sys.path.insert(0, casa.central()); import trabalho
+        for n, (q, o) in enumerate(O): p = {'id': '%s-1226-00000%d-000' % (q, n + 1), 'papel': q.upper(), 'robo': q, 'fala': o, 'trabalho': True, 'quem': 'chat'}; trabalho._RODANDO[p['id']] = {'p': p, 'P': [p], 'feitos': set(), 't': time.time()}
     for x in args[1:] + ['robo=']:
         if not x.startswith('robo='): L.append(x); continue
         if L:

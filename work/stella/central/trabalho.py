@@ -132,15 +132,22 @@ def o_que(p): return 'a conversa com o senhor' if _de(p) in casa.SO_DO_DONO else
 
 def _reparte(grupo):
     """em que vaga entra cada pedido que chegou → [(a chave do que já roda ali, ou None, [os pedidos])], na ordem: a 1ª livre de quem responde — a última, só quem veio conversar (trabalho=False). O que MUDA um
-    trabalho que está sendo feito (o Intelecto leu: ele mandou, e continua o assunto — segue) vai à conversa dele, que o recebe no meio do caminho. O das sessões (status.py pede-pc) vai junto, na 1ª: o
-    Argus o reparte entre os olhos."""
+    trabalho que está sendo feito (o Intelecto disse qual, na leitura: segue) vai à conversa dele, que o recebe no meio do caminho. O das sessões (status.py pede-pc) vai junto, na 1ª: o Argus o reparte
+    entre os olhos."""
     roda = {_lugar(e['p']): (k, e) for k, e in _nos_lugares()}; vao = {}
     livre = lambda l: l not in vao and (l not in roda or aberto_(roda[l][1]) and not _espera(roda[l][1]))
     for p in grupo:
-        L = _vagas(_de(p)); faz = p.get('segue') and p.get('trabalho') and max((l for l in L if l in roda and any(x.get('trabalho') for x in _espera(roda[l][1]))), key=lambda l: str(_espera(roda[l][1])[-1].get('em')), default=None)
-        l = L[0] if not conversa(p) else faz or next((l for l in (L if p.get('trabalho') is False else L[:-1]) if livre(l)), L[0])
+        L, g = _vagas(_de(p)), _grupo(p.get('segue'))
+        l = L[0] if not conversa(p) else _lugar(_RODANDO[g]['p']) if g else next((l for l in (L if p.get('trabalho') is False else L[:-1]) if livre(l)), L[0])
         vao.setdefault(l, []).append(dict(p, lugar=l))
     return [(roda[l][0] if l in roda else None, P) for l, P in vao.items()]
+
+
+def leitura():
+    """O QUE O INTELECTO ANOTA A MAIS enquanto há trabalho sendo feito (maior.gaveta: anota, como a biblia.leitura na aula da Elia): a fala muda ou corrige um deles? → o campo, ou (): nenhum trabalho agora"""
+    L = [p for _, e in _nos_lugares() for p in _espera(e) if p.get('trabalho')]
+    return (('muda_o_trabalho', ('nenhum',) + tuple(p['id'] for p in L), 'TRABALHOS SENDO FEITOS AGORA: %s. A fala manda mudar, corrigir ou completar um DESSES trabalhos? O nome dele. Pergunta como está, manda parar, '
+             'pede outra coisa ou só conversa: "nenhum"' % ' · '.join('%s = %s faz "%s"' % (p['id'], casa.o_a(_de(p)), o_que(p)) for p in L)),) if L else ()
 
 
 def _ao_lado(P):
@@ -247,7 +254,7 @@ LOCAIS = os.path.join(SESSOES, 'pedidos')
 def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None, **mais):
     """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo` = já escolhido por quem pede (o ouvido
     da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa. mais = o que diz a VAGA dele (_reparte): robo = quem responde ao dono · trabalho = o que o
-    Intelecto leu (intelecto.mandou): True = mandou fazer; False = só conversa ou pergunta; None = pediu para olhar, ou ele não leu · segue = continua o assunto · fala = as palavras do dono."""
+    Intelecto leu (intelecto.mandou): True = mandou fazer; False = só conversa ou pergunta; None = pediu para olhar, ou ele não leu · segue = o trabalho em curso que ela muda (leitura) · fala = as palavras do dono."""
     raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
     _g(raiz, 'fetch', '-q', 'origin', 'main')
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
@@ -905,5 +912,5 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
         elif not chave:   # (o que chega enquanto o lugar fecha entra quando ele acabar: anda)
             try: est = comeca(raiz, G[:8], claude, pasta_sessoes); feitos += [(x['id'], est) for x in G[:8]]
             except Exception as x: avisa('%s não começou (%s): %s' % (_lugar(G[0]), ', '.join(y['id'] for y in G), x))
-    for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
+    for pid, est in feitos: avisa('trabalho %s → %s%s' % (pid, est, ' (%s)' % _lugar(_RODANDO[_grupo(pid)]['p']) if rodando(pid) else ''))
     return feitos

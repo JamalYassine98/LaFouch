@@ -733,14 +733,14 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if t_: mais.append(_fala_de(v, t_))
             if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
-    fio_, F_, mandou_, segue_ = '', (), None, False   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
+    fio_, F_, mandou_, segue_ = '', (), None, None   # O FIO VAI JUNTO À CABEÇA (20/12): o pedido que sobe leva as falas de antes desta conversa (a bibliotecária as traz: o mesmo fio da mesa do Intelecto) — "te explico, o circuito é…" só faz sentido com o que veio antes
     if ch:
         try:
             for p_ in (casa.memoria(), casa.cerebro()):
                 if p_ not in sys.path: sys.path.insert(0, p_)
             import bibliotecaria; F_ = bibliotecaria.fio(eu, texto, aula)
             if F_: fio_ = ' A conversa até aqui (as falas de antes, para entender o pedido): ' + ' | '.join('%s: %s' % ('você' if q_ == 'robô' else q_, t_) for q_, t_ in F_) + '.'
-            import intelecto; mandou_ = intelecto.mandou(texto); a_ = intelecto.assunto(texto) if eu not in casa.SO_DO_DONO else None; segue_ = bool(a_ and a_[1])   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
+            import intelecto; mandou_, segue_ = intelecto.mandou(texto), intelecto.anotou(texto).get('muda_o_trabalho'); a_ = intelecto.assunto(texto) if eu not in casa.SO_DO_DONO else None   # o assunto que o Intelecto leu: é o nome do plano que a cabeça grava (trabalho.instrucao)
             if a_: fio_ += ' O assunto (o Intelecto leu): "%s".' % a_[0]
         except Exception as e: log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
         # TODA SUBIDA ENSINA (dono 20/12 "Sim"; 21/12 20:51 "a própria sessão da cabeça não ensina como fazer para ele aprender"): a cabeça faz e
