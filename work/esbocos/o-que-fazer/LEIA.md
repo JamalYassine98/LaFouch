@@ -72,3 +72,5 @@ Medidas, 26/12 17:08–17:27 (40 falas · 29 perguntas da prova de falar): hoje 
 A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `prova.py junto`: uma fala por vez, com o dono ao lado; as mudanças dos livros vão no pedido e só valem ali.
 
 **Ao lado (26/12, 17:58):** o modo `junto` aceita no pedido a ficha de quem responde e o livro inteiro, para experimentar uma mudança por vez sem publicar nada. Com `ela_decide`, a leitura só ouve, e quem responde quer e escolhe (falar, uma ferramenta, pedir ajuda) numa decisão só; a ferramenta que FAZ não roda, só se diz qual é.
+
+**Uma vontade só (26/12, 18:30):** `maior.quer` serve à conversa e ao silêncio (viu, importa, quero, porque, escolha; na conversa, também a fala), e `livre.viveu` escreve, depois de cada fala, o que ficou — ou só a marca de que passou. Na prova ao lado o caderno é uma cópia.
