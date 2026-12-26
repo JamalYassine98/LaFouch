@@ -1,9 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Elia: a Bíblia inteira em aulas e os erros de tecla da Bíblia Livre",
+ "agora": "Elia: a explicacao de cada versiculo de Romanos e a memoria sem perder ficha",
  "arquivos": [
-  "work/stella/robos/elia/aulas",
-  "work/stella/robos/elia/biblia/livre.txt"
+  "work/stella/robos/elia/biblia/explica.txt",
+  "work/stella/memoria/aprende.py"
  ],
  "ultimas": [
   {

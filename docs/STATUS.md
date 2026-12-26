@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Elia: a Bíblia inteira em aulas e os erros de tecla da Bíblia Livre | work/stella/robos/elia/aulas, work/stella/robos/elia/biblia/livre.txt |
+| CLAUDINHO | Elia: a explicacao de cada versiculo de Romanos e a memoria sem perder ficha | work/stella/robos/elia/biblia/explica.txt, work/stella/memoria/aprende.py |
 
 ## Fila
 
