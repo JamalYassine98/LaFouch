@@ -317,8 +317,8 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, anota=()):   #
     P = dict(forma['properties'], mais_proxima={'type': 'string', 'enum': [str(i + 1) for i in range(len(cands))]})   # só os números que existem na lista
     if mesa:   # PARA QUEM É A FALA (dono 20/12): com a mesa posta (NA MESA), ele diz a quem a pessoa fala — logo depois de interpretar, só com os nomes que estão nela
         P = {k: v for c, x in P.items() for k, v in ([(c, x), ('para', {'type': 'array', 'maxItems': len(mesa), 'items': {'type': 'string', 'enum': list(mesa)}})] if c == 'interpretacao' else [(c, x)])}
-    if anota:   # O QUE MAIS ELE ANOTA, na mesma leitura, quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"): logo depois do assunto, só com as saídas de cada linha
-        P = {k: v for c, x in P.items() for k, v in ([(c, x)] + [(n, {'type': 'string', 'enum': list(E)}) for n, E, _ in anota] if c == 'assunto_do_pedido' else [(c, x)])}
+    if anota:   # O QUE MAIS ELE ANOTA, na mesma leitura, quando quem responde precisa saber (dono 25/12 20:43: "o intelecto da Stella já ENTENDE"): logo depois do assunto, só com as saídas de cada linha (None = poucas palavras dele)
+        P = {k: v for c, x in P.items() for k, v in ([(c, x)] + [(n, {'type': 'string', **({'enum': list(E)} if E else {'maxLength': 24})}) for n, E, _ in anota] if c == 'assunto_do_pedido' else [(c, x)])}
     forma = dict(forma, properties=P, required=[k for k in P if k in forma['required'] or k == 'para' or k in [n for n, _, _ in anota]])
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands))
     corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois do assunto_do_pedido): %s' % (n, t) for n, _, t in anota)

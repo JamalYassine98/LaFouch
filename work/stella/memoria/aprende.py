@@ -238,11 +238,12 @@ def como_fez(c):
 
 def resolve_de(f):
     """O QUE RESOLVE A SITUAÇÃO (dono 15/12 01:07–01:14, juntar o Argus: "a memória sabe qual ferramenta resolve"; o circuito: a escada
-    segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · (None, None) sem marca. A marca do professor vem da
+    segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · ('fio', None) · (None, None) sem marca. 'fio' =
+    ele pede alguma coisa do que já foi dito ("me explica", "repete", "não foi isso que perguntei"): está na conversa, e uma frase pronta ("vou explicar") não a cumpre (dono 25/12 21:56). A marca do professor vem da
     colheita (resolve.por); a do veredito do dono (o jeito que resolveu: resolve.ferramenta com o caso) é uma ferramenta e vale mais."""
     r = (f or {}).get('resolve') or {}
     if r.get('ferramenta'): return 'ferramenta', r['ferramenta']
-    return (r['por'], None) if r.get('por') in ('sessao', 'conversa') else (None, None)
+    return (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else (None, None)
 
 
 JEITO = 200   # o tamanho máximo de um jeito de dizer: uma frase INTEIRA. O que passa disso não é jeito e não entra — frase nunca é cortada ao meio
@@ -716,7 +717,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
     por outra pessoa" (a conferência de 25/12, 20:16). Ele lê e escolhe; e monta a conversa, que é onde as palavras são dela. aula = a que está aberta na tela dele."""
     import intelecto, bibliotecaria
     try:
-        ficha = bibliotecaria.quem_responde(robo, aula); P = bibliotecaria.para_montar(pergunta, f, [l['resposta'] for l in licoes], robo, aula)
+        ficha = bibliotecaria.quem_responde(robo, aula); P = bibliotecaria.para_montar(pergunta, f, [l['resposta'] for l in licoes], robo, aula, quem)
         if not P: return False   # ele pede o que a fonte dela não tem: quem pensa responde
         sit, R, mais, certa = P; dela = robo in casa.SO_DO_DONO; fio = bibliotecaria.fio(robo, pergunta, aula)
         if dela: from fonte import biblia
