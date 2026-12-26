@@ -272,10 +272,10 @@ def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='',
 
 def aprendi(frase, pode, lembra=()):
     """O QUE ELA APRENDEU, para a hora de querer (quer): o que a leitura desta fala lhe trouxe do que ela sabe fazer (a aula 'situacao', capítulo 4: _entende já a leu com ela) e as lembranças (bibliotecaria.lembrancas).
-    pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças."""
+    pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças. Não ter ferramenta não é não poder (26/12: queria escrever a mensagem de Natal, e lhe chegava que quem escreve é outro)."""
     f = _ULT.get('leu') or {} if _ULT.get('frase') == frase else {}; n = str(f.get('o_que_fazer') or ''); D = []
     if n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
-    elif n == _fonte().OUTRA: D.append('ele %s: %s. Nenhuma ferramenta minha faz isso, nem sabe: quem faz é quem eu chamo para ajudar.' % (f.get('ele'), f.get('acao')))
+    elif n == _fonte().OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Nenhuma das minhas ferramentas é para isso. O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
     return '\n'.join('- ' + x for x in D + ['eu lembro: ' + x for x in lembra])
 
 

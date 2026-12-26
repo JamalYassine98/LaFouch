@@ -245,7 +245,7 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
             if e == 'pedir ajuda': return 'SOBE', ''
             if not ferramentas.so_consulta(e, r): return 'FAZ', ''
-            fez.append((e, str(ferramentas.viva(e, r, fr) or 'nada')[:3000]))
+            fez.append((e, str(ferramentas.viva(e, r, fr) or 'nada')[:3000])); o['trouxe'] = fez
         return 'SOBE', ''
     maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
     while time.time() - parado < 2400:
