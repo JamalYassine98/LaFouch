@@ -79,4 +79,4 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 
 **Ajuste 2 (26/12, 19:10):** `livre.ficou` leva também os desenhos (o nome e o porquê dela), e uma página de cada coisa por vez: as de estudo tapavam o resto.
 
-**Ajuste 3 (26/12, 19:15), em estudo:** por que `viveu` nunca escreve a página — a prova passa a mostrar o que ela leu e o que escreveu também quando nada fica.
+**Ajuste 3 (26/12, 19:20):** `viveu` nunca escrevia a página: o formulário perguntava "ficou: sim ou não" ANTES da tinta, ela marcava "não" e escrevia assim mesmo, e o código olhava só a marca. A pergunta saiu: há tinta = ficou.
