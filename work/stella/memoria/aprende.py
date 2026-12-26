@@ -520,16 +520,19 @@ def _ficha(A, nome): return next((a for a in A if _chave(a['assunto']) == _chave
 def ficha(nome, oficio=None, nomes=(), muda=None, fonte='', endereco=None):
     """a FICHA do assunto: cria, ou completa a que já existe (o mesmo assunto não entra duas vezes; os outros nomes se somam; o que
     não foi dito fica como estava). Nova: de todos, fixa. endereco = (a categoria, o grupo): a ESTANTE que a bibliotecária deu à ficha que
-    nasceu do uso (memoria/bibliotecaria.arruma, 19/12) — fica dito que foi ela ('estante_de'), para se poder rever."""
+    nasceu do uso (memoria/bibliotecaria.arruma, 19/12) — fica dito que foi ela ('estante_de'), para se poder rever. Pela vez (_muda): o que a
+    escola pôs enquanto isso fica (26/12: a ponte religou e, dando estante a uma ficha, gravou por cima quatro que tinham acabado de entrar)."""
     if not _chave(nome): raise ValueError('o assunto precisa de um nome')
-    A = fichas(); f = _ficha(A, nome)
-    if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
-    if oficio is not None: f['oficio'] = oficio
-    if muda is not None: f['muda'] = bool(muda)
-    if fonte: f['fonte'] = fonte[:300]
-    if endereco: f['categoria'], f['grupo'], f['estante_de'] = endereco[0], endereco[1], 'bibliotecaria'
-    _poe_jeitos(f, nomes)
-    _grava('assuntos.jsonl', A); return f
+    feita = {}
+    def poe(A):
+        A = [a for a in A if isinstance(a, dict) and a.get('assunto')]; f = _ficha(A, nome)
+        if not f: f = {'assunto': nome.strip()[:60], 'oficio': TODOS, 'nomes': [], 'muda': False, 'fonte': '', 'fatos': {}, 'em': time.strftime('%Y-%m-%dT%H:%M:%S')}; A.append(f)
+        if oficio is not None: f['oficio'] = oficio
+        if muda is not None: f['muda'] = bool(muda)
+        if fonte: f['fonte'] = fonte[:300]
+        if endereco: f['categoria'], f['grupo'], f['estante_de'] = endereco[0], endereco[1], 'bibliotecaria'
+        _poe_jeitos(f, nomes); feita['f'] = f; return A
+    _muda('assuntos.jsonl', poe); return feita['f']
 
 
 def _achados(pergunta, robo=None, quem=None, aula=None):
@@ -914,11 +917,9 @@ DA_COLHEITA = ('lingua', 'para', 'categoria', 'grupo', 'situacao', 'veredito', '
 
 def colhe(itens):
     """itens = as situações colhidas {area, lingua, para, situacao, categoria, grupo, colhido: {jeitos, respostas}} →
-    {'fichas': novas, 'licoes': novas, 'duvidas': [{'jeito', 'lingua', 'area', 'fichas': [...]}]}. A mesma situação de novo soma o que é novo."""
-    agora = time.strftime('%Y-%m-%dT%H:%M:%S'); A = fichas(); L = _le('licoes.jsonl')
-    porchave = {_chave(a['assunto']): a for a in A}
-    norma = lambda t: ' '.join(re.findall(r'\w+', (t or '').lower()))
-    tem = {(l.get('robo'), _chave(l.get('assunto')), norma(l.get('resposta'))) for l in L if l.get('resposta')}
+    {'fichas': novas, 'licoes': novas, 'duvidas': [{'jeito', 'lingua', 'area', 'fichas': [...]}]}. A mesma situação de novo soma o que é novo. Pela vez
+    (_muda): a conversa e a escola gravam a mesma memória, e o que uma pôs no meio fica."""
+    agora = time.strftime('%Y-%m-%dT%H:%M:%S'); norma = lambda t: ' '.join(re.findall(r'\w+', (t or '').lower()))
     S = []
     for x in itens:
         J = [j for j in map(_jeito, (x.get('colhido') or {}).get('jeitos') or []) if j]
@@ -935,22 +936,29 @@ def colhe(itens):
             if len(ve) > 1: juntos |= ve
         for n in juntos: tira.setdefault(n, set()).add(k)
         if juntos: duvidas.append({'jeito': next(iter(O.values())), 'lingua': lg, 'area': next((of for of, n in O if of != TODOS), TODOS), 'fichas': sorted(juntos)})
-    nf = nl = 0
-    for x, nome, J in S:
-        k = _chave(nome); f = porchave.get(k)
-        if not f:
-            f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
-            A.append(f); porchave[k] = f; nf += 1
-        f.update({c: x[c] for c in DA_COLHEITA if x.get(c) and not (c == 'resolve' and (f.get('resolve') or {}).get('caso'))}); f['de'] = 'colheita'   # o que resolve: o que o veredito do dono ensinou (tem o caso) vale mais que a marca do professor
-        _poe_jeitos(f, [j for j in J if _chave(j) not in tira.get(nome, ())])
-        for r in (x.get('colhido') or {}).get('respostas') or []:
-            t = (x['area'], k, norma(r))
-            if not r.strip() or t in tem: continue
-            tem.add(t); nl += 1
-            L.append({'robo': x['area'], 'texto': r.strip(), 'de': 'colheita', 'estado': 'colhida', 'assunto': f['assunto'], 'perguntas': [], 'resposta': r.strip(), 'em': agora})
-    if nf or S: _grava('assuntos.jsonl', A)
-    if nl: _grava('licoes.jsonl', L)
-    return {'fichas': nf, 'licoes': nl, 'duvidas': duvidas}
+    novas, nome_de = {'fichas': 0, 'licoes': 0}, {}   # quantas entraram · a chave → o nome da ficha na memória
+    def nas_fichas(A):
+        A = [a for a in A if isinstance(a, dict) and a.get('assunto')]; porchave = {_chave(a['assunto']): a for a in A}; novas['fichas'] = 0
+        for x, nome, J in S:
+            k = _chave(nome); f = porchave.get(k)
+            if not f:
+                f = {'assunto': nome[:120], 'oficio': x['area'], 'nomes': [], 'muda': False, 'fonte': 'colheita', 'fatos': {}, 'em': agora}
+                A.append(f); porchave[k] = f; novas['fichas'] += 1
+            f.update({c: x[c] for c in DA_COLHEITA if x.get(c) and not (c == 'resolve' and (f.get('resolve') or {}).get('caso'))}); f['de'] = 'colheita'   # o que resolve: o que o veredito do dono ensinou (tem o caso) vale mais que a marca do professor
+            _poe_jeitos(f, [j for j in J if _chave(j) not in tira.get(nome, ())]); nome_de[k] = f['assunto']
+        return A
+    def nas_licoes(L):
+        tem = {(l.get('robo'), _chave(l.get('assunto')), norma(l.get('resposta'))) for l in L if l.get('resposta')}; novas['licoes'] = 0
+        for x, nome, _ in S:
+            k = _chave(nome)
+            for r in (x.get('colhido') or {}).get('respostas') or []:
+                t = (x['area'], k, norma(r))
+                if not r.strip() or t in tem: continue
+                tem.add(t); novas['licoes'] += 1
+                L.append({'robo': x['area'], 'texto': r.strip(), 'de': 'colheita', 'estado': 'colhida', 'assunto': nome_de[k], 'perguntas': [], 'resposta': r.strip(), 'em': agora})
+        return L if novas['licoes'] else None
+    if S: _muda('assuntos.jsonl', nas_fichas); _muda('licoes.jsonl', nas_licoes)
+    return dict(novas, duvidas=duvidas)
 
 
 def tira_colhida(nomes):
@@ -964,11 +972,8 @@ def tira_colhida(nomes):
     for nome, X in (('assuntos', A), ('licoes', L)):
         c = os.path.join(os.path.dirname(pasta('licoes.jsonl')), 'backup-%s-%s.jsonl' % (nome, hora)); copias.append(c)
         open(c, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in X)
-    A2 = [f for f in A if not (_chave(f.get('assunto')) in K and f.get('de') == 'colheita')]
-    L2 = [l for l in L if not (_chave(l.get('assunto')) in K and l.get('de') == 'colheita')]
-    if len(A2) != len(A): _grava('assuntos.jsonl', A2)
-    if len(L2) != len(L): _grava('licoes.jsonl', L2)
-    return {'fichas': (len(A), len(A2)), 'licoes': (len(L), len(L2)), 'copias': copias}
+    def sem_elas(X): Y = [x for x in X if not (_chave(x.get('assunto')) in K and x.get('de') == 'colheita')]; return Y if len(Y) != len(X) else None
+    return {'fichas': (len(A), len(_muda('assuntos.jsonl', sem_elas))), 'licoes': (len(L), len(_muda('licoes.jsonl', sem_elas))), 'copias': copias}
 
 
 # APRENDER COM O USO = O ELOGIO DO DONO (dono 18/12: o "bom" que o Intelecto leu ensina a resposta — veredito()). A pergunta que o cérebro

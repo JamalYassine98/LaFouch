@@ -610,6 +610,12 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
   (`escola/intelecto/folha/2026-12-26b`).
 - **Medido no PC antes de entrar** (hoje × novo, o Intelecto de verdade): work/esbocos/o-que-fazer/LEIA.md. O que saiu está em work/obsoletos/o-que-fazer-26-12.
 
+### 9.48 · A memória não perde o que entrou (26/12, achado ao pôr as fichas da Elia; provas/prova_cerebro_nuvem.py, 4c)
+- **Dois gravando ao mesmo tempo:** a escola pôs quatro fichas da Elia, e a ponte, que acabava de religar, gravou o caderno inteiro com o que tinha lido antes: as quatro sumiram. A guarda já sabia gravar "pela vez" desde 18/12
+  (`guarda.muda`: se outro mexeu, lê de novo e refaz), mas três lugares ainda gravavam por cima. Agora gravam pela vez: `aprende.ficha`, `aprende.colhe` e `aprende.tira_colhida`.
+- **A ficha mudada no lugar não chegava à nuvem:** a guarda comparava a página nova com a lida, e quem muda uma ficha muda a lida junto; "igual", e não mandava. Agora ela compara pela conta de quando leu.
+- **Falta:** o que o dono ensina na conversa ("bom", "errado", um fato: `ensina_gaveta`, `fato`) ainda grava por cima; é uma gravação curta, e trocar custa ler o caderno de novo (~2 s) na hora da resposta.
+
 ## 6. O que NÃO sei / não conferi
 - Quantas das 97.790 respostas já foram usadas alguma vez: o contador diz 9 (52 usos) — desconfio do contador (a fala montada pelo maior
   pode não contar); as regras contam 1.426 usos (vão em quase toda pergunta ao motor).

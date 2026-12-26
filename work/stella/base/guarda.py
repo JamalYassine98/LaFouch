@@ -15,7 +15,7 @@ NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por
 PAGINA = 400000       # bytes: a página fecha quando chega aqui (um documento da nuvem aceita ~900 mil letras) e o caderno segue na próxima
 FS = casa.firestore(casa.CASA_NUVEM)
 _VISTO = {}           # (coleção, documento, arquivo) → (hora, linhas, SINAL): o sinal só muda quando o caderno muda (versao())
-_NA_NUVEM = {}        # (coleção, documento) → (hora, páginas, as HORAS da nuvem de cada página): o que a nuvem tem — para baixar e mandar só a página que mudou
+_NA_NUVEM = {}        # (coleção, documento) → (hora, páginas, as HORAS da nuvem de cada página, as CONTAS delas quando foram lidas): o que a nuvem tem — para baixar e mandar só a página que mudou
 _CONTA = itertools.count(1)
 FRESCO = 3            # segundos
 NAO_EXISTE = ()       # a nuvem ainda não tem o documento (≠ documento vazio: o dono pode ter apagado tudo)
@@ -133,14 +133,14 @@ def _guarda_copia(arq, linhas, por_mandar, nuvem=None):
 
 
 def _da_copia(arq):
-    """o que esta máquina guardou da nuvem da última vez: (páginas, horas). A hora de uma página só vale se a página da cópia for a
+    """o que esta máquina guardou da nuvem da última vez: (páginas, horas, contas). A hora de uma página só vale se a página da cópia for a
     mesma de quando a hora foi anotada (a conta confere); senão None — e a página é baixada."""
     try: h = json.load(open(arq + '.horas'))
-    except (OSError, ValueError): return [], []
+    except (OSError, ValueError): return [], [], []
     c = _copia(arq)
-    if c is None: return [], []
+    if c is None: return [], [], []
     P, C = _paginas_conta(c); H, K = h.get('horas') or [], h.get('contas') or []
-    return P, [H[i] if i < len(H) and i < len(K) and K[i] == C[i] else None for i in range(len(P))]
+    return P, [H[i] if i < len(H) and i < len(K) and K[i] == C[i] else None for i in range(len(P))], C
 
 
 def _motivo(e):   # o porquê, sem o conteúdo nem o crachá: o código HTTP e a mensagem da nuvem, ou o erro da rede
@@ -183,7 +183,10 @@ def _paginas_conta(linhas):
     return P, C
 
 
-def _paginas(linhas): return _paginas_conta(linhas)[0]
+def _conta(pagina):   # a conta de uma página que chegou da nuvem, a mesma de _paginas_conta: é por ela que se sabe se mudou — comparar as linhas não serve, porque quem muda uma ficha a muda no lugar, e a lida muda junto (26/12)
+    c = 0
+    for x in pagina: c = zlib.crc32(json.dumps(x, ensure_ascii=False).encode() + b'\n', c)
+    return c
 
 
 def _le_paginas(nv, col, doc):
@@ -206,7 +209,7 @@ def _carimbos(nv, col, doc, de, ate):
 
 def _inteiro(nv, col, doc):   # o caderno inteiro, página por página (o jeito de antes do carimbo)
     L = _le_paginas(nv, col, doc)
-    if L is not None and L is not NAO_EXISTE: _NA_NUVEM[(col, doc)] = (time.time(), L, None)
+    if L is not None and L is not NAO_EXISTE: _NA_NUVEM[(col, doc)] = (time.time(), L, None, [_conta(p) for p in L])
     return L
 
 
@@ -216,11 +219,11 @@ def _olha(nv, col, doc, arq):
     das páginas e baixa só a que mudou; a que não mudou vem do que esta máquina já tem."""
     k = (col, doc); v = _NA_NUVEM.get(k)
     if v and time.time() - v[0] < FRESCO: return v[1]
-    P, H = (v[1], v[2] or []) if v else _da_copia(arq)
+    P, H, C = (v[1], v[2] or [], v[3]) if v else _da_copia(arq)
     N = _carimbos(nv, col, doc, 0, len(P) + 1)
     if N is None: return _inteiro(nv, col, doc)   # a nuvem que não diz as horas: o caderno inteiro, como antes
     if N[0] is None: return NAO_EXISTE
-    R, RH, i = [], [], 0
+    R, RH, RC, i = [], [], [], 0
     while True:
         if i == len(N):
             mais = _carimbos(nv, col, doc, i, i + 4)
@@ -232,11 +235,11 @@ def _olha(nv, col, doc, arq):
         p = P[i] if igual else nv.le(col, _nome(doc, i + 1))
         if p is None: return None
         if p is NAO_EXISTE: break
-        if p or not R: R.append(p if igual else list(p)); RH.append(h)
+        if p or not R: R.append(p if igual else list(p)); RH.append(h); RC.append(C[i] if igual else _conta(p))
         cheia = True if igual and i < len(P) - 1 else _tam(p) >= PAGINA   # a do meio que não mudou estava cheia (só a última fica abaixo de PAGINA)
         if not cheia: break
         i += 1
-    _NA_NUVEM[k] = (time.time(), R, RH); return R
+    _NA_NUVEM[k] = (time.time(), R, RH, RC); return R
 
 
 def _tem(nv, col, doc, arq=''):   # as páginas da nuvem vistas agora há pouco (FRESCO); senão olha de novo — outro corpo pode ter escrito
@@ -245,20 +248,20 @@ def _tem(nv, col, doc, arq=''):   # as páginas da nuvem vistas agora há pouco 
 
 def _manda(col, doc, linhas, arq='', lido=None):
     """manda o caderno INTEIRO, página por página, só as que mudaram; a página que sobrou de um caderno que encolheu fica vazia.
-    lido = (as páginas, as horas delas) como quem vai gravar as LEU (muda): cada página que muda só é aceita se a nuvem ainda tiver essa
+    lido = (as horas das páginas, as contas) de quando quem vai gravar as LEU (muda): cada página que muda só é aceita se a nuvem ainda tiver essa
     hora (Firestore.grava se=) — senão OutroGravou. Sem ele, grava por cima do que a nuvem tem agora, como sempre."""
     try:
         nv = _nuvem(arq)
-        if lido: tem, H = lido[0], list(lido[1]); _NA_NUVEM.pop((col, doc), None)
-        else: tem = _tem(nv, col, doc, arq); v = _NA_NUVEM.pop((col, doc), None); H = list((v[2] or []) if v and v[1] is tem else [])
-        lidas = list(H) if lido else []; novas = _paginas(linhas); H = (H + [None] * len(novas))[:len(novas)]
+        if lido: H, tem = list(lido[0]), lido[1]; _NA_NUVEM.pop((col, doc), None)
+        else: P = _tem(nv, col, doc, arq); v = _NA_NUVEM.pop((col, doc), None); v = v if v and v[1] is P else None; H, tem = list((v[2] or []) if v else []), v[3] if v else [_conta(p) for p in P]
+        lidas = list(H) if lido else []; novas, C = _paginas_conta(linhas); H = (H + [None] * len(novas))[:len(novas)]
         for i in range(max(len(novas), len(tem))):
-            p = novas[i] if i < len(novas) else []
-            if i >= len(tem) or tem[i] != p:
+            p, c = (novas[i], C[i]) if i < len(novas) else ([], 0)
+            if i >= len(tem) or tem[i] != c:   # tem = a conta de cada página que a nuvem tem
                 r = nv.grava(col, _nome(doc, i + 1), p, **({'se': lidas[i]} if i < len(lidas) and lidas[i] else {}))
                 if not r: return False
                 if i < len(novas): H[i] = r if isinstance(r, str) else None   # a hora nova da página (a nuvem de mentira não diz: None = baixa da próxima vez)
-        _NA_NUVEM[(col, doc)] = (time.time(), novas, H); return True
+        _NA_NUVEM[(col, doc)] = (time.time(), novas, H, C); return True
     except OutroGravou: raise
     except Exception as e: _avisa('mandou', col, doc, arq, e); return False   # fica "por mandar" na cópia (a Stella enfraquece, não perde)
 
@@ -327,7 +330,7 @@ def muda(col, doc, arq, mudanca, vezes=6):
             L = le(col, doc, arq); v = _NA_NUVEM.get((col, doc)); N = mudanca(list(L))   # v = o que a nuvem tinha quando li (as páginas e as horas): é contra ISSO que gravo, demore a mudança o que demorar
             if N is None: return L
             N = list(N)
-            try: foi = _manda(col, doc, N, arq, lido=(v[1], v[2] or []) if v else None)
+            try: foi = _manda(col, doc, N, arq, lido=(v[2] or [], v[3]) if v else None)
             except OutroGravou: continue
             _guarda_copia(arq, N, not foi, _NA_NUVEM.get((col, doc)) if foi else None)
             return _visto(k, N, _sinal_nuvem(col, doc) if foi else _marca(arq))
