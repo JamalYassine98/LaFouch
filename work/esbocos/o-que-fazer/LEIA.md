@@ -58,8 +58,8 @@ Dono, 25/12, 20:29: "o que eu preciso fazer, para ela não depender quase nunca 
 | Dúvidas no meio da aula: "quem era essa mulher?", "foram dias de 24 horas?", "qual é a próxima aula?" (12) | 4 certas, 5 com outra coisa, 3 subiam | 9 certas, 1 com outra coisa, 2 sobem |
 
 - **A raiz, outra vez:** o Intelecto escreveu certo ("o dono discorda", "comentou"), e o programa só olhava o campo da resposta. Agora olha os dois.
-- **Tentado e recusado:** explicar melhor o campo no formulário (piorou duas respostas de aula, não consertou nenhuma); e escrever ao lado da ficha que a memória já guarda aquela fala, palavra por palavra (em 19 falas de todos os
-  robôs, uma melhorou e uma piorou, e ele copiava o aviso nas anotações dele).
+- **Tentado e recusado:** explicar melhor o campo no formulário (piorou duas respostas de aula, não consertou nenhuma); e escrever ao lado da ficha que a memória já guarda aquela fala, palavra por palavra (em 28 falas de todos os
+  robôs, 15 certas sem o aviso e 16 com ele, e ele copiava o aviso nas anotações dele).
 - **O preço:** uma resposta de uma palavra só que não é a certa ("flores", "um camelo") às vezes sobe a quem pensa, porque ele a leu como comentário ou pergunta (3 em 25).
 
 ## Como se mede
