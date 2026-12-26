@@ -129,6 +129,26 @@ elif args[:1] == ['julga']:   # a ficha dela que já traz a resposta escrita sai
             if not P or not P[3]: print('·     %s → %s · ficha %s · disse %s · %s · %.1f s' % (fr, fz or por, sit, maior._ULT.get('decidiu'), maior.entendeu(fr)[:100], t1), flush=True); continue
             E = m_.encode([b.cl(y) for y in [fr] + list(x['nomes'])], normalize_embeddings=True, show_progress_bar=False); perto = float(max(E[1:] @ E[0])) if len(E) > 1 else 0
             t = time.time(); j = maior.monta(fr, P[0], [P[3]], quem_responde=quem, fio=(), quem='dono'); print('%-5s %s → %s (perto %.2f) · disse %s · %s · %.1f + %.1f s | %s | %s' % ('SERVE' if j else 'NÃO' if j is False else '?', fr, sit, perto, maior._ULT.get('decidiu'), maior.entendeu(fr)[:100], t1, time.time() - t, maior._MONTOU.diz[:140], P[3][:140]), flush=True)
+elif args[:1] == ['perto']:   # perto DESDE: das falas de verdade dele que saíram com uma frase pronta da memória, quão perto cada uma está dos jeitos da ficha (a frase pronta foi escrita para eles) — o resultado fica no PC
+    import aprende, bibliotecaria as b, numpy as np; D = args[1]; M = aprende._mapa_fichas(); L = b.ligado(); m_ = L['m']; F = {}
+    for f in M['A']: F.setdefault(f.get('situacao') or f['assunto'], []).append(f)
+    le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
+    V = {}
+    for r in ('argus', 'stella'):
+        for x in le(os.path.join(casa.pc_central(), 'memoria', r + '.jsonl')):
+            if x.get('em', '') < D: continue
+            if x.get('de') == 'dono': V.setdefault(x['em'], {})['frase'] = x['texto']
+            elif x.get('caso'): V.setdefault(x['em'], {}).setdefault('casos', []).append((r, x['texto'], x['caso'].get('veredito'), x['caso'].get('degrau')))
+    reais = {v['frase']: v for v in V.values() if v.get('frase')}; vistas, S = set(), []
+    for d in le(casa.pc_cerebro('maior', 'leituras.jsonl')):
+        if d.get('passo') != 'montar' or d.get('em', '') < D or d['frase'] not in reais or d['frase'] in vistas: continue
+        vistas.add(d['frase']); g, mesa = d['pensou'], d.get('mesa') or {}; J = [j for f in F.get(mesa.get('situacao'), []) for j in f['nomes']]
+        if g.get('serve') != 'sim' or not J: continue
+        E = m_.encode([b.cl(d['frase']), b.cl(g.get('interpretacao') or '')] + [b.cl(j) for j in J], normalize_embeddings=True, show_progress_bar=False); q, i, X = E[0], E[1], E[2:]; c = X.mean(0); c /= np.linalg.norm(c) + 1e-9
+        copia = max([len(set(g['fala'].lower().split()) & set(str(p).lower().split())) / (len(set(g['fala'].lower().split())) or 1) for p in mesa.get('pecas') or ['']])
+        S.append((float((X @ q).max()), float(c @ q), float((X @ i).max()), copia, bool(mesa.get('saber')), mesa.get('situacao'), d['frase'], g['fala'], [(r, v) for r, t, v, gr in reais[d['frase']].get('casos', [])]))
+    for x in sorted(S, key=lambda x: x[0]): print('%.2f centro %.2f entendeu %.2f copia %.2f%s | %s | %s → %s | %s' % (*x[:4], ' SABER' if x[4] else '', x[5], x[6].replace('\n', ' ')[:260], x[7].replace('\n', ' ')[:200], x[8]), flush=True)
+    print('falas de verdade com a frase da memória: %d' % len(S))
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
     def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro
