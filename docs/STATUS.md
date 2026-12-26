@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Stella: a vontade dela na conversa (o circuito novo no código) | work/stella/central/vigia.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 26/12 20:46 — CLAUDINHO: a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app
 - 26/12 13:50 — CLAUDINHO: o circulo no caderno e a tela dos livros da Elia: no LaFouch Teste (v799), conferidos no simulador em tres tamanhos; no celular do dono ainda nao
 - 26/12 12:50 — CLAUDINHO: a Elia: as situacoes que nunca passavam, a memoria sem perder ficha, a conversa no meio da aula, o esboco dos livros
 - 26/12 03:52 — CLAUDINHO: o Intelecto diz o que fazer na 1a leitura em todos os robos e so confirma o que esta na mesa; no PC desde 03:51 (e9766ff7d), circuito atualizado; falta o dono testar no celular dele
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 25/12 03:42 — CLAUDINHO: a espera das respostas: a memória não refaz o mapa do zero (11–15 s → 2,2 s aqui, resultado idêntico) e quem o dono chamou responde junto; no PC desde 03:41, circuito atualizado; falta medir no app
 - 25/12 03:00 — CLAUDINHO: O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus
 - 25/12 02:43 — CLAUDINHO: o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono
-- 25/12 01:33 — CLAUDINHO: circuito: ver junto ao vivo ligado na página (o desenho não mudou)

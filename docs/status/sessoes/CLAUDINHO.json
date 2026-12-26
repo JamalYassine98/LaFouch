@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Stella: a vontade dela na conversa (o circuito novo no código)",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/cerebro/livre.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798328800.6883447,
+   "r": "a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app"
+  },
   {
    "t": 1798303803.8988237,
    "r": "o circulo no caderno e a tela dos livros da Elia: no LaFouch Teste (v799), conferidos no simulador em tres tamanhos; no celular do dono ainda nao"
@@ -42,10 +42,6 @@
   {
    "t": 1798177409.3713405,
    "r": "o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono"
-  },
-  {
-   "t": 1798173181.1601582,
-   "r": "circuito: ver junto ao vivo ligado na página (o desenho não mudou)"
   }
  ],
  "bateria": {
