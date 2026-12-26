@@ -81,3 +81,4 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 
 
 - **26/12, o que ela aprendeu anda com ela.** Nas 16 ordens, com a leitura ligada ao que ela aprendeu: 15 certas; com a vontade sem isso: 6. A lição do que fazer (situação, cap. 4) tinha saído da leitura no modo `ela_decide` e não chegava a `quer`. Agora a leitura volta a ouvir com tudo, e o que ela traz (`maior.aprendi`: a ferramenta que serve, ou nenhuma; as lembranças da bibliotecária) segue até a escolha, que continua sendo dela; a lista das ferramentas leva o NÃO FAZ (`ensino`).
+  Depois: 12 das 16. "Nenhuma ferramenta" chegava a ela como "não posso": na mensagem de Natal ela queria escrever e desistiu. A frase de `aprendi` agora separa o que se faz com as próprias palavras do que está fora do alcance; a prova guarda o que cada ferramenta trouxe (`trouxe`).
