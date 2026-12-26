@@ -877,3 +877,6 @@
 
 ## entrega da foto do olho na conversa
 - [implementada] decisão (2026-12-26 02:27 · dono) “Pode fazer, aprovado”
+
+## aprovação por imagem antes e depois
+- [aprovada] decisão (2026-12-26 13:12 · dono) “Rapaz eu to muito feliz que você reparou nos detalhes, aprovado”
