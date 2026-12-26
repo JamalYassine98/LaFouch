@@ -4,10 +4,16 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   prova.py [hoje] le robo=elia "frase" "==" "rm-3-21| frase"…     a conversa (medir.le: só lê) · com "hoje" na frente: o código e as aulas de hoje, para comparar
 #   prova.py [hoje] aula <materia> [paralela|super N semente S]     a prova de uma aula (treina.aula); com a semente, as mesmas perguntas para o de hoje e o novo, e, na leitura, com a ficha de quem
 #                                                                   responde na mesa e as catorze fichas que a conversa põe (o formulário da escola só ia até seis)
+#                                                                   duas = a prova e a paralela · com=12b: a aula da montagem é variantes/12b.json
 #   prova.py ferramentas [so uma,outra]                              a prova das ferramentas (entrada.prova_ferramentas), sem tocar na que está em vigor
 import os, json, glob, importlib.abc, importlib.util
 AQUI = os.path.dirname(os.path.abspath(__file__)); NOVO = os.path.join(AQUI, 'novo'); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
-args = sys.argv[1:]; HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
+args = sys.argv[1:]
+if args[:1] == ['varias']:   # várias provas num pedido só, uma depois da outra: prova.py varias "hoje com=11a aula montar-frase duas" "com=12b aula montar-frase duas"
+    import shlex, subprocess
+    for x in args[1:]: print('\n#### prova.py', x, flush=True); subprocess.run([sys.executable, os.path.abspath(__file__), *shlex.split(x)])
+    sys.exit()
+HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
 COM = [x[4:] for x in args if x.startswith('com=')]; FIM, CURTA = 'fim' in args, 'curta' in args; args = [x for x in args if not x.startswith('com=') and x not in ('fim', 'curta')]   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa · curta: a linha do andamento sem as perguntas de exemplo
 TROCA = {}   # o nome do módulo → (o arquivo novo, o lugar dele de verdade)
 for p in glob.glob(os.path.join(NOVO, '**', '*.py'), recursive=True) if not HOJE else ():
@@ -35,11 +41,14 @@ def _o_novo(p, *a, **k):   # os dados novos (o vocabulário das línguas, o que 
     return _open(q if q and not q.endswith('.py') and os.path.isfile(q) else p, *a, **k)
 def _aulas_novas(p, **k):   # a aula nova de uma matéria vale no lugar da mais nova de hoje
     L = _glob(p, **k); q = str(p).replace('\\', '/')
-    if COM and q.endswith('intelecto/base/situacao/*.json'): return [os.path.join(AQUI, 'variantes', COM[0] + '.json')]
     if 'intelecto/base/' in q and q.endswith('/*.json') and '*' not in q.split('intelecto/base/')[1].split('/')[0]:
-        return _glob(os.path.join(NOVO, 'work', 'stella', 'escola', 'intelecto', 'base', q.split('/')[-2], '*.json')) or L
+        m = q.split('/')[-2]; V = [c for c in COM if {'06': 'situacao', '11': 'montar-frase', '12': 'montar-frase'}.get(c[:2]) == m]
+        if V: return [os.path.join(AQUI, 'variantes', V[0] + '.json')]
+        N = [] if HOJE else _glob(os.path.join(NOVO, 'work', 'stella', 'escola', 'intelecto', 'base', m, '*.json'))
+        return N or (sorted(L)[-1:] if args[:1] == ['aula'] else L)   # a prova de uma aula lê o livro como a conversa: o da aula em vigor (os de antes estão dentro dele)
     return L
-if not HOJE: glob.glob = _aulas_novas; import builtins; builtins.open = _o_novo
+glob.glob = _aulas_novas
+if not HOJE: import builtins; builtins.open = _o_novo
 import casa; sys.path[:0] = [casa.escola(), casa.memoria(), casa.cerebro()]
 from fonte import ferramentas; ferramentas.PROVADAS = 'ferramentas-provadas-do-novo.json'
 if CURTA: ferramentas.FERRAMENTAS['andamento'] = ('o que o PC está fazendo AGORA e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', *ferramentas.FERRAMENTAS['andamento'][1:])
@@ -53,6 +62,7 @@ def _da_vez(*a, **k):
         n = 1; time.sleep(1)
     return _pede(*a, **k)
 maior._pede = _da_vez
+import aula_ao_vivo; _dorme = time.sleep; aula_ao_vivo.time = type('T', (), dict(vars(time), sleep=staticmethod(lambda s: _dorme(min(s, .05)))))   # a vez da prova: quem a solta a pega de novo em menos de 2 s (a escola emenda uma prova na outra), e esta nunca entrava
 if FIM:
     import re; _usa = maior.usa
     def _lista_no_fim(*a, **k):
@@ -71,18 +81,21 @@ if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começ
         robo, L = x[5:], []
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
+    def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro
+        i = t.find(' → {'); fr = [l for l in t[:i].split('\n') if l.startswith(('dono: ', 'cliente: '))]
+        return t[:16] + (fr or [''])[-1] + t[i:] if i > 0 and len(t) > 500 else t[:2500]
     if 'semente' in args:
         s = int(args[args.index('semente') + 1]); os.environ['STELLA_SEM_CONFERENTE'] = '1'   # só a leitura, como na conversa
         def com(g, ficha):
             def f(n, provas=(), semente=1, **k):
-                Q = g(n, provas, semente=s, **k)
+                if 'livro' in k: k['livro'] = ''   # as MESMAS perguntas para o de hoje e o novo: o que cada livro já cita não muda o sorteio
+                Q = g(n, (), semente=s, **k)
                 return [dict(q, frase='QUEM RESPONDE:\n%s\n\n%s' % (bibliotecaria.quem_responde(q['robo']), q['frase'].replace('CONVERSA:\ncliente: ', 'CONVERSA:\ndono: '))) for q in Q] if ficha else Q
             return f
         supergerar.gerar_situacao, supergerar.gerar_montar = com(supergerar.gerar_situacao, True), com(supergerar.gerar_montar, False)
         if HOJE and args[1] == 'situacao':
             c = treina._como_corrige; treina._como_corrige = lambda *a: (lambda r: (dict(r[0], properties=dict(r[0]['properties'], mais_proxima={'type': 'string', 'enum': [str(i) for i in range(1, 15)]})), *r[1:]))(c(*a))
-    r = treina.aula(args[1], paralela='paralela' in args, super_n=int(args[args.index('super') + 1]) if 'super' in args else 0, log=lambda t: print(str(t).split('SITUAÇÕES CANDIDATAS')[0][-160:] + ' … ' + str(t)[-420:] if len(str(t)) > 700 else t, flush=True))
-    print(json.dumps({k: v for k, v in r.items() if k != 'linhas'}, ensure_ascii=False))
+    for par in ([False, True] if 'duas' in args else ['paralela' in args]): r = treina.aula(args[1], paralela=par, super_n=int(args[args.index('super') + 1]) if 'super' in args else 0, log=lambda t: print(curto(str(t)), flush=True))
 elif args[:1] == ['mesa']:   # a ficha certa chega à mesa? com o assunto da conversa de antes OUTRO, o MESMO, ou nenhum · as três contas: a maior das duas notas (até 26/12) · uma e uma · duas da frase para uma do assunto
     import random, numpy as np, aprende, bibliotecaria as b, collections; R = random.Random(7); M = aprende._mapa_fichas(); L = b.ligado(); N = 14; c = collections.Counter(); t = 0
     F = [f for f in M['A'] if f.get('lingua') == 'pt' and f.get('oficio') in ('todos', 'argus', 'stella') and aprende._le_o_maior(f) and aprende._para(f, 'dono') and len(f['nomes']) > 4]; V = L['gavetas']['pt']; P = list(V['nomes'])

@@ -95,7 +95,11 @@ def usa(porta=PORTA, prazo=120):
         if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
         try:
             pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
-            r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve)
+            for vez in range(4):   # A MESA DELE CHEIA (HTTP 500: as leituras feitas ao mesmo tempo passam do que ele segura de uma vez): esta espera uma acabar e tenta de novo, em vez de se perder (26/12)
+                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
+                except urllib.error.HTTPError as e:
+                    if e.code != 500 or vez == 3: raise
+                    time.sleep(1.2)
             txt, n = r.get('content') or '', r.get('tokens_predicted')
             F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
             if F: mais['_forca'] = F

@@ -168,8 +168,9 @@ SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e 
 def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
     """A RECEITA SEGUIDA, A FALA PELO INTELECTO (dono 21/12 21:29–21:35: o motor ensina de onde tirar, o que fazer com o que veio e como entregar —
     a aula que a cabeça propõe, aprovada no cartão: ponte_stella.aprova_aula): o que os passos trouxeram (`veio`) vai à MESMA montagem da conversa
-    (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala, ou None (a ficha não tem
-    regra nem forma — a receita antiga, só os passos —, o Intelecto não está de pé, ou ele subiu: vale o que os passos disseram, como antes)."""
+    (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala · None (a ficha não tem
+    regra nem forma — a receita antiga, só os passos —, ou o Intelecto não está de pé: vale o que os passos disseram, como antes) · False = ELE SUBIU: a receita
+    só leu, e o que leu não responde ao que o dono perguntou (dono 26/12 02:05, os números no lugar da resposta: "ISSO é grave") — quem pensa responde."""
     r = (ficha_ or {}).get('resolve') or {}
     if not (r.get('regra') or r.get('forma')): return None
     try:
@@ -179,6 +180,7 @@ def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
         m = intelecto.monta(mensagem, ficha_.get('situacao') or ficha_['assunto'], pecas, mais=mais, quem_responde=bibliotecaria.quem_responde(robo),
                             fio=bibliotecaria.fio(robo, mensagem), quem=quem and 'dono')
         if isinstance(m, tuple) and m[0]: caminho.append('a receita: o Intelecto montou a fala com a regra e a forma'); return _leva_o_dado(m[0], veio, caminho)
+        if m is False and all(p.get('ferramenta') or p.get('programa') for p in r.get('passos') or []): caminho.append('a receita: o que ela leu não responde a esta fala'); return False   # (a que mexeu no aparelho conta o que fez, sempre)
     except Exception as e: caminho.append('a receita: a montagem não saiu (%s) — vale o que os passos disseram' % str(e)[:80])
     return None
 
@@ -215,6 +217,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
+            if fala_ is False: return None
             return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Senhor, ' if res.startswith(('não ', 'já ')) else 'Feito, senhor: ') + res), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por, nome = 'sessao', None
