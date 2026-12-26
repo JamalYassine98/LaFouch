@@ -145,7 +145,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
 
 
 NINGUEM = 'ninguém'   # o 'degrau' do caso em que o cérebro não respondeu (estava fora): dito no caso, nunca deduzido (14/12)
-SEM_MOTOR = ('Memória', NINGUEM, 'Escada', 'Ferramenta')   # quem respondeu SEM pensar (a memória, ninguém, a escada que mandou à sessão, o código de uma ferramenta): não ensina motor nem vira resposta pronta
+SEM_MOTOR = ('Memória', NINGUEM, 'Escada', 'Ferramenta', 'Vontade')   # quem respondeu SEM motor (a memória, ninguém, a escada que mandou à sessão, o código de uma ferramenta, a Stella pela vontade dela): não ensina motor nem vira resposta pronta
 
 
 def casos(robo=None):
@@ -262,8 +262,8 @@ def resolve_de(f, frase=None, dito=None):
             r.get('por') == 'conversa' or d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or f.get('categoria') not in biblia.DIA_A_DIA and d not in biblia.A_RESPOSTA): return marca
     if dela and f.get('situacao') == biblia.A_RESPOSTA[1] and d != biblia.A_RESPOSTA[0]: return 'ferramenta', f['situacao']
     if dela and marca[0] == 'ferramenta' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return ('ferramenta', f['situacao']) if f.get('situacao') in biblia.FAZ else ('sobe', None)
-    if d == ferramentas.OUTRA: return 'sobe', None
-    return (marca if dela else ('conversa', None)) if d == ferramentas.CONVERSAR else ('ferramenta', d)
+    if d == ferramentas.OUTRA or d == ferramentas.CONVERSAR and marca[0] == 'ferramenta' and not ferramentas.so_consulta(marca[1]): return 'sobe', None
+    return marca if d == ferramentas.CONVERSAR else ('ferramenta', d)
 
 
 JEITO = 200   # o tamanho máximo de um jeito de dizer: uma frase INTEIRA. O que passa disso não é jeito e não entra — frase nunca é cortada ao meio
@@ -754,7 +754,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
         so = certa and biblia.sozinha(certa, pergunta, fio)
         if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
         if certa and dela: return biblia.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')), 'resposta'   # está escrita, e em português: em espanhol, a mesma, sem montar de novo
-        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem, lembrou=bibliotecaria.lembrancas(robo, pergunta) if quem == 'dono' and not dela else ())
+        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem)
         if not dela or not m: return m
         t = biblia.trava(m[0], pergunta, a=aula, segue=True)
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe
@@ -782,9 +782,6 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
     if por == 'ferramenta' and not (lido and R.get(_chave(lido['assunto']))):   # nenhuma ficha da memória é a da frase, e nem precisa: a ferramenta que ele disse traz o que dizer
         m = _intelecto_monta(pergunta, lido, (), robo, quem=quem, aula=aula); texto = junta([m[0]], {'lingua': _lingua(pergunta)}, pergunta) if m else None
         return {'resposta': texto, 'licao': None, 'consultas': [nome]} if texto else None
-    if por == 'conversa' and quem == 'dono' and robo not in casa.SO_DO_DONO:   # ele leu, e é conversa: pensa e responde, o cartão só serviu para reconhecer
-        m = _intelecto_monta(pergunta, None, (), robo, quem=quem, aula=aula)
-        if m is not None: texto = junta([m[0]], {'lingua': _lingua(pergunta)}, pergunta) if m else None; return {'resposta': texto, 'licao': None, 'consultas': None} if texto else None
     if not achados or robo in casa.SO_DO_DONO and not lido: return None   # a Elia nunca responde pelas palavras soltas (um dia difícil lido por palavra sai errado)
     q0 = _intelecto(pergunta); q = q0 | {w for _, f, _ in achados for w in palavras(f['assunto'])}   # disse "frete": vale como "entrega"
     usadas, cobre, de = [], set(), []

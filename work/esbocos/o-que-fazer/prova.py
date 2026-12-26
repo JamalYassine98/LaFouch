@@ -229,24 +229,16 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
     livre._escreve = _escreve; QUIS_, quer_ = [], maior.quer
     def _quer(*a, **k):
         g = quer_(*a, **k)
-        if not k.get('conversa'): QUIS_.append(g)
+        PASSOS_.append((g, k.get('aprendi'))) if k.get('conversa') else QUIS_.append(g)
         return g
-    maior.quer = _quer; livre.chama = lambda *a, **k: None; livre._estuda = lambda *a, **k: None   # aqui nada vai ao chat, e a aula não abre: só se vê que ela quis
+    import intelecto as I_; maior.quer = I_.quer = _quer; livre.chama = lambda *a, **k: None; livre._estuda = lambda *a, **k: None   # aqui nada vai ao chat, e a aula não abre: só se vê que ela quis
     import dono; dono.ultima = lambda CX: (parado if not [f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos] and len(QUIS_) < 8 else time.time(), 'prova')   # a hora da última fala dele; ela para se chega outra, ou depois de oito vontades
+    PASSOS_ = []
     def _decide(r, fr, o):
-        """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura ouviu, com tudo o que ela aprendeu, e o que isso trouxe segue com ela (maior.aprendi); aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
-        que veio; a que FAZ não roda aqui, só se diz qual é"""
-        T_, fez, passos = ferramentas.de_quem(r), [], []; L_ = b.lembrancas(r, fr); o['lembra'] = L_; F_ = livre.ficou(livre.paginas(CX_)); o['ficou'] = F_.split('\n')
-        for _ in range(3):
-            pode = {'falar': 'dizer alguma coisa a ele', **{n: x[0] + (' · NÃO FAZ: ' + ferramentas.ensino(n)['nao'] if ferramentas.ensino(n).get('nao') else '') for n, x in T_.items() if n not in [y[0] for y in fez]}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
-            o['aprendi'] = A_ = maior.aprendi(fr, pode, L_)
-            g = maior.quer(casa.personalidade(r, falar=True), F_, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % y for y in fez), pode, conversa=maior.a_conversa(fr, tuple(map(tuple, C[-b.FIO:])), 'dono'), entendi=intelecto.entendeu(fr) or '', aprendi=A_)
-            e = g['escolha']; passos.append(g); o.update(passos=passos, disse=e, com=e); G.update(penso='%s · %s · %s' % (g.get('importa'), g.get('quero'), g.get('porque')))
-            if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
-            if e == 'pedir ajuda': return 'SOBE', ''
-            if not ferramentas.so_consulta(e, r): return 'FAZ', ''
-            fez.append((e, str(ferramentas.viva(e, r, fr) or 'nada')[:3000])); o['trouxe'] = fez
-        return 'SOBE', ''
+        """a vontade dela na conversa, pelo lugar de verdade (cerebro/livre.responde): a que consulta roda, e a que FAZ não roda aqui, só se diz qual é"""
+        PASSOS_.clear(); f = aprende.lida(fr, r, quem='dono'); z = (f or {}).get('resolve') or {}; o['ficou'] = livre.ficou(livre.paginas(CX_)).split('\n'); g = livre.responde(fr, tuple(C[-b.FIO:]), z.get('ferramenta') if z.get('passos') else '', CX=CX_); e = g['escolha']
+        o.update(passos=[q for q, _ in PASSOS_], aprendi=PASSOS_[0][1], trouxe=g['usou'], disse=e, com=e); G.update(penso='%s · %s · %s' % (g.get('importa'), g.get('quero'), g.get('porque')))
+        return ('FALA' if e == 'falar' else 'SOBE' if e == 'pedir ajuda' else 'FAZ'), g['fala'] if e == 'falar' else ''
     maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
     while time.time() - parado < 2400:
         N_ = sorted((f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos), key=lambda f: int(f[:-5]))

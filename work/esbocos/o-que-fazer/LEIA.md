@@ -82,3 +82,9 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 
 - **26/12, o que ela aprendeu anda com ela.** Nas 16 ordens, com a leitura ligada ao que ela aprendeu: 15 certas; com a vontade sem isso: 6. A lição do que fazer (situação, cap. 4) tinha saído da leitura no modo `ela_decide` e não chegava a `quer`. Agora a leitura volta a ouvir com tudo, e o que ela traz (`maior.aprendi`: a ferramenta que serve, ou nenhuma; as lembranças da bibliotecária) segue até a escolha, que continua sendo dela; a lista das ferramentas leva o NÃO FAZ (`ensino`).
   Depois: 12 das 16. "Nenhuma ferramenta" chegava a ela como "não posso": na mensagem de Natal ela queria escrever e desistiu. A frase de `aprendi` agora separa o que se faz com as próprias palavras do que está fora do alcance; a prova guarda o que cada ferramenta trouxe (`trouxe`).
+
+## A VONTADE NO CIRCUITO (26/12 à noite; novo/ = os arquivos como vão entrar, iguais aos que esperam o sim do dono)
+- **Um lugar:** `livre.responde` (a conversa) e `livre.vive` (depois dela, e no silêncio), com a mesma `maior.quer`, o mesmo livro (`tempo-livre/02`) e o mesmo diário. Quem chama: `vigia._pela_vontade`. A prova usa o mesmo `livre.responde`.
+- **Sai:** `livre.vida` e a ferramenta `minha_vida` (ela já traz o diário), o desvio `DA_VIDA`, "reler", o livro `tempo-livre/01`; e a experiência da tarde inteira (`situacao/07`, `montar-frase/13` e o código delas): mudava os outros robôs, e não é preciso, porque quem escolhe é ela.
+- **Fica para os outros robôs, os clientes e a reserva:** o cartão, a frase pronta, a marca da ficha. A Stella com o dono não passa por elas (`_segue_a_memoria` cumpre o que ela disse: `dito`).
+- **Fica também para ela:** a fala de PERIGO é a que já está escrita. O diário é só para o dono.

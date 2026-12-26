@@ -257,6 +257,17 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
+def _ao_escrever(degrau, cala='(?!)'):
+    """A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir (escada.escrevendo) recebe a fala letra a letra, na
+    montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende)."""
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
+    def ve(t):
+        if not ouve or re.search(cala, t): return
+        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', e_._parcial(t, 'fala').split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
+        if dito.strip(): ouve(degrau, dito)
+    return ve
+
+
 def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', porta=PORTA):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"): com quem ela é (a ficha), o que ficou nela do que viveu (cerebro/livre.ficou) e o que aconteceu
     agora, ela diz com o que se IMPORTA, o que isso a faz QUERER e por quê, e só então ESCOLHE uma das coisas que pode (pode = {o nome: o que é}) → {'vi', 'importa', 'quero', 'porque', 'escolha'} — e 'aula', qual das
@@ -267,14 +278,15 @@ def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='',
     if conversa: P.pop('vi'); P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE POSSO FAZER:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s%s' % (ficha, ficou or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()), '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '', '\n\nO QUE EU APRENDI E ME AJUDA AGORA:\n' + aprendi if aprendi else '')
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500)[0]
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500, ve=_ao_escrever('Vontade') if conversa else None)[0]
 
 
-def aprendi(frase, pode, lembra=()):
+def aprendi(frase, pode, lembra=(), receita=''):
     """O QUE ELA APRENDEU, para a hora de querer (quer): o que a leitura desta fala lhe trouxe do que ela sabe fazer (a aula 'situacao', capítulo 4: _entende já a leu com ela) e as lembranças (bibliotecaria.lembrancas).
-    pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças. Não ter ferramenta não é não poder (26/12: queria escrever a mensagem de Natal, e lhe chegava que quem escreve é outro)."""
+    receita = a ferramenta com que ela já aprendeu a resolver esta situação (a aula aprovada: resolve.passos). pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças. Não ter ferramenta não é não poder (26/12: queria escrever a mensagem de Natal, e lhe chegava que quem escreve é outro)."""
     f = _ULT.get('leu') or {} if _ULT.get('frase') == frase else {}; n = str(f.get('o_que_fazer') or ''); D = []
-    if n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
+    if receita in pode: D.append('já aprendi a fazer isto: com "%s".' % receita)
+    elif n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
     elif n == _fonte().OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Nenhuma das minhas ferramentas é para isso. O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
     return '\n'.join('- ' + x for x in D + ['eu lembro: ' + x for x in lembra])
 
@@ -412,36 +424,28 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido='', lembrou=()):
+def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido=''):
     livro, forma = aula('montar-frase')
     # O QUE ELE ENTENDEU NA LEITURA VEM JUNTO (dono 21/12 08:39–08:43, a fala que cumpre o que entendeu): até aqui a montagem começava do zero,
     # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
-    corpo = na_mesa(quem_responde) + ('O QUE VOCÊ LEMBRA:\n%s\n\n' % '\n'.join('- ' + x for x in lembrou) if lembrou else '') + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:' + ('\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas)) if pecas else '' if mais else ' (nenhuma peça)')
+    corpo = na_mesa(quem_responde) + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas))
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     # A LÍNGUA DA PESSOA VAI ESCRITA (24/12): a ficha e o saber chegam em português, e a regra 3 da aula 11 (uma língua só) ficava sem o fato — quem reconhece a língua é porta.lingua
     lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase, fio))
     if lg: corpo += '\n\nLÍNGUA DA PESSOA: %s — a fala inteira sai em %s.' % (lg, lg)
-    # A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir
-    # (escada.escrevendo) recebe a fala letra a letra. Só a que serve; até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela
-    # não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
-    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
-    def ve(t):
-        if not ouve or re.search(r'"serve"\s*:\s*"não"', t): return
-        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', e_._parcial(t, 'fala').split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
-        if dito.strip(): ouve('Memória', dito)
-    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=ve)   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
+    g, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 1100, ve=_ao_escrever('Memória', r'"serve"\s*:\s*"não"'))   # a fala tem o tamanho que o pedido precisa, até o balão (casa.BALAO; dono 21/12 22:25); vendo a escrita (ve), o prazo é de SILÊNCIO e não da resposta inteira: a lista comprida não é cortada por estar sendo escrita
     lembra('montar', frase, g, {'situacao': situacao, 'pecas': list(pecas), 'saber': [[n, list(P)] for n, P in mais]}, quem_responde, quem, fio)   # a montagem também guarda o que ele pensou: é nela que ele decide responder ou subir
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fio=(), lembrou=(), *, quem):
+def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fio=(), *, quem):
     """A FALA MONTADA com as respostas da situação (até PECAS) e com o que a ferramenta trouxe, quando ele disse na leitura que era ela (mais = [(o nome dela,
     [as peças])] — memoria/bibliotecaria.para_montar), sabendo QUEM FALA (quem = 'dono' · 'cliente', dito pela porta) e QUEM RESPONDE (quem_responde = a ficha do robô que vai responder,
     as regras dele, completa: memoria/bibliotecaria.quem_responde; '' = sem ficha, monta como "o robô") → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nada na mesa
     responde: a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória). O QUE FAZER já foi dito antes dela (gaveta): aqui só se fala."""
     pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
-    if not vivo(porta, prazo=2): return None
-    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, quem, entendeu(frase), tuple(lembrou))
+    if not pecas or not vivo(porta, prazo=2): return None
+    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, quem, entendeu(frase))
     except Exception as e: _MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
