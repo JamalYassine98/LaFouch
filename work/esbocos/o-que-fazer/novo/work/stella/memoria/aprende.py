@@ -236,7 +236,7 @@ def como_fez(c):
     return P
 
 
-def resolve_de(f, frase=None):
+def resolve_de(f, frase=None, dito=None):
     """O QUE RESOLVE A SITUAÇÃO (dono 15/12 01:07–01:14, juntar o Argus: "a memória sabe qual ferramenta resolve"; o circuito: a escada
     segue a memória) → ('ferramenta', o nome) · ('sessao', None) · ('conversa', None) · ('fio', None) · ('sobe', None) · (None, None) sem marca. 'fio' =
     ele pede alguma coisa do que já foi dito ("me explica", "repete", "não foi isso que perguntei"): está na conversa, e uma frase pronta ("vou explicar") não a cumpre (dono 25/12 21:56). A marca do professor vem da
@@ -244,12 +244,16 @@ def resolve_de(f, frase=None):
     frase = a fala do dono: QUEM DIZ O QUE FAZER É O INTELECTO, na leitura (dono 26/12 00:37, em todos os robôs; intelecto.decidiu), e a marca é só a dica —
       · ele disse uma ferramenta → é ela · ele disse "outra coisa" → sobe (a ficha marcada "sessão" ainda traz o "recebido") · ele disse "conversar" → as palavras da ficha, com o que ela manda
         consultar; se ela é de um TRABALHO (marcada com uma ferramenta que faz, ou com a sessão), as palavras dela só prometem: sobe também;
-      · a RECEITA que o dono aprovou para esta situação (resolve.passos) é a ferramenta dela, e vale sempre · ele não leu (a nuvem, o PC sem ele): vale a marca."""
-    r = (f or {}).get('resolve') or {}
-    marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else (None, None)
-    if frase is None or r.get('passos'): return marca
-    import intelecto; from fonte import ferramentas; d = intelecto.decidiu(frase)
-    if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return marca
+      · a RECEITA que o dono aprovou para esta situação (resolve.passos) é a ferramenta dela, e vale sempre · ele não leu (a nuvem, o PC sem ele): vale a marca;
+      · a ficha PRÓPRIA de quem é só do dono (as da Elia, escritas uma a uma com o que as resolve: sem marca, são as palavras dela que respondem) sabe mais do que a lista: "por onde eu começo a ler?" tem
+        resposta escrita, e não é mostrar um versículo. Só a resposta dele à aula aberta passa na frente. Entre as ferramentas dela, vale a que ele disse.
+    dito = o que o Intelecto disse, quando quem pergunta já o tem (a escola: treina.aula)."""
+    r = (f or {}).get('resolve') or {}; dela = bool(f) and f.get('oficio') in casa.SO_DO_DONO
+    marca = ('ferramenta', r['ferramenta']) if r.get('ferramenta') else (r['por'], None) if r.get('por') in ('sessao', 'conversa', 'fio') else ('conversa', None) if dela else (None, None)
+    if frase is None and dito is None or r.get('passos'): return marca
+    import intelecto; from fonte import biblia, ferramentas; d = dito or intelecto.decidiu(frase)
+    if not d or marca[0] == 'sessao' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA) or dela and marca[0] != 'ferramenta' and d not in biblia.A_RESPOSTA and not d.startswith('aula-duvida-'): return marca
+    if dela and marca[0] == 'ferramenta' and d in (ferramentas.CONVERSAR, ferramentas.OUTRA): return ('ferramenta', f['situacao']) if f.get('situacao') in biblia.FAZ else ('sobe', None)
     if d == ferramentas.OUTRA or d == ferramentas.CONVERSAR and marca[0] == 'ferramenta' and not ferramentas.so_consulta(marca[1]): return 'sobe', None
     return marca if d == ferramentas.CONVERSAR else ('ferramenta', d)
 
@@ -774,6 +778,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         # jeito fica na memória); sem peça nova, o sorteio de sempre. QUEM RESPONDE JUNTO NÃO REPETE (25/12: os da mesa montam ao mesmo tempo, sem um
         # ouvir o outro): as palavras que alguém já pegou para esta fala vão para o fim da fila
         suas = [b[1] for b in boas if b[1].get('resposta') != ult or por == 'ferramenta'] if lido else []   # (com uma ferramenta, o que se diz é o que ela trouxe: as peças só dão o jeito)
+        if lido and len(boas) == 1 and por != 'ferramenta' and (casos(robo) or [{}])[-1].get('gaveta') == lido['assunto']: return None   # a única resposta desta ficha acabou de ser dada, e ele voltou ao assunto: não era ela (26/12)
         random.shuffle(suas)
         if suas and conta:
             import intelecto

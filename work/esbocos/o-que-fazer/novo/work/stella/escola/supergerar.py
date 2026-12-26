@@ -427,10 +427,10 @@ def gerar_ferramentas(so=None, da_elia=2):
     so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um)"""
     sys.path[:0] = [casa.cerebro(), casa.memoria()]; from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
-        C = [aprende.candidata(f) for f in aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
+        F_ = aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]; C = [aprende.candidata(f) for f in F_] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
         certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
         P.append({'frase': 'QUEM RESPONDE:\n%s%s\n\nCONVERSA:\ndono: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (FICHA_DE_HOJE % robo, mais, fala, '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(C))),
-                  'gabarito': {'o_que_fazer': certo}, 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
+                  'gabarito': {'o_que_fazer': certo}, 'fichas': [f['assunto'] for f in F_], 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
     for n in F.FERRAMENTAS:
         if so and n not in so: continue
         for f in F.ensino(n).get('usa') or []: mesa(casa.STELLA, n, f, n)

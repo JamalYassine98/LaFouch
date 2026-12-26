@@ -641,6 +641,7 @@ FAZ = {
     'biblia-pedir-oracao': ('ORAR com ele agora: uma oração curta, quando ele pede ou aceita', _oracao)}
 
 
+A_RESPOSTA = ('aula-a-resposta-dele', 'aula-uma-ajuda')   # o que ele diz à pergunta da aula que está no ar
 def _a_resposta(c): return _resposta_da_aula(c.aula) if _acertou(c.aula, c.frase) else None   # com as palavras dele: quem pensa as lê, com a aula na mesa (mostra), e acolhe o que ele disse — certo, curto ou errado
 def _uma_ajuda(c): return _resposta_da_aula(c.aula, ajuda=True)
 def _outra_da_aula(c):   # só o que já está escrito; o resto, quem pensa responde, com a aula na mesa dele

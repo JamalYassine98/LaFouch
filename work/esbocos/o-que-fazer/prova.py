@@ -8,7 +8,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, glob, importlib.abc, importlib.util
 AQUI = os.path.dirname(os.path.abspath(__file__)); NOVO = os.path.join(AQUI, 'novo'); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
 args = sys.argv[1:]; HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
-COM = [x[4:] for x in args if x.startswith('com=')]; FIM = 'fim' in args; args = [x for x in args if not x.startswith('com=') and x != 'fim']   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa
+COM = [x[4:] for x in args if x.startswith('com=')]; FIM, CURTA = 'fim' in args, 'curta' in args; args = [x for x in args if not x.startswith('com=') and x not in ('fim', 'curta')]   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa · curta: a linha do andamento sem as perguntas de exemplo
 TROCA = {}   # o nome do módulo → (o arquivo novo, o lugar dele de verdade)
 for p in glob.glob(os.path.join(NOVO, '**', '*.py'), recursive=True) if not HOJE else ():
     onde = os.path.relpath(p, NOVO).replace('\\', '/'); n = os.path.basename(p)[:-3]
@@ -42,6 +42,7 @@ def _aulas_novas(p, **k):   # a aula nova de uma matéria vale no lugar da mais 
 if not HOJE: glob.glob = _aulas_novas; import builtins; builtins.open = _o_novo
 import casa; sys.path[:0] = [casa.escola(), casa.memoria(), casa.cerebro()]
 from fonte import ferramentas; ferramentas.PROVADAS = 'ferramentas-provadas-do-novo.json'
+if CURTA: ferramentas.FERRAMENTAS['andamento'] = ('o que o PC está fazendo AGORA e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', *ferramentas.FERRAMENTAS['andamento'][1:])
 print('o código e as aulas de %s' % ('HOJE' if HOJE else 'novo/: ' + ', '.join(sorted(TROCA))), flush=True)
 import time; from intelecto import maior; _pede = maior._pede
 def _da_vez(*a, **k):

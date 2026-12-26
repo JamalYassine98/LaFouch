@@ -411,6 +411,10 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
             if materia == 'lingua-certa' and isinstance(f, dict) and 'lingua_da_fala' in f:   # a língua final é CONSEQUÊNCIA: a da fala se ela tem sinal; senão a do site (seletor)
                 site = re.search(r'Site em: (\w+)', q['frase']); f['lingua'] = f['lingua_da_fala'] if f.get('lingua_da_fala') in ('português', 'espanhol') else (site.group(1) if site else 'português')
             if materia == 'situacao': f = ferramentas.conclui(f)   # o que fazer, com a consequência do que ele disse (como na conversa: maior._entende)
+            if q.get('fichas') and isinstance(f, dict) and f.get('o_que_fazer'):   # e com a ficha que ele escolheu, também como na conversa (aprende.resolve_de)
+                import aprende; i = int(f.get('numero') or 0); ficha_ = aprende._mapa_fichas()['chave'].get(aprende._chave(q['fichas'][i - 1])) if i else None
+                if ficha_ and not (ficha_.get('resolve') or {}).get('passos'):
+                    por, qual = aprende.resolve_de(ficha_, dito=f['o_que_fazer']); f['disse'] = f['o_que_fazer']; f['o_que_fazer'] = qual if por == 'ferramenta' else ferramentas.CONVERSAR if por in ('conversa', None) else ferramentas.OUTRA
             if da_conta and isinstance(f, dict):
                 r = calculadora.faz(f.get('conta') or f.get('contagem'), q['frase'])
                 if r: f.update({k: r['valor'] for k in da_conta}, calculadora=calculadora.escreve(r))
