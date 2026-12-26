@@ -81,7 +81,7 @@ if FIM:
             return anota(sistema, frase[:m.start()] + frase[m.end():] + '\n\n' + m.group().strip().replace('### Quais ferramentas pode usar', 'QUAIS FERRAMENTAS QUEM RESPONDE PODE USAR') if m else frase, *b, **c)
         return f
     maior.usa = _lista_no_fim
-if args[:1] in (['le'], ['caminho']) and os.name == 'nt':   # a receita que só lê roda no Ubuntu do PC; aqui, no Windows, é o mesmo programa debaixo da mesma trava, só sem o limite de processador
+if args[:1] in (['le'], ['caminho'], ['junto']) and os.name == 'nt':   # a receita que só lê roda no Ubuntu do PC; aqui, no Windows, é o mesmo programa debaixo da mesma trava, só sem o limite de processador
     import types, tempfile, subprocess; d_ = tempfile.mkdtemp(); _open(os.path.join(d_, 'resource.py'), 'w').write('RLIMIT_CPU = 0\ndef setrlimit(*a): pass\n')
     os.environ['PYTHONPATH'] = d_; sys.path.append(d_); sys.modules['aparelho'] = types.SimpleNamespace(pede=lambda *a, **k: 'sem o meu corpo', guarda_foto=lambda *a: None)
     from fonte import programa; _run = subprocess.run; programa.subprocess = types.SimpleNamespace(DEVNULL=subprocess.DEVNULL, run=lambda *a, preexec_fn=None, **k: _run(*a, **k))
@@ -212,6 +212,37 @@ elif args[:1] == ['caminho']:   # caminho DESDE N: falas de verdade dele ao Argu
             print('\n[%d] %s %s | %s\n   entendeu: %s | disse %s | ficha %s\n   %s %s · %.1f s | %s%s' % (n + 1, d['em'][5:16], q, fr.replace('\n', ' ')[:420], e_, d_, x and (x.get('situacao') or x['assunto']), fez, nome or por or '', time.time() - t, fala.replace('\n', ' ')[:900], '' if fala else getattr(maior._MONTOU, 'diz', '')[:200]), flush=True)
             print('VER ' + json.dumps({'n': n + 1, 'em': d['em'], 'robo': q, 'ele': fr, 'antes': list(fio[-1]) if fio else [], 'entendeu': e_, 'disse': d_, 'fez': fez, 'com': nome or por or '', 'fala': fala, 's': round(time.time() - t, 1), 'penso': G.get('penso'), 'lembrou': G.get('lembrou'), 'nao_saiu': '' if fala else G.get('fala')}, ensure_ascii=False), flush=True)
     print('TOTAL', K)
+elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé e responde uma fala por vez, com a conversa que vai se formando. O pedido é um arquivo em Stella/Claude outputs/junto/<n>.json
+    # {robo, frase, zera, livros: {materia: [[o que estava, o que fica], …]}} e a resposta sai em <n>.out.json. As mudanças dos livros vêm no pedido: valem só aqui. A ferramenta que FAZ não roda, só se diz qual é
+    import re, aprende, intelecto, bibliotecaria as b, traceback; P_ = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto'); os.makedirs(P_, exist_ok=True); os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(AQUI, 'nao-existe', 'x')
+    C, G, TR, feitos, parado = [], {}, {}, {f for f in os.listdir(P_)}, time.time(); aula_, monta_ = maior.aula, maior._monta
+    def _aula(m):
+        l, f = aula_(m)
+        for a_, z_ in TR.get(m, ()):
+            if a_ not in l: raise ValueError('não achei no livro %s: %s' % (m, a_[:80]))
+            l = l.replace(a_, z_)
+        return l, f
+    def _ve(*a, **k): x = monta_(*a, **k); G.update(x[0], lembrou=list(a[9]) if len(a) > 9 else []); return x
+    maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
+    while time.time() - parado < 2400:
+        N_ = sorted((f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos), key=lambda f: int(f[:-5]))
+        if not N_: time.sleep(.3); continue
+        f = N_[0]
+        try: d = json.load(_open(os.path.join(P_, f), encoding='utf-8'))
+        except ValueError: time.sleep(.3); continue
+        feitos.add(f); parado = time.time(); r = d.get('robo') or 'stella'; fr = d.get('frase') or ''
+        if d.get('fim'): break
+        if d.get('zera'): C.clear()
+        if d.get('de_novo') and len(C) > 1: del C[-2:]
+        TR = d.get('livros') or {}; G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
+        try:
+            Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
+            fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''; fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'
+            o.update(fez=fez, com=nome or por or '', fala=fala, penso=G.get('penso'), mesa_diz=G.get('a_mesa_diz'), lembrou=G.get('lembrou'), nao_saiu='' if fala else G.get('fala'), por_que=getattr(maior._MONTOU, 'diz', ''))
+            C.extend([('dono', fr), ('robô', fala or d.get('fala_da_cabeca') or ('Faço agora, senhor.' if fez == 'FAZ' else 'Vou pensar melhor nisso, senhor.'))])
+        except Exception as e: o['erro'] = traceback.format_exc()[-900:]
+        o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
+    os.remove(os.path.join(P_, 'pronta')); print('fechou', flush=True)
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
     for fr in args[1:]:
