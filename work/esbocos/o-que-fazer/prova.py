@@ -162,6 +162,14 @@ elif args[:1] == ['perto']:   # perto DESDE: das falas de verdade dele que saír
                 print(nome, so, ' · '.join('%.2f: tira %d que não serviam e %d que serviam' % (c, sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'W'), sum(1 for y in X_ if y[k] < c and not y[4] and (so == 'todas' or y[3] >= .5) and y[5] == 'R')) for c in (.6, .65, .7, .72, .75, .78, .8)))
         print('sem o saber: %d não serviam, %d serviam · copiadas: %d não serviam, %d serviam' % tuple(sum(1 for y in X_ if not y[4] and y[5] == r and (y[3] >= .5 or not c)) for c in (0, 1) for r in 'WR'))
         for y, x in zip(X_, S): print('%s %.2f → sem o nome %.2f%s | %s' % (y[5], y[0], y[1], ' SABER' if y[4] else ' copia' if y[3] >= .5 else '', x[6][:70].replace('\n', ' ')))
+elif args[:1] == ['distancia']:   # distancia "R|a frase|a situação" …: quão perto a frase está das perguntas dessa ficha (bibliotecaria.parecida: o centro), e do jeito mais próximo — R = a resposta servia, W = não
+    import aprende, bibliotecaria as b, numpy as np; L = b.ligado(); m_ = L['m']; A = aprende._mapa_fichas()['A']; X_ = []
+    for r, fr, sit in (x.split('|') for x in args[1:]):
+        f = next((f for f in A if (f.get('situacao') or f['assunto']) == sit and f.get('lingua') == ('es' if fr[:1] in '¿¡' else 'pt')), None)
+        if not f: print('sem a ficha: %s | %s' % (sit, fr)); continue
+        V = L['gavetas'][f['lingua']]; i = np.flatnonzero(V['nomes'] == f['assunto']); E = m_.encode([b.cl(y) for y in [fr] + list(f['nomes'])], normalize_embeddings=True, show_progress_bar=False)
+        X_.append((float(V['centro'][i[0]] @ E[0]) if len(i) else -1, float(max(E[1:] @ E[0])), r)); print('%s centro %.2f jeito %.2f | %s | %s (%d jeitos)' % (r, *X_[-1][:2], fr, sit, len(f['nomes'])), flush=True)
+    for nome, k in (('centro', 0), ('jeito', 1)): print(nome, ' · '.join('%.2f: tira %d que não serviam e %d que serviam' % (c, sum(1 for y in X_ if y[k] < c and y[2] == 'W'), sum(1 for y in X_ if y[k] < c and y[2] == 'R')) for c in (.5, .55, .6, .65, .7, .75, .78, .8)))
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
     def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro
