@@ -402,16 +402,19 @@ def _aulas():
     return A, V, P
 
 
+def _curtas(t): return [casa.sem_acento(x).lower() for x in re.findall(r'(?<![-\w])(?:[JjLl]ó|[Ff]é|[Pp][éó]|[Ll]ã)(?!\w)', str(t or ''))]   # as de duas letras que dizem alguma coisa na Bíblia (a conta das palavras deixa as curtas de fora)
+
+
 @_da_pasta()
 def _historias():
     """todas as aulas num índice, para achar a que conta o que ele pergunta (o título pesa 4, o nome de cada parte 3, a explicação e as dúvidas 2, os versículos 1) → (o índice, as palavras de cada
-    aula contadas, quantas são)"""
-    A, C = _aulas()[0], []
+    aula contadas, quantas são, os nomes que o povo dá às histórias: [(as palavras do nome, o versículo)])"""
+    A, C = _aulas()[0], []; H = [({*lista(n), *_curtas(n)}, _trecho(d[0])[0][0]) for n, d in _povo()[1].items() if d[1] == 'PASSAGEM']
     for a in A.values():
         c = collections.Counter(); C.append(c)
         for peso, T in ((4, [a['titulo']]), (3, [x[0] for x in a['explica']]), (2, [x[1] for x in a['explica']] + [m['se'] for m in a.get('mais') or ()]), (1, [t for _, t in _trecho(a['trecho'])])):
-            for w in lista(' '.join(T)): c[w] += peso
-    return _Indice([(k, '') for k in A], C), C, [sum(c.values()) for c in C]
+            for w in lista(' '.join(T)) + _curtas(' '.join(T)): c[w] += peso
+    return _Indice([(k, '') for k in A], C), C, [sum(c.values()) for c in C], H
 
 
 _CONTANDO = set('dono pergunta perguntou pede parte contexto entender parabola aconteceu respondeu responder resposta momento motivo jesus cristo deus dizer falou disse quis fez fazer quando porque como sobre detalhe explique explicacao entenda entendeu mostre conte diga saiba fale'.split())   # como o Intelecto conta uma pergunta: não é da história
@@ -423,18 +426,16 @@ def _limpo(t): return ' '.join(w for w in _tudo(t) if w not in _CONTANDO)
 @_da_pasta(256)
 def conta(assunto, passagem=None, este=None, n=2):
     """QUE AULA CONTA ISSO ("o que Jesus respondeu à mãe quando faltou o vinho") → ((a nota, a aula), …), a melhor primeiro. Pesam as palavras raras, a passagem que o Intelecto reconheceu ('João 2'), o
-    nome que o povo dá à história e o versículo de que se vinha falando (este). A passagem que ainda não tem aula não vira outra parecida."""
-    I, C, T = _historias(); A = _aulas()[0]; N = len(I.L); S = collections.Counter(); tudo = 0
-    for w in dict.fromkeys(lista(_limpo(assunto))):
-        if w in _PEDE: continue
+    nome que o povo dá à história (mais, quando ele só disse o nome: "a criação") e o versículo de que se vinha falando (este)."""
+    I, C, T, H = _historias(); A = _aulas()[0]; N = len(I.L); S = collections.Counter(); tudo = 0; D = [w for w in dict.fromkeys(lista(_limpo(assunto)) + _curtas(assunto)) if w not in _PEDE]
+    for w in D:
         F = I.formas(w); p = math.log(1 + N / sum(len(I.onde[v]) * x for v, x in F.items())) if F else math.log(1 + N); tudo += p; vezes = collections.Counter()
         for v, x in F.items():
             for i in I.onde[v]: vezes[i] += C[i][v] * x
         for i, k in vezes.items(): S[i] += p * k / (k + 0.5 + 0.7 * T[i] * N / sum(T))
-    w = set(lista(assunto)); nome = max(((len(P), _trecho(d[0])[0][0]) for n, d in _povo()[1].items() if d[1] == 'PASSAGEM' for P in [set(lista(n)) - {'parabola'}] if P and P <= w), default=(0, None))[1]; R = []
-    if passagem and not any(a['trecho'].split(':')[0] == passagem for a in A.values()): return ()
+    w = {*lista(assunto), *_curtas(assunto)}; P, nome = max(((P, r) for P, r in H if P - {'parabola'} and P - {'parabola'} <= w), key=lambda x: (len(x[0] & w), x[0] <= w), default=(set(), None)); R = []
     for i, (k, _) in enumerate(I.L):
-        V = {r for r, _ in _trecho(A[k]['trecho'])}; x = (S[i] / tudo if tudo else 0) + 0.6 * (nome in V) + 0.6 * (A[k]['trecho'].split(':')[0] == passagem) + 0.2 * (este in V)
+        V = {r for r, _ in _trecho(A[k]['trecho'])}; x = (S[i] / tudo if tudo else 0) + (0.6 + 0.4 * (P >= set(D))) * (nome in V) + 0.6 * (A[k]['trecho'].split(':')[0] == passagem) + 0.2 * (este in V)
         if x >= HISTORIA: R.append((round(x, 2), k))
     return tuple((x, A[k]) for x, k in sorted(R, reverse=True)[:n])
 

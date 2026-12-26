@@ -128,8 +128,8 @@ Habacuque 3:18	Ainda que a figueira não floresça, eu me alegrarei no Senhor ·
 
 == PASSAGEM, pelo nome que o povo dá: o endereço é onde ela começa.
 Gênesis 1:1-3	A criação · A criação do mundo · La creación
-Gênesis 2:16-17	A árvore do conhecimento do bem e do mal · O fruto proibido · El fruto prohibido
-Gênesis 3:6	Adão e Eva comeram o fruto · Adão e Eva no jardim · A serpente no jardim · Adão, Eva e a serpente · Adán y Eva · La serpiente en el jardín
+Gênesis 2:16-17	A árvore do conhecimento do bem e do mal · El árbol del conocimiento del bien y del mal
+Gênesis 3:6	Adão e Eva comeram o fruto · O fruto proibido · El fruto prohibido · Adão e Eva no jardim · A serpente no jardim · A cobra que falou · Adão, Eva e a serpente · Adán y Eva · La serpiente en el jardín
 Gênesis 4:9	Caim e Abel · Caín y Abel
 Gênesis 7:1	A arca de Noé · O dilúvio · El arca de Noé · El diluvio
 Gênesis 9:13	O arco-íris de Noé · O arco-íris depois do dilúvio · El arco iris de Noé
@@ -257,7 +257,7 @@ Lucas 17:15-16	Os dez leprosos · Los diez leprosos
 Lucas 18:3	A viúva insistente · O juiz e a viúva · La viuda insistente
 Lucas 18:13	O fariseu e o publicano · O fariseu e o cobrador de impostos · El fariseo y el publicano
 Lucas 19:5	Zaqueu na árvore · Zaqueo en el árbol
-Lucas 22:19-20	A última ceia · A santa ceia · La última cena
+Lucas 22:19-20	A última ceia · A santa ceia · A ceia · La última cena · La cena
 Lucas 22:48	O beijo de Judas · Judas traiu Jesus · A traição de Judas · El beso de Judas
 Lucas 22:61	Pedro negou Jesus · A negação de Pedro · La negación de Pedro
 Lucas 23:33-34	A crucificação · A morte de Jesus na cruz · La crucifixión
