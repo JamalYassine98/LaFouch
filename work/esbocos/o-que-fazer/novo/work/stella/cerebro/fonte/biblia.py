@@ -459,7 +459,7 @@ LEITURA = (('lingua_dos_versiculos', ('não falou disso', 'espanhol', 'portuguê
             'em que língua ele quer a Bíblia (os versículos, a leitura, as aulas). "espanhol": pediu em espanhol, ou reclamou que veio em português · "português": pediu para voltar, ou reclamou que veio em espanhol · "não falou disso": o resto, também quando só fala nessa língua.'),
            ('passagem', None, 'o livro e o capítulo onde está a história, a cena ou a parábola de que ele fala, mesmo que ele não diga onde: Davi e Golias = "1 Samuel 17" · o dilúvio = "Gênesis 7" · a tempestade no mar = "Marcos 4". Vazio, se ele não fala de nenhuma.'))
 A_RESPOSTA = ('aula-a-resposta-dele', 'aula-uma-ajuda')   # o que ele diz à pergunta da aula que está no ar
-COMO_FOI = {'certa': A_RESPOSTA[0], 'só um pedaço': A_RESPOSTA[0], 'errada': A_RESPOSTA[0], 'respondeu': A_RESPOSTA[0], 'pediu ajuda': A_RESPOSTA[1], 'não é resposta': None}   # o que ele anota → o que isso pede (ferramentas.conclui)
+COMO_FOI = {'certa': A_RESPOSTA[0], 'só um pedaço': A_RESPOSTA[0], 'errada': A_RESPOSTA[0], 'respondeu': A_RESPOSTA[0], 'pediu ajuda': A_RESPOSTA[1], 'não respondeu': None}   # o que ele anota → o que isso pede
 
 
 def leitura(a=None):
@@ -469,9 +469,19 @@ def leitura(a=None):
     boa = a.get('boa') and ' · '.join('"%s"' % x for x in dict.fromkeys(a['boa'] + [a['resposta']]))
     return LEITURA + (
         ('o_que_ele_respondeu', 80, 'em poucas palavras, a resposta dele à pergunta da aula: "%s" Vazio, se a fala dele não responde a ela: é uma pergunta, um pedido, um cumprimento, um agradecimento, ou ele conta como está.' % a['pergunta']),
-        ('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não é resposta')),
-         ('compare o que ele respondeu com a resposta certa: %s. "certa": diz isso, mesmo com outras palavras, ou em poucas · "só um pedaço": falta uma parte do que ela diz · "errada": diz outra coisa, mesmo com uma palavra só' % boa if boa else
-          'essa pergunta não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso') + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não é resposta": não respondeu a ela.'))
+        ('a_resposta_da_aula', tuple(k for k in COMO_FOI if (k == 'respondeu') != bool(boa) or k in ('pediu ajuda', 'não respondeu')),
+         ('compare o que ele respondeu com a resposta certa: %s. "certa": diz o mesmo, com as palavras dele, ou em poucas · "só um pedaço": falta uma parte do que ela diz · "errada": diz outra coisa, mesmo que pareça verdade, ou '
+          'com uma palavra só' % boa if boa else 'essa pergunta não tem resposta errada. "respondeu": disse o que pensa, ou o que vive, sobre isso') + ' · "pediu ajuda": não sabe, não entendeu a pergunta, ou quer uma dica · "não respondeu": o_que_ele_respondeu ficou vazio.'))
+
+
+def ouviu(f):
+    """o que ele anotou da pergunta da aula tem consequência (ferramentas.conclui): o dono respondeu = acolher; pediu ajuda = ajudar; não era com ela = nenhuma das duas. O que ele escreveu que o
+    dono respondeu vale mais do que o nome que deu ("a Orfa", e "não respondeu") → era com ela?"""
+    from fonte import ferramentas; foi = f.get('a_resposta_da_aula')
+    if foi == 'não respondeu' and f.get('o_que_ele_respondeu'): foi = f['a_resposta_da_aula'] = 'errada'
+    faz = COMO_FOI.get(foi)
+    if faz or f.get('o_que_fazer') in A_RESPOSTA: f['o_que_fazer'] = faz or ferramentas.OUTRA
+    return bool(faz)
 
 
 def mais_simples(a): x = a.get('ajuda') or ''; return x if '?' in x else (x + ' ' + a['pergunta']).strip()   # a pergunta de hoje de outro jeito: a ajuda da aula, com a pergunta, quando ela só diz onde olhar

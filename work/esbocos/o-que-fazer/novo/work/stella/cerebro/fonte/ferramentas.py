@@ -441,14 +441,14 @@ def conclui(f):
     """o que o Intelecto disse na leitura tem CONSEQUÊNCIA (24/12): deu uma ideia, ou só comentou = nenhuma ferramenta que MEXE ou CRIA roda: é conversa · quer que se CRIE ou mude algo
     ("que_acao") = nenhuma que só olha ou mexe (consultar não escreve o resumo, tocar não conserta): sobe a quem faz · quer que alguma coisa se MEXA (guarda, começa, troca) = nenhuma que só consulta
     (procurar na memória não guarda nada: "Guarda sim" saía "Vou guardar"): sobe também · só quer SABER = nenhuma que mexe ("o que acontece quando eu aperto Vender?" apertava) · PERGUNTOU, e a situação de uma candidata é exatamente essa ("bate") = a memória
-    já responde: é conversa (26/12) · com a aula da ELIA no ar, o que ele anotou da resposta (biblia.leitura) diz o que ela pede: acolher, ou ajudar · só COMENTOU (cumprimentou, agradeceu, contou o que sente) = nenhum
+    já responde: é conversa (26/12) · com a aula da ELIA no ar, o que ele anotou da resposta diz o que ela pede: acolher, ou ajudar (biblia.ouviu) · só COMENTOU (cumprimentou, agradeceu, contou o que sente) = nenhum
     versículo que ele não pediu. O tipo de cada ferramenta é do registro dela (ensino: "acao").
     Um lugar só, para a conversa (intelecto/maior._entende) e para a prova da escola (treina.aula)."""
     if not isinstance(f, dict): return f
-    from fonte import biblia; tipo = ensino(str(f.get('o_que_fazer') or '')).get('acao'); ele = f.get('ele')
-    foi = f.get('a_resposta_da_aula')
-    if foi and (biblia.COMO_FOI[foi] or f.get('o_que_fazer') in biblia.A_RESPOSTA): f['o_que_fazer'] = biblia.COMO_FOI[foi] or OUTRA
-    elif tipo and (ele == 'deu uma ideia' or ele == 'comentou' and tipo in ('mexe', 'cria')) or ele == 'comentou' and f.get('o_que_fazer') in biblia.FAZ: f['o_que_fazer'] = CONVERSAR
+    from fonte import biblia
+    if biblia.ouviu(f): return f
+    tipo = ensino(str(f.get('o_que_fazer') or '')).get('acao'); ele = f.get('ele')
+    if tipo and (ele == 'deu uma ideia' or ele == 'comentou' and tipo in ('mexe', 'cria')) or ele == 'comentou' and f.get('o_que_fazer') in biblia.FAZ: f['o_que_fazer'] = CONVERSAR
     elif f.get('que_acao') == 'criar' and tipo in ('olha', 'mexe') or f.get('que_acao') == 'mexer' and tipo == 'olha' and so_consulta(f['o_que_fazer']) or f.get('que_acao') == 'olhar' and tipo == 'mexe': f['o_que_fazer'] = OUTRA
     elif f.get('o_que_fazer') == OUTRA and ele == 'perguntou' and f.get('bate') == 'sim': f['o_que_fazer'] = CONVERSAR
     return f
