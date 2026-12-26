@@ -114,6 +114,17 @@ elif args[:1] == ['mesas']:   # a mesa de hoje e a mesa sem as fichas que só re
                 R[nome] = ok, que, fi, (maior._ULT.get('decidiu') or ''), time.time() - t; K[nome, ok] += 1; K[nome, 'sobe'] += que == 'sobe'
             print('%s %s → %s\n%s' % ('=' if R['hoje'][1] == R['sem'][1] else '≠', fr, certo, '\n'.join('     %-4s %s %s · ficha %s · disse %s · %.1f s' % (n, 'ok ' if r[0] else 'NAO', r[1], r[2], r[3], r[4]) for n, r in R.items())), flush=True)
     for n in MESAS: print('%-5s certas %d de %d · sobe %d' % (n, K[n, True], len(L), K[n, 'sobe']), flush=True)
+elif args[:1] == ['julga']:   # a ficha dela que já traz a resposta escrita sai sem ninguém a comparar com o que ele perguntou: e se o Intelecto a julgasse, como julga a fala dos outros robôs (maior.monta: serve?)
+    import aprende, conversa, aula_ao_vivo, bibliotecaria as b; from fonte import biblia
+    conversa._arq, conversa._todas = (lambda r: ''), (lambda r: []); L = [l.strip() for l in _open(os.path.join(AQUI, args[1]), encoding='utf-8') if l.strip()]
+    with aula_ao_vivo.a_vez(log=lambda t: None):
+        R = aprende._mapa_licoes('elia')['resp']; quem = b.quem_responde('elia', None); m_ = b.ligado()['m']
+        for fr in L:
+            aprende._DA_MESA.clear(); t = time.time(); aprende.pela_mesa(fr, 'elia', casa.mesa('dono'), quem='dono'); x = aprende.lida(fr, 'elia', quem='dono'); por, fz = aprende.resolve_de(x, fr); t1 = time.time() - t; sit = (x or {}).get('situacao')
+            P = b.para_montar(fr, x, [l['resposta'] for l, _ in R.get(aprende._chave(x['assunto']), ())], 'elia', None, 'dono') if x and por == 'conversa' else None
+            if not P or not P[3]: print('·     %s → %s · ficha %s · disse %s · %s · %.1f s' % (fr, fz or por, sit, maior._ULT.get('decidiu'), maior.entendeu(fr)[:100], t1), flush=True); continue
+            E = m_.encode([b.cl(y) for y in [fr] + list(x['nomes'])], normalize_embeddings=True, show_progress_bar=False); perto = float(max(E[1:] @ E[0])) if len(E) > 1 else 0
+            t = time.time(); j = maior.monta(fr, P[0], [P[3]], quem_responde=quem, fio=(), quem='dono'); print('%-5s %s → %s (perto %.2f) · disse %s · %s · %.1f + %.1f s | %s | %s' % ('SERVE' if j else 'NÃO' if j is False else '?', fr, sit, perto, maior._ULT.get('decidiu'), maior.entendeu(fr)[:100], t1, time.time() - t, maior._MONTOU.diz[:140], P[3][:140]), flush=True)
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
     def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro
