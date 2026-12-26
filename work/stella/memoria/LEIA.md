@@ -619,6 +619,9 @@ O defeito, o mesmo em todos os casos: a leitura entendia certo e a ação se per
   nesta resposta. A conta de uso das lições vai ao caderno depois da conversa (`ciclo.conversa_guardada`; antes, a cada 10 minutos uma resposta esperava por ela), e só conta lição: a resposta colhida ninguém olhava.
 - **O que já tinha sumido voltou:** comparadas as 49 cópias da memória desde 24/12, a fila e as respostas sem ficha, faltavam 19 situações da Lulinet (passaram na prova em 24/12 16:45 e a leva inteira se perdeu) e dez jeitos
   de pedir uma leitura à Elia. Estão de volta, e a nuvem ficou igual ao PC (31, 107 e 31 páginas).
+- **Discordar não é responder à aula (26/12):** com a pergunta da Elia no ar, "não concordo com isso" e "eu me sinto como esse filho" recebiam "a resposta da aula é esta, guardei no caderno". O Intelecto tinha lido certo ("o dono
+  discorda", "comentou"), e o programa só olhava o campo da resposta. Agora uma resposta que não é a certa só vale se, na mesma leitura, ele disse que o dono respondeu (`biblia.ouviu`). Trocar a pergunta do formulário foi
+  tentado e recusado: piorou duas respostas e não consertou nenhuma. As provas da fonte dela: `provas/prova_elia.py`.
 - **As provas** prova_estudo e prova_entrada estavam paradas desde 19/12 (chamavam o que tinha saído): voltaram a rodar, 74 de 74 e 18 de 18.
 
 ## 6. O que NÃO sei / não conferi

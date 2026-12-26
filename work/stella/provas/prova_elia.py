@@ -1,0 +1,55 @@
+# PROVA DA ELIA (26/12): o que a fonte dela (cerebro/fonte/biblia.py) traz para cada pedido, sem o Intelecto: o que ele diria na leitura vai escrito aqui. Cada linha é um erro que já
+# aconteceu numa conversa, e não volta. Frases inventadas.   python3 prova_elia.py
+import os, sys, tempfile
+L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
+os.environ['STELLA_PC'] = tempfile.mkdtemp(prefix='prova_elia_')   # nunca a Central de verdade
+sys.path[:0] = [L + '/work/stella', L + '/work/stella/cerebro']
+from fonte import biblia as B
+casos = []; ok = 0
+def caso(nome, cond, det=''):
+    global ok; ok += bool(cond); casos.append(('ok    ' if cond else 'FALHA ') + nome + ('' if cond else ' — %s' % (det,)))
+A = B._aulas()[0]
+def aberta(i): return B.aula(i, A[i]['trecho'], ['%s PERGUNTA{%s}' % (A[i]['pergunta'], i)])   # a aula na tela dele, com a pergunta no ar
+def traz(nome, frase, fio=(), a=None, passagem='', entendeu='', parte=''):
+    m = B.pecas(nome, frase, fio, a, {k: v for k, v in (('passagem', passagem), ('a_parte', parte)) if v}, entendeu); return (m.certa, ' '.join(m.falas)) if m else (None, '')
+def tem(m, *T): return all(t in m[1] for t in T)
+mostrou = lambda r: (('robô', 'VERSICULO{%s} Quer ver o que vem depois?' % r),)
+
+# as histórias pelo nome que o povo dá, ditas de três jeitos
+P = next(x for x in open(L + '/work/stella/robos/elia/biblia/como-o-povo-diz.txt', encoding='utf-8').read().split('\n== ') if x.startswith('PASSAG')); P = [l.split('\t') for l in P.split('\n')[1:] if '\t' in l]; ruins = []
+for r, N, *_ in P[::4]:
+    for n in N.split(' · ')[:1]:
+        for f in ('%s', 'me conta a história de %s', 'onde está a história de %s?'):
+            H = B.conta(f % (n[0].lower() + n[1:]))
+            if not H or not {x for x, _ in B._trecho(r)} & {x for x, _ in B._trecho(H[0][1]['trecho'])}: ruins.append(f % n)
+caso('1 a história pelo nome, em três jeitos de pedir ("onde está a história de…")', P and not ruins, ruins[:5])
+caso('2 "me conta a história do Natal" é Lucas 2 (era a de Natã, pelo nome parecido)', tem(traz('biblia-contar-uma-historia', 'me conta a história do Natal'), 'Está em Lucas 2:1-20'))
+# as partes que ela oferece, e a que ele escolhe
+c3 = traz('biblia-do-que-fala-o-livro', 'me explica João 3'); fio3 = (('dono', 'me explica João 3'), ('robô', c3[1])); T3 = list(B._oferecidas(fio3))
+caso('3 o capítulo inteiro oferece as partes, e "a primeira" é a primeira', len(T3) == 3 and tem(traz('biblia-explicar-um-versiculo', 'a primeira', fio3, parte=T3[0]), 'VERSICULO{João 3:3}') and B.leitura(None, fio3)[-1][0] == 'a_parte' and len(B.leitura()) == 2, T3)
+caso('4 "sim" depois de um versículo explica o versículo', tem(traz('biblia-explicar-um-versiculo', 'sim', (('robô', 'Este, senhor: VERSICULO{Romanos 8:28} Quer que eu explique?'),)), 'VERSICULO{Romanos 8:28}'))
+# de que se fala
+caso('5 "qual é o contexto?" é do versículo de que se falava', tem(traz('biblia-pergunta-de-uma-historia', 'qual é o contexto?', mostrou('João 3:16'), entendeu='O dono quer saber o contexto do versículo que foi mostrado.'), 'João 3:16'))
+caso('6 "e o capítulo 9, fala do quê?" é o capítulo 9', tem(traz('biblia-do-que-fala-o-livro', 'e o capítulo 9, fala do quê?', passagem='Romanos 9'), 'Romanos 9, senhor:'))
+m = traz('biblia-quem-foi', 'quem era essa mulher?', a=aberta('jo-4-1'), passagem='João 4', entendeu='O dono quer saber quem era a mulher mencionada no trecho bíblico.')
+caso('7 "quem era essa mulher?" é a da passagem, e não Eva', m[0] is False and tem(m, 'samaritana') and 'Eva' not in m[1], m)
+caso('8 a palavra e a pessoa que estão escritas saem como estão', traz('biblia-o-que-quer-dizer-a-palavra', 'o que é graça?')[0] and tem(traz('biblia-quem-foi', 'quem foi Barnabé?'), 'filho da consolação'))
+# a aula aberta
+m = traz('biblia-do-que-fala-o-livro', 'foram dias de 24 horas mesmo?', a=aberta('gn-1-1'), passagem='Gênesis 1', entendeu='O dono quer saber se os dias são de 24 horas.')
+caso('9 a dúvida que a aula já responde vem antes da ferramenta que ele disse', tem(m, 'Alguns cristãos leem seis dias comuns', 'PERGUNTA{gn-1-1}'), m)
+caso('10 "isso é pecado?" não é a dúvida "existe pecado sem perdão?"', not B._duvida([a for a in A.values() if a.get('mais')], 'isso é pecado?', 'O dono quer saber se isso é pecado.'))
+caso('11 "qual é a próxima aula?" é a aula, e não o versículo seguinte', tem(traz('biblia-o-que-vem-depois', 'já entendi, qual é a próxima aula?', a=aberta('rm-5-1')), 'Amou antes', 'Romanos 5:6-11') and tem(traz('biblia-o-que-vem-depois', 'e o que vem depois?', a=aberta('rm-5-1')), 'VERSICULO{Romanos 5:2}'))
+def leu(**k): f = dict({'a_resposta_da_aula': 'não respondeu', 'o_que_ele_respondeu': '', 'o_que_fazer': 'aula-a-resposta-dele'}, **k); return (B.ouviu(f), f['o_que_fazer'], f['a_resposta_da_aula'])
+caso('12 o que ele escreveu que o dono respondeu vale mais do que o nome que deu ("a Orfa"); a palavra "Vazio" é vazio', leu(ele='respondeu', o_que_ele_respondeu='a Orfa') == (True, 'aula-a-resposta-dele', 'errada') and leu(ele='perguntou', o_que_ele_respondeu='Vazio', o_que_fazer='biblia-quem-foi') == (False, 'biblia-quem-foi', 'não respondeu'))
+caso('13 discordar, ou se ver na história, não é responder: ele leu "comentou"; a certa é sempre a certa', leu(ele='comentou', o_que_ele_respondeu='não concordo com isso', a_resposta_da_aula='errada') == (False, 'outra coisa', 'não respondeu') and leu(ele='comentou', a_resposta_da_aula='certa')[0] and leu(ele='respondeu', a_resposta_da_aula='só um pedaço')[0])
+# quem escreveu
+q = 'biblia-quem-escreveu-o-livro'
+caso('14 quem escreveu a carta, o salmo, o livro', tem(traz(q, 'quem escreveu essa carta?', passagem='Romanos 11'), 'Romanos, senhor: Paulo') and tem(traz(q, 'de quem é o salmo 90?'), 'Moisés') and not [l for l in B._livro() if l not in B._autores()])
+caso('15 a Bíblia inteira, também no meio de uma conversa; "esse livro da Bíblia" é o de que se fala', tem(traz(q, 'quem escreveu a Bíblia?', mostrou('João 3:16')), 'A Bíblia, senhor: foi muita gente') and tem(traz(q, 'quem escreveu esse livro da Bíblia?', mostrou('João 3:16'), passagem='João 3'), 'João, senhor:'))
+# um versículo para a hora
+h = B.PARA_A_HORA
+caso('16 um versículo para a hora dele; de um assunto que não é uma hora, quem escolhe é quem pensa', tem(traz(h, 'estou triste, lê alguma coisa para mim'), 'Este, senhor: VERSICULO{') and tem(traz(h, 'lê um salmo para mim'), 'VERSICULO{Salmos') and traz(h, 'um que fale de camelos')[0] is None)
+# a trava
+caso('17 o versículo que não existe não sai, e o texto quem põe é o programa', 'VERSICULO' not in B.trava('Está em João 3:99, senhor.', 'onde está?') and 'VERSICULO{João 11:35}' in B.trava('João 11:35 diz: "Jesus chorou".', 'qual é o versículo mais curto?'))
+caso('18 todo versículo de Romanos tem a sua explicação, e os outros livros a da aula', all(B.explicacao('Romanos %d:%d' % (c, v)) for c, V in B._livro()['Romanos'].items() for v in V if v) and all(B.explicacao(r) for r in ('Gênesis 1:3', 'Salmos 23:4', 'Apocalipse 22:20')))
+print('\n'.join(casos)); print('prova_elia: %d/%d' % (ok, len(casos))); sys.exit(ok != len(casos))

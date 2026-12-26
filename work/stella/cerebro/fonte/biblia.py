@@ -422,7 +422,7 @@ def _historias():
 
 
 _CONTANDO = set('dono pergunta perguntou pede parte contexto entender parabola aconteceu respondeu responder resposta momento motivo jesus cristo deus dizer falou disse quis fez fazer quando porque como sobre detalhe explique explicacao entenda entendeu mostre conte diga saiba fale '
-                'mostrado mostrada mostrou citado citada citou mencionado mencionada lido lida leu dito dita anterior apresentado apresentada'.split())   # como o Intelecto conta uma pergunta: não é da história
+                'mostrado mostrada mostrou citado citada citou mencionado mencionada lido lida leu dito dita anterior apresentado apresentada esta fica aparece queda'.split())   # como o Intelecto conta uma pergunta: não é da história
 
 
 def _limpo(t): return ' '.join(w for w in _tudo(t) if w not in _CONTANDO)
@@ -484,10 +484,13 @@ def leitura(a=None, fio=()):
 
 def ouviu(f):
     """o que ele anotou da pergunta da aula tem consequência (ferramentas.conclui): o dono respondeu = acolher; pediu ajuda = ajudar; não era com ela = nenhuma das duas. O que ele escreveu que o
-    dono respondeu vale mais do que o nome que deu ("a Orfa", e "não respondeu") · escolheu uma das partes que ela ofereceu = explicar essa → era com ela?"""
+    dono respondeu vale mais do que o nome que deu ("a Orfa", e "não respondeu"). E uma resposta que não é a certa só é resposta se, na mesma leitura, ele disse que o dono RESPONDEU: "não concordo com
+    isso" e "eu me sinto como esse filho" ele leu como comentário, e recebiam "a resposta da aula é esta" (26/12) · escolheu uma das partes que ela ofereceu = explicar essa → era com ela?"""
     if f.get('a_parte', NENHUMA) != NENHUMA: f['o_que_fazer'] = 'biblia-explicar-um-versiculo'; return True
     from fonte import ferramentas; foi = f.get('a_resposta_da_aula')
-    if foi == 'não respondeu' and f.get('o_que_ele_respondeu'): foi = f['a_resposta_da_aula'] = 'errada'
+    if foi == 'não respondeu' and _tudo(f.get('o_que_ele_respondeu')) not in ([], ['vazio']): foi = 'errada'   # (às vezes ele escreve a palavra "Vazio" em vez de deixar vazio)
+    if foi in ('errada', 'só um pedaço') and f.get('ele') not in ('respondeu', None): foi = 'não respondeu'
+    if foi: f['a_resposta_da_aula'] = foi
     faz = COMO_FOI.get(foi)
     if faz or f.get('o_que_fazer') in A_RESPOSTA: f['o_que_fazer'] = faz or ferramentas.OUTRA
     return bool(faz)
@@ -541,7 +544,8 @@ def pecas(nome, frase, fio=(), a=None, anotou=None, entendeu=''):
     da_pergunta = faz in (_a_resposta, _uma_ajuda); no_ar = pergunta_no_ar(a) and not da_pergunta; lg = lingua_de(frase, *_dele(fio)); E, este = de_qual(frase, fio, a)
     l = _PEDE_LINGUA.get(nome) or (_LINGUA.get((anotou or {}).get('lingua_dos_versiculos')) if _FALA_DE_LINGUA.search(casa.sem_acento('%s %s' % (frase, entendeu)).lower()) else None)
     P = [e for e in enderecos((anotou or {}).get('passagem')) if e['cap'] and not e['porque']][:1]
-    m = faz(Pedido(frase, fio, a, entendeu, E, este, lg, l, _r(P[0]['livro'], P[0]['cap']) if P else None, _oferecidas(fio).get((anotou or {}).get('a_parte')), (anotou or {}).get('a_resposta_da_aula')))
+    m = not da_pergunta and not l and _duvida([a or {}], frase, entendeu) or faz(Pedido(   # a dúvida que a aula aberta já responde por escrito vem antes: "foram dias de 24 horas?" não é "do que fala o capítulo"
+        frase, fio, a, entendeu, E, este, lg, l, _r(P[0]['livro'], P[0]['cap']) if P else None, _oferecidas(fio).get((anotou or {}).get('a_parte')), (anotou or {}).get('a_resposta_da_aula')))
     if not m or da_pergunta: return m or None
     if m.falas and no_ar: m = m._replace(falas=[_OFERTA.sub('', x) + continua(a, m.situacao in (ORAR, EXPLICAR)) for x in m.falas])   # uma pergunta só por fala: a oferta de seguir dá lugar à da aula
     if l and m.certa: m = m._replace(falas=[x + ' BIBLIA{%s}' % l for x in m.falas])
@@ -570,8 +574,10 @@ def _mostrar(c):
 
 
 def _ao_lado(passo):
-    """o que vem depois (1), ou antes (-1), do que ele disse ou do que se vinha lendo; de nenhum ("por onde a gente começa?"), a aula de hoje"""
+    """o que vem depois (1), ou antes (-1), do que ele disse ou do que se vinha lendo; de nenhum ("por onde a gente começa?"), a aula de hoje. "A próxima aula" é a que vem depois da aberta"""
     def faz(c):
+        A = list(_aulas()[0].values()) if {'aula', 'licao', 'clase', 'leccion'} & set(_tudo(c.frase)) and (c.aula or {}).get('id') else (); i = next((i for i, a in enumerate(A) if a['id'] == c.aula['id']), -2) + passo
+        if 0 <= i < len(A): return Mesa('ele quer saber da outra aula', ['A %s é “%s”, senhor, em %s.' % ('próxima' if passo > 0 else 'aula de antes', A[i]['titulo'], A[i]['trecho'])], [], True)
         r = c.E[0]['r'] if c.E and c.E[0]['de'] and not c.E[0]['porque'] else c.este; v = r and _segue(r, passo)
         if not r: return _de_hoje(c)
         return v and Mesa('mostrar o que vem %s de %s' % ('depois' if passo > 0 else 'antes', r), [marca(v)], [('o-texto', [diz(v, c.lg)])], True)
@@ -622,8 +628,8 @@ def _para_a_hora(c):
 
 def _palavra(c):
     """uma palavra, uma pessoa, um lugar, como já está escrito: a palavra que a aula aberta explica, ou outra do capítulo de que se fala · a linha das aulas da Bíblia que explica a própria palavra
-    perguntada ("GRAÇA: um presente que não se merece") · a palavra que outra aula explica (a que só vale ali, "aqui, …", não sai do lugar dela). As linhas que só a mencionam vão à montagem. Sem
-    palavra nenhuma ("e o que significa?"), é do versículo que ele fala"""
+    perguntada ("GRAÇA: um presente que não se merece") · a palavra que outra aula explica (a que só vale ali, "aqui, …", não sai do lugar dela). Não está escrita, e ele fala de uma passagem? A aula
+    dela vai à montagem; sem passagem, as linhas que a mencionam. Sem palavra nenhuma ("e o que significa?"), é do versículo que ele fala"""
     w = set(lista(c.frase)) - _PEDE - {'dizer', 'decir', 'aqui', 'nao', 'entendi', 'entendo'}; mesma = lambda p, q: p == q or len(os.path.commonprefix((p, q))) >= max(4, 0.75 * max(len(p), len(q)))   # "interceder" · "intercede"
     if not w: return _explicar(c)
     P = [x for x in _aulas()[2] if all(any(mesma(p, q) for q in x[1]) for p in w)]
@@ -631,7 +637,7 @@ def _palavra(c):
     if S and S[0][0] >= 1.2 and not re.search(r'\d', S[0][1]): return _linha(S[0][2])
     x = x or min((x for x in P if not x[3].startswith('aqui')), key=lambda x: x[1] != w, default=None)   # a mesma palavra, e só depois a parecida
     if x: return Mesa('o que quer dizer ' + x[2], ['“%s”, senhor: %s.' % (x[2][:1].upper() + x[2][1:], x[3])], [], True)
-    return Mesa('responder a pergunta dele pelas aulas da Bíblia', [trava(x) for _, _, x in S], [], False) if S else None
+    return c.passagem and _da_historia(c) or (Mesa('responder a pergunta dele pelas aulas da Bíblia', [trava(x) for _, _, x in S], [], False) if S else None)   # "quem era essa mulher?": a da passagem de que se fala, e não a primeira mulher da Bíblia
 
 
 def _da_passagem(c): return conta(' '.join(x for x in (c.entendeu, c.frase if c.lg == 'pt' or not c.entendeu else '') if x), c.passagem, c.este)   # as aulas da história de que ele fala
@@ -643,13 +649,21 @@ def _historia(c):
     return m and m._replace(situacao='contar a história de ' + a['trecho'], falas=['Está em %s, senhor. %s' % (a['trecho'], m.falas[0])])
 
 
+def _duvida(A, *T):
+    """A DÚVIDA QUE UMA DESTAS AULAS JÁ ESPERA, dita quase com as mesmas palavras → a Mesa dela, ou None. T = a fala dele, e o que o Intelecto entendeu. Mede dos dois lados: "isso é pecado?" está
+    inteiro em "existe pecado sem perdão?", e não é a mesma pergunta"""
+    I = _historias()[0]
+    def regua(t): t = _limpo(t); return I.regua(t, ordem=False)[2] if len(set(lista(t)) - _PEDE) > 1 else lambda _: 0   # uma palavra só não diz que pergunta é
+    D = [(t, regua(t)) for t in T if t]
+    return next((_a_duvida(x) for a in A for x in a.get('mais') or () for s in [regua(x['se'])] if any(min(d(x['se']), s(t)) >= ASSUNTO for t, d in D)), None)
+def _a_duvida(x): return Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True)
+
+
 def _da_historia(c):
     """ELE PERGUNTA UMA COISA DE UMA HISTÓRIA (o que alguém disse, por quê, quem estava ali): a dúvida que a aula já responde sai como está; o resto o Intelecto responde com a aula e os versículos na
     mesa, e o que não está neles sobe"""
-    H = [a for _, a in _da_passagem(c)]
-    if not H: return None
-    mede = _historias()[0].regua(_limpo(c.entendeu or c.frase), ordem=False)[2]; m = next((m for a in H for m in a.get('mais') or () if mede(m['se']) >= CERTO), None)
-    if m: return Mesa(m['se'], ['%s %s' % (marca(m['versiculo']), m['diz'])], [], True)
+    H = [a for _, a in _da_passagem(c)]; m = _duvida(H, c.entendeu or c.frase)
+    if m or not H: return m
     a = H[0]
     return Mesa(DA_HISTORIA, _partes(a),
                 [('a-historia-de-' + a['trecho'], ['%s: %s' % tuple(x[:2]) for x in a['explica']] + ['%s %s' % (m['se'], m['diz']) for m in a.get('mais') or ()]) for a in H] +
@@ -692,8 +706,9 @@ def _autores():
         for x in S.split(' · '): a, _, b = x.partition('-'); D.update({'Salmos %d' % i: t for i in range(int(a), int(b or a) + 1)} if S else {l_ or n: t})
     return D
 def _quem_escreveu(c):
-    """QUEM ESCREVEU o livro, a carta ou o salmo de que ele fala, para quem e quando: o que o livro diz, o que a tradição diz, e o que ninguém sabe. Da Bíblia inteira, a dúvida tem a resposta dela"""
-    l = next(iter(_livros(c.frase)), ''); r = next((_r(e['livro'], e['cap']) for e in c.E if e['cap'] and not e['porque']), None) or next((x for x in (c.passagem, (c.este or '').split(':')[0]) if x and x.startswith(l)), l)   # "esse salmo": o de que se falava
+    """QUEM ESCREVEU a Bíblia, ou o livro, a carta, o salmo de que ele fala, para quem e quando: o que o livro diz, o que a tradição diz, e o que ninguém sabe"""
+    l = next(iter(_livros(c.frase)), ''); toda = 'biblia' in _tudo(c.frase) and not (l or c.E or c.passagem) and 'A Bíblia'
+    r = next((_r(e['livro'], e['cap']) for e in c.E if e['cap'] and not e['porque']), None) or toda or next((x for x in (c.passagem, (c.este or '').split(':')[0]) if x and x.startswith(l)), l)   # "esse salmo": o de que se falava
     n = r if r in _autores() else r.rsplit(' ', 1)[0]
     if n not in _autores(): return None
     return Mesa('quem escreveu ' + n, ['%s, senhor: %s' % (n, _autores()[n])], [], True)
@@ -726,7 +741,7 @@ FAZ = {
     'biblia-contar-uma-historia': ('CONTAR uma história ou uma parábola da Bíblia, ou dizer EM QUE PARTE da Bíblia ela está', _historia),
     'biblia-pergunta-de-uma-historia': ('RESPONDER uma pergunta sobre o que acontece numa história da Bíblia: o que alguém disse, respondeu ou fez, por quê, quem estava ali', _da_historia),
     'biblia-do-que-fala-o-livro': ('dizer DO QUE FALA um livro ou um capítulo da Bíblia, ou RESUMIR um deles', _do_livro),
-    'biblia-quem-escreveu-o-livro': ('dizer QUEM ESCREVEU um livro da Bíblia, um evangelho, uma carta ou um salmo, para quem e quando', _quem_escreveu),
+    'biblia-quem-escreveu-o-livro': ('dizer QUEM ESCREVEU a Bíblia, um livro dela, um evangelho, uma carta ou um salmo, para quem, quando e em que língua', _quem_escreveu),
     'biblia-pedir-oracao': ('ORAR com ele agora: uma oração curta, quando ele pede ou aceita', _oracao)}
 
 
@@ -743,7 +758,7 @@ def _outra_da_aula(c):
 def _faz(a=None):
     """as ferramentas dela com a aula que ele tem aberta: as da pergunta de hoje, só com ela no ar (quem sabe se aquilo foi a resposta é o Intelecto, que lê, e não o app; certa, errada ou curta,
     resposta é resposta), e uma para cada dúvida que a aula já espera e responde por escrito"""
-    F, D = dict(FAZ), {'aula-duvida-%d' % (i + 1): ('RESPONDER a esta dúvida, dita assim ou com outras palavras: "%s"' % x['se'], lambda c, x=x: Mesa(x['se'], ['%s %s' % (marca(x['versiculo']), x['diz'])], [], True))
+    F, D = dict(FAZ), {'aula-duvida-%d' % (i + 1): ('RESPONDER a esta dúvida, dita assim ou com outras palavras: "%s"' % x['se'], lambda c, x=x: _a_duvida(x))
                        for i, x in enumerate((a or {}).get('mais') or ())}
     if pergunta_no_ar(a): F.update({
         'aula-a-resposta-dele': ('ACOLHER a resposta dele, com as palavras dele, à pergunta da aula: "%s" — certa, errada ou curta' % a['pergunta'], _a_resposta),

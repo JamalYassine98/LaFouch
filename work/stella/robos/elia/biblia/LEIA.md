@@ -6,7 +6,7 @@ Dois textos, um por língua, com o mesmo formato: um versículo por linha, o end
   como se escreve hoje (á → a, é → e, ó → o, fué → fue, vió → vio, dió → dio), a primeira palavra de cada capítulo, que vinha toda em maiúsculas, e as letras hebraicas do Salmo 119. Nenhuma palavra trocada:
   por isso ela diz "caridad" onde hoje se diz "amor". Em uns poucos capítulos a conta dos versículos é outra (Números 12 e 13, 1 Samuel 23 e 24, Jó 38 a 41, Jonas 1 e 2…): vale a de cada texto.
 - `como-o-povo-diz.txt` — os ditados que não estão na Bíblia, as frases famosas, os nomes que o povo dá às histórias, e o versículo para cada hora.
-- `quem-escreveu.txt` — quem escreveu cada livro e cada salmo, para quem e quando: o que o livro diz, o que a tradição diz, e o que não se sabe.
+- `quem-escreveu.txt` — quem escreveu a Bíblia inteira, cada livro e cada salmo, para quem e quando: o que o livro diz, o que a tradição diz, e o que não se sabe.
 
 # A Bíblia Livre
 
