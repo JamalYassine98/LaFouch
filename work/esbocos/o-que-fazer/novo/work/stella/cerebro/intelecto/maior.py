@@ -386,6 +386,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
 # O MONTAR (parte 3 do plano; dono 15/12 11:56 "montar a fala como um quebra-cabeça com as peças da memória" · 16:50 "só monta quando achou as
 # palavras; se não achou, subir"): com o MESMO livro e formulário da aula 'montar-frase'. A memória entrega a situação que ele leu e as
 # respostas dela (as peças); ele devolve a fala montada — ou SUBIR (a memória não tem as palavras: a escada gera).
+NAO_SERVE = ('falta', 'não')   # o que ele escreve em "serve" quando a mesa não traz a resposta ('não' até a aula 11: a 4B o confundia com a resposta "não, senhor")
 PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o lado a lado usam)
 
 
@@ -422,7 +423,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fi
     try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, quem, entendeu(frase))
     except Exception as e: _MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
-    if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
+    if g.get('serve') in NAO_SERVE or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
         _MONTOU.diz = ' · montar: SUBIR em %.1f s ("%s")' % (seg, str(g.get('interpretacao', g))[:80]); return False
     promete = str(g.get('promete') or '').strip()
     if promete and promete.lower() != 'nada':   # A FALA QUE PROMETE O QUE NÃO RODOU NÃO SAI (dono 21/12 08:17: "NUNCA DIGA que vai verificar com palavras se

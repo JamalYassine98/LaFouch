@@ -399,7 +399,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
             if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
             vivo.pergunta(q)
             if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
-                f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
+                f, seg, n, tm = {'serve': 'falta', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
             else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], maior.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
                 if f.get('bate') == 'sim' and not os.environ.get('STELLA_SEM_CONFERENTE'):   # 2ª LEITURA (STELLA_SEM_CONFERENTE=1 mede o aluno sozinho) (o conferente): a candidata sozinha, uma pergunta só — as MESMAS regras do livro (capítulo 2), sem a lista que tenta o aluno a escolher
@@ -419,7 +419,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
                 r = calculadora.faz(f.get('conta') or f.get('contagem'), q['frase'])
                 if r: f.update({k: r['valor'] for k in da_conta}, calculadora=calculadora.escreve(r))
             if materia == 'montar-frase' and isinstance(f, dict) and 'serve' in f:   # o TIPO é consequência (regra do livro, B): sem situação que serve → subir; fala que pede algo (? ou 'me diga/conte/passe…') → pergunta; senão resposta
-                f['tipo'] = 'subir' if (f.get('serve') == 'não' or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
+                f['tipo'] = 'subir' if (f.get('serve') in maior.NAO_SERVE or not str(f.get('fala') or '').strip() or str(f.get('promete') or 'nada').strip().lower() not in ('', 'nada')) else ('pergunta' if __import__('supergerar')._PEDE.search(str(f.get('fala', ''))) else 'resposta')
             certo = {k: igual(f.get(k), v) for k, v in q['gabarito'].items()}
             R.append(dict(q, resposta=f, certo=certo, s=seg, pedacos_escritos=n, ms_ler=tm.get('prompt_ms'), ms_escrever=tm.get('predicted_ms')))
             vivo.resposta(q, f, all(certo.values()), seg)
