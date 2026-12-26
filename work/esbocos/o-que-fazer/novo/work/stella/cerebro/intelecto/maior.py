@@ -306,7 +306,7 @@ def _falou(mesa, nomes):
     return tuple(p for p in mesa if p in (nomes or []))
 
 
-DO_FAZER = ('ele', 'acao', 'que_acao', 'o_que_fazer')   # as linhas do formulário em que ele diz o que fazer com a fala (a aula 06 da situação): só com as ferramentas de quem responde na mesa
+DO_FAZER = ('ele', 'acao', 'que_acao', 'a_linha', 'o_que_fazer')   # as linhas do formulário em que ele diz o que fazer com a fala (a aula 06 da situação): só com as ferramentas de quem responde na mesa
 DA_FICHA = ('mais_proxima', 'assunto_da_candidata', 'mesmo_assunto', 'bate')   # e as em que diz qual das candidatas é a da fala: só quando a memória trouxe alguma
 
 

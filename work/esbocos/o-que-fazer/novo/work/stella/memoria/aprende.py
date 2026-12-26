@@ -541,14 +541,14 @@ def _achados(pergunta, robo=None, quem=None, aula=None):
     return sorted(out, key=lambda x: x[0])
 
 
-def mesa(pergunta, robo, quem, M=None):
+def mesa(pergunta, robo, quem, M=None, da_conversa=True):
     """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
     gerar_situacao): as fichas que a BIBLIOTECÁRIA traz, as mais próximas da frase pelo sentido (bibliotecaria.proximas), só as que vão à mesa
     do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
     (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
-    não vai — vai a de todos, com o mesmo nome."""
+    não vai — vai a de todos, com o mesmo nome. da_conversa = False: a escola (bibliotecaria.proximas)."""
     import intelecto, bibliotecaria; M = M or _mapa_fichas()
-    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO) or ())
+    return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO, da_conversa) or ())
             if f and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)]
 
 
@@ -795,7 +795,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         return str(v or '')
     pedacos = [re.sub(r'(?<!VERSICULO)(?<!PERGUNTA)(?<!BIBLIA)\{([^{}]+)\}', poe, montada.get(id(l)) or l['resposta']) for l in usadas]   # (as marcas da Elia não são lacunas: biblia.baloes)
     if falta: return {'resposta': None, 'falta': falta, 'licao': usadas[0]}
-    texto = junta(pedacos, {'lingua': _lingua(pergunta)}, pergunta)
+    texto = junta(pedacos, {'lingua': None if all(l.get('de') == 'dono' for l in usadas) else _lingua(pergunta)}, pergunta)   # (o que o dono ensinou sai como ele ensinou, seja qual for a língua da fala)
     if not texto: return None   # os pedaços são de línguas diferentes: a memória não mistura — vai pensar
     if robo in casa.SO_DO_DONO and not montada: from fonte import biblia; texto = biblia.trava(texto, pergunta, a=aula, segue=True)   # sem o maior, as palavras da ficha também passam por ela
     if not texto: return None

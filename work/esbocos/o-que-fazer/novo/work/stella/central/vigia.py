@@ -221,7 +221,7 @@ def quem_sou():
 def cabeca(q): return q.upper() if q == casa.STELLA or q in casa.SO_DO_DONO else 'ARGUS'   # a sessão da cabeça de quem responde (a conversa do Claude no PC é uma só: central/trabalho.PAPEIS)
 def _no_registro(q, t):
     """o que vai ao registro (ponte.log) de uma conversa: com quem é só do dono (a Elia), o caminho e os tempos, e não as palavras dele nem as dela, nem o assunto"""
-    return re.sub(r'"[^"]*"|“[^”]*”|(?<=o assunto: ).*?(?= \((?:continua|novo)\))', '"…"', str(t)) if q in casa.SO_DO_DONO else str(t)
+    return re.sub(r'^".*"$|(?<=\()".*?"(?=\))|"[^"]*"|“[^”]*”|(?<=o assunto: ).*?(?= \((?:continua|novo)\))', '"…"', str(t), flags=re.S) if q in casa.SO_DO_DONO else str(t)   # (com aspas dentro da fala, também: sai a fala inteira)
 
 
 # A CONVERSA É "DE MESA" quando a ficha lida é de TODOS e de uma destas categorias da memória: aí quem mais está na mesa pode entrar POR VONTADE

@@ -41,7 +41,11 @@ def palavras(t):
     return frozenset(lista(t))
 
 
-def chave(nome): return ' '.join(sorted(palavras(nome)))   # a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto")
+_ENDERECO = re.compile(r'(.*\S) (\([^()]* · [^()]* · [^()]*\))')
+def chave(nome):
+    """a mesma coisa escrita de qualquer jeito ("Formato de Rosto" = "formato do rosto"). O endereço de uma ficha, "(ofício · língua · para quem)", não é palavra do nome e fica inteiro no fim:
+    "atender-em-portugues (todos · espanhol · …)" não é "atender-em-espanhol (todos · português · …)" (até 26/12 era, e as duas viravam uma ficha só)"""
+    m = _ENDERECO.fullmatch(str(nome or '').strip()); return ' '.join(sorted(palavras(m.group(1) if m else nome))) + (' ' + m.group(2) if m else '')
 
 
 def inteira(w, lg=None):

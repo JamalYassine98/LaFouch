@@ -10,8 +10,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   2 · ORGANIZA O ÍNDICE — todas_gavetas / refaz_gavetas: de cada ficha, a impressão do sentido (o centro dos jeitos + o contexto) E a
 #       estante onde ela mora; refeito sozinho quando a memória muda (cerebro/ciclo.py, o motivo "catálogo"), relendo só a ficha que mudou.
 #   3 · TRAZ — proximas(): as fichas que a biblioteca tem mais perto da frase, na hora (0,02–0,07 s, no processador), para a mesa do Intelecto
-#       maior (memoria/aprende.mesa). Ela não decide nada: quem lê e escolhe é ele. E sabe(): o SABER que a ficha escolhida aponta (uma
-#       consulta da Fonte — as gírias da casa), para ele MONTAR a fala com as palavras que a memória tem (19/12).
+#       maior (memoria/aprende.mesa). Ela não decide nada: quem lê, escolhe e diz o que fazer é ele. E para_montar(): o que a ferramenta que
+#       ele disse trouxe agora e as respostas da ficha, para ele MONTAR a fala (19/12; quem diz a ferramenta é a leitura desde 26/12).
 # O LEITOR dela é a base aberta multilingual-e5 treinada na ESCOLA (escola/treina.py: é lá que ela aprende a ler melhor, com os jeitos que a
 # conversa ensina). A versão que vale mora no cérebro do PC — casa.pc_cerebro('intelecto'): a pasta é a mesma de antes (é um endereço no PC do
 # dono; mudar de pasta lá não é coisa de código). Sem ela (a nuvem por enquanto, o PC sem o torch), quem acha a ficha são as palavras
@@ -240,15 +240,18 @@ def _proximas(frase, robo, quem, n, marca, assunto=None, lg='pt'):
     L = _VIVO['intelecto']; V = L['gavetas'].get(lg); t = time.time()
     if V is None: return (), 0.0
     E = L['m'].encode([cl(frase)] + ([cl(assunto)] if assunto else []), normalize_embeddings=True, show_progress_bar=False)
-    s = notas(V, E[0], robo, quem)
-    if assunto: s = np.maximum(s, notas(V, E[1], robo, quem))   # a ficha perto da FRASE ou do ASSUNTO da conversa — uma lista só, a mais perto primeiro
-    return tuple(str(V['nomes'][i]) for i in np.argsort(-s)[:n] if s[i] > -9), time.time() - t
+    F = [[i for i in np.argsort(-s)[:n] if s[i] > -9] for s in (notas(V, e, robo, quem) for e in E)]
+    # AS PERTO DA FRASE E AS PERTO DO ASSUNTO DA CONVERSA: duas da frase para cada uma do assunto. Até 26/12 era uma nota só, a maior das duas, e um assunto que a memória já conhece tomava a mesa inteira: a fala
+    # que mudava de conversa chegava ao Intelecto sem nenhuma ficha dela
+    ordem = F[0] if len(F) < 2 else [i for k in range(n) for i in F[0][2 * k:2 * k + 2] + F[1][k:k + 1]]
+    return tuple(str(V['nomes'][i]) for i in list(dict.fromkeys(ordem))[:n]), time.time() - t
 
 
-def proximas(frase, robo, quem, n=14):
+def proximas(frase, robo, quem, n=14, da_conversa=True):
     """ELA TRAZ (o catálogo da memória — dono 17/12 13:48–14:06: "uma biblioteca organizada, de fácil acesso e que é fácil de se guiar"): a frase é
     comparada PELO SENTIDO com todas as fichas de quem vai responder e para quem fala, na língua em que ele fala (empate = português: a que o dono mais fala), de uma vez e sem leitura → os nomes das
-    n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem ela nesta máquina (a nuvem, o PC sem o torch)."""
+    n fichas mais próximas (o assunto de cada uma: a chave da memória), a mais perto primeiro. None = sem ela nesta máquina (a nuvem, o PC sem o torch).
+    da_conversa = False: a escola, que põe uma frase sozinha (sem isso, a prova levava o assunto da última conversa do dono de verdade)."""
     if not ligado(): _VIVO['ultima'] = 'sem a bibliotecária' + (' (%s)' % _VIVO['erro'] if _VIVO.get('erro') else '') + ' · '; return None
     # O INTELECTO DIZ À BIBLIOTECÁRIA O FIO (dono 21/12 21:08 "o intelecto fala para a bibliotecária o fio da conversa"): o assunto que ELE
     # leu na fala anterior (guardado no caso: aprende.caso) vai junto — "Tenta de novo" depois de uma foto traz as fichas de repetir E a da foto
@@ -257,9 +260,9 @@ def proximas(frase, robo, quem, n=14):
         sys.path.insert(0, casa.memoria()); import conversa
         U = max(((x.get('em') or '', (x.get('caso') or {}).get('assunto')) for r in _cadernos(robo)
                  for x in conversa._todas(r)[-2:] if (x.get('caso') or {}).get('assunto')), default=None)
-        a_ = U[1][0] if U else None
+        a_ = U[1][0] if U and da_conversa else None
     except Exception: a_ = None
-    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'), a_, lingua(frase, fio(robo)) or 'pt')
+    N, seg = _proximas(frase or '', robo, quem, n, _VIVO.get('marca'), a_, lingua(frase, fio(robo) if da_conversa else ()) or 'pt')
     _VIVO['ultima'] = 'a bibliotecária trouxe %d em %.2f s%s · ' % (len(N), seg, ' (pela frase e pelo assunto "%s")' % a_[:50] if a_ else '')
     return list(N)
 

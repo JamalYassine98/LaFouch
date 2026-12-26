@@ -427,7 +427,7 @@ def gerar_ferramentas(so=None, da_elia=2):
     so = só as destas · da_elia = quantos jeitos de cada situação dela que pede uma ferramenta (das de conversa, um)"""
     sys.path[:0] = [casa.cerebro(), casa.memoria()]; from fonte import ferramentas as F; from intelecto import maior; import aprende; M = aprende._mapa_fichas(); P = []
     def mesa(robo, de, fala, certo, mais=''):
-        C = [aprende.candidata(f) for f in aprende.mesa(fala, robo, 'dono', M)[:maior.DO_CATALOGO]] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
+        C = [aprende.candidata(f) for f in aprende.mesa(fala, robo, 'dono', M, False)[:maior.DO_CATALOGO]] or [('cumprir-um-pedido', 'manda fazer alguma coisa'), ('conversar-sobre-uma-ideia', 'conta uma ideia e quer saber o que o robô acha')]
         certo = {'falar': F.CONVERSAR, 'subir': F.OUTRA}.get(certo, certo)   # também a que a SESSÃO roda: ele diz o nome, e quem atende a passa a ela
         P.append({'frase': 'QUEM RESPONDE:\n%s%s\n\nCONVERSA:\ndono: %s\n\nSITUAÇÕES CANDIDATAS:\n%s' % (FICHA_DE_HOJE % robo, mais, fala, '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(C))),
                   'gabarito': {'o_que_fazer': certo}, 'o_que_olhar': {F.CONVERSAR: 'só responder', F.OUTRA: 'nenhuma faz: sobe'}.get(certo, 'a ferramenta ' + certo), 'de': de})
@@ -533,7 +533,7 @@ def gerar_situacao(n, provas=(), semente=1, livro='', parte=None, quem='dono'):
     while len(saida) < n and falhas < 5000:
         r = R.choice(rows); jeito = R.choice(r['jeitos']).strip(); k = (r['lingua'], norm(jeito)); robo = r['oficio'] if r['oficio'] in casa.ROBOS else casa.ROBOS[0]
         if len(jeito.split()) < 3 or (parte and k in fora) or (livro and norm(jeito) in norm(livro)): falhas += 1; continue   # fragmento de 1-2 palavras não diz a situação sozinho (leitura do professor, 15/12) · a frase do outro lado · a frase que está no livro nunca cai na prova
-        mesa = [f for f in aprende.mesa(jeito, robo, quem, M) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
+        mesa = [f for f in aprende.mesa(jeito, robo, quem, M, False) if f['assunto'] == r['ficha'] or f['assunto'] not in de[k]]   # a mesa da conversa, sem as gêmeas
         if parte == 'treino': mesa = [f for f in mesa if _da_parte(f, 'treino')]
         ach = R.random() < 2 / 3
         if not ach: mesa = [f for f in mesa if f['assunto'] != r['ficha']]

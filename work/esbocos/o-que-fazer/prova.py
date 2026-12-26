@@ -8,6 +8,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, json, glob, importlib.abc, importlib.util
 AQUI = os.path.dirname(os.path.abspath(__file__)); NOVO = os.path.join(AQUI, 'novo'); RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
 args = sys.argv[1:]; HOJE = args[:1] == ['hoje']; args = args[1:] if HOJE else args
+COM = [x[4:] for x in args if x.startswith('com=')]; FIM = 'fim' in args; args = [x for x in args if not x.startswith('com=') and x != 'fim']   # com=06b: a aula da leitura é variantes/06b.json · fim: a lista das ferramentas vai no fim da mesa, e não na frente da conversa
 TROCA = {}   # o nome do módulo → (o arquivo novo, o lugar dele de verdade)
 for p in glob.glob(os.path.join(NOVO, '**', '*.py'), recursive=True) if not HOJE else ():
     onde = os.path.relpath(p, NOVO).replace('\\', '/'); n = os.path.basename(p)[:-3]
@@ -34,6 +35,7 @@ def _o_novo(p, *a, **k):   # os dados novos (o vocabulário das línguas, o que 
     return _open(q if q and not q.endswith('.py') and os.path.isfile(q) else p, *a, **k)
 def _aulas_novas(p, **k):   # a aula nova de uma matéria vale no lugar da mais nova de hoje
     L = _glob(p, **k); q = str(p).replace('\\', '/')
+    if COM and q.endswith('intelecto/base/situacao/*.json'): return [os.path.join(AQUI, 'variantes', COM[0] + '.json')]
     if 'intelecto/base/' in q and q.endswith('/*.json') and '*' not in q.split('intelecto/base/')[1].split('/')[0]:
         return _glob(os.path.join(NOVO, 'work', 'stella', 'escola', 'intelecto', 'base', q.split('/')[-2], '*.json')) or L
     return L
@@ -50,6 +52,15 @@ def _da_vez(*a, **k):
         n = 1; time.sleep(3)
     return _pede(*a, **k)
 maior._pede = _da_vez
+if FIM:
+    import re; _usa = maior.usa
+    def _lista_no_fim(*a, **k):
+        anota = _usa(*a, **k)
+        def f(sistema, frase, *b, **c):
+            m = re.search(r'\n*### Quais ferramentas pode usar.*?(?=\n\n(?:CONVERSA|NA MESA|NO TELEFONE)|\Z)', frase, re.S)
+            return anota(sistema, frase[:m.start()] + frase[m.end():] + '\n\n' + m.group().strip().replace('### Quais ferramentas pode usar', 'QUAIS FERRAMENTAS QUEM RESPONDE PODE USAR') if m else frase, *b, **c)
+        return f
+    maior.usa = _lista_no_fim
 if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começa outra conversa)
     import medir, aula_ao_vivo; robo, L = 'argus', []
     for x in args[1:] + ['robo=']:
@@ -71,6 +82,17 @@ elif args[:1] == ['aula']:
             c = treina._como_corrige; treina._como_corrige = lambda *a: (lambda r: (dict(r[0], properties=dict(r[0]['properties'], mais_proxima={'type': 'string', 'enum': [str(i) for i in range(1, 15)]})), *r[1:]))(c(*a))
     r = treina.aula(args[1], paralela='paralela' in args, super_n=int(args[args.index('super') + 1]) if 'super' in args else 0, log=lambda t: print(str(t).split('SITUAÇÕES CANDIDATAS')[0][-160:] + ' … ' + str(t)[-420:] if len(str(t)) > 700 else t, flush=True))
     print(json.dumps({k: v for k, v in r.items() if k != 'linhas'}, ensure_ascii=False))
+elif args[:1] == ['mesa']:   # a ficha certa chega à mesa? com o assunto da conversa de antes OUTRO, o MESMO, ou nenhum · as três contas: a maior das duas notas (até 26/12) · uma e uma · duas da frase para uma do assunto
+    import random, numpy as np, aprende, bibliotecaria as b, collections; R = random.Random(7); M = aprende._mapa_fichas(); L = b.ligado(); N = 14; c = collections.Counter(); t = 0
+    F = [f for f in M['A'] if f.get('lingua') == 'pt' and f.get('oficio') in ('todos', 'argus', 'stella') and aprende._le_o_maior(f) and aprende._para(f, 'dono') and len(f['nomes']) > 4]; V = L['gavetas']['pt']; P = list(V['nomes'])
+    for f in R.sample(F, int(args[1])):
+        o = R.choice(F); fr = R.choice(f['nomes']); E = L['m'].encode([b.cl(x) for x in (fr, o.get('em_palavras') or o['situacao'], f.get('em_palavras') or f['situacao'])], normalize_embeddings=True, show_progress_bar=False)
+        S = [b.notas(V, e, 'argus' if f['oficio'] == 'todos' else f['oficio'], 'dono') for e in E]; O = [list(np.argsort(-s)[:N]) for s in S]; t += 1
+        for q, j in (('outro assunto', 1), ('mesmo assunto', 2)):
+            um = lambda a, z: list(dict.fromkeys(i for k in range(N) for i in O[0][a * k:a * k + a] + O[j][z * k:z * k + z]))[:N]
+            for n, X in (('a maior', list(np.argsort(-np.maximum(S[0], S[j]))[:N])), ('1 e 1', um(1, 1)), ('2 e 1', um(2, 1)), ('3 e 1', um(3, 1))): c[q, n] += f['assunto'] in {str(P[i]) for i in X}
+        c['sem assunto', '-'] += f['assunto'] in {str(P[i]) for i in O[0]}
+    for k, v in sorted(c.items()): print('%-16s %-10s %5.1f%%' % (*k, 100 * v / t), flush=True)
 elif args[:1] == ['ferramentas']:
     import entrada, supergerar
     if 'so' in args: g = supergerar.gerar_ferramentas; so = args[args.index('so') + 1].split(','); supergerar.gerar_ferramentas = lambda *a, **k: g(so=so)
