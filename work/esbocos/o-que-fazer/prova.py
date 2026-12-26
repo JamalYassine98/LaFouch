@@ -223,7 +223,21 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             l = z_ if a_ == '*' else l.replace(a_, z_)
         return l, f
     def _ve(*a, **k): x = monta_(*a, **k); G.update(x[0], lembrou=list(a[9]) if len(a) > 9 else []); return x
-    maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
+    def _decide(r, fr, o):
+        """A ORDEM DO TEMPO LIVRE NA CONVERSA: a leitura só ouviu (não disse o que fazer); aqui quem responde pensa, quer e ESCOLHE — falar, uma das ferramentas dele, ou pedir ajuda —, uma decisão só. A que consulta
+        roda e ele pensa de novo com o que ela trouxe; a que FAZ não roda aqui, só se diz qual é"""
+        S, T_ = [], ferramentas.de_quem(r); l_, f_ = _aula('montar-frase'); P, passos = f_['properties'], []; P = {'interpretacao': P['interpretacao'], 'penso': P['penso'], 'o_que_fazer': None, **{c: v for c, v in P.items() if c not in ('interpretacao', 'penso')}}
+        for _ in range(3):
+            P['o_que_fazer'] = {'type': 'string', 'enum': ['falar'] + [n for n in T_ if n not in [s[0] for s in S]] + ['pedir ajuda']}; maior.aula = lambda m: (l_, dict(f_, properties=dict(P), required=list(P))) if m == 'montar-frase' else _aula(m); monta_.cache_clear()
+            try: g, _s = _ve(fr, '', (), tuple(S), b.quem_responde(r), tuple(map(tuple, C[-b.FIO:])), maior.PORTA, 'dono', intelecto.entendeu(fr) or '', tuple(b.lembrancas(r, fr)))
+            finally: maior.aula = _aula
+            e = g['o_que_fazer']; passos.append({c: g.get(c) for c in ('interpretacao', 'penso', 'o_que_fazer', 'serve', 'fala', 'promete')}); o.update(passos=passos, disse=e, com=e)
+            if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
+            if e == 'pedir ajuda': return 'SOBE', ''
+            if not ferramentas.so_consulta(e, r): return 'FAZ', ''
+            S.append((e, (str(ferramentas.viva(e, r, fr) or 'não trouxe nada')[:3000],)))
+        return 'SOBE', ''
+    saidas_ = ferramentas.saidas; maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
     while time.time() - parado < 2400:
         N_ = sorted((f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos), key=lambda f: int(f[:-5]))
         if not N_: time.sleep(.3); continue
@@ -233,12 +247,14 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         feitos.add(f); parado = time.time(); r = d.get('robo') or 'stella'; fr = d.get('frase') or ''
         if d.get('fim'): break
         if d.get('zera'): C.clear()
+        if d.get('fio'): C[:] = [tuple(x) for x in d['fio']]
         if d.get('de_novo') and len(C) > 1: del C[-2:]
-        TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
+        TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); ferramentas.saidas = (lambda *a, **k: ()) if d.get('ela_decide') else saidas_; o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
         try:
             Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
-            fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''; fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'
-            o.update(fez=fez, com=nome or por or '', fala=fala, penso=G.get('penso'), mesa_diz=G.get('a_mesa_diz'), lembrou=G.get('lembrou'), nao_saiu='' if fala else G.get('fala'), por_que=getattr(maior._MONTOU, 'diz', ''))
+            if d.get('ela_decide'): fez, fala = _decide(q, fr, o)
+            else: fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''; fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'
+            o.update(fez=fez, com=o.get('com') or nome or por or '', fala=fala, penso=G.get('penso'), mesa_diz=G.get('a_mesa_diz'), lembrou=G.get('lembrou'), nao_saiu='' if fala else G.get('fala'), por_que=getattr(maior._MONTOU, 'diz', ''))
             C.extend([('dono', fr), ('robô', fala or d.get('fala_da_cabeca') or ('Faço agora, senhor.' if fez == 'FAZ' else 'Vou pensar melhor nisso, senhor.'))])
         except Exception as e: o['erro'] = traceback.format_exc()[-900:]
         o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
