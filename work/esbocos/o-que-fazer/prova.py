@@ -92,6 +92,26 @@ if args[:1] == ['le']:   # "robo=argus" no meio da lista muda de robô (e começ
         if L:
             with aula_ao_vivo.a_vez(log=lambda t: None): print('\n######## %s' % robo.upper(), flush=True); medir.le(L, robo=robo)
         robo, L = x[5:], []
+elif args[:1] == ['aula-lida']:   # as respostas à pergunta da aula: a leitura só até onde ele diz como foi, com as linhas da aula em cada lugar do formulário e com cada texto · aula-lida [so antes,interpretacao]
+    import aprende, conversa, aula_ao_vivo, collections; from fonte import biblia
+    conversa._arq, conversa._todas = (lambda r: ''), (lambda r: []); L = [l.rstrip('\n').split('|') for l in _open(os.path.join(AQUI, 'respostas-da-aula.txt'), encoding='utf-8') if l.strip()]
+    TEXTO = {'novo': lambda a: {'o_que_ele_respondeu': 'a resposta dele à pergunta da aula: "%s", com as palavras dele, certa ou errada. Vazio, se a fala dele não responde a ela: é uma pergunta, um pedido, um cumprimento, um agradecimento, um amém, ou ele fala de si ou do que achou.' % a['pergunta'],
+                                'a_resposta_da_aula': lambda t: t.replace('quer uma dica, ou quer que a repita', 'quer uma dica ou uma pista, ou quer que a repita').replace('"não respondeu": o_que_ele_respondeu ficou vazio.', '"não respondeu": fala de outra coisa.')}}
+    V = [('hoje', '', ''), ('depois da interpretacao', 'interpretacao', ''), ('antes de tudo', 'antes', ''), ('depois, texto novo', 'interpretacao', 'novo'), ('antes, texto novo', 'antes', 'novo')]
+    if 'so' in args: V = [V[int(i)] for i in args[args.index('so') + 1].split(',')]
+    S = dict(zip('c p e a n r'.split(), ('certa', 'só um pedaço', 'errada', 'pediu ajuda', 'não respondeu', 'respondeu'))); K = {v[0]: collections.Counter() for v in V}; _entende = maior._entende; agora = {}
+    def as_varias(frase, cands, quem, fio, porta, mesa, q, faz=(), anota=()):
+        r = None
+        for nome, lugar, texto in V:
+            an = tuple((n, E, TEXTO[texto](agora['a']).get(n, t) if texto and n == 'o_que_ele_respondeu' else TEXTO[texto](agora['a'])[n](t) if texto and n in TEXTO[texto](agora['a']) else t) for n, E, t in anota)
+            maior.LUGAR = lugar; _entende.cache_clear(); f, seg = _entende(frase, cands, quem, fio, porta, mesa, q, faz, an); foi = f.get('a_resposta_da_aula'); certo = foi in [S[c] for c in agora['certo']]
+            K[nome][certo] += 1; K[nome]['seg'] += seg; K[nome][agora['certo'][0], certo] += 1; print('  %s %-26s %-14s %.1f s · %s · ele: %s · %s · ficha %s %s' % ('ok ' if certo else 'NAO', nome, foi, seg, (f.get('interpretacao') or '')[:90], f.get('ele'), f.get('o_que_fazer'), f.get('mais_proxima'), f.get('bate')), flush=True); r = r or (f, seg)
+        return r
+    maior._entende = as_varias
+    with aula_ao_vivo.a_vez(log=lambda t: None):
+        for id_, frase, certo in L:
+            agora.update(a=biblia.aula(id_), certo=certo); print('\n%s "%s" → %s · %s' % (id_, frase, certo, agora['a']['pergunta']), flush=True); aprende.pela_mesa(frase, 'elia', casa.mesa('dono'), quem='dono', aula=agora['a'])
+    for n, k in K.items(): print('%-26s certas %d de %d · %.1f s cada · ' % (n, k[True], k[True] + k[False], k['seg'] / max(1, k[True] + k[False])) + ' · '.join('%s %d/%d' % (S[c], k[c, True], k[c, True] + k[c, False]) for c in S), flush=True)
 elif args[:1] == ['aula']:
     import treina, supergerar, bibliotecaria
     def curto(t):   # do registro de cada pergunta: certo ou errado, a última fala e o que ele respondeu, inteiro

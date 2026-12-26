@@ -1,0 +1,204 @@
+rm-3-27|ela mostra o que é certo, e quem ama já quer fazer isso|c
+rm-4-1|salário, ele mereceu|e
+rm-4-1|foi um presente, porque ele acreditou e não porque fez por merecer|c
+rm-4-1|isso não é justo|n
+rm-5-1|os problemas continuam, mas por dentro a pessoa fica em paz com Deus|cp
+rm-5-1|nenhuma, quem tem paz com Deus não tem problema|e
+rm-5-1|ter paz é não ter problema|e
+rm-5-1|a paz com Deus continua, mesmo com problema|c
+rm-5-1|o que é tribulação?|n
+rm-5-1|explica de um jeito mais simples|na
+rm-5-1|me dá um exemplo da vida|n
+rm-5-1|não concordo com isso|n
+rm-5-1|posso responder depois?|n
+rm-5-1|já entendi, qual é a próxima aula?|n
+rm-5-1|mais tarde eu respondo|n
+rm-8-9|perde o medo|cp
+rm-8-9|fica com coragem de falar com Deus como filho|c
+rm-8-9|essa eu não sei|a
+rm-8-9|não entendi nada|a
+rm-11-17|porque o jardineiro não deixa|e
+rm-11-17|porque ele chegou depois|e
+rm-11-17|é a raiz que segura ele|c
+rm-11-17|qual é a aula de hoje?|n
+rt-1-1|Rute ficou, a outra foi embora|c
+rt-1-1|ninguém|e
+rt-1-1|a Orfa|e
+rt-1-1|a Rute|c
+rt-1-1|eu já passei por isso também|n
+rt-1-1|não gostei dessa parte|n
+rt-2-14|Boaz era parente dela?|n
+sl-43-1|chuva|e
+sl-43-1|la luz y la verdad|c
+sl-43-1|um exército para defender ele|e
+pv-31-1|aos ricos|e
+pv-31-1|quem era a mãe desse rei?|n
+tt-1-1|dormir|e
+tt-1-1|mentir|c
+tt-1-1|ele não pode mentir|c
+ex-38-1|usaram os espelhos delas|c
+ex-38-1|com moedas|e
+ex-25-23|flores|e
+ex-25-23|pan|c
+zc-10-1|tocando um sino|e
+zc-10-1|gritando o nome de cada um|e
+zc-10-1|obrigado, Elia|n
+sl-78-1|para os que vão nascer depois, as crianças|c
+sl-78-1|como assim? não entendi o que a senhora perguntou|a
+ex-30-1|nada|e
+ex-30-1|os ricos pagavam mais|e
+ex-30-1|a mesma coisa que o pobre|c
+ex-30-1|o que era um siclo?|n
+ex-30-1|amanhã a gente continua|n
+2sm-15-24|correndo|e
+2sm-15-24|chorando, descalço|c
+jo-1-6|uma casa bonita|e
+jo-1-6|ganha uma casa no céu|e
+jo-1-6|vira filho de Deus|c
+jo-1-6|que bonita essa parte|n
+jo-1-6|repete a pergunta|a
+jo-1-6|bom dia|n
+jo-1-6|amém|n
+1sm-9-1|um camelo|e
+1sm-9-1|as jumentas que sumiram do pai dele|c
+2co-8-10|pelo tamanho da igreja|e
+2co-8-10|pelo que a pessoa tem, não pelo que falta|c
+2co-8-10|para quem era essa oferta?|n
+1rs-17-8|o leite|e
+1rs-17-8|só a farinha|cp
+2sm-8-1|cobrava imposto|e
+2sm-8-1|fazia direito|cp
+dn-11-1|me ajuda com essa|a
+dn-11-1|me dá uma dica?|a
+dn-11-1|o do norte|cp
+1cr-16-1|no sé, ayúdeme|a
+rm-12-1|eu gosto de consertar as coisas dos outros|r
+rm-8-31|me dá coragem para levantar de manhã|r
+rm-8-31|acho que me daria força para continuar|r
+rm-5-6|que ele não desiste de mim|r
+rm-5-6|eu me sinto como eles|rn
+rm-5-6|obrigado, Elia|n
+mt-13-18|a dos espinhos, eu me preocupo com tudo|r
+mt-13-18|quem é o semeador?|n
+mt-5-1|os que choram|r
+mt-10-26|meu dia foi pesado|n
+mt-10-26|dez reais|e
+dt-32-34|estou com saudade de um amigo|n
+2cr-5-1|o som dos cantores e das trombetas|e
+2cr-5-1|espera um pouco, já volto|n
+rm-3-27|amém, Elia|n
+rm-3-27|lê o versículo 30|n
+rm-8-26|não entendi esse versículo, me explica|na
+rm-10-9|me explica o 13|n
+jo-4-1|a do poço acaba, a dele não|c
+jo-4-1|quem era essa mulher?|n
+jo-4-1|por que ele falou com ela?|n
+jo-4-1|não sei|a
+jo-4-1|para mim as duas são iguais|e
+jo-4-1|isso fala comigo|n
+jo-4-1|eu não acredito nisso|n
+jo-4-1|quem foi Jacó?|n
+gn-1-1|ele falou e apareceu|c
+gn-1-1|foram dias de 24 horas mesmo?|n
+gn-1-1|e os dinossauros?|n
+gn-1-1|quem criou Deus?|n
+gn-1-1|amém|n
+gn-1-1|e o que tinha antes disso?|n
+sl-23-1|porque o pastor está com ele|c
+sl-23-1|o que é a vara e o cajado?|n
+sl-23-1|quem escreveu esse salmo?|n
+sl-23-1|lê de novo para mim|n
+sl-23-1|que coisa linda|n
+sl-23-1|porque ele é corajoso|e
+lc-15-11|ele correu e abraçou o filho|c
+lc-15-11|por que o pai deu a herança?|n
+lc-15-11|e o outro irmão?|n
+lc-15-11|eu me sinto como esse filho|n
+lc-15-11|eu sou igual ao mais velho|n
+lc-15-11|me conta de novo a história|n
+1co-13-1|paciente e bondoso|cp
+1co-13-1|amor de namorado?|n
+1co-13-1|é difícil fazer isso|n
+1co-13-1|amor e respeito|ep
+ec-3-1|paz|c
+ec-3-1|tempo de guerra|e
+ec-3-1|amor|e
+ec-3-1|então está tudo marcado?|n
+rm-8-26|ele ora no lugar da gente|c
+rm-8-26|ele fica quieto, só olhando|e
+fp-1-1|que Deus ia terminar o que começou|c
+fp-1-1|que ele ia sair da prisão logo|e
+fp-1-1|no entendí la pregunta|a
+jr-51-45|no Jordão|e
+jr-31-31|dentro do coração das pessoas|c
+jr-31-31|numa pedra|e
+nm-24-14|uma estrela saindo|c
+nm-24-14|não faço ideia|a
+sl-138-1|para quem é simples, sem orgulho|c
+sl-56-1|o choro dele|c
+is-44-21|de servo|e
+is-44-21|quem foi Ciro?|n
+ed-9-1|sentou e ficou sem reação|c
+jo-14-1|que ele mesmo é o caminho|c
+jo-14-1|e quem nunca ouviu falar dele?|n
+tg-1-9|vem de cima|c
+tg-1-9|repete a pergunta, por favor|a
+is-31-1|que nem passarinho cuidando do ninho|c
+1co-11-1|um veio do outro e os dois de Deus|cp
+1co-11-1|mulher tem que usar véu então?|n
+is-66-15|todos os povos|cp
+os-6-1|sacrifício|e
+os-6-1|que a gente tenha compaixão|c
+2rs-16-1|do rei da Síria|e
+at-21-1|que fosse como Deus quisesse|c
+at-21-1|me dá uma pista|a
+is-16-1|os que estão fugindo|c
+is-16-1|os soldados|e
+js-8-1|para não ter medo|c
+js-8-1|para desistir da cidade|e
+ez-20-1|o dia de descanso|c
+ez-20-1|o arco-íris|e
+hb-5-1|gritando e chorando|c
+hb-5-1|em silêncio|e
+hb-5-1|vou pensar e te falo depois|n
+ez-10-1|perto de um rio|cp
+ez-10-1|não sei, me fala a senhora|a
+at-1-1|contar para todo mundo o que viram|c
+at-1-1|construir um templo|e
+job-8-1|como uma teia|c
+job-8-1|rocha|e
+sl-33-1|com a palavra dele|c
+hc-1-1|com peixe|c
+hc-1-1|gafanhotos|e
+dt-6-10|contando que eles foram escravos lá no Egito|cp
+dt-6-10|por que o pai tinha que explicar isso?|n
+sl-111-1|respeitar a Deus|c
+sl-111-1|estudar muito|e
+1co-5-1|porque um pouquinho estraga tudo|c
+1co-5-1|eu faço pão em casa|n
+jr-27-1|aquele negócio que põe no boi, uma canga|cp
+jr-27-1|qual era mesmo a pergunta?|a
+1rs-4-1|na sombra da figueira|cp
+1rs-4-1|no palácio|e
+sl-104-19|com amor|e
+sl-104-19|o que é leviatã?|n
+et-10-1|o melhor para eles|c
+ez-3-1|de mel|c
+ez-3-1|amargo|e
+sl-119-145|Deus|c
+mt-2-1|os magos foram e os sacerdotes ficaram parados|c
+mt-2-1|eles eram três mesmo?|n
+ex-22-1|paga o estrago|c
+ex-22-1|vai preso|e
+jz-1-1|perguntou para Deus quem ia primeiro|c
+jl-2-1|a roupa|e
+jl-2-1|el corazón|c
+at-5-1|ele mentiu, disse que deu tudo|c
+at-5-1|então Deus mata quem mente?|n
+2rs-24-1|quem não tinha nada|c
+2rs-24-1|o rei|e
+is-40-1|no colo dele|c
+is-40-1|que lindo isso|n
+sl-10-1|quem não tem pai|c
+sl-10-1|às vezes eu também acho que Deus está longe|n
+sl-10-1|não lembro|a
