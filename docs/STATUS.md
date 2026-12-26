@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | terminar a conversa da Elia sem motor (dono 26/12 03:15): as fichas e os nomes novos na memoria do PC, e as frases novas medidas | work/stella/cerebro/fonte/biblia.py, work/stella/escola/aulas/dia-26, work/stella/robos/elia, work/stella/provas/prova_elia.py, work/esbocos/o-que-fazer/LEIA.md |
 
 ## Fila
 
