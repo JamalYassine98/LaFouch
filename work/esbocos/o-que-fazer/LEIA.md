@@ -76,3 +76,5 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 **Uma vontade só (26/12, 18:30):** `maior.quer` serve à conversa e ao silêncio (viu, importa, quero, porque, escolha; na conversa, também a fala), e `livre.viveu` escreve, depois de cada fala, o que ficou — ou só a marca de que passou. Na prova ao lado o caderno é uma cópia, e responde só quem foi chamado.
 
 **Ajuste 1 (26/12, 19:05):** o que a leitura entendeu (`entendeu`) vai junto a `maior.quer`, por último, no lugar do `vi`: sem isso ela ouvia certo e repetia a fala de antes.
+
+**Ajuste 2 (26/12, 19:10):** `livre.ficou` leva também os desenhos (o nome e o porquê dela), e uma página de cada coisa por vez: as de estudo tapavam o resto.
