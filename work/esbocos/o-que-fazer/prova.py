@@ -234,19 +234,20 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
     maior.quer = _quer; livre.chama = lambda *a, **k: None; livre._estuda = lambda *a, **k: None   # aqui nada vai ao chat, e a aula não abre: só se vê que ela quis
     import dono; dono.ultima = lambda CX: (parado if not [f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos] and len(QUIS_) < 8 else time.time(), 'prova')   # a hora da última fala dele; ela para se chega outra, ou depois de oito vontades
     def _decide(r, fr, o):
-        """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura só ouviu; aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
+        """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura ouviu, com tudo o que ela aprendeu, e o que isso trouxe segue com ela (maior.aprendi); aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
         que veio; a que FAZ não roda aqui, só se diz qual é"""
-        T_, fez, passos = ferramentas.de_quem(r), [], []; F_ = livre.ficou(livre.paginas(CX_)); o['ficou'] = F_.split('\n')
+        T_, fez, passos = ferramentas.de_quem(r), [], []; L_ = b.lembrancas(r, fr); o['lembra'] = L_; F_ = livre.ficou(livre.paginas(CX_)); o['ficou'] = F_.split('\n')
         for _ in range(3):
-            pode = {'falar': 'dizer alguma coisa a ele', **{n: x[0] for n, x in T_.items() if n not in [y[0] for y in fez]}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
-            g = maior.quer(casa.personalidade(r, falar=True), F_, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % y for y in fez), pode, conversa=maior.a_conversa(fr, tuple(map(tuple, C[-b.FIO:])), 'dono'), entendi=intelecto.entendeu(fr) or '')
+            pode = {'falar': 'dizer alguma coisa a ele', **{n: x[0] + (' · NÃO FAZ: ' + ferramentas.ensino(n)['nao'] if ferramentas.ensino(n).get('nao') else '') for n, x in T_.items() if n not in [y[0] for y in fez]}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
+            o['aprendi'] = A_ = maior.aprendi(fr, pode, L_)
+            g = maior.quer(casa.personalidade(r, falar=True), F_, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % y for y in fez), pode, conversa=maior.a_conversa(fr, tuple(map(tuple, C[-b.FIO:])), 'dono'), entendi=intelecto.entendeu(fr) or '', aprendi=A_)
             e = g['escolha']; passos.append(g); o.update(passos=passos, disse=e, com=e); G.update(penso='%s · %s · %s' % (g.get('importa'), g.get('quero'), g.get('porque')))
             if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
             if e == 'pedir ajuda': return 'SOBE', ''
             if not ferramentas.so_consulta(e, r): return 'FAZ', ''
             fez.append((e, str(ferramentas.viva(e, r, fr) or 'nada')[:3000]))
         return 'SOBE', ''
-    saidas_ = ferramentas.saidas; maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
+    maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
     while time.time() - parado < 2400:
         N_ = sorted((f for f in os.listdir(P_) if re.fullmatch(r'\d+\.json', f) and f not in feitos), key=lambda f: int(f[:-5]))
         if not N_: time.sleep(.3); continue
@@ -258,7 +259,7 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
         if d.get('zera'): C.clear()
         if d.get('fio'): C[:] = [tuple(x) for x in d['fio']]
         if d.get('de_novo') and len(C) > 1: del C[-2:]
-        TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); ferramentas.saidas = (lambda *a, **k: ()) if d.get('ela_decide') else saidas_; o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
+        TR = d.get('livros') or {}; FI.clear(); FI.update(d.get('ficha') or {}); G.clear(); maior._entende.cache_clear(); monta_.cache_clear(); t = time.time(); o = {'robo': r, 'ele': fr, 'antes': list(C[-1]) if C else []}
         try:
             Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = r if d.get('ela_decide') else Q[0] if Q[0] not in casa.SO_DO_DONO else r; o['para'] = [list(Q), list(intelecto.para_quem() or ())]; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); o.update(robo=q, entendeu=intelecto.entendeu(fr), disse=intelecto.decidiu(fr), ficha=x and (x.get('situacao') or x['assunto']))
             if d.get('ela_decide'): fez, fala = _decide(q, fr, o)

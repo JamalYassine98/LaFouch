@@ -257,17 +257,26 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
-def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', porta=PORTA):
+def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', porta=PORTA):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"): com quem ela é (a ficha), o que ficou nela do que viveu (cerebro/livre.ficou) e o que aconteceu
     agora, ela diz com o que se IMPORTA, o que isso a faz QUERER e por quê, e só então ESCOLHE uma das coisas que pode (pode = {o nome: o que é}) → {'vi', 'importa', 'quero', 'porque', 'escolha'} — e 'aula', qual das
-    `aulas` ela abre, quando pode estudar uma. conversa = alguém falou com ela (a_conversa): na mesma vontade ela escreve a 'fala', e diz o que a fala 'promete'. entendi = o que ela já entendeu desta fala, na leitura (entendeu): vai junto e por último, no lugar do 'vi' — sem isso ela ouvia certo e respondia à fala de antes (26/12). ja_fiz = o que já fez desde que aquilo aconteceu, com o
+    `aulas` ela abre, quando pode estudar uma. conversa = alguém falou com ela (a_conversa): na mesma vontade ela escreve a 'fala', e diz o que a fala 'promete'. entendi = o que ela já entendeu desta fala, na leitura (entendeu): vai junto e por último, no lugar do 'vi' — sem isso ela ouvia certo e respondia à fala de antes (26/12). aprendi = o que ela já sabe e lembra para isto (aprendi): o que lhe veio ao ouvir segue com ela até escolher, e quem escolhe continua sendo ela (26/12: ouvia certo, queria certo e pegava a ferramenta errada). ja_fiz = o que já fez desde que aquilo aconteceu, com o
     que trouxe. ainda = o que pediu ao dono e ainda quer (dono 25/12). A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
     livro, forma = aula('tempo-livre'); P = dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)})   # só o que pode: a cerca é a lista
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
     if conversa: P.pop('vi'); P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE POSSO FAZER:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, ficou or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()), '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
-        aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE POSSO FAZER:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s%s' % (ficha, ficou or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()), '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
+        aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '', '\n\nO QUE EU APRENDI E ME AJUDA AGORA:\n' + aprendi if aprendi else '')
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500)[0]
+
+
+def aprendi(frase, pode, lembra=()):
+    """O QUE ELA APRENDEU, para a hora de querer (quer): o que a leitura desta fala lhe trouxe do que ela sabe fazer (a aula 'situacao', capítulo 4: _entende já a leu com ela) e as lembranças (bibliotecaria.lembrancas).
+    pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças."""
+    f = _ULT.get('leu') or {} if _ULT.get('frase') == frase else {}; n = str(f.get('o_que_fazer') or ''); D = []
+    if n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
+    elif n == _fonte().OUTRA: D.append('ele %s: %s. Nenhuma ferramenta minha faz isso, nem sabe: quem faz é quem eu chamo para ajudar.' % (f.get('ele'), f.get('acao')))
+    return '\n'.join('- ' + x for x in D + ['eu lembro: ' + x for x in lembra])
 
 
 def caderno(ficha, fez, material, recado=False, porta=PORTA):
@@ -367,11 +376,12 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou(). pensada = a última fala do robô, se foi de quem pensa (_do_intelecto).
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
-    _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'mandou', 'entendido')]   # o que ele disse é desta leitura: o de antes não fica
+    _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'mandou', 'entendido', 'leu')]   # o que ele disse é desta leitura: o de antes não fica
     if not cands and not faz: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada)
     except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    _ULT['leu'] = f
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     _ULT['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
