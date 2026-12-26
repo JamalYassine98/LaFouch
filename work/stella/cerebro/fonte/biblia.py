@@ -190,9 +190,10 @@ def _existe(livro, cap, de=None, ate=None):
 
 def _endereco(livro, cap, de, ate, onde):
     if len(_livro()[livro]) == 1 and not de and cap > 1: cap, de, ate = 1, cap, cap   # os de um capítulo só: "Judas 3" é o versículo 3
+    todo = _r(livro, cap, de, ate)
     if de: ate = min(ate, de + TRECHO - 1)
     ok, porque, perto = _existe(livro, cap, de, ate)
-    return {'r': _r(livro, cap, de, ate), 'livro': livro, 'cap': cap, 'de': de, 'ate': ate, 'porque': porque, 'perto': perto, 'onde': onde}
+    return {'r': _r(livro, cap, de, ate), 'todo': todo, 'livro': livro, 'cap': cap, 'de': de, 'ate': ate, 'porque': porque, 'perto': perto, 'onde': onde}
 
 
 # ── A BUSCA ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -401,6 +402,8 @@ def _aulas():
             for x in a['explica']:
                 if len(x) > 2: V.update((r, x[1]) for r, _ in _trecho(a['trecho'].split(':')[0] + ':' + x[2]))   # (o assunto, o texto, os versículos dele)
     return A, V, P
+def _do_capitulo(cap): return [a for a in _aulas()[0].values() if a['trecho'].split(':')[0] == cap]   # as aulas de um capítulo ("Romanos 11"), na ordem
+def _das_aulas(r): V = {v for v, _ in _trecho(r)} if ':' in r else (); return [a for a in _do_capitulo(r.split(':')[0]) if any(v in V for v, _ in _trecho(a['trecho']))]   # as que falam de um trecho
 
 
 def _curtas(t): return [casa.sem_acento(x).lower() for x in re.findall(r'(?<![-\w])(?:[JjLl]ó|[Ff]é|[Pp][éó]|[Ll]ã)(?!\w)', str(t or ''))]   # as de duas letras que dizem alguma coisa na Bíblia (a conta das palavras deixa as curtas de fora)
@@ -554,7 +557,7 @@ def de_qual(frase, fio=(), a=None):
 def _mostrar(c):
     """um endereço, o que não existe, ou as palavras de um versículo. Ele não disse nenhum ("vamos", "repete")? O de que se vinha falando, ou o de hoje"""
     E = c.E or enderecos(c.entendeu)
-    if E: return _do_endereco(E, c.aula, False, c.lg)
+    if E: return _do_endereco(E, False, c.lg)
     outro = _outro_livro(c.frase)
     if outro: return Mesa('esse versículo não existe', ['Esse não existe: %s.' % outro], [], True)
     return _achar(c) if set(lista(c.frase)) - _ACEITA - _LIGA else _de_novo(c) or _de_hoje(c)
@@ -568,7 +571,7 @@ def _ao_lado(passo):
     return faz
 
 
-def _de_novo(c): return _do_endereco(c.E or enderecos(c.este), c.aula, False, c.lg) if c.E or c.este else None
+def _de_novo(c): return _do_endereco(c.E or enderecos(c.este), False, c.lg) if c.E or c.este else None
 def _noutra_lingua(c):
     """ELE QUER A BÍBLIA NOUTRA LÍNGUA (a ferramenta que o Intelecto disse já diz qual): ela conta que trocou e mostra na outra o que ele pediu, ou o último da conversa"""
     if c.E: return _de_novo(c)
@@ -577,14 +580,16 @@ def _noutra_lingua(c):
 
 def _de_hoje(c): return Mesa('ele quer o versículo de hoje', [marca(c.aula['hoje']) if (c.aula or {}).get('hoje') else 'O de hoje está no alto da minha página, senhor: é o da próxima aula.'], [], True)
 def _explicar(c):
-    """o versículo que ele disse, ou aquele de que se vinha falando; se ele fala de outra passagem ("me explica a parábola do semeador"), a história"""
+    """o versículo que ele disse, ou aquele de que se vinha falando; o capítulo inteiro, as partes dele; se ele fala de outra passagem ("me explica a parábola do semeador"), a história"""
+    A = _do_capitulo(c.E[0]['r']) if len(c.E) == 1 and not c.E[0]['de'] and not c.E[0]['porque'] else ()
+    if A: return Mesa(EXPLICAR, ['%s %s' % (marca(A[0]['hoje']), ' '.join(x[1] for x in A[0]['explica']))], [('o-texto', [diz(r, c.lg) for r, _ in _trecho(A[0]['trecho'])])], True) if len(A) == 1 else _do_livro(c)
     E = c.E or (enderecos(c.este) if c.este and (not c.passagem or c.este.startswith(c.passagem + ':')) else None)
-    return _do_endereco(E, c.aula, True, c.lg) if E else _historia(c)
+    return _do_endereco(E, True, c.lg) if E else _historia(c)
 
 
 def _achar(c):
     """UM PEDAÇO LEMBRADO, mesmo com palavras trocadas: é aquele · são estes, parecidos · é um ditado, e não está na Bíblia"""
-    if c.E: return _do_endereco(c.E, c.aula, False, c.lg)
+    if c.E: return _do_endereco(c.E, False, c.lg)
     d, dd, V = _dito(c.frase), ditado(c.frase), procura(c.frase); w = set(lista(_miolo(c.frase))) - _PEDE
     if dd: return Mesa('essa frase é um ditado, e não está na Bíblia', [('Essa frase não está na Bíblia, senhor. É um ditado. O que está escrito é isto: %s %s' % (marca(dd[0]), dd[1])).strip()], [('o-texto', [diz(dd[0], c.lg)])], True)
     if V and V[0][0] >= CERTO and (d or len(w & set(lista(V[0][2]))) >= 0.6 * len(w)):   # ("quem ama perdoa" não é "quem ama a sua vida a perderá": quase todas as palavras têm de estar lá)
@@ -647,10 +652,16 @@ def _linha(x):
 
 
 def _do_livro(c):
-    """do que fala um capítulo, ou um livro: a linha dele nas aulas da Bíblia (cada livro e cada um dos 1.189 capítulos tem a sua)"""
+    """do que fala um capítulo, ou um livro: a linha dele nas aulas da Bíblia (cada livro e cada um dos 1.189 capítulos tem a sua) e, do capítulo, o nome das partes,
+    que são as aulas dela, para ele escolher"""
     f = casa.sem_acento(c.frase).lower(); N = [_r(e['livro'], e['cap']) for e in c.E if e['cap'] and not e['porque']] or [
         e['livro'].upper() for x in _molde()[2]['livro'].finditer(f) for e in enderecos(c.frase[x.start():x.end()] + ' 1')]
-    x = next((x for n in N[:1] for k, x in _linhas().L if k == n), None); return _linha(x) if x else _palavra(c)
+    x = next((x for n in N[:1] for k, x in _linhas().L if k == n), None); A = _do_capitulo(N[0]) if x else ()
+    if not x: return _palavra(c)
+    m = _linha(x); return m._replace(falas=[(m.falas[0] + ' ' + _em_partes(A)).strip()])
+def _em_partes(A):   # as aulas de um capítulo, ou de um trecho comprido, pelo nome: ele escolhe
+    n = {2: 'duas', 3: 'três', 4: 'quatro', 5: 'cinco', 6: 'seis'}.get(len(A))
+    return 'São %s partes: %s. Quer que eu explique uma delas?' % (n, ' · '.join('%s (%s)' % (a['titulo'], a['trecho'].split(':')[1].replace('-', ' a ')) for a in A)) if n else ''
 
 
 def _oracao(c):
@@ -715,18 +726,14 @@ def ferramentas(a=None):
     return {n: (faz, traz(n), None) for n, (faz, _) in _faz(a).items()}
 
 
-def _do_endereco(E, a, explica, lg):
-    """ele disse um endereço: o texto dele (e a explicação, quando é da aula aberta) · o capítulo: inteiro, se cabe num cartão ("o salmo 23"), ou pelo começo · o que não existe, com o porquê"""
+def _do_endereco(E, explica, lg):
+    """ele disse um endereço: o texto dele, ou a explicação que está escrita · o capítulo: inteiro, se cabe num cartão ("o salmo 23"), ou pelo começo · o que não existe, com o porquê"""
     ruim = next((e for e in E if e['porque']), None)
     if ruim: return Mesa('esse versículo não existe', ['Esse não existe: %s.%s' % (ruim['porque'], ' O senhor quis dizer %s?' % ruim['perto'] if ruim['perto'] else '')], [], True)
     todo = lambda e: max(_livro()[e['livro']][e['cap']]); R = [e['r'] if e['de'] else _r(e['livro'], e['cap'], 1, todo(e) if todo(e) <= TRECHO else 3) for e in E][:3]; cap = E[0] if len(E) == 1 and not E[0]['de'] else None
     sobre = [x for e in E for c, x in _linhas().L if c == _r(e['livro'], e['cap'])]
     saber = [('o-texto', [diz(r, lg) for r in R]), ('os-versiculos-em-volta', [diz(v, lg) for v in (vizinho(R[0], -1), vizinho(R[-1], 1)) if v])] + ([('do-que-fala-esse-capitulo', sobre[:3])] if sobre else [])
-    if explica:   # como está escrito em explica.txt; o trecho comprido, dentro da aula, tem a explicação dela; o resto, quem pensa
-        x = explicacao(R[0])
-        if x: return Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), x)], saber, True)
-        dentro = a and a.get('id') and {r for r, _ in _trecho(R[0])} <= {r for r, _ in _trecho(a['trecho'])}
-        return Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), a['explica'][-1][1])], saber, False) if dentro else None
+    if explica: x = explicacao(E[0]['todo'] if E[0]['de'] else R[0]) or _em_partes(_das_aulas(E[0]['todo'])); return x and Mesa(EXPLICAR, ['%s %s' % (marca(R[0]), x)], saber, True)   # (a que ninguém escreveu, quem pensa)
     if cap: return Mesa('ler ' + cap['r'], ['Aqui está, senhor: ' + marca(R[0]) if todo(cap) <= TRECHO else 'Assim começa %s, senhor: %s Quer que eu continue?' % (cap['r'], marca(R[0]))], saber, True)
     return Mesa('mostrar o versículo', [' '.join(marca(r) for r in R) + (' Quer ver o que vem depois?' if len(R) == 1 else '')], saber, True)
 
@@ -735,11 +742,13 @@ def _do_endereco(E, a, explica, lg):
 def _explicados(): return dict(l.rstrip('\n').split('\t', 1) for l in open(casa.robo('elia', 'biblia', 'explica.txt'), encoding='utf-8') if '\t' in l)
 def explicacao(r):
     """O QUE UM VERSÍCULO QUER DIZER, nas palavras dela → o texto, ou None. O que foi escrito para ele (robos/elia/biblia/explica.txt; de um trecho de dois ou três, o de
-    cada um, com o número) ou, nos outros livros, a parte da aula que fala dele"""
+    cada um, com o número) ou, nos outros livros, a parte da aula que fala dele; de um trecho maior, as partes que falam dele, até duas aulas"""
     X, P = _explicados(), _aulas()[1]; V = [v for v, t in _trecho(r) if t]
     if X.get(r) or not V: return X.get(r)
     if len(V) <= 3 and all(v in X for v in V): return ' '.join(X[v] if len(V) == 1 else '%s: %s' % (v.split(':')[1], X[v]) for v in V)
-    T = list(dict.fromkeys(P.get(v) for v in V)); return ' '.join(T) if None not in T and len(T) <= 2 else None
+    T = list(dict.fromkeys(P.get(v) for v in V)); A = _das_aulas(r)
+    if None in T: T = [a['explica'][-1][1] for a in A]   # as aulas de Romanos dizem na última parte o que o trecho inteiro quer dizer
+    return ' '.join(T) if T and (len(A) == 1 or len(T) <= 5) else None
 
 
 def _segue(r, passo):
