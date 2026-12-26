@@ -12,6 +12,7 @@ def cita(r): return [r, ' '.join(t for _, t in biblia._trecho(r))]
 
 def aula(a):
     x = {k: a[k] for k in ('id', 'titulo', 'trecho', 'lembra', 'explica', 'palavras', 'pergunta', 'boa', 'resposta', 'ajuda', 'depois', 'amanha', 'cuidado') if a.get(k)}
+    if (cada := [[int(r.rsplit(':', 1)[1]), biblia._explicados()[r]] for r, _ in biblia._trecho(a['trecho']) if r in biblia._explicados()]): x['cada'] = cada   # o que ela diz de cada versículo (Romanos: biblia/explica.txt)
     return dict(x, hoje=cita(a['hoje']), versos=[[int(r.rsplit(':', 1)[1]), t] for r, t in biblia._trecho(a['trecho']) if t], liga=cita(a['liga']), mais=[{'se': m['se'], 'versiculo': cita(m['versiculo']), 'diz': m['diz']} for m in a.get('mais') or ()])
 
 
@@ -63,7 +64,7 @@ form{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px}form label{
 blockquote{margin:0 0 16px;padding-left:16px;border-left:2px solid var(--ou)}blockquote p{margin:0;font:400 22px/33px Georgia,'Times New Roman',serif}cite{display:block;margin-top:8px;font-size:13px;line-height:18px;font-style:normal;color:var(--ou)}
 details{border-top:1px solid var(--li)}details:last-of-type{border-bottom:1px solid var(--li)}summary{display:flex;align-items:center;min-height:52px;padding:8px 0;cursor:pointer;list-style:none;font-size:16px;line-height:22px}summary::-webkit-details-marker{display:none}summary::after{content:"⌄";margin-left:auto;padding-left:16px;color:var(--mu)}details[open]>summary::after{content:"⌃"}
 details ul{margin:0 0 16px;padding-left:20px}details li{margin-bottom:4px}details blockquote p{font-size:19px;line-height:29px}hr{height:1px;margin:0 0 16px;border:0;background:var(--li)}
-.tr p{font:400 19px/30px Georgia,'Times New Roman',serif}.tr sup{margin-right:8px;font:600 12px/1 system-ui,sans-serif;color:var(--ou)}
+.tr p{font:400 19px/30px Georgia,'Times New Roman',serif}.tr sup,.cv sup{margin-right:8px;font:600 12px/1 system-ui,sans-serif;color:var(--ou)}
 .ex{display:flex;gap:12px}.ro{flex:none;width:32px;height:32px;border-radius:50%;background:url(ROSTO) center/cover}.ex p b{display:block;margin-bottom:2px;font-size:13px;line-height:18px;font-weight:600;color:var(--ou)}.ex small{font-size:13px;font-weight:400;color:var(--mu)}
 .ba{margin-bottom:20px;padding:12px 16px;border-radius:12px;background:var(--pa)}.ba b{font-size:13px;line-height:18px;color:var(--mu)}.ba p{margin:2px 0 0;font-size:19px;line-height:28px}
 .li{padding-left:16px;border-left:2px solid var(--li)}
@@ -83,6 +84,7 @@ const fica = a => a.trecho.replace(/^.* /, ''), capDe = a => +fica(a).split(':')
 const aula = a => `<h2>${tx(a.titulo)}</h2><p class="ou">${ponto(a.trecho)}</p>${a.lembra ? `<p class="on">Na aula de antes: ${tx(a.lembra)}</p>` : ''}${cita(a.hoje)}
 ${abre('Ler o trecho inteiro', `<div class="tr">${a.versos.map(([v, t]) => `<p><sup>${v}</sup>${limpo(t)}</p>`).join('')}</div>`)}
 <h3>Ela explica</h3><div class="ex"><i class="ro"></i><div>${a.explica.map(([k, t, v]) => `<p><b>${tx(k)}${v ? ` <small>· ${ponto(v)}</small>` : ''}</b>${tx(t)}</p>`).join('')}${a.palavras?.length ? `<p><b>${a.palavras.length > 1 ? 'As palavras' : 'A palavra'}</b>${a.palavras.map(([p, d]) => `<i>${limpo(p)}</i>: ${tx(d)}`).join('. ')}.</p>` : ''}</div></div>
+${a.cada ? abre('O que ela diz de cada versículo', `<div class="cv">${a.cada.map(([v, t]) => `<p><sup>${v}</sup>${tx(t)}</p>`).join('')}</div>`) : ''}
 <h3>Ela pergunta</h3><div class="ba"><b>Elia</b><p>${tx(a.pergunta)}</p></div>${a.boa ? abre('O que ela espera ouvir, e o que ela mostra', `<ul>${a.boa.map(b => `<li>${tx(cap(b))}</li>`).join('')}</ul><p>${tx(a.resposta)}</p>`) : '<p class="mu">Aqui não há resposta errada: ela só ouve e guarda.</p>'}${a.ajuda ? abre('Se o senhor travar, ela diz', `<p>${tx(a.ajuda)}</p>`) : ''}
 <h3>E mostra outro versículo</h3>${cita(a.liga)}${a.depois ? `<p>${tx(a.depois)}</p>` : ''}${a.amanha ? `<p>Depois: ${tx(a.amanha)}</p>` : ''}${a.mais.map(m => abre('E se o senhor perguntar: ' + m.se, cita(m.versiculo) + `<p>${tx(m.diz)}</p>`)).join('')}${a.cuidado ? abre('O cuidado que ela tem aqui', `<p>${tx(a.cuidado)}</p>`) : ''}`;
 const tem = {}, livro = i => tem[i] ??= fetch('livros/' + L[i][1] + '.json').then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete tem[i]; throw e; });

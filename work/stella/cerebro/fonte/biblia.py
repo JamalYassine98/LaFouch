@@ -587,9 +587,9 @@ def _uma_aula(a, lg): return Mesa(EXPLICAR, ['%s %s' % (marca(a['hoje']), ' '.jo
 def _explicar(c):
     """o versículo que ele disse, a parte que ele escolheu ("a terceira"), ou aquele de que se vinha falando; o capítulo inteiro, as partes dele; se ele fala de outra passagem ("me explica a
     parábola do semeador"), a história"""
-    E = c.E or c.trecho or (enderecos(c.este) if c.este and (not c.passagem or c.este.startswith(c.passagem + ':')) else ())
-    A = [a for a in _do_capitulo(E[0]['todo'].split(':')[0]) if not E[0]['de'] or a['trecho'] == E[0]['todo']] if len(E) == 1 and not E[0]['porque'] else ()   # o capítulo, ou uma aula inteira
-    if not E and c.passagem and not set(lista(c.frase)) - _ACEITA - _LIGA: A = _do_capitulo(c.passagem)[:1]   # "sim": ela ofereceu as partes, e começa pela primeira
+    dele = c.este and (not c.passagem or c.este.startswith(c.passagem + ':')); E = c.E or c.trecho or (enderecos(c.este) if dele else ())
+    if c.passagem and not c.E and not dele and not set(lista(c.frase)) - _ACEITA - _LIGA and (not c.trecho or len(_das_aulas(c.trecho[0]['todo'])) > 1): A = _do_capitulo(c.passagem)[:1]   # "sim": ela ofereceu as partes, e começa pela primeira
+    else: A = [a for a in _do_capitulo(E[0]['todo'].split(':')[0]) if not E[0]['de'] or a['trecho'] == E[0]['todo']] if len(E) == 1 and not E[0]['porque'] else ()   # o capítulo, ou uma aula inteira
     return _uma_aula(A[0], c.lg) if len(A) == 1 else _do_livro(c) if A else _do_endereco(E, True, c.lg) if E else _historia(c) if c.passagem else None   # (sem versículo nem passagem não há o que explicar: "não entendi nada")
 
 
