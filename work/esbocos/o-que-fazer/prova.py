@@ -190,14 +190,14 @@ elif args[:1] == ['copia']:   # copia DESDE N: falas de verdade que saíram com 
     for n, L in K.items(): print('%-42s copiou %d · escreveu %d · subiu %d' % (n, L.count('COPIOU'), L.count('escreveu'), L.count('SUBIU')))
     print('letras: o livro %d · a mesa da última fala %d' % (len(livro), len(topo)))
 elif args[:1] == ['caminho']:   # caminho DESDE N: falas de verdade dele ao Argus e à Stella, cada uma com a conversa que havia na hora, pelo caminho INTEIRO (entende, diz o que fazer, fala): "hoje" e novo/, uma depois da outra, na mesma ordem. Só lê: a ferramenta que FAZ não roda, só se diz qual é
-    import datetime, aprende, conversa, intelecto, bibliotecaria as b; D, N = args[1], int(args[2]); le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
+    import datetime, aprende, conversa, intelecto, bibliotecaria as b; D, N = args[1], int(args[2]); ATE = next((x[4:] for x in args if x.startswith('ate=')), '9'); le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
     TODAS, CASOS, DE = conversa._todas, conversa.casos, {}; T_ = {}
     for r in ('argus', 'stella'): [DE.setdefault(c['pedido'][:300], r) for c in CASOS(r) if c.get('em', '') >= D and c.get('pedido')]
     vis, S = set(), []
     for d in le(casa.pc_cerebro('maior', 'leituras.jsonl')):
         fr = d.get('frase') or ''
-        if d.get('passo') == 'ler' and d.get('em', '') >= D and fr[:300] in DE and fr not in vis and len(fr.split()) > 2 and any(q == 'dono' for q, _ in d.get('fio') or ()): vis.add(fr); S.append(d)
-    S = S[::max(1, len(S) // N)][-N:]; K = {}
+        if d.get('passo') == 'ler' and D <= d.get('em', '') < ATE and fr[:300] in DE and fr not in vis and len(fr.split()) > 2 and any(q == 'dono' for q, _ in d.get('fio') or ()): vis.add(fr); S.append(d)
+    S = S[::max(1, len(S) // N)][-N:]; K = {}; os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(AQUI, 'nao-existe', 'x')   # a prova não entra no que ele pensou de verdade
     with aula_ao_vivo.a_vez(log=lambda t: None):
         for n, d in enumerate(S):
             fr, r, fio = d['frase'], DE[d['frase'][:300]], tuple(tuple(x) for x in d['fio']); ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat()[:16]

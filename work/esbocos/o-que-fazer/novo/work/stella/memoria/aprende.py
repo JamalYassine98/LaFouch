@@ -754,7 +754,7 @@ def _intelecto_monta(pergunta, f, licoes, robo=None, *, quem, aula=None):
         so = certa and biblia.sozinha(certa, pergunta, fio)
         if so: intelecto.maior._MONTOU.diz = ' · a fonte já tinha a resposta escrita: saiu como está'; return so, 'resposta'
         if certa and dela: return biblia.noutra_lingua(certa, lambda t: intelecto.passa(t, 'es')), 'resposta'   # está escrita, e em português: em espanhol, a mesma, sem montar de novo
-        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem, lembra=bibliotecaria.lembrancas(robo, pergunta) if quem == 'dono' and not dela else ())
+        m = intelecto.monta(pergunta, sit, R, mais=mais, quem_responde=ficha, fio=fio, quem=quem, lembrou=bibliotecaria.lembrancas(robo, pergunta) if quem == 'dono' and not dela else ())
         if not dela or not m: return m
         t = biblia.trava(m[0], pergunta, a=aula, segue=True)
         return (t, m[1]) if t else False   # não sobrou nada da fala: sobe

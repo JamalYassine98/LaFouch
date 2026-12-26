@@ -398,11 +398,11 @@ PECAS = 3   # quantas respostas da situação vão como peças (o que a aula e o
 
 
 @functools.lru_cache(maxsize=256)
-def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido='', lembra=()):
+def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entendido='', lembrou=()):
     livro, forma = aula('montar-frase')
     # O QUE ELE ENTENDEU NA LEITURA VEM JUNTO (dono 21/12 08:39–08:43, a fala que cumpre o que entendeu): até aqui a montagem começava do zero,
     # só com a conversa e as peças, e ele escolhia a peça que soava como resposta — uma promessa — mesmo tendo entendido certo o pedido
-    corpo = na_mesa(quem_responde) + ('O QUE VOCÊ LEMBRA:\n%s\n\n' % '\n'.join('- ' + x for x in lembra) if lembra else '') + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:' + ('\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas)) if pecas else '' if mais else ' (nenhuma peça)')
+    corpo = na_mesa(quem_responde) + ('O QUE VOCÊ LEMBRA:\n%s\n\n' % '\n'.join('- ' + x for x in lembrou) if lembrou else '') + a_conversa(frase, fio, quem) + ('\n\nO QUE VOCÊ ENTENDEU DA ÚLTIMA FALA (na leitura): %s' % entendido if entendido else '') + '\n\nMEMÓRIA:' + ('\n[1] situação: %s\n    respostas: %s' % (situacao, ' | '.join(pecas)) if pecas else '' if mais else ' (nenhuma peça)')
     corpo += ''.join('\n[%d] situação: saber-da-memoria-sobre-%s\n    respostas: %s' % (i + 2, n, ' | '.join(P)) for i, (n, P) in enumerate(mais))   # o saber que a bibliotecária trouxe (19/12)
     # A LÍNGUA DA PESSOA VAI ESCRITA (24/12): a ficha e o saber chegam em português, e a regra 3 da aula 11 (uma língua só) ficava sem o fato — quem reconhece a língua é porta.lingua
     lg = {'es': 'espanhol', 'pt': 'português'}.get(lingua(frase, fio))
@@ -420,14 +420,14 @@ def _monta(frase, situacao, pecas, mais, quem_responde, fio, porta, quem, entend
     return g, seg
 
 
-def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fio=(), lembra=(), *, quem):
+def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fio=(), lembrou=(), *, quem):
     """A FALA MONTADA com as respostas da situação (até PECAS) e com o que a ferramenta trouxe, quando ele disse na leitura que era ela (mais = [(o nome dela,
     [as peças])] — memoria/bibliotecaria.para_montar), sabendo QUEM FALA (quem = 'dono' · 'cliente', dito pela porta) e QUEM RESPONDE (quem_responde = a ficha do robô que vai responder,
     as regras dele, completa: memoria/bibliotecaria.quem_responde; '' = sem ficha, monta como "o robô") → (a fala, 'resposta' | 'pergunta') · False = SUBIR (nada na mesa
     responde: a escada gera) · None = o maior não está ligado ou não respondeu a tempo (vale o sorteio de sempre da memória). O QUE FAZER já foi dito antes dela (gaveta): aqui só se fala."""
     pecas = tuple(str(r).strip() for r in respostas if str(r).strip())[:PECAS]
     if not vivo(porta, prazo=2): return None
-    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, quem, entendeu(frase), tuple(lembra))
+    try: g, seg = _monta(frase or '', situacao, pecas, tuple((str(n), tuple(str(p) for p in P)) for n, P in mais), str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, quem, entendeu(frase), tuple(lembrou))
     except Exception as e: _MONTOU.diz = ' · não montou (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     fala = str(g.get('fala') or '').strip()
     if g.get('serve') == 'não' or g.get('tipo') == 'subir' or not fala:   # sem peça vale (aula 08, dono 21/12 20:33): a resposta que está na conversa sai com as palavras dele
