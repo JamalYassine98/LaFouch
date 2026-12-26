@@ -364,7 +364,7 @@ def gerar_contexto(n, livro, provas, semente=1, repetidas=0.1, dificil=False):
 # A fala (palavras só da memória e da conversa, sem repetir o que a pessoa disse) é lida pelo professor.
 _SIT = {   # pedido → (slug da situação certa, família de distratores a evitar)
     'troca': 'trocar-por-outro-modelo', 'cancelar': 'cancelar-a-reserva', 'sol': 'procura-oculos-de-sol', 'provar': 'duvida-se-pode-provar-antes',
-    'comparar': 'comparar-pecas', 'despedida': 'cliente-se-despede-dizendo-que-gostou-de-conversar', 'tchau': 'despedir-tchau'}
+    'comparar': 'comparar-pecas', 'despedida': 'cliente-diz-que-foi-bom-conversar', 'tchau': 'despedir-tchau'}
 _CUMP = ['Bom dia']
 _CUMP_SIT = {'Bom dia': 'cumprimentar-de-manha', 'Boa tarde': 'cumprimentar-de-tarde', 'Boa noite': 'cumprimentar-de-noite'}
 

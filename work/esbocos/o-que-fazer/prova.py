@@ -101,6 +101,7 @@ elif args[:1] == ['aula']:
                 Q = g(n, (), semente=s, **k)
                 return [dict(q, frase='QUEM RESPONDE:\n%s\n\n%s' % (bibliotecaria.quem_responde(q['robo']), q['frase'].replace('CONVERSA:\ncliente: ', 'CONVERSA:\ndono: '))) for q in Q] if ficha else Q
             return f
+        supergerar._SIT['despedida'] = 'cliente-diz-que-foi-bom-conversar'   # o nome da ficha mudou na biblioteca, e o de hoje ainda procura a de antes: a prova caía
         supergerar.gerar_situacao, supergerar.gerar_montar = com(supergerar.gerar_situacao, True), com(supergerar.gerar_montar, False)
         if HOJE and args[1] == 'situacao':
             c = treina._como_corrige; treina._como_corrige = lambda *a: (lambda r: (dict(r[0], properties=dict(r[0]['properties'], mais_proxima={'type': 'string', 'enum': [str(i) for i in range(1, 15)]})), *r[1:]))(c(*a))
