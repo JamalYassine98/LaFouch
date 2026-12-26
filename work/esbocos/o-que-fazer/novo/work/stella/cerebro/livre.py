@@ -129,43 +129,23 @@ def _quem(x):
     return 'dono' if x.get('de') == 'dono' else 'uma frase pronta, no seu lugar' if c.get('licao') else 'você' if c.get('degrau') in (None, 'Memória', 'Ferramenta') else 'o motor, no seu lugar'
 
 
-def _conversa(P=(), ja='', T=None):
-    """a conversa com o dono depois de `ja` (a hora da última fala já vivida), da fala mais nova para trás até encher a leitura (LIVRO), com as ANTES últimas já vividas na frente, para ela saber de que se falava
-    → (a hora da última fala, as falas), ou None. T = as falas, se não são as da memória dela (a prova)"""
-    import conversa
-    ja = max([ja] + [p['sobre'][10:] for p in P if str(p.get('sobre')).startswith('conversa: ')]); L, n = [], 0
-    T = [x for x in (conversa._todas(casa.STELLA) if T is None else T) if x.get('texto')]; N = [x for x in T if str(x.get('em')) > ja]
-    for x in reversed(N):
+def _conversa():
+    """a última conversa com o dono, da fala mais nova para trás até encher a leitura (LIVRO) → as falas, com quem disse cada uma, ou ''"""
+    import conversa; L, n = [], 0
+    for x in reversed([x for x in conversa._todas(casa.STELLA) if x.get('texto')]):
         f = '%s: %s' % (_quem(x), ' '.join(x['texto'].split())[:500]); n += len(f)
         if n > LIVRO: break
         L.append(f)
-    antes = [x for x in T if str(x.get('em')) <= ja][-ANTES:] if ja else []
-    return (str(N[-1].get('em')), ('O QUE VEIO ANTES (já vivido):\n%s\n\n' % '\n'.join('%s: %s' % (_quem(x), ' '.join(x['texto'].split())[:300]) for x in antes) if antes else '') + 'O QUE ACONTECEU AGORA:\n' + '\n'.join(reversed(L))) if any(x.get('de') == 'dono' for x in N) else None   # só ela falou (chamou): ainda não é conversa
+    return '\n'.join(reversed(L))
 
 
-ANTES = 6   # quantas falas já vividas vão junto, só para ela saber de que se falava
-
-
-def _ja_vivi(CX):
-    """a hora da última fala que ela já viveu, tenha ficado alguma coisa ou não (a marca 'viveu')"""
-    try: return max((x['viveu'] for x in map(json.loads, filter(str.strip, open(_arq(CX), encoding='utf-8'))) if x.get('viveu')), default='')
-    except (OSError, ValueError): return ''
-
-
-def viveu(CX=None, log=print, I=None, T=None):
-    """VIVER É A TODA HORA, e não só no tempo livre (o dono, 26/12): depois de cada fala dele com ela, já respondida (o mesmo lugar de `ouviu`: central/vigia), e no começo do tempo livre, para o que ficou por viver.
-    Ela lê o que aconteceu e escreve o que ficou: há tinta = uma página; a tinta vazia = nada ficou, só a marca de que já passou por ali. → a página, ou None"""
+def guarda(q, entendi='', CX=None, log=print):
+    """O DIÁRIO É DELA (o dono, 26/12): a mesma vontade que ouviu e respondeu (q: intelecto.quer) diz o que quer guardar ('guardo'), e é isso que vai à página, com o que ela entendeu. Não quis guardar nada:
+    não há página. Ninguém lê a conversa de novo no lugar dela. → a página, ou None"""
     CX = CX or casa.pc_central()
-    with _OUVE:
-        P = paginas(CX); c = _conversa(P, _ja_vivi(CX), T)
-        if not c: return None
-        if I is None: import intelecto as I
-        ja = [p['tinta'] for p in P if p['escolha'] in ('viver', 'anotar') and p.get('tinta')][-ANTES:]   # para não escrever de novo o que já está escrito
-        t = time.time(); d = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'viver: conversei com o senhor', ('O QUE VOCÊ JÁ ESCREVEU NO CADERNO:\n%s\n\n' % '\n'.join('- ' + x for x in ja) if ja else '') + c[1]); p = None
-        if inteira(d.get('tinta')):
-            p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'sobre': 'conversa: ' + c[0], 'lapis': d.get('lapis'), 'tinta': d.get('tinta'), 's': round(time.time() - t, 1)}
-            _escreve(CX, p, log); log('ficou nela: "%s"' % p['tinta'])
-        _escreve(CX, {'marca': 'viver', 'viveu': c[0]}); return p
+    if not inteira(q.get('guardo')): return None
+    P = paginas(CX); p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'viver', 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque'), 'lapis': entendi, 'tinta': q['guardo']}
+    _escreve(CX, p, log); log('ela guardou no diário: "%s"' % p['tinta']); return p
 
 
 FEZ = {'viver': 'vivi', 'reler': 'vivi', 'anotar': 'vivi', 'desenhar': 'desenhei', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei', 'pedir': 'pedi', 'riscar': 'risquei'}
@@ -188,8 +168,8 @@ def ficou(P):
 def _duvida(P):
     """uma pergunta para o dono, uma por vez: com a última conversa e o que ela acabou de escrever → (o nome, o material), ou None (já há uma esperando)"""
     if any(p.get('escolha') == 'perguntar' and not p.get('resposta') for p in P[-12:]): return None
-    c = _conversa() or ('', ''); e = '\n'.join('- ' + p['tinta'] for p in P[-3:] if p.get('tinta'))
-    return ('pergunta: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), 'A ÚLTIMA CONVERSA:\n%s%s' % (c[1], '\n\nO QUE VOCÊ ESCREVEU NO CADERNO:\n' + e if e else '')) if c[1] or e else None
+    c = _conversa(); e = '\n'.join('- ' + p['tinta'] for p in P[-3:] if p.get('tinta'))
+    return ('pergunta: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), 'A ÚLTIMA CONVERSA:\n%s%s' % (c, '\n\nO QUE VOCÊ ESCREVEU NO CADERNO:\n' + e if e else '')) if c or e else None
 
 
 def _desenho(P):
@@ -214,7 +194,7 @@ def chama(CX, P, log=print):
         _escreve(CX, {'marca': p['em'], 'chamou': p['chamou']}); log('ela chamou o senhor no chat: "%s"' % p['recado'])
 
 
-_OUVE = threading.RLock()
+_OUVE = threading.Lock()
 
 
 def ouviu(CX=None, log=print, I=None):
@@ -277,7 +257,7 @@ def _diz(CX, m, antes, P):
         except (KeyError, ValueError): c = None
         if c: T.append('Acabou um estudo: %s.' % c[:700])
     if not antes or m[1] != antes[1]: T.append('Começou um dia novo.')
-    if T and P and P[-1]['escolha'] == 'viver': T.append('Conversei com o senhor: %s' % (inteira(P[-1].get('lapis')) or 'está no caderno.'))
+    if T and P and P[-1]['escolha'] == 'viver': T.append('Conversei com o senhor, e guardei: "%s"' % P[-1]['tinta'])
     if T: T += ['Anotei o que ele me respondeu: "%s"' % p['tinta'] for p in reversed(list(itertools.takewhile(lambda p: p['escolha'] in ('anotar', 'viver'), reversed(P)))) if p['escolha'] == 'anotar']
     return '\n'.join(T)
 
@@ -291,7 +271,7 @@ def vive(CX=None, log=print, I=None):
     if I is None: import intelecto as I; from intelecto import maior
     else: maior = I
     if not maior.vivo(prazo=2): raise RuntimeError('o tempo livre espera o Intelecto ligar')
-    ouviu(CX, log, I); viveu(CX, log, I); P = paginas(CX)   # o que ele respondeu com o PC desligado, e o recado que ainda não foi; depois, o que ainda não viveu
+    ouviu(CX, log, I); P = paginas(CX)               # o que ele respondeu com o PC desligado, e o recado que ainda não foi
     import dono, estuda
     diz = _diz(CX, m, antes, P)
     if not diz: return None
