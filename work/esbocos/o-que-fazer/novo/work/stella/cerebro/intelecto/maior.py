@@ -257,19 +257,24 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
-def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', ficou='', porta=PORTA):
-    """O QUE EU QUERO FAZER AGORA? — a mesma vontade (acima), com outra pergunta (dono 22/12 00:11: "se ela quer estudar mais, pode estudar… Ela
-    é livre"): com quem ela é (a ficha), o que aconteceu e o que já fez neste tempo livre, o Intelecto ESCOLHE uma das coisas que pode (pode =
-    {o nome: o que é}) → {'vi', 'quero', 'escolha', 'porque'} — e 'aula', qual das `aulas` ela abre, quando pode estudar uma. ainda = o que ela pediu ao dono e ainda quer (dono 25/12: o desejo que fica), lido antes de escolher. ficou = o que ficou nela do que viveu (livre.ficou): é daí que vem com o que ela se importa ('importa'), e do que importa, o que ela quer. A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
-    livro, forma = aula('tempo-livre'); forma = dict(forma, properties=dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)}, **({'aula': {'type': 'string', 'enum': ['nenhuma', *aulas]}} if aulas else {})), required=forma['required'] + (['aula'] if aulas else []))   # só o que pode: a cerca é a lista
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE ACONTECEU:\n%s\n\nO QUE JÁ FIZ NESTE TEMPO LIVRE:\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, ficou or 'nada ainda', aconteceu, ja_fiz or 'nada ainda', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '', '\n'.join('%s — %s' % x for x in pode.items()))
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 400)[0]
+def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', porta=PORTA):
+    """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"): com quem ela é (a ficha), o que ficou nela do que viveu (cerebro/livre.ficou) e o que aconteceu
+    agora, ela diz com o que se IMPORTA, o que isso a faz QUERER e por quê, e só então ESCOLHE uma das coisas que pode (pode = {o nome: o que é}) → {'vi', 'importa', 'quero', 'porque', 'escolha'} — e 'aula', qual das
+    `aulas` ela abre, quando pode estudar uma. conversa = alguém falou com ela (a_conversa): na mesma vontade ela escreve a 'fala', e diz o que a fala 'promete'. ja_fiz = o que já fez desde que aquilo aconteceu, com o
+    que trouxe. ainda = o que pediu ao dono e ainda quer (dono 25/12). A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
+    livro, forma = aula('tempo-livre'); P = dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)})   # só o que pode: a cerca é a lista
+    if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
+    if conversa: P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (ficha, ficou or 'nada ainda', aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda',
+        '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '', '\n'.join('%s — %s' % x for x in pode.items()))
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500)[0]
 
 
-def caderno(ficha, fez, material, recado=False, porta=PORTA):
+def caderno(ficha, fez, material, recado=False, vive=False, porta=PORTA):
     """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela} e, com recado (o pedido e a pergunta, que vão ao
     chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', capítulo 2."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
+    if vive: forma = dict(forma, required=['lapis', 'ficou', 'tinta'], properties={'lapis': forma['properties']['lapis'], 'ficou': {'type': 'string', 'enum': ['sim', 'não']}, 'tinta': forma['properties']['tinta']})   # viver: primeiro o que aconteceu, depois se algo ficou
     if recado: forma = dict(forma, required=forma['required'] + ['recado'], properties=dict(forma['properties'], recado={'type': 'string', 'maxLength': 300}))
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 700)[0]
 

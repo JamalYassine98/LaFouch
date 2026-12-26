@@ -326,7 +326,7 @@ def _parar_trabalho(busca, robo, quem=None):
 
 
 def _minha_vida(busca, robo):   # o caderno dela (cerebro/livre.py): só quando é ela quem responde
-    sys.path.insert(0, casa.cerebro()); import livre; return ' | '.join(livre.vida()) if robo == casa.STELLA else ''
+    sys.path.insert(0, casa.cerebro()); import livre; return ' | '.join(livre.ficou(livre.paginas()).split('\n')) if robo == casa.STELLA else ''
 
 
 def _calculadora(busca, robo):   # ela monta a conta, o programa a faz (fonte/calculadora.py)

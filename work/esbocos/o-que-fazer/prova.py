@@ -223,19 +223,22 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             l = z_ if a_ == '*' else l.replace(a_, z_)
         return l, f
     def _ve(*a, **k): x = monta_(*a, **k); G.update(x[0], lembrou=list(a[9]) if len(a) > 9 else []); return x
+    import livre, tempfile, shutil; CX_ = tempfile.mkdtemp(); shutil.copy(livre._arq(casa.pc_central()), livre._arq(CX_))   # o caderno desta prova é uma cópia: o dela não muda
+    def _escreve(CX, x, log=print):
+        with _open(livre._arq(CX), 'a', encoding='utf-8') as a: a.write(json.dumps(x, ensure_ascii=False) + '\n')
+    livre._escreve = _escreve; FALAS = []
     def _decide(r, fr, o):
-        """A ORDEM DO TEMPO LIVRE NA CONVERSA: a leitura só ouviu (não disse o que fazer); aqui quem responde pensa, quer e ESCOLHE — falar, uma das ferramentas dele, ou pedir ajuda —, uma decisão só. A que consulta
-        roda e ele pensa de novo com o que ela trouxe; a que FAZ não roda aqui, só se diz qual é"""
-        S, T_ = [], ferramentas.de_quem(r); l_, f_ = _aula('montar-frase'); P, passos = f_['properties'], []; P = {'interpretacao': P['interpretacao'], 'penso': P['penso'], 'o_que_fazer': None, **{c: v for c, v in P.items() if c not in ('interpretacao', 'penso')}}
+        """UMA VONTADE SÓ, na conversa e no silêncio (intelecto.quer): a leitura só ouviu; aqui ela vê, se importa, quer e ESCOLHE — falar, uma das ferramentas dela, ou pedir ajuda. A que consulta roda, e ela quer de novo com o
+        que veio; a que FAZ não roda aqui, só se diz qual é"""
+        T_, fez, passos = ferramentas.de_quem(r), [], []; F_ = livre.ficou(livre.paginas(CX_)); o['ficou'] = F_.split('\n')
         for _ in range(3):
-            P['o_que_fazer'] = {'type': 'string', 'enum': ['falar'] + [n for n in T_ if n not in [s[0] for s in S]] + ['pedir ajuda']}; maior.aula = lambda m: (l_, dict(f_, properties=dict(P), required=list(P))) if m == 'montar-frase' else _aula(m); monta_.cache_clear()
-            try: g, _s = _ve(fr, '', (), tuple(S), b.quem_responde(r), tuple(map(tuple, C[-b.FIO:])), maior.PORTA, 'dono', intelecto.entendeu(fr) or '', tuple(b.lembrancas(r, fr)))
-            finally: maior.aula = _aula
-            e = g['o_que_fazer']; passos.append({c: g.get(c) for c in ('interpretacao', 'penso', 'o_que_fazer', 'serve', 'fala', 'promete')}); o.update(passos=passos, disse=e, com=e)
+            pode = {'falar': 'dizer alguma coisa a ele', **{n: x[0] for n, x in T_.items() if n not in [y[0] for y in fez]}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
+            g = maior.quer(casa.personalidade(r, falar=True), F_, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % y for y in fez), pode, conversa=maior.a_conversa(fr, tuple(map(tuple, C[-b.FIO:])), 'dono'))
+            e = g['escolha']; passos.append(g); o.update(passos=passos, disse=e, com=e); G.update(penso='%s · %s · %s' % (g.get('importa'), g.get('quero'), g.get('porque')))
             if e == 'falar': return ('FALA' if g.get('fala') else 'SOBE'), g.get('fala') or ''
             if e == 'pedir ajuda': return 'SOBE', ''
             if not ferramentas.so_consulta(e, r): return 'FAZ', ''
-            S.append((e, (str(ferramentas.viva(e, r, fr) or 'não trouxe nada')[:3000],)))
+            fez.append((e, str(ferramentas.viva(e, r, fr) or 'nada')[:3000]))
         return 'SOBE', ''
     saidas_ = ferramentas.saidas; maior.aula, maior._monta = _aula, _ve; b.fio = lambda *a, **k: tuple(C[-b.FIO:]); b.ligado(); b.lembrancas('stella', 'bom dia'); _open(os.path.join(P_, 'pronta'), 'w').write(str(time.time())); print('pronta', flush=True)
     while time.time() - parado < 2400:
@@ -258,7 +261,12 @@ elif args[:1] == ['junto']:   # junto: o dono ao lado (26/12 17:41): fica de pé
             C.extend([('dono', fr), ('robô', fala or d.get('fala_da_cabeca') or ('Faço agora, senhor.' if fez == 'FAZ' else 'Vou pensar melhor nisso, senhor.'))])
         except Exception as e: o['erro'] = traceback.format_exc()[-900:]
         o['s'] = round(time.time() - t, 1); s_ = os.path.join(P_, f[:-5] + '.out.json'); json.dump(o, _open(s_ + '.novo', 'w', encoding='utf-8'), ensure_ascii=False); os.replace(s_ + '.novo', s_); print(f, o.get('fez'), o['s'], flush=True)
-    os.remove(os.path.join(P_, 'pronta')); print('fechou', flush=True)
+        if d.get('ela_decide') and not o.get('erro'):   # respondeu; agora, sem ele esperar, vive o que aconteceu (n.viveu.json)
+            em = time.strftime('%Y-%m-%dT%H:%M:%S.') + '%03d' % (len(FALAS) % 1000); FALAS.extend([{'em': em, 'de': 'dono', 'texto': fr}, {'em': em, 'de': o['robo'], 'texto': o['fala']}])
+            try: p_ = livre.viveu(CX_, print, maior, [x for x in FALAS if x['texto']]) or {'ficou': 'nada'}
+            except Exception: p_ = {'erro': traceback.format_exc()[-900:]}
+            json.dump(p_, _open(s_[:-9] + '.viveu.json', 'w', encoding='utf-8'), ensure_ascii=False)
+    os.remove(os.path.join(P_, 'pronta')); shutil.rmtree(CX_, True); print('fechou', flush=True)
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
     for fr in args[1:]:
