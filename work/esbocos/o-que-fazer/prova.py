@@ -81,7 +81,7 @@ if FIM:
             return anota(sistema, frase[:m.start()] + frase[m.end():] + '\n\n' + m.group().strip().replace('### Quais ferramentas pode usar', 'QUAIS FERRAMENTAS QUEM RESPONDE PODE USAR') if m else frase, *b, **c)
         return f
     maior.usa = _lista_no_fim
-if args[:1] == ['le'] and os.name == 'nt':   # a receita que só lê roda no Ubuntu do PC; aqui, no Windows, é o mesmo programa debaixo da mesma trava, só sem o limite de processador
+if args[:1] in (['le'], ['caminho']) and os.name == 'nt':   # a receita que só lê roda no Ubuntu do PC; aqui, no Windows, é o mesmo programa debaixo da mesma trava, só sem o limite de processador
     import types, tempfile, subprocess; d_ = tempfile.mkdtemp(); _open(os.path.join(d_, 'resource.py'), 'w').write('RLIMIT_CPU = 0\ndef setrlimit(*a): pass\n')
     os.environ['PYTHONPATH'] = d_; sys.path.append(d_); sys.modules['aparelho'] = types.SimpleNamespace(pede=lambda *a, **k: 'sem o meu corpo', guarda_foto=lambda *a: None)
     from fonte import programa; _run = subprocess.run; programa.subprocess = types.SimpleNamespace(DEVNULL=subprocess.DEVNULL, run=lambda *a, preexec_fn=None, **k: _run(*a, **k))
@@ -189,33 +189,25 @@ elif args[:1] == ['copia']:   # copia DESDE N: falas de verdade que saíram com 
                 print('   %-40s %-8s %.1f s | mesa diz: %s | %s | promete %s' % (nome, q, seg, str(g.get('a_mesa_diz'))[:110], f.replace('\n', ' ')[:330], g.get('promete')), flush=True)
     for n, L in K.items(): print('%-42s copiou %d · escreveu %d · subiu %d' % (n, L.count('COPIOU'), L.count('escreveu'), L.count('SUBIU')))
     print('letras: o livro %d · a mesa da última fala %d' % (len(livro), len(topo)))
-elif args[:1] == ['compara']:   # compara DESDE N: falas de conversa de verdade (Argus e Stella): o que foi dito na hora · o que sai com o código de hoje · o que sai pensando (variantes/13-pensar.json: as lembranças e a vida dela na mesa, sem as frases do cartão, e uma conferência só). Só lê; o resultado fica no PC
-    import datetime, aprende, conversa, livre, bibliotecaria as b; from fonte import confere; D, N = args[1], int(args[2]); le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
-    DE = {}; F = {}; CASOS = conversa.casos; R_ = {}
-    for r in ('argus', 'stella'):
-        for c in CASOS(r):
-            if c.get('em', '') >= D and c.get('pedido'): DE[c['pedido'][:300]] = r, c.get('resposta'), c.get('degrau')
-        for f in aprende.fichas(): F.setdefault((f.get('situacao') or f['assunto'], f.get('lingua')), f)
-        R_[r] = aprende._mapa_licoes(r)['resp']
+elif args[:1] == ['caminho']:   # caminho DESDE N: falas de verdade dele ao Argus e à Stella, cada uma com a conversa que havia na hora, pelo caminho INTEIRO (entende, diz o que fazer, fala): "hoje" e novo/, uma depois da outra, na mesma ordem. Só lê: a ferramenta que FAZ não roda, só se diz qual é
+    import datetime, aprende, conversa, intelecto, bibliotecaria as b; D, N = args[1], int(args[2]); le = lambda p: [json.loads(l) for l in _open(p, encoding='utf-8', errors='replace').read().split('\n') if l.startswith('{') and l.endswith('}')]
+    TODAS, CASOS, DE = conversa._todas, conversa.casos, {}; T_ = {}
+    for r in ('argus', 'stella'): [DE.setdefault(c['pedido'][:300], r) for c in CASOS(r) if c.get('em', '') >= D and c.get('pedido')]
     vis, S = set(), []
     for d in le(casa.pc_cerebro('maior', 'leituras.jsonl')):
         fr = d.get('frase') or ''
-        if d.get('passo') == 'montar' and d.get('em', '') >= D and fr[:300] in DE and fr not in vis and not (d.get('mesa') or {}).get('saber') and len(fr.split()) > 2: vis.add(fr); S.append(d)
-    S = S[::max(1, len(S) // N)][-N:]; a = json.load(_open(os.path.join(AQUI, 'variantes', '13-pensar.json'), encoding='utf-8')); livro, forma = a['livro'] + '\n\n' + a['pedido'], a['formulario']; vida = livre.vida(); K = {}
-    print('%d falas · o livro novo tem %d letras; o de hoje, %d' % (len(S), len(livro), len(maior.aula('montar-frase')[0])), flush=True)
+        if d.get('passo') == 'ler' and d.get('em', '') >= D and fr[:300] in DE and fr not in vis and len(fr.split()) > 2 and any(q == 'dono' for q, _ in d.get('fio') or ()): vis.add(fr); S.append(d)
+    S = S[::max(1, len(S) // N)][-N:]; K = {}
     with aula_ao_vivo.a_vez(log=lambda t: None):
         for n, d in enumerate(S):
-            fr, (r, disse, deg), sit, fio, ent = d['frase'], DE[d['frase'][:300]], d['mesa']['situacao'], tuple(tuple(x) for x in d['fio']), str(d['pensou'].get('interpretacao') or ''); quem = b.quem_responde(r); t0 = time.time()
-            f = F.get((sit, maior.lingua(fr, fio) or 'pt')) or F.get((sit, 'pt')); P = [l['resposta'] for l, _ in R_[r].get(aprende._chave(f['assunto']), ())] if f else []
-            maior._nova(fr); maior._ULT['entendido'] = ent; h = maior.monta(fr, sit, P, quem_responde=quem, fio=fio, quem='dono') if P and (f.get('resolve') or {}).get('por') not in ('fio', 'sobe') and b.parecida(fr, f, r) else False; t1 = time.time()
-            ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat()[:16]; conversa.casos = lambda q: [c for c in CASOS(q) if c['em'] < ate]
-            L = ['em %s ele disse "%s", e você respondeu "%s"' % (x[1], x[2], x[3]) for x in b.lembrancas(r, fr, 3) if x[0] > .5]
-            mesa = 'QUEM VOCÊ É:\n%s\n\nO QUE VOCÊ LEMBRA:\n%s%s\n\n%s\n\nO QUE VOCÊ JÁ ENTENDEU DA ÚLTIMA FALA: %s\nA SITUAÇÃO: %s' % (quem, '\n'.join('- ' + x for x in L) or '(nada)', '\n\nO QUE VOCÊ VIVEU NO SEU TEMPO LIVRE:\n' + '\n'.join('- ' + x for x in vida) if r == casa.STELLA and vida else '', maior.a_conversa(fr, fio, 'dono'), ent, sit.replace('-', ' '))
-            g, *_ = maior.usa(prazo=90)(livro, mesa, forma, 1100); t2 = time.time(); nada = lambda c: str(g.get(c) or 'nada').strip(' .').lower() in ('nada', ''); fala = str(g.get('fala') or '')
-            q = 'PASSOU' if g.get('saida') == 'passar' or not fala else 'PROMETE' if not nada('promete') else 'SEM FONTE' if not nada('fato') and (nada('prova') or not confere.tem_fonte(str(g['prova']), mesa, .8)) else 'respondeu'
-            K.setdefault('hoje', []).append('respondeu' if h else 'PASSOU'); K.setdefault('pensando', []).append(q)
-            print('\n[%d] %s · %s | ELE: %s\n   na hora (%s): %s\n   hoje %.1f s: %s\n   PENSANDO %.1f s · %s: %s\n      penso: %s | fato: %s | prova: %s | promete: %s | lembrou %d' % (n + 1, d['em'][5:16], r, fr.replace('\n', ' ')[:500], deg, str(disse).replace('\n', ' ')[:300], t1 - t0, h[0].replace('\n', ' ')[:500] if h else '(passa à cabeça)', t2 - t1, q, fala.replace('\n', ' ')[:900], g.get('penso'), g.get('fato'), g.get('prova'), g.get('promete'), len(L)), flush=True)
-    for n, L in K.items(): print(n, {x: L.count(x) for x in dict.fromkeys(L)})
+            fr, r, fio = d['frase'], DE[d['frase'][:300]], tuple(tuple(x) for x in d['fio']); ate = (datetime.datetime.fromisoformat(d['em']) + datetime.timedelta(hours=3)).isoformat()[:16]
+            b.fio = lambda *a, **k: fio; conversa._todas = lambda q: [x for x in T_.setdefault(q, TODAS(q)) if str(x.get('em')) < ate]; t = time.time()
+            try:
+                Q, _ = aprende.pela_mesa(fr, r, casa.mesa('dono'), quem='dono'); q = Q[0] if Q[0] not in casa.SO_DO_DONO else r; x = aprende.lida(fr, q, quem='dono'); por, nome = aprende.resolve_de(x, fr); d_ = intelecto.decidiu(fr); e_ = intelecto.entendeu(fr); fala = (aprende.pronta(q, fr, conta=False, quem='dono') or {}).get('resposta') or ''
+            except Exception as e: print('[%d] ERRO %s: %s' % (n + 1, type(e).__name__, e), flush=True); continue
+            fez = 'FAZ' if por == 'ferramenta' and not ferramentas.so_consulta(nome, q) else 'FALA' if fala else 'SOBE'; K[fez] = K.get(fez, 0) + 1
+            print('\n[%d] %s %s | %s\n   entendeu: %s | disse %s | ficha %s\n   %s %s · %.1f s | %s%s' % (n + 1, d['em'][5:16], q, fr.replace('\n', ' ')[:420], e_, d_, x and (x.get('situacao') or x['assunto']), fez, nome or por or '', time.time() - t, fala.replace('\n', ' ')[:900], '' if fala else getattr(maior._MONTOU, 'diz', '')[:200]), flush=True)
+    print('TOTAL', K)
 elif args[:1] == ['lembra']:   # lembra robo=stella "frase" …: o que cada fala faz o robô lembrar das conversas de verdade (bibliotecaria.lembrancas) — o resultado fica no PC
     import bibliotecaria as b; r_ = next((x[5:] for x in args if x.startswith('robo=')), 'stella')
     for fr in args[1:]:
