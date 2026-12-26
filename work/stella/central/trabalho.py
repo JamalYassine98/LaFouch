@@ -9,8 +9,8 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # firebase, gcloud, curl, apagar em massa) é recusado (NUNCA) e volta como "precisa do dono". As chaves da API saem do ambiente: o
 # `claude -p` usa o LOGIN DO PLANO, nunca os créditos (o ANTHROPIC_API_KEY faria ele gastar a API). O status.py roda sem git (LF_GIT=0):
 # o STATUS é da sessão da nuvem; o TRABALHO o Argus entrega como qualquer sessão (push sem forçar, também no main — dono 14/12 00:56: "nunca
-# escreve no main" era de quando ele só conferia). UM ARGUS SÓ (13/12, parte 2): os pedidos que esperam vão JUNTOS a ele (até 8), numa sessão que continua;
-# o olho na mesa fica à parte (um por papel, até MAX_JUNTOS pastas);
+# escreve no main" era de quando ele só conferia). CADA UM NO SEU LUGAR (26/12): quem responde ao dono tem a pasta e a conversa dele, que continua;
+# o olho na mesa também (um por papel, até MAX_JUNTOS pastas);
 # TEMPO_MAX por pedido.
 import os, re, json, glob, time, shutil, subprocess, threading
 sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na escada (13/12): o plano da semana (o login, o retrato, o limite) e as chaves que saem
@@ -118,15 +118,53 @@ def rodando(pid): return _grupo(pid) is not None
 def _mesa(p): return str(p.get('quem') or '').startswith('mesa')   # o olho na MESA (a sessão chamada na reunião): fica à parte do Argus
 
 
+# CADA UM TEM A SUA VEZ (dono 26/12 14:19: "se eu falar com a stella a stella devia me responder · se eu falar com o Argus ele também devia me responder · … o trabalho DE NINGUÉM devia atropelar ou fazer fila";
+# 14:33: "Exatamente"; e antes: 14/12 12:52, 21/12 02:25): a cabeça é uma só — a mesma memória, os mesmos planos, o mesmo fio —, e cada um que responde tem o LUGAR dele, como a mesa já fazia (_vagas): uma
+# pasta e uma conversa do Claude, que continua. O que chega vai a uma vaga livre de quem responde, e não espera ninguém, nem o trabalho dele mesmo; a última vaga é só para conversar. O Argus conversa pelo
+# ARAUTO enquanto os outros olhos trabalham. (De 13 a 26/12 o chat inteiro ia a uma conversa só: a pergunta à Stella, e até o "parem", esperavam o trabalho do Argus acabar.)
+def _de(p): return str(p.get('robo') or ('ARGUS' if p['papel'] in casa.OLHOS_DE_TRABALHO else p['papel'])).lower()   # de quem é o pedido: quem responde ao dono; o que vai a um olho é do Argus
+def _lugar(p): return p.get('lugar') or _de(p)
+def _nos_lugares(): return [(k, e) for k, e in list(_RODANDO.items()) if e.get('p') and not _mesa(e['p'])]   # o que roda agora, fora a mesa
+def _vagas(base): return [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)]   # os lugares de um: <ele>, <ele>-2, <ele>-3…
+def _espera(e): return [x for x in e['P'] if x['id'] not in e['feitos']]   # o que este lugar ainda não respondeu
+def o_que(p): return 'a conversa com o senhor' if _de(p) in casa.SO_DO_DONO else ' '.join(str(p.get('fala') or p.get('tarefa')).split())[:160]   # o que é o pedido, para contar a outro (o que ele diz à Elia é só dele)
+
+
+def _reparte(grupo):
+    """em que vaga entra cada pedido que chegou → [(a chave do que já roda ali, ou None, [os pedidos])], na ordem: a 1ª livre de quem responde — a última, só quem veio conversar (trabalho=False). O que MUDA um
+    trabalho que está sendo feito (o Intelecto leu: ele mandou, e continua o assunto — segue) vai à conversa dele, que o recebe no meio do caminho. O das sessões (status.py pede-pc) vai junto, na 1ª: o
+    Argus o reparte entre os olhos."""
+    roda = {_lugar(e['p']): (k, e) for k, e in _nos_lugares()}; vao = {}
+    livre = lambda l: l not in vao and (l not in roda or aberto_(roda[l][1]) and not _espera(roda[l][1]))
+    for p in grupo:
+        L = _vagas(_de(p)); faz = p.get('segue') and p.get('trabalho') and max((l for l in L if l in roda and any(x.get('trabalho') for x in _espera(roda[l][1]))), key=lambda l: str(_espera(roda[l][1])[-1].get('em')), default=None)
+        l = L[0] if not conversa(p) else faz or next((l for l in (L if p.get('trabalho') is False else L[:-1]) if livre(l)), L[0])
+        vao.setdefault(l, []).append(dict(p, lugar=l))
+    return [(roda[l][0] if l in roda else None, P) for l, P in vao.items()]
+
+
+def _ao_lado(P):
+    """o que está sendo feito nas outras vagas agora, para quem começa: cada um segue no seu, e quem conversa sabe contar em que ponto o trabalho está"""
+    L = []
+    for _, e in _nos_lugares():
+        for p in _espera(e) if _lugar(e['p']) != _lugar(P[0]) else ():
+            if p.get('trabalho') is False: continue
+            disse = '' if _de(p) in casa.SO_DO_DONO else ' '.join((_falas(_le_saida(e)) or [''])[-1].split())[-300:]
+            L.append('%s: "%s", desde %s; agora, %s%s' % (_de(p).capitalize(), o_que(p), time.strftime('%H:%M', time.localtime(e['t'])), passo(p['id'], p['papel']), '; a última coisa que disse: "%s"' % disse if disse else ''))
+    return ('CADA UM TEM A SUA VEZ: nesta mesma hora, em outra conversa desta mesma cabeça — %s. Aquilo é deles: não refaça, não mexa nos mesmos arquivos nem no corpo do celular; se o dono perguntar, conte em que ponto está. '
+            % ' · '.join(L) if L else '') + ('NESTA VEZ O DONO SÓ CONVERSA OU PERGUNTA: responda já, em poucas frases, com o que você sabe ou com uma consulta curta; não comece um trabalho que ele não mandou. '
+            if all(p.get('trabalho') is False for p in P) else '')
+
+
 # O ARGUS É UMA SESSÃO QUE CONTINUA (aprovado 13/12 13:01, parte 2): ele não nasce a cada pedido — a conversa dele (o id que o Claude
 # Code dá) fica guardada aqui e a próxima vez RETOMA (`--resume`), na MESMA pasta (o Claude Code guarda a conversa por pasta). Quem
 # decide renascer é a BATERIA do Argus (robos/argus/bateria.py, a conta do dono: o que ainda vai gastar aqui × o que custa nascer, ou parada > 1 h):
 # renascer = começar uma conversa nova, que lê a memória (os planos) — o que importa já está guardado nela e nos resultados.
-def _sessao_arq(pasta_sessoes=SESSOES): return os.path.join(pasta_sessoes, 'argus-sessao.json')
+def _sessao_arq(pasta_sessoes=SESSOES, lugar='argus'): return os.path.join(pasta_sessoes, lugar + '-sessao.json')
 
 
-def sessao_argus(pasta_sessoes=SESSOES):
-    try: return json.load(open(_sessao_arq(pasta_sessoes), encoding='utf-8'))
+def sessao_argus(pasta_sessoes=SESSOES, lugar='argus'):
+    try: return json.load(open(_sessao_arq(pasta_sessoes, lugar), encoding='utf-8'))
     except (OSError, ValueError): return None
 
 
@@ -134,9 +172,9 @@ def _conversa_de(sid):   # o registro da conversa que o Claude Code guarda (~/.c
     return next(iter(glob.glob(os.path.join(os.path.expanduser('~/.claude/projects'), '*', sid + '.jsonl'))), None)
 
 
-def continua(pasta_sessoes=SESSOES):
-    """(o id da conversa do Argus para retomar, ou None, o motivo). None = nasce: não há conversa, ela sumiu, ou a bateria manda."""
-    s = sessao_argus(pasta_sessoes)
+def continua(pasta_sessoes=SESSOES, lugar='argus'):
+    """(o id da conversa deste lugar para retomar, ou None, o motivo). None = nasce: não há conversa, ela sumiu, ou a bateria manda."""
+    s = sessao_argus(pasta_sessoes, lugar)
     if not s or not s.get('id'): return None, 'primeira vez'
     arq = _conversa_de(s['id'])
     if not arq: return None, 'a conversa de antes não está nesta máquina'
@@ -153,6 +191,13 @@ def ramo(p): return 'pc/%s/%s' % (p['papel'].lower(), p['id'])
 def conversa(p): return str(p.get('quem') or '').startswith('chat')   # o pedido nasceu na conversa do app (pede_local). O QUE SE DIZ NELA É DO DONO, E O GITHUB É PÚBLICO (dono 24/12 14:10: "e essas conversas, como podemos deixar privado?"):
 # o resultado é um arquivo desta máquina (_da_conversa), nunca entra num commit; o código que ela mudou fica no ramo local (guardado)
 def _da_conversa(pid): return os.path.join(SESSOES, 'conversas', pid + '.json')
+def no_lugar(pid, nome):
+    """o arquivo `nome` na pasta do lugar em que este pedido foi respondido (ou na do Argus, onde o corpo deixa as fotos) → o endereço, ou None: fora dela não vale"""
+    try: l = json.load(open(_da_conversa(pid), encoding='utf-8')).get('lugar')
+    except (OSError, ValueError): l = None
+    for b in dict.fromkeys(os.path.realpath(os.path.join(SESSOES, x)) for x in (l or 'argus', 'argus')):
+        a = os.path.realpath(os.path.join(b, str(nome).strip().strip('"\'')))
+        if a.startswith(b + os.sep) and os.path.isfile(a): return a
 def guardado(raiz, p):
     """o ramo em que está o resultado de um pedido: o do GitHub (origin/…, os pedidos de trabalho) ou o LOCAL (lf-…: o corpo da nuvem, e o código que uma conversa mudou); None = nenhum ainda."""
     return next((x for x in ('origin/' + ramo(p), 'lf-' + ramo(p)) if _g(raiz, 'rev-parse', '-q', '--verify', x).returncode == 0), None)
@@ -162,10 +207,9 @@ def _pasta(p, pasta_sessoes=SESSOES):
     """a pasta do trabalho: a do papel (~/.stella/sessoes/<papel>). O ESTUDO (pedido com estudo=true: lê e escreve só no próprio ramo)
     pode rodar junto com outro estudo do mesmo papel (dono 11/12 22:20, A COLHEITA) — cada um na primeira vaga livre (<papel>-2,
     <papel>-3…); as vagas se reusam, não acumulam pastas."""
-    if not _mesa(p): return os.path.join(pasta_sessoes, 'argus')   # o ARGUS: uma pasta só (é por ela que o Claude Code acha a conversa para continuar)
+    if not _mesa(p): return os.path.join(pasta_sessoes, _lugar(p))   # a do lugar de quem responde: sempre a mesma (é por ela que o Claude Code acha a conversa para continuar)
     usadas = {e['pasta'] for q, e in _RODANDO.items() if q != p['id']}
-    base = os.path.join(pasta_sessoes, p['papel'].lower())
-    return next(c for c in [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)] if c not in usadas)
+    return next(c for c in _vagas(os.path.join(pasta_sessoes, p['papel'].lower())) if c not in usadas)
 
 
 def _monta(raiz, pasta, local, de):
@@ -200,14 +244,15 @@ def valida(p):
 LOCAIS = os.path.join(SESSOES, 'pedidos')
 
 
-def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None):
+def pede_local(papel, tarefa, quem='chat', raiz=None, pasta=None, modelo=None, **mais):
     """o pedido do chat na pasta local (o plantão pega na próxima volta). Devolve o id. `modelo` = já escolhido por quem pede (o ouvido
-    da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa."""
+    da mesa escolhe pela MENSAGEM DO DONO, não pela tarefa inteira); sem ele, a escada escolhe pela tarefa. mais = o que diz a VAGA dele (_reparte): robo = quem responde ao dono · trabalho = o que o
+    Intelecto leu (intelecto.mandou): True = mandou fazer; False = só conversa ou pergunta; None = pediu para olhar, ou ele não leu · segue = continua o assunto · fala = as palavras do dono."""
     raiz = raiz or casa.raiz(); pasta = pasta or LOCAIS; os.makedirs(pasta, exist_ok=True)
     _g(raiz, 'fetch', '-q', 'origin', 'main')
     pid = '%s-%s-%03d' % (papel.lower(), time.strftime('%m%d-%H%M%S'), int(time.time() * 1000) % 1000)
     p = {'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': _g(raiz, 'rev-parse', 'origin/main').stdout.strip(), 'quem': quem, 'em': _agora()}
-    if modelo: p['modelo'] = modelo
+    p.update({k: v for k, v in dict(mais, modelo=modelo).items() if v is not None})
     json.dump(valida(p), open(os.path.join(pasta, pid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     return pid
 
@@ -308,7 +353,7 @@ def instrucao(P, continua_=False, aberto=True):
     UMA vez, reparte e dá cada parte ao olho da função pela ficha dele (.claude/agents/<olho>.md, a ferramenta Agent/Task) — o olho trabalha
     DENTRO desta sessão, no modelo da ficha; nenhuma máquina nem sessão nova nasce por olho. Antes (08/12): uma sessão nascia por pedido."""
     P = P if isinstance(P, list) else [P]
-    pedidos = _pedidos_txt(P)
+    pedidos = _ao_lado(P) + '\n\n' + _pedidos_txt(P)
     return (('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
             'pela ferramenta de agentes (Agent/Task), com o nome da ficha. ' + (
             'VOCÊ CONTINUA NA MESMA CONVERSA (a sessão do Argus continua de vez em vez): o que você já leu continua valendo — releia só o que '
@@ -345,7 +390,7 @@ def instrucao(P, continua_=False, aberto=True):
             'Chame o olho EM PRIMEIRO PLANO (run_in_background: false) e receba a resposta dele ali mesmo — NUNCA em segundo plano: a linha de '
             'um pedido só se escreve com o trabalho dele TERMINADO e conferido (escrita antes, esta conversa fecha e o olho morre no meio do '
             'trabalho) — e nunca espere um olho com sleep, pgrep ou laço (teste 12/12: 12 min esperando um olho que fez 1 min de trabalho). ' + (
-            'PEDIDOS NOVOS chegam como mensagens nesta MESMA conversa: atenda cada um assim que terminar o que está fazendo. '
+            'O QUE CHEGA ENQUANTO VOCÊ TRABALHA vem como mensagem nesta MESMA conversa: o que corrige ou muda o que você está fazendo vale JÁ; outro pedido, assim que terminar este. '
             if aberto else '') +
             'CONFIRA POR CÓDIGO, nunca de cabeça, CADA PARTE QUE UM OLHO DEVOLVEU (é OBRIGATÓRIO: chamou um olho e não gravou a conferência = o '
             'pedido volta como erro): '
@@ -452,7 +497,7 @@ def comeca(raiz, P, claude=None, pasta_sessoes=SESSOES):
         info.update(estado='erro', motivo='o Claude Code não está instalado no Ubuntu do PC (instalar e entrar com o login do plano)', fim=_agora())
         _conta(pasta, P, info); return 'erro'
     if not _mesa(p):
-        info['continua'], info['sessao'] = continua(pasta_sessoes)   # retoma a conversa do Argus, ou nasce (com o motivo)
+        info['lugar'] = _lugar(p); info['continua'], info['sessao'] = continua(pasta_sessoes, _lugar(p))   # retoma a conversa deste lugar, ou nasce (com o motivo)
     info['modelo'], info['peso'] = modelo_argus(P); info['motores'] = {x['id']: modelo(x) for x in P}; _lanca(pasta, P, info, conta(), claude, pasta_sessoes)
     _conta(pasta, P, info); return 'rodando'
 
@@ -509,7 +554,7 @@ def entrega(chave, Pn):
     e = _RODANDO[chave]; info = e['info']
     try: ate = os.path.getsize(e['log'].name)
     except OSError: ate = 0
-    if not _diz(e, 'PEDIDOS NOVOS (chegaram enquanto os olhos trabalham — reparta na hora; os ramos são os de cada pedido):\n\n' + _pedidos_txt(Pn)): return False
+    if not _diz(e, 'CHEGOU AGORA, enquanto você trabalha:\n\n' + _pedidos_txt(Pn)): return False
     e.setdefault('desde', {}).update({x['id']: ate for x in Pn})   # o ponto do registro em que cada um chegou: o passo dele conta dali (passo)
     e['P'] = e['P'] + Pn; info['argus'] = info.get('argus', []) + [x['id'] for x in Pn]; info.setdefault('motores', {}).update({x['id']: modelo(x) for x in Pn})
     _conta(e['pasta'], Pn, dict(info, comeco=_agora()))   # o andamento de cada novo no ramo dele (rodando)
@@ -583,7 +628,7 @@ def acompanha(chave):
     for l in reversed(saida.splitlines()):   # o último evento inteiro (a linha que ainda está sendo escrita não conta)
         try: ultima = json.loads(l); break
         except ValueError: continue
-    if aberto_(e) and all(x['id'] in e['feitos'] for x in e['P']) and isinstance(ultima, dict) and ultima.get('type') == 'result':
+    if aberto_(e) and not _espera(e) and isinstance(ultima, dict) and ultima.get('type') == 'result':
         e['proc'].stdin.close()
     return entregou
 
@@ -592,12 +637,12 @@ def passo(pid, olho=''):
     """o passo em que o trabalho do pedido está, em palavras simples, lido do que o Claude Code já escreve (a última ferramenta que o
     Argus ou o olho usou) — para o dono VER os olhos trabalhando (dono 12/12 18:30). Nenhum custo: só lê o registro."""
     o = (olho or '').upper()
-    eu = 'o Argus' if o not in (STELLA, *SO_DO_DONO) else 'a ' + o.capitalize()   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
+    eu = casa.o_a(o if o in (STELLA, *SO_DO_DONO) else 'ARGUS')   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
     e = _RODANDO.get(_grupo(pid))
-    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA, *SO_DO_DONO) else ('chamando a %s…' % o if o else 'chamando…')
+    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA, *SO_DO_DONO) else ('chamando %s…' % casa.o_a(o) if o else 'chamando…')
     # O PASSO É DO PEDIDO (dono 21/12 01:54: os balões do Argus e da Stella mostravam o mesmo "conferindo…" — o registro é um só, o da conversa):
     # o olho que trabalha (em segundo plano) é o passo do pedido DELE; o resto conta só o que a cabeça fez DESDE que este pedido chegou a ela
-    if o in _olhos_do_argus(e): return 'a %s está trabalhando…' % o
+    if o in _olhos_do_argus(e): return '%s está trabalhando…' % casa.o_a(o)
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max((e.get('desde') or {}).get(pid, 0), n - 60000)); txt = f.read()
     except OSError: return '%s está lendo o pedido…' % eu
@@ -612,7 +657,7 @@ def passo(pid, olho=''):
     nome, i = ult.get('name'), ult.get('input') or {}
     if nome in ('Agent', 'Task'):   # o olho pelo nome dele; o ajudante comum trabalha por quem responde
         a = str(i.get('subagent_type') or o).upper()
-        return 'a %s está trabalhando…' % a if a in casa.OLHOS_DE_TRABALHO else '%s está trabalhando…' % eu
+        return '%s está trabalhando…' % (casa.o_a(a) if a in casa.OLHOS_DE_TRABALHO else eu)
     if nome == 'Read': return 'lendo %s…' % os.path.basename(str(i.get('file_path') or ''))
     if nome in ('Grep', 'Glob'): return 'procurando no projeto…'
     if nome == 'Bash' and 'confere.py' in str(i.get('command') or ''): return 'conferindo…'
@@ -652,6 +697,7 @@ def olhos_agora():
         if 'log' not in e: continue
         for p in e.get('P') or [e.get('p') or {}]:
             if p.get('id') in (e.get('feitos') or set()): continue
+            if p.get('trabalho') is False and _de(p) == 'argus': out['ARAUTO'] = 'conversando com o senhor'   # o olho por onde ele fala com o dono (casa.OLHOS_NOMES), também enquanto os outros trabalham
             if p.get('papel') in casa.OLHOS_DE_TRABALHO: out.setdefault(p['papel'], passo(p['id'], p['papel']))
             elif p.get('papel') == 'ARGUS':
                 for o, d in _olhos_do_argus(e).items(): out.setdefault(o, d)
@@ -691,7 +737,7 @@ def _fecha(pid, estado=None, motivo=None):
     info['fonte_chave'] = ini.get('apiKeySource') or '?'   # 'ANTHROPIC_API_KEY' = os créditos da API · 'none' = o login do plano
     rc = e['proc'].poll()
     if not _mesa(e['p']):   # a conversa do Argus fica guardada para a próxima vez continuar (a que não abriu não é guardada)
-        sid, ant, arq = ini.get('session_id'), sessao_argus(e.get('sessoes') or SESSOES), _sessao_arq(e.get('sessoes') or SESSOES)
+        sid, ant, arq = ini.get('session_id'), sessao_argus(e.get('sessoes') or SESSOES, _lugar(e['p'])), _sessao_arq(e.get('sessoes') or SESSOES, _lugar(e['p']))
         if sid and (rc == 0 or j):
             info['sessao_id'] = sid
             vezes = int((ant or {}).get('vezes') or 0) + 1 if (ant or {}).get('id') == sid else 1
@@ -764,17 +810,26 @@ def resumos(falas):
 
 
 def _orfao(raiz, p, r, pasta_sessoes=SESSOES):
-    pasta = _pasta(p, pasta_sessoes); _monta(raiz, pasta, 'lf-' + ramo(p), guardado(raiz, p))
+    pasta = _pasta(dict(p, lugar=r.get('lugar')), pasta_sessoes); _monta(raiz, pasta, 'lf-' + ramo(p), guardado(raiz, p))
     _conta(pasta, p, dict(r, estado='erro', motivo='o plantão do PC religou no meio do trabalho (o que já tinha sido feito está no ramo)', fim=_agora()))
 
 
-def para(pid, motivo='o dono mandou parar'):
+def para(pid, motivo=''):   # sem motivo = o dono mandou
     pid = _grupo(pid); e = _RODANDO.get(pid)
     if not e: return False
     e['proc'].kill()
     try: e['proc'].wait(10)
     except subprocess.TimeoutExpired: pass
     _fecha(pid, 'parado', motivo); return True
+
+
+def para_tudo(de=()):
+    """PARE É PARA PARAR (dono 26/12 14:14: "Parem imediatamente, OS DOIS" — e a ordem entrou na fila, atrás do trabalho que mandava parar): o que cada um de quem ele disse está fazendo para na hora.
+    de = os nomes; nenhum = todos. → ([(quem, o que fazia)], [(quem, o que segue fazendo)])"""
+    with _VOLTA:
+        L = [(k, _de(p), o_que(p)) for k, e in _nos_lugares() for p in _espera(e)]; sai = [x for x in L if not de or x[1] in de]
+        for k in dict.fromkeys(x[0] for x in sai): para(k)
+    casa.acorda(); return [x[1:] for x in sai], [x[1:] for x in L if x not in sai]
 
 
 import threading
@@ -805,8 +860,10 @@ def anda(avisa=print):
     → True quando uma resposta ficou pronta nesta olhada (quem chama acorda a ponte para entregá-la já). Nunca levanta erro."""
     if not _RODANDO: return False
     try:
-        with _VOLTA: feitos, entregou = _anda()
-        for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
+        with _VOLTA:
+            feitos, entregou = _anda()
+            for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
+            if feitos: _olha(None, None, SESSOES, avisa, so_locais=True)   # um lugar vagou: o que esperava por ele entra já
         return entregou or bool(feitos)
     except Exception as x: avisa('trabalho (a olhada de perto, segue): %r' % x); return False
 
@@ -815,7 +872,7 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
     raiz = raiz or casa.raiz(); feitos, _ = _anda()
     try: L = pedidos(raiz, os.path.join(pasta_sessoes, 'pedidos'), so_locais)
     except Exception as x: avisa('trabalho: não li os pedidos (%s)' % x); return feitos
-    grupo = []   # o ARGUS acorda UMA vez com os pedidos que esperam (até 8: os olhos), e reparte entre os olhos dentro da sessão dele
+    grupo = []   # os que esperam: cada um vai ao lugar de quem responde (_reparte); os de trabalho do Argus, juntos (até 8: os olhos), e ele os reparte entre os olhos dentro da conversa dele
     for bruto in L:
         try: p = valida(bruto)
         except ValueError as x:
@@ -841,14 +898,12 @@ def _olha(raiz, claude, pasta_sessoes, avisa, so_locais=False):
         if any(_mesa(e['p']) and e['p']['papel'] == p['papel'] for e in _RODANDO.values()): continue
         try: feitos.append((p['id'], comeca(raiz, p, claude, pasta_sessoes)))
         except Exception as x: avisa('trabalho %s não começou: %s' % (p['id'], x))
-    argus = next((k for k, e in _RODANDO.items() if not _mesa(e['p'])), None)
-    if grupo and argus and aberto_(_RODANDO[argus]):   # o Argus está trabalhando e aberto: os novos vão à MESMA conversa, na hora
-        e = _RODANDO[argus]; livres = 8 - sum(1 for x in e['P'] if x['id'] not in e['feitos'])
-        Pn = grupo[:max(0, livres)]
-        if Pn and entrega(argus, Pn): feitos += [(x['id'], 'rodando') for x in Pn]
-    elif grupo and not argus:   # um Argus só (o que chega enquanto ele fecha vai na próxima volta)
-        G = grupo[:8]
-        try: est = comeca(raiz, G, claude, pasta_sessoes); feitos += [(x['id'], est) for x in G]
-        except Exception as x: avisa('o Argus não começou (%s): %s' % (', '.join(y['id'] for y in G), x))
+    for chave, G in _reparte(grupo):   # cada um no seu lugar
+        if chave and aberto_(_RODANDO[chave]):   # este lugar está aberto: o pedido entra na conversa dele, na hora
+            e = _RODANDO[chave]; G = G[:max(0, 8 - len(_espera(e)))]
+            if G and entrega(chave, G): feitos += [(x['id'], 'rodando') for x in G]
+        elif not chave:   # (o que chega enquanto o lugar fecha entra quando ele acabar: anda)
+            try: est = comeca(raiz, G[:8], claude, pasta_sessoes); feitos += [(x['id'], est) for x in G[:8]]
+            except Exception as x: avisa('%s não começou (%s): %s' % (_lugar(G[0]), ', '.join(y['id'] for y in G), x))
     for pid, est in feitos: avisa('trabalho %s → %s' % (pid, est))
     return feitos

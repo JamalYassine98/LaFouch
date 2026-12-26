@@ -29,7 +29,7 @@ except ValueError: TX = _l
 TX = TX or (a[1] if len(a) > 1 else '')
 json.dump({'args': a, 'texto': TX, 'chave': 'ANTHROPIC_API_KEY' in os.environ, 'reserva': 'ANTHROPIC_RESERVA_API_KEY' in os.environ,
                              'lf_git': os.environ.get('LF_GIT'), 'cwd': os.getcwd()}, open(%r, 'w'))
-if 'DEMORA' in TX: time.sleep(30)
+if 'DEMORA' in TX[TX.find('PEDIDO ', TX.find('OS PEDIDOS DESTA VEZ')):]: time.sleep(30)   # (o que os outros lugares fazem vem antes do pedido: não é dele)
 if 'LIMITE' in TX and 'ANTHROPIC_API_KEY' not in os.environ:   # o plano da semana no limite (só o login; com a chave, segue)
     open('meio.txt', 'w').write('metade feita pelo plano\\n')
     print(json.dumps({'type': 'system', 'subtype': 'init', 'apiKeySource': 'none'}))
@@ -145,6 +145,36 @@ E, r = roda('pc-1208-100900', 'OFICINA', 'QUEBRA: fotografa')
 caso('o plano falhou por OUTRO motivo, sem dizer nada: o mesmo trabalho segue UMA vez pelos créditos (o projeto não estanca)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api', r)
 caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T.E.plano_cheio() and T.conta() == 'plano')
 caso('os créditos das sessões seguem a MESMA regra da escada: o caderno das cotas sem saldo = sem créditos', (cotas.sem_credito('mes'), not T.creditos(), cotas.recarregou('mes'))[1])
+# 8 · CADA UM TEM A SUA VEZ (dono 26/12 14:19: "se eu falar com a stella a stella devia me responder · se eu falar com o Argus ele também · o trabalho DE NINGUÉM devia atropelar ou fazer fila"): o Argus trabalha e ninguém espera
+T.SESSOES = SES
+def diz(papel, tarefa, **k): return T.pede_local(papel, tarefa, raiz=RAIZ, pasta=os.path.join(SES, 'pedidos'), modelo='haiku', robo=papel.lower(), fala=tarefa.split(': ')[-1], **k)
+def onde(pid): return T._lugar(next(x for x in T._RODANDO[T._grupo(pid)]['P'] if x['id'] == pid)) if T.rodando(pid) else None
+def volta(pid, n=40):
+    for _ in range(n):
+        olha(); r = T.resultado(RAIZ, {'id': pid, 'papel': pid.split('-')[0].upper()}) or {}
+        if r.get('estado') in T.ESTADOS_FIM: return r
+        time.sleep(0.3)
+    return {}
+obra = diz('ARGUS', 'DEMORA: conserta as cameras', trabalho=True); olha(); time.sleep(0.5)
+caso('o Argus trabalha no lugar dele', onde(obra) == 'argus' and T._RODANDO[obra]['pasta'].endswith('argus'), list(T._RODANDO))
+s1 = diz('STELLA', 'uma pergunta', trabalho=False); r = volta(s1); E = json.load(open(ESPIA))
+caso('a Stella responde na hora, no lugar dela, com o Argus trabalhando', r.get('estado') == 'pronto' and r.get('lugar') == 'stella' and E['cwd'].endswith('stella') and T.rodando(obra), r)
+caso('…e sabe o que o Argus está fazendo, e que ali é só conversa', 'conserta as cameras' in E['texto'] and 'SÓ CONVERSA OU PERGUNTA' in E['texto'], E['texto'][:400])
+a1 = diz('ARGUS', 'outra pergunta', trabalho=False); r = volta(a1)
+caso('o próprio Argus responde enquanto trabalha (o Arauto)', r.get('estado') == 'pronto' and r.get('lugar') == 'argus-2' and T.rodando(obra), r)
+a2 = diz('ARGUS', 'DEMORA: a proposta das telas', trabalho=True, segue=False); olha(); time.sleep(0.5)
+caso('outro trabalho do Argus anda ao mesmo tempo, sem atropelar o primeiro', onde(a2) == 'argus-2' and onde(obra) == 'argus' and T._grupo(a2) != obra, T._grupo(a2))
+a3 = diz('ARGUS', 'usa o azul', trabalho=True, segue=True); olha()
+caso('o que MUDA o trabalho que ele está fazendo chega à conversa dele', T._grupo(a3) == T._grupo(a2), T._grupo(a3))
+s2, s3 = diz('STELLA', 'DEMORA: pensa', trabalho=False), diz('STELLA', 'mais uma', trabalho=False); olha(); time.sleep(0.3)
+caso('duas perguntas à mesma: uma não espera a outra', onde(s2) == 'stella' and volta(s3).get('lugar') == 'stella-2')
+e1 = diz('ELIA', 'DEMORA: ora comigo', trabalho=None); olha(); caso('a Elia também, no lugar dela; e o que ele diz a ela não se conta a mais ninguém', onde(e1) == 'elia' and T.o_que(T._RODANDO[e1]['p']) == 'a conversa com o senhor')
+R_ = [dict(T.valida(dict(id='argus-1226-99999%d' % n, papel='ARGUS', tarefa='x', commit=BASE)), quem='chat', trabalho=(n > 0)) for n in range(3)]; _nos, T._nos_lugares = T._nos_lugares, lambda: []
+caso('a última vaga é só para ele responder: nenhum trabalho a ocupa', [x[1][0]['lugar'] for x in T._reparte(R_)] == ['argus', 'argus-2', 'argus-3'] and all(l in T._vagas('argus')[:-1] or P == [R_[1]] for l, P in ((x[1][0]['lugar'], x[1]) for x in T._reparte([dict(R_[1], id='argus-1226-88888%d' % n) for n in range(5)])))); T._nos_lugares = _nos
+caso('as câmeras: o olho que conversa é o Arauto', 'ARAUTO' not in T.olhos_agora() and (diz('ARGUS', 'DEMORA: fala', trabalho=False), olha(), T.olhos_agora().get('ARAUTO') or {})[2].get('faz') == 'conversando com o senhor')
+P_, S_ = T.para_tudo(['argus']); caso('"Argus, para": para o que é dele, na hora, e diz o que era; os outros seguem', {x[0] for x in P_} == {'argus'} and ('argus', 'conserta as cameras') in P_ and {x[0] for x in S_} == {'stella', 'elia'} and not any(map(T.rodando, (obra, a2, a3))) and T.rodando(s2) and T.resultado(RAIZ, {'id': obra, 'papel': 'ARGUS'})['estado'] == 'parado', (P_, S_))
+T.para_tudo(); caso('"parem": todos param', not T._nos_lugares(), list(T._RODANDO))
+open(os.path.join(SES, 'stella', 'x.txt'), 'w').write('x'); caso('o arquivo que ela deixou é achado no lugar dela, e nada de fora', (T.no_lugar(s1, 'x.txt') or '').endswith('stella/x.txt') and T.no_lugar(s1, '../argus-sessao.json') is None)
 for pid in list(T._RODANDO): T.para(pid)
 print('\n'.join(casos)); # 09/12: o recomeço do plantão (código novo no main) NUNCA no meio de um trabalho — app-1209-023728 morreu assim
 import importlib.util as _u

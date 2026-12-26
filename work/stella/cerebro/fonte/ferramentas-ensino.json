@@ -141,8 +141,8 @@
   ],
   "nao_usa": [
    [
-    "cancela o trabalho que está rodando",
-    "subir"
+    "deixa esse trabalho de lado",
+    "parar_trabalho"
    ],
    [
     "você trabalhou bem hoje",
@@ -334,6 +334,44 @@
    [
     "por que você parou de estudar ontem?",
     "andamento"
+   ],
+   [
+    "para tudo o que você está fazendo",
+    "parar_trabalho"
+   ]
+  ]
+ },
+ "parar_trabalho": {
+  "fez": "Parou o trabalho",
+  "acao": "mexe",
+  "nao": "desfaz o que já foi feito nem cancela coisa da loja; parar SÓ os estudos é de parar_estudos",
+  "usa": [
+   "pare agora mesmo",
+   "parem, os dois",
+   "cancela o trabalho que está rodando",
+   "larga isso que você está fazendo",
+   "pará todo lo que estás haciendo"
+  ],
+  "nao_usa": [
+   [
+    "pode dar um descanso nos estudos",
+    "parar_estudos"
+   ],
+   [
+    "para com isso, assim eu fico sem graça",
+    "falar"
+   ],
+   [
+    "chega por hoje, vou dormir",
+    "falar"
+   ],
+   [
+    "o que você estava fazendo quando eu mandei parar?",
+    "andamento"
+   ],
+   [
+    "desfaz isso que você acabou de mudar",
+    "subir"
    ]
   ]
  },

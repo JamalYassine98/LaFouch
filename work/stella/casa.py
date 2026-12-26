@@ -61,14 +61,14 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
 # OS 8 OLHOS COM O NOME QUE SE VÊ, NUM LUGAR SÓ DA CASA (dono 15/12 02:25 "Gostei de todos"; 03:51 "assim fica tudo em um unico lugar") —
 # a mesma lista, na mesma ordem, da sala do app (SA_NOMES, src/89a-sala-argus.js): o nome de dentro (as regras da nuvem, os ramos, o
-# status) e o que se vê. O 7º é o olho que conversa com o dono: por dentro é a vaga ARAUTO da sala (ainda sem ofício: não é sessão).
+# status) e o que se vê. O 7º é o olho que conversa com o dono (o Arauto): por ele o Argus responde enquanto os outros trabalham (trabalho._reparte, 26/12).
 OLHOS_NOMES = (('TRACO', 'Traço'), ('OBRA', 'Obra'), ('VITRINE', 'Vitrine'), ('COFRE', 'Cofre'), ('OFICINA', 'Oficina'), ('RETRATOS', 'Retratos'),
                ('ARAUTO', 'Arauto'), ('ATALHO', 'Atalho'))
 # A LISTA EXISTE UMA VEZ (16/12; dono 15/12: "cada coisa existe uma vez só"): quem precisa dos olhos lê DAQUI — as regras da nuvem e a
 # lista da porta da sala são GERADAS por tools/regras-teste.py (functions/nomes.json; a trava: --conferir, que a prova da nuvem roda).
 OLHOS_TODOS = tuple(i for i, _ in OLHOS_NOMES)   # os 8 de dentro, na ordem do escritório (as câmeras)
 FORA_DA_MESA = ('ATALHO',)   # só lê e responde curto: nunca senta à mesa
-SEM_OFICIO = ('ARAUTO',)   # a vaga do olho que conversa com o dono: tem cadeira e câmera, ainda não é sessão de trabalho
+SEM_OFICIO = ('ARAUTO',)   # o olho que conversa com o dono: tem cadeira e câmera, e não recebe trabalho
 OLHOS = tuple(o for o in OLHOS_TODOS if o not in SEM_OFICIO + FORA_DA_MESA)   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
 OLHOS_DE_TRABALHO = OLHOS + FORA_DA_MESA   # quem recebe trabalho do Argus: os da mesa e o que só lê
 def sem_acento(t):
@@ -161,6 +161,9 @@ def cerebro(*m): return _l('cerebro', *m)
 def maos(*m): return _l('cerebro', 'maos', *m)   # AS MÃOS (o corpo: de todos os robôs — dono 15/12 13:27); até 15/12 em robos/argus/maos
 def base(*m): return _l('base', *m)
 def robos(): return list(ROBOS)
+def o_a(q):
+    """o nome de quem trabalha como se diz numa frase: "o Argus", "a Stella", "o olho Traço" — num lugar só."""
+    q = str(q or '').lower(); return ('o ' if q in ('argus', 'semp', 'titan') else 'a ') + q.capitalize() if q in ROBOS + (STELLA,) else 'o olho ' + nome_do_olho(q.upper())
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)

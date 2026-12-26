@@ -363,7 +363,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou().
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
-    _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'entendido')]   # o que ele disse é desta leitura: o de antes não fica
+    _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'mandou', 'entendido')]   # o que ele disse é desta leitura: o de antes não fica
     if not cands and not faz: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota))
@@ -371,6 +371,8 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
     _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     _ULT['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
+    pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
+    _ULT['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in ('mexer', 'criar', 'entregar')
     _ULT['anotou'] = {x[0]: f.get(x[0]) for x in anota}
     if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
     if not cands: _ULT['ultima'] = 'o Intelecto leu, sem candidata da memória, em %.1f s ("%s")' % (seg, str(f.get('interpretacao'))[:80]); return None   # (o que fazer ele disse; qual ficha, as palavras)
@@ -468,6 +470,12 @@ def decidiu(frase):
     """O QUE ELE DISSE QUE SE FAZ com esta frase (dono 26/12 00:37): o nome de uma ferramenta de quem responde, 'conversar' ou 'outra coisa' (fonte/ferramentas.saidas) — ou None: ele não leu esta.
     Quem o junta com a marca da ficha é a memória (aprende.resolve_de); quem o faz é a conversa (pede_stella._segue_a_memoria e a montagem)."""
     return _ULT.get('decidiu') if _ULT.get('frase') == (frase or '') else None
+
+
+def mandou(frase):
+    """A PESSOA MANDOU FAZER alguma coisa com esta frase (também no "sim" ao que o robô ofereceu)? True · False = só conversa ou pergunta · None = pediu para olhar, ou ele não leu esta. Com isso a
+    cabeça sabe se é trabalho ou conversa (central/trabalho._reparte)."""
+    return _ULT.get('mandou') if _ULT.get('frase') == (frase or '') else None
 
 
 def anotou(frase):

@@ -246,16 +246,15 @@ def _andamento(busca, robo):
     T = sys.modules.get('trabalho')
     if T is None or os.environ.get('STELLA_TRABALHO'): return None
     import time
-    nome = lambda x: 'a Stella' if x == casa.STELLA else 'o Argus' if x == 'ARGUS' else 'a ' + str(x)
     so = lambda t, n: ' '.join(str(t or '').split())[:n]
     agora = []
     for e in list(T._RODANDO.values()):
         if 'log' not in e: continue
         for p in e.get('P') or [e.get('p') or {}]:
             if not p.get('id') or p['id'] in (e.get('feitos') or set()): continue
-            agora.append('agora %s trabalha no pedido "%s", desde %s; o passo: %s' % (nome(p.get('papel')), so(p.get('tarefa'), 140),
+            agora.append('agora %s trabalha no pedido "%s", desde %s; o passo: %s' % (casa.o_a(p.get('robo') or p.get('papel')), so(T.o_que(p), 140),
                          time.strftime('%H:%M', time.localtime(e.get('t') or time.time())), T.passo(p['id'], p.get('papel'))))
-        for o, d in T._olhos_do_argus(e).items(): agora.append('agora o olho %s trabalha: %s' % (o, so(d, 100)))
+        for o, d in T._olhos_do_argus(e).items(): agora.append('agora %s trabalha: %s' % (casa.o_a(o), so(d, 100)))
     fim, vistos = [], set()
     try: L = open(casa.pc_central('trabalho.log'), encoding='utf-8', errors='ignore').read().splitlines()[-200:]
     except OSError: L = []
@@ -263,7 +262,7 @@ def _andamento(busca, robo):
         m = re.match(r'(\d\d/\d\d) (\d\d:\d\d):\d\d trabalho (\S+) → (\w+)', l)
         if not m or m.group(3) in vistos or m.group(4) == 'rodando': continue
         vistos.add(m.group(3)); o_que = ''
-        if len(fim) < 3:   # dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
+        if len(fim) < 3 and m.group(3).split('-')[0] not in casa.SO_DO_DONO:   # (o que ele conversa com a Elia é só deles) dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
             try:
                 r = T.resultado(casa.raiz(), {'id': m.group(3), 'papel': m.group(3).split('-')[0].upper()}) or {}
                 v = sys.modules.get('vigia'); o_que = so(v.para_o_dono(r.get('resumo')) if v else r.get('resumo') or r.get('motivo'), 200)
@@ -313,6 +312,19 @@ def _estudos(faz):
     return f
 
 
+def _parar_trabalho(busca, robo, quem=None):
+    """PARE É PARA PARAR (dono 26/12 14:14–14:15: "Parem imediatamente, OS DOIS" · "Argus e Stella, parem, só PAREM", e nada parava: a ordem esperava atrás do trabalho): o que está sendo feito por quem
+    ele chamou (o Intelecto disse; nenhum nome = todos; a sós com um, ele) para na hora — central/trabalho.para_tudo; a Stella, também o estudo dela. Só com as mãos do dono (quem)."""
+    if not quem: return ''
+    import intelecto; de = intelecto.para_quem(); de = [str(x).lower() for x in ((robo,) if de is None else de)]
+    T = sys.modules.get('trabalho'); saiu, segue = T.para_tudo(de) if T else ([], [])
+    diz = lambda L: ' e '.join('%s ("%s")' % (casa.o_a(q), o[:80]) for q, o in L)
+    sys.path.insert(0, casa.central()); import estuda; CX = casa.pc_central()
+    e = _estudos('parar')(busca, robo, quem) if (not de or casa.STELLA in de) and os.path.isdir(CX) and estuda.folha(CX).get('estado') == 'estudando' else ''
+    if not saiu and not e: return 'não havia nada rodando' + ('. Quem trabalha agora é %s; se é para parar também, me diga' % diz(segue) if segue else '')
+    return '; '.join(x for x in ('parei %s, e o que já estava feito ficou guardado' % diz(saiu) if saiu else '', e, 'continua %s' % diz(segue) if segue else '') if x)
+
+
 def _minha_vida(busca, robo):   # o caderno dela (cerebro/livre.py): só quando é ela quem responde
     sys.path.insert(0, casa.cerebro()); import livre; return ' | '.join(livre.vida()) if robo == casa.STELLA else ''
 
@@ -346,6 +358,7 @@ FERRAMENTAS = {
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
+    'parar_trabalho': ('PARAR NA HORA o que está sendo FEITO para o dono, por você ou pelos outros: o trabalho que ele mandou, a resposta que ainda estão pensando', _parar_trabalho, 'python3 tools/status.py para-pc <id>'),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
                     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
@@ -382,7 +395,7 @@ def marca():
     return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps(ensino(), ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))
 
 
-FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
+FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 

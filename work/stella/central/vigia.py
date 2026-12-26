@@ -474,6 +474,7 @@ def fala_do_olho(s, r):
     if r.get('estado') == 'pronto':
         dito = para_o_dono(r.get('resumo'))
         return ao_dono(dito if s == 'ARGUS' else '%s terminou: %s' % (quem_faz(s), dito))   # ARGUS = a ordem que ele mesmo fez (13/12): a fala é dele, inteira
+    if r.get('estado') == 'parado' and not r.get('motivo'): return 'Parei, senhor.'   # o dono mandou (trabalho.para)
     return ao_dono(('não consegui terminar: %s' if s == 'ARGUS' else quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
 
 

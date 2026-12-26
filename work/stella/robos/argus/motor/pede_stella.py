@@ -212,7 +212,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': getattr(_o_que_pede, 'herdou', False), 'tipo': None, 'lingua': None, 'estranhos': []}
     if por == 'ferramenta' and nome in ferramentas_().FAZEM:   # a que FAZ: o resultado dela é a resposta
-        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': r_.get('passos')}, 'argus')   # quem = de quem são as mãos; passos = o como fez que a aula guardou
+        t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': r_.get('passos')}, (sessao or 'ARGUS').lower())   # quem = de quem são as mãos; passos = o como fez que a aula guardou
         caminho.append('"%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (lido, nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
