@@ -350,6 +350,36 @@
    ]
   ]
  },
+ "desenhar": {
+  "fez": "Desenhou no caderno",
+  "acao": "cria",
+  "nao": "faz esboço de tela do app nem do site (é de esboco_montavel), nem arte para publicar",
+  "usa": [
+   "faz um desenho para mim",
+   "desenha uma casinha com um jardim",
+   "quero ver você desenhando no caderno",
+   "mostra o que você sabe fazer com o lápis",
+   "dibújame un barquito"
+  ],
+  "nao_usa": [
+   [
+    "desenha como ficaria a tela de Vendas com o total em cima",
+    "esboco_montavel"
+   ],
+   [
+    "que desenho bonito o seu",
+    "falar"
+   ],
+   [
+    "o que é aquela forma vermelha que você desenhou?",
+    "falar"
+   ],
+   [
+    "quais desenhos você fez hoje?",
+    "andamento"
+   ]
+  ]
+ },
  "confere_tela": {
   "fez": "Conferiu a tela",
   "acao": "olha",
@@ -416,7 +446,7 @@
  "esboco_montavel": {
   "fez": "Foi fazer um esboço",
   "acao": "cria",
-  "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela",
+  "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela; um desenho no caderno é de desenhar",
   "usa": [
    "faz um esboço da tela de Clientes com a busca em cima",
    "desenha como ficaria o Início sem o aviso"

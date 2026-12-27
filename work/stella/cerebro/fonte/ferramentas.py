@@ -315,6 +315,12 @@ def _estudos(faz):
     return f
 
 
+def _desenhar(busca, robo, quem=None):
+    """ELA DESENHA QUANDO ELE PEDE (dono 26/12 23:04): o mesmo desenhar do tempo livre dela, no mesmo caderno (cerebro/livre.desenha). Só o dono pede (quem)."""
+    if not quem: return ''
+    import livre; return livre.desenha(busca)
+
+
 def _parar_trabalho(busca, robo, quem=None):
     """PARE É PARA PARAR (dono 26/12 14:14–14:15: "Parem imediatamente, OS DOIS" · "Argus e Stella, parem, só PAREM", e nada parava: a ordem esperava atrás do trabalho): o que está sendo feito por quem
     ele chamou (o Intelecto disse; nenhum nome = todos; a sós com um, ele) para na hora — central/trabalho.para_tudo; a Stella, também o estudo dela. Só com as mãos do dono (quem)."""
@@ -357,6 +363,7 @@ FERRAMENTAS = {
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
     'parar_trabalho': ('PARAR NA HORA o que está sendo FEITO para o dono, por você ou pelos outros: o trabalho que ele mandou, a resposta que ainda estão pensando', _parar_trabalho, 'python3 tools/status.py para-pc <id>'),
+    'desenhar': ('DESENHAR no caderno da Stella, a lápis, e colorir: o que ela quiser, ou o que o dono pedir para ela desenhar; ele vê o desenho no caderno Desenhos, na Biblioteca dela', _desenhar, 'python3 work/stella/cerebro/livre.py (o desenho sai no PC, pela conversa)'),
     'confere_tela': ('CONFERIR uma tela do app de hoje (o Teste publicado) com o retrato aprovado: abre, compara peça por peça e diz o que está diferente (a busca = o nome da tela; demora uns 20 s) — é o que fazer quando o dono pede para conferir/checar uma tela, nunca responder de memória', _confere_tela, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'confere "<tela>"'),
     'confere_app': ('CONFERIR O APP e dar o SELO: a rápida (o que mudou), a inteligente (a força da completa só nas telas do pedido; dá o selo inteligente, sobre o último completo) e a completa (tudo; ~30 min) — a sua sessão roda', None,
                     'python3 work/stella/robos/argus/setor_app/porta.py rapida [--pedido <item> | --telas "A, B"] | inteligente --pedido <item> | completa  ·  o selo: python3 work/stella/robos/argus/motor/selo.py app'),
@@ -393,7 +400,7 @@ def marca():
     return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps(ensino(), ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))
 
 
-FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
+FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho', 'desenhar')   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 

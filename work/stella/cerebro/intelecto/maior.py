@@ -208,8 +208,9 @@ def lembra(passo, frase, f, na_mesa, com_ficha, quem, fio):
 # trouxe é a dela — ou nenhuma. Depois faz-se o que ele disse, e só então se monta a fala (monta). O intelecto não guarda nada.
 CANDIDATAS = 6   # o formulário da aula escolhe entre 6
 DO_CATALOGO = 14 # quantas situações a BIBLIOTECÁRIA põe na mesa dele a cada frase (memoria/bibliotecaria.proximas; dono 17/12 14:06)
-_AULA, _ULT = {}, {}
-_MONTOU = threading.local()   # o que se contou da MONTAGEM: a leitura da frase é uma só (_ULT), mas quem o dono chamou monta a sua ao mesmo tempo (25/12) — cada um conta a dele
+_AULA, _LIDAS = {}, {}   # _LIDAS = {a frase: o que ele leu nela}, as últimas GUARDA: duas falas quase juntas não se apagam (26/12 22:45: a segunda apagou o que ela tinha entendido da primeira, e quem respondeu foi o motor)
+_QUAL, GUARDA = threading.local(), 12   # a frase de que esta linha de execução está tratando
+_MONTOU = threading.local()   # o que se contou da MONTAGEM: a leitura da frase é uma só (_LIDAS), mas quem o dono chamou monta a sua ao mesmo tempo (25/12) — cada um conta a dele
 
 
 def aula(materia):
@@ -221,8 +222,18 @@ def aula(materia):
 
 
 def _nova(frase):
-    """frase nova: o que se contou da anterior sai (a memória pergunta mais de uma vez pela mesma frase)"""
-    if _ULT.get('frase') != frase: _ULT.clear(); _ULT['frase'] = frase; _MONTOU.diz = ''
+    """vai ler esta frase: o que se tinha lido nela antes sai → o lugar dela, vazio"""
+    if getattr(_QUAL, 'frase', None) != frase: _MONTOU.diz = ''
+    _LIDAS.pop(frase, None); u = _LIDAS[frase] = {'frase': frase}; _QUAL.frase = frase
+    while len(_LIDAS) > GUARDA: _LIDAS.pop(next(iter(_LIDAS)), None)
+    return u
+
+
+def _desta(frase=None):
+    """o que ele leu NESTA frase ({} = não a leu); sem dizer qual: a de que esta linha está tratando, ou a última lida"""
+    if frase is None: return _LIDAS.get(getattr(_QUAL, 'frase', None)) or next(iter(list(_LIDAS.values())[-1:]), {})
+    if frase in _LIDAS: _QUAL.frase = frase
+    return _LIDAS.get(frase) or {}
 
 
 def na_mesa(quem_responde):
@@ -287,7 +298,7 @@ def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='',
 def aprendi(frase, pode, lembra=(), receita=''):
     """O QUE ELA APRENDEU, para a hora de querer (quer): o que a leitura desta fala lhe trouxe do que ela sabe fazer (a aula 'situacao', capítulo 4: _entende já a leu com ela) e as lembranças (bibliotecaria.lembrancas).
     receita = a ferramenta com que ela já aprendeu a resolver esta situação (a aula aprovada: resolve.passos). pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças. Não ter ferramenta não é não poder (26/12: queria escrever a mensagem de Natal, e lhe chegava que quem escreve é outro)."""
-    f = _ULT.get('leu') or {} if _ULT.get('frase') == frase else {}; n = str(f.get('o_que_fazer') or ''); D = []
+    f = _desta(frase).get('leu') or {}; n = str(f.get('o_que_fazer') or ''); D = []
     if receita in pode: D.append('já aprendi a fazer isto: com "%s".' % receita)
     elif n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
     elif n == _fonte().OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Nenhuma das minhas ferramentas é para isso. O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
@@ -391,20 +402,20 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     anota = o que ele anota a mais nesta leitura, porque quem responde precisa saber: ((o campo, as saídas, o que é), …) → anotou(). pensada = a última fala do robô, se foi de quem pensa (_do_intelecto).
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
-    _nova(frase); [_ULT.pop(k, None) for k in ('hesitou', 'para', 'assunto', 'anotou', 'decidiu', 'mandou', 'entendido', 'leu')]   # o que ele disse é desta leitura: o de antes não fica
-    if not cands and not faz: _ULT['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
-    if not vivo(porta, prazo=2): _ULT['ultima'] = 'o maior não está ligado'; return None
+    u = _nova(frase)   # o que ele disse é desta leitura: o de antes não fica
+    if not cands and not faz: u['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
+    if not vivo(porta, prazo=2): u['ultima'] = 'o maior não está ligado'; return None
     try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada)
-    except Exception as e: _ULT['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
-    _ULT['leu'] = f
-    if mesa: _ULT['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
-    _ULT['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
-    _ULT['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
+    except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
+    u['leu'] = f
+    if mesa: u['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
+    u['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
+    u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
-    _ULT['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO
-    _ULT['anotou'] = {**{x[0]: f.get(x[0]) for x in anota}, **({'volta': 'a quem perguntou'} if f.get('volta') else {})}
-    if f.get('assunto_do_pedido'): _ULT['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
-    if not cands: _ULT['ultima'] = 'o Intelecto leu, sem candidata da memória, em %.1f s ("%s")' % (seg, str(f.get('interpretacao'))[:80]); return None   # (o que fazer ele disse; qual ficha, as palavras)
+    u['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO
+    u['anotou'] = {**{x[0]: f.get(x[0]) for x in anota}, **({'volta': 'a quem perguntou'} if f.get('volta') else {})}
+    if f.get('assunto_do_pedido'): u['assunto'] = (' '.join(str(f['assunto_do_pedido']).split()), f.get('continua') != 'novo')   # O ASSUNTO DA CONVERSA e se a fala o continua (a aula 05: o fio é o assunto — dono 21/12 16:11–16:24)
+    if not cands: u['ultima'] = 'o Intelecto leu, sem candidata da memória, em %.1f s ("%s")' % (seg, str(f.get('interpretacao'))[:80]); return None   # (o que fazer ele disse; qual ficha, as palavras)
     n = str(f.get('mais_proxima') or '')
     perto = cands[int(n) - 1][0] if n.isdigit() and 1 <= int(n) <= len(cands) else None
     if perto and f.get('bate') == 'sim':
@@ -412,11 +423,11 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
         if c and c[0] < DUVIDA:   # ele mesmo pesou mais outra saída do que a que escreveu: é DÚVIDA dele — a memória não responde com esta ficha
             outra = max(((a, p) for a, p in c[1] if str(a) != n and (str(a) == '0' or (str(a).isdigit() and 1 <= int(a) <= len(cands)))), key=lambda x: x[1], default=(None, 0))[0]
             segunda = cands[int(outra) - 1][0] if outra not in (None, '0') else None
-            _ULT['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
-            _ULT['ultima'] = 'o Intelecto ficou em DÚVIDA: escolheu %s com certeza %.2f (abaixo de %.2f: ele pesou mais outra saída) — a outra: %s · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
+            u['hesitou'] = (int(n) - 1, int(outra) - 1) if segunda else (int(n) - 1,)   # a outra era "nenhuma": a dúvida é "esta ou nenhuma?"
+            u['ultima'] = 'o Intelecto ficou em DÚVIDA: escolheu %s com certeza %.2f (abaixo de %.2f: ele pesou mais outra saída) — a outra: %s · em %.1f s ("%s")' % (perto, c[0], DUVIDA, segunda or 'nenhuma', seg, str(f.get('interpretacao'))[:80])
             return False
-        _ULT['ultima'] = 'o Intelecto leu %s%s em %.1f s (%s) ("%s")' % (perto, ', com a ficha de quem responde,' if quem_responde else '', seg, 'a certeza dele: %.2f' % c[0] if c else 'sem a certeza', str(f.get('interpretacao'))[:80]); return int(n) - 1
-    _ULT['ultima'] = 'o Intelecto: nenhuma das %d candidatas bate (a mais perto: %s) · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
+        u['ultima'] = 'o Intelecto leu %s%s em %.1f s (%s) ("%s")' % (perto, ', com a ficha de quem responde,' if quem_responde else '', seg, 'a certeza dele: %.2f' % c[0] if c else 'sem a certeza', str(f.get('interpretacao'))[:80]); return int(n) - 1
+    u['ultima'] = 'o Intelecto: nenhuma das %d candidatas bate (a mais perto: %s) · em %.1f s ("%s")' % (len(cands), perto, seg, str(f.get('interpretacao', f))[:80])
     return False
 
 
@@ -465,47 +476,47 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fi
 
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
-    sys.path.insert(0, casa.memoria()); import bibliotecaria   # o que ela trouxe vai na frente do que ele leu
-    return bibliotecaria.ultima() + (_ULT.get('ultima') or 'não leu') + (' · o que fazer: %s' % _ULT['decidiu'] if _ULT.get('decidiu') else '') + (' · a fala é para: %s' % (', '.join(_ULT['para']) or 'ninguém em especial') if 'para' in _ULT else '') + (' · o assunto: %s (%s)' % (_ULT['assunto'][0], 'continua' if _ULT['assunto'][1] else 'novo') if 'assunto' in _ULT else '') + ''.join(' · %s: %s' % x for x in (_ULT.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
+    sys.path.insert(0, casa.memoria()); import bibliotecaria; u = _desta()   # o que ela trouxe vai na frente do que ele leu
+    return bibliotecaria.ultima() + (u.get('ultima') or 'não leu') + (' · o que fazer: %s' % u['decidiu'] if u.get('decidiu') else '') + (' · a fala é para: %s' % (', '.join(u['para']) or 'ninguém em especial') if 'para' in u else '') + (' · o assunto: %s (%s)' % (u['assunto'][0], 'continua' if u['assunto'][1] else 'novo') if 'assunto' in u else '') + ''.join(' · %s: %s' % x for x in (u.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
 
 
 def para_quem():
     """A QUEM A PESSOA FALA na última frase lida com a mesa posta (gaveta(mesa=…)) → os nomes, na ordem da mesa; () = ninguém em especial;
     None = ele não leu com a mesa. Quem decide quem responde com isso é a memória (memoria/aprende.pela_mesa)."""
-    return _ULT.get('para')
+    return _desta().get('para')
 
 
 def assunto(frase=None):
     """O ASSUNTO DA CONVERSA na última frase lida (a aula 05 da situação: o fio é o assunto, dono 21/12 16:11–16:24) → (o assunto, continua?)
     — continua = True: a fala segue o assunto de antes; False: abre um novo — ou None: ele não leu (frase = só se a última lida foi ESTA). Quem guarda o assunto junto da fala é o
     caderno da conversa (memoria/conversa.lembra, pelo caso); quem faz o fio com ele é a bibliotecária (memoria/bibliotecaria.fio)."""
-    return None if frase is not None and _ULT.get('frase') != frase else _ULT.get('assunto')
+    return _desta(frase).get('assunto')
 
 
 def entendeu(frase):
     """O QUE ELE ENTENDEU desta frase na leitura, em uma frase, sabendo a conversa ("Quero" → "o dono quer ver o versículo que vem depois"), ou '' (ele não leu esta)."""
-    return _ULT.get('entendido') or '' if _ULT.get('frase') == (frase or '') else ''
+    return _desta(frase or '').get('entendido') or ''
 
 
 def decidiu(frase):
     """O QUE ELE DISSE QUE SE FAZ com esta frase (dono 26/12 00:37): o nome de uma ferramenta de quem responde, 'conversar' ou 'outra coisa' (fonte/ferramentas.saidas) — ou None: ele não leu esta.
     Quem o junta com a marca da ficha é a memória (aprende.resolve_de); quem o faz é a conversa (pede_stella._segue_a_memoria e a montagem)."""
-    return _ULT.get('decidiu') if _ULT.get('frase') == (frase or '') else None
+    return _desta(frase or '').get('decidiu')
 
 
 def mandou(frase):
     """A PESSOA MANDOU FAZER alguma coisa com esta frase (também no "sim" ao que o robô ofereceu)? True · False = só conversa ou pergunta · None = pediu para olhar, ou ele não leu esta. Com isso a
     cabeça sabe se é trabalho ou conversa (central/trabalho._reparte)."""
-    return _ULT.get('mandou') if _ULT.get('frase') == (frase or '') else None
+    return _desta(frase or '').get('mandou')
 
 
 def anotou(frase):
     """o que ele anotou a mais na leitura desta frase (gaveta: anota) → {o campo: a saída}, ou {} (ele não leu esta, ou nada mais foi pedido) · 'volta' = a fala volta a quem perguntou (ferramentas.conclui)."""
-    return _ULT.get('anotou') or {} if _ULT.get('frase') == (frase or '') else {}
+    return _desta(frase or '').get('anotou') or {}
 
 
 def hesitou():
     """as candidatas da DÚVIDA dele na última frase — as posições delas na mesa da gaveta(): (a escolhida, a outra mais forte), ou só
     (a escolhida,) quando a outra opção era "nenhuma" ("é esta ou nenhuma?") — ou None: não houve dúvida. Quem sabe que fichas são é a
     memória, que pôs a mesa (memoria/aprende._do_intelecto → aprende.hesitou → quem pensa responde "qual" na mesma chamada, ou o Estuda)."""
-    return _ULT.get('hesitou')
+    return _desta().get('hesitou')

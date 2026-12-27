@@ -594,7 +594,7 @@ def candidata(f):
     return f.get('situacao') or f['assunto'], f.get('em_palavras') or ' · '.join(list(f.get('nomes') or [])[:2])
 
 
-_DA_MESA = {}   # a leitura que a mesa fez da frase de agora: {'leu': ((a frase, quem fala), a mesa, a ficha | False | None, quem estava falando: com as ferramentas dele), 'pegas': as respostas da ficha que alguém já pegou para montar a sua (pronta)}
+_DA_MESA = {}   # {a frase: a leitura que a mesa fez dela}, as últimas (duas falas quase juntas não se apagam: 26/12) — em cada uma, {'leu': ((a frase, quem fala), a mesa, a ficha | False | None, quem estava falando: com as ferramentas dele), 'pegas': as respostas da ficha que alguém já pegou para montar a sua (pronta)}
 _PEGA = threading.Lock()   # um de cada vez só para ESCOLHER as palavras; montar, todos juntos
 
 
@@ -607,9 +607,10 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     (_do_intelecto), sem ler de novo. na_mesa com um nome só (o dono arrastou a fala dele: só ele responde) = a leitura de sempre.
     aula = a da Elia aberta na tela dele (cerebro/fonte/biblia.aula): ele está com ela, e só um NOME o leva a outro — o assunto da ficha, não.
     → (quem responde, na ordem — o primeiro pelo circuito inteiro; a quem o dono falou: () = ninguém em especial)."""
-    _DA_MESA.clear(); na_mesa = tuple(na_mesa)
+    na_mesa = tuple(na_mesa); _DA_MESA.pop(pergunta, None)
     f = _do_intelecto(pergunta, robo, quem, _mapa_fichas(), de=na_mesa, aula=aula)
-    _DA_MESA['leu'] = ((pergunta, quem), na_mesa, f, robo)
+    _DA_MESA[pergunta] = {'leu': ((pergunta, quem), na_mesa, f, robo)}
+    while len(_DA_MESA) > 12: _DA_MESA.pop(next(iter(_DA_MESA)), None)
     para, volta = (), None
     if len(na_mesa) > 1:
         try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ())); volta = intelecto.anotou(pergunta).get('volta')
@@ -639,7 +640,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     aula = a da Elia, aberta na tela dele: as ferramentas da pergunta de hoje (ele respondeu · ele pede ajuda · as dúvidas que ela espera) vão com as outras — quem sabe se aquilo foi a resposta é
     ele, que lê. pensada = a última fala deste robô, quando foi de QUEM PENSA (a cabeça, um motor: o degrau do caso), e não da memória nem de uma ferramenta: o que ele responde volta a quem está
     elaborando com ele (ferramentas.conclui)."""
-    import intelecto, bibliotecaria; from fonte import biblia, ferramentas; dela = robo in casa.SO_DO_DONO; L_ = _DA_MESA.get('leu')
+    import intelecto, bibliotecaria; from fonte import biblia, ferramentas; dela = robo in casa.SO_DO_DONO; L_ = (_DA_MESA.get(pergunta) or {}).get('leu')
     if not de and L_ and L_[0] == (pergunta, quem) and robo in L_[1] and (not L_[2] or _de_quem(L_[2], robo)) and (intelecto.decidiu(pergunta) in (None, ferramentas.CONVERSAR) or dela == (L_[3] in casa.SO_DO_DONO)): return a_dele(L_[2], robo)
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
@@ -801,7 +802,7 @@ def pronta(robo, pergunta, minimo=0.6, conta=True, *, quem, aula=None):
         random.shuffle(suas)
         if suas and conta:
             import intelecto
-            with _PEGA: J = _DA_MESA.setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.maior.PECAS])
+            with _PEGA: J = _DA_MESA.setdefault(pergunta, {}).setdefault('pegas', set()); suas.sort(key=lambda l: l['resposta'] in J); J.update(l['resposta'] for l in suas[:intelecto.maior.PECAS])
         m = _intelecto_monta(pergunta, lido, suas, robo, quem=quem, aula=aula) if suas else None
         if m is False or por == 'ferramenta' and not m: return None   # SUBIR: a memória tem a situação mas não as palavras DESTA frase — vai pensar (a escada)
         l = suas[0] if m else random.choice([b[1] for b in boas if b[1].get('resposta') != ult] or [b[1] for b in boas])   # sem o maior: o sorteio de sempre

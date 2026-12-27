@@ -304,18 +304,18 @@ _cands = [('situacao-a', 'a'), ('situacao-b', 'b'), ('situacao-c', 'c')]
 def _leu(forca_=None, bate='sim', n='1'):
     f = {'interpretacao': 'x', 'mais_proxima': n, 'bate': bate}
     if forca_: f['_forca'] = {'mais_proxima': [forca_]}
-    _mm._entende = lambda *a: (f, 1.0); _mm._ULT.clear()
+    _mm._entende = lambda *a: (f, 1.0); _mm._LIDAS.clear()
     return _mm.gaveta('uma frase qualquer %s' % id(f), _cands, quem='dono')
 _mm.vivo = lambda *a, **k: True
 os.environ['STELLA_CEREBRO_LEITURAS'] = os.path.join(_tf.mkdtemp(), 'maior', 'leituras.jsonl')   # o cérebro desta prova (as leituras guardadas não vão ao do PC)
 # A DÚVIDA É DELE (dono 19/12: "o juiz e o intelecto são um só… não trate ele como duas entidades"): a nota treinada à parte saiu; decide o que ele mesmo diz
 v(not any(hasattr(_mm, x) for x in ('juiz', 'duvida_nota', 'duvida_entrega')) and _mm.DUVIDA == 0.5, 'não há mais peça à parte: a dúvida é a certeza dele abaixo da metade')
-v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None and 'a certeza dele: 0.99' in _mm._ULT['ultima'], 'ele diz que bate, seguro: a ficha escolhida responde (%s)' % _mm._ULT['ultima'][:60])
-v(_leu() == 0 and _mm.hesitou() is None and 'sem a certeza' in _mm._ULT['ultima'], 'a resposta veio SEM as forças (o caminho pelo chat): a escolha vale como veio, e fica dito')
-v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._ULT['ultima'], 'ele pesou mais "nenhuma" do que a ficha que escreveu: DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou (%s)' % (_mm.hesitou(),))
+v(_leu((0.99, [('1', 0.99), ('0', 0.01)])) == 0 and _mm.hesitou() is None and 'a certeza dele: 0.99' in _mm._desta()['ultima'], 'ele diz que bate, seguro: a ficha escolhida responde (%s)' % _mm._desta()['ultima'][:60])
+v(_leu() == 0 and _mm.hesitou() is None and 'sem a certeza' in _mm._desta()['ultima'], 'a resposta veio SEM as forças (o caminho pelo chat): a escolha vale como veio, e fica dito')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22), ('2', 0.1)])) is False and _mm.hesitou() == (0,) and 'DÚVIDA' in _mm._desta()['ultima'], 'ele pesou mais "nenhuma" do que a ficha que escreveu: DÚVIDA — a memória não responde, a frase sobe, e ele diz a ficha em que pensou (%s)' % (_mm.hesitou(),))
 v(_leu((0.30, [('2', 0.55), ('1', 0.30), ('0', 0.1)])) is False and _mm.hesitou() == (0, 1), 'ele pesou mais OUTRA ficha: DÚVIDA — sobe, e diz as duas (%s)' % (_mm.hesitou(),))
 v(_leu((0.99, [('1', 0.99), ('2', 0.01)])) == 0 and _leu((0.60, [('1', 0.60), ('0', 0.3)])) == 0, 'nada de fora desfaz o que ele leu com certeza')
-v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is False and _mm.hesitou() is None and 'DÚVIDA' not in _mm._ULT['ultima'], 'o "não bate" dele continua "nenhuma" (não é dúvida)')
+v(_leu((0.22, [('0', 0.6), ('1', 0.22)]), bate='não') is False and _mm.hesitou() is None and 'DÚVIDA' not in _mm._desta()['ultima'], 'o "não bate" dele continua "nenhuma" (não é dúvida)')
 _leu((0.30, [('2', 0.55), ('1', 0.30)])); _leu((0.99, [('1', 0.99)]))
 v(_mm.hesitou() is None, 'a dúvida é de UMA leitura: a frase seguinte, lida com certeza, não a herda')
 _era = (A._le('licoes.jsonl'), A.fichas())   # a ficha a mais é só desta prova: sai no fim
@@ -337,7 +337,7 @@ v((A.pronta('argus', 'quero um café', conta=False, quem='dono') or {}).get('res
 _it.gaveta = lambda frase, c, **k: False
 _it.hesitou = lambda: None
 v(A.lida('outra frase', 'argus', quem='dono') is None and A.hesitou('argus') is None, 'sem dúvida na frase seguinte: nada herdado')
-_mm.vivo, _mm._entende, _bib.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._ULT.clear()
+_mm.vivo, _mm._entende, _bib.proximas, _it.gaveta, _it.hesitou = _guarda; _mm._LIDAS.clear()
 A._muda('licoes.jsonl', lambda _: _era[0]); A._muda('assuntos.jsonl', lambda _: _era[1]); A._HESITOU.clear()
 A.colhe([{'area': 'todos', 'lingua': 'pt', 'para': 'dono', 'situacao': 'dono-diz-bom-dia', 'colhido': {'jeitos': ['bom dia'], 'respostas': ['Bom dia! Às ordens, senhor.']}}])
 v(sum(1 for l in A._le('licoes.jsonl') if l.get('de') == 'colheita') == 2 and sum(1 for f in A.fichas() if f.get('de') == 'colheita') == 2, 'colher de novo a mesma situação não repete nada')

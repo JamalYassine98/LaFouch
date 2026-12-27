@@ -55,7 +55,7 @@ caso('17 o versículo que não existe não sai, e o texto quem põe é o program
 caso('18 todo versículo de Romanos tem a sua explicação, e os outros livros a da aula', all(B.explicacao('Romanos %d:%d' % (c, v)) for c, V in B._livro()['Romanos'].items() for v in V if v) and all(B.explicacao(r) for r in ('Gênesis 1:3', 'Salmos 23:4', 'Apocalipse 22:20')))
 # o caminho até a fala (memoria/bibliotecaria.para_montar), com a leitura dele escrita aqui
 sys.path.insert(0, L + '/work/stella/memoria'); import intelecto, bibliotecaria
-def leu_assim(frase, faz): u = intelecto.maior._ULT; u.clear(); u.update(frase=frase, decidiu=faz, anotou={'a_resposta_da_aula': 'respondeu'}, entendido='')
+def leu_assim(frase, faz): u = intelecto.maior._nova(frase); u.update(decidiu=faz, anotou={'a_resposta_da_aula': 'respondeu'}, entendido='')
 chora = {'situacao': 'esta-chorando', 'assunto': 'esta-chorando (elia · português · para dono)', 'oficio': 'elia', 'categoria': 'o dia a dia', 'grupo': 'com a Elia'}; leu_assim('os que choram', 'aula-a-resposta-dele')
 caso('19 "os que choram", à pergunta da aula que não tem resposta certa, sobe a quem pensa (dizia "pode chorar, senhor")', bibliotecaria.para_montar('os que choram', chora, ['Pode chorar, senhor. Eu fico aqui.'], 'elia', aberta('mt-5-1')) is None)
 leu_assim('estou chorando', 'conversar'); caso('20 e quem está chorando é ouvido', bibliotecaria.para_montar('estou chorando', chora, ['Pode chorar, senhor. Eu fico aqui.'], 'elia', aberta('mt-5-1'))[1] == ['Pode chorar, senhor. Eu fico aqui.'])
