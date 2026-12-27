@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o motor ensina a Stella, e a câmera do caderno dela | work/stella/central/ponte_stella.py, work/stella/central/trabalho.py, work/stella/cerebro/livre.py |
 
 ## Fila
 
