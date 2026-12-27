@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a porta da conversa: a mensagem primeiro, e cada prova lida uma vez só",
+ "arquivos": [
+  "work/stella/escola/aula_ao_vivo.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1798340536.5723178,

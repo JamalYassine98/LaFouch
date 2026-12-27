@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a porta da conversa: a mensagem primeiro, e cada prova lida uma vez só | work/stella/escola/aula_ao_vivo.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
