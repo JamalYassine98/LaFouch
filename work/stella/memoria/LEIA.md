@@ -63,7 +63,7 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
    dia continua respondendo igual). Medido: das 14 regras do Estuda valendo, 3 nasceram de caso que a MEMÓRIA respondeu (2 "repetiu", 1
    "ruim") — essas não mudam nada; 10 de caso respondido por motor (aí o conselho chega a quem errou); 1 sem o registro de quem respondeu.
 2. **Dois jeitos de entender convivem.** Pelo SENTIDO (catálogo + maior + juiz) só se escolhe a FICHA. Todo o resto é por PALAVRA igual:
-   as regras que vão ao motor (`_escolhe`), os casos parecidos (`exemplos`), o assunto e o fato (`do_assunto`: o nome inteiro na frase), a
+   as regras que vão ao motor (`_escolhe`), o assunto e o fato (`do_assunto`: o nome inteiro na frase), a
    lição parecida (`estudo.parecida`), o conferidor de fontes (`sem_fonte`, 60% das palavras), o "repetiu" (a mesma resposta), o "não sei"
    (um pedaço de texto na resposta: `NAO_SEI`). Foi contando palavras que nasceram os 262 alarmes falsos de 275 e a regra torta.
 3. **Os sinais do estudo são deduzidos depois, pelo texto do caso** — não pela reação do dono (que quase nunca vem: §4).
@@ -95,7 +95,7 @@ Medido (17–18/12, 49 casos): a Memória respondeu 38 · motores 9 (Groq 5, Hai
 |---|---|---|
 | `_achados` (o nome da ficha inteiro na frase) | a reserva do Intelecto | só nas 3.274 fichas de "trabalho" (o maior não as lê) e na nuvem sem o PC |
 | `_escolhe` (palavras em comum) | quais regras vão ao motor | SIM, em toda pergunta ao motor — o ramo "do assunto" nunca dispara (o assunto das regras dos livros é o nome do livro: "o jeito de pensar") e o ramo "do dono" está vazio (0 lições do dono): sobra só a palavra em comum |
-| `exemplos` (casos parecidos com veredito) | exemplos para o motor | QUASE NUNCA: só 12 dos 505 casos têm veredito |
+| `bibliotecaria.lembrancas` (o que o robô já viveu de parecido, pelo sentido) | vai ao motor do Argus e à vontade da Stella | SIM. Desde 27/12 é a única procura nas conversas: `exemplos` (por palavra igual, só os julgados) saiu; as palavras do dono depois da resposta vêm junto |
 | `fatos` · `fato` · o comando "fato: x = y" | os fatos da loja | NUNCA foi usado: 0 fichas com fato |
 | `julga` (as listas BOM/RUIM) | o veredito, quando o Intelecto não lê | raro — e é a que erra ("Argus, tudo certo?" tem "certo") |
 | ~~`decide`~~ | aprovar a lição pendente | SAIU em 19/12 (§7) |
