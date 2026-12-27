@@ -218,9 +218,11 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         caminho.append('"%s" se resolve com a ferramenta %s — o código fez (⏱ %.1f s)' % (lido, nome, time.time() - t_))
         if res and not res.startswith(('não achei', 'a ferramenta', 'consulta inválida')) and 'FALHOU' not in res:
             m_ = re.match(r'\s*(ARQUIVO\{[^{}]*\})\s*', res); res = res[m_.end():] if m_ else res   # a foto (a marca) vai na frente
+            aviso = ('Senhor, ' if res.startswith(('não ', 'já ')) else 'Feito, senhor: ') + res
+            if dito: return dict(base, texto=aviso, veio=' · '.join([res] + ['%s: %s' % (n, r_[n]) for n in ('regra', 'forma') if r_.get(n)]), foto=m_.group(1) if m_ else '', chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])   # quem conta é ela, com o que veio (cerebro/livre.responde); o aviso é a reserva
             fala_ = _monta_a_receita(mensagem, ficha_, res, quem, sessao, caminho)   # A RECEITA TEM REGRA E FORMA: quem diz o resultado é o Intelecto, não o texto cru
             if fala_ is False: return None
-            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or ('Senhor, ' if res.startswith(('não ', 'já ')) else 'Feito, senhor: ') + res), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
+            return dict(base, texto=((m_.group(1) + ' ') if m_ else '') + (fala_ or aviso), chama=None, degrau='Ferramenta', caminho=caminho, consultas=[nome])
         if nome == 'maos': caminho.append('as mãos não acharam o alvo na frase (%s): o cérebro decide' % res[:80]); return None   # "toque nele": quem sabe o que é "ele" é a conversa
         caminho.append('a ferramenta não achou o que fazer (%s): vai à sessão' % res[:80]); por, nome = 'sessao', None
     dela = nome if por == 'ferramenta' and ferramentas_().da_sessao(nome) else None   # a ferramenta que quem roda é a sessão (conferir o app, o esboço…)

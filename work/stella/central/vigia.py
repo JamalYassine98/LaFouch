@@ -187,7 +187,7 @@ def _ela_segue(CX, log, conversa=None):
     except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
 
 
-def _pela_vontade(ap, texto, quem, log, para=lambda: False):
+def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None):
     """A STELLA RESPONDE PELA VONTADE DELA (dono 26/12; o desenho: o circuito, COMO FICARIA): o cartão, a frase pronta e a marca da ficha não decidem por ela → o que ela quis (cerebro/livre.responde), ou None = o caminho de
     reserva: não é o dono (a vontade e o diário são só para ele), o Intelecto não leu esta fala (a nuvem, o PC sem ele), ou a fala é de PERIGO, e aí a resposta é a que já está escrita, com quem chamar."""
     try:
@@ -195,7 +195,7 @@ def _pela_vontade(ap, texto, quem, log, para=lambda: False):
         if quem != 'dono' or not intelecto.entendeu(texto): return None
         f = ap.lida(texto, casa.STELLA, quem=quem)
         if f and f.get('grupo') == bibliotecaria.PERIGO: return None
-        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), r.get('ferramenta') if r.get('passos') else '', log=log, para=para)
+        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), r.get('ferramenta') if r.get('passos') else '', log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
         return q and dict(q, entendeu=intelecto.entendeu(texto), lida=f)
     except Exception as e: log('a vontade dela não veio (segue pela reserva): %s' % str(e)[:200]); return None
 
@@ -376,16 +376,15 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             # que FAZ roda já e o que ela fez é a resposta (a memória não fala por cima); a da SESSÃO sobe à cabeça de quem responde, com o "recebido" da
             # memória. A que só CONSULTA entra na mesa da montagem (bibliotecaria.para_montar): a fala sai com o que ela trouxe. O resto é conversa, ou sobe
             # A STELLA NÃO PASSA POR AQUI (dono 26/12): ela quer e escolhe (_pela_vontade), e o que escolheu se cumpre no mesmo lugar (_segue_a_memoria, com o que ela disse)
-            seguiu, aula_ = None, aula if q in casa.SO_DO_DONO else None; ela = _pela_vontade(ap, texto, quem, log, levada) if q == casa.STELLA else None
+            seguiu, aula_ = None, aula if q in casa.SO_DO_DONO else None; como = []
+            def cumpre(e, f): sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; return pede_stella._segue_a_memoria(texto, f, None, como, quem=QUEM, sessao=cabeca(q), dito=e)
+            ela = _pela_vontade(ap, texto, quem, log, levada, cumpre) if q == casa.STELLA else None
             if levada(): return rp
             if ela:
-                rp['lida'] = (ela['lida'] or {}).get('assunto'); e_, como = ela['escolha'], ['a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto())]; pr = hes = None
-                if e_ == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']]}
-                elif e_ != 'pedir ajuda':
-                    try: sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; seguiu = pede_stella._segue_a_memoria(texto, ela['lida'], None, como, quem=QUEM, sessao=cabeca(q), dito=e_)
-                    except Exception as e: log('o que ela escolheu fazer (segue): %s' % str(e)[:160])
-                    if seguiu: pensa = lambda *a: seguiu
-                # pediu ajuda, ou a ferramenta não achou o que fazer: sobe a quem pensa (pensa, o de quem chamou)
+                rp['lida'] = (ela['lida'] or {}).get('assunto'); seguiu = ela.get('seguiu'); pr = hes = None; como.insert(0, 'a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto()))
+                if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']]}
+                elif seguiu: pensa = lambda *a: seguiu   # o trabalho da sessão
+                # pediu ajuda: sobe a quem pensa (pensa, o de quem chamou)
             elif dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
                 try: sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; seguiu = pede_stella._segue_a_memoria(texto, ap.lida(texto, q, quem=quem, aula=aula_), None, [], quem=QUEM, sessao=cabeca(q))
                 except Exception as e: log('o que o Intelecto disse para fazer (segue): %s' % str(e)[:160])

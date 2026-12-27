@@ -262,19 +262,33 @@ def _diz(CX, m, antes, P):
     return '\n'.join(T)
 
 
-def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False):
+def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
-    pedir ajuda. A que CONSULTA roda aqui, e ela quer de novo, já sabendo; a que FAZ, e a ajuda, quem atende cumpre (vigia.atende) → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)]},
+    pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
+    21:36). Uma coisa feita por fala: depois dela, só falar ou olhar. O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
+    atende cumpre ('seguiu') → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
     if I is None: import intelecto as I
     import bibliotecaria; from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
-    ficha, F, T, usou = casa.personalidade(r, falar=True), ficou(paginas(CX)), ferramentas.de_quem(r), []; L = bibliotecaria.lembrancas(r, frase)
+    ficha, F, T, usou = casa.personalidade(r, falar=True), ficou(paginas(CX)), ferramentas.de_quem(r), []; fez = {}; L = bibliotecaria.lembrancas(r, frase)
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
-        pode = {'falar': 'dizer alguma coisa a ele', **{n: ferramentas.linha(n, r) for n in T if n not in dict(usou)}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
-        q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- usei "%s", e ela trouxe: %s' % x for x in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita)); e = q.get('escolha')
+        pode = {'falar': 'dizer alguma coisa a ele', **{n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and not ferramentas.so_consulta(n, r))}, **({} if fez else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
+        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', v) if n in fez else ('usei', n, 'ela trouxe', v)) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita))
+        except Exception as x:
+            if not fez: raise
+            log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
+        e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s — "%s" (%s)' % (e, q.get('quero'), q.get('porque')))
-        if not ferramentas.so_consulta(e, r): return dict(q, usou=usou, escolha='pedir ajuda' if e == 'falar' and not str(q.get('fala') or '').strip() else e)
+        fala = str(q.get('fala') or '').strip()
+        if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (f.get('foto'), fala or f['texto']) if x))
+        if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
+        if not ferramentas.so_consulta(e, r):
+            try: f = cumpre(e) if cumpre else {}
+            except Exception as x: f = None; log('o que ela escolheu fazer não deu: %s' % str(x)[:160])
+            if f and f.get('veio'): fez[e] = f; usou.append((e, f['veio'][:3000])); continue
+            if f is None: usou.append((e, 'não consegui fazer isto agora')); continue
+            return dict(q, usou=usou, seguiu=f)
         usou.append((e, str(ferramentas.viva(e, r, frase) or 'nada')[:3000]))
 
 
