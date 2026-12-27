@@ -374,7 +374,10 @@ FIO = 8          # quantas falas da conversa vão à mesa (quatro idas e voltas)
 FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
-def fio(robo, frase=None, aula=None):
+CITOU = {}   # {a fala do dono: a hora da fala que ele arrastou para responder} (vigia.atende põe; as 12 últimas): o fio a traz
+
+
+def fio(robo, frase=None, aula=None, citou=None):
     """O FIO DA CONVERSA É A CONVERSA (dono 21/12 18:24–18:25: "NÃO é difícil o conceito do fio da conversa" · "Então tire esse corte"): as
     falas da conversa — a mesa inteira, não só as deste robô —, na ordem em que foram ditas, cada uma com QUEM disse, as FIO mais novas. Sem
     corte pelo assunto: o que se elaborou fica nos planos, e o assunto acaba quando o plano é implementado (_plano_do_assunto, na frente).
@@ -394,10 +397,13 @@ def fio(robo, frase=None, aula=None):
         fez = aula and aula.get('pergunta') and aula.get('na_pagina') and (('robô', aula['pergunta']),) or ()
         if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s"' % (aula['trecho'], aula['titulo']) + ('' if fez else '. A pergunta que a %s faz a ele: "%s"%s' % (robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else ''))),)
         sys.path.insert(0, casa.memoria()); import conversa
-        L, FEZ = [], {}
+        L, FEZ = [], {}; cit, alvo = CITOU.get(citou or frase), None
         for r in _cadernos(robo):   # só quem já conversou tem caderno
             C = conversa._todas(r)[-4 * FIO:]
             quem_ = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem a pessoa era: o caso da resposta, do mesmo momento
+            if cit:   # A FALA QUE ELE ARRASTOU PARA RESPONDER (dono 27/12 04:11: citou a foto do desenho, "E este aqui?", e ela imaginou a foto de uma pessoa): a mais nova deste robô até aquela hora, por mais antiga que seja
+                a_ = max((x for x in conversa._todas(r) if x.get('de') == r and (x.get('texto') or '').strip() and str(x.get('em'))[:23] <= cit[:23]), key=lambda x: str(x['em']), default=None)
+                if a_ and (not alvo or str(a_['em']) > str(alvo[1]['em'])): alvo = (r, a_)
             for x in C:
                 if (x.get('texto') or '').strip(): L.append((str(x.get('em')), 0 if x.get('de') == 'dono' else 1, ('dono' if quem_.get((x.get('em'), x.get('lugar'))) == 'dono' else 'cliente') if x.get('de') == 'dono' else 'robô' if r == robo else r.capitalize(),
                                                              ' '.join(x['texto'].split())[:casa.BALAO]))
@@ -406,6 +412,9 @@ def fio(robo, frase=None, aula=None):
         T_, soma = [], 0
         for em_, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
             f_ = q not in ('dono', 'cliente') and FEZ.get((em_, tx)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_)   # de trás para a frente: o feito fica antes da fala que o conta
+        if alvo:
+            r, a_ = alvo; t_ = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', a_['texto']).split())[:600]; k = (a_.get('caso') or {}).get('resultado')
+            T_.insert(0, ('robô' if r == robo and r in casa.SO_DO_DONO else '%s, na fala que o dono apontou agora: é a ela que ele responde' % ('robô' if r == robo else r.capitalize()), t_ + (' [%s]' % k if k else '')))
         return plano + tuple(reversed(T_)) + fez
     except Exception: return ()
 

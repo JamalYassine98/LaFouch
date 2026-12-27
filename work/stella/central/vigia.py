@@ -341,7 +341,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         # A FRASE É LIDA UMA VEZ SÓ (dono 21/12 00:09 "Concordo" — a lentidão: a frase era lida para o veredito e de novo para a mesa, ~4 s a
         # mais por fala): a leitura da mesa vem PRIMEIRO e o veredito, logo abaixo, usa essa MESMA leitura (aprende.lida acha a da mesa: a ficha
         # lida já diz se é elogio ou bronca). O que ela decide — quem responde, a quem o dono falou — só vale depois do veredito e dos comandos.
-        Q = None
+        Q = None; apontou = None
+        if cita and dono_:
+            sys.path[:0] = [casa.memoria(), casa.cerebro()]; import bibliotecaria as apontou; apontou.CITOU[texto] = cita   # a fala que ele arrastou vai com esta (bibliotecaria.fio)
+            while len(apontou.CITOU) > 12: apontou.CITOU.pop(next(iter(apontou.CITOU)))
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
             try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem, aula=aula)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
             except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
@@ -371,6 +374,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         # nuvem cada um custava o Claude): a resposta pronta da memória (aprende.pronta) sai sem pensar; só o que ela não sabe sobe a escada.
         if Q: q, rp['tambem'], rp['para'] = Q[0], list(Q[1:]), para_   # o que a leitura (lá em cima) disse: quem responde e a quem o dono falou
         junto = junta(q, rp['tambem']) if junta else None
+        if junto and apontou: apontou.CITOU[junto] = cita
         if junto: texto = junto   # esta fala levou a anterior de quem responde: o texto passa a ser o das duas
         if ap and not com_foto:
             if junto:
