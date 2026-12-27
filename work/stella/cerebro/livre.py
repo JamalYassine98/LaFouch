@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# A VONTADE DA STELLA, UMA SÓ (dono 26/12: viver → importar-se → querer → fazer; o desenho: o circuito, COMO FICARIA): quando o senhor fala com ela (responde), depois de responder e quando
+# A VONTADE DA STELLA, UMA SÓ (dono 26/12: viver → pensar → querer → fazer; o desenho: o circuito, COMO FICARIA): quando o senhor fala com ela (responde), depois de responder e quando
 # ninguém fala (vive). A mesma vontade (intelecto.quer), o mesmo livro (escola: tempo-livre) e o mesmo diário. Quem a chama na conversa: central/vigia.atende.
 # O TEMPO LIVRE (dono 22/12 00:00–00:14: "eu quero dar AINDA MAIS liberdade para ela no tempo livre" · "Ela é livre… ISSO JÁ EXISTE" ·
 # "Concordo em fazer agora"; o desenho: o circuito, a caixa A VONTADE). ALGO ACONTECE (cerebro/ciclo.MOTIVOS: acabou um estudo, virou o dia — sem
@@ -227,12 +227,12 @@ def lembra(o_que, CX=None):
     return bibliotecaria.lembrancas(casa.STELLA, o_que) + [F[i] for i in bibliotecaria.perto(F, o_que, 3)] + bibliotecaria.estudou(o_que)
 
 
-_QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto presta atenção nisto quando ele fala
+_QUER = {}   # o que ela quis por último ({'quero'}): o intelecto presta atenção nisto quando ele fala
 
 
 def _busca(q):
     """a vontade vai à memória, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela"""
-    _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
+    _QUER['quero'] = q.get('quero'); t = str(q.get('lembrar') or '').strip(' ."')
     return lembra(t) if t and t.lower() != 'nada' else []
 
 
@@ -286,7 +286,7 @@ def desenha(pedido, CX=None, I=None):
     """A FERRAMENTA DE DESENHAR NA CONVERSA (fonte/ferramentas; dono 26/12 23:04): desenha o que ela quis, ou o que ele pediu, e a página entra no caderno na hora → o que ela desenhou, em uma frase"""
     if I is None: import intelecto as I
     CX = CX or casa.pc_central(); P = paginas(CX); q = getattr(_QUIS, 'q', None) or {'quero': 'desenhar o que o senhor pediu: "%s"' % pedido, 'porque': 'ele quer ver um desenho meu'}; _QUIS.q = None; t = time.time()
-    p = _traca({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'desenhar', **{k: q.get(k) for k in ('importa', 'quero', 'porque')}}, casa.personalidade(casa.STELLA, falar=True), P, I, 'O senhor me disse: "%s"' % pedido, q.get('lembrou'))
+    p = _traca({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'desenhar', **{k: q.get(k) for k in ('quero', 'porque')}}, casa.personalidade(casa.STELLA, falar=True), P, I, 'O senhor me disse: "%s"' % pedido, q.get('lembrou'))
     p['s'] = round(time.time() - t, 1); _escreve(CX, p); d = p['desenho']
     return 'desenhei "%s" no meu caderno de Desenhos, com: %s' % (d['nome'], ', '.join(str(x.get('parte')) for x in d['partes']))
 
@@ -479,7 +479,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
     21:36). Uma coisa feita por fala: depois dela, só falar, olhar, ou desenhar ("pausa os estudos, eu quero ver o seu desenho"). O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
-    atende cumpre ('seguiu') → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
+    atende cumpre ('seguiu') → {'escolha', 'fala', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
     if I is None: import intelecto as I
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
@@ -499,7 +499,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
         q['pensou'] = ' '.join(inteira(x + '.' * (x[-1:] not in '.!?')) for x in (' '.join(str(t or '').split()) for t in (q.get('penso'), q.get('desenvolve'), *(x['penso'] for x in q.get('trama') or []))) if x.strip(' ."').lower() not in ('', 'nada'))   # O PENSAMENTO FICA (27/12): vai ao caso da fala dela e volta no fio (bibliotecaria.fio), só para ela
-        quis = {k: q[k] for k in ('penso', 'importa', 'quero', 'porque', 'lembrar', 'lembrou') if k in q} if q.get('lembrou') is not None else quis   # o 1º tempo da vontade vale para a resposta inteira
+        quis = {k: q[k] for k in ('penso', 'quero', 'porque', 'lembrar', 'lembrou') if k in q} if q.get('lembrou') is not None else quis   # o 1º tempo da vontade vale para a resposta inteira
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
@@ -567,7 +567,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
             g = ' '.join(str(q.get('gostei') or '').split()); G = [x['tinta'] for x in P if x.get('sobre') == 'gosto']
             if g and g.strip(' ."').lower() != 'nada' and not bibliotecaria.perto(G, g, 1, .9): x = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': 'escrever', 'sobre': 'gosto', 'tinta': g if g[-1] in '.!?' else g + '.'}; _escreve(CX, x, log); P.append(x); log('o gosto dela: "%s"' % g)
         tinha, primeira = [], False
-        p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque')}
+        p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'quero': q.get('quero'), 'porque': q.get('porque')}
         if dá[e]:
             if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
             t = time.time()
