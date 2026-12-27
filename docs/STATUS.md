@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ler as aulas da escola e desenhar a memória (Hoje x Proposta), só leitura | — |
 
 ## Fila
 
