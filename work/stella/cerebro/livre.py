@@ -319,11 +319,17 @@ def aberto(P, e='pedir'):
     return p if p.get('escolha') == e and p.get('tinta') and p.get('resposta') in (None, 'ainda não') else None
 
 
+SEGUIU = 'a conversa seguiu'   # a marca do recado que não foi ao chat: ele falou antes
+
+
 def chama(CX, P, log=print):
     """ELA CHAMA O SENHOR: o pedido e a pergunta que esperam vão ao chat com as palavras dela (o recado), e o celular avisa. UMA VEZ SÓ: a hora em que foi fica na
     página (chamou). Não deu (sem internet): vai na próxima vez que ela olhar — quando ele falar com ela, ou no próximo tempo livre."""
+    import dono
     for p in (aberto(P), aberto(P, 'perguntar'), aberto(P, 'falar')):
         if not p or not p.get('recado') or p.get('chamou'): continue
+        if dono.ultima(CX)[0] > time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')):   # ele falou enquanto ela escrevia: a conversa seguiu, e o recado não entra por cima dela (27/12: chegava antes da resposta). A página fica
+            p['resposta'] = SEGUIU; _escreve(CX, {'marca': p['em'], 'resposta': p['resposta']}); continue
         try: import ponte_stella; p['chamou'] = ponte_stella.chama(casa.STELLA, p['recado'], 'stella-' + re.sub(r'\D', '', p['em']), CX)
         except Exception as x: log('o recado dela ainda não foi ao chat: %s' % str(x)[:160]); continue
         _escreve(CX, {'marca': p['em'], 'chamou': p['chamou']}); log('ela chamou o senhor no chat: "%s"' % p['recado'])
@@ -358,7 +364,7 @@ def ouviu(CX=None, log=print, I=None):
 def _pedido(P):
     """um pedido ao dono, uma vontade que não está na lista (dono 24/12 13:10: "eu gostaria que ela tivesse mais vontades livres" · 13:11 "Concordo") → (o nome, o material), ou None (já há um esperando). Quem decide se faz é ele."""
     if aberto(P): return None
-    J = [p['tinta'] + (' (ele respondeu: %s)' % p['resposta'] if p.get('resposta') else '') for p in P if p.get('escolha') == 'pedir' and p.get('tinta')]
+    J = [p['tinta'] + (' (ele respondeu: %s)' % p['resposta'] if p.get('resposta') not in (None, SEGUIU) else '') for p in P if p.get('escolha') == 'pedir' and p.get('tinta')]
     return 'pedido: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), 'O QUE VOCÊ JÁ PODE FAZER SOZINHA: %s\nO QUE JÁ PEDIU ANTES:\n%s' % ('; '.join(d for k, (d, _) in PODE.items() if k != 'pedir'), '\n'.join('- ' + t for t in J[-10:]) or 'nada ainda')
 
 
@@ -468,12 +474,14 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
     if not maior.vivo(prazo=2): raise RuntimeError('o tempo livre espera o Intelecto ligar')
     ouviu(CX, log, I); P = paginas(CX)               # o que ele respondeu com o PC desligado, e o recado que ainda não foi
     import dono, estuda
-    diz = 'O senhor falou comigo. ' + conversa[0] if conversa else _diz(CX, m, antes, P)
+    # A CONVERSA QUE ACABOU ESTÁ RESPONDIDA (dono 27/12 03:08: "Ela JÁ respondeu mas é como se do jeito que o fluxograma ta ele repete 3x a mesma coisa"): o tempo livre começava com "o senhor falou comigo", a mesma fala, como se fosse nova, e ela
+    # respondia outra vez, por pergunta e por pedido
+    diz = 'Conversei com o senhor. %s Eu já respondi a ele: "%s". Isso está respondido, e agora a vez de falar é dele.' % conversa if conversa else _diz(CX, m, antes, P)
     if not diz: return None
     outro = lambda: estuda.folha(CX).get('estado') == 'estudando' or bool(estuda._RODANDO)
     livre = lambda: dono.ultima(CX)[0] == t0 and not outro()   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
     hora = lambda p: time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S'))
-    feito = [p for p in P if p.get('desenho') and hora(p) >= t0] + [{'escolha': 'respondi a ele', 'tinta': conversa[1]}] if conversa else []   # o que já desenhou para ele nesta conversa está feito   # sem limite de vezes: ela para quando quer descansar (as 30 últimas coisas feitas cabem na leitura dela)
+    feito = [p for p in P if p.get('desenho') and hora(p) >= t0] + [{'escolha': 'respondi a ele'}] if conversa else []   # o que já desenhou para ele nesta conversa está feito   # sem limite de vezes: ela para quando quer descansar (as 30 últimas coisas feitas cabem na leitura dela)
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         a = aberto(P); ainda = '"%s" (pedi ao senhor em %s/%s, e ele %s)' % (a['tinta'], a['em'][8:10], a['em'][5:7], 'respondeu: ainda não' if a.get('resposta') else 'ainda não respondeu') if a else ''   # o desejo que fica: ela o lê antes de cada escolha
@@ -495,7 +503,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
                 c = I.caderno(ficha, 'estudar: abri a aula "%s", li e %s %d perguntas' % (t_, 'fiz a prova, de' if A[t_].get('nova') else 'refiz', r[0]['total']), r[1]); p.update(r[0], lapis=c.get('lapis'), tinta=c.get('tinta'))
             else:
                 r = e in ('falar', 'perguntar', 'pedir')   # estes são para ele: levam o recado
-                c = I.caderno(ficha, PODE[e][0], ('O QUE VOCÊ QUIS: %s\nPOR QUÊ: %s\n\n' % (p['quero'], p['porque']) if e in QUIS else '') + (dá[e][1] or 'O QUE ACONTECEU: %s%s' % (diz, '\nO QUE VOCÊ JÁ DISSE A ELE: ' + conversa[1] if conversa else '')), r); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'), **({'recado': inteira(c.get('recado')) or c.get('tinta')} if r else {}))
+                c = I.caderno(ficha, PODE[e][0], ('O QUE VOCÊ QUIS: %s\nPOR QUÊ: %s\n\n' % (p['quero'], p['porque']) if e in QUIS else '') + (dá[e][1] or 'O QUE ACONTECEU: ' + diz), r); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'), **({'recado': inteira(c.get('recado')) or c.get('tinta')} if r else {}))
             p['s'] = round(time.time() - t, 1)
         if not (conversa and e == 'descansar'): _escreve(CX, p, log)   # descansar depois de uma conversa não é página
         P.append(p); feito.append(p); chama(CX, P, log); log('o tempo livre: ela quis %s — "%s" (%s)%s' % (e, p['quero'], p['porque'], ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ' · desenhou: %s' % p['desenho']['nome'] if p.get('desenho') else ''))
