@@ -1,0 +1,13 @@
+import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
+# PROVA · UM CÉREBRO SÓ (dono 27/12 03:50-03:56): o intelecto, a memória e a vontade da Stella ligados de ida e volta. Em 26/12 a porta dela para o próprio caderno (minha_vida) saiu do código sem ninguém notar: se um fio
+# for cortado outra vez, esta prova acusa. Sem o modelo e sem internet: só olha se cada um chama o outro.
+import inspect
+sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
+import livre, aprende
+from intelecto import maior
+FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in inspect.getsource(maior.quer), 'conversando, quem busca é ela': '_busca(q)' in inspect.getsource(livre.responde),
+        'sozinha, é o mesmo': 'busca=_busca' in inspect.getsource(livre._vive), 'a memória é o diário inteiro, as conversas e as aulas': all(x in inspect.getsource(livre.lembra) for x in ('ficou(paginas(', 'lembrancas(', 'estudou(')),
+        'o intelecto entende com a memória e com o que ela quer': 'para_entender(' in inspect.getsource(aprende._do_intelecto) and all(x in inspect.getsource(livre.para_entender) for x in ('lembra(', '_QUER')),
+        'o que ela lembrou chega à mão': "q.get('lembrou')" in inspect.getsource(livre._vive) and "q.get('lembrou')" in inspect.getsource(livre.desenha)}
+for n, ok in FIOS.items(): print('ok ' if ok else 'FIO CORTADO', n)
+sys.exit(0 if all(FIOS.values()) else 1)

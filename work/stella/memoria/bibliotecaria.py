@@ -410,16 +410,29 @@ def fio(robo, frase=None, aula=None):
     except Exception: return ()
 
 
+def perto(T, frase, n, corte=.5):
+    """PROCURAR PELO SENTIDO num punhado de textos (as conversas, o diário dela), no leitor que já está ligado → os lugares dos n mais perto de frase, o mais perto primeiro; o que diz quase o mesmo que um já escolhido não
+    vem de novo (27/12: a mesma frase vinha dez vezes, e ela a repetia). O que foi lido uma vez não se lê de novo. Sem ele nesta máquina: nenhum."""
+    import numpy as np
+    L = ligado()
+    if not (L and T and frase): return []
+    V = _VIVO.setdefault('lembrancas', {}); novos = [t for t in dict.fromkeys(T) if t not in V]
+    for t, e in zip(novos, L['m'].encode([cl(t) for t in novos], normalize_embeddings=True, show_progress_bar=False) if novos else ()): V[t] = e
+    M = np.stack([V[t] for t in T]); s = M @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]; E = []
+    for i in np.argsort(-s):
+        if len(E) >= n or s[i] <= corte: break
+        if all(float(M[i] @ M[j]) < .93 for j in E): E.append(int(i))
+    return E
+
+
 def lembrancas(robo, frase, n=2):
-    """AS LEMBRANÇAS VÊM JUNTO (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que esta fala faz lembrar, pelo sentido, no leitor que ela já tem ligado
-    → [uma frase por lembrança], a mais perto primeiro: vão à vontade da Stella (cerebro/livre.responde). Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa). O que foi lido uma vez não se lê de novo. Sem ela nesta máquina: nada."""
-    import conversa, numpy as np
-    L = ligado(); C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente'][:-FIO // 2] if L else []
-    if not C: return []
-    V = _VIVO.setdefault('lembrancas', {}); diz = lambda c: cl('%s. %s' % (' '.join(c['pedido'].split())[:400], ' '.join(c['resposta'].split())[:400])); novas = [c for c in C if (robo, c['em']) not in V]
-    for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e
-    s = np.stack([V[robo, c['em']] for c in C]) @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
-    return ['em %s/%s o senhor disse "%s", e eu respondi "%s"' % (C[i]['em'][8:10], C[i]['em'][5:7], ' '.join(C[i]['pedido'].split())[:300], ' '.join(C[i]['resposta'].split())[:400]) for i in np.argsort(-s)[:n] if s[i] > .5]
+    """AS CONVERSAS DE OUTRAS HORAS (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que isto faz lembrar → [uma frase por lembrança], a mais perto primeiro. Vem o que
+    ACONTECEU: o que ele disse, o que se fez, e só o começo do que o robô respondeu. Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa)."""
+    import conversa
+    limpo = lambda t, k: ' '.join(str(t or '').split())[:k]
+    C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente'][:-FIO // 2]
+    return ['em %s/%s o senhor disse "%s", e eu %s' % (c['em'][8:10], c['em'][5:7], limpo(c['pedido'], 300), limpo(c['resultado'], 200) if c.get('resultado') else 'respondi: "%s"' % limpo(c['resposta'], 160))
+            for c in (C[i] for i in perto(['%s. %s' % (limpo(c['pedido'], 400), limpo(c['resposta'], 400)) for c in C], frase, n))]
 
 
 ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa ficam abaixo; a pergunta de uma matéria, o cliente e o sentimento, acima

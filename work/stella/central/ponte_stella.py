@@ -544,8 +544,9 @@ def conversa(CX, doc, robo, pensa=None, log=print, tok=None, contada=False):
         return json.dumps({'texto': '', 'junto': minha['trocada']}) if minha['trocada'] and r is not None else r   # (virou pedido a um olho = segue o dela)
     finally:
         with _EM_CURSO_TRAVA:
-            EM_CURSO['n'] -= 1
+            EM_CURSO['n'] -= 1; fim = not EM_CURSO['n']
             if minha in _ABERTAS: _ABERTAS.remove(minha)
+        if fim: casa.acorda()   # a conversa acabou: o código novo que esperava por isso entra agora (27/12: ninguém avisava o plantão, e uma correção das 03:10 só entrou às 03:35, com o envio seguinte)
 
 
 def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crachá de quem atende (a nuvem passa o dela)
@@ -1265,6 +1266,7 @@ def aquece(CX, log=print):
         if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa('dono')]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
+        import livre; livre.lembra('oi', CX)   # e o diário da Stella, lido uma vez pelo leitor dela: a 1ª lembrança não paga a leitura das páginas todas
         B = _biblia(); B._historias(); B._versiculos()   # e a Bíblia da Elia: a 1ª história do dia não paga a leitura das aulas e dos versículos
         log('a ponte está quente (o intelecto, a memória, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])

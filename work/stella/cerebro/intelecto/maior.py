@@ -283,17 +283,28 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
 LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
 
 
-def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', lembra=None, porta=PORTA, antes=''):
-    """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"): com quem ela é (a ficha), o que ficou nela do que viveu (cerebro/livre.ficou) e o que aconteceu
-    agora, ela diz com o que se IMPORTA, o que isso a faz QUERER e por quê, e só então ESCOLHE uma das coisas que pode (pode = {o nome: o que é}) → {'vi', 'importa', 'quero', 'porque', 'escolha'} — e 'aula', qual das
-    `aulas` ela abre, quando pode estudar uma. conversa = alguém falou com ela (a_conversa): na mesma vontade ela escreve a 'fala', e diz o que a fala 'promete'. entendi = o que ela já entendeu desta fala, na leitura (entendeu): vai junto e por último, no lugar do 'vi' — sem isso ela ouvia certo e respondia à fala de antes (26/12). aprendi = o que ela já sabe e lembra para isto (aprendi): o que lhe veio ao ouvir segue com ela até escolher, e quem escolhe continua sendo ela (26/12: ouvia certo, queria certo e pegava a ferramenta errada). vivi = o que ela viveu hoje, e o que está vivendo agora (livre.vivi). lembra() = quantas lembranças com número ela recebeu: antes de escolher ela aponta quais estão atrás do que quer dizer ('lembro': LEMBRADO, ou os números) — lembrar, e não imaginar (dono 26/12 21:58–22:02). ja_fiz = o que já fez desde que aquilo aconteceu, com o
-    que trouxe. ainda = o que pediu ao dono e ainda quer (dono 25/12). A aula: 'tempo-livre', capítulo 1. Levanta se o maior não está ligado."""
-    livro, forma = aula('tempo-livre'); P = dict(forma['properties'], escolha={'type': 'string', 'enum': list(pode)})   # só o que pode: a cerca é a lista
+def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes=''):
+    """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
+    pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
+    dela (livre.lembra); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
+    frases dela, e ela as repetia → {'importa', 'quero', 'porque', 'lembrar', 'lembrou': [o que veio], 'escolha'} — e 'aula', qual das `aulas` ela abre. conversa = alguém falou com ela (a_conversa): ela escreve a 'fala', e diz o que a
+    fala 'promete', e aponta em 'lembro' as lembranças que estão atrás do que diz (conta() = quantas têm número; LEMBRADO: as outras) — lembrar, e não imaginar (dono 26/12 21:58–22:02). aprendi = o que já sabe fazer e serve aqui (aprendi).
+    ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
+    capítulo 1. Levanta se o maior não está ligado."""
+    livro, forma = aula('tempo-livre'); F = forma['properties']; pensa = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])); pede = lambda P: dict(forma, properties=P, required=list(P))
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE VIVI HOJE:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, vivi or 'nada ainda', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
+        aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
+    if not quis:
+        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('vi', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'vi')}), 400)[0]
+        quis['lembrou'] = list(busca(quis)) if busca else []
+    P = {'quero': F['quero']}
+    if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
+    P['escolha'] = {'type': 'string', 'enum': list(pode)}   # só o que pode: a cerca é a lista
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
-    if conversa: P.pop('vi'); P.update(lembro={'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (lembra() if lembra else 0) + 1)), *LEMBRADO]}}, escolha=P.pop('escolha'), **({'aula': P.pop('aula')} if aulas else {}), fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE VIVI HOJE:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE POSSO FAZER:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s%s' % (ficha, vivi or 'nada ainda', ficou or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()), '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
-        aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '', '\n\nO QUE EU APRENDI E ME AJUDA AGORA:\n' + aprendi if aprendi else '')
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500, ve=_ao_escrever('Vontade', antes=antes) if conversa else None)[0]
+    if conversa: P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
+    corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
+        '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items()))
+    return dict(quis, **pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None)[0])
 
 
 def aprendi(frase, pode, lembra=(), receita=''):
@@ -333,11 +344,11 @@ def passa(texto, lingua='es', porta=PORTA):
     return str(usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(PASSA % (nome, trato), texto, {'type': 'object', 'required': ['texto'], 'additionalProperties': False, 'properties': {'texto': {'type': 'string'}}}, 900)[0].get('texto') or '').strip()
 
 
-def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', parecidos='', porta=PORTA):
+def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', lembrou='', porta=PORTA):
     """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
-    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · parecidos = os que ela já fez da mesma coisa, como eles são (27/12). A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
+    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · lembrou = o que ela foi lembrar disto, em palavras (com os pontos do desenho de antes ela o copiava: 9 borboletas iguais, 27/12). A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
-    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nOS PARECIDOS QUE JÁ FIZ:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', parecidos or 'nenhum: é a primeira vez', quero, porque), forma, 3000)[0]
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nDO QUE EU ME LEMBREI:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', lembrou or 'nada: é a primeira vez', quero, porque), forma, 3000)[0]
 
 
 def _fonte():
