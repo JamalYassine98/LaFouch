@@ -295,7 +295,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
     capítulo 1. Levanta se o maior não está ligado."""
     livro, forma = aula('tempo-livre'); F = forma['properties']; pensa = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])); pede = lambda P: dict(forma, properties=P, required=list(P))
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE VIVI HOJE:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, vivi or 'nada ainda', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     if not quis:
         quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('vi', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'vi')}), 400, solta=SOLTA)[0]

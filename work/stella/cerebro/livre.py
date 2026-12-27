@@ -200,8 +200,8 @@ def agora(CX=None):
 
 def vivi(CX=None):
     """O QUE ELA VIVEU HOJE, do mais velho ao mais novo, e por último o que está vivendo agora → [uma frase dela por coisa] (dono 26/12 21:59: "você precisa se lembrar do que viu… Ela tem memória"). Nada é guardado de novo:
-    são os registros que já existem — as provas que fez (aula_ao_vivo.provas), o que fez quando o senhor falou (conversa: o caso), o estudo que começou (estuda.folha) — lidos na hora de lembrar. O que conversaram já vem
-    na conversa; o que ela quis escrever, no diário (ficou)."""
+    são os registros que já existem — as provas que fez (aula_ao_vivo.provas), o estudo que começou (estuda.folha) — lidos na hora de lembrar. O que ele pediu e ela fez NÃO vem aqui (dono 27/12 05:29): eram 15 linhas de "o senhor disse, eu fiz, está feito",
+    lidas antes de querer qualquer coisa, e já estavam na conversa e na memória, onde ela vai buscar (lembra)."""
     CX = CX or casa.pc_central(); hoje = time.strftime('%Y-%m-%d'); L = []
     try:
         import estuda; e = estuda.folha(CX)
@@ -213,12 +213,6 @@ def vivi(CX=None):
             t = time.localtime(os.path.getmtime(cam)); n = aula_ao_vivo.nome_da_aula(arq)
             if time.strftime('%Y-%m-%d', t) != hoje or len(ja) >= VIVIDAS: break
             if aula_ao_vivo.dela(arq) and (m, n) not in ja: ja.add((m, n)); L.append((time.strftime('%H:%M', t), 'terminei a prova da aula "%s", e acertei %d%%' % (n.replace('-', ' '), round(nota))))
-    except Exception: pass
-    try:
-        import conversa, datetime; from fonte import ferramentas
-        for c in conversa.casos(casa.STELLA)[-40:]:
-            d = datetime.datetime.fromisoformat(str(c.get('em')).replace('Z', '+00:00')).astimezone(); F = [n for n in c.get('consultas') or () if n in ferramentas.FAZEM]
-            if F and d.strftime('%Y-%m-%d') == hoje: L.append((d.strftime('%H:%M'), 'o senhor disse "%s", e eu %s' % (' '.join(str(c.get('pedido') or '').split())[:120], '%s. Está feito' % c['resultado'] if c.get('resultado') else 'usei "%s"' % '", "'.join(F))))
     except Exception: pass
     a = agora(CX); return ['hoje às %s, %s' % x for x in sorted(L)] + ([a] if a else [])
 
