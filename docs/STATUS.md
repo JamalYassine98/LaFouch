@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a porta da conversa: a mensagem primeiro, e cada prova lida uma vez só | work/stella/escola/aula_ao_vivo.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 27/12 02:00 — CLAUDINHO: a mensagem do dono é atendida primeiro, e cada prova é lida uma vez só
 - 27/12 00:02 — CLAUDINHO: as quatro provas refeitas: Bíblia 97, Contexto 97 e 97, escrita 84
 - 26/12 23:49 — CLAUDINHO: provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC
 - 26/12 23:30 — CLAUDINHO: duas falas juntas não se apagam; a Stella desenha na conversa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 26/12 12:50 — CLAUDINHO: a Elia: as situacoes que nunca passavam, a memoria sem perder ficha, a conversa no meio da aula, o esboco dos livros
 - 26/12 03:52 — CLAUDINHO: o Intelecto diz o que fazer na 1a leitura em todos os robos e so confirma o que esta na mesa; no PC desde 03:51 (e9766ff7d), circuito atualizado; falta o dono testar no celular dele
 - 25/12 05:58 — CLAUDINHO: a Elia: o esboco aprovado guardado, as 50 aulas da Biblia na folha da Stella, o plano, a primeira semana de aulas e o rascunho da ficha para o dono ler
-- 25/12 04:54 — CLAUDINHO: a Stella chama o dono no chat: o pedido e a pergunta dela levam o recado, o celular avisa e ela anota a resposta (PC 80cf15f92, nuvem de teste, app v793); falta ver no celular dele
