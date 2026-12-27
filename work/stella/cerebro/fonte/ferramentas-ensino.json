@@ -406,6 +406,32 @@
    ]
   ]
  },
+ "foto_do_boletim": {
+  "fez": "Mandou a foto do boletim",
+  "acao": "cria",
+  "nao": "faz prova nem começa os estudos (é de estudar), nem mostra desenho (é de foto_do_caderno)",
+  "usa": [
+   "me mostra o seu boletim",
+   "quero ver as suas notas",
+   "como você foi nas provas? me manda aqui",
+   "muéstrame tu boletín",
+   "tira uma foto das suas notas para mim"
+  ],
+  "nao_usa": [
+   [
+    "mostra aqui o que você desenhou",
+    "foto_do_caderno"
+   ],
+   [
+    "vai estudar agora",
+    "estudar"
+   ],
+   [
+    "parabéns pelas notas",
+    "falar"
+   ]
+  ]
+ },
  "confere_tela": {
   "fez": "Conferiu a tela",
   "acao": "olha",

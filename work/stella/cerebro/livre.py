@@ -313,22 +313,45 @@ def _na_folha(d, D, x0, y0, z):
     for L, _ in F: d.line(L, fill='#4d4a44', width=max(2, round(1.9 * z)), joint='curve')
 
 
+def _papel(W, H):
+    """a folha em branco de uma foto (o caderno, o boletim) → (a imagem, a mão que risca nela, a letra)"""
+    from PIL import Image, ImageDraw, ImageFont
+    I = Image.new('RGB', (W, H), '#ebdec0'); letra = ImageFont.load_default()   # (a letra que vem com ele não tem "ç")
+    for f in ('georgia.ttf', 'arial.ttf', 'DejaVuSans.ttf'):
+        try: letra = ImageFont.truetype(f, 30); break
+        except OSError: pass
+    return I, ImageDraw.Draw(I), letra
+
+
+def _revela(I, nome):
+    """a foto na pasta de onde o chat a leva → a marca do arquivo"""
+    import trabalho; n = '%s-%d.jpg' % (nome, int(time.time() * 1000)); pasta = os.path.join(trabalho.SESSOES, 'argus', 'fotos'); os.makedirs(pasta, exist_ok=True); I.save(os.path.join(pasta, n), quality=90)
+    return 'ARQUIVO{fotos/%s}' % n
+
+
+def fotografa_o_boletim():
+    """O BOLETIM DELA NO CHAT (dono 27/12 06:14: "neste caso ela devia mostrar o boletim… é o mesmo quando ela queria mostrar o desenho e não conseguia"): as notas que a Central já mostra (aula_ao_vivo.boletim), numa foto → a
+    marca do arquivo e as notas de hoje em palavras, para ela falar do que está lá; '' = nenhuma prova feita"""
+    import aula_ao_vivo; B = [x for x in aula_ao_vivo.boletim() if x.get('v') is not None]; hoje = time.strftime('%d/%m')
+    if not B: return ''
+    n = (len(B) + 1) // 2; I, d, letra = _papel(1500, 130 + 58 * n); d.text((40, 34), 'Meu boletim', fill='#4d4a44', font=letra); d.text((1460, 34), 'a nota da última prova', fill='#8a7f66', font=letra, anchor='ra')
+    for i, x in enumerate(B):
+        a, y = 40 + i // n * 740, 110 + i % n * 58; d.line([(a, y + 46), (a + 680, y + 46)], fill='#d6c8a6', width=2)
+        d.text((a, y), x['n'][:26], fill='#4d4a44', font=letra); d.text((a + 600, y), x['d'], fill='#8a7f66', font=letra, anchor='ra'); d.text((a + 680, y), str(x['v']), fill='#2f7d4f' if x['v'] >= 90 else '#a3392f' if x['v'] < 75 else '#4d4a44', font=letra, anchor='ra')
+    H = [x for x in B if x['d'] == hoje]
+    return '%s tirei a foto do meu boletim e ela já está no chat, com a nota da última prova de %d matérias%s' % (_revela(I, 'boletim'), len(B), '. As de hoje: ' + ', '.join('%s %d' % (x['n'], x['v']) for x in H) if H else '; hoje não fiz prova')
+
+
 def fotografa(frase, CX=None):
     """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome; ele, ou ela, falou em desenhos, os
     últimos quatro; senão, o último → a marca do arquivo e o que saiu na foto, ou '' (ainda não desenhou)"""
-    from PIL import Image, ImageDraw, ImageFont; import trabalho
     q = getattr(_QUIS, 'q', None) or {}; _QUIS.q = None; P = [p for p in paginas(CX or casa.pc_central()) if p.get('desenho')]
     if not P: return ''
     P = list({p['desenho']['nome']: p for p in P}.values()); P.sort(key=lambda p: p['em']); s = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(str(t or '')).lower())); dito = s(frase + ' ' + str(q.get('quero')))
     E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in dito.split() else -1:]
-    z, W, H = 3, 960, 580; I = Image.new('RGB', (W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2)), '#ebdec0'); d = ImageDraw.Draw(I)
-    letra = ImageFont.load_default()   # (a letra que vem com ele não tem "ç")
-    for f in ('georgia.ttf', 'arial.ttf', 'DejaVuSans.ttf'):
-        try: letra = ImageFont.truetype(f, 30); break
-        except OSError: pass
+    z, W, H = 3, 960, 580; I, d, letra = _papel(W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2))
     for i, p in enumerate(E): x, y = i % 2 * W, i // 2 * H; d.text((x + 30, y + 16), p['desenho']['nome'], fill='#4d4a44', font=letra); _na_folha(d, p['desenho'], x + 30, y + 70, z)
-    n = 'caderno-%d.jpg' % int(time.time() * 1000); pasta = os.path.join(trabalho.SESSOES, 'argus', 'fotos'); os.makedirs(pasta, exist_ok=True); I.save(os.path.join(pasta, n), quality=90)
-    return 'ARQUIVO{fotos/%s} tirei a foto do meu caderno e ela já está no chat, com: %s' % (n, '; '.join('"%s" (%s)' % (p['desenho']['nome'], ', '.join(str(x.get('parte')) for x in p['desenho']['partes'])[:200]) for p in E))
+    return '%s tirei a foto do meu caderno e ela já está no chat, com: %s' % (_revela(I, 'caderno'), '; '.join('"%s" (%s)' % (p['desenho']['nome'], ', '.join(str(x.get('parte')) for x in p['desenho']['partes'])[:200]) for p in E))
 
 
 def aprendeu(frase, explicou, fio, CX=None, log=print, I=None):
