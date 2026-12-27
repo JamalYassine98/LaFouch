@@ -546,8 +546,8 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
     for g in tinha: g['resposta'] = SEGUIU; _escreve(CX, {'marca': g['em'], 'resposta': SEGUIU})
     # A CONVERSA QUE ACABOU ESTÁ RESPONDIDA (dono 27/12 03:08: "Ela JÁ respondeu mas é como se do jeito que o fluxograma ta ele repete 3x a mesma coisa"): o tempo livre começava com "o senhor falou comigo", a mesma fala, como se fosse nova, e ela
     # respondia outra vez, por pergunta e por pedido
-    if conversa: import conversa as caderno_; u = (caderno_.casos(casa.STELLA) or [{}])[-1]; fez = u.get('resultado') if str(u.get('resposta'))[:200] == conversa[1][:200] else ''   # o que ela fez para ele nesta fala: está feito
-    diz = 'Conversei com o senhor. %s%s Eu já respondi a ele: "%s". Isso está respondido, e agora a vez de falar é dele.' % (conversa[0], ' Eu fiz, e está pronto: %s.' % fez if fez else '', conversa[1]) if conversa else _diz(CX, m, antes, P)
+    if conversa: import conversa as caderno_; u = (caderno_.casos(casa.STELLA) or [{}])[-1]; u = u if str(u.get('resposta'))[:200] == conversa[1][:200] else {}; fez = u.get('resultado')   # o que ela fez para ele nesta fala: está feito; e o que pensou antes de dizê-la vai com ela para o tempo livre (27/12: ficava na conversa, e sozinha ela voltava a um assunto já respondido)
+    diz = 'Conversei com o senhor. %s%s%s Eu já respondi a ele: "%s". Isso está respondido, e agora a vez de falar é dele.' % (conversa[0], ' Antes de falar eu pensei, e só eu sei: "%s".' % u['pensou'] if u.get('pensou') else '', ' Eu fiz, e está pronto: %s.' % fez if fez else '', conversa[1]) if conversa else _diz(CX, m, antes, P)
     if not diz: return None
     outro = lambda: estuda.folha(CX).get('estado') == 'estudando' or bool(estuda._RODANDO)
     livre = lambda: dono.ultima(CX)[0] == t0 and not outro()   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
@@ -581,7 +581,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
             else:
                 r = e in ('falar', 'perguntar', 'pedir')   # estes são para ele: levam o recado
                 L = q.get('lembrou') if e in QUIS else ()
-                c = I.caderno(ficha, PODE[e][0], ('O QUE VOCÊ QUIS: %s\nPOR QUÊ: %s\n\n' % (p['quero'], p['porque']) if e in QUIS else '') + (dá[e][1] or 'O QUE ACONTECEU: ' + diz) + ('\n\nO QUE ISTO FAZ VOCÊ LEMBRAR:\n' + '\n'.join('- ' + x for x in L) if L else ''), r); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'), **({'recado': inteira(c.get('recado')) or c.get('tinta')} if r else {}))
+                c = I.caderno(ficha, PODE[e][0], ('O QUE VOCÊ PENSOU: %s\nO QUE VOCÊ QUIS: %s\nPOR QUÊ: %s\n\nO QUE ACONTECEU: %s\n\n' % (q.get('penso') or 'nada', p['quero'], p['porque'], diz) if e in QUIS else '') + dá[e][1] + ('\n\nO QUE ISTO FAZ VOCÊ LEMBRAR:\n' + '\n'.join('- ' + x for x in L) if L else ''), r); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'), **({'recado': inteira(c.get('recado')) or c.get('tinta')} if r else {}))
             p['s'] = round(time.time() - t, 1)
         if not (conversa and e == 'descansar'): _escreve(CX, p, log)   # descansar depois de uma conversa não é página
         P.append(p); feito.append(p); chama(CX, P, log); log('o tempo livre: ela quis %s — "%s" (%s) · foi lembrar de: "%s" e veio: %s%s' % (e, p['quero'], p['porque'], q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · escreveu: "%s"' % p['tinta'] if p.get('tinta') else ' · desenhou: %s' % p['desenho']['nome'] if p.get('desenho') else ''))
