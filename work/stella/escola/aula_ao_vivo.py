@@ -149,11 +149,17 @@ def feitas(): return [f for x in casa.MATERIAS for f in glob.glob(os.path.join(c
 ENSAIO = 10   # menos perguntas do que isto é ensaio: não entra no caderno
 
 
+def _quando(a):
+    """a hora em que a prova acabou, para pôr em ordem: o nome já a traz (…-AAAAMMDD-HHMM.json, treina.prova). Perguntar ao disco a hora de cada uma das 2.000 custava ~3 s em toda fala do dono (livre.vivi); só a que não traz a hora no nome pergunta."""
+    m = re.search(r'-(\d{8}-\d{4})(\d\d)?\.json$', a)
+    return m[1] + (m[2] or '00') if m else time.strftime('%Y%m%d-%H%M%S', time.localtime(os.path.getmtime(a)))
+
+
 def provas(pasta=None, minimo=50):
     """as PROVAS DE AULA FEITAS, da mais nova para a mais velha → (a matéria, o arquivo da aula, a nota, o caminho do resultado): só as de `minimo`
     perguntas ou mais (o arquivo do resultado em `pasta`: os candidatos da escola do PC). Um lugar só: o boletim, a nota da prova pedida pela
     conversa (central/estuda.nota) e as estantes leem por aqui."""
-    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')) if pasta else feitas(), key=os.path.getmtime, reverse=True):
+    for a in sorted(glob.glob(os.path.join(pasta, 'aula-*.json')) if pasta else feitas(), key=_quando, reverse=True):
         try: c = open(a, encoding='utf-8').read(3000)   # o cabeçalho do resultado (a matéria, o arquivo da aula, as perguntas, a nota): as linhas da prova vêm depois e não são lidas
         except OSError: continue
         d = {k: (re.search(r'"%s": ("[^"]*"|[\d.]+)' % re.escape(k), c) or [None, 'null'])[1] for k in ('materia', 'arquivo', 'perguntas', 'tudo_certo_%')}
