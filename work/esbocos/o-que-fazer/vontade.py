@@ -1,7 +1,7 @@
 # A VONTADE QUE SE CUMPRE, MEDIDA ANTES DE LIGAR (27/12; o desenho: o circuito): três situações INVENTADAS, do jeito de hoje e do jeito novo, com a mesma função de querer (maior.quer). Só lê: não escreve no diário, na conversa nem na
 # memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca]
-# boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala três vezes: com as falas dela
-# inteiras na conversa (hoje), só com o começo delas, e sem elas. O que sai vai para junto/boca.txt.
+# boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala duas vezes: com as falas dela
+# inteiras na conversa (hoje), e com cada uma trocada pelo que ela disse, em poucas palavras (o resumo). A 1ª rodada (só com o começo · sem elas): 11 cópias em 28 viraram 1 e 0, mas ela perdia o fio. O que sai vai para junto/boca.txt.
 import sys, os, re, json, time, difflib, pathlib, urllib.request, collections
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
@@ -45,7 +45,7 @@ def segue(quis, fala):   # quanto das palavras do que ela quis está na fala
     W = lambda t: set(re.findall(r'\w{4,}', str(t).lower())); return len(W(quis) & W(fala)) / max(1, len(W(quis)))
 
 
-def momentos(T, copias=14, outros=6):   # T = as falas guardadas, na ordem → [(o tipo, o lugar da fala dela)]: as que saíram iguais a uma das 6 de antes, e as que não, depois de uma fala curta do dono (onde a fala de antes faz falta para entender)
+def momentos(T, copias=14, outros=12):   # T = as falas guardadas, na ordem → [(o tipo, o lugar da fala dela)]: as que saíram iguais a uma das 6 de antes, e as que não, depois de uma fala curta do dono (onde a fala de antes faz falta para entender)
     C, N, D = [], [], []
     for i, x in enumerate(T):
         if x.get('de') != casa.STELLA: continue
@@ -57,20 +57,37 @@ def momentos(T, copias=14, outros=6):   # T = as falas guardadas, na ordem → [
     return sorted(C[-copias:] + N[-outros:], key=lambda m: m[1])
 
 
+RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma linha curta, O QUE ela disse, contado por outra pessoa: "disse que…", "perguntou se…". Guarde o que é preciso para a conversa continuar: os nomes, os bichos, as cores, '
+          'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')
+_RESUMIU = {}
+
+
+def resumo(t):
+    if t not in _RESUMIU: espera(); _RESUMIU[t] = str(maior.usa()(RESUMO, t, {'type': 'object', 'required': ['disse'], 'additionalProperties': False, 'properties': {'disse': {'type': 'string', 'maxLength': 200}}}, 120)[0].get('disse') or '').strip() or t
+    return '(%s)' % _RESUMIU[t]
+
+
+def guardou(em, desde):   # o que ela tinha guardado para ele naquela hora (a página do caderno é na hora daqui; a conversa, em UTC)
+    import livre, datetime; aqui = lambda t: (datetime.datetime.fromisoformat(t[:19]) - datetime.timedelta(hours=3)).isoformat()
+    return '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % p['tinta'] for p in livre.paginas(CX) if p.get('escolha') == 'esperar' and p.get('tinta') and aqui(desde) < p['em'] <= aqui(em))
+
+
 def boca():
     import conversa, livre; T = [x for x in conversa._todas(casa.STELLA) if (x.get('texto') or '').strip()]; R = collections.defaultdict(list)
     vivi = '\n'.join('[%d] %s' % (n, x) for n, x in enumerate(livre.vivi(CX), 1)); quantas = len(vivi.split('\n')) if vivi else 0
-    JEITO = {'hoje': lambda t: t, 'só o começo': lambda t: ' '.join(t.split()[:8]) + '…', 'sem elas': lambda t: '(já respondi)'}
+    JEITO = {'hoje': lambda t: t, 'o resumo': resumo}
     for tipo, i in momentos(T):
         frase = ' '.join(T[i - 1]['texto'].split()); antes = [x for x in T[max(0, i - 9):i - 1]]; dela = [x['texto'] for x in T[:i] if x.get('de') == casa.STELLA][-6:]
-        diz('\n=== %s · ela %s na hora ===\n  DONO: %s' % (T[i]['em'], tipo, frase[:300])); assunto = ((T[i].get('caso') or {}).get('assunto') or [''])[0]
+        diz('\n=== %s · ela %s na hora ===\n  DONO: %s' % (T[i]['em'], tipo, frase[:300])); assunto = ((T[i].get('caso') or {}).get('assunto') or [''])[0]; ainda = guardou(T[i]['em'], antes[-1]['em']) if antes else ''
+        if ainda: diz('  TINHA GUARDADO: %s' % ainda)
+        diz('  O RESUMO DA FALA DE ANTES: %s' % next((resumo(' '.join(x['texto'].split())) for x in reversed(antes) if x.get('de') != 'dono'), '-'))
         def quer(jeito, quis=None):
             fio = [('dono', ' '.join(x['texto'].split())) if x.get('de') == 'dono' else ('robô', JEITO[jeito](' '.join(x['texto'].split()))) for x in antes]; pego = {}
-            q = maior.quer(ficha, 'O senhor falou comigo.', '', {'falar': 'dizer alguma coisa a ele'}, conversa=maior.a_conversa(frase, fio, 'dono'), entendi='o assunto: %s' % assunto if assunto else '', vivi=vivi, conta=lambda: quantas, quis=quis, busca=lambda k: pego.update(k) or [])
+            q = maior.quer(ficha, 'O senhor falou comigo.', '', {'falar': 'dizer alguma coisa a ele'}, conversa=maior.a_conversa(frase, fio, 'dono'), entendi='o assunto: %s' % assunto if assunto else '', ainda=ainda, vivi=vivi, conta=lambda: quantas, quis=quis, busca=lambda k: pego.update(k) or [])
             return q, dict(pego, lembrou=[])
         for _ in range(VEZES):
             quis = None
-            for jeito in JEITO:   # a mesma vontade (a que nasceu com a conversa inteira) fala dos três jeitos
+            for jeito in JEITO:   # a mesma vontade (a que nasceu com a conversa inteira) fala dos dois jeitos
                 espera()
                 try: q, k = quer(jeito, dict(quis) if quis else None)
                 except Exception as x: diz('  %s: não veio: %s' % (jeito, str(x)[:160])); break
