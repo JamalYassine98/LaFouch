@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ler as aulas da escola e desenhar a memória (Hoje x Proposta), só leitura",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798334634.162651,
+   "r": "aulas lidas e desenho da memória feito (só leitura e desenho)"
+  },
   {
    "t": 1798328800.6883447,
    "r": "a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app"
@@ -38,10 +42,6 @@
   {
    "t": 1798178440.6569974,
    "r": "O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus"
-  },
-  {
-   "t": 1798177409.3713405,
-   "r": "o circuito da Stella inteiro num desenho só: 38 fluxogramas, nenhuma lista; o que falta (41) sai dos próprios quadros; na página do dono"
   }
  ],
  "bateria": {
