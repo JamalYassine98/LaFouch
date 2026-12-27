@@ -1229,6 +1229,7 @@ def laco(CX, ff, log=print):
             open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         except Exception: pass
     log('ponte da Stella ligada'); _SINAL['log'] = log   # o erro do sinal da conversa também vai ao ponte.log
+    threading.Thread(target=_tela, args=(CX, log), daemon=True).start()   # a leitura inteira das provas é uma só, ao ligar, e ao lado
     threading.Thread(target=aquece, args=(CX, log), daemon=True).start()   # LIGA QUENTE: a primeira mensagem não paga o intelecto e a memória
     threading.Thread(target=olhos_atende, args=(log,), daemon=True).start()   # O CORPO DOS OLHOS (15/12): os gestos da sessão do Argus no PC (olho.py)
     # O CÓDIGO NOVO (14/12, uma atualização só): chega pelo PLANTÃO, que religa quando um módulo da Stella mudou E ninguém está
@@ -1247,6 +1248,12 @@ def olhos_atende(log=print):
         sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
         aparelho.atende_pasta(log)
     except Exception as e: log('os aparelhos dos olhos (sem o canal dos olhos): %s' % str(e)[:160])
+
+
+def _tela(CX, log):
+    """a Central: o boletim, o caderno e o material, quando mudam (aula_ao_vivo.conta_tela)"""
+    try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)
+    except Exception as e: log('a tela da Central (segue): %s' % str(e)[:200])
 
 
 def aquece(CX, log=print):
@@ -1270,8 +1277,6 @@ def ciclo(CX, ff, log):
     except Exception as e: log('Central (segue): %s' % str(e)[:200])
     try: conta_controles(CX, log)   # os Controles da Stella: o estudo da folha e as vozes
     except Exception as e: log('os controles (segue): %s' % str(e)[:200])
-    try: sys.path.insert(0, casa.escola()); import aula_ao_vivo; aula_ao_vivo.conta_tela(CX, log)   # a Central: o boletim, o caderno e o material, quando mudam
-    except Exception as e: log('a tela da Central (segue): %s' % str(e)[:200])
     for robo in CORPO:   # B2: o PC presente ao vivo, um por robô com corpo (o crachá de cada um: robo <robô>, onde pc)
         if fora(CX):   # fora da conversa: marca ausente (uma vez) e não religa a presença até o prazo acabar
             p = _pres(robo)['proc']
@@ -1302,6 +1307,7 @@ def ciclo(CX, ff, log):
                         threading.Thread(target=atende_pedido, args=(CX, doc, robo, ff, log, True), daemon=True).start()
                     else: atende_pedido(CX, doc, robo, ff, log)
             except Exception as e: P_['ha'] = True; log('ponte (segue): %s' % str(e)[:200])   # a busca falhou: o aviso continua valendo na próxima volta
+    _tela(CX, log)   # DEPOIS de atender quem chamou (dono 27/12 01:41: a mensagem dele esperava esta conta à porta)
 
 
 def atende_pedido(CX, doc, robo, ff, log=print, contada=False):
