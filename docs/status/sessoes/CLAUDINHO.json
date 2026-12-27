@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "consertar as provas injustas da Stella",
- "arquivos": [
-  "work/stella/escola"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798339758.4551413,
+   "r": "provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC"
+  },
   {
    "t": 1798338652.388107,
    "r": "duas falas juntas não se apagam; a Stella desenha na conversa"
@@ -40,10 +42,6 @@
   {
    "t": 1798183054.5318842,
    "r": "o desejo da Stella fica: ela lê o que ainda quer antes de escolher e risca quando passa (no PC, 4c2211c48; app v792); falta ela pedir no chat"
-  },
-  {
-   "t": 1798180957.4249527,
-   "r": "a espera das respostas: a memória não refaz o mapa do zero (11–15 s → 2,2 s aqui, resultado idêntico) e quem o dono chamou responde junto; no PC desde 03:41, circuito atualizado; falta medir no app"
   }
  ],
  "bateria": {
