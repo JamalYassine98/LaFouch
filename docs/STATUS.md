@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ligar as aulas à conversa da Stella (a bibliotecária traz a página) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py |
 
 ## Fila
 
