@@ -82,11 +82,12 @@
     renderStBib(); renderStCad();   // a Biblioteca diz o que ela estuda; a tela do caderno mostra ela escrevendo
     var z = document.querySelector('#v-central .stTela');
     if (!z || S.view !== 'central') return;
-    var st = stS(), cena = st.pc === null ? '' : stCena(st);
+    var st = stS(), jg = jgLigado(), cena = st.pc === null ? '' : jg ? jgCena() : stCena(st);   // jg = o jogo na televisão dela (stella-jogo.js)
     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
-    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
+    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span><button type="button" class="jgToque" data-act="jgTela" aria-label="A televisão da Stella: jogar com ela"></button></span></span><div class="stJg"></div><div class="stInfo"></div>';
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
-    stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
+    z.querySelector('.stCam').className = 'stCam' + (jg ? ' jg' : '') + (jgPerto() ? ' jgPerto' : '');
+    stPoe(z.querySelector('.stVidro'), jg ? jgTv() : stPainel(st, cena)); stPoe(z.querySelector('.stJg'), jg ? '' : jgEntra()); stPoe(z.querySelector('.stInfo'), jg ? jgFolha(st) : stInfo(st, cena)); jgAnda();
   }
   // CADA PÁGINA INTEIRA (dono 24/12 20:36: "ate chegar o ponto se ela acertou ou não e dali passar a próxima pagina"): a pergunta à vista, a caneta escreve a
   // resposta, o acertou ou errou aparece e FICA à vista — só então vira. Ela responde em meio segundo e a página leva uns três: ao virar, a caneta vai

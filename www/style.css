@@ -3504,6 +3504,26 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
 .stCur{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-left:8px;box-shadow:0 0 12px 4px rgba(150,225,255,.95)}
 :root{--ouro:#e6c98a}.stLema{color:var(--ouro)}
 
+/* ===== O JOGO NA TELEVISÃO DELA (familias/stella-jogo.js): o quarto fica mais alto e a câmera chega perto do vidro (a mesma conta do palco, só o quanto e de onde) ===== */
+.stCam.jg{aspect-ratio:4/3}
+.stCam.jg .stPalco{transform:scale(calc(tan(atan2(100cqw,1280px)) * 1.3334)) translate(-165px,0);transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.stCam.jgPerto .stPalco{transform:scale(calc(tan(atan2(100cqw,1280px)) * 2.06)) translate(-164px,-26px)}
+.jgTv{position:absolute;left:0;top:0;width:720px;height:420px;max-width:none;transform-origin:0 0}
+.jgToque{position:absolute;inset:0;padding:0;border:0;background:none;clip-path:polygon(196px 132px,752px 58.7px,746.7px 325.3px,256px 461.3px)}
+.stCam.jg .jgToque{display:none}.jgTv{touch-action:manipulation;cursor:pointer}
+.jgEntra{display:block;width:100%;min-height:48px;margin-top:16px}
+.jgF{padding:16px 0 24px}.jgF h2{margin:0;font-size:22px;line-height:28px}.jgF p{margin:8px 0 0}
+.jgVez{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.jgVez>b{display:block;font-size:17px;line-height:24px;font-weight:600}.jgVez .mini{margin-top:8px;min-height:44px}
+.jgDisse{padding:12px 16px;border-radius:4px 16px 16px 16px;background:rgba(255,255,255,.06)}.jgDica{color:var(--ouro)}
+.jgOp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.jgOp button,.jgToca button{min-height:48px;padding:8px;border-radius:12px;border:1px solid var(--luz,var(--line));background:none;color:var(--fg);font:inherit;font-size:15px;line-height:20px}
+.jgOp button[aria-pressed=true]{background:var(--luz,var(--accent));border-color:var(--luz,var(--accent));color:#fff;font-weight:600}.jgOp button[style][aria-pressed=true]{color:#0a1420}
+.jgToca{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:16px}.jgToca button{min-height:64px;background:var(--luz);color:#0a1420;font-weight:600}
+.jgIr{display:block;width:100%;min-height:48px;margin-top:16px;border:0;border-radius:24px;background:var(--accent);color:#fff;font:inherit;font-weight:600}.jgIr.jgOuro{background:var(--ouro);color:#0a1420}.jgIr:disabled{opacity:.35}
+.jgF>.mini{display:block;width:100%;min-height:48px;margin-top:16px}.jgPe{display:flex;gap:8px;margin-top:24px}.jgPe .mini{flex:1;min-height:44px;padding-left:4px;padding-right:4px}
+.jgNome{display:block;margin-top:16px;font-size:14px;color:var(--mute)}.jgNome input{display:block;width:100%;margin-top:8px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.06);color:var(--fg);font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){.stCam.jg .stPalco{transition:none}}
+
 /* ===== A CENTRAL VIVA: o que ela faz, a conta e o CADERNO (o do quarto dela: papel creme, capa de couro) ===== */
 @font-face{font-family:"Lápis da Stella";src:url(img/stella/letra/lapis.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Tinta da Stella";src:url(img/stella/letra/tinta.woff2) format("woff2");font-weight:700;font-display:swap}
