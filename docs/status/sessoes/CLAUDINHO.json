@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o nome de escrever e falar no caderno da Stella (era undefined)",
+ "arquivos": [
+  "src/familias/stella-caderno.js",
+  "src/familias/stella-agora.js"
+ ],
  "ultimas": [
   {
    "t": 1798347623.134071,

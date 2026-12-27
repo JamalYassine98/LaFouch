@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o nome de escrever e falar no caderno da Stella (era undefined) | src/familias/stella-caderno.js, src/familias/stella-agora.js |
 
 ## Fila
 
