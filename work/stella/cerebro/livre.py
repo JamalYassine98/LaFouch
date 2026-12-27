@@ -438,7 +438,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
     while True:
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         a = aberto(P); ainda = '"%s" (pedi ao senhor em %s/%s, e ele %s)' % (a['tinta'], a['em'][8:10], a['em'][5:7], 'respondeu: ainda não' if a.get('resposta') else 'ainda não respondeu') if a else ''   # o desejo que fica: ela o lê antes de cada escolha
-        espera = any(p['escolha'] == 'falar' and hora(p) > t0 for p in P[-30:])   # disse uma coisa ao senhor, e ele ainda não falou: espera, como quando pergunta (sem isso ela repetia, 26/12)
+        espera = bool(conversa) or any(p['escolha'] == 'falar' and hora(p) > t0 for p in P[-30:])   # disse uma coisa ao senhor, e ele ainda não falou: espera, como quando pergunta (sem isso ela repetia, 26/12). RESPONDER A ELE TAMBÉM É FALAR (o dono viu, 27/12 00:36: "não percebe que respondeu, anota no caderno e responde de novo, só assim ela para"): só o que estava no caderno contava
         dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
         pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
         if A: pode['estudar'] += '. As aulas: ' + ' · '.join('%s (na prova errei %d de %d)' % (t, x['erros'], x['total']) for t, x in A.items())
