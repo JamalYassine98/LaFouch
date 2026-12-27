@@ -260,8 +260,10 @@ def fotografa(frase, CX=None):
     P = list({p['desenho']['nome']: p for p in P}.values()); P.sort(key=lambda p: p['em']); s = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(str(t or '')).lower())); dito = s(frase + ' ' + str(q.get('quero')))
     E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in s(frase).split() else -1:]
     z, W, H = 3, 960, 580; I = Image.new('RGB', (W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2)), '#ebdec0'); d = ImageDraw.Draw(I)
-    try: letra = ImageFont.load_default(30)
-    except TypeError: letra = ImageFont.load_default()
+    letra = ImageFont.load_default()   # (a letra que vem com ele não tem "ç")
+    for f in ('georgia.ttf', 'arial.ttf', 'DejaVuSans.ttf'):
+        try: letra = ImageFont.truetype(f, 30); break
+        except OSError: pass
     for i, p in enumerate(E): x, y = i % 2 * W, i // 2 * H; d.text((x + 30, y + 16), p['desenho']['nome'], fill='#4d4a44', font=letra); _na_folha(d, p['desenho'], x + 30, y + 70, z)
     n = 'caderno-%d.jpg' % int(time.time() * 1000); pasta = os.path.join(trabalho.SESSOES, 'argus', 'fotos'); os.makedirs(pasta, exist_ok=True); I.save(os.path.join(pasta, n), quality=90)
     return 'ARQUIVO{fotos/%s} tirei a foto do meu caderno e ela já está no chat, com: %s' % (n, '; '.join('"%s" (%s)' % (p['desenho']['nome'], ', '.join(str(x.get('parte')) for x in p['desenho']['partes'])[:200]) for p in E))
