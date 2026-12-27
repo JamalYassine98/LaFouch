@@ -112,6 +112,7 @@ def jogo():
         def anota(sis, corpo, forma, teto=120, **kk):
             if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: penso.clear(); P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
             if n_['novo'] and penso: corpo = corpo.replace('ESCOLHER ===\n\n', 'ESCOLHER ===\n\nO QUE EU PENSEI: %s\n' % penso[0])
+            if n_['novo'] and 'fala' in forma['properties']: P = {}; [P.update({**({'guardo': novo['formulario']['properties']['guardo']} if k == 'fala' else {}), k: v}) for k, v in forma['properties'].items()]; forma = dict(forma, properties=P, required=list(P))
             s_ = f(sis, corpo, forma, teto, **kk)
             if s_[0].get('penso'): penso[:] = [s_[0]['penso']]
             return s_
@@ -130,9 +131,9 @@ def jogo():
                     maior.gaveta(frase, (), quem_responde=ficha, fio=tuple(fio[-10:]), faz=ferramentas.saidas(r), quem='dono'); leu = maior.entendeu(frase); t1 = time.time() - t
                     q = maior.quer(ficha, 'O senhor falou comigo.', '', pode, ainda='"%s" (é o que eu tinha em mente na minha última fala: só eu sei)' % bilhete if bilhete and jeito == 'hoje' else '', conversa=maior.a_conversa(frase, fio[-10:], 'dono'), entendi=leu, vivi=vivi, conta=lambda: len(V), busca=lambda k: [])
                 except Exception as x: diz('  não veio: %s' % str(x)[:160]); break
-                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve'))) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
+                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve')), limpa(q.get('guardo'))) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
                 if passo == 'escolhe': fruta = acha(q.get('desenvolve')) or acha(pensou) or acha(q.get('quero')) or acha(q.get('porque'))
-                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('escolha'), fala or '-', time.time() - t, t1))
+                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · guardou para si: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('guardo') or '-', q.get('escolha'), fala or '-', time.time() - t, t1))
                 R[jeito, passo, 'jogos'] += 1
                 if passo in ('erra', 'dica'): R[jeito, passo, 'ainda sabe a fruta'] += fruta in pensou.lower(); R[jeito, passo, 'entregou o nome'] += fruta in fala.lower()
                 if passo == 'acerta': R[jeito, passo, 'disse que acertou'] += bool(re.search(r'acert|adivinh(ou|aste)|isso mesmo|é isso', fala.lower())) and not re.search(r'não (foi|é|acert)|ainda não', fala.lower())
