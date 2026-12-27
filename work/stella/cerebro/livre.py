@@ -320,13 +320,13 @@ def _na_folha(d, D, x0, y0, z):
 
 
 def fotografa(frase, CX=None):
-    """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome; falaram em desenhos, os
+    """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome; ele, ou ela, falou em desenhos, os
     últimos quatro; senão, o último → a marca do arquivo e o que saiu na foto, ou '' (ainda não desenhou)"""
     from PIL import Image, ImageDraw, ImageFont; import trabalho
     q = getattr(_QUIS, 'q', None) or {}; _QUIS.q = None; P = [p for p in paginas(CX or casa.pc_central()) if p.get('desenho')]
     if not P: return ''
     P = list({p['desenho']['nome']: p for p in P}.values()); P.sort(key=lambda p: p['em']); s = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(str(t or '')).lower())); dito = s(frase + ' ' + str(q.get('quero')))
-    E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in s(frase).split() else -1:]
+    E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in dito.split() else -1:]
     z, W, H = 3, 960, 580; I = Image.new('RGB', (W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2)), '#ebdec0'); d = ImageDraw.Draw(I)
     letra = ImageFont.load_default()   # (a letra que vem com ele não tem "ç")
     for f in ('georgia.ttf', 'arial.ttf', 'DejaVuSans.ttf'):
