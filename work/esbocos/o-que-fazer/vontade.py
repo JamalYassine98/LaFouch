@@ -105,13 +105,16 @@ acha = lambda t: next((f for w in re.findall(r'\w+', str(t).lower()) for f in FR
 
 def jogo():
     import livre; from fonte import ferramentas; r = casa.STELLA; R = collections.Counter(); Tp = collections.defaultdict(list)
-    novo = json.load(open(os.path.join(os.path.dirname(SAI), 'tempo-livre-novo.json'), encoding='utf-8')); aula, usa = maior.aula, maior.usa; n_ = {'novo': False}
+    novo = json.load(open(os.path.join(os.path.dirname(SAI), 'tempo-livre-novo.json'), encoding='utf-8')); aula, usa = maior.aula, maior.usa; n_, penso = {'novo': False}, []
     maior.aula = lambda m: (novo['livro'] + '\n\n' + novo['pedido'], novo['formulario']) if n_['novo'] and m == 'tempo-livre' else aula(m)
     def usa_(*a, **k):   # a linha "penso" entra no 1o tempo, como no código novo
         f = usa(*a, **k)
         def anota(sis, corpo, forma, teto=120, **kk):
-            if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
-            return f(sis, corpo, forma, teto, **kk)
+            if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: penso.clear(); P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
+            if n_['novo'] and penso: corpo = corpo.replace('ESCOLHER ===\n\n', 'ESCOLHER ===\n\nO QUE EU PENSEI: %s\n' % penso[0])
+            s_ = f(sis, corpo, forma, teto, **kk)
+            if s_[0].get('penso'): penso[:] = [s_[0]['penso']]
+            return s_
         return anota
     maior.usa = usa_; V = livre.vivi(CX); vivi = '\n'.join('[%d] %s' % (n, x) for n, x in enumerate(V, 1))
     pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **{n: ferramentas.linha(n, r) for n in ferramentas.de_quem(r)}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
