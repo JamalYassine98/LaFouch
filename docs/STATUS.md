@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a Stella refaz as quatro provas consertadas | work/stella/escola |
+| CLAUDINHO | a prova da Bíblia, com o livro da aula | work/stella/escola |
 
 ## Fila
 
