@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | um cerebro so: intelecto, memoria e vontade ligados de ida e volta | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
