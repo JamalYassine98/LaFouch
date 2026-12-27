@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "duas falas juntas não se apagam; a Stella desenha na conversa",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798338652.388107,
+   "r": "duas falas juntas não se apagam; a Stella desenha na conversa"
+  },
   {
    "t": 1798334634.162651,
    "r": "aulas lidas e desenho da memória feito (só leitura e desenho)"
@@ -41,10 +42,6 @@
   {
    "t": 1798180957.4249527,
    "r": "a espera das respostas: a memória não refaz o mapa do zero (11–15 s → 2,2 s aqui, resultado idêntico) e quem o dono chamou responde junto; no PC desde 03:41, circuito atualizado; falta medir no app"
-  },
-  {
-   "t": 1798178440.6569974,
-   "r": "O circuito da Stella com todas as mecânicas: 46 fluxogramas; entraram a bateria, o guardar, o Estuda, o treino, os erros do app, mudar a loja, o estúdio da voz e a conferência do Argus"
   }
  ],
  "bateria": {
