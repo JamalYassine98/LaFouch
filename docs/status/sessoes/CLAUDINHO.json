@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o jogo A melodia das arvores na Central (Teste)",
- "arquivos": [
-  "app:src/familias/stella-jogo.js"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798365723.2473729,
+   "r": "o jogo A melodia das arvores na televisao da Stella (v801, Teste)"
+  },
   {
    "t": 1798358878.4831274,
    "r": "a vontade que so se cumpre com o dono espera por ele (livre.esperam); visto ao vivo no chat em 27/12"
@@ -40,10 +42,6 @@
   {
    "t": 1798334634.162651,
    "r": "aulas lidas e desenho da memória feito (só leitura e desenho)"
-  },
-  {
-   "t": 1798328800.6883447,
-   "r": "a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app"
   }
  ],
  "bateria": {
