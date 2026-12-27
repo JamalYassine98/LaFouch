@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "oficina-1227-044110-369",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "f5c2a9d03e531b0c3d3770522bbb6c9f4ee59728",
  "ramo": "pc/oficina/oficina-1227-044110-369",
  "pedido_em": "2026-12-27 04:41:10",
+ "commit": "f5c2a9d03e531b0c3d3770522bbb6c9f4ee59728",
  "comeco": "2026-12-27 04:41:28",
- "onde": "pc",
  "argus": [
   "oficina-1227-044110-369"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "oficina-1227-044110-369": "haiku"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: Não consegui rodar a checagem do Intelecto. O PC pediu sua aprovação para executar o programa, e nesta conversa ninguém consegue aprovar. Não mexi em nada: nenhum programa foi ligado ou desligado, e a pausa dos estudos ficou como estava.\n\nPara destravar, o senhor precisa liberar este comando nas permissões do projeto e pedir o pedido de novo:\npython work/esbocos/o-que-fazer/vontade.py 5\n\nTÉCNICO: o olho OFICINA (motor haiku) recebeu a tarefa e o comando foi negado pelo sistema de permissões (\"requires approval\") antes de rodar; a saída é vazia. O olho não tentou contornar o bloqueio. Não houve alteração de arquivos, commit nem publicação. Não gravei a conferência com confere.py porque a parte não produziu resultado a conferir; ela fica como erro até a liberação. Não usei o Argus para rodar o comando no lugar do olho.",
  "fim": "2026-12-27 04:41:42",
- "motivo": "o Argus não conferiu esta parte (confere.py parte)"
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)",
+ "custo_usd": 1.5812732250000001,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 163012,
+  "cache_read_input_tokens": 216601,
+  "output_tokens": 33,
+  "falas": 5
+ },
+ "voltas": 2,
+ "minutos": 0.3
 }
