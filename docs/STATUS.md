@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a prova da Bíblia, com o livro da aula | work/stella/escola |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 27/12 00:02 — CLAUDINHO: as quatro provas refeitas: Bíblia 97, Contexto 97 e 97, escrita 84
 - 26/12 23:49 — CLAUDINHO: provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC
 - 26/12 23:30 — CLAUDINHO: duas falas juntas não se apagam; a Stella desenha na conversa
 - 26/12 22:23 — CLAUDINHO: aulas lidas e desenho da memória feito (só leitura e desenho)
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 26/12 03:52 — CLAUDINHO: o Intelecto diz o que fazer na 1a leitura em todos os robos e so confirma o que esta na mesa; no PC desde 03:51 (e9766ff7d), circuito atualizado; falta o dono testar no celular dele
 - 25/12 05:58 — CLAUDINHO: a Elia: o esboco aprovado guardado, as 50 aulas da Biblia na folha da Stella, o plano, a primeira semana de aulas e o rascunho da ficha para o dono ler
 - 25/12 04:54 — CLAUDINHO: a Stella chama o dono no chat: o pedido e a pergunta dela levam o recado, o celular avisa e ela anota a resposta (PC 80cf15f92, nuvem de teste, app v793); falta ver no celular dele
-- 25/12 04:17 — CLAUDINHO: o desejo da Stella fica: ela lê o que ainda quer antes de escolher e risca quando passa (no PC, 4c2211c48; app v792); falta ela pedir no chat
