@@ -351,6 +351,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     A = [dada['arquivo']] if dada else sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))
     ate = next((i for i, p in enumerate(A) if nome and nome in os.path.basename(p)), len(A) - 1)
     L = [dada['aula']] if dada else [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
+    if sum(len(x['livro']) for x in L) > 60000: L = [a]   # os livros da matéria inteira não cabem na leitura dela (a Bíblia: a prova pedida caía sempre, 26/12): vai o desta aula, como na folha
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
     limpa = lambda x: str('' if x is None else x).lower().strip(' .,!?¿¡"')
