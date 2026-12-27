@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | uma Stella so: a mesma lembranca conversando, sozinha e com o lapis | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py, work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
