@@ -1,11 +1,13 @@
 # A VONTADE QUE SE CUMPRE, MEDIDA ANTES DE LIGAR (27/12; o desenho: o circuito): três situações INVENTADAS, do jeito de hoje e do jeito novo, com a mesma função de querer (maior.quer). Só lê: não escreve no diário, na conversa nem na
-# memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma]
-import sys, os, json, time, pathlib, urllib.request, collections
+# memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca]
+# boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala três vezes: com as falas dela
+# inteiras na conversa (hoje), só com o começo delas, e sem elas. O que sai vai para junto/boca.txt.
+import sys, os, re, json, time, difflib, pathlib, urllib.request, collections
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
 from intelecto import maior
-VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 5
-CX = casa.pc_central(); SAI = os.path.join(os.path.dirname(CX), 'Claude outputs', 'junto', 'vontade.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 5; BOCA = 'boca' in sys.argv[2:]
+CX = casa.pc_central(); SAI = os.path.join(os.path.dirname(CX), 'Claude outputs', 'junto', 'boca.txt' if BOCA else 'vontade.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 def diz(t=''): T.append(t); print(t, flush=True); open(SAI, 'w', encoding='utf-8').write('\n'.join(T))
 def espera():   # a conversa do dono vem primeiro
     d = os.path.join(CX, 'em-curso')
@@ -34,6 +36,51 @@ if not maior.vivo(prazo=5): diz('O Intelecto não está ligado neste PC.'); sys.
 try: diz('o que o Intelecto recebe além de texto: %s' % json.dumps(json.load(urllib.request.urlopen('http://127.0.0.1:%d/props' % maior.PORTA, timeout=10)).get('modalities')))
 except Exception as x: diz('não deu para perguntar se ele vê imagem: %s' % str(x)[:120])
 ficha = casa.personalidade(casa.STELLA, falar=True)
+
+
+def parecida(a, b): return difflib.SequenceMatcher(None, a.lower().split(), b.lower().split(), autojunk=False).ratio()
+
+
+def segue(quis, fala):   # quanto das palavras do que ela quis está na fala
+    W = lambda t: set(re.findall(r'\w{4,}', str(t).lower())); return len(W(quis) & W(fala)) / max(1, len(W(quis)))
+
+
+def momentos(T, copias=14, outros=6):   # T = as falas guardadas, na ordem → [(o tipo, o lugar da fala dela)]: as que saíram iguais a uma das 6 de antes, e as que não, depois de uma fala curta do dono (onde a fala de antes faz falta para entender)
+    C, N, D = [], [], []
+    for i, x in enumerate(T):
+        if x.get('de') != casa.STELLA: continue
+        if (x.get('caso') or {}).get('degrau') == 'Vontade' and len(x['texto'].split()) > 7 and D and i and T[i - 1].get('de') == 'dono':
+            m = max(parecida(x['texto'], d) for d in D[-6:])
+            if m >= .95: C.append(('copiou', i))
+            elif m < .4 and len(T[i - 1]['texto'].split()) <= 4: N.append(('não copiou', i))
+        D.append(x['texto'])
+    return sorted(C[-copias:] + N[-outros:], key=lambda m: m[1])
+
+
+def boca():
+    import conversa, livre; T = [x for x in conversa._todas(casa.STELLA) if (x.get('texto') or '').strip()]; R = collections.defaultdict(list)
+    vivi = '\n'.join('[%d] %s' % (n, x) for n, x in enumerate(livre.vivi(CX), 1)); quantas = len(vivi.split('\n')) if vivi else 0
+    JEITO = {'hoje': lambda t: t, 'só o começo': lambda t: ' '.join(t.split()[:8]) + '…', 'sem elas': lambda t: '(já respondi)'}
+    for tipo, i in momentos(T):
+        frase = ' '.join(T[i - 1]['texto'].split()); antes = [x for x in T[max(0, i - 9):i - 1]]; dela = [x['texto'] for x in T[:i] if x.get('de') == casa.STELLA][-6:]
+        diz('\n=== %s · ela %s na hora ===\n  DONO: %s' % (T[i]['em'], tipo, frase[:300])); assunto = ((T[i].get('caso') or {}).get('assunto') or [''])[0]
+        def quer(jeito, quis=None):
+            fio = [('dono', ' '.join(x['texto'].split())) if x.get('de') == 'dono' else ('robô', JEITO[jeito](' '.join(x['texto'].split()))) for x in antes]; pego = {}
+            q = maior.quer(ficha, 'O senhor falou comigo.', '', {'falar': 'dizer alguma coisa a ele'}, conversa=maior.a_conversa(frase, fio, 'dono'), entendi='o assunto: %s' % assunto if assunto else '', vivi=vivi, conta=lambda: quantas, quis=quis, busca=lambda k: pego.update(k) or [])
+            return q, dict(pego, lembrou=[])
+        for _ in range(VEZES):
+            quis = None
+            for jeito in JEITO:   # a mesma vontade (a que nasceu com a conversa inteira) fala dos três jeitos
+                espera()
+                try: q, k = quer(jeito, dict(quis) if quis else None)
+                except Exception as x: diz('  %s: não veio: %s' % (jeito, str(x)[:160])); break
+                if quis is None: quis = k; diz('  QUIS: %s' % quis.get('quero'))
+                fala = str(q.get('fala') or ''); m = max(parecida(fala, d) for d in dela); v = segue(quis.get('quero'), fala); R[tipo, jeito].append((m, v)); diz('  %-12s copia %.2f · segue a vontade %.2f | %s' % (jeito, m, v, fala))
+    diz('\n=== A CONTA ===')
+    for (tipo, jeito), L in sorted(R.items()): diz('  %-10s · %-12s %2d falas · copiou (0,60 ou mais): %2d · cópia média %.2f · segue a vontade %.2f' % (tipo, jeito, len(L), sum(m >= .6 for m, _ in L), sum(m for m, _ in L) / len(L), sum(v for _, v in L) / len(L)))
+
+
+if BOCA: boca(); diz('\nFIM'); sys.exit(0)
 for nome, jeito, k in CASOS:
     diz('\n=== %s · %s ===' % (nome, jeito.upper())); C = collections.Counter()
     for _ in range(VEZES):
