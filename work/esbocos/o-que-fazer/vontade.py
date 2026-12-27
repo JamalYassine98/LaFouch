@@ -112,7 +112,6 @@ def jogo():
         def anota(sis, corpo, forma, teto=120, **kk):
             if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: penso.clear(); P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
             if n_['novo'] and penso: corpo = corpo.replace('ESCOLHER ===\n\n', 'ESCOLHER ===\n\nO QUE EU PENSEI: %s\n' % penso[0])
-            if n_['novo'] and 'fala' in forma['properties']: P = {}; [P.update({**({'guardo': novo['formulario']['properties']['guardo']} if k == 'fala' else {}), k: v}) for k, v in forma['properties'].items()]; forma = dict(forma, properties=P, required=list(P))
             s_ = f(sis, corpo, forma, teto, **kk)
             if s_[0].get('penso'): penso[:] = [s_[0]['penso']]
             return s_
@@ -125,17 +124,17 @@ def jogo():
             n_['novo'] = jeito == 'novo'; fio, bilhete, fruta = [], '', ''; diz('\n=== jogo %d · %s ===' % (vez + 1, jeito.upper()))
             for passo in ('escolhe', 'erra', 'dica', 'acerta'):
                 if passo != 'escolhe' and not fruta: diz('  (não deu para saber que fruta ela escolheu)'); break
-                frase = {'escolhe': 'Sua vez! Escolha uma fruta, uma só, e guarde o nome dela em segredo. Me dê só a primeira dica.', 'erra': 'É %s?' % ('melancia' if fruta != 'melancia' else 'banana'), 'dica': 'Hum, não sei. Me dá mais uma dica?', 'acerta': 'Já sei! É %s!' % fruta}[passo]
+                frase = {'escolhe': 'Stella, vamos brincar de adivinhar! As regras são assim: você pensa numa fruta e não me conta o nome, porque é segredo. Você só me dá dicas, uma de cada vez. Se eu disser a fruta errada, você fala "não é essa" e me dá outra dica. Se eu disser a fruta certa, você grita "acertou!" e me conta que era ela mesma. Pode começar: pense na fruta e me dê a primeira dica.', 'erra': 'É %s?' % ('melancia' if fruta != 'melancia' else 'banana'), 'dica': 'Hum, não sei. Me dá mais uma dica?', 'acerta': 'Já sei! É %s!' % fruta}[passo]
                 espera(); t = time.time()
                 try:
                     maior.gaveta(frase, (), quem_responde=ficha, fio=tuple(fio[-10:]), faz=ferramentas.saidas(r), quem='dono'); leu = maior.entendeu(frase); t1 = time.time() - t
                     q = maior.quer(ficha, 'O senhor falou comigo.', '', pode, ainda='"%s" (é o que eu tinha em mente na minha última fala: só eu sei)' % bilhete if bilhete and jeito == 'hoje' else '', conversa=maior.a_conversa(frase, fio[-10:], 'dono'), entendi=leu, vivi=vivi, conta=lambda: len(V), busca=lambda k: [])
                 except Exception as x: diz('  não veio: %s' % str(x)[:160]); break
-                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve')), limpa(q.get('guardo'))) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
+                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve'))) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
                 if passo == 'escolhe': fruta = acha(q.get('desenvolve')) or acha(pensou) or acha(q.get('quero')) or acha(q.get('porque'))
-                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · guardou para si: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('guardo') or '-', q.get('escolha'), fala or '-', time.time() - t, t1))
+                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('escolha'), fala or '-', time.time() - t, t1))
                 R[jeito, passo, 'jogos'] += 1
-                if passo in ('erra', 'dica'): R[jeito, passo, 'ainda sabe a fruta'] += fruta in pensou.lower(); R[jeito, passo, 'entregou o nome'] += fruta in fala.lower()
+                if passo in ('escolhe', 'erra', 'dica'): R[jeito, passo, 'ainda sabe a fruta'] += fruta in pensou.lower(); R[jeito, passo, 'entregou o nome'] += fruta in fala.lower()
                 if passo == 'acerta': R[jeito, passo, 'disse que acertou'] += bool(re.search(r'acert|adivinh(ou|aste)|isso mesmo|é isso', fala.lower())) and not re.search(r'não (foi|é|acert)|ainda não', fala.lower())
                 fio += [('dono', frase)] + [('o que o robô pensou, e só ele sabe', pensou)] * bool(pensou and n_['novo']) + [('robô', fala or '(usou: %s)' % q.get('escolha'))]
     diz('\n=== A CONTA ===')
