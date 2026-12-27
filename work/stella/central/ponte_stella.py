@@ -1113,6 +1113,32 @@ def aprova_aula(CX, pid, de_onde='aula da Stella, aprovada pelo dono'):
     return {'aula': 'aprovada', 'fichas': r.get('fichas'), 'licoes': r.get('licoes')}
 
 
+def _receita(CX, pid):
+    """o rascunho desta aula é uma receita (os passos que ela seguiria sozinha)? As outras saem da fila: ninguém espera por elas"""
+    arq = os.path.join(CX, AULAS, pid + '.json')
+    try: a = json.load(open(arq, encoding='utf-8'))
+    except (OSError, ValueError): return False
+    if a.get('resolve') == 'receita' and a.get('passos'): return True
+    a['estado'] = 'explicada'; json.dump(a, open(arq, 'w', encoding='utf-8'), ensure_ascii=False); return False
+
+
+def _perigo(CX, frase):
+    """a fala é de perigo (a mesma leitura da conversa)?"""
+    try: import vigia; f = vigia._aprende(CX).lida(frase, casa.STELLA, quem='dono'); return bool(f) and f.get('grupo') == bibliotecaria_().PERIGO
+    except Exception: return False
+
+
+def bibliotecaria_():
+    sys.path[:0] = [p for p in (casa.memoria(), casa.cerebro()) if p not in sys.path]; import bibliotecaria; return bibliotecaria
+
+
+def _ela_aprendeu(CX, frase, explicou, fala, log):
+    """ela guarda no diário o que lhe explicaram e, já sabendo, segue livre (vigia._ela_segue)"""
+    try: import livre; livre.guarda(frase, explicou, CX, log)
+    except Exception as e: log('o que ela aprendeu não foi ao diário (segue): %s' % str(e)[:160])
+    import vigia; vigia._ela_segue(CX, log, ('ele disse "%s"; eu não sabia, pedi ajuda, e me explicaram: %s' % (frase[:300], explicou[:600]), fala))
+
+
 def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
     """a conversa que virou pedido ao PC: quando TODOS os olhos dela terminaram, a resposta vai ao app — a fala de cada sessão (o resumo
     dela) e, se mexeu em arquivos, "esperando a <SESSÃO> conferir" (o código só entra no projeto quando a sessão confere, regra 1b)."""
@@ -1147,6 +1173,8 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                 if dito != veio: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
                 if cartao and dela: threading.Thread(target=_aprende_sozinha, args=(CX, cartao['id'], log), daemon=True).start(); cartao = None   # a ELIA aprende sem cartão (dono 25/12 20:36: "gostaria que o aprendizado fosse mais autônomo")
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
+        ela = (c.get('fala') or {}).get('quem') == casa.STELLA and len(R) == 1 and R[0][1].get('estado') == 'pronto' and not _perigo(CX, c['fala']['texto'])   # A STELLA PEDIU AJUDA: quem pensa ensina, e ela conta (dono 26/12 23:29). Num perigo, vai direto
+        if ela and cartao and not cartao.get('material') and not _receita(CX, cartao['id']): cartao = None   # a frase para decorar não vira mais cartão: o que ela aprende entra pelo que entendeu. Fica o cartão do material e o da receita (um programa novo só roda com o sim dele)
         falas = []
         for t, r in R:
             est = r.get('estado'); txt = r.get('resumo') or ''; p_ = {'id': t['id'], 'papel': t['sessao']}
@@ -1154,6 +1182,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
                 import vigia; txt = vigia.para_o_dono(txt)   # só a parte do dono (o TÉCNICO fica no registro do PC)
                 mud = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), trabalho.guardado(raiz, p_))], capture_output=True, text=True).stdout.split()
                 mud = [m for m in mud if not m.startswith(trabalho.PASTA + '/') and not dela]
+                if ela and mud: log('o pedido %s mudou no ramo dele: %s' % (t['id'], ', '.join(mud[:6]))); mud = []   # não é coisa para ela contar
                 txt = (txt or 'Pronto, senhor.') + (' (mudou %d arquivo%s — esperando a %s conferir)' % (len(mud), 's' if len(mud) > 1 else '', t['sessao']) if mud else '')
             elif est == 'parado' and not r.get('motivo'): import vigia; txt = vigia.fala_do_olho(t['sessao'], r)   # o dono mandou parar
             elif dela: txt = 'Não consegui pensar nisso agora, senhor. Pode me dizer de novo?'; log('a Elia não respondeu (%s): %s' % (est, str(r.get('motivo'))[:200]))
@@ -1168,6 +1197,10 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
         if 'texto' in res and R:   # O ARQUIVO QUE A CABEÇA MANDOU (a imagem, o vídeo, o documento) sobe à nuvem e vai no balão de QUEM RESPONDEU — a Stella ou o Argus: o poder é da cabeça, vale para todos (dono 20/12: "posso saber pq isso tá separado?"); a marca sai da fala
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_
+        if ela and 'texto' in res:
+            import livre; s_ = c['fala']; explicou = res['texto']; dito = livre.aprendeu(s_['texto'], explicou, bibliotecaria_().fio(casa.STELLA, s_['texto']), CX, log)
+            if dito: res['texto'] = dito if len(explicou) <= 700 else dito + '\n\n' + explicou   # o que ele pediu para receber inteiro vai inteiro
+            threading.Thread(target=_ela_aprendeu, args=(CX, s_['texto'], explicou, res['texto'], log), daemon=True).start()
         if dela and 'texto' in res:   # A TRAVA DO VERSÍCULO: o que a cabeça escreveu também passa por ela — sem a conferência, não sai
             try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}), segue=R[0][1].get('estado') != 'pronto')   # (não respondeu: a pergunta da aula continua no ar)
             except Exception as e: log('a trava do versículo (a fala não sai sem ela): %s' % str(e)[:160]); res['texto'] = ''

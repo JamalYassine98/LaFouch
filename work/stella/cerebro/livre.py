@@ -11,7 +11,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # fonte/ferramentas._andamento. A Bíblia entra aqui quando o texto existir no projeto.
 # O PEDIDO E A PERGUNTA CHEGAM AO SENHOR (dono 25/12 04:15: "ela poderia simplesmente me pedir no chat não?" · 04:22 "Sim"): a página deles leva o recado, que vai ao
 # chat (chama); quando ele responde, ela lê e anota (ouviu). O caderno só cresce: o que muda numa página depois de escrita — chamou, leu, resposta — é outra linha, {marca: o em dela, …}.
-import collections, glob, itertools, json, os, re, threading, time
+import collections, glob, itertools, json, math, os, re, threading, time
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 
 
@@ -229,6 +229,60 @@ def desenha(pedido, CX=None, I=None):
     return 'desenhei "%s" no meu caderno de Desenhos, com: %s' % (d['nome'], ', '.join(str(x.get('parte')) for x in d['partes']))
 
 
+COR = {'vermelho': '#cf4a3c', 'laranja': '#e08a3c', 'amarelo': '#eebf3f', 'verde': '#5da05a', 'azul': '#4d83bd', 'roxo': '#8a63b0', 'rosa': '#e08aa8', 'marrom': '#8d5b36', 'cinza': '#97938a', 'preto': '#3a3835'}   # os lápis dela, como no app (src/familias/stella-caderno.js: CD_COR)
+
+
+def _na_folha(d, D, x0, y0, z):
+    """o desenho dela na folha, a cor e depois o lápis, sem retoque: as mesmas formas do caderno do app (stella-caderno.js: cdForma)"""
+    F = []
+    for p in D['partes']:
+        X = [(max(0, min(300, a)), max(0, min(165, b))) for a, b in p['pontos']]; n = len(X); fecha = p['forma'] != 'linha'
+        if p['forma'] == 'circulo' and n > 1:
+            (a, b), r = X[0], max(2, math.hypot(X[1][0] - X[0][0], X[1][1] - X[0][1])); L = [(a + r * math.cos(t * math.pi / 40), b + r * math.sin(t * math.pi / 40)) for t in range(81)]
+        elif p['forma'] == 'redondo' or not fecha and n > 2:
+            em = lambda k: X[k % n] if fecha else X[max(0, min(n - 1, k))]; L = []
+            for k in range(n if fecha else n - 1):
+                a, b, e, f = em(k - 1), em(k), em(k + 1), em(k + 2); c1, c2 = [b[i] + (e[i] - a[i]) / 6 for i in (0, 1)], [e[i] - (f[i] - b[i]) / 6 for i in (0, 1)]
+                L += [tuple((1 - t) ** 3 * b[i] + 3 * (1 - t) ** 2 * t * c1[i] + 3 * (1 - t) * t * t * c2[i] + t ** 3 * e[i] for i in (0, 1)) for t in (j / 16 for j in range(17))]
+        else: L = X + X[:1] if fecha else X
+        F.append(([(x0 + a * z, y0 + b * z) for a, b in L], COR.get(p.get('cor')) if fecha else None))
+    for L, cor in F:
+        if cor and len(L) > 2: d.polygon(L, fill=cor)
+    for L, _ in F: d.line(L, fill='#4d4a44', width=max(2, round(1.9 * z)), joint='curve')
+
+
+def fotografa(frase, CX=None):
+    """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome; falaram em desenhos, os
+    últimos quatro; senão, o último → a marca do arquivo e o que saiu na foto, ou '' (ainda não desenhou)"""
+    from PIL import Image, ImageDraw, ImageFont; import trabalho
+    q = getattr(_QUIS, 'q', None) or {}; _QUIS.q = None; P = [p for p in paginas(CX or casa.pc_central()) if p.get('desenho')]
+    if not P: return ''
+    P = list({p['desenho']['nome']: p for p in P}.values()); P.sort(key=lambda p: p['em']); s = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(str(t or '')).lower())); dito = s(frase + ' ' + str(q.get('quero')))
+    E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in s(frase).split() else -1:]
+    z, W, H = 3, 960, 580; I = Image.new('RGB', (W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2)), '#ebdec0'); d = ImageDraw.Draw(I)
+    try: letra = ImageFont.load_default(30)
+    except TypeError: letra = ImageFont.load_default()
+    for i, p in enumerate(E): x, y = i % 2 * W, i // 2 * H; d.text((x + 30, y + 16), p['desenho']['nome'], fill='#4d4a44', font=letra); _na_folha(d, p['desenho'], x + 30, y + 70, z)
+    n = 'caderno-%d.jpg' % int(time.time() * 1000); pasta = os.path.join(trabalho.SESSOES, 'argus', 'fotos'); os.makedirs(pasta, exist_ok=True); I.save(os.path.join(pasta, n), quality=90)
+    return 'ARQUIVO{fotos/%s} tirei a foto do meu caderno e ela já está no chat, com: %s' % (n, '; '.join('"%s" (%s)' % (p['desenho']['nome'], ', '.join(str(x.get('parte')) for x in p['desenho']['partes'])[:200]) for p in E))
+
+
+def aprendeu(frase, explicou, fio, CX=None, log=print, I=None):
+    """QUEM PENSA ENSINA, E ELA CONTA (dono 26/12 23:29: "o motor devia ter ajudado a ensinar a ela"): ela pediu ajuda, e o que lhe explicaram chega a ela como chega o que uma ferramenta traz; ela entende e diz ao senhor
+    com as palavras dela → a fala, ou None (não conseguiu: vai a explicação). O que ficou para ela vai ao diário (guarda)"""
+    try: q = responde(frase, fio, CX=CX, I=I, log=log, ajuda=explicou); return q and q['escolha'] == 'falar' and q.get('fala') or None
+    except Exception as e: log('ela não conseguiu contar o que aprendeu (vai a explicação): %s' % str(e)[:160]); return None
+
+
+def guarda(frase, explicou, CX=None, log=print, I=None):
+    """o que ela aprendeu com quem pensa mais fundo, escrito por ela no diário: da próxima vez, lembra"""
+    if I is None: import intelecto as I
+    CX = CX or casa.pc_central(); P = paginas(CX); t = time.time()
+    c = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'escrever: não sabia, pedi ajuda, e aprendi isto', 'O SENHOR DISSE: %s\nO QUE ME EXPLICARAM: %s' % (frase, explicou[:3000]))
+    _escreve(CX, {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'escrever', 'quero': 'guardar o que aprendi', 'porque': 'eu não sabia, e pedi ajuda', 'sobre': 'aprendi: ' + frase[:120], 'lapis': c.get('lapis'), 'tinta': c.get('tinta'), 's': round(time.time() - t, 1)})
+    log('ela guardou o que aprendeu: "%s"' % c.get('tinta'))
+
+
 def aberto(P, e='pedir'):
     """O DESEJO QUE FICA (dono 25/12 04:03; o desenho: o circuito, O DESEJO): a página do último pedido dela (e='perguntar': da última pergunta), enquanto o senhor
     não responde — "ainda não" também é esperar — e ela não o risca, ou None"""
@@ -321,7 +375,7 @@ def _diz(CX, m, antes, P):
     return '\n'.join(T)
 
 
-def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None):
+def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda=''):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
     21:36). Uma coisa feita por fala: depois dela, só falar, olhar, ou desenhar ("pausa os estudos, eu quero ver o seu desenho"). O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
@@ -332,9 +386,9 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
     V, F, L = '\n'.join(map(poe, vivi(CX))), '\n'.join(map(poe, filter(None, ficou(paginas(CX)).split('\n')))), [poe(x) for x in bibliotecaria.lembrancas(r, frase) + bibliotecaria.estudou(frase, I.entendeu(frase))]
-    ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [], {}, {}
+    ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
-        pode = {'falar': 'dizer alguma coisa a ele', **{n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n != 'desenhar' and not ferramentas.so_consulta(n, r))}, **({} if fez else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
+        pode = {'falar': 'dizer alguma coisa a ele', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
         try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M))
         except Exception as x:
             if not fez: raise
@@ -343,10 +397,10 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s — "%s" (%s) · lembra: %s' % (e, q.get('quero'), q.get('porque'), ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
-        if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (f.get('foto'), fala or f['texto']) if x))
+        if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
         if not ferramentas.so_consulta(e, r):
-            try: _QUIS.q = q if e == 'desenhar' else None; f = cumpre(e) if cumpre else {}
+            try: _QUIS.q = q if e in ferramentas.DO_CADERNO else None; f = cumpre(e) if cumpre else {}
             except Exception as x: f = None; log('o que ela escolheu fazer não deu: %s' % str(x)[:160])
             if f and f.get('veio'): fez[e] = f; usou.append((e, f['veio'][:3000])); continue
             if f is None: usou.append((e, 'não consegui fazer isto agora')); continue

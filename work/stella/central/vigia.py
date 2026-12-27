@@ -464,7 +464,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if not rp.get('trocada'):
             try: _memoria(CX).lembra(q, lugar, em, texto, ' '.join(disse))   # o mesmo momento do caso: a fala inteira, o caso fica
             except Exception as e: log('memória: %s' % str(e)[:160])
-            if dono_ and q == casa.STELLA: threading.Thread(target=_ela_segue, args=(CX, log, ela and (ela['entendeu'], ' '.join(disse) or 'pedi ajuda a quem pensa mais fundo')), daemon=True).start()
+            # (pediu ajuda: ela espera a explicação chegar — ponte_stella.fecha_pendentes — e só então segue; livre antes disso, perguntava outra vez o que tinha acabado de perguntar: 26/12 23:27)
+            if dono_ and q == casa.STELLA: threading.Thread(target=_ela_segue, args=(CX, log, ela and disse and (ela['entendeu'], ' '.join(disse))), daemon=True).start()
         marca('guardou'); log('tempos (s, somados desde a chegada): ' + ' · '.join(TT))
 
 
