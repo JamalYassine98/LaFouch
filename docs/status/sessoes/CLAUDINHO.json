@@ -1,14 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "um cerebro so: intelecto, memoria e vontade ligados de ida e volta",
- "arquivos": [
-  "work/stella/cerebro/livre.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/aprende.py",
-  "work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798355614.1728125,
+   "r": "um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde"
+  },
   {
    "t": 1798353360.1148772,
    "r": "uma Stella so: a mesma lembranca conversando, sozinha e com o lapis; falta ver ao vivo"
@@ -44,10 +42,6 @@
   {
    "t": 1798303803.8988237,
    "r": "o circulo no caderno e a tela dos livros da Elia: no LaFouch Teste (v799), conferidos no simulador em tres tamanhos; no celular do dono ainda nao"
-  },
-  {
-   "t": 1798300213.7789066,
-   "r": "a Elia: as situacoes que nunca passavam, a memoria sem perder ficha, a conversa no meio da aula, o esboco dos livros"
   }
  ],
  "bateria": {

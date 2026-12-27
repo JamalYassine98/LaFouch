@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | um cerebro so: intelecto, memoria e vontade ligados de ida e volta | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 27/12 04:13 — CLAUDINHO: um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde
 - 27/12 03:36 — CLAUDINHO: uma Stella so: a mesma lembranca conversando, sozinha e com o lapis; falta ver ao vivo
 - 27/12 02:24 — CLAUDINHO: o caderno diz quando ela escreve no diario ou fala com o dono (v800, no Teste)
 - 27/12 02:00 — CLAUDINHO: a mensagem do dono é atendida primeiro, e cada prova é lida uma vez só
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 26/12 22:23 — CLAUDINHO: aulas lidas e desenho da memória feito (só leitura e desenho)
 - 26/12 20:46 — CLAUDINHO: a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app
 - 26/12 13:50 — CLAUDINHO: o circulo no caderno e a tela dos livros da Elia: no LaFouch Teste (v799), conferidos no simulador em tres tamanhos; no celular do dono ainda nao
-- 26/12 12:50 — CLAUDINHO: a Elia: as situacoes que nunca passavam, a memoria sem perder ficha, a conversa no meio da aula, o esboco dos livros
