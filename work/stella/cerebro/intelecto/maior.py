@@ -268,21 +268,22 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
-def _ao_escrever(degrau, cala='(?!)'):
+def _ao_escrever(degrau, cala='(?!)', antes=''):
     """A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir (escada.escrevendo) recebe a fala letra a letra, na
-    montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende)."""
+    montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
+    antes = o que ela já disse nesta mesma resposta, antes de fazer uma coisa: continua no balão, e o de agora vem embaixo."""
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
     def ve(t):
         if not ouve or re.search(cala, t): return
         dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', e_._parcial(t, 'fala').split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
-        if dito.strip(): ouve(degrau, dito)
+        if dito.strip(): ouve(degrau, antes + '\n\n' + dito if antes else dito)
     return ve
 
 
 LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
 
 
-def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', lembra=None, porta=PORTA):
+def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', lembra=None, porta=PORTA, antes=''):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"): com quem ela é (a ficha), o que ficou nela do que viveu (cerebro/livre.ficou) e o que aconteceu
     agora, ela diz com o que se IMPORTA, o que isso a faz QUERER e por quê, e só então ESCOLHE uma das coisas que pode (pode = {o nome: o que é}) → {'vi', 'importa', 'quero', 'porque', 'escolha'} — e 'aula', qual das
     `aulas` ela abre, quando pode estudar uma. conversa = alguém falou com ela (a_conversa): na mesma vontade ela escreve a 'fala', e diz o que a fala 'promete'. entendi = o que ela já entendeu desta fala, na leitura (entendeu): vai junto e por último, no lugar do 'vi' — sem isso ela ouvia certo e respondia à fala de antes (26/12). aprendi = o que ela já sabe e lembra para isto (aprendi): o que lhe veio ao ouvir segue com ela até escolher, e quem escolhe continua sendo ela (26/12: ouvia certo, queria certo e pegava a ferramenta errada). vivi = o que ela viveu hoje, e o que está vivendo agora (livre.vivi). lembra() = quantas lembranças com número ela recebeu: antes de escolher ela aponta quais estão atrás do que quer dizer ('lembro': LEMBRADO, ou os números) — lembrar, e não imaginar (dono 26/12 21:58–22:02). ja_fiz = o que já fez desde que aquilo aconteceu, com o
@@ -292,7 +293,7 @@ def quer(ficha, ficou, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='',
     if conversa: P.pop('vi'); P.update(lembro={'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (lembra() if lembra else 0) + 1)), *LEMBRADO]}}, escolha=P.pop('escolha'), **({'aula': P.pop('aula')} if aulas else {}), fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE VIVI HOJE:\n%s\n\nO QUE FICOU EM MIM:\n%s\n\nO QUE POSSO FAZER:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s%s' % (ficha, vivi or 'nada ainda', ficou or 'nada ainda', '\n'.join('%s — %s' % x for x in pode.items()), '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '', '\n\nO QUE EU APRENDI E ME AJUDA AGORA:\n' + aprendi if aprendi else '')
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500, ve=_ao_escrever('Vontade') if conversa else None)[0]
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, dict(forma, properties=P, required=list(P)), 1100 if conversa else 500, ve=_ao_escrever('Vontade', antes=antes) if conversa else None)[0]
 
 
 def aprendi(frase, pode, lembra=(), receita=''):

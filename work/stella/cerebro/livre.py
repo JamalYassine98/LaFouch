@@ -418,10 +418,11 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
+    antes = []   # O QUE ELA DISSE ANTES DE FAZER FICA, e o que diz depois completa (dono 27/12 02:57: "uma não apagar a outra e sim COMPLEMENTAR")
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer alguma coisa a ele', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
-        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M), aulas=tuple(N) if N and 'estudar' in pode else ())
+        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M), aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
@@ -429,6 +430,10 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s — "%s" (%s) · lembra: %s' % (e, q.get('quero'), q.get('porque'), ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
+        if e not in ('falar', 'pedir ajuda') and fala:   # falou e foi fazer: a fala fica. A de quem ainda vai CONSULTAR não: o que ela diria antes de olhar não está conferido (só no registro)
+            log('o que ela disse antes de "%s": "%s"' % (e, fala))
+            if not ferramentas.so_consulta(e, r) and fala not in antes: antes.append(fala)
+        if e == 'falar': fala = '\n\n'.join(antes + [fala] * bool(fala and fala not in antes)); q = dict(q, fala=fala)
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
         if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
