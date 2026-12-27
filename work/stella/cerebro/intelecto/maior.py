@@ -307,7 +307,9 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if conversa: P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
     corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
         '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items()))
-    return dict(quis, **pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0])
+    r = pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0]
+    if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
+    return dict(quis, **r)
 
 
 def aprendi(frase, pode, lembra=(), receita=''):
