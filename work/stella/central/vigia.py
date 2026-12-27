@@ -178,6 +178,12 @@ def _memoria(CX=None):   # a MEMÓRIA DA STELLA (memoria/conversa.py): o cérebr
     return conversa
 
 
+def _o_que_fez(ela):
+    """o que a Stella FEZ nesta fala (as ferramentas que fazem, e não as que só leem), como a ferramenta contou → uma linha, para o caso ('resultado': a verdade do que aconteceu), ou None"""
+    from fonte import ferramentas
+    return ' · '.join(re.sub(r'ARQUIVO\{[^}]*\}\s*', '', v) for n, v in ela['usou'] if n in ferramentas.FAZEM) or None
+
+
 def _ela_segue(CX, log, conversa=None):
     """DEPOIS DE RESPONDER, A STELLA SEGUE LIVRE (cerebro/livre.vive; dono 26/12), sem atrasar a conversa: o que ela pediu ou perguntou pode ter sido respondido agora (livre.ouviu, que vem antes), e então ela escolhe
     o que quer fazer. conversa = (o que ela entendeu, o que respondeu); None = não foi a vontade dela que respondeu (a reserva): só ouve"""
@@ -286,7 +292,7 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
         ela = _pela_vontade(ap, texto, quem, log) if ap and v == casa.STELLA else None
         if ela:   # a Stella fala se quis falar; o resto é de quem respondeu primeiro
             if ela['escolha'] != 'falar' or vale and not vale(): return None
-            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
+            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
         pr = ap.pronta(v, texto, quem=quem) if ap else None
         if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _no_registro(v, _ultima_do_intelecto()))); return None
@@ -382,7 +388,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             if levada(): return rp
             if ela:
                 rp['lida'] = (ela['lida'] or {}).get('assunto'); seguiu = ela.get('seguiu'); pr = hes = None; como.insert(0, 'a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto()))
-                if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']]}
+                if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']], 'resultado': _o_que_fez(ela)}
                 elif seguiu: pensa = lambda *a: seguiu   # o trabalho da sessão
                 # pediu ajuda: sobe a quem pensa (pensa, o de quem chamou)
             elif dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
