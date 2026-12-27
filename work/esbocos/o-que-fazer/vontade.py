@@ -114,7 +114,7 @@ def jogo():
             if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: penso.clear(); P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
             if n_['novo'] and penso: corpo = corpo.replace('ESCOLHER ===\n\n', 'ESCOLHER ===\n\nO QUE EU PENSEI: %s\n' % penso[0])
             tr = n_['jeito'] == 'trama' and 'fala' in forma['properties']
-            if tr: P = {k: v for k, v in forma['properties'].items() if k not in ('desenvolve', 'fala', 'promete')}; P['trama'] = trama['formulario']['properties']['trama']; forma = dict(forma, properties=P, required=list(P))
+            if tr: P = {k: v for k, v in forma['properties'].items() if k not in ('fala', 'promete')}; P['trama'] = trama['formulario']['properties']['trama']; forma = dict(forma, properties=P, required=list(P))
             def ve(x):   # a hora em que a primeira frase dela já podia aparecer
                 if not prim and re.search(r'"digo"\s*:\s*"[^"]+"' if tr else r'"fala"\s*:\s*"[^"]*[.!?]', x): prim.append(time.time() - T0[0])
             if 'escolha' in forma['properties']: kk['ve'] = ve
