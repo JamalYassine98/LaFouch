@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o jogo A melodia das arvores na Central (Teste) | app:src/familias/stella-jogo.js |
 
 ## Fila
 

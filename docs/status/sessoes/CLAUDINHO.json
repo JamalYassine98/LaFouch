@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o jogo A melodia das arvores na Central (Teste)",
+ "arquivos": [
+  "app:src/familias/stella-jogo.js"
+ ],
  "ultimas": [
   {
    "t": 1798358878.4831274,
