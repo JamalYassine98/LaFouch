@@ -343,12 +343,12 @@ def fotografa_o_boletim():
 
 
 def fotografa(frase, CX=None):
-    """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome; ele, ou ela, falou em desenhos, os
+    """A CÂMERA DO CADERNO (dono 26/12 23:28; ela pediu: "eu gostaria de aprender a tirar fotos"): a foto dos desenhos dela, que vai no balão. Quais: os que ela quis, ou ele disse, pelo nome inteiro (27/12: "A flor" saía por "guardião da Floresta"); ele, ou ela, falou em desenhos, os
     últimos quatro; senão, o último → a marca do arquivo e o que saiu na foto, ou '' (ainda não desenhou)"""
     q = getattr(_QUIS, 'q', None) or {}; _QUIS.q = None; P = [p for p in paginas(CX or casa.pc_central()) if p.get('desenho')]
     if not P: return ''
     P = list({p['desenho']['nome']: p for p in P}.values()); P.sort(key=lambda p: p['em']); s = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(str(t or '')).lower())); dito = s(frase + ' ' + str(q.get('quero')))
-    E = [p for p in P if s(p['desenho']['nome']) in dito][-4:] or P[-4 if 'desenhos' in dito.split() else -1:]
+    E = [p for p in P if ' %s ' % s(p['desenho']['nome']) in ' %s ' % dito][-4:] or P[-4 if 'desenhos' in dito.split() else -1:]
     z, W, H = 3, 960, 580; I, d, letra = _papel(W * (2 if len(E) > 1 else 1), H * ((len(E) + 1) // 2))
     for i, p in enumerate(E): x, y = i % 2 * W, i // 2 * H; d.text((x + 30, y + 16), p['desenho']['nome'], fill='#4d4a44', font=letra); _na_folha(d, p['desenho'], x + 30, y + 70, z)
     return '%s tirei a foto do meu caderno e ela já está no chat, com: %s' % (_revela(I, 'caderno'), '; '.join('"%s" (%s)' % (p['desenho']['nome'], ', '.join(str(x.get('parte')) for x in p['desenho']['partes'])[:200]) for p in E))
