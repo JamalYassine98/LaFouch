@@ -18,6 +18,9 @@
  "motores": {
   "oficina-1227-044110-369": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Não consegui rodar a checagem do Intelecto. O PC pediu sua aprovação para executar o programa, e nesta conversa ninguém consegue aprovar. Não mexi em nada: nenhum programa foi ligado ou desligado, e a pausa dos estudos ficou como estava.\n\nPara destravar, o senhor precisa liberar este comando nas permissões do projeto e pedir o pedido de novo:\npython work/esbocos/o-que-fazer/vontade.py 5\n\nTÉCNICO: o olho OFICINA (motor haiku) recebeu a tarefa e o comando foi negado pelo sistema de permissões (\"requires approval\") antes de rodar; a saída é vazia. O olho não tentou contornar o bloqueio. Não houve alteração de arquivos, commit nem publicação. Não gravei a conferência com confere.py porque a parte não produziu resultado a conferir; ela fica como erro até a liberação. Não usei o Argus para rodar o comando no lugar do olho.",
+ "fim": "2026-12-27 04:41:42",
+ "motivo": "o Argus não conferiu esta parte (confere.py parte)"
 }
