@@ -312,7 +312,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     import bibliotecaria; from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    V, F, L = '\n'.join(map(poe, vivi(CX))), '\n'.join(map(poe, filter(None, ficou(paginas(CX)).split('\n')))), [poe(x) for x in bibliotecaria.lembrancas(r, frase)]
+    V, F, L = '\n'.join(map(poe, vivi(CX))), '\n'.join(map(poe, filter(None, ficou(paginas(CX)).split('\n')))), [poe(x) for x in bibliotecaria.lembrancas(r, frase) + bibliotecaria.estudou(frase, I.entendeu(frase))]
     ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [], {}, {}
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer alguma coisa a ele', **{n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and not ferramentas.so_consulta(n, r))}, **({} if fez else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}

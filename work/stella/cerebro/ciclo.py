@@ -171,11 +171,11 @@ _CATALOGO = {'linha': None}
 
 
 def _marca_catalogo(agora=None):
-    import aprende; return aprende._versao('assuntos.jsonl'), bool(_CATALOGO['linha'] and _CATALOGO['linha'].is_alive())
+    import aprende; return aprende._versao('assuntos.jsonl'), _marca(casa.escola('intelecto', 'base'), '*', '*.json'), bool(_CATALOGO['linha'] and _CATALOGO['linha'].is_alive())
 
 
 def _catalogo(agora=None):
-    """O CATÁLOGO ACOMPANHA A MEMÓRIA (dono 17/12 14:03: feito "da própria memória", sozinho): as fichas mudaram → a BIBLIOTECÁRIA lê de novo só as
+    """O CATÁLOGO ACOMPANHA A MEMÓRIA (dono 17/12 14:03: feito "da própria memória", sozinho): as fichas, ou as aulas (26/12), mudaram → a BIBLIOTECÁRIA lê de novo só as
     que mudaram (memoria/bibliotecaria.refaz_gavetas), numa linha ao lado e uma de cada vez; a conversa relê o índice sozinha (bibliotecaria.ligado).
     Sem ela nesta máquina (a nuvem, o PC sem o torch): nada."""
     import threading

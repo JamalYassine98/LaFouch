@@ -198,7 +198,51 @@ def refaz_gavetas(pasta=None, log=print, ligado=None):
     m = ligado['m'] if ligado else carrega(pasta)[1]
     G = todas_gavetas(m, antes); R = {lg: (len(V['nomes']), V['mudaram']) for lg, V in G.items()}
     if any(V['mudaram'] or len(V['nomes']) != len((antes.get(lg) or {}).get('nomes', ())) or list(V['grupo']) != [str(g) for g in (antes.get(lg) or {}).get('grupo', ())] for lg, V in G.items()): grava_gavetas(pasta, G)   # (o índice de antes de 19/12 não tinha a estante: é gravado de novo uma vez, sem reler nada)
-    log('o índice da bibliotecária em %s (fichas, lidas de novo): %s' % (pasta, R)); return R
+    log('o índice da bibliotecária em %s (fichas, lidas de novo): %s' % (pasta, R)); refaz_paginas(m, pasta, log); return R
+
+
+# AS AULAS SÃO LIVROS DELA (dono 26/12 22:19: "a memória devia ajudar ela a entender os fundamentos, conceitos, coisas que aprendemos numa escola"): até aqui o que ela estudava ficava na escola, e à conversa só chegavam os
+# livros com que ela lê a fala e escolhe. A aula mora num lugar só (escola/intelecto/base): daqui sai a EXPLICAÇÃO dela, lida na hora, sem cópia; o treino de marcar a resposta é da prova e fica lá.
+DE_PENSAR = ('situacao', 'tempo-livre', 'montar-frase', 'resposta-do-dono', 'vontade', 'lingua-certa', 'lingua-real')   # as matérias que já são o próprio pensar dela, ou que só leem a fala (intelecto.maior.aula): não são assunto
+TITULO = re.compile(r'^[=\s]*[A-ZÀ-Ý¿¡"“][^a-zà-ÿ\n]{4,}')
+DA_PROVA = re.compile(r'^[=\s]*(?:AINDA MAIS CASOS|MAIS (?:CASOS|UM GRUPO)|M[ÁA]S CASOS|CASOS? (?:RESOLVIDOS?|DIF[ÍI]CEIS)|TREINO|ENTRENAMIENTO|SEM ARTIGO|SIN ART[ÍI]CULO|A ORDEM D[EA]|ORDEM PARA|M[ÉE]TODO|C[OÓ]MO (?:RESPONDER|ESCOLHER|DECIDIR)|REGRAS DE OURO|EXEMPLOS|FONTE)', re.I)
+DE_MARCAR = re.compile(r'\b(?:risque|risca|a certa|op[çc](?:ão|ões)|alternativas?|a que sobr(?:a|ou)|não escolha pel|responda (?:só|uma)|escreva em "|nesta aula|nas provas|en esta lección|formulário|fonte da aula)\b', re.I)
+PAGINA = 1200   # quanto cabe numa página: ela leva à conversa a que ajuda, e não a aula inteira
+
+
+def paginas():
+    """A EXPLICAÇÃO DE CADA AULA, em páginas → [(o título da aula, o texto)]: o conceito, os exemplos e o que confunde; sem os casos resolvidos e sem como marcar a resposta"""
+    P = []
+    for f in sorted(glob.glob(casa.escola('intelecto', 'base', '*', '*.json'))):
+        if os.path.basename(os.path.dirname(f)) in DE_PENSAR: continue
+        a = json.load(open(f, encoding='utf-8')); fora, folha = False, []
+        for l in filter(None, map(str.strip, a['livro'].splitlines())):
+            if TITULO.match(l): fora = bool(DA_PROVA.match(l))
+            if fora or DE_MARCAR.search(l): continue
+            if folha and sum(map(len, folha)) + len(l) > PAGINA:
+                cab = [folha.pop()] if len(folha) > 1 and len(folha[-1]) < 60 and TITULO.match(folha[-1]) else []   # o título não fica sozinho no pé da página
+                P.append((a['aula'], '\n'.join(folha))); folha = cab
+            folha.append(l)
+        if folha: P.append((a['aula'], '\n'.join(folha)))
+    return P
+
+
+def refaz_paginas(m, pasta, log=print):
+    """O ÍNDICE DAS AULAS, pelo mesmo leitor e ao lado do das fichas (paginas.npz): o sentido de cada página e o de cada LINHA dela (o conceito mora numa linha, e a página inteira o esconde); só a página nova ou mudada é
+    lida de novo; nada mudou, nada grava"""
+    import numpy as np
+    f = os.path.join(pasta, 'paginas.npz'); P = paginas(); mk = [zlib.crc32(json.dumps(x, ensure_ascii=False).encode()) for x in P]; tem = {}
+    if os.path.isfile(f):
+        with np.load(f) as z: ja, de, S, W = [int(x) for x in z['marca']], z['de'], z['sentido'], z['linha']
+        if ja == mk: return 0
+        tem = {k: (S[i], W[de == i]) for i, k in enumerate(ja)}
+    novas = [i for i, k in enumerate(mk) if k not in tem]; linhas = {i: [l for l in P[i][1].splitlines() if len(l) > 25] or [P[i][1]] for i in novas}
+    if novas:
+        S, W, n = sentido(m, [cl('%s. %s' % P[i]) for i in novas]), sentido(m, [cl(l) for i in novas for l in linhas[i]]), 0
+        for v, i in zip(S, novas): tem[mk[i]] = (v, W[n:n + len(linhas[i])]); n += len(linhas[i])
+    np.savez(f + '.novo.npz', marca=np.array(mk, dtype=np.int64), aula=np.array([a for a, _ in P]), texto=np.array([x for _, x in P]), sentido=np.stack([tem[k][0] for k in mk]).astype(np.float16),
+             linha=np.concatenate([tem[k][1] for k in mk]).astype(np.float16), de=np.repeat(np.arange(len(mk)), [len(tem[k][1]) for k in mk])); os.replace(f + '.novo.npz', f)
+    log('o índice das aulas: %d páginas, %d lidas de novo' % (len(P), len(novas))); return len(novas)
 
 
 # ── 4) ELA TRAZ (na conversa, na hora) ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -216,7 +260,7 @@ def _marca(pasta):
 def ligado():
     """A BIBLIOTECÁRIA LIGADA: o leitor rápido dela (no processador) e o ÍNDICE da biblioteca (as gavetas: a impressão do sentido de cada
     ficha e a estante onde ela mora — todas_gavetas, refeitas quando a memória muda). Na CONVERSA ela põe na mesa do Intelecto maior o que a
-    biblioteca tem (proximas, abaixo); quem lê e escolhe é ele. A escola a usa para comparar. → {'m', 'gavetas': {língua: V}, 'regua'} (liga
+    biblioteca tem (proximas, abaixo); quem lê e escolhe é ele. A escola a usa para comparar. → {'m', 'gavetas': {língua: V}, 'regua', 'aulas'} (liga
     uma vez; o índice mudou = só ele é relido) ou None (sem ela nesta máquina, sem a régua medida, sem o torch)."""
     pasta = os.environ.get('STELLA_CEREBRO_INTELECTO') or casa.pc_cerebro('intelecto'); mk = _marca(pasta)
     if _VIVO.get('marca') == mk: return _VIVO.get('intelecto')
@@ -229,7 +273,10 @@ def ligado():
         if m is None: _, m = carrega(pasta, 'cpu')
         for lg in regua:
             with np.load(os.path.join(pasta, 'gavetas-%s.npz' % lg)) as z: G[lg] = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}   # fechado: quem refaz o catálogo precisa trocar o arquivo
-        _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua}
+        f = os.path.join(pasta, 'paginas.npz'); A = None
+        if os.path.isfile(f):
+            with np.load(f) as z: A = {k: z[k].astype(np.float32) if z[k].dtype.kind == 'f' else z[k] for k in z.files}   # as aulas que ela estudou (refaz_paginas)
+        _VIVO['intelecto'] = {'m': m, 'gavetas': G, 'regua': regua, 'aulas': A}
     except Exception as e: _VIVO['erro'] = '%s: %s' % (type(e).__name__, e); return None
     return _VIVO['intelecto']
 
@@ -371,6 +418,25 @@ def lembrancas(robo, frase, n=2):
     for c, e in zip(novas, L['m'].encode([diz(c) for c in novas], normalize_embeddings=True, show_progress_bar=False) if novas else ()): V[robo, c['em']] = e
     s = np.stack([V[robo, c['em']] for c in C]) @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
     return ['em %s/%s o senhor disse "%s", e eu respondi "%s"' % (C[i]['em'][8:10], C[i]['em'][5:7], ' '.join(C[i]['pedido'].split())[:300], ' '.join(C[i]['resposta'].split())[:400]) for i in np.argsort(-s)[:n] if s[i] > .5]
+
+
+ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa ficam abaixo; a pergunta de uma matéria, o cliente e o sentimento, acima
+
+
+def estudou(frase, entendi='', n=2):
+    """O QUE ELA ESTUDOU VEM JUNTO (dono 26/12 22:35: os estudos dela "não estão ajudando ela em nada agora, e é isso que precisamos resolver"): as páginas das aulas que servem ao que foi dito → [uma frase por página], a
+    mais perto primeiro: vão à vontade da Stella com as lembranças (cerebro/livre.responde). A nota: a melhor linha da página, a página inteira, e a palavra rara que as duas têm; pela fala e pelo que ela entendeu, em
+    média. O que não chega a ESTUDADA não vem: num bom-dia não há aula. Sem ela nesta máquina, ou sem o índice das aulas: nada."""
+    import collections, numpy as np
+    from intelecto.porta import palavras
+    A = (ligado() or {}).get('aulas')
+    if not A: return []
+    if 'palavras' not in A: A['palavras'] = [palavras('%s %s' % x) for x in zip(A['aula'], A['texto'])]; A['conta'] = collections.Counter(w for x in A['palavras'] for w in x)
+    T = [t for t in (frase, entendi) if t]; s = np.zeros(len(A['texto']))
+    for t, v in zip(T, _VIVO['intelecto']['m'].encode([cl(t) for t in T], normalize_embeddings=True, show_progress_bar=False)):
+        linha = np.full(len(s), -1.); np.maximum.at(linha, A['de'], A['linha'] @ v); w = palavras(t)
+        s += (.6 * linha + .4 * (A['sentido'] @ v) + .1 * np.array([max((min(1, 3 / A['conta'][k]) for k in w & x), default=0) for x in A['palavras']])) / len(T)
+    return ['na aula "%s" eu estudei: %s' % (A['aula'][i], ' '.join(str(A['texto'][i]).split())) for i in np.argsort(-s)[:n] if s[i] > ESTUDADA]
 
 
 def _plano_do_assunto(assunto):
