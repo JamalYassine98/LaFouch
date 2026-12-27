@@ -1,10 +1,8 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o motor ensina a Stella, e a câmera do caderno dela",
+ "agora": "consertar as provas injustas da Stella",
  "arquivos": [
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/trabalho.py",
-  "work/stella/cerebro/livre.py"
+  "work/stella/escola"
  ],
  "ultimas": [
   {
