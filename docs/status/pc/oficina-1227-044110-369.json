@@ -1,0 +1,9 @@
+{
+ "id": "oficina-1227-044110-369",
+ "papel": "OFICINA",
+ "tarefa": "Só rodar um programa que já está pronto e que só lê. Na raiz do projeto, no commit deste pedido, rode exatamente: python work/esbocos/o-que-fazer/vontade.py 5 (se 'python' não existir, python3). Ele fala com o Intelecto que já está ligado neste PC, na porta 8137, e leva uns 5 minutos. Não mude nenhum arquivo, não ligue nem desligue nenhum programa, não toque na pausa dos estudos, não faça commit. Se der erro, não conserte: responda com as últimas 15 linhas do erro. No fim responda só: terminou, ou o erro.",
+ "commit": "f5c2a9d03e531b0c3d3770522bbb6c9f4ee59728",
+ "quem": "OFICINA",
+ "em": "2026-12-27 04:41:10",
+ "modelo": "haiku"
+}
