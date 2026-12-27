@@ -1,6 +1,6 @@
 # A VONTADE QUE SE CUMPRE, MEDIDA ANTES DE LIGAR (27/12; o desenho: o circuito): três situações INVENTADAS, do jeito de hoje e do jeito novo, com a mesma função de querer (maior.quer). Só lê: não escreve no diário, na conversa nem na
 # memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca | jogo | argus]
-# argus (27/12): as últimas falas do dono ao Argus, guardadas no PC (nenhuma fica escrita aqui): o que ele respondeu naquela hora, e o que diria pensando, com a mesma função da Stella (maior.quer) e a ficha dele. Vai para junto/argus.txt.
+# argus (27/12): as últimas falas do dono ao Argus, guardadas no PC (nenhuma fica escrita aqui): o que ele respondeu naquela hora, e o que diria pensando, com a mesma função da Stella (maior.quer) e a ficha dele (ficha = inteira: também como fala, o que nunca faz e com os colegas; sem isto, só a parte que chega hoje). Vai para junto/argus.txt.
 # jogo (27/12): ela escolhe uma fruta em segredo, ele erra, pede outra dica e acerta. hoje = o que ela desenvolveu vai num bilhete, e o novo apaga o de antes; novo = ela pensa antes de querer, e o que pensou fica junto de cada fala. O livro
 # novo é lido de junto/tempo-livre-novo.json (o de hoje não muda). O que sai vai para junto/jogo.txt. trama = o pensamento e a fala trançados: pensa um pedaço, diz um pedaço (junto/tempo-livre-trama.json). E uma conversa comum, só para ler.
 # boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala duas vezes: com as falas dela
@@ -166,7 +166,8 @@ def jogo():
 
 
 def argus():
-    import conversa, bibliotecaria; from fonte import ferramentas; r = 'argus'; dele = casa.personalidade(r, falar=True); C = collections.Counter(); S = []
+    import conversa, bibliotecaria; from fonte import ferramentas; r = 'argus'; ficha_ = open(casa.ficha(r), encoding='utf-8').read(); tira = lambda t: re.search(r'^### %s\n(.*?)(?=^##)' % t, ficha_, re.M | re.S).group(0).strip()
+    dele = casa.personalidade(r, falar=True) + ('\n\n' + '\n\n'.join(map(tira, ('Como fala', 'O que nunca faz', 'Com os colegas'))) if 'ficha' in sys.argv else ''); C = collections.Counter(); S = []
     T = sorted((x for x in conversa._todas(r) if (x.get('texto') or '').strip()), key=lambda x: (x['em'], x['de'] != 'dono'))
     pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando: começa e acontece nesta mesma fala', **{n: ferramentas.linha(n, r) for n in ferramentas.de_quem(r) if n not in ferramentas.DO_CADERNO}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
     for i in [i for i, x in enumerate(T[:-1]) if x['de'] == 'dono' and T[i + 1]['de'] == r][-VEZES:]:
