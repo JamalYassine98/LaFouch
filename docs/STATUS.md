@@ -337,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 27/12 05:07 — CLAUDINHO: a vontade que so se cumpre com o dono espera por ele (livre.esperam); visto ao vivo no chat em 27/12
 - 27/12 04:13 — CLAUDINHO: um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde
 - 27/12 03:36 — CLAUDINHO: uma Stella so: a mesma lembranca conversando, sozinha e com o lapis; falta ver ao vivo
 - 27/12 02:24 — CLAUDINHO: o caderno diz quando ela escreve no diario ou fala com o dono (v800, no Teste)
@@ -346,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 26/12 23:30 — CLAUDINHO: duas falas juntas não se apagam; a Stella desenha na conversa
 - 26/12 22:23 — CLAUDINHO: aulas lidas e desenho da memória feito (só leitura e desenho)
 - 26/12 20:46 — CLAUDINHO: a vontade da Stella entrou na conversa (uma só, no lugar do cartão); o dono testa no app
-- 26/12 13:50 — CLAUDINHO: o circulo no caderno e a tela dos livros da Elia: no LaFouch Teste (v799), conferidos no simulador em tres tamanhos; no celular do dono ainda nao
