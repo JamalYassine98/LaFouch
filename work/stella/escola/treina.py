@@ -353,10 +353,19 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     L = [dada['aula']] if dada else [json.load(open(p, encoding='utf-8')) for p in A[:ate + 1]]; a = L[-1]
     # o livro da matéria: cada aula lida, as respostas do professor À PARTE (a definição não é reescrita), e por fim o pedido desta aula
     livro = '\n\n'.join(x['livro'] + ''.join('\n- CASO RESPONDIDO PELO PROFESSOR: %s' % r['resposta_do_professor'] for r in x.get('respondido') or []) for x in L) + '\n\n' + a['pedido']
-    limpa = lambda x: str('' if x is None else x).lower().strip(' .,!?¿¡"')   # se o acento conta ou não, quem diz é a prova: _como_corrige, abaixo
+    limpa = lambda x: str('' if x is None else x).lower().strip(' .,!?¿¡"')
+    if materia == 'lingua-real': limpa = lambda x: re.sub(r'\bobrigada\b', 'obrigado', ' '.join(re.sub(r'[.,;:!?¿¡"…]', ' ', str(x or '').lower()).split()))   # o livro manda pôr a pontuação, e a frase certa da colheita não a tem: aqui se mede a palavra ("obg": os dois servem, regra G). 26/12: 11 dos 24 erros dela eram vírgulas certas
+    # se o acento conta ou não, quem diz é a prova: _como_corrige, abaixo
     igual = lambda x, y: (sorted(map(limpa, x if isinstance(x, list) else [])) == sorted(map(limpa, y)) if isinstance(y, list)   # a lista (os substantivos da frase): as mesmas palavras
                           else bool(limpa(x)) if y == '*' else limpa(x) == limpa(y))   # "*" no gabarito = ele tem de DIZER alguma coisa
     if dada: prova = [dict(q, lingua=lg) for q in dada['prova']]
+    elif super_n and materia == 'contexto' and 'falta' not in a['formulario']['properties']:   # as outras aulas da matéria (continua ou novo, a fala curta): as perguntas escritas que pedem o que ESTE formulário tem. Até 26/12 recebiam a prova do "falta", que o formulário delas não pergunta: zero em tudo
+        tem = set(a['formulario']['properties']); fr = {}
+        for x in reversed(L):
+            for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4', 'paralela400'):
+                for q in x.get(k) or []:
+                    if set(q['gabarito']) <= tem: fr.setdefault(q['frase'], q)
+        prova = [dict(q) for q in list(fr.values())[:super_n]]; log('a prova das escritas (contexto): %d conversas' % len(prova))
     elif super_n and materia == 'contexto':   # o super teste do atendimento: conversas montadas com o "precisa" de cada pedido (supergerar.gerar_contexto); gabarito certo por construção, a nota é a LEITURA do professor
         import supergerar
         provas = [q['frase'] for x in L for k in ('prova', 'paralela', 'paralela2', 'paralela3', 'paralela4') for q in x.get(k) or []]
