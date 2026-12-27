@@ -120,7 +120,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, *, quem):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, pensou=None, *, quem):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -133,6 +133,7 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
     c['quem'] = str(quem)[:20]   # O CARIMBO DA PORTA (dono 18/12): por onde a fala chegou ('dono' = o app dele; 'cliente' = o site) — dito por quem recebeu a mensagem, nunca tirado do texto
+    if pensou: c['pensou'] = str(pensou)[:700]   # o que a Stella pensou antes de falar (livre.responde): volta com a fala, só para ela (bibliotecaria.fio)
     if licao: c['licao'] = _chave_licao(licao)   # a lição que RESPONDEU (a memória): a reclamação do dono desfaz ESTA (desaprende) — fica no caso, vale depois de religar e nos dois corpos
     try:   # O ASSUNTO DA CONVERSA (dono 21/12 16:11–16:24, ponto 2: o fio é o assunto): o que o Intelecto leu NESTA fala — o assunto e se ela o
         import intelecto   # continua (intelecto.assunto, a aula 05 da situação). É com ele que a bibliotecária faz o fio (bibliotecaria.fio)

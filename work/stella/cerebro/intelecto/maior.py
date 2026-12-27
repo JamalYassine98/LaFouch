@@ -275,7 +275,8 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
     def ve(t):
         if not ouve or re.search(cala, t): return
-        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', e_._parcial(t, 'fala').split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
+        dito = ' '.join(e_._parcial('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or e_._parcial(t, 'fala')   # a da vontade vem aos pedaços, entre os pensamentos (quer: trama); a da montagem, inteira
+        dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', dito.split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
         if dito.strip(): ouve(degrau, antes + '\n\n' + dito if antes else dito)
     return ve
 
@@ -290,7 +291,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
     pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
     dela (livre.lembra); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
-    frases dela, e ela as repetia → {'gostei': do que gostou, ou não, no que viveu (só no tempo livre), 'importa', 'quero', 'porque', 'lembrar', 'lembrou': [o que veio], 'escolha'} — e 'aula', qual das `aulas` ela abre. conversa = alguém falou com ela (a_conversa): ela 'desenvolve' o que quer (qual, e como começa), escreve a 'fala', e diz o que a
+    frases dela, e ela as repetia → {'penso': o que tinha em mente ao lado do que aconteceu, e o que acha disso (27/12: conversando ela pulava daqui para o querer), 'gostei': do que gostou, ou não, no que viveu (só no tempo livre), 'importa', 'quero', 'porque', 'lembrar', 'lembrou': [o que veio], 'escolha'} — e 'aula', qual das `aulas` ela abre. conversa = alguém falou com ela (a_conversa): ela 'desenvolve' o que quer (qual, e como começa), escreve a 'fala', e diz o que a
     fala 'promete', e aponta em 'lembro' as lembranças que estão atrás do que diz (conta() = quantas têm número; LEMBRADO: as outras) — lembrar, e não imaginar (dono 26/12 21:58–22:02). aprendi = o que já sabe fazer e serve aqui (aprendi).
     ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
     capítulo 1. Levanta se o maior não está ligado."""
@@ -298,18 +299,19 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     if not quis:
-        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('vi', 'gostei', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k in ('vi', 'gostei'))}), 480, solta=SOLTA)[0]
+        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('penso', 'gostei', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'gostei')}), 560, solta=SOLTA)[0]
         quis['lembrou'] = list(busca(quis)) if busca else []
     P = {'quero': F['quero']}
     if conversa: P['desenvolve'] = F['desenvolve']   # O QUERER SE DESENVOLVE ANTES DE FALAR (27/12): qual, e como começa. Queria a coisa, e na hora de falar vinha vazio: oferecia, ou copiava a fala de antes. O desenho já era assim: as partes pensadas antes da mão
     if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
     P['escolha'] = {'type': 'string', 'enum': list(pode)}   # só o que pode: a cerca é a lista
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
-    if conversa: P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
-    corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
+    if conversa: P.update(trama=F['trama'], promete={'type': 'string', 'maxLength': 80})
+    corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU PENSEI: %s\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('penso') or 'nada', quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
         '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items()))
     r = pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0]
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
+    if conversa: r['fala'] = ' '.join(x['digo'].strip() for x in r.get('trama') or [] if x['digo'].strip())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
     return dict(quis, **r)
 
 

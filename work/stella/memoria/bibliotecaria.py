@@ -397,7 +397,7 @@ def fio(robo, frase=None, aula=None, citou=None):
         fez = aula and aula.get('pergunta') and aula.get('na_pagina') and (('robô', aula['pergunta']),) or ()
         if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s"' % (aula['trecho'], aula['titulo']) + ('' if fez else '. A pergunta que a %s faz a ele: "%s"%s' % (robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else ''))),)
         sys.path.insert(0, casa.memoria()); import conversa
-        L, FEZ = [], {}; cit, alvo = CITOU.get(citou or frase), None
+        L, FEZ, PENSOU = [], {}, {}; cit, alvo = CITOU.get(citou or frase), None
         for r in _cadernos(robo):   # só quem já conversou tem caderno
             C = conversa._todas(r)[-4 * FIO:]
             quem_ = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem a pessoa era: o caso da resposta, do mesmo momento
@@ -409,9 +409,10 @@ def fio(robo, frase=None, aula=None, citou=None):
                                                              ' '.join(x['texto'].split())[:casa.BALAO]))
                 k = x.get('caso') or {}   # O QUE ELA FEZ VEM COM O QUE ELA DISSE (dono 27/12 03:13): só as palavras vinham; ela disse "coelho", tinha desenhado um gato, e não havia como ver o engano
                 if x.get('de') == r and k.get('degrau') == 'Vontade' and k.get('resultado'): FEZ[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô fez' if r == robo else 'o que %s fez' % r.capitalize(), k['resultado'])
+                if x.get('de') == r == robo and k.get('pensou'): PENSOU[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô pensou, e só ele sabe', k['pensou'])   # O QUE ELA PENSOU VOLTA PARA ELA (27/12): só a fala vinha; ela lembrava das dicas, e não da fruta que tinha escolhido
         T_, soma = [], 0
         for em_, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
-            f_ = q not in ('dono', 'cliente') and FEZ.get((em_, tx)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_)   # de trás para a frente: o feito fica antes da fala que o conta
+            f_, p_ = (q not in ('dono', 'cliente') and D.get((em_, tx)) for D in (FEZ, PENSOU)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_) + [p_] * bool(p_)   # de trás para a frente: o feito fica antes da fala que o conta
         if alvo:
             r, a_ = alvo; t_ = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', a_['texto']).split())[:600]; k = (a_.get('caso') or {}).get('resultado')
             T_.insert(0, ('robô' if r == robo and r in casa.SO_DO_DONO else '%s, na fala que o dono apontou agora: é a ela que ele responde' % ('robô' if r == robo else r.capitalize()), t_ + (' [%s]' % k if k else '')))

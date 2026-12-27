@@ -3,13 +3,14 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # for cortado outra vez, esta prova acusa. Sem o modelo e sem internet: só olha se cada um chama o outro.
 import inspect
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
-import livre, aprende
+import livre, aprende, bibliotecaria, vigia
 from intelecto import maior
 FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in inspect.getsource(maior.quer), 'conversando, quem busca é ela': '_busca(q)' in inspect.getsource(livre.responde),
         'sozinha, é o mesmo': 'busca=_busca' in inspect.getsource(livre._vive), 'a memória é o diário inteiro, as conversas e as aulas': all(x in inspect.getsource(livre.lembra) for x in ('ficou(paginas(', 'lembrancas(', 'estudou(')),
         'o intelecto entende com a memória e com o que ela quer': 'para_entender(' in inspect.getsource(aprende._do_intelecto) and all(x in inspect.getsource(livre.para_entender) for x in ('lembra(', '_QUER')),
         'o que ela guardou para o senhor chega com a fala dele': 'esperam(paginas(CX))' in inspect.getsource(livre.responde) and 'esperar' in livre.PODE,
-        'o querer se desenvolve antes da fala, e fica com ela': "P['desenvolve']" in inspect.getsource(maior.quer) and "_QUER['em_mente']" in inspect.getsource(livre.responde),
+        'ela pensa antes de querer, e desenvolve antes da fala': all(x in inspect.getsource(maior.quer) for x in ("'penso'", "P['desenvolve']", "trama=F['trama']")),
+        'o que ela pensou fica com a fala, e volta': "q['pensou']" in inspect.getsource(livre.responde) and "c['pensou']" in inspect.getsource(aprende.caso) and 'PENSOU' in inspect.getsource(bibliotecaria.fio) and 'pensou=' in inspect.getsource(vigia),
         'o que ela guardou, ela relê antes de querer de novo': 'for g in tinha]' in inspect.getsource(livre._vive), 'do que ela gostou fica no diário': "q.get('gostei')" in inspect.getsource(livre._vive),
         'o que ela lembrou chega à mão': "q.get('lembrou')" in inspect.getsource(livre._vive) and "q.get('lembrou')" in inspect.getsource(livre.desenha)}
 for n, ok in FIOS.items(): print('ok ' if ok else 'FIO CORTADO', n)

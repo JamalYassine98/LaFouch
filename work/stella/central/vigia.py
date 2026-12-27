@@ -292,7 +292,7 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
         ela = _pela_vontade(ap, texto, quem, log) if ap and v == casa.STELLA else None
         if ela:   # a Stella fala se quis falar; o resto é de quem respondeu primeiro
             if ela['escolha'] != 'falar' or vale and not vale(): return None
-            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
+            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), pensou=ela.get('pensou'), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
         pr = ap.pronta(v, texto, quem=quem) if ap else None
         if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _no_registro(v, _ultima_do_intelecto()))); return None
@@ -392,7 +392,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             if levada(): return rp
             if ela:
                 rp['lida'] = (ela['lida'] or {}).get('assunto'); seguiu = ela.get('seguiu'); pr = hes = None; como.insert(0, 'a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto()))
-                if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']], 'resultado': _o_que_fez(ela)}
+                if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']], 'resultado': _o_que_fez(ela), 'pensou': ela.get('pensou')}
                 elif seguiu: pensa = lambda *a: seguiu   # o trabalho da sessão
                 # pediu ajuda: sobe a quem pensa (pensa, o de quem chamou)
             elif dono_:   # o poder (ferramenta, cabeça) só com o carimbo de dono — e com ele vale para QUEM responder (21/12 22:28: com a Stella as ferramentas não recebiam o carimbo, e "começa os seus estudos" não fazia nada); o corpo é um só (aparelho.fila)
@@ -465,7 +465,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
+                ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), pensou=rp.pop('pensou', None), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
