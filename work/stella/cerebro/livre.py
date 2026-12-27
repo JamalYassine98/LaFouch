@@ -152,22 +152,6 @@ def _faz_a_prova(t, x, para, log):
         t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO], p['certas'], p['total'], 'entrou na sua escola' if p['passou'] else 'ainda não entrou na escola: precisa acertar mais', '\nO QUE VOCÊ ERROU:\n' + '\n'.join('- "%s"%s' % (e.get('caso'), ' → você respondeu: %s' % e['disse'] if e.get('disse') else '') for e in p['errou'][:VEZ]) if p.get('errou') else '')
 
 
-def _quem(x):
-    """quem disse esta fala de verdade: o que um motor ou uma frase pronta disse no lugar dela não é dela"""
-    c = x.get('caso') or {}
-    return 'dono' if x.get('de') == 'dono' else 'uma frase pronta, no seu lugar' if c.get('licao') else 'você' if c.get('degrau') in (None, 'Memória', 'Ferramenta', 'Vontade') else 'o motor, no seu lugar'
-
-
-def _conversa():
-    """a última conversa com o dono, da fala mais nova para trás até encher a leitura (LIVRO) → as falas, com quem disse cada uma, ou ''"""
-    import conversa; L, n = [], 0
-    for x in reversed([x for x in conversa._todas(casa.STELLA) if x.get('texto')]):
-        f = '%s: %s' % (_quem(x), ' '.join(x['texto'].split())[:500]); n += len(f)
-        if n > LIVRO: break
-        L.append(f)
-    return '\n'.join(reversed(L))
-
-
 FEZ = {'escrever': 'escrevi no diário:', 'falar': 'disse ao senhor:', 'reler': 'reli a conversa:', 'anotar': 'anotei:', 'desenhar': 'desenhei', 'rever': 'revi um erro', 'estudar': 'estudei', 'perguntar': 'perguntei ao senhor:', 'pedir': 'pedi ao senhor:', 'riscar': 'risquei:', 'esperar': 'guardei, para quando o senhor falasse comigo:'}
 
 
@@ -252,7 +236,7 @@ def para_entender(frase):
 def _duvida(P):
     """uma pergunta para o dono, uma por vez: com a última conversa e o que ela acabou de escrever → (o nome, o material), ou None (já há uma esperando)"""
     if any(p.get('escolha') == 'perguntar' and not p.get('resposta') for p in P[-12:]): return None
-    c = _conversa(); e = '\n'.join('- ' + p['tinta'] for p in P[-3:] if p.get('tinta'))
+    import bibliotecaria; c = '\n'.join('%s: %s' % x for x in bibliotecaria.fio(casa.STELLA)); e = '\n'.join('- ' + p['tinta'] for p in P[-3:] if p.get('tinta'))
     return ('pergunta: ' + time.strftime('%Y-%m-%dT%H:%M:%S'), 'A ÚLTIMA CONVERSA:\n%s%s' % (c, '\n\nO QUE VOCÊ ESCREVEU NO CADERNO:\n' + e if e else '')) if c or e else None
 
 
