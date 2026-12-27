@@ -454,6 +454,8 @@ def instrucao(P, continua_=False, aberto=True):
             'nova da matéria (work/stella/escola/intelecto/base/<matéria>/): o livro inteiro (o de hoje mais o que você acrescenta), o mesmo pedido e o mesmo '
             'formulário, e as duas provas (prova e paralela, sem frase repetida, as de hoje mais as novas), cada pergunta com o gabarito (o que o programa corrige: a ferramenta, o tipo); e, se a aula ensina um SABER (e não um jeito de fazer), "conversa": as situações em que ele '
             'perguntaria sobre isso, no formato da colheita (work/stella/escola/intelecto/folha/: "para": "dono", 8 ou mais jeitos e 4 ou mais respostas que ensinam sozinhas, em português e em espanhol) — é por elas que a aula chega à conversa. '
+            'MATÉRIA QUE A ESCOLA AINDA NÃO TEM (dono 27/12, Artes): ela nasce com a primeira aula — ponha no .json "_materia": "<o nome que ele deu>\\n<o lugar no boletim: o número maior das outras MATERIA.txt, mais um>\\n", com o livro, o pedido, o formulário '
+            'e as duas provas dela (os exemplos: work/stella/escola/intelecto/folha/2026-12-24zg/); no cartão, "materia" é o nome da pasta, em letras minúsculas, sem acento nem espaço. Uma aula por vez: a próxima, depois que ele aprovar esta. '
             'Você não a põe na pasta da escola, não estuda e não faz a prova. A "PARA O DONO" termina com o cartão: AULA{"material": "<o .json, dentro desta pasta>", "materia": "<a pasta da matéria>", '
             '"titulo": "<o nome>", "ensina": ["<cada coisa que ensina, em uma frase>"]} — só este bloco, sem o da memória. O material de antes está no ramo do pedido em que foi feito (git log --all -- '
             '<o nome do arquivo>): traga-o e altere o que ele pediu, no mesmo arquivo. Ele pediu um '

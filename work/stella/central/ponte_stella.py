@@ -973,8 +973,8 @@ def _material_da_fala(dito, j, pid, CX):
         arq = trabalho.no_lugar(pid, j['material'])
         if not arq or not arq.endswith('.json'): raise ValueError('não achei o arquivo da aula')
         a = json.load(open(arq, encoding='utf-8')); mt = str(j.get('materia') or '').strip(); L = entrada._aulas(mt) if re.fullmatch('[a-z-]+', mt) else []
-        if not L: raise ValueError('a matéria "%s" não existe na escola' % mt)
-        h = json.load(open(L[-1], encoding='utf-8'))
+        if not L and not (re.fullmatch('[a-z-]+', mt) and str(a.get('_materia') or '').strip()): raise ValueError('a matéria "%s" não existe na escola, e a aula não diz o nome dela ("_materia")' % mt)
+        h = json.load(open(L[-1], encoding='utf-8')) if L else {'formulario': a.get('formulario') or 'falta'}   # a MATÉRIA NOVA nasce com a primeira aula (entrada.guarda_aula), e o formulário é o dela
         if a.get('formulario') != h['formulario'] or not str(a.get('livro') or '').strip() or not str(a.get('pedido') or '').strip(): raise ValueError('a aula precisa do livro, do pedido e do mesmo formulário da matéria')
         Q = [q for k in ('prova', 'paralela') for q in a.get(k) or []]; ja = {q['frase'] for k in ('prova', 'paralela') for q in h.get(k) or []}
         if not a.get('prova') or not a.get('paralela') or not all(isinstance(q, dict) and q.get('frase') and q.get('gabarito') for q in Q): raise ValueError('faltam as duas provas, com a resposta certa em cada pergunta')
@@ -1199,7 +1199,7 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             if arq_: res['arquivo'] = arq_
         if ela and 'texto' in res:
             import livre; s_ = c['fala']; explicou = res['texto']; dito = livre.aprendeu(s_['texto'], explicou, bibliotecaria_().fio(casa.STELLA, s_['texto']), CX, log)
-            if dito: res['texto'] = dito if len(explicou) <= 700 else dito + '\n\n' + explicou   # o que ele pediu para receber inteiro vai inteiro
+            if dito: res['texto'] = dito if cartao or len(explicou) <= 700 else dito + '\n\n' + explicou   # o que ele pediu para receber inteiro vai inteiro; com o material, ele lê no cartão, e a explicação do professor é só dela (27/12)
             threading.Thread(target=_ela_aprendeu, args=(CX, s_['texto'], explicou, res['texto'], log), daemon=True).start()
         if dela and 'texto' in res:   # A TRAVA DO VERSÍCULO: o que a cabeça escreveu também passa por ela — sem a conferência, não sai
             try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}), segue=R[0][1].get('estado') != 'pronto')   # (não respondeu: a pergunta da aula continua no ar)
