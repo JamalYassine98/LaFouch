@@ -88,7 +88,7 @@ def usa(porta=PORTA, prazo=120):
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, ve=None):   # dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
+    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, ve=None, solta=0):   # solta = o quanto ela varia (SOLTA): 0 = sempre a mais provável, para LER · dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
         t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         C = carregados(porta); i = C.get(lora) if lora else None
         L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
@@ -96,7 +96,7 @@ def usa(porta=PORTA, prazo=120):
         try:
             pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
             for vez in range(4):   # A MESA DELE CHEIA (HTTP 500: as leituras feitas ao mesmo tempo passam do que ele segura de uma vez): esta espera uma acabar e tenta de novo, em vez de se perder (26/12)
-                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': 0, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
+                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': solta, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
                 except urllib.error.HTTPError as e:
                     if e.code != 500 or vez == 3: raise
                     time.sleep(1.2)
@@ -104,7 +104,7 @@ def usa(porta=PORTA, prazo=120):
             F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
             if F: mais['_forca'] = F
         except (urllib.error.URLError, KeyError, ValueError) as e:
-            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': 0, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
+            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': solta, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
                                                            'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
             m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
@@ -283,6 +283,9 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
 LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
 
 
+SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
+
+
 def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes=''):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
     pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
@@ -295,7 +298,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nO QUE VIVI HOJE:\n%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, vivi or 'nada ainda', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     if not quis:
-        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('vi', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'vi')}), 400)[0]
+        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('vi', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'vi')}), 400, solta=SOLTA)[0]
         quis['lembrou'] = list(busca(quis)) if busca else []
     P = {'quero': F['quero']}
     if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
@@ -304,7 +307,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if conversa: P.update(fala={'type': 'string'}, promete={'type': 'string', 'maxLength': 80})
     corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
         '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items()))
-    return dict(quis, **pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None)[0])
+    return dict(quis, **pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0])
 
 
 def aprendi(frase, pode, lembra=(), receita=''):
@@ -322,7 +325,7 @@ def caderno(ficha, fez, material, recado=False, porta=PORTA):
     chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', capítulo 2."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
     if recado: forma = dict(forma, required=forma['required'] + ['recado'], properties=dict(forma['properties'], recado={'type': 'string', 'maxLength': 300}))
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO MATERIAL:\n%s' % (ficha, fez, material), forma, 700)[0]
+    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO QUE EU VI:\n%s' % (ficha, fez, material), forma, 700, solta=SOLTA)[0]
 
 
 def respondeu(pedi, fio, fala, pedido=True, porta=PORTA):
@@ -348,7 +351,7 @@ def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', lembrou='', port
     """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
     pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · lembrou = o que ela foi lembrar disto, em palavras (com os pontos do desenho de antes ela o copiava: 9 borboletas iguais, 27/12). A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
-    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nDO QUE EU ME LEMBREI:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', lembrou or 'nada: é a primeira vez', quero, porque), forma, 3000)[0]
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nDO QUE EU ME LEMBREI:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', lembrou or 'nada: é a primeira vez', quero, porque), forma, 3000, solta=SOLTA)[0]
 
 
 def _fonte():

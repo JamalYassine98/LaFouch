@@ -237,9 +237,9 @@ _QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto pr
 
 
 def _busca(q):
-    """a vontade vai à memória: pelo que ela disse que isso a faz lembrar, ou pelo que quis"""
+    """a vontade vai à memória, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    return lembra(t if len(t) > 3 and t.lower() != 'nada' else str(q.get('quero') or ''))
+    return lembra(t) if t and t.lower() != 'nada' else []
 
 
 _ENTENDER = {}   # {a frase: o que ela tinha na cabeça ao ouvi-la}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
@@ -529,7 +529,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
         if not livre(): fim = 'parou: o senhor falou, ou um estudo começou'; break
         a = aberto(P); ainda = '"%s" (pedi ao senhor em %s/%s, e ele %s)' % (a['tinta'], a['em'][8:10], a['em'][5:7], 'respondeu: ainda não' if a.get('resposta') else 'ainda não respondeu') if a else ''   # o desejo que fica: ela o lê antes de cada escolha
         espera = bool(conversa) or any(p['escolha'] == 'falar' and hora(p) > t0 for p in P[-30:])   # disse uma coisa ao senhor, e ele ainda não falou: espera, como quando pergunta (sem isso ela repetia, 26/12). RESPONDER A ELE TAMBÉM É FALAR (o dono viu, 27/12 00:36: "não percebe que respondeu, anota no caderno e responde de novo, só assim ela para"): só o que estava no caderno contava
-        dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
+        dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera or k == 'perguntar' and conversa and '?' in conversa[1]) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre; e o que perguntou na resposta está perguntado (27/12 04:02: perguntava outra vez, sozinha)
         pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
         if A: pode['estudar'] += _diz_aulas(A)
         ja = _ABRE.pop('q', None); q = ja if ja and ja.get('aula') in A else I.quer(ficha, diz, '\n'.join('- %s: está feito' % x for x in (['respondi a ele'] if conversa else []) + [t for _, t in ficou(feito)][-30:]), pode, tuple(A), ainda, vivi='\n'.join('- ' + x for x in vivi(CX)), busca=_busca); e = q.get('escolha')
