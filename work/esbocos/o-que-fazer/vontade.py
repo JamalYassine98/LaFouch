@@ -127,7 +127,7 @@ def jogo():
     pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **{n: ferramentas.linha(n, r) for n in ferramentas.de_quem(r)}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
     limpa = lambda x: '' if str(x or '').strip(' ."').lower() in ('', 'nada') else ' '.join(str(x).split())
     for vez in range(2):
-        for jeito in ('novo', 'trama'):
+        for jeito in ('trama',) if 'trama' in sys.argv else ('novo', 'trama'):
             n_.update(novo=True, jeito=jeito); fio = []; diz('\n=== conversa %d · %s ===' % (vez + 1, jeito.upper()))
             for frase in ('Hoje o dia foi puxado, Stella. Nem almocei direito.', 'Estou pensando em pintar a fachada de outra cor. Azul ou verde?', 'E por que essa?', 'Acho que vou pela outra.'):
                 espera(); t = T0[0] = time.time(); prim.clear()
@@ -139,7 +139,7 @@ def jogo():
                 diz('  DONO: %s\n    pensou: %s · quis: %s · escolheu: %s%s\n    DISSE: %s   (%.1f s; a 1a frase %.1f)' % (frase, q.get('penso'), q.get('quero'), q.get('escolha'), ''.join('\n      ~ %s → "%s"' % (x['penso'], x['digo']) for x in q.get('trama') or []), fala or '-', time.time() - t, prim[0] if prim else 0))
                 fio += [('dono', frase)] + [('o que o robô pensou, e só ele sabe', pensou)] * bool(pensou) + [('robô', fala or '(usou: %s)' % q.get('escolha'))]
     for vez in range(VEZES):
-        for jeito in ('novo', 'trama'):
+        for jeito in ('trama',) if 'trama' in sys.argv else ('novo', 'trama'):
             n_.update(novo=True, jeito=jeito); fio, bilhete, fruta = [], '', ''; diz('\n=== jogo %d · %s ===' % (vez + 1, jeito.upper()))
             for passo in ('escolhe', 'erra', 'dica', 'acerta'):
                 if passo != 'escolhe' and not fruta: diz('  (não deu para saber que fruta ela escolheu)'); break
