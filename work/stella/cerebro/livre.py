@@ -95,11 +95,28 @@ def _erros(P):
 VEZ = 6   # quantas perguntas ela refaz cada vez que abre uma aula
 
 
+def _novas():
+    """AS AULAS NOVAS (dono 27/12 02:25: "o certo e ela escolher estudar não?"): as que o senhor aprovou e o professor já leu, e ela ainda não fez a prova — esperavam na folha, onde a vez era da fila → {o título: {materia, arquivo, nova: o id na folha, …}}"""
+    import estudo; A = {}
+    for x in estudo.folha(lidas=True):
+        n = x['novo']
+        if n.get('tipo') != 'aula' or 'espera a escola' not in str(x.get('onde_parou')): continue
+        try: a = json.load(open(n['arquivo'], encoding='utf-8'))
+        except (OSError, ValueError): continue
+        A[n.get('titulo') or a['aula']] = {'materia': n['materia'], 'arquivo': n['nome'], 'aula': a, 'nova': x['id'], 'perguntas': [], 'erros': 0, 'total': len(a.get('prova') or []) + len(a.get('paralela') or [])}
+    return A
+
+
+def _diz_aulas(A):
+    """as aulas, como ela as lê para escolher"""
+    return '. As aulas: ' + ' · '.join('%s (%s)' % (t, 'nova: ainda não abri' if x.get('nova') else 'na prova errei %d de %d' % (x['erros'], x['total'])) for t, x in A.items())
+
+
 def _aulas(P):
     """AS AULAS QUE ELA PODE ABRIR (dono 24/12 11:02, "Concordo": ela queria focar no pronome e só podia desenhar): as da escola, com prova feita →
-    {o título: {materia, arquivo, aula, perguntas: as que ainda não refez desde a última prova, as erradas primeiro, erros, total}}, ou None"""
+    {o título: {materia, arquivo, aula, perguntas: as que ainda não refez desde a última prova, as erradas primeiro, erros, total}} — e, antes delas, as novas (_novas) —, ou None"""
     from aula_ao_vivo import provas, nome_da_aula, dela
-    A, ja = {}, set()
+    A, ja = _novas(), set()
     for m, arq, _nota, cam in provas():
         k = (m, nome_da_aula(arq))
         if not dela(arq) or k in ja: continue
@@ -116,6 +133,7 @@ def _aulas(P):
 def _estuda(t, x, para, log):
     """ELA ESTUDA UMA AULA: lê o livro dela e refaz VEZ perguntas, com o livro aberto, pela prova da escola (treina.aula: a mesma que faz e corrige) → (o que
     fica na página, o material para ela escrever), ou None (mandaram parar). Só lê e se corrige: a nota da aula é a da prova, e nada entra na memória."""
+    if x.get('nova'): return _faz_a_prova(t, x, para, log)
     import treina
     a = x['aula']; Q = list(a.get('prova') or []) + list(a.get('paralela') or []); N = x['perguntas'][:VEZ]
     r = treina.aula(x['materia'], log=log, dada={'aula': a, 'arquivo': x['arquivo'] + ' (refeita).json', 'prova': [Q[n] for n in N], 'para': para, 'conta': {'nome': 'Estudando: ' + t}})
@@ -123,6 +141,15 @@ def _estuda(t, x, para, log):
     C = [all(q['certo'].values()) for q in r['linhas']]
     return {'sobre': 'estudo: ' + t, 'aula': t, 'materia': x['materia'], 'perguntas': N, 'certas': sum(C), 'total': len(C)}, 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\nAS PERGUNTAS QUE VOCÊ REFEZ:\n%s' % (
         t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO], '\n'.join('- "%s" → você respondeu: %s. %s' % (f, d, 'Certo.' if c else 'O certo: %s.' % g) for c, (f, d, g) in zip(C, map(_corrigida, r['linhas']))))
+
+
+def _faz_a_prova(t, x, para, log):
+    """A AULA NOVA QUE ELA ESCOLHEU: a prova de verdade, a mesma da folha (escola/entrada: passou, entra na escola; não passou, fica na folha com o que errou) → como _estuda"""
+    import entrada
+    p = (entrada.entrada(log=log, para=para, so={x['nova']}).get('aulas') or [None])[0]
+    if p is None: return None
+    a = x['aula']; return {'sobre': 'estudo: ' + t, 'aula': t, 'materia': x['materia'], 'perguntas': [], 'certas': p['certas'], 'total': p['total']}, 'A AULA: %s\nO QUE ELA PERGUNTA: %s\nO QUE ELA ENSINA:\n%s\n\nA PROVA QUE VOCÊ FEZ: acertou %d de %d, e a aula %s.%s' % (
+        t, a['pedido'].strip().split('\n')[0], a['livro'][:LIVRO], p['certas'], p['total'], 'entrou na sua escola' if p['passou'] else 'ainda não entrou na escola: precisa acertar mais', '\nO QUE VOCÊ ERROU:\n' + '\n'.join('- "%s"%s' % (e.get('caso'), ' → você respondeu: %s' % e['disse'] if e.get('disse') else '') for e in p['errou'][:VEZ]) if p.get('errou') else '')
 
 
 def _quem(x):
@@ -388,10 +415,13 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
     V, F, L = '\n'.join(map(poe, vivi(CX))), '\n'.join(map(poe, filter(None, ficou(paginas(CX)).split('\n')))), [poe(x) for x in bibliotecaria.lembrancas(r, frase) + bibliotecaria.estudou(frase, I.entendeu(frase))]
-    ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
+    try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
+    except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
+    _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer alguma coisa a ele', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
-        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M))
+        if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
+        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M), aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
@@ -401,6 +431,8 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         fala = str(q.get('fala') or '').strip()
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
+        if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
+            f = {'veio': 'escolhi a aula "%s": abro e faço a prova dela logo que eu acabar de responder ao senhor' % q['aula'], 'texto': 'Vou abrir a aula "%s" agora, senhor, e fazer a prova dela.' % q['aula']}; _ABRE['q'] = dict(q); fez[e] = f; usou.append((e, f['veio'])); continue
         if not ferramentas.so_consulta(e, r):
             try: _QUIS.q = q if e in ferramentas.DO_CADERNO else None; f = cumpre(e) if cumpre else {}
             except Exception as x: f = None; log('o que ela escolheu fazer não deu: %s' % str(x)[:160])
@@ -410,6 +442,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         usou.append((e, str(ferramentas.viva(e, r, frase) or 'nada')[:3000]))
 
 
+_ABRE = {}   # a aula nova que ela escolheu na conversa ({'q': o que ela quis}): a primeira coisa que faz quando a conversa acaba
 _VIVE = threading.Lock()   # uma vida por vez: a de antes acaba o passo em que está, vê que o senhor falou, e para
 
 
@@ -432,7 +465,8 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
     import dono, estuda
     diz = 'O senhor falou comigo. ' + conversa[0] if conversa else _diz(CX, m, antes, P)
     if not diz: return None
-    livre = lambda: dono.ultima(CX)[0] == t0 and estuda.folha(CX).get('estado') != 'estudando' and not estuda._RODANDO   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
+    outro = lambda: estuda.folha(CX).get('estado') == 'estudando' or bool(estuda._RODANDO)
+    livre = lambda: dono.ultima(CX)[0] == t0 and not outro()   # só olha: quem fecha um estudo é o plantão (estuda.rodando)
     hora = lambda p: time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S'))
     feito = [p for p in P if p.get('desenho') and hora(p) >= t0] + [{'escolha': 'respondi a ele', 'tinta': conversa[1]}] if conversa else []   # o que já desenhou para ele nesta conversa está feito   # sem limite de vezes: ela para quando quer descansar (as 30 últimas coisas feitas cabem na leitura dela)
     while True:
@@ -441,8 +475,8 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
         espera = bool(conversa) or any(p['escolha'] == 'falar' and hora(p) > t0 for p in P[-30:])   # disse uma coisa ao senhor, e ele ainda não falou: espera, como quando pergunta (sem isso ela repetia, 26/12). RESPONDER A ELE TAMBÉM É FALAR (o dono viu, 27/12 00:36: "não percebe que respondeu, anota no caderno e responde de novo, só assim ela para"): só o que estava no caderno contava
         dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
         pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
-        if A: pode['estudar'] += '. As aulas: ' + ' · '.join('%s (na prova errei %d de %d)' % (t, x['erros'], x['total']) for t, x in A.items())
-        q = I.quer(ficha, ficou(P), diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A), ainda, vivi='\n'.join('- ' + x for x in vivi(CX))); e = q.get('escolha')
+        if A: pode['estudar'] += _diz_aulas(A)
+        ja = _ABRE.pop('q', None); q = ja if ja and ja.get('aula') in A else I.quer(ficha, ficou(P), diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A), ainda, vivi='\n'.join('- ' + x for x in vivi(CX))); e = q.get('escolha')
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque')}
         if dá[e]:
@@ -451,9 +485,9 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
             if e == 'desenhar':
                 _traca(p, ficha, P, I)
             elif e == 'estudar':
-                t_ = q.get('aula') if q.get('aula') in A else max(A, key=lambda k: A[k]['erros']); r = _estuda(t_, A[t_], lambda: not livre(), log)   # não disse qual: a que ela mais errou
+                t_ = q.get('aula') if q.get('aula') in A else max(A, key=lambda k: A[k]['erros']); r = _estuda(t_, A[t_], outro if A[t_].get('nova') else lambda: not livre(), log)   # a prova de uma aula nova vai até o fim, mesmo que ele fale com ela   # não disse qual: a que ela mais errou
                 if r is None: fim = 'parou: o senhor falou, ou um estudo começou'; break
-                c = I.caderno(ficha, 'estudar: abri a aula "%s", li e refiz %d perguntas' % (t_, r[0]['total']), r[1]); p.update(r[0], lapis=c.get('lapis'), tinta=c.get('tinta'))
+                c = I.caderno(ficha, 'estudar: abri a aula "%s", li e %s %d perguntas' % (t_, 'fiz a prova, de' if A[t_].get('nova') else 'refiz', r[0]['total']), r[1]); p.update(r[0], lapis=c.get('lapis'), tinta=c.get('tinta'))
             else:
                 r = e in ('falar', 'perguntar', 'pedir')   # estes são para ele: levam o recado
                 c = I.caderno(ficha, PODE[e][0], ('O QUE VOCÊ QUIS: %s\nPOR QUÊ: %s\n\n' % (p['quero'], p['porque']) if e in QUIS else '') + (dá[e][1] or 'O QUE ACONTECEU: %s%s' % (diz, '\nO QUE VOCÊ JÁ DISSE A ELE: ' + conversa[1] if conversa else '')), r); p.update(sobre=dá[e][0], lapis=c.get('lapis'), tinta=c.get('tinta'), **({'recado': inteira(c.get('recado')) or c.get('tinta')} if r else {}))
