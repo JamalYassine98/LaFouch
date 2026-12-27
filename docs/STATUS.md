@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ligar as aulas à conversa da Stella (a bibliotecária traz a página) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py |
+| CLAUDINHO | duas falas juntas não se apagam; a Stella desenha na conversa | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/livre.py |
 
 ## Fila
 

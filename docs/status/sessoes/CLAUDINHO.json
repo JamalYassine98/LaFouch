@@ -1,8 +1,8 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ligar as aulas à conversa da Stella (a bibliotecária traz a página)",
+ "agora": "duas falas juntas não se apagam; a Stella desenha na conversa",
  "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/intelecto/maior.py",
   "work/stella/cerebro/livre.py"
  ],
  "ultimas": [
