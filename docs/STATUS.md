@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a Stella refaz as quatro provas consertadas | work/stella/escola |
 
 ## Fila
 
