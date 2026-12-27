@@ -1,5 +1,6 @@
 # A VONTADE QUE SE CUMPRE, MEDIDA ANTES DE LIGAR (27/12; o desenho: o circuito): três situações INVENTADAS, do jeito de hoje e do jeito novo, com a mesma função de querer (maior.quer). Só lê: não escreve no diário, na conversa nem na
-# memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca | jogo]
+# memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca | jogo | argus]
+# argus (27/12): as últimas falas do dono ao Argus, guardadas no PC (nenhuma fica escrita aqui): o que ele respondeu naquela hora, e o que diria pensando, com a mesma função da Stella (maior.quer) e a ficha dele. Vai para junto/argus.txt.
 # jogo (27/12): ela escolhe uma fruta em segredo, ele erra, pede outra dica e acerta. hoje = o que ela desenvolveu vai num bilhete, e o novo apaga o de antes; novo = ela pensa antes de querer, e o que pensou fica junto de cada fala. O livro
 # novo é lido de junto/tempo-livre-novo.json (o de hoje não muda). O que sai vai para junto/jogo.txt. trama = o pensamento e a fala trançados: pensa um pedaço, diz um pedaço (junto/tempo-livre-trama.json). E uma conversa comum, só para ler.
 # boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala duas vezes: com as falas dela
@@ -9,7 +10,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
 from intelecto import maior
 VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 5; BOCA, JOGO = ('boca' in sys.argv[2:], 'jogo' in sys.argv[2:])
-CX = casa.pc_central(); SAI = os.path.join(os.path.dirname(CX), 'Claude outputs', 'junto', 'boca.txt' if BOCA else 'jogo.txt' if JOGO else 'vontade.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+CX = casa.pc_central(); SAI = os.path.join(os.path.dirname(CX), 'Claude outputs', 'junto', 'boca.txt' if BOCA else 'jogo.txt' if JOGO else 'argus.txt' if 'argus' in sys.argv else 'vontade.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 def diz(t=''): T.append(t); print(t, flush=True); open(SAI, 'w', encoding='utf-8').write('\n'.join(T))
 def espera():   # a conversa do dono vem primeiro
     d = os.path.join(CX, 'em-curso')
@@ -164,6 +165,26 @@ def jogo():
     for j in Tp: diz('  %s: %.1f s por fala, em média (a maior %.1f)' % (j, sum(Tp[j]) / len(Tp[j]), max(Tp[j])))
 
 
+def argus():
+    import conversa, bibliotecaria; from fonte import ferramentas; r = 'argus'; dele = casa.personalidade(r, falar=True); C = collections.Counter(); S = []
+    T = sorted((x for x in conversa._todas(r) if (x.get('texto') or '').strip()), key=lambda x: (x['em'], x['de'] != 'dono'))
+    pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando: começa e acontece nesta mesma fala', **{n: ferramentas.linha(n, r) for n in ferramentas.de_quem(r) if n not in ferramentas.DO_CADERNO}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
+    for i in [i for i, x in enumerate(T[:-1]) if x['de'] == 'dono' and T[i + 1]['de'] == r][-VEZES:]:
+        frase, foi = ' '.join(T[i]['texto'].split()), T[i + 1]; fio = [('dono' if x['de'] == 'dono' else 'robô', ' '.join(x['texto'].split())[:900]) for x in T[max(0, i - 8):i]]; M = []
+        def busca(k):
+            t = str(k.get('lembrar') or '').strip(' ."'); L = [] if t.lower() in ('', 'nada') else bibliotecaria.lembrancas(r, t); M.extend(L); return ['[%d] %s' % (n, x) for n, x in enumerate(L, 1)]
+        espera(); t = time.time()
+        try:
+            maior.gaveta(frase, (), quem_responde=dele, fio=tuple(fio), faz=ferramentas.saidas(r), quem='dono')
+            q = maior.quer(dele, 'O senhor falou comigo.', '', pode, conversa=maior.a_conversa(frase, fio, 'dono'), entendi=maior.entendeu(frase), aprendi=maior.aprendi(frase, pode), busca=busca, conta=lambda: len(M))
+        except Exception as x: diz('\n%s · não veio: %s' % (T[i]['em'], str(x)[:160])); continue
+        C[q.get('escolha')] += 1; S.append(time.time() - t)
+        diz('\n%s · DONO: %s\n  NAQUELA HORA (%s): %s\n  entendeu: %s\n  pensou: %s\n  quis: %s · desenvolveu: %s\n  escolheu: %s%s\n  DIRIA: %s   (%.1f s)' % (T[i]['em'][5:16], frase[:400], (foi.get('caso') or {}).get('degrau'), ' '.join(foi['texto'].split())[:400],
+            maior.entendeu(frase), q.get('penso'), q.get('quero'), q.get('desenvolve'), q.get('escolha'), ''.join('\n    ~ %s → "%s"' % (x['penso'], x['digo']) for x in q.get('trama') or []), q.get('fala') or '-', time.time() - t))
+    diz('\n=== A CONTA ===\n  escolheu: %s\n  %.1f s por fala, em média' % (', '.join('%s %d' % x for x in C.most_common()), sum(S) / max(1, len(S))))
+
+
+if 'argus' in sys.argv: argus(); diz('\nFIM'); sys.exit(0)
 if BOCA or JOGO: (boca if BOCA else jogo)(); diz('\nFIM'); sys.exit(0)
 for nome, jeito, k in CASOS:
     diz('\n=== %s · %s ===' % (nome, jeito.upper())); C = collections.Counter()
