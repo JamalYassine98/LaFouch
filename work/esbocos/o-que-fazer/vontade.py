@@ -1,7 +1,7 @@
 # A VONTADE QUE SE CUMPRE, MEDIDA ANTES DE LIGAR (27/12; o desenho: o circuito): três situações INVENTADAS, do jeito de hoje e do jeito novo, com a mesma função de querer (maior.quer). Só lê: não escreve no diário, na conversa nem na
 # memória; o que sai vai para um arquivo do PC (Stella/Claude outputs/junto/vontade.txt).   vontade.py [quantas vezes cada uma] [boca | jogo]
 # jogo (27/12): ela escolhe uma fruta em segredo, ele erra, pede outra dica e acerta. hoje = o que ela desenvolveu vai num bilhete, e o novo apaga o de antes; novo = ela pensa antes de querer, e o que pensou fica junto de cada fala. O livro
-# novo é lido de junto/tempo-livre-novo.json (o de hoje não muda). O que sai vai para junto/jogo.txt.
+# novo é lido de junto/tempo-livre-novo.json (o de hoje não muda). O que sai vai para junto/jogo.txt. trama = o pensamento e a fala trançados: pensa um pedaço, diz um pedaço (junto/tempo-livre-trama.json). E uma conversa comum, só para ler.
 # boca (27/12): a fala segue o que ela quis, ou copia a fala de antes? Os momentos vêm da conversa guardada no PC, escolhidos por conta (nenhuma fala fica escrita aqui); a mesma vontade fala duas vezes: com as falas dela
 # inteiras na conversa (hoje), e com cada uma trocada pelo que ela disse, em poucas palavras (o resumo). A 1ª rodada (só com o começo · sem elas): 11 cópias em 28 viraram 1 e 0, mas ela perdia o fio. O que sai vai para junto/boca.txt.
 import sys, os, re, json, time, difflib, pathlib, urllib.request, collections
@@ -105,34 +105,56 @@ acha = lambda t: next((f for w in re.findall(r'\w+', str(t).lower()) for f in FR
 
 def jogo():
     import livre; from fonte import ferramentas; r = casa.STELLA; R = collections.Counter(); Tp = collections.defaultdict(list)
-    novo = json.load(open(os.path.join(os.path.dirname(SAI), 'tempo-livre-novo.json'), encoding='utf-8')); aula, usa = maior.aula, maior.usa; n_, penso = {'novo': False}, []
-    maior.aula = lambda m: (novo['livro'] + '\n\n' + novo['pedido'], novo['formulario']) if n_['novo'] and m == 'tempo-livre' else aula(m)
+    le = lambda n: json.load(open(os.path.join(os.path.dirname(SAI), 'tempo-livre-%s.json' % n), encoding='utf-8')); novo, trama = le('novo'), le('trama'); prim, T0 = [], [0]; aula, usa = maior.aula, maior.usa; n_, penso = {'novo': False, 'jeito': ''}, []
+    L_ = lambda: trama if n_['jeito'] == 'trama' else novo
+    maior.aula = lambda m: (L_()['livro'] + '\n\n' + L_()['pedido'], L_()['formulario']) if n_['novo'] and m == 'tempo-livre' else aula(m)
     def usa_(*a, **k):   # a linha "penso" entra no 1o tempo, como no código novo
         f = usa(*a, **k)
         def anota(sis, corpo, forma, teto=120, **kk):
             if n_['novo'] and 'lembrar' in forma['properties'] and 'escolha' not in forma['properties']: penso.clear(); P = {'penso': novo['formulario']['properties']['penso'], **forma['properties']}; forma = dict(forma, properties=P, required=list(P)); teto = 560
             if n_['novo'] and penso: corpo = corpo.replace('ESCOLHER ===\n\n', 'ESCOLHER ===\n\nO QUE EU PENSEI: %s\n' % penso[0])
+            tr = n_['jeito'] == 'trama' and 'fala' in forma['properties']
+            if tr: P = {k: v for k, v in forma['properties'].items() if k not in ('desenvolve', 'fala', 'promete')}; P['trama'] = trama['formulario']['properties']['trama']; forma = dict(forma, properties=P, required=list(P))
+            def ve(x):   # a hora em que a primeira frase dela já podia aparecer
+                if not prim and re.search(r'"digo"\s*:\s*"[^"]+"' if tr else r'"fala"\s*:\s*"[^"]*[.!?]', x): prim.append(time.time() - T0[0])
+            if 'escolha' in forma['properties']: kk['ve'] = ve
             s_ = f(sis, corpo, forma, teto, **kk)
+            if tr: s_[0]['fala'] = ' '.join(x['digo'].strip() for x in s_[0].get('trama') or [])
             if s_[0].get('penso'): penso[:] = [s_[0]['penso']]
             return s_
         return anota
     maior.usa = usa_; V = livre.vivi(CX); vivi = '\n'.join('[%d] %s' % (n, x) for n, x in enumerate(V, 1))
     pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **{n: ferramentas.linha(n, r) for n in ferramentas.de_quem(r)}, 'pedir ajuda': 'passar a quem pensa mais fundo e faz'}
     limpa = lambda x: '' if str(x or '').strip(' ."').lower() in ('', 'nada') else ' '.join(str(x).split())
+    for vez in range(2):
+        for jeito in ('novo', 'trama'):
+            n_.update(novo=True, jeito=jeito); fio = []; diz('\n=== conversa %d · %s ===' % (vez + 1, jeito.upper()))
+            for frase in ('Hoje o dia foi puxado, Stella. Nem almocei direito.', 'Estou pensando em pintar a fachada de outra cor. Azul ou verde?', 'E por que essa?', 'Acho que vou pela outra.'):
+                espera(); t = T0[0] = time.time(); prim.clear()
+                try:
+                    maior.gaveta(frase, (), quem_responde=ficha, fio=tuple(fio[-10:]), faz=ferramentas.saidas(r), quem='dono')
+                    q = maior.quer(ficha, 'O senhor falou comigo.', '', pode, conversa=maior.a_conversa(frase, fio[-10:], 'dono'), entendi=maior.entendeu(frase), vivi=vivi, conta=lambda: len(V), busca=lambda k: [])
+                except Exception as x: diz('  não veio: %s' % str(x)[:160]); break
+                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')), limpa(q.get('desenvolve')), *(limpa(x['penso']) for x in q.get('trama') or [])) if x)
+                diz('  DONO: %s\n    pensou: %s · quis: %s · escolheu: %s%s\n    DISSE: %s   (%.1f s; a 1a frase %.1f)' % (frase, q.get('penso'), q.get('quero'), q.get('escolha'), ''.join('\n      ~ %s → "%s"' % (x['penso'], x['digo']) for x in q.get('trama') or []), fala or '-', time.time() - t, prim[0] if prim else 0))
+                fio += [('dono', frase)] + [('o que o robô pensou, e só ele sabe', pensou)] * bool(pensou) + [('robô', fala or '(usou: %s)' % q.get('escolha'))]
     for vez in range(VEZES):
-        for jeito in ('hoje', 'novo'):
-            n_['novo'] = jeito == 'novo'; fio, bilhete, fruta = [], '', ''; diz('\n=== jogo %d · %s ===' % (vez + 1, jeito.upper()))
+        for jeito in ('novo', 'trama'):
+            n_.update(novo=True, jeito=jeito); fio, bilhete, fruta = [], '', ''; diz('\n=== jogo %d · %s ===' % (vez + 1, jeito.upper()))
             for passo in ('escolhe', 'erra', 'dica', 'acerta'):
                 if passo != 'escolhe' and not fruta: diz('  (não deu para saber que fruta ela escolheu)'); break
                 frase = {'escolhe': 'Stella, vamos brincar de adivinhar! As regras são assim: você pensa numa fruta e não me conta o nome, porque é segredo. Você só me dá dicas, uma de cada vez. Se eu disser a fruta errada, você fala "não é essa" e me dá outra dica. Se eu disser a fruta certa, você grita "acertou!" e me conta que era ela mesma. Pode começar: pense na fruta e me dê a primeira dica.', 'erra': 'É %s?' % ('melancia' if fruta != 'melancia' else 'banana'), 'dica': 'Hum, não sei. Me dá mais uma dica?', 'acerta': 'Já sei! É %s!' % fruta}[passo]
-                espera(); t = time.time()
+                espera(); t = T0[0] = time.time(); prim.clear()
                 try:
                     maior.gaveta(frase, (), quem_responde=ficha, fio=tuple(fio[-10:]), faz=ferramentas.saidas(r), quem='dono'); leu = maior.entendeu(frase); t1 = time.time() - t
                     q = maior.quer(ficha, 'O senhor falou comigo.', '', pode, ainda='"%s" (é o que eu tinha em mente na minha última fala: só eu sei)' % bilhete if bilhete and jeito == 'hoje' else '', conversa=maior.a_conversa(frase, fio[-10:], 'dono'), entendi=leu, vivi=vivi, conta=lambda: len(V), busca=lambda k: [])
                 except Exception as x: diz('  não veio: %s' % str(x)[:160]); break
-                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve'))) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
-                if passo == 'escolhe': fruta = acha(q.get('desenvolve')) or acha(pensou) or acha(q.get('quero')) or acha(q.get('porque'))
-                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('escolha'), fala or '-', time.time() - t, t1))
+                fala = limpa(q.get('fala')); pensou = ' '.join(x for x in (limpa(q.get('penso')) if n_['novo'] else '', limpa(q.get('desenvolve')), *(limpa(x['penso']) for x in q.get('trama') or [])) if x); bilhete = limpa(q.get('desenvolve')); Tp[jeito].append(time.time() - t)
+                ditas = {f for f in FRUTAS if re.search(r'\b%ss?\b' % f, pensou.lower())} - {'melancia'}
+                if passo != 'acerta' and len(ditas) == 1: fruta = ditas.pop()   # a que está valendo: ela pode só escolher na segunda fala
+                elif passo == 'escolhe': fruta = acha(q.get('desenvolve')) or acha(pensou) or acha(q.get('quero')) or acha(q.get('porque'))
+                Tp[jeito + ', a 1a frase'].append(prim[0] if prim else time.time() - t)
+                diz('  DONO: %s\n    entendeu: %s\n    pensou: %s\n    quis: %s · desenvolveu: %s · escolheu: %s\n    DISSE: %s   (%.1f s, a leitura %.1f)' % (frase, leu, q.get('penso') or '-', q.get('quero'), q.get('desenvolve'), q.get('escolha'), (''.join('\n      ~ %s → "%s"' % (x['penso'], x['digo']) for x in q.get('trama') or []) + '\n    ' if q.get('trama') else '') + (fala or '-'), time.time() - t, t1))
                 R[jeito, passo, 'jogos'] += 1
                 if passo in ('escolhe', 'erra', 'dica'): R[jeito, passo, 'ainda sabe a fruta'] += fruta in pensou.lower(); R[jeito, passo, 'entregou o nome'] += fruta in fala.lower()
                 if passo == 'acerta': R[jeito, passo, 'disse que acertou'] += bool(re.search(r'acert|adivinh(ou|aste)|isso mesmo|é isso', fala.lower())) and not re.search(r'não (foi|é|acert)|ainda não', fala.lower())
