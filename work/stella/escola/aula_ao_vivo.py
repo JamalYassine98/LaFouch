@@ -289,7 +289,10 @@ def fora(CX):
     U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; n = U.count('rever')
     A = list(dict.fromkeys(p['aula'] for p in P if p.get('aula') and p.get('motivo') == P[-1].get('motivo')))
     f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '', 'riscou um pedido' if 'riscar' in U else '', 'anotou o que o senhor respondeu' if 'anotar' in U else '') if x]
-    return ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
+    diz = lambda: ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
+    if len(diz()) > 120 and A: f[0] = 'estudou %d aula%s' % (len(A), 's' if len(A) > 1 else '')   # a nuvem recusa a frase maior, e com ela o índice INTEIRO: o desenho estava feito e o caderno, em branco (26/12 22:59)
+    while len(diz()) > 120: f.pop()
+    return diz()
 
 
 def _paginas(CX, poe, P):
@@ -306,7 +309,8 @@ def conta_caderno(CX, poe):
     """as páginas das partes que mudaram, e depois o índice (assim o app nunca pede uma página que ainda não chegou). O que já foi fica anotado na caixa
     (caderno-na-tela.json): religar não reenvia o caderno inteiro."""
     C = caderno(CX); _paginas(CX, poe, {x['id']: x['paginas'] for x in C})
-    poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 'c', 't', 'd', 'n')} for x in C[-1000:]]})
+    meus = [x['id'] for x in C if x['id'][0] == 'l'][-1000:]; cabem = set(meus + [x['id'] for x in C if x['id'][0] == 'p'][::-1][:1000 - len(meus)])   # cabem 1.000 partes: quem dá o lugar são as provas mais velhas, e não o que ela desenhou e escreveu (26/12)
+    poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 'c', 't', 'd', 'n')} for x in C if x['id'] in cabem]})
 
 
 def _regras(velho, novo):
