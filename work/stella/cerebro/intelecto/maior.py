@@ -333,11 +333,11 @@ def passa(texto, lingua='es', porta=PORTA):
     return str(usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(PASSA % (nome, trato), texto, {'type': 'object', 'required': ['texto'], 'additionalProperties': False, 'properties': {'texto': {'type': 'string'}}}, 900)[0].get('texto') or '').strip()
 
 
-def desenha(ficha, quero, porque, ja, porta=PORTA):
+def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', parecidos='', porta=PORTA):
     """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
-    pontos, cor}]}, na ordem da mão. A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
+    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · parecidos = os que ela já fez da mesma coisa, como eles são (27/12). A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
     livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
-    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s' % (ficha, quero, porque, ja or 'nada ainda'), forma, 3000)[0]
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nOS PARECIDOS QUE JÁ FIZ:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', parecidos or 'nenhum: é a primeira vez', quero, porque), forma, 3000)[0]
 
 
 def _fonte():
