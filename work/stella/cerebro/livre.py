@@ -158,6 +158,46 @@ def ficou(P):
     return '\n'.join(l for _, l in sorted(L))
 
 
+FAZENDO = {'aula': 'estou na aula', 'prova': 'estou fazendo a prova da aula', 'correcao': 'estou corrigindo a aula', 'treino': 'estou treinando', 'recuperacao': 'estou refazendo perguntas da aula', 'contas': 'estou fazendo contas na aula', 'ouvir': 'estou ouvindo a aula'}   # o que o corpo dela faz (escola/aula_ao_vivo.FAZ), dito por ela
+
+
+def agora(CX=None):
+    """O QUE ELA ESTÁ VIVENDO NESTE MOMENTO, mesmo enquanto conversa: o que o PC já anota para o quarto dela (escola/aula_ao_vivo: escola-agora.json) → uma frase dela, ou ''"""
+    p = os.path.join(CX or casa.pc_central(), 'escola-agora.json')
+    try: x = json.load(open(p, encoding='utf-8')); parado = time.time() - os.path.getmtime(p) > 900
+    except (OSError, ValueError): return ''
+    if parado or x.get('fase') in (None, 'fim') or x.get('faz') not in FAZENDO: return ''
+    return 'agora, enquanto conversamos, %s "%s" (%s)%s' % (FAZENDO[x['faz']], x.get('nome') or x.get('aula'), x.get('cad') or x.get('materia'), ': já respondi %s de %s perguntas, e acertei %s' % (x.get('feitas'), x['total'], x.get('certas')) if x.get('total') and x.get('feitas') else '')
+
+
+def vivi(CX=None):
+    """O QUE ELA VIVEU HOJE, do mais velho ao mais novo, e por último o que está vivendo agora → [uma frase dela por coisa] (dono 26/12 21:59: "você precisa se lembrar do que viu… Ela tem memória"). Nada é guardado de novo:
+    são os registros que já existem — as provas que fez (aula_ao_vivo.provas), o que fez quando o senhor falou (conversa: o caso), o estudo que começou (estuda.folha) — lidos na hora de lembrar. O que conversaram já vem
+    na conversa; o que ela quis escrever, no diário (ficou)."""
+    CX = CX or casa.pc_central(); hoje = time.strftime('%Y-%m-%d'); L = []
+    try:
+        import estuda; e = estuda.folha(CX)
+        if e.get('estado') == 'estudando' and str(e.get('em')).startswith(hoje): L.append((str(e['em'])[11:16], 'comecei a estudar a folha, e ainda estou estudando'))
+    except Exception: pass
+    try:
+        import aula_ao_vivo; ja = set()
+        for m, arq, nota, cam in aula_ao_vivo.provas(minimo=aula_ao_vivo.ENSAIO):   # da mais nova para a mais velha: de cada aula, a última de hoje
+            t = time.localtime(os.path.getmtime(cam)); n = aula_ao_vivo.nome_da_aula(arq)
+            if time.strftime('%Y-%m-%d', t) != hoje or len(ja) >= VIVIDAS: break
+            if aula_ao_vivo.dela(arq) and (m, n) not in ja: ja.add((m, n)); L.append((time.strftime('%H:%M', t), 'terminei a prova da aula "%s", e acertei %d%%' % (n.replace('-', ' '), round(nota))))
+    except Exception: pass
+    try:
+        import conversa, datetime; from fonte import ferramentas
+        for c in conversa.casos(casa.STELLA)[-40:]:
+            d = datetime.datetime.fromisoformat(str(c.get('em')).replace('Z', '+00:00')).astimezone(); F = [n for n in c.get('consultas') or () if n in ferramentas.FAZEM]
+            if F and d.strftime('%Y-%m-%d') == hoje: L.append((d.strftime('%H:%M'), 'o senhor disse "%s", e eu usei "%s"' % (' '.join(str(c.get('pedido') or '').split())[:120], '", "'.join(F))))
+    except Exception: pass
+    a = agora(CX); return ['hoje às %s, %s' % x for x in sorted(L)] + ([a] if a else [])
+
+
+VIVIDAS = 25   # quantas provas de hoje cabem na lembrança dela, as mais novas
+
+
 def _duvida(P):
     """uma pergunta para o dono, uma por vez: com a última conversa e o que ela acabou de escrever → (o nome, o material), ou None (já há uma esperando)"""
     if any(p.get('escolha') == 'perguntar' and not p.get('resposta') for p in P[-12:]): return None
@@ -270,16 +310,19 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
     if I is None: import intelecto as I
     import bibliotecaria; from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
-    ficha, F, T, usou = casa.personalidade(r, falar=True), ficou(paginas(CX)), ferramentas.de_quem(r), []; fez = {}; L = bibliotecaria.lembrancas(r, frase)
+    # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
+    M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
+    V, F, L = '\n'.join(map(poe, vivi(CX))), '\n'.join(map(poe, filter(None, ficou(paginas(CX)).split('\n')))), [poe(x) for x in bibliotecaria.lembrancas(r, frase)]
+    ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [], {}, {}
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer alguma coisa a ele', **{n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and not ferramentas.so_consulta(n, r))}, **({} if fez else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
-        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', v) if n in fez else ('usei', n, 'ela trouxe', v)) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita))
+        try: q = I.quer(ficha, F, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou), pode, conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, L, receita), vivi=V, lembra=lambda: len(M))
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
-        log('a vontade dela: %s — "%s" (%s)' % (e, q.get('quero'), q.get('porque')))
+        log('a vontade dela: %s — "%s" (%s) · lembra: %s' % (e, q.get('quero'), q.get('porque'), ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (f.get('foto'), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
@@ -323,7 +366,7 @@ def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando
         dá = {k: f(P) if f and not (k == 'riscar' and a in feito or k == 'falar' and espera) else None for k, (_, f) in PODE.items()}   # o que ela acabou de pedir só se risca noutro tempo livre
         pode = {k: PODE[k][0] for k in PODE if dá[k] or k == 'descansar'}; A = dá['estudar'] or {}
         if A: pode['estudar'] += '. As aulas: ' + ' · '.join('%s (na prova errei %d de %d)' % (t, x['erros'], x['total']) for t, x in A.items())
-        q = I.quer(ficha, ficou(P), diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A), ainda); e = q.get('escolha')
+        q = I.quer(ficha, ficou(P), diz, '\n'.join('- %s%s: %s' % (p['escolha'], ' "%s", acertei %d de %d' % (p['aula'], p['certas'], p['total']) if p.get('aula') else '', p.get('tinta') or (p.get('desenho') or {}).get('nome') or '') for p in feito[-30:]), pode, tuple(A), ainda, vivi='\n'.join('- ' + x for x in vivi(CX))); e = q.get('escolha')
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         p = {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': m, 'escolha': e, 'importa': q.get('importa'), 'quero': q.get('quero'), 'porque': q.get('porque')}
         if dá[e]:

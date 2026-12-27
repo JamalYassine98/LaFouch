@@ -275,7 +275,10 @@ def _andamento(busca, robo):
         if e.get('estado') == 'estudando': agora.append('agora a Stella estuda a folha, desde %s' % str(e.get('em'))[11:16])
         elif e.get('resumo'): fim.insert(0, 'o último estudo da Stella terminou às %s: %s' % (str(e.get('em'))[11:16], json.loads(e['resumo']).get('conta') or 'nada para estudar'))
     except Exception: pass
-    try: import livre; fim += livre.conta(casa.pc_central())   # o que a Stella quis fazer no tempo livre (o caderno dela)
+    try:
+        import livre; a_ = livre.agora()   # a prova que ela faz agora, com ou sem a folha
+        if a_: agora.append('a Stella diz: "%s"' % a_)
+        fim += livre.conta(casa.pc_central())   # o que a Stella quis fazer no tempo livre (o caderno dela)
     except Exception: pass
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 

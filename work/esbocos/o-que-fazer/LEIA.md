@@ -88,3 +88,8 @@ A 2ª versão (17:30–17:38): fala 18, sobe 16, faz 6 · prova 21 (hoje: 22). `
 - **Sai:** `livre.vida` e a ferramenta `minha_vida` (ela já traz o diário), o desvio `DA_VIDA`, "reler", o livro `tempo-livre/01`; e a experiência da tarde inteira (`situacao/07`, `montar-frase/13` e o código delas): mudava os outros robôs, e não é preciso, porque quem escolhe é ela.
 - **Fica para os outros robôs, os clientes e a reserva:** o cartão, a frase pronta, a marca da ficha. A Stella com o dono não passa por elas (`_segue_a_memoria` cumpre o que ela disse: `dito`).
 - **Fica também para ela:** a fala de PERIGO é a que já está escrita. O diário é só para o dono.
+
+## LEMBRAR OU IMAGINAR (26/12, 22:05, com o sim do dono)
+- `livre.vivi` (o que viveu hoje: as provas, o que fez) e `livre.agora` (o que o corpo faz neste momento) leem os registros que já existem; nada é guardado de novo.
+- Cada lembrança que chega a ela tem um número, e antes de escolher ela aponta quais estão atrás do que vai dizer (`lembro`): só pode apontar uma que existe. Sem trava: o registro mostra o que ela apontou.
+- O que uma ferramenta FAZ volta a ela, e quem conta é ela (`cumpre`); o aviso do programa ficou de reserva.
