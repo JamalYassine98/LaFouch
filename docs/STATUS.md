@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | corrigir o rascunho da aula tirar a raiz (o desmentido e os fatos) e medir de novo | work/esbocos/o-que-fazer/aula-raiz.json |
 
 ## Fila
 
