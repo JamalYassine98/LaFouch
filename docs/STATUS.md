@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | parar o estudo da folha (dono 28/12 18:14) e estudar o caminho de uma ordem | — |
 
 ## Fila
 
