@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-raiz.txt' if 'raiz' in sys.argv else 'cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -44,7 +44,7 @@ RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma l
           'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')   # o mesmo de vontade.py (boca)
 
 
-class J: jeito, momento, ficou, dela, leu, acorda, ligada, solta, nova, lembrou, junto, quis = 'hoje', [], [], [], '', False, False, False, False, [], False, None
+class J: jeito, momento, ficou, dela, leu, acorda, ligada, solta, nova, lembrou, junto, quis, raiz, aponta, trouxe = 'hoje', [], [], [], '', False, False, False, False, [], False, None, False, False, []
 _R = {}
 def resumo(t):   # a mesma fala, o mesmo resumo, para as duas
     if t not in _R: _R[t] = _resumo(t)
@@ -188,8 +188,20 @@ def quer_(*a, **k):
 # PENSA e QUER (o 1º tempo da vontade, com o livro dela): o que pensa nasce do que acabou de entender, e não de reler a frase solta. O 2º tempo (lembrar, escolher e falar) segue como é. Só nesta cópia
 LIGA = ('Nesta fala você faz as duas coisas num pensamento só. Primeiro LÊ a fala: as linhas do primeiro livro. Logo depois, sem parar, PENSA e QUER: as linhas "penso", "importa", "quero", "porque" e "lembrar", do segundo livro. '
         'O que você escreveu em "interpretacao" é o que você entendeu: pense a partir disso. Quem fez o quê, e de quem é cada coisa, é como está na interpretação. O SEGUNDO LIVRO:')
+APONTA = (' Logo depois de "interpretacao" vem "disto": os números das lembranças de O QUE A MINHA MEMÓRIA TROUXE que são mesmo sobre o que ele disse agora: a mesma coisa, a mesma pessoa, o mesmo acontecimento. Parecer não basta. '
+          'Nenhuma é disto: deixe vazio. As que você marcar são o que você lembra, e ficam com você para pensar e responder; as outras, esqueça.')
 LIGA_ELA = ('Quando alguém fala com você, a primeira coisa que você faz é ENTENDER o que ele disse, e isso também é você pensando. As primeiras linhas do formulário são esse entender, e o livro delas vem abaixo. Depois, no mesmo pensamento, '
             'vêm "penso", "importa", "quero", "porque" e "lembrar". O que você escreveu em "interpretacao" é o que você entendeu: pense a partir disso. Quem fez o quê, e de quem é cada coisa, é como está na interpretação. O LIVRO DE ENTENDER:')
+# A RAIZ (o dono, 28/12 00:59 e 02:30: "o intelecto interpreta -> ao guardar na memória a informação... não é reaproveitada corretamente" · "se no teste ela erra nem que seja UMA vez, é por que não está funcionando"):
+# o que ela entendeu fica guardado com a fala; a bibliotecária SÓ TRAZ as lembranças mais parecidas (a nota ordena, e não decide: sem corte); e quem APONTA quais são mesmo disto é ela, ao entender, sempre: pode ser nenhuma.
+# Tudo o que não está na frente dela pode vir: as conversas (a fala dele e o que ela entendeu), o diário e as aulas. Uma memória, uma busca, um jeito de escolher
+def traz(frase, fio, n=6):
+    diante = ' '.join(t_ for q, t_ in fio if q in ('dono', 'cliente')); D = []
+    for c in conversa.casos(r):
+        p_, e = um(c['pedido'], 300), c.get('entendeu') or ''
+        if p_ and p_ not in diante: D.append(('%s %s' % (p_, e), 'em %s/%s o senhor disse "%s"%s%s' % (c['em'][8:10], c['em'][5:7], p_, '. O que eu entendi: %s' % e if e else '', '. Eu %s' % c['resultado'] if c.get('resultado') else '')))
+    D += [(x, x) for _, x in livre.ficou(livre.paginas(FALSA))]; X = [x for x, _ in D]
+    return [D[i][1] for i in bibliotecaria.perto(X, frase, n, -2)] + bibliotecaria.estudou(frase, '', 2)
 _entende_ = maior._entende
 def junto_(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=(), pensada=''):
     livro, forma = maior.aula('situacao'); forma = maior.forma_da_leitura(forma, len(cands), faz, mesa, anota); livro2, forma2 = maior.aula('tempo-livre'); K = ('penso', 'importa', 'quero', 'porque', 'lembrar')
@@ -197,10 +209,19 @@ def junto_(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=()
     ainda = '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % x['tinta'] for x in livre.esperam(livre.paginas(FALSA)))
     corpo = maior.na_mesa(quem_responde) + maior.a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + ('\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
     corpo += ('\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '') + '\n\nO QUE ACONTECEU:\nO senhor falou comigo.\n\n=== LER A FALA E, NO MESMO PENSAMENTO, PENSAR E QUERER ==='
+    C = J.trouxe = traz(frase, fio) if J.raiz else []; J.lembrou = []
+    if C:   # ela aponta logo depois de entender
+        P_ = {}
+        for k_, v_ in forma['properties'].items():
+            P_[k_] = v_
+            if k_ == 'interpretacao': P_['disto'] = {'type': 'array', 'maxItems': 3, 'items': {'type': 'string', 'enum': [str(i + 1) for i in range(len(C))]}}
+        forma = dict(forma, properties=P_, required=[*forma['required'], 'disto'])
     if J.junto == 'ela':   # ELA PRIMEIRO (o dono, 28/12 01:46: "Sim"): na 1ª tentativa o livro de ler vinha na frente, sem variar, e quem pensou foi a leitora ("eu não tenho opiniões pessoais"). Aqui o livro, a ficha e o jeito de variar são os dela, e entender é o primeiro passo do pensamento DELA
-        corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s\n\nO QUE ACONTECEU:\nO senhor falou comigo.\n\n%s\n\nSITUAÇÕES CANDIDATAS:\n%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\nnada ainda\n\n=== PRIMEIRO, ENTENDER O QUE ELE DISSE; E, NO MESMO PENSAMENTO, QUERER ===' % (
-            quem_responde, '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '', maior.a_conversa(frase, fio, quem), '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
-        f, seg, _n, _t = maior.usa(porta, prazo=maior.PRAZO.get(maior.DE_PE['camadas'], maior.PRAZO[maior.INTEIRO]))(livro2 + '\n\n' + LIGA_ELA + '\n\n' + livro, corpo, forma, 920, solta=maior.SOLTA)
+        corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s\n\nO QUE ACONTECEU:\nO senhor falou comigo.\n\n%s\n\nSITUAÇÕES CANDIDATAS:\n%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\nnada ainda%s\n\n=== PRIMEIRO, ENTENDER O QUE ELE DISSE; E, NO MESMO PENSAMENTO, QUERER ===' % (
+            quem_responde, '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '', maior.a_conversa(frase, fio, quem), '\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)',
+            '\n\nO QUE A MINHA MEMÓRIA TROUXE (o mais parecido com o que ele disse; pode não ser disto):\n' + '\n'.join('[%d] %s' % (i + 1, x[:420]) for i, x in enumerate(C)) if C else '')
+        f, seg, _n, _t = maior.usa(porta, prazo=maior.PRAZO.get(maior.DE_PE['camadas'], maior.PRAZO[maior.INTEIRO]))(livro2 + '\n\n' + LIGA_ELA + (APONTA if C else '') + '\n\n' + livro, corpo, forma, 980, solta=maior.SOLTA)
+        J.lembrou = [C[int(n) - 1] for n in dict.fromkeys(f.get('disto') or []) if str(n).isdigit() and 1 <= int(n) <= len(C)]
     else: f, seg, _n, _t = maior.usa(porta, prazo=maior.PRAZO.get(maior.DE_PE['camadas'], maior.PRAZO[maior.INTEIRO]))(livro + '\n\n' + LIGA + '\n\n' + livro2, corpo, forma, 920)
     f = maior._fonte().conclui(f, pensada); J.quis = {k: f.get(k) for k in K}; return f, seg
 junto_.cache_clear = lambda: None
@@ -230,12 +251,12 @@ def lembranca(frase, entendi, fio):   # (a exigência é a de sempre, 0,50: com 
     P = livre.paginas(FALSA); D += [(x, x) for _, x in livre.ficou(P)]; X = [x for x, _ in D]   # o que ela guardou para ele já está aqui, no diário: uma vez só, e só acorda quando o assunto chama
     I = dict.fromkeys((bibliotecaria.perto(X, entendi, 3) if entendi else []) + bibliotecaria.perto(X, frase, 2)); return [D[i][1] for i in I][:4] + (bibliotecaria.estudou(frase, entendi, 1) if entendi else [])
 _esperam, _busca = livre.esperam, livre._busca
-livre.esperam = lambda P: [] if J.nova else _esperam(P); livre._busca = lambda q: list(J.lembrou) if J.nova else _busca(q)
+livre.esperam = lambda P: [] if J.nova else _esperam(P); livre._busca = lambda q: list(J.lembrou) if J.nova or J.aponta else _busca(q)
 
 
 def le(frase):   # a leitura, e se o momento de antes acabou
     J.leu = frase; fio = continua() if J.nova else _fio(r) if J.jeito == 'hoje' else mesa(J.momento)
-    ouve = '\n\n### O que a Stella se lembra disto (para entender do que ele fala)\n' + '\n'.join('- ' + x[:400] for x in lembranca(frase, '', fio)) if J.nova else livre.para_entender(frase)
+    ouve = '' if J.raiz else '\n\n### O que a Stella se lembra disto (para entender do que ele fala)\n' + '\n'.join('- ' + x[:400] for x in lembranca(frase, '', fio)) if J.nova else livre.para_entender(frase)
     maior.gaveta(frase, (), quem_responde=FICHA + ouve, fio=fio, faz=ferramentas.saidas(r), quem='dono'); return fio, not (maior.assunto(frase) or ('', True))[1]
 
 
@@ -332,17 +353,18 @@ def cinco():
     import types; agora = lambda: time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime()) + '.%03dZ' % (int(time.time() * 1000) % 1000); R = collections.Counter(); T_ = collections.Counter()
     def manda(robo, recado, id_=None, CX=None): em = agora(); conversa.lembra(robo, 'sala', em, None, recado); return em   # o que ela manda sozinha entra na conversa, como no chat
     pt = types.ModuleType('ponte_stella'); pt.chama = manda; sys.modules['ponte_stella'] = pt; livre.chama = _chama_dela
-    J.junto = 'ela' if 'ela' in sys.argv else 'junto' in sys.argv; maior._entende = junto_ if J.junto else _entende_
-    diz('A CONVERSA DE CINCO FALAS · %s · começou às %s · %d conversas' % ('a cópia com o ouvir e o pensar juntos, ELA PRIMEIRO' if J.junto == 'ela' else 'a cópia com o ouvir e o pensar JUNTOS' if J.junto else 'a Stella de hoje', time.strftime('%H:%M'), VEZES))
+    J.raiz = 'raiz' in sys.argv; J.junto = 'ela' if J.raiz or 'ela' in sys.argv else 'junto' in sys.argv; maior._entende = junto_ if J.junto else _entende_
+    diz('A CONVERSA DE CINCO FALAS · %s · começou às %s · %d conversas' % ('a cópia da RAIZ: o entendido fica guardado, a bibliotecária traz e ela aponta' if J.raiz else 'a cópia com o ouvir e o pensar juntos, ELA PRIMEIRO' if J.junto == 'ela' else 'a cópia com o ouvir e o pensar JUNTOS' if J.junto else 'a Stella de hoje', time.strftime('%H:%M'), VEZES))
     for vez in range(VEZES):
         nasce('hoje'); J.acorda = J.ligada = J.nova = J.solta = False; J.quis = None; diz('\n=== CONVERSA %d ===' % (vez + 1))
         for n, (frase, prova) in enumerate(CINCO):
             espera(); maior._entende.cache_clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 1000 * n); em = agora(); t0 = time.time(); frente = ' '.join(t_ for _, t_ in _fio(r))
-            try: fio, novo = le(frase); q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala')); seg = time.time() - t0
-            except Exception as x: diz('  DONO: %s\n    não veio: %s: %s' % (frase, type(x).__name__, str(x)[:200])); R['não veio'] += 1; continue
-            conversa.lembra(r, 'sala', em, frase, f or '(pediu ajuda)', dict(id='c%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=q.get('pensou'), assunto=list(maior.assunto(frase) or ('', True))))
+            try: fio, novo = le(frase); J.aponta = J.raiz; q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); J.aponta = False; f = um(q.get('fala')); seg = time.time() - t0
+            except Exception as x: J.aponta = False; diz('  DONO: %s\n    não veio: %s: %s' % (frase, type(x).__name__, str(x)[:200])); R['não veio'] += 1; continue
+            conversa.lembra(r, 'sala', em, frase, f or '(pediu ajuda)', dict(id='c%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=q.get('pensou'), entendeu=_entendeu(frase), assunto=list(maior.assunto(frase) or ('', True))))
             rep = repetiu(f, J.dela); J.dela.append(f); ok = bool(prova[1](f, {})); R['falas'] += 1; R['s'] += seg; R['repetiu'] += bool(rep); R['certas'] += ok; T_[prova[0]] += ok
             diz('  DONO: %s\n      entendeu: %s\n      pensou: %s\n      foi lembrar de: "%s" · veio: %s' % (frase, _entendeu(frase), um(q.get('penso'), 240), q.get('lembrar'), ' | '.join(x[:110] for x in q.get('lembrou') or ()) or 'nada'))
+            if J.raiz: diz('      a memória trouxe: %s\n      ela apontou: %s' % (' | '.join('[%d] %s' % (i + 1, x[:70]) for i, x in enumerate(J.trouxe)) or 'nada', ' | '.join(x[:200] for x in J.lembrou) or 'nenhuma'))
             if n == 4: diz('      (a primeira fala ainda estava na frente dela: %s)' % ('sim' if 'corrente da bicicleta' in frente else 'não'))
             diz('    STELLA: %s%s%s   (%.0f s)' % ('✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha'), seg))
             try:
