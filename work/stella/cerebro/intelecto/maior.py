@@ -59,9 +59,11 @@ def _pede(porta, caminho, corpo=None, prazo=120, ve=None):
 
 
 def vivo(porta=PORTA, prazo=5):
-    """há um maior ligado e pronto nesta porta?"""
+    """há um maior ligado e pronto nesta porta? OCUPADO NÃO É DESLIGADO (dono 28/12 05:34: "ele só fica mais lento"): quem demora a responder, ou diz que não tem vaga agora, está de pé e atende em seguida. Até 28/12 a demora
+    contava como desligado: com outra leitura em curso, a fala do dono ficava sem leitura e subia a quem pensa. Desligado é ninguém na porta; carregando o modelo ainda não está pronto (quem liga espera: liga)."""
     try: return _pede(porta, '/health', prazo=prazo).get('status') == 'ok'
-    except Exception: return False
+    except urllib.error.HTTPError as e: return 'loading' not in e.read().decode('utf-8', 'replace').lower()   # respondeu que não pode agora: sem vaga = ocupado, de pé · carregando = ainda não
+    except Exception as e: return isinstance(e, TimeoutError) or isinstance(getattr(e, 'reason', None), TimeoutError)   # demorou = ocupado, de pé · recusou a ligação = desligado
 
 
 def forca(r, campo, valor):
