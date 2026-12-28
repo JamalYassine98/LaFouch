@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o entendido da fala anterior vai so a quem pensa",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798446939.560946,

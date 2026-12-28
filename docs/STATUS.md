@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o entendido da fala anterior vai so a quem pensa | work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py |
 
 ## Fila
 
