@@ -47,6 +47,12 @@ def lembra(robo, lugar, em, texto, fala, caso=None):
         guarda.grava('stellaMemoria', robo, _arq(robo), [x for x in L if not mesmo(x)] + ([eu] if texto is not None else []) + ([ele] if fala or ele.get('caso') else []))
 
 
+def dita(robo, ate, de):
+    """A FALA COMO FOI DITA, achada pela hora: a mais nova de <de> ('dono' ou o robô) no caderno deste robô, até aquela hora → a linha guardada, ou None.
+    Um lugar só: a fala que o dono marca no app para responder e a que a linha de uma ficha aponta (bibliotecaria.fio e do_historico)."""
+    return max((x for x in _todas(robo) if x.get('de') == de and (x.get('texto') or '').strip() and str(x.get('em'))[:23] <= str(ate)[:23]), key=lambda x: str(x['em']), default=None)
+
+
 def casos(robo):
     """os CASOS do robô, na ordem: o caso de cada fala dele, com o pedido (a fala do dono no mesmo momento) e a resposta (o que ele disse)."""
     L = _todas(robo); out = []
