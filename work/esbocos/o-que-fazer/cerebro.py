@@ -139,6 +139,13 @@ def le(frase):   # a leitura, e se o momento de antes acabou
     maior.gaveta(frase, (), quem_responde=FICHA + livre.para_entender(frase), fio=fio, faz=ferramentas.saidas(r), quem='dono'); return fio, not (maior.assunto(frase) or ('', True))[1]
 
 
+def perto_de(frase):   # por que a lembrança veio, ou não: o quanto cada uma está perto da pergunta (só entra o que passa de 0,50; no cérebro, de 0,35)
+    L = bibliotecaria.ligado(); C = conversa.casos(r); D = [('gravação', '%s. %s' % (um(c['pedido'], 400), um(c['resposta'], 400))) for c in C] + [('viveu', x[0]) for x in J.ficou]
+    if not L: return 'o leitor não está ligado'
+    M = L['m'].encode([bibliotecaria.cl(t) for _, t in D], normalize_embeddings=True, show_progress_bar=False) @ L['m'].encode([bibliotecaria.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
+    return ' · '.join('%.2f %s "%s"' % (M[i], *(D[i][0], D[i][1][:70])) for i in sorted(range(len(D)), key=lambda i: -M[i])[:5])
+
+
 def igual():
     import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
     for h, (nome, H, Q) in enumerate(HISTORIAS):
@@ -163,6 +170,8 @@ def igual():
                     except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
                     rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
                     if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
+                    if vez == 0: diz('      (perto da pergunta: %s)' % perto_de(frase))
+                    diz('      %s foi lembrar de: "%s" · veio: %s' % (jeito, q.get('lembrar'), ' | '.join(x[:110] for x in q.get('lembrou') or ()) or 'nada'))
                     diz('    %-8s %s%s%s' % (jeito, '' if not prova else '✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha')))
     diz('\n=== A CONTA, MESMO HISTÓRICO ===')
     for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio']))
