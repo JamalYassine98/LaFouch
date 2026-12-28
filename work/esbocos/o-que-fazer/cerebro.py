@@ -113,7 +113,7 @@ R, ERROS = collections.defaultdict(collections.Counter), []; JEITOS = ('hoje', '
 for vez in range(VEZES):
     for nome, F in CONVERSAS:
         for jeito in JEITOS:
-            nasce(jeito); S = {'bicho': ''}; C = R[jeito]; diz('\n=== %s · conversa %d · %s ===' % (nome, vez + 1, jeito.upper()))
+            nasce(jeito); S = {'bicho': ''}; C = R[jeito]; feitas = sum(R[j]['falas'] + R[j]['não veio'] for j in JEITOS); diz('\n=== %s · conversa %d · %s === (%d de %d falas)' % (nome, vez + 1, jeito.upper(), feitas, VEZES * len(JEITOS) * sum(len(x[1]) for x in CONVERSAS)))
             for n, (frase, prova) in enumerate(F):
                 espera(); fala.t0 = time.time()
                 try: q, f, novo, (dele, dela), seg = fala(frase, n)
