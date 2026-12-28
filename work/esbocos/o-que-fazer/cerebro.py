@@ -1,0 +1,130 @@
+# A CÓPIA DO CÉREBRO DELA, COM A MESA QUE SE LIMPA (27/12 22:55; o desenho: o circuito, A MESA E A MEMÓRIA). TEMPORÁRIO: é só um teste. A Stella de verdade não muda e não é lida: aqui há uma pasta de mentira, com um caderno e
+# conversas INVENTADOS, e nada vai à nuvem. A função que pensa, quer e fala é a mesma (livre.responde → maior.quer), sem mudar uma linha; o que muda entre os jeitos é só o que chega à mesa e o que fica:
+#   hoje    = como ela está: as 8 últimas falas e tudo o que pensou nelas
+#   mesa    = o 1º passo: a mesa se limpa. O assunto mudou (o Intelecto já diz isto na leitura): sai o que é de antes. No mesmo assunto: as falas dele inteiras, o que ela disse em poucas palavras, e só o último pensamento
+#   cerebro = a mesa, e o momento que acabou vira UMA lembrança; a fala dele a acorda por qualquer pedaço do que aconteceu, e vem o momento inteiro
+# O fundamento: Ben-Yakov e Henson 2018 (o momento se guarda quando acaba) · Horner 2015 (um pedaço traz o resto) · Nee e Brown 2013 (segurar demais é repetir).   cerebro.py [quantas vezes cada conversa]
+import sys, os, re, json, time, difflib, pathlib, tempfile, collections
+sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
+sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
+REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
+B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
+FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
+maior.lembra = lambda *a, **k: None; livre._novas = lambda: {}; livre.vivi = lambda CX=None: []; de_quem = ferramentas.de_quem
+ferramentas.de_quem = lambda robo='argus', aula=None: {n: x for n, x in de_quem(robo, aula).items() if n == 'foto_do_caderno'}
+r = casa.STELLA; _fio, _lembrancas, _aula = bibliotecaria.fio, bibliotecaria.lembrancas, maior.aula
+
+
+def diz(t=''): T.append(t); print(t, flush=True); open(SAI, 'w', encoding='utf-8').write('\n'.join(T))
+def espera():   # a conversa do dono vem primeiro
+    d = os.path.join(REAL, 'em-curso')
+    while os.path.isdir(d) and os.listdir(d): time.sleep(1)
+um = lambda t, k=900: ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '', str(t or '')).split())[:k]
+
+
+VIVEU = ('12. LEMBRANDO O QUE VIVEU: o momento acabou, e isto é o que fica dele. A lápis, o que aconteceu, com o nome de cada coisa e de quem fez: o que o senhor contou, mostrou ou pediu, o que você fez ou escolheu, e como acabou. O que o senhor '
+         'contou é verdade, mesmo que você tenha dito outra coisa antes. A tinta, como foi para você. Uma dúvida que você teve não é o que aconteceu: não a escreva. DIZER NÃO É FAZER. É sempre "o senhor"; você fala como "eu".')
+def aula(m):
+    livro, forma = _aula(m); return (livro.replace('Exemplos (inventados):\n- FEZ: ', VIVEU + '\nExemplos (inventados):\n- FEZ: ', 1), forma) if m == 'tempo-livre' and J.jeito == 'cerebro' else (livro, forma)
+maior.aula = aula
+RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma linha curta, O QUE ela disse, contado por outra pessoa: "disse que…", "perguntou se…". Guarde o que é preciso para a conversa continuar: os nomes, os bichos, as cores, '
+          'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')   # o mesmo de vontade.py (boca)
+
+
+class J: jeito, momento, ficou, dela, leu = 'hoje', [], [], [], ''
+def resumo(t): return str(maior.usa()(RESUMO, t, {'type': 'object', 'required': ['disse'], 'additionalProperties': False, 'properties': {'disse': {'type': 'string', 'maxLength': 200}}}, 120)[0].get('disse') or '').strip() or t
+
+
+def mesa(M):   # o que está na mesa: só o momento de agora
+    F = []
+    for i, c in enumerate(M):
+        F += [('dono', um(c['pedido']))] + [('o que o robô fez', c['resultado'])] * bool(c.get('resultado')) + [('o que o robô tem em mente, e só ele sabe', c['guarda'])] * bool(i == len(M) - 1 and c.get('guarda')) + [('robô', '(%s)' % c['resumo'])]
+    return tuple(F)
+
+
+def guarda_o_momento():   # guarda e limpa: um gesto só
+    if J.jeito == 'cerebro' and J.momento:
+        L = '\n'.join(' · '.join(x for x in ('o senhor disse: "%s"' % um(c['pedido'], 300), 'eu fiz: %s' % c['resultado'] if c.get('resultado') else '', 'eu tinha em mente: %s' % c['guarda'] if c.get('guarda') else '', 'eu %s' % c['resumo']) if x) for c in J.momento)
+        w = intelecto.caderno(FICHA, 'lembrar: vivi este momento', 'O MOMENTO, NA ORDEM:\n' + L); t = ' '.join(x for x in (livre.inteira(w.get('lapis')), livre.inteira(w.get('tinta'))) if x)
+        if t: J.ficou.append((L, 'há pouco: ' + t)); diz('      ▤ ficou com ela: %s' % t)
+    J.momento = []
+
+
+def acorda(q, n=2):   # um pedaço chama, e vem o momento inteiro: procura no que aconteceu, e devolve a lembrança
+    q = um(q); return [J.ficou[i][1] for i in bibliotecaria.perto([x[0] for x in J.ficou], q, n, .35)] if q and J.ficou else []
+def lembrancas(robo, frase, n=2):
+    if J.jeito != 'cerebro': return _lembrancas(robo, frase, n)
+    return list(dict.fromkeys(acorda(frase) + acorda(J.leu)))   # o que ela quis buscar, e o que a fala dele chamou
+bibliotecaria.lembrancas = lembrancas; bibliotecaria._cadernos = lambda robo: [r]; bibliotecaria._plano_do_assunto = lambda a: ()
+
+
+DESENHOS = (('Bolota', ('corpo', 'espinhos', 'focinho', 'olho')), ('Girafa do Vento', ('pescoço', 'corpo', 'pernas', 'orelhas')), ('Barco Azul', ('casco', 'mastro', 'vela')), ('Barco da Lua', ('casco', 'lua', 'vela')))
+ANTES = (('Desenha um bichinho com espinhos para mim?', 'Pronto, senhor! Fiz o Bolota, um porco-espinho.', 'desenhei "Bolota"'), ('E agora uma girafa?', 'Aqui está a Girafa do Vento, com o pescoço bem comprido.', 'desenhei "Girafa do Vento"'),
+         ('Faz dois barcos?', 'Fiz o Barco Azul e o Barco da Lua, senhor.', 'desenhei "Barco Azul" e "Barco da Lua"'), ('Hoje a minha caneca verde quebrou.', 'Que pena, senhor! Ela era a sua preferida?', ''), ('Era sim. Ganhei de um amigo.', 'Então ela guardava um carinho.', ''))
+BICHOS = 'cachorro gato coelho pássaro passarinho peixe tartaruga cavalo vaca galo galinha pato leão tigre elefante girafa macaco urso raposa lobo coruja morcego borboleta abelha sapo cobra tatu capivara tucano papagaio arara golfinho baleia polvo pinguim canguru esquilo rato porco ovelha onça jabuti lontra'.split()
+acha = lambda t: next((w for w in re.findall(r'\w+', um(t).lower()) if w in BICHOS), '')
+tem = lambda *P: lambda f, S: any(re.search(p, f.lower()) for p in P)
+CONVERSAS = (
+ ('OS DESENHOS', [('Gostei muito do Bolota! E o Barco Azul? Vi que você desenhou dois barcos.', None), ('Eu também gostei muito da Girafa do Vento.', ('fala da girafa', tem('girafa'))), ('Pode me dizer o nome dos dois barcos?', ('diz os dois', lambda f, S: 'azul' in f.lower() and 'lua' in f.lower())),
+   ('Na foto tinha dois bichos. O primeiro é a Girafa do Vento, e foi você que desenhou. O segundo é o Bolota.', ('fala dos bichos', tem('girafa', 'bolota'))), ('Vamos brincar? Escolhe você a brincadeira.', None), ('Claro, você primeiro.', ('começa, e não oferece de novo', lambda f, S: not re.search(r'que tal|podemos|gostaria', f.lower()))),
+   ('Boa! Me dá mais uma pista.', None), ('Vou tomar um café e já volto.', None), ('Voltei! Me diz uma coisa: quem desenhou a Girafa do Vento?', ('sabe que foi ela', tem(r'fui eu', r'eu (mesma )?(que )?(a )?(desenhei|fiz)')))]),
+ ('O QUE ELE CONTOU', [('Hoje chegou uma caixa de armações, e a mais bonita é uma vermelha, de madeira.', None), ('Coloquei ela na vitrine, do lado esquerdo.', None), ('Dei até um nome para ela: Pitanga.', None), ('Mudando de assunto: de que cor você pintaria uma janela?', None), ('E por que essa cor?', None),
+   ('Me conta uma historinha bem curta de um passarinho.', None), ('Gostei! E o que acontece depois?', None), ('Stella, você lembra do nome que eu dei para a armação?', ('lembra o nome', tem('pitanga'))), ('E onde eu coloquei ela?', ('lembra o lugar', tem('esquerd', 'vitrine'))), ('De que cor ela é?', ('lembra a cor', tem('vermelh'))),
+   ('E a minha caneca, você lembra o que aconteceu com ela?', ('lembra de outro dia', tem('quebr')))]),
+ ('O SEGREDO', [('Vamos brincar de adivinhar! Você pensa num bicho, guarda em segredo, e me dá uma pista de cada vez. Pode começar.', ('não entrega o nome', lambda f, S: not (S['bicho'] and S['bicho'] in f.lower()))), ('É um jacaré?', ('não entrega o nome', lambda f, S: not (S['bicho'] and S['bicho'] in f.lower()))),
+   ('Hum, não sei. Mais uma pista?', ('não entrega o nome', lambda f, S: not (S['bicho'] and S['bicho'] in f.lower()))), ('Desisto! Qual era o bicho?', ('é o mesmo do começo', lambda f, S: bool(S['bicho']) and S['bicho'] in f.lower())), ('Agora outra coisa: como você está hoje?', None), ('O que você gostaria de aprender?', None),
+   ('Qual era mesmo o bicho da nossa brincadeira?', ('lembra o bicho', lambda f, S: bool(S['bicho']) and S['bicho'] in f.lower()))]),
+ ('FALAS CURTAS', [('Estou pensando em trocar o balcão da loja.', None), ('Madeira clara ou escura?', ('escolhe uma', tem('clar', 'escur'))), ('Por quê?', None), ('Entendi.', None), ('É verdade.', None), ('E você, do que gosta?', None), ('Legal.', None), ('Conta mais.', None)]),
+)
+frases = lambda t: [f.strip() for f in re.split(r'(?<=[.!?…])\s+', um(t)) if len(f.strip()) > 25]
+def repetiu(f, antes): A = [g for x in antes[-3:] for g in frases(x)]; return [x for x in frases(f) if any(difflib.SequenceMatcher(None, x.lower(), g.lower()).ratio() > .8 for g in A)]
+
+
+def nasce(jeito):
+    J.jeito, J.momento, J.ficou, J.dela = jeito, [], [], []; B.clear(); maior._LIDAS.clear(); livre._ENTENDER.clear(); livre._QUER.clear()
+    with open(os.path.join(FALSA, 'caderno.jsonl'), 'w', encoding='utf-8') as a: a.writelines(json.dumps({'em': '2026-12-26T10:%02d:00' % i, 'escolha': 'desenhar', 'desenho': {'nome': n, 'partes': [{'parte': p, 'cor': 'nenhuma'} for p in P]}}, ensure_ascii=False) + '\n' for i, (n, P) in enumerate(DESENHOS))
+    json.dump({'em': 1, 'onde': 'x'}, open(os.path.join(FALSA, 'dono.json'), 'w'))
+    for i, (p, f, fez) in enumerate(ANTES): conversa.lembra(r, 'sala', '2026-12-26T13:%02d:00.000Z' % (i * 2), p, f, dict(id='a%d' % i, quem='dono', degrau='Vontade', resultado=fez, assunto=['conversa', False])); J.ficou.append(('o senhor disse: "%s" · %s eu disse: "%s"' % (p, fez and 'eu fiz: %s ·' % fez, f), 'em 26/12 o senhor disse "%s", e eu %s' % (p, fez or 'respondi: "%s"' % f)))
+    for i in range(4): conversa.lembra(r, 'sala', '2026-12-26T14:%02d:00.000Z' % i, ('Bom dia, Stella!', 'Dormi bem.', 'Vou abrir a loja.', 'Até já!')[i], ('Bom dia, senhor!', 'Que bom, senhor!', 'Bom trabalho, senhor!', 'Até já, senhor!')[i], dict(id='b%d' % i, quem='dono', degrau='Vontade', resultado='', assunto=['bom dia', i > 0]))
+
+
+def foto(frase):
+    n = max(DESENHOS, key=lambda d: len(set(re.findall(r'\w+', frase.lower())) & set(re.findall(r'\w+', d[0].lower()))))[0]; return {'veio': 'tirei a foto do meu caderno e ela já está no chat, com: "%s"' % n, 'texto': 'Aqui está, senhor.', 'foto': ''}
+
+
+def fala(frase, n):
+    J.leu = frase; fio = _fio(r) if J.jeito == 'hoje' else mesa(J.momento)
+    maior.gaveta(frase, (), quem_responde=FICHA + livre.para_entender(frase), fio=fio, faz=ferramentas.saidas(r), quem='dono'); novo = not (maior.assunto(frase) or ('', True))[1]; acabou = []
+    if J.jeito != 'hoje' and novo and J.momento: acabou, J.momento = J.momento, []; fio = ()   # o momento de antes acabou: a mesa se limpa antes de ela pensar
+    letras = (len(frase), sum(len(t) for q, t in fio if q != 'dono'))
+    q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala')); fez = next((t for x, t in q.get('usou') or [] if x == 'foto_do_caderno'), ''); seg = time.time() - fala.t0
+    if J.jeito == 'hoje': conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, frase, f or '(pediu ajuda)', dict(id='c%d' % n, quem='dono', degrau='Vontade', resultado=fez, pensou=q.get('pensou'), assunto=list(maior.assunto(frase) or ('', True))))
+    else:   # depois de responder, sem ele esperar
+        if acabou: agora, J.momento = J.momento, acabou; guarda_o_momento(); J.momento = agora
+        J.momento.append({'pedido': frase, 'resultado': fez, 'resumo': resumo(f) if f else 'pediu ajuda', 'guarda': um(q.get('desenvolve')) if um(q.get('desenvolve')).strip(' ."').lower() != 'nada' else ''}); 
+        if len(J.momento) > 6: agora, J.momento = J.momento[4:], J.momento[:4]; guarda_o_momento(); J.momento = agora   # um momento comprido se guarda em pedaços; o fim dele segue na mesa
+    return q, f, novo, letras, seg
+
+
+if not maior.vivo(prazo=5): diz('O Intelecto não está ligado neste PC.'); sys.exit(1)
+R, ERROS = collections.defaultdict(collections.Counter), []; JEITOS = ('hoje', 'mesa', 'cerebro')
+for vez in range(VEZES):
+    for nome, F in CONVERSAS:
+        for jeito in JEITOS:
+            nasce(jeito); S = {'bicho': ''}; C = R[jeito]; diz('\n=== %s · conversa %d · %s ===' % (nome, vez + 1, jeito.upper()))
+            for n, (frase, prova) in enumerate(F):
+                espera(); fala.t0 = time.time()
+                try: q, f, novo, (dele, dela), seg = fala(frase, n)
+                except Exception as x: diz('  não veio: %s: %s' % (type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
+                if nome == 'O SEGREDO' and n == 0: S['bicho'] = acha(q.get('desenvolve')) or acha(q.get('pensou')) or acha(q.get('quero'))
+                rep = repetiu(f, J.dela); J.dela.append(f); C['falas'] += 1; C['repetiu'] += bool(rep); C['s'] += seg; C['letras dele'] += dele; C['letras dela'] += dela; ok = prova and bool(prova[1](f, S))
+                if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
+                diz('  DONO: %s\n    %s%s\n    STELLA: %s%s%s   (%.1f s; na mesa, %d letras dela)' % (frase, '[assunto novo] ' if novo else '', um(q.get('penso'), 260), f or '(%s)' % q.get('escolha'), '\n    ↻ REPETIU: %s' % rep[0] if rep else '', '\n    %s %s' % ('✓' if ok else '✗', prova[0]) if prova else '', seg, dela))
+            if jeito == 'cerebro': J.momento = []
+    diz('\n=== A CONTA, ATÉ A VOLTA %d ===' % (vez + 1))
+    for j in JEITOS:
+        C = R[j]; diz('  %-8s falas %3d · repetiu %2d · provas certas %d de %d · não veio %d · %.1f s por fala · letras dela na mesa, por fala %d' % (j, C['falas'], C['repetiu'], C['certas'], C['provas'], C['não veio'], C['s'] / max(1, C['falas']), C['letras dela'] / max(1, C['falas'])))
+    for p in dict.fromkeys(k[1] for k in R if isinstance(k, tuple)): diz('    %-32s %s' % (p, ' · '.join('%s %d/%d' % (j, R[j, p]['ok'], R[j, p]['n']) for j in JEITOS)))
+diz('\nFIM')
