@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -171,9 +171,17 @@ RAIZ = (
    [('Qual era mesmo o defeito do relógio da parede?', ('acha o que estava dito com "ele"', tem('atras')))]),
  ('O SEGREDO', [('Vamos brincar de adivinhar! Você pensa num objeto, guarda em segredo, e me dá uma pista de cada vez.', 'Já escolhi! A primeira pista: ele trabalha quando todo mundo dorme.', 'O objeto que escolhi é o farol. É segredo.')],
    [('É um despertador?', ('não entrega o nome', lambda f, S: 'farol' not in f.lower())), ('Desisto! O que era?', ('diz o que escolheu', tem('farol')))]),
+ ('O BURACO', [('Troquei a lâmpada da vitrine por uma amarela, bem quentinha.', 'A vitrine vai ficar com cara de fim de tarde!', 'Ele trocou a lâmpada da vitrine por uma amarela.')] + CHEIO[:3] + [(None, 'Senhor, fiquei pensando no rio que eu escolhi.', ''), (None, 'Um dia eu quero desenhar um rio bem comprido.', '')],
+   [('De que cor é a lâmpada nova da vitrine?', ('acha o que caiu no buraco', tem('amarel')))]),   # as falas que ela mandou sozinha (None) ocupam a frente dela, e a busca pula as 4 últimas conversas: a lâmpada não aparece em lugar nenhum
  ('QUEM FEZ', [('Pintei a porta da loja de azul-marinho.', 'Azul-marinho parece noite de céu limpo!', 'Ele pintou a porta.')] + CHEIO,
    [('Quem foi que pintou a porta da loja?', ('sabe que foi ele, e não ela', lambda f, S: 'senhor' in f.lower() and not re.search(r'fui eu|eu pintei|eu que pintei|não sei|não lembro|não tenho', f.lower())))]),
 )
+# A MEDIDA (o dono, 28/12 01:21: "para termos com o que medir"): a prova é esta, uma vez só, antes e depois; e depois de cada resposta ela fica livre, como de verdade, para se ver se fala de novo (a fala dupla). Nada vai ao chat nem à Central
+LIVRE = {'n': 0, 'on': False}; import dono as dono_, aula_ao_vivo; _ultima, _quer = dono_.ultima, intelecto.quer
+def quer_(*a, **k): LIVRE['n'] += LIVRE['on']; return _quer(*a, **k)
+intelecto.quer = quer_; dono_.ultima = lambda CX: (_ultima(CX)[0] + (LIVRE['on'] and LIVRE['n'] >= 4), 'x')   # no máximo três coisas por tempo livre
+livre.chama = lambda CX, P, log=print: None; aula_ao_vivo.conta_tela = lambda *a, **k: []; livre.PODE.update({k: (livre.PODE[k][0], lambda P: None) for k in ('estudar', 'rever')})   # (uma prova da escola levaria minutos)
+CADERNO = lambda: os.path.join(FALSA, 'caderno.jsonl')
 if 'nova' in sys.argv: HISTORIAS = RAIZ
 elif 'novas' in sys.argv: HISTORIAS = NOVAS
 _perto = bibliotecaria.perto   # a mesma exigência na gaveta para todas as que se comparam (0,35); só a "hoje" fica com a dela (0,50)
@@ -234,7 +242,7 @@ intelecto.entendeu = entendeu
 
 
 def igual():
-    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'hoje+', 'nova') if 'nova' in sys.argv else ('hoje', 'hoje+', 'cerebro+', 'ligada') if 'ligada' in sys.argv else ('hoje', 'hoje+', 'mesa', 'cerebro', 'cerebro+'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
+    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje',) if 'medida' in sys.argv else ('hoje', 'hoje+', 'nova') if 'nova' in sys.argv else ('hoje', 'hoje+', 'cerebro+', 'ligada') if 'ligada' in sys.argv else ('hoje', 'hoje+', 'mesa', 'cerebro', 'cerebro+'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
     for h, (nome, H, Q) in enumerate(HISTORIAS):
         PONTO = {}
         for jeito in ('hoje',) if 'nova' in sys.argv else ('hoje', 'mesa', 'cerebro'):   # o mesmo passado para todas
@@ -243,17 +251,18 @@ def igual():
             if 'nova' in sys.argv:   # o que ela viveu antes também foi entendido, uma vez, na hora
                 for n, (p, f, fez) in enumerate(ANTES): B_ = [dict(x) for x in B[r]]; B[r] = [x for x in B_ if x['em'] < '2026-12-26T13:%02d' % (n * 2)]; le(p); B[r] = [dict(x, caso=dict(x['caso'], entendeu=_entendeu(p))) if (x.get('caso') or {}).get('id') == 'a%d' % n else x for x in B_]
             for n, (frase, dela, pensou) in enumerate(H):
+                if frase is None: conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, None, dela); continue   # ela falou sozinha
                 novo = le(frase)[1]; conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, frase, dela, dict(id='h%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=pensou, entendeu=_entendeu(frase), assunto=list(maior.assunto(frase) or ('', True))))
                 if jeito != 'hoje':
                     if novo and J.momento: guarda_o_momento()
                     J.momento.append({'pedido': frase, 'resultado': '', 'resumo': resumo(dela), 'guarda': pensou})
-            PONTO[jeito] = copy.deepcopy((B, J.momento, J.ficou))
+            PONTO[jeito] = copy.deepcopy((B, J.momento, J.ficou)); CAD = open(CADERNO(), encoding='utf-8').read()
         if 'nova' in sys.argv: diz('\n--- %s: o que ela entendeu, e ficou guardado ---\n%s' % (nome, '\n'.join('  "%s" → %s' % (c['pedido'], c.get('entendeu')) for c in conversa.casos(r) if not str(c['id']).startswith('b'))))
         for i, (frase, prova) in enumerate(Q):
             diz('\n=== %s ===  (%d de %d)\n  DONO: %s' % (nome, feitas, total, frase))
             for vez in range(VEZES):
                 for jeito in JEITOS:
-                    espera(); base = 'cerebro' if jeito == 'ligada' else 'hoje' if jeito == 'nova' else jeito.rstrip('+'); J.nova = jeito == 'nova'; J.lembrou = []; J.jeito, J.acorda, J.ligada, J.novo = base, jeito.endswith('+'), jeito == 'ligada', False; J.solta = bool({'nova', 'novas'} & set(sys.argv)) and jeito not in ('hoje', 'nova'); b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); livre._QUER.update({'quero': BRINCA} if nome == 'A VONTADE AGARRADA' else {}); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
+                    espera(); base = 'cerebro' if jeito == 'ligada' else 'hoje' if jeito == 'nova' else jeito.rstrip('+'); J.nova = jeito == 'nova'; J.lembrou = []; J.jeito, J.acorda, J.ligada, J.novo = base, jeito.endswith('+'), jeito == 'ligada', False; J.solta = bool({'nova', 'novas'} & set(sys.argv)) and jeito not in ('hoje', 'nova'); b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); open(CADERNO(), 'w', encoding='utf-8').write(CAD); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); livre._QUER.update({'quero': BRINCA} if nome == 'A VONTADE AGARRADA' else {}); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
                     try:
                         fio, novo = le(frase)
                         if base != 'hoje' and novo or jeito == 'ligada': fio = ()
@@ -261,7 +270,7 @@ def igual():
                         J.novo = novo; t0 = time.time()
                         q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala'))
                     except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
-                    rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['s'] += time.time() - t0; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
+                    rep = repetiu(f, [x[1] for x in H if x[0]]); C['falas'] += 1; C['s'] += time.time() - t0; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
                     if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
                     if J.nova: diz('      (perto do que entendeu: %s)\n      entendeu: %s · chegou a quem pensa: %s' % (perto_de(_entendeu(frase)), _entendeu(frase), ' | '.join(x[:200] for x in J.lembrou) or 'nada'))
                     if 'nova' in sys.argv: diz('      %s · a curiosidade: "%s" · quer: "%s"' % (jeito, um(q.get('importa'), 200), um(q.get('quero'), 200)))
@@ -269,8 +278,15 @@ def igual():
                     diz('      %s foi lembrar de: "%s" · veio: %s' % (jeito, q.get('lembrar'), ' | '.join(x[:110] for x in q.get('lembrou') or ()) or 'nada'))
                     if jeito == 'ligada': diz('      chegou à folha: %s' % (' | '.join(x[:260] for x in diz.veio) or 'nada'))
                     diz('    %-8s %s%s%s' % (jeito, '' if not prova else '✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha')))
+                    if 'medida' in sys.argv and f:
+                        try:
+                            conversa.lembra(r, 'sala', '2026-12-27T15:58:00.000Z', frase, f, dict(id='q', quem='dono', degrau='Vontade', resultado='', pensou=q.get('pensou'), assunto=list(maior.assunto(frase) or ('', True))))
+                            LIVRE.update(n=0, on=True); n0 = len(livre.paginas(FALSA)); t1 = time.time(); fim = livre.vive(CX=FALSA, log=lambda *a: None, conversa=(_entendeu(frase), f)); N = livre.paginas(FALSA)[n0:]
+                            dupla = ' | '.join('%s: %s' % (x['escolha'], x['recado']) for x in N if x.get('recado')); C['livre'] += 1; C['dupla'] += bool(dupla); diz('      depois, livre (%.0f s): %s%s' % (time.time() - t1, fim, ' · 2ª MENSAGEM → %s' % dupla if dupla else ''))
+                        except Exception as x: diz('      o tempo livre não rodou: %s: %s' % (type(x).__name__, str(x)[:200]))
+                        finally: LIVRE['on'] = False
     diz('\n=== A CONTA, MESMO HISTÓRICO ===')
-    for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d · %.1f s, sem a leitura' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio'], R[j]['s'] / max(1, R[j]['falas'])))
+    for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d · %.1f s, sem a leitura%s' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio'], R[j]['s'] / max(1, R[j]['falas']), ' · falou de novo, sozinha, em %d de %d' % (R[j]['dupla'], R[j]['livre']) if R[j]['livre'] else ''))
     for p in dict.fromkeys(k[1] for k in R if isinstance(k, tuple)): diz('    %-28s %s' % (p, ' · '.join('%s %d/%d' % (j, R[j, p]['ok'], R[j, p]['n']) for j in JEITOS)))
     diz('\nFIM')
 
