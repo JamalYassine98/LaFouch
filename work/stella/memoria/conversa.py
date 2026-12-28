@@ -73,7 +73,7 @@ def hora(em):
     return time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
 
 
-VAO, CABEM = 1800, 10   # meia hora sem falar, ou um assunto novo: é outro momento. Um assunto comprido vira mais de um, para caber numa leitura
+VAO, CABEM = 1800, 4   # meia hora sem falar, ou um assunto novo: é outro momento. Um assunto comprido vira mais de um: quatro idas e voltas são o que ainda está na conversa de agora (bibliotecaria.FIO); com dez, só o fim ficava
 
 
 def momentos(robo):

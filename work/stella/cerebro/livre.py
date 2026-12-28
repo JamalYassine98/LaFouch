@@ -218,13 +218,15 @@ def _momentos(CX):
 
 def _fica(CX, log, I, t0):
     """O QUE ELA VIVEU FICA COM ELA (dono 27/12 21:44; o desenho: o circuito, LEMBRAR): de cada momento, o que foi, com quem, e o que sentiu, com as palavras dela, uma lembrança só (intelecto.caderno; a aula tempo-livre, cap. 2, número 12). Mora na memória da
-    conversa, com o momento, e não no diário: o diário é ela contando. Do mais novo para o mais velho, e para assim que o senhor fala; o que ainda não ficou, fica na próxima vez. Um momento que cresceu fica de novo"""
+    conversa, com o momento, e não no diário: o diário é ela contando. Do mais novo para o mais velho, e para assim que o senhor fala; o que ainda não ficou, fica na próxima vez. Cada momento fica UMA vez, quando passou: refeito a cada fala, o fim apagava o começo (27/12 22:29). O de agora ainda está na conversa"""
     import conversa, dono; ficha, n = casa.personalidade(casa.STELLA, falar=True), 0; limpo = lambda t, k: ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '', str(t or '')).split())[:k]
-    for C, F in reversed(_momentos(CX)[0]):
+    linha = lambda c: '%s: %s' % (conversa.hora(c['em'])[11:16], ' · '.join(x for x in ('o senhor disse: "%s"' % limpo(c['pedido'], 300) if c['pedido'] else '', 'eu fiz: %s' % limpo(c['resultado'], 200) if c.get('resultado') else '', 'eu disse: "%s"' % limpo(c['resposta'], 220) if c['resposta'] else '') if x))
+    M = _momentos(CX)[0]
+    for i in range(len(M) - 2, -1, -1):
+        C, F = M[i]; antes = M[i - 1][0] if i and len(M[i - 1][0]) == conversa.CABEM and (C[0].get('assunto') or [0, 0])[1] else []   # o mesmo assunto, que vinha de antes
         if dono.ultima(CX)[0] != t0: break
         if (C[-1].get('ficou') or {}).get('falas') == len(C) or not any(c['pedido'] for c in C) or not C[-1].get('id'): continue
-        T = ['%s: %s' % (conversa.hora(c['em'])[11:16], ' · '.join(x for x in ('o senhor disse: "%s"' % limpo(c['pedido'], 300) if c['pedido'] else '', 'eu fiz: %s' % limpo(c['resultado'], 200) if c.get('resultado') else '', 'eu disse: "%s"' % limpo(c['resposta'], 220) if c['resposta'] else '') if x)) for c in C]
-        w = I.caderno(ficha, 'lembrar: vivi este momento', 'O MOMENTO, NA ORDEM:\n%s%s' % ('\n'.join(T), '\n\nO QUE EU FIZ NESSA HORA:\n' + '\n'.join('- ' + t for _, t in ficou(F)) if F else ''))
+        w = I.caderno(ficha, 'lembrar: vivi este momento', '%sO MOMENTO, NA ORDEM:\n%s%s' % ('O QUE VINHA ANTES (só para entender; já ficou):\n%s\n\n' % '\n'.join(map(linha, antes)) if antes else '', '\n'.join(map(linha, C)), '\n\nO QUE EU FIZ NESSA HORA:\n' + '\n'.join('- ' + t for _, t in ficou(F)) if F else ''))
         t = ' '.join(x for x in (inteira(w.get('lapis')), inteira(w.get('tinta'))) if x)
         if t: conversa.julgou(casa.STELLA, C[-1]['id'], ficou={'falas': len(C), 'texto': t}); n += 1; log('ficou com ela, de %s: "%s"' % (conversa.hora(C[0]['em'])[5:16].replace('T', ' '), t))
     return n
@@ -241,8 +243,8 @@ def _lembrancas(CX=None):
     """as lembranças dela → [uma frase por momento], da mais velha para a mais nova: o que ficou de cada momento, e o que fez sozinha. O momento de agora, que ainda está inteiro na conversa, não vem"""
     import conversa; M, sos = _momentos(CX or casa.pc_central()); L = ficou(sos)
     for i, (C, _) in enumerate(M):
-        t = next((c['ficou']['texto'] for c in reversed(C) if c.get('ficou')), ''); h = conversa.hora(C[0]['em'])
-        if t and not (i == len(M) - 1 and len(C) <= 4): L.append((h, 'em %s/%s, às %s: %s' % (h[8:10], h[5:7], h[11:16], t)))
+        f = C[-1].get('ficou') or {}; t = f.get('texto') if f.get('falas') == len(C) else ''; h = conversa.hora(C[0]['em'])
+        if t and i < len(M) - 1: L.append((h, 'em %s/%s, às %s: %s' % (h[8:10], h[5:7], h[11:16], t)))
     return [t for _, t in sorted(L)]
 
 
