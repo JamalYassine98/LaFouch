@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conversa de cinco falas na cópia da raiz | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | organizar o cerebro da Stella: circuito e teste na copia (uma regua so) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
