@@ -289,7 +289,7 @@ LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   
 SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
 
 
-def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes='', marcas=()):
+def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes=''):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
     pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
     dela (livre._busca: as aulas; o que ela viveu chega pela ficha apontada ao ouvir); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
@@ -301,9 +301,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     if not quis:
-        P1 = {k: F[k] for k in ('penso', 'gostei', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'gostei')}
-        if marcas: P1['abrir'] = {'type': 'string', 'enum': [*marcas, 'nenhuma']}   # A FALA DO HISTÓRICO QUE ELA QUER ABRIR (28/12): as linhas da ficha são o índice; a fala como foi dita vem do histórico da conversa (bibliotecaria.pagina), com o que ela foi lembrar
-        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede(P1), 560, solta=SOLTA)[0]
+        quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('penso', 'gostei', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'gostei')}), 560, solta=SOLTA)[0]
         quis['lembrou'] = list(busca(quis)) if busca else []
     P = {'quero': F['quero']}
     if conversa: P['desenvolve'] = F['desenvolve']   # O QUERER SE DESENVOLVE ANTES DE FALAR (27/12): qual, e como começa. Queria a coisa, e na hora de falar vinha vazio: oferecia, ou copiava a fala de antes. O desenho já era assim: as partes pensadas antes da mão

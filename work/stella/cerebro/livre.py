@@ -223,10 +223,11 @@ VIVIDAS = 25   # quantas provas de hoje cabem na lembrança dela, as mais novas
 _QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto presta atenção nisto quando ele fala
 
 
-def _busca(q):
-    """a vontade vai às AULAS, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela. O que ela viveu não vem daqui: vem pela ficha que o Intelecto apontou ao ouvir (bibliotecaria.apontada; até 28/12 vinha pela nota: livre.lembra)"""
+def _busca(q, frase=''):
+    """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (as falas como foram ditas: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada", e ninguém procura por ela.
+    frase = a fala de agora, que não volta. O assunto vivido também chega pela ficha que o Intelecto apontou ao ouvir (bibliotecaria.apontada); até 28/12 daqui só vinham aulas: pediu uma conversa de antes, e não veio nada"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    import bibliotecaria; return bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
+    import bibliotecaria; return bibliotecaria.foi_dito(t, frase) + bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
 
 
 def para_entender():
@@ -470,7 +471,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    import bibliotecaria; V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in [p for p in (bibliotecaria.do_historico(frase, q.get('abrir')),) if p] + _busca(q)]; quis = None   # o que ela for buscar também ganha número
+    import bibliotecaria; V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q, frase)]; quis = None   # o que ela for buscar também ganha número
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
@@ -479,7 +480,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'subir ao motor: passar a quem pensa mais fundo e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
-        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, marcas=tuple(bibliotecaria.marcas(frase)), aulas=tuple(N) if N and 'estudar' in pode else ())
+        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}

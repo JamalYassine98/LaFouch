@@ -371,7 +371,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
 
 
 FIO = 8          # quantas falas da conversa vão à mesa (quatro idas e voltas) — só para a leitura não pesar; o resto está nos planos
-VAIVEM = 2       # para a STELLA, da conversa crua vai só o último vaivém (a fala dele e a resposta dela): o resto vem pela FICHA DO ASSUNTO, de qualquer dia (junta, apontada), e a fala antiga, como foi dita, pelo HISTÓRICO (do_historico). Em 28/12 18:26 as falas antigas dele voltaram à mesa sem as respostas dela, e a primeira leitura tomou ordens já cumpridas por abertas: respondeu a uma conta de antes no lugar da instrução nova
+VAIVEM = 2       # para a STELLA, da conversa crua vai só o último vaivém (a fala dele e a resposta dela): o resto vem pela FICHA DO ASSUNTO, de qualquer dia (junta, apontada), e a fala antiga, como foi dita, pelo HISTÓRICO DA CONVERSA (foi_dito). Dono 28/12 06:43: "é justamente esse negócio das 8 falas que tá ferrando… tem a bibliotecária, USA ELA" — por contagem, o que ela disse na nona fala sumia da mesa (disse corvo, depois pássaro, e negou o corvo)
 FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
@@ -441,9 +441,9 @@ def perto(T, frase, n, corte=.5):
 # é a bibliotecária e ela leva até a mesa dele"). O que o dono conta à Stella fica na ficha do assunto, na mesma memória das outras fichas (aprende.fichas: de = VIVEU, oficio = a Stella): ao ouvir, o Intelecto anota o que foi
 # contado e aponta, no CATÁLOGO (só os nomes), de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Ninguém mede parecença: quem sabe que duas falas são do mesmo assunto é quem entende.
 # Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
-VIVEU, NOVA, NENHUMA, DELA = 'viveu', 'nova', 'nenhuma', 'a Stella respondeu:'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
+VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
 CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
-_APONTADA = {}   # {a fala: (o nome da ficha em que o Intelecto a juntou, o que ele contou, a ficha como estava ANTES desta fala, a hora de cada linha dela)}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
+_APONTADA = {}   # {a fala: (o nome da ficha em que o Intelecto a juntou, o que ele contou, a ficha como estava ANTES desta fala)}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
 
 
 def catalogo():
@@ -473,55 +473,29 @@ def junta(frase, anotou, assunto):
     sys.path.insert(0, casa.memoria()); import aprende
     limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; qual, F = str(anotou['ficha']), {aprende._chave(a['assunto']): a for a in aprende.fichas() if a.get('de') == VIVEU}
     nome = qual if aprende._chave(qual) in F else limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''; f = F.get(aprende._chave(nome)) if nome else None
-    _APONTADA[frase] = (f['assunto'] if f else nome if aprende._chave(nome) else '', limpo(anotou.get('contou'), 300), list((f or {}).get('contou') or []), _horas(f or {}))
+    _APONTADA[frase] = (f['assunto'] if f else nome if aprende._chave(nome) else '', limpo(anotou.get('contou'), 300), list((f or {}).get('contou') or []))
     while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
 
 
 def apontada(frase):
     """a ficha em que esta fala foi juntada, inteira, como estava antes dela → o texto para quem pensa, ou '' (nenhuma, ou a ficha nasce agora)"""
-    nome, _, antes, P = _APONTADA.get(frase) or ('', '', [], [])
-    if not antes: return ''
-    if not any(P): return 'a ficha "%s", com o que já foi dito disto:\n%s' % (nome, '\n'.join('- ' + x for x in antes))
-    return 'a ficha "%s". Cada linha é um RESUMO do que foi dito; a marca na frente aponta essa fala no HISTÓRICO DA CONVERSA, como foi dita de verdade:\n%s' % (nome, '\n'.join('- %s%s' % ('[h%d] ' % (i + 1) if p else '', x) for i, (x, p) in enumerate(zip(antes, P))))
+    nome, _, antes = _APONTADA.get(frase) or ('', '', [])
+    return 'a ficha "%s", com o que já foi dito disto:\n%s' % (nome, '\n'.join('- ' + x for x in antes)) if antes else ''
 
 
-def _horas(f):
-    """a hora da fala (onde ela está no histórico da conversa) de cada linha da ficha, na mesma ordem; '' = linha de antes de 28/12, sem hora"""
-    C, P = f.get('contou') or [], list(f.get('hora') or []); return ([''] * len(C) + P)[-len(C):] if C else []
-
-
-def marcas(frase):
-    """as marcas das falas que ela pode abrir no histórico nesta fala (as linhas da ficha apontada que têm a hora) → ['h3', 'h4', …]"""
-    return ['h%d' % (i + 1) for i, p in enumerate((_APONTADA.get(frase) or ('', '', [], []))[3]) if p]
-
-
-def do_historico(frase, marca):
-    """DO HISTÓRICO DA CONVERSA (28/12: a conversa inteira já está guardada, e a mesa dela é pequena; ela aponta a fala e a recebe): a linha da ficha é o ÍNDICE (um resumo, de quem ouviu), e esta é a
-    fala COMO FOI DITA, tirada da conversa pela hora dela. Até aqui o resumo SUBSTITUÍA a fala: às 16:50 ele trocou quem fazia a ferramenta, e foi o resumo que ela releu. → o texto para quem pensa, ou '' (marca que não há)."""
-    _, _, antes, P = _APONTADA.get(frase) or ('', '', [], [])
-    try: i = int(str(marca)[1:]) - 1; em = P[i] if 0 <= i < len(P) else ''
-    except (ValueError, IndexError): return ''
-    if not em: return ''
-    sys.path.insert(0, casa.memoria()); import conversa
-    dela = antes[i].startswith(DELA)
-    x = next((x for x in (conversa.dita(r, em, r if dela else 'dono') for r in _cadernos(casa.STELLA)) if x and x.get('em') == em), None)   # a mesma busca da fala que o dono marca (conversa.dita); só a daquela hora exata
-    return '%s "%s"' % ('do histórico (%s), o que a Stella respondeu:' % marca if dela else 'do histórico (%s), o que o senhor disse, com as palavras dele:' % marca, ' '.join(x['texto'].split())[:casa.BALAO]) if x else ''
-
-
-def guarda_momento(frase, resposta, em=''):
+def guarda_momento(frase, resposta):
     """A ENTREGA INTEIRA, depois de ela responder: o que ele contou E o que ela respondeu vão juntos para a ficha em que o Intelecto juntou a fala (junta), e a bibliotecária arruma — uma ficha por nome, as linhas na ordem em que
     aconteceram. O que ela diz de si fica com ela: até 28/12 06:30 só o que ele contava era entregue, e ela escolheu um animal, depois outro, e negou o primeiro. Uma vez por fala."""
-    nome, contou, _, _ = _APONTADA.get(frase) or ('', '', [], [])
+    nome, contou, _ = _APONTADA.get(frase) or ('', '', [])
     if not nome: return
     import time; sys.path.insert(0, casa.memoria()); import aprende
-    r = ' '.join(str(resposta or '').split())[:300]; linhas, k = [x for x in (contou, '%s "%s"' % (DELA, r) if r else '') if x], aprende._chave(nome)
+    r = ' '.join(str(resposta or '').split())[:300]; linhas, k = [x for x in (contou, 'a Stella respondeu: "%s"' % r if r else '') if x], aprende._chave(nome)
     def poe(F):
         f = next((a for a in F if a.get('de') == VIVEU and aprende._chave(a['assunto']) == k), None); ja = list((f or {}).get('contou') or [])
         if not linhas or ja[-len(linhas):] == linhas: return None
-        P = _horas(f or {})
         if not f: f = aprende._nasce(F, nome, casa.STELLA); f['de'] = VIVEU
-        f['contou'] = (ja + linhas)[-CONTADO:]; f['hora'] = (P + [em or ''] * len(linhas))[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F   # cada linha com a HORA dela: onde a fala está no histórico da conversa (pagina)
-    aprende._muda_fichas(poe); _APONTADA[frase] = ('', '', [], [])   # entregue: não se guarda outra vez
+        f['contou'] = (ja + linhas)[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F
+    aprende._muda_fichas(poe); _APONTADA[frase] = ('', '', [])   # entregue: não se guarda outra vez
 
 
 ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa ficam abaixo; a pergunta de uma matéria, o cliente e o sentimento, acima
@@ -541,6 +515,29 @@ def estudou(frase, entendi='', n=2):
         linha = np.full(len(s), -1.); np.maximum.at(linha, A['de'], A['linha'] @ v); w = palavras(t)
         s += (.6 * linha + .4 * (A['sentido'] @ v) + .1 * np.array([max((min(1, 3 / A['conta'][k]) for k in w & x), default=0) for x in A['palavras']])) / len(T)
     return ['na aula "%s" eu estudei: %s' % (A['aula'][i], ' '.join(str(A['texto'][i]).split())) for i in np.argsort(-s)[:n] if s[i] > ESTUDADA]
+
+
+DITO = 1.0   # quanto uma fala guardada tem de bater com o que ela quer lembrar para vir: a soma das palavras em comum, cada uma valendo mais quanto mais rara (até 1). Uma palavra comum, sozinha, não traz nada
+
+
+def foi_dito(lembrar, frase='', n=3):
+    """O QUE FOI DITO, DO HISTÓRICO DA CONVERSA (28/12): a conversa inteira está guardada, palavra por palavra (memoria/conversa.py), e a mesa dela é pequena. Ela diz do que quer lembrar
+    (a linha "lembrar" da vontade) e daqui vêm as falas que batem, COMO FORAM DITAS → [uma frase por fala], a que mais bate primeiro; no empate, a dele antes da dela, e a que tem mais dentro.
+    Não depende da ficha: em 28/12 a instrução foi guardada numa ficha, o pedido de reler foi apontado a outra, e ela disse que não tinha a instrução. frase = a fala de agora, que não vem de volta."""
+    import collections, calendar, time
+    from intelecto.porta import palavras
+    w = palavras(lembrar or '')
+    if not w: return []
+    sys.path.insert(0, casa.memoria()); import conversa
+    agora = ' '.join((frase or '').split())
+    L = [x for r in _cadernos(casa.STELLA) for x in conversa._todas(r) if (x.get('texto') or '').strip() and ' '.join(x['texto'].split()) != agora]
+    P = [palavras(x['texto']) for x in L]; conta = collections.Counter(k for p in P for k in p)
+    N = sorted(((sum(min(1., 3. / conta[k]) for k in w & p), L[i].get('de') == 'dono', len(L[i]['texto']), i) for i, p in enumerate(P)), reverse=True)[:n]
+    def quando(em):
+        try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
+        except ValueError: return str(em)[:16]
+    quem = lambda x: 'o senhor disse' if x.get('de') == 'dono' else 'eu respondi' if x.get('de') == casa.STELLA else '%s disse' % str(x.get('de')).capitalize()
+    return ['no histórico da conversa, em %s, %s: "%s"' % (quando(L[i].get('em')), quem(L[i]), ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', L[i]['texto']).split())[:700]) for s, _, _, i in N if s >= DITO]
 
 
 def _plano_do_assunto(assunto):
