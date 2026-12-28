@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | teste na copia: as fichas como conhecimento (catalogo + ficha por assunto) | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | teste na copia: as fichas como conhecimento, 2a rodada (a ficha diz quem fez) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
