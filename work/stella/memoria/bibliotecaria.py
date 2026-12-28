@@ -517,6 +517,7 @@ def estudou(frase, entendi='', n=2):
     return ['na aula "%s" eu estudei: %s' % (A['aula'][i], ' '.join(str(A['texto'][i]).split())) for i in np.argsort(-s)[:n] if s[i] > ESTUDADA]
 
 
+MESMA, PERTO = .7, .6   # a fala de antes é a MESMA pergunta de agora quando 7 em 10 palavras dela estão na de agora · e do histórico só vem o que chega a 6 décimos do que mais bate
 DITO, DITO_SO_A_FALA = 1.0, 2.0   # quanto um momento guardado tem de bater para vir: a soma das palavras em comum, cada uma valendo mais quanto mais rara (até 1). Com o que ELA quis lembrar, uma palavra rara basta; só com a fala dele, duas — uma palavra comum, sozinha, não traz nada
 
 
@@ -533,9 +534,13 @@ def foi_dito(lembrar, frase='', n=3):
     for r in _cadernos(casa.STELLA):
         for x in conversa._todas(r):
             if (x.get('texto') or '').strip(): M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
-    L = [(k, v) for k, v in M.items() if v[0] != agora]; P = [palavras(' '.join(v)) for _, v in L]; conta = collections.Counter(k for p in P for k in p)
+    L = list({v[0]: (k, v) for k, v in M.items() if v[0] != agora}.values()); P = [palavras(' '.join(v)) for _, v in L]; conta = collections.Counter(k for p in P for k in p)   # a mesma fala em dois cadernos é um momento só
     nota = lambda w, p: sum(min(1., 3. / conta[k]) for k in w & p)
-    N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA), reverse=True)[:n]
+    # A MESMA PERGUNTA FEITA ANTES NÃO É A FONTE (19:03: "para quem eu ligo na sexta?" trouxe a instrução E os pedidos de reler de antes, com o "não tenho" que ela tinha respondido, e ela repetiu o "não tenho"): o momento cuja fala
+    # dele está quase toda dentro da fala de agora fica de fora; e só vem o que bate perto do que mais bate
+    igual = lambda i: bool(wf) and len(palavras(L[i][1][0]) & wf) >= MESMA * max(1, len(palavras(L[i][1][0])))
+    N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if (nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA) and not igual(i)), reverse=True)[:n]
+    N = [x for x in N if x[0] >= PERTO * N[0][0]]
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
