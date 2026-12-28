@@ -120,7 +120,7 @@ def _conversa():
     return conversa
 
 
-def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, pensou=None, entendeu=None, *, quem):
+def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estranhos=None, degrau=None, juntou=None, lugar='reuniao', consultas=None, gaveta=None, herdou=False, tipo=None, hesitou=None, licao=None, pensou=None, *, quem):
     """um pedido do dono e o que aconteceu, guardado NA CONVERSA (a fala do robô leva o caso). resposta = o que ele disse; resultado = o
     que a mão contou ('toquei em …') ou o 'Não toquei' — a verdade do app. estranhos = o que a conferência não achou na fonte (pensar e
     conferir = exercício, dono 07/12): o caso fica marcado PARA ESTUDO."""
@@ -133,7 +133,6 @@ def caso(robo, pedido, tela, resposta, acao=None, resultado=None, em=None, estra
     if gaveta and herdou: c['herdou'] = True   # F3: a gaveta veio da conversa de antes (a frase não é um jeito de dizê-la)
     if hesitou: c['hesitou'] = [str(x)[:120] for x in hesitou][:2]   # as fichas da dúvida do intelecto (uma = "é esta ou nenhuma?"): vira o estudo "é a X ou a Y?" (estudo.lista)
     c['quem'] = str(quem)[:20]   # O CARIMBO DA PORTA (dono 18/12): por onde a fala chegou ('dono' = o app dele; 'cliente' = o site) — dito por quem recebeu a mensagem, nunca tirado do texto
-    if entendeu: c['entendeu'] = str(entendeu)[:500]   # o que o Intelecto entendeu da fala dele (o que foi contado, e o que ele quis): volta com a fala, só para a Stella (bibliotecaria.fio)
     if pensou: c['pensou'] = str(pensou)[:700]   # o que a Stella pensou antes de falar (livre.responde): volta com a fala, só para ela (bibliotecaria.fio)
     if licao: c['licao'] = _chave_licao(licao)   # a lição que RESPONDEU (a memória): a reclamação do dono desfaz ESTA (desaprende) — fica no caso, vale depois de religar e nos dois corpos
     try:   # O ASSUNTO DA CONVERSA (dono 21/12 16:11–16:24, ponto 2: o fio é o assunto): o que o Intelecto leu NESTA fala — o assunto e se ela o
@@ -652,7 +651,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
         import livre; dela_ = livre.para_entender() if ela_ else ''   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula) + dela_, teto=len(C), fio=fio, mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
                              faz=ferramentas.saidas(robo, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela() if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
-        if ela_: bibliotecaria.guarda_contado(pergunta, intelecto.anotou(pergunta))
+        if ela_: a_ = intelecto.assunto(pergunta); bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '')   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

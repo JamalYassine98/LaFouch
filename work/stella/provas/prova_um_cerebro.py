@@ -6,8 +6,8 @@ sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 import livre, aprende, bibliotecaria, vigia
 from intelecto import maior
 FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in inspect.getsource(maior.quer), 'conversando, quem busca é ela': '_busca(q)' in inspect.getsource(livre.responde),
-        'sozinha, é o mesmo': 'busca=_busca' in inspect.getsource(livre._vive), 'o que ela viveu chega pela ficha que o Intelecto apontou': 'bibliotecaria.apontada(frase)' in inspect.getsource(livre.responde) and 'guarda_contado(' in inspect.getsource(aprende._do_intelecto) and 'ouve_dela()' in inspect.getsource(aprende._do_intelecto),
-        'o intelecto entende com a memória e com o que ela quer': 'para_entender(' in inspect.getsource(aprende._do_intelecto) and '_QUER' in inspect.getsource(livre.para_entender) and 'ENTENDEU' in inspect.getsource(bibliotecaria.fio) and "c['entendeu']" in inspect.getsource(aprende.caso),
+        'sozinha, é o mesmo': 'busca=_busca' in inspect.getsource(livre._vive), 'o que ela viveu chega pela ficha que o Intelecto apontou': 'bibliotecaria.apontada(frase)' in inspect.getsource(livre.responde) and 'bibliotecaria.junta(' in inspect.getsource(aprende._do_intelecto) and 'ouve_dela()' in inspect.getsource(aprende._do_intelecto) and 'guarda_momento(' in inspect.getsource(vigia.atende),
+        'o intelecto entende com a memória e com o que ela quer': 'para_entender(' in inspect.getsource(aprende._do_intelecto) and '_QUER' in inspect.getsource(livre.para_entender),
         'o que ela guardou para o senhor chega com a fala dele': 'esperam(paginas(CX))' in inspect.getsource(livre.responde) and 'esperar' in livre.PODE,
         'ela pensa antes de querer, e desenvolve antes da fala': all(x in inspect.getsource(maior.quer) for x in ("'penso'", "P['desenvolve']", "trama=F['trama']")),
         'o que ela pensou fica com a fala, e volta': "q['pensou']" in inspect.getsource(livre.responde) and "c['pensou']" in inspect.getsource(aprende.caso) and 'PENSOU' in inspect.getsource(bibliotecaria.fio) and 'pensou=' in inspect.getsource(vigia),

@@ -260,7 +260,7 @@ livre.esperam = lambda P: [] if J.nova else _esperam(P); livre._busca = lambda q
 
 
 def le(frase):   # a leitura, e se o momento de antes acabou
-    if J.real: aprende._do_intelecto(frase, r, 'dono', aprende._mapa_fichas()); return bibliotecaria.fio(r, entendido=True), not (maior.assunto(frase) or ('', True))[1]   # o caminho de verdade: a mesa dela, o que ele anota a mais, a ficha guardada
+    if J.real: aprende._do_intelecto(frase, r, 'dono', aprende._mapa_fichas()); return bibliotecaria.fio(r), not (maior.assunto(frase) or ('', True))[1]   # o caminho de verdade: a mesa dela, o que ele anota a mais, a ficha guardada
     J.leu = frase; fio = continua() if J.nova else bibliotecaria.fio(r) if J.jeito == 'hoje' else mesa(J.momento)
     ouve = '' if J.raiz else '\n\n### O que a Stella se lembra disto (para entender do que ele fala)\n' + '\n'.join('- ' + x[:400] for x in lembranca(frase, '', fio)) if J.nova else livre.para_entender()
     maior.gaveta(frase, (), quem_responde=FICHA + ouve, fio=fio, faz=ferramentas.saidas(r), quem='dono'); return fio, not (maior.assunto(frase) or ('', True))[1]
@@ -458,6 +458,7 @@ def cinco():
                 except Exception as x: diz('  a conversa parou, e o tempo livre não rodou: %s: %s' % (type(x).__name__, str(x)[:200]))
                 finally: LIVRE['on'] = False; livre.aconteceu, livre._diz = a_, d_
                 continue
+            if J.real: bibliotecaria.guarda_momento(frase, f)   # como em vigia.atende: a entrega inteira, depois de ela responder
             if J.real and not livre._ABRE.get('q'): continue   # como em vigia._ela_segue: na conversa, uma boca só; livre depois da resposta só com motivo (a aula que ela escolheu abrir)
             try:
                 LIVRE.update(n=0, on=True); n0 = len(livre.paginas(FALSA)); t1 = time.time(); fim = livre.vive(CX=FALSA, log=lambda *a: None, conversa=(_entendeu(frase), f)); N = [x for x in livre.paginas(FALSA)[n0:] if x.get('recado') and x.get('chamou')]

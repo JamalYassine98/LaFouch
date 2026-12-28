@@ -431,7 +431,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     u['leu'] = f
     if mesa: u['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
-    i_, c_ = (' '.join(str(f.get(k) or '').split()) for k in ('interpretacao', 'contou')); u['entendido'] = '%s (o que ele quis: %s)' % (c_, i_) if c_ and i_ else c_ or i_   # com o que foi CONTADO na frente (28/12: só a intenção seguia, e a bicicleta virava "um hobby")   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
+    u['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu"). O que foi CONTADO não vem aqui: é da ficha (bibliotecaria.junta); na frente dela como "o que entendi", ela o devolvia ao dono em toda resposta (28/12)
     u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
     u['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO

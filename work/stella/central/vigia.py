@@ -202,7 +202,7 @@ def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None):
         if quem != 'dono' or not intelecto.entendeu(texto): return None
         f = ap.lida(texto, casa.STELLA, quem=quem)
         if f and f.get('grupo') == bibliotecaria.PERIGO: return None
-        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto, entendido=True), r.get('ferramenta') if r.get('passos') else '', log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
+        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), r.get('ferramenta') if r.get('passos') else '', log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
         return q and dict(q, entendeu=intelecto.entendeu(texto), lida=f)
     except Exception as e: log('a vontade dela não veio (segue pela reserva): %s' % str(e)[:200]); return None
 
@@ -466,7 +466,8 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         elif quis: rp['resultado'] = rp.get('texto')   # a trava não deixou: o "Não toquei" é o resultado
         if ap:
             try:
-                ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), pensou=rp.pop('pensou', None), entendeu=ela and ela.get('entendeu'), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
+                ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), pensou=rp.pop('pensou', None), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
+                if ela and disse: import bibliotecaria; bibliotecaria.guarda_momento(texto, ' '.join(disse))   # A ENTREGA INTEIRA (28/12): o que ele contou e o que ELA respondeu vão à ficha em que o Intelecto juntou a fala; só quando foi ela quem respondeu
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
