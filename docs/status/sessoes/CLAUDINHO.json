@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798501902.4748855,
+   "r": "a ferramenta aprovada entra na lista da Stella e ela a usa sozinha (be64d2d86); a internet entra para buscar; falta a instrucao do Claude dela e o cartao"
+  },
+  {
    "t": 1798497775.935176,
    "r": "a busca no historico da conversa acha o assunto mesmo falado varias vezes (8364ec8b6); 6 de 6 no teste pela mesa"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798451328.048228,
    "r": "memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa"
-  },
-  {
-   "t": 1798447035.806569,
-   "r": "fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa"
   }
  ],
  "bateria": {
