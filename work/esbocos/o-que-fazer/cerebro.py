@@ -185,13 +185,13 @@ def continua(novo=False):   # a conversa que segue do que já foi entendido: cad
     return tuple((q, '%s (o que eu entendi: %s)' % (t_, C[t_]['entendeu']) if q == 'dono' and C.get(t_, {}).get('entendeu') else t_) for i, (q, t_) in enumerate(F) if i >= de or 'pensou' not in q)
 
 
-def lembranca(frase, entendi, fio):   # UMA MEMÓRIA, UMA BUSCA: pelo que ele disse e pelo que ela entendeu; no que foi entendido, no que ela fez e no que ainda quer. Só não vem o que já está na frente dela
+def lembranca(frase, entendi, fio):   # (a exigência é a de sempre, 0,50: com 0,35 a vontade velha vinha até com a bicicleta) UMA MEMÓRIA, UMA BUSCA: pelo que ele disse e pelo que ela entendeu; no que foi entendido, no que ela fez e no que ainda quer. Só não vem o que já está na frente dela
     diante = [t_ for q, t_ in fio if q == 'dono']; D = []
     for c in conversa.casos(r):
         p, e = um(c['pedido'], 300), c.get('entendeu') or ''
         if any(x == p or x.startswith(p + ' (o que eu entendi') for x in diante): continue
         D.append(('%s %s' % (p, e), 'em %s/%s o senhor disse "%s"%s%s%s' % (c['em'][8:10], c['em'][5:7], p, '. O que eu entendi: %s' % e if e else '', '. Eu %s' % c['resultado'] if c.get('resultado') else '', '. Eu pensei: %s' % um(c['pensou'], 160) if c.get('pensou') else '')))
-    P = livre.paginas(FALSA); D += [(x, x) for _, x in livre.ficou(P)] + [(p['tinta'], 'eu ainda quero: %s' % p['tinta']) for p in _esperam(P)]; X = [x for x, _ in D]
+    P = livre.paginas(FALSA); D += [(x, x) for _, x in livre.ficou(P)]; X = [x for x, _ in D]   # o que ela guardou para ele já está aqui, no diário: uma vez só, e só acorda quando o assunto chama
     I = dict.fromkeys((bibliotecaria.perto(X, entendi, 3) if entendi else []) + bibliotecaria.perto(X, frase, 2)); return [D[i][1] for i in I][:4] + (bibliotecaria.estudou(frase, entendi, 1) if entendi else [])
 _esperam, _busca = livre.esperam, livre._busca
 livre.esperam = lambda P: [] if J.nova else _esperam(P); livre._busca = lambda q: list(J.lembrou) if J.nova else _busca(q)
@@ -204,7 +204,8 @@ def le(frase):   # a leitura, e se o momento de antes acabou
 
 
 def perto_de(frase):   # por que a lembrança veio, ou não: o quanto cada uma está perto da pergunta (só entra o que passa de 0,50; no cérebro, de 0,35)
-    L = bibliotecaria.ligado(); C = conversa.casos(r); D = [('gravação', '%s. %s' % (um(c['pedido'], 400), um(c['resposta'], 400))) for c in C] + [('viveu', x[0]) for x in J.ficou]
+    L = bibliotecaria.ligado(); C = conversa.casos(r); D = [('gravação', '%s. %s' % (um(c['pedido'], 400), um(c['resposta'], 400))) for c in C] + [('viveu', x[0]) for x in J.ficou] + [('diário', x) for _, x in livre.ficou(livre.paginas(FALSA))]
+    if J.nova: D = [('entendido', '%s %s' % (um(c['pedido'], 300), c.get('entendeu') or '')) for c in C] + [d for d in D if d[0] == 'diário']
     if not L: return 'o leitor não está ligado'
     M = L['m'].encode([bibliotecaria.cl(t) for _, t in D], normalize_embeddings=True, show_progress_bar=False) @ L['m'].encode([bibliotecaria.cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]
     return ' · '.join('%.2f %s "%s"' % (M[i], *(D[i][0], D[i][1][:70])) for i in sorted(range(len(D)), key=lambda i: -M[i])[:5])
@@ -252,7 +253,7 @@ def igual():
             diz('\n=== %s ===  (%d de %d)\n  DONO: %s' % (nome, feitas, total, frase))
             for vez in range(VEZES):
                 for jeito in JEITOS:
-                    espera(); base = 'cerebro' if jeito == 'ligada' else 'hoje' if jeito == 'nova' else jeito.rstrip('+'); J.nova = jeito == 'nova'; J.lembrou = []; J.jeito, J.acorda, J.ligada, J.novo = base, jeito.endswith('+'), jeito == 'ligada', False; J.solta = bool({'nova', 'novas'} & set(sys.argv)) and jeito != 'hoje'; b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); livre._QUER.update({'quero': BRINCA} if nome == 'A VONTADE AGARRADA' else {}); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
+                    espera(); base = 'cerebro' if jeito == 'ligada' else 'hoje' if jeito == 'nova' else jeito.rstrip('+'); J.nova = jeito == 'nova'; J.lembrou = []; J.jeito, J.acorda, J.ligada, J.novo = base, jeito.endswith('+'), jeito == 'ligada', False; J.solta = bool({'nova', 'novas'} & set(sys.argv)) and jeito not in ('hoje', 'nova'); b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); livre._QUER.update({'quero': BRINCA} if nome == 'A VONTADE AGARRADA' else {}); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
                     try:
                         fio, novo = le(frase)
                         if base != 'hoje' and novo or jeito == 'ligada': fio = ()
@@ -262,7 +263,7 @@ def igual():
                     except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
                     rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['s'] += time.time() - t0; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
                     if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
-                    if J.nova: diz('      entendeu: %s · chegou a quem pensa: %s' % (_entendeu(frase), ' | '.join(x[:200] for x in J.lembrou) or 'nada'))
+                    if J.nova: diz('      (perto do que entendeu: %s)\n      entendeu: %s · chegou a quem pensa: %s' % (perto_de(_entendeu(frase)), _entendeu(frase), ' | '.join(x[:200] for x in J.lembrou) or 'nada'))
                     if 'nova' in sys.argv: diz('      %s · a curiosidade: "%s" · quer: "%s"' % (jeito, um(q.get('importa'), 200), um(q.get('quero'), 200)))
                     if vez == 0 and 'nova' not in sys.argv: diz('      (perto da pergunta: %s)' % perto_de(frase))
                     diz('      %s foi lembrar de: "%s" · veio: %s' % (jeito, q.get('lembrar'), ' | '.join(x[:110] for x in q.get('lembrou') or ()) or 'nada'))
