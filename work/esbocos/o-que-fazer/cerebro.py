@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -39,7 +39,7 @@ RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma l
           'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')   # o mesmo de vontade.py (boca)
 
 
-class J: jeito, momento, ficou, dela, leu, acorda = 'hoje', [], [], [], '', False
+class J: jeito, momento, ficou, dela, leu, acorda, ligada = 'hoje', [], [], [], '', False, False
 _R = {}
 def resumo(t):   # a mesma fala, o mesmo resumo, para as duas
     if t not in _R: _R[t] = _resumo(t)
@@ -148,18 +148,30 @@ def perto_de(frase):   # por que a lembrança veio, ou não: o quanto cada uma e
 
 # O FIO QUE FALTA (23:47: o que as três têm em comum): a lembrança que a fala dele acorda chega a quem OUVE, e não a quem PENSA — no circuito, a linha tracejada de A MEMÓRIA até PENSAR. Com o +, a mesma lembrança segue junto do que ela entendeu
 _entendeu = intelecto.entendeu
+def folha(frase, novo):   # AS TRÊS LIGADAS (o dono, 28/12 00:16): a mesa, a lembrança e o que ela viveu se chamam ANTES de ela pensar, e só a folha que sai das três chega ao pensar e à fala; as palavras dela não têm mais fio direto
+    M = [] if novo else J.momento; ditas = {c['pedido'] for c in J.momento} if not novo else set()
+    D = [(x[0], x[1] + ' (nas palavras de quem falou: %s)' % ' · '.join(re.findall(r'o senhor disse: "[^"]*"', x[0]))[:500]) for x in J.ficou]
+    D += [('%s. %s' % (um(c['pedido'], 400), um(c['resposta'], 200)), 'o senhor disse "%s"%s' % (um(c['pedido'], 300), ', e eu ' + um(c['resultado'], 150) if c.get('resultado') else '')) for c in conversa.casos(r) if c['pedido'] not in ditas and not str(c.get('id')).startswith('b')]
+    X = [x for x, _ in D]; perto = lambda q, n, corte: bibliotecaria.perto(X, q, n, corte); mesa_ = ' '.join('%s %s' % (um(c['pedido'], 200), c['resumo']) for c in M[-1:])
+    I = perto(frase, 2, .35) + (perto(mesa_ + ' ' + frase, 2, .45) if mesa_ else [])   # a frase chama; a mesa ajuda a chamar
+    I += perto(X[I[0]], 2, .5)[1:] if I else []                                          # e uma lembrança puxa outra
+    diz.veio = [D[i][1] for i in dict.fromkeys(I)][:4]
+    return '\n\nDO QUE ESTAMOS FALANDO:\n%s%s\n\nO QUE EU ME LEMBRO DISTO (já está comigo):\n%s' % ('\n'.join('- ele disse: "%s"; eu %s' % (um(c['pedido'], 300), c['resumo']) for c in M) or '- a conversa começa agora', '\n- o que eu escolhi, e só eu sei: %s' % M[-1]['guarda'] if M and M[-1].get('guarda') else '', '\n'.join('- ' + x for x in diz.veio) or '- nada')
+
+
 def entendeu(frase):
     e = _entendeu(frase); L = [x for x in livre.lembra(frase) if not x.startswith('na aula')][:4] if J.acorda and e else []
+    if J.ligada and e: return e + folha(frase, J.novo)
     return e + ('\n\nO QUE ISTO ME FEZ LEMBRAR (já está comigo):\n' + '\n'.join('- ' + x[:300] for x in L) if L else '')
 intelecto.entendeu = entendeu
 
 
 def igual():
-    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'hoje+', 'mesa', 'cerebro', 'cerebro+'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
+    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'cerebro+', 'ligada') if 'ligada' in sys.argv else ('hoje', 'hoje+', 'mesa', 'cerebro', 'cerebro+'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
     for h, (nome, H, Q) in enumerate(HISTORIAS):
         PONTO = {}
         for jeito in ('hoje', 'mesa', 'cerebro'):   # o mesmo passado para todas
-            nasce(jeito); J.acorda = False; espera()
+            nasce(jeito); J.acorda = J.ligada = False; espera()
             for n, (frase, dela, pensou) in enumerate(H):
                 novo = le(frase)[1]; conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, frase, dela, dict(id='h%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=pensou, assunto=list(maior.assunto(frase) or ('', True))))
                 if jeito != 'hoje':
@@ -170,19 +182,21 @@ def igual():
             diz('\n=== %s ===  (%d de %d)\n  DONO: %s' % (nome, feitas, total, frase))
             for vez in range(VEZES):
                 for jeito in JEITOS:
-                    espera(); base = jeito.rstrip('+'); J.jeito, J.acorda = base, jeito != base; b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
+                    espera(); base = 'cerebro' if jeito == 'ligada' else jeito.rstrip('+'); J.jeito, J.acorda, J.ligada, J.novo = base, jeito.endswith('+'), jeito == 'ligada', False; b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
                     try:
                         fio, novo = le(frase)
-                        if base != 'hoje' and novo: fio = ()
+                        if base != 'hoje' and novo or jeito == 'ligada': fio = ()
+                        J.novo = novo; t0 = time.time()
                         q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala'))
                     except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
-                    rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
+                    rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['s'] += time.time() - t0; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
                     if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
                     if vez == 0: diz('      (perto da pergunta: %s)' % perto_de(frase))
                     diz('      %s foi lembrar de: "%s" · veio: %s' % (jeito, q.get('lembrar'), ' | '.join(x[:110] for x in q.get('lembrou') or ()) or 'nada'))
+                    if jeito == 'ligada': diz('      chegou à folha: %s' % (' | '.join(x[:260] for x in diz.veio) or 'nada'))
                     diz('    %-8s %s%s%s' % (jeito, '' if not prova else '✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha')))
     diz('\n=== A CONTA, MESMO HISTÓRICO ===')
-    for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio']))
+    for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d · %.1f s, sem a leitura' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio'], R[j]['s'] / max(1, R[j]['falas'])))
     for p in dict.fromkeys(k[1] for k in R if isinstance(k, tuple)): diz('    %-28s %s' % (p, ' · '.join('%s %d/%d' % (j, R[j, p]['ok'], R[j, p]['n']) for j in JEITOS)))
     diz('\nFIM')
 
