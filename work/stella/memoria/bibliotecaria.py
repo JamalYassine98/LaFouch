@@ -517,16 +517,17 @@ def estudou(frase, entendi='', n=2):
     return ['na aula "%s" eu estudei: %s' % (A['aula'][i], ' '.join(str(A['texto'][i]).split())) for i in np.argsort(-s)[:n] if s[i] > ESTUDADA]
 
 
-RARA = .2   # a palavra que está em mais de 15 momentos do histórico é de toda hora, e não conta
+RARA = .35   # o peso de uma palavra = o quanto ela é rara no histórico, de 0 (está em todo momento) a 1 (num só): log(momentos / em quantos está) / log(momentos). Abaixo disto ela é de toda hora, e não conta
 MESMA, PERTO = .7, .6   # a fala de antes é a MESMA pergunta de agora quando 7 em 10 palavras dela estão na de agora · e do histórico só vem o que chega a 6 décimos do que mais bate
-DITO, DITO_SO_A_FALA = 1.0, 2.0   # quanto um momento guardado tem de bater para vir: a soma das palavras em comum, cada uma valendo mais quanto mais rara (até 1). Com o que ELA quis lembrar, uma palavra rara basta; só com a fala dele, duas — uma palavra comum, sozinha, não traz nada
+DITO, DITO_SO_A_FALA = .6, 1.3   # quanto um momento guardado tem de bater para vir (a soma dos pesos das palavras em comum): com o que ELA quis lembrar, uma palavra rara basta; só com a fala dele, duas. Até 28/12 19:30 o peso era 3 / em quantos
+# momentos a palavra está: um assunto falado sete vezes deixava de ser raro, e quanto mais se falava dele menos ele vinha (a caixa do teste: nada veio, e ela pediu ajuda)
 
 
 def foi_dito(lembrar, frase='', n=3):
     """O QUE FOI DITO, DO HISTÓRICO DA CONVERSA (28/12): a conversa inteira está guardada, palavra por palavra (memoria/conversa.py), e a mesa dela é pequena. Daqui vêm os MOMENTOS que batem com o que ela quis lembrar
     (a linha "lembrar" da vontade) e com a fala dele de agora, COMO FORAM DITOS: a fala dele e, junto, o que ela respondeu — uma ordem antiga sem a resposta parece ordem aberta (18:26) → [uma frase por momento], o que
     mais bate primeiro. Não depende da ficha (a instrução foi guardada numa, o pedido de reler apontado a outra: 18:37) nem de ela ter escrito do que lembrar (escreveu "nada" em três de três: 18:48–18:58)."""
-    import collections, calendar, time
+    import collections, calendar, time, math
     from intelecto.porta import palavras
     wl, wf = palavras(lembrar or ''), palavras(frase or '')
     if not (wl or wf): return []
@@ -536,12 +537,13 @@ def foi_dito(lembrar, frase='', n=3):
         for x in conversa._todas(r):
             if (x.get('texto') or '').strip(): M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
     L = list({v[0]: (k, v) for k, v in M.items() if v[0] != agora}.values()); P = [palavras(' '.join(v)) for _, v in L]; conta = collections.Counter(k for p in P for k in p)   # a mesma fala em dois cadernos é um momento só
-    nota = lambda w, p: sum(v for v in (min(1., 3. / conta[k]) for k in w & p) if v >= RARA)   # palavra de toda hora não conta: muitas juntas somavam como uma rara (19:03)
+    lg = math.log(max(2, len(L))); nota = lambda w, p: sum(v for v in (math.log(len(L) / conta[k]) / lg for k in w & p) if v >= RARA)   # palavra de toda hora não conta: muitas juntas somavam como uma rara (19:03)
     # A MESMA PERGUNTA FEITA ANTES NÃO É A FONTE (19:03: "para quem eu ligo na sexta?" trouxe a instrução E os pedidos de reler de antes, com o "não tenho" que ela tinha respondido, e ela repetiu o "não tenho"): o momento cuja fala
     # dele está quase toda dentro da fala de agora fica de fora; e só vem o que bate perto do que mais bate
     igual = lambda i: bool(wf) and len(palavras(L[i][1][0]) & wf) >= MESMA * max(1, len(palavras(L[i][1][0])))
-    N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if (nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA) and not igual(i)), reverse=True)[:n]
-    N = sorted((x for x in N if x[0] >= PERTO * N[0][0]), key=lambda x: str(L[x[2]][0][1]))   # A FONTE VEM ANTES DAS PERGUNTAS SOBRE ELA (19:21: a pergunta de antes, com o "não tenho" que ela respondeu, batia mais que a instrução, e ela foi atrás do "não tenho"): do que bate perto, o mais antigo primeiro
+    N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if (nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA) and not igual(i)), reverse=True)
+    if not N: return []
+    N = sorted((x for x in N if x[0] >= PERTO * N[0][0]), key=lambda x: str(L[x[2]][0][1]))[:n]   # A FONTE VEM ANTES DAS PERGUNTAS SOBRE ELA (19:21: a pergunta de antes, com o "não tenho" que ela respondeu, batia mais que a instrução, e ela foi atrás do "não tenho"): do que bate perto, o mais antigo primeiro
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
