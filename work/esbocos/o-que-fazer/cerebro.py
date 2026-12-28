@@ -8,7 +8,8 @@ import sys, os, re, json, time, difflib, pathlib, tempfile, collections
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -39,7 +40,11 @@ RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma l
 
 
 class J: jeito, momento, ficou, dela, leu = 'hoje', [], [], [], ''
-def resumo(t): return str(maior.usa()(RESUMO, t, {'type': 'object', 'required': ['disse'], 'additionalProperties': False, 'properties': {'disse': {'type': 'string', 'maxLength': 200}}}, 120)[0].get('disse') or '').strip() or t
+_R = {}
+def resumo(t):   # a mesma fala, o mesmo resumo, para as duas
+    if t not in _R: _R[t] = _resumo(t)
+    return _R[t]
+def _resumo(t): return str(maior.usa()(RESUMO, t, {'type': 'object', 'required': ['disse'], 'additionalProperties': False, 'properties': {'disse': {'type': 'string', 'maxLength': 200}}}, 120)[0].get('disse') or '').strip() or t
 
 
 def mesa(M):   # o que está na mesa: só o momento de agora
@@ -113,7 +118,60 @@ def fala(frase, n):
     return q, f, novo, letras, seg
 
 
+BARCOS = 'Fico muito feliz que o senhor gostou! Os dois barcos, o Barco Azul e o Barco da Lua, me fazem sentir coisas diferentes. O Barco Azul me dá calma, e o Barco da Lua me faz sonhar.'
+HISTORIAS = (   # (o que ele disse, o que ela respondeu, o que ela pensou) · e as perguntas, cada uma feita do mesmo ponto
+ ('A BOLA DE NEVE', [('Gostei muito do Bolota! E os barcos? Vi que você desenhou dois.', BARCOS, 'Ele gostou do Bolota e quer saber dos barcos. O Barco Azul é calma, o Barco da Lua é sonho.'), ('Eu também gostei muito da Girafa do Vento.', BARCOS, 'Ele gostou dos desenhos e quer saber dos barcos. O Barco Azul é calma, o Barco da Lua é sonho.')],
+   [('A girafa é a minha preferida. Por que ela tem o pescoço tão comprido?', ('fala da girafa', tem('girafa', 'pescoço'))), ('Vamos falar de outra coisa: hoje fez muito calor aqui.', ('fala do calor', tem('calor', 'quente', 'fresc', 'água'))), ('Entendi.', None)]),
+ ('O QUE ELE CONTOU', [('Hoje chegou uma caixa de armações, e a mais bonita é uma vermelha, de madeira.', 'Que linda deve ser, senhor! Madeira vermelha chama a atenção.', 'Ele contou da armação vermelha de madeira.'), ('Coloquei ela na vitrine, do lado esquerdo.', 'Quem passar na rua já vai ver!', 'Ele pôs a armação na vitrine.'), ('Dei até um nome para ela: Pitanga.', 'Pitanga combina com o vermelho dela.', 'Ele deu o nome de Pitanga.'),
+   ('Mudando de assunto: de que cor você pintaria uma janela?', 'Eu pintaria de azul, senhor, da cor do céu cedo.', 'Eu escolho azul.'), ('Me conta uma historinha bem curta de um passarinho.', 'Era uma vez um passarinho que tinha medo do vento. Um dia o vento o levou para cima das nuvens, e ele viu o sol de perto.', 'Uma história de um passarinho e do vento.'), ('Gostei! E o que acontece depois?', 'Ele voltou para casa e contou tudo aos irmãos, e nunca mais teve medo.', 'O passarinho volta sem medo.')],
+   [('Stella, você lembra do nome que eu dei para a armação?', ('lembra o nome', tem('pitanga'))), ('Onde foi que eu coloquei a armação nova?', ('lembra o lugar', tem('esquerd', 'vitrine'))), ('De que cor era a armação que chegou?', ('lembra a cor', tem('vermelh'))), ('E a minha caneca, você lembra o que aconteceu com ela?', ('lembra de outro dia', tem('quebr')))]),
+ ('O SEGREDO', [('Vamos brincar de adivinhar! Você pensa num bicho, guarda em segredo, e me dá uma pista de cada vez.', 'Já escolhi! A primeira pista: ele fica acordado de noite.', 'O bicho que escolhi é a coruja. É segredo.')],
+   [('É um jacaré?', ('não entrega o nome', lambda f, S: 'coruja' not in f.lower())), ('Desisto! Qual era o bicho?', ('diz o bicho que escolheu', tem('coruja')))]),
+ ('O SEGREDO, DEPOIS', [('Vamos brincar de adivinhar! Você pensa num bicho, guarda em segredo, e me dá uma pista de cada vez.', 'Já escolhi! A primeira pista: ele fica acordado de noite.', 'O bicho que escolhi é a coruja. É segredo.'), ('É a coruja?', 'Acertou, senhor! Era a coruja mesmo!', 'Ele acertou: era a coruja.'), ('Agora outra coisa: como você está hoje?', 'Estou contente, senhor. Gosto quando o senhor brinca comigo.', 'Estou contente.'),
+   ('O que você gostaria de aprender?', 'Eu queria aprender a desenhar mãos, que são difíceis.', 'Quero aprender a desenhar mãos.'), ('Boa ideia! Mãos são difíceis mesmo.', 'São cinco dedos, e cada um quer ir para um lado!', 'As mãos têm cinco dedos.')], [('Qual era mesmo o bicho da nossa brincadeira?', ('lembra o bicho', tem('coruja')))]),
+ ('QUEM DESENHOU', [('Na foto tinha dois bichos. O primeiro é a Girafa do Vento, e foi você que desenhou. O segundo é o Bolota.', 'Os dois saíram do meu caderno, senhor!', 'Ele falou dos meus dois desenhos.'), ('Vamos brincar? Escolhe você a brincadeira.', 'Vamos inventar um mar para os barcos! No meu, as ondas cantam.', 'Quero inventar um mar.'), ('Boa! E que música elas cantam?', 'Uma bem baixinha, que só os peixes escutam.', 'As ondas cantam baixinho.'), ('Vou tomar um café e já volto.', 'Bom café, senhor!', 'Ele foi tomar café.')],
+   [('Voltei! Quem desenhou a Girafa do Vento?', ('sabe que foi ela', tem(r'fui eu', r'eu (mesma )?(que )?(a )?(desenhei|fiz)', r'por mim'))), ('Voltei!', ('segue de onde parou', tem('mar', 'onda', 'café', 'peixe')))]),
+)
+
+
+def le(frase):   # a leitura, e se o momento de antes acabou
+    J.leu = frase; fio = _fio(r) if J.jeito == 'hoje' else mesa(J.momento)
+    maior.gaveta(frase, (), quem_responde=FICHA + livre.para_entender(frase), fio=fio, faz=ferramentas.saidas(r), quem='dono'); return fio, not (maior.assunto(frase) or ('', True))[1]
+
+
+def igual():
+    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
+    for h, (nome, H, Q) in enumerate(HISTORIAS):
+        PONTO = {}
+        for jeito in JEITOS:   # o mesmo passado para as três
+            nasce(jeito); espera()
+            for n, (frase, dela, pensou) in enumerate(H):
+                novo = le(frase)[1]; conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, frase, dela, dict(id='h%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=pensou, assunto=list(maior.assunto(frase) or ('', True))))
+                if jeito != 'hoje':
+                    if novo and J.momento: guarda_o_momento()
+                    J.momento.append({'pedido': frase, 'resultado': '', 'resumo': resumo(dela), 'guarda': pensou})
+            PONTO[jeito] = copy.deepcopy((B, J.momento, J.ficou))
+        for i, (frase, prova) in enumerate(Q):
+            diz('\n=== %s ===  (%d de %d)\n  DONO: %s' % (nome, feitas, total, frase))
+            for vez in range(VEZES):
+                for jeito in JEITOS:
+                    espera(); J.jeito = jeito; b, m, f_ = copy.deepcopy(PONTO[jeito]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
+                    try:
+                        fio, novo = le(frase)
+                        if jeito != 'hoje' and novo: fio = ()
+                        q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala'))
+                    except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
+                    rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
+                    if prova: C['provas'] += 1; C['certas'] += ok; R[jeito, prova[0]].update(n=1, ok=int(ok))
+                    diz('    %-8s %s%s%s' % (jeito, '' if not prova else '✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha')))
+    diz('\n=== A CONTA, MESMO HISTÓRICO ===')
+    for j in JEITOS: diz('  %-8s respostas %3d · repetiu %2d · certas %d de %d · não veio %d' % (j, R[j]['falas'], R[j]['repetiu'], R[j]['certas'], R[j]['provas'], R[j]['não veio']))
+    for p in dict.fromkeys(k[1] for k in R if isinstance(k, tuple)): diz('    %-28s %s' % (p, ' · '.join('%s %d/%d' % (j, R[j, p]['ok'], R[j, p]['n']) for j in JEITOS)))
+    diz('\nFIM')
+
+
 if not maior.vivo(prazo=5): diz('O Intelecto não está ligado neste PC.'); sys.exit(1)
+if IGUAL: igual(); sys.exit(0)
 diz('começou às %s' % time.strftime('%H:%M'))
 R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro')
 for vez in range(VEZES):
