@@ -290,7 +290,7 @@ SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pesso
 def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes=''):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
     pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
-    dela (livre.lembra); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
+    dela (livre._busca: as aulas; o que ela viveu chega pela ficha apontada ao ouvir); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
     frases dela, e ela as repetia → {'penso': o que tinha em mente ao lado do que aconteceu, e o que acha disso (27/12: conversando ela pulava daqui para o querer), 'gostei': do que gostou, ou não, no que viveu (só no tempo livre), 'importa', 'quero', 'porque', 'lembrar', 'lembrou': [o que veio], 'escolha'} — e 'aula', qual das `aulas` ela abre. conversa = alguém falou com ela (a_conversa): ela 'desenvolve' o que quer (qual, e como começa), escreve a 'fala', e diz o que a
     fala 'promete', e aponta em 'lembro' as lembranças que estão atrás do que diz (conta() = quantas têm número; LEMBRADO: as outras) — lembrar, e não imaginar (dono 26/12 21:58–22:02). aprendi = o que já sabe fazer e serve aqui (aprendi).
     ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
@@ -403,7 +403,7 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=
     def ve(t):
         m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
         if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
-    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 360, forcas={'mais_proxima': r'\d'}, ve=ve if ouve else None)
+    f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 360 + sum(E // 2 for _, E, *_ in anota if isinstance(E, int)), forcas={'mais_proxima': r'\d'}, ve=ve if ouve else None)
     f = _fonte().conclui(f, pensada); lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
     return f, seg
 
@@ -429,7 +429,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     u['leu'] = f
     if mesa: u['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
-    u['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
+    i_, c_ = (' '.join(str(f.get(k) or '').split()) for k in ('interpretacao', 'contou')); u['entendido'] = '%s (o que ele quis: %s)' % (c_, i_) if c_ and i_ else c_ or i_   # com o que foi CONTADO na frente (28/12: só a intenção seguia, e a bicicleta virava "um hobby")   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu")
     u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
     u['mandou'] = None if not faz or pediu and acao == 'olhar' else pediu and acao in _fonte().ACAO

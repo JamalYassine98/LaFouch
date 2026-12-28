@@ -220,33 +220,18 @@ def vivi(CX=None):
 VIVIDAS = 25   # quantas provas de hoje cabem na lembrança dela, as mais novas
 
 
-def lembra(o_que, CX=None):
-    """ELA VAI À MEMÓRIA DELA buscar isto, num lugar só (dono 27/12 03:50: a memória, a vontade e o intelecto "é o CÉREBRO DELA"; o desenho: o circuito, COMO FICARIA): as conversas, o diário inteiro e as aulas, pelo sentido →
-    [o que aconteceu, uma frase por lembrança]. Quem chama: a vontade, com o que ELA quis (_busca), conversando e sozinha; e o intelecto, para entender o que ele disse (para_entender)"""
-    import bibliotecaria; F = [t for _, t in ficou(paginas(CX))]
-    return bibliotecaria.lembrancas(casa.STELLA, o_que) + [F[i] for i in bibliotecaria.perto(F, o_que, 3)] + bibliotecaria.estudou(o_que)
-
-
 _QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto presta atenção nisto quando ele fala
 
 
 def _busca(q):
-    """a vontade vai à memória, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela"""
+    """a vontade vai às AULAS, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela. O que ela viveu não vem daqui: vem pela ficha que o Intelecto apontou ao ouvir (bibliotecaria.apontada; até 28/12 vinha pela nota: livre.lembra)"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    return lembra(t) if t and t.lower() != 'nada' else []
+    import bibliotecaria; return bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
 
 
-_ENTENDER = {}   # {a frase: o que ela tinha na cabeça ao ouvi-la}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
-
-
-def para_entender(frase):
-    """O INTELECTO É DELA: ao ouvir, já vem o que ela queria e o que ela se lembra disto → o texto para a leitura da frase (aprende._do_intelecto), ou ''. Sem isto ela ouviu "é um gato ou um coelho?" e não soube que era o desenho dela (27/12)"""
-    if frase not in _ENTENDER:
-        try: L = lembra(frase)
-        except Exception: L = []
-        _ENTENDER[frase] = ''.join('\n\n### %s\n%s' % x for x in (('O que a Stella queria até agora', _QUER.get('quero')), ('O que a Stella se lembra disto (para entender do que ele fala)', '\n'.join('- ' + x[:300] for x in L))) if x[1])
-        while len(_ENTENDER) > 12: _ENTENDER.pop(next(iter(_ENTENDER)))
-    return _ENTENDER[frase]
+def para_entender():
+    """O INTELECTO É DELA: ao ouvir, já vem o que ela queria → o texto para a leitura da frase (aprende._do_intelecto), ou ''. O que ela viveu chega pelo catálogo das fichas (bibliotecaria.ouve_dela)"""
+    return '\n\n### O que a Stella queria até agora\n%s' % _QUER['quero'] if _QUER.get('quero') else ''
 
 
 def _duvida(P):
@@ -485,7 +470,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    V = '\n'.join(map(poe, vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q)]; quis = None   # o que ela for buscar também ganha número
+    import bibliotecaria; V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q)]; quis = None   # o que ela for buscar também ganha número
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta

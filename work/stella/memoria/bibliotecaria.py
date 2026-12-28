@@ -397,7 +397,7 @@ def fio(robo, frase=None, aula=None, citou=None):
         fez = aula and aula.get('pergunta') and aula.get('na_pagina') and (('robô', aula['pergunta']),) or ()
         if aula and aula.get('pergunta'): plano = (('a aula de hoje', '%s, "%s"' % (aula['trecho'], aula['titulo']) + ('' if fez else '. A pergunta que a %s faz a ele: "%s"%s' % (robo.capitalize(), aula['pergunta'], ' (ele já respondeu)' if aula.get('respondida') else ''))),)
         sys.path.insert(0, casa.memoria()); import conversa
-        L, FEZ, PENSOU = [], {}, {}; cit, alvo = CITOU.get(citou or frase), None
+        L, FEZ, PENSOU, ENTENDEU = [], {}, {}, {}; cit, alvo = CITOU.get(citou or frase), None
         for r in _cadernos(robo):   # só quem já conversou tem caderno
             C = conversa._todas(r)[-4 * FIO:]
             quem_ = {(x.get('em'), x.get('lugar')): (x.get('caso') or {}).get('quem') for x in C if x.get('de') == r}   # quem a pessoa era: o caso da resposta, do mesmo momento
@@ -409,10 +409,11 @@ def fio(robo, frase=None, aula=None, citou=None):
                                                              ' '.join(x['texto'].split())[:casa.BALAO]))
                 k = x.get('caso') or {}   # O QUE ELA FEZ VEM COM O QUE ELA DISSE (dono 27/12 03:13): só as palavras vinham; ela disse "coelho", tinha desenhado um gato, e não havia como ver o engano
                 if x.get('de') == r and k.get('degrau') == 'Vontade' and k.get('resultado'): FEZ[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô fez' if r == robo else 'o que %s fez' % r.capitalize(), k['resultado'])
+                if x.get('de') == r == robo == casa.STELLA and k.get('entendeu'): ENTENDEU[str(x.get('em'))] = ('o que o robô entendeu disto', k['entendeu'])   # O ENTENDIDO VOLTA COM A FALA DELE (28/12): ela tinha a frase crua, leu "consertei" e não ligou a "troquei a corrente"
                 if x.get('de') == r == robo and k.get('pensou'): PENSOU[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô pensou, e só ele sabe', k['pensou'])   # O QUE ELA PENSOU VOLTA PARA ELA (27/12): só a fala vinha; ela lembrava das dicas, e não da fruta que tinha escolhido
         T_, soma = [], 0
         for em_, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
-            f_, p_ = (q not in ('dono', 'cliente') and D.get((em_, tx)) for D in (FEZ, PENSOU)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_) + [p_] * bool(p_)   # de trás para a frente: o feito fica antes da fala que o conta
+            f_, p_ = (q not in ('dono', 'cliente') and D.get((em_, tx)) for D in (FEZ, PENSOU)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); e_ = q == 'dono' and ENTENDEU.get(em_); T_ += [e_] * bool(e_) + [(q, tx)] + [f_] * bool(f_) + [p_] * bool(p_)   # de trás para a frente: o feito fica antes da fala que o conta
         if alvo:
             r, a_ = alvo; t_ = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', a_['texto']).split())[:600]; k = (a_.get('caso') or {}).get('resultado')
             T_.insert(0, ('robô' if r == robo and r in casa.SO_DO_DONO else '%s, na fala que o dono apontou agora: é a ela que ele responde' % ('robô' if r == robo else r.capitalize()), t_ + (' [%s]' % k if k else '')))
@@ -435,14 +436,52 @@ def perto(T, frase, n, corte=.5):
     return E
 
 
-def lembrancas(robo, frase, n=2):
-    """AS CONVERSAS DE OUTRAS HORAS (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que isto faz lembrar → [uma frase por lembrança], a mais perto primeiro. Vem o que
-    ACONTECEU: o que ele disse, o que se fez, e só o começo do que o robô respondeu. Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa)."""
-    import conversa
-    limpo = lambda t, k: ' '.join(str(t or '').split())[:k]
-    C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente'][:-FIO // 2]
-    return ['em %s/%s o senhor disse "%s", e eu %s' % (c['em'][8:10], c['em'][5:7], limpo(c['pedido'], 300), limpo(c['resultado'], 200) if c.get('resultado') else 'respondi: "%s"' % limpo(c['resposta'], 160))
-            for c in (C[i] for i in perto(['%s. %s' % (limpo(c['pedido'], 400), limpo(c['resposta'], 400)) for c in C], frase, n))]
+# AS FICHAS DO QUE ELA VIVEU (dono 28/12 04:45–04:48: a ficha não é a resposta pronta, é o CONHECIMENTO do assunto, e o contexto da conversa · "quem escolhe a ficha é o intelecto" · "QUEM ORGANIZA as fichas na biblioteca,
+# é a bibliotecária e ela leva até a mesa dele"). O que o dono conta à Stella fica na ficha do assunto, na mesma memória das outras fichas (aprende.fichas: de = VIVEU, oficio = a Stella): ao ouvir, o Intelecto anota o que foi
+# contado e aponta, no CATÁLOGO (só os nomes), de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Ninguém mede parecença: quem sabe que duas falas são do mesmo assunto é quem entende.
+# Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
+VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
+CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
+_APONTADA = {}   # {a fala: a ficha que ele apontou, inteira, como estava ANTES desta fala}, as 12 últimas: a mesma fala é lida mais de uma vez, e só se guarda uma
+
+
+def catalogo():
+    """os nomes das fichas do que ela viveu, a mexida por último primeiro"""
+    sys.path.insert(0, casa.memoria()); import aprende
+    return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU), key=lambda a: str(a.get('em')), reverse=True)][:CATALOGO]
+
+
+def ouve_dela():
+    """O QUE O INTELECTO ANOTA A MAIS QUANDO A STELLA OUVE (intelecto.gaveta: anota), logo depois de interpretar: o que foi contado, de fora ("o senhor trocou": lido com "eu", ela repetia "eu troquei"), e a ficha do assunto"""
+    C = catalogo()
+    return (('contou', 300, 'os FATOS desta fala, dizendo QUEM fez: quem, o quê, com quem, quando, os nomes e os números. Escreva de fora, nunca com "eu": o dono é "o senhor" (ele diz "troquei": escreva "o senhor trocou"); a Stella é "a Stella". '
+                            'Não troque a coisa pela categoria dela: "o senhor trocou a corrente da bicicleta do sobrinho dele, de manhã", e nunca "comenta sobre um hobby". A pessoa só perguntou, sem contar nada: escreva o que ela perguntou '
+                            '("o senhor perguntou qual cor a Stella acha mais calma"), e isso não é fato de ficha nenhuma.', 'interpretacao'),
+            ('ficha', (*C, NOVA, NENHUMA), 'o nome, tirado do CATÁLOGO DA MEMÓRIA DELA, da ficha que é do mesmo assunto desta fala: a mesma coisa, a mesma pessoa ou o mesmo acontecimento, ainda que dito com outras palavras (perguntar "o que foi que eu '
+                                           'consertei?" é da ficha da coisa consertada). "%s": a fala conta algo de um assunto que ainda não tem ficha. "%s": a fala não conta nem pergunta nada que se guarde (um cumprimento, um obrigado).\n'
+                                           'O CATÁLOGO DA MEMÓRIA DELA (o nome de cada ficha):\n%s' % (NOVA, NENHUMA, '\n'.join('- ' + n for n in C) or '(ainda não há nenhuma ficha)'), 'interpretacao'),
+            ('nome_da_ficha', 40, 'só quando "ficha" é "%s": o nome curto da coisa em si ("bicicleta do sobrinho"), e nunca a categoria ("hobby"). Fora disso, deixe vazio.' % NOVA, 'interpretacao'))
+
+
+def guarda_contado(frase, anotou):
+    """A BIBLIOTECÁRIA GUARDA O QUE ELE CONTOU NA FICHA DO ASSUNTO (junta na que já existe, ou abre uma), uma vez por fala, e separa a ficha como estava antes para quem pensa (apontada). anotou = intelecto.anotou(frase)"""
+    if frase in _APONTADA or not (anotou or {}).get('ficha'): return
+    import time; sys.path.insert(0, casa.memoria()); import aprende
+    limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; qual, contou, C = str(anotou['ficha']), limpo(anotou.get('contou'), 300), {aprende._chave(n) for n in catalogo()}
+    nome = qual if aprende._chave(qual) in C else limpo(anotou.get('nome_da_ficha'), 40).strip(' ."').lower() if qual == NOVA else ''; k, antes = aprende._chave(nome), []
+    def poe(F):
+        f = next((a for a in F if a.get('de') == VIVEU and aprende._chave(a['assunto']) == k), None); antes[:] = list((f or {}).get('contou') or [])
+        if not contou or contou in antes[-1:]: return None
+        if not f: f = aprende._nasce(F, nome, casa.STELLA); f['de'] = VIVEU
+        f['contou'] = (antes + [contou])[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F
+    if k: aprende._muda_fichas(poe)
+    _APONTADA[frase] = 'a ficha "%s", com o que o senhor já me contou disto:\n%s' % (nome, '\n'.join('- ' + x for x in antes)) if antes else ''
+    while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
+
+
+def apontada(frase):
+    """a ficha que esta fala chamou, inteira, ou '' (nenhuma, ou a ficha nasceu agora)"""
+    return _APONTADA.get(frase) or ''
 
 
 ESTUDADA = 0.5   # medido em 45 falas (26/12): cumprimento, carinho e conversa ficam abaixo; a pergunta de uma matéria, o cliente e o sentimento, acima
