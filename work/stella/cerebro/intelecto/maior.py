@@ -322,8 +322,8 @@ def aprendi(frase, pode, lembra=(), receita=''):
     receita = a ferramenta com que ela já aprendeu a resolver esta situação (a aula aprovada: resolve.passos). pode = o que ela pode agora: a ferramenta que já usou não volta. Conversa não traz ferramenta nenhuma: só as lembranças. Não ter ferramenta não é não poder (26/12: queria escrever a mensagem de Natal, e lhe chegava que quem escreve é outro)."""
     f = _desta(frase).get('leu') or {}; n = str(f.get('o_que_fazer') or ''); D = []
     if receita in pode: D.append('já aprendi a fazer isto: com "%s".' % receita)
-    elif n in pode: D.append('ele %s: %s. Das minhas ferramentas, a que serve para isso é "%s".' % (f.get('ele'), f.get('acao'), n))
-    elif n == _fonte().OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Nenhuma das minhas ferramentas é para isso. O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
+    elif n in pode: D.append('ele %s: %s. Ao ouvir, a ferramenta que me pareceu servir foi "%s" (é uma primeira impressão: quem escolhe sou eu, olhando a lista).' % (f.get('ele'), f.get('acao'), n))   # A LEITURA É UMA DICA, E NÃO UMA CERTEZA (28/12: em 6 leituras, 2 apontaram errado; dita como certeza, ela a seguiu contra o que queria)
+    elif n == _fonte().OUTRA and f.get('ele') != 'comentou': D.append('ele %s: %s. Ao ouvir, nenhuma ferramenta me pareceu servir (é uma primeira impressão: a lista do que eu posso está logo abaixo, e se uma delas serve, é ela). O que se faz com as minhas próprias palavras, ou já está em mim, eu mesma faço, inteiro, na minha fala; o que não está ao meu alcance, eu peço ajuda.' % (f.get('ele'), f.get('acao')))
     return '\n'.join('- ' + x for x in D + ['eu lembro: ' + x for x in lembra])
 
 
