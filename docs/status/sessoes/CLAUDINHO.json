@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "rascunho da aula tirar a raiz e medida antes e depois na segunda cadeira",
- "arquivos": [
-  "work/esbocos/o-que-fazer/aula-raiz.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798484814.7480772,
+   "r": "rascunho da aula tirar a raiz + medida antes e depois na segunda cadeira (dc964ec0f, so arquivos de medida em work/esbocos; a Stella nao mudou): a raiz melhorou nos 3 assuntos; os fatos da Farmafit sairam errados"
+  },
   {
    "t": 1798484219.3932533,
    "r": "medida da segunda cadeira do Intelecto fora da placa (ca7d09a74, so o script de medida; a Stella nao mudou): pronta em 5 s, arrumar 12 a 26 s, ~9 pedacos/s; usou ~750 MiB da placa enquanto ligada; a qualidade da raiz ainda nao serve"
@@ -40,10 +42,6 @@
   {
    "t": 1798443108.024902,
    "r": "fichas colhidas guardadas em D:/LaFouch/Stella/fichas-guardadas/2026-12-28 e tiradas da memoria (PC e nuvem) por ordem do dono: fichas 14378->8, frases 135488->49; volta com guarda_fichas.py volta <pasta>; nao testado em conversa"
-  },
-  {
-   "t": 1798442316.5719645,
-   "r": "2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella"
   }
  ],
  "bateria": {
