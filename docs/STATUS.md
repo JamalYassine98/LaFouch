@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | rascunho da aula tirar a raiz e medida antes e depois na segunda cadeira | work/esbocos/o-que-fazer/aula-raiz.json |
 
 ## Fila
 
