@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-ficha.txt' if 'ficha' in sys.argv else 'cerebro-cinco-ouve.txt' if 'ouve' in sys.argv else 'cerebro-cinco-liga.txt' if 'liga' in sys.argv else 'cerebro-cinco-regua.txt' if 'regua' in sys.argv else 'cerebro-cinco-raiz.txt' if 'raiz' in sys.argv else 'cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-proposito.txt' if 'proposito' in sys.argv else 'cerebro-cinco-ficha.txt' if 'ficha' in sys.argv else 'cerebro-cinco-ouve.txt' if 'ouve' in sys.argv else 'cerebro-cinco-liga.txt' if 'liga' in sys.argv else 'cerebro-cinco-regua.txt' if 'regua' in sys.argv else 'cerebro-cinco-raiz.txt' if 'raiz' in sys.argv else 'cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -412,7 +412,7 @@ def cinco():
     def manda(robo, recado, id_=None, CX=None): em = agora(); conversa.lembra(robo, 'sala', em, None, recado); return em   # o que ela manda sozinha entra na conversa, como no chat
     pt = types.ModuleType('ponte_stella'); pt.chama = manda; sys.modules['ponte_stella'] = pt; livre.chama = _chama_dela
     J.raiz = 'raiz' in sys.argv; J.junto = 'ela' if J.raiz or 'ela' in sys.argv else 'junto' in sys.argv; maior._entende = junto_ if J.junto else _entende_
-    J.ficha = 'ficha' in sys.argv; J.ouve = 'ouve' in sys.argv or J.ficha; J.contou = {}; J.fichas = {}; J.lida = {}
+    J.proposito = 'proposito' in sys.argv; J.ficha = 'ficha' in sys.argv or J.proposito; J.ouve = 'ouve' in sys.argv or J.ficha; J.contou = {}; J.fichas = {}; J.lida = {}
     if J.ouve:   # O OUVIR SEM FICHA (28/12): o que fica da fala é o que ele CONTOU, com os fatos, e ao lado o que ele quis; é isso que vai ao fio, à lista e a quem pensa
         global _entendeu; _so = _entendeu
         def _entendeu(frase): e = _so(frase); c = J.contou.get(frase); return '%s (o que ele quis: %s)' % (c, e) if c and e else c or e
@@ -438,12 +438,24 @@ def cinco():
             if J.raiz or 'liga' in sys.argv or J.ouve: diz('      a memória trouxe: %s\n      ela apontou: %s' % (' | '.join('[%d] %s' % (i + 1, x[:70]) for i, x in enumerate(J.trouxe)) or 'nada', ' | '.join(x[:200] for x in J.lembrou) or 'nenhuma'))
             if n == 4: diz('      (a primeira fala ainda estava na frente dela: %s)' % ('sim' if 'corrente da bicicleta' in frente else 'não'))
             diz('    STELLA: %s%s%s   (%.0f s)' % ('✓ ' if ok else '✗ ', '↻ ' if rep else '', f or '(%s)' % q.get('escolha'), seg))
+            if J.proposito:   # QUERER COM PROPÓSITO (28/12 05:08): na conversa, uma boca só (o que ela quer vai na resposta, ou fica guardado). Ela fica livre quando a conversa PARA, e o motivo chega junto: o que ele contou, e o que ela ficou querendo
+                if n < 4: continue
+                contou_ = '\n'.join('- %s: %s' % (k_, ' '.join(v_)) for k_, v_ in J.fichas.items()) or '- nada que eu tenha guardado'
+                motivo = 'A conversa com o senhor parou: ele não está mais falando comigo, e o que ele perguntou eu já respondi. Nada dele espera resposta minha.\n\nO que ele me contou nesta conversa (as fichas):\n%s%s\n\nAgora o tempo é meu.' % (contou_, '\n\nO que eu fiquei querendo: %s' % livre._QUER['quero'] if livre._QUER.get('quero') else '')
+                a_, d_ = livre.aconteceu, livre._diz; livre.aconteceu = lambda CX: ['a conversa parou %d' % vez, time.strftime('%Y-%m-%d')]; livre._diz = lambda CX, m, antes, P: motivo; J.lembrou = []
+                try:
+                    LIVRE.update(n=0, on=True); n0 = len(livre.paginas(FALSA)); t1 = time.time(); fim = livre.vive(CX=FALSA, log=lambda *a: None); N = livre.paginas(FALSA)[n0:]; F_ = [x for x in N if x.get('recado') and x.get('chamou')]; R['parou'] += 1; R['falou'] += bool(F_)
+                    diz('  A CONVERSA PAROU, E ELA FICOU LIVRE (%.0f s): %s' % (time.time() - t1, fim) + ''.join('\n      quis %s: "%s" (%s)%s' % (x.get('escolha'), um(x.get('quero'), 200), um(x.get('porque'), 160), '\n    STELLA, AO SENHOR: %s' % x['recado'] if x in F_ else '\n      escreveu: %s' % um(x.get('tinta'), 200) if x.get('tinta') else '') for x in N))
+                except Exception as x: diz('  a conversa parou, e o tempo livre não rodou: %s: %s' % (type(x).__name__, str(x)[:200]))
+                finally: LIVRE['on'] = False; livre.aconteceu, livre._diz = a_, d_
+                continue
             try:
                 LIVRE.update(n=0, on=True); n0 = len(livre.paginas(FALSA)); t1 = time.time(); fim = livre.vive(CX=FALSA, log=lambda *a: None, conversa=(_entendeu(frase), f)); N = [x for x in livre.paginas(FALSA)[n0:] if x.get('recado') and x.get('chamou')]
                 R['livre'] += 1; R['dupla'] += bool(N); J.dela += [x['recado'] for x in N]; diz('      depois, livre (%.0f s): %s' % (time.time() - t1, fim) + ''.join('\n    STELLA, DE NOVO, SOZINHA (%s): %s' % (x['escolha'], x['recado']) for x in N))
             except Exception as x: diz('      o tempo livre não rodou: %s: %s' % (type(x).__name__, str(x)[:200]))
             finally: LIVRE['on'] = False
     diz('\n=== A CONTA ===\n  respostas %d · certas %d · repetiu %d · não veio %d · %.0f s por resposta (ouvir e responder) · falou de novo, sozinha, depois de %d de %d respostas' % (R['falas'], R['certas'], R['repetiu'], R['não veio'], R['s'] / max(1, R['falas']), R['dupla'], R['livre']))
+    if J.proposito: diz('  com propósito: a conversa parou %d vezes, e ela falou ao senhor em %d' % (R['parou'], R['falou']))
     for _, (nome, _) in CINCO: diz('    %-26s %d de %d' % (nome, T_[nome], VEZES))
     diz('\nFIM')
 
