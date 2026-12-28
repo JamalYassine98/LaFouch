@@ -491,9 +491,9 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
-        if e not in ('falar', 'pedir ajuda') and fala:   # falou e foi fazer: a fala fica. A de quem ainda vai CONSULTAR não: o que ela diria antes de olhar não está conferido (só no registro)
+        if e not in ('falar', 'pedir ajuda') and fala:   # FALOU E FOI FAZER, OU FOI OLHAR: A FALA FICA, e o que vem depois completa (dono 27/12: "uma não apagar a outra e sim COMPLEMENTAR" · 28/12 20:56: "Vou verificar… · Achei, senhor"). Até aqui a de quem ia CONSULTAR era jogada fora, e ele a via escrever, apagar e escrever de novo; o livro ensina a dizer o que vai fazer, sem adiantar a resposta
             log('o que ela disse antes de "%s": "%s"' % (e, fala))
-            if not ferramentas.so_consulta(e, r) and fala not in antes: antes.append(fala)
+            if fala not in antes: antes.append(fala)
         if e == 'falar': fala = '\n\n'.join(antes + [fala] * bool(fala and fala not in antes)); q = dict(q, fala=fala)
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
