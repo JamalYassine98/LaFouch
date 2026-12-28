@@ -428,6 +428,14 @@ ACAO = ('mexer', 'criar', 'entregar')   # as ações que mudam alguma coisa ("qu
 _GANHAS = [None, {}]   # (a marca do caderno das fichas, as ferramentas que ela ganhou): só se lê de novo quando o caderno muda
 
 
+def ganha_de(f):
+    """o NOME da ferramenta que a Stella ganhou com esta ficha (a receita que o dono aprovou e que só lê), ou '': um lugar só para o nome — a lista (ganhas) e a dica de quem responde (vigia._pela_vontade)"""
+    r = f.get('resolve') if isinstance(f, dict) and isinstance(f.get('resolve'), dict) else {}; P = r.get('passos') or []
+    n = re.sub(r'[^a-z0-9]+', '_', str((f or {}).get('situacao') or '').lower()).strip('_') if isinstance(f, dict) else ''
+    ok = n and n not in FERRAMENTAS and r.get('de') == 'dono' and f.get('oficio') in (casa.TODOS, casa.STELLA) and any(p.get('programa') for p in P) and all(p.get('programa') or p.get('ferramenta') for p in P)
+    return n if ok else ''
+
+
 def ganhas():
     """AS FERRAMENTAS QUE A STELLA GANHOU (dono 28/12 20:14–20:24: "não é uma aula, ela tem que aprender automaticamente; o que tenho que ver é se a ferramenta é o que eu quero e dali eu aprovo para ela usar"): a RECEITA que ele
     aprovou e que só LÊ (a ficha da situação: resolve.passos, de 'dono' — ponte_stella.aprova_aula) é uma FERRAMENTA, na mesma lista das da casa (de_quem): aparece no que a leitura pode dizer e no que a Stella pode escolher, com a
@@ -438,9 +446,9 @@ def ganhas():
     if m is None or _GANHAS[0] != m:
         G = {}
         for f in aprende.fichas():
-            r = f.get('resolve') if isinstance(f.get('resolve'), dict) else {}; P = r.get('passos') or []
-            n = re.sub(r'[^a-z0-9]+', '_', str(f.get('situacao') or '').lower()).strip('_')
-            if not n or n in FERRAMENTAS or r.get('de') != 'dono' or f.get('oficio') not in (casa.TODOS, casa.STELLA) or not any(p.get('programa') for p in P) or not all(p.get('programa') or p.get('ferramenta') for p in P): continue
+            n = ganha_de(f)
+            if not n: continue
+            r = f['resolve']; P = r['passos']
             G[n] = (' — '.join(x for x in (str(r.get('faz') or f.get('em_palavras') or f['assunto']).strip(), str(r.get('regra') or '').strip()) if x), (lambda P: lambda busca, robo, quem=None: _maos(busca, robo, quem, P))(P), None)
         _GANHAS[:] = m, G
     return _GANHAS[1]

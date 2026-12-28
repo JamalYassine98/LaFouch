@@ -202,7 +202,8 @@ def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None):
         if quem != 'dono' or not intelecto.entendeu(texto): return None
         f = ap.lida(texto, casa.STELLA, quem=quem)
         if f and f.get('grupo') == bibliotecaria.PERIGO: return None
-        r = (f or {}).get('resolve') or {}; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), r.get('ferramenta') if r.get('passos') else '', log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
+        r = (f or {}).get('resolve') or {}; from fonte import ferramentas; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), ferramentas.ganha_de(f) or (r.get('ferramenta') if r.get('passos') else ''),   # a receita que virou ferramenta DELA tem o nome dela (28/12 20:44: a dica dizia "mãos", e ela, com a pesquisa na lista, pedia ajuda)
+                                log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
         return q and dict(q, entendeu=intelecto.entendeu(texto), lida=f)
     except Exception as e: log('a vontade dela não veio (segue pela reserva): %s' % str(e)[:200]); return None
 
