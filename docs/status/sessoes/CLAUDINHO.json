@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798497775.935176,
+   "r": "a busca no historico da conversa acha o assunto mesmo falado varias vezes (8364ec8b6); 6 de 6 no teste pela mesa"
+  },
+  {
    "t": 1798497023.8198106,
    "r": "o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798447035.806569,
    "r": "fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa"
-  },
-  {
-   "t": 1798446939.560946,
-   "r": "maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa"
   }
  ],
  "bateria": {

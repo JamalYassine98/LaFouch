@@ -337,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 19:42 — CLAUDINHO: a busca no historico da conversa acha o assunto mesmo falado varias vezes (8364ec8b6); 6 de 6 no teste pela mesa
 - 28/12 19:30 — CLAUDINHO: o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa
 - 28/12 16:55 — CLAUDINHO: o livro da Stella ensina que pedir ajuda e subir ao motor, e a opcao leva o nome (871dab631), por ordem do dono; o PC pegou, ponte quente 16:54; o dono testa
 - 28/12 16:19 — CLAUDINHO: aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora
@@ -346,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 07:32 — CLAUDINHO: fala marcada: a que ja esta na frente da Stella nao vai de novo a mesa (f58f8357e), com o sim do dono; o PC pegou, ponte quente 07:32; o dono testa
 - 28/12 06:48 — CLAUDINHO: memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa
 - 28/12 05:37 — CLAUDINHO: fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa
-- 28/12 05:35 — CLAUDINHO: maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa
