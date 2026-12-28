@@ -220,23 +220,17 @@ def _busca(q):
     return lembra(t) if t and t.lower() != 'nada' else []
 
 
-_OUVIU = {}   # {a frase: (o que ela se lembrou ao ouvi-la, o texto para a leitura)}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
-
-
-def ao_ouvir(frase):
-    """A FALA DELE JÁ FAZ LEMBRAR, sem ela decidir procurar → ([uma frase por lembrança], o texto para a leitura). É uma vez só, para o cérebro inteiro: ela ouve com isto (para_entender), e pensa e quer com isto (responde). Até 27/12 20:58 o que vinha servia
-    para entender e se perdia: ela pensava sem nada, concluía que não tinha, e não ia buscar"""
-    if frase not in _OUVIU:
-        try: L = lembra(frase)
-        except Exception: L = []
-        _OUVIU[frase] = L, ''.join('\n\n### %s\n%s' % x for x in (('O que a Stella queria até agora', _QUER.get('quero')), ('O que a Stella se lembra disto (para entender do que ele fala)', '\n'.join('- ' + x[:300] for x in L))) if x[1])
-        while len(_OUVIU) > 12: _OUVIU.pop(next(iter(_OUVIU)))
-    return _OUVIU[frase]
+_ENTENDER = {}   # {a frase: o que ela tinha na cabeça ao ouvi-la}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
 
 
 def para_entender(frase):
     """O INTELECTO É DELA: ao ouvir, já vem o que ela queria e o que ela se lembra disto → o texto para a leitura da frase (aprende._do_intelecto), ou ''. Sem isto ela ouviu "é um gato ou um coelho?" e não soube que era o desenho dela (27/12)"""
-    return ao_ouvir(frase)[1]
+    if frase not in _ENTENDER:
+        try: L = lembra(frase)
+        except Exception: L = []
+        _ENTENDER[frase] = ''.join('\n\n### %s\n%s' % x for x in (('O que a Stella queria até agora', _QUER.get('quero')), ('O que a Stella se lembra disto (para entender do que ele fala)', '\n'.join('- ' + x[:300] for x in L))) if x[1])
+        while len(_ENTENDER) > 12: _ENTENDER.pop(next(iter(_ENTENDER)))
+    return _ENTENDER[frase]
 
 
 def _duvida(P):
@@ -475,7 +469,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    V = '\n'.join(map(poe, vivi(CX))); veio_ = {}; traz = lambda L: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in L]; busca = lambda q: traz(_busca(q)); lembrei = traz(ao_ouvir(frase)[0]); quis = None   # o que ela for buscar também ganha número
+    V = '\n'.join(map(poe, vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q)]; quis = None   # o que ela for buscar também ganha número
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
@@ -484,7 +478,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
-        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, lembrei='\n'.join(lembrei), busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
+        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
@@ -492,7 +486,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         quis = {k: q[k] for k in ('penso', 'quero', 'porque', 'lembrar', 'lembrou') if k in q} if q.get('lembrou') is not None else quis   # o 1º tempo da vontade vale para a resposta inteira
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
-        log('a vontade dela: %s%s — "%s" (%s)%s · ao ouvir, lembrou: %s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', ' · '.join(x[:110] for x in lembrei) or 'nada', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
+        log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
         if e not in ('falar', 'pedir ajuda') and fala:   # falou e foi fazer: a fala fica. A de quem ainda vai CONSULTAR não: o que ela diria antes de olhar não está conferido (só no registro)
             log('o que ela disse antes de "%s": "%s"' % (e, fala))
