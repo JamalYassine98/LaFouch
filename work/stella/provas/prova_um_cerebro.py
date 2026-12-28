@@ -5,7 +5,7 @@ import inspect
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 import livre, aprende, bibliotecaria, vigia
 from intelecto import maior
-FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in inspect.getsource(maior.quer), 'conversando, quem busca é ela': '_busca(q, frase)' in inspect.getsource(livre.responde),
+FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in inspect.getsource(maior.quer), 'conversando, quem busca é ela': '_busca(q)' in inspect.getsource(livre.responde),
         'sozinha, é o mesmo': 'busca=_busca' in inspect.getsource(livre._vive), 'o que ela viveu chega pela ficha que o Intelecto apontou': 'bibliotecaria.apontada(frase)' in inspect.getsource(livre.responde) and 'bibliotecaria.junta(' in inspect.getsource(aprende._do_intelecto) and 'ouve_dela()' in inspect.getsource(aprende._do_intelecto) and 'guarda_momento(' in inspect.getsource(vigia.atende),
         'o intelecto entende com a memória e com o que ela quer': 'para_entender(' in inspect.getsource(aprende._do_intelecto) and '_QUER' in inspect.getsource(livre.para_entender),
         'o que ela guardou para o senhor chega com a fala dele': 'esperam(paginas(CX))' in inspect.getsource(livre.responde) and 'esperar' in livre.PODE,

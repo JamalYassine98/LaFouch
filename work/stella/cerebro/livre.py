@@ -223,11 +223,11 @@ VIVIDAS = 25   # quantas provas de hoje cabem na lembrança dela, as mais novas
 _QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto presta atenção nisto quando ele fala
 
 
-def _busca(q, frase=''):
-    """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (as falas como foram ditas: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada": as aulas não vêm, e o histórico vem só pelo que a fala dele pede (bibliotecaria.DITO_SO_A_FALA).
-    frase = a fala de agora, que não volta. O assunto vivido também chega pela ficha que o Intelecto apontou ao ouvir (bibliotecaria.apontada); até 28/12 daqui só vinham aulas: pediu uma conversa de antes, e não veio nada"""
+def _busca(q):
+    """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (os momentos como foram ditos: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada", e ninguém procura por ela.
+    O que a FALA DELE pede do histórico já chegou antes, ao ouvir (responde: D), com a ficha que o Intelecto apontou (bibliotecaria.apontada); até 28/12 daqui só vinham aulas: pediu uma conversa de antes, e não veio nada"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    t = '' if t.lower() == 'nada' else t; import bibliotecaria; return bibliotecaria.foi_dito(t, frase) + (bibliotecaria.estudou(t) if t else [])   # o histórico vem também pela fala dele; as aulas, só pelo que ela quis lembrar
+    import bibliotecaria; return bibliotecaria.foi_dito(t) + bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
 
 
 def para_entender():
@@ -471,7 +471,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    import bibliotecaria; V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q, frase)]; quis = None   # o que ela for buscar também ganha número
+    import bibliotecaria; D = bibliotecaria.foi_dito('', frase); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q) if x not in D]   # D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas); quis = None   # o que ela for buscar também ganha número
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
