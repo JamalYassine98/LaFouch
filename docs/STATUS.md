@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a memoria da Stella: o Intelecto junta e entrega, a bibliotecaria arruma e leva; a ficha do assunto no lugar das oito falas | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/vigia.py |
 
 ## Fila
 

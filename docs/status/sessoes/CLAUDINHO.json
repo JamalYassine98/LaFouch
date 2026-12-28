@@ -1,7 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a memoria da Stella: o Intelecto junta e entrega, a bibliotecaria arruma e leva; a ficha do assunto no lugar das oito falas",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798447035.806569,
