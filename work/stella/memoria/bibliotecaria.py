@@ -414,6 +414,7 @@ def fio(robo, frase=None, aula=None, citou=None):
         T_, soma = [], 0
         for em_, _, q, tx in reversed(sorted(set(L))[-(VAIVEM if robo == casa.STELLA else FIO):]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
             f_, p_ = (q not in ('dono', 'cliente') and D.get((em_, tx)) for D in (FEZ, PENSOU)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_) + [p_] * bool(p_)   # de trás para a frente: o feito fica antes da fala que o conta
+        if alvo and any(q not in ('dono', 'cliente') and tx[:200] == ' '.join(alvo[1]['texto'].split())[:200] for q, tx in T_): alvo = None   # A FALA MARCADA JÁ ESTÁ NA FRENTE (dono 28/12 07:27: "ela principalmente repete quando eu marco ela"): trazer é para a fala que saiu da frente; a última resposta dela, marcada, ficava duas vezes na mesa, uma com o aviso, e ela a repetia (9 marcações em 28/12, todas da última resposta)
         if alvo:
             r, a_ = alvo; t_ = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', a_['texto']).split())[:600]; k = (a_.get('caso') or {}).get('resultado')
             T_.insert(0, ('robô' if r == robo and r in casa.SO_DO_DONO else '%s, na fala que o dono apontou agora: é a ela que ele responde' % ('robô' if r == robo else r.capitalize()), t_ + (' [%s]' % k if k else '')))
