@@ -190,7 +190,7 @@ def veredito(robo, texto_do_dono, cita=None):
     if cita: C = [c for c in C if (c.get('em') or '') <= cita][-1:]   # a fala citada: o caso mais novo até a hora dela
     for c in reversed(C):
         if c.get('veredito') is not None: return None
-        _conversa().julgou(robo, c['id'], veredito=v, porque=(texto_do_dono or '')[:200])
+        _conversa().julgou(robo, c['id'], v, (texto_do_dono or '')[:200])
         if v == 'ruim' and c.get('degrau') == 'Memória': desaprende(robo, c)   # a reclamação desfaz o que aprendi sozinha
         if v == 'bom' and c.get('gaveta') and not c.get('herdou') and c.get('pedido'):   # F1 (dono 14/12 09:03 "Sim"): A CONVERSA VIRA JEITO
             ensina_gaveta(sem_nome(robo, c['pedido']), c['gaveta'], de='dono')

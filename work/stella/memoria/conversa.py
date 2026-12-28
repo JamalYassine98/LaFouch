@@ -6,7 +6,7 @@ sys.path[:0] = [casa.memoria(), casa.cerebro()]   # a memória mora em memoria/ 
 # caderno só): a fala do robô leva também O CASO daquele pedido (caso: {id, tela, acao, resultado, degrau, veredito, porque, estudar, juntou}) —
 # até 14/12 o pedido e a resposta eram gravados DUAS vezes, aqui e em stellaAprendizado/casos. Quem lê os casos: aprende.casos(). MORA NA NUVEM (stellaMemoria/<robô>,
 # guarda.py; dono 07/12 04:47); a máquina onde ela está guarda a cópia em <central>/memoria. A prova troca a PASTA por uma de mentira. Prova: work/stella/provas/prova_plantao.py (21) e prova_argus_obedece.py.
-import calendar, json, os, time
+import json, os
 
 PASTA = None
 
@@ -57,34 +57,15 @@ def casos(robo):
     return out
 
 
-def julgou(robo, id_, **mais):
-    """o que se soube depois vai ao caso dele (pelo id), dentro da fala do robô: o veredito do dono e o porquê; o que ficou com a Stella daquele momento (cerebro/livre._fica)."""
+def julgou(robo, id_, veredito, porque):
+    """o veredito do dono vai ao caso dele (pelo id), dentro da fala do robô."""
     import guarda
     with guarda._TRAVA:
         L = _todas(robo)
         for x in L:
             if x.get('de') == robo and (x.get('caso') or {}).get('id') == id_:
-                x['caso'] = dict(x['caso'], **mais); guarda.grava('stellaMemoria', robo, _arq(robo), L); return True
+                x['caso'] = dict(x['caso'], veredito=veredito, porque=porque); guarda.grava('stellaMemoria', robo, _arq(robo), L); return True
     return False
-
-
-def hora(em):
-    """a hora da casa ('2026-12-27T02:59:37') de uma fala, que é guardada em UTC: a mesma do caderno dela"""
-    return time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
-
-
-VAO, CABEM = 1800, 4   # meia hora sem falar, ou um assunto novo: é outro momento. Um assunto comprido vira mais de um: quatro idas e voltas são o que ainda está na conversa de agora (bibliotecaria.FIO); com dez, só o fim ficava
-
-
-def momentos(robo):
-    """A CONVERSA EM MOMENTOS (27/12: o que ela vive é um momento, e não uma fala) → [[os casos dele, na ordem]]: o assunto e se ele continua, quem disse foi o Intelecto, ao ler cada fala"""
-    M, u = [], 0
-    for c in casos(robo):
-        if c.get('quem') == 'cliente' or not c.get('em'): continue
-        t = calendar.timegm(time.strptime(c['em'][:19], '%Y-%m-%dT%H:%M:%S')); a = c.get('assunto')
-        if not M or t - u > VAO or c.get('pedido') and a and not a[1] or len(M[-1]) >= CABEM: M.append([])
-        M[-1].append(c); u = t
-    return M
 
 
 def fuso():
