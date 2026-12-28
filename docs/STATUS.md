@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conversa de cinco falas: ouvir e pensar juntos, ela primeiro (cópia), depois da queda de luz | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | a conversa de cinco falas: ela primeiro (cópia), com o Intelecto já ligado | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
