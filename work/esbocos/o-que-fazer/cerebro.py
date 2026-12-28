@@ -179,7 +179,10 @@ RAIZ = (
 # A MEDIDA (o dono, 28/12 01:21: "para termos com o que medir"): a prova é esta, uma vez só, antes e depois; e depois de cada resposta ela fica livre, como de verdade, para se ver se fala de novo (a fala dupla). Nada vai ao chat nem à Central
 LIVRE = {'n': 0, 'on': False}; import dono as dono_, aula_ao_vivo; _ultima, _quer = dono_.ultima, intelecto.quer
 def quer_(*a, **k): LIVRE['n'] += LIVRE['on']; return _quer(*a, **k)
-intelecto.quer = quer_; dono_.ultima = lambda CX: (_ultima(CX)[0] + (LIVRE['on'] and LIVRE['n'] >= 4), 'x')   # no máximo três coisas por tempo livre
+def ultima_(CX):   # a hora da última fala dele, tirada da conversa inventada (a de verdade lê o arquivo da memória, que aqui não existe); e no máximo três coisas por tempo livre
+    import datetime; T = [x['em'] for x in conversa._todas(r) if x.get('de') == 'dono']
+    return (datetime.datetime.fromisoformat(max(T).replace('Z', '+00:00')).timestamp() if T else 1.0) + (LIVRE['on'] and LIVRE['n'] >= 4), 'x'
+intelecto.quer = quer_; dono_.ultima = ultima_
 livre.chama = lambda CX, P, log=print: None; aula_ao_vivo.conta_tela = lambda *a, **k: []; livre.PODE.update({k: (livre.PODE[k][0], lambda P: None) for k in ('estudar', 'rever')})   # (uma prova da escola levaria minutos)
 CADERNO = lambda: os.path.join(FALSA, 'caderno.jsonl')
 if 'nova' in sys.argv: HISTORIAS = RAIZ
