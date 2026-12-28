@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', 'cerebro-cinco.txt' if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -44,7 +44,7 @@ RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma l
           'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')   # o mesmo de vontade.py (boca)
 
 
-class J: jeito, momento, ficou, dela, leu, acorda, ligada, solta, nova, lembrou = 'hoje', [], [], [], '', False, False, False, False, []
+class J: jeito, momento, ficou, dela, leu, acorda, ligada, solta, nova, lembrou, junto, quis = 'hoje', [], [], [], '', False, False, False, False, [], False, None
 _R = {}
 def resumo(t):   # a mesma fala, o mesmo resumo, para as duas
     if t not in _R: _R[t] = _resumo(t)
@@ -178,7 +178,26 @@ RAIZ = (
 )
 # A MEDIDA (o dono, 28/12 01:21: "para termos com o que medir"): a prova é esta, uma vez só, antes e depois; e depois de cada resposta ela fica livre, como de verdade, para se ver se fala de novo (a fala dupla). Nada vai ao chat nem à Central
 LIVRE = {'n': 0, 'on': False}; import dono as dono_, aula_ao_vivo; _ultima, _quer = dono_.ultima, intelecto.quer
-def quer_(*a, **k): LIVRE['n'] += LIVRE['on']; return _quer(*a, **k)
+def quer_(*a, **k):
+    LIVRE['n'] += LIVRE['on']
+    if J.junto and k.get('conversa') and k.get('quis') is None and J.quis: q0, J.quis = dict(J.quis), None; q0['lembrou'] = list(k['busca'](q0)) if k.get('busca') else []; k['quis'] = q0   # o 1º tempo já foi pensado, junto com o ouvir
+    return _quer(*a, **k)
+
+
+# OUVIR E PENSAR JUNTOS (o dono, 28/12 01:14 e 01:37: "e se juntamos o ouvir com o pensar?" · "vamos juntar e testar de novo"): um pensamento só. Na mesma ida ao Intelecto ela LÊ a fala (as linhas da leitura, com o livro da leitura) e, sem parar,
+# PENSA e QUER (o 1º tempo da vontade, com o livro dela): o que pensa nasce do que acabou de entender, e não de reler a frase solta. O 2º tempo (lembrar, escolher e falar) segue como é. Só nesta cópia
+LIGA = ('Nesta fala você faz as duas coisas num pensamento só. Primeiro LÊ a fala: as linhas do primeiro livro. Logo depois, sem parar, PENSA e QUER: as linhas "penso", "importa", "quero", "porque" e "lembrar", do segundo livro. '
+        'O que você escreveu em "interpretacao" é o que você entendeu: pense a partir disso. Quem fez o quê, e de quem é cada coisa, é como está na interpretação. O SEGUNDO LIVRO:')
+_entende_ = maior._entende
+def junto_(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=(), pensada=''):
+    livro, forma = maior.aula('situacao'); forma = maior.forma_da_leitura(forma, len(cands), faz, mesa, anota); livro2, forma2 = maior.aula('tempo-livre'); K = ('penso', 'importa', 'quero', 'porque', 'lembrar')
+    forma = dict(forma, properties={**forma['properties'], **{k: forma2['properties'][k] for k in K}}, required=[*forma['required'], *K])
+    ainda = '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % x['tinta'] for x in livre.esperam(livre.paginas(FALSA)))
+    corpo = maior.na_mesa(quem_responde) + maior.a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + ('\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
+    corpo += ('\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '') + '\n\nO QUE ACONTECEU:\nO senhor falou comigo.\n\n=== LER A FALA E, NO MESMO PENSAMENTO, PENSAR E QUERER ==='
+    f, seg, _n, _t = maior.usa(porta, prazo=maior.PRAZO.get(maior.DE_PE['camadas'], maior.PRAZO[maior.INTEIRO]))(livro + '\n\n' + LIGA + '\n\n' + livro2, corpo, forma, 920)
+    f = maior._fonte().conclui(f, pensada); J.quis = {k: f.get(k) for k in K}; return f, seg
+junto_.cache_clear = lambda: None
 def ultima_(CX):   # a hora da última fala dele, tirada da conversa inventada (a de verdade lê o arquivo da memória, que aqui não existe); e no máximo três coisas por tempo livre
     import datetime; T = [x['em'] for x in conversa._todas(r) if x.get('de') == 'dono']
     return (datetime.datetime.fromisoformat(max(T).replace('Z', '+00:00')).timestamp() if T else 1.0) + (LIVRE['on'] and LIVRE['n'] >= 4), 'x'
@@ -307,9 +326,10 @@ def cinco():
     import types; agora = lambda: time.strftime('%Y-%m-%dT%H:%M:%S', time.gmtime()) + '.%03dZ' % (int(time.time() * 1000) % 1000); R = collections.Counter(); T_ = collections.Counter()
     def manda(robo, recado, id_=None, CX=None): em = agora(); conversa.lembra(robo, 'sala', em, None, recado); return em   # o que ela manda sozinha entra na conversa, como no chat
     pt = types.ModuleType('ponte_stella'); pt.chama = manda; sys.modules['ponte_stella'] = pt; livre.chama = _chama_dela
-    diz('A CONVERSA DE CINCO FALAS · a Stella de hoje · começou às %s · %d conversas' % (time.strftime('%H:%M'), VEZES))
+    J.junto = 'junto' in sys.argv; maior._entende = junto_ if J.junto else _entende_
+    diz('A CONVERSA DE CINCO FALAS · %s · começou às %s · %d conversas' % ('a cópia com o ouvir e o pensar JUNTOS' if J.junto else 'a Stella de hoje', time.strftime('%H:%M'), VEZES))
     for vez in range(VEZES):
-        nasce('hoje'); J.acorda = J.ligada = J.nova = J.solta = False; diz('\n=== CONVERSA %d ===' % (vez + 1))
+        nasce('hoje'); J.acorda = J.ligada = J.nova = J.solta = False; J.quis = None; diz('\n=== CONVERSA %d ===' % (vez + 1))
         for n, (frase, prova) in enumerate(CINCO):
             espera(); maior._entende.cache_clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 1000 * n); em = agora(); t0 = time.time(); frente = ' '.join(t_ for _, t_ in _fio(r))
             try: fio, novo = le(frase); q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala')); seg = time.time() - t0
