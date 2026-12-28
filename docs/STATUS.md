@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a fala marcada que ja esta na frente dela nao vai de novo a mesa | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 07:32 — CLAUDINHO: fala marcada: a que ja esta na frente da Stella nao vai de novo a mesa (f58f8357e), com o sim do dono; o PC pegou, ponte quente 07:32; o dono testa
 - 28/12 06:48 — CLAUDINHO: memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa
 - 28/12 05:37 — CLAUDINHO: fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa
 - 28/12 05:35 — CLAUDINHO: maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 04:31 — CLAUDINHO: fichas colhidas guardadas em D:/LaFouch/Stella/fichas-guardadas/2026-12-28 e tiradas da memoria (PC e nuvem) por ordem do dono: fichas 14378->8, frases 135488->49; volta com guarda_fichas.py volta <pasta>; nao testado em conversa
 - 28/12 04:18 — CLAUDINHO: 2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella
 - 28/12 03:51 — CLAUDINHO: circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella
-- 27/12 07:02 — CLAUDINHO: o jogo A melodia das arvores na televisao da Stella (v801, Teste)

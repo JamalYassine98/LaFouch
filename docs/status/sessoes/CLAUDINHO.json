@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a fala marcada que ja esta na frente dela nao vai de novo a mesa",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798453978.4495363,
+   "r": "fala marcada: a que ja esta na frente da Stella nao vai de novo a mesa (f58f8357e), com o sim do dono; o PC pegou, ponte quente 07:32; o dono testa"
+  },
   {
    "t": 1798451328.048228,
    "r": "memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa"
@@ -40,10 +42,6 @@
   {
    "t": 1798440695.6281683,
    "r": "circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella"
-  },
-  {
-   "t": 1798365723.2473729,
-   "r": "o jogo A melodia das arvores na televisao da Stella (v801, Teste)"
   }
  ],
  "bateria": {
