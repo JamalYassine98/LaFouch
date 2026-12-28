@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "aula tirar a raiz v3: ensinada com metodo (do que ele sabe, exemplo, ordem de pensar, casos resolvidos) e medida",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/aula-raiz.json"
+ ],
  "ultimas": [
   {
    "t": 1798485138.0738292,

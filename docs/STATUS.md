@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | aula tirar a raiz v3: ensinada com metodo (do que ele sabe, exemplo, ordem de pensar, casos resolvidos) e medida | work/esbocos/o-que-fazer/aula-raiz.json |
 
 ## Fila
 
