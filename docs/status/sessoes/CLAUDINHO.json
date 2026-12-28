@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "teste na copia: so a ligacao entre o Intelecto e a memoria (cinco falas)",
- "arquivos": [
-  "work/esbocos/o-que-fazer/cerebro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798442316.5719645,
+   "r": "2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella"
+  },
   {
    "t": 1798440695.6281683,
    "r": "circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella"
@@ -40,10 +42,6 @@
   {
    "t": 1798339758.4551413,
    "r": "provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC"
-  },
-  {
-   "t": 1798338652.388107,
-   "r": "duas falas juntas não se apagam; a Stella desenha na conversa"
   }
  ],
  "bateria": {
