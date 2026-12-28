@@ -109,7 +109,8 @@ def fala(frase, n):
 
 
 if not maior.vivo(prazo=5): diz('O Intelecto não está ligado neste PC.'); sys.exit(1)
-R, ERROS = collections.defaultdict(collections.Counter), []; JEITOS = ('hoje', 'mesa', 'cerebro')
+diz('começou às %s' % time.strftime('%H:%M'))
+R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro')
 for vez in range(VEZES):
     for nome, F in CONVERSAS:
         for jeito in JEITOS:
