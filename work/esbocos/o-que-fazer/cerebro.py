@@ -9,7 +9,7 @@ sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents 
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 REAL = casa.pc_central(); FICHA = casa.personalidade(casa.STELLA, falar=True); VEZES = int(sys.argv[1]) if len(sys.argv) > 1 else 2
 IGUAL = 'igual' in sys.argv[2:]   # igual (o dono, 23:32): as três com o MESMO histórico, palavra por palavra, e a mesma pergunta; cada pergunta é feita de novo do mesmo ponto
-SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-raiz.txt' if 'raiz' in sys.argv else 'cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
+SAI = os.path.join(os.path.dirname(REAL), 'Claude outputs', 'junto', ('cerebro-cinco-regua.txt' if 'regua' in sys.argv else 'cerebro-cinco-raiz.txt' if 'raiz' in sys.argv else 'cerebro-cinco-ela.txt' if 'ela' in sys.argv else 'cerebro-cinco-junto.txt' if 'junto' in sys.argv else 'cerebro-cinco.txt') if 'cinco' in sys.argv else 'cerebro-medida.txt' if 'medida' in sys.argv else 'cerebro-raiz.txt' if 'nova' in sys.argv else 'cerebro-novas.txt' if 'novas' in sys.argv else 'cerebro-ligada.txt' if 'ligada' in sys.argv else 'cerebro-igual.txt' if IGUAL else 'cerebro.txt'); os.makedirs(os.path.dirname(SAI), exist_ok=True); T = []
 import guarda, conversa, livre, bibliotecaria, intelecto; from intelecto import maior; from fonte import ferramentas
 B = {}; guarda.le = lambda c, r, a: [dict(x) for x in B.get(r, [])]; guarda.grava = lambda c, r, a, L: B.__setitem__(r, [dict(x) for x in L])   # nada vai à nuvem nem ao disco
 FALSA = tempfile.mkdtemp(); conversa.PASTA = os.path.join(FALSA, 'memoria'); casa.pc_central = lambda *m: os.path.join(FALSA, *m); casa.personalidade = lambda *a, **k: FICHA
@@ -354,7 +354,14 @@ def cinco():
     def manda(robo, recado, id_=None, CX=None): em = agora(); conversa.lembra(robo, 'sala', em, None, recado); return em   # o que ela manda sozinha entra na conversa, como no chat
     pt = types.ModuleType('ponte_stella'); pt.chama = manda; sys.modules['ponte_stella'] = pt; livre.chama = _chama_dela
     J.raiz = 'raiz' in sys.argv; J.junto = 'ela' if J.raiz or 'ela' in sys.argv else 'junto' in sys.argv; maior._entende = junto_ if J.junto else _entende_
-    diz('A CONVERSA DE CINCO FALAS · %s · começou às %s · %d conversas' % ('a cópia da RAIZ: o entendido fica guardado, a bibliotecária traz e ela aponta' if J.raiz else 'a cópia com o ouvir e o pensar juntos, ELA PRIMEIRO' if J.junto == 'ela' else 'a cópia com o ouvir e o pensar JUNTOS' if J.junto else 'a Stella de hoje', time.strftime('%H:%M'), VEZES))
+    if 'regua' in sys.argv:   # UMA RÉGUA SÓ (28/12; o circuito: LEMBRAR, "duas réguas para o que está na frente dela"): na frente dela está o fio, e a lembrança é tudo o que já saiu dele. Na Stella de hoje o fio são 8 falas e a lembrança
+        global _lembrancas   # pula os 4 últimos casos: quando ela fala sozinha, um caso sai do fio e ainda não é lembrança. Aqui a mesma função de sempre, com a regra tirada do próprio fio
+        def _uma_regua(robo, frase, n=2):
+            limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; F = {t for _, t in _fio(robo)}
+            C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente' and limpo(c['pedido'], casa.BALAO) not in F]
+            return ['em %s/%s o senhor disse "%s", e eu %s' % (c['em'][8:10], c['em'][5:7], limpo(c['pedido'], 300), limpo(c['resultado'], 200) if c.get('resultado') else 'respondi: "%s"' % limpo(c['resposta'], 160)) for c in (C[i] for i in bibliotecaria.perto(['%s. %s' % (limpo(c['pedido'], 400), limpo(c['resposta'], 400)) for c in C], frase, n))]
+        _lembrancas = _uma_regua
+    diz('A CONVERSA DE CINCO FALAS · %s · começou às %s · %d conversas' % ('a Stella de hoje, com UMA RÉGUA SÓ: o que saiu do fio já é lembrança' if 'regua' in sys.argv else 'a cópia da RAIZ: o entendido fica guardado, a bibliotecária traz e ela aponta' if J.raiz else 'a cópia com o ouvir e o pensar juntos, ELA PRIMEIRO' if J.junto == 'ela' else 'a cópia com o ouvir e o pensar JUNTOS' if J.junto else 'a Stella de hoje', time.strftime('%H:%M'), VEZES))
     for vez in range(VEZES):
         nasce('hoje'); J.acorda = J.ligada = J.nova = J.solta = False; J.quis = None; diz('\n=== CONVERSA %d ===' % (vez + 1))
         for n, (frase, prova) in enumerate(CINCO):
