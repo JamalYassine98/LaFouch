@@ -204,33 +204,78 @@ def vivi(CX=None):
 VIVIDAS = 25   # quantas provas de hoje cabem na lembrança dela, as mais novas
 
 
+DELA = ('desenhar', 'estudar', 'rever')   # o que ela FAZ; as outras páginas são ela contando
+
+
+def _momentos(CX):
+    """O QUE ELA VIVEU, EM MOMENTOS: a conversa (memoria/conversa.momentos) e o que ela fez naquela hora, juntos → [(os casos, as páginas do que fez)], e as páginas do que fez sozinha, fora de todos"""
+    import conversa; M = conversa.momentos(casa.STELLA); P = [p for p in paginas(CX) if p.get('escolha') in DELA]; depois = lambda e, s: time.strftime('%Y-%m-%dT%H:%M:%S', time.localtime(time.mktime(time.strptime(e, '%Y-%m-%dT%H:%M:%S')) + s))
+    H = [conversa.hora(C[0]['em']) for C in M] + ['9']; L, usadas = [], set()
+    for i, C in enumerate(M):
+        fim = min(H[i + 1], depois(conversa.hora(C[-1]['em']), conversa.VAO)); F = [p for p in P if H[i] <= p['em'] < fim]; usadas.update(p['em'] for p in F); L.append((C, F))
+    return L, [p for p in P if p['em'] not in usadas]
+
+
+def _fica(CX, log, I, t0):
+    """O QUE ELA VIVEU FICA COM ELA (dono 27/12 21:44; o desenho: o circuito, LEMBRAR): de cada momento, o que foi, com quem, e o que sentiu, com as palavras dela, uma lembrança só (intelecto.caderno; a aula tempo-livre, cap. 2, número 12). Mora na memória da
+    conversa, com o momento, e não no diário: o diário é ela contando. Do mais novo para o mais velho, e para assim que o senhor fala; o que ainda não ficou, fica na próxima vez. Um momento que cresceu fica de novo"""
+    import conversa, dono; ficha, n = casa.personalidade(casa.STELLA, falar=True), 0; limpo = lambda t, k: ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '', str(t or '')).split())[:k]
+    for C, F in reversed(_momentos(CX)[0]):
+        if dono.ultima(CX)[0] != t0: break
+        if (C[-1].get('ficou') or {}).get('n') == len(C) or not any(c['pedido'] for c in C) or not C[-1].get('id'): continue
+        T = ['%s: %s' % (conversa.hora(c['em'])[11:16], ' · '.join(x for x in ('o senhor disse: "%s"' % limpo(c['pedido'], 300) if c['pedido'] else '', 'eu fiz: %s' % limpo(c['resultado'], 200) if c.get('resultado') else '', 'eu disse: "%s"' % limpo(c['resposta'], 220) if c['resposta'] else '') if x)) for c in C]
+        w = I.caderno(ficha, 'lembrar: vivi este momento', 'O MOMENTO, NA ORDEM:\n%s%s' % ('\n'.join(T), '\n\nO QUE EU FIZ NESSA HORA:\n' + '\n'.join('- ' + t for _, t in ficou(F)) if F else ''))
+        t = ' '.join(x for x in (inteira(w.get('lapis')), inteira(w.get('tinta'))) if x)
+        if t: conversa.julgou(casa.STELLA, C[-1]['id'], ficou={'n': len(C), 'texto': t}); n += 1; log('ficou com ela, de %s: "%s"' % (conversa.hora(C[0]['em'])[5:16].replace('T', ' '), t))
+    return n
+
+
+def fica(CX=None, log=print):
+    """o que ela viveu e ainda não ficou com ela (a ponte, ao ligar: central/ponte_stella.aquece; depois de cada conversa, quem chama é vive)"""
+    import dono, intelecto; from intelecto import maior; CX = CX or casa.pc_central(); t0 = dono.ultima(CX)[0]
+    if not maior.vivo(prazo=5): return 0
+    with _VIVE: return _fica(CX, log, intelecto, t0)
+
+
+def _lembrancas(CX=None):
+    """as lembranças dela → [uma frase por momento], da mais velha para a mais nova: o que ficou de cada momento, e o que fez sozinha. O momento de agora, que ainda está inteiro na conversa, não vem"""
+    import conversa; M, sos = _momentos(CX or casa.pc_central()); L = ficou(sos)
+    for i, (C, _) in enumerate(M):
+        t = next((c['ficou']['texto'] for c in reversed(C) if c.get('ficou')), ''); h = conversa.hora(C[0]['em'])
+        if t and not (i == len(M) - 1 and len(C) <= 4): L.append((h, 'em %s/%s, às %s: %s' % (h[8:10], h[5:7], h[11:16], t)))
+    return [t for _, t in sorted(L)]
+
+
 def lembra(o_que, CX=None):
-    """ELA VAI À MEMÓRIA DELA buscar isto, num lugar só (dono 27/12 03:50: a memória, a vontade e o intelecto "é o CÉREBRO DELA"; o desenho: o circuito, COMO FICARIA): as conversas, o diário inteiro e as aulas, pelo sentido →
-    [o que aconteceu, uma frase por lembrança]. Quem chama: a vontade, com o que ELA quis (_busca), conversando e sozinha; e o intelecto, para entender o que ele disse (para_entender)"""
-    import bibliotecaria; F = [t for _, t in ficou(paginas(CX))]
-    return bibliotecaria.lembrancas(casa.STELLA, o_que) + [F[i] for i in bibliotecaria.perto(F, o_que, 3)] + bibliotecaria.estudou(o_que)
-
-
-_QUER = {}   # o que ela quis por último ({'quero'}): o intelecto presta atenção nisto quando ele fala
+    """A MEMÓRIA DELA ACORDA (27/12 21:43): o que ficou com ela e isto acorda, e o que a primeira lembrança puxa; e o que estudou, se serve → [uma frase por
+    lembrança]. Quem chama: a fala dele, sem ela decidir (ao_ouvir); e a vontade, com o que ELA quis (_busca), conversando e sozinha"""
+    import bibliotecaria; M = _lembrancas(CX); E = [M[i] for i in bibliotecaria.perto(M, o_que, 3)]; R = [m for m in M if m not in E]
+    return E + ([R[i] for i in bibliotecaria.perto(R, E[0], 1)] if E else []) + bibliotecaria.estudou(o_que)
 
 
 def _busca(q):
-    """a vontade vai à memória, pelo que ela disse que isso a faz lembrar; ela disse "nada", e ninguém procura por ela"""
+    """a vontade vai à memória, pelo que ela disse que isso a faz lembrar, e à conversa guardada, por um detalhe; ela disse "nada", e ninguém procura por ela"""
     _QUER['quero'] = q.get('quero'); t = str(q.get('lembrar') or '').strip(' ."')
-    return lembra(t) if t and t.lower() != 'nada' else []
+    import bibliotecaria; return lembra(t) + bibliotecaria.lembrancas(casa.STELLA, t) if t and t.lower() != 'nada' else []
 
 
-_ENTENDER = {}   # {a frase: o que ela tinha na cabeça ao ouvi-la}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
+_OUVIU = {}   # {a frase: (o que ela se lembrou ao ouvi-la, o texto para a leitura)}, as 12 últimas: a mesma frase é lida mais de uma vez, e a leitura tem de ser a mesma
+
+
+def ao_ouvir(frase):
+    """A FALA DELE JÁ FAZ LEMBRAR, sem ela decidir procurar → ([uma frase por lembrança], o texto para a leitura). É uma vez só, para o cérebro inteiro: ela ouve com isto (para_entender), e pensa e quer com isto (responde). Até 27/12 20:58 o que vinha servia
+    para entender e se perdia: ela pensava sem nada, concluía que não tinha, e não ia buscar"""
+    if frase not in _OUVIU:
+        try: L = lembra(frase)
+        except Exception: L = []
+        _OUVIU[frase] = L, ''.join('\n\n### %s\n%s' % x for x in (('O que a Stella queria até agora', _QUER.get('quero')), ('O que a Stella se lembra disto (para entender do que ele fala)', '\n'.join('- ' + x[:300] for x in L))) if x[1])
+        while len(_OUVIU) > 12: _OUVIU.pop(next(iter(_OUVIU)))
+    return _OUVIU[frase]
 
 
 def para_entender(frase):
     """O INTELECTO É DELA: ao ouvir, já vem o que ela queria e o que ela se lembra disto → o texto para a leitura da frase (aprende._do_intelecto), ou ''. Sem isto ela ouviu "é um gato ou um coelho?" e não soube que era o desenho dela (27/12)"""
-    if frase not in _ENTENDER:
-        try: L = lembra(frase)
-        except Exception: L = []
-        _ENTENDER[frase] = ''.join('\n\n### %s\n%s' % x for x in (('O que a Stella queria até agora', _QUER.get('quero')), ('O que a Stella se lembra disto (para entender do que ele fala)', '\n'.join('- ' + x[:300] for x in L))) if x[1])
-        while len(_ENTENDER) > 12: _ENTENDER.pop(next(iter(_ENTENDER)))
-    return _ENTENDER[frase]
+    return ao_ouvir(frase)[1]
 
 
 def _duvida(P):
@@ -476,10 +521,10 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     atende cumpre ('seguiu') → {'escolha', 'fala', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
     if I is None: import intelecto as I
-    from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
+    from fonte import ferramentas; import bibliotecaria; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    V = '\n'.join(map(poe, vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q)]; quis = None   # o que ela for buscar também ganha número
+    V = '\n'.join(map(poe, vivi(CX))); veio_ = {}; traz = lambda L: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in L]; busca = lambda q: traz(_busca(q)); lembrei = traz(ao_ouvir(frase)[0]); quis = None   # o que ela for buscar também ganha número
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
@@ -488,7 +533,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
         pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'passar a quem pensa mais fundo e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
-        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
+        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, lembrei='\n'.join(lembrei), busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
@@ -496,12 +541,12 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         quis = {k: q[k] for k in ('penso', 'quero', 'porque', 'lembrar', 'lembrou') if k in q} if q.get('lembrou') is not None else quis   # o 1º tempo da vontade vale para a resposta inteira
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
-        log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
+        log('a vontade dela: %s%s — "%s" (%s)%s · ao ouvir, lembrou: %s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', ' · '.join(x[:160] for x in lembrei) or 'nada', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
         fala = str(q.get('fala') or '').strip()
         if e not in ('falar', 'pedir ajuda') and fala:   # falou e foi fazer: a fala fica. A de quem ainda vai CONSULTAR não: o que ela diria antes de olhar não está conferido (só no registro)
             log('o que ela disse antes de "%s": "%s"' % (e, fala))
             if not ferramentas.so_consulta(e, r) and fala not in antes: antes.append(fala)
-        if e == 'falar': fala = '\n\n'.join(antes + [fala] * bool(fala and fala not in antes)); q = dict(q, fala=fala)
+        if e == 'falar': fala = '\n\n'.join([x for x in antes if not fala or x != fala and not bibliotecaria.perto([x], fala, 1, .9)] + [fala] * bool(fala)); q = dict(q, fala=fala)   # o que diz depois completa; se é o mesmo dito de novo, fica só o de depois, que já sabe o que aconteceu
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
         if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
@@ -523,7 +568,12 @@ def vive(CX=None, log=print, I=None, conversa=None):
     """ELA É LIVRE, do que aconteceu até querer descansar → o que fez, em uma linha, ou None (nada novo). I = a prova troca o Intelecto. conversa = (o que ela entendeu, o que respondeu): o senhor falou com ela, ela já
     respondeu, e agora é livre do mesmo jeito que quando está sozinha (o dono, 26/12: "basicamente quer dar mais liberdade para ela?" · "eu concordo")"""
     import dono; CX = CX or casa.pc_central(); t0 = dono.ultima(CX)[0]
-    with _VIVE: return _vive(CX, log, I, conversa, t0)
+    with _VIVE:
+        if conversa and I is None:
+            import intelecto
+            try: _fica(CX, log, intelecto, t0)   # primeiro, o que viveu fica com ela, também no meio de um estudo; depois ela segue livre
+            except Exception as e: log('o que ela viveu ainda não ficou (segue): %s' % str(e)[:160])
+        return _vive(CX, log, I, conversa, t0)
 
 
 def _vive(CX, log, I, conversa, t0):   # t0 = a hora da última fala dele quando ela ficou livre

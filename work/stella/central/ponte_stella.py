@@ -1270,6 +1270,8 @@ def aquece(CX, log=print):
         B = _biblia(); B._historias(); B._versiculos()   # e a Bíblia da Elia: a 1ª história do dia não paga a leitura das aulas e dos versículos
         log('a ponte está quente (o intelecto, a memória, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
+    try: import livre; n = livre.fica(CX, log); n and log('ficaram com ela %d momentos' % n)   # o que a Stella viveu e ainda não ficou com ela (cerebro/livre.fica): para quando o dono fala
+    except Exception as e: log('o que ela viveu ainda não ficou (segue): %s' % str(e)[:160])
 
 
 def ciclo(CX, ff, log):
