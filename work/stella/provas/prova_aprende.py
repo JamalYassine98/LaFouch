@@ -25,11 +25,10 @@ A.caso('argus', 'Argus, abre o câmbio', 'inicio', 'Abrindo o câmbio.', None, '
 v(A.veredito('argus', 'Você não fez nada, está errado') == 'ruim', 'bronca = o caso deu errado')
 A.caso('argus', 'Argus, me responda', 'inicio', 'Conferido.', None, None, quem='dono')
 v(A.veredito('argus', 'Ok') is None, 'fala neutra não julga')
-import bibliotecaria; _perto = bibliotecaria.perto; bibliotecaria.perto = lambda T, frase, n, corte=.5: [i for i, t in enumerate(T) if 'câmbio' in t][:n]; _fio = bibliotecaria.FIO; bibliotecaria.FIO = 2   # sem o leitor do sentido nesta máquina: a procura escolhe pela palavra, e o fio é de uma fala
-e = A.para_o_cerebro('argus', 'abre o câmbio', quem='dono')
-v('O QUE VOCÊ JÁ VIVEU' in e and 'não achei "Câmbio"' in e, 'o que ele viveu de parecido vai ao cérebro, com o que se fez')
-v('o senhor disse depois: "Você não fez nada, está errado"' in e, 'e com as palavras do dono depois, para não repetir')
-bibliotecaria.perto, bibliotecaria.FIO = _perto, _fio
+e = A.exemplos('argus', 'Argus aperte ajustes de novo')
+v('DEU CERTO' in e and 'Ajustes' in e, 'o caso parecido que deu certo vira exemplo (%s)' % e[:80])
+e2 = A.exemplos('argus', 'abre o câmbio')
+v('DEU ERRADO' in e2 and 'errado' in e2, 'o que deu errado também volta, com o que o dono disse (para não repetir)')
 v(A.julga('Excelente mas você não apertou') == 'ruim', 'elogio com bronca = bronca')
 # parte 3 · O ARGUS NÃO PEDE MAIS "aprova / recusa" DA LIÇÃO DO PRÓPRIO ERRO (dono 18/12: "sabe esse argus aprova argus recusa? Tira isso"):
 # o rascunho saiu do aprendizado e do corpo dele; o erro fica no caso (o veredito) e vai ao Estuda. O decide() ficou para a lição que o

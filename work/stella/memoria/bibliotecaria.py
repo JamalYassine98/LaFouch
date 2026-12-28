@@ -423,9 +423,9 @@ def fio(robo, frase=None, aula=None, citou=None):
 def perto(T, frase, n, corte=.5):
     """PROCURAR PELO SENTIDO num punhado de textos (as conversas, o diário dela), no leitor que já está ligado → os lugares dos n mais perto de frase, o mais perto primeiro; o que diz quase o mesmo que um já escolhido não
     vem de novo (27/12: a mesma frase vinha dez vezes, e ela a repetia). O que foi lido uma vez não se lê de novo. Sem ele nesta máquina: nenhum."""
+    import numpy as np
     L = ligado()
     if not (L and T and frase): return []
-    import numpy as np
     V = _VIVO.setdefault('lembrancas', {}); novos = [t for t in dict.fromkeys(T) if t not in V]
     for t, e in zip(novos, L['m'].encode([cl(t) for t in novos], normalize_embeddings=True, show_progress_bar=False) if novos else ()): V[t] = e
     M = np.stack([V[t] for t in T]); s = M @ L['m'].encode([cl(frase)], normalize_embeddings=True, show_progress_bar=False)[0]; E = []
@@ -437,12 +437,11 @@ def perto(T, frase, n, corte=.5):
 
 def lembrancas(robo, frase, n=2):
     """AS CONVERSAS DE OUTRAS HORAS (dono 26/12 16:05: "Ahhh entendi, agora entendi, concordo"): o que ele e este robô já conversaram e que isto faz lembrar → [uma frase por lembrança], a mais perto primeiro. Vem o que
-    ACONTECEU: o que ele disse, o que se fez, só o começo do que o robô respondeu, e o que ele disse depois, quando julgou. Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa)."""
+    ACONTECEU: o que ele disse, o que se fez, e só o começo do que o robô respondeu. Só o caderno do próprio robô, com o dono, o que já saiu do fio, e o que foi PENSADO: uma frase pronta não é lembrança dele (26/12: "Sei, senhor. É a quem respondo" voltava como resposta certa)."""
     import conversa
     limpo = lambda t, k: ' '.join(str(t or '').split())[:k]
     C = [c for c in conversa.casos(robo) if c.get('pedido') and c.get('resposta') and c.get('degrau') not in ('Memória', 'Ferramenta') and c.get('quem') != 'cliente'][:-FIO // 2]
     return ['em %s/%s o senhor disse "%s", e eu %s' % (c['em'][8:10], c['em'][5:7], limpo(c['pedido'], 300), limpo(c['resultado'], 200) if c.get('resultado') else 'respondi: "%s"' % limpo(c['resposta'], 160))
-            + (', e o senhor disse depois: "%s"' % limpo(c['porque'], 160) if c.get('porque') else '')   # as palavras dele, e não o carimbo bom/ruim, que às vezes erra
             for c in (C[i] for i in perto(['%s. %s' % (limpo(c['pedido'], 400), limpo(c['resposta'], 400)) for c in C], frase, n))]
 
 

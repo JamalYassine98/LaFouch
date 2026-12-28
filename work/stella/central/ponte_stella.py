@@ -1259,11 +1259,11 @@ def _tela(CX, log):
 
 def aquece(CX, log=print):
     """A PONTE LIGA QUENTE (mesa 14/12 12:18–12:29: a 1ª mensagem depois de religar levava 14–16 s antes de pensar — o intelecto ligando e o
-    mapa das fichas sendo lido do zero): ao ligar, o intelecto, o mapa das fichas, as lembranças do Argus e a sessão quente do Haiku já ficam prontos, ao lado."""
+    mapa das fichas sendo lido do zero): ao ligar, o intelecto, o mapa das fichas, os casos do Argus e a sessão quente do Haiku já ficam prontos, ao lado."""
     t = time.time()
     try:
         import vigia; ap = vigia._aprende(CX)
-        if ap: ap._mapa_fichas(); import bibliotecaria; bibliotecaria.lembrancas('argus', 'oi'); [ap._mapa_licoes(r) for r in casa.mesa('dono')]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
+        if ap: ap._mapa_fichas(); ap.casos('argus'); [ap._mapa_licoes(r) for r in casa.mesa('dono')]   # e as respostas de quem está na mesa (25/12: a 1ª fala pagava o mapa de cada um)
         import escada
         if escada.plano_livre(): escada._sessao('haiku')   # a sessão quente do Haiku pelo plano já abre (0b): a 1ª pergunta não paga a partida
         import livre; livre.lembra('oi', CX)   # e o diário da Stella, lido uma vez pelo leitor dela: a 1ª lembrança não paga a leitura das páginas todas

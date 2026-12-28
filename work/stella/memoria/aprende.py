@@ -372,6 +372,21 @@ def fala_julgada(robo, caso_, v, texto_do_dono):
     return None
 
 
+def exemplos(robo, pergunta, n=3):
+    """os casos PARECIDOS (palavras do pedido em comum) com veredito: os bons como exemplo a seguir, os ruins como erro a não repetir."""
+    q = palavras(pergunta)
+    if not q: return ''
+    C = [c for c in casos(robo) if c.get('veredito') in ('bom', 'ruim')]
+    nota = lambda c: len(q & palavras(c.get('pedido')))
+    melhores = [c for c in sorted(C, key=nota, reverse=True)[:n] if nota(c) > 0]
+    linhas = []
+    for c in melhores:
+        fez = c.get('resultado') or c.get('resposta')
+        linhas.append('- %s: o dono pediu "%s" na tela %s → %s%s' % ('DEU CERTO' if c['veredito'] == 'bom' else 'DEU ERRADO (não repita)',
+                      c['pedido'][:120], c.get('tela') or '?', fez[:140], ('; o dono disse: "%s"' % c.get('porque', '')[:100]) if c['veredito'] == 'ruim' else ''))
+    return '\n'.join(linhas)
+
+
 # ── parte 2 · "aprende" e "esquece" ────────────────────────────────────────────────────────────────────────────────────────────
 ORDEM = re.compile(r'^\s*(?:argus[\s,:]+)?(aprende|aprenda|esquece|esqueça|esqueca)\s*[:\-–]\s*(.+)$', re.I | re.S)   # com os dois-pontos, como o "mudou": "esquece o trabalho por enquanto" é conversa (dono 24/12 13:08)
 
@@ -1074,7 +1089,7 @@ def licoes(robo, pergunta='', n=6, conta=False, *, quem):
 
 
 def para_o_cerebro(robo, pergunta, conta=True, *, quem):
-    """o que vai na ficha a cada pergunta: as lições do dono e o que o robô já viveu de parecido. conta=False: quem pede não está respondendo a
+    """o que vai na ficha a cada pergunta: as lições do dono e os casos parecidos. conta=False: quem pede não está respondendo a
     ninguém (o estudo lendo as fontes) — não conta como uso."""
     partes = []
     l = licoes(robo, pergunta, conta=conta, quem=quem)
@@ -1082,6 +1097,6 @@ def para_o_cerebro(robo, pergunta, conta=True, *, quem):
     F = fatos(pergunta, robo, quem)
     if F: partes.append('OS FATOS DA LOJA (só estes valem; o que está "ainda não sei" você NÃO inventa: diga que vai confirmar e passe para o '
                         'WhatsApp do dono):\n' + '\n'.join('- %s: %s' % (n, v if v is not None else 'ainda não sei') for n, v in sorted(F.items())))
-    import bibliotecaria; e = bibliotecaria.lembrancas(robo, pergunta)   # a procura é uma só, pelo sentido (27/12)
-    if e: partes.append('O QUE VOCÊ JÁ VIVEU, E ISTO FAZ LEMBRAR:\n' + '\n'.join('- ' + x for x in e))
+    e = exemplos(robo, pergunta)
+    if e: partes.append('CASOS PARECIDOS QUE VOCÊ JÁ VIVEU:\n' + e)
     return '\n\n'.join(partes)
