@@ -4,14 +4,16 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # pontas soltas"): o motor diz que programa usou — um que JÁ EXISTE no projeto ou um pequeno que ele fez — e a ficha o guarda; da próxima
 # vez a memória roda (ferramentas._maos) e o Intelecto monta a fala, sem motor.
 # SÓ O QUE LÊ RODA SOZINHO (dono 22:26 "concordo plenamente"): o programa roda debaixo da TRAVA (abaixo) — gravar, apagar, abrir outro
-# programa, falar com a internet ou ler uma chave o PARA na hora. Quem não passa por ela não vira receita: continua com a cabeça, que só
+# programa ou ler uma chave o PARA na hora. A INTERNET ENTRA, PARA BUSCAR (dono 28/12 19:59: a ferramenta de pesquisa que ele mandou fazer era barrada aqui, e o motor respondia com
+# frases): ler uma página ou uma pesquisa é ler. Continua barrado abrir uma porta nesta máquina; as chaves não chegam a ele (o ambiente vai sem elas, e os lugares delas não se leem). Quem não passa por ela não vira receita: continua com a cabeça, que só
 # faz com a ordem dele. É uma trava contra engano (o programa é do nosso motor e o dono aprova no cartão), não uma prisão contra invasor.
-# Sem relógio: o que o para é o TRABALHO gasto (CPU, segundos de processador), não a hora; sem teclado e sem rede, não tem o que esperar.
+# Sem relógio: o que o para é o TRABALHO gasto (CPU, segundos de processador), não a hora; sem teclado, não tem o que esperar — e a página que não responde desiste sozinha (REDE).
 import os, re, json, resource, subprocess
 CPU = 60          # segundos de PROCESSADOR (não de relógio) — um laço sem fim acaba aqui
 SAIDA = 6000      # letras do que ele disse que voltam (a lista inteira cabe)
 CODIGO = 6000     # o tamanho do programa que a ficha guarda
 PAROU = 77        # a saída da trava
+REDE = 20         # segundos que ele espera uma página responder: a que não responde vira erro, e não uma espera sem fim
 SEGREDO = re.compile(r'chave|token|secret|passw|senha|credential|key|^git_config|^gh_|^github_|^aws_|^google_', re.I)
 GUARDADO = re.compile(r'(^|/)(chaves|\.ssh|\.gnupg|gcloud|\.aws|\.docker)(/|$)|(^|/)(\.env[^/]*|\.netrc|\.git-credentials|credentials[^/]*|environ)$', re.I)
 
@@ -46,7 +48,7 @@ def _trava(ev, a):
         elif GUARDADO.search(n.replace('\\', '/')): porque = 'ler um lugar de chaves'
     elif ev in ('os.remove', 'os.rename', 'os.rmdir', 'os.mkdir', 'os.link', 'os.symlink', 'os.truncate', 'os.chmod', 'os.chown', 'os.utime', 'os.kill', 'os.setxattr', 'os.removexattr'): porque = 'mudar arquivos (%s)' % ev
     elif ev in ('subprocess.Popen', 'os.system', 'os.exec', 'os.posix_spawn', 'os.fork', 'os.forkpty', 'os.spawn', 'pty.spawn'): porque = 'abrir outro programa'
-    elif ev in ('socket.connect', 'socket.bind', 'socket.sendto', 'socket.sendmsg', 'socket.getaddrinfo', 'socket.gethostbyname'): porque = 'falar com a internet'
+    elif ev == 'socket.bind': porque = 'abrir uma porta nesta máquina'   # buscar na internet é ler (28/12); servir para fora, não
     elif ev == 'sqlite3.connect' or (ev == 'ctypes.dlopen' and a and a[0]): porque = 'usar %s' % ev.split('.')[0]
     if porque:   # sai do processo na hora: um "try" do programa não engole a trava
         os.write(2, ('\n' + porque).encode('utf-8', 'replace')); os._exit(PAROU)
@@ -56,5 +58,6 @@ if __name__ == '__main__':
     p = json.loads(sys.argv[1]); sys.argv = [p['arq'] or p['nome']] + p['args']
     sys.path[:0] = [os.path.dirname(p['arq'])] if p['arq'] else [casa.stella(), casa.central(), casa.memoria(), casa.cerebro(), casa.escola()]   # o que o motor fez usa a casa sem procurar
     txt = p['codigo'] if p['codigo'] else open(p['arq'], encoding='utf-8').read()
+    import socket; socket.setdefaulttimeout(REDE)
     cod = compile(txt, sys.argv[0], 'exec'); sys.addaudithook(_trava)
     exec(cod, {'__name__': '__main__', '__file__': sys.argv[0], '__builtins__': __builtins__})

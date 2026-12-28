@@ -9,7 +9,7 @@ roda = lambda c: P.roda({'programa': 'x.py', 'codigo': c})
 ok('o que já existe roda (o boletim)', P.roda({'programa': 'work/stella/central/estuda.py', 'args': ['notas']})[0])
 ok('o que ela fez e só lê, roda', roda("import casa, os\nprint(len(os.listdir(casa.escola())))")[0])
 alvo = os.path.join(tempfile.mkdtemp(), 'x')
-for n, c in (('gravar (mesmo escondido num try)', "try:\n open(%r, 'w').write('a')\nexcept BaseException: pass\nprint(1)" % alvo), ('apagar', "import os\nos.remove(%r)" % alvo), ('a internet', "import socket\nsocket.create_connection(('1.1.1.1', 80))"),
+for n, c in (('gravar (mesmo escondido num try)', "try:\n open(%r, 'w').write('a')\nexcept BaseException: pass\nprint(1)" % alvo), ('apagar', "import os\nos.remove(%r)" % alvo), ('abrir uma porta nesta máquina', "import socket\ns = socket.socket()\ns.bind(('127.0.0.1', 0))"),
              ('outro programa', "import subprocess\nsubprocess.run(['ls'])"), ('as chaves', "open('/x/chaves/a.txt')")): ok('para: ' + n, not roda(c)[0] and not os.path.exists(alvo), roda(c))
 ok('as chaves do ambiente não chegam a ele', roda("import os\nprint([k for k in os.environ if 'KEY' in k or 'TOKEN' in k])") == (True, '[]'))
 ok('fora do projeto não existe', P.existe('/etc/passwd') is None and P.existe('work/../../a.py') is None)
