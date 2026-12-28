@@ -48,7 +48,7 @@ def desliga(p):
 
 
 if __name__ == '__main__':
-    palavras = sys.argv[1:] or ['cor']
+    so_aula = sys.argv[1:2] == ['aula']; palavras = sys.argv[2 if so_aula else 1:] or ['cor']   # 'aula' na frente = só o DEPOIS (o ANTES já foi medido com estas fichas)
     print('a placa antes (MiB):', maior.placa(), '· a conversa de pé:', maior.vivo(prazo=3), flush=True)
     t0 = time.time(); p = liga(); pronto = False
     try:
@@ -64,7 +64,7 @@ if __name__ == '__main__':
             for w in palavras:
                 corpo, linhas, n = fichas(w)
                 if not corpo: print('nenhuma ficha com "%s"' % w, flush=True); continue
-                for nome, livro_, forma_, teto in MODOS:
+                for nome, livro_, forma_, teto in MODOS[1 if so_aula else 0:]:
                     t = time.time(); f, seg, _n, tempos = anota(livro_, corpo, forma_, teto)
                     print('\n=== "%s" · %s: %d ficha(s), %d linhas, %d letras → %.1f s (leu %s pedaços, escreveu %s)' % (w, nome, n, linhas, len(corpo), time.time() - t, (tempos or {}).get('prompt_n'), (tempos or {}).get('predicted_n')), flush=True)
                     print(json.dumps({k: v for k, v in f.items() if not k.startswith('_')}, ensure_ascii=False, indent=1), flush=True)
