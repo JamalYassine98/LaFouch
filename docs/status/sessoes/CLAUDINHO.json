@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a fala marcada que ja esta na frente dela nao vai de novo a mesa",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1798451328.048228,

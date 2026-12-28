@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a fala marcada que ja esta na frente dela nao vai de novo a mesa | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
