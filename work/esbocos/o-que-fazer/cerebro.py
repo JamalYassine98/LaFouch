@@ -117,8 +117,8 @@ if not maior.vivo(prazo=5): diz('O Intelecto não está ligado neste PC.'); sys.
 diz('começou às %s' % time.strftime('%H:%M'))
 R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro')
 for vez in range(VEZES):
-    for nome, F in CONVERSAS:
-        for jeito in JEITOS:
+    for k_, (nome, F) in enumerate(CONVERSAS):
+        for jeito in [JEITOS[(i + vez + k_) % 3] for i in range(3)]:   # nenhuma começa sempre primeiro
             nasce(jeito); S = {'bicho': ''}; C = R[jeito]; feitas = sum(R[j]['falas'] + R[j]['não veio'] for j in JEITOS); diz('\n=== %s · conversa %d · %s === (%d de %d falas)' % (nome, vez + 1, jeito.upper(), feitas, VEZES * len(JEITOS) * sum(len(x[1]) for x in CONVERSAS)))
             for n, (frase, prova) in enumerate(F):
                 espera(); fala.t0 = time.time(); SORTE.update(n=0, de=100000 * (vez + 1) + 1000 * [x[0] for x in CONVERSAS].index(nome) + 20 * n)
