@@ -222,11 +222,11 @@ def _fica(CX, log, I, t0):
     import conversa, dono; ficha, n = casa.personalidade(casa.STELLA, falar=True), 0; limpo = lambda t, k: ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '', str(t or '')).split())[:k]
     for C, F in reversed(_momentos(CX)[0]):
         if dono.ultima(CX)[0] != t0: break
-        if (C[-1].get('ficou') or {}).get('n') == len(C) or not any(c['pedido'] for c in C) or not C[-1].get('id'): continue
+        if (C[-1].get('ficou') or {}).get('falas') == len(C) or not any(c['pedido'] for c in C) or not C[-1].get('id'): continue
         T = ['%s: %s' % (conversa.hora(c['em'])[11:16], ' · '.join(x for x in ('o senhor disse: "%s"' % limpo(c['pedido'], 300) if c['pedido'] else '', 'eu fiz: %s' % limpo(c['resultado'], 200) if c.get('resultado') else '', 'eu disse: "%s"' % limpo(c['resposta'], 220) if c['resposta'] else '') if x)) for c in C]
         w = I.caderno(ficha, 'lembrar: vivi este momento', 'O MOMENTO, NA ORDEM:\n%s%s' % ('\n'.join(T), '\n\nO QUE EU FIZ NESSA HORA:\n' + '\n'.join('- ' + t for _, t in ficou(F)) if F else ''))
         t = ' '.join(x for x in (inteira(w.get('lapis')), inteira(w.get('tinta'))) if x)
-        if t: conversa.julgou(casa.STELLA, C[-1]['id'], ficou={'n': len(C), 'texto': t}); n += 1; log('ficou com ela, de %s: "%s"' % (conversa.hora(C[0]['em'])[5:16].replace('T', ' '), t))
+        if t: conversa.julgou(casa.STELLA, C[-1]['id'], ficou={'falas': len(C), 'texto': t}); n += 1; log('ficou com ela, de %s: "%s"' % (conversa.hora(C[0]['em'])[5:16].replace('T', ' '), t))
     return n
 
 
