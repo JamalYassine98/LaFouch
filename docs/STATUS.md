@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | corrigir o rascunho da aula tirar a raiz (o desmentido e os fatos) e medir de novo | work/esbocos/o-que-fazer/aula-raiz.json |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 16:12 — CLAUDINHO: aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos
 - 28/12 16:06 — CLAUDINHO: rascunho da aula tirar a raiz + medida antes e depois na segunda cadeira (dc964ec0f, so arquivos de medida em work/esbocos; a Stella nao mudou): a raiz melhorou nos 3 assuntos; os fatos da Farmafit sairam errados
 - 28/12 15:56 — CLAUDINHO: medida da segunda cadeira do Intelecto fora da placa (ca7d09a74, so o script de medida; a Stella nao mudou): pronta em 5 s, arrumar 12 a 26 s, ~9 pedacos/s; usou ~750 MiB da placa enquanto ligada; a qualidade da raiz ainda nao serve
 - 28/12 07:32 — CLAUDINHO: fala marcada: a que ja esta na frente da Stella nao vai de novo a mesa (f58f8357e), com o sim do dono; o PC pegou, ponte quente 07:32; o dono testa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 05:31 — CLAUDINHO: cerebro da Stella pelas fichas do que ela viveu e uma boca so na conversa: enviado (7756c6738), o PC pegou as 05:29 sem erro; o dono testa no celular; travas de _vive ficaram (servem a aula que ela abre na conversa); docs e circuito a atualizar
 - 28/12 05:14 — CLAUDINHO: teste na copia, querer com proposito: 15 de 15 certas, lembrou 3 de 3 com a pessoa certa, nenhuma fala dupla na conversa; quando a conversa parou falou em 1 de 3 (vontade ja cumprida lida como aberta); nada foi a Stella
 - 28/12 05:03 — CLAUDINHO: teste na copia, as fichas como conhecimento (catalogo + ficha por assunto): 2a rodada 15 de 15 certas, lembrou 3 de 3 (1 com a pessoa trocada), fala dupla 3 de 15; circuito atualizado; nada foi a Stella
-- 28/12 04:31 — CLAUDINHO: fichas colhidas guardadas em D:/LaFouch/Stella/fichas-guardadas/2026-12-28 e tiradas da memoria (PC e nuvem) por ordem do dono: fichas 14378->8, frases 135488->49; volta com guarda_fichas.py volta <pasta>; nao testado em conversa
