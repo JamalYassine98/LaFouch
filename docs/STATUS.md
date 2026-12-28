@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | teste na cópia: a Stella continua do que entendeu | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | teste na cópia: a vontade nasce do que foi dito | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
