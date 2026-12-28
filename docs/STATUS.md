@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | teste na copia: querer com proposito (ela fica livre quando a conversa para, com o motivo junto) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 05:14 — CLAUDINHO: teste na copia, querer com proposito: 15 de 15 certas, lembrou 3 de 3 com a pessoa certa, nenhuma fala dupla na conversa; quando a conversa parou falou em 1 de 3 (vontade ja cumprida lida como aberta); nada foi a Stella
 - 28/12 05:03 — CLAUDINHO: teste na copia, as fichas como conhecimento (catalogo + ficha por assunto): 2a rodada 15 de 15 certas, lembrou 3 de 3 (1 com a pessoa trocada), fala dupla 3 de 15; circuito atualizado; nada foi a Stella
 - 28/12 04:31 — CLAUDINHO: fichas colhidas guardadas em D:/LaFouch/Stella/fichas-guardadas/2026-12-28 e tiradas da memoria (PC e nuvem) por ordem do dono: fichas 14378->8, frases 135488->49; volta com guarda_fichas.py volta <pasta>; nao testado em conversa
 - 28/12 04:18 — CLAUDINHO: 2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 27/12 04:13 — CLAUDINHO: um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde
 - 27/12 03:36 — CLAUDINHO: uma Stella so: a mesma lembranca conversando, sozinha e com o lapis; falta ver ao vivo
 - 27/12 02:24 — CLAUDINHO: o caderno diz quando ela escreve no diario ou fala com o dono (v800, no Teste)
-- 27/12 02:00 — CLAUDINHO: a mensagem do dono é atendida primeiro, e cada prova é lida uma vez só

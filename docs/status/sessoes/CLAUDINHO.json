@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "teste na copia: querer com proposito (ela fica livre quando a conversa para, com o motivo junto)",
- "arquivos": [
-  "work/esbocos/o-que-fazer/cerebro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798445659.1767988,
+   "r": "teste na copia, querer com proposito: 15 de 15 certas, lembrou 3 de 3 com a pessoa certa, nenhuma fala dupla na conversa; quando a conversa parou falou em 1 de 3 (vontade ja cumprida lida como aberta); nada foi a Stella"
+  },
   {
    "t": 1798444985.1967154,
    "r": "teste na copia, as fichas como conhecimento (catalogo + ficha por assunto): 2a rodada 15 de 15 certas, lembrou 3 de 3 (1 com a pessoa trocada), fala dupla 3 de 15; circuito atualizado; nada foi a Stella"
@@ -40,10 +42,6 @@
   {
    "t": 1798349059.429686,
    "r": "o caderno diz quando ela escreve no diario ou fala com o dono (v800, no Teste)"
-  },
-  {
-   "t": 1798347623.134071,
-   "r": "a mensagem do dono é atendida primeiro, e cada prova é lida uma vez só"
   }
  ],
  "bateria": {
