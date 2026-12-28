@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | cerebro da Stella: fichas do que ela viveu (ouvir, lembrar, responder) e uma boca so na conversa | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/vigia.py |
 
 ## Fila
 
