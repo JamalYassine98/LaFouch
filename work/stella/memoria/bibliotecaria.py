@@ -541,7 +541,7 @@ def foi_dito(lembrar, frase='', n=3):
     # dele está quase toda dentro da fala de agora fica de fora; e só vem o que bate perto do que mais bate
     igual = lambda i: bool(wf) and len(palavras(L[i][1][0]) & wf) >= MESMA * max(1, len(palavras(L[i][1][0])))
     N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if (nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA) and not igual(i)), reverse=True)[:n]
-    N = [x for x in N if x[0] >= PERTO * N[0][0]]
+    N = sorted((x for x in N if x[0] >= PERTO * N[0][0]), key=lambda x: str(L[x[2]][0][1]))   # A FONTE VEM ANTES DAS PERGUNTAS SOBRE ELA (19:21: a pergunta de antes, com o "não tenho" que ela respondeu, batia mais que a instrução, e ela foi atrás do "não tenho"): do que bate perto, o mais antigo primeiro
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
