@@ -2,7 +2,8 @@
 # memória ram, faz lento mas faz" · "Tenho 64 gb de memória ram" · "Sim" à medida). Só MEDE: liga o MESMO modelo do Intelecto noutra porta, com
 # nenhuma camada na placa (maior.FORA), pede duas arrumações de fichas que já existem (lidas da memória, sem gravar nada) e desliga.
 # Não usa a porta da conversa, não chama maior.liga (o registro dele é o do servidor da conversa) e não muda a memória.
-#   mede_arrumar.py <palavra do nome das fichas da 1ª arrumação> <palavra da 2ª>
+#   mede_arrumar.py <as fichas da 1ª arrumação> <as da 2ª> …   cada uma: palavras do nome das fichas, separadas por | (as fichas que têm QUALQUER delas vão juntas, como um assunto só)
+# Cada assunto é arrumado duas vezes, com as MESMAS fichas: ANTES = a instrução curta da 1ª medida · DEPOIS = o rascunho da aula (aula-raiz.json, ao lado).
 import sys, os, json, time, subprocess, pathlib
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
@@ -26,7 +27,7 @@ FORMA = {'type': 'object', 'additionalProperties': False, 'required': ['fundamen
 
 def fichas(palavra):
     """as fichas do que ela viveu cujo nome tem a palavra → o texto para arrumar, e quantas linhas"""
-    F = [a for a in aprende.fichas() if a.get('de') == 'viveu' and palavra.lower() in a['assunto'].lower()]
+    P = [w.strip().lower() for w in palavra.split('|') if w.strip()]; F = [a for a in aprende.fichas() if a.get('de') == 'viveu' and any(w in a['assunto'].lower() for w in P)]
     return '\n\n'.join('A FICHA "%s":\n%s' % (a['assunto'], '\n'.join('- ' + x for x in a.get('contou') or [])) for a in F), sum(len(a.get('contou') or []) for a in F), len(F)
 
 
@@ -58,13 +59,15 @@ if __name__ == '__main__':
             time.sleep(2)
         print('a segunda cadeira %s em %.0f s · a placa agora (MiB): %s' % ('ficou pronta' if pronto else 'NÃO ficou pronta', time.time() - t0, maior.placa()), flush=True)
         if pronto:
-            anota = maior.usa(PORTA, prazo=900)
+            anota = maior.usa(PORTA, prazo=900); A = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'aula-raiz.json'), encoding='utf-8'))
+            MODOS = (('ANTES (a instrução curta)', LIVRO, FORMA, 420), ('DEPOIS (a aula)', A['livro'] + '\n\n' + A['pedido'], A['formulario'], 520))
             for w in palavras:
                 corpo, linhas, n = fichas(w)
                 if not corpo: print('nenhuma ficha com "%s"' % w, flush=True); continue
-                t = time.time(); f, seg, _n, tempos = anota(LIVRO, corpo, FORMA, 420)
-                print('\n=== arrumar "%s": %d ficha(s), %d linhas, %d letras → %.1f s (os tempos do servidor: %s)' % (w, n, linhas, len(corpo), time.time() - t, json.dumps(tempos, ensure_ascii=False)[:300]), flush=True)
-                print(json.dumps({k: v for k, v in f.items() if not k.startswith('_')}, ensure_ascii=False, indent=1), flush=True)
+                for nome, livro_, forma_, teto in MODOS:
+                    t = time.time(); f, seg, _n, tempos = anota(livro_, corpo, forma_, teto)
+                    print('\n=== "%s" · %s: %d ficha(s), %d linhas, %d letras → %.1f s (leu %s pedaços, escreveu %s)' % (w, nome, n, linhas, len(corpo), time.time() - t, (tempos or {}).get('prompt_n'), (tempos or {}).get('predicted_n')), flush=True)
+                    print(json.dumps({k: v for k, v in f.items() if not k.startswith('_')}, ensure_ascii=False, indent=1), flush=True)
             print('\na conversa continuou de pé durante a medida:', maior.vivo(prazo=3), flush=True)
     finally:
         desliga(p); time.sleep(3); print('a segunda cadeira foi desligada · a placa depois (MiB):', maior.placa(), flush=True)

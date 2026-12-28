@@ -1,0 +1,58 @@
+{
+ "_sobre": "RASCUNHO da aula \"tirar a raiz\" (28/12): só para a medida na segunda cadeira (mede_arrumar.py). Não é da escola ainda: o dono lê antes de valer. A ideia é dele: a ficha arrumada guarda a raiz do assunto (o fundamento, o exemplo, o que vale), e não a conversa; o detalhe exato fica nos planos e no que os clientes disseram.",
+ "aula": "tirar a raiz",
+ "livro": "TIRAR A RAIZ (o ARRUMAR: depois que a conversa acaba)\nA conversa já acabou e a Stella já respondeu. Agora, com calma, você arruma a memória dela. Você recebe AS FICHAS DE UM ASSUNTO: o que o senhor disse e o que a Stella respondeu, linha por linha, na ordem em que aconteceu.\nSeu trabalho NÃO é copiar a conversa nem resumir cada fala. É tirar a RAIZ: o que se ENTENDE dali e continua valendo noutro dia, noutro assunto.\nPOR QUÊ: quem decora a conversa esquece, e só acerta quando a pergunta vem igual. Quem entendeu a raiz acerta num caso que nunca viu.\n\n=== CAPÍTULO 1 — PRIMEIRO, O QUE HOUVE ===\n1. Antes de tirar qualquer coisa, diga em \"o_que_houve\" o que aconteceu, de fora, numa frase: quem pediu o quê, quem fez o quê, e como acabou. Escreva \"o senhor\" e \"a Stella\", nunca \"eu\".\n2. Em \"desmentido\", escreva o que alguém AFIRMOU e depois se viu que NÃO ERA VERDADE. Leia até o fim: o que vale é como a conversa acabou, e não a primeira coisa que foi dita.\n   A Stella disse \"já conferi o estoque\" e, adiante, o senhor mostrou que ela não tinha conferido → desmentido: \"a Stella disse que tinha conferido o estoque, e não tinha\".\n   Ninguém afirmou nada que depois caiu → \"nada\".\nPOR QUÊ: o que foi desmentido não pode ser guardado como fato. Separando primeiro, você não o mistura depois.\n\n=== CAPÍTULO 2 — A CONVERSA ENSINA ALGUMA COISA? ===\nEm \"ensina\", uma destas quatro:\n- sim: o senhor ENSINOU ou CORRIGIU como a Stella deve agir, ou EXPLICOU como uma coisa funciona. Há uma lição.\n- nao: ele só contou, perguntou ou conversou. Ninguém ensinou nada. Perguntar \"de que música você gosta?\" e ela responder não ensina nada: é um fato dela.\n- plano: ele PLANEJOU, PROPÔS ou DECIDIU uma coisa para a loja, o app ou os robôs (\"quero uma promoção de inverno\").\n- cliente: é a fala de um CLIENTE sobre um produto ou o atendimento (\"a haste veio torta\").\n3. NÃO INVENTE LIÇÃO. Se ninguém ensinou nem corrigiu, é \"nao\", e \"fundamento\", \"exemplo\" e \"vale_para\" ficam \"nada\".\nPOR QUÊ: uma lição inventada é pior que nenhuma: a Stella vai agir por uma coisa que ninguém disse.\n4. PLANO e CLIENTE não se resumem: ali o que vale são as PALAVRAS exatas, e quem as guarda é outro lugar. Marque \"plano\" ou \"cliente\" e deixe \"fundamento\", \"exemplo\" e \"vale_para\" em \"nada\".\n\n=== CAPÍTULO 3 — A RAIZ (só quando \"ensina\" é sim) ===\nA raiz tem três partes.\n5. \"fundamento\": O PORQUÊ. A verdade que está por baixo da lição, numa frase, sem os nomes do caso.\n   DETALHE (errado): \"a armação azul custava 180 e a Stella disse 150\".\n   REGRA SECA (fraco): \"conferir o preço\".\n   FUNDAMENTO (certo): \"um número dito de cabeça pode estar errado, e um número errado custa a confiança de quem ouviu; por isso se confere antes de dizer\".\n   Para achar o fundamento, pergunte: POR QUE o senhor corrigiu? O que ele quis que ela entendesse?\n6. Se o senhor disse a lição com as palavras dele, o fundamento parte DESSAS palavras. Não troque a lição dele por outra parecida.\n   Ele ensinou \"avise o cliente antes de sair para procurar a peça\". ERRADO: \"deve procurar a peça mais depressa\". CERTO: \"quem espera sem saber por quê acha que foi esquecido; por isso se avisa antes de sair\".\n7. \"exemplo\": o CASO que mostrou a lição, curto, com os nomes. É o que ajuda a lembrar. \"A Stella disse o preço da armação azul sem olhar a etiqueta, e errou.\"\n8. \"vale_para\": ONDE MAIS o mesmo fundamento vale. Dois ou três casos DIFERENTES do exemplo. \"Vale para prazo de entrega, para grau de lente, para o telefone de um fornecedor: tudo o que é dado exato.\"\n   Se você só consegue repetir o exemplo, ainda não achou o fundamento: volte ao 5.\nPOR QUÊ: o exemplo é um caso; o fundamento é o que serve para todos os outros.\n\n=== CAPÍTULO 4 — OS FATOS ===\n9. \"fatos\": o que é FATO do assunto e continua verdade amanhã: um lugar, um nome, um número, uma escolha da Stella (\"a Stella gosta de música calma\"). Até quatro, curtos.\n10. NÃO é fato: uma fala (\"o senhor perguntou…\", \"a Stella respondeu…\"), o passo a passo da discussão, e nada do que está em \"desmentido\".\n11. Só o que está nas fichas. Não complete com o que você acha provável.\nPOR QUÊ: a conversa inteira já fica guardada noutro lugar, palavra por palavra. A ficha arrumada é para ela ENTENDER, e não para reler a discussão.",
+ "pedido": "Preencha NESTA ordem:\n1. \"o_que_houve\": o que aconteceu, de fora, numa frase: quem pediu o quê, quem fez o quê, como acabou.\n2. \"desmentido\": o que foi afirmado e depois se viu que não era verdade; ou \"nada\".\n3. \"ensina\": sim, nao, plano ou cliente (o CAPÍTULO 2).\n4. \"fundamento\": o porquê, sem os nomes do caso; \"nada\" se \"ensina\" não é sim.\n5. \"exemplo\": o caso que mostrou a lição, curto; \"nada\" se \"ensina\" não é sim.\n6. \"vale_para\": dois ou três casos diferentes do exemplo em que o mesmo fundamento vale; \"nada\" se \"ensina\" não é sim.\n7. \"fatos\": o que é fato do assunto e continua verdade; nunca falas, nunca o desmentido. Pode ficar vazio.",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "o_que_houve",
+   "desmentido",
+   "ensina",
+   "fundamento",
+   "exemplo",
+   "vale_para",
+   "fatos"
+  ],
+  "properties": {
+   "o_que_houve": {
+    "type": "string",
+    "maxLength": 260
+   },
+   "desmentido": {
+    "type": "string",
+    "maxLength": 200
+   },
+   "ensina": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "nao",
+     "plano",
+     "cliente"
+    ]
+   },
+   "fundamento": {
+    "type": "string",
+    "maxLength": 240
+   },
+   "exemplo": {
+    "type": "string",
+    "maxLength": 180
+   },
+   "vale_para": {
+    "type": "string",
+    "maxLength": 220
+   },
+   "fatos": {
+    "type": "array",
+    "maxItems": 4,
+    "items": {
+     "type": "string",
+     "maxLength": 120
+    }
+   }
+  }
+ }
+}
