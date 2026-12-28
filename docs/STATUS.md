@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a memoria da Stella: o Intelecto junta e entrega, a bibliotecaria arruma e leva; a ficha do assunto no lugar das oito falas | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 06:48 — CLAUDINHO: memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa
 - 28/12 05:37 — CLAUDINHO: fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa
 - 28/12 05:35 — CLAUDINHO: maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa
 - 28/12 05:31 — CLAUDINHO: cerebro da Stella pelas fichas do que ela viveu e uma boca so na conversa: enviado (7756c6738), o PC pegou as 05:29 sem erro; o dono testa no celular; travas de _vive ficaram (servem a aula que ela abre na conversa); docs e circuito a atualizar
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 04:18 — CLAUDINHO: 2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella
 - 28/12 03:51 — CLAUDINHO: circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella
 - 27/12 07:02 — CLAUDINHO: o jogo A melodia das arvores na televisao da Stella (v801, Teste)
-- 27/12 05:07 — CLAUDINHO: a vontade que so se cumpre com o dono espera por ele (livre.esperam); visto ao vivo no chat em 27/12
