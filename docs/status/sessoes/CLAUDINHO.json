@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "parar o teste ao lado, que atrapalhou a conversa do dono",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/cerebro.py"
+ ],
  "ultimas": [
   {
    "t": 1798446698.6156957,

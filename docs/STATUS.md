@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | parar o teste ao lado, que atrapalhou a conversa do dono | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
