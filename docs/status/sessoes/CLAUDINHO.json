@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "3o teste na copia: o ouvir sem ficha, que anota o que ele contou",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/cerebro.py"
+ ],
  "ultimas": [
   {
    "t": 1798443108.024902,

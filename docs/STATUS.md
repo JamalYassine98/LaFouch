@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | 3o teste na copia: o ouvir sem ficha, que anota o que ele contou | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
