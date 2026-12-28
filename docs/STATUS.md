@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conversa de cinco falas: ela primeiro (cópia), com o Intelecto já ligado | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | a conversa de cinco falas na cópia da raiz | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
