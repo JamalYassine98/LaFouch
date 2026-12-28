@@ -425,10 +425,31 @@ CONVERSAR, OUTRA = 'conversar', 'outra coisa'
 ACAO = ('mexer', 'criar', 'entregar')   # as ações que mudam alguma coisa ("que_acao" da leitura): olhar e nenhuma não são trabalho (intelecto.mandou)
 
 
+_GANHAS = [None, {}]   # (a marca do caderno das fichas, as ferramentas que ela ganhou): só se lê de novo quando o caderno muda
+
+
+def ganhas():
+    """AS FERRAMENTAS QUE A STELLA GANHOU (dono 28/12 20:14–20:24: "não é uma aula, ela tem que aprender automaticamente; o que tenho que ver é se a ferramenta é o que eu quero e dali eu aprovo para ela usar"): a RECEITA que ele
+    aprovou e que só LÊ (a ficha da situação: resolve.passos, de 'dono' — ponte_stella.aprova_aula) é uma FERRAMENTA, na mesma lista das da casa (de_quem): aparece no que a leitura pode dizer e no que a Stella pode escolher, com a
+    linha de para que serve, e quem a roda é quem já segue as receitas (_maos). Até aqui a receita ficava só na ficha: aprovada a pesquisa, ela disse "já estou buscando", e não buscou. → {o nome: (o que faz, a função, None)}"""
+    sys.path.insert(0, casa.memoria()); import aprende
+    try: m = os.path.getmtime(aprende.pasta('assuntos.jsonl'))
+    except OSError: m = None
+    if m is None or _GANHAS[0] != m:
+        G = {}
+        for f in aprende.fichas():
+            r = f.get('resolve') if isinstance(f.get('resolve'), dict) else {}; P = r.get('passos') or []
+            n = re.sub(r'[^a-z0-9]+', '_', str(f.get('situacao') or '').lower()).strip('_')
+            if not n or n in FERRAMENTAS or r.get('de') != 'dono' or f.get('oficio') not in (casa.TODOS, casa.STELLA) or not any(p.get('programa') for p in P) or not all(p.get('programa') or p.get('ferramenta') for p in P): continue
+            G[n] = (' — '.join(x for x in (str(r.get('faz') or f.get('em_palavras') or f['assunto']).strip(), str(r.get('regra') or '').strip()) if x), (lambda P: lambda busca, robo, quem=None: _maos(busca, robo, quem, P))(P), None)
+        _GANHAS[:] = m, G
+    return _GANHAS[1]
+
+
 def de_quem(robo='argus', aula=None):
     """AS FERRAMENTAS DE CADA UM, num lugar só → {o nome: (o que ela faz, a função, o comando da sessão)}: as da casa (FERRAMENTAS) são de todos os robôs; quem é só do dono (casa.SO_DO_DONO:
     a Elia) tem as dela — a Bíblia e a aula que ele tem aberta na tela (biblia.ferramentas)."""
-    if robo not in casa.SO_DO_DONO: return FERRAMENTAS
+    if robo not in casa.SO_DO_DONO: return dict(FERRAMENTAS, **ganhas()) if robo == casa.STELLA else FERRAMENTAS   # as da casa, e as que ela ganhou (ganhas)
     from fonte import biblia; return biblia.ferramentas(aula)
 
 
@@ -437,14 +458,14 @@ def saidas(robo='argus', aula=None):
     return tuple(de_quem(robo, aula)) + (CONVERSAR, OUTRA)
 
 
-def viva(nome, robo='argus', busca='', aula=None):
+def viva(nome, robo='argus', busca='', aula=None, quem=None):
     """A RESPOSTA VIVA da memória (aprende.pronta: "{onde estou}" numa resposta pronta; e o SABER que a bibliotecária leva à mesa do
     Intelecto maior — bibliotecaria.para_montar, 19/12 — com a frase do dono na busca): a consulta com esse nome, feita na hora — o MESMO lugar das
     consultas do cérebro (um mecanismo só; aqui entrará o prazo/frete das transportadoras). None = não há essa consulta, ou ela não achou.
     A fonte da Elia traz as falas já escritas, e não um texto (biblia.Mesa)."""
     k = re.sub(r'[\s_]+', '_', (nome or '').strip().lower()); F = de_quem(robo, aula)
     if k not in F: return None
-    try: t = F[k][1](busca, robo)
+    try: t = F[k][1](busca, robo, quem) if quem and F[k][1].__code__.co_argcount >= 3 else F[k][1](busca, robo)   # quem = o carimbo de quem pede: a que ela ganhou só roda com ele (_maos)
     except Exception: return None
     return (t or '').strip()[:TAM] or None if isinstance(t, (str, type(None))) else t
 
@@ -488,7 +509,7 @@ def conclui(f, pensada=''):
     if not isinstance(f, dict): return f
     from fonte import biblia
     if biblia.ouviu(f): return f
-    faz = str(f.get('o_que_fazer') or ''); linha = (FERRAMENTAS.get(faz) or biblia.FAZ.get(faz) or ('',))[0]
+    faz = str(f.get('o_que_fazer') or ''); linha = (FERRAMENTAS.get(faz) or ganhas().get(faz) or biblia.FAZ.get(faz) or ('',))[0]
     if linha and 'a_linha' in f:
         de = lambda t: {w for w in re.findall(r'[^\W_]{3,}', casa.sem_acento(t).lower())}; w = de(str(f['a_linha']))
         if len(w & de(faz + ' ' + linha)) * 2 < max(len(w), 1): f['o_que_fazer'] = CONVERSAR

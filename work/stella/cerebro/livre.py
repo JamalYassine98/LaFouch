@@ -504,7 +504,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
             if f and f.get('veio'): fez[e] = f; usou.append((e, f['veio'][:3000])); continue
             if f is None: usou.append((e, 'não consegui fazer isto agora')); continue
             return dict(q, usou=usou, seguiu=f)
-        usou.append((e, str(ferramentas.viva(e, r, frase) or 'nada')[:3000]))
+        usou.append((e, str(ferramentas.viva(e, r, frase, quem='dono') or 'nada')[:3000]))   # só o dono chega aqui (vigia._pela_vontade)
 
 
 _ABRE = {}   # a aula nova que ela escolheu na conversa ({'q': o que ela quis}): a primeira coisa que faz quando a conversa acaba
