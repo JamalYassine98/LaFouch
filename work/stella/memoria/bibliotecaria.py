@@ -377,7 +377,7 @@ FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INT
 CITOU = {}   # {a fala do dono: a hora da fala que ele arrastou para responder} (vigia.atende põe; as 12 últimas): o fio a traz
 
 
-def fio(robo, frase=None, aula=None, citou=None):
+def fio(robo, frase=None, aula=None, citou=None, entendido=False):
     """O FIO DA CONVERSA É A CONVERSA (dono 21/12 18:24–18:25: "NÃO é difícil o conceito do fio da conversa" · "Então tire esse corte"): as
     falas da conversa — a mesa inteira, não só as deste robô —, na ordem em que foram ditas, cada uma com QUEM disse, as FIO mais novas. Sem
     corte pelo assunto: o que se elaborou fica nos planos, e o assunto acaba quando o plano é implementado (_plano_do_assunto, na frente).
@@ -409,7 +409,7 @@ def fio(robo, frase=None, aula=None, citou=None):
                                                              ' '.join(x['texto'].split())[:casa.BALAO]))
                 k = x.get('caso') or {}   # O QUE ELA FEZ VEM COM O QUE ELA DISSE (dono 27/12 03:13): só as palavras vinham; ela disse "coelho", tinha desenhado um gato, e não havia como ver o engano
                 if x.get('de') == r and k.get('degrau') == 'Vontade' and k.get('resultado'): FEZ[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô fez' if r == robo else 'o que %s fez' % r.capitalize(), k['resultado'])
-                if x.get('de') == r == robo == casa.STELLA and k.get('entendeu'): ENTENDEU[str(x.get('em'))] = ('o que o robô entendeu disto', k['entendeu'])   # O ENTENDIDO VOLTA COM A FALA DELE (28/12): ela tinha a frase crua, leu "consertei" e não ligou a "troquei a corrente"
+                if entendido and x.get('de') == r == robo == casa.STELLA and k.get('entendeu'): ENTENDEU[str(x.get('em'))] = ('o que o robô entendeu disto', k['entendeu'])   # O ENTENDIDO VOLTA COM A FALA DELE, PARA QUEM PENSA (28/12): ela tinha a frase crua, leu "consertei" e não ligou a "troquei a corrente". Quem OUVE não o recebe (entendido=False): com o que entendeu da fala anterior na frente, ele o copiava para a fala nova, e ela respondia a mesma coisa duas vezes (o dono viu, 28/12 05:35)
                 if x.get('de') == r == robo and k.get('pensou'): PENSOU[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô pensou, e só ele sabe', k['pensou'])   # O QUE ELA PENSOU VOLTA PARA ELA (27/12): só a fala vinha; ela lembrava das dicas, e não da fruta que tinha escolhido
         T_, soma = [], 0
         for em_, _, q, tx in reversed(sorted(set(L))[-FIO:]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
