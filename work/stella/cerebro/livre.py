@@ -253,6 +253,9 @@ def lembra(o_que, CX=None):
     return E + ([R[i] for i in bibliotecaria.perto(R, E[0], 1)] if E else []) + bibliotecaria.estudou(o_que)
 
 
+_QUER = {}   # o que ela quis por último ({'quero'}): o intelecto presta atenção nisto quando ele fala
+
+
 def _busca(q):
     """a vontade vai à memória, pelo que ela disse que isso a faz lembrar, e à conversa guardada, por um detalhe; ela disse "nada", e ninguém procura por ela"""
     _QUER['quero'] = q.get('quero'); t = str(q.get('lembrar') or '').strip(' ."')
