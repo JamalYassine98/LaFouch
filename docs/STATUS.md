@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ensinar a Stella o que e subir ao motor (pedir ajuda), no livro dela e no nome da opcao | work/stella/cerebro/livre.py, work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 

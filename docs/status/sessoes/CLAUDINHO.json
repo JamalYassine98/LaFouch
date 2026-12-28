@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "ensinar a Stella o que e subir ao motor (pedir ajuda), no livro dela e no nome da opcao",
+ "arquivos": [
+  "work/stella/cerebro/livre.py",
+  "work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json"
+ ],
  "ultimas": [
   {
    "t": 1798485574.5630581,
