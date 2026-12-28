@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o entendido da fala anterior vai so a quem pensa",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798447035.806569,
+   "r": "fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa"
+  },
   {
    "t": 1798446939.560946,
    "r": "maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa"
@@ -41,10 +42,6 @@
   {
    "t": 1798358878.4831274,
    "r": "a vontade que so se cumpre com o dono espera por ele (livre.esperam); visto ao vivo no chat em 27/12"
-  },
-  {
-   "t": 1798355614.1728125,
-   "r": "um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde"
   }
  ],
  "bateria": {
