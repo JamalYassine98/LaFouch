@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | organizar o cerebro da Stella: circuito e teste na copia (uma regua so) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 03:51 — CLAUDINHO: circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella
 - 27/12 07:02 — CLAUDINHO: o jogo A melodia das arvores na televisao da Stella (v801, Teste)
 - 27/12 05:07 — CLAUDINHO: a vontade que so se cumpre com o dono espera por ele (livre.esperam); visto ao vivo no chat em 27/12
 - 27/12 04:13 — CLAUDINHO: um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 27/12 00:02 — CLAUDINHO: as quatro provas refeitas: Bíblia 97, Contexto 97 e 97, escrita 84
 - 26/12 23:49 — CLAUDINHO: provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC
 - 26/12 23:30 — CLAUDINHO: duas falas juntas não se apagam; a Stella desenha na conversa
-- 26/12 22:23 — CLAUDINHO: aulas lidas e desenho da memória feito (só leitura e desenho)

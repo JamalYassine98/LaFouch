@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar o cerebro da Stella: circuito e teste na copia (uma regua so)",
- "arquivos": [
-  "work/esbocos/o-que-fazer/cerebro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798440695.6281683,
+   "r": "circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella"
+  },
   {
    "t": 1798365723.2473729,
    "r": "o jogo A melodia das arvores na televisao da Stella (v801, Teste)"
@@ -40,10 +42,6 @@
   {
    "t": 1798338652.388107,
    "r": "duas falas juntas não se apagam; a Stella desenha na conversa"
-  },
-  {
-   "t": 1798334634.162651,
-   "r": "aulas lidas e desenho da memória feito (só leitura e desenho)"
   }
  ],
  "bateria": {
