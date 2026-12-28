@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "teste na copia: querer com proposito (ela fica livre quando a conversa para, com o motivo junto)",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/cerebro.py"
+ ],
  "ultimas": [
   {
    "t": 1798444985.1967154,

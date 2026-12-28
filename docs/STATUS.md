@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | teste na copia: querer com proposito (ela fica livre quando a conversa para, com o motivo junto) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
