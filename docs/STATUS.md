@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | parar o estudo da folha (dono 28/12 18:14) e estudar o caminho de uma ordem | — |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 19:30 — CLAUDINHO: o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa
 - 28/12 16:55 — CLAUDINHO: o livro da Stella ensina que pedir ajuda e subir ao motor, e a opcao leva o nome (871dab631), por ordem do dono; o PC pegou, ponte quente 16:54; o dono testa
 - 28/12 16:19 — CLAUDINHO: aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora
 - 28/12 16:12 — CLAUDINHO: aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 06:48 — CLAUDINHO: memoria da Stella corrigida e enviada (35d906246) com o sim do dono: o Intelecto junta e entrega inteiro, a bibliotecaria arruma e leva, a ficha do assunto no lugar das oito falas; o PC pegou e a ponte religou 06:47; o dono testa
 - 28/12 05:37 — CLAUDINHO: fio: o entendido so para quem pensa (bibliotecaria.fio entendido=True em vigia._pela_vontade); o dono testa
 - 28/12 05:35 — CLAUDINHO: maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa
-- 28/12 05:31 — CLAUDINHO: cerebro da Stella pelas fichas do que ela viveu e uma boca so na conversa: enviado (7756c6738), o PC pegou as 05:29 sem erro; o dono testa no celular; travas de _vive ficaram (servem a aula que ela abre na conversa); docs e circuito a atualizar
