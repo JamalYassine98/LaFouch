@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | teste na cópia: a vontade nasce do que foi dito | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | a conversa de cinco falas: medir a Stella de hoje | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
