@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | medir a segunda cadeira do Intelecto fora da placa (so medida) | work/esbocos/o-que-fazer/mede_arrumar.py |
 
 ## Fila
 

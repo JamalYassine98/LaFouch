@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "medir a segunda cadeira do Intelecto fora da placa (so medida)",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/mede_arrumar.py"
+ ],
  "ultimas": [
   {
    "t": 1798453978.4495363,
