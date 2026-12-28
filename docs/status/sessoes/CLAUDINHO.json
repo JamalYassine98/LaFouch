@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o Intelecto ocupado nao e desligado (maior.vivo)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798446939.560946,
+   "r": "maior.vivo: ocupado nao e desligado (demora e sem vaga = de pe; ninguem na porta e carregando = nao); conferido nos 5 casos aqui; o dono testa"
+  },
   {
    "t": 1798446698.6156957,
    "r": "cerebro da Stella pelas fichas do que ela viveu e uma boca so na conversa: enviado (7756c6738), o PC pegou as 05:29 sem erro; o dono testa no celular; travas de _vive ficaram (servem a aula que ela abre na conversa); docs e circuito a atualizar"
@@ -40,10 +42,6 @@
   {
    "t": 1798355614.1728125,
    "r": "um cérebro só (memória ligada ao intelecto e à vontade) e a fala citada chega a quem responde"
-  },
-  {
-   "t": 1798353360.1148772,
-   "r": "uma Stella so: a mesma lembranca conversando, sozinha e com o lapis; falta ver ao vivo"
   }
  ],
  "bateria": {
