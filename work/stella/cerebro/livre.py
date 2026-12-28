@@ -224,10 +224,10 @@ _QUER = {}   # o que ela quis por último ({'quero', 'importa'}): o intelecto pr
 
 
 def _busca(q, frase=''):
-    """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (as falas como foram ditas: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada", e ninguém procura por ela.
+    """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (as falas como foram ditas: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada": as aulas não vêm, e o histórico vem só pelo que a fala dele pede (bibliotecaria.DITO_SO_A_FALA).
     frase = a fala de agora, que não volta. O assunto vivido também chega pela ficha que o Intelecto apontou ao ouvir (bibliotecaria.apontada); até 28/12 daqui só vinham aulas: pediu uma conversa de antes, e não veio nada"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    import bibliotecaria; return bibliotecaria.foi_dito(t, frase) + bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
+    t = '' if t.lower() == 'nada' else t; import bibliotecaria; return bibliotecaria.foi_dito(t, frase) + (bibliotecaria.estudou(t) if t else [])   # o histórico vem também pela fala dele; as aulas, só pelo que ela quis lembrar
 
 
 def para_entender():

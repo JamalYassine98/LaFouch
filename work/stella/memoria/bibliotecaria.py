@@ -517,27 +517,29 @@ def estudou(frase, entendi='', n=2):
     return ['na aula "%s" eu estudei: %s' % (A['aula'][i], ' '.join(str(A['texto'][i]).split())) for i in np.argsort(-s)[:n] if s[i] > ESTUDADA]
 
 
-DITO = 1.0   # quanto uma fala guardada tem de bater com o que ela quer lembrar para vir: a soma das palavras em comum, cada uma valendo mais quanto mais rara (até 1). Uma palavra comum, sozinha, não traz nada
+DITO, DITO_SO_A_FALA = 1.0, 2.0   # quanto um momento guardado tem de bater para vir: a soma das palavras em comum, cada uma valendo mais quanto mais rara (até 1). Com o que ELA quis lembrar, uma palavra rara basta; só com a fala dele, duas — uma palavra comum, sozinha, não traz nada
 
 
 def foi_dito(lembrar, frase='', n=3):
-    """O QUE FOI DITO, DO HISTÓRICO DA CONVERSA (28/12): a conversa inteira está guardada, palavra por palavra (memoria/conversa.py), e a mesa dela é pequena. Ela diz do que quer lembrar
-    (a linha "lembrar" da vontade) e daqui vêm as falas que batem, COMO FORAM DITAS → [uma frase por fala], a que mais bate primeiro; no empate, a dele antes da dela, e a que tem mais dentro.
-    Não depende da ficha: em 28/12 a instrução foi guardada numa ficha, o pedido de reler foi apontado a outra, e ela disse que não tinha a instrução. frase = a fala de agora, que não vem de volta."""
+    """O QUE FOI DITO, DO HISTÓRICO DA CONVERSA (28/12): a conversa inteira está guardada, palavra por palavra (memoria/conversa.py), e a mesa dela é pequena. Daqui vêm os MOMENTOS que batem com o que ela quis lembrar
+    (a linha "lembrar" da vontade) e com a fala dele de agora, COMO FORAM DITOS: a fala dele e, junto, o que ela respondeu — uma ordem antiga sem a resposta parece ordem aberta (18:26) → [uma frase por momento], o que
+    mais bate primeiro. Não depende da ficha (a instrução foi guardada numa, o pedido de reler apontado a outra: 18:37) nem de ela ter escrito do que lembrar (escreveu "nada" em três de três: 18:48–18:58)."""
     import collections, calendar, time
     from intelecto.porta import palavras
-    w = palavras(lembrar or '')
-    if not w: return []
+    wl, wf = palavras(lembrar or ''), palavras(frase or '')
+    if not (wl or wf): return []
     sys.path.insert(0, casa.memoria()); import conversa
-    agora = ' '.join((frase or '').split())
-    L = [x for r in _cadernos(casa.STELLA) for x in conversa._todas(r) if (x.get('texto') or '').strip() and ' '.join(x['texto'].split()) != agora]
-    P = [palavras(x['texto']) for x in L]; conta = collections.Counter(k for p in P for k in p)
-    N = sorted(((sum(min(1., 3. / conta[k]) for k in w & p), L[i].get('de') == 'dono', len(L[i]['texto']), i) for i, p in enumerate(P)), reverse=True)[:n]
+    agora = ' '.join((frase or '').split()); M = {}   # o momento = a hora da fala dele: {em: [a fala dele, a resposta]}
+    for r in _cadernos(casa.STELLA):
+        for x in conversa._todas(r):
+            if (x.get('texto') or '').strip(): M.setdefault((r, x.get('em')), ['', ''])[x.get('de') != 'dono'] = ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', x['texto']).split())
+    L = [(k, v) for k, v in M.items() if v[0] != agora]; P = [palavras(' '.join(v)) for _, v in L]; conta = collections.Counter(k for p in P for k in p)
+    nota = lambda w, p: sum(min(1., 3. / conta[k]) for k in w & p)
+    N = sorted(((nota(wl, p) + nota(wf, p) / 2, len(L[i][1][0]), i) for i, p in enumerate(P) if nota(wl, p) >= DITO or nota(wf, p) >= DITO_SO_A_FALA), reverse=True)[:n]
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
-    quem = lambda x: 'o senhor disse' if x.get('de') == 'dono' else 'eu respondi' if x.get('de') == casa.STELLA else '%s disse' % str(x.get('de')).capitalize()
-    return ['no histórico da conversa, em %s, %s: "%s"' % (quando(L[i].get('em')), quem(L[i]), ' '.join(re.sub(r'ARQUIVO\{[^}]*\}', '(uma foto)', L[i]['texto']).split())[:700]) for s, _, _, i in N if s >= DITO]
+    return ['no histórico da conversa, em %s, %s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if L[i][0][0] == casa.STELLA else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x)) for _, _, i in N]
 
 
 def _plano_do_assunto(assunto):
