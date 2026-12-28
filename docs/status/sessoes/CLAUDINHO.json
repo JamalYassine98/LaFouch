@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "guardar as fichas colhidas numa pasta do PC e tirar da memoria (ordem do dono 28/12 04:26)",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/guarda_fichas.py"
+ ],
  "ultimas": [
   {
    "t": 1798442316.5719645,

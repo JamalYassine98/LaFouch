@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | guardar as fichas colhidas numa pasta do PC e tirar da memoria (ordem do dono 28/12 04:26) | work/esbocos/o-que-fazer/guarda_fichas.py |
 
 ## Fila
 
