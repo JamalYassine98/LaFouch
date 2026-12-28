@@ -3,7 +3,7 @@
 #   hoje    = como ela está: as 8 últimas falas e tudo o que pensou nelas
 #   mesa    = o 1º passo: a mesa se limpa. O assunto mudou (o Intelecto já diz isto na leitura): sai o que é de antes. No mesmo assunto: as falas dele inteiras, o que ela disse em poucas palavras, e só o último pensamento
 #   cerebro = a mesa, e o momento que acabou vira UMA lembrança; a fala dele a acorda por qualquer pedaço do que aconteceu, e vem o momento inteiro
-# O fundamento: Ben-Yakov e Henson 2018 (o momento se guarda quando acaba) · Horner 2015 (um pedaço traz o resto) · Nee e Brown 2013 (segurar demais é repetir).   cerebro.py [quantas vezes cada conversa]
+# O fundamento (as três ligadas: o dono, 28/12): Ben-Yakov e Henson 2018 (o momento se guarda quando acaba) · Horner 2015 (um pedaço traz o resto) · Nee e Brown 2013 (segurar demais é repetir).   cerebro.py [quantas vezes cada conversa]
 import sys, os, re, json, time, difflib, pathlib, tempfile, collections
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
