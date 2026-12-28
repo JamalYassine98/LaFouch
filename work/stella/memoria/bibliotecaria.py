@@ -371,6 +371,7 @@ def para_montar(frase, f, R, robo, aula=None, quem='dono'):
 
 
 FIO = 8          # quantas falas da conversa vão à mesa (quatro idas e voltas) — só para a leitura não pesar; o resto está nos planos
+VAIVEM = 2       # para a STELLA, da conversa crua vai só o último vaivém (a fala dele e a resposta dela): o resto vem pela FICHA DO ASSUNTO, de qualquer dia (junta, apontada), e a fala antiga, como foi dita, pelo HISTÓRICO (do_historico). Em 28/12 18:26 as falas antigas dele voltaram à mesa sem as respostas dela, e a primeira leitura tomou ordens já cumpridas por abertas: respondeu a uma conta de antes no lugar da instrução nova
 FIO_LETRAS = 5000   # e quanto elas somam: da mais nova para trás, cada uma INTEIRA (dono 21/12 22:25) enquanto couber; a mais velha que não cabe vai pelo começo, como antes (o pedido que sobe à cabeça leva o mesmo fio e tem 8.000)
 
 
@@ -411,10 +412,7 @@ def fio(robo, frase=None, aula=None, citou=None):
                 if x.get('de') == r and k.get('degrau') == 'Vontade' and k.get('resultado'): FEZ[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô fez' if r == robo else 'o que %s fez' % r.capitalize(), k['resultado'])
                 if x.get('de') == r == robo and k.get('pensou'): PENSOU[str(x.get('em')), ' '.join(x['texto'].split())[:casa.BALAO]] = ('o que o robô pensou, e só ele sabe', k['pensou'])   # O QUE ELA PENSOU VOLTA PARA ELA (27/12): só a fala vinha; ela lembrava das dicas, e não da fruta que tinha escolhido
         T_, soma = [], 0
-        S = sorted(set(L))[-(2 * FIO if robo == casa.STELLA else FIO):]
-        if robo == casa.STELLA:   # PARA A STELLA, AS FALAS DELE FICAM E DAS DELA SÓ A ÚLTIMA (dono 28/12 16:59–17:08: "ela não leu… a culpa é nossa de como ela lê as conversas"): até aqui ia só o último vaivém (06:43, contra as 8 falas), e a
-            u = max((i for i, x in enumerate(S) if x[2] == 'robô'), default=-1); S = [x for i, x in enumerate(S) if x[2] != 'robô' or i == u]   # instrução dele saía da mesa na segunda resposta. O que a fazia repetir eram as respostas DELA voltando, e não as falas dele
-        for em_, _, q, tx in reversed(S):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
+        for em_, _, q, tx in reversed(sorted(set(L))[-(VAIVEM if robo == casa.STELLA else FIO):]):   # no mesmo momento, a fala do dono antes das respostas — e UMA vez só
             f_, p_ = (q not in ('dono', 'cliente') and D.get((em_, tx)) for D in (FEZ, PENSOU)); tx = tx if soma + len(tx) <= FIO_LETRAS else tx[:200]; soma += len(tx); T_ += [(q, tx)] + [f_] * bool(f_) + [p_] * bool(p_)   # de trás para a frente: o feito fica antes da fala que o conta
         if alvo and any(q not in ('dono', 'cliente') and tx[:200] == ' '.join(alvo[1]['texto'].split())[:200] for q, tx in T_): alvo = None   # A FALA MARCADA JÁ ESTÁ NA FRENTE (dono 28/12 07:27: "ela principalmente repete quando eu marco ela"): trazer é para a fala que saiu da frente; a última resposta dela, marcada, ficava duas vezes na mesa, uma com o aviso, e ela a repetia (9 marcações em 28/12, todas da última resposta)
         if alvo:
