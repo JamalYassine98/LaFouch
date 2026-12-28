@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conversa de cinco falas, com o ouvir e o pensar juntos (cópia) | work/esbocos/o-que-fazer/cerebro.py |
+| CLAUDINHO | a conversa de cinco falas: ouvir e pensar juntos, ela primeiro (cópia) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
