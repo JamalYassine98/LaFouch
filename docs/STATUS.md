@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | teste na copia: so a ligacao entre o Intelecto e a memoria (cinco falas) | work/esbocos/o-que-fazer/cerebro.py |
 
 ## Fila
 
