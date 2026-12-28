@@ -39,7 +39,7 @@ RESUMO = ('Você recebe uma fala que a Stella disse ao senhor. Escreva, em uma l
           'os números, o que ela escolheu, o que prometeu e a pergunta que ficou esperando resposta. Deixe de fora os cumprimentos e o carinho repetido. Use outras palavras, não a frase dela. Não acrescente nada.')   # o mesmo de vontade.py (boca)
 
 
-class J: jeito, momento, ficou, dela, leu = 'hoje', [], [], [], ''
+class J: jeito, momento, ficou, dela, leu, acorda = 'hoje', [], [], [], '', False
 _R = {}
 def resumo(t):   # a mesma fala, o mesmo resumo, para as duas
     if t not in _R: _R[t] = _resumo(t)
@@ -146,12 +146,20 @@ def perto_de(frase):   # por que a lembrança veio, ou não: o quanto cada uma e
     return ' · '.join('%.2f %s "%s"' % (M[i], *(D[i][0], D[i][1][:70])) for i in sorted(range(len(D)), key=lambda i: -M[i])[:5])
 
 
+# O FIO QUE FALTA (23:47: o que as três têm em comum): a lembrança que a fala dele acorda chega a quem OUVE, e não a quem PENSA — no circuito, a linha tracejada de A MEMÓRIA até PENSAR. Com o +, a mesma lembrança segue junto do que ela entendeu
+_entendeu = intelecto.entendeu
+def entendeu(frase):
+    e = _entendeu(frase); L = [x for x in livre.lembra(frase) if not x.startswith('na aula')][:4] if J.acorda and e else []
+    return e + ('\n\nO QUE ISTO ME FEZ LEMBRAR (já está comigo):\n' + '\n'.join('- ' + x[:300] for x in L) if L else '')
+intelecto.entendeu = entendeu
+
+
 def igual():
-    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'mesa', 'cerebro'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
+    import copy; R = collections.defaultdict(collections.Counter); JEITOS = ('hoje', 'hoje+', 'mesa', 'cerebro', 'cerebro+'); total = VEZES * len(JEITOS) * sum(len(h[2]) for h in HISTORIAS); diz('MESMO HISTÓRICO, palavra por palavra · começou às %s · %d respostas' % (time.strftime('%H:%M'), total)); feitas = 0
     for h, (nome, H, Q) in enumerate(HISTORIAS):
         PONTO = {}
-        for jeito in JEITOS:   # o mesmo passado para as três
-            nasce(jeito); espera()
+        for jeito in ('hoje', 'mesa', 'cerebro'):   # o mesmo passado para todas
+            nasce(jeito); J.acorda = False; espera()
             for n, (frase, dela, pensou) in enumerate(H):
                 novo = le(frase)[1]; conversa.lembra(r, 'sala', '2026-12-27T15:%02d:00.000Z' % n, frase, dela, dict(id='h%d' % n, quem='dono', degrau='Vontade', resultado='', pensou=pensou, assunto=list(maior.assunto(frase) or ('', True))))
                 if jeito != 'hoje':
@@ -162,10 +170,10 @@ def igual():
             diz('\n=== %s ===  (%d de %d)\n  DONO: %s' % (nome, feitas, total, frase))
             for vez in range(VEZES):
                 for jeito in JEITOS:
-                    espera(); J.jeito = jeito; b, m, f_ = copy.deepcopy(PONTO[jeito]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
+                    espera(); base = jeito.rstrip('+'); J.jeito, J.acorda = base, jeito != base; b, m, f_ = copy.deepcopy(PONTO[base]); B.clear(); B.update(b); J.momento, J.ficou = m, f_; maior._entende.cache_clear(); livre._ENTENDER.clear(); livre._QUER.clear(); SORTE.update(n=0, de=100000 * (vez + 1) + 5000 * h + 50 * i); C = R[jeito]; feitas += 1
                     try:
                         fio, novo = le(frase)
-                        if jeito != 'hoje' and novo: fio = ()
+                        if base != 'hoje' and novo: fio = ()
                         q = livre.responde(frase, fio, CX=FALSA, log=lambda *a: None, cumpre=lambda e: foto(frase)); f = um(q.get('fala'))
                     except Exception as x: diz('    %-8s não veio: %s: %s' % (jeito, type(x).__name__, str(x)[:200])); C['não veio'] += 1; continue
                     rep = repetiu(f, [x[1] for x in H]); C['falas'] += 1; C['repetiu'] += bool(rep); ok = prova and bool(prova[1](f, {}))
