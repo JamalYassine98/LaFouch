@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | guardar as fichas colhidas numa pasta do PC e tirar da memoria (ordem do dono 28/12 04:26) | work/esbocos/o-que-fazer/guarda_fichas.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 28/12 04:31 — CLAUDINHO: fichas colhidas guardadas em D:/LaFouch/Stella/fichas-guardadas/2026-12-28 e tiradas da memoria (PC e nuvem) por ordem do dono: fichas 14378->8, frases 135488->49; volta com guarda_fichas.py volta <pasta>; nao testado em conversa
 - 28/12 04:18 — CLAUDINHO: 2o teste na copia (so a ligacao entre o Intelecto e a memoria): 0 de 3, nao passou; mostrou que o que o Intelecto anota guarda a intencao e perde os fatos; nada foi a Stella
 - 28/12 03:51 — CLAUDINHO: circuito do cerebro da Stella organizado (5 pedacos lidos e anotados, 3 quadros repetidos fora, nomes unificados); 1o teste na copia (uma regua so): 0 de 3, nao passou, nada foi a Stella
 - 27/12 07:02 — CLAUDINHO: o jogo A melodia das arvores na televisao da Stella (v801, Teste)
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 27/12 02:24 — CLAUDINHO: o caderno diz quando ela escreve no diario ou fala com o dono (v800, no Teste)
 - 27/12 02:00 — CLAUDINHO: a mensagem do dono é atendida primeiro, e cada prova é lida uma vez só
 - 27/12 00:02 — CLAUDINHO: as quatro provas refeitas: Bíblia 97, Contexto 97 e 97, escrita 84
-- 26/12 23:49 — CLAUDINHO: provas justas (Bíblia, escrita, Contexto); falta refazer as provas no PC
