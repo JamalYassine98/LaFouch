@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | firmar a prova da fala (3 vezes, 2 de 3) e o primeiro livro curto: entregar em linhas, no jeito da Situação | work/stella/escola/treina.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 13:04 — CLAUDINHO: quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo
 - 29/12 12:52 — CLAUDINHO: lidos os tipos que a leitura já decide (ele · que_acao · o_que_fazer · bate) e o resolve das fichas; nada mudado
 - 29/12 12:41 — CLAUDINHO: a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra
 - 29/12 12:21 — CLAUDINHO: a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 11:35 — CLAUDINHO: caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)
 - 29/12 11:25 — CLAUDINHO: circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado
 - 29/12 11:19 — CLAUDINHO: medida lado a lado feita: livro limpo ≈ livro de antes na fala (não melhorou); o 'desenvolva' voltou ao texto de antes (a5137b3a1)
-- 29/12 11:12 — CLAUDINHO: segunda rodada na mesa: 5 de 6 certas com o livro limpo; mede_limpeza (antes × limpo, mesmas falas) rodando no PC
