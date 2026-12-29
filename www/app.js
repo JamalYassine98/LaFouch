@@ -1061,7 +1061,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + cvTexto(m.escrevendo) + '</span><i class="cvPena" aria-hidden="true"></i>' : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' + (o.camera ? o.camera(m) : '')) : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + cvTexto(m.escrevendo) + '</span><i class="cvPena" aria-hidden="true"></i>' + (o.camera && m.camera ? o.camera(m) : '') : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' + (o.camera ? o.camera(m) : '')) : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {
@@ -4221,7 +4221,7 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 813;
+  var APP_BUILD = 814;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
   var APP_NOME = '5.93.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
