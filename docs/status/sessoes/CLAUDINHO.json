@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a prova da fala: a escola passa a provar o livro da fala pela fala de verdade (ramo em treina.aula + perguntas com gabarito)",
- "arquivos": [
-  "work/stella/escola/treina.py",
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798557687.4430475,
+   "r": "a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)"
+  },
   {
    "t": 1798556451.7027977,
    "r": "nome trocado de uma vez: VISÃO é o que a Stella usa, olhos só os do Argus (54fe26620; PC pegou, ponte quente 11:59, contexto inteiro)"
@@ -42,10 +42,6 @@
   {
    "t": 1798552220.7150078,
    "r": "livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono"
-  },
-  {
-   "t": 1798551620.4347682,
-   "r": "histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)"
   }
  ],
  "bateria": {
