@@ -34,7 +34,7 @@
     // a tela do cômodo dele (a reunião nova). Um OLHO só é "na mesa" enquanto tem o cômodo (28/12): ele entra na sala no 1º gesto e o
     // cômodo fecha quando o trabalho acaba (a ordem fecha) — o nome dele fica na lista da sala, mas sem cômodo ele não está trabalhando aqui
     if (p && !p.vem && (!n || CMD.por[id])) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };
-    if (p) return { e: 'chamado', p: p, diz: 'chamando' };
+    if (p && p.vem) return { e: 'chamado', p: p, diz: 'chamando' };   // chamado e ainda não veio (o olho que está na sala sem cômodo segue adiante: no PC, conferindo ou livre)
     var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
     if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
     if (pc && pc.faz) return { e: 'pc', diz: 'no PC', faz: pc.faz };
