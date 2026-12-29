@@ -33,11 +33,9 @@ def camadas(porta=PORTA):
     m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
 
 
-_VE = {}
-def sem_olhos(porta=PORTA):
-    """o que está de pé foi ligado SEM os olhos, e o arquivo deles já está na pasta? (quem religa é o plantão, com ninguém a usá-lo: maior_de_pe)"""
-    if _VE.get(porta) or not os.path.isfile(os.path.join(casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'), OLHOS)): return False
-    _VE[porta] = '--mmproj' in (_comando(porta) or '--mmproj'); return not _VE[porta]   # visto com os olhos uma vez, não se pergunta de novo ao Windows (quem liga daqui em diante já os leva)
+def com_olhos(porta=PORTA):
+    """o que está de pé nesta porta foi ligado COM os olhos? (o da conversa não pode: liga — quem o religa é o plantão, maior_de_pe)"""
+    return '--mmproj' in (_comando(porta) or '')
 
 
 def usado():
@@ -147,7 +145,7 @@ def carregados(porta=PORTA):
     except Exception: return {}
 
 
-def liga(porta=PORTA, camadas=INTEIRO, escola=None):
+def liga(porta=PORTA, camadas=INTEIRO, escola=None, olhos=False):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
     na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
@@ -157,7 +155,9 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
-    V = ['--mmproj', win(os.path.join(pasta, OLHOS))] if porta == PORTA and os.path.isfile(os.path.join(pasta, OLHOS)) else []   # os olhos: só o da conversa (um trabalho à parte — a segunda cadeira, a escola — lê texto)
+    # OS OLHOS NÃO VÃO NO DA CONVERSA (29/12 08:27–08:36, erro meu: com o arquivo de visão o servidor deixa de repartir o contexto entre as vagas — cada vaga ficou com 6.144 pedaços em vez dos 24.576 de todas —, as leituras de 6 a 12 mil pedaços
+    # voltaram "400: exceeds the available context size" e TODA fala subiu ao Claude): só quem pede `olhos` os leva, num servidor à parte
+    V = ['--mmproj', win(os.path.join(pasta, OLHOS))] if olhos and os.path.isfile(os.path.join(pasta, OLHOS)) else []
     return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '-np', str(VAGAS), '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 

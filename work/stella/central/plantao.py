@@ -550,7 +550,13 @@ def camadas_do_maior(maior, treinando, usado_ha):
 
 def _desliga_maior(maior):
     for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
-    MAIOR['proc'] = None; maior.DE_PE['camadas'] = None
+    MAIOR['proc'] = None; maior.DE_PE['camadas'] = None; MAIOR['olhos'] = None
+
+
+def _com_olhos(maior):
+    """o que está de pé foi ligado com os olhos? Perguntado ao Windows uma vez por servidor (o que o plantão liga não os leva)"""
+    if MAIOR.get('olhos') is None: MAIOR['olhos'] = maior.com_olhos()
+    return MAIOR['olhos']
 
 
 def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também quando o Intelecto cai: maior.liga — casa.acorda_quando_sair)
@@ -559,7 +565,7 @@ def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também qua
         if MAIOR['disse'] != k: MAIOR['disse'] = k; log(texto); MAIOR['estado'] = time.strftime('%d/%m %H:%M:%S ') + texto; bate()   # também na caixa (estado.json): vê-se sem procurar
     if maior.vivo(prazo=2):
         if maior.DE_PE['camadas'] is None: maior.DE_PE.update(camadas=maior.camadas())   # como o que está de pé foi ligado (lido uma vez)
-        c = sorted(maior.carregados()); antigo = (['ainda carrega o LoRA de %s' % ', '.join(c)] if c else []) + ['sem os olhos (o arquivo de visão chegou depois)'] * maior.sem_olhos()
+        c = sorted(maior.carregados()); antigo = (['ainda carrega o LoRA de %s' % ', '.join(c)] if c else []) + ['com os olhos, que tiram o contexto da conversa'] * _com_olhos(maior)
         # O QUE ESTÁ DE PÉ LIGADO DE UM JEITO DE ANTES é religado como a conversa precisa (maior.liga: puro — dono 17–18/12, "tira o lora"),
         # com ninguém a usá-lo, nunca no meio de uma conversa
         if antigo and MAIOR.get('trocou') != antigo and not (P.pausado() or E.rodando() or T._RODANDO or conversa_em_curso()):
