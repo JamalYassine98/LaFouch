@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-121523-204",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "3eb5a11022fcb8fd6cc1b6a5187b5e8b0a7a885c",
  "ramo": "pc/argus/argus-1229-121523-204",
  "pedido_em": "2026-12-29 12:15:23",
+ "commit": "3eb5a11022fcb8fd6cc1b6a5187b5e8b0a7a885c",
  "comeco": "2026-12-29 12:15:43",
- "onde": "pc",
  "argus": [
   "argus-1229-121523-204"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-121523-204": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: feito\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes; não resolvi sem você). O `mede_prova_fala.py` já estava na pasta e a árvore estava limpa. Rodei `python3 work/esbocos/o-que-fazer/mede_prova_fala.py` uma vez, em primeiro plano; terminou sem erro. Não alterei arquivos e não chamei olhos. Placar do próprio programa: prova 7 de 10, paralela 9 de 10. Os erros da prova são: lista da praia (pediu lista e veio texto corrido), café coado (passo a passo sem o formato pedido) e astigmatismo (pediu ajuda ao motor e a escolha foi pesquisar na internet). Na paralela, o erro é a pilha do relógio (escolheu pesquisar na internet em vez de explicar em linhas).",
  "fim": "2026-12-29 12:19:14",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.78108249,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 15703,
+  "cache_read_input_tokens": 527178,
+  "output_tokens": 21,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 3.6
 }
