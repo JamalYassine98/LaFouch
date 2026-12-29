@@ -11,7 +11,8 @@ CAIXA = 'textarea[name=q], input[name=q]'   # a caixa de busca dos três
 PROVA = re.compile(r'captcha|not a robot|n[aã]o sou um rob[oô]|unusual traffic|tr[aá]fego incomum|verify (that )?you( are|.re) (a )?human|confirme que (voc[eê] )?[eé] humano|/sorry/|challenge|bots tamb[eé]m usam|feita por um ser humano|made by a human', re.I)   # a página que pede a prova de que não é um robô
 DA_CASA = re.compile(r'\b(clientes?|pedidos?|vendas?|senha|chave|(nossa|minha) loja)\b', re.I)   # o que é da casa não vai para a internet
 ESPERA = 12000    # ms que ela espera uma página; a que não vem, ela conta que não veio
-ACHADOS, TRECHO, PAGINA, LER = 6, 60, 330, 3   # quantos resultados ela olha · as letras de cada título · as letras que conta de cada página · quantas páginas ela abre e lê (cabe no que uma consulta devolve: ferramentas.TAM)
+VISTO = 260   # as letras do que ela VIU em cada página (os olhos: intelecto.olha)
+ACHADOS, TRECHO, PAGINA, LER = 6, 60, 520, 3   # quantos resultados ela olha · as letras de cada título · as letras que conta de cada página · quantas páginas ela abre e lê (cabe no que uma consulta devolve: ferramentas.TAM)
 # o que apareceu: cada título (h2/h3) que é, ou tem, um link para FORA do site de busca, com o texto do bloco dele
 LE = r"""(mx)=>{const fora=h=>{try{const u=new URL(h);return /^https?:$/.test(u.protocol)&&!/(duckduckgo|bing|google|microsoft|msn)\./.test(u.hostname)}catch(e){return false}};
   const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0}; const out=[],vi=new Set();
@@ -79,6 +80,31 @@ class Camera:
         if self.T: self.T.fecha()
 
 
+# O AVISO DE COOKIES (dono 29/12 08:21 "Aprovado": ela recusa o que der; onde o site só deixa aceitar, quem decide é ele): o aviso cobre a página, e ela veria metade
+RECUSA = re.compile(r'^\s*(recusar|rejeitar|negar|n[aã]o aceit\w+|apenas (os )?(necess|essenc)\w+|somente (os )?(necess|essenc)\w+|s[oó] (os )?(necess|essenc)\w+|continuar sem aceitar|reject|decline|deny|necessary only|only necessary|rechazar)( tod[oa]s| all)?( (os )?cookies)?\s*$', re.I)
+ACEITA = re.compile(r'^\s*(aceit\w+|concordo|estou de acordo|entendi|ok|prosseguir|accept|agree|got it|i agree|acepto|aceptar)( tod[oa]s| all)?( (os )?cookies)?\s*$', re.I)
+BOTOES = "()=>[...document.querySelectorAll('button,a,[role=button],input[type=button],input[type=submit]')].map((e,i)=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0?[i,(e.innerText||e.value||'').trim().slice(0,40)]:null}).filter(Boolean)"
+
+
+def cookies(pg, cam, pediu):
+    """o aviso de cookies desta página: RECUSA quando o site deixa; quando só deixa aceitar, ela não aceita — conta ao dono, que toca pela câmera se quiser (uma vez por site: `pediu`)"""
+    try:
+        if not re.search(r'cookie', pg.inner_text('body')[:8000], re.I): return   # sem aviso de cookies, nenhum botão é tocado
+        B = pg.evaluate(BOTOES); L = pg.locator('button,a,[role=button],input[type=button],input[type=submit]')
+        r = next((i for i, t in B if RECUSA.match(t)), None)
+        if r is not None: cam.aponta(L.nth(r)); L.nth(r).click(timeout=3000); cam.espera(500); return
+        a = next((t for i, t in B if ACEITA.match(t)), None); h = _casa(pg.url)
+        if a and h not in pediu and cam.olhando():
+            pediu.add(h); cam.passo('%s só deixa "%s" os cookies. Eu não aceito sozinha, senhor: se quiser, toque no botão pela câmera.' % (h, a)); cam.espera(7000, toca=True)
+    except Exception: pass
+
+
+def ve(pg, q):
+    """ELA OLHA A PÁGINA (os olhos do Intelecto): a foto do que está na janela → o que aparece nela que serve à pesquisa, ou '' (sem os olhos, segue só com o texto)"""
+    try: sys.path.insert(0, casa.cerebro()); import intelecto; return intelecto.olha(pg.screenshot(), 'Esta é a foto da página que abri pesquisando "%s". Diga em 2 ou 3 linhas, em português, o que APARECE nela que responde a isso (os produtos e os preços, o prato, os nomes) e se há um aviso cobrindo a página. Só o que está na foto: o que não der para ler, não diga.' % q[:120])[:VISTO]
+    except Exception: return ''
+
+
 def _prova(pg):
     try: return bool(PROVA.search(pg.url + ' ' + pg.inner_text('body')[:3000]))
     except Exception: return False
@@ -109,7 +135,7 @@ def responde(busca, robo=None, abre=_abre):
     if len(q) < 3: return 'NÃO PESQUISEI: faltou dizer o que procurar.'
     if DA_CASA.search(q): return 'NÃO PESQUISEI: isso é assunto da casa, e não vai para a internet.'
     from playwright.sync_api import sync_playwright
-    import time; nao = []
+    import time; nao = []; pediu = set()
     with sync_playwright() as pw:
         b, pg = abre(pw); cam = Camera(pg)
         try:
@@ -129,11 +155,12 @@ def responde(busca, robo=None, abre=_abre):
                         try:
                             if L.count() and L.is_visible(): L.scroll_into_view_if_needed(timeout=3000); cam.aponta(L)   # o ponteiro vai até o resultado que ela escolheu
                         except Exception: pass
-                        pg.goto(a['u'], wait_until='domcontentloaded', timeout=ESPERA); cam.espera(1200); t = '' if _prova(pg) else pg.evaluate(TEXTO)
-                        if t: li += 1; cam.passo('lendo %s…' % _casa(a['u'])); cam.desce(3); diz.append('LI EM %s: %s' % (_casa(a['u']), t[:PAGINA]))
+                        pg.goto(a['u'], wait_until='domcontentloaded', timeout=ESPERA); cam.espera(1200); cookies(pg, cam, pediu); t = '' if _prova(pg) else pg.evaluate(TEXTO)
+                        cam.passo('olhando %s…' % _casa(a['u'])); v = '' if _prova(pg) else ve(pg, q)   # ELA VÊ a página (a foto) e LÊ o texto dela: a que só tem imagem (os produtos de uma loja) também conta
+                        if t or v: li += 1; cam.passo('lendo %s…' % _casa(a['u'])); cam.desce(3); diz.append('EM %s%s%s' % (_casa(a['u']), ' VI: ' + v if v else '', ' · LI: ' + t[:PAGINA] if t else ''))
                         pg.go_back(wait_until='domcontentloaded', timeout=ESPERA); cam.espera(600)
                     except Exception: pass
-                if not li: diz.append('Abri as páginas e nenhuma tinha texto para ler (vídeos ou páginas fechadas): só os títulos acima.')
+                if not li: diz.append('Abri as páginas e nenhuma tinha o que ler nem ver (páginas fechadas): só os títulos acima.')
                 return '\n'.join(diz)
         finally: cam.fecha(); b.close()
     return 'NÃO CONSEGUI LER NADA sobre "%s": %s.%s' % (q, '; '.join(nao), ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')

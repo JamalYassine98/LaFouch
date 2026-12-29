@@ -7,6 +7,7 @@ sys.path.insert(0, casa.memoria())   # a memória (guarda, aprende…) mora em m
 import os, re, json, glob, subprocess
 sys.path.insert(0, casa.cerebro())   # o intelecto e a escada, ao lado
 MAX_CONSULTAS = 2
+LONGAS = {'pesquisar_na_internet': 3000}   # a que traz mais do que uma consulta comum: o que LEU e VIU em três páginas (29/12)
 TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta) — a RECEITA (as mãos com passos) volta inteira: ela é a resposta (programa.SAIDA)
 R = casa.raiz()
 
@@ -480,7 +481,7 @@ def viva(nome, robo='argus', busca='', aula=None, quem=None):
     if k not in F: return None
     try: t = F[k][1](busca, robo, quem) if quem and F[k][1].__code__.co_argcount >= 3 else F[k][1](busca, robo)   # quem = o carimbo de quem pede: a que ela ganhou só roda com ele (_maos)
     except Exception: return None
-    return (t or '').strip()[:TAM] or None if isinstance(t, (str, type(None))) else t
+    return (t or '').strip()[:LONGAS.get(k, TAM)] or None if isinstance(t, (str, type(None))) else t
 
 
 def linha(nome, robo='argus', aula=None):
