@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a escola prova de novo o livro curto 'entregar em linhas' (3 vezes cada pergunta); só prova | — |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 13:26 — CLAUDINHO: a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)
 - 29/12 13:04 — CLAUDINHO: quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo
 - 29/12 12:52 — CLAUDINHO: lidos os tipos que a leitura já decide (ele · que_acao · o_que_fazer · bate) e o resolve das fichas; nada mudado
 - 29/12 12:41 — CLAUDINHO: a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 11:37 — CLAUDINHO: lido como a escola roda uma prova; a prova da fala vai rodar pela fala de verdade (livre.responde) num ramo da matéria em treina.aula; nada implementado
 - 29/12 11:35 — CLAUDINHO: caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)
 - 29/12 11:25 — CLAUDINHO: circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado
-- 29/12 11:19 — CLAUDINHO: medida lado a lado feita: livro limpo ≈ livro de antes na fala (não melhorou); o 'desenvolva' voltou ao texto de antes (a5137b3a1)
