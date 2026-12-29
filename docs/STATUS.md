@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | mais testes do livro limpo na mesa (dono: ver se não foi sorte) | — |
 
 ## Fila
 
