@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | os olhos do Intelecto na conversa e na pesquisa; cookies | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 
