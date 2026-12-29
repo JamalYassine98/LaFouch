@@ -328,7 +328,11 @@
       var res = { de: x.de, texto: String(x.texto), em: new Date(Date.now() + (eu.ja || []).length).toISOString() };
       ['erro', 'falas', 'lingua', 'arquivo', 'aula', 'versiculo', 'el'].forEach(function (k) { if (x[k]) res[k] = x[k]; });
       (S.chat = S.chat || []).push(res);
-      visto_[x.de] = x.de === ele.de && ele.escrevendo && res.texto.indexOf(ele.escrevendo) === 0 ? ele.escrevendo.length : 0;
+      // o que já estava escrito no balão dele continua à vista, e só o resto é escrito: conta-se até onde a fala pronta é IGUAL à que vinha aos
+      // pedaços (a pronta pode trazer um espaço ou uma linha a mais: v811 exigia o começo idêntico e, não sendo, escrevia a fala inteira de novo).
+      // Vinha outra coisa no balão (menos da metade igual)? A fala pronta aparece inteira, sem ser escrita duas vezes
+      var ja_ = x.de === ele.de && ele.escrevendo || '', ig = 0; while (ig < ja_.length && ja_[ig] === res.texto[ig]) ig++;
+      visto_[x.de] = !ja_ ? 0 : ig >= ja_.length / 2 ? ig : res.texto.length;
       [ele].concat(tb).forEach(function (b) { if (b.de === x.de) sai(b); });
       tb = tb.filter(function (b) { return b.de !== x.de; });
       if (x.de === para && tb.length) { cena(para, 'parado', ['contente']); ele = tb.shift(); para = ele.de; cena = cenaDe(para); cena(para, 'pensando', ['ouvindo']); escr.zera(); }
