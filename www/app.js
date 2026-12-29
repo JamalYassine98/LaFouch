@@ -280,7 +280,7 @@
     if (cit) eu.responde = cit;
     if (foto) eu.foto = chatMini(foto);   // a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
     L.push(eu);
-    var conversa = CHAT_FALAM.indexOf(para) >= 0, ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
+    var conversa = CHAT_FALAM.indexOf(para) >= 0, ele = chatBalao(L, conversa && !cit ? '' : para);   // quem responde, o PC dirá: até lá o pedido espera sem aparecer (conversa.js: pensa) · arrastou a fala de alguém = é ele, e o balão já nasce dele (dono 29/12: "não tem mistério")
     if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus, a Stella e a Elia.'); }   // a 112b; a fala para a Stella e para a Elia vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê e entrega a quem é (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
@@ -975,7 +975,11 @@
       return '<button type="button" class="cvAula cvArq" data-arq="' + api.msgs.indexOf(m) + '" aria-label="' + (a.tipo === 'video' ? 'Tocar o vídeo' : 'Abrir o arquivo') + '"><span class="cvArqI">' + (a.tipo === 'video' ? CV_ICO(CV_TOCA) : esc(ext.slice(0, 4).toUpperCase())) + '</span><span class="cvArqT"><b>' + esc(String(a.nome || '').replace(/\.[a-z0-9]{2,5}$/i, '')) + '</b><small>' +
         esc(u === null ? 'Não carregou. Toque de novo.' : u === 0 ? 'Baixando…' : det) + '</small></span><em aria-hidden="true">›</em></button>';   // o nome sem a extensão (o que ele é já está na linha de baixo); "›" = sai daqui (regra 16)
     };
+    // O BALÃO JÁ NASCE COM O ROSTO (dono 29/12: "sem balão de pensamento antes de confirmar o robô correto"): o pedido que ainda não tem dono
+    // (o PC não disse quem responde) espera sem aparecer — na lista, no título e no cartão. Um lugar só diz qual "pensando…" se vê
+    var pensa = function (m) { return m.pensando && (!o.quem || !!o.quem(m)); };
     var fala = function (m) {
+      if (m.pensando && !pensa(m)) return '';
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
         (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
@@ -1013,7 +1017,7 @@
         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
       }
       api.nAnt = api.msgs.length;
-      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), qt = tr && o.quem ? o.quem(tr) : '', et = !tr ? '' : qt ? qt + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : 'pensando…';   // o título segue o balão (dono 14/12 13:34)
+      var tr = api.msgs.filter(pensa).pop(), est = c.querySelector('.cvEst'), qt = tr && o.quem ? o.quem(tr) : '', et = !tr ? '' : qt ? qt + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : 'pensando…';   // o título segue o balão (dono 14/12 13:34)
       if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
@@ -1032,7 +1036,7 @@
     api.ultima = function () {
       var M = api.msgs, z = M[M.length - 1], aberta = c.classList.contains('aberta');
       if (aberta) { if (z && z.de !== 'dono' && z.de !== 'sistema' && !z.pensando && api.respostaNova) api.respostaNova(z); api.viu(); }
-      var u = M.filter(function (m) { return m.pensando; }).pop() || M.filter(function (m) { return m.de !== 'sistema'; }).pop();
+      var u = M.filter(pensa).pop() || M.filter(function (m) { return m.de !== 'sistema' && !m.pensando; }).pop();
       if (!u) { card.hidden = true; card._h = ''; return; }
       var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
       var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;
@@ -4145,9 +4149,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 808;
+  var APP_BUILD = 809;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.91.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.92.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

@@ -158,7 +158,11 @@
       return '<button type="button" class="cvAula cvArq" data-arq="' + api.msgs.indexOf(m) + '" aria-label="' + (a.tipo === 'video' ? 'Tocar o vídeo' : 'Abrir o arquivo') + '"><span class="cvArqI">' + (a.tipo === 'video' ? CV_ICO(CV_TOCA) : esc(ext.slice(0, 4).toUpperCase())) + '</span><span class="cvArqT"><b>' + esc(String(a.nome || '').replace(/\.[a-z0-9]{2,5}$/i, '')) + '</b><small>' +
         esc(u === null ? 'Não carregou. Toque de novo.' : u === 0 ? 'Baixando…' : det) + '</small></span><em aria-hidden="true">›</em></button>';   // o nome sem a extensão (o que ele é já está na linha de baixo); "›" = sai daqui (regra 16)
     };
+    // O BALÃO JÁ NASCE COM O ROSTO (dono 29/12: "sem balão de pensamento antes de confirmar o robô correto"): o pedido que ainda não tem dono
+    // (o PC não disse quem responde) espera sem aparecer — na lista, no título e no cartão. Um lugar só diz qual "pensando…" se vê
+    var pensa = function (m) { return m.pensando && (!o.quem || !!o.quem(m)); };
     var fala = function (m) {
+      if (m.pensando && !pensa(m)) return '';
       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
       if (m.de === 'dono') return '<p class="tvB eu' + (m.erro ? ' err' : '') + (m.foto ? ' comFoto' : '') + '">' + cita(m.responde) +
         (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
@@ -196,7 +200,7 @@
         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
       }
       api.nAnt = api.msgs.length;
-      var tr = api.msgs.filter(function (m) { return m.pensando; }).pop(), est = c.querySelector('.cvEst'), qt = tr && o.quem ? o.quem(tr) : '', et = !tr ? '' : qt ? qt + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : 'pensando…';   // o título segue o balão (dono 14/12 13:34)
+      var tr = api.msgs.filter(pensa).pop(), est = c.querySelector('.cvEst'), qt = tr && o.quem ? o.quem(tr) : '', et = !tr ? '' : qt ? qt + (tr.escrevendo ? ' está digitando…' : ' está pensando…') : 'pensando…';   // o título segue o balão (dono 14/12 13:34)
       if (est.textContent !== et) est.textContent = et;
       api.ultima();
     };
@@ -215,7 +219,7 @@
     api.ultima = function () {
       var M = api.msgs, z = M[M.length - 1], aberta = c.classList.contains('aberta');
       if (aberta) { if (z && z.de !== 'dono' && z.de !== 'sistema' && !z.pensando && api.respostaNova) api.respostaNova(z); api.viu(); }
-      var u = M.filter(function (m) { return m.pensando; }).pop() || M.filter(function (m) { return m.de !== 'sistema'; }).pop();
+      var u = M.filter(pensa).pop() || M.filter(function (m) { return m.de !== 'sistema' && !m.pensando; }).pop();
       if (!u) { card.hidden = true; card._h = ''; return; }
       var dono = u.de === 'dono', q = dono ? 'Você' : (o.quem ? o.quem(u) : ''), r = dono ? '' : (o.rosto ? o.rosto(u) : '');
       var nl = aberta ? 0 : M.filter(function (m) { return m.de !== 'dono' && m.de !== 'sistema' && !m.pensando && (Date.parse(m.em) || 0) > api.visto; }).length;

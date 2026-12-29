@@ -224,7 +224,7 @@
     if (cit) eu.responde = cit;
     if (foto) eu.foto = chatMini(foto);   // a miniatura (até 480 px) fica no aparelho; a foto inteira sobe à nuvem e o pedido leva o endereço
     L.push(eu);
-    var conversa = CHAT_FALAM.indexOf(para) >= 0, ele = chatBalao(L, conversa ? '' : para);   // quem responde, o PC dirá: o balão nasce sem dono
+    var conversa = CHAT_FALAM.indexOf(para) >= 0, ele = chatBalao(L, conversa && !cit ? '' : para);   // quem responde, o PC dirá: até lá o pedido espera sem aparecer (conversa.js: pensa) · arrastou a fala de alguém = é ele, e o balão já nasce dele (dono 29/12: "não tem mistério")
     if (!conversa) { chatDesenha(); return chatOuveRobo(ele, eu, null, RB_NOME[para] + ' ainda não conversa: só o Argus, a Stella e a Elia.'); }   // a 112b; a fala para a Stella e para a Elia vai pela MESMA caixa (o pedido "para: argus"): a ponte do PC lê e entrega a quem é (20/12)
     // o pedido nasce com o nome ANTES de ir à nuvem e fica guardado nas duas falas: o app que fechar no meio sabe o que esperar
     var meu = eu.pedido = chatNovoId(); ele.pedidos.push(meu); CHAT_INDO[meu] = 1; saveSoon(); chatDesenha();
