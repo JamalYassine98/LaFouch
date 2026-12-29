@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-063258-790",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "fb9efca666c09530b7835ba57e57f5881dfb4572",
  "ramo": "pc/argus/argus-1229-063258-790",
  "pedido_em": "2026-12-29 06:32:58",
+ "commit": "fb9efca666c09530b7835ba57e57f5881dfb4572",
  "comeco": "2026-12-29 06:38:22",
- "onde": "pc",
  "argus": [
   "argus-1229-063258-790"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-063258-790": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Fiz a medida, sem gravar nada. Quando a mesa tem só a Stella, ela responde sempre. Quando o Argus entra, ele passa a responder a maioria das frases, e a Stella fica com as que são sobre a Stella (como \"você repetir as mesmas coisas no mesmo texto é um erro\" e \"qual a função dela então\"). A frase \"Argus, o que você acha disso?\" vai sempre para o Argus.\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_para.py` na pasta. O main no GitHub tem o mesmo programa, e o arquivo local é idêntico a ele. Não fiz o `git pull`: o ramo do pedido divergiu do main e um merge criaria um commit, então usei o arquivo que já estava aqui. Nada foi gravado, publicado ou commitado; o `git status` estava limpo antes da medida. A saída inteira está acima. Observação: o programa diz \"a ficha de quem responde tem 6518 letras\" e cada frase leva de 1 a 3 s.",
  "fim": "2026-12-29 06:39:54",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 11.92614615,
+ "tokens": {
+  "input_tokens": 12,
+  "cache_creation_input_tokens": 90764,
+  "cache_read_input_tokens": 513016,
+  "output_tokens": 27,
+  "falas": 6
+ },
+ "voltas": 8,
+ "minutos": 1.6
 }
