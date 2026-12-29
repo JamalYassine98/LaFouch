@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a escrita das falas na conversa (aprovada 29/12 02:21): parte A — a letra, o tempo contínuo, a ponta de luz e o respiro dos parágrafos | — |
 
 ## Fila
 
