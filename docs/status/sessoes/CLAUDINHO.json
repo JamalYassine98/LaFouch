@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "olhos sem nome (so Argus), trabalhando pelos comodos",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798511483.4273238,
+   "r": "inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda"
+  },
   {
    "t": 1798510229.3188853,
    "r": "pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados"
@@ -38,10 +42,6 @@
   {
    "t": 1798484219.3932533,
    "r": "medida da segunda cadeira do Intelecto fora da placa (ca7d09a74, so o script de medida; a Stella nao mudou): pronta em 5 s, arrumar 12 a 26 s, ~9 pedacos/s; usou ~750 MiB da placa enquanto ligada; a qualidade da raiz ainda nao serve"
-  },
-  {
-   "t": 1798453978.4495363,
-   "r": "fala marcada: a que ja esta na frente da Stella nao vai de novo a mesa (f58f8357e), com o sim do dono; o PC pegou, ponte quente 07:32; o dono testa"
   }
  ],
  "bateria": {
