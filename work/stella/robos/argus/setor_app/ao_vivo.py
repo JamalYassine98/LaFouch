@@ -162,8 +162,16 @@ class SalaNuvem:
         self.porta = j   # a resposta da porta (o crachá desta geração): o aparelho do Argus entra com ELA, sem abrir outra geração
         # a faxina da mesa (f128, dono 22:02) passa para a sala nova as ordens SEM resposta da anterior com o mesmo nome
         # <SESSÃO>-nnnn: a numeração desta sessão continua depois da maior que já existe (nunca colide com uma ordem passada)
-        j = self._pede('GET', self._doc('/ordens?pageSize=300')) or {}
-        ns = [int(m.group(1)) for d in j.get('documents', []) for m in [re.match(re.escape(self.sessao) + r'-(\d+)$', d['name'].rsplit('/', 1)[-1])] if m]
+        # AS ORDENS DESTA SESSÃO, PERGUNTADAS PELO NOME (29/12 01:20: a lista inteira vinha só com as 300 primeiras da sala — as de ARGUS e
+        # CLAUDINHO —, a de um olho não aparecia, a numeração dele recomeçava do 1 e a ordem era recusada: "409, já existe"). A sala dura dias:
+        # pergunta-se só os NOMES <SESSÃO>-nnnn (sem o conteúdo), na ordem do banco, e a numeração continua depois do maior
+        raiz = self._doc('').split('/v1/', 1)[1]; nome = lambda fim: {'referenceValue': '%s/ordens/%s-%s' % (raiz, self.sessao, fim)}
+        campo = {'fieldPath': '__name__'}
+        q = {'structuredQuery': {'from': [{'collectionId': 'ordens'}], 'select': {'fields': [campo]},
+             'where': {'compositeFilter': {'op': 'AND', 'filters': [{'fieldFilter': {'field': campo, 'op': 'GREATER_THAN_OR_EQUAL', 'value': nome('0')}},
+                                                                     {'fieldFilter': {'field': campo, 'op': 'LESS_THAN', 'value': nome(':')}}]}}}}
+        ns = [int(m.group(1)) for x in (self._pede('POST', self._doc('') + ':runQuery', q) or []) if isinstance(x, dict) and x.get('document')
+              for m in [re.match(re.escape(self.sessao) + r'-(\d+)$', x['document']['name'].rsplit('/', 1)[-1])] if m]
         self.inicio = max(ns) if ns else 0
     inicio = 0
     def sala(self):
