@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-093033-251": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: não consegui — o teste de cópia não rodou. O programa parou logo no começo em todas as tentativas: \"No module named 'numpy'\" (nem com a conversa de antes, nem sem ela). Ou seja, a máquina onde eu rodo não tem a biblioteca numpy instalada. Para eu refazer, é preciso instalá-la no ambiente do Python que o programa usa; instalar pacote é com você.\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_copia.py` uma vez, em primeiro plano, e o resultado foi erro em todas as 6 chamadas (3 com a conversa de antes, 3 sem). Não respondi \"pronto\" porque o teste não terminou com sucesso. Não alterei arquivos e não chamei olhos.",
+ "fim": "2026-12-29 09:30:59",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
