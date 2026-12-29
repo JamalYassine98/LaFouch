@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-080027-943",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "afd0352c44e0a9c47758cecd6d23fec4858e22a6",
  "ramo": "pc/argus/argus-1229-080027-943",
  "pedido_em": "2026-12-29 08:00:27",
+ "commit": "afd0352c44e0a9c47758cecd6d23fec4858e22a6",
  "comeco": "2026-12-29 08:00:45",
- "onde": "pc",
  "argus": [
   "argus-1229-080027-943"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-080027-943": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: PLACAR: falando com stella: quem responde 22/22, o que fazer 18/22 · falando com argus: quem responde 15/22, o que fazer 19/22 — TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_ordens.py` uma vez, em primeiro plano, e devolvi só a última linha. Nenhum arquivo foi alterado e nenhum olho foi chamado.",
  "fim": "2026-12-29 08:04:06",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.0083319,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 36889,
+  "cache_read_input_tokens": 58720,
+  "output_tokens": 7,
+  "falas": 2
+ },
+ "voltas": 2,
+ "minutos": 3.4
 }
