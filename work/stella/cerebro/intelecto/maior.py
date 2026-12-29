@@ -291,12 +291,21 @@ def vontade(ficha, porta=PORTA):
 
 
 def cola(pedacos):
-    """OS PEDAÇOS DA FALA, LIDOS EM SEGUIDA, COM AS LINHAS QUE ELA PULOU (dono 29/12 08:11–09:09: pediu a receita "em formato de receita" quatro vezes; ela numerou os passos e saiu tudo numa linha — os pedaços eram colados com um espaço, e a
-    linha pulada dentro deles virava espaço também. O molde não deixava): os pedaços se juntam com um espaço, e a linha nova que ela escreveu num pedaço, ou no começo dele, fica. Um lugar só: a fala pronta e a que aparece enquanto ela escreve."""
+    """OS PEDAÇOS DA FALA, LIDOS EM SEGUIDA, COM AS LINHAS DELA (dono 29/12 08:11–09:09: pediu a receita "em formato de receita" quatro vezes; ela numerou os passos e saiu tudo numa linha — os pedaços eram colados com um espaço, e a
+    linha pulada dentro deles virava espaço também. O molde não deixava). MEDIDO no PC (29/12 09:36, work/esbocos/o-que-fazer/mede_copia.py): numa lista ela escreve UM ITEM POR PEDAÇO — o nome da parte num, cada item noutro. Então:
+    o pedaço que É um item ("- …", "1. …") vai na linha de baixo; o que É o nome de uma parte (curto, sem ponto no fim: "Ingredientes") vai numa linha sua, com uma em branco antes; o que vem depois do nome de uma parte vai embaixo dele;
+    as frases de conversa seguem juntas, com um espaço. A linha que ela pulou dentro de um pedaço fica. Um lugar só: a fala pronta e a que aparece enquanto ela escreve."""
+    P = [d for d in (str(d or '').strip(' \t') for d in pedacos) if d.strip()]
+    item = lambda x: bool(re.match(r'\s*([-•–]|\d+[.)])\s', x))
+    def tipo(k):   # o pedaço k: 'item' · 'nome' (o nome de uma parte: curto, numa linha, sem ponto no fim, e o pedaço seguinte é um item) · 'frase'
+        d = P[k]; u = d.rsplit('\n', 1)[-1]
+        if item(u): return 'item'
+        return 'nome' if '\n' not in d and len(d) <= 48 and not re.search(r'[.!?…,;]$', d) and k + 1 < len(P) and item(P[k + 1].lstrip('\n')) else 'frase'
     t = ''
-    for d in pedacos:
-        d = str(d or '').strip(' \t')
-        if d.strip(): t += ('' if not t or t.endswith('\n') or d.startswith('\n') else '\n\n' if re.match(r'\s*(-|\d+[.)])\s', t.rsplit('\n', 1)[-1]) else ' ') + d   # (depois de um item de lista, o pedaço seguinte começa embaixo, e não na linha do item)
+    for k, d in enumerate(P):
+        L = d.split('\n'); a = tipo(k - 1) if k else ''   # (o que veio antes acaba em quê · este começa como quê: o de várias linhas, pela primeira)
+        e = 'item' if item(L[0]) else tipo(k) if len(L) == 1 else 'nome' if item(L[1]) and len(L[0]) <= 48 else 'frase'
+        t += ('' if not t or t.endswith('\n') or d.startswith('\n') else '\n' if (e == 'item' and a in ('item', 'nome')) or (a == 'nome' and e != 'nome') else '\n\n' if e in ('item', 'nome') or a == 'item' else ' ') + d
     return re.sub(r'\n{3,}', '\n\n', re.sub(r'[ \t]*\n[ \t]*', '\n', t)).strip()
 
 
