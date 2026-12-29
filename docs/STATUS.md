@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | os olhos do Argus sem nome, cada um no comodo dele (PC + nuvem de teste + app) | work/stella/casa.py |
 
 ## Fila
 
