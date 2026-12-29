@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "nome: o que a Stella usa para ver é VISÃO; olhos são só os do Argus (troca de uma vez)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/central/plantao.py",
-  "work/stella/cerebro/fonte/pesquisa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798556451.7027977,
+   "r": "nome trocado de uma vez: VISÃO é o que a Stella usa, olhos só os do Argus (54fe26620; PC pegou, ponte quente 11:59, contexto inteiro)"
+  },
   {
    "t": 1798555315.7868996,
    "r": "troca de nome olhos → visão: só li os lugares (maior.py, plantao.py, pesquisa.py, mede_olhos.py); nada trocado ainda"
@@ -42,10 +42,6 @@
   {
    "t": 1798551620.4347682,
    "r": "histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)"
-  },
-  {
-   "t": 1798550462.6896577,
-   "r": "mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella"
   }
  ],
  "bateria": {
