@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-060443-380",
+ "papel": "ARGUS",
+ "tarefa": "Só rodar e devolver a saída, sem mudar nenhum arquivo: na raiz do projeto, rode 'python3 work/esbocos/o-que-fazer/mede_vale.py lulinet semp laulinet' (commit 4dcb04af9; só MEDE: liga a segunda cadeira do Intelecto noutra porta, sem camada na placa, lê fichas que já existem, mostra quais linhas deixaram de valer e desliga; não grava nada na memória). Devolva a saída inteira do programa, como saiu. Não conserte nada, não publique nada, não faça commit.",
+ "commit": "4dcb04af9d823ef01c8daccbcb64f61844c339f2",
+ "quem": "ARGUS",
+ "em": "2026-12-29 06:04:43",
+ "modelo": "haiku"
+}
