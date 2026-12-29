@@ -669,7 +669,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             try: andamento(doc, x, tok or cracha(robo), 'escrevendo')
             except Exception as e: log('escrevendo (segue): %s' % str(e)[:120])
     def ouve(degrau, t):   # (o crachá só é pedido quando o motor escreve de verdade)
-        if degrau == 'para': return conta([p.lower() for p in t])   # a leitura: a linha "para" do Intelecto (maior._entende) e, no fim dela, quem responde (vigia.atende) — os nomes da mesa, como a ponte os escreve
+        if degrau == 'para': return conta([p.lower() for p in t] or [comeca] * (comeca not in casa.SO_DO_DONO))   # (não chamou ninguém = segue com quem estava falando, e o app fica sabendo JÁ, na 2ª linha da leitura, e não no fim dela: dono 29/12; com a Elia o nome só vale no fim: aprende.pela_mesa) · a leitura: a linha "para" do Intelecto (maior._entende) e, no fim dela, quem responde (vigia.atende) — os nomes da mesa, como a ponte os escreve
         if doc['_junta']['trocada'] or (not t and not esc['t']): return   # juntada numa mensagem nova: para de escrever · nada escrito a tirar
         if t and time.time() - ult[0] < 0.5: return
         if t and (dito[0] or [comeca])[0] in casa.SO_DO_DONO:   # A DA ELIA, só até onde começa um versículo: o que é da Bíblia passa antes pela trava (biblia.trava)

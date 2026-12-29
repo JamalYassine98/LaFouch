@@ -258,7 +258,7 @@ def _no_registro(q, t):
 
 
 # A CONVERSA É "DE MESA" quando a ficha lida é de TODOS e de uma destas categorias da memória: aí quem mais está na mesa pode entrar POR VONTADE
-# (dono 20/12: "imagina eu chego no trabalho e dou bom dia, geralmente responde quem quer"). Pedido de trabalho nunca: é do dono do assunto.
+# (dono 20/12: "imagina eu chego no trabalho e dou bom dia, geralmente responde quem quer"). Pedido de trabalho nunca: é de quem responde.
 DE_MESA = ('cumprimento', 'dia a dia', 'datas')
 MAIS = 2   # quantos, além de quem respondeu, podem entrar por vontade numa fala (três balões no total) — o dono muda aqui
 _ENTROU = {}   # quem entrou por vontade na última conversa de mesa: quem tem vontade MÉDIA entra uma sim, uma não (a variação: nunca os mesmos sempre)
@@ -319,7 +319,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
     responde = QUEM RESPONDE (20/12, dono: "eu quero que respeite o circuito dela"): o Argus (o padrão) ou a STELLA
     (casa.STELLA) — o MESMO circuito, com a ficha, as respostas, os casos e o caderno das conversas de quem responde.
     mesa = quem está na mesa (casa.mesa): a LEITURA diz quem responde (a memória lê a frase uma vez com as fichas da mesa — aprende.
-    pela_mesa: a quem o dono fala, o dono do assunto, ou quem estava falando) e `quem` é só quem estava falando. rp['quem'] = quem respondeu
+    pela_mesa: a quem o dono fala, ou quem estava falando) e `quem` é só quem estava falando. rp['quem'] = quem respondeu
     de fato · rp['para'] = a quem o dono falou (() = ninguém em especial) · rp['tambem'] = os outros a quem ele falou (respondem junto: tambem, pela ponte).
     AS FALAS SEGUIDAS (a conversa do app, 20/12 — quem as conhece é quem chama: ponte_stella._conversa): junta(quem responde) → o texto desta
     fala junto com a anterior DELE que ainda pensava (None = segue sozinha); é chamada aqui porque só depois da leitura se sabe para quem a
@@ -352,7 +352,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             sys.path[:0] = [casa.memoria(), casa.cerebro()]; import bibliotecaria as apontou; apontou.CITOU[texto] = cita   # a fala que ele arrastou vai com esta (bibliotecaria.fio)
             while len(apontou.CITOU) > 12: apontou.CITOU.pop(next(iter(apontou.CITOU)))
         if ap and not com_foto:   # (com foto, nunca a resposta pronta: ela não viu a foto) — antes de QUALQUER cérebro (o de verdade ou o que quem chama passou — a ponte do chat sempre passa o dela)
-            try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem, aula=aula)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, o dono do assunto, ou quem estava falando — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
+            try: Q, para_ = ap.pela_mesa(texto, q, mesa or (q,), quem=quem, aula=aula)   # A LEITURA DIZ QUEM RESPONDE (a conversa de mesa, 20/12): a quem o dono fala, ou quem estava falando (o assunto não troca quem responde: 29/12) — uma leitura só; sem mesa (ele arrastou a fala de alguém) = só ele
             except Exception as e: log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
             marca('a leitura')
             cl_ = casa.SESSAO.lower()

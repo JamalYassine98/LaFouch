@@ -603,8 +603,8 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     """QUEM RESPONDE, DITO PELA LEITURA (a conversa de mesa, dono 20/12: "o intelecto é mais que suficiente para entender com quem eu estou
     falando" — nada de comando por palavra): o Intelecto lê a frase UMA vez com as fichas de quem está na mesa (`na_mesa`: os nomes) e as de
     todos, sabendo quem estava falando (`robo`: a ficha e o fio dele), e diz A QUEM o dono fala (intelecto.para_quem) e qual é a situação.
-    A ordem: 1 a quem ele FALA (um, vários ou todos — na ordem da mesa) · 2 ninguém em especial: o DONO DO ASSUNTO (a ficha lida é de um da
-    mesa) · 3 senão, quem estava falando. A leitura fica guardada para esta frase: quem responde — e quem mais entrar — usa a mesma
+    A ordem: 1 a quem ele FALA (um, vários ou todos — na ordem da mesa) · 2 ninguém em especial: quem estava falando (dono 29/12: "obviamente
+    eu ainda tô falando com ela" — o assunto não troca quem responde: quem troca é ele, chamando ou arrastando a fala). A leitura fica guardada para esta frase: quem responde — e quem mais entrar — usa a mesma
     (_do_intelecto), sem ler de novo. na_mesa com um nome só (o dono arrastou a fala dele: só ele responde) = a leitura de sempre.
     aula = a da Elia aberta na tela dele (cerebro/fonte/biblia.aula): ele está com ela, e só um NOME o leva a outro — o assunto da ficha, não.
     → (quem responde, na ordem — o primeiro pelo circuito inteiro; a quem o dono falou: () = ninguém em especial)."""
@@ -616,10 +616,9 @@ def pela_mesa(pergunta, robo, na_mesa, *, quem, aula=None):
     if len(na_mesa) > 1:
         try: import intelecto; para = tuple(n for n in na_mesa if n.capitalize() in (intelecto.para_quem() or ())); volta = intelecto.anotou(pergunta).get('volta')
         except Exception: para = ()
-    dono_ = f.get('oficio') if f and not aula else None
     if robo in casa.SO_DO_DONO or volta:   # O QUE ELE CONTA À ELIA NÃO VAI AOS OUTROS, e A RESPOSTA É DE QUEM PERGUNTOU: só entra quem ele chama pelo NOME ("mostra de novo" e "sim", lidos como para a mesa inteira, iam aos três)
-        ditos = set(re.findall(r'\w+', casa.sem_acento(pergunta).lower())); para = tuple(n for n in para if n == robo or n in ditos); dono_ = None
-    return (para or ((dono_ if dono_ in na_mesa else robo),)), para
+        ditos = set(re.findall(r'\w+', casa.sem_acento(pergunta).lower())); para = tuple(n for n in para if n == robo or n in ditos)
+    return (para or (robo,)), para
 
 
 def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
