@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a aula nova da fala (itens em linhas; exemplo do livro não é fato) e a escola provando hoje × novo, só essa linha",
- "arquivos": [
-  "work/stella/escola/intelecto/folha/2026-12-29a/tempo-livre/o-que-ficou-em-mim.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798558904.591036,
+   "r": "a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra"
+  },
   {
    "t": 1798557687.4430475,
    "r": "a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)"
@@ -40,10 +42,6 @@
   {
    "t": 1798552817.44539,
    "r": "livro limpo testado na mesa com o dono: lista, pesquisa, subir ao motor e desenho funcionaram (4 de 4); o caderno no tempo livre não foi visto"
-  },
-  {
-   "t": 1798552220.7150078,
-   "r": "livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono"
   }
  ],
  "bateria": {

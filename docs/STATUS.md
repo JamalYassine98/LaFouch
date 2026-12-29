@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a aula nova da fala (itens em linhas; exemplo do livro não é fato) e a escola provando hoje × novo, só essa linha | work/stella/escola/intelecto/folha/2026-12-29a/tempo-livre/o-que-ficou-em-mim.json |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 12:41 — CLAUDINHO: a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra
 - 29/12 12:21 — CLAUDINHO: a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)
 - 29/12 12:00 — CLAUDINHO: nome trocado de uma vez: VISÃO é o que a Stella usa, olhos só os do Argus (54fe26620; PC pegou, ponte quente 11:59, contexto inteiro)
 - 29/12 11:41 — CLAUDINHO: troca de nome olhos → visão: só li os lugares (maior.py, plantao.py, pesquisa.py, mede_olhos.py); nada trocado ainda
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 11:19 — CLAUDINHO: medida lado a lado feita: livro limpo ≈ livro de antes na fala (não melhorou); o 'desenvolva' voltou ao texto de antes (a5137b3a1)
 - 29/12 11:12 — CLAUDINHO: segunda rodada na mesa: 5 de 6 certas com o livro limpo; mede_limpeza (antes × limpo, mesmas falas) rodando no PC
 - 29/12 11:00 — CLAUDINHO: livro limpo testado na mesa com o dono: lista, pesquisa, subir ao motor e desenho funcionaram (4 de 4); o caderno no tempo livre não foi visto
-- 29/12 10:50 — CLAUDINHO: livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono
