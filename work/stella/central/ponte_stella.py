@@ -691,7 +691,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         saiu.set()
         if escada: escada.escrevendo(None)
     if r.get('trocada'): return ''   # uma fala seguida para a mesma pessoa levou esta: quem responde é ela (conversa() diz ao app qual)
-    if r.get('claudinho') and not falas: return json.dumps({'texto': '', 'mesa': True})   # era só para o Claudinho: ele responde na mesa (o app tira o balão)
+    if r.get('claudinho') and not falas and not r.get('degrau'): return json.dumps({'texto': '', 'mesa': True})   # era SÓ para o Claudinho (ninguém mais chegou a atender: sem degrau): ele responde na mesa (o app tira o balão). Até 29/12 bastava não haver fala pronta: a fala para a mesa inteira, com o primeiro subindo à cabeça, era tomada por "só dele" — os balões sumiam, o pedido não subia e a fala de quem respondeu junto se perdia (o dono: "Puxa ninguém responde")
     # O RECADO E O OLHO NO CHAT (dono 09/12 01:58: "ligue o esboço" — o Argus pôs o recado DENTRO da resposta e ninguém o recebeu; 12/12:
     # o "Vou pedir à Esboço" do escritório também se perdia — o olho chamado ia a uma conversa que já tinha respondido): vão à sessão de
     # verdade — o pedido ao olho dela (a MESMA sessão, dono 08/12), como o "APP, …" do chat único (P4); a resposta chega ao chat quando
