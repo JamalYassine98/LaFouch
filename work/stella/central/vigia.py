@@ -196,6 +196,10 @@ def _ela_segue(CX, log, conversa=None):
         import livre; r = livre.vive(CX, log, conversa=conversa) if conversa and livre._ABRE.get('q') else livre.ouviu(CX, log)
         if r: log(r)
     except Exception as e: log('o que ela faz depois da conversa (segue): %s' % str(e)[:160])
+    try:   # E A SEGUNDA CADEIRA OLHA AS FICHAS QUE GANHARAM LINHAS NESTA CONVERSA (dono 28/12 15:47 · 29/12 07:03): depois de ela responder, sem ocupar a placa da conversa
+        import bibliotecaria
+        for n in bibliotecaria.mexidas(): bibliotecaria.o_que_vale(n, log)
+    except Exception as e: log('a segunda cadeira (segue): %s' % str(e)[:160])
 
 
 def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None):

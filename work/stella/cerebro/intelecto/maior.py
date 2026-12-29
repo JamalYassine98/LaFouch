@@ -148,7 +148,7 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
-    saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
+    saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
     return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '-np', str(VAGAS), '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
@@ -299,6 +299,13 @@ LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   
 
 
 SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
+
+
+def vale(nome, linhas, porta):
+    """O QUE AINDA VALE NUMA FICHA, depois da conversa (dono 28/12 15:47: "o intelecto ter uma parte específica para arrumar, depois da conversa, e ele morar na memória ram, faz lento mas faz" · 29/12 05:48: quem arruma a ficha errada
+    é o Intelecto): lê as linhas numeradas, na ordem em que aconteceram → {'corrigiu': sim | não, 'o_que_vale': a coisa certa como ficou, 'nao_valem': [os números das linhas que ele corrigiu]}. Não reescreve nada. A aula: 'o-que-ainda-vale'."""
+    livro, forma = aula('o-que-ainda-vale'); forma = dict(forma, properties=dict(forma['properties'], nao_valem={'type': 'array', 'maxItems': len(linhas), 'items': {'type': 'integer', 'enum': list(range(1, len(linhas) + 1))}}))
+    return usa(porta, prazo=600)(livro, 'A FICHA "%s":\n%s' % (nome, '\n'.join('%d. %s' % x for x in enumerate(linhas, 1))), forma, 300)[0]
 
 
 def sabe(tem, pensou, porta=PORTA):

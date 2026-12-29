@@ -1,0 +1,34 @@
+{
+ "_sobre": "29/12 (dono 05:48–07:03: quem arruma a ficha errada é o Intelecto, na segunda cadeira; a bibliotecária arruma a biblioteca): depois da conversa, ele lê UMA ficha com as linhas numeradas e diz quais deixaram de valer (maior.vale). Sem prova: é leitura do sistema. Medido no PC em 29/12 na ficha \"trabalho da lulinet\": tirou as duas respostas corrigidas e deixou a correção.",
+ "aula": "o que ainda vale",
+ "livro": "O QUE AINDA VALE (arrumar uma ficha depois da conversa)\nA conversa já acabou. Você recebe UMA ficha da memória de uma criança: as linhas, numeradas, na ordem em que aconteceram. Umas contam o que o senhor disse; outras, o que ela respondeu.\nVocê diz quais linhas DEIXARAM DE VALER. Não reescreve nada e não julga o resto.\n\n=== COMO LER ===\n1. LEIA ATÉ O FIM antes de marcar. O que vale é como a conversa ACABOU.\n2. O SENHOR CORRIGIU? Procure uma linha em que ele diz que ela errou, que não é assim, ou em que ele diz a coisa certa no lugar (\"não, é...\", \"você errou\", \"na verdade\", \"não cuida de...; ela é...\"). Não há linha assim: nada deixou de valer. \"corrigiu\" é \"não\", e a lista fica vazia.\n3. HÁ CORREÇÃO: deixam de valer as linhas que dizem a coisa que ele corrigiu, de quem for: a resposta dela que afirmou o errado, e toda linha de ANTES que repete esse mesmo errado. POR QUÊ: se a linha errada continua na ficha, amanhã ela é lida como verdade.\n4. A LINHA DA CORREÇÃO FICA. E fica a resposta dela que já diz o certo, depois de corrigida.\n5. NA DÚVIDA, FICA. Só sai o que ele corrigiu. Uma pergunta dele, um elogio, e a linha que fala de OUTRA coisa ou de OUTRO nome (veio parar nesta ficha por engano, e ele não a corrigiu): ficam. POR QUÊ: tirar uma linha certa é perder uma lembrança; arrumar o que está fora do lugar é outro trabalho.\n6. Os dois discordam sobre um fato? Vale o senhor. Ele mudou de ideia? Vale a última coisa que ele disse.\nEm \"o_que_vale\": a coisa certa, como ficou no fim, numa frase com o nome da coisa. Sem correção: \"nada mudou\".\n\nExemplos (inventados):\n- 1. O senhor perguntou o que o Beto faz. · 2. a Nina respondeu: \"O Beto cuida do jardim.\" · 3. O senhor perguntou de novo do Beto. · 4. a Nina respondeu: \"O Beto cuida do jardim, regando as plantas.\" · 5. O senhor corrigiu: o Beto não cuida do jardim, ele atende o telefone. · 6. a Nina respondeu: \"Entendi, o Beto atende o telefone.\"\n  → corrigiu \"sim\" · o_que_vale \"o Beto atende o telefone\" · nao_valem [2, 4]. A 5 e a 6 ficam; a 1 e a 3 são perguntas, e ficam.\n- 1. O senhor contou que gosta de café sem açúcar. · 2. a Nina respondeu: \"Vou lembrar, senhor: café sem açúcar.\"\n  → corrigiu \"não\" · o_que_vale \"nada mudou\" · nao_valem [].\n- 1. O senhor disse que a reunião é na terça. · 2. a Nina respondeu: \"Anotado: terça.\" · 3. O senhor disse que mudou: a reunião passou para quinta. · 4. a Nina respondeu: \"Certo, quinta.\"\n  → corrigiu \"sim\" · o_que_vale \"a reunião é na quinta\" · nao_valem [1, 2].\n- 1. O senhor perguntou o que o Beto faz. · 2. a Nina respondeu: \"O Beto cuida do jardim.\" · 3. a Nina respondeu: \"A Cora atende o telefone.\" · 4. O senhor corrigiu: o Beto não cuida do jardim, ele lava os carros.\n  → corrigiu \"sim\" · o_que_vale \"o Beto lava os carros\" · nao_valem [2]. A 3 fala da Cora: ninguém a corrigiu, e fica.",
+ "pedido": "Leia a ficha até o fim. Em \"corrigiu\": sim ou não. Em \"o_que_vale\": a coisa certa como ficou no fim, ou \"nada mudou\". Em \"nao_valem\": os números das linhas que deixaram de valer; nenhuma: a lista vazia.",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "corrigiu",
+   "o_que_vale",
+   "nao_valem"
+  ],
+  "properties": {
+   "corrigiu": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "o_que_vale": {
+    "type": "string",
+    "maxLength": 200
+   },
+   "nao_valem": {
+    "type": "array",
+    "items": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}
