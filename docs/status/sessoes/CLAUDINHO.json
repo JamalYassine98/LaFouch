@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "fluxograma da escola em cima do circuito (Hoje × Proposta), só desenho",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798554344.0982106,
+   "r": "circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado"
+  },
   {
    "t": 1798553992.1365793,
    "r": "medida lado a lado feita: livro limpo ≈ livro de antes na fala (não melhorou); o 'desenvolva' voltou ao texto de antes (a5137b3a1)"
@@ -38,10 +42,6 @@
   {
    "t": 1798545662.6913872,
    "r": "CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado"
-  },
-  {
-   "t": 1798543714.8454173,
-   "r": "o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real"
   }
  ],
  "bateria": {
