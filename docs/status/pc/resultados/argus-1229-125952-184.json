@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-125952-184": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: erro — o teste da prova da aula parou no meio, por um erro no programa, e não terminou.\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes). Rodei `python3 work/esbocos/o-que-fazer/mede_prova_aula.py` uma vez, em primeiro plano; saiu com código 1 depois da primeira pergunta. O erro está em `work/stella/cerebro/livre.py`, linha 507, na função `responde`, ao chamar `I.quer(...)` dentro de um `try`. Não alterei arquivos e não chamei olhos. Não tentei de novo, para não rodar o teste por conta própria; o conserto do `livre.py` fica com a sessão do projeto ou com você.",
+ "fim": "2026-12-29 13:02:00",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
