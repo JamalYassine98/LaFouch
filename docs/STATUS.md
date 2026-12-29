@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | uma pergunta, uma resposta: antes da ferramenta só o aviso, depois só o novo | work/stella/cerebro/livre.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 04:27 — CLAUDINHO: desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança
 - 29/12 03:59 — CLAUDINHO: a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio
 - 29/12 03:47 — CLAUDINHO: a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)
 - 29/12 02:49 — CLAUDINHO: quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 23:10 — CLAUDINHO: pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados
 - 28/12 20:51 — CLAUDINHO: a ferramenta aprovada entra na lista da Stella e ela a usa sozinha (be64d2d86); a internet entra para buscar; falta a instrucao do Claude dela e o cartao
 - 28/12 19:42 — CLAUDINHO: a busca no historico da conversa acha o assunto mesmo falado varias vezes (8364ec8b6); 6 de 6 no teste pela mesa
-- 28/12 19:30 — CLAUDINHO: o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa
