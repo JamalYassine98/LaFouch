@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798545662.6913872,
+   "r": "CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado"
+  },
+  {
    "t": 1798543714.8454173,
    "r": "o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798529221.1956556,
    "r": "desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança"
-  },
-  {
-   "t": 1798527589.2155669,
-   "r": "a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio"
   }
  ],
  "bateria": {

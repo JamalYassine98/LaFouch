@@ -337,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 09:01 — CLAUDINHO: CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado
 - 29/12 08:28 — CLAUDINHO: o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real
 - 29/12 07:50 — CLAUDINHO: pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular
 - 29/12 07:10 — CLAUDINHO: a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)
@@ -346,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 05:14 — CLAUDINHO: quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou
 - 29/12 04:59 — CLAUDINHO: livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou
 - 29/12 04:27 — CLAUDINHO: desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança
-- 29/12 03:59 — CLAUDINHO: a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio
