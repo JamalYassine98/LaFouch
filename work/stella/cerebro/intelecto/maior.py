@@ -333,12 +333,18 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
     P['escolha'] = {'type': 'string', 'enum': list(pode)}   # só o que pode: a cerca é a lista
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
-    if conversa: P.update(trama=F['trama'], promete={'type': 'string', 'maxLength': 80})
     corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU PENSEI: %s\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('penso') or 'nada', quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
         '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items())) + ('\n\nISTO EU PENSEI, E NÃO ESTÁ ESCRITO NO QUE EU TENHO: "%s". Então eu não sei: vou buscar (QUANDO EU NÃO SEI).' % quis['falta'] if buscar else '') + feito
-    r = pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0]
+    r = pensa(livro, corpo, pede(P), 420 if conversa else 300, solta=SOLTA)[0]
+    # UMA PERGUNTA, UMA RESPOSTA (dono 28/12 05:01: "esse o que você quer fazer está mal estruturado" · o desenho aprovado em 29/12 02:26): ESCOLHER é um pedido, e o que se escreve depois depende da escolha — a FALA inteira só quando
+    # ela escolheu falar; com uma ferramenta, só o AVISO, curto; subindo ao motor, nada. Até aqui a fala inteira era pedida no mesmo formulário da escolha, qualquer que ela fosse: com uma ferramenta marcada, a resposta saía toda
+    # "antes da ferramenta" e de novo depois (29/12 04:07 com desenhar, 06:09 e 06:10 com tela: dois parágrafos iguais)
+    if conversa and r.get('escolha') != 'pedir ajuda':
+        fala_ = r.get('escolha') == 'falar'; B = {'trama': F['trama'], 'promete': {'type': 'string', 'maxLength': 80}} if fala_ else {'fala': {'type': 'string', 'maxLength': 90}}
+        r.update(pensa(livro, corpo + '\n\n=== JÁ ESCOLHI ===\n\nO QUE EU QUERO AGORA: %s\nDESENVOLVI: %s\nESCOLHI: %s — %s\n\n%s' % (r.get('quero') or quis.get('quero'), r.get('desenvolve') or 'nada', r['escolha'], pode.get(r['escolha'], ''),
+            'AGORA, FALAR: escreva a "trama".' if fala_ else 'AGORA, O AVISO: em "fala", UMA frase curta dizendo a ele o que você VAI FAZER com "%s". Você ainda não olhou: não adiante a resposta.' % r['escolha']), pede(B), 900 if fala_ else 60, ve=_ao_escrever('Vontade', antes=antes), solta=SOLTA)[0])
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
-    if conversa: r['fala'] = ' '.join(x['digo'].strip() for x in r.get('trama') or [] if x['digo'].strip())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
+    if conversa: r['fala'] = ' '.join(x['digo'].strip() for x in r.get('trama') or [] if x['digo'].strip()) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
     return dict(quis, **r)
 
 
