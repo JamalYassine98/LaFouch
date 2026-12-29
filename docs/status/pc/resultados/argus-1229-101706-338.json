@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-101706-338",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "92821a6be12765045e3a3871d7844fdeb919bfe5",
  "ramo": "pc/argus/argus-1229-101706-338",
  "pedido_em": "2026-12-29 10:17:06",
+ "commit": "92821a6be12765045e3a3871d7844fdeb919bfe5",
  "comeco": "2026-12-29 10:17:22",
- "onde": "pc",
  "argus": [
   "argus-1229-101706-338"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-101706-338": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: feito\n\n— TÉCNICO: o `git pull` do main falhou com \"divergent branches\" e não mudou nada; não resolvi a divergência nem fiz merge. O arquivo `mede_aula.py` já estava na pasta, então rodei `python3 work/esbocos/o-que-fazer/mede_aula.py` uma vez, em primeiro plano, e terminou sem erro. Não alterei arquivos e não chamei olhos. O programa não imprime veredito; a saída mostra 3 respostas com o livro de hoje e 3 com as aulas da escola, nos dois casos de teste (cansaço/café e tratamento \"você\" × \"senhor\"). Se você quiser que eu atualize a pasta com o main, preciso que decida como reconciliar os ramos (merge ou rebase).",
  "fim": "2026-12-29 10:20:03",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.12353049,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 17245,
+  "cache_read_input_tokens": 534302,
+  "output_tokens": 18,
+  "falas": 4
+ },
+ "voltas": 4,
+ "minutos": 2.7
 }
