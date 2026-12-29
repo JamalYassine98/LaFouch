@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-080027-943": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: PLACAR: falando com stella: quem responde 22/22, o que fazer 18/22 · falando com argus: quem responde 15/22, o que fazer 19/22 — TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_ordens.py` uma vez, em primeiro plano, e devolvi só a última linha. Nenhum arquivo foi alterado e nenhum olho foi chamado.",
+ "fim": "2026-12-29 08:04:06",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
