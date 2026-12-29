@@ -366,7 +366,7 @@ service cloud.firestore {
         && request.resource.data.resposta is string && request.resource.data.resposta.size() <= 20000 && request.resource.data.em is number;
       allow get: if dono();
     }
-    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
+    // TESTE (03/12/2026): SALA do teste ao vivo (contrato do Argus 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
