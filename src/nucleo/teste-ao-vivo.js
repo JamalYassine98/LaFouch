@@ -1,4 +1,4 @@
-  // ===== TESTE AO VIVO NO CELULAR (esboço TRACO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
+  // ===== TESTE AO VIVO NO CELULAR (esboço de 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
   // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
   // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
@@ -190,7 +190,7 @@
   // sessão trabalha: no CÔMODO dela (a réplica), ou na TELA DO DONO quando ela tem a vez (os dois lugares, tvCumpre) — na tela dele, um olho
   // só de cada vez. Soltou, perdeu a vez ou a sala terminou = sai da tela dele. "Reduzir movimento" = troca de jeito e de lugar sem animar.
   var TV_OLHOS = {}, TV_QUEM = '';
-  function tvOlhoNome(s) { return olhoNome(s || 'ARGUS'); }   // o nome ao lado do cursor = só o nome do olho (dono 15/12 02:22: "pode ser só retratos, app, e tals"; saiu o "Claude ·", de quando eram as sessões na mesa)
+  function tvOlhoNome(s) { return olhoNome(s || 'ARGUS'); }   // o nome ao lado do cursor = só o nome do olho (dono 15/12 02:22; saiu o "Claude ·", de quando eram as sessões na mesa; os olhos não têm nome — 28/12: é "Argus")
   var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
   function tvOlho(s) {
     s = s || TV_QUEM;
@@ -252,10 +252,10 @@
     return vai.then(function () { return tvOlhoPisca(); });
   }
   // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
-  // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
+  // o olho de quem confere (quem: a câmera dele, OLHO1…OLHO8) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
   // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha: __tvOlho.confere) depois de coletar.
   function argusOlhoConfere(quem, caixas) {
-    var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
+    var era = TV_QUEM; TV_QUEM = quem || 'ARGUS';
     var vai = tvOlhoLe();
     (caixas || []).slice(0, 6).forEach(function (c) {
       vai = vai.then(function () {
@@ -369,6 +369,8 @@
       return new Promise(function (ok, nao) { (TV_VEZ.quer[o.sessao] = TV_VEZ.quer[o.sessao] || []).push([ok, nao]); });
     },
     solta: function (o) { TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== o.sessao; }); if (TV_VEZ.de === o.sessao) tvVezPassa(); else delete TV_VEZ.pediu[o.sessao]; },
+    // FECHA (28/12): o trabalho do olho acabou — o cômodo dele (uma cópia inteira do app) sai do celular; o próximo trabalho abre outro
+    fecha: function (o) { cmdFecha(o.sessao); if (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam') render(); },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
     // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
     // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
@@ -454,7 +456,7 @@
   }
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
-    // QUEM NÃO ESTÁ NA MESA NÃO SEGURA A FILA (15/12 17:23, achado na mesa: a faxina trouxe 3 ordens do Traço para uma sala em que ele não
+    // QUEM NÃO ESTÁ NA MESA NÃO SEGURA A FILA (15/12 17:23, achado na mesa: a faxina trouxe 3 ordens de uma sessão para uma sala em que ela não
     // entrou; cada uma esperava 20 s por um cômodo que nunca abriria, e a ordem do Argus venceu o prazo atrás delas): a ordem de tela de
     // uma sessão fora da mesa é respondida NA HORA com o motivo — a sessão a refaz quando entrar
     if (f && TV_DE_TELA[o.faz] && tvSozinha(o.sessao) && (TV.sessoes || []).indexOf(o.sessao) < 0)
@@ -475,7 +477,7 @@
   // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
   // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
   var tvLido = {}, tvOcupado = false, tvDenovo = false;
-  function tvSessao(id) { var m = /^([A-Z]+)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
+  function tvSessao(id) { var m = /^([A-Z]+[1-8]?)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
   function tvResponde(res) {
     var id = res.id; delete res.id;
     return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + id, fields: tvCampos(res) }, currentDocument: { exists: false } }] });
@@ -489,7 +491,7 @@
       if (cod !== TV.codigo) return;
       var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
       if (!d) return tvNovaSala();   // a sala sumiu: o corpo abre outra (o Claudinho, se estava, saiu com ela)
-      // quem está na mesa = quem entrou pela porta da sala (sessoes: {TRACO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+      // quem está na mesa = quem entrou pela porta da sala (sessoes: {CLAUDINHO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
       cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo

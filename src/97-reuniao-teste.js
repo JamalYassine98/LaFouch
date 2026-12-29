@@ -8,12 +8,11 @@
   // a câmera é o CÔMODO dela ao vivo (src/nucleo/comodos.js — a reunião nova, Fila 144). O Argus tem cadeira fixa. Tocar numa câmera =
   // a visita (o cômodo dela na tela inteira).
   // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
-  // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
-  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como TRACO e
-  // ocupava a do olho Traço ("tecnicamente traço é o Argus, você não é ele")
+  // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js)
+  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA
   var REU_CADEIRAS = ['ARGUS'].concat(saDaMesa(), ['CLAUDINHO']).map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { OBRA: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { CLAUDINHO: { tela } } } (da sala do laboratório)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.

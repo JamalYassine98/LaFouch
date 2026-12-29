@@ -9,18 +9,17 @@
   // app → site' — o pedido de rodada vai pela caixa de mensagens)
   var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
   function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
-  // CADA OLHO É UMA SESSÃO + UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): os 8 olhos têm o nome da sessão; na conferência
-  // a câmera n é o olho n (o navegador do PC); fora dela, o olho faz o trabalho da sessão. O CARTÃO do olho é UM desenho só, o mesmo
-  // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
-  // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
-  // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
-  // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
-  // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
-  var SA_NOMES = [['TRACO', 'Traço'], ['OBRA', 'Obra'], ['VITRINE', 'Vitrine'], ['COFRE', 'Cofre'], ['OFICINA', 'Oficina'], ['RETRATOS', 'Retratos'], ['ARAUTO', 'Arauto'], ['ATALHO', 'Atalho']];
-  // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa);
-  // o Atalho só lê e responde curto: tem câmera no escritório, nunca senta à mesa (o mesmo da casa da Stella: casa.FORA_DA_MESA)
-  var SA_FORA_DA_MESA = ['ATALHO'];
-  function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }).filter(function (id) { return SA_FORA_DA_MESA.indexOf(id) < 0; }); }
+  // CADA OLHO É UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): na conferência a câmera n é o olho n (o navegador do PC); fora
+  // dela, o olho trabalha no CÔMODO dele, dentro deste app. O CARTÃO do olho é UM desenho só, o mesmo tamanho nos 5 estados, nesta ordem:
+  // NA MESA (o CÔMODO dele ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… + Chamar ›) · NO PC (o que ele faz
+  // lá, sem mexer no app) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera ampliada) · LIVRE. O mesmo cartão
+  // no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
+  // OS OLHOS NÃO TÊM NOME NEM OFÍCIO (dono 28/12 23:22–23:32: tirar os nomes de todos e dar a flexibilidade de até oito): são oito, iguais,
+  // e o que se vê em qualquer um — na câmera e ao lado do ponteiro — é "Argus". O de dentro (o 1º) só diz qual câmera é qual: é o mesmo
+  // das regras da nuvem e da casa da Stella (casa.OLHOS_TODOS), na mesma ordem.
+  var SA_NOMES = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return ['OLHO' + n, 'Argus']; });
+  // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa)
+  function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }); }
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -32,7 +31,9 @@
   // o estado do olho (um lugar só): id = a sessão (ou ARGUS, a cadeira fixa da mesa, que só tem "na mesa")
   function olhoEstado(id) {
     var n = saN(id), p = typeof reuNaMesa === 'function' && reuTeste() ? reuNaMesa().filter(function (x) { return x.id === id; })[0] : null;
-    if (p && !p.vem) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };   // a tela do cômodo dela (a reunião nova)
+    // a tela do cômodo dele (a reunião nova). Um OLHO só é "na mesa" enquanto tem o cômodo (28/12): ele entra na sala no 1º gesto e o
+    // cômodo fecha quando o trabalho acaba (a ordem fecha) — o nome dele fica na lista da sala, mas sem cômodo ele não está trabalhando aqui
+    if (p && !p.vem && (!n || CMD.por[id])) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };
     if (p) return { e: 'chamado', p: p, diz: 'chamando' };
     var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
     if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
@@ -53,7 +54,7 @@
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
-      : c.e === 'pc' ? (n && saVideo(n) || (CMD.por.ARGUS ? '<span class="cmdVaga" data-cmd="ARGUS"></span>' : '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'))   // UM CORPO SÓ (dono 21/12 18:53): o olho trabalha com o corpo do Argus — a câmera mostra o cômodo dele; a conferência ainda é o vídeo do PC; sem corpo, a frase
+      : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no PC, sem mexer no app: a frase do que ele faz (a conferência é o vídeo do PC). Mexendo no app, o estado é "mesa": o cômodo DELE (28/12 — de 21 a 28/12 a câmera mostrava o cômodo do Argus, que não era o trabalho dele)
       : n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '</span>';   // só a tela VIVA (o vídeo de verdade); sem ela, livre — a foto guardada da conferência saiu da câmera (dono 16/12 07:55)
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'

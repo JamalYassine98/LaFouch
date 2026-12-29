@@ -28,7 +28,7 @@
   // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": com a faixa do canal (v676, a
   // réplica igual à tela do dono, 09/12 18:35 — o texto dela é o da casa: teste-ao-vivo.js, tvFaixa), sem mesa, sem
   // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
-  CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
+  CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+[1-8]?)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
   if (CANAL.comodo) CANAL.aoVivo = false;
   // A GAVETA DO APARELHO É DO DONO (21/12 22:40: o corpo do Argus tocou no "Modo cliente" do cômodo dele, o ajuste ficou no localStorage —
   // que é um só para os dois — e o app do dono abriu no modo loja): o cômodo LÊ os ajustes do aparelho, mas o que ele liga, desliga ou apaga

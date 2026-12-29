@@ -138,7 +138,7 @@
   function cmdSegue() {
     if (!cmdLiga()) return;
     var vivos = cmdNaMesa().concat(cmdObras()), mudou = false;
-    Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { CMD.por[s].f.remove(); delete CMD.por[s]; mudou = true; } });
+    Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { cmdFecha(s); mudou = true; } });
     vivos.forEach(function (s) {
       // O CÔMODO NASCE NA 1ª ORDEM (21/12: o corpo do Argus fica na sala o tempo todo — uma cópia inteira do app aberta para sempre pesaria no
       // celular): quem está na mesa ganha o cômodo quando manda a 1ª ordem de tela (cmdPronto); a obra, que é só câmera, ganha já
@@ -188,6 +188,8 @@
     var v = document.getElementById('v-' + o.tela);
     if (v && window.MutationObserver) { ob.vis = new MutationObserver(function () { marca(false); }); ob.vis.observe(v, { childList: true, subtree: true }); }
   }
+  // o cômodo de uma sessão fecha (a ordem fecha: o trabalho do olho acabou) — o mesmo fim de quem sai da mesa (cmdSegue)
+  function cmdFecha(ses) { var c = CMD.por[ses]; if (c) { c.f.remove(); delete CMD.por[ses]; } }
   function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
   // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
   function cmdDe(ses) { return tvSessoes().indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }

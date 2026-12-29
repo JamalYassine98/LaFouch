@@ -29,7 +29,7 @@
   // mesa (?comodo=SESSÃO, só quando quem o abriu é o app do dono). Único lugar que sabe "sou um cômodo": com a faixa do canal (v676, a
   // réplica igual à tela do dono, 09/12 18:35 — o texto dela é o da casa: teste-ao-vivo.js, tvFaixa), sem mesa, sem
   // conversa e sem nuvem; lê a casa (os mesmos dados, a mesma tela) e nunca guarda nem sincroniza (salvarAgora/saveSoon, syncCiclo).
-  CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
+  CANAL.comodo = (function () { try { var m = /[?&]comodo=([A-Z]+[1-8]?)/.exec(location.search); return m && window.parent !== window && window.parent.__lfComodos ? m[1] : ''; } catch (e) { return ''; } })();
   if (CANAL.comodo) CANAL.aoVivo = false;
   // A GAVETA DO APARELHO É DO DONO (21/12 22:40: o corpo do Argus tocou no "Modo cliente" do cômodo dele, o ajuste ficou no localStorage —
   // que é um só para os dois — e o app do dono abriu no modo loja): o cômodo LÊ os ajustes do aparelho, mas o que ele liga, desliga ou apaga
@@ -174,7 +174,7 @@
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
         return u && u.lingua === 'es' ? 'es-US' : 'pt-BR';
       },
-      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Claude'], SA_NOMES.map(function (x) { return x[1]; })); },
+      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Claude']); },   // os olhos do Argus não têm nome de chamar (28/12)
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       responde: !rep, foto: !rep,   // arrastar a fala de alguém = responder a ele (07/12 04:16); o ícone da foto na caixa (proposta 13/12)   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
       envia: rep ? function () {} : chatEnvia });
@@ -635,7 +635,7 @@
   function cmdSegue() {
     if (!cmdLiga()) return;
     var vivos = cmdNaMesa().concat(cmdObras()), mudou = false;
-    Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { CMD.por[s].f.remove(); delete CMD.por[s]; mudou = true; } });
+    Object.keys(CMD.por).forEach(function (s) { if (vivos.indexOf(s) < 0) { cmdFecha(s); mudou = true; } });
     vivos.forEach(function (s) {
       // O CÔMODO NASCE NA 1ª ORDEM (21/12: o corpo do Argus fica na sala o tempo todo — uma cópia inteira do app aberta para sempre pesaria no
       // celular): quem está na mesa ganha o cômodo quando manda a 1ª ordem de tela (cmdPronto); a obra, que é só câmera, ganha já
@@ -685,6 +685,8 @@
     var v = document.getElementById('v-' + o.tela);
     if (v && window.MutationObserver) { ob.vis = new MutationObserver(function () { marca(false); }); ob.vis.observe(v, { childList: true, subtree: true }); }
   }
+  // o cômodo de uma sessão fecha (a ordem fecha: o trabalho do olho acabou) — o mesmo fim de quem sai da mesa (cmdSegue)
+  function cmdFecha(ses) { var c = CMD.por[ses]; if (c) { c.f.remove(); delete CMD.por[ses]; } }
   function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
   // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
   function cmdDe(ses) { return tvSessoes().indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
@@ -1516,7 +1518,7 @@
     if (/#test/.test(location.hash)) window.__rel = { envia: envia, anel: function () { return ANEL.slice(); }, pacote: pacote, travou: travou, sync: function (i, d, s) { gravSync(i, d, s); } };
   }
   relLiga();
-  // ===== TESTE AO VIVO NO CELULAR (esboço TRACO 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
+  // ===== TESTE AO VIVO NO CELULAR (esboço de 30/11, Fila 123; conceito work/s429/teste-ao-vivo/CONCEITO.md) =====
   // SÓ no "LaFouch Teste" (CANAL.aoVivo, decidido no src/nucleo/canal.js): o oficial nunca mostra a linha nem liga a sala.
   // O dono toca em Ajustes › "Ligar laboratório" (antes "Testar com o Claude"; dono 05/12 12:00): nasce um código de 6 números que vale 1 hora; ele manda o código na conversa,
   // a sessão entra na SALA da nuvem de teste com ele e manda roteiros; o app executa e devolve só o resumo e a foto do que deu
@@ -1708,7 +1710,7 @@
   // sessão trabalha: no CÔMODO dela (a réplica), ou na TELA DO DONO quando ela tem a vez (os dois lugares, tvCumpre) — na tela dele, um olho
   // só de cada vez. Soltou, perdeu a vez ou a sala terminou = sai da tela dele. "Reduzir movimento" = troca de jeito e de lugar sem animar.
   var TV_OLHOS = {}, TV_QUEM = '';
-  function tvOlhoNome(s) { return olhoNome(s || 'ARGUS'); }   // o nome ao lado do cursor = só o nome do olho (dono 15/12 02:22: "pode ser só retratos, app, e tals"; saiu o "Claude ·", de quando eram as sessões na mesa)
+  function tvOlhoNome(s) { return olhoNome(s || 'ARGUS'); }   // o nome ao lado do cursor = só o nome do olho (dono 15/12 02:22; saiu o "Claude ·", de quando eram as sessões na mesa; os olhos não têm nome — 28/12: é "Argus")
   var TV_SETA = '<svg class="st" viewBox="0 0 22 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L13.8 22.6 L10.4 15.2 L17 15.2 Z"/></svg>';   // a seta do navegador: a ponta em (2,2)
   function tvOlho(s) {
     s = s || TV_QUEM;
@@ -1770,10 +1772,10 @@
     return vai.then(function () { return tvOlhoPisca(); });
   }
   // O OLHO NA CONFERÊNCIA (dono 14/12 10:34: "agora só falta o ponteiro dele"): na aba que o PC confere e a câmera do escritório filma,
-  // o olho do conferente (quem: RETRATOS) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
+  // o olho de quem confere (quem: a câmera dele, OLHO1…OLHO8) LÊ a tela (tvOlhoLe) e para em cada diferença achada (caixas = [x, y, l, a] da coleta, em px da
   // página), piscando em cada uma. Só desenha: nada toca. Chamado pelo PC (work/stella/robos/argus/motor/aovivo.olha: __tvOlho.confere) depois de coletar.
   function argusOlhoConfere(quem, caixas) {
-    var era = TV_QUEM; TV_QUEM = quem || 'RETRATOS';
+    var era = TV_QUEM; TV_QUEM = quem || 'ARGUS';
     var vai = tvOlhoLe();
     (caixas || []).slice(0, 6).forEach(function (c) {
       vai = vai.then(function () {
@@ -1887,6 +1889,8 @@
       return new Promise(function (ok, nao) { (TV_VEZ.quer[o.sessao] = TV_VEZ.quer[o.sessao] || []).push([ok, nao]); });
     },
     solta: function (o) { TV_VEZ.fila = TV_VEZ.fila.filter(function (x) { return x !== o.sessao; }); if (TV_VEZ.de === o.sessao) tvVezPassa(); else delete TV_VEZ.pediu[o.sessao]; },
+    // FECHA (28/12): o trabalho do olho acabou — o cômodo dele (uma cópia inteira do app) sai do celular; o próximo trabalho abre outro
+    fecha: function (o) { cmdFecha(o.sessao); if (S.view === 'mesa' || S.view === 'argus' || S.view === 'reucam') render(); },
     fim: function (o) { return { fim: { difs: +o.difs || 0, total: +o.total || TV.total } }; }, // a sala só termina DEPOIS da resposta (a regra aceita resposta só com a sala ligada)
     // CHAMAR O DONO (Fila 144): a única ordem que chega a ele — e nem ela muda a tela dele: vira o aviso do topo "Senhor, venha ver:
     // <tela> › <botão> · Ir ›"; quem vai é ele (Ir › = a visita ao cômodo de quem chamou; o "‹" o devolve de onde estava)
@@ -1972,7 +1976,7 @@
   }
   function tvCumpre(o) { // uma ordem → a resposta (o mesmo n)
     var t0 = Date.now(), f = TV_FAZ[o.faz];
-    // QUEM NÃO ESTÁ NA MESA NÃO SEGURA A FILA (15/12 17:23, achado na mesa: a faxina trouxe 3 ordens do Traço para uma sala em que ele não
+    // QUEM NÃO ESTÁ NA MESA NÃO SEGURA A FILA (15/12 17:23, achado na mesa: a faxina trouxe 3 ordens de uma sessão para uma sala em que ela não
     // entrou; cada uma esperava 20 s por um cômodo que nunca abriria, e a ordem do Argus venceu o prazo atrás delas): a ordem de tela de
     // uma sessão fora da mesa é respondida NA HORA com o motivo — a sessão a refaz quando entrar
     if (f && TV_DE_TELA[o.faz] && tvSozinha(o.sessao) && (TV.sessoes || []).indexOf(o.sessao) < 0)
@@ -1993,7 +1997,7 @@
   // O NOME da ordem (o documento) mora em o.doc — nunca num campo do vocabulário: como o.id ele apagava o 'id' da ordem view, que
   // respondia "tela não existe" no celular (achado na mesa em 09/12, v671; as provas chamavam o tvCumpre direto e não viam)
   var tvLido = {}, tvOcupado = false, tvDenovo = false;
-  function tvSessao(id) { var m = /^([A-Z]+)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
+  function tvSessao(id) { var m = /^([A-Z]+[1-8]?)-\d{4,9}$/.exec(id); return m ? m[1] : ''; }   // o número passa de 9999 (21/12: a sala é uma só e dura)
   function tvResponde(res) {
     var id = res.id; delete res.id;
     return tvPede('POST', TV_DOC() + ':commit', { writes: [{ update: { name: TV_DOC() + '/salas/' + TV.codigo + '/respostas/' + id, fields: tvCampos(res) }, currentDocument: { exists: false } }] });
@@ -2007,7 +2011,7 @@
       if (cod !== TV.codigo) return;
       var est = d && d.fields && d.fields.estado ? tvJs(d.fields.estado) : '';
       if (!d) return tvNovaSala();   // a sala sumiu: o corpo abre outra (o Claudinho, se estava, saiu com ela)
-      // quem está na mesa = quem entrou pela porta da sala (sessoes: {TRACO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
+      // quem está na mesa = quem entrou pela porta da sala (sessoes: {CLAUDINHO: geração, ARGUS: …}); a Reunião desenha as cadeiras daqui
       var ses = d.fields.sessoes ? Object.keys(tvJs(d.fields.sessoes)).sort().join(',') : '';
       if (ses !== (TV.sessoes || []).join(',')) { TV.sessoes = ses ? ses.split(',') : []; if (S.view === 'mesa' || S.view === 'argus' || S.view === 'inicio') render(); }
       cmdSegue();   // um cômodo por quem está na mesa; a câmera de cada um é o cômodo dele, ao vivo
@@ -4115,9 +4119,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 801;
+  var APP_BUILD = 802;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.89.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.90.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -25205,18 +25209,17 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // app → site' — o pedido de rodada vai pela caixa de mensagens)
   var SA_QUE = { app: 'Conferindo o app', site: 'Conferindo o site', cam: 'Caminho app → site' };
   function saSelo(r) { return !!(r && r.selo && (typeof r.selo === 'object' ? r.selo.dado : r.selo)); }   // o selo vem como { dado, … } (dono 03/12 17:48: 'Selo dado' falso)
-  // CADA OLHO É UMA SESSÃO + UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): os 8 olhos têm o nome da sessão; na conferência
-  // a câmera n é o olho n (o navegador do PC); fora dela, o olho faz o trabalho da sessão. O CARTÃO do olho é UM desenho só, o mesmo
-  // tamanho nos 5 estados, nesta ordem: NA MESA (o CÔMODO dela ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… +
-  // Chamar ›) · NO PC (o pedido do olho–PC: o que faz) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera
-  // ampliada) · LIVRE. O mesmo cartão no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
-  // OS NOMES DOS OLHOS (dono 15/12 02:25 "Gostei de todos"): o nome que se VÊ diz a função, numa palavra — o de dentro (o 1º) continua o
-  // código de sempre (as regras da nuvem, os ramos do PC, o status). O 7º é o olho que conversa com o dono (Arauto; 12/12 18:36).
-  var SA_NOMES = [['TRACO', 'Traço'], ['OBRA', 'Obra'], ['VITRINE', 'Vitrine'], ['COFRE', 'Cofre'], ['OFICINA', 'Oficina'], ['RETRATOS', 'Retratos'], ['ARAUTO', 'Arauto'], ['ATALHO', 'Atalho']];
-  // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa);
-  // o Atalho só lê e responde curto: tem câmera no escritório, nunca senta à mesa (o mesmo da casa da Stella: casa.FORA_DA_MESA)
-  var SA_FORA_DA_MESA = ['ATALHO'];
-  function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }).filter(function (id) { return SA_FORA_DA_MESA.indexOf(id) < 0; }); }
+  // CADA OLHO É UMA CÂMERA (aprovado 08/12, work/esbocos/reuniao-unica): na conferência a câmera n é o olho n (o navegador do PC); fora
+  // dela, o olho trabalha no CÔMODO dele, dentro deste app. O CARTÃO do olho é UM desenho só, o mesmo tamanho nos 5 estados, nesta ordem:
+  // NA MESA (o CÔMODO dele ao vivo, com o ponteiro, e a fala; tocar = a visita) · CHAMADO (chamando… + Chamar ›) · NO PC (o que ele faz
+  // lá, sem mexer no app) · CONFERINDO (a tela que a câmera confere; amarelo = aviso; tocar = a câmera ampliada) · LIVRE. O mesmo cartão
+  // no aro do escritório e na mesa da sala de reunião da Stella (uma grade só).
+  // OS OLHOS NÃO TÊM NOME NEM OFÍCIO (dono 28/12 23:22–23:32: tirar os nomes de todos e dar a flexibilidade de até oito): são oito, iguais,
+  // e o que se vê em qualquer um — na câmera e ao lado do ponteiro — é "Argus". O de dentro (o 1º) só diz qual câmera é qual: é o mesmo
+  // das regras da nuvem e da casa da Stella (casa.OLHOS_TODOS), na mesma ordem.
+  var SA_NOMES = [1, 2, 3, 4, 5, 6, 7, 8].map(function (n) { return ['OLHO' + n, 'Argus']; });
+  // A LISTA DOS OLHOS EXISTE UMA VEZ NO APP (16/12): as cadeiras da Reunião e quem pode mandar ordens à tela nascem DAQUI (saDaMesa)
+  function saDaMesa() { return SA_NOMES.map(function (x) { return x[0]; }); }
   var SA_OLHOS = SA_NOMES.length;
   function saRodada() { return S.argusRodada || null; }   // { que, feitas, total, toques, avisos, seg, olhos: [{ n, tela, estado }], selo }
   function saOlho(n) {
@@ -25228,7 +25231,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // o estado do olho (um lugar só): id = a sessão (ou ARGUS, a cadeira fixa da mesa, que só tem "na mesa")
   function olhoEstado(id) {
     var n = saN(id), p = typeof reuNaMesa === 'function' && reuTeste() ? reuNaMesa().filter(function (x) { return x.id === id; })[0] : null;
-    if (p && !p.vem) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };   // a tela do cômodo dela (a reunião nova)
+    // a tela do cômodo dele (a reunião nova). Um OLHO só é "na mesa" enquanto tem o cômodo (28/12): ele entra na sala no 1º gesto e o
+    // cômodo fecha quando o trabalho acaba (a ordem fecha) — o nome dele fica na lista da sala, mas sem cômodo ele não está trabalhando aqui
+    if (p && !p.vem && (!n || CMD.por[id])) return { e: 'mesa', p: p, diz: p.tela ? 'em ' + p.tela : 'na mesa' };
     if (p) return { e: 'chamado', p: p, diz: 'chamando' };
     var ob = cmdObraP(id), pc = (S.olhosPC || {})[id];
     if (ob) return { e: 'pc', obra: ob.obra, diz: olhoObraDiz(ob.obra), curto: ob.obra.estado === 'construindo' ? ob.obra.passo + ' de ' + ob.obra.de : 'testando' };   // a obra: a tela se construindo (comodos.js)
@@ -25249,7 +25254,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
     var tela = c.e === 'mesa' ? '<span class="cmdVaga" data-cmd="' + id + '"></span>' + (REU.fala && REU.fala[id] ? '<span class="reuBal">' + esc(String(REU.fala[id]).replace(/```/g, '')) + '</span>' : '')
-      : c.e === 'pc' ? (n && saVideo(n) || (CMD.por.ARGUS ? '<span class="cmdVaga" data-cmd="ARGUS"></span>' : '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>'))   // UM CORPO SÓ (dono 21/12 18:53): o olho trabalha com o corpo do Argus — a câmera mostra o cômodo dele; a conferência ainda é o vídeo do PC; sem corpo, a frase
+      : c.e === 'pc' ? (n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '<small>' + esc(c.faz) + '</small></span>')   // no PC, sem mexer no app: a frase do que ele faz (a conferência é o vídeo do PC). Mexendo no app, o estado é "mesa": o cômodo DELE (28/12 — de 21 a 28/12 a câmera mostrava o cômodo do Argus, que não era o trabalho dele)
       : n && saVideo(n) || '<span class="saLivre">' + ICO_OLHO + '</span>';   // só a tela VIVA (o vídeo de verdade); sem ela, livre — a foto guardada da conferência saiu da câmera (dono 16/12 07:55)
     var act = c.e === 'mesa' ? 'data-act="reuCam" data-id="' + id + '" aria-label="Entrar no cômodo de ' + esc(nome) + '"'
       : c.e === 'pc' && !(n && saVideo(n)) ? 'data-act="olhoPC" aria-label="' + esc(nome) + ' no PC: ver na conversa"'
@@ -44286,12 +44291,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // a câmera é o CÔMODO dela ao vivo (src/nucleo/comodos.js — a reunião nova, Fila 144). O Argus tem cadeira fixa. Tocar numa câmera =
   // a visita (o cômodo dela na tela inteira).
   // Os esboços: abrir um = o Teste vai para a cópia montável (MODO ESBOÇO). O oficial nunca mostra nada disto (CANAL.aoVivo).
-  // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js; RETRATOS = a PLANTAS, o conferente)
-  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA — antes ela entrava como TRACO e
-  // ocupava a do olho Traço ("tecnicamente traço é o Argus, você não é ele")
+  // as cadeiras = o Argus + os olhos que a porta da sala aceita (a mesma lista do functions/sala.js)
+  // + o CLAUDINHO (dono 15/12 03:58): a sessão do Claude de fora, a única com chave, na cadeira DELA
   var REU_CADEIRAS = ['ARGUS'].concat(saDaMesa(), ['CLAUDINHO']).map(function (id) { return [id, olhoNome(id)]; });   // o nome que se vê vem de um lugar só (SA_NOMES, 89a)
   var REU = { sala: null, lista: null, aberto: null };
-  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { OBRA: { faz, tela, foto } } } (da nuvem de testes)
+  var REU_CHAMAVEIS = REU_CADEIRAS.map(function (c) { return c[0]; });   // quem pode ser chamado à mesa   // sala = { quem: { CLAUDINHO: { tela } } } (da sala do laboratório)
   function reuTeste() { return typeof CANAL === 'object' && CANAL.aoVivo === true; }
   // A MESA VIVA vem da sala do laboratório (a mesma que a conversa usa): aberta = o código vale (esperando ou testando); na mesa =
   // quem entrou pela porta (TV.sessoes); chamados = quem o dono marcou ao abrir (S.reuChama); a tela de cada um = a do cômodo dele.

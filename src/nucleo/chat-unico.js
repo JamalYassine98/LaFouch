@@ -118,7 +118,7 @@
         var u = chatLista().filter(function (m) { return m.de !== 'dono' && m.lingua; }).pop();
         return u && u.lingua === 'es' ? 'es-US' : 'pt-BR';
       },
-      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Claude'], SA_NOMES.map(function (x) { return x[1]; })); },
+      nomes: function () { return CHAT_ROBOS.concat(['Stella', 'Claude']); },   // os olhos do Argus não têm nome de chamar (28/12)
       ouve: function (n, ligado) { var cena = typeof ML === 'object' && ML.cena; if (S.view === 'mesa' && cena && cena.ouve) cena.ouve(n, ligado); },   // na Stella, o globo pulsa
       responde: !rep, foto: !rep,   // arrastar a fala de alguém = responder a ele (07/12 04:16); o ícone da foto na caixa (proposta 13/12)   // arrastar a fala de alguém = responder a ele (conversa de grupo, 07/12 04:16)
       envia: rep ? function () {} : chatEnvia });
