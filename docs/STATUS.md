@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | uma pergunta, uma resposta: escolher primeiro; a fala inteira só quando a escolha é falar, e um aviso curto quando é ferramenta | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 06:19 — CLAUDINHO: uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa
 - 29/12 06:08 — CLAUDINHO: parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine
 - 29/12 05:14 — CLAUDINHO: quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou
 - 29/12 04:59 — CLAUDINHO: livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 02:49 — CLAUDINHO: quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa
 - 29/12 02:05 — CLAUDINHO: a câmera do Argus dentro do balão da conversa (app v808 no Teste; o dono viu abrir)
 - 29/12 01:37 — CLAUDINHO: os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao
-- 28/12 23:31 — CLAUDINHO: inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda

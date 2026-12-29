@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "uma pergunta, uma resposta: escolher primeiro; a fala inteira só quando a escolha é falar, e um aviso curto quando é ferramenta",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798535999.1461964,
+   "r": "uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa"
+  },
   {
    "t": 1798535338.6847868,
    "r": "parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine"
@@ -40,10 +42,6 @@
   {
    "t": 1798519040.3905838,
    "r": "os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao"
-  },
-  {
-   "t": 1798511483.4273238,
-   "r": "inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda"
   }
  ],
  "bateria": {
