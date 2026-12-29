@@ -2034,7 +2034,7 @@
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
             tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });
-            return tvCumpre(o).then(function (res) {
+            var feita = tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
                 if (fim) {   // o teste do Claudinho terminou: o resultado no aviso (a sala é a mesma: a mesa fecha quando o senhor a fechar)
@@ -2044,6 +2044,11 @@
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
               });
             });
+            // O PEDIDO DE VEZ NÃO SEGURA A FILA (29/12 00:50, visto pelo dono: o Argus pediu para ir à tela dele, ele não deu o "Pode" e TODAS as
+            // ordens seguintes — as do Argus, as dos olhos, as do Claudinho — ficaram sem resposta, com o robô "pensando" sem fim): a ordem
+            // puxa só responde quando o dono dá a vez (TV_FAZ.puxa); enquanto ela espera, as ordens dos outros seguem
+            if (o.faz === 'puxa') { feita.catch(function () {}); return; }
+            return feita;
           });
         });
         return vai;
@@ -4119,9 +4124,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 805;
+  var APP_BUILD = 806;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.90.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.90.4'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

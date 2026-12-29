@@ -1,7 +1,8 @@
 {
- "nome": "5.90.3",
+ "nome": "5.90.4",
  "notas": [
-  "No escritório do Argus, as câmeras dos olhos não levam mais nome: é só a câmera. Quando um olho trabalha, a câmera mostra o que ele faz."
+  "Quando um robô pede para ir à sua tela e o senhor não responde, os outros pedidos não ficam mais parados esperando.",
+  "No escritório do Argus, as câmeras dos olhos são só a câmera, sem nome e sem ponto."
  ],
- "build": 805
+ "build": 806
 }

@@ -514,7 +514,7 @@
             if (cod !== TV.codigo || TV.estado !== 'testando') return;
             var feitas = Object.keys(tvLido).length;
             tvMuda({ passo: feitas + 1, total: Math.max(todas.length, o.faz === 'fim' && o.total ? o.total : 0), agora: tvSozinha(o.sessao) ? cmdTela(o.sessao) : tvTela() });
-            return tvCumpre(o).then(function (res) {
+            var feita = tvCumpre(o).then(function (res) {
               var fim = res.fim; delete res.fim; tvLido[o.doc] = 1; tvGuarda(); res.id = o.doc;   // cumprida = guardada na hora (o reinício não a refaz)
               return tvResponde(res).then(function () {
                 if (fim) {   // o teste do Claudinho terminou: o resultado no aviso (a sala é a mesma: a mesa fecha quando o senhor a fechar)
@@ -524,6 +524,11 @@
                 if (TV.estado === 'testando') return tvPainel({ passo: TV.passo, total: TV.total, agora: String(TV.agora).slice(0, 80) });
               });
             });
+            // O PEDIDO DE VEZ NÃO SEGURA A FILA (29/12 00:50, visto pelo dono: o Argus pediu para ir à tela dele, ele não deu o "Pode" e TODAS as
+            // ordens seguintes — as do Argus, as dos olhos, as do Claudinho — ficaram sem resposta, com o robô "pensando" sem fim): a ordem
+            // puxa só responde quando o dono dá a vez (TV_FAZ.puxa); enquanto ela espera, as ordens dos outros seguem
+            if (o.faz === 'puxa') { feita.catch(function () {}); return; }
+            return feita;
           });
         });
         return vai;
