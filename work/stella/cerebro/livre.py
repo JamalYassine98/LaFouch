@@ -227,7 +227,17 @@ def _busca(q):
     """a vontade vai à MEMÓRIA, pelo que ela disse que isso a faz lembrar: ao HISTÓRICO DA CONVERSA (os momentos como foram ditos: bibliotecaria.foi_dito) e às AULAS (bibliotecaria.estudou). Ela disse "nada", e ninguém procura por ela.
     O que a FALA DELE pede do histórico já chegou antes, ao ouvir (responde: D), com a ficha que o Intelecto apontou (bibliotecaria.apontada); até 28/12 daqui só vinham aulas: pediu uma conversa de antes, e não veio nada"""
     _QUER.update({k: q.get(k) for k in ('quero', 'importa')}); t = str(q.get('lembrar') or '').strip(' ."')
-    import bibliotecaria; return bibliotecaria.foi_dito(t) + bibliotecaria.estudou(t) if t and t.lower() != 'nada' else []
+    import bibliotecaria; return bibliotecaria.foi_dito(t) + bibliotecaria.estudou(t) + aprendido(t) if t and t.lower() != 'nada' else []
+
+
+def aprendido(t, CX=None):
+    """O QUE ELA APRENDEU SUBINDO AO MOTOR VOLTA A ELA (dono 29/12 04:42: "se ela não sabe de algo, ela deveria subir ao motor e aprender, para saber"): as páginas do diário em que guardou o que lhe explicaram (guarda), as que
+    servem a t → [uma frase por página], a mais perto primeiro. Até aqui a página era escrita e ninguém a lia: o histórico deixa de fora a mesma pergunta feita antes (bibliotecaria.foi_dito), e ela subia de novo."""
+    P = [p for p in paginas(CX) if p.get('explicaram')]
+    if not (P and t): return []
+    import bibliotecaria
+    return ['eu não sabia, subi ao motor e aprendi, em %s/%s (o senhor tinha dito: "%s"): %s' % (P[i]['em'][8:10], P[i]['em'][5:7], str(P[i].get('sobre') or '')[9:], P[i]['explicaram'])
+            for i in bibliotecaria.perto(['%s %s' % (str(p.get('sobre') or '')[9:], p['explicaram']) for p in P], t, 2)]
 
 
 def para_entender():
@@ -348,11 +358,11 @@ def aprendeu(frase, explicou, fio, CX=None, log=print, I=None):
 
 
 def guarda(frase, explicou, CX=None, log=print, I=None):
-    """o que ela aprendeu com quem pensa mais fundo, escrito por ela no diário: da próxima vez, lembra"""
+    """o que ela aprendeu com quem pensa mais fundo fica no diário: o que lhe explicaram, como foi explicado, e o que ficou para ela, escrito por ela. Da próxima vez, lembra (aprendido)"""
     if I is None: import intelecto as I
     CX = CX or casa.pc_central(); P = paginas(CX); t = time.time()
     c = I.caderno(casa.personalidade(casa.STELLA, falar=True), 'escrever: não sabia, pedi ajuda, e aprendi isto', 'O SENHOR DISSE: %s\nO QUE ME EXPLICARAM: %s' % (frase, explicou[:3000]))
-    _escreve(CX, {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'escrever', 'quero': 'guardar o que aprendi', 'porque': 'eu não sabia, e pedi ajuda', 'sobre': 'aprendi: ' + frase[:120], 'lapis': c.get('lapis'), 'tinta': c.get('tinta'), 's': round(time.time() - t, 1)})
+    _escreve(CX, {'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'motivo': P[-1].get('motivo') if P else None, 'escolha': 'escrever', 'quero': 'guardar o que aprendi', 'porque': 'eu não sabia, e pedi ajuda', 'sobre': 'aprendi: ' + frase[:120], 'explicaram': ' '.join(explicou.split())[:900], 'lapis': c.get('lapis'), 'tinta': c.get('tinta'), 's': round(time.time() - t, 1)})
     log('ela guardou o que aprendeu: "%s"' % c.get('tinta'))
 
 
@@ -471,7 +481,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
     M = []; poe = lambda t: M.append(t) or '[%d] %s' % (len(M), t)
-    import bibliotecaria; D = bibliotecaria.foi_dito('', frase); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q) if x not in D]; quis = None   # o que ela for buscar também ganha número · D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas)
+    import bibliotecaria; D = bibliotecaria.foi_dito('', frase) + aprendido(frase, CX); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + vivi(CX))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q) if x not in D]; quis = None   # o que ela for buscar também ganha número · D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas)
     try: import estuda; N = {} if ajuda or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
     _ABRE.clear(); ficha, T, usou, fez, veio = casa.personalidade(r, falar=True), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta

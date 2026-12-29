@@ -996,7 +996,7 @@ CAMPO = {'respuestas': 'respostas', 'asunto': 'assunto', 'situacion': 'situacao'
 def aula_da_fala(txt, pid, CX, de=None):
     """A AULA QUE A STELLA PREPAROU (aprovado 20/12, work/esbocos/stella-fala/telas): a fala da cabeça dela termina com o bloco AULA{…}
     (trabalho._pedidos_txt diz o formato) → (a fala sem o bloco, a aula como o app a desenha — o cartão — ou None). A aula fica guardada no
-    PC como RASCUNHO (<caixa>/aulas/<id>.json) até o dono aprovar: é dali que ela entra na memória (atende 'controle' que 'aula'). O BLOCO NUNCA É
+    PC (<caixa>/aulas/<id>.json) e entra na memória NA HORA (dono 29/12: quem sobe, aprende — _aprende_sozinha); só o material e a receita esperam o sim dele no cartão (atende 'controle' que 'aula'). O BLOCO NUNCA É
     FALA (dono 25/12 21:40, a print: ele apareceu cru no balão da Elia): sai dela sempre, vire cartão ou não. de = quem é só do dono (a Elia): a ficha é
     dela, e o versículo entra conferido."""
     m = re.search(r'AULA\s*(?=\{)', txt or '')
@@ -1083,14 +1083,14 @@ def arquivo_da_fala(txt, pid, CX, ff, log=print):
         log('o arquivo da conversa (segue sem ele): %s' % str(e)[:200]); return (fala + ' (Não consegui mandar o arquivo, senhor.)').strip(), None
 
 
-def _aprende_sozinha(CX, pid, log):
-    """a pergunta da Bíblia ou da fé que subiu à cabeça entra na memória da Elia na hora, sem cartão; da próxima vez quem responde é a memória"""
-    try: r = aprova_aula(CX, pid, 'a Elia aprendeu sozinha, com a cabeça'); log('a Elia aprendeu uma pergunta nova: %s fichas, %s respostas' % (r.get('fichas'), r.get('licoes')))
-    except Exception as e: log('a Elia não guardou a pergunta nova (segue): %s' % str(e)[:200])
+def _aprende_sozinha(CX, pid, quem, log):
+    """o que subiu à cabeça e ela ensinou entra na memória na hora, sem cartão; da próxima vez quem responde é a memória"""
+    try: r = aprova_aula(CX, pid, '%s aprendeu ao subir à cabeça' % quem); log('%s aprendeu ao subir à cabeça: %s fichas, %s respostas' % (quem, r.get('fichas'), r.get('licoes')))
+    except Exception as e: log('%s não guardou o que aprendeu (segue): %s' % (quem, str(e)[:200]))
 
 
 def aprova_aula(CX, pid, de_onde='aula da Stella, aprovada pelo dono'):
-    """O DONO APROVOU A AULA no app (o botão "Aprovar aula"): o rascunho guardado entra na MEMÓRIA pela entrada única da frase
+    """A AULA ENTRA NA MEMÓRIA — na hora, quando alguém subiu à cabeça e aprendeu (_aprende_sozinha), ou com o sim do dono no cartão (o material e a receita): o que foi guardado entra pela entrada única da frase
     (estudo.junta_colhido → aprende.colhe: a situação vira a ficha, as respostas viram lições colhidas), no lugar que a bibliotecária dá
     (guarda_frase: a estante pelas vizinhas) — é o fio "entra NA HORA" do fluxograma da escola: a palavra do dono, sem prova. → o resumo."""
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{3,60}', str(pid or '')): raise ValueError('aula: id inválido')
@@ -1172,10 +1172,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             if R and R[0][1].get('estado') == 'pronto':
                 import vigia; veio = vigia.para_o_dono(R[0][1].get('resumo')); dito, cartao = aula_da_fala(veio, R[0][0]['id'], CX, c['fala']['quem'] if dela else None)
                 if dito != veio: R[0] = (R[0][0], dict(R[0][1], resumo='PARA O DONO: ' + dito))
-                if cartao and dela: threading.Thread(target=_aprende_sozinha, args=(CX, cartao['id'], log), daemon=True).start(); cartao = None   # a ELIA aprende sem cartão (dono 25/12 20:36: "gostaria que o aprendizado fosse mais autônomo")
+                if cartao and not cartao.get('material') and not _receita(CX, cartao['id']): threading.Thread(target=_aprende_sozinha, args=(CX, cartao['id'], (c.get('fala') or {}).get('quem') or 'quem subiu', log), daemon=True).start(); cartao = None   # QUEM SOBE, APRENDE, sem cartão e sem botão (dono 29/12 05:03: "ela deve aprender toda vez que sobe ao motor para não depender"; a Elia já era assim desde 25/12). Fica o cartão do material (vai à folha) e o da receita (um programa novo só roda com o sim dele)
         except Exception as e: log('a aula da Stella (segue sem cartão): %s' % str(e)[:160])
         ela = (c.get('fala') or {}).get('quem') == casa.STELLA and len(R) == 1 and R[0][1].get('estado') == 'pronto' and not _perigo(CX, c['fala']['texto'])   # A STELLA PEDIU AJUDA: quem pensa ensina, e ela conta (dono 26/12 23:29). Num perigo, vai direto
-        if ela and cartao and not cartao.get('material') and not _receita(CX, cartao['id']): cartao = None   # a frase para decorar não vira mais cartão: o que ela aprende entra pelo que entendeu. Fica o cartão do material e o da receita (um programa novo só roda com o sim dele)
         falas = []
         for t, r in R:
             est = r.get('estado'); txt = r.get('resumo') or ''; p_ = {'id': t['id'], 'papel': t['sessao']}
