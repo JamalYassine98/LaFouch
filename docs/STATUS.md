@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a escrita das falas, parte B (a fala que chega inteira também é escrita; a hora por último; o balão macio) — o dono saiu e mandou seguir e testar sozinho | — |
 
 ## Fila
 
