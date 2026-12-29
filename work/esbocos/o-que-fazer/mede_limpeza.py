@@ -21,7 +21,7 @@ def diz(*a):
     with open(SAIDA, 'a', encoding='utf-8') as f: f.write(' '.join(map(str, a)) + '\n')
 import json, glob
 FRASES = ('Stella, acordei cansado hoje e nem tomei café ainda. E a sua manhã, como foi?', 'Stella, agora há pouco você me chamou de "você". Como é o certo?', 'Stella, como eu troco o pneu de uma bicicleta? Passo a passo.')
-ANTES = json.load(open(os.path.join(os.path.dirname(casa.base()), 'obsoletos', 'livro-tempo-livre-02-antes-da-limpeza-29-12.json'), encoding='utf-8'))
+ANTES = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(casa.__file__))), 'obsoletos', 'livro-tempo-livre-02-antes-da-limpeza-29-12.json'), encoding='utf-8'))
 limpo = maior.aula
 def de_antes(materia):
     livro, forma = limpo(materia)
