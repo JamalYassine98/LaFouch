@@ -82,6 +82,18 @@ def forca(r, campo, valor):
     return F
 
 
+VAGAS = 4   # as vagas do servidor (liga: -np), onde ele guarda o que já leu
+_VAGA = {}   # o livro → a vaga dele (os primeiros livros grandes que chegam, nesta conversa do PC)
+def _vaga(sistema):
+    """CADA LIVRO NA SUA VAGA (dono 29/12, a espera pelo nome de quem responde): o servidor guarda numa vaga o que já leu, e só lê o que é novo — mas a conversa tem mais tipos de pedido do que
+    vagas, e, sozinho, ele punha cada um na vaga mais antiga: a leitura (o livro maior, ~12 mil pedaços) era apagada antes da fala seguinte e relida inteira (1,6 s por fala; no registro dele, 38
+    entradas "pela mais antiga" contra 17 "pela parecida"). Os livros GRANDES ganham vaga própria, na ordem em que chegam; as páginas pequenas (reler uma custa ~0,2 s) dividem a última."""
+    if len(sistema) < 8000: return VAGAS - 1
+    k = sistema[:400]
+    if k not in _VAGA and len(_VAGA) < VAGAS - 1: _VAGA[k] = len(_VAGA)
+    return _VAGA.get(k, VAGAS - 1)
+
+
 def usa(porta=PORTA, prazo=120):
     """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
     forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: [(a força, as
@@ -98,7 +110,7 @@ def usa(porta=PORTA, prazo=120):
         try:
             pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
             for vez in range(4):   # A MESA DELE CHEIA (HTTP 500: as leituras feitas ao mesmo tempo passam do que ele segura de uma vez): esta espera uma acabar e tenta de novo, em vez de se perder (26/12)
-                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': solta, 'n_predict': teto, 'cache_prompt': True}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
+                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': solta, 'n_predict': teto, 'cache_prompt': True, 'id_slot': _vaga(sistema)}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
                 except urllib.error.HTTPError as e:
                     if e.code != 500 or vez == 3: raise
                     time.sleep(1.2)
@@ -106,7 +118,7 @@ def usa(porta=PORTA, prazo=120):
             F = {c: x for c, x in ((c, forca(r, c, v)) for c, v in (forcas or {}).items()) if x}
             if F: mais['_forca'] = F
         except (urllib.error.URLError, KeyError, ValueError) as e:
-            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': solta, 'max_tokens': teto, 'cache_prompt': True, 'response_format': {'type': 'json_schema', 'schema': forma},
+            r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': solta, 'max_tokens': teto, 'cache_prompt': True, 'id_slot': _vaga(sistema), 'response_format': {'type': 'json_schema', 'schema': forma},
                                                            'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
             m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
@@ -137,7 +149,7 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None):
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log'), 'w', encoding='utf-8')
-    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
+    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1])), '-ngl', str(camadas), '-c', '24576', '-np', str(VAGAS), '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
