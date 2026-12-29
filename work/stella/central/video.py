@@ -9,8 +9,8 @@ import base64, glob, json, os, sys, threading, time
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import casa
 
 STUN = [{'urls': 'stun:stun.l.google.com:19302'}]
-QPS = 15             # quadros por segundo do vídeo
-TAXA = 2_500_000     # bits por segundo no máximo (nítido para texto pequeno)
+QPS = 30             # quadros por segundo do vídeo (28/12: eram 15, e a câmera parecia travada ao lado do app, que anda a 60)
+TAXA = 6_000_000     # bits por segundo no máximo (nítido para texto pequeno; subiu com os quadros: o dobro de quadros na mesma taxa borrava)
 # O OLHO DAS SESSÕES (dono 06/12 23:07: "tela a cada 15 segundos é extremamente ineficiente… você precisa de um vídeo também"). As
 # sessões moram na nuvem, onde o WebRTC não passa (sem UDP); mas elas leem a pasta do PC. Então o MESMO filme vai, quadro a quadro,
 # para a pasta central/sala/olho/<quem>/ (cada quadro = uma mudança na tela, com a hora no nome) enquanto uma sessão olha — ela
