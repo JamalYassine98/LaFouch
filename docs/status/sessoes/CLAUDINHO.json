@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza do livro da fala (dono 10:44: pode)",
- "arquivos": [
-  "work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798552220.7150078,
+   "r": "livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono"
+  },
   {
    "t": 1798551620.4347682,
    "r": "histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)"
@@ -41,10 +42,6 @@
   {
    "t": 1798538399.4009333,
    "r": "na mesa toda fala leva o nome de quem disse (15a198fff): frases soltas voltaram para a Stella no teste"
-  },
-  {
-   "t": 1798535999.1461964,
-   "r": "uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa"
   }
  ],
  "bateria": {

@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza do livro da fala (dono 10:44: pode) | work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 10:50 — CLAUDINHO: livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono
 - 29/12 10:40 — CLAUDINHO: histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)
 - 29/12 10:21 — CLAUDINHO: mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella
 - 29/12 09:42 — CLAUDINHO: a lista vai inteira: molde 16 pedaços + colagem por tipo (4dddaf10e); teste na mesa do suco de limão passou; a conversa ainda puxa (1/3 repetiu o erro antigo)
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 07:50 — CLAUDINHO: pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular
 - 29/12 07:10 — CLAUDINHO: a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)
 - 29/12 06:59 — CLAUDINHO: na mesa toda fala leva o nome de quem disse (15a198fff): frases soltas voltaram para a Stella no teste
-- 29/12 06:19 — CLAUDINHO: uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa
