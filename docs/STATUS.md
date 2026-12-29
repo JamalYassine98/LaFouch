@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | nome: o que a Stella usa para ver é VISÃO; olhos são só os do Argus (troca de uma vez) | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py, work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 
