@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "parágrafos da fala; promessa desfeita; depois, a segunda cadeira que arruma as fichas",
- "arquivos": [
-  "work/stella/cerebro/intelecto/juncao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798535338.6847868,
+   "r": "parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine"
+  },
   {
    "t": 1798532070.1592476,
    "r": "quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou"
@@ -40,10 +42,6 @@
   {
    "t": 1798511483.4273238,
    "r": "inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda"
-  },
-  {
-   "t": 1798510229.3188853,
-   "r": "pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados"
   }
  ],
  "bateria": {
