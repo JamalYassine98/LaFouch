@@ -8,6 +8,14 @@ from intelecto import maior
 import bibliotecaria
 
 maior.lembra = lambda *a, **k: None   # nada vai para as leituras guardadas
+SAIDA = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto', 'mede-para.txt')   # a saída inteira, para se ler no PC (o resumo do pedido corta)
+_print = print
+def print(*a, **k):
+    _print(*a, **k)
+    try:
+        os.makedirs(os.path.dirname(SAIDA), exist_ok=True)
+        with open(SAIDA, 'a', encoding='utf-8') as f: f.write(' '.join(map(str, a)) + '\n')
+    except OSError: pass
 FRASES = ('Caraca, tu consegue usar emoji. Que massa', 'Bom, muito bom', 'Fiquei surpreso, viu', 'Você repetir as mesmas coisas no mesmo texto é um erro', 'Gostei', 'E qual a função dela então?', 'Argus, o que você acha disso?')
 SO_ELA = (('dono', 'Por que você não usa emojis e ri junto comigo?'), ('robô', 'Ah, claro que sim, senhor! Eu fico super feliz com essa sua energia!'))
 COM_OUTROS = SO_ELA + (('dono', 'Que legal'), ('Argus', 'Consigo sim, senhor! Emoji e risada junto com o senhor.'), ('robô', 'Fico muito feliz que o senhor tenha gostado!'))
