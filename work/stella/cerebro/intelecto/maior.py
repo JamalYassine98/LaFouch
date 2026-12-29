@@ -243,6 +243,13 @@ def aula(materia):
     return _AULA[materia][1:]
 
 
+def _capitulo(nome):
+    """(o livro com o pedido, o formulário) de um capítulo do tempo livre que tem a sua página (o caderno, o desenho): na mesa vai só o dele, e não o livro
+    inteiro (29/12: os três iam juntos em toda fala — quem respondia ao dono lia também as medidas do papel de desenho)"""
+    aula('tempo-livre'); a = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))
+    return a['livro_' + nome] + '\n\n' + a['pedido'], a['formulario_' + nome]
+
+
 def _nova(frase):
     """vai ler esta frase: o que se tinha lido nela antes sai → o lugar dela, vazio"""
     if getattr(_QUAL, 'frase', None) != frase: _MONTOU.diz = ''
@@ -400,8 +407,8 @@ def aprendi(frase, pode, lembra=(), receita=''):
 
 def caderno(ficha, fez, material, recado=False, porta=PORTA):
     """ELA ESCREVE NO CADERNO o que ficou do que fez → {'lapis': o que viu, 'tinta': o que ficou para ela} e, com recado (o pedido e a pergunta, que vão ao
-    chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', capítulo 2."""
-    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_caderno']
+    chat: 25/12), 'recado': como ela o diz ao dono. A aula: 'tempo-livre', o livro do caderno."""
+    livro, forma = _capitulo('caderno')
     if recado: forma = dict(forma, required=forma['required'] + ['recado'], properties=dict(forma['properties'], recado={'type': 'string', 'maxLength': 300}))
     return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'ESCREVER NO CADERNO\n\nQUEM EU SOU:\n%s\n\nO QUE FIZ: %s\n\nO QUE EU VI:\n%s' % (ficha, fez, material), forma, 700, solta=SOLTA)[0]
 
@@ -427,8 +434,8 @@ def passa(texto, lingua='es', porta=PORTA):
 
 def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', lembrou='', porta=PORTA):
     """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
-    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · lembrou = o que ela foi lembrar disto, em palavras (com os pontos do desenho de antes ela o copiava: 9 borboletas iguais, 27/12). A aula: 'tempo-livre', capítulo 3. É uma página grande: o prazo é maior que o da conversa."""
-    livro, _ = aula('tempo-livre'); forma = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))['formulario_desenho']
+    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · lembrou = o que ela foi lembrar disto, em palavras (com os pontos do desenho de antes ela o copiava: 9 borboletas iguais, 27/12). A aula: 'tempo-livre', o livro do desenho. É uma página grande: o prazo é maior que o da conversa."""
+    livro, forma = _capitulo('desenho')
     return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nDO QUE EU ME LEMBREI:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', lembrou or 'nada: é a primeira vez', quero, porque), forma, 3000, solta=SOLTA)[0]
 
 
