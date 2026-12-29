@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-072530-858",
+ "papel": "ARGUS",
+ "tarefa": "Rode exatamente este comando, uma vez, e me devolva a saída inteira, sem mudar nenhum arquivo: python3 work/esbocos/o-que-fazer/mede_navegador.py",
+ "commit": "2fd70197a51344d69077811781ab89bc5675c008",
+ "quem": "ARGUS",
+ "em": "2026-12-29 07:25:30",
+ "modelo": "haiku"
+}
