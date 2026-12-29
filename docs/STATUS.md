@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: por que a leitura diz que a fala sem nome é para todos (os intrometidos) | work/stella/memoria/aprende.py |
 
 ## Fila
 
