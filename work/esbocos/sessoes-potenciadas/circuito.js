@@ -6,14 +6,14 @@ var LG = 1, AL = 1, V = { x: 0, y: 0, z: 1 }, DEDOS = {}, ANTES = null, INI = nu
 // ---------- abrir e voltar
 function abre(k, acende, voltando) {
   if (!D[k]) return; if (atual) VISTA[AGORA] = { x: V.x, y: V.y, z: V.z };
-  if (AGORA && !voltando) PILHA.push(AGORA); if (k === 'unico') PILHA = [];
+  if (AGORA && !voltando) PILHA.push(AGORA); if (k === 'cerebro') PILHA = [];
   AGORA = k; mesa.innerHTML = D[k]; atual = mesa.firstChild; LG = atual.viewBox.baseVal.width; AL = atual.viewBox.baseVal.height;
   if (VISTA[k]) { V = VISTA[k]; limita(); poe(); } else inteiro(); if (acende) pisca(peca(acende));
-  el('volta').hidden = !PILHA.length; el('volta').textContent = PILHA.length > 1 ? '‹ Voltar' : '‹ O circuito'; el('falta').hidden = k === 'falta'; logo();
+  el('volta').hidden = !PILHA.length; el('volta').textContent = PILHA.length > 1 ? '‹ Voltar' : '‹ O cérebro'; el('falta').hidden = k === 'falta'; el('todas').hidden = k !== 'cerebro'; logo();
 }
 function volta() { if (PILHA.length) abre(PILHA.pop(), null, true); }
 function toca(g) { var k = g.getAttribute('data-dentro'), p = g.getAttribute('data-peca'); if (k && k !== AGORA) abre(k, p.split('.').pop()); else foco(p); }   // em "o que falta" o nome da peça é quadro.peça: acende a peça no quadro dela
-el('volta').onclick = volta; el('falta').onclick = function () { abre('falta'); };
+el('volta').onclick = volta; el('falta').onclick = function () { abre('falta'); }; el('todas').onclick = function () { abre('unico'); };
 document.addEventListener('click', function (e) { if (ARRASTOU || !e.target.closest) return; var g = e.target.closest('[data-dentro],[data-peca]'); logo(oque(e)); if (g) toca(g); else if (atual) foco(null); });
 document.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('[data-dentro]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toca(g); } if (e.key === 'Escape') volta(); });
 
@@ -76,8 +76,9 @@ function aponta(d) {
   if (d.quadro && d.quadro !== AGORA) abre(d.quadro); if (d.abre) return abre(d.caixa); if (!d.caixa) return;
   var g = peca(d.caixa); if (!g && AGORA !== 'unico') { abre('unico'); g = peca(d.caixa); } if (g) { vai(g, true); pisca(g); }
 }
+
 if (window.claude && claude.use) claude.use('db').then(function (db) {
   if (!db) return; JUNTO = db; el('junto').hidden = false; logo();
   db.doc('junto/claudinho').onSnapshot(function (s) { if (s.exists) aponta(s.data()); }, function () { JUNTO = null; el('junto').hidden = true; });
 }, function () {});
-abre('unico');
+abre('cerebro');

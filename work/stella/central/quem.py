@@ -3,10 +3,10 @@
 # (onde tools/ não existe: 07/12 04:59 o Argus calou no PC ao buscar a regra em tools/). Prova: work/stella/provas/prova_conversa_grupo.py
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
-# AS LISTAS VÊM DA CASA (12/12, dono: "juntar tudo"): as sessões são casa.OLHOS (o nome de dentro é o que se vê, sem acento) e os
-# robôs são casa.ROBOS — aqui só os nomes de chamar que a casa não tem (Luna, Lana, "Stella" e "Claude" = a sessão que estava falando).
-NOMES = {o: (o.lower(),) for o in casa.OLHOS}
-NOMES[casa.SESSAO] = (casa.SESSAO.lower(),)   # a sessão do Claude de fora tem a cadeira e o nome dela na mesa (o Claudinho, 15/12)
+# AS LISTAS VÊM DA CASA (12/12, dono: "juntar tudo"): a sessão é casa.SESSAO e os robôs são casa.ROBOS — aqui só os nomes de chamar que a
+# casa não tem (Luna, Lana, "Stella" e "Claude" = a sessão que estava falando). Os olhos do Argus não têm nome nem conversam (28/12): quem
+# fala por eles é o Argus.
+NOMES = {casa.SESSAO: (casa.SESSAO.lower(),)}   # a sessão do Claude de fora tem a cadeira e o nome dela na mesa (o Claudinho, 15/12)
 OUTROS = dict({r.upper(): (r,) for r in casa.ROBOS}, STELLA=('stella',), CLAUDE=('claude',))
 OUTROS['LULINET'] += ('luna',); OUTROS['LAULINET'] += ('lana',)
 PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 'pro', 'pra', 'para', 'com', 'sem', 'que', 'e', 'um', 'uma',
@@ -14,7 +14,7 @@ PREP = {'do', 'da', 'de', 'dos', 'das', 'o', 'a', 'os', 'as', 'ao', 'no', 'na', 
 SAUDA = ('oi', 'ola', 'ei', 'ok', 'certo', 'bom', 'dia', 'boa', 'noite', 'tarde', 'hola', 'ey', 'buen', 'buenos', 'buenas', 'dias', 'tardes', 'noches')   # sem acento: o texto é comparado sem acento (casa.sem_acento)
 def chamados(texto):
     """quem o dono CHAMOU pelo nome (UM lugar só para as sessões e para o Argus — o vigia usa esta mesma regra):
-    (1) os nomes que ABREM a frase ("App, …", "Nuvem e site: …", "Oi esboço …"); "todos"/"todo mundo" = todas as sessões;
+    (1) os nomes que ABREM a frase ("Claudinho, …", "Titan e Semp: …", "Oi Argus …"); "todos"/"todo mundo" = todas as sessões;
     (2) sem nome no começo, o nome que FECHA a frase como vocativo ("Abre Ajustes, Argus", "…minhas mensagens claude?") — nunca uma
     menção ("o escritório do Argus", "e sim o Argus": depois de do/o/a/para… é falar DELE, não com ele)."""
     t = casa.sem_acento(texto).lower()
@@ -38,7 +38,7 @@ def para_quem(m, todas):
     """A CONVERSA DE GRUPO (aprovada pelo dono 07/12 04:16, work/esbocos/conversa-grupo — "é tipo uma conversa de grupo do WhatsApp"):
     a quem vai esta mensagem do dono, nesta ordem: (1) ela RESPONDE a outra (arrastou o balão) → a sessão daquela mensagem;
     (2) abre com nome(s) ou "todos" → esses; (3) sem nada → o FIO: quem o dono chamou por último (pelo nome ou arrastando), mesmo que
-    outra sessão tenha falado no meio; depois de um "todos" (ou sem ninguém chamado ainda) → a última voz da mesa antes dela."""
+    outra voz tenha falado no meio; sem ninguém chamado ainda → a última voz da mesa antes dela."""
     antes = [x for x in todas() if x.get('em', '') < m.get('em', '') and x.get('texto')]
     voz = [x for x in antes if x.get('de') != 'dono']
     def claude(f):   # "Claude" = a sessão que estava falando com ele (a última voz que não é robô)
@@ -48,9 +48,9 @@ def para_quem(m, todas):
     if isinstance(r, dict) and str(r.get('sessao', '')).upper() in set(NOMES) | set(OUTROS): return {str(r['sessao']).upper()}
     ch = chamados(m.get('texto', ''))
     if ch: return claude(ch)
-    # QUEM FALOU COM O DONO (dono 09/12 04:52: "Esboço, eu falei com você e ele respondeu fora de ordem"): depois da última mensagem do
+    # QUEM FALOU COM O DONO (dono 09/12 04:52: a sessão com quem ele falava viu a resposta sair de outro): depois da última mensagem do
     # dono, a SESSÃO que se dirigiu a ele ("Senhor, …") é com quem ele está conversando — a mensagem sem nome vai a ela, não ao fio
-    # antigo. O aviso no meio (sem falar com ele: "TRACO renascida, na mesa.") continua sem roubar o fio (07/12).
+    # antigo. O aviso no meio (sem falar com ele: "Claudinho renascido, na mesa.") continua sem roubar o fio (07/12).
     ult_dono = max([k for k, x in enumerate(antes) if x.get('de') == 'dono'] or [-1])
     fala_com = [(x.get('sessao') or '').upper() for x in antes[ult_dono + 1:] if x.get('de') != 'dono'
                 and (x.get('sessao') or '').upper() in NOMES and re.match(r'\s*senhor\b', x.get('texto') or '', re.I)]
@@ -62,10 +62,10 @@ def para_quem(m, todas):
         x = antes[i]
         if x.get('de') != 'dono': continue
         f = chamou(x)
-        if f and f != set(NOMES):
+        if f:   # ("todos" = as sessões; desde 20/12 a sessão é uma só — o fio segue com ela, como quando ele a chama pelo nome)
             f = claude(f)
-            # A CONVERSA VOLTA (dono 08/12 18:36, "Argus não falei com você, falei com o esboço"): uma pergunta de lado ("Argus, a
-            # TRACO está ocupada?") não rouba a conversa — se, depois de o chamado responder, fala uma sessão com quem o dono JÁ
+            # A CONVERSA VOLTA (dono 08/12 18:36: ele falava com a sessão e o Argus respondeu): uma pergunta de lado ("Argus, o
+            # Claudinho está ocupado?") não rouba a conversa — se, depois de o chamado responder, fala uma sessão com quem o dono JÁ
             # estava conversando antes (ele a chamou mais cedo), é com ela que ele segue. Quem só chega ou avisa no meio (nunca
             # chamada antes) continua sem roubar o fio (07/12).
             depois = [(y.get('sessao') or '').upper() for y in antes[i + 1:] if y.get('de') != 'dono']
@@ -73,7 +73,6 @@ def para_quem(m, todas):
             resp = max([k for k, s_ in enumerate(depois) if s_ in f] or [-1])
             volta = [s_ for s_ in depois[resp + 1:] if s_ in ja] if resp >= 0 else []
             return {volta[-1]} if volta else f
-        if f: break   # "todos" desfaz o fio
     # sem fio: a última voz da mesa; mesa sem voz nenhuma = o Argus (a recepção da mesa, aprovada 06/12 22:34)
     return {(voz[-1].get('sessao') or '').upper()} if voz else {'ARGUS'}
 

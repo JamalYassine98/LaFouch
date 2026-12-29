@@ -1,11 +1,11 @@
-# PROVA (regra 12e) — OS OLHOS E A OBRA (Fila 145, aprovada 08/12 noite: work/esbocos/camera-construindo v2 + v3.1; docs/APP-MAPA.md
+# PROVA (regra 12e) — OS OLHOS E A OLHO2 (Fila 145, aprovada 08/12 noite: work/esbocos/camera-construindo v2 + v3.1; docs/APP-MAPA.md
 # §1 'olhos-e-ponteiro'), no APP DE TESTE de hoje (a reunião nova já entrou; até 13/12 era o montável work/esbocos/reuniao-nova; --patch <mudança> = um esboço por cima), no celular do dono simulado
 # (aparelhos.DONO, só escuro, letra 1×). O simulador é só o filtro; a prova de verdade é no celular dele (18b).
 #   1. o olho: ao LER (a coleta) é o olho, na cor dos olhos do aro do Argus, a íris anda e ele pisca; nada do ponteiro redondo (.tvRato)
 #   2. ao TOCAR vira a SETA, faz a onda antes do toque, e no instante do toque a PONTA está no centro do alvo; depois volta a ser olho
 #   3. ao ESCREVER vira a barrinha I, firme (não pisca), andando com as letras (cada letra entra); depois volta a ser olho
 #   4. o nome cabe perto da borda (passa para a esquerda) e no meio fica à direita;  5. reduzir movimento: troca sem animar
-#   6. a OBRA (a câmera de quem implementa): o andamento do PC abre o cômodo, a tela nasce com as peças de verdade na ordem do desenho
+#   6. a OLHO2 (a câmera de quem implementa): o andamento do PC abre o cômodo, a tela nasce com as peças de verdade na ordem do desenho
 #      até o passo de verdade, a etiqueta e a linha dizem o passo, "testando" = a tela inteira, "pronto" = o aviso "Senhor, venha ver"
 #      e Ir › = a visita com a etiqueta; acabou = o cômodo fecha;  7. sem erro na página.
 #   python3 work/stella/provas/prova_olhos.py [--patch <mudanca.patch>]   → "N/N"
@@ -52,12 +52,12 @@ GRAVA = """()=>{window.__G={q:[],cliques:[]};const olho=()=>document.querySelect
 with sync_playwright() as pw:
     b, pg, E = abre(pw)
     tela(pg, 'estoque')
-    pg.evaluate(MESA, ['TRACO', 'RETRATOS']); pg.wait_for_function(CHEGARAM, arg=2, timeout=30000)
-    es = comodo(pg, 'TRACO')
+    pg.evaluate(MESA, ['OLHO1', 'OLHO6']); pg.wait_for_function(CHEGARAM, arg=2, timeout=30000)
+    es = comodo(pg, 'OLHO1')
     # 1. LER: a coleta em Ajustes
-    pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'TRACO'})
+    pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'OLHO1'})
     es.evaluate(GRAVA)
-    co = pg.evaluate(ORDEM, {'n': 2, 'faz': 'coleta', 'modo': 'retrato', 'sessao': 'TRACO'})
+    co = pg.evaluate(ORDEM, {'n': 2, 'faz': 'coleta', 'modo': 'retrato', 'sessao': 'OLHO1'})
     g = es.evaluate("()=>__G.q"); es.evaluate("()=>{__G.q=[]}")
     ol = es.evaluate("""()=>{const o=document.querySelector('.tvOlho');if(!o)return null;const a=getComputedStyle(o.querySelector('.o')),i=getComputedStyle(o.querySelector('.o'),'::after');
       return {cls:o.className,borda:a.borderTopColor,iris:i.backgroundImage,nome:o.querySelector('em').innerText,nomeCor:getComputedStyle(o.querySelector('em')).backgroundColor,rato:document.querySelectorAll('.tvRato').length}}""")
@@ -67,13 +67,13 @@ with sync_playwright() as pw:
     prova('ler: o olho pisca no fim', any('pisca' in x['c'] for x in g))
     prova('ler: o olho anda pelas peças da tela', len(set(tuple(round(v) for v in x['p']) for x in g)) >= 3)
     prova('os olhos são os do aro do Argus (contorno #a9cde0, íris de luz #8fdcff, o nome na mesma cor)', ol and ol['borda'] == 'rgb(169, 205, 224)' and '143, 220, 255' in ol['iris'] and ol['nomeCor'] == 'rgb(169, 205, 224)', json.dumps(ol, ensure_ascii=False))
-    prova('o nome é o da sessão', ol and ol['nome'] == 'Claude · TRACO', ol and ol['nome'])
+    prova('o nome é o da sessão', ol and ol['nome'] == 'Argus', ol and ol['nome'])
     prova('saiu o ponteiro redondo (.tvRato) — no cômodo, na casa e no CSS', ol and ol['rato'] == 0 and pg.evaluate("()=>document.querySelectorAll('.tvRato').length") == 0
           and not pg.evaluate("()=>[...document.styleSheets].some(s=>{try{return [...s.cssRules].some(r=>(r.selectorText||'').includes('tvRato'))}catch(e){return false}})"))
     # 2. TOCAR: a seta, a onda, a ponta no centro do alvo, e volta a ser olho
     nomes = es.evaluate("()=>window.__argus.tocaveis().map(e=>window.__argus.nome(e))")
     alvo = next((n for n in nomes if 'incroniza' in n), nomes[0] if nomes else '')
-    rt = pg.evaluate(ORDEM, {'n': 3, 'faz': 'toca', 'nome': alvo, 'sessao': 'TRACO'}); pg.wait_for_timeout(400)
+    rt = pg.evaluate(ORDEM, {'n': 3, 'faz': 'toca', 'nome': alvo, 'sessao': 'OLHO1'}); pg.wait_for_timeout(400)
     g = es.evaluate("()=>__G.q"); k = es.evaluate("()=>__G.cliques"); es.evaluate("()=>{__G.q=[];__G.cliques=[]}")
     prova('tocar: cumprido no cômodo', rt.get('ok'), '"%s" %s' % (alvo[:30], rt.get('erro', '')))
     prova('tocar: o olho vira a SETA (a amêndoa some, a seta aparece)', any('seta' in x['c'] and x['st'] > 0.9 and x['oo'] < 0.1 for x in g))
@@ -84,11 +84,11 @@ with sync_playwright() as pw:
     fim = es.evaluate("()=>document.querySelector('.tvOlho').className")
     prova('tocar: volta a ser olho', 'seta' not in fim and 'texto' not in fim, fim)
     # 3. ESCREVER: a busca do Inventário
-    pg.evaluate(ORDEM, {'n': 4, 'faz': 'view', 'id': 'estoque', 'sessao': 'TRACO'})
+    pg.evaluate(ORDEM, {'n': 4, 'faz': 'view', 'id': 'estoque', 'sessao': 'OLHO1'})
     campo = es.evaluate("()=>{const i=[...document.querySelectorAll('#v-estoque input')].find(x=>x.type!=='file'&&x.offsetParent);return i?(i.placeholder||i.getAttribute('aria-label')||i.name||i.id):''}")
     es.evaluate("()=>{window.__In=0;document.addEventListener('input',()=>__In++,true)}")
     TX = 'Kazwini'
-    rd = pg.evaluate(ORDEM, {'n': 5, 'faz': 'digita', 'campo': campo, 'texto': TX, 'sessao': 'TRACO'}); pg.wait_for_timeout(300)
+    rd = pg.evaluate(ORDEM, {'n': 5, 'faz': 'digita', 'campo': campo, 'texto': TX, 'sessao': 'OLHO1'}); pg.wait_for_timeout(300)
     g = es.evaluate("()=>__G.q"); es.evaluate("()=>{__G.q=[]}")
     vv = es.evaluate("()=>({v:[...document.querySelectorAll('#v-estoque input')].find(x=>x.type!=='file'&&x.offsetParent).value,n:__In,c:document.querySelector('.tvOlho').className})")
     tx = [x for x in g if 'texto' in x['c']]
@@ -98,25 +98,25 @@ with sync_playwright() as pw:
     xs = [round(x['p'][0]) for x in tx]
     prova('escrever: a barrinha anda com as letras (cada letra entra)', len(set(xs)) >= 4 and xs == sorted(xs) and vv['n'] >= len(TX), 'x %s · %d input' % (sorted(set(xs))[:8], vv['n']))
     prova('escrever: volta a ser olho', 'texto' not in vv['c'] and 'seta' not in vv['c'], vv['c'])
-    # 4. o nome cabe perto da borda: a sessão de nome mais longo ("Claude · RETRATOS") toca a última aba (na borda direita) e a primeira
-    rp = comodo(pg, 'RETRATOS'); rp.evaluate(GRAVA)
+    # 4. o nome cabe perto da borda: a sessão de nome mais longo ("Argus") toca a última aba (na borda direita) e a primeira
+    rp = comodo(pg, 'OLHO6'); rp.evaluate(GRAVA)
     na = rp.evaluate("()=>document.querySelectorAll('#mainnav .mn').length")
-    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': na - 1, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
+    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': na - 1, 'sessao': 'OLHO6'}); pg.wait_for_timeout(300)
     g = rp.evaluate("()=>__G.q"); rp.evaluate("()=>{__G.q=[]}")
     perto = [x for x in g if x['p'][0] > W * 0.75]
     prova('perto da borda direita o nome passa para a esquerda e cabe inteiro (olho e seta)', perto and all('esq' in x['c'] and x['em'][0] >= 0 and x['em'][1] <= W for x in perto) and any('seta' in x['c'] for x in perto),
           '%d quadros perto · em %s' % (len(perto), perto[-1]['em'] if perto else None))
-    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': 0, 'sessao': 'RETRATOS'}); pg.wait_for_timeout(300)
+    pg.evaluate(ORDEM, {'faz': 'aba', 'aba': 0, 'sessao': 'OLHO6'}); pg.wait_for_timeout(300)
     g = rp.evaluate("()=>__G.q"); longe = [x for x in g if x['p'][0] < W * 0.3]
     prova('longe da borda o nome fica à direita do olho, inteiro', longe and all('esq' not in x['c'] and x['em'][0] > x['p'][0] and x['em'][1] <= W for x in longe), '%d quadros' % len(longe))
     prova('a tela do dono não mudou com nada disto', pg.evaluate("()=>window.__LF.S.view") == 'estoque')
-    # 6. A OBRA — o dono no escritório do Argus; o PC conta: APP construindo Ajustes, passo 2 de 5
+    # 6. A OLHO2 — o dono no escritório do Argus; o PC conta: APP construindo Ajustes, passo 2 de 5
     pg.evaluate("()=>window.__tvEsboco({estado:'desligado',codigo:''})"); pg.wait_for_timeout(500)
     tela(pg, 'argus')
-    OBRA = "o=>window.__olhosPC(o)"
-    pg.evaluate(OBRA, {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 2, 'de': 5, 'estado': 'construindo'}})
+    OLHO2 = "o=>window.__olhosPC(o)"
+    pg.evaluate(OBRA, {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 2, 'de': 5, 'estado': 'construindo'}})
     pg.wait_for_function(CHEGARAM, arg=1, timeout=30000); pg.wait_for_timeout(2500)
-    MEDE = """()=>{const f=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OBRA'));if(!f)return null;const w=f.contentWindow,d=w.document;
+    MEDE = """()=>{const f=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OLHO2'));if(!f)return null;const w=f.contentWindow,d=w.document;
       const P=[...d.querySelectorAll('.obEsc,.obLin')],on=P.map(e=>e.classList.contains('obOn')),vis=P.map(e=>+w.getComputedStyle(e).opacity);
       const c=[...document.querySelectorAll('.saMon.obra')].find(x=>x.getClientRects().length),et=c&&c.querySelector('.saEt'),ln=c&&c.querySelector('.obLinha i');
       return {view:w.__LF.S.view,n:P.length,on:on.filter(Boolean).length,prefixo:on.indexOf(false)<0||on.slice(on.indexOf(false)).every(x=>!x),
@@ -128,20 +128,20 @@ with sync_playwright() as pw:
     prova('obra: até o passo de verdade (2 de 5 ≈ 40% das peças), na ordem do desenho', m2 and abs(m2['on'] - round(m2['n'] * 2 / 5)) <= 1 and m2['prefixo'], m2 and '%d de %d acesas' % (m2['on'], m2['n']))
     prova('obra: a câmera diz "APP · 2 de 5" e a linha do andamento em 40%', m2 and m2['et'] == 'APP · 2 de 5' and m2['linha'] in ('scaleX(0.4)', 'scaleX(0.400)'), m2 and '%s · %s' % (m2['et'], m2['linha']))
     prova('obra: a etiqueta da câmera na fila cabe inteira (L4: a letra desce, nunca corta)', m2 and m2['cabe'], m2 and m2['et'])
-    pg.evaluate(OBRA, {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 4, 'de': 5, 'estado': 'construindo'}}); pg.wait_for_timeout(2500)
+    pg.evaluate(OBRA, {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 4, 'de': 5, 'estado': 'construindo'}}); pg.wait_for_timeout(2500)
     m4 = pg.evaluate(MEDE)
     prova('obra: o passo anda (4 de 5) → mais peças, as de antes ficam', m4 and m4['on'] > m2['on'] and abs(m4['on'] - round(m4['n'] * 4 / 5)) <= 1 and m4['prefixo'], m4 and '%d de %d' % (m4['on'], m4['n']))
-    pg.evaluate(OBRA, {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 5, 'de': 5, 'estado': 'testando'}}); pg.wait_for_timeout(2500)
+    pg.evaluate(OBRA, {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 5, 'de': 5, 'estado': 'testando'}}); pg.wait_for_timeout(2500)
     mt = pg.evaluate(MEDE)
     prova('obra: "testando" = a tela inteira, a câmera diz "APP · testando"', mt and mt['on'] == mt['n'] and mt['et'] == 'APP · testando', mt and '%d/%d %s' % (mt['on'], mt['n'], mt['et']))
     prova('obra: ainda sem aviso enquanto testa', not pg.evaluate("()=>!!document.querySelector('.lfTopo:not(.sai)')"))
-    pg.evaluate(OBRA, {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 5, 'de': 5, 'estado': 'pronto'}}); pg.wait_for_timeout(900)
+    pg.evaluate(OBRA, {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 5, 'de': 5, 'estado': 'pronto'}}); pg.wait_for_timeout(900)
     av = pg.evaluate("()=>{const t=document.querySelector('.lfTopo');return t?{tx:t.innerText,bt:(t.querySelector('button')||{}).innerText}:null}")
     prova('obra: pronto → o aviso "Senhor, venha ver: Ajustes" com Ir ›', av and 'Senhor, venha ver: Ajustes' in av['tx'] and av['bt'] == 'Ir ›', json.dumps(av, ensure_ascii=False))
     pg.locator('.lfTopo button').click(); pg.wait_for_timeout(1200)
-    vi = pg.evaluate("()=>{const e=document.querySelector('#v-reucam .obEt'),f=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OBRA')).getBoundingClientRect();return {view:window.__LF.S.view,et:e?e.innerText.replace(/\\s+/g,' '):'',w:f.width,cabe:e?[...e.querySelectorAll('b')].every(b=>b.scrollWidth<=b.clientWidth+1):false}}")
+    vi = pg.evaluate("()=>{const e=document.querySelector('#v-reucam .obEt'),f=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OLHO2')).getBoundingClientRect();return {view:window.__LF.S.view,et:e?e.innerText.replace(/\\s+/g,' '):'',w:f.width,cabe:e?[...e.querySelectorAll('b')].every(b=>b.scrollWidth<=b.clientWidth+1):false}}")
     prova('obra: Ir › = a visita à obra, com a etiqueta "APP · testando" (cabe)', vi['view'] == 'reucam' and 'APP · testando' in vi['et'] and abs(vi['w'] - W) < 2 and vi['cabe'], json.dumps(vi, ensure_ascii=False))
-    pg.evaluate(OBRA, {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Escritório do Argus', 'passo': 13, 'de': 14, 'estado': 'construindo'}}); pg.wait_for_timeout(1500)
+    pg.evaluate(OBRA, {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Escritório do Argus', 'passo': 13, 'de': 14, 'estado': 'construindo'}}); pg.wait_for_timeout(1500)
     lg = pg.evaluate("()=>{const e=document.querySelector('#v-reucam .obEt');return e?{t:e.innerText.replace(/\\s+/g,' '),cabe:[...e.querySelectorAll('b')].every(b=>b.scrollWidth<=b.clientWidth+1),k:e.getAttribute('data-cabe')}:null}")
     prova('obra: um nome de tela comprido cabe na etiqueta (a letra desce, L4)', lg and lg['cabe'] and 'passo 13 de 14' in lg['t'], json.dumps(lg, ensure_ascii=False))
     pg.evaluate(OBRA, {}); pg.wait_for_timeout(900)
@@ -150,19 +150,19 @@ with sync_playwright() as pw:
     b.close()
     # 5. REDUZIR MOVIMENTO: troca de jeito e de lugar sem animar
     b, pg, E = abre(pw, reduz=True)
-    tela(pg, 'estoque'); pg.evaluate(MESA, ['TRACO']); pg.wait_for_function(CHEGARAM, arg=1, timeout=30000)
-    es = comodo(pg, 'TRACO'); pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'TRACO'}); es.evaluate(GRAVA)
+    tela(pg, 'estoque'); pg.evaluate(MESA, ['OLHO1']); pg.wait_for_function(CHEGARAM, arg=1, timeout=30000)
+    es = comodo(pg, 'OLHO1'); pg.evaluate(ORDEM, {'n': 1, 'faz': 'view', 'id': 'ajustes', 'sessao': 'OLHO1'}); es.evaluate(GRAVA)
     nomes = es.evaluate("()=>window.__argus.tocaveis().map(e=>window.__argus.nome(e))"); alvo = next((n for n in nomes if 'incroniza' in n), nomes[0])
-    rr = pg.evaluate(ORDEM, {'n': 2, 'faz': 'toca', 'nome': alvo, 'sessao': 'TRACO'})
+    rr = pg.evaluate(ORDEM, {'n': 2, 'faz': 'toca', 'nome': alvo, 'sessao': 'OLHO1'})
     tr = es.evaluate("()=>{const o=document.querySelector('.tvOlho');return {t:getComputedStyle(o).transitionDuration,o:getComputedStyle(o.querySelector('.o')).transitionDuration,s:getComputedStyle(o.querySelector('.st')).transitionDuration,a:getComputedStyle(o.querySelector('.w')).animationName}}")
     k = es.evaluate("()=>__G.cliques")
     sem = lambda d: float(d.rstrip('ms') or 0) / (1000 if d.endswith('ms') else 1) <= 0.001   # a regra única do app: .001 ms
     prova('reduzir movimento: o olho, a seta e a onda sem animar (a regra única do app)', sem(tr['t']) and sem(tr['o']) and sem(tr['s']), json.dumps(tr))
     prova('reduzir movimento: o toque na hora (só a folga de 300 ms da resposta), ainda com a ponta no centro', rr.get('ok') and rr.get('ms', 9999) < 400 and k and max(abs(k[0]['ponta'][0] - k[0]['centro'][0]), abs(k[0]['ponta'][1] - k[0]['centro'][1])) <= 1, '%s ms · %s' % (rr.get('ms'), json.dumps(k[:1])))
     pg.evaluate("()=>window.__tvEsboco({estado:'desligado',codigo:''})"); tela(pg, 'argus')
-    pg.evaluate("o=>window.__olhosPC(o)", {'OBRA': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 2, 'de': 5, 'estado': 'construindo'}})
+    pg.evaluate("o=>window.__olhosPC(o)", {'OLHO2': {'faz': 'Fila 145', 'tela': 'ajustes', 'nome': 'Ajustes', 'passo': 2, 'de': 5, 'estado': 'construindo'}})
     pg.wait_for_function(CHEGARAM, arg=1, timeout=30000); pg.wait_for_timeout(600)
-    ob = pg.evaluate("()=>{const w=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OBRA')).contentWindow,P=[...w.document.querySelectorAll('.obEsc,.obLin')];return {t:P.length?w.getComputedStyle(P[0]).transitionDuration:'',on:P.filter(e=>e.classList.contains('obOn')).length,n:P.length}}")
+    ob = pg.evaluate("()=>{const w=[...document.querySelectorAll('#comodos iframe')].find(x=>x.src.includes('comodo=OLHO2')).contentWindow,P=[...w.document.querySelectorAll('.obEsc,.obLin')];return {t:P.length?w.getComputedStyle(P[0]).transitionDuration:'',on:P.filter(e=>e.classList.contains('obOn')).length,n:P.length}}")
     prova('reduzir movimento: a obra já mostra as peças do passo, sem animar', sem(ob['t']) and ob['n'] and abs(ob['on'] - round(ob['n'] * 2 / 5)) <= 1, json.dumps(ob))
     prova('sem erro na página (reduzir movimento)', not E, '; '.join(E[:3]))
     b.close()

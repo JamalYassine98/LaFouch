@@ -571,7 +571,7 @@ def junta_colheita(pasta):
     return junta_colhido(N)
 
 
-AREAS = casa.oficios(olhos=True)   # os robôs, os olhos e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
+AREAS = casa.oficios()   # os robôs, a Stella e o saber de todos (o ofício de cada lição) — a lista é a da casa, uma só
 sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
 
 

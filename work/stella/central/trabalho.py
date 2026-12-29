@@ -17,7 +17,7 @@ sys.path.insert(0, casa.cerebro()); import escada as E   # A HIERARQUIA mora na 
 
 STELLA = casa.STELLA.upper()   # o dono falou com a STELLA pelo nome (20/12, uma cabeça só): o pedido vai à MESMA conversa do Claude no PC — ela é a Stella; o Argus é o pedaço dela que executa as ordens
 SO_DO_DONO = tuple(r.upper() for r in casa.SO_DO_DONO)   # a ELIA (25/12): a fala que a memória dela não respondeu sobe à mesma cabeça — só conversa, nunca trabalho
-PAPEIS = casa.OLHOS_DE_TRABALHO + ('ARGUS', STELLA) + SO_DO_DONO   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos   # a lista dos olhos é a da casa, uma só (11/12: RETRATOS, não PLANTAS); o ATALHO (dono 11/12 17:51: a sessão nova, no Haiku) só existe como Argus no PC
+PAPEIS = ('ARGUS', STELLA) + SO_DO_DONO   # ARGUS = a ORDEM DE FAZER do dono ao Argus (13/12, a escada decide antes): ele mesmo reparte entre os olhos. Nenhum pedido vai direto a um olho (28/12: os olhos ficaram sem nome e sem ofício — oito iguais, ferramentas dele: casa.OLHOS_TODOS)
 PASTA = 'docs/status/pc'
 SESSOES = os.path.join(os.path.expanduser('~'), '.stella', 'sessoes')
 MAX_JUNTOS, TEMPO_MAX = 5, 60 * 60   # 5 juntos (dono 11/12 22:20, A COLHEITA: "Sim" — o olho de estudo quase não pesa no PC; antes 2)
@@ -40,7 +40,7 @@ PODE = ['Read', 'Edit', 'Write', 'Glob', 'Grep', 'Agent', 'Task', 'WebSearch', '
         'Bash(cd:*)', 'Bash(wc:*)', 'Bash(cat:*)', 'Bash(head:*)', 'Bash(tail:*)', 'Bash(grep:*)', 'Bash(mkdir:*)', 'Bash(cp:*)',
         'Bash(gh api repos/JamalYassine98/LaFouch/actions/runs:*)', 'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/runs:*)',
         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/publicar-app.yml/dispatches:*)',
-        # e a COFRE ajusta a PONTE do projeto de TESTE pelo robô dela (dono 08/12 noite, por escrito: "Autorizo a NUVEM no PC ajustar a
+        # e o Argus ajusta a PONTE do projeto de TESTE pelo robô dela (dono 08/12 noite, por escrito: "Autorizo a NUVEM no PC ajustar a
         # ponte do projeto de teste para aceitar o ramo app/atualiza-ao-vivo e disparar o robô configurar-teste; o oficial continua fechado")
         'Bash(gh api -X POST repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/dispatches:*)',
         'Bash(gh api repos/JamalYassine98/LaFouch/actions/workflows/configurar-teste.yml/runs:*)',
@@ -121,8 +121,8 @@ def _mesa(p): return str(p.get('quem') or '').startswith('mesa')   # o olho na M
 # CADA UM TEM A SUA VEZ (dono 26/12 14:19: "se eu falar com a stella a stella devia me responder · se eu falar com o Argus ele também devia me responder · … o trabalho DE NINGUÉM devia atropelar ou fazer fila";
 # 14:33: "Exatamente"; e antes: 14/12 12:52, 21/12 02:25): a cabeça é uma só — a mesma memória, os mesmos planos, o mesmo fio —, e cada um que responde tem o LUGAR dele, como a mesa já fazia (_vagas): uma
 # pasta e uma conversa do Claude, que continua. O que chega vai a uma vaga livre de quem responde, e não espera ninguém, nem o trabalho dele mesmo; a última vaga é só para conversar. O Argus conversa pelo
-# ARAUTO enquanto os outros olhos trabalham. (De 13 a 26/12 o chat inteiro ia a uma conversa só: a pergunta à Stella, e até o "parem", esperavam o trabalho do Argus acabar.)
-def _de(p): return str(p.get('robo') or ('ARGUS' if p['papel'] in casa.OLHOS_DE_TRABALHO else p['papel'])).lower()   # de quem é o pedido: quem responde ao dono; o que vai a um olho é do Argus
+# olho que estiver livre enquanto os outros trabalham. (De 13 a 26/12 o chat inteiro ia a uma conversa só: a pergunta à Stella, e até o "parem", esperavam o trabalho do Argus acabar.)
+def _de(p): return str(p.get('robo') or p['papel']).lower()   # de quem é o pedido: quem responde ao dono
 def _lugar(p): return p.get('lugar') or _de(p)
 def _nos_lugares(): return [(k, e) for k, e in list(_RODANDO.items()) if e.get('p') and not _mesa(e['p'])]   # o que roda agora, fora a mesa
 def _vagas(base): return [base] + ['%s-%d' % (base, n) for n in range(2, MAX_JUNTOS + 2)]   # os lugares de um: <ele>, <ele>-2, <ele>-3…
@@ -320,14 +320,14 @@ def _pedidos_txt(P):
     um = lambda p: (('PEDIDO %s — para VOCÊ, o Argus (a ORDEM DE FAZER do dono. A sua sessão é a ÚLTIMA ferramenta — dono 15/12: "a idéia é ter '
                      'tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as ferramentas sozinhas não resolveram. PRIMEIRO as '
                      'SUAS ferramentas, você mesmo: o seu aparelho (olho.py ARGUS olha | vai | toca | confere) e as consultas (ferramentas.py '
-                     'consulta <nome> "<o quê>"); se uma resolve, FAÇA e responda, sem chamar olho nenhum. Só o que tem partes ou precisa do ofício '
-                     'de um olho — mudar o app, o site, a nuvem, um esboço — você reparte entre os olhos da função, cada parte com o motor que a '
-                     'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'<OLHO>\'))"):\n%s'
+                     'consulta <nome> "<o quê>"); se uma resolve, FAÇA e responda, sem chamar olho nenhum. Só o que tem partes ou é trabalho de fazer '
+                     '— mudar o app, o site, a nuvem, um esboço — você reparte entre os seus olhos (a ficha única "olho": todos iguais, até 8 ao mesmo tempo; DÊ A CADA UM A CADEIRA DELE — comece o pedido por "Você é o OLHO<n>.", n de 1 a 8, uma que nenhum outro olho seu esteja usando: é com ela que ele mexe no cômodo dele, no app do dono), cada parte com o motor que a '
+                     'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'OLHO\'))"):\n%s'
                      % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
                     ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOCÊ (dono 20/12: "ela é literalmente um claude, ela devia poder '
                      'fazer desde o princípio"): esta conversa é a cabeça dela, e o Argus é o pedaço dela que executa as ordens com os olhos. Neste '
-                     'pedido você responde como a Stella, você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for do ofício '
-                     'dele. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
+                     'pedido você responde como a Stella, você mesma, com tudo o que esta sessão tem; chame um olho só se o trabalho for de '
+                     'fazer. A FICHA DELA:\n%s\nSe ele pedir uma AULA, leia antes como se faz uma: work/esbocos/stella-fala/LIVRO-DA-ESCOLA-rascunho.md. '
                      'VOCÊ É O PROFESSOR DELA (dono 26/12 23:29): ela não soube e pediu ajuda, e quem conta ao dono é ela, com as palavras dela. A parte "PARA O DONO" da linha deste pedido vai PARA ELA: explique em poucas frases, na língua em que ele falou, '
                      'como a uma criança esperta: o que é, onde fica ou como se faz, o porquê, e o que ela confundiu, se confundiu. Só o que você conferiu. Se você FEZ alguma coisa, diga o que fez e como ficou. O que ele pediu para receber inteiro (um texto, uma lista, um arquivo) vai inteiro ali. '
                      'Sem o bloco AULA{…} — nada de respostas para decorar —, a não ser em dois casos: ele pediu uma aula ou um material, ou da próxima vez ela pode fazer sozinha seguindo uma "receita" (o formato está nas regras gerais desta conversa).\n%s' % (p['id'], casa.personalidade(casa.STELLA) or '(a ficha não foi achada: identidade/PERSONALIDADE-STELLA.md)', p['tarefa'])) if p['papel'] == STELLA else
@@ -340,10 +340,7 @@ def _pedidos_txt(P):
                      'Bíblia Livre; um por fala) e só diga que está na Bíblia o que você LEU aqui embaixo ou com python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço '
                      'lembrado ou um assunto>"; a web não serve para isso. Explique como quem fala com quem está começando: poucas frases, palavra simples, na língua dele. Se ele '
                      'não está bem, ouça: sem aula. Perigo, com ele ou com alguém: diga que ele chame agora uma pessoa de confiança ou a emergência, sem versículo. A parte "PARA O DONO" '
-                     'da linha deste pedido é a fala dela, inteira.\n%s' % (p['id'], casa.personalidade(p['papel'].lower()), p['tarefa'])) if p['papel'] in SO_DO_DONO else
-                    ('PEDIDO %s — para o olho %s (ficha .claude/agents/%s.md; o MOTOR que a escada escolheu para esta parte: %s, peso %s; '
-                     'memória viva, se existir: work/esbocos/FENIX-%s.md):\n%s'
-                     % (p['id'], p['papel'], p['papel'].lower(), modelo(p), peso(p), p['papel'], p['tarefa'])))
+                     'da linha deste pedido é a fala dela, inteira.\n%s' % (p['id'], casa.personalidade(p['papel'].lower()), p['tarefa'])))
     return '\n\n'.join(um(p) for p in P)
 
 
@@ -354,8 +351,8 @@ def instrucao(P, continua_=False, aberto=True):
     DENTRO desta sessão, no modelo da ficha; nenhuma máquina nem sessão nova nasce por olho. Antes (08/12): uma sessão nascia por pedido."""
     P = P if isinstance(P, list) else [P]
     pedidos = _ao_lado(P) + '\n\n' + _pedidos_txt(P)
-    return (('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: cada olho é uma ficha em .claude/agents/ que você usa '
-            'pela ferramenta de agentes (Agent/Task), com o nome da ficha. ' + (
+    return (('Você é o ARGUS (parte da Stella) e os olhos são as SUAS ferramentas: os oito são IGUAIS, sem nome e sem ofício — uma ficha só, .claude/agents/olho.md, que você usa '
+            'pela ferramenta de agentes (Agent/Task) com o tipo "olho", até 8 ao mesmo tempo (cada chamada ocupa uma câmera livre; o dono lê "Argus"). ' + (
             'VOCÊ CONTINUA NA MESMA CONVERSA (a sessão do Argus continua de vez em vez): o que você já leu continua valendo — releia só o que '
             'mudou desde a sua última vez (git log --oneline -15) e, para um assunto novo, busque SÓ ele na memória (indice.py busca "<assunto>"). '
             if continua_ else
@@ -366,10 +363,10 @@ def instrucao(P, continua_=False, aberto=True):
             'falas "<assunto>"; "A CONFIRMAR" não é decisão). As suas ferramentas (ver, tocar, conferir, a memória): python3 '
             'work/stella/cerebro/fonte/ferramentas.py. ') + 'UM CORPO SÓ (dono 21/12 18:41): o seu corpo e o de cada olho é o MESMO — '
             'o do Argus no celular do dono (o cômodo dele no app; com a vez, a tela do dono): o que é de TELA (ver, ir, tocar, a foto) se faz nele, '
-            'nunca de memória, por foto velha nem num aparelho seu: python3 work/stella/cerebro/maos/olho.py <OLHO> olha | vai "<tela>" | '
+            'nunca de memória, por foto velha nem num aparelho seu: python3 work/stella/cerebro/maos/olho.py ARGUS olha | vai "<tela>" | '
             'toca "<botão>" | foto (o .jpg do que ele vê: anexe ao balão) | confere "<tela>" (só a conferência com o retrato roda no navegador do '
-            'PC). Depois REPARTA: o pedido feito a um OLHO vai '
-            'SEMPRE ao olho dele pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
+            'PC). Depois REPARTA: cada parte vai '
+            'a um olho pela ferramenta de agentes, com o MOTOR que a escada escolheu para aquela parte (o parâmetro model da chamada) '
             '— quem decide o motor é a escada, nunca você nem a ficha; ali você COORDENA e CONFERE. A ORDEM feita a VOCÊ (o Argus) você resolve '
             'com as suas ferramentas quando elas bastam, e reparte só o que precisa de olho. '
             # O PEDIDO DE TRABALHO VIRA PLANO (o ponto 2, itens 3 e 7 — aprovado pelo dono 21/12 17:48, work/esbocos/planos-fio): quem grava o
@@ -512,7 +509,7 @@ def _lanca(pasta, P, info, qual, claude, pasta_sessoes=SESSOES):
     env = {k: v for k, v in os.environ.items() if k not in E.SEM_CHAVES}   # o LOGIN DO PLANO por padrão (no PC o login; na nuvem o
     # CLAUDE_CODE_OAUTH_TOKEN do cofre, o `claude setup-token` do dono — UMA hierarquia só, dono 12/12 12:13: "precisa ser uma única hierarquia")
     if qual == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = _chave()   # os créditos (só depois do plano; um login por vez)
-    env.update({'STELLA_' + k: os.environ[k] for k in E.SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (OFICINA 08/12: sem isto, só o PC pequeno respondia)
+    env.update({'STELLA_' + k: os.environ[k] for k in E.SEM_CHAVES[:2] if os.environ.get(k)})   # o cérebro da Stella (escada) ainda pensa (08/12: sem isto, só o PC pequeno respondia)
     env.update(LF_GIT='0', LF_RAIZ=pasta)
     log = open(os.path.join(pasta_sessoes, p['id'] + ('.saida' if qual == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     # stream-json + verbose: a 1ª linha (system/init) diz DE ONDE veio a chave (apiKeySource: 'none' = o plano); a última, o resultado
@@ -584,13 +581,13 @@ def _falas(saida):
 
 def _chamou_olho(saida, pid=None, juntos=()):
     """no registro do Claude Code: o Argus chamou um OLHO? — a ferramenta de agentes (Agent/Task) com o NOME DE UM OLHO (a ficha dele em
-    .claude/agents: casa.OLHOS_DE_TRABALHO). Outro ajudante não é olho (20/12: "Argus, vai chover hoje?" — a cabeça buscou a previsão com
+    .claude/agents/olho.md, a ficha única). Outro ajudante não é olho (20/12: "Argus, vai chover hoje?" — a cabeça buscou a previsão com
     um leitor de páginas, respondeu certo, e a trava da conferência deu "não consegui terminar": até aqui QUALQUER chamada de agente contava
     como olho).
     PARA ESTE PEDIDO (pid; juntos = os pedidos da mesma conversa — 21/12 01:45: a pergunta à Stella voltou "erro: o Argus não conferiu esta
-    parte" porque o olho Obra tinha sido chamado para o pedido do ARGUS, na mesma conversa): a chamada que diz o id de OUTRO pedido da
+    parte" porque um olho tinha sido chamado para o pedido do ARGUS, na mesma conversa): a chamada que diz o id de OUTRO pedido da
     conversa não é deste; a que não diz id nenhum conta para todos, como antes."""
-    olhos = {o.lower() for o in casa.OLHOS_DE_TRABALHO}
+    olhos = {casa.OLHO.lower()}   # a ficha única
     for l in (saida or '').splitlines():
         if '"tool_use"' not in l: continue
         try: x = json.loads(l)
@@ -648,10 +645,9 @@ def passo(pid, olho=''):
     o = (olho or '').upper()
     eu = casa.o_a(o if o in (STELLA, *SO_DO_DONO) else 'ARGUS')   # de quem é o pedido (dono 21/12: "é muito estranho ver a Stella trabalhando e ela coloca algo como: o Argus lê o pedido") — o nome, uma vez só
     e = _RODANDO.get(_grupo(pid))
-    if not e: return '%s está começando…' % eu if o in ('ARGUS', STELLA, *SO_DO_DONO) else ('chamando %s…' % casa.o_a(o) if o else 'chamando…')
+    if not e: return '%s está começando…' % eu if o else 'chamando…'
     # O PASSO É DO PEDIDO (dono 21/12 01:54: os balões do Argus e da Stella mostravam o mesmo "conferindo…" — o registro é um só, o da conversa):
-    # o olho que trabalha (em segundo plano) é o passo do pedido DELE; o resto conta só o que a cabeça fez DESDE que este pedido chegou a ela
-    if o in _olhos_do_argus(e): return '%s está trabalhando…' % casa.o_a(o)
+    # conta só o que a cabeça fez DESDE que este pedido chegou a ela
     try:
         with open(e['log'].name, encoding='utf-8', errors='ignore') as f: f.seek(0, 2); n = f.tell(); f.seek(max((e.get('desde') or {}).get(pid, 0), n - 60000)); txt = f.read()
     except OSError: return '%s está lendo o pedido…' % eu
@@ -666,7 +662,7 @@ def passo(pid, olho=''):
     nome, i = ult.get('name'), ult.get('input') or {}
     if nome in ('Agent', 'Task'):   # o olho pelo nome dele; o ajudante comum trabalha por quem responde
         a = str(i.get('subagent_type') or o).upper()
-        return '%s está trabalhando…' % (casa.o_a(a) if a in casa.OLHOS_DE_TRABALHO else eu)
+        return '%s está trabalhando…' % eu
     if nome == 'Read': return 'lendo %s…' % os.path.basename(str(i.get('file_path') or ''))
     if nome in ('Grep', 'Glob'): return 'procurando no projeto…'
     if nome == 'Bash' and 'confere.py' in str(i.get('command') or ''): return 'conferindo…'
@@ -691,9 +687,14 @@ def _olhos_do_argus(e):
         for b in (m.get('content') or []) if isinstance(m, dict) and isinstance(m.get('content'), list) else []:
             if not isinstance(b, dict): continue
             if b.get('type') == 'tool_use' and b.get('name') in ('Agent', 'Task'):
-                i = b.get('input') or {}; o = str(i.get('subagent_type') or '').upper()
-                if o in casa.OLHOS_DE_TRABALHO: abertos[b.get('id')] = (o, str(i.get('description') or 'trabalhando'))
-            elif b.get('type') == 'tool_result': abertos.pop(b.get('tool_use_id'), None)
+                # A CADEIRA (28/12: os olhos sem nome): a que o Argus deu ao olho no pedido ("Você é o OLHO3" — é com ela que o olho mexe no
+                # cômodo dele, olho.py OLHO3 …); sem ela no pedido, a 1ª livre (só a câmera: esse olho não tem cômodo)
+                i = b.get('input') or {}; usadas = {c for c, _ in abertos.values()}; m = re.search(r'\b(%s[1-8])\b' % casa.OLHO, str(i.get('prompt') or ''))
+                livres = [o for o in ([m.group(1)] if m else []) + list(casa.OLHOS_TODOS) if o not in usadas]
+                if str(i.get('subagent_type') or '').upper() == casa.OLHO and livres: abertos[b.get('id')] = (livres[0], str(i.get('description') or 'trabalhando'))
+            elif b.get('type') == 'tool_result':
+                c = abertos.pop(b.get('tool_use_id'), None); ap = sys.modules.get('aparelho')
+                if c and ap: ap.levanta(c[0])   # o trabalho do olho acabou: as mãos dele saem da sala e o cômodo dele fecha no app
     return {o: d for o, d in abertos.values()}
 
 
@@ -706,9 +707,7 @@ def olhos_agora():
         if 'log' not in e: continue
         for p in e.get('P') or [e.get('p') or {}]:
             if p.get('id') in (e.get('feitos') or set()): continue
-            if p.get('trabalho') is False and _de(p) == 'argus': out['ARAUTO'] = 'conversando com o senhor'   # o olho por onde ele fala com o dono (casa.OLHOS_NOMES), também enquanto os outros trabalham
-            if p.get('papel') in casa.OLHOS_DE_TRABALHO: out.setdefault(p['papel'], passo(p['id'], p['papel']))
-            elif p.get('papel') == 'ARGUS':
+            if p.get('papel') == 'ARGUS':
                 for o, d in _olhos_do_argus(e).items(): out.setdefault(o, d)
     return {o: {'faz': re.sub(r'\s+', ' ', str(f)).strip()[:80] or 'trabalhando'} for o, f in out.items()}
 

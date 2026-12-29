@@ -48,7 +48,7 @@ def baixa():
 DPR = 2   # a foto nítida no celular do dono (20:40: em 1× ela chegava esticada e borrada)
 
 
-# AS LETRAS DO CELULAR DO DONO (OBRA 06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
+# AS LETRAS DO CELULAR DO DONO (06/12 23:24: "a letra dele não é a do app… por isso os títulos ficam mais largos e diferentes da
 # sua tela"). O app pede 'Segoe UI', system-ui…: no Android do dono isso é a Roboto; no Windows do PC era a Segoe UI. O aparelho do
 # Argus é o celular do dono, em qualquer computador: as letras do Android (as mesmas do simulador, motor/letras/arquivos) entram
 # pela própria página antes de ela nascer (FontFace, servidas no endereço do app — nada da máquina, nada mexe no app).
@@ -214,11 +214,11 @@ def faz(A, o):
 # vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
 
 
-GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 've_video': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
+GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 've_video': None, 'fecha': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
 
 
 def no_comodo(S, o):
-    """um gesto do cérebro → ordens na sala, cumpridas no cômodo do Argus; volta o texto no mesmo jeito do faz/vai (vigia.deu lê).
+    """um gesto do cérebro → ordens na sala, cumpridas no cômodo de quem as manda (S: o Argus, ou um olho com o crachá dele); volta o texto no mesmo jeito do faz/vai (vigia.deu lê).
     POR LÓGICA (dono 21/12 18:08: "as ordens disparadas POR LÓGICA não por TEMPO"): a ordem espera a resposta do celular acordando só quando a
     escuta ao vivo avisa que algo mudou na sala (S.espera, do vigia) — sem perguntar de tempo em tempo e sem prazo; a sala que acaba responde."""
     def ordem(x):
@@ -243,6 +243,7 @@ def no_comodo(S, o):
         r = ordem({'faz': 'puxa'})
         return ('cheguei na sua tela (%s)' % r.get('tela', '')) if r.get('ok') else 'não fui à sua tela (%s)' % r.get('erro')
     if faz_ == 'sai': r = ordem({'faz': 'solta'}); return 'saí da sua tela' if r.get('ok') else 'não saí (%s)' % r.get('erro')
+    if faz_ == 'fecha': r = ordem({'faz': 'fecha'}); return 'fechei o meu cômodo' if r.get('ok') else 'não fechei (%s)' % r.get('erro')   # o trabalho do olho acabou: a cópia do app que era dele sai do celular do dono (na_mesa)
     if faz_ == 'foto':   # A FOTO DO QUE O CORPO VÊ (o cômodo dele; com a vez, a tela do dono): a ordem 'foto' do app sobe a foto e a mão a baixa
         r = ordem({'faz': 'foto'})
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não tirou a foto'}
@@ -326,19 +327,48 @@ def na_sala(quem='ARGUS'):
     return _SALA.get(quem)
 
 
+import threading; _SENTANDO = threading.Lock()   # um olho entra na sala uma vez só, mesmo com dois gestos dele ao mesmo tempo
+_ENTRADA = []   # com o corpo do Argus na sala: [como um olho entra nela (quem → a sala dele, já com o crachá), o 'para' do corpo] — na_mesa põe e tira
+
+
+def _senta(quem, log=None):
+    """o olho entra na sala em que o corpo do Argus está, com o crachá DELE: as ordens dele (<OLHO>-0001…) são cumpridas no CÔMODO dele, com o
+    ponteiro dele → a fila das mãos dele, ou None (o corpo do Argus não está na sala, ou a porta recusou)."""
+    import threading, queue
+    log = log or _LOG[0]
+    with _SENTANDO:   # dois gestos do mesmo olho ao mesmo tempo: uma entrada só
+        if _SALA.get(quem) is not None: return _SALA[quem]
+        if not _ENTRADA: return None
+        entra, para = _ENTRADA
+        try: S = entra(quem)
+        except BaseException as e: log('mãos: o %s não entrou na sala (%s)' % (quem, str(e)[:120])); return None
+        f = _SALA[quem] = queue.Queue()
+        threading.Thread(target=na_mesa, args=(S, log, para, quem, f), daemon=True).start()
+        return f
+
+
+def levanta(quem):
+    """o trabalho do olho acabou (trabalho._olhos_do_argus): as mãos dele saem da sala e o cômodo dele fecha no app (na_mesa). Sem ele na sala, nada."""
+    f = _SALA.get(quem)
+    if f is not None and quem in casa.OLHOS_TODOS: f.put(None)
+
+
 def fila(quem, abre_=False, log=None, gesto=None):
-    """AS MÃOS, NUM CORPO SÓ (dono 21/12 18:41 "Concordo": "um corpo só, o do celular" — work/esbocos/dois-olhos): o gesto de QUALQUER um
-    (o Argus, cada olho, a ferramenta das mãos, a sessão pelo olho.py) vai à fila do CORPO — o vigia na sala, o cômodo do Argus no app do
-    dono (com a vez, a tela dele). O navegador do PC fica só para a CONFERÊNCIA das telas (gesto 'confere': o comparador do selo roda nele;
-    abre_=True abre o do olho que confere). → a fila, ou None (sem corpo agora: o app ainda não entrou na sala)."""
-    if (gesto or {}).get('faz') != 'confere': return _SALA.get('ARGUS')
+    """AS MÃOS DE CADA UM, NO CÔMODO DELE (dono 28/12 23:22–23:28: até oito olhos, cada um com o ponteiro dele; o que é dentro do app acontece no
+    celular do dono — de 21 a 28/12 o gesto de qualquer um ia ao corpo do Argus, um só): o gesto do Argus (a conversa, a ferramenta das mãos, a
+    sessão pelo olho.py) vai à fila do corpo dele — o vigia na sala; o de um olho, à do cômodo desse olho, que entra na sala no 1º gesto
+    (abre_=True: _senta) e sai quando o trabalho dele acaba (levanta). O navegador do PC fica só para a CONFERÊNCIA das telas (gesto 'confere': o
+    comparador do selo roda nele; abre_=True abre o do olho que confere). → a fila, ou None (sem corpo agora: o app ainda não entrou na sala)."""
+    if (gesto or {}).get('faz') != 'confere':
+        f = _SALA.get(quem)
+        return _senta(quem, log) if f is None and abre_ and quem in casa.OLHOS_TODOS else f
     e = abre(quem, None, log) if abre_ else _ESCRITORIO.get(quem)
     return e['pedidos'] if e and e.get('tela') else None
 
 
 def pede(quem, gesto, log=None):
     """UM gesto com as mãos de `quem` → o que aconteceu (o texto do faz; o dict do olha; a foto: {'jpg'}). O caminho único de todas as mãos:
-    aqui, se este processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pelo canal (olho.manda) — um corpo só (fila)."""
+    aqui, se este processo é o dos aparelhos (a ponte, atende_pasta); de outro processo com a ponte viva, pelo canal (olho.manda) — cada um no cômodo dele (fila)."""
     import queue
     if not _SERVINDO and ponte_viva():
         import olho; return olho.manda(quem, gesto)
@@ -465,15 +495,18 @@ def atende_pasta(log=print, pasta=None, para=None):
 _ATIVOS, _VIVOS = {}, {}   # quem → o 'para' das mãos mais novas · quem → o 'para' de quem ainda está de pé
 
 
-def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
-    """AS MÃOS DO ARGUS NA SALA (o corpo, sempre — 21/12): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
+def na_mesa(S, log, para, quem='ARGUS', pedidos=None, entra=None):
+    """AS MÃOS DE `quem` NA SALA (o corpo, sempre — 21/12): os gestos que o cérebro pede (a fila 'pedidos') viram ordens da sala, cumpridas
     no CÔMODO dele dentro do app do dono — a tela DELE; com a vez (vem/sai), na tela do dono (no_comodo). POR LÓGICA (dono 21/12 18:08): a
-    mão dorme na fila até chegar um gesto ou o aviso de sair (None: a sala acabou — vigia — ou outra sala chegou, abaixo); sem relógio.
-    Quem ainda esperava na fila quando ela sai ouve que o corpo saiu: ninguém fica esperando."""
+    mão dorme na fila até chegar um gesto ou o aviso de sair (None: a sala acabou — vigia —, outra sala chegou ou, para um olho, o trabalho
+    dele acabou — levanta); sem relógio. Quem ainda esperava na fila quando ela sai ouve que o corpo saiu: ninguém fica esperando.
+    entra (só o Argus traz, do vigia) = como um olho entra NESTA sala: enquanto o corpo dele está nela, cada olho que trabalha ganha as mãos e
+    o cômodo dele (_senta); quando o Argus sai, os olhos saem com ele."""
     velho = _SALA.get(quem)
     if velho is not None and velho is not pedidos: velho.put(None)   # UMA mão só por quem (06/12 22:21): a sala nova acorda a velha, que sai
     _ATIVOS[quem] = para; _VIVOS[quem] = para
     _SALA[quem] = pedidos   # as mãos dele agora são as da sala (fila)
+    if entra: _ENTRADA[:] = [entra, para]
     log('mãos: o %s está na sala pelo cômodo dele (o app do dono)' % quem)
     try:
         while not para.is_set():
@@ -488,4 +521,10 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None):
         while not pedidos.empty():   # quem ainda esperava na fila: o corpo saiu (a resposta vem na hora, nada fica esperando)
             x = pedidos.get_nowait()
             if x: x[1].put('não toquei: o meu corpo saiu da sala')
+        if entra and _ENTRADA[1:] == [para]:   # o corpo do Argus saiu: a entrada fecha e os olhos saem com ele
+            del _ENTRADA[:]
+            for q in casa.OLHOS_TODOS: levanta(q)
+        if quem in casa.OLHOS_TODOS and not para.is_set():   # o olho saiu com a sala viva (o trabalho dele acabou): o cômodo dele fecha no celular
+            try: no_comodo(S, {'faz': 'fecha'})
+            except BaseException: pass
     log('mãos: o %s saiu da sala' % quem)

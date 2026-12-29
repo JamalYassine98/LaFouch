@@ -25,9 +25,9 @@ def ultima(CX):   # → {codigo, fechada?} ou {}
     except Exception: return {}
 
 
-def abre_sala(codigo):
+def abre_sala(codigo, quem=QUEM):
     import ao_vivo as A
-    return A.SalaNuvem(codigo, sessao=QUEM)
+    return A.SalaNuvem(codigo, sessao=quem)
 
 
 def _olhos(pedidos):
@@ -53,7 +53,7 @@ def toque_pedido(mensagem, acao, textos, historico=()):
     alvo = (acao.get('texto') or '').strip().lower()
     aspas = lambda t: t.replace('"', "'").replace('“', "'").replace('”', "'")
     # o alvo é um texto da TELA dele (um botão), nunca uma fala da conversa. Antes bastava o nome aparecer em QUALQUER fala para barrar
-    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque a TRACO tinha escrito "aperte Ajustes" no chat).
+    # (06/12 23:25: "Argus, aperte o botão ajuste" → "Abrindo Ajustes" sem tocar, porque o Argus tinha escrito "aperte Ajustes" no chat).
     # O que sobra é: a fala INTEIRA nunca é alvo, e o alvo tem de estar na tela.
     if not alvo or not textos or any(aspas(alvo) == aspas((m.get('texto') or '').strip().lower()) for m in historico): return None
     if not any(alvo in t.lower() for t in textos): return None   # o alvo é um texto da tela (um botão), nunca maior que ele
@@ -95,7 +95,7 @@ def _exercicio(CX, log):
 
 
 def fala_final(mensagem, texto, quis, acao, textos, sem_maos=False):
-    """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado da COFRE na prova de raciocínio 10/12): a trava das mãos só
+    """O QUE CHEGA AO DONO quando o cérebro quis mexer (dono 07/12, achado do Argus na prova de raciocínio 10/12): a trava das mãos só
     troca a resposta quando ela ANUNCIA um gesto que não vai acontecer ("Abrindo Ajustes" com a mão parada, 06/12 23:25) ou quando o dono
     MANDOU mexer e não deu. Sem ordem e sem anúncio, o toque é descartado calado e a resposta certa do cérebro vai inteira."""
     if acao: return None if ANUNCIA.search(texto or '') else texto   # o gesto VAI acontecer: quem conta é o resultado das mãos, depois dele (02:16: "Toquei,
@@ -161,10 +161,14 @@ def pela_escada(m, tl, tx, h, lugar, log, pensa=None, imagens=(), foto_de='dono'
 
 
 def maos_na_mesa(S, log, para, pedidos=None):
-    """AS MÃOS DO ARGUS NA SALA: o cômodo dele no app do dono, com o crachá do vigia (aparelho.na_mesa)."""
+    """AS MÃOS DO ARGUS NA SALA: o cômodo dele no app do dono, com o crachá do vigia (aparelho.na_mesa). E A ENTRADA DOS OLHOS (28/12): cada
+    olho que trabalha entra NESTA sala com o crachá dele e ganha o cômodo dele — a mesma escuta ao vivo acorda as ordens de todos."""
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]
     import aparelho
-    aparelho.na_mesa(S, log, para, 'ARGUS', pedidos)
+    def entra(quem):
+        O = abre_sala(S.codigo, quem); O.entra(); O.vez, O.espera = S.vez, S.espera
+        return O
+    aparelho.na_mesa(S, log, para, 'ARGUS', pedidos, entra)
 
 
 # UM ARGUS SÓ (dono 07/12 04:21: "EU FALEI desde o princípio que é um Argus só"). O atendimento de UMA mensagem do dono, igual em todo
@@ -484,21 +488,18 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
 
 ORDEM_TAREFA = ('O dono escreveu ao Argus (%s do app LaFouch): "%s".%s É uma ORDEM DE FAZER: faça (repartindo entre os olhos), confira e '
                 'responda ao dono em português simples, sem código.')
-OLHO_TAREFA = ('O Argus está com o dono e te passou esta parte: %s. O dono escreveu: "%s". Faça-a com as suas ferramentas, no seu papel, '
-               'e termine o resumo com UMA linha assim: "PARA O DONO: <a resposta, em português simples, dizendo de onde tirou>".')
 
 
 def pedido_do_olho(ch, pergunta, junto=''):
     """O PEDIDO AO ARGUS NO PC quando o cérebro chamou uma sessão (rp['chama']), no chat (a ponte):
-    a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo); um olho = a parte que o Argus lhe passou.
+    a sessão ARGUS = a ORDEM DE FAZER, a última ferramenta do cérebro (14/12: o cérebro escolhe, não o verbo).
     junto = a foto do chat (o caminho do arquivo), que a sessão lê, e o fio. A HORA DELE vai junto (dono 25/12: "os robôs usarem o relógio, para saber quando
     dar bom dia, boa tarde, e boa noite"): a cabeça não a sabia — o que a memória e o motor dizem acerta sozinho (intelecto/juncao.pela_hora)."""
     junto += ' (Agora, para ele, são %s: se cumprimentar, é pela hora dele.)' % time.strftime('%H:%M')
     if ch['sessao'] == casa.STELLA.upper():   # ONDE O DONO ESTÁ vai junto (20/12, "ele não consegue pegar automaticamente?"): o fuso que o celular dele manda em cada fala (casa.fuso) — a cidade de referência da região; ele acompanha se o dono viajar
         return 'O dono falou com a Stella no chat do app LaFouch: "%s".%s%s' % (pergunta, junto, (' (Onde ele está, pelo celular: o fuso %s — use a cidade desse fuso quando o pedido depender do lugar, como o tempo, e DIGA qual cidade usou; se ele disser outra, vale a dele.)' % casa.fuso()) if casa.fuso() else '')   # a memória dela não tinha as palavras: a fala sobe à cabeça dela (trabalho._pedidos_txt diz "a Stella é você", com a ficha)
     if ch['sessao'].lower() in casa.SO_DO_DONO: return 'O dono disse à %s, no chat do app LaFouch: "%s".%s' % (ch['sessao'].capitalize(), pergunta, junto)
-    if ch['sessao'] == 'ARGUS': return ORDEM_TAREFA % ('no chat', pergunta, junto)
-    return OLHO_TAREFA % (ch['tarefa'], str(pergunta)[:300])
+    return ORDEM_TAREFA % ('no chat', pergunta, junto)   # a sessão ARGUS (nenhum pedido vai direto a um olho: é ela que reparte — 28/12)
 
 
 def para_o_dono(txt):
@@ -509,18 +510,17 @@ def para_o_dono(txt):
 
 
 def quem_faz(s):
-    """como o Argus diz ao dono QUEM está fazendo: a sessão dele, ou o olho pelo nome que se vê (casa.nome_do_olho) — um lugar só"""
-    return 'a minha sessão' if s == 'ARGUS' else 'o olho ' + casa.nome_do_olho(s)
+    """como o Argus diz ao dono QUEM está fazendo: a sessão dele, ou um olho (sem nome: são oito, iguais — 28/12) — um lugar só"""
+    return 'a minha sessão' if s == 'ARGUS' else 'um olho meu'
 
 
 def fala_do_olho(s, r):
-    """o que o Argus diz quando o olho `s` termina (r = o resultado dele), no chat (as pendentes
-    do chamado do Argus, ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do olho, dizendo quem conferiu."""
-    if r.get('estado') == 'pronto':
-        dito = para_o_dono(r.get('resumo'))
-        return ao_dono(dito if s == 'ARGUS' else '%s terminou: %s' % (quem_faz(s), dito))   # ARGUS = a ordem que ele mesmo fez (13/12): a fala é dele, inteira
+    """o que quem recebeu o pedido diz quando o trabalho termina (s = de quem era; r = o resultado), no chat (as pendentes do chamado,
+    ponte_stella.fecha_pendentes) — a linha "PARA O DONO" do resumo. A fala é dele, inteira (13/12): nenhum pedido vai direto a um olho
+    (28/12), então não há "o olho tal terminou"."""
+    if r.get('estado') == 'pronto': return ao_dono(para_o_dono(r.get('resumo')))
     if r.get('estado') == 'parado' and not r.get('motivo'): return 'Parei, senhor.'   # o dono mandou (trabalho.para)
-    return ao_dono(('não consegui terminar: %s' if s == 'ARGUS' else quem_faz(s) + ' não conseguiu terminar: %s') % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
+    return ao_dono('não consegui terminar: %s' % str(r.get('motivo') or r.get('resumo') or r.get('estado'))[:300])
 
 
 def ao_dono(frase):

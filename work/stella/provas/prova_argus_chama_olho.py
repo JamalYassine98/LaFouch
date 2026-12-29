@@ -1,5 +1,5 @@
-# PROVA · O ARGUS CHAMA O OLHO (dono 08/12 18:17, na mesa: "Isso é o exemplo PERFEITO" — o Argus disse que a TRACO podia contar o mapa,
-# mas que "ainda não chama as sessões"): quando falta um FATO do projeto, ele mesmo pede ao olho–PC da sessão certa (no chat: a ponte pede
+# PROVA · O ARGUS CHAMA O OLHO (dono 08/12 18:17, na mesa: o Argus disse que um olho podia contar o mapa, mas que "ainda não chama as
+# sessões"): quando falta um FATO do projeto, ele mesmo passa o trabalho à sessão dele no PC, que o reparte entre os olhos (no chat: a ponte pede
 # e a resposta chega pelas pendentes — 21/12: a sala não conversa mais). Tudo de mentira (o cérebro, o PC e o resultado).
 import os, sys, types, json, tempfile, threading, time
 L = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
@@ -13,9 +13,11 @@ def com_resposta(j):
     PS.escada.soma = lambda q, **k: {'resposta': j, 'degrau': 'Groq', 'caminho': ['groq'], 'gasto': {}}
     return PS.conversa('Argus, quantas telas aprovadas tem o mapa?', lugar='reuniao')
 _soma = escada.soma
-r = com_resposta({'resposta': 'Vou pedir à TRACO, senhor; respondo assim que ela conferir.', 'certeza': 0.9, 'tipo': 'andamento',
-                  'chama': {'sessao': 'traco', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
-caso('o cérebro chamou a TRACO: a conversa devolve o pedido ao olho', r['chama'] == {'sessao': 'TRACO', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'} and 'TRACO' in r['texto'], r)
+r = com_resposta({'resposta': 'Vou pedir à minha sessão, senhor; respondo assim que ela conferir.', 'certeza': 0.9, 'tipo': 'andamento',
+                  'chama': {'sessao': 'argus', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'}})
+caso('o cérebro passou o trabalho à sessão dele: a conversa devolve o pedido (é ela que o reparte entre os olhos)', r['chama'] == {'sessao': 'ARGUS', 'tarefa': 'contar as telas aprovadas no docs/APP-MAPA.md'} and 'sessão' in r['texto'], r)
+r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'olho3', 'tarefa': 'y'}})
+caso('nenhum olho é chamado direto (28/12: sem nome, iguais — a sessão do Argus escolhe o que está livre): o nome de um olho no "chama" não vai ao PC', r['chama'] is None or (r['chama']['sessao'] == 'ARGUS' and r['chama']['tarefa'] != 'y'), r)
 r = com_resposta({'resposta': 'Vou pedir, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'ROOT; rm -rf', 'tarefa': 'x'}})
 caso('sessão desconhecida no "chama" é ignorada: nem o nome nem a tarefa dela vão ao PC (a promessa "vou pedir" leva só o pedido do DONO à sessão do Argus)', r['chama'] is None or (r['chama']['sessao'] == 'ARGUS' and 'rm -rf' not in str(r['chama']) and r['chama']['tarefa'] != 'x'), r)
 r = com_resposta({'resposta': 'Bom dia, senhor.', 'certeza': 0.9})
@@ -31,19 +33,21 @@ caso('prometeu pedir ao PC sem chamar ninguém: a promessa se CUMPRE — o pedid
 escada.soma = _soma
 caso('a instrução do cérebro manda chamar sem perguntar (e diz quem cuida de quê)', 'NÃO pergunte se pode' in open(PS.__file__, encoding='utf-8').read())
 CX = tempfile.mkdtemp(); FALAS = []
-PENSA_CHAMA = lambda *a: {'texto': 'Vou pedir à TRACO, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'TRACO', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []}
+PENSA_CHAMA = lambda *a: {'texto': 'Vou pedir à minha sessão, senhor; respondo assim que ela conferir.', 'chama': {'sessao': 'ARGUS', 'tarefa': 'contar'}, 'degrau': 'Groq', 'caminho': []}
 # no CHAT e no escritório (sem a sala) quem pede é a conversa (ponte_stella.conversa → pendentes): o atende não chama de novo (12/12)
 r = V.atende('Argus, quantas telas aprovadas tem o mapa?', '2026-12-08T19:00:00', [], FALAS.append, CX, lambda t: None, lugar='sala', pensa=PENSA_CHAMA, quem='dono')
-caso('no chat: o atende devolve o chamado à conversa (quem pede é a ponte)', r.get('chama') == {'sessao': 'TRACO', 'tarefa': 'contar'}, r.get('chama'))
+caso('no chat: o atende devolve o chamado à conversa (quem pede é a ponte)', r.get('chama') == {'sessao': 'ARGUS', 'tarefa': 'contar'}, r.get('chama'))
 # 4 · O RECADO (dono 09/12 04:44: "Argus, você consegue avisar a Traço que acabou a luz?" → ele dizia que não chama as sessões)
-escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei a TRACO, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'traco', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
-r = PS.conversa('Argus, avisa a Traço que acabou a luz aqui em casa', lugar='reuniao')
-caso('a conversa devolve o recado (sessão conhecida, texto curto)', r['recado'] == {'sessao': 'TRACO', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'} and 'Avisei' in r['texto'], r)
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei o Claudinho, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'claudinho', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+r = PS.conversa('Argus, avisa o Claudinho que acabou a luz aqui em casa', lugar='reuniao')
+caso('a conversa devolve o recado (a sessão de fora, texto curto)', r['recado'] == {'sessao': 'CLAUDINHO', 'texto': 'acabou a luz na casa do senhor; o PC vai desligar'} and 'Avisei' in r['texto'], r)
+escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'olho2', 'texto': 'x'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
+caso('recado a um olho é ignorado (os olhos não conversam)', PS.conversa('Argus, avisa o olho', lugar='reuniao')['recado'] is None)
 escada.soma = lambda q, **k: {'resposta': {'resposta': 'Avisei, senhor.', 'certeza': 0.9, 'recado': {'sessao': 'ROOT', 'texto': 'x'}}, 'degrau': 'Groq', 'caminho': [], 'gasto': {}}
 caso('recado para quem não é sessão é ignorado', PS.conversa('Argus, avisa o root', lugar='reuniao')['recado'] is None)
 escada.soma = _soma
 sys.path.insert(0, os.path.join(L, 'work', 'stella', 'central')); import quem
-caso('"TRACO, recado do senhor: …" chama a TRACO pela regra única de para quem é', 'TRACO' in quem.chamados('TRACO, recado do senhor: acabou a luz'))
+caso('"CLAUDINHO, recado do senhor: …" chama o Claudinho pela regra única de para quem é', 'CLAUDINHO' in quem.chamados('CLAUDINHO, recado do senhor: acabou a luz'))
 caso('a escuta das sessões acorda com o Argus chamando pelo nome', "(m.get('sessao') or '').upper() == 'ARGUS' and s in chamados(" in open(os.path.join(L, 'work', 'stella', 'central', 'sala.py'), encoding='utf-8').read())
 # A ORDEM DE FAZER É A ÚLTIMA FERRAMENTA DO CÉREBRO (dono 14/12, a parte A do conserto: "a porta ser pelo verbo nada mais é do que remendo
 # puro"): o verbo não manda nada ao PC — "confere a tela" nunca abre um trabalho pago; só o cérebro, pela ferramenta, chama a sessão ARGUS,
@@ -60,8 +64,8 @@ FALAS.clear(); r = V.atende('Argus, corrige o alinhamento da tela de Peças', '2
 pm = V.pedido_do_olho(r['chama'], 'Argus, corrige o alinhamento da tela de Peças') if r.get('chama') else ''
 caso('o cérebro escolheu a última ferramenta: a sessão ARGUS recebe a ordem de fazer', (r.get('chama') or {}).get('sessao') == 'ARGUS' and 'ORDEM DE FAZER' in pm, (r.get('chama'), pm[:200]))
 pc = V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'x'}, 'corrige isso', ' FOTO: f.jpg.')
-caso('no chat, o pedido leva a foto junto; um olho recebe a parte que o Argus lhe passou', 'no chat' in pc and 'FOTO: f.jpg' in pc
-     and 'esta parte: contar' in V.pedido_do_olho({'sessao': 'TRACO', 'tarefa': 'contar'}, 'quantas telas?'), pc)
+caso('no chat, o pedido leva a foto junto; e é sempre a ordem à sessão do Argus (nenhum pedido vai direto a um olho)', 'no chat' in pc and 'FOTO: f.jpg' in pc
+     and 'ORDEM DE FAZER' in V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'contar'}, 'quantas telas?'), pc)
 r = com_resposta({'resposta': 'Recebido, senhor.', 'certeza': 0.9, 'chama': {'sessao': 'argus', 'tarefa': 'corrigir o alinhamento'}})
 escada.soma = _soma
 caso('a conversa aceita a sessão ARGUS no "chama" (a última ferramenta)', r['chama'] == {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento'}, r)

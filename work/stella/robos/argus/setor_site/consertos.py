@@ -1,4 +1,4 @@
-# ARGUS · setor SITE · CONSERTOS que não podem voltar (RETRATOS, 26/11, pedido do dono: "só quero me certificar de que os bugs estão corrigidos").
+# ARGUS · setor SITE · CONSERTOS que não podem voltar (26/11, pedido do dono: "só quero me certificar de que os bugs estão corrigidos").
 # Cada bug do site corrigido depois de 19/11 que ainda não tinha prova no Argus ganha uma aqui, pelo FUNCIONAMENTO (não pelo desenho), então
 # vale também para o design novo. Cada prova foi vista reprovando: na versão de antes do conserto (commit do catalogo anotado) ou, quando a
 # falha antiga não se repete no simulador, com o estrago colocado (setor_site/estragos.py). Devolve [(nome, estado, detalhe)] como etapas.py.

@@ -1,6 +1,6 @@
 """O OUVIDO ESCUTA (o circuito, dono 16/12 20:29–21:22: "um que entende o que escutou"): o áudio vira PALAVRAS (Whisper, com a hora de cada
 uma), SONS (wav2vec2 fonético, com a hora de cada um) e a LÍNGUA em que soou. Só escuta: comparar o que ouviu com o que a voz devia dizer é
-da VOZ (cerebro/voz/conferencia/dito.py); julgar como soou é do INTELECTO (cerebro/intelecto/voz). TRACO 30/11 (era a "régua da voz, parte 1").
+da VOZ (cerebro/voz/conferencia/dito.py); julgar como soou é do INTELECTO (cerebro/intelecto/voz). 30/11 (era a "régua da voz, parte 1").
 Os "ouvidos" (Whisper e wav2vec2 fonético) são IA."""
 import json, itertools, contextlib
 import librosa, torch

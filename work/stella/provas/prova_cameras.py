@@ -7,7 +7,7 @@ import casa
 sys.path.insert(0, casa.central())
 import trabalho
 
-olho = casa.OLHOS_DE_TRABALHO[0]
+olho = casa.OLHOS_TODOS[2]   # a cadeira que o Argus deu a este olho no pedido (28/12: os olhos sem nome — a ficha é uma só, "olho")
 arq = os.path.join(tempfile.mkdtemp(), 'x.saida')
 
 
@@ -24,7 +24,7 @@ class Log:
 
 
 e = {'log': Log}
-chamada = linha({'type': 'tool_use', 'id': 't1', 'name': 'Agent', 'input': {'subagent_type': olho.lower(), 'description': 'desenhando'}})
+chamada = linha({'type': 'tool_use', 'id': 't1', 'name': 'Agent', 'input': {'subagent_type': casa.OLHO.lower(), 'description': 'desenhando', 'prompt': 'Você é o %s. Desenhe a tela.' % olho}})
 certas = []
 
 
@@ -37,4 +37,8 @@ poe(chamada[20:]); confere('o olho chamado aparece', trabalho._olhos_do_argus(e)
 poe(linha({'type': 'text', 'text': 'x' * 5000}) * 700)   # uns 3,5 MB de trabalho dele
 confere('continua aparecendo depois de megas', trabalho._olhos_do_argus(e) == {olho: 'desenhando'})
 poe(linha({'type': 'tool_result', 'tool_use_id': 't1'})); confere('some quando responde', trabalho._olhos_do_argus(e) == {})
+poe(linha({'type': 'tool_use', 'id': 't2', 'name': 'Agent', 'input': {'subagent_type': casa.OLHO.lower(), 'description': 'lendo'}}))
+confere('sem cadeira no pedido, a câmera é a 1ª livre', trabalho._olhos_do_argus(e) == {casa.OLHOS_TODOS[0]: 'lendo'})
+poe(linha({'type': 'tool_use', 'id': 't3', 'name': 'Agent', 'input': {'subagent_type': 'Explore', 'description': 'buscando'}}))
+confere('outro ajudante não é olho', trabalho._olhos_do_argus(e) == {casa.OLHOS_TODOS[0]: 'lendo'})
 print('%d de %d' % (sum(certas), len(certas))); sys.exit(0 if all(certas) else 1)

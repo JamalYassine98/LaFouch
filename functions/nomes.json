@@ -1,12 +1,13 @@
 {
  "sala": [
-  "TRACO",
-  "OBRA",
-  "VITRINE",
-  "COFRE",
-  "OFICINA",
-  "RETRATOS",
-  "ARAUTO",
+  "OLHO1",
+  "OLHO2",
+  "OLHO3",
+  "OLHO4",
+  "OLHO5",
+  "OLHO6",
+  "OLHO7",
+  "OLHO8",
   "CLAUDINHO",
   "ARGUS",
   "SEMP",
@@ -16,13 +17,13 @@
   "LAULINET"
  ],
  "olhos": [
-  "TRACO",
-  "OBRA",
-  "VITRINE",
-  "COFRE",
-  "OFICINA",
-  "RETRATOS",
-  "ARAUTO",
-  "ATALHO"
+  "OLHO1",
+  "OLHO2",
+  "OLHO3",
+  "OLHO4",
+  "OLHO5",
+  "OLHO6",
+  "OLHO7",
+  "OLHO8"
  ]
 }

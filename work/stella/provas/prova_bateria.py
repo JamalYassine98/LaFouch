@@ -29,7 +29,7 @@ with open(os.path.join(d, 'p', 'x.jsonl'), 'w') as f:
 caso('lê os passos do .jsonl do Claude Code (o mais novo), ignorando linhas tortas', B.passos(B.conversa(d)) == [1012, 5012])
 with open(os.path.join(d, 'p', 'x.jsonl'), 'a') as f:
     f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': 9000, 'cache_creation_input_tokens': 0},
-        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py comeco TRACO "x"'}}]}}) + '\n')
+        'content': [{'type': 'tool_use', 'input': {'command': 'python3 tools/status.py comeco CLAUDINHO "x"'}}]}}) + '\n')
 caso('o se ligar termina no 1º status.py comeco', B.leitura(B.conversa(d)) == ([1012, 5012, 9000], 2))
 with open(os.path.join(d, 'p', 'x.jsonl'), 'a') as f:
     for c in (9100, 9200): f.write(json.dumps({'message': {'usage': {'input_tokens': 0, 'cache_read_input_tokens': c, 'cache_creation_input_tokens': 0}}}) + '\n')

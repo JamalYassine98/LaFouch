@@ -1,7 +1,7 @@
 # ONDE O ROBÔ TRABALHA — o MOLDE DA STELLA (dono 06/12 11:28: "isso é a Stella, não o Argus"; caderno, princípio 6: "PC potenciador,
 # nuvem reserva"). A CONVERSA de um robô é atendida no PC quando o PC dele está presente; com o PC fora, a NUVEM liga a máquina stella-mesa
 # com o nome do robô e o mesmo atendimento roda de lá (no_escritorio); o PC voltou → a ponte dele atende de novo.
-#   · presença ao vivo: presenca/<robô>/pc = {on, desde} (B2 da COFRE; o PC grava com "ao desconectar")
+#   · presença ao vivo: presenca/<robô>/pc = {on, desde} (B2 do Argus; o PC grava com "ao desconectar")
 #   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
 #   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; o escritório soma o que a máquina gastou ao terminar
 # O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) é do PC: ele acorda POR LÓGICA pela escuta ao vivo (presenca.mjs), que

@@ -1,7 +1,7 @@
 """CONFERIR O QUE FOI DITO — a VOZ confere a própria fala (o circuito, dono 16/12 20:29: o ouvido que mede a voz "devia ser parte da propia
 voz"; 21:22 "Concordo": escutar no Ouvido · conferir o que foi dito na Voz · julgar como soou no Intelecto). Palavra por palavra: as
 palavras certas, os sons de cada palavra e a sílaba forte. Quem ESCUTA é o Ouvido (cerebro/ouvido/sons.py: Whisper + wav2vec2 — são IA);
-aqui o veredito é regra fixa. Era a "régua da voz, parte 1" (TRACO 30/11, em sons.py) + as notas e as marcas que moravam no Intelecto
+aqui o veredito é regra fixa. Era a "régua da voz, parte 1" (30/11, em sons.py) + as notas e as marcas que moravam no Intelecto
 (confere.py). A sílaba forte: fortes.py, nesta pasta.
 Uso:  python dito.py audio.wav "fonemas esperados (com ˈ na sílaba forte)" [pt|es]
 Mostra, para cada palavra: sons esperados × ouvidos, nota, e se a sílaba mais forte caiu onde devia."""

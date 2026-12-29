@@ -59,32 +59,25 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # A DIVISÃO, ESCRITA UMA VEZ (dono 11/12 13:26: "não da para reaproveitar essa mesma divisão?"; 13:34: "tomar cuidado com os nomes para não
 # gerar duplicadas do que já existe"). É a mesma coisa com quatro nomes no código — `robo` (nas lições), `oficio` (nas fichas e nos
 # planos), `area` (no estudo) e o escritório (a tela) —; os NOMES dos campos guardados não mudam, mas a LISTA do que vale é esta, e só esta.
-# OS 8 OLHOS COM O NOME QUE SE VÊ, NUM LUGAR SÓ DA CASA (dono 15/12 02:25 "Gostei de todos"; 03:51 "assim fica tudo em um unico lugar") —
-# a mesma lista, na mesma ordem, da sala do app (SA_NOMES, src/89a-sala-argus.js): o nome de dentro (as regras da nuvem, os ramos, o
-# status) e o que se vê. O 7º é o olho que conversa com o dono (o Arauto): por ele o Argus responde enquanto os outros trabalham (trabalho._reparte, 26/12).
-OLHOS_NOMES = (('TRACO', 'Traço'), ('OBRA', 'Obra'), ('VITRINE', 'Vitrine'), ('COFRE', 'Cofre'), ('OFICINA', 'Oficina'), ('RETRATOS', 'Retratos'),
-               ('ARAUTO', 'Arauto'), ('ATALHO', 'Atalho'))
+# OS 8 OLHOS, NUM LUGAR SÓ DA CASA — SEM NOME E SEM OFÍCIO (dono 28/12 23:22–23:32: tirar os nomes de todos os olhos e dar a flexibilidade de até
+# oito; o que se vê é só "Argus"): oito olhos IGUAIS, ferramentas do Argus — o que está livre pega o trabalho, e cada um trabalha no CÔMODO dele
+# dentro do app do dono, com o ponteiro dele (cerebro/maos/aparelho.py). O nome de dentro (OLHO1…OLHO8) só diz QUAL câmera é qual (as regras da
+# nuvem, a sala do app: SA_NOMES, src/89a-sala-argus.js — a mesma lista, na mesma ordem). De 15 a 28/12 cada olho tinha nome e função: work/obsoletos.
 # A LISTA EXISTE UMA VEZ (16/12; dono 15/12: "cada coisa existe uma vez só"): quem precisa dos olhos lê DAQUI — as regras da nuvem e a
 # lista da porta da sala são GERADAS por tools/regras-teste.py (functions/nomes.json; a trava: --conferir, que a prova da nuvem roda).
-OLHOS_TODOS = tuple(i for i, _ in OLHOS_NOMES)   # os 8 de dentro, na ordem do escritório (as câmeras)
-FORA_DA_MESA = ('ATALHO',)   # só lê e responde curto: nunca senta à mesa
-SEM_OFICIO = ('ARAUTO',)   # o olho que conversa com o dono: tem cadeira e câmera, e não recebe trabalho
-OLHOS = tuple(o for o in OLHOS_TODOS if o not in SEM_OFICIO + FORA_DA_MESA)   # os olhos do Argus (as sessões que vão à mesa); IDEIAS saiu (dono 11/12 18:07: "ideias e esboço fica apenas esboço")
-OLHOS_DE_TRABALHO = OLHOS + FORA_DA_MESA   # quem recebe trabalho do Argus: os da mesa e o que só lê
+OLHO = 'OLHO'   # a ficha única (.claude/agents/olho.md): o Argus chama "olho", até 8 ao mesmo tempo, e dá a cada um a cadeira dele
+OLHOS_TODOS = tuple('%s%d' % (OLHO, i) for i in range(1, 9))   # os 8, na ordem do escritório (as câmeras)
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata; t = str(t or '')
     return t if t.isascii() else ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn')   # sem acento nenhum: já é ele (25/12: a memória lê milhões de palavras, quase todas assim)
-def nome_do_olho(papel):
-    """o nome QUE SE VÊ de um olho (TRACO → Traço): o que o dono lê e ouve; o de dentro fica para o código (ramos, status, regras)."""
-    return dict(OLHOS_NOMES).get(olho(papel), str(papel))
-SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: "tecnicamente traço é o Argus, você não é ele"; o desenho de 12/12: a
+SESSAO = 'CLAUDINHO'   # A SESSÃO DO CLAUDE DE FORA (dono 15/12 03:58: a sessão de fora não é um olho do Argus; o desenho de 12/12: a
 # mesa = o Argus + os 8 olhos sem chave + UMA sessão, a única com crachá): entra na mesa com a chave dela e senta na cadeira DELA — o nome
-# é do dono ("Claudinho"). Não é olho: não entra em OLHOS, não recebe trabalho do Argus nem roda no PC.
-SALA = tuple(o for o in OLHOS_TODOS if o not in FORA_DA_MESA) + (SESSAO,) + tuple(r.upper() for r in ROBOS)   # quem a porta da mesa aceita: os olhos, a sessão de fora e os seis robôs
+# é do dono ("Claudinho"). Não é olho: não entra em OLHOS_TODOS, não recebe trabalho do Argus nem roda no PC.
+SALA = OLHOS_TODOS + (SESSAO,) + tuple(r.upper() for r in ROBOS)   # quem a porta da sala aceita: os olhos (cada um com o cômodo dele), a sessão de fora e os seis robôs
 def olho(nome):
-    """o nome de um olho como foi dito ou escrito ("Traço", "traco", "TRAÇO") → o papel dele (TRACO). UM lugar só: sem acento e em
-    maiúsculas — o nome de dentro É o que se vê (16/12: saíram os nomes antigos e os apelidos; dono 15/12 23:54)."""
+    """um nome como foi dito ou escrito ("Claudinho", "claudinho", "ARGUS") → o de dentro (CLAUDINHO, ARGUS). UM lugar só: sem acento e em
+    maiúsculas."""
     return sem_acento(nome).strip().upper()
 def fuso(z=None):
     """O FUSO DO DONO (dono 12/12 10:09: "teria que considerar o próprio fuso horário do local onde estou, então se algum dia eu viajo, ele
@@ -129,10 +122,10 @@ def donos(quem):
     """os ofícios cujo saber VALE para quem responde: o dele (ou os de uma MESA inteira — vários nomes — quando a frase ainda não tem dono e é o
     assunto que vai dizer quem responde) e o de todos. Um lugar só: a memória (aprende._de_quem) e a bibliotecária (bibliotecaria.notas)."""
     return ((quem,) if isinstance(quem, str) else tuple(quem)) + (TODOS,)
-def oficios(olhos=False):
+def oficios():
     """de quem pode ser um saber, um estudo ou um plano: os seis robôs, a STELLA (20/12: ela conversa, pelo circuito dela — tem as fichas e
-    as respostas dela), 'todos' e, com olhos=True, também os olhos do Argus (em minúsculas)."""
-    return ROBOS + (STELLA,) + (tuple(o.lower() for o in OLHOS) if olhos else ()) + (TODOS,)
+    as respostas dela) e 'todos'. Os olhos do Argus não têm ofício (28/12): o saber deles é o do Argus."""
+    return ROBOS + (STELLA,) + (TODOS,)
 
 def ref(r=None):
     """o código que esta cópia RODA, para o git: o PC atualiza as peças com "checkout origin/main -- <peças>" e a HEAD dele fica parada
@@ -162,8 +155,8 @@ def maos(*m): return _l('cerebro', 'maos', *m)   # AS MÃOS (o corpo: de todos o
 def base(*m): return _l('base', *m)
 def robos(): return list(ROBOS)
 def o_a(q):
-    """o nome de quem trabalha como se diz numa frase: "o Argus", "a Stella", "o olho Traço" — num lugar só."""
-    q = str(q or '').lower(); return ('o ' if q in ('argus', 'semp', 'titan') else 'a ') + q.capitalize() if q in ROBOS + (STELLA,) else 'o olho ' + nome_do_olho(q.upper())
+    """o nome de quem trabalha como se diz numa frase: "o Argus", "a Stella"; um olho não tem nome: "um olho do Argus" — num lugar só."""
+    q = str(q or '').lower(); return ('o ' if q in ('argus', 'semp', 'titan') else 'a ') + q.capitalize() if q in ROBOS + (STELLA,) else 'um olho do Argus'
 def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
@@ -177,7 +170,7 @@ def personalidade(nome, falar=False):
     """A FICHA DE PERSONALIDADE do robô (identidade/PERSONALIDADE-<NOME>.md — aprovada pelo dono), UMA para tudo o que ele diz: o motor,
     a memória e a fala sem motor (a ficha única, 0b, dono 14/12 14:00). Volta o JEITO: até os "Exemplos de fala" (o modelo pequeno
     repetia os exemplos como fato, 06/12 20:36), sem a voz, e as frases compridas entre aspas trocadas por "(um exemplo do jeito de falar)"
-    (OFICINA 08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha.
+    (08/12: ele as copiava como resposta). '' = o robô ainda não tem ficha.
     falar=True (dono 19/12: "a memória tem as palavras, a ficha fica com as regras dos robôs"): só a parte "## Para falar" — quem ele é, o
     que faz, a personalidade —, a que a bibliotecária leva ao Intelecto em toda fala (bibliotecaria.quem_responde); os freios do motor ficam de
     fora. '' = a ficha do robô ainda não tem essa parte (a montagem segue como antes). A DA STELLA para falar tem as palavras do dono, que são pessoais: mora só na caixa do PC (26/12);
@@ -253,7 +246,7 @@ def pc_cerebro(*m):   # O CÉREBRO NO PC (dono 14/12 02:21–02:26): o que a Ste
     # aqui cada treino que melhorou; só a última versão vale. Na nuvem, por enquanto, não há (dono: "depois vemos onde a gente coloca na nuvem").
     return _pc('cerebro', *m)
 PC_MODELOS = 'D:\\huggingface'   # os modelos abertos já baixados no PC (o HF_HOME de todos; hoje a voz o lê em cerebro/voz/porta.py)
-ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a OFICINA 08/12, sem admin: msiexec /a)
+ESPEAK_WIN = r'D:\Dev\eSpeak NG\eSpeak NG'   # o eSpeak NG do PC (o oficial do GitHub, 1.52.0; a 08/12, sem admin: msiexec /a)
 def pc_espeak():   # as variáveis que o phonemizer lê no python das vozes (o ouvido de sons wav2vec2-espeak): a biblioteca e os dados
     return {'PHONEMIZER_ESPEAK_LIBRARY': ESPEAK_WIN + r'\libespeak-ng.dll', 'PHONEMIZER_ESPEAK_DATA_PATH': ESPEAK_WIN + r'\espeak-ng-data'}
 def pc_robo(nome, *m):

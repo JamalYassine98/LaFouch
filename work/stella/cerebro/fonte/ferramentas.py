@@ -84,7 +84,7 @@ def _tela(busca, robo):
 
 
 # Onde mora o que um botão faz, na ordem: a REGRA da família (o conhecimento B4 "os botões", gerado das regras do dono) → o estudo dos
-# botões por tela → como o código funciona. (OFICINA 08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
+# botões por tela → como o código funciona. (08/12, consulta-botao: "o + redondo ao lado do título" não era achado — a busca exigia a
 # frase INTEIRA dentro de uma linha e não olhava a regra da família; agora conta as PALAVRAS, e a regra vem primeiro.)
 BOTAO_DOCS = (('work/stella/memoria/conhecimentos/03-botoes.md', 3), ('docs/APP-BOTOES.md', 2), ('docs/APP-COMO-FUNCIONA.md', 2))
 _VAZIAS = {'que', 'serve', 'para', 'botao', 'botão', 'faz', 'esse', 'este', 'esta', 'essa', 'tela', 'argus', 'senhor', 'qual', 'como', 'uma', 'com'}
@@ -110,11 +110,11 @@ def _botao(busca, robo):
 def _confere_tela(busca, robo, quem=None):   # quem: as mãos de quem pediu (a mesa) — a conferência é sempre no aparelho do Retratos; sem o parâmetro, a consulta quebrava (16/12 21:00: TypeError)
     """CONFERIR UMA TELA DE VERDADE (dono 14/12: "conferir a tela de Ajustes" — ele respondia de memória, sem olhar): o app de HOJE (o
     pacote publicado do Teste, o mesmo que o celular do dono recebe) comparado com o RETRATO APROVADO pelo comparador do selo
-    (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DO RETRATOS (maos/aparelho.confere, o corpo único
+    (motor/compara.py: peça por peça, posição, tamanho, cor, letra, ícone) — NO APARELHO DE UM OLHO (maos/aparelho.confere, o corpo único
     dos olhos, 15/12): a câmera dele mostra a conferência ao vivo e o olho fica parado no defeito. Só o escuro. Só olha. Uns 20 s."""
     if not retratos(busca): return ''
     sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-    return aparelho.pede('RETRATOS', {'faz': 'confere', 'tela': busca})
+    return aparelho.pede(casa.OLHOS_TODOS[0], {'faz': 'confere', 'tela': busca})   # a conferência roda no navegador do PC, uma por vez: a 1ª câmera (28/12: os olhos sem nome)
 
 
 # AS MÃOS SÃO FERRAMENTA (dono 15/12 02:56: "o sistema precisa entender se dá para usar uma ferramenta sem chamar a sessão, e faz um simples

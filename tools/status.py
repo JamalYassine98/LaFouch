@@ -12,7 +12,7 @@ Comandos:
   status.py comeco CLAUDINHO "assunto" arq1 arq2 anota o que vai mexer
   status.py fim   CLAUDINHO "resumo"             anota em 'últimas' e monta o STATUS.md
   status.py fila  CLAUDINHO <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
-  status.py pede-pc <OLHO> "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho com esse olho (aprovado 08/12)
+  status.py pede-pc ARGUS "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho, repartindo entre os olhos dele (aprovado 08/12; os olhos sem nome: 28/12)
   status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
   status.py para-pc <id>                         para o pedido no PC
   status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)

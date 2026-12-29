@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # ARGUS · AO VIVO da Sala (Sala do Argus parte 2, dono 03/12 15:36): a rodada que o Argus faz aparece no LaFouch Teste.
 # Quem LÊ é o app de teste (src/89b-sala-argus-vivo.js, montável work/esbocos/sala-argus-2). Este arquivo é quem ESCREVE,
-# num lugar só, com o formato da COFRE (recado 03/12 15:10, ramo nuvem/argus-vivo):
+# num lugar só, com o formato do Argus (recado 03/12 15:10, ramo nuvem/argus-vivo):
 #   Firestore stellaArgus/{app|site|cam} — um documento por frente, sempre substituído, no máximo 1 vez a cada 2 s
 #   Storage   stellaArgus/{que}/0-agora.jpg e 0-aprovado.jpg (as fotos do aviso; a foto de cada olho saiu em 16/12: a câmera é só a tela viva)
 # Só o crachá do Argus escreve (stellaPasse: o login do Google do PC prova quem é, sem chave no projeto — regra 22); só o dono lê.
@@ -261,7 +261,7 @@ def vive():
         if str(e)[:80] != _VIVE.get('erro'): _VIVE['erro'] = str(e)[:80]; print('câmera da conferência: %s' % str(e)[:160], flush=True)
 
 
-def olha(pg, D, olho='RETRATOS'):
+def olha(pg, D, olho=casa.OLHOS_TODOS[0]):
     """O OLHO APONTA O ERRO (dono 14/12 10:34 "só falta o ponteiro dele"; 15/12 01:34: "o olho mostrando onde está o erro", aprovado 01/12:
     "o olho fica parado na tela do defeito"): o olho aprovado (o ponteiro dos olhos, 08/12 — src/nucleo/teste-ao-vivo.js, __tvOlho.confere)
     LÊ a tela, passa por cada diferença piscando e FICA na primeira (a aba continua aberta como a tela do olho). Sempre — com ou sem
@@ -276,7 +276,7 @@ def olha(pg, D, olho='RETRATOS'):
 
 
 @contextlib.contextmanager
-def camera(retrato, olho='RETRATOS', T=None, que='app', log=print):
+def camera(retrato, olho=casa.OLHOS_TODOS[0], T=None, que='app', log=print):
     """A conferência de UMA tela (o retrato) fora da rodada, ao vivo no escritório: o olho aparece conferindo aquela tela e o vídeo do
     aparelho dele (T, o Transmissor dele) segue cada aba que a conferência abre. Devolve fim(diferenças) — o resultado vira o aviso, como na
     rodada. Desligado (ARGUS_AOVIVO=0) ou sem a nuvem: a conferência segue igual, só não aparece."""
@@ -300,6 +300,6 @@ def camera(retrato, olho='RETRATOS', T=None, que='app', log=print):
 
 
 def _n_do_olho(olho):
-    """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: TRACO, OBRA, VITRINE, COFRE, OFICINA, RETRATOS, ARAUTO, ATALHO) — 1 a 8"""
+    """a câmera do olho na sala do app (SA_NOMES, src/89a-sala-argus.js: OLHO1 a OLHO8, a mesma lista da casa) — 1 a 8"""
     L = casa.OLHOS_TODOS
     return L.index(olho) + 1 if olho in L else 1

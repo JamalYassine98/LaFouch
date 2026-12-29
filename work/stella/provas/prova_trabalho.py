@@ -15,7 +15,7 @@ subprocess.run(['git', 'init', '-q', '--bare', '-b', 'main', ORIGEM]); subproces
 for k, v in (('user.name', 'prova'), ('user.email', 'p@p')): g(RAIZ, 'config', k, v)
 open(os.path.join(RAIZ, 'LEIA.md'), 'w').write('projeto\n'); g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'base'); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
 BASE = g(RAIZ, 'rev-parse', 'HEAD').stdout.strip()
-def pede(pid, papel='TRACO', tarefa='conta quantas telas tem o mapa', **extra):
+def pede(pid, papel='ARGUS', tarefa='conta quantas telas tem o mapa', **extra):
     os.makedirs(os.path.join(RAIZ, T.PASTA), exist_ok=True)
     json.dump(dict({'id': pid, 'papel': papel, 'tarefa': tarefa, 'commit': BASE, 'quem': papel}, **extra), open(os.path.join(RAIZ, T.PASTA, pid + '.json'), 'w'))
     g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'pede ' + pid); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
@@ -69,7 +69,7 @@ E = json.load(open(ESPIA))
 caso('o modelo veio do peso (contar = haiku: o simples não gasta o Opus)', E['args'][E['args'].index('--model') + 1] == 'haiku', E['args'])
 caso('as chaves da API NÃO foram ao claude (usa o login do plano, nunca os créditos)', not E['chave'] and not E['reserva'], E)
 caso('o status.py dentro do olho roda sem git (LF_GIT=0: nunca escreve no main)', E['lf_git'] == '0')
-caso('o olho lê a memória viva da SUA sessão (FENIX-<PAPEL>.md): é a mesma sessão, só o lugar muda', 'FENIX-TRACO.md' in E['texto'] and 'memória viva' in E['texto'])
+caso('nenhum pedido vai direto a um olho: a instrução diz a ficha única, os oito iguais (28/12)', '.claude/agents/olho.md' in E['texto'] and 'para o olho' not in E['texto'])
 caso('o Argus trabalhou na pasta dele (uma só: é por ela que a conversa continua — 13/12, parte 2)', E['cwd'].endswith(os.path.join('sessoes', 'argus')), E['cwd'])
 _P, _N = E['args'][E['args'].index('--allowedTools') + 1], E['args'][E['args'].index('--disallowedTools') + 1]
 caso('o olho–PC É a sessão: publica no TESTE (push sem forçar, o robô publicar-app) — dono 08/12 noite', 'Bash(git push:*)' in _P and 'publicar-app.yml/dispatches' in _P and 'Edit' in _P)
@@ -80,7 +80,7 @@ caso('as REGRAS do TESTE pelo comando exato (dono 14/12 09:52): só regras, só 
 caso('as FUNÇÕES do TESTE pelo comando exato (dono 16/12 01:24): só functions, só teste, só main — e é o único outro comando do robô da nuvem',
      ('Bash(%s)' % T.PUBLICA_FUNCOES_TESTE) in _P and T.PUBLICA_FUNCOES_TESTE.endswith('-f inputs[o_que]=functions -f inputs[onde]=teste -f inputs[ramo]=main')
      and _P.count('publicar-nuvem.yml/dispatches') == 2 and 'onde]=loja' not in _P and 'o_que]=tudo' not in _P)
-caso('a COFRE ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
+caso('o Argus ajusta a ponte do TESTE pelo robô configurar-teste (dono 08/12 noite)', 'configurar-teste.yml/dispatches' in _P)
 caso('nada do oficial em PODE (nem o robô dele nem o firebase)', not any(x in _P.replace('Bash(%s)' % T.PUBLICA_REGRAS_TESTE, '').replace('Bash(%s)' % T.PUBLICA_FUNCOES_TESTE, '').replace('Bash(%s)' % T.APK_TESTE, '') for x in ('promover-app', 'publicar-nuvem.yml/dispatches', 'firebase', 'gcloud', 'build-apk')))
 caso('os Pythons da casa sem pedir (14/12 07:39): o do plantão e os comandos de ler/organizar (cd, mkdir, cp, wc)', ('Bash(%s:*)' % sys.executable) in _P and all(('Bash(%s:*)' % c) in _P for c in ('cd', 'mkdir', 'cp', 'wc')))
 caso('…e apagar continua fora: nem rm nem find (o -delete) na lista; rm -rf em NUNCA', 'Bash(rm' not in _P and 'Bash(find' not in _P and 'Bash(rm -rf:*)' in _N)
@@ -90,27 +90,27 @@ caso('o main NÃO foi tocado pelo olho', 'feito.txt' not in g(RAIZ, 'ls-tree', '
 os.remove(ESPIA); olha(); time.sleep(0.5); olha()
 caso('o mesmo pedido não roda duas vezes', not os.path.exists(ESPIA))
 # 2 · o modelo escrito pela sessão vale; implementar = opus
-pede('app-1208-100100', papel='OBRA', tarefa='implementa o item 141', modelo='sonnet'); espera('app-1208-100100')
-E = json.load(open(ESPIA)); caso('o modelo escrito pela sessão vale (sonnet) para a PARTE do olho (um Argus só, 13/12: o --model é o do Argus; o da parte vai no pedido)', 'MOTOR que a escada escolheu para esta parte: sonnet' in E['texto'], E['texto'][:300])
+pede('app-1208-100100', papel='ARGUS', tarefa='implementa o item 141', modelo='sonnet'); espera('app-1208-100100')
+E = json.load(open(ESPIA)); caso('o modelo escrito pela sessão vale (sonnet): é o do Argus que acorda com o pedido (um Argus só, 13/12: o --model é o dele)', 'sonnet' in ' '.join(map(str, E['args'])), E['args'])
 # 3 · o "para" para na hora
-pede('site-1208-100200', papel='VITRINE', tarefa='DEMORA: implementa a faixa'); olha(); time.sleep(0.5)
+pede('site-1208-100200', papel='ARGUS', tarefa='DEMORA: implementa a faixa'); olha(); time.sleep(0.5)
 caso('começou (rodando no ramo)', 'site-1208-100200' in T._RODANDO)
 os.chdir(RAIZ); d = json.load(open(os.path.join(RAIZ, T.PASTA, 'site-1208-100200.json'))); d['para'] = True
 json.dump(d, open(os.path.join(RAIZ, T.PASTA, 'site-1208-100200.json'), 'w')); g(RAIZ, 'add', '-A'); g(RAIZ, 'commit', '-qm', 'para'); g(RAIZ, 'push', '-q', 'origin', 'HEAD:main')
 f = olha(); r = T.resultado(RAIZ, T.valida(d))
 caso('o dono mandou parar: o olho para e o ramo diz "parado"', ('site-1208-100200', 'parado') in f and r and r['estado'] == 'parado', (f, r))
 # 4 · o órfão: ficou "rodando" de antes de o plantão religar
-pede('retratos-1208-100300', papel='RETRATOS', tarefa='DEMORA: fotografa'); olha(); time.sleep(0.5)
+pede('retratos-1208-100300', papel='ARGUS', tarefa='DEMORA: fotografa'); olha(); time.sleep(0.5)
 e = T._RODANDO.pop('retratos-1208-100300'); e['proc'].kill(); e['log'].close()   # o plantão "religou": ninguém mais o acompanha
 olha(); r = T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'retratos-1208-100300.json')))))
 caso('o órfão: o ramo passa a dizer "erro" e por quê (e não roda de novo)', r and r['estado'] == 'erro' and 'religou' in r.get('motivo', ''), r)
 # 5 · o pedido torto é recusado
-for bruto, n in (({'id': 'x-1', 'papel': 'TRACO', 'tarefa': 't', 'commit': BASE}, 'id curto'), ({'id': 'hacker-1208', 'papel': 'ROOT', 'tarefa': 't', 'commit': BASE}, 'papel'),
-                 ({'id': 'esboco-1208-1', 'papel': 'TRACO', 'tarefa': 't', 'commit': 'main; rm -rf /'}, 'commit'), ({'id': 'esboco-1208-2', 'papel': 'TRACO', 'tarefa': 't', 'commit': BASE, 'modelo': 'gpt'}, 'modelo')):
+for bruto, n in (({'id': 'x-1', 'papel': 'ARGUS', 'tarefa': 't', 'commit': BASE}, 'id curto'), ({'id': 'hacker-1208', 'papel': 'ROOT', 'tarefa': 't', 'commit': BASE}, 'papel'),
+                 ({'id': 'esboco-1208-1', 'papel': 'ARGUS', 'tarefa': 't', 'commit': 'main; rm -rf /'}, 'commit'), ({'id': 'esboco-1208-2', 'papel': 'ARGUS', 'tarefa': 't', 'commit': BASE, 'modelo': 'gpt'}, 'modelo')):
     try: T.valida(bruto); caso('recusa o pedido com %s torto' % n, False)
     except ValueError: caso('recusa o pedido com %s torto' % n, True)
 # 6 · sem o Claude Code instalado: erro honesto no ramo
-pede('ajudante-1208-100400', papel='ATALHO', tarefa='pesquisa')
+pede('ajudante-1208-100400', papel='ARGUS', tarefa='pesquisa')
 p6 = T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, 'ajudante-1208-100400.json'))))
 os.environ.pop('STELLA_CLAUDE', None); _w, _a = T.shutil.which, T.os.access; T.shutil.which = lambda x: None; T.os.access = lambda *x: False; T.olha(RAIZ, None, SES, avisa=lambda t: None); T.shutil.which, T.os.access = _w, _a
 r = T.resultado(RAIZ, p6)
@@ -122,28 +122,28 @@ T.E.PLANO_CHEIO = os.path.join(B, 'plano-cheio.txt')   # os créditos: a regra d
 def roda(pid, papel, tarefa):
     pede(pid, papel=papel, tarefa=tarefa); espera(pid)
     return json.load(open(ESPIA)), T.resultado(RAIZ, T.valida(json.load(open(os.path.join(RAIZ, T.PASTA, pid + '.json')))))
-E, r = roda('app-1208-100500', 'OBRA', 'conta as telas')
+E, r = roda('app-1208-100500', 'ARGUS', 'conta as telas')
 caso('com créditos sobrando, o olho começa pelo LOGIN DO PLANO (a chave não vai ao claude)', not E['chave'] and r and r.get('conta') == 'plano' and r.get('fonte_chave') == 'none', (E['chave'], r and r.get('conta')))
 caso('pelo plano, nada é anotado como gasto dos créditos', C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) == 0)
-E, r = roda('nuvem-1208-100550', 'COFRE', 'LIMITE CONTINUA: conta as regras')
+E, r = roda('nuvem-1208-100550', 'ARGUS', 'LIMITE CONTINUA: conta as regras')
 caso('o plano bateu no limite NO MEIO: o MESMO trabalho segue pelos CRÉDITOS, na mesma pasta (achou o que o plano fez)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r.get('do_plano'), r)
 caso('a continuação sabe que é continuação (o pedido diz para conferir o que já foi feito)', 'CONTINUAÇÃO' in E['texto'])
 caso('o resultado guarda a FONTE DA CHAVE que o próprio Claude Code disse (os créditos)', r and r.get('fonte_chave') == 'ANTHROPIC_API_KEY', r and r.get('fonte_chave'))
 caso('o custo dos créditos é anotado no caderno das cotas (o único)', abs(C.le(cotas.periodo('claude_mes_usd')).get('claude_mes_usd', 0) - 0.01) < 1e-9, C.le(cotas.periodo('claude_mes_usd')))
-E, r = roda('site-1208-100600', 'VITRINE', 'conta as telas')
+E, r = roda('site-1208-100600', 'ARGUS', 'conta as telas')
 caso('com o plano no limite (menos de 1 h): o próximo já começa pelos créditos', E['chave'] and r and r.get('conta') == 'api', (E['chave'], r and r.get('conta')))
 caso('passada 1 h, o plano é tentado de novo', T.conta(time.time() + T.E.PLANO_DESCANSA + 5) == 'plano')
 cotas.sem_credito('mes'); os.remove(T.E.PLANO_CHEIO)   # o bolso do mês fechou (a Anthropic recusou) e o plano também acaba
-E, r = roda('ajudante-1208-100650', 'ATALHO', 'LIMITE: pesquisa')
+E, r = roda('ajudante-1208-100650', 'ARGUS', 'LIMITE: pesquisa')
 caso('plano no limite E os créditos do mês acabados: para com o motivo (nunca gasta sem saldo)', not E['chave'] and r and r['estado'] == 'erro' and 'limite' in r.get('motivo', ''), r)
 os.remove(T.E.PLANO_CHEIO) if os.path.exists(T.E.PLANO_CHEIO) else None; cotas.recarregou('mes')
-E, r = roda('app-1208-100700', 'OBRA', 'conta os botões')
+E, r = roda('app-1208-100700', 'ARGUS', 'conta os botões')
 caso('o olho lê o USO DO PLANO que o Claude Code manda (semana 87%, 5 h 45%) e guarda', r and r.get('plano', {}).get('semana') == 0.87 and T.E.plano().get('cinco_horas') == 0.45 and not T.E.plano_cheio(), (r and r.get('plano'), T.E.plano()))
-E, r = roda('esboco-1208-100800', 'TRACO', 'REJEITA: confere o mapa')
+E, r = roda('esboco-1208-100800', 'ARGUS', 'REJEITA: confere o mapa')
 caso('o plano no limite dito SÓ pelo Claude Code (rate_limit_event "rejected", sem frase): segue pelos créditos', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api' and r['do_plano']['limite'], r)
 caso('fica nos créditos até a HORA que o Claude Code disse que o plano volta (e volta ao plano depois)', T.E.plano_cheio(1797051600 - 60) and not T.E.plano_cheio(1797051600 + 60) and T.conta(1797051600 + 60) == 'plano')
 os.remove(T.E.PLANO_CHEIO)
-E, r = roda('pc-1208-100900', 'OFICINA', 'QUEBRA: fotografa')
+E, r = roda('pc-1208-100900', 'ARGUS', 'QUEBRA: fotografa')
 caso('o plano falhou por OUTRO motivo, sem dizer nada: o mesmo trabalho segue UMA vez pelos créditos (o projeto não estanca)', E['chave'] and r and r['estado'] == 'pronto' and r.get('conta') == 'api', r)
 caso('…e isso não marca o plano como cheio (o próximo tenta o plano)', not T.E.plano_cheio() and T.conta() == 'plano')
 caso('os créditos das sessões seguem a MESMA regra da escada: o caderno das cotas sem saldo = sem créditos', (cotas.sem_credito('mes'), not T.creditos(), cotas.recarregou('mes'))[1])
@@ -174,7 +174,7 @@ caso('duas perguntas à mesma: uma não espera a outra', onde(s2) == 'stella' an
 e1 = diz('ELIA', 'DEMORA: ora comigo', trabalho=None); olha(); caso('a Elia também, no lugar dela; e o que ele diz a ela não se conta a mais ninguém', onde(e1) == 'elia' and T.o_que(T._RODANDO[e1]['p']) == 'a conversa com o senhor')
 R_ = [dict(T.valida(dict(id='argus-1226-99999%d' % n, papel='ARGUS', tarefa='x', commit=BASE)), quem='chat', trabalho=(n > 0)) for n in range(3)]; _nos, T._nos_lugares = T._nos_lugares, lambda: []
 caso('a última vaga é só para ele responder: nenhum trabalho a ocupa', [x[1][0]['lugar'] for x in T._reparte(R_)] == ['argus', 'argus-2', 'argus-3'] and all(l in T._vagas('argus')[:-1] or P == [R_[1]] for l, P in ((x[1][0]['lugar'], x[1]) for x in T._reparte([dict(R_[1], id='argus-1226-88888%d' % n) for n in range(5)])))); T._nos_lugares = _nos
-caso('as câmeras: o olho que conversa é o Arauto', 'ARAUTO' not in T.olhos_agora() and (diz('ARGUS', 'DEMORA: fala', trabalho=False), olha(), T.olhos_agora().get('ARAUTO') or {})[2].get('faz') == 'conversando com o senhor')
+caso('as câmeras: conversar não acende olho nenhum (28/12: os olhos sem nome — só aparece quem o Argus pôs para trabalhar)', not T.olhos_agora() and not (diz('ARGUS', 'DEMORA: fala', trabalho=False), olha(), T.olhos_agora())[2])
 P_, S_ = T.para_tudo(['argus']); caso('"Argus, para": para o que é dele, na hora, e diz o que era; os outros seguem', {x[0] for x in P_} == {'argus'} and ('argus', 'conserta as cameras') in P_ and {x[0] for x in S_} == {'stella', 'elia'} and not any(map(T.rodando, (obra, a2, a3))) and T.rodando(s2) and T.resultado(RAIZ, {'id': obra, 'papel': 'ARGUS'})['estado'] == 'parado', (P_, S_))
 T.para_tudo(); caso('"parem": todos param', not T._nos_lugares(), list(T._RODANDO))
 open(os.path.join(SES, 'stella', 'x.txt'), 'w').write('x'); caso('o arquivo que ela deixou é achado no lugar dela, e nada de fora', (T.no_lugar(s1, 'x.txt') or '').endswith('stella/x.txt') and T.no_lugar(s1, '../argus-sessao.json') is None)

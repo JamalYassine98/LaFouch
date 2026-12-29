@@ -67,7 +67,7 @@ RELATORIOS = """    // TESTE (28/11/2026): relatório de erro — só criar (e s
     }
 """
 
-# Argus AO VIVO na Sala do celular (03/12, parte 2 da Sala; TRACO): a porta do Argus escreve o estado da rodada a cada passo,
+# Argus AO VIVO na Sala do celular (03/12, parte 2 da Sala): a porta do Argus escreve o estado da rodada a cada passo,
 # num documento por frente (app | site | cam), sempre substituído; só o dono lê. Quem escreve: o crachá do Argus (stellaPasse:
 # PC ou nuvem), sem chave no projeto (regra 22). O formato é o S.argusRodada que o app espera.
 ARGUS_VIVO = """    // TESTE (03/12/2026): Argus AO VIVO da Sala — só o crachá do Argus escreve; só o dono lê
@@ -129,7 +129,7 @@ MESA = """    // TESTE (05/12/2026): MESA — o crachá da equipe (login da sala
             && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['rev', 'st'])));       // só dizer "estou aqui"
     }
 """
-SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato da TRACO 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
+SALAS = """    // TESTE (03/12/2026): SALA do teste ao vivo (contrato do Argus 17:43) — o aparelho cria; a sessão entra pela porta salaEntra; acaba quando o dono para (esquecida: 30 dias)
     function aparelho() { return request.auth != null && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
     // a sessão que entrou pela porta: a marca da sala e a GERAÇÃO atual do login daquela sessão (entrar de novo troca o velho); o crachá não tem hora: vale enquanto a sala viver — viva()
     function daSala(c) {
@@ -565,7 +565,7 @@ def oficiais():
     têm de ser os MESMOS da casa — senão para aqui, dizendo onde acertar"""
     import re
     real = open(os.path.join(RAIZ, 'firestore.rules'), encoding='utf-8').read()
-    lista = lambda antes: set(re.findall(r"'([A-Z]+)'", re.search(re.escape(antes) + r"\(\[([^\]]*)\]\)", real).group(1)))
+    lista = lambda antes: set(re.findall(r"'([A-Z0-9]+)'", re.search(re.escape(antes) + r"\(\[([^\]]*)\]\)", real).group(1)))
     if lista('p.dados.chama.hasOnly') != set(SESSOES): raise SystemExit('firestore.rules: a lista de quem o Argus chama à mesa (chama.hasOnly) não é a da casa (casa.SALA)')
     if lista('m.keys().hasOnly') != set(OLHOS8) or any(('olhoOk(m.%s)' % o) not in real for o in OLHOS8):
         raise SystemExit('firestore.rules: o mapa dos olhos (olhosOk) não é o da casa (casa.OLHOS_TODOS)')

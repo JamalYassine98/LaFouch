@@ -140,7 +140,6 @@ def _mesma_resposta(a, b):
 
 
 PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|respondo assim que|\b(avisei|chamei|enviei|mandei)\b|\bfo(i|ram) enviad', re.I)   # a promessa de buscar ou fazer — e o "já avisei/enviei" — sem recado nem chamada: a conversa a cumpre, chamando a sessão dele
-OLHOS = casa.OLHOS   # os olhos que o Argus pode chamar (as sessões): a lista é a da casa, uma só
 
 
 def aprende_():
@@ -254,7 +253,6 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # A PERGUNTA NUNCA SE PERDE NA FICHA (14/12 13:55: o Haiku pelo plano respondeu "Recebi a ficha de personalidade do Argus, mas a
     # mensagem não diz o que o senhor quer que eu faça com ela"): a ficha vem marcada como QUEM VOCÊ É, e a mensagem do dono vai sempre
     # por ÚLTIMO (pensa_), depois de tudo o que se soma ao pedido (o que a frase pede, a foto, as consultas)
-    N = dict(casa.OLHOS_NOMES)   # os olhos pelo nome que se vê (a lista única da casa)
     p = ('QUEM VOCÊ É (a sua ficha — não é o pedido; o pedido é a mensagem do dono, no fim):\n%s\n\nVocê está %s. A tela do SEU aparelho (a que '
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono vem NO FIM, depois destas instruções.\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas. PENSE COMO UMA PESSOA LÓGICA (dono 09/12: "por que você dá regras que impedem o Argus de '
@@ -277,13 +275,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
          'quê, poucas palavras>"}} — ferramentas: ' + ferramentas.lista() + '. O sistema consulta e te pergunta de novo com o que achou. '
          'Não consulte o que já está na tela, na conversa ou na mensagem, nem para gente (a gentileza). A consulta não achou = diga que não sabe '
-         '(nunca chute). AVISAR UM OLHO (um recado do dono: "avisa o ' + N['TRACO'] + ' que…"): ponha {"recado": {"sessao": '
-         '"<o olho>", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei o olho <nome>, senhor.", "certeza": 0.9} — o recado vai na '
+         '(nunca chute). AVISAR O CLAUDINHO (a sessão do Claude de fora; um recado do dono: "avisa o Claudinho que…"): ponha {"recado": {"sessao": '
+         '"CLAUDINHO", "texto": "<o recado, em uma frase>"}, "resposta": "Avisei o Claudinho, senhor.", "certeza": 0.9} — o recado vai na '
          'mesa com o nome dele e o acorda. OS OLHOS SÃO AS SUAS FERRAMENTAS (dono 15/12): se o que falta é coisa que se acha lendo o projeto ou '
-         'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: passe você mesmo a parte ao olho '
-         'certo — ' + N['TRACO'] + ' (esboços, mapa, aprovados) · ' + N['OBRA'] + ' (o código do app) · ' + N['VITRINE'] + ' (o site) · ' + N['COFRE'] + ' (functions, regras) · ' + N['OFICINA'] + ' (o computador, Android) · ' + N['RETRATOS'] +
-         ' (confere as telas) — pondo {"chama": {"sessao": "<o olho>", "tarefa": "<a parte dele, uma frase>"}, "resposta": "Vou passar '
-         'ao olho <nome>, senhor; respondo assim que ele terminar.", "certeza": 0.9}. Nunca para conversa. '
+         'rodando algo (contar no mapa, conferir um esboço, o código de uma tela, a nuvem), NÃO pergunte se pode: passe você mesmo o trabalho à sua '
+         'sessão, que o reparte entre os olhos (oito, iguais, sem nome: o que estiver livre faz — esboços, o código do app, o site, functions e regras, o computador, conferir as telas) — pondo {"chama": {"sessao": "ARGUS", "tarefa": "<o trabalho, uma frase>"}, "resposta": "Vou pôr um olho '
+         'nisso, senhor; respondo assim que ele terminar.", "certeza": 0.9}. Nunca para conversa. '
          'A SUA SESSÃO NO PC É A ÚLTIMA FERRAMENTA (dono 14/12: "se a Stella souber o contexto pela memória, ela deduz quais ferramentas '
          'usar; se não tiver ferramenta, aí vai o Argus no PC"): quando o dono MANDA FAZER algo que nada acima resolve — mudar o app, '
          'consertar, rodar um trabalho no projeto —, ponha {"chama": {"sessao": "ARGUS", "tarefa": "<a ordem, numa frase>"}, "resposta": '
@@ -378,12 +375,12 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # B2 (ligado 09/12, a nota do cérebro 19/19 no PC): VÁRIOS PASSOS num pedido — a lista em ordem, cada gesto na mesma forma do "acao"
     acoes = [({'faz': x['faz']} if x['faz'] in ('vem', 'sai') else x) for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
     if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
-    ch = j.get('chama') if j else None   # o Argus chama o olho certo (pelo PC): só sessão conhecida e uma tarefa curta
+    ch = j.get('chama') if j else None   # o Argus passa o trabalho à sessão dele (pelo PC), que o reparte entre os olhos: uma tarefa curta
     ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
-          and casa.olho(ch['sessao']) in OLHOS + ('ARGUS',) and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
-    rc = j.get('recado') if j else None   # o recado do dono a uma sessão (dono 09/12: "avisa a Esboço que acabou a luz"): sessão conhecida
+          and casa.olho(ch['sessao']) == 'ARGUS' and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
+    rc = j.get('recado') if j else None   # o recado do dono à sessão de fora (dono 09/12: avisar a sessão de que acabou a luz; desde 20/12 só existe o Claudinho)
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
-          and casa.olho(rc['sessao']) in OLHOS and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
+          and casa.olho(rc['sessao']) == casa.SESSAO and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
     feito_ = bool(usou or a or acoes)   # algo rodou de verdade nesta resposta (uma consulta, um gesto)
     if t and not ch and not rc and (mensagem or '').strip() and (PROMETE.search(t) or (not feito_ and intelecto.so_conferencia(t))):
         # prometeu sem chamar ninguém, ou disse "Conferido" sem nada ter rodado (o print do dono 15/12 12:41: "muda a cor do botão" → "Conferido,

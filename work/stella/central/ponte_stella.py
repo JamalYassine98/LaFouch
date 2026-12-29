@@ -1,6 +1,6 @@
 # PONTE DA STELLA (Fila 124, dono 04/12 00:24–00:39; Central fatia 2, 05/12): conta à Central o estado do PC (stellaMaquinas/pc) e
 # atende os pedidos da MÁQUINA (pausar, retomar, religar — o mesmo que o menu do escudinho) e a CONVERSA. Esta ponte, dentro do plantão
-# do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da COFRE 04/12 00:35, sem chave guardada: a prova de
+# do PC, pega os pedidos do robô com o CRACHÁ do PC (stellaPasse onde:pc — contrato da 04/12 00:35, sem chave guardada: a prova de
 # quem é vem do login do dono no gcloud do Windows) e responde no pedido (estado feito|falhou + resposta JSON ≤ casa.PACOTE); a VOZ de cada
 # resposta sai do estúdio (o banco de falas, stellaVozes/{robo}/…mp3). (Até 13/12 o celular também pedia vozes — voz_gera/voz_ensina, o
 # caminho do VOZ.bat com o Qwen e a voz antiga — saiu, dono 13/12 22:15: "pode deletar"; está em work/obsoletos/voz-antiga-13-12.)
@@ -216,7 +216,7 @@ ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Me
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
 
 
-# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura da COFRE): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
+# B2 · PRESENÇA AO VIVO (aprovada 05/12 23:54; estrutura do Argus): o PC fica marcado em presenca/<robô>/pc no Realtime Database do teste
 # (o molde da Stella, lugar.py: por robô, não só o Argus — dono 06/12 11:28); um Node por robô que tem corpo no PC (CORPO)
 # enquanto a ponte vive — quem marca é o presenca.mjs (o SDK de tempo real; o "ao desconectar" fica com o servidor). A ponte liga um só,
 # manda o crachá novo a cada renovação. O estado mora dentro do

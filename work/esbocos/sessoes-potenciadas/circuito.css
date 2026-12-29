@@ -9,3 +9,4 @@ html,body{margin:0;height:100%;overflow:hidden;background:#05080c;color-scheme:d
 .bot{position:fixed;display:flex;gap:8px;right:12px;bottom:12px} .bot button{min-width:44px;height:44px;padding:0 14px;border:1px solid #2a3a4c;border-radius:12px;background:rgba(9,13,18,.9);color:#e9e4da;font-weight:600;font-size:15px;cursor:pointer} .bot button:hover{border-color:#d4a843}
 .aponta .cx{animation:acende .9s ease-in-out 5} @keyframes acende{50%{stroke:#fff;stroke-width:8}} @media (prefers-reduced-motion:reduce){.aponta .cx{animation:none;stroke:#fff;stroke-width:6} .quadro{transition:none!important}}
 #junto{position:fixed;left:12px;bottom:12px;padding:6px 12px;border:1px solid #1f2a37;border-radius:999px;background:rgba(5,8,12,.88);color:#9be7f2;font:600 12px "Segoe UI",Roboto,Arial,sans-serif;pointer-events:none}
+

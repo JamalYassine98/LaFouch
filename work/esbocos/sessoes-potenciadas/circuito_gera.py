@@ -29,14 +29,14 @@ for k, q in QUADROS.items():   # a ficha do robô é o lugar de verdade: mudou, 
         r, m = q['ficha']; agora = hashlib.sha1(open(os.path.join(AQUI, '..', '..', 'stella', 'robos', r, 'identidade', 'PERSONALIDADE-%s.md' % r.upper()), 'rb').read()).hexdigest()[:8]
         assert agora == m, 'a ficha do %s mudou (%s, e o quadro "%s" foi feito com a %s): reveja o quadro em quadros.py' % (r, agora, k, m)
 TODOS = dict(QUADROS, falta=falta()); EXISTE = set(TODOS); LEVA = {p[5] for q in TODOS.values() for p in q['pecas'].values()}
-assert not (EXISTE - LEVA - {'unico', 'falta'}), 'quadro que nenhuma peça abre: %s' % sorted(EXISTE - LEVA - {'unico', 'falta'})
+assert not (EXISTE - LEVA - {'cerebro', 'falta'}), 'quadro que nenhuma peça abre: %s' % sorted(EXISTE - LEVA - {'cerebro', 'falta'})
 D = json.dumps({k: quadro.desenha(k, q, EXISTE) for k, q in TODOS.items()}, ensure_ascii=False).replace('</', '<\\/')
 SETAS = ''.join('<marker id="%s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="%s"/></marker>' % (i, c) for c, i in quadro.SETA.items())
 PAGINA = '''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>O circuito da Stella</title>
 <meta name="claude:search" content="Um mapa escuro, em estilo de placa de circuito, de como um sistema de robôs assistentes funciona: as pessoas, a memória, a escola, quem pensa, o PC, a nuvem e o caminho de uma frase, tudo ligado num desenho só, que se arrasta e se aproxima. Tocar numa peça abre o fluxograma dela por dentro, com o que já funciona e o que falta. Também chamado de diagrama de arquitetura ou mapa do sistema.">
 <style>''' + le('circuito.css') + '''</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#0e1620" stroke-width="1"/></pattern><linearGradient id="chip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232e"/><stop offset="1" stop-color="#0d1218"/></linearGradient>''' + SETAS + '''</defs></svg>
-<div id="barra"><button type="button" id="volta" hidden>‹ O circuito</button><button type="button" id="falta">O que ainda falta ›</button></div>
+<div id="barra"><button type="button" id="volta" hidden>‹ O cérebro</button><button type="button" id="todas">Todas as peças ›</button><button type="button" id="falta">O que ainda falta ›</button></div>
 <div id="mesa"></div>
 <div class="bot"><button type="button" data-f="0">Inteiro</button><button type="button" data-f=".67" aria-label="Afastar">−</button><button type="button" data-f="1.5" aria-label="Aproximar">+</button></div>
 <div id="junto" hidden>● vendo junto</div>
