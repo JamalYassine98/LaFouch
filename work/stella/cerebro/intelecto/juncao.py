@@ -29,9 +29,10 @@ def _de_conferencia(f): return _VOCATIVO.sub('', f).strip(' .!,').lower() in _DE
 def sem_o_dito(fala, antes):
     """UMA FRASE NÃO SE DIZ DUAS VEZES NA MESMA RESPOSTA (28/12 20:59: avisou "Vou usar a calculadora…", a calculadora respondeu, e ela começou a segunda parte pelo mesmo aviso): da fala de agora saem as frases que
     ela já disse antes nesta resposta (antes = as partes já ditas), sem contar o vocativo e a pontuação → o que sobra"""
+    if not antes: return fala   # sem nada dito antes não há o que tirar, e a fala sai como ela a escreveu, com os parágrafos (dono 29/12 05:42: "ela ia fazer o parágrafo certinho e no final juntou tudo" — toda fala passava por aqui e voltava numa linha só)
     n = lambda f: re.sub(r'\W+', ' ', _VOCATIVO.sub('', f).lower()).strip()
     ja = {n(f) for a in antes for f in _frases(a)} - {''}
-    return ' '.join(f for f in _frases(fala) if n(f) not in ja)
+    return '\n\n'.join(p for p in (' '.join(f for f in _frases(par) if n(f) not in ja) for par in re.split(r'\n\s*\n', fala)) if p)   # parágrafo por parágrafo: o que ela separou continua separado
 
 
 def so_conferencia(t):
@@ -64,19 +65,19 @@ def junta(pedacos, ficha=None, dele=''):
     """→ a fala, com o cumprimento da hora (pela_hora; dele = o que o dono disse). pedacos = as respostas de cada pedaço do pedido, na ordem (a memória:
     ficha = {'lingua'}; volta None se os pedaços são de línguas diferentes) ou o TEXTO do motor (ficha None: as frases dele são os pedaços, e nada se recusa)."""
     if ficha is None:
-        P = [f for f in _frases(pedacos) if not _de_conferencia(f)]
+        P = [(f, i) for i, par in enumerate(re.split(r'\n\s*\n', str(pedacos or ''))) for f in _frases(par) if not _de_conferencia(f)]   # OS PARÁGRAFOS DELA FICAM (dono 29/12 02:18 e 05:42: "ela ia fazer o parágrafo certinho e no final juntou tudo"): cada frase leva o parágrafo de onde veio; até aqui tudo voltava numa linha só
         if not P: return pela_hora(pedacos, dele)   # a fala era SÓ a expressão: fica como veio (melhor que mudo)
     else:
-        P = [str(p) for p in pedacos if str(p).strip()]
-        L = {x for x in [ficha.get('lingua')] + [lingua(p) for p in P] if x}
+        P = [(str(p), 0) for p in pedacos if str(p).strip()]
+        L = {x for x in [ficha.get('lingua')] + [lingua(p) for p, _ in P] if x}
         if len(L) > 1: return None
-    out, tratou, saudou = [], False, False
-    for p in P:
+    out, tratou, saudou = {}, False, False
+    for p, par in P:
         t = p.strip(); m = _SAUDA.match(t)
         if m and saudou: t = t[m.end():]
         elif m: saudou = True
         if tratou: t = _VOCATIVO.sub('', t)
         elif _VOCATIVO.search(t): tratou = True
         t = _inteira(t)
-        if t: out.append(t)
-    return pela_hora(' '.join(out), dele)
+        if t: out.setdefault(par, []).append(t)
+    return pela_hora('\n\n'.join(' '.join(v) for v in out.values()), dele)
