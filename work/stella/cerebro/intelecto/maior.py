@@ -402,13 +402,16 @@ def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=
     corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois d%s %s): %s' % (n, 'a' if onde.endswith('cao') else 'o', onde, t) for n, _, t, onde in sorted(_onde(anota, faz), key=lambda x: [*forma['properties']].index(x[0])))
     # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
     # para ouvir (escada.escrevendo: a ponte) fica sabendo quando essa linha FECHA, não quando a ficha inteira volta. Uma vez por leitura.
-    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if mesa and e_ else None; disse = []; t0_ = time.time()
     def ve(t):
         m = not disse and re.search(r'"para"\s*:\s*\[([^\]]*)\]', t)
-        if m: disse.append(1); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
+        if m: disse.append(time.time() - t0_); ouve('para', _falou(mesa, re.findall(r'"([^"]*)"', m.group(1))))
     f, seg, _n, _t = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, corpo, forma, 360 + sum(E // 2 for _, E, *_ in anota if isinstance(E, int)), forcas={'mais_proxima': r'\d'}, ve=ve if ouve else None)
+    # ONDE FICA O TEMPO DA LEITURA (dono 29/12: o nome de quem responde tem de aparecer na hora): quando o nome saiu, e quanto o servidor levou
+    # para LER o pedido e para ESCREVER a ficha (os tempos são dele) — vai na linha de sempre do registro (ultima)
+    med = ' · '.join(x for x in ('o nome saiu aos %.1f s' % disse[0] if disse else '', 'ler o pedido %.1f s (%s pedaços)' % (_t['prompt_ms'] / 1000, _t.get('prompt_n', '?')) if _t.get('prompt_ms') is not None else '', 'escrever a ficha %.1f s (%s pedaços)' % (_t['predicted_ms'] / 1000, _t.get('predicted_n', '?')) if _t.get('predicted_ms') is not None else '') if x)
     f = _fonte().conclui(f, pensada); lembra('ler', frase, f, cands, quem_responde, quem, fio)   # cada leitura guarda o que ele pensou (uma vez: a mesma frase com a mesma mesa não é lida de novo)
-    return f, seg
+    return f, seg, med
 
 
 def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fio=(), mesa=(), faz=(), anota=(), pensada='', *, quem):
@@ -428,7 +431,7 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     u = _nova(frase)   # o que ele disse é desta leitura: o de antes não fica
     if not cands and not faz: u['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): u['ultima'] = 'o maior não está ligado'; return None
-    try: f, seg = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada)
+    try: f, seg, u['medida'] = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada)
     except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     u['leu'] = f
     if mesa: u['para'] = _falou(mesa, f.get('para'))   # a quem a pessoa fala, na ordem da mesa; () = ninguém em especial
@@ -500,7 +503,7 @@ def monta(frase, situacao, respostas, mais=(), quem_responde='', porta=PORTA, fi
 def ultima():
     """o que o intelecto fez com a última frase (o registro da conversa: a prova na mesa mostra se foi ele ou as palavras)"""
     sys.path.insert(0, casa.memoria()); import bibliotecaria; u = _desta()   # o que ela trouxe vai na frente do que ele leu
-    return bibliotecaria.ultima() + (u.get('ultima') or 'não leu') + (' · o que fazer: %s' % u['decidiu'] if u.get('decidiu') else '') + (' · a fala é para: %s' % (', '.join(u['para']) or 'ninguém em especial') if 'para' in u else '') + (' · o assunto: %s (%s)' % (u['assunto'][0], 'continua' if u['assunto'][1] else 'novo') if 'assunto' in u else '') + ''.join(' · %s: %s' % x for x in (u.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
+    return bibliotecaria.ultima() + (u.get('ultima') or 'não leu') + (' [%s]' % u['medida'] if u.get('medida') else '') + (' · o que fazer: %s' % u['decidiu'] if u.get('decidiu') else '') + (' · a fala é para: %s' % (', '.join(u['para']) or 'ninguém em especial') if 'para' in u else '') + (' · o assunto: %s (%s)' % (u['assunto'][0], 'continua' if u['assunto'][1] else 'novo') if 'assunto' in u else '') + ''.join(' · %s: %s' % x for x in (u.get('anotou') or {}).items()) + getattr(_MONTOU, 'diz', '')
 
 
 def para_quem():
