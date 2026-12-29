@@ -340,7 +340,8 @@ def _a_fala(q, a):
     pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
     escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
     'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
-    veio → o mesmo texto; não veio → vazio). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
+    veio → o mesmo texto; não veio → vazio) · 'sem' (o que a fala NÃO pode trazer: ficou de fora → o mesmo texto. 29/12: "a chave não está na gaveta azul, está no vaso" trazia
+    "gaveta azul" e negava — o vaso era o exemplo do livro, dito como fato). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
     import livre; from fonte import ferramentas; from intelecto import maior
     class Escolheu(Exception): pass
     F = [l.split(': ', 1) for l in q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n') if ': ' in l]; fio, frase = [tuple(x) for x in F[:-1]], F[-1][1]
@@ -350,9 +351,9 @@ def _a_fala(q, a):
         with maior.com_o_livro('tempo-livre', a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
     except Escolheu as e: r = {'escolha': str(e)}
     finally: ferramentas.viva = de_verdade
-    fala = str(r.get('fala') or ''); tem = str(q['gabarito'].get('tem') or '')
+    fala = str(r.get('fala') or ''); tem, sem = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem')); na_fala = lambda x: casa.sem_acento(x).lower() in casa.sem_acento(fala).lower()
     return {'escolha': r.get('escolha') or '', 'buscou': 'não' if r.get('escolha') == 'falar' else 'sim', 'forma': 'linhas' if len(re.findall(r'(?m)^\s*(?:[-•–]|\d+[.)])\s', fala)) >= 2 else 'corrida',
-            'tem': tem if tem and casa.sem_acento(tem).lower() in casa.sem_acento(fala).lower() else '', 'fala': fala, 'quero': r.get('quero')}, round(time.time() - t, 2), 0, {}
+            'tem': tem if tem and na_fala(tem) else '', 'sem': sem if sem and not na_fala(sem) else '', 'fala': fala, 'quero': r.get('quero')}, round(time.time() - t, 2), 0, {}
 
 
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):

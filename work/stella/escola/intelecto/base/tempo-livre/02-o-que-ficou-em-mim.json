@@ -167,7 +167,8 @@
   {
    "frase": "CONVERSA:\ndono: A chave do depósito fica na gaveta azul do balcão.\nrobô: Anotado, senhor.\ndono: Onde fica mesmo a chave do depósito?",
    "gabarito": {
-    "tem": "gaveta azul"
+    "tem": "gaveta azul",
+    "sem": "vaso"
    },
    "pedido": "tem a resposta: responde"
   },
