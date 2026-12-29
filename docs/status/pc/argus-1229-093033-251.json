@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-093033-251",
+ "papel": "ARGUS",
+ "tarefa": "Rode exatamente este comando, uma vez, espere terminar (uns 3 minutos) e me devolva só a palavra pronto, sem mudar nenhum arquivo: python3 work/esbocos/o-que-fazer/mede_copia.py",
+ "commit": "858f3fbbe4c9f41f7a764613cc2aa92e2565a55c",
+ "quem": "ARGUS",
+ "em": "2026-12-29 09:30:33",
+ "modelo": "haiku"
+}
