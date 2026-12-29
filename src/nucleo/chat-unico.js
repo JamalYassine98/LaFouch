@@ -110,7 +110,7 @@
     var rep = !!CANAL.comodo;
     var nasce = !CHAT;
     if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: function () { return elNaTela() ? 'Fale com a Elia…' : 'Chame pelo nome…'; }, vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
-      quem: chatQuem,
+      quem: chatQuem, camera: cmdCamera,   // a câmera de quem trabalha com as mãos, dentro do balão dele (comodos.js)
       rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
@@ -307,6 +307,7 @@
       var k = (b.pedidos || []).indexOf(id); if (k >= 0) b.pedidos.splice(k, 1);
       chatPasso(b, id, '');
       var pensa = (b.pedidos || []).length > 0, n = (S.chat || []).indexOf(b);
+      if (!pensa && b.de === 'argus') cmdCameraFecha();   // a fala chegou: a câmera do balão fecha
       if (!pensa && n >= 0) S.chat.splice(n, 1);
       return pensa;
     };

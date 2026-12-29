@@ -168,7 +168,7 @@
         '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
-        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>') : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + esc(m.escrevendo) + '</span> ' + CV_PTS : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' + (o.camera ? o.camera(m) : '')) : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
         (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
     };
     api.desenha = function (lista) {

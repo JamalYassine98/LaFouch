@@ -193,7 +193,24 @@
   function cmdObraP(ses) { var ob = cmdObraDe(ses); return ob && CMD.por[ses] ? { id: ses, nome: olhoNome(ses), tela: ob.nome, obra: ob } : null; }
   // a ORDEM de uma sessão → o cômodo dela (o mesmo TV_FAZ lá dentro; a resposta é a de lá: a tela do cômodo)
   function cmdDe(ses) { return tvSessoes().indexOf(ses) < 0 ? Promise.reject(new Error('a ordem não diz de quem é ({SESSÃO}-nnnn)')) : cmdPronto(ses); }
-  function cmdFaz(o) { return cmdDe(o.sessao).then(function (w) { return w.__lfComodo.faz(o); }).then(function (r) { cmdSegue(); return r; }); }
+  function cmdFaz(o) {
+    return cmdDe(o.sessao).then(function (w) {
+      var c = CMD.por[o.sessao]; if (c && !c.usou) { c.usou = 1; if (typeof chatDesenha === 'function') chatDesenha(); }   // começou a mexer: a câmera abre no balão de quem trabalha (cmdCamera)
+      return w.__lfComodo.faz(o);
+    }).then(function (r) { cmdSegue(); return r; });
+  }
+  // A CÂMERA DENTRO DO BALÃO (aprovada pelo dono 28/12 22:46, o vídeo work/esbocos/camera-no-chat): enquanto o Argus trabalha com as mãos, o
+  // balão dele na conversa mostra a câmera em que ele mexe — o cômodo dele, ao vivo, em miniatura (a mesma vaga das câmeras do escritório).
+  // Abre quando a 1ª ordem de tela do pedido chega (cmdFaz) e fecha quando a fala dele chega (cmdCameraFecha, do chat único). A câmera do
+  // Argus é a 1ª (casa.DO_ARGUS no PC = SA_NOMES[0] aqui).
+  function cmdCamera(m) {
+    var id = SA_NOMES[0][0], c = CMD.por[id];
+    if (!m.pensando || m.de !== 'argus' || !c || !c.usou) return '';
+    var nova = !c.aberta; c.aberta = 1;   // a entrada (a grade, as lâminas) toca uma vez; os redesenhos do balão não a repetem
+    return '<span class="cvCam' + (nova && !REDUCED ? ' abre' : '') + '" aria-label="A câmera do Argus, ao vivo"><span class="cmdVaga" data-cmd="' + id + '"></span></span>' +
+      '<small class="cvCamVivo"><i></i>AO VIVO' + (c.tela ? ' · ' + esc(c.tela) : '') + '</small>';
+  }
+  function cmdCameraFecha() { var c = CMD.por[SA_NOMES[0][0]]; if (c) { c.usou = 0; c.aberta = 0; } }
   // a foto da sessão = a do cômodo dela, tirada lá dentro (cmdRetrata) — a tela do dono não muda
   function cmdFoto(ses) { return cmdDe(ses).then(function (w) { return w.__lfComodo.retrata(); }); }
   // o cômodo que o dono está visitando ('' = nenhum): a foto DO APARELHO só vale aí — ela é do que o senhor vê
@@ -211,9 +228,11 @@
   // vista = escondido. Na visita o dedo do dono entra no cômodo; na câmera o toque passa para o cartão (tocar = a visita).
   function cmdPoe() {
     if (!cmdLiga()) return;
-    var ab = cmdVisita(), algum = false;
+    var ab = cmdVisita(), algum = false, noChat = false;
     Object.keys(CMD.por).forEach(function (s) {
-      var f = CMD.por[s].f, v = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; })[0];
+      // a vaga à vista: a do balão da conversa primeiro (a janela das Conversas fica por cima da tela, e a câmera do escritório atrás dela)
+      var vs = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; }), v = vs.filter(function (x) { return x.closest('.cvCam'); })[0] || vs[0];
+      if (v && v.closest('.cvCam')) noChat = true;
       f.classList.toggle('dentro', s === ab);
       // visitado, o cômodo não pinta a própria conversa (o lugar dela fica): a que se vê e se usa é a da casa, por cima — nunca duas
       try { CMD.por[s].w.document.documentElement.classList.toggle('visitado', s === ab); } catch (e) {}
@@ -222,13 +241,14 @@
       // a câmera: inteiro dentro da vaga, em miniatura. A VISITA: a tela inteira na medida real, presa em cima — o teclado do dono cobre
       // o pé dela (como cobre o do app), não a encolhe (v678: com o teclado aberto ela virava miniatura no meio da tela)
       var r = v.getBoundingClientRect(), W = parseFloat(f.style.width), H = parseFloat(f.style.height), k = s === ab ? 1 : Math.min(r.width / W, r.height / H);
-      var x = s === ab ? 0 : r.left + (r.width - W * k) / 2, y = s === ab ? 0 : r.top + (r.height - H * k) / 2, q = v.closest('.saFila'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
+      var x = s === ab ? 0 : r.left + (r.width - W * k) / 2, y = s === ab ? 0 : r.top + (r.height - H * k) / 2, q = v.closest('.saFila,.tvLista'), Q = q ? q.getBoundingClientRect() : { left: 0, top: 0, right: innerWidth, bottom: innerHeight };
       var L = Math.max(x, Q.left, 0), T = Math.max(y, Q.top, 0), R = Math.min(x + W * k, Q.right, innerWidth), B = Math.min(y + H * k, Q.bottom, innerHeight);
       if (R <= L || B <= T) { f.style.visibility = 'hidden'; return; }
       f.style.visibility = '';
       f.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
       f.style.clipPath = 'inset(' + [T - y, x + W * k - R, y + H * k - B, L - x].map(function (d) { return Math.max(0, d / k).toFixed(1) + 'px'; }).join(' ') + (s === ab ? ')' : ' round ' + (12 / k).toFixed(1) + 'px)');
     });
+    document.documentElement.classList.toggle('camChat', noChat);   // a camada dos cômodos sobe para a frente da janela das Conversas só enquanto a câmera está num balão
     // enquanto há câmera à vista, a camada acompanha a tela a cada quadro (rolar, deslizar a fila, a entrada da tela); sem câmera, para
     if (algum && !CMD.laco) CMD.laco = requestAnimationFrame(function () { CMD.laco = 0; cmdPoe(); });
   }
