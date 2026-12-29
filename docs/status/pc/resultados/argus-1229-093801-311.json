@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-093801-311",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "4dddaf10e58ff936cba7168ea5cb85bf876818f8",
  "ramo": "pc/argus/argus-1229-093801-311",
  "pedido_em": "2026-12-29 09:38:01",
+ "commit": "4dddaf10e58ff936cba7168ea5cb85bf876818f8",
  "comeco": "2026-12-29 09:38:31",
- "onde": "pc",
  "argus": [
   "argus-1229-093801-311"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-093801-311": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: pronto\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_copia.py` uma vez, em primeiro plano; terminou sem erro. Não alterei arquivos e não chamei olhos. Resultado: com a conversa de antes, as 3 respostas vieram com receita de chá (de 196 a 379 letras); sem ela, duas vieram com receita e uma (a terceira) disse que pesquisou na internet e não achou receita, depois de dizer \"vou inventar uma receita agora\" no mesmo texto. O programa não imprime veredito, então essa leitura é minha.",
  "fim": "2026-12-29 09:40:14",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.07601389,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14114,
+  "cache_read_input_tokens": 230033,
+  "output_tokens": 24,
+  "falas": 2
+ },
+ "voltas": 2,
+ "minutos": 1.7
 }
