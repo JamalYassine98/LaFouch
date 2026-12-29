@@ -50,7 +50,10 @@
         if (!pal || !pal.querySelector('.cvV')) {
           var fim = mostra; while (fim < alvo.length && alvo[fim] !== ' ' && alvo[fim] !== '\n') fim++;
           if (!pal) { pal = document.createElement('span'); if (fim - mostra <= 24) pal.className = 'cvPl'; el.appendChild(pal); }   // (a palavra comprida demais pode quebrar: não sai do balão)
-          for (var k = mostra; k < fim; k++) { x = document.createElement('span'); x.className = 'cvV'; x.textContent = alvo[k]; pal.appendChild(x); }
+          for (var k = mostra, n; k < fim; k += n) {   // uma caixinha por posição do texto (a conta da escrita é por posição), e a LETRA inteira na primeira: um emoji são duas posições, e as outras ficam vazias
+            n = cvLetra(alvo, k, fim);
+            for (var j = 0; j < n; j++) { x = document.createElement('span'); x.className = 'cvV'; x.textContent = j ? '' : alvo.slice(k, k + n); pal.appendChild(x); }
+          }
         }
         pal.querySelector('.cvV').className = 'cvLt';
         if (',;'.indexOf(c) >= 0) freio = .7; else if ('.:?!'.indexOf(c) >= 0) freio = .92;
@@ -78,6 +81,16 @@
       alvo: function () { return alvo; }, mostra: function () { return mostra; }
     };
     return w;
+  }
+  // A LETRA QUE COMEÇA NESTA POSIÇÃO, em posições do texto (29/12, dono: "pq os emojis bugam?"): um emoji são duas metades que só valem juntas, e pode trazer atrás o sinal
+  // que lhe dá a cor (o coração vermelho), o tom de pele, ou outra figura ligada a ele. Solta numa caixinha por posição, cada metade aparecia como "?" e o coração ficava branco
+  function cvLetra(t, k, fim) {
+    var par = function (i) { var c = t.charCodeAt(i); return c >= 0xD800 && c <= 0xDBFF && i + 1 < fim ? 2 : 1; }, n = par(k), c, d;
+    while (k + n < fim) {
+      c = t.charCodeAt(k + n); d = t.charCodeAt(k + n + 1);
+      if (c === 0xFE0F) n++; else if (c === 0x200D && k + n + 1 < fim) n += 1 + par(k + n + 1); else if (c === 0xD83C && d >= 0xDFFB && d <= 0xDFFF) n += 2; else break;
+    }
+    return n;
   }
   // A FALA QUE CHEGA PRONTA TAMBÉM É ESCRITA (a inteira, como o "Feito: cheguei…", e o resto da que vinha aos pedaços): p = o balão dela, já
   // desenhado; ja = quantas letras já estavam à vista. A hora entra por último, clareando. Só o desenho muda: a fala já está guardada inteira —
