@@ -288,22 +288,44 @@
     var cenaDe = function (q) { return typeof mesaCena === 'function' && CHAT_ROBOS.indexOf(q) >= 0 ? mesaCena : function () {}; };   // as cenas são dos robôs da mesa (a Stella não tem corpo nela)
     var cena = cenaDe(para);
     cena(para, 'pensando', ['ouvindo']);
-    // ESCREVENDO RAPIDÃO (dono 14/12 13:35: "não faz do jeito que você e outras ias fazem de escrever rapidão"): o pedaço novo chega da
-    // nuvem aos saltos (a cada ~0,5 s); aqui ele é DIGITADO letra a letra até alcançar o que já chegou — só o texto do balão muda (.cvEscr)
-    var alvo = '', mostra = 0, tic = null;
-    var digita = function () {
-      if (mostra >= alvo.length) { clearInterval(tic); tic = null; return; }
-      mostra = Math.min(alvo.length, mostra + Math.max(2, Math.ceil((alvo.length - mostra) / 10))); ele.escrevendo = alvo.slice(0, mostra);
-      var E = document.querySelectorAll('.cvEscr'), el = E[E.length - 1];
-      if (el) { el.textContent = ele.escrevendo; CHAT.segue(); } else chatDesenha();
+    // A ESCRITA DA FALA (aprovada pelo dono 29/12 02:21, esboço work/esbocos/escrita-suave; antes, 14/12: "não faz do jeito que você e outras
+    // ias fazem de escrever rapidão"): o pedaço novo chega da nuvem aos saltos; aqui ele é ESCRITO no tempo de uma fala, num relógio só (o do
+    // desenho da tela) e sem batidas — a velocidade sobe macia, diminui depois da vírgula e do ponto e volta, sem parar; cada letra nasce do
+    // desfoque, subindo (.cvLt); a palavra guarda o lugar antes de aparecer (.cvPl/.cvV: já nasce na linha certa); dois enters = o respiro do
+    // parágrafo (.cvPar). Se o texto atrasar muito (mais de 120 letras), anda mais depressa, sem pular. Só o texto do balão muda (.cvEscr)
+    var alvo = '', mostra = 0, tic = null, pos = 0, vel = 0, freio = 0, ant = 0, pal = null, onde = null;
+    var solta = function (el) {   // a letra seguinte entra no balão
+      var c = alvo[mostra], x;
+      if (c === '\n') { if (alvo[mostra + 1] === '\n' && alvo[mostra - 1] !== '\n') { x = document.createElement('span'); x.className = 'cvPar'; el.appendChild(x); } else if (alvo[mostra - 1] !== '\n') el.appendChild(document.createTextNode(c)); pal = null; }
+      else if (c === ' ') { el.appendChild(document.createTextNode(c)); pal = null; }
+      else {
+        if (!pal || !pal.querySelector('.cvV')) {
+          var fim = mostra; while (fim < alvo.length && alvo[fim] !== ' ' && alvo[fim] !== '\n') fim++;
+          if (!pal) { pal = document.createElement('span'); if (fim - mostra <= 24) pal.className = 'cvPl'; el.appendChild(pal); }   // (a palavra comprida demais pode quebrar: não sai do balão)
+          for (var k = mostra; k < fim; k++) { x = document.createElement('span'); x.className = 'cvV'; x.textContent = alvo[k]; pal.appendChild(x); }
+        }
+        pal.querySelector('.cvV').className = 'cvLt';
+        if (',;'.indexOf(c) >= 0) freio = .7; else if ('.:?!'.indexOf(c) >= 0) freio = .92;
+      }
+      mostra++;
     };
-    var chega = function (es) {   // o que a nuvem diz que ele escreveu até aqui (recomeçou = a escada subiu: digita de novo do começo)
-      if (es.indexOf(alvo.slice(0, mostra)) !== 0) mostra = 0;
-      alvo = es; if (!ele.escrevendo) { ele.escrevendo = es.slice(0, 1); chatDesenha(); }
-      if (!tic) tic = setInterval(digita, 40);
+    var digita = function (t) {
+      var dt = Math.min(.05, (t - (ant || t)) / 1000); ant = t;
+      if (mostra >= alvo.length) { tic = null; vel = 0; return; }   // alcançou o que chegou: espera o pedaço seguinte
+      if (pos < mostra || pos > mostra + 1) pos = mostra;
+      freio *= Math.exp(-dt / .22); vel += (34 * (1 - freio) * (alvo.length - mostra > 120 ? 3 : 1) - vel) * Math.min(1, dt / .12); pos += vel * dt;
+      var E = document.querySelectorAll('.cvEscr'), el = E[E.length - 1];
+      if (!el) { mostra = Math.max(mostra, 1); ele.escrevendo = alvo.slice(0, mostra); chatDesenha(); }   // o balão ainda mostrava os pontinhos: nasce com a 1ª letra
+      else { if (el !== onde) { onde = el; pal = null; } while (mostra < alvo.length && mostra < pos) solta(el); ele.escrevendo = alvo.slice(0, mostra); CHAT.segue(); }
+      tic = requestAnimationFrame(digita);
+    };
+    var chega = function (es) {   // o que a nuvem diz que ele escreveu até aqui (recomeçou = a escada subiu: escreve de novo do começo)
+      if (es.indexOf(alvo.slice(0, mostra)) !== 0) { mostra = 0; if (ele.escrevendo) { delete ele.escrevendo; chatDesenha(); } }
+      alvo = es;
+      if (!tic) { ant = 0; tic = requestAnimationFrame(digita); }
     };
     var sai = function (b) {   // este pedido deixa o balão b (a fala dele chegou, foi juntado, passou a outro) → o balão ainda pensa outra fala? · sem mais nada a esperar ele sai da conversa
-      if (b === ele) { if (tic) { clearInterval(tic); tic = null; } if (alvo) delete ele.escrevendo; }
+      if (b === ele) { if (tic) { cancelAnimationFrame(tic); tic = null; } if (alvo) delete ele.escrevendo; }
       var k = (b.pedidos || []).indexOf(id); if (k >= 0) b.pedidos.splice(k, 1);
       chatPasso(b, id, '');
       var pensa = (b.pedidos || []).length > 0, n = (S.chat || []).indexOf(b);
@@ -392,7 +414,7 @@
       if (chatPasso(ele, id, (f.andamento || {}).stringValue || '')) chatDesenha();   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
       // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app digita o que chegou (chega)
       var es = (f.escrevendo || {}).stringValue || '';
-      if (es && !es.trim()) { if (alvo) { clearInterval(tic); tic = null; alvo = ''; mostra = 0; delete ele.escrevendo; chatDesenha(); } }   // só um espaço: o que ela escrevia não vai sair (a fala subiu à cabeça) — volta a pensar
+      if (es && !es.trim()) { if (alvo) { cancelAnimationFrame(tic); tic = null; alvo = ''; mostra = 0; delete ele.escrevendo; chatDesenha(); } }   // só um espaço: o que ela escrevia não vai sair (a fala subiu à cabeça) — volta a pensar
       else if (es && es !== alvo) chega(es);
     });
   }

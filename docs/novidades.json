@@ -1,7 +1,7 @@
 {
- "nome": "5.92.0",
+ "nome": "5.93.0",
  "notas": [
-  "Na conversa, o balão de quem responde já nasce com o rosto e o nome dele: acabou o balão vazio de antes."
+  "Na conversa, a fala dos robôs é escrita no tempo de uma fala: cada letra nasce suave, uma ponta de luz vai na frente, e os parágrafos ganham um respiro."
  ],
- "build": 809
+ "build": 810
 }

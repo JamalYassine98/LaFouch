@@ -3359,6 +3359,13 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .cvPts i:nth-child(2){animation-delay:.15s}.cvz .cvPts i:nth-child(3){animation-delay:.3s}
 @keyframes cvOnda{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-3px);opacity:1}}
 .cvz .cvTrab{display:flex;align-items:center;gap:8px}
+/* A ESCRITA DA FALA (aprovada 29/12, esboço escrita-suave): a letra nasce do desfoque, subindo; a palavra guarda o lugar; o respiro do parágrafo; a ponta de luz na frente */
+.cvz .cvEscr .cvPl{white-space:nowrap}.cvz .cvEscr .cvV{display:inline-block;opacity:0}
+.cvz .cvEscr .cvLt{display:inline-block;animation:cvLetra .5s cubic-bezier(.16,.8,.24,1) backwards}
+@keyframes cvLetra{from{opacity:0;transform:translateY(6px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.cvz .cvPar{display:block;height:8px}
+.cvz .cvPena{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-fg);box-shadow:0 0 8px 2px color-mix(in srgb,var(--accent-fg) 55%,transparent);margin-left:4px;vertical-align:middle;animation:cvPulsa 1.4s ease-in-out infinite}
+@keyframes cvPulsa{0%,100%{opacity:.55}50%{opacity:1}}
 /* A CÂMERA DENTRO DO BALÃO (aprovada 28/12 22:46; comodos.js cmdCamera): o quadro escuro com a grade, a moldura azul e, dentro, a vaga do cômodo
    de quem trabalha (o app dele ao vivo, em miniatura). Abre com a grade e as lâminas (a vaga cresce do meio); "AO VIVO" embaixo. */
 .cvz .cvCam{display:block;position:relative;height:320px;margin:8px 0 4px;border-radius:14px;border:2px solid #8fdcff;background:#05080c linear-gradient(#8fdcff22 1px,transparent 1px) 0 0/22px 22px;box-shadow:0 0 16px #6fd6ff55;overflow:hidden}
@@ -3412,7 +3419,7 @@ html.camChat #comodos{z-index:9986}   /* na frente da janela das Conversas (9986
 @keyframes cvSai{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-8px)}}
 @keyframes cvPula{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:none}}
 @keyframes cvCresce{from{opacity:.6;transform:translateY(calc(100% - 140px)) scale(.92)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.cvz .tvEnv svg,.cvz .cvNl,.cvz .cvCard.entra,.cvz .cvTx.entra,.cvz .cvTx.sai,.cvz .tvPainel.cresce,.cvz .tvPainel.encolhe,.cvz .tvLista .nasce,.cvz .cvPts i{animation:none}}
+@media (prefers-reduced-motion:reduce){.cvz .tvEnv svg,.cvz .cvNl,.cvz .cvCard.entra,.cvz .cvTx.entra,.cvz .cvTx.sai,.cvz .tvPainel.cresce,.cvz .tvPainel.encolhe,.cvz .tvLista .nasce,.cvz .cvPts i,.cvz .cvEscr .cvLt,.cvz .cvPena{animation:none}}
 .saMon.olho-mesa .saEt i{background:var(--ok)}.saMon.olho-pc .saEt i{background:var(--accent-fg)}
 .saMon.olho-chamado{border-color:var(--line)}.saMon.olho-chamado .saLivre,.saMon.olho-chamado .saEt{opacity:.55}.saMon.olho-chamado .saEt i{background:var(--mute)}   /* chamado, ainda não chegou: só o botão fica aceso */
 .saMon.olho-chamado .saTela,.saMon.olho-pc .saTela{display:grid;place-items:center;align-content:center;gap:16px}.reuChama{min-height:44px}
