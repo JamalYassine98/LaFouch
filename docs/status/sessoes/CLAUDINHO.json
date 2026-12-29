@@ -1,7 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a pesquisa da Stella pelo navegador do PC + a ferramenta recebe o que ela decidiu procurar",
+ "arquivos": [
+  "work/stella/cerebro/fonte/pesquisa.py",
+  "work/stella/cerebro/fonte/ferramentas.py",
+  "work/stella/cerebro/livre.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798539023.7260172,

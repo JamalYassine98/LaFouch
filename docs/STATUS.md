@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a pesquisa da Stella pelo navegador do PC + a ferramenta recebe o que ela decidiu procurar | work/stella/cerebro/fonte/pesquisa.py, work/stella/cerebro/fonte/ferramentas.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
