@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ler por inteiro o caminho de subir e aprender, para a volta da escola usar o mesmo (só leitura e desenho)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798554920.7728405,
+   "r": "caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)"
+  },
   {
    "t": 1798554344.0982106,
    "r": "circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado"
@@ -38,10 +42,6 @@
   {
    "t": 1798546385.6242454,
    "r": "a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa"
-  },
-  {
-   "t": 1798545662.6913872,
-   "r": "CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado"
   }
  ],
  "bateria": {
