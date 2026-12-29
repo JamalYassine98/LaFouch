@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-064245-636",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "8bfaa3067ed3ea7e5f0605e100ec259e53f278c8",
  "ramo": "pc/argus/argus-1229-064245-636",
  "pedido_em": "2026-12-29 06:42:45",
+ "commit": "8bfaa3067ed3ea7e5f0605e100ec259e53f278c8",
  "comeco": "2026-12-29 06:43:01",
- "onde": "pc",
  "argus": [
   "argus-1229-064245-636"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-064245-636": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Rodou até o fim, senhor. Só mediu, sem mudar nada. Com a mesa só com a Stella, ela responde tudo. Quando o Argus entra, ele responde a maioria das frases, e a Stella fica com as que são sobre ela, como \"você repetir as mesmas coisas...\" e \"qual a função dela\". \"Argus, o que você acha disso?\" vai sempre para o Argus.\n\n— TÉCNICO: peguei do main só o arquivo `work/esbocos/o-que-fazer/mede_para.py` (`git checkout origin/main -- …`). Ele já era igual ao local, então não houve mudança. Rodei `python3 work/esbocos/o-que-fazer/mede_para.py`, que terminou com todas as mesas medidas. Não conferi se o arquivo `Claude outputs/junto/mede-para.txt` foi gravado, porque o programa não mostrou isso na saída. Não fiz commit nem publiquei nada.",
  "fim": "2026-12-29 06:44:37",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 11.967460449999999,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 15941,
+  "cache_read_input_tokens": 451736,
+  "output_tokens": 38,
+  "falas": 4
+ },
+ "voltas": 5,
+ "minutos": 1.6
 }
