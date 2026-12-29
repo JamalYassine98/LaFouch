@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a escrita das falas, parte B (a fala que chega inteira também é escrita; a hora por último; o balão macio) — o dono saiu e mandou seguir e testar sozinho",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798527589.2155669,
+   "r": "a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio"
+  },
   {
    "t": 1798526845.6026268,
    "r": "a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)"
@@ -38,10 +42,6 @@
   {
    "t": 1798497023.8198106,
    "r": "o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa"
-  },
-  {
-   "t": 1798487706.6164746,
-   "r": "o livro da Stella ensina que pedir ajuda e subir ao motor, e a opcao leva o nome (871dab631), por ordem do dono; o PC pegou, ponte quente 16:54; o dono testa"
   }
  ],
  "bateria": {
