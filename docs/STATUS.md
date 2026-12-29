@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a escrita suave das falas na conversa (esboço Hoje × Proposta) | — |
 
 ## Fila
 
