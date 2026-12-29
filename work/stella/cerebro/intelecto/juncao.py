@@ -26,6 +26,14 @@ def _inteira(t):
 
 def _frases(t): return [f for f in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if f]
 def _de_conferencia(f): return _VOCATIVO.sub('', f).strip(' .!,').lower() in _DE_CONFERENCIA or f.lower().startswith('encontrei isto')   # "Conferido, senhor." também (15/12: o vocativo a escondia)
+def sem_o_dito(fala, antes):
+    """UMA FRASE NÃO SE DIZ DUAS VEZES NA MESMA RESPOSTA (28/12 20:59: avisou "Vou usar a calculadora…", a calculadora respondeu, e ela começou a segunda parte pelo mesmo aviso): da fala de agora saem as frases que
+    ela já disse antes nesta resposta (antes = as partes já ditas), sem contar o vocativo e a pontuação → o que sobra"""
+    n = lambda f: re.sub(r'\W+', ' ', _VOCATIVO.sub('', f).lower()).strip()
+    ja = {n(f) for a in antes for f in _frases(a)} - {''}
+    return ' '.join(f for f in _frases(fala) if n(f) not in ja)
+
+
 def so_conferencia(t):
     """a fala é SÓ uma expressão de conferência ("Conferido, senhor.")? — sem conferência rodada, quem a disse não fez nada (pede_stella)"""
     F = _frases(t); return bool(F) and all(_de_conferencia(f) for f in F)
