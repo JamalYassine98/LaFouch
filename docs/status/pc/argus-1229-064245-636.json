@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-064245-636",
+ "papel": "ARGUS",
+ "tarefa": "Só rodar, sem mudar nenhum arquivo do projeto: na raiz do projeto, pegue do main SOMENTE o arquivo work/esbocos/o-que-fazer/mede_para.py (git fetch origin main; git show origin/main:work/esbocos/o-que-fazer/mede_para.py > /tmp/mede_para.py não serve: ele precisa estar na pasta dele — use 'git checkout origin/main -- work/esbocos/o-que-fazer/mede_para.py') e rode 'python3 work/esbocos/o-que-fazer/mede_para.py'. Ele só MEDE e guarda a própria saída em Claude outputs/junto/mede-para.txt. Diga só se rodou até o fim. Não faça commit nem publique nada.",
+ "commit": "8bfaa3067ed3ea7e5f0605e100ec259e53f278c8",
+ "quem": "ARGUS",
+ "em": "2026-12-29 06:42:45",
+ "modelo": "haiku"
+}
