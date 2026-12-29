@@ -1,11 +1,11 @@
-# A MEDIDA DOS OLHOS (dono 29/12 08:05–08:09: "o próximo upgrade dela: olhos para ver o navegador, assim ela entende bem" · "quero tentar a opção 1" · "Aprovado" o arquivo dos olhos). Só MEDE, sem tocar no Intelecto da conversa:
-# liga o MESMO modelo dela noutra porta, fora da placa, com o arquivo dos olhos (mmproj) junto; tira uma foto de uma página pelo navegador da pesquisa; mostra a foto e pergunta o que ele vê. Diz: ligou? entendeu? quanto tempo? quanto de placa?
+# A MEDIDA DA VISÃO (até 29/12 11:41 chamada de "os olhos": olhos são os do Argus) (dono 29/12 08:05–08:09: "o próximo upgrade dela: olhos para ver o navegador, assim ela entende bem" · "quero tentar a opção 1" · "Aprovado" o arquivo dos olhos). Só MEDE, sem tocar no Intelecto da conversa:
+# liga o MESMO modelo dela noutra porta, fora da placa, com o arquivo da visão (mmproj) junto; tira uma foto de uma página pelo navegador da pesquisa; mostra a foto e pergunta o que ele vê. Diz: ligou? entendeu? quanto tempo? quanto de placa?
 import sys, os, time, json, base64, subprocess, urllib.request, pathlib
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.central(), casa.kit()]
 from intelecto import maior; from fonte import pesquisa
-PORTA = maior.PORTA + 4; OLHOS = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'
-JUNTO = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto'); os.makedirs(JUNTO, exist_ok=True); SAIDA = os.path.join(JUNTO, 'mede-olhos.txt'); open(SAIDA, 'w', encoding='utf-8').close()
+PORTA = maior.PORTA + 4; VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'
+JUNTO = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto'); os.makedirs(JUNTO, exist_ok=True); SAIDA = os.path.join(JUNTO, 'mede-visao.txt'); open(SAIDA, 'w', encoding='utf-8').close()
 def diz(*a):
     print(*a, flush=True)
     with open(SAIDA, 'a', encoding='utf-8') as f: f.write(' '.join(map(str, a)) + '\n')
@@ -18,18 +18,18 @@ if __name__ == '__main__':
     with sync_playwright() as pw:
         b, pg = pesquisa._abre(pw)
         for nome, u in PAGINAS:
-            try: pg.goto(u, wait_until='domcontentloaded', timeout=20000); pg.wait_for_timeout(2500); arq = os.path.join(JUNTO, 'olhos-%s.png' % nome); pg.screenshot(path=arq); fotos.append((nome, arq)); diz('foto de %s: %d bytes' % (u, os.path.getsize(arq)))
+            try: pg.goto(u, wait_until='domcontentloaded', timeout=20000); pg.wait_for_timeout(2500); arq = os.path.join(JUNTO, 'visao-%s.png' % nome); pg.screenshot(path=arq); fotos.append((nome, arq)); diz('foto de %s: %d bytes' % (u, os.path.getsize(arq)))
             except Exception as e: diz('não fotografei %s: %s' % (u, str(e)[:120]))
         b.close()
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', maior.GERADOR[0], materia='intelecto')
     win = lambda p: subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p
     antes = maior.placa(); reg = open(os.path.join(pasta, 'llama-server-%d.log' % PORTA), 'w', encoding='utf-8'); t0 = time.time()
-    srv = subprocess.Popen([exe, '-m', win(os.path.join(pasta, maior.GERADOR[1])), '--mmproj', win(os.path.join(pasta, OLHOS)), '-ngl', '0', '-c', '8192', '-np', '1', '--host', '127.0.0.1', '--port', str(PORTA), '--no-webui', '--reasoning', 'off'], stdout=reg, stderr=subprocess.STDOUT)
+    srv = subprocess.Popen([exe, '-m', win(os.path.join(pasta, maior.GERADOR[1])), '--mmproj', win(os.path.join(pasta, VISAO)), '-ngl', '0', '-c', '8192', '-np', '1', '--host', '127.0.0.1', '--port', str(PORTA), '--no-webui', '--reasoning', 'off'], stdout=reg, stderr=subprocess.STDOUT)
     try:
         while not maior.vivo(PORTA):
-            if srv.poll() is not None or time.time() - t0 > 240: raise RuntimeError('o Intelecto com os olhos NÃO LIGOU (ver llama-server-%d.log)' % PORTA)
+            if srv.poll() is not None or time.time() - t0 > 240: raise RuntimeError('o Intelecto com a visão NÃO LIGOU (ver llama-server-%d.log)' % PORTA)
             time.sleep(2)
-        diz('LIGOU com os olhos em %.0f s · a placa: %s MiB antes → %s MiB com ele (o modelo fora da placa; só os olhos nela)' % (time.time() - t0, antes, maior.placa()))
+        diz('LIGOU com a visão em %.0f s · a placa: %s MiB antes → %s MiB com ele (o modelo fora da placa; só a visão nela)' % (time.time() - t0, antes, maior.placa()))
         for nome, arq in fotos:
             img = 'data:image/png;base64,' + base64.b64encode(open(arq, 'rb').read()).decode()
             for p in PERGUNTAS:

@@ -11,7 +11,7 @@ CAIXA = 'textarea[name=q], input[name=q]'   # a caixa de busca dos três
 PROVA = re.compile(r'captcha|not a robot|n[aã]o sou um rob[oô]|unusual traffic|tr[aá]fego incomum|verify (that )?you( are|.re) (a )?human|confirme que (voc[eê] )?[eé] humano|/sorry/|challenge|bots tamb[eé]m usam|feita por um ser humano|made by a human', re.I)   # a página que pede a prova de que não é um robô
 DA_CASA = re.compile(r'\b(clientes?|pedidos?|vendas?|senha|chave|(nossa|minha) loja)\b', re.I)   # o que é da casa não vai para a internet
 ESPERA = 12000    # ms que ela espera uma página; a que não vem, ela conta que não veio
-VISTO = 260   # as letras do que ela VIU em cada página (os olhos: intelecto.olha)
+VISTO = 260   # as letras do que ela VIU em cada página (a visão: intelecto.olha)
 ACHADOS, TRECHO, PAGINA, LER = 6, 60, 520, 3   # quantos resultados ela olha · as letras de cada título · as letras que conta de cada página · quantas páginas ela abre e lê (cabe no que uma consulta devolve: ferramentas.TAM)
 # o que apareceu: cada título (h2/h3) que é, ou tem, um link para FORA do site de busca, com o texto do bloco dele
 LE = r"""(mx)=>{const fora=h=>{try{const u=new URL(h);return /^https?:$/.test(u.protocol)&&!/(duckduckgo|bing|google|microsoft|msn)\./.test(u.hostname)}catch(e){return false}};
@@ -100,7 +100,7 @@ def cookies(pg, cam, pediu):
 
 
 def ve(pg, q):
-    """ELA OLHA A PÁGINA (os olhos do Intelecto): a foto do que está na janela → o que aparece nela que serve à pesquisa, ou '' (sem os olhos, segue só com o texto)"""
+    """ELA OLHA A PÁGINA (a visão do Intelecto): a foto do que está na janela → o que aparece nela que serve à pesquisa, ou '' (sem a visão, segue só com o texto)"""
     try: sys.path.insert(0, casa.cerebro()); import intelecto; return intelecto.olha(pg.screenshot(), 'Esta é a foto da página que abri pesquisando "%s". Diga em 2 ou 3 linhas, em português, o que APARECE nela que responde a isso (os produtos e os preços, o prato, os nomes) e se há um aviso cobrindo a página. Só o que está na foto: o que não der para ler, não diga.' % q[:120])[:VISTO]
     except Exception: return ''
 

@@ -7,7 +7,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 import os, re, json, time, glob, base64, functools, contextlib, subprocess, threading, urllib.request, urllib.error
 from .porta import lingua
 
-OLHOS = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'   # OS OLHOS DELE (dono 29/12 08:05: "o próximo upgrade dela: olhos para ver o navegador" · 08:09: "pq não pode ser o mesmo intelecto mas com olhos?"): o arquivo de visão do MESMO modelo, na pasta dele (baixado com o "Aprovado" do dono; medido no PC: descreveu certo a página, +~1 GB de placa) — quem liga o da conversa o leva junto (liga), e quem olha é ele (olha)
+VISAO = 'mmproj-gemma-4-E4B-it-Q8_0.gguf'   # A VISÃO DELE (dono 29/12 11:41: "olhos pro Argus; o que a Stella usa, visão é mais apropriado" · 08:05: "o próximo upgrade dela: olhos para ver o navegador" · 08:09: "pq não pode ser o mesmo intelecto mas com olhos?"): o arquivo de visão do MESMO modelo, na pasta dele (baixado com o "Aprovado" do dono; medido no PC: descreveu certo a página, +~1 GB de placa) — quem liga o da conversa o leva junto (liga), e quem olha é ele (olha)
 GERADOR = ('gemma-4-e4b', 'gemma-4-E4B_q4_0-it.gguf')   # o modelo: a pasta dele na escola do PC (candidatos\) e o arquivo (o oficial da Google, Apache 2.0)
 PORTA = 8137
 # ONDE ELE RODA (dono 17/12 07:20–07:25: "é possível ter o intelecto maior fora da placa, quando ela estuda? Se parar de estudar o intelecto volta
@@ -34,7 +34,7 @@ def camadas(porta=PORTA):
 
 
 def de_outro_jeito(porta=PORTA):
-    """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com os olhos)? Quem o religa é o plantão (maior_de_pe)"""
+    """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com a visão)? Quem o religa é o plantão (maior_de_pe)"""
     c = _comando(porta) or ''; return ' -np ' in c or '--mmproj' in c
 
 
@@ -145,7 +145,7 @@ def carregados(porta=PORTA):
     except Exception: return {}
 
 
-def liga(porta=PORTA, camadas=INTEIRO, escola=None, olhos=False):
+def liga(porta=PORTA, camadas=INTEIRO, escola=None, visao=False):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
     na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
@@ -155,8 +155,8 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None, olhos=False):
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
-    # os olhos (o arquivo de visão) só vão com quem os pede (`olhos`); o da conversa ainda não os leva: falta medir se, com eles, o servidor continua a dar o contexto inteiro às vagas
-    V = ['--mmproj', win(os.path.join(pasta, OLHOS))] if olhos and os.path.isfile(os.path.join(pasta, OLHOS)) else []
+    # a visão (o arquivo dela) só vai com quem a pede (`visao`); o da conversa ainda não os leva: falta medir se, com ela, o servidor continua a dar o contexto inteiro às vagas
+    V = ['--mmproj', win(os.path.join(pasta, VISAO))] if visao and os.path.isfile(os.path.join(pasta, VISAO)) else []
     return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
@@ -336,7 +336,7 @@ SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pesso
 
 
 def olha(foto, pergunta, porta=PORTA, teto=140):
-    """ELE OLHA UMA FOTO (os olhos: OLHOS) e responde à pergunta sobre ela → o texto, numa linha. foto = os bytes de um PNG (a página que a pesquisa abriu: fonte/pesquisa). Sem os olhos ligados o servidor recusa, e quem chama segue só com o texto."""
+    """ELE OLHA UMA FOTO (a visão: VISAO) e responde à pergunta sobre ela → o texto, numa linha. foto = os bytes de um PNG (a página que a pesquisa abriu: fonte/pesquisa). Sem a visão ligada o servidor recusa, e quem chama segue só com o texto."""
     r = _pede(porta, '/v1/chat/completions', {'messages': [{'role': 'user', 'content': [{'type': 'image_url', 'image_url': {'url': 'data:image/png;base64,' + base64.b64encode(foto).decode()}}, {'type': 'text', 'text': pergunta}]}], 'max_tokens': teto, 'temperature': 0}, prazo=120)
     return ' '.join(re.sub(r'\*+', '', r['choices'][0]['message']['content']).split())
 

@@ -550,13 +550,13 @@ def camadas_do_maior(maior, treinando, usado_ha):
 
 def _desliga_maior(maior):
     for w in E._pids_windows('llama-server.exe*--port %d' % maior.PORTA): mata(w, True)
-    MAIOR['proc'] = None; maior.DE_PE['camadas'] = None; MAIOR['olhos'] = None
+    MAIOR['proc'] = None; maior.DE_PE['camadas'] = None; MAIOR['outro_jeito'] = None
 
 
 def _de_outro_jeito(maior):
     """o que está de pé foi ligado de um jeito que a conversa não pode ter (maior.de_outro_jeito)? Perguntado ao Windows uma vez por servidor"""
-    if MAIOR.get('olhos') is None: MAIOR['olhos'] = maior.de_outro_jeito()
-    return MAIOR['olhos']
+    if MAIOR.get('outro_jeito') is None: MAIOR['outro_jeito'] = maior.de_outro_jeito()
+    return MAIOR['outro_jeito']
 
 
 def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também quando o Intelecto cai: maior.liga — casa.acorda_quando_sair)
