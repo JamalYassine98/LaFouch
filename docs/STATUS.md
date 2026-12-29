@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a fala dela guarda as linhas que ela pula (lista, receita) e cabe texto comprido | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/juncao.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 09:13 — CLAUDINHO: a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa
 - 29/12 09:01 — CLAUDINHO: CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado
 - 29/12 08:28 — CLAUDINHO: o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real
 - 29/12 07:50 — CLAUDINHO: pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 06:08 — CLAUDINHO: parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine
 - 29/12 05:14 — CLAUDINHO: quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou
 - 29/12 04:59 — CLAUDINHO: livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou
-- 29/12 04:27 — CLAUDINHO: desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança

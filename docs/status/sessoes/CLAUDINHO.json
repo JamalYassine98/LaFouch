@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a fala dela guarda as linhas que ela pula (lista, receita) e cabe texto comprido",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/cerebro/intelecto/juncao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798546385.6242454,
+   "r": "a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa"
+  },
   {
    "t": 1798545662.6913872,
    "r": "CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado"
@@ -41,10 +42,6 @@
   {
    "t": 1798531166.1338267,
    "r": "livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou"
-  },
-  {
-   "t": 1798529221.1956556,
-   "r": "desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança"
   }
  ],
  "bateria": {
