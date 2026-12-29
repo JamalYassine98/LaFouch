@@ -33,6 +33,13 @@ def camadas(porta=PORTA):
     m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
 
 
+_VE = {}
+def sem_olhos(porta=PORTA):
+    """o que está de pé foi ligado SEM os olhos, e o arquivo deles já está na pasta? (quem religa é o plantão, com ninguém a usá-lo: maior_de_pe)"""
+    if _VE.get(porta) or not os.path.isfile(os.path.join(casa.pc_escola('candidatos', GERADOR[0], materia='intelecto'), OLHOS)): return False
+    _VE[porta] = '--mmproj' in (_comando(porta) or '--mmproj'); return not _VE[porta]   # visto com os olhos uma vez, não se pergunta de novo ao Windows (quem liga daqui em diante já os leva)
+
+
 def usado():
     """há quantos segundos a conversa usou o maior pela última vez"""
     return time.time() - USADO['em']
