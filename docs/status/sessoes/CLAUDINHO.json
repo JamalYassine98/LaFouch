@@ -1,13 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a pesquisa da Stella pelo navegador do PC + a ferramenta recebe o que ela decidiu procurar",
- "arquivos": [
-  "work/stella/cerebro/fonte/pesquisa.py",
-  "work/stella/cerebro/fonte/ferramentas.py",
-  "work/stella/cerebro/livre.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798541446.258903,
+   "r": "pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular"
+  },
   {
    "t": 1798539023.7260172,
    "r": "a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)"
@@ -43,10 +42,6 @@
   {
    "t": 1798526845.6026268,
    "r": "a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)"
-  },
-  {
-   "t": 1798523361.7266207,
-   "r": "quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa"
   }
  ],
  "bateria": {
