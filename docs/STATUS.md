@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | livro da fala: por que voltou cheio depois da limpeza (só leitura do histórico) | — |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 10:40 — CLAUDINHO: histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)
 - 29/12 10:21 — CLAUDINHO: mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella
 - 29/12 09:42 — CLAUDINHO: a lista vai inteira: molde 16 pedaços + colagem por tipo (4dddaf10e); teste na mesa do suco de limão passou; a conversa ainda puxa (1/3 repetiu o erro antigo)
 - 29/12 09:13 — CLAUDINHO: a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 07:10 — CLAUDINHO: a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)
 - 29/12 06:59 — CLAUDINHO: na mesa toda fala leva o nome de quem disse (15a198fff): frases soltas voltaram para a Stella no teste
 - 29/12 06:19 — CLAUDINHO: uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa
-- 29/12 06:08 — CLAUDINHO: parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine

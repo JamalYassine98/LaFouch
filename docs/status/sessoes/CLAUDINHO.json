@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "livro da fala: por que voltou cheio depois da limpeza (só leitura do histórico)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798551620.4347682,
+   "r": "histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)"
+  },
   {
    "t": 1798550462.6896577,
    "r": "mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella"
@@ -38,10 +42,6 @@
   {
    "t": 1798535999.1461964,
    "r": "uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa"
-  },
-  {
-   "t": 1798535338.6847868,
-   "r": "parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine"
   }
  ],
  "bateria": {
