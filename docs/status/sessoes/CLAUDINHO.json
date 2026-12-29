@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798520739.5918777,
+   "r": "a câmera do Argus dentro do balão da conversa (app v808 no Teste; o dono viu abrir)"
+  },
+  {
    "t": 1798519040.3905838,
    "r": "os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798485138.0738292,
    "r": "aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos"
-  },
-  {
-   "t": 1798484814.7480772,
-   "r": "rascunho da aula tirar a raiz + medida antes e depois na segunda cadeira (dc964ec0f, so arquivos de medida em work/esbocos; a Stella nao mudou): a raiz melhorou nos 3 assuntos; os fatos da Farmafit sairam errados"
   }
  ],
  "bateria": {
