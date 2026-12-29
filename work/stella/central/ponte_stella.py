@@ -675,11 +675,15 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             return
         if degrau == 'para': return conta([p.lower() for p in t] or [comeca] * (comeca not in casa.SO_DO_DONO))   # (não chamou ninguém = segue com quem estava falando, e o app fica sabendo JÁ, na 2ª linha da leitura, e não no fim dela: dono 29/12; com a Elia o nome só vale no fim: aprende.pela_mesa) · a leitura: a linha "para" do Intelecto (maior._entende) e, no fim dela, quem responde (vigia.atende) — os nomes da mesa, como a ponte os escreve
         if doc['_junta']['trocada'] or (not t and not esc['t']): return   # juntada numa mensagem nova: para de escrever · nada escrito a tirar
-        if t and time.time() - ult[0] < 0.5: return
         if t and (dito[0] or [comeca])[0] in casa.SO_DO_DONO:   # A DA ELIA, só até onde começa um versículo: o que é da Bíblia passa antes pela trava (biblia.trava)
             t = re.split(r'[“"«:]|\d', t)[0]
             if not t.strip(): return
-        ult[0] = time.time(); esc['t'] = t or ' '; threading.Thread(target=escreve_, daemon=True).start()
+        esc['t'] = t or ' '   # O ÚLTIMO PEDAÇO SEMPRE CHEGA (29/12, o dono: "ela trava a frase ao abrir a câmera" — o aviso "Vou pesquisar…" nasce em menos de meio segundo: só o "V" passava, o resto caía no intervalo, e a ferramenta que demora deixava o balão no "V")
+        falta = 0.5 - (time.time() - ult[0]) if t else 0
+        if falta > 0:
+            if not esc.get('marcado'): esc['marcado'] = 1; threading.Timer(falta, lambda: (esc.pop('marcado', None), ult.__setitem__(0, time.time()), escreve_())).start()
+            return
+        ult[0] = time.time(); threading.Thread(target=escreve_, daemon=True).start()
     # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
     # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
     # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)

@@ -11,7 +11,7 @@ CAIXA = 'textarea[name=q], input[name=q]'   # a caixa de busca dos três
 PROVA = re.compile(r'captcha|not a robot|n[aã]o sou um rob[oô]|unusual traffic|tr[aá]fego incomum|verify (that )?you( are|.re) (a )?human|confirme que (voc[eê] )?[eé] humano|/sorry/|challenge|bots tamb[eé]m usam|feita por um ser humano|made by a human', re.I)   # a página que pede a prova de que não é um robô
 DA_CASA = re.compile(r'\b(clientes?|pedidos?|vendas?|senha|chave|(nossa|minha) loja)\b', re.I)   # o que é da casa não vai para a internet
 ESPERA = 12000    # ms que ela espera uma página; a que não vem, ela conta que não veio
-ACHADOS, TRECHO, PAGINA = 4, 170, 520   # quantos resultados conta · as letras de cada um · as letras da primeira página (cabe no que uma consulta devolve: ferramentas.TAM)
+ACHADOS, TRECHO, PAGINA, LER = 6, 60, 330, 3   # quantos resultados ela olha · as letras de cada título · as letras que conta de cada página · quantas páginas ela abre e lê (cabe no que uma consulta devolve: ferramentas.TAM)
 # o que apareceu: cada título (h2/h3) que é, ou tem, um link para FORA do site de busca, com o texto do bloco dele
 LE = r"""(mx)=>{const fora=h=>{try{const u=new URL(h);return /^https?:$/.test(u.protocol)&&!/(duckduckgo|bing|google|microsoft|msn)\./.test(u.hostname)}catch(e){return false}};
   const vis=e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0}; const out=[],vi=new Set();
@@ -25,7 +25,7 @@ TEXTO = r"""()=>{const r=document.querySelector('article')||document.querySelect
 
 CAMERA = casa.OLHOS_TODOS[-1]   # "ela pega o olho" (dono 28/12): a pesquisa é filmada pela última câmera do Argus (as dele são dadas a partir da primeira) — a mesma apresentação do vídeo (central/video: SinalEscritorio)
 W, H, DPR = 420, 560, 2            # a janela da pesquisa: em pé, para caber no balão da conversa e dar para tocar
-VER, TOQUE = 10, 90                # s que ela espera o senhor abrir a câmera antes de começar · s que espera o toque dele na prova
+VER, TOQUE = 15, 90                # s que ela espera o senhor abrir a câmera antes de começar · s que espera o toque dele na prova
 # O PONTEIRO DELA (o esboço aprovado 28/12): uma bolinha de luz que anda até onde ela vai clicar — só um desenho por cima da página, não toca em nada
 PONTEIRO = """(()=>{const mk=()=>{if(document.getElementById('__stellaP'))return;const d=document.createElement('div');d.id='__stellaP';
   d.style.cssText='position:fixed;left:50%;top:70%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #8fdcff;background:#8fdcff55;box-shadow:0 0 12px #6fd0ff;z-index:2147483647;pointer-events:none;transition:left .45s ease,top .45s ease';
@@ -54,7 +54,12 @@ class Camera:
     def passo(self, texto):
         if self.ouve: self.ouve('passo', 'camera:%s|%s' % (CAMERA, texto) if self.T else texto)
 
-    def olhando(self): return bool(self.T and self.T.filmando)
+    def olhando(self): return bool(self.T and self.T.ligado())   # ele já VÊ o filme (e não só pediu)
+
+    def desce(self, vezes, volta=False):
+        """desce a página devagar, como quem lê (e volta ao alto, se pedido)"""
+        for _ in range(vezes): self.pg.mouse.wheel(0, int(H * .75)); self.espera(900)
+        if volta: self.pg.evaluate('()=>scrollTo({top:0,behavior:"smooth"})'); self.espera(700)
 
     def espera(self, ms, toca=False):
         """espera atendendo a câmera (a apresentação uma vez por segundo; o navegador sempre) · toca = os toques dele na câmera viram cliques na página"""
@@ -115,11 +120,20 @@ def responde(busca, robo=None, abre=_abre):
                 try: A, porque = procura(pg, nome, site, q, cam)
                 except Exception as e: A, porque = [], 'não abriu (%s)' % type(e).__name__
                 if not A: nao.append('%s %s' % (nome, porque)); continue
-                diz = ['PESQUISEI "%s" no %s, pelo navegador do PC. O QUE APARECEU:' % (q, nome)] + ['%d. %s — %s [%s]' % (i, a['t'][:90], a['x'][:TRECHO], _casa(a['u'])) for i, a in enumerate(A, 1)]
-                try:   # e abre a primeira página, para ler o que ela diz de verdade
-                    cam.passo('abrindo a primeira página…'); pg.goto(A[0]['u'], wait_until='domcontentloaded', timeout=ESPERA); cam.espera(1500); t = '' if PROVA.search(pg.url) else pg.evaluate(TEXTO)
-                    if t: diz.append('ABRI A PRIMEIRA (%s) E LI: %s' % (_casa(A[0]['u']), t[:PAGINA]))
-                except Exception: pass
+                cam.passo('olhando o que apareceu no %s…' % nome); cam.desce(2, volta=True)
+                diz = ['PESQUISEI "%s" no %s, pelo navegador do PC. APARECERAM: %s.' % (q, nome, ' · '.join('%s [%s]' % (a['t'][:TRECHO], _casa(a['u'])) for a in A))]; li = 0
+                for a in A:   # E NAVEGA (dono 29/12 07:47: "ela olha uma mísera coisa e fecha… O que custa ela dar um browse?"): abre as páginas, uma a uma, desce lendo e volta — até ler LER delas (a que não tem texto, como um vídeo, não conta)
+                    if li >= LER: break
+                    try:
+                        cam.passo('abrindo %s…' % _casa(a['u'])); L = pg.locator('a[href="%s"]' % a['u'].replace('"', '\\"')).first
+                        try:
+                            if L.count() and L.is_visible(): L.scroll_into_view_if_needed(timeout=3000); cam.aponta(L)   # o ponteiro vai até o resultado que ela escolheu
+                        except Exception: pass
+                        pg.goto(a['u'], wait_until='domcontentloaded', timeout=ESPERA); cam.espera(1200); t = '' if _prova(pg) else pg.evaluate(TEXTO)
+                        if t: li += 1; cam.passo('lendo %s…' % _casa(a['u'])); cam.desce(3); diz.append('LI EM %s: %s' % (_casa(a['u']), t[:PAGINA]))
+                        pg.go_back(wait_until='domcontentloaded', timeout=ESPERA); cam.espera(600)
+                    except Exception: pass
+                if not li: diz.append('Abri as páginas e nenhuma tinha texto para ler (vídeos ou páginas fechadas): só os títulos acima.')
                 return '\n'.join(diz)
         finally: cam.fecha(); b.close()
     return 'NÃO CONSEGUI LER NADA sobre "%s": %s.%s' % (q, '; '.join(nao), ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')

@@ -41,6 +41,7 @@ window.vsResponde = async (oferta, taxa, id) => {
   return JSON.stringify(pc.localDescription);
 };
 window.vsToques = () => { const t = (window._vs && _vs.toques) || []; if (window._vs) _vs.toques = []; return t; };
+window.vsLigados = () => (window._vs ? _vs.pcs.filter(p => p.connectionState === 'connected').length : 0);   // quem JÁ recebe o filme (olhando conta também quem ainda está ligando)
 window.vsOlhando = () => (window._vs ? _vs.pcs.filter(p => ['new', 'connecting', 'connected'].includes(p.connectionState)).length : 0);
 window.vsFechaId = id => { _vs.pcs.filter(p => p._id === id).forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = _vs.pcs.filter(p => p._id !== id); };
 window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = []; } };
@@ -134,6 +135,11 @@ class Transmissor:
         elif m is None: self._medida = (t, self.quadros, self.tx.evaluate('()=>_vs.q'))
         elif t - m[0] >= 10:
             d = self.tx.evaluate('()=>_vs.q'); self.log('vídeo: em %.0f s o Chrome filmou %d quadros (%.1f por segundo) e a transmissora desenhou %d' % (t - m[0], self.quadros - m[1], (self.quadros - m[1]) / (t - m[0]), d - m[2])); self._medida = (t, self.quadros, d)
+
+    def ligado(self):
+        """alguém já está RECEBENDO o filme? (filmando = alguém pediu; a ligação leva uns segundos)"""
+        try: return bool(self.tx.evaluate('()=>vsLigados()'))
+        except Exception: return False
 
     def toques(self):
         """os toques que quem olha deu na câmera desde a última vez → [(x, y)], de 0 a 1 dentro da tela filmada"""
