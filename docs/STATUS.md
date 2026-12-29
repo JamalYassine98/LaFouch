@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | camera no chat: o caminho do filme do PC ao app | — |
 
 ## Fila
 
