@@ -33,9 +33,9 @@ def camadas(porta=PORTA):
     m = re.search(r'-ngl (\d+)', _comando(porta) or ''); return int(m.group(1)) if m else None
 
 
-def com_olhos(porta=PORTA):
-    """o que está de pé nesta porta foi ligado COM os olhos? (o da conversa não pode: liga — quem o religa é o plantão, maior_de_pe)"""
-    return '--mmproj' in (_comando(porta) or '')
+def de_outro_jeito(porta=PORTA):
+    """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com os olhos)? Quem o religa é o plantão (maior_de_pe)"""
+    c = _comando(porta) or ''; return ' -np ' in c or '--mmproj' in c
 
 
 def usado():
@@ -88,7 +88,7 @@ def forca(r, campo, valor):
     return F
 
 
-VAGAS = 4   # as vagas do servidor (liga: -np), onde ele guarda o que já leu
+VAGAS = 4   # as vagas que o servidor abre SOZINHO, onde ele guarda o que já leu. NÃO se pede "-np" no ligar (29/12 08:27–08:50, erro meu das 03:07: pedir as 4 vagas pelo nome faz o servidor REPARTIR o contexto — 6.144 pedaços por vaga em vez dos 24.576 de todas —; o que estava de pé desde antes seguiu bem até ser religado, e aí toda leitura de 6 a 12 mil pedaços voltou "400: exceeds the available context size" e toda fala subiu ao Claude)
 _VAGA = {}   # o livro → a vaga dele (os primeiros livros grandes que chegam, nesta conversa do PC)
 def _vaga(sistema):
     """CADA LIVRO NA SUA VAGA (dono 29/12, a espera pelo nome de quem responde): o servidor guarda numa vaga o que já leu, e só lê o que é novo — mas a conversa tem mais tipos de pedido do que
@@ -155,10 +155,9 @@ def liga(porta=PORTA, camadas=INTEIRO, escola=None, olhos=False):
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
     L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
-    # OS OLHOS NÃO VÃO NO DA CONVERSA (29/12 08:27–08:36, erro meu: com o arquivo de visão o servidor deixa de repartir o contexto entre as vagas — cada vaga ficou com 6.144 pedaços em vez dos 24.576 de todas —, as leituras de 6 a 12 mil pedaços
-    # voltaram "400: exceeds the available context size" e TODA fala subiu ao Claude): só quem pede `olhos` os leva, num servidor à parte
+    # os olhos (o arquivo de visão) só vão com quem os pede (`olhos`); o da conversa ainda não os leva: falta medir se, com eles, o servidor continua a dar o contexto inteiro às vagas
     V = ['--mmproj', win(os.path.join(pasta, OLHOS))] if olhos and os.path.isfile(os.path.join(pasta, OLHOS)) else []
-    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '-np', str(VAGAS), '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
+    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
                             + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
