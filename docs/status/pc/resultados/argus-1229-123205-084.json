@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-123205-084",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "996cedb57eb4228bad15891d0d0937beff56a8b6",
  "ramo": "pc/argus/argus-1229-123205-084",
  "pedido_em": "2026-12-29 12:32:05",
+ "commit": "996cedb57eb4228bad15891d0d0937beff56a8b6",
  "comeco": "2026-12-29 12:32:25",
- "onde": "pc",
  "argus": [
   "argus-1229-123205-084"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-123205-084": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: feito\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes). O `mede_prova_aula.py` já estava na pasta e a árvore estava limpa. Rodei `python3 work/esbocos/o-que-fazer/mede_prova_aula.py` uma vez, em primeiro plano; terminou sem erro. Não alterei arquivos e não chamei olhos. Resultado da escola para a aula \"o que eu quero fazer agora\": passou = não; acertos 18 de 26 (antes eram 20); piorou em 4 casos, incluindo a lista (praia, churrasco, viagem de ônibus) e o fornecedor de estojos, que passou a pesquisar na internet em vez de responder. A aula não passou na prova.",
  "fim": "2026-12-29 12:40:33",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.83191029,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 20550,
+  "cache_read_input_tokens": 574296,
+  "output_tokens": 44,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 8.2
 }
