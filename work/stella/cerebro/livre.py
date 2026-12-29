@@ -494,7 +494,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e not in ('falar', 'pedir ajuda') and fala:   # FALOU E FOI FAZER, OU FOI OLHAR: A FALA FICA, e o que vem depois completa (dono 27/12: "uma não apagar a outra e sim COMPLEMENTAR" · 28/12 20:56: "Vou verificar… · Achei, senhor"). Até aqui a de quem ia CONSULTAR era jogada fora, e ele a via escrever, apagar e escrever de novo; o livro ensina a dizer o que vai fazer, sem adiantar a resposta
             log('o que ela disse antes de "%s": "%s"' % (e, fala))
             if fala not in antes: antes.append(fala)
-        if e == 'falar': from intelecto import juncao; fala = juncao.sem_o_dito(fala, antes); fala = '\n\n'.join(antes + [fala] * bool(fala)); q = dict(q, fala=fala)
+        if e == 'falar': from intelecto import juncao; nova = juncao.sem_o_dito(fala, antes); fala = '\n\n'.join(antes + [nova] * bool(nova)) if nova or fez else ''; q = dict(q, fala=fala)   # depois de consultar só repetiu o aviso (21:04: "Vou pesquisar…", e mais nada): não contou o que achou — é a fala vazia, e sobe
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
         if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
