@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-064826-499": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Rodou até o fim, senhor. Só mediu, sem mudar nada. Nesta rodada, quando o Argus está na mesa, ele responde quase tudo. A Stella fica com as frases que são sobre ela, como \"você repetir as mesmas coisas...\" e, em alguns casos, \"o que você acha do Argus?\". A resposta muda com o jeito de chamar a Stella: \"a Stella\" ou \"robô\" faz uma diferença em algumas frases.\n\n— TÉCNICO: peguei do main só o arquivo `work/esbocos/o-que-fazer/mede_para.py` (`git checkout origin/main -- …`). Ele já era igual ao local, então não houve mudança. Rodei `python3 work/esbocos/o-que-fazer/mede_para.py` até o fim, com as mesas que o programa monta. Não conferi se `Claude outputs/junto/mede-para-2.txt` foi gravado, porque a saída não mostrou isso. Não fiz commit nem publiquei nada.",
+ "fim": "2026-12-29 06:49:53",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
