@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a segunda cadeira: o que deixou de valer na ficha, só olhando | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py |
 
 ## Fila
 
