@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798548179.4821265,
+   "r": "a lista vai inteira: molde 16 pedaços + colagem por tipo (4dddaf10e); teste na mesa do suco de limão passou; a conversa ainda puxa (1/3 repetiu o erro antigo)"
+  },
+  {
    "t": 1798546385.6242454,
    "r": "a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798532070.1592476,
    "r": "quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou"
-  },
-  {
-   "t": 1798531166.1338267,
-   "r": "livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou"
   }
  ],
  "bateria": {
