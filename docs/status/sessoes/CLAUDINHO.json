@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a aula nova da fala (itens em linhas; exemplo do livro não é fato) e a escola provando hoje × novo, só essa linha",
+ "arquivos": [
+  "work/stella/escola/intelecto/folha/2026-12-29a/tempo-livre/o-que-ficou-em-mim.json"
+ ],
  "ultimas": [
   {
    "t": 1798557687.4430475,

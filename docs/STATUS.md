@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a aula nova da fala (itens em linhas; exemplo do livro não é fato) e a escola provando hoje × novo, só essa linha | work/stella/escola/intelecto/folha/2026-12-29a/tempo-livre/o-que-ficou-em-mim.json |
 
 ## Fila
 
