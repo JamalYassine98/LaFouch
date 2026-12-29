@@ -301,7 +301,16 @@ LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   
 SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
 
 
-def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes=''):
+def sabe(tem, pensou, porta=PORTA):
+    """SABER OU IMAGINAR, LIDO E NÃO JULGADO POR ELA (dono 29/12 05:03–05:20: "o intelecto dela interpreta certo; é na hora de fazer que ela erra" · "prefiro uma leitura a mais, com uma resposta bem feita"): o fato daqui que ela deu
+    como sabido ao pensar está escrito no que ela tem (quem ela é, o que ele disse, o que lembrou, aprendeu ou uma ferramenta trouxe)? → o fato que NÃO está, ou ''. 29/12: perguntada do Semp, pensou "eu sei que ele cuida da segurança",
+    apontou "a conversa" como fonte, e era invenção: quem julga a si mesma acredita no que inventou. A aula: 'saber-ou-imaginar'."""
+    livro, forma = aula('saber-ou-imaginar')
+    r = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'O QUE ELA TEM ESCRITO:\n%s\n\nO QUE ELA PENSOU:\n%s' % (tem, pensou), forma, 120)[0]
+    f = ' '.join(str(r.get('fato') or '').split()); return f if r.get('escrito') == 'não' and f.strip(' ."').lower() != 'nada' else ''
+
+
+def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entendi='', aprendi='', vivi='', busca=None, conta=None, quis=None, porta=PORTA, antes='', confere=None):
     """A VONTADE, UMA SÓ, no silêncio e na conversa (dono 22/12 00:11: "Ela é livre"; 26/12: "pq só no tempo livre?"), LIGADA À MEMÓRIA DE IDA E VOLTA (dono 27/12 03:50; o desenho: o circuito, COMO FICARIA). Em dois tempos, no mesmo
     pensamento: 1) com quem ela é (a ficha), o dia (vivi), o que aconteceu e, na conversa, o que entendeu (entendi), ela diz com o que se IMPORTA, o que QUER e por quê, e do que isso a faz LEMBRAR; busca(o que ela quis) vai à memória
     dela (livre._busca: as aulas; o que ela viveu chega pela ficha apontada ao ouvir); 2) já lembrando, diz o que quer agora (pode ter mudado) e ESCOLHE uma das coisas que pode (pode = {o nome: o que é}: só aqui ela vê a lista). Até 27/12 a memória chegava pronta, antes de ela querer, com as
@@ -316,6 +325,9 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if not quis:
         quis = pensa(livro, corpo + '\n\n=== PRIMEIRO, QUERER ===', pede({k: F[k] for k in ('penso', 'gostei', 'importa', 'quero', 'porque', 'lembrar') if not (conversa and k == 'gostei')}), 560, solta=SOLTA)[0]
         quis['lembrou'] = list(busca(quis)) if busca else []
+        if confere: quis['falta'] = confere(quis)   # ENTRE O PENSAR E O ESCOLHER, a leitura diz se o que ela pensou saber está escrito no que ela tem (sabe): antes de qualquer fala ser escrita
+    buscar = bool(quis.get('falta')) and not ja_fiz and len(pode) > 1   # não está escrito, e ela ainda não foi buscar: falar não é escolha agora (a ferramenta que serve, ou subir); depois de buscar, conta o que veio
+    if buscar: pode = {k: v for k, v in pode.items() if k != 'falar'}
     P = {'quero': F['quero']}
     if conversa: P['desenvolve'] = F['desenvolve']   # O QUERER SE DESENVOLVE ANTES DE FALAR (27/12): qual, e como começa. Queria a coisa, e na hora de falar vinha vazio: oferecia, ou copiava a fala de antes. O desenho já era assim: as partes pensadas antes da mão
     if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
@@ -323,7 +335,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
     if conversa: P.update(trama=F['trama'], promete={'type': 'string', 'maxLength': 80})
     corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU PENSEI: %s\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('penso') or 'nada', quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
-        '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items())) + feito
+        '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items())) + ('\n\nISTO EU PENSEI, E NÃO ESTÁ ESCRITO NO QUE EU TENHO: "%s". Então eu não sei: vou buscar (QUANDO EU NÃO SEI).' % quis['falta'] if buscar else '') + feito
     r = pensa(livro, corpo, pede(P), 1100 if conversa else 300, ve=_ao_escrever('Vontade', antes=antes) if conversa else None, solta=SOLTA)[0]
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
     if conversa: r['fala'] = ' '.join(x['digo'].strip() for x in r.get('trama') or [] if x['digo'].strip())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'

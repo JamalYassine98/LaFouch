@@ -491,12 +491,21 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     # O desenho que nasce da vontade dela é do tempo livre, que vem logo depois de responder (vive). No registro de 29/12, das 43 vontades, as 2 que
     # escolheram desenhar só queriam falar: ela dava a resposta inteira, desenhava ~8 s, e respondia de novo — ele via apagar e escrever outra vez
     pediu_desenho = 'desenhar' in (receita, getattr(I, 'decidiu', lambda f: None)(frase))
+    def tem_isso(qs):
+        """SABER OU IMAGINAR (dono 29/12 05:03–05:20), entre o pensar e o escolher: o Intelecto LÊ se o que ela pensou saber está escrito no que ela tem — quem ela é, o que ELE e os outros disseram, o que lembrou, aprendeu ou viveu.
+        As falas DELA não são fonte: a invenção de uma resposta voltava como lembrança na seguinte ("o registro de vendas", quatro vezes) → o fato que não está escrito, ou ''"""
+        tem = 'QUEM EU SOU:\n%s\n\nO QUE FOI DITO A ELA:\n%s\n\nO QUE ELA LEMBROU, APRENDEU OU VIVEU:\n%s' % (ficha, '\n'.join('%s: %s' % x for x in [*fio, ('dono', frase)] if x[0] != 'robô'),
+            '\n'.join(x.split(' e eu respondi: "')[0] for x in [*V.split('\n'), *(qs.get('lembrou') or ())] if x.strip()) or 'nada')
+        try: f = I.sabe(tem, ' '.join(str(qs.get(k) or '') for k in ('penso', 'quero')))
+        except Exception as x: log('saber ou imaginar não leu (segue como ela pensou): %s' % str(x)[:120]); return ''
+        log('saber ou imaginar: %s' % ('ela pensou "%s", e isso não está escrito no que ela tem — vai buscar' % f if f else 'o que ela pensou está no que ela tem, ou não é um fato daqui')); return f
+    prometeu = cumpre_agora = ''   # A PROMESSA VIRA O QUE ELA FAZ (dono 29/12 05:17: "dizer que vai fazer algo sem fazer"): a fala que promete fica como o que ela disse antes de fazer, e nesta mesma resposta ela faz. No caminho antigo a fala que prometia subia (maior._monta); na vontade o campo 'promete' era preenchido e ninguém o lia
     antes = []   # O QUE ELA DISSE ANTES DE FAZER FICA, e o que diz depois completa (dono 27/12 02:57: "uma não apagar a outra e sim COMPLEMENTAR")
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
-        pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and (n != 'desenhar' or pediu_desenho) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'subir ao motor quando eu não sei, ou não alcanço: quem pensa mais fundo me ensina, e faz'})}
+        pode = {**({} if cumpre_agora else {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala'}), **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and (n != 'desenhar' or pediu_desenho) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'subir ao motor quando eu não sei, ou não alcanço: quem pensa mais fundo me ensina, e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
         log('o que ela tinha para escolher: %s · o que a leitura lhe disse: %s' % (', '.join(pode), ' '.join(I.aprendi(frase, pode, (), receita).split())[:300] or 'nada'))   # para se ver por que escolheu (28/12: escolhia pedir ajuda tendo a ferramenta, e o registro não mostrava o que ela via)
-        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
+        try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes) + ('\n- eu disse a ele que ia fazer isto: "%s". Ainda não fiz: faço agora, e só depois conto' % cumpre_agora if cumpre_agora else ''), pode, confere=None if ajuda else tem_isso, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
@@ -505,7 +514,11 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
         log('a vontade dela: %s%s — "%s" (%s)%s · foi lembrar de: "%s" e veio: %s · lembra: %s' % ('pensou: "%s" → ' % q['penso'] if q.get('penso') else '', e, q.get('quero'), q.get('porque'), ' · desenvolveu: "%s"' % q['desenvolve'] if q.get('desenvolve') else '', q.get('lembrar'), ' · '.join(x[:90] for x in q.get('lembrou') or ()) or 'nada', ' · '.join('[%s] %s' % (n, M[int(n) - 1][:160]) if str(n).isdigit() else str(n) for n in q.get('lembro') or ()) or '-'))
-        fala = str(q.get('fala') or '').strip()
+        fala = str(q.get('fala') or '').strip(); cumpre_agora = ''; p_ = ' '.join(str(q.get('promete') or '').split())
+        if q.get('escolha') == 'falar' and fala and p_.strip(' ."').lower() not in ('', 'nada') and not (prometeu or fez or ajuda) and len(pode) > 1:
+            prometeu = cumpre_agora = p_; log('a fala dela prometia "%s" sem nada feito: fica como o que disse antes, e ela faz agora' % p_[:80])
+            if fala not in antes: antes.append(fala)
+            continue
         if e not in ('falar', 'pedir ajuda') and fala:   # FALOU E FOI FAZER, OU FOI OLHAR: A FALA FICA, e o que vem depois completa (dono 27/12: "uma não apagar a outra e sim COMPLEMENTAR" · 28/12 20:56: "Vou verificar… · Achei, senhor"). Até aqui a de quem ia CONSULTAR era jogada fora, e ele a via escrever, apagar e escrever de novo; o livro ensina a dizer o que vai fazer, sem adiantar a resposta
             log('o que ela disse antes de "%s": "%s"' % (e, fala))
             if fala not in antes: antes.append(fala)
