@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | nome: o que a Stella usa para ver é VISÃO; olhos são só os do Argus (troca de uma vez) | work/stella/cerebro/intelecto/maior.py, work/stella/central/plantao.py, work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 11:41 — CLAUDINHO: troca de nome olhos → visão: só li os lugares (maior.py, plantao.py, pesquisa.py, mede_olhos.py); nada trocado ainda
 - 29/12 11:37 — CLAUDINHO: lido como a escola roda uma prova; a prova da fala vai rodar pela fala de verdade (livre.responde) num ramo da matéria em treina.aula; nada implementado
 - 29/12 11:35 — CLAUDINHO: caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)
 - 29/12 11:25 — CLAUDINHO: circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 10:50 — CLAUDINHO: livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono
 - 29/12 10:40 — CLAUDINHO: histórico do livro da fala lido: nunca foi limpo de verdade, cresceu de 7,4 mil para 23 mil letras em 3 dias (só leitura)
 - 29/12 10:21 — CLAUDINHO: mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella
-- 29/12 09:42 — CLAUDINHO: a lista vai inteira: molde 16 pedaços + colagem por tipo (4dddaf10e); teste na mesa do suco de limão passou; a conversa ainda puxa (1/3 repetiu o erro antigo)
