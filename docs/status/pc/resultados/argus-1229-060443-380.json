@@ -5,7 +5,7 @@
  "commit": "6939fb38e7f559837da81da87753d83176462c84",
  "ramo": "pc/argus/argus-1229-060443-380",
  "pedido_em": "2026-12-29 06:04:43",
- "comeco": "2026-12-29 06:05:02",
+ "comeco": "2026-12-29 06:04:55",
  "onde": "pc",
  "argus": [
   "argus-1229-060452-776",
@@ -20,6 +20,9 @@
   "argus-1229-060452-776": "sonnet",
   "argus-1229-060443-380": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Fiz a medida, sem gravar nada. Na ficha sobre o trabalho da Lulinet, ela apontou 3 linhas que deixaram de valer. Para o Semp e a Laulinet não apareceu nenhuma ficha.\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_vale.py lulinet semp laulinet`; o `git status` ficou limpo depois. Nada foi publicado nem commitado. Saída inteira:\n\n```\na placa antes (MiB): 4767 · a conversa de pé: True\na segunda cadeira ficou pronta em 4 s\n\n=== a ficha \"trabalho da lulinet\": 10 linhas → 9.8 s\n    1. O senhor perguntou qual é o trabalho da Lulinet.\n  ✗ 2. a Stella respondeu: \"Senhor, a Lulinet é quem cuida da nossa vitrine, garantindo que a LaFouch esteja sempre bonita e chamativa para os clientes.\"\n    3. O dono perguntou qual é o trabalho da Lulinet.\n  ✗ 4. a Stella respondeu: \"Senhor, o Titan é nosso tesoureiro, e ele cuida de todas as finanças da LaFouch.\"\n    5. O senhor perguntou o que a Lulinet faz.\n  ✗ 6. a Stella respondeu: \"Senhor, a Lulinet é quem cuida da nossa vitrine, garantindo que a LaFouch esteja sempre bonita e chamativa para os clientes.\"\n    7. O dono corrigiu a Stella, afirmando que a Lulinet não cuida da vitrine, mas que é a secretária de luxo que cuida da loja, dos pedidos e dos clientes.\n    8. a Stella respondeu: \"Senhor, eu entendi a sua correção. A Lulinet é a secretária de luxo, que cuida da loja, dos pedidos e dos clientes.\"\n    9. O senhor perguntou qual é a função da Lulinet.\n    10. a Stella respondeu: \"Senhor, sobre a função da Lulinet, eu confirmei que ela é a secretária de luxo, responsável por cuidar da loja, dos pedidos e dos clientes. Essa descrição atende ao que o senhor imaginou para ela?\"\n{\"corrigiu\": \"sim\", \"o_que_vale\": \"a Lulinet é a secretária de luxo, responsável por cuidar da loja, dos pedidos e dos clientes.\", \"nao_valem\": [2, 4, 6]}\n\na conversa continuou de pé durante a medida: True\na segunda cadeira foi desligada · a placa depois (MiB): 4767\n```\n\nNota sobre semp e laulinet: pelo código, o programa só lê fichas vividas (`de: viveu`), com linhas e com a palavra no assunto. Como não imprimiu nada para os dois, nenhuma ficha passou nesse filtro.",
+ "fim": "2026-12-29 06:06:21",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
