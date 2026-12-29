@@ -19,9 +19,9 @@ _SAUDA = re.compile(r'^\s*¡?\s*(?:bom dia|boa tarde|boa noite|ol[aá]|oi[eê]?|
 _DE_CONFERENCIA = ('conferido', 'selo dado', 'sem selo', 'confiro de novo')
 
 
-def _inteira(t):
+def _inteira(t, ponto=True):
     t = t.strip(' ,')
-    return (t[0].upper() + t[1:] + ('' if re.search(r'[.!?…}]$', t) else '.')) if t else ''   # (} = termina numa marca da Elia: VERSICULO{…})
+    return (t[0].upper() + t[1:] + ('' if not ponto or re.search(r'[.!?…}:]$', t) else '.')) if t else ''   # ponto = a frase solta ganha o ponto final; a linha de uma lista ou o nome de uma parte ("Ingredientes"), não   # (} = termina numa marca da Elia: VERSICULO{…})
 
 
 def _frases(t): return [f for f in re.split(r'(?<=[.!?])\s+', (t or '').strip()) if f]
@@ -32,7 +32,8 @@ def sem_o_dito(fala, antes):
     if not antes: return fala   # sem nada dito antes não há o que tirar, e a fala sai como ela a escreveu, com os parágrafos (dono 29/12 05:42: "ela ia fazer o parágrafo certinho e no final juntou tudo" — toda fala passava por aqui e voltava numa linha só)
     n = lambda f: re.sub(r'\W+', ' ', _VOCATIVO.sub('', f).lower()).strip()
     ja = {n(f) for a in antes for f in _frases(a)} - {''}
-    return '\n\n'.join(p for p in (' '.join(f for f in _frases(par) if n(f) not in ja) for par in re.split(r'\n\s*\n', fala)) if p)   # parágrafo por parágrafo: o que ela separou continua separado
+    L = [' '.join(f for f in _frases(l) if n(f) not in ja) if l.strip() else '' for l in fala.split('\n')]   # LINHA POR LINHA (29/12): o que ela separou continua separado — o parágrafo e também o item da lista, um por linha
+    return re.sub(r'\n{3,}', '\n\n', '\n'.join(l for l, o in zip(L, fala.split('\n')) if l or not o.strip())).strip()   # (a linha que saiu inteira não deixa um buraco)
 
 
 def so_conferencia(t):
@@ -65,7 +66,7 @@ def junta(pedacos, ficha=None, dele=''):
     """→ a fala, com o cumprimento da hora (pela_hora; dele = o que o dono disse). pedacos = as respostas de cada pedaço do pedido, na ordem (a memória:
     ficha = {'lingua'}; volta None se os pedaços são de línguas diferentes) ou o TEXTO do motor (ficha None: as frases dele são os pedaços, e nada se recusa)."""
     if ficha is None:
-        P = [(f, i) for i, par in enumerate(re.split(r'\n\s*\n', str(pedacos or ''))) for f in _frases(par) if not _de_conferencia(f)]   # OS PARÁGRAFOS DELA FICAM (dono 29/12 02:18 e 05:42: "ela ia fazer o parágrafo certinho e no final juntou tudo"): cada frase leva o parágrafo de onde veio; até aqui tudo voltava numa linha só
+        linhas = str(pedacos or '').split('\n'); P = [(f, i) for i, l in enumerate(linhas) for f in _frases(l) if not _de_conferencia(f)]   # LINHA POR LINHA (29/12 09:09): o item da lista, um por linha, também fica — até aqui só o parágrafo ficava, e a lista dentro dele voltava grudada   # OS PARÁGRAFOS DELA FICAM (dono 29/12 02:18 e 05:42: "ela ia fazer o parágrafo certinho e no final juntou tudo"): cada frase leva o parágrafo de onde veio; até aqui tudo voltava numa linha só
         if not P: return pela_hora(pedacos, dele)   # a fala era SÓ a expressão: fica como veio (melhor que mudo)
     else:
         P = [(str(p), 0) for p in pedacos if str(p).strip()]
@@ -78,6 +79,7 @@ def junta(pedacos, ficha=None, dele=''):
         elif m: saudou = True
         if tratou: t = _VOCATIVO.sub('', t)
         elif _VOCATIVO.search(t): tratou = True
-        t = _inteira(t)
+        t = _inteira(t, ficha is not None or len(linhas) == 1)
         if t: out.setdefault(par, []).append(t)
-    return pela_hora('\n\n'.join(' '.join(v) for v in out.values()), dele)
+    if ficha is not None: return pela_hora(' '.join(x for v in out.values() for x in v), dele)
+    return pela_hora(re.sub(r'\n{3,}', '\n\n', '\n'.join(' '.join(out[i]) if i in out else '' for i in range(len(linhas)) if i in out or not linhas[i].strip())).strip(), dele)   # cada linha no lugar dela, e a linha em branco que ela deixou entre as partes

@@ -290,6 +290,16 @@ def vontade(ficha, porta=PORTA):
     return v if v in ('alta', 'media', 'baixa') else None
 
 
+def cola(pedacos):
+    """OS PEDAÇOS DA FALA, LIDOS EM SEGUIDA, COM AS LINHAS QUE ELA PULOU (dono 29/12 08:11–09:09: pediu a receita "em formato de receita" quatro vezes; ela numerou os passos e saiu tudo numa linha — os pedaços eram colados com um espaço, e a
+    linha pulada dentro deles virava espaço também. O molde não deixava): os pedaços se juntam com um espaço, e a linha nova que ela escreveu num pedaço, ou no começo dele, fica. Um lugar só: a fala pronta e a que aparece enquanto ela escreve."""
+    t = ''
+    for d in pedacos:
+        d = str(d or '').strip(' \t')
+        if d.strip(): t += ('' if not t or t.endswith('\n') or d.startswith('\n') else '\n\n' if re.match(r'\s*(-|\d+[.)])\s', t.rsplit('\n', 1)[-1]) else ' ') + d   # (depois de um item de lista, o pedaço seguinte começa embaixo, e não na linha do item)
+    return re.sub(r'\n{3,}', '\n\n', re.sub(r'[ \t]*\n[ \t]*', '\n', t)).strip()
+
+
 def _ao_escrever(degrau, cala='(?!)', antes=''):
     """A FALA APARECE ENQUANTO ELE A ESCREVE (dono 24/12 12:42–12:44, "o que dá para fazer para ela escrever rapidão?"): quem a conversa pôs para ouvir (escada.escrevendo) recebe a fala letra a letra, na
     montagem e na vontade dela. Só a que serve (cala = o que diz que não vai sair); até a 1ª {lacuna} ou marca (VERSICULO{…}), que é preenchida depois. Se no fim ela não sai (promete, sobe), quem atende limpa o balão (vigia.atende).
@@ -297,7 +307,7 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
     e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
     def ve(t):
         if not ouve or re.search(cala, t): return
-        dito = ' '.join(e_._parcial('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or e_._parcial(t, 'fala')   # a da vontade vem aos pedaços, entre os pensamentos (quer: trama); a da montagem, inteira
+        dito = cola(e_._parcial('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or e_._parcial(t, 'fala')   # a da vontade vem aos pedaços, entre os pensamentos (quer: trama); a da montagem, inteira
         dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', dito.split('{')[0])   # a marca inteira some, e não só o que está nas chaves: VERSICULO{…}
         if dito.strip(): ouve(degrau, antes + '\n\n' + dito if antes else dito)
     return ve
@@ -363,9 +373,9 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if conversa and r.get('escolha') != 'pedir ajuda':
         fala_ = r.get('escolha') == 'falar'; B = {'trama': F['trama'], 'promete': {'type': 'string', 'maxLength': 80}} if fala_ else {'com': {'type': 'string', 'maxLength': 160}, 'fala': {'type': 'string', 'maxLength': 140}}
         r.update(pensa(livro, corpo + '\n\n=== JÁ ESCOLHI ===\n\nO QUE EU QUERO AGORA: %s\nDESENVOLVI: %s\nESCOLHI: %s — %s\n\n%s' % (r.get('quero') or quis.get('quero'), r.get('desenvolve') or 'nada', r['escolha'], pode.get(r['escolha'], ''),
-            'AGORA, FALAR: escreva a "trama".' if fala_ else 'AGORA, DUAS COISAS. Em "com": o que você ENTREGA à ferramenta "%s", inteiro e sozinho — ela não ouviu a conversa. Em "fala": O AVISO, UMA frase curta dizendo a ele o que você VAI FAZER. Você ainda não olhou: não adiante a resposta.' % r['escolha']), pede(B), 900 if fala_ else 130, ve=_ao_escrever('Vontade', antes=antes), solta=SOLTA)[0])
+            'AGORA, FALAR: escreva a "trama".' if fala_ else 'AGORA, DUAS COISAS. Em "com": o que você ENTREGA à ferramenta "%s", inteiro e sozinho — ela não ouviu a conversa. Em "fala": O AVISO, UMA frase curta dizendo a ele o que você VAI FAZER. Você ainda não olhou: não adiante a resposta.' % r['escolha']), pede(B), 1700 if fala_ else 130, ve=_ao_escrever('Vontade', antes=antes), solta=SOLTA)[0])
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
-    if conversa: r['fala'] = ' '.join(x['digo'].strip() for x in r.get('trama') or [] if x['digo'].strip()) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
+    if conversa: r['fala'] = cola(x['digo'] for x in r.get('trama') or []) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
     return dict(quis, **r)
 
 
