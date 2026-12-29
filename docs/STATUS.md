@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a escola prova de novo o livro curto 'entregar em linhas' (3 vezes cada pergunta); só prova | — |
 
 ## Fila
 
