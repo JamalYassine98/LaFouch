@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-081246-628",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "9d2b45dd740a442b268cb75becadb86e9331e05f",
  "ramo": "pc/argus/argus-1229-081246-628",
  "pedido_em": "2026-12-29 08:12:46",
+ "commit": "9d2b45dd740a442b268cb75becadb86e9331e05f",
  "comeco": "2026-12-29 08:18:05",
- "onde": "pc",
  "argus": [
   "argus-1229-081246-628"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-081246-628": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: LIGOU com os olhos em 6 s · a placa: 5067 MiB antes → 6016 MiB com ele (o modelo fica fora da placa; só os olhos nela). — TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_olhos.py` uma vez, em primeiro plano, e devolvi só a linha LIGOU. Nenhum arquivo foi alterado e nenhum olho foi chamado. Duas das quatro respostas dos olhos vieram com erro de leitura (uma disse que a página de compras mostra 1495 resultados sem preços visíveis; a outra não listou produtos da foto de receitas), o que pode valer como ponto a olhar no próximo passo.",
  "fim": "2026-12-29 08:19:13",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.013215149999999998,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 13780,
+  "cache_read_input_tokens": 172465,
+  "output_tokens": 15,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 1.2
 }
