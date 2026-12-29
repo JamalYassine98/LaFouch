@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | uma pergunta, uma resposta: escolher primeiro; a fala inteira só quando a escolha é falar, e um aviso curto quando é ferramenta | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
