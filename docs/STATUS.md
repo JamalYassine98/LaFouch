@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | olhos sem nome (so Argus), trabalhando pelos comodos | — |
 
 ## Fila
 
