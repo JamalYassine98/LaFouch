@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "os olhos do Argus sem nome, cada um no comodo dele (PC + nuvem de teste + app)",
- "arquivos": [
-  "work/stella/casa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798519040.3905838,
+   "r": "os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao"
+  },
   {
    "t": 1798511483.4273238,
    "r": "inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda"
@@ -40,10 +42,6 @@
   {
    "t": 1798484814.7480772,
    "r": "rascunho da aula tirar a raiz + medida antes e depois na segunda cadeira (dc964ec0f, so arquivos de medida em work/esbocos; a Stella nao mudou): a raiz melhorou nos 3 assuntos; os fatos da Farmafit sairam errados"
-  },
-  {
-   "t": 1798484219.3932533,
-   "r": "medida da segunda cadeira do Intelecto fora da placa (ca7d09a74, so o script de medida; a Stella nao mudou): pronta em 5 s, arrumar 12 a 26 s, ~9 pedacos/s; usou ~750 MiB da placa enquanto ligada; a qualidade da raiz ainda nao serve"
   }
  ],
  "bateria": {

@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | os olhos do Argus sem nome, cada um no comodo dele (PC + nuvem de teste + app) | work/stella/casa.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 01:37 — CLAUDINHO: os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao
 - 28/12 23:31 — CLAUDINHO: inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda
 - 28/12 23:10 — CLAUDINHO: pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados
 - 28/12 20:51 — CLAUDINHO: a ferramenta aprovada entra na lista da Stella e ela a usa sozinha (be64d2d86); a internet entra para buscar; falta a instrucao do Claude dela e o cartao
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 16:19 — CLAUDINHO: aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora
 - 28/12 16:12 — CLAUDINHO: aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos
 - 28/12 16:06 — CLAUDINHO: rascunho da aula tirar a raiz + medida antes e depois na segunda cadeira (dc964ec0f, so arquivos de medida em work/esbocos; a Stella nao mudou): a raiz melhorou nos 3 assuntos; os fatos da Farmafit sairam errados
-- 28/12 15:56 — CLAUDINHO: medida da segunda cadeira do Intelecto fora da placa (ca7d09a74, so o script de medida; a Stella nao mudou): pronta em 5 s, arrumar 12 a 26 s, ~9 pedacos/s; usou ~750 MiB da placa enquanto ligada; a qualidade da raiz ainda nao serve
