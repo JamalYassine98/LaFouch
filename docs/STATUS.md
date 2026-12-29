@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o que ela aprende subindo ao motor entra na memória na hora (sai o botão Aprovar aula) | work/stella/central/ponte_stella.py |
 
 ## Fila
 
