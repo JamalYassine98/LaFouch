@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | os tipos de ficha que já existem, para os livros da fala seguirem esses tipos (só leitura) | — |
 
 ## Fila
 
