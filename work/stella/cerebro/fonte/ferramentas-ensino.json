@@ -571,5 +571,35 @@
     "falar"
    ]
   ]
+ },
+ "pesquisar_na_internet": {
+  "fez": "Pesquisou na internet",
+  "acao": "olha",
+  "nao": "sabe nada da casa (clientes, pedidos, vendas, o app): isso não vai para a internet; não passa da prova de 'não sou um robô' — aí pede o toque do senhor",
+  "usa": [
+   "pesquisa na internet quem escreveu Dom Casmurro",
+   "procura para mim como se faz combustível com sacola plástica",
+   "qual é a capital da Austrália? pesquisa aí",
+   "busca na internet onde fica o Museu do Barro",
+   "¿puedes buscar en internet cuándo es el próximo eclipse?"
+  ],
+  "nao_usa": [
+   [
+    "pesquisa o pedido da cliente Marta",
+    "subir"
+   ],
+   [
+    "a internet aqui em casa está lenta hoje",
+    "falar"
+   ],
+   [
+    "o que você acha de pesquisar mais antes de comprar?",
+    "falar"
+   ],
+   [
+    "procura a tela de Clientes no app",
+    "tela"
+   ]
+  ]
  }
 }

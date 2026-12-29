@@ -350,6 +350,10 @@ def _calculadora(busca, robo):   # ela monta a conta, o programa a faz (fonte/ca
     from fonte import calculadora; return calculadora.responde(busca, robo)
 
 
+def _pesquisar(busca, robo):   # ela diz o que procurar, e o navegador do PC procura e lê (fonte/pesquisa.py)
+    from fonte import pesquisa; return pesquisa.responde(busca, robo)
+
+
 def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o cérebro dizia "estou na nuvem" no PC — lia a conversa e chutava)
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
@@ -366,6 +370,7 @@ FERRAMENTAS = {
                 'python3 work/stella/memoria/indice.py busca "<assunto>"  ·  os planos do dono: python3 work/stella/memoria/planos.py busca "<palavras>" | cartao argus "<assunto>" | falas "<assunto>" | mapa'),
     'girias': ('as gírias e abreviações que a casa conhece e o que cada uma quer dizer (kd = cadê, vc = você…)', _girias, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a frase>"' % 'girias'),
     'calculadora': ('FAZER UMA CONTA com os números que a pessoa disse: parcelas, desconto, porcentagem, troco, quanto dá no total, dólar em guarani com a cotação dita — nunca calcule de cabeça', _calculadora, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<a pergunta, com os números>"' % 'calculadora'),
+    'pesquisar_na_internet': ('PROCURAR NA INTERNET o que não é da casa (um fato, uma pessoa, um lugar, como se faz uma coisa): abre o navegador do PC, escreve num site de busca, lê o que apareceu e a primeira página — traz o que LEU, com o endereço; se o site barrar, diz que barrou', _pesquisar, 'python3 work/stella/cerebro/fonte/pesquisa.py "<o que procurar>"'),
     'casos': ('o que já deu certo ou errado das outras vezes, em pedidos parecidos, e as lições da sua área', _casos, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'casos'),
     'andamento': ('o que o PC está RODANDO agora e como terminou o que ele rodou por último (terminou, parou com erro, foi parado): os pedidos e o passo de cada um, os olhos trabalhando, o ESTUDO da folha (se está estudando, a nota da prova, o que errou) e o que a Stella fez no TEMPO LIVRE de hoje', _andamento, 'python3 tools/status.py pc <id>  ·  o registro: Stella/central/trabalho.log'),
     'mudou_hoje': ('o que MUDOU no projeto hoje (o que foi enviado) e o que o Claudinho está fazendo nele (o status)', _mudou_hoje, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'mudou_hoje'),
@@ -432,7 +437,7 @@ def ganha_de(f):
     """o NOME da ferramenta que a Stella ganhou com esta ficha (a receita que o dono aprovou e que só lê), ou '': um lugar só para o nome — a lista (ganhas) e a dica de quem responde (vigia._pela_vontade)"""
     r = f.get('resolve') if isinstance(f, dict) and isinstance(f.get('resolve'), dict) else {}; P = r.get('passos') or []
     n = re.sub(r'[^a-z0-9]+', '_', str((f or {}).get('situacao') or '').lower()).strip('_') if isinstance(f, dict) else ''
-    ok = n and n not in FERRAMENTAS and r.get('de') == 'dono' and f.get('oficio') in (casa.TODOS, casa.STELLA) and any(p.get('programa') for p in P) and all(p.get('programa') or p.get('ferramenta') for p in P)
+    ok = n and r.get('de') == 'dono' and f.get('oficio') in (casa.TODOS, casa.STELLA) and any(p.get('programa') for p in P) and all(p.get('programa') or p.get('ferramenta') for p in P)
     return n if ok else ''
 
 
@@ -447,7 +452,7 @@ def ganhas():
         G = {}
         for f in aprende.fichas():
             n = ganha_de(f)
-            if not n: continue
+            if not n or n in FERRAMENTAS: continue   # a casa passou a ter uma com este nome (29/12: a pesquisa pelo navegador): vale a da casa, e a receita fica na ficha, sem rodar
             r = f['resolve']; P = r['passos']
             G[n] = (' — '.join(x for x in (str(r.get('faz') or f.get('em_palavras') or f['assunto']).strip(), str(r.get('regra') or '').strip()) if x), (lambda P: lambda busca, robo, quem=None: _maos(busca, robo, quem, P))(P), None)
         _GANHAS[:] = m, G
