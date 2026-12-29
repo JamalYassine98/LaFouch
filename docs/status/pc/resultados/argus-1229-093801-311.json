@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-093801-311": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: pronto\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_copia.py` uma vez, em primeiro plano; terminou sem erro. Não alterei arquivos e não chamei olhos. Resultado: com a conversa de antes, as 3 respostas vieram com receita de chá (de 196 a 379 letras); sem ela, duas vieram com receita e uma (a terceira) disse que pesquisou na internet e não achou receita, depois de dizer \"vou inventar uma receita agora\" no mesmo texto. O programa não imprime veredito, então essa leitura é minha.",
+ "fim": "2026-12-29 09:40:14",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
