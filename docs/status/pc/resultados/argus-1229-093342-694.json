@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-093342-694",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "b5e20018a0cfd0238ff99e65a3d8cb21dd672694",
  "ramo": "pc/argus/argus-1229-093342-694",
  "pedido_em": "2026-12-29 09:33:42",
+ "commit": "b5e20018a0cfd0238ff99e65a3d8cb21dd672694",
  "comeco": "2026-12-29 09:34:00",
- "onde": "pc",
  "argus": [
   "argus-1229-093342-694"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-093342-694": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: pronto\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_copia.py` uma vez, em primeiro plano, e ele terminou sem erro (na tentativa anterior faltava numpy; agora rodou). Não alterei arquivos e não chamei olhos. Saída: com a conversa de antes, as 3 respostas vieram em 12 a 23 s; sem ela, uma veio vazia (0 letras, \"pedir ajuda\") e duas vieram em 9 a 10 s. O programa não imprime um veredito; o resultado é só esse.",
  "fim": "2026-12-29 09:35:26",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 0.04941374,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 13329,
+  "cache_read_input_tokens": 203216,
+  "output_tokens": 22,
+  "falas": 2
+ },
+ "voltas": 2,
+ "minutos": 1.5
 }
