@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a prova da fala: a escola passa a provar o livro da fala pela fala de verdade (ramo em treina.aula + perguntas com gabarito) | work/stella/escola/treina.py, work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
