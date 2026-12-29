@@ -335,7 +335,7 @@ def _como_corrige(formulario, prova):
     return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz), [k for k, v in P.items() if v.get('type') == 'integer' or v.get('enum') == list(calculadora.DIAS)] if 'conta' in P or 'contagem' in P else []
 
 
-def _a_fala(q, a):
+def _a_fala(q, a, materia):
     """A PROVA DA FALA (dono 29/12: "a escola é termômetro, não escola" · "se fizermos um sistema onde a própria escola muda o livro até ir melhorando?"): a pergunta passa
     pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
     escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
@@ -346,14 +346,24 @@ def _a_fala(q, a):
     class Escolheu(Exception): pass
     F = [l.split(': ', 1) for l in q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n') if ': ' in l]; fio, frase = [tuple(x) for x in F[:-1]], F[-1][1]
     def para_aqui(nome, *_, **__): raise Escolheu(nome)
-    de_verdade, ferramentas.viva, t = ferramentas.viva, para_aqui, time.time()
-    try:
-        with maior.com_o_livro('tempo-livre', a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
-    except Escolheu as e: r = {'escolha': str(e)}
-    finally: ferramentas.viva = de_verdade
-    fala = str(r.get('fala') or ''); tem, sem = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem')); na_fala = lambda x: casa.sem_acento(x).lower() in casa.sem_acento(fala).lower()
+    def uma():
+        de_verdade, ferramentas.viva = ferramentas.viva, para_aqui
+        try:
+            with maior.com_o_livro(materia, a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
+        except Escolheu as e: r = {'escolha': str(e)}
+        finally: ferramentas.viva = de_verdade
+        fala = str(r.get('fala') or ''); tem, sem = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem')); na_fala = lambda x: casa.sem_acento(x).lower() in casa.sem_acento(fala).lower()
+        return _medida(r, fala, tem, sem, na_fala)
+    # CONTRA A SORTE (29/12: o MESMO livro respondeu diferente à mesma pergunta em duas rodadas — a lista da praia errada às 12:20 e certa às 12:40): cada pergunta é feita as vezes da entrada da
+    # escola (a 1ª e mais REPETE: 2 de 3 decide), e vale, em cada linha do gabarito, o que saiu mais vezes
+    import entrada; t = time.time(); V = [uma() for _ in range(entrada.REPETE + 1)]
+    return dict({k: collections.Counter(v[k] for v in V).most_common(1)[0][0] for k in ('escolha', 'buscou', 'forma', 'tem', 'sem')}, falas=[v['fala'] for v in V], vezes=[{k: v[k] for k in q['gabarito']} for v in V]), round(time.time() - t, 2), 0, {}
+
+
+def _medida(r, fala, tem, sem, na_fala):
+    """o que a fala dela fez, em linhas que se corrigem (_a_fala)"""
     return {'escolha': r.get('escolha') or '', 'buscou': 'não' if r.get('escolha') == 'falar' else 'sim', 'forma': 'linhas' if len(re.findall(r'(?m)^\s*(?:[-•–]|\d+[.)])\s', fala)) >= 2 else 'corrida',
-            'tem': tem if tem and na_fala(tem) else '', 'sem': sem if sem and not na_fala(sem) else '', 'fala': fala, 'quero': r.get('quero')}, round(time.time() - t, 2), 0, {}
+            'tem': tem if tem and na_fala(tem) else '', 'sem': sem if sem and not na_fala(sem) else '', 'fala': fala}
 
 
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
@@ -429,7 +439,7 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         for q in prova:
             if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
             vivo.pergunta(q)
-            if materia == 'tempo-livre': f, seg, n, tm = _a_fala(q, a)   # a fala não é uma leitura só: passa pelo caminho de verdade (pensar, escolher, escrever)
+            if materia == 'tempo-livre' or materia in maior.DA_FALA: f, seg, n, tm = _a_fala(q, a, materia)   # a fala não é uma leitura só: passa pelo caminho de verdade (pensar, escolher, escrever)
             elif materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
             else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], maior.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)

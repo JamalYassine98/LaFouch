@@ -22,5 +22,5 @@ if __name__ == '__main__':
         try: r = treina.aula('tempo-livre', log=lambda *a: None, paralela=qual)
         except Exception as e: import traceback; diz('ERRO: ' + traceback.format_exc()[-1500:]); continue
         if not r: diz('não rodou (a vez é de outro, ou mandaram parar)'); continue
-        for l in r['linhas']: diz('%s · %s · gabarito %s · %.0f s\n     escolha: %s · quero: %r\n     fala: %r' % ('CERTO ' if all(l['certo'].values()) else 'ERRADO', l['frase'].split('\n')[-1][:90], json.dumps(l['gabarito'], ensure_ascii=False), l['s'], l['resposta'].get('escolha'), str(l['resposta'].get('quero') or '')[:120], l['resposta'].get('fala', '')[:600]))
+        for l in r['linhas']: diz('%s · %s · gabarito %s · %.0f s\n     escolha: %s · quero: %r\n     fala: %r' % ('CERTO ' if all(l['certo'].values()) else 'ERRADO', l['frase'].split('\n')[-1][:90], json.dumps(l['gabarito'], ensure_ascii=False), l['s'], l['resposta'].get('escolha'), str(l['resposta'].get('quero') or '')[:120], ' ‖ '.join(l['resposta'].get('falas') or [])[:900]))
         diz('NOTA: %s de %s' % (sum(all(l['certo'].values()) for l in r['linhas']), len(r['linhas'])))

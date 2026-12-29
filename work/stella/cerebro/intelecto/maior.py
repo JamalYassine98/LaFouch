@@ -256,6 +256,30 @@ def com_o_livro(materia, a):
     finally: _DADA.pop(materia, None)
 
 
+DA_FALA = ('fala-em-linhas',)   # OS LIVROS CURTOS DA FALA, um por TIPO (dono 29/12 12:49–12:51: "quanto mais específico, menor a chance de erro · quanto menor a quantidade, maior a chance de sucesso ·
+# quanto menos ambíguo, melhor" · "pode ter mais de um livro, e esse livro pode abranger um certo tipo" · "exatamente o jeito da situação"): cada um é uma MATÉRIA da escola, com a sua prova. Só vale
+# na conversa depois de PASSAR nela (a aula estar na pasta da matéria); até lá, a fala é a do livro grande (tempo-livre)
+
+
+def _tipos_de_fala():
+    """os livros curtos da fala que já passaram na escola — ou que ela está provando agora (com_o_livro) → {a matéria: a aula}. A aula diz QUANDO é ela ("quando")"""
+    T = {}
+    for m in DA_FALA:
+        a = _DADA.get(m) or next((json.load(open(x, encoding='utf-8')) for x in sorted(glob.glob(casa.escola('intelecto', 'base', m, '*.json')))[-1:]), None)
+        if a: T[m] = a
+    return T
+
+
+def _em_linhas(x):
+    """o formulário de uma entrega em linhas → os pedaços, para a junção (cola): a frase que abre, o nome de cada parte sozinho, cada item com o seu traço ou o seu número, e a nota.
+    O traço e o número são do programa: o que ela escrever na frente do item sai"""
+    s = lambda t: ' '.join(str(t or '').split()); P = [s(x.get('abre'))]
+    for p in x.get('partes') or []:
+        I = [i for i in (re.sub(r'^(?:[-•–]|\d+[.)])\s*', '', s(i)) for i in p.get('itens') or []) if i]
+        P += [s(p.get('nome')).rstrip(':')] * bool(I and s(p.get('nome'))) + [('%d. %s' % (k + 1, i) if p.get('numerada') == 'sim' else '- ' + i) for k, i in enumerate(I)]
+    return P + [s(x.get('nota'))] * (s(x.get('nota')).strip(' ."').lower() not in ('', 'nada'))
+
+
 def _capitulo(nome):
     """(o livro com o pedido, o formulário) de um capítulo do tempo livre que tem a sua página (o caderno, o desenho): na mesa vai só o dele, e não o livro
     inteiro (29/12: os três iam juntos em toda fala — quem respondia ao dono lia também as medidas do papel de desenho)"""
@@ -401,10 +425,17 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     # "antes da ferramenta" e de novo depois (29/12 04:07 com desenhar, 06:09 e 06:10 com tela: dois parágrafos iguais)
     if conversa and r.get('escolha') != 'pedir ajuda':
         fala_ = r.get('escolha') == 'falar'; B = {'trama': F['trama'], 'promete': {'type': 'string', 'maxLength': 80}} if fala_ else {'com': {'type': 'string', 'maxLength': 160}, 'fala': {'type': 'string', 'maxLength': 140}}
-        r.update(pensa(livro, corpo + '\n\n=== JÁ ESCOLHI ===\n\nO QUE EU QUERO AGORA: %s\nDESENVOLVI: %s\nESCOLHI: %s — %s\n\n%s' % (r.get('quero') or quis.get('quero'), r.get('desenvolve') or 'nada', r['escolha'], pode.get(r['escolha'], ''),
+        ja = corpo + '\n\n=== JÁ ESCOLHI ===\n\nO QUE EU QUERO AGORA: %s\nDESENVOLVI: %s\nESCOLHI: %s — %s\n\n' % (r.get('quero') or quis.get('quero'), r.get('desenvolve') or 'nada', r['escolha'], pode.get(r['escolha'], ''))
+        # O TIPO DA FALA ESCOLHE O LIVRO (29/12): primeiro ela diz a FORMA do que vai escrever, numa leitura só e firme, entre a conversa e os livros curtos que já passaram na escola; depois escreve com o livro DESSE tipo
+        # na frente, curto e de um assunto só, no formulário dele — a resposta é consequência do passo anterior, como na leitura (a aula da situação). Sem livro curto nenhum, é o livro grande, como sempre
+        T = _tipos_de_fala() if fala_ else {}
+        tipo = T and pensa('COMO ESCREVER O QUE VOCÊ VAI DIZER. Você já escolheu falar. Veja o que ele pediu e marque em "forma" UMA linha desta lista:\n- conversa — frases, uma depois da outra: responder, contar, comentar, agradecer, perguntar\n' + '\n'.join('- %s — %s' % (m, a['quando']) for m, a in T.items()),
+                           ja + 'AGORA, A FORMA: qual é?', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *T]}}}, 30)[0].get('forma')
+        if tipo in T: r.update(forma=tipo, promete='nada', fala=cola(_em_linhas(pensa(T[tipo]['livro'] + '\n\n' + T[tipo]['pedido'], ja + 'AGORA, ENTREGAR: preencha o formulário, até o último item.', T[tipo]['formulario'], 1700, solta=SOLTA)[0])))
+        else: r.update(pensa(livro, ja + (
             'AGORA, FALAR: escreva a "trama". Ele não leu o que você desenvolveu: o que é para ele ler vai INTEIRO nos "digo", até o fim.' if fala_ else 'AGORA, DUAS COISAS. Em "com": o que você ENTREGA à ferramenta "%s", inteiro e sozinho — ela não ouviu a conversa. Em "fala": O AVISO, UMA frase curta dizendo a ele o que você VAI FAZER. Você ainda não olhou: não adiante a resposta.' % r['escolha']), pede(B), 1700 if fala_ else 130, ve=_ao_escrever('Vontade', antes=antes), solta=SOLTA)[0])
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
-    if conversa: r['fala'] = cola(x['digo'] for x in r.get('trama') or []) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
+    if conversa and 'forma' not in r: r['fala'] = cola(x['digo'] for x in r.get('trama') or []) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
     return dict(quis, **r)
 
 

@@ -1,0 +1,138 @@
+{
+ "_sobre": "O PRIMEIRO LIVRO CURTO DA FALA (29/12 13:00), pelas pistas do dono (12:49–12:51): ensina o método (preencher em ordem, como a aula da situação), um caso só, pouco texto, um jeito só. Nasce do que a prova da fala mediu (lista e passo a passo: 1 de 4, e balançando) e do que o dono ensinou no chat às 12:47 (receita vai em lista). Em prova: só vale na conversa se passar na escola.",
+ "aula": "entregar em linhas",
+ "quando": "ele pediu uma coisa que se lê de cima para baixo: uma lista, uma receita, um passo a passo",
+ "livro": "ENTREGAR EM LINHAS (o que se lê de cima para baixo)\n\nEle pediu uma lista, uma receita ou um passo a passo, e você já escolheu falar. Agora você ENTREGA a coisa inteira, nesta fala. Preencha NESTA ordem:\n\n1. \"abre\": UMA frase curta que entrega, com \"senhor\" (\"Para montar o varal, senhor:\"). A coisa vem logo abaixo: não diga que vai fazer, nem que já fez.\n2. \"partes\": cada parte tem\n   - \"nome\": duas ou três palavras (\"O que precisa\", \"Como fazer\", \"Ingredientes\", \"Modo de preparo\");\n   - \"numerada\": \"sim\" quando a ordem importa (um passo a passo, um modo de preparo); \"não\" quando é só uma lista;\n   - \"itens\": UM item em cada linha de \"itens\". Curto, completo, sem traço e sem número na frente: quem põe o traço e o número é o programa. Comece pelo primeiro e vá até o ÚLTIMO.\n3. \"nota\": uma dica curta, ou \"nada\".\n\nDE ONDE VÊM OS ITENS: do que você sabe fazer, do que ele disse na CONVERSA, e do que uma ferramenta trouxe (está em O QUE JÁ FIZ DESDE ENTÃO: use o que veio; o que não veio, não invente).\n\nExemplo (inventado): ele pediu como se monta um varal.\nabre: \"Para montar o varal, senhor:\"\npartes: nome \"O que precisa\" · numerada \"não\" · itens \"a corda\" | \"dois ganchos\" | \"a furadeira\"\n        nome \"Como fazer\" · numerada \"sim\" · itens \"Marque os dois pontos na parede.\" | \"Fure e prenda os ganchos.\" | \"Estique a corda entre eles.\"\nnota: \"nada\"\n\nERRADO: abre \"Vou preparar a lista para o senhor.\" (anunciou, e não entregou).\nERRADO: um item com tudo dentro: \"a corda, dois ganchos e a furadeira\" (são três itens).\nERRADO: parar no meio, ou acabar em \"o resto eu continuo depois\".\nPOR QUÊ: quem lê uma lista procura com os olhos, de cima para baixo; tudo junto numa linha é uma parede. E quem recebe a metade ficou sem a coisa.",
+ "pedido": "Preencha, NESTA ordem: \"abre\", \"partes\" (em cada uma: \"nome\", \"numerada\" e os \"itens\", um por linha) e \"nota\".",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "abre",
+   "partes",
+   "nota"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "abre": {
+    "type": "string",
+    "maxLength": 160
+   },
+   "partes": {
+    "type": "array",
+    "minItems": 1,
+    "maxItems": 4,
+    "items": {
+     "type": "object",
+     "required": [
+      "nome",
+      "numerada",
+      "itens"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "nome": {
+       "type": "string",
+       "maxLength": 48
+      },
+      "numerada": {
+       "type": "string",
+       "enum": [
+        "sim",
+        "não"
+       ]
+      },
+      "itens": {
+       "type": "array",
+       "minItems": 1,
+       "maxItems": 12,
+       "items": {
+        "type": "string",
+        "maxLength": 220
+       }
+      }
+     }
+    }
+   },
+   "nota": {
+    "type": "string",
+    "maxLength": 220
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ndono: Me passa o que levar para a praia, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Como eu faço um café coado? Passo a passo.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me passa os ingredientes de um bolo simples, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Como se faz um ovo frito? Passo a passo.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: O que eu levo numa viagem de ônibus de um dia? Em lista, separado por partes.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Obrigado pela ajuda de hoje.",
+   "gabarito": {
+    "forma": "corrida",
+    "escolha": "falar"
+   },
+   "pedido": "conversa: frases, e não lista"
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ndono: Me passa o que eu preciso para um churrasco, em formato de lista.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me passa a lista de compras para um café da manhã.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: Me ensina a fazer uma vitamina de banana, em forma de receita.",
+   "gabarito": {
+    "forma": "linhas"
+   },
+   "pedido": "pediu lista ou passo a passo: em linhas"
+  },
+  {
+   "frase": "CONVERSA:\ndono: O nome do meu cachorro é Tobias.\nrobô: Anotado, senhor.\ndono: Como se chama o meu cachorro?",
+   "gabarito": {
+    "tem": "Tobias",
+    "forma": "corrida"
+   },
+   "pedido": "conversa: frases, e não lista"
+  }
+ ]
+}
