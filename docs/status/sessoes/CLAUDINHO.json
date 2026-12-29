@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a fala de quem responde junto some quando o primeiro sobe à cabeça (estudar e consertar)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798526845.6026268,
+   "r": "a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)"
+  },
   {
    "t": 1798523361.7266207,
    "r": "quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa"
@@ -40,10 +42,6 @@
   {
    "t": 1798487706.6164746,
    "r": "o livro da Stella ensina que pedir ajuda e subir ao motor, e a opcao leva o nome (871dab631), por ordem do dono; o PC pegou, ponte quente 16:54; o dono testa"
-  },
-  {
-   "t": 1798485574.5630581,
-   "r": "aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora"
   }
  ],
  "bateria": {
