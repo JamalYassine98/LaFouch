@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | estudar quem responde: o balão sem dono, o robô errado e o robô que entra sem ser chamado (fluxograma Hoje × Proposta) | — |
+| CLAUDINHO | quem responde: a ordem em três casos (sai o dono do assunto e a entrada por vontade) e o balão que já nasce com o rosto | work/stella/memoria/aprende.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
