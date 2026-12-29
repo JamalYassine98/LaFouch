@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a leitura fechada antes de a fala sair: está escrito no que ela tem? promete sem fazer?",
+ "arquivos": [
+  "work/stella/cerebro/livre.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798532070.1592476,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a leitura fechada antes de a fala sair: está escrito no que ela tem? promete sem fazer? | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
