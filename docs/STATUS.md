@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a fala dela guarda as linhas que ela pula (lista, receita) e cabe texto comprido | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/intelecto/juncao.py |
 
 ## Fila
 

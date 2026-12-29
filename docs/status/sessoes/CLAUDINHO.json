@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a fala dela guarda as linhas que ela pula (lista, receita) e cabe texto comprido",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/cerebro/intelecto/juncao.py"
+ ],
  "ultimas": [
   {
    "t": 1798545662.6913872,
