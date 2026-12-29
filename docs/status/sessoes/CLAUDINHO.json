@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "escola: medir a fala com as aulas de falar na mesa (só mede)",
+ "arquivos": [
+  "work/esbocos/o-que-fazer/mede_aula.py"
+ ],
  "ultimas": [
   {
    "t": 1798548179.4821265,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | escola: medir a fala com as aulas de falar na mesa (só mede) | work/esbocos/o-que-fazer/mede_aula.py |
 
 ## Fila
 
