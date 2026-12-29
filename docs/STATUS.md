@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: como a Stella decide entre falar e subir ao motor | work/stella/cerebro/livre.py |
 
 ## Fila
 
