@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza do livro da fala (dono 10:44: pode) | work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
