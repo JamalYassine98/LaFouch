@@ -23,25 +23,80 @@ LE = r"""(mx)=>{const fora=h=>{try{const u=new URL(h);return /^https?:$/.test(u.
 TEXTO = r"""()=>{const r=document.querySelector('article')||document.querySelector('main')||document.body; return [...r.querySelectorAll('p')].map(p=>p.innerText.replace(/\s+/g,' ').trim()).filter(t=>t.length>80).slice(0,6).join(' ')}"""
 
 
+CAMERA = casa.OLHOS_TODOS[-1]   # "ela pega o olho" (dono 28/12): a pesquisa é filmada pela última câmera do Argus (as dele são dadas a partir da primeira) — a mesma apresentação do vídeo (central/video: SinalEscritorio)
+W, H, DPR = 420, 560, 2            # a janela da pesquisa: em pé, para caber no balão da conversa e dar para tocar
+VER, TOQUE = 10, 90                # s que ela espera o senhor abrir a câmera antes de começar · s que espera o toque dele na prova
+# O PONTEIRO DELA (o esboço aprovado 28/12): uma bolinha de luz que anda até onde ela vai clicar — só um desenho por cima da página, não toca em nada
+PONTEIRO = """(()=>{const mk=()=>{if(document.getElementById('__stellaP'))return;const d=document.createElement('div');d.id='__stellaP';
+  d.style.cssText='position:fixed;left:50%;top:70%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #8fdcff;background:#8fdcff55;box-shadow:0 0 12px #6fd0ff;z-index:2147483647;pointer-events:none;transition:left .45s ease,top .45s ease';
+  document.documentElement.appendChild(d)};document.addEventListener('DOMContentLoaded',mk);if(document.readyState!=='loading')mk()})()"""
+
+
 def _abre(pw):
-    """o navegador do PC, como ele é (kit/sim: o mesmo dos olhos), numa janela de computador"""
+    """o navegador do PC, como ele é (kit/sim: o mesmo dos olhos), numa janela em pé"""
     sys.path.insert(0, casa.kit()); import sim
-    b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS); return b, b.new_context(viewport={'width': 1280, 'height': 800}, locale='pt-BR').new_page()
+    b = pw.chromium.launch(executable_path=sim.EXE, args=sim.ARGS); pg = b.new_context(viewport={'width': W, 'height': H}, device_scale_factor=DPR, locale='pt-BR').new_page(); pg.add_init_script(PONTEIRO); return b, pg
 
 
 def _casa(u): return urllib.parse.urlparse(u).hostname or u
 
 
-def procura(pg, nome, site, q):
-    """UM site de busca, como uma pessoa: entra, clica na caixa, escreve, Enter, lê → ([{t, u, x}], por que não) — a prova de robô não se toca"""
-    pg.goto(site, wait_until='domcontentloaded', timeout=ESPERA)
-    if PROVA.search(pg.url) or not pg.locator(CAIXA).count(): return [], 'pediu a prova de que não sou um robô' if PROVA.search(pg.url + ' ' + pg.inner_text('body')[:2000]) else 'não mostrou a caixa de busca'
-    c = pg.locator(CAIXA).first; c.click(timeout=ESPERA); c.type(q, delay=35); c.press('Enter')
-    try: pg.wait_for_function("()=>document.querySelectorAll('h2 a, a h2, h3 a, a h3').length>2", timeout=ESPERA)
-    except Exception: pass
-    pg.wait_for_timeout(600); A = pg.evaluate(LE, ACHADOS)
-    if A: return A, ''
-    return [], 'pediu a prova de que não sou um robô' if PROVA.search(pg.url + ' ' + pg.inner_text('body')[:2000]) else 'não trouxe resultado'
+class Camera:
+    """A CÂMERA DA PESQUISA, NO BALÃO DA CONVERSA (o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): o passo vai ao balão pela conversa (escada.ouvinte: 'passo') e diz ao app
+    qual câmera abrir; o filme é o do Transmissor (central/video), direto PC → celular; e o toque dele na câmera chega pela mesma ligação. Sem conversa (rodando à mão) ou sem vídeo, a pesquisa segue igual, sem câmera."""
+    def __init__(self, pg):
+        self.pg, self.T, self.t = pg, None, 0.0
+        e_ = sys.modules.get('escada'); self.ouve = e_.ouvinte() if e_ else None
+        if not self.ouve: return
+        try: sys.path.insert(0, casa.central()); import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
+        except Exception: self.T = None
+
+    def passo(self, texto):
+        if self.ouve: self.ouve('passo', 'camera:%s|%s' % (CAMERA, texto) if self.T else texto)
+
+    def olhando(self): return bool(self.T and self.T.filmando)
+
+    def espera(self, ms, toca=False):
+        """espera atendendo a câmera (a apresentação uma vez por segundo; o navegador sempre) · toca = os toques dele na câmera viram cliques na página"""
+        import time; fim = time.time() + ms / 1000
+        while True:
+            if self.T:
+                if time.time() - self.t >= 1: self.t = time.time(); self.T.volta()
+                for x, y in (self.T.toques() if toca else ()): self.pg.mouse.click(x * W, y * H)
+            if time.time() >= fim: return
+            self.pg.wait_for_timeout(min(250, max(1, int((fim - time.time()) * 1000))))
+
+    def aponta(self, loc):
+        try: b = loc.bounding_box(); self.pg.evaluate("([x,y])=>{const d=document.getElementById('__stellaP');if(d){d.style.left=x+'px';d.style.top=y+'px'}}", [b['x'] + b['width'] / 2, b['y'] + b['height'] / 2]); self.espera(550)
+        except Exception: pass
+
+    def fecha(self):
+        if self.T: self.T.fecha()
+
+
+def _prova(pg):
+    try: return bool(PROVA.search(pg.url + ' ' + pg.inner_text('body')[:3000]))
+    except Exception: return False
+
+
+def procura(pg, nome, site, q, cam):
+    """UM site de busca, como uma pessoa: entra, clica na caixa, escreve, Enter, lê → ([{t, u, x}], por que não). A prova de robô ELA não toca: se o senhor está olhando pela câmera, pede o toque dele e espera"""
+    pg.goto(site, wait_until='domcontentloaded', timeout=ESPERA); cam.espera(700)
+    if pg.locator(CAIXA).count() and not PROVA.search(pg.url):
+        c = pg.locator(CAIXA).first; cam.aponta(c); c.click(timeout=ESPERA)
+        for letra in q: c.type(letra); cam.espera(35)
+        c.press('Enter')
+        for _ in range(int(ESPERA / 500)):
+            cam.espera(500)
+            if pg.evaluate("()=>document.querySelectorAll('h2 a, a h2, h3 a, a h3').length>2") or _prova(pg): break
+    A = pg.evaluate(LE, ACHADOS)
+    if A or not _prova(pg): return A, '' if A else ('não trouxe resultado' if pg.locator(CAIXA).count() else 'não mostrou a caixa de busca')
+    if not cam.olhando(): return [], 'pediu a prova de que não sou um robô'
+    cam.passo('Preciso do seu toque, senhor: o %s pede a prova de que não sou um robô. Toque na câmera.' % nome)
+    for _ in range(TOQUE * 2):
+        cam.espera(500, toca=True); A = pg.evaluate(LE, ACHADOS)
+        if A: cam.passo('obrigada, senhor: lendo o que apareceu…'); return A, ''
+    return [], 'pediu a prova de que não sou um robô, e o toque do senhor não veio'
 
 
 def responde(busca, robo=None, abre=_abre):
@@ -49,22 +104,25 @@ def responde(busca, robo=None, abre=_abre):
     if len(q) < 3: return 'NÃO PESQUISEI: faltou dizer o que procurar.'
     if DA_CASA.search(q): return 'NÃO PESQUISEI: isso é assunto da casa, e não vai para a internet.'
     from playwright.sync_api import sync_playwright
-    nao = []
+    import time; nao = []
     with sync_playwright() as pw:
-        b, pg = abre(pw)
+        b, pg = abre(pw); cam = Camera(pg)
         try:
+            cam.passo('abrindo o navegador do PC…'); t0 = time.time()
+            while cam.T and not cam.olhando() and time.time() - t0 < VER: cam.espera(500)   # dá tempo de a câmera abrir no balão: ele vê desde o começo
             for nome, site in SITES:
-                try: A, porque = procura(pg, nome, site, q)
+                cam.passo('pesquisando no %s…' % nome)
+                try: A, porque = procura(pg, nome, site, q, cam)
                 except Exception as e: A, porque = [], 'não abriu (%s)' % type(e).__name__
                 if not A: nao.append('%s %s' % (nome, porque)); continue
                 diz = ['PESQUISEI "%s" no %s, pelo navegador do PC. O QUE APARECEU:' % (q, nome)] + ['%d. %s — %s [%s]' % (i, a['t'][:90], a['x'][:TRECHO], _casa(a['u'])) for i, a in enumerate(A, 1)]
                 try:   # e abre a primeira página, para ler o que ela diz de verdade
-                    pg.goto(A[0]['u'], wait_until='domcontentloaded', timeout=ESPERA); t = '' if PROVA.search(pg.url) else pg.evaluate(TEXTO)
+                    cam.passo('abrindo a primeira página…'); pg.goto(A[0]['u'], wait_until='domcontentloaded', timeout=ESPERA); cam.espera(1500); t = '' if PROVA.search(pg.url) else pg.evaluate(TEXTO)
                     if t: diz.append('ABRI A PRIMEIRA (%s) E LI: %s' % (_casa(A[0]['u']), t[:PAGINA]))
                 except Exception: pass
                 return '\n'.join(diz)
-        finally: b.close()
-    return 'NÃO CONSEGUI LER NADA sobre "%s": %s.%s' % (q, '; '.join(nao), ' Não toquei na prova: preciso do toque do senhor para passar.' if any('robô' in n for n in nao) else '')
+        finally: cam.fecha(); b.close()
+    return 'NÃO CONSEGUI LER NADA sobre "%s": %s.%s' % (q, '; '.join(nao), ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')
 
 
 if __name__ == '__main__': print(responde(' '.join(sys.argv[1:])))

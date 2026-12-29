@@ -31,6 +31,7 @@ window.vsIni = (w, h, qps, stun) => {
 window.vsResponde = async (oferta, taxa, id) => {
   const pc = new RTCPeerConnection({ iceServers: _vs.stun }); pc._id = id; _vs.pcs.push(pc);
   const env = _vs.stream.getTracks().map(t => pc.addTrack(t, _vs.stream));
+  pc.ondatachannel = e => { e.channel.onmessage = m => { (_vs.toques = _vs.toques || []).push(String(m.data).slice(0, 80)); }; };   // O TOQUE DE QUEM OLHA (29/12: a prova de "não sou um robô" é o dono quem toca, pela câmera): vem direto do celular, por dentro da mesma ligação do vídeo
   pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
   await pc.setRemoteDescription(JSON.parse(oferta));
   await pc.setLocalDescription(await pc.createAnswer());
@@ -39,6 +40,7 @@ window.vsResponde = async (oferta, taxa, id) => {
   await new Promise(r => { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && r(); });
   return JSON.stringify(pc.localDescription);
 };
+window.vsToques = () => { const t = (window._vs && _vs.toques) || []; if (window._vs) _vs.toques = []; return t; };
 window.vsOlhando = () => (window._vs ? _vs.pcs.filter(p => ['new', 'connecting', 'connected'].includes(p.connectionState)).length : 0);
 window.vsFechaId = id => { _vs.pcs.filter(p => p._id === id).forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = _vs.pcs.filter(p => p._id !== id); };
 window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = []; } };
@@ -132,6 +134,16 @@ class Transmissor:
         elif m is None: self._medida = (t, self.quadros, self.tx.evaluate('()=>_vs.q'))
         elif t - m[0] >= 10:
             d = self.tx.evaluate('()=>_vs.q'); self.log('vídeo: em %.0f s o Chrome filmou %d quadros (%.1f por segundo) e a transmissora desenhou %d' % (t - m[0], self.quadros - m[1], (self.quadros - m[1]) / (t - m[0]), d - m[2])); self._medida = (t, self.quadros, d)
+
+    def toques(self):
+        """os toques que quem olha deu na câmera desde a última vez → [(x, y)], de 0 a 1 dentro da tela filmada"""
+        out = []
+        try:
+            for t in self.tx.evaluate('()=>vsToques()'):
+                o = json.loads(t); x, y = float(o['x']), float(o['y'])
+                if 0 <= x <= 1 and 0 <= y <= 1: out.append((x, y))
+        except Exception: pass
+        return out
 
     def fecha(self):
         try: self._filma(False); self.tx.evaluate('()=>vsFecha()'); self.tx.close()
