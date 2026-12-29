@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | livro limpo: o parágrafo 'desenvolva' volta ao texto de antes (a medida lado a lado mostrou que a troca piorou) | work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 11:19 — CLAUDINHO: medida lado a lado feita: livro limpo ≈ livro de antes na fala (não melhorou); o 'desenvolva' voltou ao texto de antes (a5137b3a1)
 - 29/12 11:12 — CLAUDINHO: segunda rodada na mesa: 5 de 6 certas com o livro limpo; mede_limpeza (antes × limpo, mesmas falas) rodando no PC
 - 29/12 11:00 — CLAUDINHO: livro limpo testado na mesa com o dono: lista, pesquisa, subir ao motor e desenho funcionaram (4 de 4); o caderno no tempo livre não foi visto
 - 29/12 10:50 — CLAUDINHO: livro da fala limpo e no ar (7301253ad): 23 mil → 18 mil letras na mesa da fala; caderno e desenho abrem só o livro deles; falta o teste na mesa com o dono
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 09:13 — CLAUDINHO: a fala com linhas e texto comprido no ar (dc96b8a6e, ponte quente 09:12; contexto inteiro, 0 erros); falta ver a receita em lista na conversa
 - 29/12 09:01 — CLAUDINHO: CONSERTO: o Intelecto religado sem -np (contexto inteiro de volta, conferido 08:59); os olhos fora da conversa até medir ao lado
 - 29/12 08:28 — CLAUDINHO: o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real
-- 29/12 07:50 — CLAUDINHO: pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular
