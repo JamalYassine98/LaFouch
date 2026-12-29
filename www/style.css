@@ -3366,6 +3366,7 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 .cvz .cvPar{display:block;height:8px}
 .cvz .cvPena{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-fg);box-shadow:0 0 8px 2px color-mix(in srgb,var(--accent-fg) 55%,transparent);margin-left:4px;vertical-align:middle;animation:cvPulsa 1.4s ease-in-out infinite}
 @keyframes cvPulsa{0%,100%{opacity:.55}50%{opacity:1}}
+.cvz .cvPena.fim{opacity:0;transform:scale(.2);animation:none;transition:opacity .4s,transform .4s}.cvz .cvH{transition:opacity .5s}.cvz .cvH.cvHEsp{opacity:0;transition:none}   /* a fala acabou de ser escrita: a ponta some e a hora entra por último */
 /* A CÂMERA DENTRO DO BALÃO (aprovada 28/12 22:46; comodos.js cmdCamera): o quadro escuro com a grade, a moldura azul e, dentro, a vaga do cômodo
    de quem trabalha (o app dele ao vivo, em miniatura). Abre com a grade e as lâminas (a vaga cresce do meio); "AO VIVO" embaixo. */
 .cvz .cvCam{display:block;position:relative;height:320px;margin:8px 0 4px;border-radius:14px;border:2px solid #8fdcff;background:#05080c linear-gradient(#8fdcff22 1px,transparent 1px) 0 0/22px 22px;box-shadow:0 0 16px #6fd6ff55;overflow:hidden}

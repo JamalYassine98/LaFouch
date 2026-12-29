@@ -31,7 +31,67 @@
     if (r === 'globo') return '<span class="cvRosto cvG" aria-hidden="true">' + CV_GLOBO + '</span>';
     return r ? '<img class="cvRosto" alt="" src="' + esc(r) + '">' : '<span class="cvRosto">' + esc(ini) + '</span>';
   }
-  var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "digitando…"
+  var CV_PTS = '<span class="cvPts" aria-hidden="true"><i></i><i></i><i></i></span>';   // os três pontinhos do "pensando…"
+  // A ESCRITA DA FALA, NUM LUGAR SÓ (aprovada pelo dono 29/12 02:21, esboço work/esbocos/escrita-suave; antes, 14/12: "não faz do jeito que você e
+  // outras ias fazem de escrever rapidão"): o texto é ESCRITO no tempo de uma fala, num relógio só (o do desenho da tela) e sem batidas — a
+  // velocidade sobe macia, diminui depois da vírgula e do ponto e volta, sem parar; cada letra nasce do desfoque, subindo (.cvLt); a palavra guarda
+  // o lugar antes de aparecer (.cvPl/.cvV: já nasce na linha certa); dois enters = o respiro do parágrafo (.cvPar). Atrasou mais de 120 letras,
+  // anda mais depressa, sem pular. Serve à fala que chega aos pedaços (chat-unico: chatOuveRobo) e à que chega inteira (cvRevela, abaixo).
+  // o.el() = onde escrever agora (ou nada) · o.falta(n) = não há onde: quem chama desenha com n letras, ou para · o.andou(n) = mostrou n letras ·
+  // o.fim() = alcançou o fim do texto dito como o último
+  function cvPars(t) { return esc(t).replace(/\n{2,}/g, '<span class="cvPar"></span>'); }   // dois enters = o respiro entre os parágrafos (dono 29/12: "como na redação"), e não uma linha em branco inteira
+  function cvEscritor(o) {
+    var alvo = '', mostra = 0, tic = null, pos = 0, vel = 0, freio = 0, ant = 0, pal = null, onde = null, ultimo = false;
+    var solta = function (el) {   // a letra seguinte entra no balão
+      var c = alvo[mostra], x;
+      if (c === '\n') { if (alvo[mostra + 1] === '\n' && alvo[mostra - 1] !== '\n') { x = document.createElement('span'); x.className = 'cvPar'; el.appendChild(x); } else if (alvo[mostra - 1] !== '\n') el.appendChild(document.createTextNode(c)); pal = null; }
+      else if (c === ' ') { el.appendChild(document.createTextNode(c)); pal = null; }
+      else {
+        if (!pal || !pal.querySelector('.cvV')) {
+          var fim = mostra; while (fim < alvo.length && alvo[fim] !== ' ' && alvo[fim] !== '\n') fim++;
+          if (!pal) { pal = document.createElement('span'); if (fim - mostra <= 24) pal.className = 'cvPl'; el.appendChild(pal); }   // (a palavra comprida demais pode quebrar: não sai do balão)
+          for (var k = mostra; k < fim; k++) { x = document.createElement('span'); x.className = 'cvV'; x.textContent = alvo[k]; pal.appendChild(x); }
+        }
+        pal.querySelector('.cvV').className = 'cvLt';
+        if (',;'.indexOf(c) >= 0) freio = .7; else if ('.:?!'.indexOf(c) >= 0) freio = .92;
+      }
+      mostra++;
+    };
+    var passo = function (t) {
+      var dt = Math.min(.05, (t - (ant || t)) / 1000); ant = t;
+      if (mostra >= alvo.length) { tic = null; vel = 0; if (ultimo && o.fim) o.fim(); return; }   // alcançou o que chegou: espera o pedaço seguinte
+      if (pos < mostra || pos > mostra + 1) pos = mostra;
+      freio *= Math.exp(-dt / .22); vel += (34 * (1 - freio) * (alvo.length - mostra > 120 ? 3 : 1) - vel) * Math.min(1, dt / .12); pos += vel * dt;
+      var el = o.el();
+      if (!el) { mostra = Math.max(mostra, 1); if (o.falta(mostra) === false) { tic = null; return; } }   // o balão ainda mostrava os pontinhos: nasce com a 1ª letra
+      else { if (el !== onde) { onde = el; pal = null; } while (mostra < alvo.length && mostra < pos) solta(el); o.andou(mostra); }
+      tic = requestAnimationFrame(passo);
+    };
+    var w = {
+      chega: function (es, fim, desde) {   // o texto até aqui (recomeçou = escreve de novo do começo) · fim = é o texto inteiro · desde = já estão à vista as primeiras N letras
+        if (desde != null) mostra = desde; else if (es.indexOf(alvo.slice(0, mostra)) !== 0) { mostra = 0; if (o.recomeca) o.recomeca(); }
+        alvo = es; ultimo = !!fim;
+        if (!tic) { ant = 0; tic = requestAnimationFrame(passo); }
+      },
+      para: function () { if (tic) cancelAnimationFrame(tic); tic = null; },
+      zera: function () { w.para(); alvo = ''; mostra = 0; },
+      alvo: function () { return alvo; }, mostra: function () { return mostra; }
+    };
+    return w;
+  }
+  // A FALA QUE CHEGA PRONTA TAMBÉM É ESCRITA (a inteira, como o "Feito: cheguei…", e o resto da que vinha aos pedaços): p = o balão dela, já
+  // desenhado; ja = quantas letras já estavam à vista. A hora entra por último, clareando. Só o desenho muda: a fala já está guardada inteira —
+  // se a conversa for desenhada de novo no meio, ela aparece pronta
+  function cvRevela(p, texto, ja, segue) {
+    var h = p && p.querySelector('.cvH'), q = p && p.querySelector('.tvQuem');
+    if (!p || REDUCED || !texto || ja >= texto.length || texto.indexOf('```') >= 0 || p.querySelector('.cvCp,.cvFt,img,button,details')) return;
+    [].slice.call(p.childNodes).forEach(function (n) { if (n !== q && n !== h) p.removeChild(n); });
+    var e = document.createElement('span'), pena = document.createElement('i'); e.className = 'cvEscr'; e.innerHTML = cvPars(texto.slice(0, ja)); pena.className = 'cvPena';
+    p.insertBefore(e, h); p.insertBefore(pena, h); if (h) h.classList.add('cvHEsp');
+    var w = cvEscritor({ el: function () { return e.isConnected ? e : null; }, falta: function () { return false; }, andou: function () { if (segue) segue(); },
+      fim: function () { pena.classList.add('fim'); if (h) h.classList.remove('cvHEsp'); } });
+    w.chega(texto, true, ja);
+  }   // os três pontinhos do "digitando…"
   var CV_VISTO = 'lf_cvVisto';
   var CV_FICA = 12000;   // quanto a fala nova fica no cartão (12 s: dá para ler duas linhas com calma; depois ele some — dono 13/12 02:02)   // até quando o dono já viu as Conversas (o não lido do cartão)
   function cvDia(em) { var d = em ? new Date(em) : new Date(); return isNaN(d) ? '' : d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
@@ -121,13 +181,14 @@
     };
     // A CONVERSA SEGUE A ÚLTIMA FALA SÓ SE ELE ESTÁ NELA (dono 21/12 22:42): o único lugar que desce a lista; onde ele está é a própria rolagem
     // que diz (api.noFim). Quem subiu para ler não é puxado — nem pela fala nova, nem pelo teclado, nem pela foto, nem ao responder
+    api.revela = function (em, texto, ja) { var x = em && c.querySelector('.tvLista .cvL[data-em="' + em + '"] .tvB'); if (x && c.classList.contains('aberta')) cvRevela(x, texto, ja, api.segue); };   // a fala que acabou de chegar, escrita (cvRevela)
     api.segue = function () { var L = c.querySelector('.tvLista'); if (api.noFim) L.scrollTop = L.scrollHeight; };
     // uma fala: a sua à direita; a dos outros com o rosto e "Nome · 08:40" (o desenho aprovado das Conversas)
     // O BOTÃO COPIAR (dono 06/12 22:28: "aquele botãozinho para eu poder copiar seus prompts"): o texto que a sessão escreve entre
     // ``` … ``` (o recado para o dono colar noutra sessão) vira um bloco próprio com "Copiar" ao lado — um toque, está copiado
     var cvTexto = function (t) {
       return String(t || '').split('```').map(function (x, i) {
-        return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : esc(x).replace(/\n{2,}/g, '<span class="cvPar"></span>');   // dois enters = o respiro entre os parágrafos (dono 29/12: "como na redação"), e não uma linha em branco inteira
+        return i % 2 ? '<span class="cvCp"><code>' + esc(x.trim()) + '</code><button type="button" class="cvCpB" data-cp="' + esc(x.trim()) + '">Copiar</button></span>' : cvPars(x);
       }).join('');
     };
     // a rubrica do balão (o jeito do WhatsApp): a hora DENTRO dele, embaixo à direita; na sua, o ✓✓ de entregue

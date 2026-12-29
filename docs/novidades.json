@@ -1,7 +1,7 @@
 {
- "nome": "5.93.0",
+ "nome": "5.93.1",
  "notas": [
-  "Na conversa, a fala dos robôs é escrita no tempo de uma fala: cada letra nasce suave, uma ponta de luz vai na frente, e os parágrafos ganham um respiro."
+  "Na conversa, a fala que chega pronta também é escrita, e a hora dela entra por último."
  ],
- "build": 810
+ "build": 811
 }
