@@ -1,0 +1,8 @@
+{
+ "id": "oficina-1228-232505-519",
+ "papel": "OFICINA",
+ "tarefa": "MEDIR, sem mudar nenhum arquivo do projeto: o navegador dos aparelhos (work/kit/sim.py: EXE e ARGS, aberto sem janela por work/stella/cerebro/maos/aparelho.py) consegue usar a placa de vídeo deste PC? 1) Abra o Chromium do sim.EXE com o Playwright do jeito de hoje (sim.ARGS, sem janela) numa página de teste com uma animação pesada em canvas/WebGL a tela cheia de 393x873 com device_scale_factor 2, e meça por 10 s: quantos requestAnimationFrame por segundo a página faz, e quantos quadros por segundo o CDP Page.startScreencast (jpeg, quality 75, everyNthFrame 1, com o Ack de cada quadro) entrega. Leia também chrome://gpu (ou navigator.gpu / o renderer do WebGL: UNMASKED_RENDERER_WEBGL) e diga se é SwiftShader/llvmpipe (processador) ou a placa. 2) Repita com as opções que ligam a placa, uma combinação por vez, e a mesma medida: --headless=new; --enable-gpu --ignore-gpu-blocklist; --use-gl=angle --use-angle=vulkan (ou gl / d3d11, o que existir neste sistema); --enable-features=Vulkan; e também com janela (headless=False) se houver tela (WSLg/DISPLAY). 3) Diga qual é o sistema onde isso roda (Windows nativo, WSL2, a versão do Chromium, a placa e o driver: nvidia-smi) e se a placa está ocupada pelo Intelecto. Entregue uma tabela curta: opções → renderer → rAF por segundo → quadros do screencast por segundo. Escreva o programa de medida numa pasta temporária, não no projeto. Não instale nada sem necessidade; se precisar instalar, diga o quê e pare.",
+ "commit": "5dd21255cf16adc4b9cff08fb810fdbec34bb24c",
+ "quem": "OFICINA",
+ "em": "2026-12-28 23:25:05"
+}
