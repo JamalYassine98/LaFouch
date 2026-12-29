@@ -428,6 +428,10 @@ def forma_da_leitura(forma, candidatas, faz=(), mesa=(), anota=()):
 @functools.lru_cache(maxsize=256)
 def _entende(frase, cands, quem_responde, fio, porta, mesa, quem, faz=(), anota=(), pensada=''):   # a mesma frase com as mesmas candidatas não é lida duas vezes (a memória pergunta mais de uma vez por mensagem)
     livro, forma = aula('situacao'); forma = forma_da_leitura(forma, len(cands), faz, mesa, anota)
+    # NUMA MESA, TODA FALA LEVA O NOME DE QUEM DISSE, como num grupo (dono 29/12 06:23: "a estrutura de como se faz uma conversação… um grupo de WhatsApp" · "cada um conhece os outros mas sabe de si mesmo"): as de quem responde vinham como "robô" e as dos
+    # outros com o nome. Medido no PC (29/12, work/esbocos/o-que-fazer/mede_para.py): com o Argus tendo falado uma vez, "Bom, muito bom" e "Gostei" iam para o Argus — o único NOME da conversa —, e "o que você acha do Argus?" também; com o nome dela nas falas dela, voltam para ela
+    eu = next((m for m in mesa if m.lower() == str(quem_responde).split('\n')[0].strip().lower()), '')
+    if eu: fio = tuple((eu if q == 'robô' else q, t) for q, t in fio)
     corpo = ('NA MESA: %s\n\n' % ', '.join(mesa) if mesa else '') + na_mesa(quem_responde) + a_conversa(frase, fio, quem) + '\n\nSITUAÇÕES CANDIDATAS:\n' + ('\n'.join('[%d] %s — %s' % (i + 1, n, a) for i, (n, a) in enumerate(cands)) or '(nenhuma)')
     corpo += ''.join('\n\nANOTE TAMBÉM "%s" (logo depois d%s %s): %s' % (n, 'a' if onde.endswith('cao') else 'o', onde, t) for n, _, t, onde in sorted(_onde(anota, faz), key=lambda x: [*forma['properties']].index(x[0])))
     # QUEM RESPONDE, CEDO (dono 21/12 01:39: "ele demora para mostrar quem está pensando"): o "para" é a 2ª linha da ficha — quem a conversa pôs
