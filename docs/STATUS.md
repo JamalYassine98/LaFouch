@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | firmar a prova da fala (3 vezes, 2 de 3) e o primeiro livro curto: entregar em linhas, no jeito da Situação | work/stella/escola/treina.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
