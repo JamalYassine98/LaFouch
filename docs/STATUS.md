@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | quem responde: a ordem em três casos (sai o dono do assunto e a entrada por vontade) e o balão que já nasce com o rosto | work/stella/memoria/aprende.py, work/stella/central/ponte_stella.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 02:49 — CLAUDINHO: quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa
 - 29/12 02:05 — CLAUDINHO: a câmera do Argus dentro do balão da conversa (app v808 no Teste; o dono viu abrir)
 - 29/12 01:37 — CLAUDINHO: os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao
 - 28/12 23:31 — CLAUDINHO: inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 28/12 19:30 — CLAUDINHO: o historico da conversa no ar (e0d5f5e00): o que a fala do dono pede vem do historico como foi dito; estudo da folha parado; 12 testes pela mesa
 - 28/12 16:55 — CLAUDINHO: o livro da Stella ensina que pedir ajuda e subir ao motor, e a opcao leva o nome (871dab631), por ordem do dono; o PC pegou, ponte quente 16:54; o dono testa
 - 28/12 16:19 — CLAUDINHO: aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora
-- 28/12 16:12 — CLAUDINHO: aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos

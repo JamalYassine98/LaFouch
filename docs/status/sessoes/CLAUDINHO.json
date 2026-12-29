@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "quem responde: a ordem em três casos (sai o dono do assunto e a entrada por vontade) e o balão que já nasce com o rosto",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798523361.7266207,
+   "r": "quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa"
+  },
   {
    "t": 1798520739.5918777,
    "r": "a câmera do Argus dentro do balão da conversa (app v808 no Teste; o dono viu abrir)"
@@ -42,10 +42,6 @@
   {
    "t": 1798485574.5630581,
    "r": "aula tirar a raiz v3, ensinada com metodo (82c091053, rascunho fora da escola; a Stella nao mudou): a raiz saiu certa nos 3 assuntos e sem fato falso; os fatos verdadeiros ficaram de fora"
-  },
-  {
-   "t": 1798485138.0738292,
-   "r": "aula tirar a raiz v2 (66c1b3a51, rascunho fora da escola; a Stella nao mudou): os fatos da Farmafit sairam certos; a raiz do espanhol piorou; proximo: duas passadas e mais casos"
   }
  ],
  "bateria": {
