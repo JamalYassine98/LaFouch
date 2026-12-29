@@ -237,10 +237,23 @@ _MONTOU = threading.local()   # o que se contou da MONTAGEM: a leitura da frase 
 
 def aula(materia):
     """(o livro com o pedido, o formulário) da aula mais nova de uma matéria da escola (escola/intelecto/base/<matéria>); relido se o arquivo mudou"""
+    if materia in _DADA: a = _DADA[materia]; return a['livro'] + '\n\n' + a['pedido'], a['formulario']
     arq = sorted(glob.glob(casa.escola('intelecto', 'base', materia, '*.json')))[-1]; mk = (arq, os.path.getmtime(arq))
     if _AULA.get(materia, (None,))[0] != mk:
         a = json.load(open(arq, encoding='utf-8')); _AULA[materia] = (mk, a['livro'] + '\n\n' + a['pedido'], a['formulario'])
     return _AULA[materia][1:]
+
+
+_DADA = {}   # a aula que a escola está PROVANDO, no lugar da de hoje (com_o_livro): só no programa da escola, que roda ao lado da conversa
+
+
+@contextlib.contextmanager
+def com_o_livro(materia, a):
+    """A ESCOLA PROVA UM LIVRO PELA CONVERSA DE VERDADE (a prova da fala, 29/12): enquanto dura, quem abre esta matéria (aula) lê a aula dada —
+    a que espera na folha, ou a de hoje — e não a mais nova da pasta. Vale só neste programa: a conversa, no plantão, segue com o livro dela"""
+    _DADA[materia] = a
+    try: yield
+    finally: _DADA.pop(materia, None)
 
 
 def _capitulo(nome):

@@ -335,6 +335,26 @@ def _como_corrige(formulario, prova):
     return dict(formulario, properties=P), len({casa.sem_acento(x) for x in diz}) < len(diz), [k for k, v in P.items() if v.get('type') == 'integer' or v.get('enum') == list(calculadora.DIAS)] if 'conta' in P or 'contagem' in P else []
 
 
+def _a_fala(q, a):
+    """A PROVA DA FALA (dono 29/12: "a escola é termômetro, não escola" · "se fizermos um sistema onde a própria escola muda o livro até ir melhorando?"): a pergunta passa
+    pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
+    escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
+    'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
+    veio → o mesmo texto; não veio → vazio). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
+    import livre; from fonte import ferramentas; from intelecto import maior
+    class Escolheu(Exception): pass
+    F = [l.split(': ', 1) for l in q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n') if ': ' in l]; fio, frase = [tuple(x) for x in F[:-1]], F[-1][1]
+    def para_aqui(nome, *_, **__): raise Escolheu(nome)
+    de_verdade, ferramentas.viva, t = ferramentas.viva, para_aqui, time.time()
+    try:
+        with maior.com_o_livro('tempo-livre', a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
+    except Escolheu as e: r = {'escolha': str(e)}
+    finally: ferramentas.viva = de_verdade
+    fala = str(r.get('fala') or ''); tem = str(q['gabarito'].get('tem') or '')
+    return {'escolha': r.get('escolha') or '', 'buscou': 'não' if r.get('escolha') == 'falar' else 'sim', 'forma': 'linhas' if len(re.findall(r'(?m)^\s*(?:[-•–]|\d+[.)])\s', fala)) >= 2 else 'corrida',
+            'tem': tem if tem and casa.sem_acento(tem).lower() in casa.sem_acento(fala).lower() else '', 'fala': fala, 'quero': r.get('quero')}, round(time.time() - t, 2), 0, {}
+
+
 def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
     """A RODADA PEQUENA DA BASE LINGUÍSTICA, POR MATÉRIA (dono 15/12 09:12: "assim como a aula é dividida em matérias: español e português").
     Cada matéria tem a sua pasta — escola/intelecto/base/portugues/ e base/espanhol/ — e dentro dela as aulas NN-<nome>.json, escritas pelo professor
@@ -408,7 +428,8 @@ def aula(materia, nome='', log=print, paralela=False, super_n=0, dada=None):
         for q in prova:
             if dada and dada.get('para') and dada['para'](): vivo.fim(); return None
             vivo.pergunta(q)
-            if materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
+            if materia == 'tempo-livre': f, seg, n, tm = _a_fala(q, a)   # a fala não é uma leitura só: passa pelo caminho de verdade (pensar, escolher, escrever)
+            elif materia == 'montar-frase' and '(nenhuma situação encontrada)' in q['frase']:   # regra de programa: sem situação na memória o montar não é chamado — sobe
                 f, seg, n, tm = {'serve': 'não', 'pecas': [], 'fala': '', 'tipo': 'subir'}, 0.0, 0, {}
             else: f, seg, n, tm = anota(livro_da_lingua(livro, q['frase']), q['frase'], maior.forma_da_leitura(forma, len(re.findall(r'^\[\d+\] ', q['frase'], re.M)), supergerar.saidas(q['frase'])) if materia == 'situacao' else forma, 80 if materia not in ("montar-frase", "situacao", "limites", "lingua-real", "lingua-certa") else 1100 if dada else 360)   # a dada: o tamanho da conversa (maior._monta)
             if materia == 'situacao' and isinstance(f, dict) and 'mais_proxima' in f:   # o NÚMERO é consequência: a mais próxima, se bate; senão 0 (nenhuma → sobe)
