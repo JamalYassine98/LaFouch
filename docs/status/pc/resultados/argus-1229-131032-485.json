@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-131032-485",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "98f065c518c8a105a4f55dba42a944860dbf83e4",
  "ramo": "pc/argus/argus-1229-131032-485",
  "pedido_em": "2026-12-29 13:10:32",
+ "commit": "98f065c518c8a105a4f55dba42a944860dbf83e4",
  "comeco": "2026-12-29 13:10:49",
- "onde": "pc",
  "argus": [
   "argus-1229-131032-485"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-131032-485": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: ainda não terminou — o teste da prova da aula passou do tempo máximo que eu consigo esperar aqui e continua rodando em segundo plano. Não respondi \"feito\" porque ainda não vi o fim nem o resultado.\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes). Rodei `python3 work/esbocos/o-que-fazer/mede_prova_aula.py` em primeiro plano; estourou os 600 s e foi para o segundo plano (tarefa bkwui6q0f). Até o momento em que li o arquivo de saída, havia 5 de 6 perguntas e nenhum resultado final. Não alterei arquivos e não chamei olhos. Não iniciei uma segunda cópia. Se o processo ainda estiver ativo, o próximo passo é esperar o fim dele e pegar a última linha de resultado; se ele tiver parado, é preciso rodar de novo, e vale fazer isso depois de resolver a divergência de ramos e o erro em `livre.py` visto antes.",
  "fim": "2026-12-29 13:20:57",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 1.9271545399999999,
+ "tokens": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 25552,
+  "cache_read_input_tokens": 1475697,
+  "output_tokens": 66,
+  "falas": 6
+ },
+ "voltas": 2,
+ "minutos": 12.5
 }
