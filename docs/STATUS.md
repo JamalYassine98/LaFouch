@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a segunda cadeira: o que deixou de valer na ficha, só olhando | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/bibliotecaria.py, work/stella/central/vigia.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 07:10 — CLAUDINHO: a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)
 - 29/12 06:59 — CLAUDINHO: na mesa toda fala leva o nome de quem disse (15a198fff): frases soltas voltaram para a Stella no teste
 - 29/12 06:19 — CLAUDINHO: uma pergunta, uma resposta em dois pedidos (106f39808): aviso curto com ferramenta, fala só ao escolher falar — testado na mesa
 - 29/12 06:08 — CLAUDINHO: parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 03:59 — CLAUDINHO: a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio
 - 29/12 03:47 — CLAUDINHO: a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)
 - 29/12 02:49 — CLAUDINHO: quem responde, parte 1: o balão nasce com o rosto (v809), o assunto não troca o robô, o nome sai cedo, e a vontade só entra quando o dono abre a conversa
-- 29/12 02:05 — CLAUDINHO: a câmera do Argus dentro do balão da conversa (app v808 no Teste; o dono viu abrir)
