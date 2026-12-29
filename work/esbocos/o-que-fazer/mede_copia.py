@@ -1,6 +1,14 @@
 # A MEDIDA DA CÓPIA (29/12 09:27: a receita do café parou no passo 1, no mesmo desenho da resposta de antes): a MESMA fala, pela vontade de verdade dela (livre.responde), 3 vezes COM a conversa de antes e 3 vezes SEM ela.
 # Só MEDE: nada é guardado (nenhuma ferramenta roda, nada vai à memória). Diz, de cada resposta: quantas linhas, quantos passos numerados, e a fala.
 import sys, os, re, time, pathlib
+try: import numpy  # noqa: F401
+except ImportError:   # o python do sistema não tem o que a Stella usa: roda com o MESMO python do plantão dela
+    import glob
+    for c in glob.glob('/proc/[0-9]*/cmdline'):
+        try: A = open(c, 'rb').read().split(b'\0')
+        except OSError: continue
+        if len(A) > 1 and any(x.endswith(b'plantao.py') for x in A[1:3]) and b'python' in A[0] and A[0].decode() != sys.executable: os.execv(A[0].decode(), [A[0].decode(), os.path.abspath(__file__)])
+    raise
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central()]
 import intelecto; from intelecto import maior
