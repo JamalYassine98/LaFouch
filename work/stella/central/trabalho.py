@@ -321,7 +321,7 @@ def _pedidos_txt(P):
                      'tudo que o claude tem, MAS sem os gastos": chegou aqui porque a memória e as ferramentas sozinhas não resolveram. PRIMEIRO as '
                      'SUAS ferramentas, você mesmo: o seu aparelho (olho.py ARGUS olha | vai | toca | confere) e as consultas (ferramentas.py '
                      'consulta <nome> "<o quê>"); se uma resolve, FAÇA e responda, sem chamar olho nenhum. Só o que tem partes ou é trabalho de fazer '
-                     '— mudar o app, o site, a nuvem, um esboço — você reparte entre os seus olhos (a ficha única "olho": todos iguais, até 8 ao mesmo tempo; DÊ A CADA UM A CADEIRA DELE — comece o pedido por "Você é o OLHO<n>.", n de 1 a 8, uma que nenhum outro olho seu esteja usando: é com ela que ele mexe no cômodo dele, no app do dono), cada parte com o motor que a '
+                     '— mudar o app, o site, a nuvem, um esboço — você reparte entre os seus olhos (a ficha única "olho": todos iguais, até 8 ao mesmo tempo; DÊ A CADA UM A CADEIRA DELE — comece o pedido por "Você é o OLHO<n>.", n de 2 a 8, uma que nenhum outro olho seu esteja usando: é com ela que ele mexe no cômodo dele, no app do dono; a 1ª câmera é a SUA — o seu olho.py ARGUS trabalha nela), cada parte com o motor que a '
                      'escada der — python3 -c "import sys; sys.path.insert(0, \'work/stella/cerebro\'); import escada; print(escada.modelo_sessao(\'<a parte>\', \'OLHO\'))"):\n%s'
                      % (p['id'], p['tarefa'])) if p['papel'] == 'ARGUS' else
                     ('PEDIDO %s — o dono chamou a STELLA pelo nome, e A STELLA É VOCÊ (dono 20/12: "ela é literalmente um claude, ela devia poder '
@@ -693,7 +693,7 @@ def _olhos_do_argus(e):
                 # A CADEIRA (28/12: os olhos sem nome): a que o Argus deu ao olho no pedido ("Você é o OLHO3" — é com ela que o olho mexe no
                 # cômodo dele, olho.py OLHO3 …); sem ela no pedido, a 1ª livre (só a câmera: esse olho não tem cômodo)
                 i = b.get('input') or {}; usadas = {c for c, _ in abertos.values()}; m = re.search(r'\b(%s[1-8])\b' % casa.OLHO, str(i.get('prompt') or ''))
-                livres = [o for o in ([m.group(1)] if m else []) + list(casa.OLHOS_TODOS) if o not in usadas]
+                livres = [o for o in ([m.group(1)] if m else []) + list(casa.OLHOS_TODOS) if o not in usadas and o != casa.DO_ARGUS]   # (a 1ª cadeira é a do próprio Argus)
                 if str(i.get('subagent_type') or '').upper() == casa.OLHO and livres: abertos[b.get('id')] = (livres[0], str(i.get('description') or 'trabalhando')); e.setdefault('cadeiras', set()).add(livres[0])
             elif b.get('type') == 'tool_result': abertos.pop(b.get('tool_use_id'), None)   # a câmera apaga; o cômodo do olho fica até o pedido ser entregue (acompanha): o Argus ainda confere a tela dele (confere.py, tela:<OLHO>)
     return {o: d for o, d in abertos.values()}

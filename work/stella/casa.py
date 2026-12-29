@@ -67,6 +67,10 @@ ROBOS = ('argus', 'semp', 'titan', 'elia', 'lulinet', 'laulinet')   # UMA Stella
 # lista da porta da sala são GERADAS por tools/regras-teste.py (functions/nomes.json; a trava: --conferir, que a prova da nuvem roda).
 OLHO = 'OLHO'   # a ficha única (.claude/agents/olho.md): o Argus chama "olho", até 8 ao mesmo tempo, e dá a cada um a cadeira dele
 OLHOS_TODOS = tuple('%s%d' % (OLHO, i) for i in range(1, 9))   # os 8, na ordem do escritório (as câmeras)
+# A CADEIRA DO PRÓPRIO ARGUS (dono 29/12 01:12: o Claude é o Argus com um motor mais potente e usa as mesmas coisas — o olho é só a ferramenta, a
+# câmera com o ponteiro): o que o Argus faz no app, pense por ele o motor dele ou o Claude, acontece na 1ª câmera; as outras sete são das partes
+# que a sessão dele reparte. O Argus não tem mais um corpo fora das câmeras.
+DO_ARGUS = OLHOS_TODOS[0]
 def sem_acento(t):
     """o texto sem acento ("Esboço" → "Esboco", "día" → "dia"): a regra de comparar o que o dono disse com um nome, num lugar só."""
     import unicodedata; t = str(t or '')

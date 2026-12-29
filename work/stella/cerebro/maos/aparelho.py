@@ -322,11 +322,6 @@ def abre(quem, tela=None, log=None, prazo=60):
 _SALA = {}   # quem → a fila das mãos dele NA SALA (o cômodo dele no app do dono; com a vez, a tela do dono): na_mesa a põe e a tira
 
 
-def na_sala(quem='ARGUS'):
-    """a fila das mãos de `quem` na sala aberta agora, ou None (o laboratório fechado)"""
-    return _SALA.get(quem)
-
-
 import threading; _SENTANDO = threading.Lock()   # um olho entra na sala uma vez só, mesmo com dois gestos dele ao mesmo tempo
 _ENTRADA = []   # com o corpo do Argus na sala: [como um olho entra nela (quem → a sala dele, já com o crachá), o 'para' do corpo] — na_mesa põe e tira
 
@@ -348,20 +343,28 @@ def _senta(quem, log=None):
 
 
 def levanta(quem):
-    """o trabalho do olho acabou (trabalho._olhos_do_argus): as mãos dele saem da sala e o cômodo dele fecha no app (na_mesa). Sem ele na sala, nada."""
+    """o trabalho do olho acabou (trabalho.acompanha): as mãos dele saem da sala e o cômodo dele fecha no app (na_mesa). Sem ele na sala,
+    nada. A cadeira do próprio Argus não se levanta: fica com ele enquanto a sala viver."""
     f = _SALA.get(quem)
-    if f is not None and quem in casa.OLHOS_TODOS: f.put(None)
+    if f is not None and quem in casa.OLHOS_TODOS and quem != DO_ARGUS: f.put(None)
+
+
+DO_ARGUS = casa.DO_ARGUS   # a cadeira em que o próprio Argus trabalha (a lista é a da casa)
 
 
 def fila(quem, abre_=False, log=None, gesto=None):
-    """AS MÃOS DE CADA UM, NO CÔMODO DELE (dono 28/12 23:22–23:28: até oito olhos, cada um com o ponteiro dele; o que é dentro do app acontece no
-    celular do dono — de 21 a 28/12 o gesto de qualquer um ia ao corpo do Argus, um só): o gesto do Argus (a conversa, a ferramenta das mãos, a
-    sessão pelo olho.py) vai à fila do corpo dele — o vigia na sala; o de um olho, à do cômodo desse olho, que entra na sala no 1º gesto
-    (abre_=True: _senta) e sai quando o trabalho dele acaba (levanta). O navegador do PC fica só para a CONFERÊNCIA das telas (gesto 'confere': o
-    comparador do selo roda nele; abre_=True abre o do olho que confere). → a fila, ou None (sem corpo agora: o app ainda não entrou na sala)."""
+    """AS MÃOS, SEMPRE NUM OLHO (dono 28/12 23:22–23:28: até oito olhos, cada um com o ponteiro dele, no celular do dono · 29/12 01:12: o olho
+    é só a ferramenta — a câmera com o ponteiro —, e quem pensa pelo Argus, o motor dele ou o Claude, usa as mesmas): o gesto do ARGUS (a
+    conversa, a ferramenta das mãos, a sessão pelo olho.py) vai ao cômodo da cadeira dele (DO_ARGUS), que entra na sala no 1º pedido e fica; o
+    de outra cadeira (as partes que a sessão reparte), ao cômodo dela, que entra no 1º gesto (abre_=True: _senta) e sai quando o pedido é
+    entregue (levanta). O crachá ARGUS na sala é só a presença: é por ele que os olhos entram (_ENTRADA) — ele não tem cômodo. O navegador do PC
+    fica só para a CONFERÊNCIA das telas (gesto 'confere': o comparador do selo roda nele; abre_=True abre o do olho que confere).
+    → a fila, ou None (sem corpo agora: o app ainda não entrou na sala)."""
     if (gesto or {}).get('faz') != 'confere':
+        if quem == 'ARGUS': quem, abre_ = DO_ARGUS, True
         f = _SALA.get(quem)
         return _senta(quem, log) if f is None and abre_ and quem in casa.OLHOS_TODOS else f
+    if quem == 'ARGUS': quem = DO_ARGUS
     e = abre(quem, None, log) if abre_ else _ESCRITORIO.get(quem)
     return e['pedidos'] if e and e.get('tela') else None
 
@@ -523,7 +526,8 @@ def na_mesa(S, log, para, quem='ARGUS', pedidos=None, entra=None):
             if x: x[1].put('não toquei: o meu corpo saiu da sala')
         if entra and _ENTRADA[1:] == [para]:   # o corpo do Argus saiu: a entrada fecha e os olhos saem com ele
             del _ENTRADA[:]
-            for q in casa.OLHOS_TODOS: levanta(q)
+            for q in casa.OLHOS_TODOS:   # todos, a cadeira do próprio Argus também
+                if _SALA.get(q) is not None: _SALA[q].put(None)
         if quem in casa.OLHOS_TODOS and not para.is_set():   # o olho saiu com a sala viva (o trabalho dele acabou): o cômodo dele fecha no celular
             try: no_comodo(S, {'faz': 'fecha'})
             except BaseException: pass

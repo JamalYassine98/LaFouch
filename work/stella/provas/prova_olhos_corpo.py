@@ -21,7 +21,7 @@ def falso(quem, tela, e, log):   # o aparelho de mentira: vê uma tela, faz os g
 aparelho._escritorio = falso
 
 import queue
-O1, O2, O3 = casa.OLHOS_TODOS[:3]
+A1 = casa.DO_ARGUS; O1, O2, O3 = casa.OLHOS_TODOS[1:4]   # a cadeira do próprio Argus (a 1ª câmera) e três das partes que a sessão dele reparte
 ok('sem o corpo do Argus na sala, o gesto de um olho diz que falta o corpo (nunca abre outro aparelho)', aparelho.pede(O1, {'faz': 'toca', 'texto': 'Ajustes'}).startswith('sem o meu corpo') and not FEITOS)
 ORDENS = []   # (quem mandou, a ordem) — o que chegaria ao celular
 class Sala:   # a sala de mentira: o celular responde cada ordem na hora, no cômodo de quem a mandou
@@ -40,10 +40,12 @@ r = aparelho.pede(O1, {'faz': 'toca', 'texto': 'Ajustes'})
 ok('o gesto de um OLHO vai ao cômodo DELE: ele entra na sala com o nome dele e a ordem sai com ele', r.startswith('toquei em "Ajustes"') and ENTROU == [O1] and ORDENS[-1] == (O1, {'faz': 'toca', 'nome': 'Ajustes'}) and O1 not in aparelho._ESCRITORIO, (r, ENTROU, ORDENS))
 aparelho.pede(O1, {'faz': 'toca', 'texto': 'Voltar'})
 ok('o mesmo olho não entra duas vezes (as mãos dele já estão na sala)', ENTROU == [O1])
-ok('a conversa pega as mãos do corpo do Argus, e o gesto dele sai com o nome dele', aparelho.fila('ARGUS') is C and aparelho.pede('ARGUS', {'faz': 'toca', 'texto': 'Caixa'}).startswith('toquei') and ORDENS[-1][0] == 'ARGUS')
+ok('o gesto do próprio ARGUS (a conversa, o olho.py ARGUS) vai à cadeira dele, a 1ª câmera: o Argus não tem corpo fora das câmeras (29/12)', aparelho.pede('ARGUS', {'faz': 'toca', 'texto': 'Caixa'}).startswith('toquei') and ORDENS[-1] == (A1, {'faz': 'toca', 'nome': 'Caixa'}) and aparelho.fila('ARGUS') is aparelho._SALA[A1] and not [o for o in ORDENS if o[0] == 'ARGUS'])
+aparelho.levanta(A1); time.sleep(0.2)
+ok('a cadeira do Argus não se levanta: fica com ele enquanto a sala viver', aparelho._SALA.get(A1) is not None)
 aparelho.levanta(O1)
 while aparelho._SALA.get(O1) is not None or ORDENS[-1] != (O1, {'faz': 'fecha'}): time.sleep(0.02)   # (só a prova: espera a mão sair)
-ok('o trabalho do olho acabou: as mãos dele saem e o cômodo dele fecha no celular (a ordem fecha)', ORDENS[-1] == (O1, {'faz': 'fecha'}) and aparelho.fila('ARGUS') is C)
+ok('o trabalho do olho acabou: as mãos dele saem e o cômodo dele fecha no celular (a ordem fecha)', ORDENS[-1] == (O1, {'faz': 'fecha'}))
 r = aparelho.pede(O2, {'faz': 'confere', 'tela': 'Ajustes'}); aparelho._ESCRITORIO[O2]['tela'] = {'tela': 'inicio', 'textos': ['Início']}
 ok('só a conferência abre o navegador do olho', r == 'conferi Ajustes' and FEITOS[-1][0] == O2 and O2 not in ENTROU, (r, FEITOS[-1]))
 ok('o estado vai às câmeras do app no formato da regra ({OLHO: {faz}}), sem o Argus', aparelho.estado() == {O2: {'faz': 'em Início'}}, aparelho.estado())
@@ -66,7 +68,7 @@ os.remove(f['jpg'])
 ok('olho desconhecido é recusado (os nomes antigos também)', 'desconhecido' in str(olho.manda('FULANO', {'faz': 'olha'}, d)) and 'desconhecido' in str(olho.manda('TRACO', {'faz': 'olha'}, d)))
 ok('a pasta fica limpa (só o canal: nenhum pedido nem resposta sobrando)', not [f for f in os.listdir(d) if f != 'canal'], os.listdir(d))
 para.set(); C.put(None)
-while any(aparelho._SALA.get(q) is not None for q in ('ARGUS', O1, O2, O3)): time.sleep(0.02)   # (só a prova: espera todos saírem)
+while any(aparelho._SALA.get(q) is not None for q in ('ARGUS', A1, O1, O2, O3)): time.sleep(0.02)   # (só a prova: espera todos saírem)
 ok('o corpo do Argus saiu: os olhos saem com ele e a entrada fecha', not aparelho._ENTRADA and aparelho.pede(O3, {'faz': 'toca', 'texto': 'x'}).startswith('sem o meu corpo'))
 fim.set()
 for e in list(aparelho._ESCRITORIO.values()): e['para'].set()
