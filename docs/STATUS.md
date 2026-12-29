@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | livro da fala: por que voltou cheio depois da limpeza (só leitura do histórico) | — |
 
 ## Fila
 
