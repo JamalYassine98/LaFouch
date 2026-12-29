@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | livro limpo: o parágrafo 'desenvolva' volta ao texto de antes (a medida lado a lado mostrou que a troca piorou) | work/stella/escola/intelecto/base/tempo-livre/02-o-que-ficou-em-mim.json |
 
 ## Fila
 
