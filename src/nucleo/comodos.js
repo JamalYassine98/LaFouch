@@ -231,7 +231,7 @@
     var ab = cmdVisita(), algum = false, noChat = false;
     Object.keys(CMD.por).forEach(function (s) {
       // a vaga à vista: a do balão da conversa primeiro (a janela das Conversas fica por cima da tela, e a câmera do escritório atrás dela)
-      var vs = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; }), v = vs.filter(function (x) { return x.closest('.cvCam'); })[0] || vs[0];
+      var f = CMD.por[s].f, vs = [].filter.call(document.querySelectorAll('.cmdVaga[data-cmd="' + s + '"]'), function (x) { return x.getClientRects().length; }), v = vs.filter(function (x) { return x.closest('.cvCam'); })[0] || vs[0];
       if (v && v.closest('.cvCam')) noChat = true;
       f.classList.toggle('dentro', s === ab);
       // visitado, o cômodo não pinta a própria conversa (o lugar dela fica): a que se vê e se usa é a da casa, por cima — nunca duas

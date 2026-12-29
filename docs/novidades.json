@@ -1,7 +1,7 @@
 {
- "nome": "5.91.0",
+ "nome": "5.91.1",
  "notas": [
   "Na conversa, quando o Argus trabalha no app, o balão dele abre a câmera: o senhor vê ao vivo o que ele faz, e ela fecha quando a resposta chega."
  ],
- "build": 807
+ "build": 808
 }
