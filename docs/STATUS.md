@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | fluxograma da escola em cima do circuito (Hoje × Proposta), só desenho | — |
 
 ## Fila
 
