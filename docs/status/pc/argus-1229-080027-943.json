@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-080027-943",
+ "papel": "ARGUS",
+ "tarefa": "Rode exatamente este comando, uma vez, espere terminar (leva uns 5 minutos) e me devolva só a última linha (PLACAR), sem mudar nenhum arquivo: python3 work/esbocos/o-que-fazer/mede_ordens.py",
+ "commit": "afd0352c44e0a9c47758cecd6d23fec4858e22a6",
+ "quem": "ARGUS",
+ "em": "2026-12-29 08:00:27",
+ "modelo": "haiku"
+}
