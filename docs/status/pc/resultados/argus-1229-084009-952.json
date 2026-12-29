@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-084009-952": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: a saída inteira do teste da Stella (a conversa com ela no servidor de fala):\n- servidor no ar: sim, com o contexto de 6144 palavras\n- \"Stella, que dia bonito hoje, não acha?\" → respondeu a Stella, em 9,0 s\n- \"Me conta uma coisa que você aprendeu esta semana\" → respondeu a Stella, em 0,2 s; ela não entendeu nenhum comando (o \"faz\" ficou vazio)\n\n— TÉCNICO: rodei `python3 work/esbocos/o-que-fazer/mede_um.py` uma vez, em primeiro plano, e devolvi a saída inteira. Nenhum arquivo foi alterado e nenhum olho foi chamado. Esta saída não diz se as respostas estão boas, só que vieram; a primeira levou 9 s e a segunda 0,2 s.",
+ "fim": "2026-12-29 08:45:41",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
