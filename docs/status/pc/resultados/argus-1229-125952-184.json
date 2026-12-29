@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-125952-184",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "79be9a25e5c9e5b607796a95a6f57e5c47713ca6",
  "ramo": "pc/argus/argus-1229-125952-184",
  "pedido_em": "2026-12-29 12:59:52",
+ "commit": "79be9a25e5c9e5b607796a95a6f57e5c47713ca6",
  "comeco": "2026-12-29 13:00:11",
- "onde": "pc",
  "argus": [
   "argus-1229-125952-184"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-125952-184": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: erro — o teste da prova da aula parou no meio, por um erro no programa, e não terminou.\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes). Rodei `python3 work/esbocos/o-que-fazer/mede_prova_aula.py` uma vez, em primeiro plano; saiu com código 1 depois da primeira pergunta. O erro está em `work/stella/cerebro/livre.py`, linha 507, na função `responde`, ao chamar `I.quer(...)` dentro de um `try`. Não alterei arquivos e não chamei olhos. Não tentei de novo, para não rodar o teste por conta própria; o conserto do `livre.py` fica com a sessão do projeto ou com você.",
  "fim": "2026-12-29 13:02:00",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 1.70445039,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 22566,
+  "cache_read_input_tokens": 654712,
+  "output_tokens": 35,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 1.9
 }
