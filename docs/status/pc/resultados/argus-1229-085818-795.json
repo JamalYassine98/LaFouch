@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-085818-795": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: ok\n\n— TÉCNICO: o pedido pedia só a palavra \"ok\", sem mudar nada. Não rodei comandos, não chamei olhos e não alterei arquivos.",
+ "fim": "2026-12-29 08:58:53",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
