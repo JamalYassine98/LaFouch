@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-111240-827": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: feito\n\n— TÉCNICO: não fiz o `git pull` do main, porque ele já tinha falhado antes com ramos divergentes e eu não resolvo essa divergência sem você. O `mede_limpeza.py` já estava na pasta, a árvore estava limpa, e rodei `python3 work/esbocos/o-que-fazer/mede_limpeza.py` uma vez, em primeiro plano; terminou sem erro. Não alterei arquivos e não chamei olhos. A saída compara o livro antigo (23.087 letras) com o limpo (18.469) em três conversas de teste, mas o programa não dá veredito; a leitura fica com você.",
+ "fim": "2026-12-29 11:16:35",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
