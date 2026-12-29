@@ -264,15 +264,19 @@ MAIS = 2   # quantos, além de quem respondeu, podem entrar por vontade numa fal
 _ENTROU = {}   # quem entrou por vontade na última conversa de mesa: quem tem vontade MÉDIA entra uma sim, uma não (a variação: nunca os mesmos sempre)
 
 
-def com_vontade(respondeu, na_mesa, ap, gaveta, ocupado=lambda v: False, log=print):
+def com_vontade(respondeu, na_mesa, ap, gaveta, texto, ocupado=lambda v: False, log=print):
     """QUEM MAIS QUER RESPONDER a esta fala → os nomes, na ordem da mesa (até MAIS). Só quando a ficha lida é de todos e a conversa é de mesa
     (DE_MESA). A vontade de cada um é LIDA NA FICHA DE PERSONALIDADE dele pelo Intelecto (intelecto.vontade — uma vez por ficha; dono: "existe
     literalmente a personalidade de cada robô"): alta = entra · média = uma sim, uma não · baixa = só chamado ou no assunto dele. Quem está
-    OCUPADO (um trabalho dele rodando) fica quieto. Na conversa com quem é só do dono (a Elia) ninguém entra: é dos dois."""
+    OCUPADO (um trabalho dele rodando) fica quieto. Na conversa com quem é só do dono (a Elia) ninguém entra: é dos dois. E SÓ QUANDO ELE ABRE
+    UMA CONVERSA, não quando continua uma (dono 29/12: "tá atrapalhando na conversa, como se alguém se intrometesse"): quem diz se a fala
+    continua o assunto ou abre um novo é a leitura do Intelecto (intelecto.assunto) — continua, ou ele não leu = ninguém entra."""
     if respondeu in casa.SO_DO_DONO: return []
     f = ap._ficha(ap.fichas(), gaveta or '') if ap and gaveta else None
     if not f or (f.get('oficio') or casa.TODOS) != casa.TODOS or f.get('categoria') not in DE_MESA: return []
     sys.path.insert(0, casa.cerebro()); import intelecto
+    a_ = intelecto.assunto(texto)
+    if not a_ or a_[1]: log('a conversa de mesa: ele continua a conversa com %s (o assunto %s) — ninguém entra por vontade' % (respondeu, 'segue' if a_ else 'não foi lido')); return []
     out, R = [], []
     for v in na_mesa:
         if v == respondeu: continue

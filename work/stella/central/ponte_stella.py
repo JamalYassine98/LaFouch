@@ -727,7 +727,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         try: andamento(doc, json.dumps(_com_mais(o1, mais, d.get('biblia')), ensure_ascii=False), tok or cracha(robo), 'ja')
         except Exception as e: log('a fala pronta, ao app (segue; vai com as outras): %s' % str(e)[:120])
     try:
-        outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta') or r.get('lida'), lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') in ('Memória', 'Vontade') and not ch else [])
+        outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta') or r.get('lida'), texto, lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') in ('Memória', 'Vontade') and not ch else [])
         if outros and not ch and not rc: o1 = a_fala(); ja()
         for v in outros:
             t_ = juntos[v].result() if v in juntos else vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
