@@ -1,7 +1,7 @@
 {
- "nome": "5.90.0",
+ "nome": "5.90.1",
  "notas": [
-  "No escritório do Argus, os oito olhos agora são iguais e sem nome: todos aparecem como Argus. Cada olho trabalha na tela dele, dentro do app, e tocar na câmera abre essa tela."
+  "No escritório do Argus, as câmeras dos olhos não levam mais nome: é só a câmera. Quando um olho trabalha, a câmera mostra o que ele faz."
  ],
- "build": 802
+ "build": 803
 }

@@ -4119,9 +4119,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 802;
+  var APP_BUILD = 803;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.90.0'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.90.1'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -25249,7 +25249,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   function olhoObraLinha(o) { return '<span class="obLinha" aria-hidden="true"><i style="transform:scaleX(' + (o.estado === 'construindo' ? (o.passo / o.de).toFixed(3) : 1) + ')"></i></span>'; }
   function olhoCartao(id, cls) {
     var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
-    var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), et = '<span class="saEt"><i></i>' + esc(nome) + (curto ? (c.curto ? ' · ' + esc(c.curto) : '') : ' · ' + esc(c.diz)) + '</span>';
+    var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), dz = curto ? c.curto || '' : c.diz;
+    // a etiqueta: o ponto do estado e, para o Argus e o Claudinho, o nome. A câmera de um OLHO não leva nome (dono 29/12 00:41: só a câmera) — só o que ele faz, quando há o que dizer
+    var et = '<span class="saEt"><i></i>' + esc(n ? dz : nome + (dz ? ' · ' + dz : '')) + '</span>';
     if (c.obra) return '<button type="button" class="' + k + '" data-act="reuCam" data-id="' + id + '" aria-label="Entrar na obra de ' + esc(nome) + ': ' + esc(c.diz) + '"><span class="saTela"><span class="cmdVaga" data-cmd="' + id + '"></span></span>' + olhoObraLinha(c.obra) + et + '</button>';
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
