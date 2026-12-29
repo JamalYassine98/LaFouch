@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "escola: medir a fala com as aulas de falar na mesa (só mede)",
- "arquivos": [
-  "work/esbocos/o-que-fazer/mede_aula.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798550462.6896577,
+   "r": "mede_aula rodado no PC (só mede): aulas de escrever na mesa melhoram a ordem da fala, não o conteúdo; nada mudado na Stella"
+  },
   {
    "t": 1798548179.4821265,
    "r": "a lista vai inteira: molde 16 pedaços + colagem por tipo (4dddaf10e); teste na mesa do suco de limão passou; a conversa ainda puxa (1/3 repetiu o erro antigo)"
@@ -40,10 +42,6 @@
   {
    "t": 1798535338.6847868,
    "r": "parágrafos ok (ceb6d58ef); promessa desfeita; saber-ou-imaginar só olha (fa2c1b75d); medida da 2ª cadeira na ficha da Lulinet: tirou as 2 linhas da vitrine"
-  },
-  {
-   "t": 1798532070.1592476,
-   "r": "quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou"
   }
  ],
  "bateria": {
