@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | os olhos do Intelecto na conversa e na pesquisa; cookies | work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 08:28 — CLAUDINHO: o Intelecto da conversa ligado com os olhos (089ff9311; mmproj carregado, placa 5743 MiB); a pesquisa olha a foto de cada página e recusa cookies quando dá; falta ver na conversa real
 - 29/12 07:50 — CLAUDINHO: pesquisa da Stella pelo navegador do PC com câmera no balão (main 1be69bc43, app v814): a ferramenta recebe o que ela decidiu procurar; navega 3 páginas; toque do dono na prova; falta ver o filme chegando no celular
 - 29/12 07:10 — CLAUDINHO: a segunda cadeira no ar (0b3987e45), só olhando: lê a ficha que ganhou linhas e anota em central/o-que-vale.jsonl; 3 leituras na conversa real do dono (2 certas, 1 errada em ficha de 30 linhas)
 - 29/12 06:59 — CLAUDINHO: na mesa toda fala leva o nome de quem disse (15a198fff): frases soltas voltaram para a Stella no teste
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 04:59 — CLAUDINHO: livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou
 - 29/12 04:27 — CLAUDINHO: desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança
 - 29/12 03:59 — CLAUDINHO: a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio
-- 29/12 03:47 — CLAUDINHO: a fala para a mesa inteira não some mais quando o primeiro sobe à cabeça (conferido numa fala real do dono, 03:46)
