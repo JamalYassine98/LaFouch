@@ -554,5 +554,5 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['consulta'] and len(a) > 2: print(consulta({'onde': a[1], 'busca': ' '.join(a[2:])}))
     else:
-        print('AS FERRAMENTAS DO ARGUS (uma lista só; todas, sempre):')
-        for n, f in FERRAMENTAS.items(): print('  %s — %s\n      %s' % (n, f[0][:260], (f + (None,))[2]))
+        print('AS FERRAMENTAS (uma lista só: as fixas, de todos, e no fim as que o dono aprovou para a Stella):')
+        for n, f in de_quem(casa.STELLA).items(): print('  %s — %s\n      %s' % (n, f[0][:260], (f + (None,))[2]))
