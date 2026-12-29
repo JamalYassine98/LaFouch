@@ -405,7 +405,7 @@ def _escritorio(quem, tela, e, log):
                         try: volta.put(confere(A, o.get('tela'), quem, T, log) if (o or {}).get('faz') == 'confere' else faz(A, o))
                         except Exception as x: volta.put('o gesto falhou (%s: %s)' % (type(x).__name__, str(x)[:120]))
                         e['faz'] = None; e['visto'] = time.time()
-                    e['para'].wait(1)
+                    T.tx.wait_for_timeout(1000)   # ESPERA ATENDENDO O NAVEGADOR (28/12: dormia 1 s aqui, e nesse segundo ninguém dizia "recebi" ao Chrome — o filme só anda quadro a quadro, com o aviso de cada um: chegava 1 por segundo e a câmera do dono vinha aos soluços)
             finally: T.fecha(); A.fecha()
     except Exception as x: log('aparelho de %s: %s: %s' % (quem, type(x).__name__, str(x)[:160]))
     finally: _ESCRITORIO.pop(quem, None); log('aparelho de %s: fechou (sem trabalho e ninguém olhando)' % quem)
