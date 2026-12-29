@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ligar a leitura saber-ou-imaginar e testar na mesa | work/stella/cerebro/intelecto/__init__.py |
+| CLAUDINHO | parágrafos da fala; promessa desfeita; depois, a segunda cadeira que arruma as fichas | work/stella/cerebro/intelecto/juncao.py |
 
 ## Fila
 
