@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ler por inteiro o caminho de subir e aprender, para a volta da escola usar o mesmo (só leitura e desenho) | — |
 
 ## Fila
 
