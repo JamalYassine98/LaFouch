@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a prova da fala: ler como a escola roda uma prova, para a fala passar pelo caminho de verdade (só leitura) | — |
 
 ## Fila
 
