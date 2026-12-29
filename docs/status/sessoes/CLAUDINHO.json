@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "uma pergunta, uma resposta: antes da ferramenta só o aviso, depois só o novo",
+ "arquivos": [
+  "work/stella/cerebro/livre.py"
+ ],
  "ultimas": [
   {
    "t": 1798527589.2155669,

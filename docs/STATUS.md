@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | uma pergunta, uma resposta: antes da ferramenta só o aviso, depois só o novo | work/stella/cerebro/livre.py |
 
 ## Fila
 
