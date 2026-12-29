@@ -50,8 +50,9 @@
   function olhoCartao(id, cls) {
     var c = olhoEstado(id), n = saN(id), nome = olhoNome(id), k = 'saMon olho-' + c.e + (c.obra ? ' obra' : '') + (cls ? ' ' + cls : '') + (c.at ? ' at' : '');
     var curto = c.e === 'livre' || / fila\b/.test(' ' + (cls || '')), dz = curto ? c.curto || '' : c.diz;
-    // a etiqueta: o ponto do estado e, para o Argus e o Claudinho, o nome. A câmera de um OLHO não leva nome (dono 29/12 00:41: só a câmera) — só o que ele faz, quando há o que dizer
-    var et = '<span class="saEt"><i></i>' + esc(n ? dz : nome + (dz ? ' · ' + dz : '')) + '</span>';
+    // a etiqueta: para o Argus e o Claudinho, o ponto do estado e o nome. A câmera de um OLHO é só a câmera (dono 29/12 00:41 e 00:49: sem o
+    // nome e sem o ponto — o estado de cada um já está nas oito bolinhas embaixo da fila): leva só o que ele faz, quando há o que dizer
+    var et = n ? (dz ? '<span class="saEt">' + esc(dz) + '</span>' : '') : '<span class="saEt"><i></i>' + esc(nome + (dz ? ' · ' + dz : '')) + '</span>';
     if (c.obra) return '<button type="button" class="' + k + '" data-act="reuCam" data-id="' + id + '" aria-label="Entrar na obra de ' + esc(nome) + ': ' + esc(c.diz) + '"><span class="saTela"><span class="cmdVaga" data-cmd="' + id + '"></span></span>' + olhoObraLinha(c.obra) + et + '</button>';
     if (c.e === 'chamado') return '<div class="' + k + '" aria-label="' + esc(nome) + ' foi chamado"><span class="saTela"><span class="saLivre">' + ICO_OLHO + '<small>chamando…</small></span>' +
       '<button type="button" class="mini reuChama" data-act="reuChama" data-id="' + id + '">Chamar ›</button></span>' + et + '</div>';
