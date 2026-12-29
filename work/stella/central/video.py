@@ -127,6 +127,11 @@ class Transmissor:
         g = bool(self.olho) and self.sessao_olhando()
         if g != self.gravando: self.gravando = g; self.log('olho: %s' % ('uma sessão está olhando — gravando os quadros' if g else 'nenhuma sessão olhando'))
         self._filma(bool(self.tx.evaluate('()=>vsOlhando()')) or g)
+        t = self.agora(); m = getattr(self, '_medida', None)   # A MEDIDA (28/12: o dono viu a câmera aos trancos, e o registro não dizia quantos quadros o PC filmava): a cada 10 s filmando, quantos chegaram do Chrome e quantos a aba transmissora desenhou
+        if not self.filmando: self._medida = None
+        elif m is None: self._medida = (t, self.quadros, self.tx.evaluate('()=>_vs.q'))
+        elif t - m[0] >= 10:
+            d = self.tx.evaluate('()=>_vs.q'); self.log('vídeo: em %.0f s o Chrome filmou %d quadros (%.1f por segundo) e a transmissora desenhou %d' % (t - m[0], self.quadros - m[1], (self.quadros - m[1]) / (t - m[0]), d - m[2])); self._medida = (t, self.quadros, d)
 
     def fecha(self):
         try: self._filma(False); self.tx.evaluate('()=>vsFecha()'); self.tx.close()
