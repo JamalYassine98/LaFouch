@@ -41,4 +41,5 @@ poe(linha({'type': 'tool_use', 'id': 't2', 'name': 'Agent', 'input': {'subagent_
 confere('sem cadeira no pedido, a câmera é a 1ª livre', trabalho._olhos_do_argus(e) == {casa.OLHOS_TODOS[0]: 'lendo'})
 poe(linha({'type': 'tool_use', 'id': 't3', 'name': 'Agent', 'input': {'subagent_type': 'Explore', 'description': 'buscando'}}))
 confere('outro ajudante não é olho', trabalho._olhos_do_argus(e) == {casa.OLHOS_TODOS[0]: 'lendo'})
+confere('as cadeiras usadas ficam guardadas até o pedido ser entregue (o cômodo do olho só fecha aí)', e.get('cadeiras') == {olho, casa.OLHOS_TODOS[0]})
 print('%d de %d' % (sum(certas), len(certas))); sys.exit(0 if all(certas) else 1)

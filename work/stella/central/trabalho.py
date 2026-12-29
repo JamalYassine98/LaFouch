@@ -630,6 +630,9 @@ def acompanha(chave):
             continue
         d = _confere(e['pasta'], x, dict(por[x['id']], estado='pronto', fim=_agora()), saida, [y['id'] for y in e['P']])
         _conta(e['pasta'], [x], dict(e['info'], id=x['id']), '', {x['id']: d}); e['feitos'].add(x['id']); e['ultimo'] = time.time(); entregou = True
+    if entregou and not _olhos_do_argus(e):   # O PEDIDO FOI ENTREGUE e nenhum olho trabalha: as mãos de cada olho que trabalhou saem da sala e o cômodo dele fecha no app
+        ap = sys.modules.get('aparelho')   # (29/12 00:41, visto pelo dono: fechado no fim da chamada do olho, o cômodo nascia de novo, vazio, quando o Argus ia conferir a tela dele — e ficava aberto)
+        for c in sorted(e.pop('cadeiras', ())): ap and ap.levanta(c)
     ultima = {}
     for l in reversed(saida.splitlines()):   # o último evento inteiro (a linha que ainda está sendo escrita não conta)
         try: ultima = json.loads(l); break
@@ -691,10 +694,8 @@ def _olhos_do_argus(e):
                 # cômodo dele, olho.py OLHO3 …); sem ela no pedido, a 1ª livre (só a câmera: esse olho não tem cômodo)
                 i = b.get('input') or {}; usadas = {c for c, _ in abertos.values()}; m = re.search(r'\b(%s[1-8])\b' % casa.OLHO, str(i.get('prompt') or ''))
                 livres = [o for o in ([m.group(1)] if m else []) + list(casa.OLHOS_TODOS) if o not in usadas]
-                if str(i.get('subagent_type') or '').upper() == casa.OLHO and livres: abertos[b.get('id')] = (livres[0], str(i.get('description') or 'trabalhando'))
-            elif b.get('type') == 'tool_result':
-                c = abertos.pop(b.get('tool_use_id'), None); ap = sys.modules.get('aparelho')
-                if c and ap: ap.levanta(c[0])   # o trabalho do olho acabou: as mãos dele saem da sala e o cômodo dele fecha no app
+                if str(i.get('subagent_type') or '').upper() == casa.OLHO and livres: abertos[b.get('id')] = (livres[0], str(i.get('description') or 'trabalhando')); e.setdefault('cadeiras', set()).add(livres[0])
+            elif b.get('type') == 'tool_result': abertos.pop(b.get('tool_use_id'), None)   # a câmera apaga; o cômodo do olho fica até o pedido ser entregue (acompanha): o Argus ainda confere a tela dele (confere.py, tela:<OLHO>)
     return {o: d for o, d in abertos.values()}
 
 
