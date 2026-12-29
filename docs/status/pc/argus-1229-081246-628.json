@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-081246-628",
+ "papel": "ARGUS",
+ "tarefa": "Rode exatamente este comando, uma vez, espere terminar (pode levar uns 8 minutos) e me devolva só a primeira linha que começa com LIGOU ou a de erro, sem mudar nenhum arquivo: python3 work/esbocos/o-que-fazer/mede_olhos.py",
+ "commit": "9d2b45dd740a442b268cb75becadb86e9331e05f",
+ "quem": "ARGUS",
+ "em": "2026-12-29 08:12:46",
+ "modelo": "haiku"
+}
