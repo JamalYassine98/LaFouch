@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | teste do livro limpo na mesa, com o dono olhando | — |
 
 ## Fila
 
