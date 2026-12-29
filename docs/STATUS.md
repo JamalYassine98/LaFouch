@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a escrita suave das falas na conversa (esboço Hoje × Proposta) | — |
+| CLAUDINHO | estudar quem responde: o balão sem dono, o robô errado e o robô que entra sem ser chamado (fluxograma Hoje × Proposta) | — |
 
 ## Fila
 
