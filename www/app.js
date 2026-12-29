@@ -87,7 +87,7 @@
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
-  function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  function chatDesenha() { if (CHAT) { CHAT.desenha(chatLista()); saVsLiga(document.getElementById('chatUnico')); } }   // (cada <video> de câmera do PC no balão recebe o filme dele: 89b)
   // O ARQUIVO QUE QUEM RESPONDE MANDA — A ENTREGA ÚNICA (a imagem, o vídeo, o PDF, a planilha, a página, o texto longo: a fala guarda só o
   // endereço na nuvem, m.arquivo.cam). A IMAGEM é baixada sozinha, UMA vez por abertura do app, e o balão a mostra (bfBaixa); os OUTROS só
   // quando o dono toca (podem ser grandes): o app pede o endereço de abrir (bfLink) — o vídeo toca dali, o documento abre no aparelho. → o endereço local, '' (a imagem baixando), 0 (o arquivo baixando), null (não veio),
@@ -272,8 +272,11 @@
   function chatPasso(b, id, pa) {   // o passo que o balão mostra = o do pedido mais antigo dele que tem um · sem pa = este pedido não tem (ou saiu) → mudou?
     b.passos = b.passos || {}; if (pa) b.passos[id] = pa; else delete b.passos[id];
     var p = (b.pedidos || []).map(function (i) { return b.passos[i]; }).filter(Boolean)[0] || '';
-    if (p === (b.passo || '')) return false;
-    b.passo = p; return true;
+    // A CÂMERA DO PC NO BALÃO (29/12, a pesquisa da Stella pelo navegador do PC): o passo que começa por "camera:<OLHO>|" diz qual câmera do PC o balão abre (comodos.js cmdCamera); o que se lê é o resto
+    var k = /^camera:(OLHO\d)\|/.exec(p), cam = k ? k[1] : ''; if (k) p = p.slice(k[0].length);
+    if (p === (b.passo || '') && cam === (b.camera || '')) return false;
+    if (b.camera && b.camera !== cam) saVsFecha(b.camera);   // a pesquisa acabou (ou o balão saiu): a câmera dela fecha
+    b.passo = p; b.camera = cam; return true;
   }
   function chatRobo(para, t, cit, foto, aula) {   // cit = a citação (a fala arrastada); foto = a do chat; aula = a da Elia de que se fala ({id, trecho})
     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
@@ -703,6 +706,13 @@
   // Abre quando a 1ª ordem de tela do pedido chega (cmdFaz) e fecha quando a fala dele chega (cmdCameraFecha, do chat único). A câmera do
   // Argus é a 1ª (casa.DO_ARGUS no PC = SA_NOMES[0] aqui).
   function cmdCamera(m) {
+    // A CÂMERA DO PC (29/12; o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): quem trabalha FORA do app (a Stella pesquisando no navegador do PC) é filmado pelo PC — o
+    // balão mostra o vídeo de verdade (89b: saVsBalao), e o toque do dono na câmera vai ao PC (a prova de "não sou um robô" é ele quem toca)
+    if (m.pensando && m.camera) {
+      saVsBalao(m.camera); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
+      return '<span class="cvCam cvCamPC' + (nv && !REDUCED ? ' abre' : '') + '" aria-label="A câmera do PC, ao vivo">' + (tem ? '<video data-vs="' + m.camera + '" autoplay muted playsinline></video>' : '<small class="cvCamLig">ligando a câmera…</small>') + '</span>' +
+        '<small class="cvCamVivo"><i></i>AO VIVO · navegador do PC</small>';
+    }
     var id = SA_NOMES[0][0], c = CMD.por[id];
     if (!m.pensando || m.de !== 'argus' || !c || !c.usou) return '';
     var nova = !c.aberta; c.aberta = 1;   // a entrada (a grade, as lâminas) toca uma vez; os redesenhos do balão não a repetem
@@ -4211,9 +4221,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 812;
+  var APP_BUILD = 813;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.93.2'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.93.3'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -25558,9 +25568,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     var pc = new RTCPeerConnection({ iceServers: SA_VS_STUN }), v = { pc: pc, id: id + '-' + Date.now(), stream: null, desde: Date.now() };
     SA_VS[id] = v;
     pc.addTransceiver('video', { direction: 'recvonly' });
+    try { v.dc = pc.createDataChannel('toque'); } catch (e) {}   // o toque de quem olha vai ao PC por dentro da mesma ligação (saVsToque)
     pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
     pc.onconnectionstatechange = function () {
       if (pc.connectionState === 'connected' && saAberta()) render();
+      if (saVsNoBalao(id)) chatDesenha();   // a câmera do balão: o vídeo chegou (ou caiu)
       if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
     };
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
@@ -25578,7 +25590,7 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     // OS OLHOS COM CORPO (dono 15/12 01:37: "os olhos funcionando"): o olho que trabalha no APARELHO dele no PC (stellaMaquinas/pc, olhos)
     // também é filmado — a câmera dele mostra o trabalho ao vivo, não só a frase; sem o aparelho aberto o PC não responde e fica a frase
     Object.keys(S.olhosPC || {}).forEach(function (id) { if (saN(id) && quem.indexOf(id) < 0) quem.push(id); });
-    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
+    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0 && !saVsNoBalao(s)) saVsFecha(s); });   // (a câmera aberta num balão da conversa não é da sala: quem a fecha é o balão)
     quem.forEach(function (id) {
       var v = SA_VS[id];
       if (!v) return saVsNova(id);
@@ -25591,10 +25603,36 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
       }).catch(function () {});
     });
   }
+  // A CÂMERA DO PC DENTRO DE UM BALÃO DA CONVERSA (29/12: a pesquisa da Stella; cmdCamera a pede a cada desenho): a mesma apresentação das câmeras da sala — a oferta, e a resposta do PC, buscada até chegar
+  // (de 1,5 em 1,5 s, só enquanto o balão espera e a ligação não fechou: acaba sozinha)
+  function saVsNoBalao(id) { return (S.chat || []).some(function (m) { return m.pensando && m.camera === id; }); }
+  function saVsBalao(id) {
+    if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    var v = SA_VS[id]; if (!v) { saVsNova(id); v = SA_VS[id]; }
+    if (v.buscando || v.pc.currentRemoteDescription) return;
+    v.buscando = 1;
+    (function busca() {
+      if (SA_VS[id] !== v || v.pc.currentRemoteDescription || !saVsNoBalao(id)) { v.buscando = 0; return; }
+      if (Date.now() - v.desde > 30000) { v.buscando = 0; saVsFecha(id); return; }   // o PC não respondeu: a próxima vez que o balão for desenhado, tenta de novo
+      nvApi('GET', 'stellaVideoResp/' + id).then(function (d) {
+        var o = fsMapa(d && d.fields);
+        if (SA_VS[id] === v && o.id === v.id && !v.pc.currentRemoteDescription) return v.pc.setRemoteDescription(JSON.parse(o.resposta));
+      }).catch(function () {}).then(function () { setTimeout(busca, 1500); });
+    })();
+  }
+  // o toque na câmera do balão → o PC (de 0 a 1 dentro da tela filmada; o vídeo fica inteiro dentro do quadro, com sobras dos lados)
+  function saVsToque(x, e) {
+    var v = SA_VS[x.dataset.vs]; if (!v || !v.dc || v.dc.readyState !== 'open' || !x.videoWidth) return;
+    var r = x.getBoundingClientRect(), k = Math.min(r.width / x.videoWidth, r.height / x.videoHeight), w = x.videoWidth * k, h = x.videoHeight * k;
+    var px = (e.clientX - r.left - (r.width - w) / 2) / w, py = (e.clientY - r.top - (r.height - h) / 2) / h;
+    if (px >= 0 && px <= 1 && py >= 0 && py <= 1) { v.dc.send(JSON.stringify({ x: +px.toFixed(4), y: +py.toFixed(4) })); x.classList.remove('tocou'); void x.offsetWidth; x.classList.add('tocou'); }
+  }
   // o <video> do olho n (só com o vídeo chegando); depois de desenhar, saVsLiga dá a cada <video> o vídeo dele
   function saVideo(n) { var id = (SA_NOMES[n - 1] || [])[0]; return id && saVsTem(id) ? '<video data-vs="' + id + '" autoplay muted playsinline></video>' : ''; }
   function saVsLiga(el) {
+    if (!el) return;
     [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
+      if (x.closest('.cvCamPC') && !x.onclick) x.onclick = function (e) { saVsToque(x, e); };
       var v = SA_VS[x.dataset.vs]; if (v && v.stream && x.srcObject !== v.stream) { x.srcObject = v.stream; var p = x.play(); if (p && p.catch) p.catch(function () {}); }
     });
   }

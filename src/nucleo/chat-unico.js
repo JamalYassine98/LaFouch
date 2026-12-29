@@ -31,7 +31,7 @@
     var t = function (m) { var x = m.em ? Date.parse(m.em) : NaN; return isNaN(x) ? Infinity : x; };
     return L.map(function (m, i) { return [t(m), i, m]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   }
-  function chatDesenha() { if (CHAT) CHAT.desenha(chatLista()); }
+  function chatDesenha() { if (CHAT) { CHAT.desenha(chatLista()); saVsLiga(document.getElementById('chatUnico')); } }   // (cada <video> de câmera do PC no balão recebe o filme dele: 89b)
   // O ARQUIVO QUE QUEM RESPONDE MANDA — A ENTREGA ÚNICA (a imagem, o vídeo, o PDF, a planilha, a página, o texto longo: a fala guarda só o
   // endereço na nuvem, m.arquivo.cam). A IMAGEM é baixada sozinha, UMA vez por abertura do app, e o balão a mostra (bfBaixa); os OUTROS só
   // quando o dono toca (podem ser grandes): o app pede o endereço de abrir (bfLink) — o vídeo toca dali, o documento abre no aparelho. → o endereço local, '' (a imagem baixando), 0 (o arquivo baixando), null (não veio),
@@ -216,8 +216,11 @@
   function chatPasso(b, id, pa) {   // o passo que o balão mostra = o do pedido mais antigo dele que tem um · sem pa = este pedido não tem (ou saiu) → mudou?
     b.passos = b.passos || {}; if (pa) b.passos[id] = pa; else delete b.passos[id];
     var p = (b.pedidos || []).map(function (i) { return b.passos[i]; }).filter(Boolean)[0] || '';
-    if (p === (b.passo || '')) return false;
-    b.passo = p; return true;
+    // A CÂMERA DO PC NO BALÃO (29/12, a pesquisa da Stella pelo navegador do PC): o passo que começa por "camera:<OLHO>|" diz qual câmera do PC o balão abre (comodos.js cmdCamera); o que se lê é o resto
+    var k = /^camera:(OLHO\d)\|/.exec(p), cam = k ? k[1] : ''; if (k) p = p.slice(k[0].length);
+    if (p === (b.passo || '') && cam === (b.camera || '')) return false;
+    if (b.camera && b.camera !== cam) saVsFecha(b.camera);   // a pesquisa acabou (ou o balão saiu): a câmera dela fecha
+    b.passo = p; b.camera = cam; return true;
   }
   function chatRobo(para, t, cit, foto, aula) {   // cit = a citação (a fala arrastada); foto = a do chat; aula = a da Elia de que se fala ({id, trecho})
     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };

@@ -86,9 +86,11 @@
     var pc = new RTCPeerConnection({ iceServers: SA_VS_STUN }), v = { pc: pc, id: id + '-' + Date.now(), stream: null, desde: Date.now() };
     SA_VS[id] = v;
     pc.addTransceiver('video', { direction: 'recvonly' });
+    try { v.dc = pc.createDataChannel('toque'); } catch (e) {}   // o toque de quem olha vai ao PC por dentro da mesma ligação (saVsToque)
     pc.ontrack = function (e) { v.stream = e.streams[0] || new MediaStream([e.track]); };
     pc.onconnectionstatechange = function () {
       if (pc.connectionState === 'connected' && saAberta()) render();
+      if (saVsNoBalao(id)) chatDesenha();   // a câmera do balão: o vídeo chegou (ou caiu)
       if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
     };
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
@@ -106,7 +108,7 @@
     // OS OLHOS COM CORPO (dono 15/12 01:37: "os olhos funcionando"): o olho que trabalha no APARELHO dele no PC (stellaMaquinas/pc, olhos)
     // também é filmado — a câmera dele mostra o trabalho ao vivo, não só a frase; sem o aparelho aberto o PC não responde e fica a frase
     Object.keys(S.olhosPC || {}).forEach(function (id) { if (saN(id) && quem.indexOf(id) < 0) quem.push(id); });
-    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0) saVsFecha(s); });
+    Object.keys(SA_VS).forEach(function (s) { if (quem.indexOf(s) < 0 && !saVsNoBalao(s)) saVsFecha(s); });   // (a câmera aberta num balão da conversa não é da sala: quem a fecha é o balão)
     quem.forEach(function (id) {
       var v = SA_VS[id];
       if (!v) return saVsNova(id);
@@ -119,10 +121,36 @@
       }).catch(function () {});
     });
   }
+  // A CÂMERA DO PC DENTRO DE UM BALÃO DA CONVERSA (29/12: a pesquisa da Stella; cmdCamera a pede a cada desenho): a mesma apresentação das câmeras da sala — a oferta, e a resposta do PC, buscada até chegar
+  // (de 1,5 em 1,5 s, só enquanto o balão espera e a ligação não fechou: acaba sozinha)
+  function saVsNoBalao(id) { return (S.chat || []).some(function (m) { return m.pensando && m.camera === id; }); }
+  function saVsBalao(id) {
+    if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+    var v = SA_VS[id]; if (!v) { saVsNova(id); v = SA_VS[id]; }
+    if (v.buscando || v.pc.currentRemoteDescription) return;
+    v.buscando = 1;
+    (function busca() {
+      if (SA_VS[id] !== v || v.pc.currentRemoteDescription || !saVsNoBalao(id)) { v.buscando = 0; return; }
+      if (Date.now() - v.desde > 30000) { v.buscando = 0; saVsFecha(id); return; }   // o PC não respondeu: a próxima vez que o balão for desenhado, tenta de novo
+      nvApi('GET', 'stellaVideoResp/' + id).then(function (d) {
+        var o = fsMapa(d && d.fields);
+        if (SA_VS[id] === v && o.id === v.id && !v.pc.currentRemoteDescription) return v.pc.setRemoteDescription(JSON.parse(o.resposta));
+      }).catch(function () {}).then(function () { setTimeout(busca, 1500); });
+    })();
+  }
+  // o toque na câmera do balão → o PC (de 0 a 1 dentro da tela filmada; o vídeo fica inteiro dentro do quadro, com sobras dos lados)
+  function saVsToque(x, e) {
+    var v = SA_VS[x.dataset.vs]; if (!v || !v.dc || v.dc.readyState !== 'open' || !x.videoWidth) return;
+    var r = x.getBoundingClientRect(), k = Math.min(r.width / x.videoWidth, r.height / x.videoHeight), w = x.videoWidth * k, h = x.videoHeight * k;
+    var px = (e.clientX - r.left - (r.width - w) / 2) / w, py = (e.clientY - r.top - (r.height - h) / 2) / h;
+    if (px >= 0 && px <= 1 && py >= 0 && py <= 1) { v.dc.send(JSON.stringify({ x: +px.toFixed(4), y: +py.toFixed(4) })); x.classList.remove('tocou'); void x.offsetWidth; x.classList.add('tocou'); }
+  }
   // o <video> do olho n (só com o vídeo chegando); depois de desenhar, saVsLiga dá a cada <video> o vídeo dele
   function saVideo(n) { var id = (SA_NOMES[n - 1] || [])[0]; return id && saVsTem(id) ? '<video data-vs="' + id + '" autoplay muted playsinline></video>' : ''; }
   function saVsLiga(el) {
+    if (!el) return;
     [].forEach.call(el.querySelectorAll('video[data-vs]'), function (x) {
+      if (x.closest('.cvCamPC') && !x.onclick) x.onclick = function (e) { saVsToque(x, e); };
       var v = SA_VS[x.dataset.vs]; if (v && v.stream && x.srcObject !== v.stream) { x.srcObject = v.stream; var p = x.play(); if (p && p.catch) p.catch(function () {}); }
     });
   }

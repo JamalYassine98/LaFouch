@@ -204,6 +204,13 @@
   // Abre quando a 1ª ordem de tela do pedido chega (cmdFaz) e fecha quando a fala dele chega (cmdCameraFecha, do chat único). A câmera do
   // Argus é a 1ª (casa.DO_ARGUS no PC = SA_NOMES[0] aqui).
   function cmdCamera(m) {
+    // A CÂMERA DO PC (29/12; o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): quem trabalha FORA do app (a Stella pesquisando no navegador do PC) é filmado pelo PC — o
+    // balão mostra o vídeo de verdade (89b: saVsBalao), e o toque do dono na câmera vai ao PC (a prova de "não sou um robô" é ele quem toca)
+    if (m.pensando && m.camera) {
+      saVsBalao(m.camera); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
+      return '<span class="cvCam cvCamPC' + (nv && !REDUCED ? ' abre' : '') + '" aria-label="A câmera do PC, ao vivo">' + (tem ? '<video data-vs="' + m.camera + '" autoplay muted playsinline></video>' : '<small class="cvCamLig">ligando a câmera…</small>') + '</span>' +
+        '<small class="cvCamVivo"><i></i>AO VIVO · navegador do PC</small>';
+    }
     var id = SA_NOMES[0][0], c = CMD.por[id];
     if (!m.pensando || m.de !== 'argus' || !c || !c.usou) return '';
     var nova = !c.aberta; c.aberta = 1;   // a entrada (a grade, as lâminas) toca uma vez; os redesenhos do balão não a repetem

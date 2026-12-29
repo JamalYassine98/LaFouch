@@ -3378,6 +3378,13 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
 @keyframes cvCamLam{from{inset:50% 8px}to{inset:8px}}
 .cvz .cvCamVivo{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:1.2px;color:var(--mute)}
 .cvz .cvCamVivo i{width:8px;height:8px;border-radius:50%;background:#ff5468;flex:none}
+.cvz .cvCamPC{height:400px;max-width:316px}
+.cvz .cvCamPC video{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:contain;border-radius:8px;z-index:1}
+.cvz .cvCamPC video.tocou{animation:cvCamToque .35s var(--lux-in)}
+.cvz .cvCamLig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:12px;letter-spacing:1.2px}
+@keyframes cvCamToque{from{filter:brightness(1.5)}to{filter:none}}
+@keyframes cvCamAbrePC{from{height:0;border-color:transparent;box-shadow:none}to{height:400px}}
+.cvz .cvCamPC.abre{animation-name:cvCamAbrePC}
 html.camChat #comodos{z-index:9986}   /* na frente da janela das Conversas (9986; a caixa de escrever, 9987, continua por cima) */
 
 .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
