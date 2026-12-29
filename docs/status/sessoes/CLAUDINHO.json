@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o que ela aprende subindo ao motor entra na memória na hora (sai o botão Aprovar aula)",
- "arquivos": [
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798532070.1592476,
+   "r": "quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou"
+  },
   {
    "t": 1798531166.1338267,
    "r": "livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou"
@@ -40,10 +42,6 @@
   {
    "t": 1798510229.3188853,
    "r": "pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados"
-  },
-  {
-   "t": 1798501902.4748855,
-   "r": "a ferramenta aprovada entra na lista da Stella e ela a usa sozinha (be64d2d86); a internet entra para buscar; falta a instrucao do Claude dela e o cartao"
   }
  ],
  "bateria": {

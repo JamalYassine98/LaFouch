@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o que ela aprende subindo ao motor entra na memória na hora (sai o botão Aprovar aula) | work/stella/central/ponte_stella.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 05:14 — CLAUDINHO: quem sobe aprende na hora, sem botão; o aprendido da Stella volta ao lembrar (24e55ef86) — teste: ela não subiu no Semp, inventou
 - 29/12 04:59 — CLAUDINHO: livro: quando eu não sei → sobe e aprende (608d5a425); 1 de 2 perguntas novas subiu sozinha, a outra inventou
 - 29/12 04:27 — CLAUDINHO: desenho fora do meio da resposta (9a514fd54); avisa-e-completa conferido no teste real, sem mudança
 - 29/12 03:59 — CLAUDINHO: a escrita das falas, parte B: v811 no Teste e no celular do dono (a fala pronta também é escrita; a hora por último) — falta o teste real e o balão macio
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 01:37 — CLAUDINHO: os olhos do Argus sem nome; o Argus trabalha na 1a camera (sem Claude); nuvem de teste e app v806 no Teste; circuito atualizado. Falta: a camera dentro do balao
 - 28/12 23:31 — CLAUDINHO: inventario dos nomes dos olhos (uns 100 arquivos) e a ordem do trabalho anotados; nada mudado no codigo dos olhos ainda
 - 28/12 23:10 — CLAUDINHO: pesquisa: vou verificar/achei, motor ensinado, camera do Argus vista pelo dono e o laco do transmissor consertado; esbocos da camera no chat e do cartao da ferramenta aprovados
-- 28/12 20:51 — CLAUDINHO: a ferramenta aprovada entra na lista da Stella e ela a usa sozinha (be64d2d86); a internet entra para buscar; falta a instrucao do Claude dela e o cartao
