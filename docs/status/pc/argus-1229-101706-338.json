@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-101706-338",
+ "papel": "ARGUS",
+ "tarefa": "Rode exatamente este comando, a partir da raiz do projeto, espere terminar (leva uns 8 minutos) e responda só 'feito' ou o erro: python3 work/esbocos/o-que-fazer/mede_aula.py . Antes, faça git pull do main para ter o arquivo. Não mude nenhum arquivo.",
+ "commit": "92821a6be12765045e3a3871d7844fdeb919bfe5",
+ "quem": "ARGUS",
+ "em": "2026-12-29 10:17:06",
+ "modelo": "haiku"
+}
