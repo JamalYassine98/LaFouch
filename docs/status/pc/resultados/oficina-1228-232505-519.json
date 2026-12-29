@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "oficina-1228-232505-519",
  "papel": "OFICINA",
  "quem": "OFICINA",
- "commit": "5dd21255cf16adc4b9cff08fb810fdbec34bb24c",
  "ramo": "pc/oficina/oficina-1228-232505-519",
  "pedido_em": "2026-12-28 23:25:05",
+ "commit": "5dd21255cf16adc4b9cff08fb810fdbec34bb24c",
  "comeco": "2026-12-28 23:25:25",
- "onde": "pc",
  "argus": [
   "oficina-1228-232505-519"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "oficina-1228-232505-519": "opus"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Sim, senhor, o navegador dos aparelhos consegue usar a placa de vídeo deste PC, mas só funcionou **com janela aberta**. Do jeito de hoje, sem janela, quem desenha é o processador.\n\nNuma animação pesada de teste, a câmera ficou assim:\n- **Hoje, sem janela:** 7 a 8 quadros por segundo.\n- **Com janela e a placa ligada:** 59 a 60 quadros por segundo.\n\nO olho Oficina mediu e eu repeti as medidas principais, com o mesmo resultado. O app de verdade ainda não foi medido e, por ser mais leve, deve ganhar menos. Também não sei quanto da placa o Intelecto ocupava na hora, porque o PC não deixou consultar. Não mudei nada nos aparelhos.\n\n— TÉCNICO:\nAmbiente: WSL2 (Linux 6.18.58.1), Chromium 159.0.8154.6 em /opt/pw-browsers/chromium, RTX 4060 Ti. Tela de 393x873, escala 2, 10 s por medida.\n\n| Opções | Renderer | rAF/s | Screencast/s |\n|---|---|---|---|\n| Hoje (sim.ARGS, sem janela) | SwiftShader | 7,9–8,2 (repetição: 7,0) | 7,8–8,2 (7,1) |\n| `--headless=new` | SwiftShader | 8,2 | 8,0 |\n| Com janela, opções de hoje | SwiftShader | 7,9 (7,3) | 7,8 (7,4) |\n| **Com janela, `--use-gl=angle --use-angle=gl` + d3d12** | **D3D12, RTX 4060 Ti** | **59,9–60,0 (60,0)** | **59,2–59,7 (60,0)** |\n| Com janela, `angle=gl` + `--enable-gpu --ignore-gpu-blocklist`, sem d3d12 | llvmpipe | 14,1 | 11,7 |\n| Sem janela, `angle=vulkan` + `--enable-gpu --ignore-gpu-blocklist` | llvmpipe | 13,2 | 11,9 |\n| Com janela, só `angle=gl` | falhou: \"WebGL1 blocklisted\" | – | – |\n| Sem janela, `angle=gl` ou `gl-egl` + d3d12 | falhou: o processo da placa caiu (Exit code 11); na repetição com `gl`, sem WebGL | – | – |\n| Sem os argumentos padrão do Playwright, inclusive com `--enable-features=Vulkan` | falhou: sem WebGL, causa não lida | – | – |\n\n- **d3d12** = variáveis de ambiente `GALLIUM_DRIVER=d3d12` e `MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA`, só no processo do navegador.\n- **O que segura no processador:** `sim.ARGS` não desliga a placa. O Playwright põe `--enable-unsafe-swiftshader`, e a linha final traz `--use-angle=swiftshader-webgl`, que some quando se passa outro `--use-angle`.\n- **Não medido:** driver e ocupação da placa pelo Intelecto (`nvidia-smi` negado ao olho) e `d3d11` (só existe no Windows). `--enable-gpu --ignore-gpu-blocklist` e `--enable-features=Vulkan` sozinhos, mantendo os argumentos padrão do Playwright, não aparecem na tabela do olho.\n- **Conferência:** a primeira deu \"subir\", porque o olho não guardou a saída bruta. Como não há motor acima do opus, repeti 4 casos com um programa meu, e a segunda conferência passou, só sobre esses 4. As outras linhas têm só o relato do olho.\n- **Arquivos:** programa e saída em /tmp/oficina-gpu-505519 (mede.py, saida.jsonl). No projeto, só o registro da conferência, criado pelo sistema.\n- **Próximo passo, para o CLAUDINHO decidir:** medir o app do Teste com janela e d3d12 antes de mexer no aparelho.py. Com janela, cada aparelho pode aparecer na tela do PC do dono.",
  "fim": "2026-12-28 23:36:54",
- "conferencia": "nada a conferir além da fonte"
+ "conferencia": "nada a conferir além da fonte",
+ "custo_usd": 6.433000625000001,
+ "tokens": {
+  "input_tokens": 20,
+  "cache_creation_input_tokens": 262772,
+  "cache_read_input_tokens": 1053868,
+  "output_tokens": 79,
+  "falas": 10
+ },
+ "voltas": 9,
+ "minutos": 11.5
 }
