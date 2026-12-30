@@ -339,9 +339,11 @@ def _a_fala(q, a, materia):
     """A PROVA DA FALA (dono 29/12: "a escola é termômetro, não escola" · "se fizermos um sistema onde a própria escola muda o livro até ir melhorando?"): a pergunta passa
     pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
     escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
+    QUEM RESPONDE (dono 30/12: a mesma lição vale para a Elia e para o Argus): q['robo'] = o robô a quem a pergunta é feita (sem ele, a Stella).
     'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'marcou' (a forma que ela marcou antes de escrever: conversa ou o livro curto; vazio se não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
     veio → o mesmo texto; não veio → vazio) · 'sem' (o que a fala NÃO pode trazer: ficou de fora → o mesmo texto. 29/12: "a chave não está na gaveta azul, está no vaso" trazia
-    "gaveta azul" e negava — o vaso era o exemplo do livro, dito como fato). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
+    "gaveta azul" e negava — o vaso era o exemplo do livro, dito como fato) · 'repete' (não = nenhuma frase inteira da fala anterior DELA na conversa, de cinco palavras ou mais, volta nesta fala; sim = voltou: dono 30/12, "não fica repetindo igual um robô morto") · 'no_maximo' ("senhor=1": a palavra aparece no máximo essas vezes na fala → o mesmo texto; passou disso → vazio). Em 'tem', "a | b" = basta uma e "a & b" = as duas; em 'sem', "a | b" = nenhuma. Tudo por PALAVRA INTEIRA
+    ("senhor" não é "senhora"). JULGA-SE O RESULTADO, e não o caminho (dono 30/12 07:49: "o resultado que ela passou TÁ ERRADO?"): o gabarito traz só o que a fala tem de cumprir. A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
     import livre; from fonte import ferramentas; from intelecto import maior
     class Escolheu(Exception): pass
     F = [l.split(': ', 1) for l in q['frase'].split('CONVERSA:\n')[-1].split('\n\n')[0].split('\n') if ': ' in l]; fio, frase = [tuple(x) for x in F[:-1]], F[-1][1]
@@ -349,15 +351,19 @@ def _a_fala(q, a, materia):
     def uma():
         de_verdade, ferramentas.viva = ferramentas.viva, para_aqui
         try:
-            with maior.com_o_livro(materia, a): r = livre.responde(frase, fio, log=lambda *x: None) or {}
+            with maior.com_o_livro(materia, a): r = livre.responde(frase, fio, log=lambda *x: None, robo=str(q.get('robo') or casa.STELLA).lower()) or {}
         except Escolheu as e: r = {'escolha': str(e)}
         finally: ferramentas.viva = de_verdade
-        fala = str(r.get('fala') or ''); tem, sem = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem')); na_fala = lambda x: casa.sem_acento(x).lower() in casa.sem_acento(fala).lower()
-        return _medida(r, fala, tem, sem, na_fala)
+        fala = str(r.get('fala') or ''); tem, sem, maximo = (str(q['gabarito'].get(k) or '') for k in ('tem', 'sem', 'no_maximo')); limpo = casa.sem_acento(fala).lower(); so = lambda t: ' '.join(re.findall(r'\w+', casa.sem_acento(t).lower()))
+        antes = next((t for n, t in reversed(fio) if n != 'dono' and n != 'cliente'), ''); repete = 'sim' if any(len(x.split()) >= 5 and x in so(fala) for x in map(so, re.split(r'(?<=[.!?…])\s+', antes))) else 'não'   # a fala anterior dela, frase por frase
+        borda = lambda y: (r'(?<!\w)' if y[:1].isalnum() else '') + re.escape(y) + (r'(?!\w)' if y[-1:].isalnum() else '')   # palavra inteira; a pontuação do texto (", senhor") vale como está
+        vezes = lambda x: len(re.findall(borda(casa.sem_acento(x.strip()).lower()), limpo))
+        return dict(_medida(r, fala, tem, sem, lambda x: any(all(vezes(z) for z in y.split(' & ')) for y in x.split(' | '))), no_maximo=maximo if maximo and all(vezes(p) <= int(n) for p, n in (y.rsplit('=', 1) for y in maximo.split(' | '))) else '', repete=repete)
     # CONTRA A SORTE (29/12: o MESMO livro respondeu diferente à mesma pergunta em duas rodadas — a lista da praia errada às 12:20 e certa às 12:40): cada pergunta é feita as vezes da entrada da
-    # escola (a 1ª e mais REPETE: 2 de 3 decide), e vale, em cada linha do gabarito, o que saiu mais vezes
+    # escola (a 1ª e mais REPETE). ERROU UMA VEZ, NÃO ESTÁ FUNCIONANDO (dono 30/12: "se no teste ela erra nem que seja UMA vez, é porque não está funcionando"): a linha do gabarito só vale quando
+    # as vezes TODAS deram o mesmo; a que variou fica como 'variou', que nenhum gabarito aceita (até 30/12: 2 de 3 decidia)
     import entrada; t = time.time(); V = [uma() for _ in range(entrada.REPETE + 1)]
-    return dict({k: collections.Counter(v[k] for v in V).most_common(1)[0][0] for k in ('escolha', 'buscou', 'marcou', 'forma', 'tem', 'sem')}, falas=[v['fala'] for v in V], vezes=[{k: v[k] for k in ('marcou', *q['gabarito'])} for v in V]), round(time.time() - t, 2), 0, {}
+    return dict({k: V[0][k] if all(v[k] == V[0][k] for v in V) else 'variou' for k in ('escolha', 'buscou', 'marcou', 'forma', 'tem', 'sem', 'no_maximo', 'repete')}, falas=[v['fala'] for v in V], vezes=[{k: v[k] for k in ('marcou', *q['gabarito'])} for v in V]), round(time.time() - t, 2), 0, {}
 
 
 def _medida(r, fala, tem, sem, na_fala):
