@@ -1,3 +1,0 @@
-Contas da loja
-13
-faz: contas

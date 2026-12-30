@@ -1,6 +1,6 @@
 # AS ESTANTES DA BIBLIOTECA DA STELLA (aprovado 30/12/2026 08:27: work/esbocos/biblioteca-so-o-util; as de antes: 24/12, work/esbocos/biblioteca-com-o-material)
 # Uma linha por estante, na ordem da tela: o nome dela e os cadernos, na ordem da prateleira. É o único lugar que diz isso (quem lê: aula_ao_vivo.estantes).
 # Caderno que não está aqui entra na última estante. Livro novo: pôr o caderno dele na linha certa, junto com a aula.
-Os livros dela: O que fazer · Com quem ele fala · De quem é · O que ainda vale · Saber ou imaginar · A vontade dela · Fala em conversa · Fala em linhas · A resposta do senhor · Livro mestre · Tempo livre · Artes · Montar a frase
+Os livros dela: O que fazer · Com quem ele fala · De quem é · O que ainda vale · Saber ou imaginar · A vontade dela · Fala em conversa · Fala em linhas · A resposta do senhor · Livro mestre · Tempo livre · Montar a frase
 A Bíblia, com a Elia: Conhecer a Bíblia · O mapa da Bíblia
-Dela: Voz e ouvido · Desenhos · Diário
+Os cadernos dela: Diário · Estudos · Voz e ouvido

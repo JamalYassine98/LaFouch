@@ -509,19 +509,18 @@ def presenca():
             'caderno': {
                 '.write': DO_PC,
                 'fora': TX(120),
-                'indice': {'$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])", 'id': {'.validate': 'newData.isString() && newData.val().matches(/^[lp]-[0-9]{14}$/)'}, 'c': TX(40), 't': TX(80), 'd': TX(40),
+                'indice': {'$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && newData.hasChildren(['id', 't', 'd', 'n'])", 'id': {'.validate': 'newData.isString() && newData.val().matches(/^[lpb]-[0-9]{14}$/)'}, 'c': TX(40), 't': TX(80), 'd': TX(40),
                                   'n': {'.validate': 'newData.isNumber() && newData.val() > 0'}, '$outro': {'.validate': False}}},
                 '$outro': {'.validate': False},
             },
             # as páginas de cada parte do caderno (o índice diz quais são): o app busca só a que o dono abre
             'paginas': {
                 '$id': {
-                    '.write': DO_PC, '.validate': '$id.matches(/^[lp]-[0-9]{14}$/) || $id.matches(/^aula-[a-z0-9-]{4,120}$/)',   # aula-… = o texto de uma aula da folha (24/12), buscado quando o dono a abre
+                    '.write': DO_PC, '.validate': '$id.matches(/^[lpb]-[0-9]{14}$/) || $id.matches(/^aula-[a-z0-9-]{4,120}$/)',   # aula-… = o texto de uma aula da folha (24/12), buscado quando o dono a abre
                     '$i': {'.validate': "$i.matches(/^[0-9]{1,3}$/) && (newData.hasChildren(['faz', 'h']) || newData.hasChildren(['regras']))", 'diz': TX(400), 'regras': AULA_REGRAS, 'prova': AULA_PROVA, 'faz': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{1,20}$/)'}, 'h': TX(5),
-                           **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'p', 'f', 'e', 'r', 'fez', 'g')}, 'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
+                           **{k: TX(400) for k in ('quero', 'porque', 'lapis', 'tinta', 'p', 'f', 'e', 'r', 'fez', 'g')}, 'livro': TX(1000),   # livro = a página de um livro que ela lê (30/12): impressa, cabe mais do que a escrita à mão
+                           'de': {'.validate': 'newData.isString() && newData.val().matches(/^(dono|cliente)$/)'},
                            'c': {'.validate': 'newData.isBoolean()'}, 's': {'.validate': 'newData.isNumber() && newData.val() >= 0'},
-                           'desenho': {'nome': TX(60), 'partes': {'$k': {'.validate': N2.replace('$i', '$k') + " && newData.hasChildren(['forma', 'cor', 'pontos'])", 'forma': {'.validate': 'newData.isString() && newData.val().matches(/^(contorno|redondo|circulo|linha)$/)'},
-                                       'cor': {'.validate': 'newData.isString() && newData.val().matches(/^[a-z]{3,10}$/)'}, 'pontos': {'.validate': 'newData.isString() && newData.val().matches(/^[0-9]{1,3},[0-9]{1,3}( [0-9]{1,3},[0-9]{1,3}){1,11}$/)'}, '$outro': {'.validate': False}}}, '$outro': {'.validate': False}},
                            '$outro': {'.validate': False}},
                 },
             },
