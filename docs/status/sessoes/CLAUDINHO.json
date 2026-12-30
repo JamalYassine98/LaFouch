@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o pedido de tratamento vale para o robô com quem ele fala; o fato sobre ele vale para todos",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/de-quem-e",
+  "work/stella/memoria/aprende.py",
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798612749.3782463,
