@@ -1,375 +1,129 @@
 diff --git a/src/nucleo/chat-unico.js b/src/nucleo/chat-unico.js
-index d74cf9bfc..6a81fdc29 100644
+index d74cf9bfc..1e3026fb2 100644
 --- a/src/nucleo/chat-unico.js
 +++ b/src/nucleo/chat-unico.js
-@@ -103,6 +103,16 @@
-   if (/#test/.test(location.hash)) window.__chatEsboco = function (L) { S.chat = L; chatConversa(); CHAT.abre(true); chatDesenha(); };   // só para fotografar o esboço
-   if (/#test/.test(location.hash)) window.__chatArqEsboco = function (c, u) { CHAT_ARQS[c] = { url: u }; chatDesenha(); };   // só no esboço: o arquivo que viria da nuvem
-   function chatQuem(m) { return m.de === 'dono' ? '' : m.de === 'claude' ? tvOlhoNome(m.sessao) : (RB_NOME[m.de] || '').replace(/^[OA] /, ''); }
-+  function chatAo(q) { return ((RB_NOME[q] || '').charAt(0) === 'A' ? 'à ' : 'ao ') + chatQuem({ de: q }); }   // "ao Titan", "à Elia": o artigo do nome
-+  // AS PERGUNTAS AOS COLEGAS, LIMPAS NUM LUGAR SÓ: as de quem pergunta = `de`. Na fala pronta o `de` de cada item é dispensável (é o da
-+  // fala); no campo ao vivo `colegas` do pedido ele é obrigatório (vivo). Perguntar a si mesmo não existe
-+  function chatColegas(v, de, vivo) {
-+    return (Array.isArray(v) ? v : []).filter(function (x) { return x && (x.de ? x.de === de : !vivo) && x.com !== de && CHAT_VOZES.indexOf(x.com) >= 0 && typeof x.pergunta === 'string' && x.pergunta; }).slice(0, 6).map(function (x) {
-+      var c = { com: x.com, pergunta: x.pergunta.slice(0, 500) };
-+      if (typeof x.resposta === 'string' && x.resposta) c.resposta = x.resposta.slice(0, 1000);
-+      return c;
-+    });
-+  }
-   function chatConversa() {
-     // NA RÉPLICA (o cômodo de uma sessão, v677: igual à tela do dono) a barra existe, no mesmo lugar e com a mesma conversa guardada, mas
-     // a conversa é do DONO: o Enviar de lá não manda nada (senão um olho falaria com o Argus em nome dele sem ele ver) e ela não
-@@ -110,7 +120,7 @@
-     var rep = !!CANAL.comodo;
-     var nasce = !CHAT;
-     if (nasce) CHAT = cvCria({ id: 'chatUnico', ph: function () { return elNaTela() ? 'Fale com a Elia…' : 'Chame pelo nome…'; }, vazio: 'Chame pelo nome: "Argus, …", "Titan, …" ou "APP, …".',
--      quem: chatQuem, camera: cmdCamera,   // a câmera de quem trabalha com as mãos, dentro do balão dele (comodos.js)
-+      quem: chatQuem, ao: chatAo, camera: cmdCamera,   // a câmera de quem trabalha com as mãos, dentro do balão dele (comodos.js)
-       rosto: function (m) { return !m.de || m.de === 'dono' ? '' : CHAT_ROBOS.indexOf(m.de) >= 0 ? 'img/stella/' + m.de + '.jpg' : m.sessao === 'ARGUS' ? 'img/stella/argus.jpg' : m.de === 'claude' ? '' : 'globo'; },   // quem não tem foto e não é uma sessão é a Stella: o ícone dela (o globo)
-       fala: chatFala, aula: chatAula, arquivoDe: chatArquivoDe, arquivoAbre: chatArquivoAbre,
-       voz: bfEstado, vozToque: bfToque, som: bfLigada, somMuda: bfChave,   // a voz dos robôs: o banco de falas (falas.js)
-@@ -222,6 +232,14 @@
-     if (b.camera && b.camera !== cam) saVsFecha(b.camera);   // a pesquisa acabou (ou o balão saiu): a câmera dela fecha
-     b.passo = p; b.camera = cam; return true;
-   }
-+  // A TROCA AO VIVO é guardada POR PEDIDO, como o passo: o balão mostra as de todos os pedidos que ele ainda espera, na ordem deles · sem col =
-+  // este pedido não tem (ou saiu) → mudou?
-+  function chatTroca(b, id, col) {
-+    b.trocas = b.trocas || {}; if (col && col.length && (b.pedidos || []).indexOf(id) >= 0) b.trocas[id] = col; else delete b.trocas[id];
-+    var L = [].concat.apply([], (b.pedidos || []).map(function (i) { return b.trocas[i] || []; }));
-+    if (JSON.stringify(L) === JSON.stringify(b.colegas || [])) return false;
-+    b.colegas = L; return true;
-+  }
-   function chatRobo(para, t, cit, foto, aula) {   // cit = a citação (a fala arrastada); foto = a do chat; aula = a da Elia de que se fala ({id, trecho})
-     var L = S.chat = (S.chat || []).slice(-96), eu = { de: 'dono', texto: t, em: new Date().toISOString(), indo: 1 };
-     if (cit) eu.responde = cit;
-@@ -302,7 +320,7 @@
-     var sai = function (b) {   // este pedido deixa o balão b (a fala dele chegou, foi juntado, passou a outro) → o balão ainda pensa outra fala? · sem mais nada a esperar ele sai da conversa
-       if (b === ele) { escr.para(); if (escr.alvo()) delete ele.escrevendo; }
-       var k = (b.pedidos || []).indexOf(id); if (k >= 0) b.pedidos.splice(k, 1);
--      chatPasso(b, id, '');
-+      chatPasso(b, id, ''); chatTroca(b, id);   // o passo e a troca ao vivo são deste pedido (a fala pronta leva a troca dela)
-       var pensa = (b.pedidos || []).length > 0, n = (S.chat || []).indexOf(b);
-       if (!pensa && b.de === 'argus') cmdCameraFecha();   // a fala chegou: a câmera do balão fecha
-       if (!pensa && n >= 0) S.chat.splice(n, 1);
-@@ -329,7 +347,7 @@
-     // dele que esperava este pedido deixa de esperar; se era o da frente, o seguinte passa à frente (o passo e o "escrevendo" são dele)
-     var chegou = function (x) {
-       var res = { de: x.de, texto: String(x.texto), em: new Date(Date.now() + (eu.ja || []).length).toISOString() };
--      ['erro', 'falas', 'lingua', 'arquivo', 'aula', 'versiculo', 'el'].forEach(function (k) { if (x[k]) res[k] = x[k]; });
-+      ['erro', 'falas', 'lingua', 'arquivo', 'aula', 'versiculo', 'el', 'colegas'].forEach(function (k) { if (x[k]) res[k] = x[k]; });
-       (S.chat = S.chat || []).push(res);
-       // o que já estava escrito no balão dele continua à vista, e só o resto é escrito: conta-se até onde a fala pronta é IGUAL à que vinha aos
-       // pedaços (a pronta pode trazer um espaço ou uma linha a mais: v811 exigia o começo idêntico e, não sendo, escrevia a fala inteira de novo).
-@@ -371,6 +389,7 @@
-     var traz = function (m, x) {   // o que a fala de cada um traz além do texto: as etiquetas das frases no banco (o texto aparece JÁ, a voz chega depois), o versículo da Elia ({r: o endereço, t: o texto}) e a pergunta dela que continua no ar ({id, trecho})
-       if (Array.isArray(x.falas) && x.falas.length) m.falas = x.falas;
-       if (x.versiculo && x.versiculo.r && x.versiculo.t) m.versiculo = { r: String(x.versiculo.r).slice(0, 60), t: String(x.versiculo.t).slice(0, 2000), de: String(x.versiculo.de || '').slice(0, 40) };   // de = a tradução, quando não é a Bíblia Livre (a fala em espanhol)
-+      var col = chatColegas(x.colegas, m.de); if (col.length) m.colegas = col;
-       if (x.biblia) elBiblia(x.biblia);   // ele pediu a ela os versículos noutra língua: a escolha fica guardada (S.elia.biblia) e vai em cada pedido (chatPede)
-       if (x.el && x.el.id && elDeNovo(x.el.id, eu.texto)) m.el = { id: x.el.id, trecho: String(x.el.trecho || '').slice(0, 60) };
-       return m;
-@@ -394,6 +413,11 @@
-       var ja = (f.ja || {}).stringValue;   // as falas que já ficaram prontas (os outros da mesa ainda montam a deles)
-       if (ja) { try { entrega(JSON.parse(ja)); } catch (e) {} }
-       if (chatPasso(ele, id, (f.andamento || {}).stringValue || '')) chatDesenha();   // o passo em que o pedido está (dono 12/12 18:30: ver os olhos trabalhando)
-+      var cj = (f.colegas || {}).stringValue;   // a pergunta a um colega, ao vivo: cada uma no balão de quem pergunta (`de`), esteja ele na frente ou não
-+      if (cj) {
-+        var col = []; try { col = JSON.parse(cj); } catch (e) {}
-+        if ([ele].concat(tb).filter(function (b) { return chatTroca(b, id, chatColegas(col, b.de, true)); }).length) chatDesenha();
-+      }
-       // ESCREVENDO (dono 14/12 13:22): a resposta enquanto o motor escreve — cada pedaço novo traz o sinal; o app escreve o que veio (escr)
-       var es = (f.escrevendo || {}).stringValue || '';
-       if (es && !es.trim()) { if (escr.alvo()) { escr.zera(); delete ele.escrevendo; chatDesenha(); } }   // só um espaço: o que ela escrevia não vai sair (a fala subiu à cabeça) — volta a pensar
-diff --git a/src/nucleo/conversa.js b/src/nucleo/conversa.js
-index 15a4c8c1d..b3fb56368 100644
---- a/src/nucleo/conversa.js
-+++ b/src/nucleo/conversa.js
-@@ -235,6 +235,28 @@
-     // O BALÃO JÁ NASCE COM O ROSTO (dono 29/12: "sem balão de pensamento antes de confirmar o robô correto"): o pedido que ainda não tem dono
-     // (o PC não disse quem responde) espera sem aparecer — na lista, no título e no cartão. Um lugar só diz qual "pensando…" se vê
-     var pensa = function (m) { return m.pensando && (!o.quem || !!o.quem(m)); };
-+    // O BALÃO DE QUEM FALA — um só, para a fala ao dono e para a troca entre colegas: o rosto de m.de, o cabeçalho (html) e o corpo (html);
-+    // atr = atributos do bloco; depois = o que vai ao lado do balão (o alto-falante). Ainda sem dono (21/12) = o lugar do rosto vazio
-+    var balao = function (m, nome, cab, corpo, atr, depois) {
-+      return '<div class="cvL' + (depois ? ' comVoz' : '') + '"' + (atr || '') + '>' + cvRostoHtml(o.rosto ? o.rosto(m) : '', m.pensando && !nome ? '' : (nome.split(' · ').pop() || '?').slice(0, 1)) +
-+        '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (cab ? '<small class="tvQuem">' + cab + '</small>' : '') + corpo + '</p>' + (depois || '') + '</div>';
-+    };
-+    // A DOBRA DA CONVERSA (o dia de antes e a pergunta ao colega): a dobra padrão do app (.dbS + dobraSeta); data-k = o que fica aberto ao redesenhar
-+    var dobra = function (cls, k, titulo, lado, dentro) {
-+      return '<details class="' + cls + '" data-k="' + esc(k) + '"><summary class="dbS"><span>' + esc(titulo) + '</span>' + lado + dobraSeta() + '</summary><div class="cvDentro">' + dentro + '</div></details>';
-+    };
-+    // A PERGUNTA A UM COLEGA (m.colegas = [{com, pergunta, resposta}]; quem pergunta é m.de): os mesmos balões, menores e recuados, antes do balão
-+    // de quem fala ao dono. Ele ainda pensa = à vista, e o colega sem resposta mostra os pontinhos; a fala pronta = dobrada, e sem resposta = dito
-+    var colegas = function (m, q) {
-+      if (!m.colegas || !m.colegas.length) return '';
-+      var troca = function (de, para, corpo) { var n = o.quem({ de: de }); return balao({ de: de }, n, esc(n + ' → ' + o.quem({ de: para })), corpo); };
-+      var baloes = m.colegas.map(function (x) {
-+        return troca(m.de, x.com, esc(x.pergunta)) + troca(x.com, m.de, x.resposta ? esc(x.resposta) : m.pensando ? CV_PTS : '<small>não respondeu</small>');
-+      }).join('');
-+      if (m.pensando) return '<div class="cvCol cvDentro">' + baloes + '</div>';
-+      var a = m.colegas.map(function (x) { return o.ao(x.com); }).filter(function (x, i, A) { return A.indexOf(x) === i; }), ult = a.pop();
-+      return dobra('cvCol', 'c|' + m.de + '|' + m.em, q + ' perguntou ' + (a.length ? a.join(', ') + ' e ' : '') + ult, '', baloes);
-+    };
-     var fala = function (m) {
-       if (m.pensando && !pensa(m)) return '';
-       if (m.de === 'sistema') return '<p class="cvSis">' + esc(m.texto) + '</p>';   // o que o sistema fez (o pedido de tela, quem entrou), numa pílula
-@@ -242,12 +264,12 @@
-         (m.foto ? '<img class="cvFt" alt="A foto que o senhor mandou" src="' + esc(m.foto) + '">' : '') + esc(m.texto) + (m.indo ? ' <small>· enviando</small>' : m.erro ? ' <small>· não foi</small>' : '') + rubrica(m) + '</p>';
-       var q = o.quem ? o.quem(m) : '', r = o.rosto ? o.rosto(m) : '';
-       var v = m.falas && !m.pensando && o.voz ? o.voz(m) : '', vt = { preparando: 'preparando a voz', falando: 'falando', sem: 'sem voz agora' }[v];
--      return '<div class="cvL' + (v ? ' comVoz' : '') + '"' + (o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '') + '>' + cvRostoHtml(r, m.pensando && !q ? '' : (q.split(' · ').pop() || '?').slice(0, 1)) +   // o balão ainda sem dono (21/12): o lugar do rosto vazio e nenhum nome, até o PC dizer quem responde
--        '<p class="tvB cl' + (m.erro ? ' err' : '') + '">' + (q || vt ? '<small class="tvQuem">' + esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') + '</small>' : '') +
-+      return colegas(m, q) + balao(m, q, q || vt ? esc(q) + (vt ? '<span> · ' + esc(vt) + '</span>' : '') : '',   // sem dono, nenhum nome até o PC dizer quem responde
-         // TRABALHANDO (o "digitando…" do WhatsApp + a Stella trabalhando, 12/12 18:30): os três pontinhos em onda e o passo em que o pedido está
-         // (o andamento que o robô escreve: "chamando a TRACO…", "lendo APP-MAPA.md…", "conferindo…"); sem passo, "pensando…"
--        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + cvTexto(m.escrevendo) + '</span><i class="cvPena" aria-hidden="true"></i>' + (o.camera && m.camera ? o.camera(m) : '') : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' + (o.camera ? o.camera(m) : '')) : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)) + '</p>' +
--        (v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '') + '</div>';
-+        (m.pensando ? (m.escrevendo ? '<span class="cvEscr">' + cvTexto(m.escrevendo) + '</span><i class="cvPena" aria-hidden="true"></i>' + (o.camera && m.camera ? o.camera(m) : '') : '<span class="cvTrab">' + CV_PTS + '<small>' + esc(m.passo || 'pensando…') + '</small></span>' + (o.camera ? o.camera(m) : '')) : cvArq(m) + (m.versiculo ? elVers(m.versiculo) : '') + cvTexto(m.texto) + (m.aula ? cvAula(m) : '') + rubrica(m)),
-+        o.responde && m.em && !m.pensando ? ' data-em="' + esc(m.em) + '"' : '',
-+        v ? '<button type="button" class="cvVoz' + (v === 'falando' ? ' on' : v === 'pronta' ? '' : ' esp') + '" data-i="' + api.msgs.indexOf(m) + '" aria-label="' + (v === 'falando' ? 'Parar a voz' : 'Ouvir de novo') + '">' + CV_ICO(CV_SOM) + '</button>' : '');
+@@ -313,7 +313,7 @@
+     var visto = '', tb = [];
+     var passa = function (q) {
+       q = String(q || ''); if (q === visto) return;
+-      var Q = q.split(',').filter(function (x, i, A) { return CHAT_VOZES.indexOf(x) >= 0 && A.indexOf(x) === i && (eu.ja || []).indexOf(x) < 0; }), L = S.chat = S.chat || [];   // (a fala de quem já veio não volta a pensar: o app reaberto no meio)
++      var Q = q.split(',').filter(function (x, i, A) { return CHAT_VOZES.indexOf(x) >= 0 && A.indexOf(x) === i && (A.length < 2 || (eu.ja || []).indexOf(x) < 0); }), L = S.chat = S.chat || [];   // UM nome = é quem pensa agora, mesmo já tendo falado (perguntou ao colega e volta); na LISTA, a fala de quem já veio não volta a pensar (o app reaberto no meio)
+       if (!Q.length) return;
+       visto = q; tb.forEach(function (b) { sai(b); });
+       if (Q[0] !== para) {
+@@ -344,7 +344,7 @@
+     var fecha = function (erro) {   // o pedido acabou: ninguém mais o espera
+       pedidoSolta(id);
+       cena(para, 'parado', erro ? [] : ['contente']); if (!erro) CHAT_ROBOS.forEach(function (o) { if (o !== para) cena(o, 'parado', ['ouvindo']); });
+-      delete eu.indo; delete eu.pedido; delete eu.ja;
++      delete eu.indo; delete eu.pedido; delete eu.ja; delete eu.falou;
+       [ele].concat(tb).forEach(function (b) { sai(b); }); tb = [];
+       saveSoon(); chatDesenha();
      };
-     api.desenha = function (lista) {
-       if (lista) api.msgs = lista;
-@@ -260,15 +282,15 @@
-         (dias[hoje] ? '<div class="lbl">Hoje</div>' + dias[hoje].map(fala).join('') : '') +
-         (ant.length ? '<div class="lbl">Antes</div>' + ant.map(function (d) {
-           var ms = dias[d], p = ms[0].em ? new Date(ms[0].em) : null, titulo = cvFrase(ms.filter(function (m) { return m.de === 'dono'; })[0] || ms[0]);
--          return '<details class="cvAnt"><summary><span>' + esc(titulo.slice(0, 48)) + '</span><small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small></summary>' + ms.map(fala).join('') + '</details>';
-+          return dobra('cvAnt', 'd|' + d, titulo.slice(0, 48), '<small>' + (p ? ('0' + p.getDate()).slice(-2) + '/' + ('0' + (p.getMonth() + 1)).slice(-2) : '') + '</small>', ms.map(fala).join(''));
-         }).join('') : '');
-       // desenha só o que mudou — contra o que ELE escreveu da última vez (api.escrito), não contra a tela: a animação do balão que nasce e o dia
-       // aberto mudam a tela, e ela parecia sempre diferente. QUEM LÊ EM CIMA FICA ONDE ESTÁ (dono 21/12 22:42: "não consigo subir a conversa,
--      // ele fica puxando pra baixo"): só desce se ele estava no fim ou se acabou de mandar uma fala; o dia que ele abriu continua aberto
-+      // ele fica puxando pra baixo"): só desce se ele estava no fim ou se acabou de mandar uma fala; o que ele abriu (o dia, a pergunta ao colega: data-k) continua aberto
-       if (api.escrito !== h) {
--        var suas = api.msgs.filter(function (m) { return m.de === 'dono'; }).length, onde = L.scrollTop, abertos = [].map.call(L.querySelectorAll('.cvAnt[open] summary'), function (x) { return x.textContent; });
-+        var suas = api.msgs.filter(function (m) { return m.de === 'dono'; }).length, onde = L.scrollTop, abertos = [].map.call(L.querySelectorAll('details[data-k][open]'), function (x) { return x.dataset.k; });
-         L.innerHTML = api.escrito = h;
--        if (abertos.length) [].forEach.call(L.querySelectorAll('.cvAnt'), function (x) { if (abertos.indexOf(x.querySelector('summary').textContent) >= 0) x.open = true; });
-+        if (abertos.length) [].forEach.call(L.querySelectorAll('details[data-k]'), function (x) { if (abertos.indexOf(x.dataset.k) >= 0) x.open = true; });
-         if (suas > api.suas) api.noFim = true;
-         api.suas = suas; L.scrollTop = onde; api.segue();
-         if (api.msgs.length > api.nAnt && api.nAnt && !REDUCED && L.lastElementChild) L.lastElementChild.classList.add('nasce');
-diff --git a/tests/conversa_colegas.py b/tests/conversa_colegas.py
+@@ -363,7 +363,7 @@
+       var novas = [];
+       F.slice((eu.ja || []).length).forEach(function (x) {
+         var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]); novas.push(res);
+-        if (eu.ja.length === 1 && res.falas) bfNova(res);   // a voz: sozinha só toca a de quem respondeu primeiro; a dos outros fica no alto-falante do balão
++        if (res.falas && !eu.falou) { eu.falou = 1; bfNova(res); }   // a voz: sozinha toca UMA por pedido, a primeira fala que traz `falas` (a resposta ao dono, não a pergunta ao colega; guardada: o app reaberto não repete); as outras ficam no alto-falante do balão
+       });
+       saveSoon(); chatDesenha();
+       novas.forEach(function (res) { if (!res.erro && !res.arquivo && !res.aula && !res.versiculo && CHAT) CHAT.revela(res.em, res.texto, visto_[res.de] || 0); });   // a fala que veio é ESCRITA (a inteira, e o resto da que vinha aos pedaços)
+diff --git a/tests/colegas.py b/tests/colegas.py
 new file mode 100644
-index 000000000..6338b30f3
+index 000000000..4f74ebe3e
 --- /dev/null
-+++ b/tests/conversa_colegas.py
-@@ -0,0 +1,156 @@
-+#!/usr/bin/env python3
-+"""A TRAVA DA CONVERSA ENTRE COLEGAS (regra 12e): "os robôs conversam na tela". Entra no tests/run.py; sozinha:
-+python3 tests/conversa_colegas.py [outra/pasta/www]   (outro www: p. ex. o de antes de um conserto, para ver a trava pegar).
-+
-+A nuvem é de mentira (as rotas do navegador): o pedido anda pelo MESMO caminho do app (pedidoEspera → chatOuveRobo → a tela)."""
-+import asyncio, datetime, functools, json, os, sys, threading
-+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-+
-+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-+
-+# cada balão da lista, na ordem: se é da troca, o rótulo, o texto, o rosto e se ainda pensa
-+LE = """() => [...document.querySelectorAll('#chatUnico .tvLista .cvL')].map(e => { const p = e.querySelector('.tvB'), q = p.querySelector('.tvQuem'), c = p.cloneNode(true);
-+  c.querySelectorAll('.tvQuem, .cvH').forEach(x => x.remove()); const i = e.querySelector('img.cvRosto');
-+  return { col: !!e.closest('.cvCol'), quem: q ? q.textContent : '', tx: c.textContent.trim(), rosto: i ? i.getAttribute('src') : '', pensa: !!p.querySelector(':scope>.cvTrab'), pontos: !!p.querySelector('.cvPts') }; })"""
-+ANTES = """() => { const d = document.querySelector('#chatUnico .cvAnt'), B = [...d.querySelectorAll('.cvDentro>*')].map(e => e.getBoundingClientRect()), eu = d.querySelector('.tvB.eu');
-+  return { aberta: d.open, vaos: B.slice(1).map((r, i) => Math.round(r.top - B[i].bottom)), hora: eu.querySelector('.cvH').getBoundingClientRect().bottom <= eu.getBoundingClientRect().bottom + .5 }; }"""
-+
-+# sem rolagem para o lado, cada seta inteira dentro do que a lista mostra, e a borda direita de cada balão de quem responde (grande e recuado)
-+LADOS = """() => { const L = document.querySelector('#chatUnico .tvLista'), r = L.getBoundingClientRect(), v = e => e.getClientRects().length;
-+  return { rola: L.scrollWidth - L.clientWidth, setas: [...L.querySelectorAll('.dbSt')].filter(v).map(e => Math.round((r.left + L.clientLeft + L.clientWidth - e.getBoundingClientRect().right) * 10) / 10),
-+    bordas: [...L.querySelectorAll('.cvL:not(.comVoz) .tvB')].filter(v).map(e => [!!e.closest('.cvCol'), Math.round(e.getBoundingClientRect().right * 10) / 10]) }; }"""
-+mesma_borda = lambda B: {c for c, _ in B} == {True, False} and max(x for _, x in B) - min(x for _, x in B) <= .5
++++ b/tests/colegas.py
+@@ -0,0 +1,75 @@
++"""Os robôs falando entre si (30/12): a Stella pergunta ao colega num balão dela, o colega responde no dele, ela volta a
++"pensar" e responde. Trava: quem já falou e volta a pensar tem o balão de novo, inclusive com o app fechado e reaberto no meio
++(sem o balão ninguém espera o pedido e a resposta se perde); e a voz sozinha toca a resposta AO DONO (a única que a ponte manda
++com `falas`), uma vez só por pedido. A nuvem é de mentira; o caminho no app é o de verdade (chatRobo)."""
++import json
 +
 +
-+def agora(dias=0, seg=0):
-+    return (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=dias, seconds=seg)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
++def _fala(L):
++    def um(de, texto, *voz):
++        return dict(de=de, texto=texto, **({'falas': list(voz)} if voz else {}))
++    return {'stringValue': json.dumps(dict(um(*L[0]), mais=[um(*x) for x in L[1:]]))}
 +
 +
-+def campos(est, resposta=None, colegas=None, **txt):
-+    f = {'estado': {'stringValue': est}}
-+    for k, v in dict(txt, resposta=json.dumps(resposta) if resposta else None, colegas=None if colegas is None else json.dumps(colegas)).items():
-+        if v is not None: f[k] = {'stringValue': v}
-+    return f
++async def conversa_entre_robos(pagina, url):
++    pg = await pagina()
++    doc = {}
++    sons = []   # os sons que o app foi buscar no banco de falas (a voz que ele foi tocar)
 +
++    async def nuvem(route):
++        u = route.request.url
++        if 'securetoken' in u:
++            return await route.fulfill(json={'id_token': 't', 'refresh_token': 'r'})
++        if 'stellaVozes' in u:
++            sons.append(u.split('%2F')[-1].split('.')[0])
++        if 'documents:commit' in u:
++            for w in json.loads(route.request.post_data)['writes']:
++                doc[w['update']['name'].split('/')[-1]] = {'estado': {'stringValue': 'novo'}}
++            return await route.fulfill(json={})
++        n = u.split('/')[-1]
++        await route.fulfill(json={'fields': doc[n]} if n in doc else {'documents': []})
++    await pg.context.route(lambda u: 'googleapis.com' in u, nuvem)
 +
-+def q(com, pergunta, de=None, resposta=None):
-+    return {k: v for k, v in (('de', de), ('com', com), ('pergunta', pergunta), ('resposta', resposta)) if v}
++    def grava(quem, ja=None, fim=None):
++        f = {'estado': {'stringValue': 'feito' if fim else 'recebido'}}
++        if quem:
++            f['quem'] = {'stringValue': quem}
++        if ja:
++            f['ja'] = _fala(ja)
++        if fim:
++            f['resposta'] = _fala(fim)
++        for k in doc:
++            doc[k] = f
 +
++    async def ve():   # [quem pensa, quantas falas dos robôs]
++        await pg.evaluate("() => window.dispatchEvent(new Event('online'))")
++        await pg.wait_for_timeout(500)
++        return await pg.evaluate("() => { const L = window.__LF.S.chat || []; return [L.filter(m => m.pensando).map(m => m.de), L.filter(m => !m.pensando && m.de !== 'dono').map(m => m.de)]; }")
 +
-+async def provas(b, base):
-+    R = []
-+    def checa(nome, ok, got=None): R.append(('conversa dos colegas: ' + nome, bool(ok), got))
++    async def reabre():
++        await pg.wait_for_timeout(1500)                  # o que está na conversa é guardado
++        await pg.goto('about:blank'); await pg.goto(url); await pg.wait_for_function('window.__LF')
++        await pg.evaluate("() => window.__chatEsboco(window.__LF.S.chat || [])")
 +
-+    async def cena(docs, pedidos, falas=None):
-+        ctx = await b.new_context(viewport={'width': 390, 'height': 844}, color_scheme='dark', service_workers='block', has_touch=True, reduced_motion='reduce')
-+        await ctx.route('**/*', lambda r: r.continue_() if r.request.url.startswith('http://localhost') else r.abort())
-+
-+        async def nuvem(r):
-+            u, st, corpo = r.request.url, 200, {}
-+            if 'securetoken' in u: corpo = {'id_token': 't', 'refresh_token': 'x'}
-+            elif u.endswith(':runQuery'): corpo = []
-+            elif '/stellaPedidos/' in u:
-+                d = docs.get(u.rsplit('/', 1)[1])
-+                st, corpo = (200, {'fields': d}) if d else (404, {'error': {'status': 'NOT_FOUND'}})
-+            await r.fulfill(status=st, content_type='application/json', headers={'Access-Control-Allow-Origin': '*'}, body=json.dumps(corpo))
-+        for alvo in ('https://securetoken.googleapis.com/**', 'https://firestore.googleapis.com/**'): await ctx.route(alvo, nuvem)
-+        await ctx.add_init_script("try{sessionStorage.setItem('lf_ni','1')}catch(e){}")
-+        pg = await ctx.new_page(); pg.erros = []; pg.on('pageerror', lambda e: pg.erros.append(str(e)))
-+        await pg.goto(base + '/index.html#test'); await pg.wait_for_function('!!(window.__LF && window.__chatEsboco)', timeout=15000)
-+        if falas is None:   # a fala do dono e o balão da Stella esperando os pedidos
-+            falas = [{'de': 'dono', 'texto': 'Dá para fazer uma promoção?', 'em': agora(seg=60), 'pedido': pedidos[-1]}, {'de': 'stella', 'texto': '', 'pensando': 1, 'pedidos': pedidos}]
-+        await pg.evaluate("L => { window.__LF.S.nuvem.rt = 'x'; window.__chatEsboco(L); }", falas); await pg.wait_for_timeout(500)
-+        return pg
-+
-+    async def anda(pg):   # o sinal: o app lê os pedidos de novo
-+        await pg.evaluate("() => window.dispatchEvent(new Event('online'))"); await pg.wait_for_timeout(500)
-+
-+    async def le(pg): return await pg.evaluate(LE)
-+    troca = lambda L: [(x['quem'], x['tx']) for x in L if x['col']]
-+    presos = lambda L: [x for x in L if x['col'] and x['pontos']]
-+
-+    # 1) colega sem resposta: pontinhos só enquanto quem perguntou pensa
-+    docs = {'p1': campos('rodando', colegas=[q('titan', 'Q1', 'stella')])}
-+    pg = await cena(docs, ['p1']); L = await le(pg)
-+    checa('perguntando, o colega mostra os pontinhos', len(presos(L)) == 1, L)
-+    g = await pg.evaluate(LADOS)
-+    checa('troca à vista: balão recuado termina na mesma borda direita do grande', mesma_borda(g['bordas']), g)
-+    docs['p1'] = campos('feito', {'de': 'stella', 'texto': 'F1', 'colegas': [q('titan', 'Q1')]}); await anda(pg); L = await le(pg)
-+    checa('fala pronta sem a resposta do colega diz "não respondeu" (nada de pontinhos para sempre)', not [x for x in L if x['pontos']] and ('Titan → Stella', 'não respondeu') in troca(L), L)
++    await pg.evaluate("() => { window.__LF.S.nuvem.rt = 'x'; window.__chatEsboco([]); }")
++    cx = pg.locator('#chatUnico textarea, #chatUnico input:not([type=file])').first
++    await cx.fill('Stella, cabe uma promoção?')
++    await cx.press('Enter')
++    await pg.wait_for_timeout(700)
++    a, t = ('stella', 'Titan, que desconto cabe?'), ('titan', 'Até 15%.')
++    f, g = ('stella', 'Cabe até 15%, senhor.', 'ao-dono'), ('titan', 'Às ordens, senhor.', 'outra-voz')
++    vi = []
++    grava('stella'); vi.append(await ve())
++    grava('titan', [a]); vi.append(await ve())
++    grava('stella', [a, t]); vi.append(await ve())
++    await reabre()
++    vi.append(await ve())
++    grava('titan', [a, t, f]); vi.append(await ve())     # a resposta ao dono chegou (com o app já reaberto): a voz toca
++    await reabre()                                       # reaberto depois da voz: ela não toca de novo, nem outra por cima
++    grava(None, fim=[a, t, f, g]); vi.append(await ve())
++    tres = ['stella', 'titan', 'stella']
++    quer = [[['stella'], []], [['titan'], ['stella']], [['stella'], ['stella', 'titan']], [['stella'], ['stella', 'titan']],
++            [['titan'], tres], [[], tres + ['titan']]]
++    erros = list(pg.erros)
 +    await pg.context.close()
-+    for fim, doc in (('falhou', campos('falhou')), ('sumiu', None)):
-+        docs = {'p1': campos('rodando', colegas=[q('titan', 'Q1', 'stella')])}
-+        pg = await cena(docs, ['p1']); docs['p1'] = doc; await anda(pg); L = await le(pg)
-+        checa('pedido que %s não deixa pontinhos' % fim, L and not [x for x in L if x['pontos']] and not pg.erros, [L, pg.erros])
-+        await pg.context.close()
-+
-+    # 2) a troca ao vivo é guardada por pedido
-+    docs = {'p1': campos('rodando', colegas=[q('titan', 'Q1', 'stella')]), 'p2': campos('rodando', colegas=[q('semp', 'Q2', 'stella')])}
-+    pg = await cena(docs, ['p1', 'p2']); L = await le(pg); tx = [t for _, t in troca(L) if t]
-+    checa('dois pedidos no mesmo balão: um não sobrescreve o outro', tx == ['Q1', 'Q2'], troca(L))
-+    docs['p1'] = campos('feito', {'de': 'stella', 'texto': 'F1', 'colegas': [q('titan', 'Q1', resposta='R1')]}); docs['p2'] = campos('rodando'); await anda(pg); L = await le(pg); tx = [t for _, t in troca(L)]
-+    checa('o pedido que acabou leva a troca dele e deixa a do outro', tx.count('Q1') == 1 and 'R1' in tx and tx.count('Q2') == 1 and any(x['pensa'] for x in L), troca(L))
-+    await pg.context.close()
-+
-+    # 3) o campo ao vivo diz quem pergunta
-+    docs = {'p3': campos('rodando', quem='stella,titan', colegas=[q('semp', 'Q3', 'titan')])}
-+    pg = await cena(docs, ['p3']); L = await le(pg)
-+    def no_titan(L):
-+        i = next((i for i, x in enumerate(L) if x['tx'] == 'Q3'), None)
-+        d = next((x for x in L[(i or 0) + 1:] if not x['col']), None)
-+        return i is not None and L[i]['quem'] == 'Titan → Semp' and 'titan' in L[i]['rosto'] and d and d['pensa'] and 'titan' in d['rosto'] and [t for _, t in troca(L)].count('Q3') == 1
-+    checa('a pergunta de quem não está na frente fica no balão dele', no_titan(L), L)
-+    docs['p3'] = campos('rodando', quem='stella,titan', colegas=[q('semp', 'Q3', 'titan')], ja=json.dumps({'de': 'stella', 'texto': 'FS'})); await anda(pg); L = await le(pg)
-+    checa('a fala da frente passou adiante e a troca continua no lugar', no_titan(L) and any(x['tx'] == 'FS' for x in L), L)
-+    await pg.context.close()
-+
-+    # 4) ninguém pergunta a si mesmo (ao vivo e na fala pronta)
-+    docs = {'p4': campos('rodando', colegas=[q('stella', 'Q4', 'stella')])}
-+    pg = await cena(docs, ['p4']); a = troca(await le(pg))
-+    docs['p4'] = campos('feito', {'de': 'stella', 'texto': 'F4', 'colegas': [q('stella', 'Q4')]}); await anda(pg); L = await le(pg)
-+    checa('pergunta a si mesmo é recusada', not a and not troca(L) and any(x['tx'] == 'F4' for x in L), [a, L])
-+    await pg.context.close()
-+
-+    # a dobra padrão e o dia de antes aberto
-+    falas = [{'de': 'dono', 'texto': 'Quanto é o frete?', 'em': agora(1, 30)}, {'de': 'titan', 'texto': 'G$ 25.000.', 'em': agora(1, 20)}, {'de': 'titan', 'texto': 'Posso conferir.', 'em': agora(1, 10)},
-+             {'de': 'stella', 'texto': 'Cabe.', 'em': agora(), 'colegas': [q('titan', 'Q5', resposta='R5')]}]
-+    pg = await cena({}, [], falas)
-+    d = await pg.evaluate("() => [...document.querySelectorAll('#chatUnico .tvLista details')].map(d => [d.open, d.querySelector('summary').className, !!d.querySelector('summary>.dbSt'), Math.round(d.querySelector('summary').getBoundingClientRect().height)])")
-+    checa('as duas dobras são a padrão do app (.dbS + seta), nascem fechadas, linha de 44 px ou mais', len(d) == 2 and all(not x[0] and x[1] == 'dbS' and x[2] and x[3] >= 44 for x in d), d)
-+    for s in ('.cvCol>summary', '.cvAnt>summary'): await pg.locator('#chatUnico ' + s).tap()
-+    await pg.wait_for_timeout(300)
-+    a = await pg.evaluate(ANTES)
-+    checa('dia de antes aberto: balões a 8 px e a hora dentro do balão', a['aberta'] and a['vaos'] == [8, 8] and a['hora'], a)
-+    g = await pg.evaluate(LADOS)
-+    checa('dobras abertas: a lista não rola para o lado', g['rola'] == 0, g)
-+    checa('dobras abertas: cada seta inteira dentro da lista', len(g['setas']) == 2 and min(g['setas']) >= 0, g)
-+    checa('dobra aberta: balão recuado termina na mesma borda direita do grande', mesma_borda(g['bordas']), g)
-+    await pg.evaluate("L => window.__chatEsboco(L)", falas + [{'de': 'dono', 'texto': 'Obrigado.', 'em': agora()}]); await pg.wait_for_timeout(300)
-+    d = await pg.evaluate("() => [...document.querySelectorAll('#chatUnico details[data-k]')].map(d => d.open)")
-+    checa('o que estava aberto continua aberto ao redesenhar', d == [True, True] and not pg.erros, [d, pg.erros])
-+    await pg.context.close()
-+    return R
-+
-+
-+async def sozinha():
-+    from playwright.async_api import async_playwright
-+    sys.path.insert(0, os.path.join(RAIZ, 'work', 'kit')); from sim import letras_conf
-+
-+    class Quieto(SimpleHTTPRequestHandler):
-+        def log_message(self, *a): pass
-+    s = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quieto, directory=(sys.argv[1:] or [os.path.join(RAIZ, 'www')])[0]))
-+    threading.Thread(target=s.serve_forever, daemon=True).start()
-+    async with async_playwright() as p:
-+        b = await p.chromium.launch(args=['--no-sandbox'], env=dict(os.environ, FONTCONFIG_FILE=letras_conf('android')))
-+        R = await provas(b, 'http://localhost:%d' % s.server_port)
-+        await b.close()
-+    s.shutdown()
-+    for nome, ok, got in R:
-+        print(('  ok  ' if ok else ' FALHA ') + nome)
-+        if not ok: print('        veio', got)
-+    print('\n%d/%d' % (sum(ok for _, ok, _ in R), len(R)))
-+    sys.exit(0 if all(ok for _, ok, _ in R) else 1)
-+
-+
-+if __name__ == '__main__':
-+    asyncio.run(sozinha())
++    return vi == quer and sons == ['ao-dono'] and not erros, (vi, sons, erros[:2])
 diff --git a/tests/run.py b/tests/run.py
-index aca36b103..4d45d463e 100644
+index aca36b103..528be0003 100644
 --- a/tests/run.py
 +++ b/tests/run.py
-@@ -417,6 +417,13 @@ async def main():
-                 if not fam: await pg.evaluate("() => { const L = window.__LF, S = L.S; S.grupos = (S.grupos || []).filter(g => !g.fam); S.barra = null; S.inicioT = null; S.famV = 99; L.render(); }")
-                 return pg
+@@ -6401,6 +6401,12 @@ async def main():
+             if not ok: falhas.append('Início sem (s)'); print('        ', r)
+             await pg.close()
  
-+            # os robôs conversando na tela (tests/conversa_colegas.py): a troca por pedido, no balão de quem pergunta, sem pontinhos para sempre, as dobras
-+            import conversa_colegas
-+            for nome, ok, got in await conversa_colegas.provas(b, f'http://localhost:{PORTA}'):
-+                total += 1
-+                print(('  ok  ' if ok else ' FALHA ') + nome)
-+                if not ok: falhas.append(nome); print('        veio', got)
++            from colegas import conversa_entre_robos
++            ok, veio = await conversa_entre_robos(pagina, f'http://localhost:{PORTA}/index.html#test')
++            total += 1
++            print(('  ok  ' if ok else ' FALHA ') + 'robôs falando entre si: quem já falou volta a pensar e a resposta chega com o app reaberto no meio')
++            if not ok: falhas.append('robôs entre si'); print('        veio', veio)
 +
-             # desempenho: abas fora da tela não são redesenhadas
-             pg = await pagina(tudo=False)
-             r = await pg.evaluate("() => { const L = window.__LF; L.setView('hist'); const antes = document.getElementById('v-hist').innerHTML.length; L.setView('inicio'); document.getElementById('v-hist').innerHTML = 'x'; L.render(); const fora = document.getElementById('v-hist').innerHTML; L.setView('hist'); return [antes > 10, fora, document.getElementById('v-hist').innerHTML.length > 10]; }")
-diff --git a/www/style.css b/www/style.css
-index 2728d5796..6aa7b6daa 100644
---- a/www/style.css
-+++ b/www/style.css
-@@ -3300,11 +3300,11 @@ body:has(.cvz:not([hidden]) .cvCard:not([hidden])){padding-bottom:calc(86px + 72
- .cvz .cvG svg{width:55%;height:55%;fill:none;stroke:#e9f6ff;stroke-width:1.6;stroke-linecap:round}
- .cvz .cvTit{flex:1;min-width:0}.cvz .cvTit b{display:block;font:400 22px/1.2 var(--serif,Georgia,serif)}
- .cvz .cvEst{display:block;font-size:13px;color:var(--accent-fg);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cvz .cvEst:empty{display:none}
--.cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0 16px;overscroll-behavior:contain}
-+.cvz .tvLista{flex:1;min-height:120px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin:0 -8px;padding:8px 8px 16px;overscroll-behavior:contain}   /* a lista corta o que passa dela: os 8 px de folga de cada lado (o conteúdo não sai do lugar) são onde cabe a ponta da seta da dobra */
- .cvz .tvLista .lbl{align-self:center;margin:8px auto 4px;padding:4px 12px;border-radius:8px;background:var(--panel2);color:var(--mute)}   /* a data numa pílula no meio */
- .cvz .tvB{margin:0;max-width:86%;padding:6px 10px;border-radius:12px;box-shadow:0 1px 1px rgba(0,0,0,.35);font-size:15px;line-height:1.4;background:var(--panel2);color:var(--fg);overflow-wrap:anywhere;white-space:pre-wrap}   /* pre-wrap: a linha nova que alguém escreveu é linha nova no balão (a lista, um item embaixo do outro) */
- .cvz .tvB.eu{align-self:flex-end;background:color-mix(in srgb,var(--accent-fg) 22%,var(--panel))}
--.cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:92%}
-+.cvz .cvL{display:flex;align-items:flex-start;gap:8px;max-width:calc((100% + var(--recuo,0px))*.92 - var(--recuo,0px))}   /* 92% da LISTA, também no grupo recuado: a mesma borda direita */
- /* RESPONDER ARRASTANDO (conversa de grupo, aprovada 07/12 04:16): o balão segue o dedo para a direita e volta na curva única;
-    a citação é UMA peça — em cima da caixa antes de enviar e dentro do seu balão depois */
- .cvz .cvL[data-em]{touch-action:pan-y;transition:transform .25s var(--ease)}
-@@ -3389,12 +3389,17 @@ html.camChat #comodos{z-index:9986}   /* na frente da janela das Conversas (9986
- 
- .cvz .tvVazio{margin:auto 0;text-align:center;color:var(--mute);font-size:14px}
- .cvz .cvAnt{border-bottom:1px solid var(--line)}
--.cvz .cvAnt summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;list-style:none;cursor:pointer}
--.cvz .cvAnt summary::-webkit-details-marker{display:none}
--.cvz .cvAnt summary span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
--.cvz .cvAnt summary small{color:var(--mute);font-size:13px}
--.cvz .cvAnt summary::after{content:"⌄";color:var(--mute)}
--.cvz .cvAnt[open]{display:flex;flex-direction:column;gap:8px;padding-bottom:16px}
-+/* A PERGUNTA A UM COLEGA: o grupo recuado, preso a uma linha fina; o balão é o mesmo, só menor */
-+.cvz .cvCol{--recuo:33px;margin:0 0 0 16px;padding-left:16px;border-left:1px solid var(--line)}   /* --recuo = a margem + a folga + a linha */
-+.cvz .cvCol .cvRosto{width:24px;height:24px;font-size:11px}
-+.cvz .cvCol .tvB{font-size:13px;padding:8px}
-+/* A DOBRA (o dia de antes e a pergunta ao colega) é a padrão do app (.dbS + dobraSeta); aqui só a altura da linha e o texto dela, numa linha */
-+.cvz .cvAnt>summary{min-height:48px}
-+.cvz .cvCol>summary{min-height:44px;font-size:13px;color:var(--mute)}
-+.cvz .dbS>span:first-child{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-+.cvz .dbS>small{color:var(--mute);font-size:13px}
-+.cvz .cvDentro{display:flex;flex-direction:column;gap:8px}.cvz summary+.cvDentro{margin-top:8px}   /* o que a dobra guarda, numa caixa só: o flex no próprio <details> não chega aos filhos no Chrome/WebView novo (os balões colavam) */
-+.cvz .cvAnt[open]{padding-bottom:16px}
- .cvz .cvCampo{flex:1;min-width:0;position:relative;display:flex}
- .cvz textarea{flex:1;min-width:0;box-sizing:border-box;min-height:48px;max-height:134px;padding:12px 16px 12px 52px;border-radius:24px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit;font-size:16px;line-height:22px;resize:none;field-sizing:content;display:block}   /* 1 a 5 linhas (5 × 22 + 24); depois rola dentro */
- .cvHist{position:absolute;left:4px;bottom:2px;width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--fg);border-radius:50%;opacity:.8}
+             # telas: 8 abas x 2 temas, sem erro e com conteúdo
+             fundos = {}
+             for scheme in ['dark', 'light']:
