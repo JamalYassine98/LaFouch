@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza: os 19 pedidos da TRACO ao PC (dono 07:20: 'é lixo, proponho remover') | docs/status/pc |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)
 - 30/12 07:09 — CLAUDINHO: limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé
 - 30/12 06:54 — CLAUDINHO: limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos
 - 30/12 05:30 — CLAUDINHO: parte 2a LIGADA (ed9a1e866, ceb576a4c): a leitura curta diz com quem ele fala; a grande deixou de dizer; o pedido de tratamento e de quem ele chamou; medido 30/30 e 32/32; falta o dono testar na mesa
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
 - 30/12 04:28 — CLAUDINHO: esboco da tela (a mao): a conversa entre dois robos aparece no chat e dobra numa linha; esperando o dono
 - 30/12 04:21 — CLAUDINHO: a raiz desenhada no circuito (quadro da mesa): quem eu sou, com quem falo, quem sao os outros; nada de codigo mexido; espera o dono ver
-- 30/12 04:13 — CLAUDINHO: tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito
