@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-052026-584",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "1014e531e75683b884edcec9e5835dec3f8663ef",
  "ramo": "pc/argus/argus-1230-052026-584",
  "pedido_em": "2026-12-30 05:20:26",
+ "commit": "1014e531e75683b884edcec9e5835dec3f8663ef",
  "comeco": "2026-12-30 05:20:45",
- "onde": "pc",
  "argus": [
   "argus-1230-052026-584"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-052026-584": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Desta vez o teste com frases inventadas acertou as 30 de 30, incluindo frases em espanhol e as de vários destinatários ao mesmo tempo. Nas falas reais da mesa, desde 29/12, as duas leituras deram o mesmo resultado em 236 de 244. As oito diferenças são as mesmas de antes: a leitura grande costuma pôr o Argus ou a Stella como destinatários em frases sem o nome deles. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_com_quem.py .` uma vez, em primeiro plano, código 0. Parte 1: \"inventadas: 30 de 30\" (cada leitura de 0,2 a 0,8 s, média 0,3 s). Parte 2: \"244 falas de mesa desde 29/12 · as duas leituras deram no mesmo em 236 · deram em robôs diferentes em 8\" (listadas na saída). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 05:22:09",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 3.3132770050000016,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 13964,
+  "cache_read_input_tokens": 492333,
+  "output_tokens": 18,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 1.5
 }
