@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-003430-119": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: As três respostas saíram. A Stella explicou o papel dela e dos robôs, deu opinião sobre o plano de férias e perguntou sobre o destino. O Argus disse que a função dele é segurança e observação da casa, e que o dono dirige e testa o sistema. Todas as três marcaram FUNCIONA. Uma ressalva: a fala do Argus é curta e não cita o papel dele com o mesmo detalhe que o da Stella.\n\n— TÉCNICO: `git fetch origin main` rodou e a checagem de `work/stella` e `work/esbocos/o-que-fazer` contra origin/main deu diferença vazia, então os caminhos já estavam iguais e não precisou de checkout. Rodei `python3 work/esbocos/o-que-fazer/mede_fumaca.py` com as três frases pedidas, uma vez, em primeiro plano, sem alterar arquivos. Resultados: Stella/trabalho FUNCIONA (36 s), Stella/plano de férias FUNCIONA (10 s), Argus/função FUNCIONA (9 s). Nenhuma ferramenta foi usada nas três respostas (\"usou []\").",
+ "fim": "2026-12-30 00:36:08",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
