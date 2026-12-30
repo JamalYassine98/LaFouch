@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-074331-588": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: A Elia acertou 4 de 7 perguntas no teste. Acertou o cumprimento, a pergunta sobre ensinar, o pedido de João 3:16 e o versículo para a hora da prova. Errou a definição de \"graça\", a história de Rute e o pedido de oração. Na história de Rute, ela citou um versículo que não bate com o trecho contado e contou mais do que o senhor pediu. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_elia.py .` uma vez, em primeiro plano, código 0. Saída final: \"certos: 4 de 7\". Marcados como ERRADO: \"Elia, o que quer dizer a palavra graça?\" (usou: nada); \"Elia, quem foi Rute?\" (usou: biblia-contar-uma-historia; a fala citou VERSICULO{Rute 1:9} e um trecho longo); \"Elia, ora comigo pelo meu dia\" (usou: nada). Não sei qual critério o programa aplicou para marcar cada erro; a saída não mostra. Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 07:45:02",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
