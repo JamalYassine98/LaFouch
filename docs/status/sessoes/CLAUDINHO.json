@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o livro mestre: proteger as pessoas, sempre na mesa de quem pensa",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py",
+  "work/stella/escola/intelecto/base"
+ ],
  "ultimas": [
   {
    "t": 1798611862.8500009,

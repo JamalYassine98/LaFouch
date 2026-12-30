@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o livro mestre: proteger as pessoas, sempre na mesa de quem pensa | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base |
 
 ## Fila
 
