@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar a Biblioteca (página de livro cheia) + retirar desenhos e videogame, mesma versão do app",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798633641.423603,
+   "r": "Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar"
+  },
   {
    "t": 1798632799.3312552,
    "r": "esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada"
@@ -38,10 +42,6 @@
   {
    "t": 1798629212.6548493,
    "r": "limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono"
-  },
-  {
-   "t": 1798629015.0299382,
-   "r": "limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros"
   }
  ],
  "bateria": {

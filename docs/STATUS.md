@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | implementar a Biblioteca (página de livro cheia) + retirar desenhos e videogame, mesma versão do app | — |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 09:27 — CLAUDINHO: Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar
 - 30/12 09:13 — CLAUDINHO: esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada
 - 30/12 08:58 — CLAUDINHO: levantado onde moram os desenhos e o videogame (Fila 152); nada retirado
 - 30/12 08:49 — CLAUDINHO: Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 08:18 — CLAUDINHO: limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço
 - 30/12 08:15 — CLAUDINHO: obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita
 - 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
-- 30/12 08:10 — CLAUDINHO: limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros
