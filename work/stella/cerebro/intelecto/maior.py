@@ -585,12 +585,12 @@ def gaveta(frase, candidatas, quem_responde='', porta=PORTA, teto=CANDIDATAS, fi
     quem = quem fala ('dono' · 'cliente', dito pela porta): vai escrito na conversa que ele lê (a_conversa)."""
     cands = tuple(tuple(c) for c in candidatas)[:teto]; mesa = tuple(mesa)
     u = _nova(frase)   # o que ele disse é desta leitura: o de antes não fica
+    if mesa: u['para'] = _falou(mesa, para)   # a quem a pessoa fala (com_quem), na ordem da mesa; () = ninguém em especial. ANTES de ler: quem ele chamou já está dito, e não se perde se esta leitura falhar (30/12 05:46: ela falhou, o "Argus, …" ficou com quem estava falando e foi juntado à fala da Stella)
     if not cands and not faz: u['ultima'] = 'o maior não leu: a memória não tem candidata'; return None
     if not vivo(porta, prazo=2): u['ultima'] = 'o maior não está ligado'; return None
     try: f, seg, u['medida'] = _entende(frase or '', cands, str(quem_responde or ''), tuple(tuple(x) for x in fio), porta, mesa, quem, tuple(faz), tuple(anota), pensada, _falou(mesa, para))
     except Exception as e: u['ultima'] = 'o maior não leu (%s: %s)' % (type(e).__name__, str(e)[:80]); return None
     u['leu'] = f
-    if mesa: u['para'] = _falou(mesa, para)   # a quem a pessoa fala (com_quem), na ordem da mesa; () = ninguém em especial
     u['entendido'] = str(f.get('interpretacao') or '').strip()   # O QUE ELE ENTENDEU SEGUE PARA A MONTAGEM (dono 21/12 08:39: "é como se não interpretasse a própria frase que escreveu"). O que foi CONTADO não vem aqui: é da ficha (bibliotecaria.junta); na frente dela como "o que entendi", ela o devolvia ao dono em toda resposta (28/12)
     u['decidiu'] = f.get('o_que_fazer') if faz else None   # O QUE FAZER (dono 26/12 00:37): quem o faz é a conversa (vigia.atende), antes de qualquer fala
     pediu, acao = f.get('ele') in ('mandou', 'respondeu'), f.get('que_acao')
