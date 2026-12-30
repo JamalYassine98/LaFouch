@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-232818-917": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste da fumaça passou (2 de 2 respostas). A prova da aula ainda não terminou; ela passou do tempo e continua rodando em segundo plano. Respondo com o resultado final quando a notificação chegar.\n\n— TÉCNICO: busquei o main (`git fetch origin main`). Os caminhos `work/stella` e `work/esbocos/o-que-fazer` já estavam iguais ao main, então não precisei trazer nada; não fiz o `git pull` nem `checkout` amplo, para não reescrever a pasta inteira. Rodei `mede_fumaca.py` em primeiro plano (2 de 2). Depois `mede_prova_aula.py`, que foi para o segundo plano (tarefa bf1xaacr6). Até agora: 6 casos saíram, com 5 certos e o ovo frito errado de novo. Não alterei arquivos e não chamei olhos. Não iniciei uma segunda cópia.",
+ "fim": "2026-12-29 23:39:21",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
