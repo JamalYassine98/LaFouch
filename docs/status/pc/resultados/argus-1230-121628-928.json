@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-121628-928",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "6bc6f39d5e24bbc2da73eae77b29c0f758e8a8f5",
  "ramo": "pc/argus/argus-1230-121628-928",
  "pedido_em": "2026-12-30 12:16:28",
+ "commit": "6bc6f39d5e24bbc2da73eae77b29c0f758e8a8f5",
  "comeco": "2026-12-30 12:16:44",
- "onde": "pc",
  "argus": [
   "argus-1230-121628-928"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-121628-928": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Rodei a conferência da memória da Stella no ponto das 09:37 de 30/12, só para ver. Nada foi mudado. Se o senhor quiser aplicar, é só pedir com a palavra \"faz\".\nSaiu a saída inteira:\n```\nSÓ MOSTRANDO (nada foi mudado) — a memória da Stella no ponto das 09:37 de 30/12\n- conversas (stella): 2728 → 2666 (saem 62 falas)\n- lições: 106450 → 106444 (saem 6, de 1 assunto(s); nascidos depois: 1)\n- fichas: 10711 → 10705 · saem: ['insistência da stella na lafouch fechada', 'o-que-ve-na-foto (stella · português · para dono)', 'upgrades massivos para a stella', 'surpresa que o senhor preparava para a stella', 'tranquilidade do dono', 'perguntas do dono'] · voltam ao que eram: ['o dono: 8 → 4 linhas', 'dificuldade da stella em realizar tarefas: 4 → 2 linhas'] · ficam como estão: nenhuma\n- fila do estudo: 77 aulas da folha voltam a esperar (a cópia das 10:19 tinha 12873 linhas)\n- caderno.jsonl: 1303 → 1302 (saem 1)\n- o-que-vale.jsonl: 167 → 144 (saem 23)\n```\n— TÉCNICO: Trouxe o main (`git fetch origin main`) e levei para esta pasta `work/stella` e `work/esbocos/volta-0937` com `git checkout origin/main --`. Rodei `python3 work/esbocos/volta-0937/volta_memoria.py .` sem `faz`, então o script só mostrou o que mudaria. Não mexi em nenhum outro arquivo e não usei olhos. Não testei nada além da leitura. Esta pasta continua no ramo `lf-pc/argus/argus-1230-102559-917`; não fiz troca de ramo. Os dois checkouts deixam alterações staged em `work/stella` e `work/esbocos/volta-0937`, que são do main e não da entrega anterior. O que sobrou do pedido anterior (ESBOCO.md, mudanca.patch, retratos/) continua sem commit.",
  "fim": "2026-12-30 12:17:07",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 9.084532454999996,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 173832,
+  "cache_read_input_tokens": 382636,
+  "output_tokens": 21,
+  "falas": 3
+ },
+ "voltas": 4,
+ "minutos": 0.4
 }
