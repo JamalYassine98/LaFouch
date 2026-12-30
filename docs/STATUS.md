@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | robos conversam, parte 2b: a ferramenta de perguntar ao colega | work/stella/cerebro/fonte/ferramentas.py |
+| CLAUDINHO | limpeza da escola: eliminar aos poucos, analisando cada peça (só o útil fica) | work/stella/escola |
 
 ## Fila
 
