@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza 1: a Elia passa para o caminho de todos (a vontade), com as ferramentas da Bíblia, a trava e a aula",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798627519.986108,
+   "r": "limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo"
+  },
   {
    "t": 1798626591.146721,
    "r": "limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código"
@@ -41,10 +42,6 @@
   {
    "t": 1798617055.2769756,
    "r": "robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)"
-  },
-  {
-   "t": 1798616216.8480296,
-   "r": "robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono"
   }
  ],
  "bateria": {

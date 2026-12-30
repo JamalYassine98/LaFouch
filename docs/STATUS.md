@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza 1: a Elia passa para o caminho de todos (a vontade), com as ferramentas da Bíblia, a trava e a aula | work/stella/central/vigia.py, work/stella/cerebro/livre.py |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 07:45 — CLAUDINHO: limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo
 - 30/12 07:29 — CLAUDINHO: limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código
 - 30/12 07:24 — CLAUDINHO: limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA
 - 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 05:22 — CLAUDINHO: parte 2a medida: a leitura curta 'com quem ele fala' acerta 30 de 30 inventadas e as 244 de verdade pelas regras do dono (0,3 s); ainda NAO ligada; a lista nao corta mais o numero
 - 30/12 04:55 — CLAUDINHO: parte 2a escrita e NAO enviada (o dono conversava com a Stella): o livro e a leitura curta 'com quem ele fala' + a medida; falta enviar, medir no PC e so entao ligar
 - 30/12 04:50 — CLAUDINHO: robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)
-- 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
