@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-232818-917",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "70d588996e6dccf98add92d8ff65a963391ec05b",
  "ramo": "pc/argus/argus-1229-232818-917",
  "pedido_em": "2026-12-29 23:28:18",
+ "commit": "70d588996e6dccf98add92d8ff65a963391ec05b",
  "comeco": "2026-12-29 23:28:34",
- "onde": "pc",
  "argus": [
   "argus-1229-232818-917"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-232818-917": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: o teste da fumaça passou (2 de 2 respostas). A prova da aula ainda não terminou; ela passou do tempo e continua rodando em segundo plano. Respondo com o resultado final quando a notificação chegar.\n\n— TÉCNICO: busquei o main (`git fetch origin main`). Os caminhos `work/stella` e `work/esbocos/o-que-fazer` já estavam iguais ao main, então não precisei trazer nada; não fiz o `git pull` nem `checkout` amplo, para não reescrever a pasta inteira. Rodei `mede_fumaca.py` em primeiro plano (2 de 2). Depois `mede_prova_aula.py`, que foi para o segundo plano (tarefa bf1xaacr6). Até agora: 6 casos saíram, com 5 certos e o ovo frito errado de novo. Não alterei arquivos e não chamei olhos. Não iniciei uma segunda cópia.",
  "fim": "2026-12-29 23:39:21",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.5843559900000006,
+ "tokens": {
+  "input_tokens": 14,
+  "cache_creation_input_tokens": 16571,
+  "cache_read_input_tokens": 1945732,
+  "output_tokens": 54,
+  "falas": 6
+ },
+ "voltas": 2,
+ "minutos": 13.4
 }
