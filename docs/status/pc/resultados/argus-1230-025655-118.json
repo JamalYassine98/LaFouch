@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-025655-118",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "d19c18f72158c0c5ba83abd3066b55db9feb6539",
  "ramo": "pc/argus/argus-1230-025655-118",
  "pedido_em": "2026-12-30 02:56:55",
+ "commit": "d19c18f72158c0c5ba83abd3066b55db9feb6539",
  "comeco": "2026-12-30 02:57:15",
- "onde": "pc",
  "argus": [
   "argus-1230-025655-118"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-025655-118": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Desta vez o teste de quem fala acertou 25 de 26 em quem é o dono da fala. Ele errou em \"Lá em casa ninguém toma refrigerante\": disse que foi o senhor quem falou, quando a frase é de um grupo de pessoas da casa. Nas outras partes (se a informação dura, para quem vale e quem foi citado) acertou tudo. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_de_quem.py .` uma vez, em primeiro plano, código 0. Saída final: \"de quem é: 25 de 26 · dura: 26 · para quem vale: 26 · quem cita: 26\". Erro: \"Lá em casa ninguém toma refrigerante\" (de quem: quem fala; o certo: um conjunto de pessoas). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 02:57:43",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.9174616550000008,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14470,
+  "cache_read_input_tokens": 290151,
+  "output_tokens": 17,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 0.5
 }
