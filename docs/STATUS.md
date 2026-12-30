@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Biblioteca: as aulas da folha das matérias que saíram ainda aparecem como cadernos — tirar da folha | — |
+| CLAUDINHO | Biblioteca: separar livros de cadernos (caderno Estudos), página grande para os dois, tirar da folha as 240 aulas das matérias que saíram | — |
 
 ## Fila
 
