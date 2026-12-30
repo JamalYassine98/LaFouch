@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-151614-717",
+ "papel": "ARGUS",
+ "tarefa": "ACRÉSCIMO do dono ao esboço 'os robôs conversam na tela' (30/12 15:13, palavras dele): \"Os robôs não devem atrapalhar entre si. Para não gerar justamente o problema de ser intrometido de novo (que já está consertado)\". No MESMO ramo pc/argus/argus-1230-102559-917, depois do pedido anterior (argus-1230-151232-035): acrescente ao ESBOCO.md uma seção curta 'Quem pode falar' — um colega só fala quando foi CHAMADO: pelo senhor, pelo nome, ou pela pergunta que outro robô lhe fez nesta troca; ninguém entra na conversa sem ser chamado; e diga, lendo o código de hoje (sem mudar nada), ONDE mora hoje a trava do 'intrometido' que já está consertada (arquivo e função em work/stella, só leitura) e se a proposta passa por ela sem abrir brecha. Inclua um retrato do caso 'o senhor fala com a Stella e nenhum colega é chamado: só ela responde'. Commit no mesmo ramo, push sem forçar. PROIBIDO: main, publicar, reiniciar a ponte, mudar work/stella, usar o Intelecto.",
+ "commit": "6c255fe035169a9fdf886015bb0b9ffdc0cd3875",
+ "quem": "ARGUS",
+ "em": "2026-12-30 15:16:14",
+ "modelo": "sonnet"
+}
