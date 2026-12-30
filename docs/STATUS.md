@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpar os obsoletos 1: imagens e vídeos que nenhum arquivo vivo cita | — |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:15 — CLAUDINHO: obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita
 - 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
 - 30/12 08:10 — CLAUDINHO: limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros
 - 30/12 08:04 — CLAUDINHO: nuvem de teste: a regra não julga mais a língua dos versículos (só texto curto); a Elia cai no português com língua que não tem — dac3ab19e, regras publicadas no teste (run 52736336645)
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 07:24 — CLAUDINHO: limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA
 - 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)
 - 30/12 07:09 — CLAUDINHO: limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé
-- 30/12 06:54 — CLAUDINHO: limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos

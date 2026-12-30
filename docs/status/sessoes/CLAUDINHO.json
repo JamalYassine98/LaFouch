@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpar os obsoletos 1: imagens e vídeos que nenhum arquivo vivo cita",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798629356.609824,
+   "r": "obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita"
+  },
   {
    "t": 1798629212.6548493,
    "r": "limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono"
@@ -38,10 +42,6 @@
   {
    "t": 1798625399.4318912,
    "r": "limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé"
-  },
-  {
-   "t": 1798624484.539892,
-   "r": "limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos"
   }
  ],
  "bateria": {
