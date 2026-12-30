@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-044635-998",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "c91fa9810e6cc5adc970b45af8a237bb1429b049",
  "ramo": "pc/argus/argus-1230-044635-998",
  "pedido_em": "2026-12-30 04:46:36",
+ "commit": "c91fa9810e6cc5adc970b45af8a237bb1429b049",
  "comeco": "2026-12-30 04:46:54",
- "onde": "pc",
  "argus": [
   "argus-1230-044635-998"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-044635-998": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Os sete robôs responderam de novo às perguntas de colega, e as respostas mudaram em relação à rodada anterior (é a mesma pergunta, o que muda é o texto). O cálculo do óculos saiu certo (G$ 255.000). Pontos a ver: o Titan disse que ia pesquisar o versículo mas não trouxe nenhum; a Laulinet disse que faz \"o teste de leitura\", o que pode não ser verdade; e o Titan, no cálculo, mandou o senhor calcular o desconto sozinho depois de dar a resposta. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. O arquivo `mede_colega.py` tem o mesmo tamanho e data da rodada anterior, mas as respostas dos modelos variam a cada execução. Rodei `python3 work/esbocos/o-que-fazer/mede_colega.py .` uma vez, em primeiro plano, código 0. Saída final: \"responderam (ou pediram ajuda): 7 de 7\". Titan (3 perguntas; calculadora e pesquisa na internet usadas), Semp (2), Lulinet (1), Laulinet (1). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 04:48:51",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 3.1179537550000007,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14072,
+  "cache_read_input_tokens": 345910,
+  "output_tokens": 20,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 2.0
 }
