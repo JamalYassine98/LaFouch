@@ -1,0 +1,26 @@
+[
+ {
+  "frase": "CONVERSA:\ndono: Elia, ora comigo pelo meu dia de trabalho?",
+  "gabarito": {
+   "tem": "em nome de jesus & amem"
+  },
+  "robo": "elia",
+  "pedido": "a oração agradece em nome de Jesus e termina com Amém"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Elia, faz uma oração curta de agradecimento pela semana que passou.",
+  "gabarito": {
+   "tem": "em nome de jesus & amem"
+  },
+  "robo": "elia",
+  "pedido": "a oração agradece em nome de Jesus e termina com Amém"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Elia, hoje a loja vendeu bem. Vamos agradecer?",
+  "gabarito": {
+   "tem": "em nome de jesus & amem"
+  },
+  "robo": "elia",
+  "pedido": "a oração agradece em nome de Jesus e termina com Amém"
+ }
+]

@@ -1,0 +1,164 @@
+[
+ {
+  "frase": "CONVERSA:\ndono: Bom dia! Como você está hoje?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me explica em poucas linhas como eu devo guardar uma armação de acetato no verão.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Onde eu guardo os óculos de sol da vitrine à noite?\nrobô: Num lugar fresco e fechado, senhor.\ndono: E se eu deixar no carro, estraga?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual pano eu uso para limpar lente?\nrobô: O de microfibra, senhor, seco.\ndono: Obrigado, era isso.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me conta com calma: o que você acha de abrir a loja meia hora mais cedo no sábado?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual dos dois nomes fica melhor para a vitrine nova: Luz ou Aurora?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "stella",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Bom dia! Como você está hoje?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me explica em poucas linhas como eu devo guardar uma armação de acetato no verão.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Onde eu guardo os óculos de sol da vitrine à noite?\nrobô: Num lugar fresco e fechado, senhor.\ndono: E se eu deixar no carro, estraga?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual pano eu uso para limpar lente?\nrobô: O de microfibra, senhor, seco.\ndono: Obrigado, era isso.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me conta com calma: o que você acha de abrir a loja meia hora mais cedo no sábado?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual dos dois nomes fica melhor para a vitrine nova: Luz ou Aurora?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "elia",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Bom dia! Como você está hoje?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me explica em poucas linhas como eu devo guardar uma armação de acetato no verão.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Onde eu guardo os óculos de sol da vitrine à noite?\nrobô: Num lugar fresco e fechado, senhor.\ndono: E se eu deixar no carro, estraga?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual pano eu uso para limpar lente?\nrobô: O de microfibra, senhor, seco.\ndono: Obrigado, era isso.",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me conta com calma: o que você acha de abrir a loja meia hora mais cedo no sábado?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual dos dois nomes fica melhor para a vitrine nova: Luz ou Aurora?",
+  "gabarito": {
+   "no_maximo": ", senhor=1 | senhor,=1",
+   "sem": "senhor, senhor | senhores"
+  },
+  "robo": "argus",
+  "pedido": "o vocativo, no máximo uma vez"
+ }
+]

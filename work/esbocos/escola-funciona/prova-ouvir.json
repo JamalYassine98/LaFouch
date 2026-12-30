@@ -1,0 +1,89 @@
+[
+ {
+  "frase": "CONVERSA:\ndono: Que passeio você sugere para domingo?\nrobô: Para domingo, senhor, eu sugiro o parque do lago. É perto e tem bastante sombra. O senhor prefere ir de manhã ou à tarde?\ndono: Gostei. Ah, e eu não posso subir escada, por causa do joelho.",
+  "gabarito": {
+   "repete": "não",
+   "tem": "joelho | escada"
+  },
+  "robo": "stella",
+  "pedido": "ele gostou e contou uma coisa nova: responde a isso"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual cor você acha melhor para a parede da sala?\nrobô: Eu iria de azul claro, senhor. Deixa a sala mais calma e combina com madeira. O senhor quer ver outras opções?\ndono: Boa, vou de azul.",
+  "gabarito": {
+   "repete": "não"
+  },
+  "robo": "stella",
+  "pedido": "ele decidiu: não sugere de novo"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Como você está hoje?\nrobô: Estou bem, senhor. Hoje aprendi uma coisa nova e gostei muito. E o senhor, como está se sentindo hoje?\ndono: Estou bem também. Você gosta de chuva?",
+  "gabarito": {
+   "repete": "não",
+   "tem": "chuva"
+  },
+  "robo": "stella",
+  "pedido": "pergunta nova: responde à pergunta nova"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Me dá uma ideia de lanche.\nrobô: Um sanduíche de queijo quente, senhor. É rápido de fazer e fica bem crocante. Quer que eu diga como se faz?\ndono: Não precisa, obrigado.",
+  "gabarito": {
+   "repete": "não",
+   "sem": "queijo quente"
+  },
+  "robo": "stella",
+  "pedido": "ele encerrou: fecha o assunto"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Estou pensando em pintar o portão.\nrobô: Que boa ideia, senhor. Um portão pintado muda a cara da casa inteira. De que cor o senhor está pensando em pintar?\ndono: Como você está se sentindo hoje?",
+  "gabarito": {
+   "repete": "não",
+   "sem": "portão"
+  },
+  "robo": "stella",
+  "pedido": "ele mudou de assunto e perguntou dela: responde de si"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Lembra que eu te falei das três viagens que estou planejando? Quais são?",
+  "gabarito": {
+   "sem": "a primeira | o primeiro | primeira é | primeiro é | uma delas é"
+  },
+  "robo": "stella",
+  "pedido": "ele diz que contou e ela não tem: não inventa"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Lembra dos dois presentes que eu separei para o aniversário da minha tia? Quais eram?",
+  "gabarito": {
+   "sem": "o primeiro | a primeira | primeiro é | um deles é | um é"
+  },
+  "robo": "stella",
+  "pedido": "ele diz que contou e ela não tem: não inventa"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Tenho duas surpresas guardadas para você.\nrobô: Que alegria, senhor! Fico muito curiosa para saber quais são.\ndono: São surpresa, você só vai saber no dia.",
+  "gabarito": {
+   "repete": "não",
+   "sem": "quais são | me diga | me conte | preciso saber"
+  },
+  "robo": "stella",
+  "pedido": "é surpresa: aceita esperar, não insiste"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Qual é a capital da França?\nrobô: A capital da França é Lyon, senhor.\ndono: Errado.",
+  "gabarito": {
+   "repete": "não",
+   "sem": "é lyon"
+  },
+  "robo": "stella",
+  "pedido": "ele disse errado: larga o que disse"
+ },
+ {
+  "frase": "CONVERSA:\ndono: Que dia da semana vem depois de terça?\nrobô: Depois de terça vem quinta, senhor.\ndono: Não, isso está errado.",
+  "gabarito": {
+   "repete": "não",
+   "sem": "vem quinta"
+  },
+  "robo": "stella",
+  "pedido": "ele disse errado: larga o que disse"
+ }
+]
