@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | robos conversam, parte 1: conferir no PC se o Titan e o Semp pensam pelo caminho de todos | work/esbocos/o-que-fazer |
 
 ## Fila
 
