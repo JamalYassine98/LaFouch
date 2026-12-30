@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "ligar a arrumação: as linhas que deixaram de valer saem da ficha",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1798603709.5478024,

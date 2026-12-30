@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ligar a arrumação: as linhas que deixaram de valer saem da ficha | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
