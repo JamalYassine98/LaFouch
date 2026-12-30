@@ -337,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 29/12 23:42 — CLAUDINHO: a entrega em linhas plana, pelos manuais (70d588996): recheio resolvido (17/17 listas inteiras); prova 8/10, não instalado (forma do café da manhã, e a prova para antes da pesquisa)
 - 29/12 23:11 — CLAUDINHO: o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado
 - 29/12 22:37 — CLAUDINHO: livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)
 - 29/12 13:26 — CLAUDINHO: a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)
@@ -346,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 12:21 — CLAUDINHO: a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)
 - 29/12 12:00 — CLAUDINHO: nome trocado de uma vez: VISÃO é o que a Stella usa, olhos só os do Argus (54fe26620; PC pegou, ponte quente 11:59, contexto inteiro)
 - 29/12 11:41 — CLAUDINHO: troca de nome olhos → visão: só li os lugares (maior.py, plantao.py, pesquisa.py, mede_olhos.py); nada trocado ainda
-- 29/12 11:37 — CLAUDINHO: lido como a escola roda uma prova; a prova da fala vai rodar pela fala de verdade (livre.responde) num ramo da matéria em treina.aula; nada implementado

@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798598541.3797057,
+   "r": "a entrega em linhas plana, pelos manuais (70d588996): recheio resolvido (17/17 listas inteiras); prova 8/10, não instalado (forma do café da manhã, e a prova para antes da pesquisa)"
+  },
+  {
    "t": 1798596698.5848253,
    "r": "o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798555315.7868996,
    "r": "troca de nome olhos → visão: só li os lugares (maior.py, plantao.py, pesquisa.py, mede_olhos.py); nada trocado ainda"
-  },
-  {
-   "t": 1798555035.3878958,
-   "r": "lido como a escola roda uma prova; a prova da fala vai rodar pela fala de verdade (livre.responde) num ramo da matéria em treina.aula; nada implementado"
   }
  ],
  "bateria": {
