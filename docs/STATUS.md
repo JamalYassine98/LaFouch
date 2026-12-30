@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | nuvem: a língua dos versículos — a nuvem para de julgar, a Elia decide | firestore.rules |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:04 — CLAUDINHO: nuvem de teste: a regra não julga mais a língua dos versículos (só texto curto); a Elia cai no português com língua que não tem — dac3ab19e, regras publicadas no teste (run 52736336645)
 - 30/12 07:53 — CLAUDINHO: limpeza 2: levantado quem depende das matérias da escola (15 ficam com certeza, 30 candidatas); nada retirado — espera a palavra do dono
 - 30/12 07:45 — CLAUDINHO: limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo
 - 30/12 07:29 — CLAUDINHO: limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 06:54 — CLAUDINHO: limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos
 - 30/12 05:30 — CLAUDINHO: parte 2a LIGADA (ed9a1e866, ceb576a4c): a leitura curta diz com quem ele fala; a grande deixou de dizer; o pedido de tratamento e de quem ele chamou; medido 30/30 e 32/32; falta o dono testar na mesa
 - 30/12 05:22 — CLAUDINHO: parte 2a medida: a leitura curta 'com quem ele fala' acerta 30 de 30 inventadas e as 244 de verdade pelas regras do dono (0,3 s); ainda NAO ligada; a lista nao corta mais o numero
-- 30/12 04:55 — CLAUDINHO: parte 2a escrita e NAO enviada (o dono conversava com a Stella): o livro e a leitura curta 'com quem ele fala' + a medida; falta enviar, medir no PC e so entao ligar
