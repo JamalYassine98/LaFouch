@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | enviar a leitura curta 'com quem ele fala' (sem ligar) e consertar a lista: numero cortado e passos numerados | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 05:22 — CLAUDINHO: parte 2a medida: a leitura curta 'com quem ele fala' acerta 30 de 30 inventadas e as 244 de verdade pelas regras do dono (0,3 s); ainda NAO ligada; a lista nao corta mais o numero
 - 30/12 04:55 — CLAUDINHO: parte 2a escrita e NAO enviada (o dono conversava com a Stella): o livro e a leitura curta 'com quem ele fala' + a medida; falta enviar, medir no PC e so entao ligar
 - 30/12 04:50 — CLAUDINHO: robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)
 - 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 03:39 — CLAUDINHO: o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar
 - 30/12 03:24 — CLAUDINHO: a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao
 - 30/12 03:00 — CLAUDINHO: parte 4: a ficha da pessoa ligada (d19c18f72): de quem é o fato, para quem vale, o tratamento pelo livro e pela ficha; medido 25 de 26; falta ver na conversa e a ficha da Stella
-- 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
