@@ -35,7 +35,7 @@ if __name__ == '__main__':
         try: r = intelecto.com_quem(fala, mesa, falava, [(falava, ultima)])
         except Exception as e: diz('ERRO · %s: %s' % (fala, str(e)[:300])); continue
         T.append(time.time() - t); c = tuple(sorted(r)) == tuple(sorted(x.capitalize() for x in certo)); ok += c
-        diz('%s · falava com %s · "%s" → %s%s' % ('CERTO ' if c else 'ERRADO', falava, fala, list(r), '' if c else '   (o certo: %s)' % [x.capitalize() for x in certo]))
+        diz('%s · falava com %s · "%s" → %s%s' % ('CERTO ' if c else 'ERRADO', falava, fala, list(r), '' if c else '   (o certo: %s) · a leitura inteira: %s' % ([x.capitalize() for x in certo], json.dumps(getattr(intelecto.com_quem, 'leu', {}), ensure_ascii=False))))
     diz('\n===== inventadas: %d de %d · cada leitura levou de %.1f a %.1f s (a média: %.1f s)\n' % (ok, len(F), min(T or [0]), max(T or [0]), sum(T) / max(len(T), 1)))
     # 2) as de verdade: só na caixa do PC
     L = []
@@ -49,13 +49,14 @@ if __name__ == '__main__':
     for a in L:
         f = ' '.join(str(a.get('frase') or '').split())
         if f and f not in visto: visto.add(f); V.append(a)
-    V = V[-120:]; igual = 0; D = []
+    igual = 0; D = []
     for a in V:
         fio = [(q, t) for q, t in (a.get('fio') or []) if not str(q).startswith('o que o rob')]; falava = next((str(q).lower() for q, _ in reversed(fio) if str(q).lower() in A), 'stella')
         try: r = intelecto.com_quem(a['frase'], A, falava, fio)
         except Exception as e: diz('ERRO: %s' % str(e)[:200]); continue
         g = tuple(x for x in ('Argus', 'Elia', 'Stella') if x in (a['pensou'].get('para') or []))
-        if tuple(r) == g: igual += 1
-        else: D.append('%s · falava com %s · "%s" → a curta: %s · a grande: %s' % (a.get('em', '')[5:16], falava, ' '.join(a['frase'].split())[:110], list(r), list(g)))
-    diz('===== de verdade: %d falas de mesa desde 29/12 · as duas leituras disseram o mesmo em %d · discordaram em %d:' % (len(V), igual, len(D)))
+        eu = (falava.capitalize(),)
+        if (tuple(r) or eu) == (g or eu): igual += 1   # [] quer dizer "quem estava falando": dizer o nome dele dá no mesmo
+        else: D.append('%s · falava com %s · "%s" → a curta: %s · a grande: %s' % (a.get('em', '')[5:16], falava, ' '.join(a['frase'].split())[:110], list(r), list(g)) + ' · a leitura inteira: %s' % json.dumps(getattr(intelecto.com_quem, 'leu', {}), ensure_ascii=False))
+    diz('===== de verdade: %d falas de mesa desde 29/12 · as duas leituras deram no mesmo em %d · deram em robôs diferentes em %d:' % (len(V), igual, len(D)))
     for d in D: diz(' ', d)

@@ -413,6 +413,7 @@ def com_quem(frase, mesa, falava='', fio=(), porta=PORTA):
     livro, forma = aula('com-quem-fala'); M = [str(m).capitalize() for m in mesa]; nomes = {'type': 'array', 'maxItems': len(M), 'items': {'type': 'string', 'enum': M}}
     forma = dict(forma, properties={k: nomes for k in forma['properties']}); eu = str(falava).capitalize(); F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
     r = usa(porta, prazo=120)(livro, 'NA MESA: %s\nELE FALAVA COM: %s\nCONVERSA:\n%sdono: %s' % (', '.join(M), eu or 'ninguém', ''.join('%s: %s\n' % x for x in F), ' '.join(str(frase or '').split())[:600]), forma, 80)[0]
+    com_quem.leu = r   # a leitura inteira, para a medida ver cada campo (work/esbocos/o-que-fazer/mede_com_quem.py)
     return _falou(tuple(M), r.get('para'))
 
 
