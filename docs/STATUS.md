@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o livro de cliente separado (dono 16:02): a leitura dos robos que trabalham com ele (situacao aula 7) e o que e so de cliente para a Lulinet/Laulinet | work/stella/escola/intelecto/base/situacao |
 
 ## Fila
 
