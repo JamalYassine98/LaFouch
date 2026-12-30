@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-122945-146",
+ "papel": "ARGUS",
+ "tarefa": "Traga o main mais novo para a sua pasta (git fetch origin main e git checkout origin/main -- work/stella work/esbocos/escola-funciona) e rode exatamente este comando, mostrando a saída inteira: python3 work/esbocos/escola-funciona/mede.py prova-ouvir.json . É só uma medida (a prova da escola com o livro de hoje): não muda livro nenhum. Pode levar uns 10 minutos: espere acabar. Não mude nenhum arquivo, não apague o que sobrou do pedido do esboço nesta pasta (ESBOCO.md, mudanca.patch, retratos/), não use olhos.",
+ "commit": "ecdf3ebce61e8d55c60da47a3f348f84fcc0a035",
+ "quem": "ARGUS",
+ "em": "2026-12-30 12:29:45",
+ "modelo": "haiku"
+}
