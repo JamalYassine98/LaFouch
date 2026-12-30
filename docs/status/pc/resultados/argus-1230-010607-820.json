@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-010607-820",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "1380894eca9e2e5cb92ab5d757baa0d4486cc00c",
  "ramo": "pc/argus/argus-1230-010607-820",
  "pedido_em": "2026-12-30 01:06:07",
+ "commit": "1380894eca9e2e5cb92ab5d757baa0d4486cc00c",
  "comeco": "2026-12-30 01:06:22",
- "onde": "pc",
  "argus": [
   "argus-1230-010607-820"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-010607-820": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O teste de arrumar a conversa passou nos 10 casos. Quando a pessoa corrige algo, a fala antiga sai e a corrigida fica (cor da sala, gato, aniversário, caminho para a feira, telefone). Quando não há correção, nada muda. Não usei nenhum olho, porque era uma conferência que eu mesmo podia rodar.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; depois de atualizar, `git status` ficou limpo, sem arquivos alterados. Rodei `python3 work/esbocos/o-que-fazer/mede_arruma.py .` uma vez, em primeiro plano. Resultado: \"===== 10 de 10\", todos CERTO. Não alterei nenhum arquivo. Não gravei o plano em `planos.guarda`, porque o pedido proíbe mudar arquivos e isso exigiria um commit; se quiserem que eu grave, digam. Não fiz commit nem push.",
  "fim": "2026-12-30 01:06:37",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.7893247550000004,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 12910,
+  "cache_read_input_tokens": 106562,
+  "output_tokens": 9,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 0.3
 }
