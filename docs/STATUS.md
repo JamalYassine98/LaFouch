@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Fila 152: retirar os desenhos do PC (livre.py, ferramentas, maior, aula_ao_vivo, livros) | work/stella/cerebro/livre.py |
 
 ## Fila
 
