@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Fila 152: ler os desenhos por dentro (só leitura) | — |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 09:30 — CLAUDINHO: Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda
 - 30/12 09:27 — CLAUDINHO: Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar
 - 30/12 09:13 — CLAUDINHO: esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada
 - 30/12 08:58 — CLAUDINHO: levantado onde moram os desenhos e o videogame (Fila 152); nada retirado
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 08:25 — CLAUDINHO: esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono
 - 30/12 08:18 — CLAUDINHO: limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço
 - 30/12 08:15 — CLAUDINHO: obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita
-- 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
