@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | volta ao ponto das 10:17 (antes do susto), dono 13:20: 'pode' | work/stella |
 
 ## Fila
 
