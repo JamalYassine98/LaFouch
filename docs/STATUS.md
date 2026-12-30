@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | escola, licao 2: a ficha de uma pessoa (o tratamento novo troca o antigo) | work/stella/escola/intelecto/base/o-que-ainda-vale |
+| CLAUDINHO | escola, licao 3: quem e quem nas palavras (pessoas do discurso) e o ultimo tratamento pedido | work/stella/escola/intelecto/base/fala-em-conversa |
 
 ## Fila
 
