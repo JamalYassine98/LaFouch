@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a ficha do senhor chega como ficha (COM QUEM EU FALO), sem ordem dentro | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py |
 
 ## Fila
 

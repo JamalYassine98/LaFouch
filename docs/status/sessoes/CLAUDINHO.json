@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a ficha do senhor chega como ficha (COM QUEM EU FALO), sem ordem dentro",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/livre.py"
+ ],
  "ultimas": [
   {
    "t": 1798610417.8503256,
