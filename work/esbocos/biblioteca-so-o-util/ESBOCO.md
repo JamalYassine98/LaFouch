@@ -17,3 +17,8 @@
 - No mesmo passo, com a palavra do dono: apagar do PC as provas antigas (157 MB).
 ## Hoje, um defeito que a limpeza de 30/12 deixou à vista
 As matérias retiradas perderam o arquivo do nome: os cadernos delas aparecem sem acento ("Portugues", "Lingua real") e caem na estante "Dela", seguros pelas provas antigas. Some com esta proposta.
+## O LIVRO ABERTO (30/12 08:55) — `2-o-livro-aberto.jpg`, `gera2.py`, `mudanca.patch` (o app, da v815)
+- **PC** (`aula_ao_vivo.livros`, `livro`): cada livro que ela lê vai junto do material com o estado `livro`, inteiro, em folhas de até 1.500 letras (conferido: o texto que sai é o do arquivo, letra por letra). Nas matérias da Bíblia, todas as aulas (a Elia lê todas); nas outras, a mais nova (a que `maior.aula` abre).
+- **Nuvem de teste:** `material/aulas/estado` aceita também `livro`.
+- **App:** o livro é para LER: não conta como "a estudar" nem acende o botão de estudo; embaixo da capa, as páginas do texto; no caderno, "O livro" (ou "Os livros"); aberto, "o livro que ela lê", sem as perguntas de prova.
+- **Ordem de ir ao ar:** a regra → o PC → o app (o PC antes da regra faria a nuvem recusar o material inteiro).

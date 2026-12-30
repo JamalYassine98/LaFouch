@@ -1,0 +1,68 @@
+diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
+index fd5f94c2d..cbf5a4a34 100644
+--- a/src/familias/stella-caderno.js
++++ b/src/familias/stella-caderno.js
+@@ -109,7 +109,10 @@
+   // (work/stella/escola/ESTANTES.txt), com o caderno que ainda está em branco também. Cada matéria tem UM lugar: o caderno em que ela escreve e, dentro dele, as aulas que esperam
+   function cdEstantes() { return stMat().estantes; }
+   function cdNomes() { return cdEstantes().reduce(function (N, x) { return N.concat(stLista(x.c)); }, []); }
+-  function cdEsperam(n) { return stMat().aulas.filter(function (x) { return x.estado !== 'ler' && (n === undefined || x.c === n); }); }   // as aulas para estudar (deste caderno, ou todas)
++  function cdEsperam(n) { return stMat().aulas.filter(function (x) { return x.estado === 'folha' && (n === undefined || x.c === n); }); }   // as aulas para estudar (deste caderno, ou todas)
++  // OS LIVROS QUE ELA LÊ (30/12, work/esbocos/biblioteca-so-o-util): o PC os conta junto do material, com o estado 'livro' — são para LER, não esperam estudo; n = as folhas do texto
++  function cdLivros(n) { return stMat().aulas.filter(function (x) { return x.estado === 'livro' && x.c === n; }); }
++  function cdFolhas(n) { return cdLivros(n).reduce(function (s, x) { return s + x.n; }, 0); }
+   var CD_CAPA = { 'Português': '#7a2f3d', 'Espanhol': '#b06a2c', 'Palavras': '#5d4a80', 'Interpretação de texto': '#3f6f73', 'Conversa': '#2f6650', 'Óptica': '#25527d', 'Contas da loja': '#8a4a36', 'Marketing': '#96782a', 'Ciências': '#2f7d74', 'Geografia': '#5f7a34',
+     'História': '#8c6d45', 'O Paraguai e o mundo': '#a03a34', 'Cores e formas': '#8d5a94', 'Matemática': '#3b4f8f', 'Programação': '#2d3442', 'O computador e o celular': '#5c6b7c', 'Voz e ouvido': '#3e7ba0', 'Desenhos': '#a34f5f', 'Diário': '#6d5138' };   // o couro de cada um; a matéria nova pega um dos de reserva
+   function cdCor(n) { var R = ['#3f6f73', '#7b6a2b', '#4c5a78', '#8a4a36'], s = 0; for (var i = 0; i < n.length; i++) s += n.charCodeAt(i); return CD_CAPA[n] || R[s % R.length]; }
+@@ -220,14 +223,14 @@
+   function renderStBib() {
+     var el = $('v-stbib'); if (!el || S.view !== 'stbib') return;
+     var st = stS(), F = stMat().frases, nF = (F.cliente || 0) + (F.dono || 0), Q = cdEsperam().length, ela = st.pc ? cdOndeEla(st) : '', E = cdEstantes(), h;
+-    h = cdTopo('Biblioteca', Q || nF ? stNum(Q, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' para estudar' : 'os cadernos da Stella');
++    h = cdTopo('Biblioteca', Q || nF ? stNum(Q, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' para estudar' : 'os livros que ela lê e o que é dela');
+     if (!E.length) { cdPoe(el, h + lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A biblioteca aparece quando o PC contar.')); return; }
+     h += bbEstudo(st, Q || nF) +
+       (stLer().length ? '<section class="nvLista cdLug">' + stLer().map(function (x) { return stLinha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
+       '<section class="bbEst">' + E.map(function (x) {
+         var N = stLista(x.c), fila = []; for (var i = 0; i < N.length; i += 3) fila.push(N.slice(i, i + 3));
+         return fila.map(function (L, k) { return '<div class="bbPr"' + (k ? '' : ' data-e="' + esc(x.e) + '"') + '>' + L.map(function (n) {
+-          var p = cdTem(cdCad(n)), q = cdEsperam(n).length, agora = n === ela;
++          var p = cdTem(cdCad(n)) + cdFolhas(n), q = cdEsperam(n).length, agora = n === ela;
+           return '<button type="button" class="bbL" data-act="stCad" data-id="' + esc(n) + '" style="--capa:' + cdCor(n) + ';--g:' + (p ? Math.max(3, Math.min(12, Math.round(p / 60) + 3)) : 2) + 'px"><span class="bbC">' + (agora ? '<i class="bbF"></i>' : '') + '<b>' + esc(n) + '</b></span>' +
+             '<small' + (agora ? ' class="cdAv"' : '') + '>' + (agora ? 'usando agora' : p ? stNum(p, 'página', 'páginas') : 'em branco') + (q ? '<em>' + q.toLocaleString('pt-BR') + ' a estudar</em>' : '') + '</small></button>'; }).join('') + '</div>'; }).join('');
+       }).join('') + '</section>';
+@@ -256,15 +259,15 @@
+   }
+   function renderStCad() {
+     var el = $('v-stcad'); if (!el || S.view !== 'stcad') return;
+-    var st = stS(), o = cdCad(st.cad), T = cdTem(o), A = cdEsperam(st.cad), F = stMat().frases, nF = F.c === st.cad ? (F.cliente || 0) + (F.dono || 0) : 0, G = {}, M, h;
++    var st = stS(), o = cdCad(st.cad), T = cdTem(o), A = cdEsperam(st.cad), LV = cdLivros(st.cad), nL = cdFolhas(st.cad), F = stMat().frases, nF = F.c === st.cad ? (F.cliente || 0) + (F.dono || 0) : 0, G = {}, M, h;
+     A.forEach(function (x) { (G[x.m] = G[x.m] || []).push(x); }); M = Object.keys(G);
+     if (!el.querySelector('.cdAb')) el.innerHTML = '<div class="cdCb"></div><div class="cdAb"></div><div class="cdEs"></div>';
+-    cdPoe(el.querySelector('.cdCb'), cdTopo(esc(st.cad), (T ? stNum(T, 'página', 'páginas') : 'ainda em branco') + (A.length ? ' · ' + stNum(A.length, 'aula', 'aulas') + ' para estudar' : '')));
+-    stPoe(el.querySelector('.cdAb'), cdCaderno(o));
+-    h = !A.length && !nF ? '' : '<div class="cdMat"><h3>Para estudar</h3></div>' + (M.length === 1 && !nF ? '<section class="nvLista cdLug">' + A.map(function (x) { return stLinha(x); }).join('') + '</section>' :
++    cdPoe(el.querySelector('.cdCb'), cdTopo(esc(st.cad), (LV.length ? stNum(nL, 'página', 'páginas') + ' para ler' + (T ? ' · ' + stNum(T, 'página', 'páginas') + ' dela' : '') : T ? stNum(T, 'página', 'páginas') : 'ainda em branco') + (A.length ? ' · ' + stNum(A.length, 'aula', 'aulas') + ' para estudar' : '')));
++    stPoe(el.querySelector('.cdAb'), LV.length && !T ? '' : cdCaderno(o));   // o livro que ela só lê não tem caderno em branco em cima
++    h = (LV.length ? '<div class="cdMat"><h3>' + (LV.length > 1 ? 'Os livros' : 'O livro') + '</h3></div><section class="nvLista cdLug">' + LV.map(function (x) { return stLinha(x); }).join('') + '</section>' : '') + (!A.length && !nF ? '' : '<div class="cdMat"><h3>Para estudar</h3></div>' + (M.length === 1 && !nF ? '<section class="nvLista cdLug">' + A.map(function (x) { return stLinha(x); }).join('') + '</section>' :
+       '<section class="cdBol">' + M.map(function (m) { var agora = stFaz(st) && st.estudo && G[m].some(function (x) { return x.t === st.estudo.nome; });
+         return '<details class="cdMt" data-m="' + esc(m) + '"><summary><span>' + esc(m) + (agora ? '<em class="cdAv">estudando agora</em>' : '') + '</span><small>' + stNum(G[m].length, 'aula', 'aulas') + '</small>' + dobraSeta() + '</summary><section class="nvLista cdLug">' + G[m].map(function (x) { return stLinha(x); }).join('') + '</section></details>'; }).join('') +
+-      (nF ? '<details class="cdMt" data-m="Conversas"><summary><span>Conversas</span><small>' + nF.toLocaleString('pt-BR') + '</small>' + dobraSeta() + '</summary><div><span>Com os clientes</span><b>' + (F.cliente || 0).toLocaleString('pt-BR') + '</b></div><div><span>Com o senhor</span><b>' + (F.dono || 0).toLocaleString('pt-BR') + '</b></div></details>' : '') + '</section>');
++      (nF ? '<details class="cdMt" data-m="Conversas"><summary><span>Conversas</span><small>' + nF.toLocaleString('pt-BR') + '</small>' + dobraSeta() + '</summary><div><span>Com os clientes</span><b>' + (F.cliente || 0).toLocaleString('pt-BR') + '</b></div><div><span>Com o senhor</span><b>' + (F.dono || 0).toLocaleString('pt-BR') + '</b></div></details>' : '') + '</section>'));
+     var es = el.querySelector('.cdEs'), abertas = [].map.call(es.querySelectorAll('details[open]'), function (d) { return d.dataset.m; });   // a conta anda enquanto ela estuda: a dobra que o senhor abriu continua aberta
+     if (es._h !== h) { es.innerHTML = h; es._h = h; [].forEach.call(es.querySelectorAll('details'), function (d) { d.open = abertas.indexOf(d.dataset.m) >= 0; }); }
+   }
+@@ -275,10 +278,10 @@
+     if (!m) h = cdTopo('Aula', '') + lfVazioHtml(ICO_D.notif, 'Ela já estudou esta aula', 'A nota está no Boletim.');
+     else {
+       if (!T) cdBusca('aula-' + m.id);
+-      var p = function (x) { return String(x || '').split('\n').map(function (l) { return '<p>' + esc(l) + '</p>'; }).join(''); }, ler = m.estado === 'ler', indo = ST_APROVA === m.id;
+-      h = cdTopo(stTit(m.t), esc(m.m) + ' · ' + (m.de === 'professor' ? 'escrita pelo professor' : 'escrita pela Stella')) + '<section class="cdMat">' + (!T ? '<p class="hint">Abrindo a aula…</p>' : (T.diz ? p(T.diz) : '') + stLista(T.regras).map(function (r) {
++      var p = function (x) { return String(x || '').split('\n').map(function (l) { return '<p>' + esc(l) + '</p>'; }).join(''); }, ler = m.estado === 'ler', lv = m.estado === 'livro', indo = ST_APROVA === m.id;
++      h = cdTopo(stTit(m.t), esc(m.m) + ' · ' + (lv ? 'o livro que ela lê' : m.de === 'professor' ? 'escrita pelo professor' : 'escrita pela Stella')) + '<section class="cdMat">' + (!T ? '<p class="hint">Abrindo a aula…</p>' : (T.diz ? p(T.diz) : '') + stLista(T.regras).map(function (r) {
+         return r.c ? '<h3>' + esc(r.c) + '</h3>' + (r.x ? p(r.x) : '') : r.t ? '<div class="cdRg"><i>' + (++n) + '</i><div><b>' + esc(r.t) + '</b>' + p(r.x) + '</div></div>' : p(r.x); }).join('') +
+-        '<details class="cdMt"><summary><span>As perguntas da prova</span><small>' + m.n + '</small>' + dobraSeta() + '</summary>' + stLista(T.prova).map(function (q) { return '<div><span>' + esc(q) + '</span></div>'; }).join('') + '</details>') +
++        (lv ? '' : '<details class="cdMt"><summary><span>As perguntas da prova</span><small>' + m.n + '</small>' + dobraSeta() + '</summary>' + stLista(T.prova).map(function (q) { return '<div><span>' + esc(q) + '</span></div>'; }).join('') + '</details>')) +
+         (ler ? '<p class="hint">Para mudar algo, fale com ela aqui embaixo.</p><button type="button" class="go" data-act="stAprova"' + (indo || !st.pc ? ' disabled' : '') + '>' + (indo ? 'Aprovando…' : 'Aprovar o material') + '</button>' : '') + '</section>';
+     }
+     if (el._h !== h || !el.firstChild) { el.innerHTML = h; el._h = h; }
