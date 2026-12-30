@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "nuvem: a língua dos versículos — a nuvem para de julgar, a Elia decide",
+ "arquivos": [
+  "firestore.rules"
+ ],
  "ultimas": [
   {
    "t": 1798627995.5690296,

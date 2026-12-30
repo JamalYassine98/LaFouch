@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | nuvem: a língua dos versículos — a nuvem para de julgar, a Elia decide | firestore.rules |
 
 ## Fila
 
