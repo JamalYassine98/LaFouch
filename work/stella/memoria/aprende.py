@@ -649,8 +649,8 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
         C = [] if set(de or (robo,)) == {casa.STELLA} else mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
         import livre; dela_ = livre.para_entender() if ela_ else ''   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula) + dela_, teto=len(C), fio=fio, mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
-                             faz=ferramentas.saidas(robo, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela() if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
-        if ela_: a_ = intelecto.assunto(pergunta); bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '')   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
+                             faz=ferramentas.saidas(robo, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (() if dela else bibliotecaria.ouve_dela(ela_)), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        if not dela: a_ = intelecto.assunto(pergunta); bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '', ela_)   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None
