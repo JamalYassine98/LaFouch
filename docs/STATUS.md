@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | v816: a letra da página do livro; documentos; conferência; ir ao ar; foto na mesa | — |
 
 ## Fila
 
