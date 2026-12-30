@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-224430-649": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste da fumaça passou (2 de 2). O teste da prova da aula continua rodando em segundo plano; respondo com o resultado final quando ele terminar.\n\n— TÉCNICO: não fiz o `git pull` porque ele já falhou antes por ramos divergentes, e não resolvo isso sem você. Rodei `mede_fumaca.py` em primeiro plano: 2 de 2 respostas. Depois `mede_prova_aula.py`, que passou dos 600 s e foi para o segundo plano (tarefa btb8c6qk2). Até agora: 6 casos saíram, com 5 certos e 1 errado (ovo frito, de novo saindo em texto corrido). Não alterei arquivos e não chamei olhos. Não iniciei uma segunda cópia.",
+ "fim": "2026-12-29 22:55:34",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
