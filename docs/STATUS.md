@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboco da tela: a conversa entre dois robos aparece no chat (Hoje x Proposta) | work/esbocos |
 
 ## Fila
 
