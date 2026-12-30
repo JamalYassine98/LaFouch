@@ -647,7 +647,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     try:
         ela_ = casa.STELLA in (de or (robo,))   # A STELLA OUVE SEM CANDIDATA (28/12): sozinha na conversa, nenhuma ficha de situação vai à mesa; o que ela viveu vai pelo catálogo
         C = [] if set(de or (robo,)) == {casa.STELLA} else mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
-        import livre; dela_ = livre.para_entender() if ela_ else ''   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
+        import livre   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
         P_ = {}   # DE QUEM É O FATO desta fala (a ficha da pessoa, 30/12): uma leitura curta, ao mesmo tempo que a leitura da fala (o servidor lê as duas juntas); a Elia fica de fora, com a leitura dela
         def _pessoa():
             try: P_.update(intelecto.de_quem(pergunta, bibliotecaria.conhecidas()) or {})
@@ -662,8 +662,14 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
             except Exception: cq_ = ()
             o_ = getattr(sys.modules.get('escada'), 'ouvinte', lambda: None)()
             if o_: o_('para', cq_)
-        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula) + dela_, teto=len(C), fio=fio, mesa=ms_, para=cq_,
-                             faz=ferramentas.saidas(robo, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela() if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
+        # QUEM LÊ É QUEM FOI CHAMADO (dono 30/12 06:07–06:10: "dá um pensamento pra cada, em vez de pensamentos paralelos" — ele falava com a Stella, disse "Argus, quem é a Stella?", a fala foi entendida SENDO a Stella
+        # (a ficha, as ferramentas e o fio dela, com o pensamento que só ela sabe), e o Argus pensou "eu já me apresentei… Eu sou a Stella"): a leitura curta já disse a quem ele fala, e a grande é feita sendo o primeiro
+        # deles; ninguém em especial = quem estava falando, como sempre. A Elia fica no caminho dela (lê de novo com as dela, abaixo)
+        le = next((x.lower() for x in cq_), robo); le = robo if dela or le in casa.SO_DO_DONO else le
+        if le != robo: fio = bibliotecaria.fio(le, aula=aula, citou=pergunta); u = (casos(le) or [{}])[-1]
+        dela_ = livre.para_entender() if le == casa.STELLA else ''   # a Stella entende com o que viveu e com o que lhe importa (27/12 03:52): só quando quem lê é ela
+        i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(le, aula) + dela_, teto=len(C), fio=fio, mesa=ms_, para=cq_,
+                             faz=ferramentas.saidas(le, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela() if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
         if t_: t_.join(90); a_ = intelecto.assunto(pergunta); c_ = [str(x).lower() for x in cq_]; bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '', ela_, dict(P_), com=c_[0] if len(c_) == 1 else '' if c_ else robo)   # com quem ele fala: quem ele chamou; ninguém em especial = quem estava falando; vários = todos   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
