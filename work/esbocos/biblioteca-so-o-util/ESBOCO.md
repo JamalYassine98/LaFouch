@@ -17,8 +17,10 @@
 - No mesmo passo, com a palavra do dono: apagar do PC as provas antigas (157 MB).
 ## Hoje, um defeito que a limpeza de 30/12 deixou à vista
 As matérias retiradas perderam o arquivo do nome: os cadernos delas aparecem sem acento ("Portugues", "Lingua real") e caem na estante "Dela", seguros pelas provas antigas. Some com esta proposta.
-## O LIVRO ABERTO (30/12 08:55) — `2-o-livro-aberto.jpg`, `gera2.py`, `mudanca.patch` (o app, da v815)
-- **PC** (`aula_ao_vivo.livros`, `livro`): cada livro que ela lê vai junto do material com o estado `livro`, inteiro, em folhas de até 1.500 letras (conferido: o texto que sai é o do arquivo, letra por letra). Nas matérias da Bíblia, todas as aulas (a Elia lê todas); nas outras, a mais nova (a que `maior.aula` abre).
-- **Nuvem de teste:** `material/aulas/estado` aceita também `livro`.
-- **App:** o livro é para LER: não conta como "a estudar" nem acende o botão de estudo; embaixo da capa, as páginas do texto; no caderno, "O livro" (ou "Os livros"); aberto, "o livro que ela lê", sem as perguntas de prova.
-- **Ordem de ir ao ar:** a regra → o PC → o app (o PC antes da regra faria a nuvem recusar o material inteiro).
+## O LIVRO ABERTO, COMO CADERNO (30/12 09:10; dono 08:44: "Não era mais fácil reaproveitar o esboço dos cadernos?" · 08:46 "Sim") — `2-o-livro-aberto.jpg`, `gera2.py`, `mudanca.patch` (o app, da v815)
+A 1ª tentativa (o livro na tela de ler aula, uma folha de rolar) saiu: o livro abre no CADERNO aprovado (22–24/12: o caderno grande, a página inteira, virar com o dedo, "Ir para").
+- **PC** (`aula_ao_vivo.livros`, `livro`, `caderno`): cada livro que ela lê é uma PARTE do caderno dele (id `b-…`), antes do que ela escreveu, em páginas de até 400 letras (o que a página do caderno leva), acabando no fim de uma frase. Conferido: o texto das páginas é o do arquivo, letra por letra. Nas matérias da Bíblia, cada lição é uma parte (a Elia lê todas); nas outras, a aula mais nova (a que `maior.aula` abre). Os livros sempre cabem no índice.
+- **Nuvem de teste:** o id de uma parte e de uma página aceita `b` além de `l` e `p` (tools/regras-teste.py).
+- **App:** a página de livro leva em cima o título da parte; o caderno que só tem livro abre na 1ª página e o "Ir para" dele vai na ordem de ler; o subtítulo da Biblioteca.
+- **Ordem de ir ao ar:** a regra → o PC → o app.
+- **Falta acertar na implementação:** as quebras de linha do livro dentro da página (hoje a página junta as linhas).
