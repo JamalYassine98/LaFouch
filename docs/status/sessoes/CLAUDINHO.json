@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "escola, licao 3: quem e quem nas palavras (pessoas do discurso) e o ultimo tratamento pedido",
- "arquivos": [
-  "work/stella/escola/intelecto/base/fala-em-conversa"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798651212.84937,
+   "r": "escola: licao 1 (o que e dele) e licao 3 (quem e quem nas palavras, 5a9fd06e9) no ar e testadas na mesa; licao 2 reprovada e retirada; ficha do dono consertada; falta o dono testar"
+  },
   {
    "t": 1798649808.635403,
    "r": "escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento"
@@ -40,10 +42,6 @@
   {
    "t": 1798633641.423603,
    "r": "Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar"
-  },
-  {
-   "t": 1798632799.3312552,
-   "r": "esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada"
   }
  ],
  "bateria": {
