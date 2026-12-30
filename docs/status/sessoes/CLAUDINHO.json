@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "implementar: a Biblioteca só com o que é útil (estudo do código antes)",
- "arquivos": [
-  "work/stella/escola/aula_ao_vivo.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798630213.917353,
+   "r": "Biblioteca parte A pronta aqui (PC: caderno sem provas de livro, 3 estantes, nomes dos livros) — NÃO enviada: o dono conversa com a Elia; espera o 'pode enviar'"
+  },
   {
    "t": 1798629953.7514508,
    "r": "esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798626591.146721,
    "r": "limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código"
-  },
-  {
-   "t": 1798626261.1463664,
-   "r": "limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA"
   }
  ],
  "bateria": {
