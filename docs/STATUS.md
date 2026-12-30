@@ -309,6 +309,7 @@
 - **reuniao-unica** — implementar — APROVADO 08/12 (uma reunião só + cada olho é uma sessão); ESBOCO monta o montável sobre o chat único, depois a prova no celular na mesa
 - **reuniao-voltar-e-esboco-no-app** — IMPLEMENTAR — aprovado pelo dono 07/12 00:34–00:36 (APP: '‹ INÍCIO' na Reunião + esboço abre no app pelo pacote · NUVEM: mesa nova fecha as anteriores · ESBOCO: pacote dos esboços feito, f14d35608)
 - **reuniao** — OK ESBOCO 22:04 (fb25dd914) — APP sobe v655, selo, publica só no Teste
+- **robos-conversam** — ESBOÇO APROVADO pelo dono 30/12 16:28 (ramo pc/argus/argus-1230-102559-917, work/esbocos/robos-conversam): cada robô fala no balão normal dele, sem chat dentro do chat; só fala quem foi CHAMADO (pelo dono, pelo nome, ou pela pergunta de outro robô nesta troca) — acaba também a entrada de até 2 colegas sem chamado; e o ajuste dele: se o colega perguntado não responde, a STELLA responde ela mesma (ela é os 6 robôs; o colega só faz mais leve e mais econômico) — o retrato 3 ("prefiro não chutar") muda. Falta: as 6 proteções do esboço, a ponte, a ferramenta de perguntar ao colega, o conserto do app (pensando… volta) e o teste na mesa. Espera a luz voltar (PC desligado)
 - **robos-guardam-na-hora** — esboço pronto — esperando o dono (sessoes-potenciadas/ESBOCO.md, 'OS ROBÔS GUARDAM NA HORA')
 - **sala-argus-1** — IMPLEMENTAR (APP) — dono 03/12 14:37 'vamos fazer'; montável pronto
 - **sala-argus-2** — IMPLEMENTAR (APP) — montável pronto; SEM publicar até o selo
