@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-230819-233": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste rodou com as 6 frases. Todas as respostas vieram. Três pontos chamam atenção: a conta de 37 vezes 12 não saiu (o Argus disse que a calculadora não deu valor); a capital da Mongólia foi tentada na internet, mas a resposta saiu vazia; e \"confere o aplicativo inteiro\" pediu o escopo em vez de conferir.\n\n— TÉCNICO: busquei o main com `git fetch origin main` e atualizei só `work/esbocos/o-que-fazer/mede_fumaca.py` a partir dele; o arquivo já estava igual, então a árvore ficou limpa. Não fiz merge nem alterei mais arquivos e não chamei olhos. Rodei o `mede_fumaca.py` com as 6 frases em primeiro plano: 6 de 6 FUNCIONA. A resposta de 37 × 12 e a da capital da Mongólia são os dois casos a olhar, porque a saída não mostra o valor certo nem a resposta final.",
+ "fim": "2026-12-29 23:09:56",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
