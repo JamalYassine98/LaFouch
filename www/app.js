@@ -2893,7 +2893,6 @@
     A.forEach(function (x) { (G[x.m] = G[x.m] || []).push(x); }); M = Object.keys(G);
     if (!el.querySelector('.cdAb')) el.innerHTML = '<div class="cdCb"></div><div class="cdAb"></div><div class="cdEs"></div>';
     cdPoe(el.querySelector('.cdCb'), cdTopo(esc(st.cad), (T ? stNum(T, 'página', 'páginas') : 'ainda em branco') + (A.length ? ' · ' + stNum(A.length, 'aula', 'aulas') + ' para estudar' : '')));
-    el.querySelector('.cdAb').classList.toggle('cdLvG', cdSoLivro(o));   // o livro que ela lê já abre grande, para se ler (a página pequena é a do caderno que ela escreve)
     stPoe(el.querySelector('.cdAb'), cdCaderno(o));
     h = !A.length && !nF ? '' : '<div class="cdMat"><h3>Para estudar</h3></div>' + (M.length === 1 && !nF ? '<section class="nvLista cdLug">' + A.map(function (x) { return stLinha(x); }).join('') + '</section>' :
       '<section class="cdBol">' + M.map(function (m) { var agora = stFaz(st) && st.estudo && G[m].some(function (x) { return x.t === st.estudo.nome; });
@@ -4018,9 +4017,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 816;
+  var APP_BUILD = 817;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.93.5'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.93.6'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

@@ -234,7 +234,6 @@
     A.forEach(function (x) { (G[x.m] = G[x.m] || []).push(x); }); M = Object.keys(G);
     if (!el.querySelector('.cdAb')) el.innerHTML = '<div class="cdCb"></div><div class="cdAb"></div><div class="cdEs"></div>';
     cdPoe(el.querySelector('.cdCb'), cdTopo(esc(st.cad), (T ? stNum(T, 'página', 'páginas') : 'ainda em branco') + (A.length ? ' · ' + stNum(A.length, 'aula', 'aulas') + ' para estudar' : '')));
-    el.querySelector('.cdAb').classList.toggle('cdLvG', cdSoLivro(o));   // o livro que ela lê já abre grande, para se ler (a página pequena é a do caderno que ela escreve)
     stPoe(el.querySelector('.cdAb'), cdCaderno(o));
     h = !A.length && !nF ? '' : '<div class="cdMat"><h3>Para estudar</h3></div>' + (M.length === 1 && !nF ? '<section class="nvLista cdLug">' + A.map(function (x) { return stLinha(x); }).join('') + '</section>' :
       '<section class="cdBol">' + M.map(function (m) { var agora = stFaz(st) && st.estudo && G[m].some(function (x) { return x.t === st.estudo.nome; });
