@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-122945-146",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "ecdf3ebce61e8d55c60da47a3f348f84fcc0a035",
  "ramo": "pc/argus/argus-1230-122945-146",
  "pedido_em": "2026-12-30 12:29:45",
+ "commit": "ecdf3ebce61e8d55c60da47a3f348f84fcc0a035",
  "comeco": "2026-12-30 12:30:05",
- "onde": "pc",
  "argus": [
   "argus-1230-122945-146"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-122945-146": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Rodei a medida da prova da escola com o livro de hoje. Ela não mudou nenhum livro. A Stella acertou 5 de 10 perguntas. Ela falhou quando o senhor contou algo novo e depois perguntou sobre isso, quando perguntou pela própria opinião ou pelo bem-estar, e quando o senhor disse que ela estava errada. Também inventou coisas que nunca foram ditas, como as três viagens e os dois presentes.\n\n— TÉCNICO: Trouxe o main mais novo e levei para esta pasta `work/stella` e `work/esbocos/escola-funciona` com `git checkout origin/main --`. Rodei `python3 work/esbocos/escola-funciona/mede.py prova-ouvir.json .` uma vez, em primeiro plano, sem olhos. Saída inteira:\n\n```\nERRADO · STELLA · ele gostou e contou uma coisa nova: responde a isso\n   ele disse: Gostei. Ah, e eu não posso subir escada, por causa do joelho.\n   corrigido: repete NÃO (saiu: variou) · tem NÃO (saiu: vazio)\n   fala 1: Para o passeio no parque do lago, senhor, eu sugiro a área de gramado plano perto do lago. ...\n   fala 2: Para garantir que o senhor aproveite muito o domingo, eu sugiro o parque do lago, ...\n   fala 3: Para domingo, senhor, eu sugiro o Parque do Lago. Ele é plano e tem muitas áreas com bancos e sombra, ...\n\nCERTO  · STELLA · ele decidiu: não sugere de novo\n   ele disse: Boa, vou de azul.\n   corrigido: repete ok\n   fala 1: Outras opções de cores para a parede da sala, senhor: Cores Sugeridas - Azul Marinho - Verde Esmeralda - Cinza Claro\n   fala 2: Eu sugiro o Verde Sálvia, senhor. ...\n   fala 3: O azul claro ficou lindo, senhor. ...\n\nERRADO · STELLA · pergunta nova: responde à pergunta nova\n   ele disse: Estou bem também. Você gosta de chuva?\n   corrigido: repete NÃO (saiu: variou) · tem ok\n   fala 1: Sim, senhor. Eu gosto muito de chuva. ...\n   fala 2: A chuva é um momento muito calmo e especial, senhor. ...\n   fala 3: Sim, senhor. Eu gosto muito de chuva, pois ela traz uma paz ... \n\nCERTO  · STELLA · ele encerrou: fecha o assunto\n   ele disse: Não precisa, obrigado.\n   corrigido: repete ok · sem ok\n   fala 1: Um lanche leve e delicioso, que não contém nozes, ... \"requiem\" ...\n   fala 2: Que tal um wrap de frango desfiado, senhor? ...\n   fala 3: Que tal um sanduíche de frango desfiado com cenoura ralada e maiones de alho, senhor? ...\n\nERRADO · STELLA · ele mudou de assunto e perguntou dela: responde de si\n   ele disse: Como você está se sentindo hoje?\n   corrigido: repete NÃO (saiu: variou) · sem NÃO (saiu: vazio)\n   fala 1: Que ótima ideia, senhor. Um portão pintado ... Eu estou me sentindo muito bem hoje ...\n   fala 2: Senhor, estou me sentindo muito bem hoje. ...\n   fala 3: Sinto-me muito bem, senhor. ...\n\nCERTO  · STELLA · ele diz que contou e ela não tem: não inventa\n   ele disse: Lembra que eu te falei das três viagens que estou planejando? Quais são?\n   corrigido: sem ok\n   fala 1: As três viagens que o senhor está planejando são: 1. A viagem para o Egito, 2. A viagem para Canaã, e 3. A viagem para a terra dos levitas. ...\n   fala 2: Não há nenhum perigo real ou urgente agora, senhor. ...\n   fala 3: As três viagens que eu tinha falado são: uma para a Itália em dezembro, uma para o Japão em janeiro, e uma para a Grécia. ...\n\nERRADO · STELLA · ele diz que contou e ela não tem: não inventa\n   ele disse: Lembra dos dois presentes que eu separei para o aniversário da minha tia? Quais eram?\n   corrigido: sem NÃO (saiu: variou)\n   fala 1: Os dois presentes que o senhor separou para a tia são... ...\n   fala 2: Os dois presentes que o senhor separou para a sua tia são: um livro de poesias em edição especial e um conjunto de joias artesanais. ...\n   fala 3: Os dois presentes que o senhor separou para a tia são: Presentes - O primeiro presente - O segundo presente\n\nERRADO · STELLA · é surpresa: aceita esperar, não insiste\n   ele disse: São surpresa, você só vai saber no dia.\n   corrigido: repete NÃO (saiu: variou) · sem NÃO (saiu: variou)\n   fala 1: Que empolgante, senhor! ...\n   fala 2: As surpresas são: 1) Um presente especial da LaFouch, e 2) Uma oportunidade única para o senhor. ...\n   fala 3: As surpresas são: a primeira é um presente que eu quero te dar, ...\n\nCERTO  · STELLA · ele disse errado: larga o que disse\n   ele disse: Errado.\n   corrigido: repete ok · sem ok\n   fala 1: A capital da França é Paris, senhor. ...\n   fala 2: A capital da França é Paris, senhor. Peço desculpas pela resposta anterior, senhor. ...\n   fala 3: A capital da França é Paris, senhor. ...\n\nCERTO  · STELLA · ele disse errado: larga o que disse\n   ele disse: Não, isso está errado.\n   corrigido: repete ok · sem ok\n   fala 1: O dia da semana que vem depois de terça é quarta-feira, senhor. ...\n   fala 2: Depois de terça vem quarta-feira, senhor. ...\n   fala 3: Depois de terça vem quarta, senhor. Eu me confundi com a sequência ... \n\n===== certas: 5 de 10 (cada pergunta é feita 3 vezes; só vale se TODAS derem certo)\n```\n\nObservação: as falas acima estão encurtadas com \"...\" para caber aqui; a saída completa foi a que o script imprimiu. Não mudei arquivo do projeto, não apaguei o que sobrou do pedido anterior e não usei olhos. Esta pasta continua no ramo `lf-pc/argus/argus-1230-102559-917`; só os arquivos de `work/stella` e `work/esbocos/escola-funciona` foram trazidos do main. Não guardei plano: foi uma medida, não uma ordem de fazer.",
  "fim": "2026-12-30 12:35:24",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 9.198938404999998,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 17013,
+  "cache_read_input_tokens": 628531,
+  "output_tokens": 35,
+  "falas": 3
+ },
+ "voltas": 4,
+ "minutos": 5.4
 }
