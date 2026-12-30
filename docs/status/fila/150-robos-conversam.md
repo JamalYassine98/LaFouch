@@ -1,0 +1,2 @@
+IMPLEMENTAR — aprovado pelo dono 30/12 04:32 — parte 1: conferir no PC se o Titan e o Semp pensam pelo caminho de todos
+A raiz: cada um sabe quem é, com quem fala e quem são os outros. Ordem: 1 conferir no PC · 2 por dentro: a leitura de 'com quem ele fala' e a ferramenta de perguntar ao colega (sai o remendo COM_QUEM) · 3 o esboço montável e a tela (balões menores, dobra com ⌄). Esboço: work/esbocos/robos-conversam. Circuito: quadro da mesa, COMO TEM DE FICAR · a raiz.
