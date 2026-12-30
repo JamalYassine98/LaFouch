@@ -87,6 +87,7 @@
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
 - **150-robos-conversam** — IMPLEMENTAR — parte 2a LIGADA 30/12 05:27 (ed9a1e866): 'com quem ele fala' é uma leitura só disso — falta o dono testar na mesa — depois 2b: perguntar ao colega
+- **151-limpeza-da-stella** — PLANO DO DONO 30/12 07:25 — em andamento (LoRA e pedidos extintos já saíram)
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
 - **16-peca-incompleta-nao-vai-ao-site** — ✅ v575 (5.50.0, 20/11) — marca e coleção obrigatórias; 19 peças de teste completas e marcadas · APP · pedido 19/11 23:07
 - **17-inicio-com-modelos** — esboço pronto — esperando o dono
