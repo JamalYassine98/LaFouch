@@ -27,6 +27,9 @@ F = [   # (a mesa, com quem falava, a última fala de robô, a fala dele, a quem
  (B, 'titan', 'Até 10 por cento, senhor.', 'Semp, consegue divulgar isso?', ('Semp',)), (B, 'semp', 'Com prazer, senhor.', 'Todos vocês, parabéns pelo trabalho', B), (A, 'stella', 'Eu adoro girassol, senhor.', 'Minha vizinha Marta também gosta', ()),
  (A, 'elia', 'Amém, senhor.', 'Stella, me conta como foi o seu dia', ('Stella',)), (A, 'stella', 'Foi um dia tranquilo, senhor.', 'Que bom. E o seu, Argus?', ('Argus',)), (A, 'argus', 'Sem novidades, senhor.', 'Entendi, obrigado', ()),
  (A, 'stella', 'O senhor quer que eu pesquise?', 'Quero. E fala para o Argus conferir depois', ()),
+ (A, 'stella', 'Fiz a lista, senhor.', 'Gente, ficou ótima! Você pode me mandar de novo?', ()), (A, 'argus', 'A luz da vitrine queimou, senhor.', 'Nossa gente, de novo? Você já trocou semana passada', ()), (B, 'stella', 'Sim, senhor.', 'Pessoal, o que vocês acham de um café?', B),
+ (A, 'argus', 'Listo, señor.', 'Stella, ¿qué piensas de lo que dijo Argus?', ('Stella',)), (A, 'stella', 'Buenas tardes, señor.', 'Chicos, buen trabajo hoy', ('Argus', 'Elia', 'Stella')), (A, 'stella', 'Claro, señor.', 'Dile a Elia que ya vuelvo', ()),
+ (A, 'elia', 'Bom descanso, senhor.', 'Galera, até amanhã', ('Argus', 'Elia', 'Stella')), (A, 'stella', 'Achei uma receita, senhor.', 'Meu Deus, gente, que delícia. Me passa', ()),
 ]
 if __name__ == '__main__':
     open(SAIDA, 'w', encoding='utf-8').close(); ok = 0; T = []
