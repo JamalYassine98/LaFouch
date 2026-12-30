@@ -1,0 +1,9 @@
+{
+ "id": "argus-1229-224430-649",
+ "papel": "ARGUS",
+ "tarefa": "Depois de git pull do main, rode exatamente este comando, um depois do outro, e mostre a saída: python3 work/esbocos/o-que-fazer/mede_fumaca.py ; python3 work/esbocos/o-que-fazer/mede_prova_aula.py . Não mude nenhum arquivo.",
+ "commit": "ae2e4534f0f5d8f303a3cb44a51257412d65160c",
+ "quem": "ARGUS",
+ "em": "2026-12-29 22:44:30",
+ "modelo": "haiku"
+}
