@@ -472,15 +472,14 @@ def _diz(CX, m, antes, P):
     return '\n'.join(T)
 
 
-def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None):
+def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
     21:36). Uma coisa feita por fala: depois dela, só falar, olhar, ou desenhar ("pausa os estudos, eu quero ver o seu desenho"). O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
     atende cumpre ('seguiu') → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou.
     robo = QUEM RESPONDE (dono 29/12 22:49: "se livrar do intelecto velho do Argus, e assim todos os robôs terem o mesmo intelecto"): o MESMO pensar, querer e escolher, com a ficha e as ferramentas dele. O que é só DELA
-    fica com ela: o diário, o dia que viveu, as aulas novas, o que guardou para ele e o que aprendeu subindo.
-    aula = a da ELIA, aberta na tela dele (dono 30/12 07:25: "a Elia SEMPRE me ignora… subiu imediatamente para o claude para a MESMA pergunta dos outros" — ela era a única que não pensava por aqui): as ferramentas dela são as da Bíblia e as da aula (ferramentas.de_quem(robo, aula)); o que a fonte tem escrito e inteiro sai como está, e o resto volta a ela, que conta. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
+    fica com ela: o diário, o dia que viveu, as aulas novas, o que guardou para ele e o que aprendeu subindo. Levanta se o Intelecto não está ligado: vale o caminho de reserva."""
     if I is None: import intelecto as I
     from fonte import ferramentas; CX = CX or casa.pc_central(); r = robo; ela = r == casa.STELLA
     # CADA LEMBRANÇA TEM UM NÚMERO, e ela aponta quais estão atrás do que vai dizer ('lembro'): só pode apontar uma que existe (dono 26/12 22:02: "se ela lembra de algo é por que ta na memória")
@@ -488,7 +487,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     import bibliotecaria; D = bibliotecaria.foi_dito('', frase, robo=r) + (aprendido(frase, CX) if ela else []); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + (vivi(CX) if ela else []))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q, ela, r) if x not in D]; quis = None   # o que ela for buscar também ganha número · D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas)
     try: import estuda; N = {} if ajuda or not ela or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
-    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (casa.personalidade(r, falar=True), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in casa.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r, aula), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
+    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (casa.personalidade(r, falar=True), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in casa.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
     ainda = '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % p['tinta'] for p in (esperam(paginas(CX)) if ela else ()))   # o que esperava por ele chega com a fala dele
     # O DESENHO NÃO ENTRA NO MEIO DA RESPOSTA (dono 29/12 02:27 e 04:18: "não quero ela desenhando influenciando nas respostas" · "desenhar enquanto devia
     # estar falando"): na conversa, desenhar só está na lista quando ELE pediu um desenho (a leitura desta fala disse "desenhar", ou a aula aprovada).
@@ -505,7 +504,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         log('saber ou imaginar (só olhando): %s' % ('ela pensou "%s", e isso não está escrito no que ela tem' % f if f else 'o que ela pensou está no que ela tem, ou não é um fato daqui')); return ''   # SÓ OLHA, E NÃO MUDA A ESCOLHA DELA (29/12 06:06: tomou um sentimento por fato — "a Stella se adaptou à vontade do dono" —, "falar" saiu da lista e ela pegou uma ferramenta qualquer, a foto do caderno). Fica no registro até se ver, nas conversas de verdade, quantas vezes acerta; só então volta a decidir
     antes = []   # O QUE ELA DISSE ANTES DE FAZER FICA, e o que diz depois completa (dono 27/12 02:57: "uma não apagar a outra e sim COMPLEMENTAR")
     while not para():   # acaba sempre: cada consulta sai da lista depois de usada
-        pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r, aula) for n in T if n not in dict(usou) and (n != 'desenhar' or pediu_desenho) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r, aula))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'subir ao motor quando eu não sei, ou não alcanço: quem pensa mais fundo me ensina, e faz'})}
+        pode = {'falar': 'dizer a ele, e fazer com as palavras tudo o que se faz falando (começar uma brincadeira, inventar, contar, perguntar, discordar): começa e acontece nesta mesma fala', **({n: ferramentas.linha(n, r) for n in T if n not in dict(usou) and (n != 'desenhar' or pediu_desenho) and not (fez and n not in ferramentas.DO_CADERNO and not ferramentas.so_consulta(n, r))} if not ajuda else {}), **({} if fez or ajuda else {'pedir ajuda': 'subir ao motor quando eu não sei, ou não alcanço: quem pensa mais fundo me ensina, e faz'})}
         if N and 'estudar' in pode: pode['estudar'] += _diz_aulas(N)
         log('o que ela tinha para escolher: %s · o que a leitura lhe disse: %s' % (', '.join(pode), ' '.join(I.aprendi(frase, pode, (), receita).split())[:300] or 'nada'))   # para se ver por que escolheu (28/12: escolhia pedir ajuda tendo a ferramenta, e o registro não mostrava o que ela via)
         try: q = I.quer(ficha, 'O senhor falou comigo.', '\n'.join('- %s "%s", e %s: %s' % (('fiz', n, 'aconteceu isto', veio.get(n) or veio.setdefault(n, poe(v))) if n in fez else ('usei', n, 'ela trouxe', veio.get(n) or veio.setdefault(n, poe(v)))) for n, v in usou) + ''.join('\n- já disse a ele, nesta mesma resposta: "%s"' % x for x in antes), pode, confere=None if ajuda else tem_isso, ainda=ainda, antes='\n\n'.join(antes), conversa=I.a_conversa(frase, fio, 'dono'), entendi=I.entendeu(frase), aprendi=I.aprendi(frase, pode, (), receita), vivi=V, busca=busca, conta=lambda: len(M), quis=quis, aulas=tuple(N) if N and 'estudar' in pode else ())
@@ -527,20 +526,14 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
         if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
             f = {'veio': 'escolhi a aula "%s": abro e faço a prova dela logo que eu acabar de responder ao senhor' % q['aula'], 'texto': 'Vou abrir a aula "%s" agora, senhor, e fazer a prova dela.' % q['aula']}; _ABRE['q'] = dict(q); fez[e] = f; usou.append((e, f['veio'])); continue
-        if not ferramentas.so_consulta(e, r, aula):
+        if not ferramentas.so_consulta(e, r):
             try: _QUIS.q = q if e in ferramentas.DO_CADERNO else None; f = cumpre(e) if cumpre else {}
             except Exception as x: f = None; log('o que ela escolheu fazer não deu: %s' % str(x)[:160])
             if f and f.get('veio'): fez[e] = f; usou.append((e, f['veio'][:3000])); continue
             if f is None: usou.append((e, 'não consegui fazer isto agora')); continue
             return dict(q, usou=usou, seguiu=f)
-        com = frase if r in casa.SO_DO_DONO else ' '.join(str(q.get('com') or '').split()) or frase   # (as da Bíblia leem a FALA dele, com o que a leitura anotou nela: biblia.pecas) · O QUE ELA ENTREGA À FERRAMENTA (29/12: a ferramenta recebia a FALA dele — "Boa idéia, pesquisa isso" — e a pesquisa procurava "Boa idéia, isso"; o que ela tinha decidido procurar ficava no pensamento)
-        v = ferramentas.viva(e, r, com, aula, quem='dono')
-        if hasattr(v, 'falas'):   # A FONTE DA ELIA TRAZ FALAS JÁ ESCRITAS (biblia.Mesa): a que responde sozinha (o versículo, a pergunta da aula, a ajuda) SAI COMO ESTÁ — escrita de novo, "intercede: pede por outra pessoa" virou "Deus pede por outra pessoa" (25/12); o resto volta a ela, que conta com as palavras dela
-            from fonte import biblia; certa = v.falas[0] if v.certa and v.falas else ''
-            so = certa and (biblia.sozinha(certa, frase, fio) or biblia.noutra_lingua(certa, lambda t: I.passa(t, 'es')))
-            if so: log('a fonte já tinha a resposta escrita: saiu como está'); return dict(q, usou=usou + [(e, so[:3000])], escolha='falar', fala='\n\n'.join(antes + [so]), da_fonte=True)
-            v = '\n'.join(x for x in ('O QUE FAZER: ' + str(v.situacao) if v.situacao else '', 'ESTÁ ESCRITO (as marcas VERSICULO{…} vão como estão):\n' + '\n'.join('- ' + str(x) for x in v.falas) if v.falas else '', 'O QUE SE SABE:\n' + '\n'.join('- %s: %s' % (n, ' · '.join(map(str, P))) for n, P in v.saber) if v.saber else '') if x)
-        usou.append((e, str(v or 'nada')[:3000])); log('o que "%s" lhe trouxe, com "%s": %s' % (e, com[:120], ' '.join(usou[-1][1].split())[:300]))   # só o dono chega aqui (vigia._pela_vontade)
+        com = ' '.join(str(q.get('com') or '').split()) or frase   # O QUE ELA ENTREGA À FERRAMENTA (29/12: a ferramenta recebia a FALA dele — "Boa idéia, pesquisa isso" — e a pesquisa procurava "Boa idéia, isso"; o que ela tinha decidido procurar ficava no pensamento)
+        usou.append((e, str(ferramentas.viva(e, r, com, quem='dono') or 'nada')[:3000])); log('o que "%s" lhe trouxe, com "%s": %s' % (e, com[:120], ' '.join(usou[-1][1].split())[:300]))   # só o dono chega aqui (vigia._pela_vontade)
 
 
 _ABRE = {}   # a aula nova que ela escolheu na conversa ({'q': o que ela quis}): a primeira coisa que faz quando a conversa acaba

@@ -188,8 +188,7 @@ def personalidade(nome, falar=False):
     t = re.sub(r'"([^"\n]*)"', lambda m: '(um exemplo do jeito de falar)' if len(m.group(1)) >= 28 else m.group(), t.split('## Exemplos de fala')[0].split('## Voz')[0][:3500])   # aspa com aspa, em ordem (26/12: a que fecha "senhor" casava com a que abre "Deus", e a regra entre as duas sumia)
     if not falar: return t
     m = re.search(r'^## Para falar\n(.*?)(?=^## |\Z)', t, re.M | re.S)
-    # O NOME VEM NA FRENTE (dono 30/12 06:15: "talvez ele só não sabia que ele era ele mesmo e disse o Argus em vez de eu"): a parte para falar diz "Quem ele é", e o nome só estava no título, que não chega a quem lê
-    return 'Eu sou %s. O que está escrito abaixo é sobre mim.\n\n%s' % (o_a(nome), m.group(1).strip()) if m else ''
+    return m.group(1).strip() if m else ''
 
 
 def colegas(nome):
