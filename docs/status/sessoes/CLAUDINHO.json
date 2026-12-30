@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "as fichas do Titan, do Semp, da Lulinet e da Laulinet no formato da do Argus (Para falar), sem mudar o texto",
- "arquivos": [
-  "work/stella/robos"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798617055.2769756,
+   "r": "robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)"
+  },
   {
    "t": 1798616216.8480296,
    "r": "robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798607319.0480256,
    "r": "partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16"
-  },
-  {
-   "t": 1798606285.8037193,
-   "r": "circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir"
   }
  ],
  "bateria": {

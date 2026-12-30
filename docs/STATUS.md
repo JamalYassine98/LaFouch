@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | as fichas do Titan, do Semp, da Lulinet e da Laulinet no formato da do Argus (Para falar), sem mudar o texto | work/stella/robos |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 04:50 — CLAUDINHO: robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)
 - 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
 - 30/12 04:28 — CLAUDINHO: esboco da tela (a mao): a conversa entre dois robos aparece no chat e dobra numa linha; esperando o dono
 - 30/12 04:21 — CLAUDINHO: a raiz desenhada no circuito (quadro da mesa): quem eu sou, com quem falo, quem sao os outros; nada de codigo mexido; espera o dono ver
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 03:00 — CLAUDINHO: parte 4: a ficha da pessoa ligada (d19c18f72): de quem é o fato, para quem vale, o tratamento pelo livro e pela ficha; medido 25 de 26; falta ver na conversa e a ficha da Stella
 - 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
 - 30/12 02:08 — CLAUDINHO: partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16
-- 30/12 01:51 — CLAUDINHO: circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir
