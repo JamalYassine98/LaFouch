@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | enviar a leitura curta 'com quem ele fala' (sem ligar) e consertar a lista: numero cortado e passos numerados | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
