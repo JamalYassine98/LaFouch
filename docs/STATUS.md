@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza: todos os pedidos ao PC de sessões que não existem mais (dono 07:22: 'todas essas recusas são lixo, pode remover') | docs/status/pc |
 
 ## Fila
 
