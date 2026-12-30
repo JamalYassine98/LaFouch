@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-024518-575": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste de \"o que ele ouve e anota\" acertou 5 de 10. Os erros estão em quatro tipos de fala: \"pode me chamar de capitão\" e \"comigo pode ser bem direto\" (o pedido de tratamento e de estilo foi anotado para todos, quando devia valer só para a Stella ou o Argus); \"a turma do vôlei só toma água com gás\" (o grupo foi perdido, e o fato não foi guardado); \"ele ronca muito\" (o robô ficou como quem fala, e a frase não foi anotada como dura). Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_ouve.py .` uma vez, em primeiro plano; saída final \"===== 5 de 10\". Errados: \"Stella, pode me chamar de capitão\" (vale para todos, o certo seria quem fala/sim/stella); \"Argus, comigo pode ser bem direto, sem rodeios\" (vale para todos, o certo seria argus); \"A turma do vôlei só toma água com gás\" (de quem: nada, o certo seria um conjunto de pessoas/sim/todos); \"Ele ronca muito\" (de quem: quem fala, dura: não; o certo seria não sei/sim/todos); \"Semp, prefiro que você me mande as ideias em lista\" (vale para todos, o certo seria semp). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 02:46:22",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
