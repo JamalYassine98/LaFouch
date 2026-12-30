@@ -63,3 +63,14 @@ Em 360×740, com dois colegas abertos, a fala final fica embaixo e precisa rolar
 - A troca chegando ao vivo pela nuvem (a ponte e a ferramenta ainda não mandam nada).
 - A animação e o teclado aberto.
 - A conferência completa do Argus e o selo.
+
+## Conferência de 30/12 (pedido argus-1230-142940-118)
+- O patch aplica limpo no Teste v819 (app/atualiza-ao-vivo, 64d2114c0); os três arquivos são iguais aos da v817. No main não aplica: lá é o app oficial.
+- Falta corrigir antes de implementar (lido no código, não rodado):
+  1. Colega sem resposta numa fala já pronta fica com os três pontinhos para sempre: precisa de um texto ("não respondeu").
+  2. Balão com vários pedidos: `delete b.colegas` apaga a troca de outro pedido que ainda corre, e um pedido sobrescreve o outro: guardar por pedido, como `b.passos[id]`.
+- Riscos: o campo ao vivo não diz quem pergunta (pôr `de`); nada impede `com` igual a quem pergunta.
+- Regras: `balaoCol` remonta o balão que `fala` já monta (regra 12c); a dobra da conversa usa um "⌄" próprio, fora da `.dbS`/`dobraSeta()` do app (regra 13, o dono decide); falta a prova-trava (12e).
+- Regra 11: os casos 4 (três colegas) e 6 (correção) não têm Hoje × Proposta lado a lado.
+- Visto nos retratos: em 360×740 com dois colegas abertos (3b) a fala final fica cortada até rolar.
+- Celular: a conversa de hoje não saiu legível na foto do cômodo (a janela Conversas não sobe na foto). O "Hoje" não foi conferido nele.
