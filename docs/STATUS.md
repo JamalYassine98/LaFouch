@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar a Biblioteca (página de livro cheia) + retirar desenhos e videogame, mesma versão do app | — |
 
 ## Fila
 
