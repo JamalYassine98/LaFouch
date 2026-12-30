@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpar os obsoletos 1: imagens e vídeos que nenhum arquivo vivo cita | — |
 
 ## Fila
 
