@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-234559-390",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "4148750cc6fab91897d900cb4ada39c14a602e84",
  "ramo": "pc/argus/argus-1229-234559-390",
  "pedido_em": "2026-12-29 23:45:59",
+ "commit": "4148750cc6fab91897d900cb4ada39c14a602e84",
  "comeco": "2026-12-29 23:46:13",
- "onde": "pc",
  "argus": [
   "argus-1229-234559-390"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-234559-390": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: o teste com as três frases rodou e as três responderam. A lista do acampamento saiu completa. A receita de arroz doce não veio: a Stella decidiu pesquisar e a saída fica sem texto, então não sei ainda se a pesquisa trouxe a receita.\n\n— TÉCNICO: busquei o main (`git fetch origin main`). Os caminhos `work/stella` e `work/esbocos/o-que-fazer` já estavam iguais ao main; não reescrevi nada. Rodei `mede_fumaca.py` com as três frases em primeiro plano: 3 de 3 FUNCIONA. Não alterei arquivos e não chamei olhos.",
  "fim": "2026-12-29 23:47:14",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.6503634900000006,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 13864,
+  "cache_read_input_tokens": 1009710,
+  "output_tokens": 40,
+  "falas": 3
+ },
+ "voltas": 3,
+ "minutos": 1.0
 }
