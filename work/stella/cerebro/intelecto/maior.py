@@ -377,7 +377,7 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
     return ve
 
 
-LEMBRADO = ('a conversa', 'quem eu sou', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
+LEMBRADO = ('a conversa', 'quem eu sou', 'com quem eu falo', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
 
 
 SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço

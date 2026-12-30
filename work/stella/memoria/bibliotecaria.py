@@ -442,7 +442,7 @@ def perto(T, frase, n, corte=.5):
 # contado e aponta, no CATÁLOGO (só os nomes), de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Ninguém mede parecença: quem sabe que duas falas são do mesmo assunto é quem entende.
 # Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
 # A FICHA DA PESSOA (dono 30/12 01:35: "saber informações importantes que a pessoa compartilha, e guardar na ficha da pessoa" · 01:47: "falar de outra pessoa" · o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1): o que a pessoa
-# conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre à mesa de quem pensa (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
+# conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre ao lado da ficha de quem responde (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
 # A ficha guarda o que a pessoa é e gosta, e como quer ser tratada — NUNCA poder: quem é dono vem só do carimbo (casa.ve).
 SENHOR = 'o dono'   # o nome da ficha de quem fala, quando é o dono (30/12 02:35: chamava-se "o senhor", e a memória tira "senhor" do nome ao guardar: a ficha ficava sem nome e não nascia — a alergia dita não foi guardada)
 DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM = 'quem fala', 'outra pessoa', 'um conjunto de pessoas', 'não sei', 'ninguém'   # de quem é o fato contado (ouve_dela: de_quem)
@@ -510,16 +510,17 @@ def apontada(frase):
 
 
 def da_pessoa(robo=None, frase=''):
-    """AS FICHAS DAS PESSOAS QUE VÃO SEMPRE À MESA de quem pensa (livre.responde), para qualquer robô e qualquer assunto → [um texto por ficha]: a de QUEM FALA (o dono), inteira; e a de quem esta fala CITA ou de quem ela conta um
-    fato (outra pessoa, um conjunto). Não depende de busca nem de a fala apontar para elas (30/12: a alergia dita num dia ficava na ficha daquela conversa, e "me sugere uma sobremesa" apontava outra). A linha pedida a UM robô
-    (SO_PARA) só chega a ele: o que o senhor pediu à Stella o Argus não lê."""
+    """A FICHA DE COM QUEM SE FALA, COMO FICHA (dono 30/12 03:20: "a ficha é para saber sobre a pessoa"; como se comportar com o que está nela é dos livros) → o texto que vai ao lado da ficha de quem responde (livre.responde),
+    para qualquer robô e qualquer assunto, ou '': a de QUEM FALA (o dono), e a de quem esta fala CITA ou de quem ela conta um fato (outra pessoa, um conjunto). Só os fatos, sem ordem nenhuma dentro. Não depende de busca nem de a
+    fala apontar para elas. A linha pedida a UM robô (SO_PARA) só chega a ele: o que o senhor pediu à Stella o Argus não lê. Até 03:20 de 30/12 chegava entre as lembranças do dia, com o título "E VALE SEMPRE": ela leu ao pé da
+    letra, como um acontecimento novo a cada fala, e voltava a ele em toda resposta."""
     sys.path.insert(0, casa.memoria()); import aprende
     P = {aprende._chave(a['assunto']): a for a in aprende.fichas() if a.get('de') == VIVEU and _e_pessoa(a)}; a_ = _APONTADA.get(frase) or {}; meu = SO_PARA % (robo or casa.STELLA)
     def texto(f, titulo):
         L = list((f or {}).get('contou') or []); T, M = [x for x in L if not x.startswith(SO_PARA.split('%')[0])], [x[len(meu):] for x in L if x.startswith(meu)]   # as de todos · as pedidas a este robô (as pedidas a outro não vão)
-        return '\n'.join([titulo] * bool(T or M) + ['- ' + x for x in T] + (['E O QUE ELE PEDIU SÓ A MIM (vale mais do que as linhas de cima):'] + ['- ' + x for x in M] if M else []))
+        return '\n'.join([titulo] * bool(T or M) + ['- ' + x for x in T] + (['Pediu só a mim:'] + ['- ' + x for x in M] if M else []))
     N = dict.fromkeys(x for x in (a_.get('nome') if a_.get('pessoa') in (DE_OUTRA, DE_VARIAS) else '', a_.get('cita')) if x)
-    return [t for t in [texto(P.get(aprende._chave(SENHOR)), 'O QUE O SENHOR CONTOU DE SI, E VALE SEMPRE:')] + [texto(P.get(aprende._chave(n)), 'O QUE O SENHOR CONTOU DE "%s", E VALE SEMPRE:' % n) for n in N] if t]
+    return '\n\n'.join(t for t in [texto(P.get(aprende._chave(SENHOR)), 'COM QUEM EU FALO:')] + [texto(P.get(aprende._chave(n)), 'O QUE ELE CONTOU DE "%s":' % n) for n in N] if t)
 
 
 def guarda_momento(frase, resposta, robo=None):
