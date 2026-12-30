@@ -396,6 +396,14 @@ def vale(nome, linhas, porta):
     return usa(porta, prazo=600)(livro, 'A FICHA "%s":\n%s' % (nome, '\n'.join('%d. %s' % x for x in enumerate(linhas, 1))), forma, 300)[0]
 
 
+def de_quem(frase, conhecidas=(), porta=PORTA):
+    """DE QUEM É O FATO que a fala conta, se DURA e PARA QUEM VALE (dono 30/12: a ficha da pessoa; o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1) → {'fato', 'de_quem', 'quem', 'dura', 'vale_para': todos | o robô chamado pelo nome,
+    'cita': a pessoa conhecida de que a fala fala}. conhecidas = as outras pessoas e os conjuntos de que ele já contou (bibliotecaria.conhecidas). Uma leitura curta, só dela, ao lado da leitura da fala. A aula: 'de-quem-e'."""
+    livro, forma = aula('de-quem-e'); R = (casa.STELLA, *casa.ROBOS); K = [str(k) for k in conhecidas]
+    forma = dict(forma, properties=dict(forma['properties'], vale_para={'type': 'string', 'enum': [casa.TODOS, *R]}, cita={'type': 'string', 'enum': [*K, 'ninguém']}))
+    return usa(porta, prazo=120)(livro, 'OS ROBÔS:\n%s\n%sO senhor disse: "%s"' % ('\n'.join('- ' + r for r in R), 'AS PESSOAS E OS CONJUNTOS DE QUE ELE JÁ FALOU:\n%s\n' % '\n'.join('- ' + k for k in K) if K else '', ' '.join(str(frase or '').split())[:600]), forma, 240)[0]
+
+
 def sabe(tem, pensou, porta=PORTA):
     """SABER OU IMAGINAR, LIDO E NÃO JULGADO POR ELA (dono 29/12 05:03–05:20: "o intelecto dela interpreta certo; é na hora de fazer que ela erra" · "prefiro uma leitura a mais, com uma resposta bem feita"): o fato daqui que ela deu
     como sabido ao pensar está escrito no que ela tem (quem ela é, o que ele disse, o que lembrou, aprendeu ou uma ferramenta trouxe)? → o fato que NÃO está, ou ''. 29/12: perguntada do Semp, pensou "eu sei que ele cuida da segurança",
