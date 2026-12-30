@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-143752-242",
+ "papel": "ARGUS",
+ "tarefa": "CONTINUAR o esboço 'os robôs conversam na tela' no MESMO ramo pc/argus/argus-1230-102559-917 (o seu commit 0e07035af). Corrija NO ESBOÇO (ESBOCO.md + mudanca.patch + retratos), sem implementar nem publicar, tudo o que a sua própria conferência achou: (1) colega sem resposta: um texto no lugar dos pontinhos, nunca pontinhos para sempre; (2) a troca guardada POR PEDIDO (nada de delete b.colegas apagar a de outro); (3) o campo ao vivo dizer QUEM pergunta; (4) 'com' igual a quem pergunta é recusado; (5) regra 12c do CLAUDE.md: balaoCol NÃO pode repetir o balão que já existe — use o balão que já existe (uma função só, um bloco de CSS só); (6) a dobra: use a dobra PADRÃO do app (regra 13, mesma função = mesmo botão), sem um '⌄' próprio; (7) a prova-trava no Argus (12e); (8) os casos 4 (três colegas) e 6 (correção) com Hoje × Proposta (regra 11). Depois git apply --check contra o Teste de agora (ramo app/atualiza-ao-vivo), commit no mesmo ramo e push sem forçar. Use os olhos (o dono quer ver nas câmeras). Responda curto: o que mudou, se aplica limpo, o commit, e a lista do que falta FORA do app (a ponte mandar 'colegas', a regra da nuvem de teste, a ferramenta de perguntar ao colega) com o arquivo e a função de cada um — só a lista, sem fazer. PROIBIDO: main, publicar no Teste, reiniciar a ponte, mexer em work/stella, usar o Intelecto ou rodar provas da escola.",
+ "commit": "848e94465e92e8c7ee812732f1e07c6fcca78a62",
+ "quem": "ARGUS",
+ "em": "2026-12-30 14:37:52",
+ "modelo": "sonnet"
+}
