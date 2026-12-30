@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo: o fio entre os robôs (quem ele chamou responde; o dono do ofício é consultado)",
- "arquivos": [
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798614788.9051538,
+   "r": "tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito"
+  },
   {
    "t": 1798612749.3782463,
    "r": "o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar"
@@ -40,10 +42,6 @@
   {
    "t": 1798603709.5478024,
    "r": "livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando"
-  },
-  {
-   "t": 1798600994.4490488,
-   "r": "livro curto 'Conversar' no ar (81aa7c4a7), experiência do dono; fumaça: estrutura ok, opinião e boa-noite ainda falham; a Elia fica para depois de estudar a trava do versículo"
   }
  ],
  "bateria": {
