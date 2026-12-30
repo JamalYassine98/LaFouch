@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Fila 152: app — tirar o desenho e o videogame | — |
 
 ## Fila
 
