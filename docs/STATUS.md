@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza da escola: eliminar aos poucos, analisando cada peça (só o útil fica) | work/stella/escola |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 06:54 — CLAUDINHO: limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos
 - 30/12 05:30 — CLAUDINHO: parte 2a LIGADA (ed9a1e866, ceb576a4c): a leitura curta diz com quem ele fala; a grande deixou de dizer; o pedido de tratamento e de quem ele chamou; medido 30/30 e 32/32; falta o dono testar na mesa
 - 30/12 05:22 — CLAUDINHO: parte 2a medida: a leitura curta 'com quem ele fala' acerta 30 de 30 inventadas e as 244 de verdade pelas regras do dono (0,3 s); ainda NAO ligada; a lista nao corta mais o numero
 - 30/12 04:55 — CLAUDINHO: parte 2a escrita e NAO enviada (o dono conversava com a Stella): o livro e a leitura curta 'com quem ele fala' + a medida; falta enviar, medir no PC e so entao ligar
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 04:21 — CLAUDINHO: a raiz desenhada no circuito (quadro da mesa): quem eu sou, com quem falo, quem sao os outros; nada de codigo mexido; espera o dono ver
 - 30/12 04:13 — CLAUDINHO: tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito
 - 30/12 03:39 — CLAUDINHO: o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar
-- 30/12 03:24 — CLAUDINHO: a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao
