@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | robos conversam, parte 2a: LIGAR a leitura curta 'com quem ele fala' (sai o para da leitura grande e o remendo COM_QUEM) | work/stella/cerebro/intelecto/maior.py, work/stella/memoria/aprende.py, work/stella/memoria/bibliotecaria.py, work/stella/escola/intelecto/base/situacao |
 
 ## Fila
 
