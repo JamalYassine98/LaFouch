@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 2: as 30 matérias sem uso vão para os obsoletos | — |
 
 ## Fila
 
