@@ -883,3 +883,6 @@
 
 ## as câmeras não mostram os olhos
 - [aprovada] decisão (2026-12-26 13:26 · dono) “Eu sei que é. Mas não custa nada você me falar o que  esta trabalhando, já que eu não consigo ver as câmeras por que esta BUGADO”
+
+## Volta da memoria da Stella as 9:37
+- [implementada] decisão (2026-12-30 12:13 · dono) “restaurar TUDO, até as 9:37, e isso inclui eliminar até esse ponto as memórias da Stella; rollback completo até as 9:37”
