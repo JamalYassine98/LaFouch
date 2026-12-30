@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo (só leitura): o que já existe da escola que se melhora sozinha (Fila 153) | — |
 
 ## Fila
 
@@ -86,7 +87,7 @@
 - **149-elia-livros** — feito (v799)
 - **15-camera-do-estudio-so-ela-pegar-antes-dos** — ✅ COMPLETO — parte 1 v568 · parte 2 v569 · parte 3 v570 (19/11) · APP · pedido 19/11 19:25
 - **15-previas-de-link** — descartado — analisar o porquê
-- **150-robos-conversam** — IMPLEMENTAR — parte 2a LIGADA 30/12 05:27 (ed9a1e866): 'com quem ele fala' é uma leitura só disso — falta o dono testar na mesa — depois 2b: perguntar ao colega
+- **150-robos-conversam** — IMPLEMENTAR — parte 2a LIGADA 30/12 05:27 (ed9a1e866): 'com quem ele fala' é uma leitura só disso — falta o dono testar na mesa — depois 2b: perguntar ao colega · CUIDADOS (dono 30/12 16:35 "Exatamente o que eu imaginei"): diante de CLIENTE a Stella não assume no lugar da atendente (só aviso); as atendentes têm lista de ferramentas própria e menor — o limite mora nas ferramentas, não só no livro
 - **151-limpeza-da-stella** — esboço pronto — esperando o dono
 - **152-desenhos-e-videogame-saem** — esperando a vez
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
