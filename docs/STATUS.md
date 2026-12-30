@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza: os 19 pedidos da TRACO ao PC (dono 07:20: 'é lixo, proponho remover') | docs/status/pc |
 
 ## Fila
 

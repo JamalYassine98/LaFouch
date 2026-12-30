@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza: os 19 pedidos da TRACO ao PC (dono 07:20: 'é lixo, proponho remover')",
+ "arquivos": [
+  "docs/status/pc"
+ ],
  "ultimas": [
   {
    "t": 1798625399.4318912,
