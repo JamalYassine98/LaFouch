@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | robos conversam, parte 1: conferir no PC se o Titan e o Semp pensam pelo caminho de todos | work/esbocos/o-que-fazer |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
 - 30/12 04:28 — CLAUDINHO: esboco da tela (a mao): a conversa entre dois robos aparece no chat e dobra numa linha; esperando o dono
 - 30/12 04:21 — CLAUDINHO: a raiz desenhada no circuito (quadro da mesa): quem eu sou, com quem falo, quem sao os outros; nada de codigo mexido; espera o dono ver
 - 30/12 04:13 — CLAUDINHO: tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
 - 30/12 02:08 — CLAUDINHO: partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16
 - 30/12 01:51 — CLAUDINHO: circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir
-- 30/12 01:27 — CLAUDINHO: lido como o Intelecto dá nome às fichas e como elas voltam: uma ficha por fala, nome pela conversa do momento; nada mudado
