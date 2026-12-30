@@ -1,2 +1,2 @@
-PLANO DO DONO 30/12 07:25 — em andamento (LoRA e pedidos extintos já saíram)
+esboço pronto — esperando o dono
 A limpeza, nas palavras dele: eliminar o intelecto antigo (a Elia ainda o usa: 'SEMPRE me ignora… subiu imediatamente para o claude para a MESMA pergunta dos outros') · eliminar todos os livros inúteis da escola · limpar o caderno dela (era para ser os livros dela) · reformular a escola para realmente funcionar · atualizar o circuito da Stella e a escola no circuito. Critério: 'a LIMPEZA é para ter somente coisas úteis'; método: 'eliminar e analisar, aos poucos'. Depois: a lição das pessoas (eu/o senhor/ele) pela escola e os robôs conversam (150, parte 2b).
