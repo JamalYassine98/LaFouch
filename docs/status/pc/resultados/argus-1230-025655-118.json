@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-025655-118": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Desta vez o teste de quem fala acertou 25 de 26 em quem é o dono da fala. Ele errou em \"Lá em casa ninguém toma refrigerante\": disse que foi o senhor quem falou, quando a frase é de um grupo de pessoas da casa. Nas outras partes (se a informação dura, para quem vale e quem foi citado) acertou tudo. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_de_quem.py .` uma vez, em primeiro plano, código 0. Saída final: \"de quem é: 25 de 26 · dura: 26 · para quem vale: 26 · quem cita: 26\". Erro: \"Lá em casa ninguém toma refrigerante\" (de quem: quem fala; o certo: um conjunto de pessoas). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 02:57:43",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
