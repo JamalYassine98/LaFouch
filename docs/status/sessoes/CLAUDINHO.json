@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza 1: a Elia passa para o caminho de todos (a vontade), com as ferramentas da Bíblia, a trava e a aula",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/cerebro/livre.py"
+ ],
  "ultimas": [
   {
    "t": 1798626591.146721,

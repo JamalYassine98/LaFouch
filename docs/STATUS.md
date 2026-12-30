@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 1: a Elia passa para o caminho de todos (a vontade), com as ferramentas da Bíblia, a trava e a aula | work/stella/central/vigia.py, work/stella/cerebro/livre.py |
 
 ## Fila
 
