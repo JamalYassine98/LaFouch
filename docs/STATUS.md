@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | parte 4a: a ficha do senhor (de quem é o fato → a ficha da pessoa → sempre à mesa) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
 - 30/12 02:08 — CLAUDINHO: partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16
 - 30/12 01:51 — CLAUDINHO: circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir
 - 30/12 01:27 — CLAUDINHO: lido como o Intelecto dá nome às fichas e como elas voltam: uma ficha por fala, nome pela conversa do momento; nada mudado
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 00:11 — CLAUDINHO: livro curto 'Entregar em linhas' no ar (4148750cc) por decisão do dono, visto no celular dele; próximo: livro 'Conversar' (parágrafo: resposta · apoio · fecho) pelos manuais
 - 29/12 23:42 — CLAUDINHO: a entrega em linhas plana, pelos manuais (70d588996): recheio resolvido (17/17 listas inteiras); prova 8/10, não instalado (forma do café da manhã, e a prova para antes da pesquisa)
 - 29/12 23:11 — CLAUDINHO: o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado
-- 29/12 22:37 — CLAUDINHO: livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)

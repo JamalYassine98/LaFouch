@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "parte 4a: a ficha do senhor (de quem é o fato → a ficha da pessoa → sempre à mesa)",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798608474.010447,
+   "r": "parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa"
+  },
   {
    "t": 1798607319.0480256,
    "r": "partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16"
@@ -41,10 +42,6 @@
   {
    "t": 1798596698.5848253,
    "r": "o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado"
-  },
-  {
-   "t": 1798594675.1831346,
-   "r": "livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)"
   }
  ],
  "bateria": {
