@@ -292,7 +292,7 @@
       if (!id) return chatOuveRobo(ele, eu, meu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu, meu);
     });
-    return meu;   // o pedido desta fala
+    return meu;   // o pedido desta fala: quem espera a resposta fora do chat (o jogo: stella-jogo.js) a reconhece por ele
   }
   // A ESPERA DE UM PEDIDO AO PC — UMA SÓ, POR LÓGICA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12:
   // "todas as 3 têm um defeito grave… é por tempo e não por lógica"): a conversa com um robô (chatOuveRobo) e o Aprovar aula
@@ -404,7 +404,7 @@
       [ele].concat(tb).forEach(function (b) { sai(b); }); tb = [];
       saveSoon(); chatDesenha();
     };
-    var fim = function (texto) { chegou({ de: para || 'sistema', texto: texto, erro: 1 }); fecha(true); };   // o que não deu: o aviso é de quem ia responder; sem ninguém dito, do sistema (a pílula)
+    var fim = function (texto) { jgOuviu(id, null); chegou({ de: para || 'sistema', texto: texto, erro: 1 }); fecha(true); };   // o que não deu: o aviso é de quem ia responder; sem ninguém dito, do sistema (a pílula)
     // AS FALAS EM SEQUÊNCIA (a conversa de mesa, aprovada 20/12: "3 balões chegando em sequência"; dono 21/12 07:34 "Concordo"): r = a
     // resposta COMO ESTÁ — o campo `ja` do pedido enquanto os outros da mesa ainda montam a fala deles, e `resposta` no fim, no mesmo formato:
     // `de`/`texto` = quem respondeu; `mais` = quem mais respondeu, na ordem. Cada fala aparece UMA vez, quando chega (eu.ja = de quem já veio)
@@ -418,7 +418,7 @@
       if (!visto) passa(r.de);   // o PC não chegou a dizer quem responde: o balão que esperava é dele
       var novas = [];
       F.slice((eu.ja || []).length).forEach(function (x) {
-        var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]); novas.push(res);
+        var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]); jgOuviu(id, res); novas.push(res);
         if (eu.ja.length === 1 && res.falas) bfNova(res);   // a voz: sozinha só toca a de quem respondeu primeiro; a dos outros fica no alto-falante do balão
       });
       saveSoon(); chatDesenha();
@@ -441,7 +441,7 @@
         // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
         // (o balão é de quem pensa: ele continua, com o pedido da última; só sai se não espera mais nada)
         // A FALA ERA SÓ PARA O CLAUDINHO (r.mesa, 21/12): o PC a passou a ele na mesa — o balão sai; ele responde da sala (TV_MSG)
-        if (r.junto || r.mesa) { delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
+        if (r.junto || r.mesa) { jgOuviu(id, null); delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
         entrega(r); fecha();
         return;
       }
@@ -2444,7 +2444,6 @@
   var ST_ONDA = Array.from({ length: 27 }, function (_, k) { return '<i style="--a:' + (.25 + .7 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45))).toFixed(2) + ';animation-delay:-' + (k * 37 % 115 / 100).toFixed(2) + 's"></i>'; }).join('');   // o som que ela escuta, no painel
   var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
-  try { localStorage.removeItem('lf_jgMelodia'); } catch (e) {}   // a partida do jogo que saiu (dono 30/12): o aparelho não a guarda mais
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= cdDaResposta(u)[0]); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
   function stCena(st) {
@@ -2452,7 +2451,7 @@
     if (!st.pc) return 'dormindo';
     if (f) return r && stSaiu(st.estudo) && st.estudo.q.c ? r : c;
     var p = cdHoje(st);   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta; acabou a prova e ainda não quis nada = as estrelas
-    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', anotar: 'anotando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
+    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', anotar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
   }
   function stPainel(st, cena) {
     var e = st.estudo, u = e && e.q;
@@ -2475,7 +2474,7 @@
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(cdMesa());
     } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(cdMesa());
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', anotar: 'Anotando a resposta do senhor', descansar: 'Descansando', escrever: 'Escrevendo no diário', falar: 'Falando com o senhor', prova: 'Terminou a prova' }[p.faz] || 'Tempo livre' : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', anotar: 'Anotando a resposta do senhor', descansar: 'Descansando', desenhar: 'Desenhando', escrever: 'Escrevendo no diário', falar: 'Falando com o senhor', prova: 'Terminou a prova' }[p.faz] || 'Tempo livre' : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -2509,11 +2508,12 @@
     renderStBib(); renderStCad();   // a Biblioteca diz o que ela estuda; a tela do caderno mostra ela escrevendo
     var z = document.querySelector('#v-central .stTela');
     if (!z || S.view !== 'central') return;
-    var st = stS(), cena = st.pc === null ? '' : stCena(st);
+    var st = stS(), jg = jgLigado(), cena = st.pc === null ? '' : jg ? jgCena() : stCena(st);   // jg = o jogo na televisão dela (stella-jogo.js)
     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
-    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
+    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span><button type="button" class="jgToque" data-act="jgTela" aria-label="A televisão da Stella: jogar com ela"></button></span></span><div class="stJg"></div><div class="stInfo"></div>';
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
-    stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
+    z.querySelector('.stCam').className = 'stCam' + (jg ? ' jg' : '') + (jgPerto() ? ' jgPerto' : '');
+    stPoe(z.querySelector('.stVidro'), jg ? jgTv() : stPainel(st, cena)); stPoe(z.querySelector('.stJg'), jg ? '' : jgEntra()); stPoe(z.querySelector('.stInfo'), jg ? jgFolha(st) : stInfo(st, cena)); jgAnda();
   }
   // CADA PÁGINA INTEIRA (dono 24/12 20:36: "ate chegar o ponto se ela acertou ou não e dali passar a próxima pagina"): a pergunta à vista, a caneta escreve a
   // resposta, o acertou ou errou aparece e FICA à vista — só então vira. Ela responde em meio segundo e a página leva uns três: ao virar, a caneta vai
@@ -2665,7 +2665,8 @@
   // marcada pelo que ela é, {x: a parte, k: a página dentro dela} ou {e: a prova, k: a pergunta}, nunca pelo número: o caderno cresce e a página fica (dono 24/12 12:03) · .ix = a página guardada em que a caneta está (chegou página nova com a Central aberta: ela a escreve à vista)
   // .notas = [{n, v, d, aulas: [[nome, nota, dia]]}] (v null = ainda sem prova) · .material = {aulas: [{id, t, m: a matéria, estado: 'ler' | 'folha', de: 'stella' |
   // 'professor', n: as perguntas da prova}], frases: {cliente, dono}} · o texto de uma aula é uma página: pags['aula-' + id] = [{diz, regras: [{c: capítulo, x} | {t: a regra, x: o que diz}], prova}] · .aula = a que está aberta — tudo contado por work/stella/escola/aula_ao_vivo.conta_tela.
-  var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', pedir: 'Fez um pedido ao senhor', riscar: 'Riscou um pedido', anotar: 'Anotou a resposta do senhor', descansar: 'Descansou', escrever: 'Escreveu no diário', falar: 'Falou com o senhor' };
+  var ST_QUIS = { rever: 'Reviu um erro da prova', estudar: 'Estudou uma aula', reler: 'Releu a conversa', perguntar: 'Deixou uma pergunta', pedir: 'Fez um pedido ao senhor', riscar: 'Riscou um pedido', anotar: 'Anotou a resposta do senhor', descansar: 'Descansou', desenhar: 'Desenhou', escrever: 'Escreveu no diário', falar: 'Falou com o senhor' };
+  var CD_COR = { vermelho: '#cf4a3c', laranja: '#e08a3c', amarelo: '#eebf3f', verde: '#5da05a', azul: '#4d83bd', roxo: '#8a63b0', rosa: '#e08aa8', marrom: '#8d5b36', cinza: '#97938a', preto: '#3a3835' };   // os lápis de cor dela
   // UMA PÁGINA POR VEZ, SEMPRE INTEIRA (dono 22/12 00:32: "por que o caderno parece cortado? … parece cobrindo até o chat?"): o caderno acaba
   // acima da conversa; o texto comprido diminui a letra da página (cdCabe). O que ela ainda não escreveu já ocupa o seu lugar, escondido: a
   // página não se mexe enquanto a caneta anda. n = quantas letras ela já escreveu (sem n = a página pronta).
@@ -2697,10 +2698,37 @@
     if (n === undefined) n = Infinity;
     var a = (d.lapis || '').length, r = a + (d.marca ? CD_TRACO : 0), b = r + (d.tinta || '').length, fim = n >= b, feito = function (de) { return Math.max(0, Math.min(1, (n - de) / CD_TRACO)); }, M = {};
     if (d.marca) M[d.marca] = [feito(a), d.mau && fim ? 'x' : '']; if (d.certa) M[d.certa] = [feito(b), 'ok'];
-    return '<div class="cdPg' + (d.livro ? ' cdLv' : '') + '"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.livro ? String(d.livro).split('\n').map(function (l) { return '<p class="cdLi">' + esc(l) + '</p>'; }).join('') : d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
-      (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
+    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
+      (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
   }
-  var CD_TRACO = 14;   // quanto a mão anda para fazer o círculo de uma resposta
+  // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
+  // parte por parte, o vaivém do lápis de cor dentro do contorno. Nada é retocado. n = quanto a mão já andou (cdMao = o desenho inteiro)
+  var CD_TRACO = 14, CD_PINTA = 16;
+  function cdFecha(p) { return p.forma !== 'linha' && CD_COR[p.cor]; }
+  function cdMao(D) { var P = stLista(D.partes); return P.length * CD_TRACO + P.filter(cdFecha).length * CD_PINTA; }
+  function cdForma(p) {   // → o traço (d) e a caixa em volta
+    var X = String(p.pontos || '').split(' ').map(function (q) { return q.split(',').map(Number); }), xs = X.map(function (q) { return q[0]; }), ys = X.map(function (q) { return q[1]; });
+    if (p.forma === 'circulo') {
+      var c = X[0], r = Math.max(2, Math.hypot(X[1][0] - c[0], X[1][1] - c[1]));
+      return { d: 'M' + (c[0] - r) + ' ' + c[1] + 'a' + r + ' ' + r + ' 0 1 1 ' + 2 * r + ' 0a' + r + ' ' + r + ' 0 1 1 ' + -2 * r + ' 0Z', b: [c[0] - r, c[1] - r, c[0] + r, c[1] + r] };
+    }
+    var n = X.length, fecha = p.forma !== 'linha', curva = p.forma === 'redondo' || (!fecha && n > 2), em = function (k) { return fecha ? X[(k + n) % n] : X[Math.max(0, Math.min(n - 1, k))]; }, d = 'M' + X[0].join(' ');
+    for (var k = 0; k < (fecha ? n : n - 1); k++) {
+      var a = em(k - 1), b = em(k), e = em(k + 1), f = em(k + 2);
+      d += curva ? 'C' + [b[0] + (e[0] - a[0]) / 6, b[1] + (e[1] - a[1]) / 6, e[0] - (f[0] - b[0]) / 6, e[1] - (f[1] - b[1]) / 6, e[0], e[1]].map(function (v) { return Math.round(v * 10) / 10; }).join(' ') : 'L' + e.join(' ');
+    }
+    return { d: d + (fecha ? 'Z' : ''), b: [Math.min.apply(null, xs) - 8, Math.min.apply(null, ys) - 8, Math.max.apply(null, xs) + 8, Math.max.apply(null, ys) + 8] };
+  }
+  function cdDesenho(D, n) {
+    var P = stLista(D.partes), F = P.map(cdForma), i = 0, lapis = '', cor = '', anda = function (tam) { var k = Math.max(0, Math.min(1, (n - i) / tam)); i += tam; return k; };
+    F.forEach(function (f) { var k = anda(CD_TRACO); if (k > 0) lapis += '<path d="' + f.d + '" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - k) + '"/>'; });
+    P.forEach(function (p, j) {
+      if (!cdFecha(p)) return; var k = anda(CD_PINTA); if (k <= 0) return;
+      var b = F[j].b, z = 'M' + b[0] + ' ' + b[1], y = b[1], v = 0; while (y < b[3]) { y += 3.4; v = 1 - v; z += 'L' + (v ? b[2] : b[0]) + ' ' + Math.round(y * 10) / 10; }
+      cor += '<clipPath id="cdC' + j + '"><path d="' + F[j].d + '"/></clipPath><path clip-path="url(#cdC' + j + ')" d="' + z + '" pathLength="1" stroke="' + CD_COR[p.cor] + '" stroke-dasharray="1 1" stroke-dashoffset="' + (1 - k) + '"/>';
+    });
+    return '<svg class="cdDs" viewBox="0 0 300 168" role="img" aria-label="' + esc(D.nome || 'Desenho') + '"><g fill="none" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" opacity=".82">' + cor + '</g><g fill="none" stroke="#4d4a44" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">' + lapis + '</g></svg>';
+  }
   function cdLivro(d, n, i, total, vivo, cor) {   // a página i (de total) à vista; vivo = ela escreve noutra e o dono olha esta
     var b = function (v, t, ok) { return '<button type="button" data-act="cdVira" data-id="' + v + '" aria-label="' + t + '"' + (ok ? '' : ' disabled') + '>' + (v < 0 ? '‹' : '›') + '</button>'; };
     return '<div class="cdL" style="--capa:' + cor + '"><i class="cdCapa"></i><i class="cdLado"></i><i class="cdFl a"></i><i class="cdFl b"></i>' + cdFolha(d, n) +
@@ -2710,7 +2738,7 @@
   // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
   function cdDaProva(u, num, i, aula) { var m = cdMarca(u); return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: m.q, op: m.op, vaga: u.pronta === false && u.de && m.op.length, lapis: u.e, marca: m.r[0], tinta: m.r[1], fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certa: m.g[0], certo: m.g[1] }; }
   function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
-  function cdDoLivre(p, i, t) { return { n: i, livro: p.livro, topo: p.livro ? t : (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.tinta || p.porque }; }
+  function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
   // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
   function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
   function cdPag(st, x, k) { var L = (st.pags || {})[x.id]; if (!L || L.length < x.n) cdBusca(x.id); return L && L[k]; }   // a página k da parte x (undefined enquanto não chega)
@@ -2755,9 +2783,7 @@
   }
   function cdSolta() { Object.keys(CD_BUSCA).forEach(function (id) { vivoFecha(CD_BUSCA[id]); delete CD_BUSCA[id]; }); }   // saiu da Central
   function cdProvaAgora(st) { var e = st.estudo; return stFaz(st) && e && e.pags.length ? e : null; }
-  // O LIVRO QUE ELA LÊ (30/12, work/esbocos/biblioteca-so-o-util): as partes 'b-…' do caderno são o texto de um livro (o PC as conta antes do que ela escreveu). O caderno que só tem livro abre na 1ª página, e o índice dele vai na ordem de ler
-  function cdSoLivro(st) { var I = st.indice || []; return I.length > 0 && I.every(function (x) { return x.id.charAt(0) === 'b'; }); }
-  function cdAgora(st) { var T = cdTem(st), e = cdProvaAgora(st); return e ? T + e.ix : Math.min(st.ix === undefined ? (cdSoLivro(st) ? 0 : T - 1) : st.ix, T - 1); }   // onde a caneta dela está
+  function cdAgora(st) { var T = cdTem(st), e = cdProvaAgora(st); return e ? T + e.ix : Math.min(st.ix === undefined ? T - 1 : st.ix, T - 1); }   // onde a caneta dela está
   function cdHoje(st) { var a = cdAcha(st, cdAgora(st)); return cdProvaAgora(st) ? null : a && a.p || null; }   // a última página dela, no tempo livre: a cena e a frase da tela saem daqui
   function cdCaderno(st) {
     var v = st.ver, T = cdTem(st), e = cdProvaAgora(st), i = cdOnde(st), total = e ? T + e.ix + 1 : T, vivo = !!v && i !== cdAgora(st) && (!!e || !!v.e || st.mao !== undefined) || !!v && cdLonge(st), P = v ? v.e : e, cor = cdCor(st.nome), a, d;
@@ -2768,7 +2794,7 @@
     return cdLivro(d, v || !a.p ? undefined : st.mao, i, total, vivo, cor);
   }
   function cdDaResposta(u) { var m = cdMarca(u), a = (u.e || '').length + cdAnda(m.r); return [a, a + cdAnda(m.g)]; }   // quanto a mão anda até ela acabar a resposta, e até a página acabar (com a correção)
-  function cdAlvo(p) { return p.faz === 'prova' ? cdDaResposta(p)[1] : (p.lapis || p.quero || '').length + (p.tinta || p.porque || '').length; }
+  function cdAlvo(p) { return p.faz === 'prova' ? cdDaResposta(p)[1] : (p.lapis || p.quero || '').length + (p.desenho ? cdMao(p.desenho) : (p.tinta || p.porque || '').length); }
   // depois de cada desenho: a letra desce até a página caber, e a página que mudou VIRA (a de antes por cima da nova)
   function cdPronto(el, antes) {
     var L = el.querySelector('.cdL'); if (!L) return;
@@ -2814,7 +2840,7 @@
       }); });
     };
     ACT.cdIr = function () {   // O ÍNDICE: as partes do caderno, da mais nova para a mais velha (uma prova tem 64 páginas); tocar abre a 1ª página dela
-      var de = 0, L = (cdSt().indice || []).map(function (x) { var y = { x: x, i: de }; de += x.n; return y; }); if (!cdSoLivro(cdSt())) L.reverse();
+      var de = 0, L = (cdSt().indice || []).map(function (x) { var y = { x: x, i: de }; de += x.n; return y; }).reverse();
       lfJanela({ titulo: 'Ir para', cls: 'cdIrJn', monta: function (c, api) {
         api.corpo.innerHTML = '<section class="nvLista">' + L.map(function (y) { return '<button type="button" class="nvL" data-i="' + y.i + '"><span class="nvTx"><b>' + esc(y.x.t) + '</b><small>' + esc(y.x.d) + '</small></span></button>'; }).join('') + '</section>';
         [].forEach.call(api.corpo.querySelectorAll('.nvL'), function (b) { b.onclick = function () { api.fecha(true); cdMuda(+b.dataset.i); }; });
@@ -2853,7 +2879,7 @@
   function renderStBib() {
     var el = $('v-stbib'); if (!el || S.view !== 'stbib') return;
     var st = stS(), F = stMat().frases, nF = (F.cliente || 0) + (F.dono || 0), Q = cdEsperam().length, ela = st.pc ? cdOndeEla(st) : '', E = cdEstantes(), h;
-    h = cdTopo('Biblioteca', Q || nF ? stNum(Q, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' para estudar' : 'os livros que ela lê e o que é dela');
+    h = cdTopo('Biblioteca', Q || nF ? stNum(Q, 'aula', 'aulas') + ' e ' + stNum(nF, 'conversa', 'conversas') + ' para estudar' : 'os cadernos da Stella');
     if (!E.length) { cdPoe(el, h + lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A biblioteca aparece quando o PC contar.')); return; }
     h += bbEstudo(st, Q || nF) +
       (stLer().length ? '<section class="nvLista cdLug">' + stLer().map(function (x) { return stLinha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
@@ -2930,6 +2956,197 @@
         pedidoEspera(id, function (p) { if (p.est === 'feito') { fim(); lfToast('Aprovado: está na folha', 'ok'); } else if (p.est === 'falhou' || p.est === 'sumiu') fim('O PC não conseguiu guardar o material.'); });
       });
     };
+  });
+  // ===== O JOGO NA TELEVISÃO DELA: A MELODIA DAS ÁRVORES (dono 27/12 06:51: "bota no app ne" · 06:45: "mas precisa ser na televisão dela"; cooperativo, a escolha dela) =====
+  // Mora na Central (stella-agora.js: stDesenha pergunta jgLigado): o quarto é o mesmo, a floresta passa no vidro do painel e a folha do jogo fica no lugar do caderno.
+  // O dono é o viajante e escolhe o gesto; a Stella é o Lumina e escolhe a luz. A árvore só acorda se os dois acertarem. A vez dela vai pelo MESMO caminho do chat
+  // (chatRobo) e volta por ele (jgOuviu, chamada quando a fala chega: chat-unico.js): a conversa do jogo fica no chat. A partida fica neste aparelho (lf_jgMelodia).
+  var JG = null, JG_ARTE = null, JG_SOM = null, JG_VOLTA = 0, JG_FESTA = 0, JG_PULSA = [0, 0, 0, 0, 0], JG_VX = 40, JG_LX = 96, JG_LY = 282;
+  var JG_W = 720, JG_H = 420, JG_X = [88, 214, 352, 492, 628], JG_MEL = [0, 2, 4, 3, 1];
+  var JG_LUZ = { azul: ['Azul', '#7fd0ff', /\bazul|\bazuis/i], dourada: ['Dourada', '#ffd872', /dourad|amarel/i], rosa: ['Rosa', '#ff9fc6', /\brosa/i] };
+  var JG_FIZ = { 'Soprar': 'soprei', 'Abraçar': 'abracei', 'Cantar baixinho': 'cantei baixinho' };
+  var JG_GESTO = ['Soprar', 'Abraçar', 'Cantar baixinho'], JG_CASA = ['No galho mais alto', 'Na toca do tronco', 'Num ninho de folhas'];
+  // CADA UM MANDA NO SEU (dono 27/12 06:56: "ela pode controlar no jogo também?"): ele toca na árvore e o viajante anda; ela diz, e o Lumina voa, gira ou canta
+  var JG_QUE = 'O Lumina é seu, quem manda nele é você. Diga para onde ele voa (o galho mais alto, a toca do tronco ou as raízes) e que luz ele acende: azul (água), dourada (sol) ou rosa (carinho). Ele também sabe girar e cantar. Agora é você!';
+  var JG_VOO = { alto: ['até o galho mais alto', 4, 128, /\bgalho|\balto|\btopo|\bcopa/i], tronco: ['até a toca do tronco', 34, 282, /\btoca\b|\btronco/i], raiz: ['até as raízes', 40, 338, /\bra[ií]z|\bch[ãa]o\b/i], folhas: ['até as folhas', 44, 196, /./] };
+  var JG_GIRA = 0;
+  var JG_ARV = [
+    { n: 'A Árvore da Chuva', eu: 'As folhas dela estão todas grudadas umas nas outras.', g: 'Soprar', luz: 'azul', cor: '#7fd0ff', f: 392, st: 'está com muita sede e sonha com a chuva', mais: 'Ela pediu um golinho de água.', ok: 'As folhas se soltaram e choveu luz azul!' },
+    { n: 'A Árvore Velhinha', eu: 'O tronco treme bem de leve, como quem sente frio.', g: 'Abraçar', luz: 'dourada', cor: '#ffd872', f: 440, st: 'está com frio e sente falta de uma manhã quentinha', mais: 'Ela queria tanto que o sol nascesse.', ok: 'Ela parou de tremer e deu um bocejo dourado!' },
+    { n: 'A Árvore Vazia', livre: 1, cor: '#a6f0b8', f: 523.25 },
+    { n: 'A Árvore Tímida', eu: 'Qualquer barulho assusta, e ela se encolhe toda.', g: 'Cantar baixinho', luz: 'rosa', cor: '#ff9fc6', f: 587.33, st: 'está triste, porque faz tempo que ninguém vem visitar', mais: 'Ela só queria se sentir querida.', ok: 'Ela abriu um olhinho e floresceu inteira!' },
+    { n: 'A Árvore-Mãe', mae: 1, cor: '#e9d5ff', f: 659.25 }];
+  function jgZero() { return { i: 0, g: '', l: '', erro: 0, dica: '', ok: 0, bicho: '', casa: '', seq: [], frase: '', fim: 0, espera: '', disse: '', viu: '', vou: -1, voa: '' }; }   // vou = a árvore a que o dono levou o viajante · voa = para onde a Stella mandou o Lumina (JG_VOO)
+  function jgP() {   // a partida deste aparelho ({} = nenhuma começada)
+    if (!JG) { JG = { on: false, som: true, perto: true, p: null }; try { var x = JSON.parse(localStorage.getItem('lf_jgMelodia')); if (x && typeof x.i === 'number') JG.p = Object.assign(jgZero(), x); } catch (e) {} }
+    return JG.p;
+  }
+  function jgGuarda() { try { if (JG.p) localStorage.setItem('lf_jgMelodia', JSON.stringify(JG.p)); else localStorage.removeItem('lf_jgMelodia'); } catch (e) {} }
+  function jgLigado() { jgP(); return JG.on; }
+  function jgCena() { return JG_VOLTA ? 'entendeu' : 'olhando'; }   // acordou uma árvore: ela vira o rosto e sorri
+  function jgPerto() { return JG.on && JG.perto && !JG_VOLTA; }
+  function jgEntra() { var p = jgP(); return '<button type="button" class="mini jgEntra" data-act="jgAbre">' + (p && !p.fim ? 'Continuar o jogo com a Stella' : 'Jogar com a Stella') + '</button>'; }
+  function jgTv() { return '<canvas class="jgTv" width="' + JG_W + '" height="' + JG_H + '" role="img" aria-label="A floresta na televisão da Stella"></canvas>'; }
+  // ---- o que vai à Stella, e o que volta ----
+  function jgFala() {
+    var p = jgP(), a = JG_ARV[p.i], tv = p.viu ? 'Olhe a televisão: ' + p.viu + ' ' : '';   // ela não enxerga a imagem: o jogo conta o que acabou de passar na tela
+    if (p.fim) return 'Conseguimos! As cinco árvores acordaram, e a sua frase apareceu na televisão do seu quarto. Você foi um Lumina maravilhoso! Do que você mais gostou no nosso jogo?';
+    if (a.livre) return tv + 'Chegamos na Árvore Vazia. Ninguém mora nela, e por isso ela não canta. Esta não tem resposta certa, é do jeito que você quiser: que bichinho vai morar nela, e como ele se chama? E o Lumina, para onde você manda ele voar? Agora é você!';
+    if (a.mae) return tv + 'Todas as árvores acordaram, e eu toquei a melodia para a Árvore-Mãe. Ela começou a cantar! Agora só você pode dizer: o que a música das árvores fala para nós dois? Diga em uma frase, do seu jeito.';
+    if (p.erro) return tv + 'Quase! ' + a.mais + ' ' + JG_QUE;
+    return (p.i ? tv + 'Agora a próxima: ' : 'Vamos jogar juntos, no modo cooperativo! O jogo está na televisão do seu quarto. Você é o Lumina, e eu sou o viajante. As árvores da Floresta Cintilante dormiram e perderam a melodia. A primeira é ') + a.n + '. Ela ' + a.st + '. ' + JG_QUE;
+  }
+  function jgManda() {
+    var p = jgP(); if (p.espera) return;
+    if (!S.nuvem || !S.nuvem.rt) return lfToast('Entre na nuvem em Ajustes para jogar com ela', 'erro');
+    p.disse = ''; p.l = ''; p.espera = chatRobo('stella', jgFala()) || ''; jgGuarda(); stDesenha();
+  }
+  function jgOuviu(id, res) {   // a fala deste pedido chegou ao chat (res = null: não veio)
+    var p = jgP(); if (!p || !p.espera || p.espera !== id) return;
+    p.espera = ''; var a = JG_ARV[p.i], t = res && !res.erro ? String(res.texto || '') : '';
+    if (!t) { if (JG.on) lfToast('Ela não respondeu agora. Mande de novo.', 'erro'); }
+    else if (!p.fim) {
+      p.disse = t;
+      if (a.mae) p.frase = jgFrase(t);
+      else if (a.livre) p.bicho = jgNome(t);
+      else { var L = Object.keys(JG_LUZ).filter(function (k) { return JG_LUZ[k][2].test(t); }); p.l = L.length === 1 ? L[0] : ''; }   // disse uma luz só: é a dela · disse mais de uma, ou nenhuma: o dono, que leu, marca
+      p.voa = Object.keys(JG_VOO).filter(function (k) { return JG_VOO[k][3].test(t); })[0] || 'folhas';
+      if (JG.on) { jgNota(523.25, 0, .1); if (/\bgir|\brodopi|\bdan[çc]/i.test(t)) JG_GIRA = 1; if (/\bcant/i.test(t)) [659.25, 783.99, 880].forEach(function (f, j) { jgNota(f, .3 + j * .22, .12); }); }
+    }
+    jgGuarda(); stDesenha();
+  }
+  function jgNome(t) { var m = t.match(/(?:chama(?:r|rá|do|da)?(?:-se)?|nome(?: d[eo]l[ea])?(?: é| será| seria)?|batiz\S+(?: de)?)\s*(?:de |é |será |o |a )?["“']?([A-ZÀ-Ú][\wÀ-ú]+(?: [A-ZÀ-Ú][\wÀ-ú]+)?)/); return m ? m[1] : ''; }
+  function jgFrase(t) { t = t.replace(/^\s*Senhor,?\s*/i, '').trim(); var F = t.match(/[^.!?]+[.!?]*/g) || [t], r = ''; F.forEach(function (x) { if ((r + x).length <= 130) r += x; }); r = (r || t.slice(0, 127) + '…').trim(); return r.charAt(0).toUpperCase() + r.slice(1); }
+  // ---- o som: uma corda de harpa ----
+  function jgNota(f, q, v) {
+    if (!JG.som) return;
+    try {
+      var A = JG_SOM = JG_SOM || new (window.AudioContext || window.webkitAudioContext)(), t; A.resume(); t = A.currentTime + (q || 0);
+      [[1, 1], [2, .35], [3, .12]].forEach(function (h) { var o = A.createOscillator(), g = A.createGain(); o.frequency.value = f * h[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime((v || .2) * h[1], t + .012); g.gain.exponentialRampToValueAtTime(.0008, t + 1.7 / h[0]); o.connect(g).connect(A.destination); o.start(t); o.stop(t + 1.8); });
+    } catch (e) {}
+  }
+  function jgCancao() { JG_MEL.concat(jgP().fim ? [0, 2, 4, 4] : []).forEach(function (k, j) { jgNota(JG_ARV[k].f, j * .42); setTimeout(function () { JG_PULSA[k] = 1; }, j * 420); }); }
+  // ---- a floresta, desenhada uma vez ----
+  function jgArte() {
+    if (JG_ARTE) return JG_ARTE;
+    var rnd = function (s) { return function () { return ((s = Math.imul(s ^ s >>> 15, 2246822519) ^ Math.imul(s ^ s >>> 13, 3266489917)) >>> 0) / 4294967296; }; };
+    var novo = function (w, h) { var k = document.createElement('canvas'); k.width = w; k.height = h; return k; };
+    var arvore = function (i, viva) {
+      var k = novo(280, 300), d = k.getContext('2d'), R = rnd(i * 977 + 31), F = [], mae = i === 4; d.lineCap = 'round';
+      var ramo = function (x, y, a, l, w, n) {
+        var x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; d.lineWidth = w; d.strokeStyle = viva ? '#6d5a63' : '#26384a'; d.beginPath(); d.moveTo(x, y); d.quadraticCurveTo((x + x2) / 2 + (R() - .5) * l * .3, (y + y2) / 2, x2, y2); d.stroke();
+        d.lineWidth = w * .3; d.strokeStyle = viva ? '#b79c93' : '#35506a'; d.beginPath(); d.moveTo(x - w * .22, y); d.quadraticCurveTo((x + x2) / 2 - w * .2, (y + y2) / 2, x2 - w * .1, y2); d.stroke();
+        if (n <= 2) F.push([x2, y2]);
+        for (var j = 0; n && j < (n > 3 ? 3 : 2); j++) ramo(x2, y2, a + (j - (n > 3 ? 1 : .5)) * (.62 + R() * .28) + (R() - .5) * .2, l * (.7 + R() * .12), w * .64, n - 1);
+      };
+      ramo(140, 292, -1.57 + (R() - .5) * .12, mae ? 74 : 64, mae ? 24 : 18, 4);
+      F.forEach(function (o) { for (var j = 0; j < (viva ? 3 : 1); j++) { var r = viva ? 5 + R() * 7 : 4 + R() * 4, x = o[0] + (R() - .5) * 20, y = o[1] + (R() - .5) * 18; d.globalAlpha = viva ? .82 : .5; d.fillStyle = viva ? JG_ARV[i].cor : '#2b4358'; d.beginPath(); d.ellipse(x, y, r, r * .7, R() * 3, 0, 7); d.fill(); if (viva) { d.globalAlpha = .75; d.fillStyle = '#fffbe9'; d.beginPath(); d.arc(x - r * .25, y - r * .25, r * .24, 0, 7); d.fill(); } } });
+      return k;
+    };
+    var halo = function (cor) { var k = novo(256, 256), d = k.getContext('2d'), g = d.createRadialGradient(128, 128, 4, 128, 128, 128); g.addColorStop(0, cor + 'cc'); g.addColorStop(.35, cor + '44'); g.addColorStop(1, cor + '00'); d.fillStyle = g; d.fillRect(0, 0, 256, 256); return k; };
+    var luz = halo('#fff3b8'), fundo = novo(JG_W, JG_H), d = fundo.getContext('2d'), R = rnd(7), g = d.createLinearGradient(0, 0, 0, JG_H), i, x, y;
+    g.addColorStop(0, '#0c1f3d'); g.addColorStop(.62, '#1f5566'); g.addColorStop(1, '#123540'); d.fillStyle = g; d.fillRect(0, 0, JG_W, JG_H);
+    for (i = 0; i < 90; i++) { d.globalAlpha = .3 + R() * .7; d.fillStyle = '#eaf6ff'; d.fillRect(R() * JG_W, R() * 210, 1.4 + R() * 1.4, 1.4 + R() * 1.4); }
+    d.globalAlpha = 1; d.drawImage(luz, 500, -50, 260, 260); d.fillStyle = '#fdf3cf'; d.beginPath(); d.arc(630, 72, 30, 0, 7); d.fill(); d.fillStyle = '#efdfae'; [[622, 64, 6], [640, 80, 8], [634, 58, 4]].forEach(function (o) { d.beginPath(); d.arc(o[0], o[1], o[2], 0, 7); d.fill(); });
+    [['#20506a', 250, 40], ['#19425a', 282, 34]].forEach(function (o) { d.fillStyle = o[0]; d.beginPath(); d.moveTo(0, JG_H); d.lineTo(0, o[1]); for (x = 0; x <= JG_W; x += 12) d.lineTo(x, o[1] - Math.abs(Math.sin(x * .021 + o[1])) * o[2] - R() * 13); d.lineTo(JG_W, JG_H); d.fill(); });
+    d.fillStyle = '#123c44'; d.beginPath(); d.moveTo(0, JG_H); d.lineTo(0, 338); d.bezierCurveTo(180, 308, 360, 352, JG_W, 320); d.lineTo(JG_W, JG_H); d.fill();
+    g = d.createLinearGradient(0, 350, 0, JG_H); g.addColorStop(0, '#9fe6ff'); g.addColorStop(1, '#3b93b8'); d.fillStyle = g; d.beginPath(); d.moveTo(414, 340); d.bezierCurveTo(376, 358, 470, 376, 372, JG_H); d.lineTo(520, JG_H); d.bezierCurveTo(534, 378, 410, 360, 428, 340); d.fill();
+    for (i = 0; i < 70; i++) { x = R() * JG_W; y = 350 + R() * 66; d.strokeStyle = i % 3 ? '#1d5a58' : '#2b7566'; d.lineWidth = 2; d.beginPath(); d.moveTo(x, y); d.quadraticCurveTo(x + 2, y - 8, x + (R() - .5) * 9, y - 13); d.stroke(); }
+    return JG_ARTE = { fundo: fundo, luz: luz, dorme: JG_ARV.map(function (_, i) { return arvore(i, 0); }), viva: JG_ARV.map(function (_, i) { return arvore(i, 1); }), halo: JG_ARV.map(function (a) { return halo(a.cor); }),
+      vaga: Array.from({ length: 34 }, function (_, i) { var r = rnd(i + 3); return [r() * JG_W, 150 + r() * 230, r() * 7, .4 + r()]; }), papel: Array.from({ length: 70 }, function (_, i) { var r = rnd(i + 90); return [r() * JG_W, r()]; }) };
+  }
+  function jgCaixa(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  function jgViajante(c, x, y, t) {
+    c.save(); c.translate(x, y + Math.sin(t * 2) * 1.2); c.fillStyle = '#08202a66'; c.beginPath(); c.ellipse(0, 31, 15, 4, 0, 0, 7); c.fill(); c.fillStyle = '#4a2f2a'; c.fillRect(-7, 20, 5, 11); c.fillRect(3, 20, 5, 11);
+    c.fillStyle = '#b8443c'; c.beginPath(); c.moveTo(-6, -6); c.quadraticCurveTo(-15, 14, -13, 24); c.lineTo(13, 24); c.quadraticCurveTo(13, 8, 6, -6); c.fill(); c.fillStyle = '#8d2f31'; c.beginPath(); c.moveTo(-6, -6); c.quadraticCurveTo(-15, 14, -13, 24); c.lineTo(-5, 24); c.quadraticCurveTo(-7, 8, -2, -6); c.fill();
+    c.fillStyle = '#f0c7a0'; c.beginPath(); c.arc(0, -14, 9, 0, 7); c.fill(); c.fillStyle = '#3a2620'; c.beginPath(); c.arc(-1, -17, 9.6, 2.9, 6.5); c.fill(); c.fillStyle = '#231512'; c.fillRect(2, -14, 2, 3);
+    c.strokeStyle = '#5b3b33'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(8, 2); c.lineTo(18, 3); c.stroke(); c.drawImage(JG_ARTE.luz, -14, -22, 64, 64); c.fillStyle = '#ffe9a0'; c.fillRect(15, 4, 7, 10); c.restore();
+  }
+  function jgLumina(c, x, y, t, cor) {
+    c.save(); c.translate(x, y + Math.sin(t * 1.7) * 6); c.drawImage(JG_ARTE.luz, -48, -48, 96, 96); c.fillStyle = '#e9fbffbb';
+    [-1, 1].forEach(function (k) { c.save(); c.scale(k, 1); c.rotate(-.5 + Math.sin(t * 9) * .35); c.beginPath(); c.ellipse(15, -3, 13, 6, -.3, 0, 7); c.fill(); c.restore(); });
+    c.fillStyle = '#fff6cf'; c.beginPath(); c.moveTo(-9, -8); c.quadraticCurveTo(-13, -23, -4, -15); c.lineTo(4, -15); c.quadraticCurveTo(13, -23, 9, -8); c.fill(); c.beginPath(); c.arc(0, -3, 12, 0, 7); c.fill(); c.fillStyle = cor || '#ffe28c'; c.beginPath(); c.arc(0, 4, 6, 0, 7); c.fill();
+    c.fillStyle = '#3a2c4d'; c.beginPath(); c.arc(-4, -5, 1.9, 0, 7); c.arc(4, -5, 1.9, 0, 7); c.fill(); c.fillStyle = '#ff9fb688'; c.beginPath(); c.arc(-7, -1, 2.2, 0, 7); c.arc(7, -1, 2.2, 0, 7); c.fill(); c.strokeStyle = '#3a2c4d'; c.lineWidth = 1.3; c.beginPath(); c.arc(0, -2, 3, .4, 2.7); c.stroke(); c.restore();
+  }
+  function jgDeita(cv) {   // a tela deitada no vidro: os quatro cantos dele no quadro de 1280×720
+    var Q = [[196, 132], [752, 58.7], [746.7, 325.3], [256, 461.3]], w = JG_W, h = JG_H, x0 = Q[0][0], y0 = Q[0][1], x1 = Q[1][0], y1 = Q[1][1], x2 = Q[2][0], y2 = Q[2][1], x3 = Q[3][0], y3 = Q[3][1];
+    var a = x1 - x2, b = x3 - x2, sx = x0 - x1 + x2 - x3, d = y1 - y2, e = y3 - y2, sy = y0 - y1 + y2 - y3, D = a * e - b * d, g = (sx * e - b * sy) / D, i = (a * sy - sx * d) / D;
+    cv.style.transform = 'matrix3d(' + [(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + i * x3) / h, (y3 - y0 + i * y3) / h, 0, i / h, 0, 0, 1, 0, x0, y0, 0, 1].join(',') + ')';
+  }
+  function jgPinta(ms) {   // um quadro; para sozinho quando a televisão sai da tela
+    var cv = document.querySelector('#v-central .jgTv'); if (!cv || !JG.on) { JG.anda = 0; return; }
+    if (!cv._deitou) {
+      jgDeita(cv); cv._deitou = 1;
+      cv.onclick = function (e) {   // o toque na televisão: o viajante anda até a árvore mais perto do dedo
+        var q = jgP(), k = 0; if (!q || q.ok || q.fim) return;
+        JG_X.forEach(function (x, i) { if (Math.abs(x - e.offsetX) < Math.abs(JG_X[k] - e.offsetX)) k = i; });
+        q.vou = k; jgNota(262, 0, .08); jgNota(294, .15, .08); jgGuarda(); stDesenha();
+      };
+    }
+    var p = jgP() || jgZero(), A = jgArte(), c = cv.getContext('2d'), t = stAnim() && !REDUCED ? ms / 1000 : 1, W = JG_W, H = JG_H, desperta = function (i) { return p.fim || i < p.i || i === p.i && p.ok; };
+    c.save(); jgCaixa(c, 0, 0, W, H, 16); c.clip(); c.drawImage(A.fundo, 0, 0);
+    JG_ARV.forEach(function (a, i) {
+      var v = desperta(i), x = JG_X[i], k = i === 4 ? 1.12 : .96, u = JG_PULSA[i]; JG_PULSA[i] = Math.max(0, u - .02);
+      if (v) c.drawImage(A.halo[i], x - 150 - u * 30, 70 - u * 30, 300 + u * 60, 300 + u * 60);
+      c.save(); c.translate(x, 352); c.scale(k * (1 + u * .03), k * (1 + u * .05)); c.rotate(Math.sin(t * .8 + i) * .008); c.drawImage((v ? A.viva : A.dorme)[i], -140, -292); c.restore();
+      if (i === p.i && !v) { var y = 66 + Math.sin(t * 3) * 4; c.fillStyle = '#fff2b8'; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.lineTo(x, y + 13); c.fill(); }
+    });
+    var al = p.fim ? 420 : p.vou < 0 ? 40 : JG_X[p.vou] - 50, vo = !p.fim && JG_VOO[p.voa], lx = vo ? JG_X[p.i] + vo[1] : al + 56, ly = vo ? vo[2] : 282;
+    JG_VX += Math.max(-2.6, Math.min(2.6, (al - JG_VX) * .06)); JG_LX += (lx - JG_LX) * .035; JG_LY += (ly - JG_LY) * .035; JG_GIRA = Math.max(0, JG_GIRA - .006);
+    var cor = p.l && JG_LUZ[p.l] ? JG_LUZ[p.l][1] : '', gi = JG_GIRA * 19, gr = Math.min(1, JG_GIRA * 3) * 30, px = JG_LX + Math.sin(gi) * gr, py = JG_LY + Math.cos(gi) * gr * .6;
+    if (cor) { var gl = c.createRadialGradient(px, py, 4, px, py, 92); gl.addColorStop(0, cor + 'cc'); gl.addColorStop(1, cor + '00'); c.fillStyle = gl; c.fillRect(px - 92, py - 92, 184, 184); }   // a luz que ela mandou acender
+    jgViajante(c, JG_VX, 356, t); jgLumina(c, px, py, t, cor);
+    c.textAlign = 'center';
+    if (desperta(2) && p.bicho) { c.font = '700 20px system-ui,sans-serif'; var lw = Math.min(200, c.measureText(p.bicho).width + 24); c.fillStyle = '#0d2a33dd'; jgCaixa(c, JG_X[2] - lw / 2, 382, lw, 30, 12); c.fill(); c.fillStyle = '#d9ffe3'; c.fillText(p.bicho, JG_X[2], 404, 184); }
+    A.vaga.forEach(function (o, i) { c.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * o[3] + o[2])); c.fillStyle = i % 3 ? '#fff0a8' : '#a8f4ff'; c.beginPath(); c.arc(o[0] + Math.sin(t * .4 * o[3] + o[2]) * 20, o[1] + Math.cos(t * .5 * o[3] + o[2]) * 13, 1.9, 0, 7); c.fill(); });
+    if (JG_FESTA > 0) { JG_FESTA -= .006; A.papel.forEach(function (o, i) { c.globalAlpha = Math.max(0, Math.min(1, JG_FESTA * 2)); c.fillStyle = JG_ARV[i % 5].cor; c.beginPath(); c.arc(o[0] + Math.sin(t * 2 + i) * 12, H - ((1 - JG_FESTA) * (420 + o[1] * 300) + o[1] * 60) % 460, 2 + o[1] * 3, 0, 7); c.fill(); }); }
+    c.globalAlpha = 1;
+    if (p.fim && p.frase) {
+      c.font = '600 30px Fraunces,Georgia,serif'; var L = ['']; p.frase.split(/\s+/).forEach(function (x) { var u = L[L.length - 1]; if (u && c.measureText(u + ' ' + x).width > 560) L.push(x); else L[L.length - 1] = u ? u + ' ' + x : x; }); L = L.slice(0, 4);
+      c.fillStyle = '#081826c4'; jgCaixa(c, 60, 46, 600, L.length * 38 + 30, 18); c.fill(); c.fillStyle = '#fff3cd'; L.forEach(function (x, i) { c.fillText(x, W / 2, 88 + i * 38, 570); });
+    }
+    c.restore(); requestAnimationFrame(jgPinta);
+  }
+  function jgAnda() { if (JG.on && !JG.anda) { JG.anda = 1; requestAnimationFrame(jgPinta); } }
+  // ---- a folha do jogo, no lugar do caderno ----
+  function jgOp(L, v, k) { return '<div class="jgOp">' + L.map(function (x) { return '<button type="button" data-act="jgMarca" data-id="' + k + ':' + esc(x[0]) + '" aria-pressed="' + (v === x[0]) + '"' + (x[2] ? ' style="--luz:' + x[2] + '"' : '') + '>' + esc(x[1]) + '</button>'; }).join('') + '</div>'; }
+  function jgFolha(st) {
+    var p = jgP(), a = JG_ARV[p.i], igual = function (x) { return [x, x]; }, luzes = Object.keys(JG_LUZ).map(function (k) { return [k, JG_LUZ[k][0], JG_LUZ[k][1]]; }), h;
+    var pe = '<div class="jgPe"><button type="button" class="mini" data-act="jgPerto">' + (JG.perto ? 'Ver o quarto' : 'Chegar perto') + '</button><button type="button" class="mini" data-act="jgSom">' + (JG.som ? 'Sem som' : 'Com som') + '</button><button type="button" class="mini" data-act="jgSai">Sair do jogo</button></div>';
+    var dela = '<div class="jgVez"><b>A vez da Stella</b>' + (p.espera ? '<p class="hint">Ela está pensando…</p>' : p.disse ? '<p class="jgDisse">' + esc(p.disse) + '</p>' : '<p class="hint">' + (st.pc === false ? 'O PC está desligado. Ela joga quando ele ligar.' : p.erro ? 'A pista nova vai para ela.' : 'A pista dela vai pelo chat, e a resposta aparece aqui.') + '</p>') +
+      (p.espera ? '' : '<button type="button" class="' + (p.disse ? 'mini' : 'jgIr') + '" data-act="jgManda"' + (st.pc === false ? ' disabled' : '') + '>' + (p.disse ? 'Perguntar de novo' : 'Passar a vez para ela') + '</button>') + '</div>';
+    if (p.fim) return '<div class="jgF"><h2>Vocês acordaram a floresta inteira!</h2><p>A frase da música está na televisão, com as palavras dela.</p><button type="button" class="jgIr" data-act="jgOuve">Ouvir a melodia</button>' + (p.contou ? '' : '<button type="button" class="jgIr" data-act="jgConta">Contar para a Stella: conseguimos!</button>') + '<button type="button" class="mini" data-act="jgNovo">Jogar de novo</button>' + pe + '</div>';
+    if (p.ok) return '<div class="jgF"><h2>' + esc(a.n) + ' acordou!</h2><p>' + esc(a.livre ? (p.bicho || 'O bichinho dela') + ' agora mora aqui: ' + p.casa.toLowerCase() + '. E a árvore voltou a cantar!' : a.ok) + '</p><button type="button" class="jgIr" data-act="jgSegue">Ir para a próxima árvore</button>' + pe + '</div>';
+    h = '<div class="jgF"><h2>' + esc(a.n) + '</h2>' + (p.dica ? '<p class="jgDica">' + esc(p.dica) + '</p>' : '');
+    if (p.vou !== p.i) return h + '<p>Toque na árvore da setinha, na televisão, e leve o viajante até lá.</p>' + pe + '</div>';
+    if (a.mae && p.seq.length < 5) return h + '<p>Toque a melodia das cinco árvores na ordem certa. Ouça primeiro, e depois repita nas cores.</p><button type="button" class="jgIr" data-act="jgOuve">Ouvir a melodia</button><div class="jgToca">' + JG_ARV.map(function (x, i) { return '<button type="button" data-act="jgToca" data-id="' + i + '" style="--luz:' + x.cor + '" aria-label="' + esc(x.n) + '">' + (i + 1) + '</button>'; }).join('') + '</div><p class="hint">' + p.seq.length + ' de 5</p>' + pe + '</div>';
+    if (a.mae) h += dela;
+    else if (a.livre) h += dela + (p.disse && !p.espera ? '<label class="jgNome">O nome do bichinho<input type="text" id="jgBicho" maxlength="24" value="' + esc(p.bicho) + '"></label>' : '') + '<div class="jgVez"><b>A sua vez: onde ele vai morar?</b>' + jgOp(JG_CASA.map(igual), p.casa, 'casa') + '</div>';
+    else h += '<div class="jgVez"><b>A sua pista</b><p>' + esc(a.eu) + ' O que o viajante faz?</p>' + jgOp(JG_GESTO.map(igual), p.g, 'g') + '</div>' + dela + (p.disse && !p.espera ? '<p class="hint">' + (p.l ? 'A luz que ela escolheu:' : 'Marque a luz que ela escolheu:') + '</p>' + jgOp(luzes, p.l, 'l') : '');
+    return h + '<button type="button" class="jgIr jgOuro" data-act="jgAcorda"' + ((a.mae ? p.frase : a.livre ? p.disse && p.casa : p.g && p.l) && !p.espera ? '' : ' disabled') + '>' + (a.mae ? 'Terminar a canção' : 'Acordar a árvore') + '</button>' + pe + '</div>';
+  }
+  function jgAlegria() { JG_FESTA = 1; clearTimeout(JG_VOLTA); JG_VOLTA = setTimeout(function () { JG_VOLTA = 0; stDesenha(); }, 5200); }
+  function jgSobe() { var z = document.querySelector('#v-central .stCam'); if (z) z.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'center' }); }
+  document.addEventListener('DOMContentLoaded', function () {
+    var faz = function (f) { return function (id) { var x = $('jgBicho'), p = jgP(); if (x && p) p.bicho = x.value.trim(); f(p, id); jgGuarda(); stDesenha(); }; };   // o nome que ele escreveu não se perde quando a folha se redesenha
+    ACT.jgAbre = function () { if (!jgP() || JG.p.fim) JG.p = jgZero(); JG.on = true; jgNota(392); jgNota(523.25, .2); jgGuarda(); stDesenha(); };
+    ACT.jgTela = function () { jgP(); JG.perto = true; ACT.jgAbre(); };   // tocar na televisão abre o jogo; com ele aberto, o toque é do viajante (jgPinta)
+    ACT.jgSai = function () { JG.on = false; clearTimeout(JG_VOLTA); JG_VOLTA = 0; stDesenha(); };
+    ACT.jgPerto = faz(function () { JG.perto = !JG.perto; }); ACT.jgSom = faz(function () { JG.som = !JG.som; });
+    ACT.jgManda = jgManda; ACT.jgOuve = jgCancao; ACT.jgNovo = faz(function () { JG.p = jgZero(); });
+    ACT.jgConta = function () { var p = jgP(); p.contou = 1; jgManda(); lfToast('Ela vai responder no chat'); };
+    ACT.jgMarca = faz(function (p, id) { var k = id.indexOf(':'); p[id.slice(0, k)] = id.slice(k + 1); jgNota(330, 0, .08); });
+    ACT.jgSegue = faz(function (p) { clearTimeout(JG_VOLTA); JG_VOLTA = 0; Object.assign(p, { i: p.i + 1, g: '', l: '', erro: 0, dica: '', ok: 0, espera: '', disse: '', voa: '' }); jgSobe(); });
+    ACT.jgToca = faz(function (p, id) { var k = +id; jgNota(JG_ARV[k].f); JG_PULSA[k] = 1; p.dica = ''; if (JG_MEL[p.seq.length] === k) p.seq.push(k); else { p.seq = []; p.dica = 'Essa não era a próxima. Ouça de novo e recomece.'; } });
+    ACT.jgAcorda = faz(function (p) {
+      var a = JG_ARV[p.i];
+      if (a.mae) { p.fim = 1; jgCancao(); jgAlegria(); return jgSobe(); }
+      if (!a.livre && (p.g !== a.g || p.l !== a.luz)) {
+        p.viu = 'eu ' + JG_FIZ[p.g] + ', você voou ' + JG_VOO[p.voa || 'folhas'][0] + ' e acendeu a luz ' + p.l + ', e a árvore só mexeu um galhinho.'; var g = p.g === a.g, l = p.l === a.luz; p.erro++; p.dica = g ? 'O senhor acertou o gesto, mas a luz ainda não é essa.' : l ? 'A luz da Stella está certa! Falta o gesto do senhor.' : 'Ainda não. Leia a sua pista de novo.';
+        if (!g) p.g = ''; if (!l) p.l = p.disse = p.voa = ''; jgNota(196, 0, .14); jgNota(185, .16, .12); return;
+      }
+      p.viu = a.livre ? (p.bicho || 'o bichinho que você inventou') + ' foi morar ' + p.casa.toLowerCase() + ', e a árvore voltou a cantar!' : 'eu ' + JG_FIZ[p.g] + ', você voou ' + JG_VOO[p.voa || 'folhas'][0] + ' e acendeu a luz ' + p.l + '. ' + a.n + ' acordou! ' + a.ok; p.ok = 1; p.dica = ''; JG_PULSA[p.i] = 1; [1, 1.25, 1.5].forEach(function (k, j) { jgNota(a.f * k, j * .14); }); jgAlegria(); jgSobe();
+    });
   });
   // ===== Estado global (S), tipos de peça, utilitários de DOM/texto e regras de dados (limpeza, lotes no caixa). =====
   // Tipos de peça base: preço de venda, reposição e custo (US$).
@@ -4017,9 +4234,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 817;
+  var APP_BUILD = 818;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.93.6'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.93.7'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado

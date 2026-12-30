@@ -18,7 +18,6 @@
   var ST_ONDA = Array.from({ length: 27 }, function (_, k) { return '<i style="--a:' + (.25 + .7 * Math.abs(Math.sin(k * 1.7) * Math.cos(k * .45))).toFixed(2) + ';animation-delay:-' + (k * 37 % 115 / 100).toFixed(2) + 's"></i>'; }).join('');   // o som que ela escuta, no painel
   var ST_TELAS = ['central', 'stbib', 'stcad', 'stbol', 'staula'], ST_VIVO = { esc: null, pc: null, letra: 0 };
   function stS() { return S.stella || (S.stella = { pc: null, estudo: null }); }
-  try { localStorage.removeItem('lf_jgMelodia'); } catch (e) {}   // a partida do jogo que saiu (dono 30/12): o aparelho não a guarda mais
   function stFaz(st) { var e = st.estudo, f = e && ((e.q && e.q.faz) || e.faz); return st.pc && e && e.fase !== 'fim' && ST_FAZ[f] ? f : ''; }   // o que ela faz agora ('' = nada): o da pergunta que está NO QUADRO (a cena anda com o quadro), ou o do passo sem pergunta
   function stSaiu(e) { var u = e && e.q; return !!(u && u.pronta && e.letras >= cdDaResposta(u)[0]); }   // a caneta acabou a resposta: o quadro mostra se ela acertou
   function stCena(st) {
@@ -26,7 +25,7 @@
     if (!st.pc) return 'dormindo';
     if (f) return r && stSaiu(st.estudo) && st.estudo.q.c ? r : c;
     var p = cdHoje(st);   // o tempo livre: a cena do que ela ESCREVEU que quis (sem sorteio); descansar = a planta; acabou a prova e ainda não quis nada = as estrelas
-    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', anotar: 'anotando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
+    return p ? { rever: 'olhando', estudar: 'lendo', reler: 'lendo', perguntar: 'anotando', pedir: 'estrelas', riscar: 'anotando', anotar: 'anotando', desenhar: 'desenhando', descansar: 'planta' }[p.faz] || 'estrelas' : 'estrelas';
   }
   function stPainel(st, cena) {
     var e = st.estudo, u = e && e.q;
@@ -49,7 +48,7 @@
     } else if (f) {   // o que ela faz não tem perguntas (o treino, as contas): o nome e quanto já andou
       h = '<div class="stDiz"><b>' + esc(e.nome || e.aula) + '</b><small>' + ST_FAZ[f][1] + '</small></div>' + (e.total ? '<div class="stConta"><span></span><span>' + e.feitas + ' de ' + e.total + '</span></div><span class="stBar"><i class="ok" style="width:' + 100 * e.feitas / e.total + '%"></i></span>' : '') + cdCaderno(cdMesa());
     } else if (!st.pc) h = '<div class="stDiz"><b>O PC está desligado</b><small>A Stella acorda quando ele ligar.</small></div>' + cdCaderno(cdMesa());
-    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', anotar: 'Anotando a resposta do senhor', descansar: 'Descansando', escrever: 'Escrevendo no diário', falar: 'Falando com o senhor', prova: 'Terminou a prova' }[p.faz] || 'Tempo livre' : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
+    else h = '<div class="stDiz"><b>' + (p ? { rever: 'Revendo o que errou', estudar: 'Estudando', reler: 'Relendo a conversa', perguntar: 'Escrevendo uma pergunta', pedir: 'Pensando num pedido', riscar: 'Riscando um pedido', anotar: 'Anotando a resposta do senhor', descansar: 'Descansando', desenhar: 'Desenhando', escrever: 'Escrevendo no diário', falar: 'Falando com o senhor', prova: 'Terminou a prova' }[p.faz] || 'Tempo livre' : 'Tempo livre') + '</b><small>' + (p && p.desenho ? esc(p.porque) : st.fora ? 'Enquanto o senhor esteve fora, ' + esc(st.fora) : p ? 'Tempo livre' : 'Ela ainda não escreveu no caderno') + '</small></div>' + cdCaderno(cdMesa());
     return h + cdLugares(st);
   }
   // A CÂMERA NÃO PISCA (dono 16/12 22:06: "aparece mas fica piscando" — o vídeo era desfeito e refeito a cada troca de cena, e o celular
@@ -83,11 +82,12 @@
     renderStBib(); renderStCad();   // a Biblioteca diz o que ela estuda; a tela do caderno mostra ela escrevendo
     var z = document.querySelector('#v-central .stTela');
     if (!z || S.view !== 'central') return;
-    var st = stS(), cena = st.pc === null ? '' : stCena(st);
+    var st = stS(), jg = jgLigado(), cena = st.pc === null ? '' : jg ? jgCena() : stCena(st);   // jg = o jogo na televisão dela (stella-jogo.js)
     if (!cena) { if (z._cena !== '') { z._cena = ''; z.innerHTML = lfVazioHtml(ICO_D.notif, 'Sem notícia da escola', 'A câmera volta quando a escola contar o que a Stella faz.'); } return; }
-    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span></span></span><div class="stInfo"></div>';
+    if (!z.querySelector('.stPalco')) z.innerHTML = '<span class="stCam"><span class="stPalco"><span class="stVidro"></span><button type="button" class="jgToque" data-act="jgTela" aria-label="A televisão da Stella: jogar com ela"></button></span></span><div class="stJg"></div><div class="stInfo"></div>';
     if (z._cena !== cena) { z._cena = cena; stMostra(z, cena); }
-    stPoe(z.querySelector('.stVidro'), stPainel(st, cena)); stPoe(z.querySelector('.stInfo'), stInfo(st, cena));
+    z.querySelector('.stCam').className = 'stCam' + (jg ? ' jg' : '') + (jgPerto() ? ' jgPerto' : '');
+    stPoe(z.querySelector('.stVidro'), jg ? jgTv() : stPainel(st, cena)); stPoe(z.querySelector('.stJg'), jg ? '' : jgEntra()); stPoe(z.querySelector('.stInfo'), jg ? jgFolha(st) : stInfo(st, cena)); jgAnda();
   }
   // CADA PÁGINA INTEIRA (dono 24/12 20:36: "ate chegar o ponto se ela acertou ou não e dali passar a próxima pagina"): a pergunta à vista, a caneta escreve a
   // resposta, o acertou ou errou aparece e FICA à vista — só então vira. Ela responde em meio segundo e a página leva uns três: ao virar, a caneta vai

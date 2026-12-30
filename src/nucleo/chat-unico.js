@@ -236,7 +236,7 @@
       if (!id) return chatOuveRobo(ele, eu, meu, 'Não consegui mandar agora: entre na nuvem em Ajustes.');
       delete eu.indo; saveSoon(); chatOuveRobo(ele, eu, meu);
     });
-    return meu;   // o pedido desta fala
+    return meu;   // o pedido desta fala: quem espera a resposta fora do chat (o jogo: stella-jogo.js) a reconhece por ele
   }
   // A ESPERA DE UM PEDIDO AO PC — UMA SÓ, POR LÓGICA (dono 15/12 18:01: "Pq cada tanto tempo e não somente quando recebe a mensagem?" · 20/12:
   // "todas as 3 têm um defeito grave… é por tempo e não por lógica"): a conversa com um robô (chatOuveRobo) e o Aprovar aula
@@ -348,7 +348,7 @@
       [ele].concat(tb).forEach(function (b) { sai(b); }); tb = [];
       saveSoon(); chatDesenha();
     };
-    var fim = function (texto) { chegou({ de: para || 'sistema', texto: texto, erro: 1 }); fecha(true); };   // o que não deu: o aviso é de quem ia responder; sem ninguém dito, do sistema (a pílula)
+    var fim = function (texto) { jgOuviu(id, null); chegou({ de: para || 'sistema', texto: texto, erro: 1 }); fecha(true); };   // o que não deu: o aviso é de quem ia responder; sem ninguém dito, do sistema (a pílula)
     // AS FALAS EM SEQUÊNCIA (a conversa de mesa, aprovada 20/12: "3 balões chegando em sequência"; dono 21/12 07:34 "Concordo"): r = a
     // resposta COMO ESTÁ — o campo `ja` do pedido enquanto os outros da mesa ainda montam a fala deles, e `resposta` no fim, no mesmo formato:
     // `de`/`texto` = quem respondeu; `mais` = quem mais respondeu, na ordem. Cada fala aparece UMA vez, quando chega (eu.ja = de quem já veio)
@@ -362,7 +362,7 @@
       if (!visto) passa(r.de);   // o PC não chegou a dizer quem responde: o balão que esperava é dele
       var novas = [];
       F.slice((eu.ja || []).length).forEach(function (x) {
-        var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]); novas.push(res);
+        var res = chegou(x); eu.ja = (eu.ja || []).concat([x.de]); jgOuviu(id, res); novas.push(res);
         if (eu.ja.length === 1 && res.falas) bfNova(res);   // a voz: sozinha só toca a de quem respondeu primeiro; a dos outros fica no alto-falante do balão
       });
       saveSoon(); chatDesenha();
@@ -385,7 +385,7 @@
         // AS MENSAGENS SEGUIDAS (aprovado 14/12 13:46): esta mensagem foi juntada numa mais nova — o balão dela sai; a resposta vem no da última
         // (o balão é de quem pensa: ele continua, com o pedido da última; só sai se não espera mais nada)
         // A FALA ERA SÓ PARA O CLAUDINHO (r.mesa, 21/12): o PC a passou a ele na mesa — o balão sai; ele responde da sala (TV_MSG)
-        if (r.junto || r.mesa) { delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
+        if (r.junto || r.mesa) { jgOuviu(id, null); delete eu.pedido; tb.concat([ele]).forEach(function (b) { sai(b); }); tb = []; saveSoon(); chatDesenha(); return; }
         entrega(r); fecha();
         return;
       }
