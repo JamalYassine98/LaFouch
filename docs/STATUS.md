@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | parte 4 até o fim: para quem vale, o tratamento sai das fichas dos robôs, outra pessoa, conjunto, a ficha da Stella | work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py, work/stella/central/vigia.py |
 
 ## Fila
 

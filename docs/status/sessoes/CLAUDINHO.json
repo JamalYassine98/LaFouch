@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte 4 até o fim: para quem vale, o tratamento sai das fichas dos robôs, outra pessoa, conjunto, a ficha da Stella",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798608474.010447,
