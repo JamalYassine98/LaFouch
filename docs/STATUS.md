@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | robos conversam, parte 2a: a leitura curta 'com quem ele fala' (livro, funcao e medida; ainda sem ligar) | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/com-quem-fala |
 
 ## Fila
 
