@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudar o intelecto velho do Argus para tirá-lo (todos os robôs com o mesmo Intelecto)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798596698.5848253,
+   "r": "o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado"
+  },
   {
    "t": 1798594675.1831346,
    "r": "livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)"
@@ -38,10 +42,6 @@
   {
    "t": 1798555035.3878958,
    "r": "lido como a escola roda uma prova; a prova da fala vai rodar pela fala de verdade (livre.responde) num ramo da matéria em treina.aula; nada implementado"
-  },
-  {
-   "t": 1798554920.7728405,
-   "r": "caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)"
   }
  ],
  "bateria": {
