@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1229-230229-674",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "76b04b774401ff6eebbbea1f2e7abe3c33bf5b0c",
  "ramo": "pc/argus/argus-1229-230229-674",
  "pedido_em": "2026-12-29 23:02:29",
+ "commit": "76b04b774401ff6eebbbea1f2e7abe3c33bf5b0c",
  "comeco": "2026-12-29 23:02:44",
- "onde": "pc",
  "argus": [
   "argus-1229-230229-674"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1229-230229-674": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: rodei o teste com as frases pedidas, mas ele só mostrou 2 respostas, as da Stella (\"Boa noite, Stella...\" e o piquenique). As 4 frases para Argus e Titan não aparecem na saída, então não consigo dizer como elas foram recebidas. Preciso ver por que o programa cortou essa parte antes de afirmar qualquer resultado.\n\n— TÉCNICO: não fiz o `git pull`, pelo mesmo motivo de antes (ramos divergentes). Rodei `mede_fumaca.py` uma vez, em primeiro plano, com as 6 frases como argumentos. A saída tem 2 blocos \"FUNCIONA\" (ambos com `stella`); nenhum bloco para `argus|` ou `titan|`, e a saída não diz erro. Não alterei arquivos e não chamei olhos.",
  "fim": "2026-12-29 23:03:40",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.3862405400000006,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 13501,
+  "cache_read_input_tokens": 576998,
+  "output_tokens": 8,
+  "falas": 2
+ },
+ "voltas": 2,
+ "minutos": 1.0
 }
