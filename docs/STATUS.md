@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 2: os livros inúteis da escola — quem ainda depende das 33 matérias (só leitura) | work/stella/escola/intelecto/base |
 
 ## Fila
 
