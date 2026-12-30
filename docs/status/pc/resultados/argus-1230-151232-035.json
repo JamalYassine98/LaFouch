@@ -8,7 +8,8 @@
  "comeco": "2026-12-30 15:12:47",
  "onde": "pc",
  "argus": [
-  "argus-1230-151232-035"
+  "argus-1230-151232-035",
+  "argus-1230-151614-717"
  ],
  "lugar": "argus",
  "continua": "78b7c801-34ae-4995-bf61-b9f67ade97db",
@@ -16,8 +17,12 @@
  "modelo": "sonnet",
  "peso": "muito",
  "motores": {
-  "argus-1230-151232-035": "sonnet"
+  "argus-1230-151232-035": "sonnet",
+  "argus-1230-151614-717": "sonnet"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "erro",
+ "conta": "plano",
+ "resumo": "PARA O DONO: Refiz o esboço pela sua ideia: sem balão dentro de balão, cada robô fala no balão dele. Nada foi implementado nem publicado.\n- A Stella pergunta \"Titan, …\", o colega responde, e ela volta a responder ao senhor.\n- O app de hoje já mostra quase tudo isso. Falta um ajuste pequeno: a Stella voltar a aparecer \"pensando\" depois da resposta do colega.\n- Ajustei também a voz, para falar a resposta ao senhor e não a pergunta ao colega.\n- Atenção: o Titan ainda não conversa. Por enquanto a troca só serviria entre a Stella e o Argus.\n- O conserto dos balões colados nos dias de antes saiu deste esboço. O defeito continua no app.\n\nA imagem usa falas inventadas. No seu celular ainda não vi.\nARQUIVO{work/esbocos/robos-conversam/retratos/1b-um-colega-pronto-390x844.jpg}\n— TÉCNICO:\n- **Commit:** `630092165` em `pc/argus/argus-1230-102559-917`, enviado sem forçar. `git apply --check` no Teste v819 (`64d2114c0`): limpo. Os retratos antigos estão em `anterior/`.\n- **Patch:** 84 linhas a mais e 3 a menos. No app só `src/nucleo/chat-unico.js` (`passa()` e a voz, dentro de `chatOuveRobo`), sem CSS nem função nova. O resto é a trava `tests/colegas.py`, ligada no `tests/run.py`.\n- **Provas:** `tests/colegas.py` falha no código de hoje e passa com a mudança, rodada sozinha. `tests/run.py` para na linha 1354, também no Teste sem a mudança. Porta completa e selo não rodaram.\n- **Retratos:** 14. Um colega, dois, sem resposta e sem colega dão 0 pixel; só o `1a` (a Stella voltando a pensar) muda.\n- **Ponte** (`work/stella/central/ponte_stella.py`, linhas do `origin/main`):\n  - `ouve()` (~671): mandar `ja` a cada fala pronta e trocar `quem` por `conta()` (~593), limpando `escrevendo`.\n  - `a_fala()` (719), `_fala_de` (808), `_com_mais` (815): a pergunta vem primeiro e a resposta final por último.\n  - `fecha_pendentes` (1219): não inverter essa ordem.\n  - `falas` só na resposta ao dono.\n- **Fora da ponte:** o Titan entrar em `CONVERSAM` (`work/stella/casa.py:102`). Criar a ferramenta de perguntar ao colega em `cerebro/fonte/ferramentas.py` e `cerebro/livre.py`. Nenhuma regra nova na nuvem.\n- **Olhos:** OLHO2, OLHO3 e OLHO4. As conferências do OLHO3 e do OLHO4 passaram. A do OLHO2 não passou nem no opus, por não confirmar o número da linha 1354; vi a linha na saída do comando.",
+ "fim": "2026-12-30 15:45:48",
+ "motivo": "a conferência não passou: número sem fonte (1354): confirme no degrau de cima e rode de novo com --compara"
 }
