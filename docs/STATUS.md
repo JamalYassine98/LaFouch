@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | robos conversam, parte 2a: a leitura curta 'com quem ele fala' (livro, funcao e medida; ainda sem ligar) | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base/com-quem-fala |
 
 ## Fila
 
@@ -339,6 +338,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 04:55 — CLAUDINHO: parte 2a escrita e NAO enviada (o dono conversava com a Stella): o livro e a leitura curta 'com quem ele fala' + a medida; falta enviar, medir no PC e so entao ligar
 - 30/12 04:50 — CLAUDINHO: robos conversam, parte 1 feita: Titan, Semp, Lulinet e Laulinet sabem quem sao (fichas no formato Para falar, c91fa9810; medido no PC)
 - 30/12 04:36 — CLAUDINHO: robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono
 - 30/12 04:28 — CLAUDINHO: esboco da tela (a mao): a conversa entre dois robos aparece no chat e dobra numa linha; esperando o dono
@@ -348,4 +348,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 03:24 — CLAUDINHO: a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao
 - 30/12 03:00 — CLAUDINHO: parte 4: a ficha da pessoa ligada (d19c18f72): de quem é o fato, para quem vale, o tratamento pelo livro e pela ficha; medido 25 de 26; falta ver na conversa e a ficha da Stella
 - 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
-- 30/12 02:08 — CLAUDINHO: partes 1–3 do plano das fichas: circuito atualizado e proposta desenhada (Lembrar); medido no PC: paralelo ~20% e 'de quem é o fato' 15 de 16
