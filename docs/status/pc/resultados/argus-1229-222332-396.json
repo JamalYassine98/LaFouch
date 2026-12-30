@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-222332-396": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: ainda não terminou. O teste da fumaça passou (as duas conversas responderam), e a prova da aula ficou rodando em segundo plano depois de passar dos 10 minutos. Respondo \"feito\" quando ela acabar e eu ler o resultado final.\n\n— TÉCNICO: o `git pull` não foi feito, pelo mesmo motivo de antes (ramos divergentes). Rodei `python3 work/esbocos/o-que-fazer/mede_fumaca.py` em primeiro plano: terminou, 2 de 2 respostas. Depois rodei `python3 work/esbocos/o-que-fazer/mede_prova_aula.py`: estourou os 600 s e foi para o segundo plano (tarefa bc3pobzz9). Até agora, 6 casos saíram; o resto ainda roda. Não alterei arquivos e não chamei olhos. Não iniciei uma segunda cópia. Vou esperar a notificação de fim da tarefa, sem consultar o arquivo em loop.",
+ "fim": "2026-12-29 22:34:36",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
