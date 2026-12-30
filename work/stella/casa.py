@@ -191,6 +191,21 @@ def personalidade(nome, falar=False):
     return m.group(1).strip() if m else ''
 
 
+def colegas(nome):
+    """QUEM SÃO OS OUTROS (dono 30/12 04:07: "eles sabem quem são e quem são os outros robôs" · 05:50: a Stella disse que o Argus coordena os robôs — só tinha os nomes, e acreditou no que ele disse na conversa):
+    os outros da casa e o que cada um FAZ, lido da ficha aprovada de cada um ("### O que ele faz", em "## Para falar"; a da Stella, a da casa) → {o nome: o que faz}. A lista é ROBOS: robô novo = o nome nela e a ficha."""
+    import re
+    C = {}
+    for r in ROBOS + (STELLA,):
+        if r == nome: continue
+        try: t = open(ficha(r), encoding='utf-8').read()
+        except (OSError, KeyError): continue
+        m = re.search(r'^### O que el[ea] faz[^\n]*\n(.*?)(?=^#|\Z)', t, re.M | re.S)
+        o = re.sub(r'^%s = ' % r, '', ' '.join(m.group(1).split()).strip('“”"'), flags=re.I) if m else ''
+        if o: C[r] = o if len(o) <= 320 else re.sub(r'(?<=[.!?])[^.!?]*$', '', o[:320]) or o[:320]
+    return C
+
+
 def da_ficha(nome, secao):
     """as falas de uma seção da ficha do robô ("## Sem motor", "## Orações"): as linhas "- …", sem as aspas → [as falas]"""
     import re
