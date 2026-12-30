@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | escola, licao 1: o que e dele, so ele da (uma frase no passo DESENVOLVA) | work/stella/escola/intelecto/base/tempo-livre |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
 - 30/12 13:33 — CLAUDINHO: volta ao ponto das 10:17: main 647e3cdf0 (identico), app v819 = v817 (64d2114c0), regra da nuvem de teste pedida; falta: eu testar ela, terminar a escola, conversa entre robos
 - 30/12 12:56 — CLAUDINHO: os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar
 - 30/12 12:19 — CLAUDINHO: ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 09:30 — CLAUDINHO: Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda
 - 30/12 09:27 — CLAUDINHO: Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar
 - 30/12 09:13 — CLAUDINHO: esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada
-- 30/12 08:58 — CLAUDINHO: levantado onde moram os desenhos e o videogame (Fila 152); nada retirado
