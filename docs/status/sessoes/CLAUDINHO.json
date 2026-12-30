@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Fila 152: retirar os desenhos do PC (livre.py, ferramentas, maior, aula_ao_vivo, livros)",
- "arquivos": [
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798634365.2820582,
+   "r": "Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar"
+  },
   {
    "t": 1798633807.9326346,
    "r": "Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda"
@@ -40,10 +42,6 @@
   {
    "t": 1798629486.7618606,
    "r": "limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço"
-  },
-  {
-   "t": 1798629356.609824,
-   "r": "obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita"
   }
  ],
  "bateria": {
