@@ -256,6 +256,7 @@ def com_o_livro(materia, a):
     finally: _DADA.pop(materia, None)
 
 
+MESTRE = 'livro-mestre'   # O LIVRO MESTRE (dono 30/12 03:05–03:36: "ele está sempre na mesa, é o livro mais importante de todos"): proteger as pessoas. Vai NA FRENTE de todo livro com que alguém pensa, escolhe ou escreve a fala (quer), para a Stella e para todos os robôs
 CONVERSA = 'fala-em-conversa'   # o livro curto de quando a forma é "conversa" (dono 30/12 00:17: o manual de etiqueta diz O QUE fazer, os manuais de IA dizem COMO escrever); sem ele na pasta, a conversa é a do livro grande
 DA_FALA = ('fala-em-linhas', CONVERSA)   # OS LIVROS CURTOS DA FALA, um por TIPO (dono 29/12 12:49–12:51: "quanto mais específico, menor a chance de erro · quanto menor a quantidade, maior a chance de sucesso ·
 # quanto menos ambíguo, melhor" · "pode ter mais de um livro, e esse livro pode abranger um certo tipo" · "exatamente o jeito da situação"): cada um é uma MATÉRIA da escola, com a sua prova. Só vale
@@ -421,7 +422,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     fala 'promete', e aponta em 'lembro' as lembranças que estão atrás do que diz (conta() = quantas têm número; LEMBRADO: as outras) — lembrar, e não imaginar (dono 26/12 21:58–22:02). aprendi = o que já sabe fazer e serve aqui (aprendi).
     ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
     capítulo 1. Levanta se o maior não está ligado."""
-    livro, forma = aula('tempo-livre'); F = forma['properties']; pensa = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])); pede = lambda P: dict(forma, properties=P, required=list(P))
+    livro, forma = aula('tempo-livre'); F = forma['properties']; pensa_ = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])); m_ = aula(MESTRE)[0].strip(); pensa = lambda l, *a, **k: pensa_(m_ + '\n\n' + l, *a, **k); pede = lambda P: dict(forma, properties=P, required=list(P))
     corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', 'está no fim desta página, depois do que posso fazer' if quis and ja_fiz else ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     feito = '\n\nO QUE JÁ FIZ DESDE ENTÃO (depois de querer isso):\n' + ja_fiz if quis and ja_fiz else ''   # NA VOLTA DEPOIS DE UMA FERRAMENTA, o que ela trouxe é a última coisa da página (28/12: ficava no meio, e a página acabava em "o que eu quis: pesquisar" — ela continuava dali e repetia o aviso, com a resposta na mão)
