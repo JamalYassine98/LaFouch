@@ -447,7 +447,7 @@ def perto(T, frase, n, corte=.5):
 SENHOR = 'o dono'   # o nome da ficha de quem fala, quando é o dono (30/12 02:35: chamava-se "o senhor", e a memória tira "senhor" do nome ao guardar: a ficha ficava sem nome e não nascia — a alergia dita não foi guardada)
 DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM = 'quem fala', 'outra pessoa', 'um conjunto de pessoas', 'não sei', 'ninguém'   # de quem é o fato contado (ouve_dela: de_quem)
 VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
-COM_QUEM = 'com quem ele fala'   # a saída do livro 'de-quem-e' para o pedido de como tratá-lo dito sem o nome de um robô: vale para o robô com quem ele fala (30/12 03:22: "Pode me chamar de senhor", dito à Stella, foi guardado para todos, e a linha velha dela, "Jamal", ficou)
+COM_QUEM = 'com quem ele fala'   # a saída do livro 'de-quem-e' para o pedido de como tratá-lo: vale para o robô com quem ele fala. Quem é esse robô, diz a leitura "com quem ele fala" (intelecto.com_quem), e não esta
 CONHECIDAS, SO_PARA = 30, 'só para %s: '   # quantas pessoas e conjuntos vão à leitura dele · o começo da linha da ficha de uma pessoa que vale para UM robô só (da_pessoa)
 CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
 _APONTADA = {}   # {a fala: {'nome': a ficha em que o Intelecto a juntou, 'contou': o que ele contou, 'antes': a ficha como estava ANTES desta fala, 'pessoa': de quem é (ficha de pessoa) ou '', 'so': o robô a quem vale, 'fato': o fato da pessoa, 'cita': a pessoa conhecida de que a fala fala}}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
@@ -486,7 +486,7 @@ def ouve_dela():
 def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
     """O INTELECTO JUNTOU (dono 28/12 06:31: "Quem junta é o intelecto, ele entrega a bibliotecaria e ela organiza a biblioteca"). A bibliotecária não entende nada: só acha o lugar e separa a ficha, como está, para quem pensa.
     1) O FATO DE UMA PESSOA QUE DURA (pessoa = intelecto.de_quem(frase); dono 30/12) vai à ficha DA PESSOA, qualquer que seja a conversa: a do dono (SENHOR), a de outra pessoa ou a de um conjunto (o nome que ele escreveu em "quem");
-    vale_para = o nome de um robô: a linha é só dele (SO_PARA); = COM_QUEM (um pedido de como tratá-lo, sem nome): é só do robô com quem ele fala (com). 2) Senão, e só quando a Stella ouve (ela): anotou['ficha'] diz a ficha da conversa — um nome do catálogo, NOVA (o assunto que ele acabou de dizer: `assunto`) ou NENHUMA.
+    vale_para = COM_QUEM (um pedido de como tratá-lo): a linha é só do robô com quem ele fala (com: o que a leitura "com quem ele fala" disse — aprende._do_intelecto), e leva SO_PARA. 2) Senão, e só quando a Stella ouve (ela): anotou['ficha'] diz a ficha da conversa — um nome do catálogo, NOVA (o assunto que ele acabou de dizer: `assunto`) ou NENHUMA.
     Guardar é depois, com o momento inteiro (guarda_momento). Uma vez por fala. anotou = intelecto.anotou(frase)"""
     anotou, P = anotou or {}, pessoa or {}
     if frase in _APONTADA or not (anotou or P): return
@@ -500,7 +500,7 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
         qual, F = str(anotou.get('ficha') or '') if ela else '', {aprende._chave(a['assunto']): a for a in V if not _e_pessoa(a)}; de = ''
         nome = qual if qual and aprende._chave(qual) in F else limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''; f = F.get(aprende._chave(nome)) if nome else None
     _APONTADA[frase] = {'nome': f['assunto'] if f else nome if aprende._chave(nome) else '', 'contou': limpo(anotou.get('contou'), 300), 'fato': fato, 'antes': list((f or {}).get('contou') or []), 'pessoa': de,
-                        'so': (com if P.get('vale_para') == COM_QUEM else P.get('vale_para') if P.get('vale_para') in (casa.STELLA, *casa.ROBOS) else '') if de else '', 'cita': P.get('cita') if P.get('cita') in K else ''}
+                        'so': com if de and P.get('vale_para') == COM_QUEM else '', 'cita': P.get('cita') if P.get('cita') in K else ''}
     while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
 
 
