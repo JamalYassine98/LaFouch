@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ler o esboço novo do Argus (robôs conversam) e mandar as telas ao dono",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798658675.9969385,
+   "r": "esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado"
+  },
   {
    "t": 1798657965.0135615,
    "r": "livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria"
@@ -38,10 +42,6 @@
   {
    "t": 1798634501.4867523,
    "r": "Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar"
-  },
-  {
-   "t": 1798634365.2820582,
-   "r": "Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar"
   }
  ],
  "bateria": {
