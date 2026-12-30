@@ -24,3 +24,7 @@ A 1ª tentativa (o livro na tela de ler aula, uma folha de rolar) saiu: o livro 
 - **App:** a página de livro leva em cima o título da parte; o caderno que só tem livro abre na 1ª página e o "Ir para" dele vai na ordem de ler; o subtítulo da Biblioteca.
 - **Ordem de ir ao ar:** a regra → o PC → o app.
 - **Falta acertar na implementação:** as quebras de linha do livro dentro da página (hoje a página junta as linhas).
+## LETRA E FORMATO DE LIVRO (30/12 09:20; dono 08:55: "1. Livro como letra e formato de livro. 2. Caderno que são as anotações da Stella (se isso for útil)" · 08:57: "os desenhos… e o videogame podem ir embora… o diário pode sim ser útil" · 09:11 "Aprovado")
+- A página de livro é IMPRESSA: sem pauta, letra de livro (a Fraunces que o app já tem), o título da parte como cabeça de página, cada linha do livro no parágrafo dela. A letra de mão fica só no que ela escreve.
+- A estante "Dela" fica com Voz e ouvido e o Diário; Desenhos e o livro Artes saem (Fila 152, junto com o videogame).
+- A decidir: a página do livro fica pela metade porque a nuvem aceita 400 letras por página (a medida da página escrita à mão); a de livro cabe ~900.

@@ -1,13 +1,22 @@
 diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
-index fd5f94c2d..030dbe13a 100644
+index fd5f94c2d..15c46ff10 100644
 --- a/src/familias/stella-caderno.js
 +++ b/src/familias/stella-caderno.js
+@@ -39,7 +39,7 @@
+     if (n === undefined) n = Infinity;
+     var a = (d.lapis || '').length, r = a + (d.marca ? CD_TRACO : 0), b = r + (d.tinta || '').length, fim = n >= b, feito = function (de) { return Math.max(0, Math.min(1, (n - de) / CD_TRACO)); }, M = {};
+     if (d.marca) M[d.marca] = [feito(a), d.mau && fim ? 'x' : '']; if (d.certa) M[d.certa] = [feito(b), 'ok'];
+-    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
++    return '<div class="cdPg' + (d.livro ? ' cdLv' : '') + '"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.livro ? String(d.lapis || '').split('\n').map(function (l) { return '<p class="cdLi">' + esc(l) + '</p>'; }).join('') : d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
+       (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
+   }
+   // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
 @@ -79,7 +79,7 @@
    // (dono 24/12 10:50: "Devia ter a pergunta e a aula não?"): numa conversa, quem escreveu; num exercício (sem u.de), a aula, o que ela pergunta (u.p) e se acertou
    function cdDaProva(u, num, i, aula) { var m = cdMarca(u); return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: m.q, op: m.op, vaga: u.pronta === false && u.de && m.op.length, lapis: u.e, marca: m.r[0], tinta: m.r[1], fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certa: m.g[0], certo: m.g[1] }; }
    function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
 -  function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
-+  function cdDoLivre(p, i, t) { return { n: i, topo: p.faz === 'livro' ? t : (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
++  function cdDoLivre(p, i, t) { return { n: i, livro: p.faz === 'livro', topo: p.faz === 'livro' ? t : (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
    // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
    function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
    function cdPag(st, x, k) { var L = (st.pags || {})[x.id]; if (!L || L.length < x.n) cdBusca(x.id); return L && L[k]; }   // a página k da parte x (undefined enquanto não chega)
@@ -40,3 +49,18 @@ index fd5f94c2d..030dbe13a 100644
      if (!E.length) { cdPoe(el, h + lfVazioHtml(ICO_D.notif, 'Esperando o PC', 'A biblioteca aparece quando o PC contar.')); return; }
      h += bbEstudo(st, Q || nF) +
        (stLer().length ? '<section class="nvLista cdLug">' + stLer().map(function (x) { return stLinha(x, 'para o senhor ler'); }).join('') + '</section>' : '') +
+diff --git a/www/style.css b/www/style.css
+index 121f62ec9..8f6884e7e 100644
+--- a/www/style.css
++++ b/www/style.css
+@@ -3572,6 +3572,10 @@ html.visita #comodos{z-index:55}   /* acima da vaga da visita (.saCam, 50), abai
+ .cdQ{font-size:calc(17px*var(--k,1));line-height:calc(22px*var(--k,1));font-weight:600;color:#26262f;padding-top:4px}
+ .cdPg{--v:8px;--ln:30px}.cdGr .cdPg{--v:var(--ln)}.cdPg.cdCheia,.cdGr .cdPg.cdCheia{--v:0px}.cdGr .cdPg.cdFina{--ln:24px;background-position:0 0,0 0,0 1px,0 0}.cdGr .cdPg.cdFina p.cdFz{margin:1px 0!important;padding-block:0}.cdPg .cdPq+.cdQ,.cdPg .cdQ+.cdLp,.cdPg .cdQ+.cdTt,.cdPg p+.cdOp{margin-top:var(--v)}.cdQ span+span::before{content:"· "}.cdGr .cdQ span+span::before{content:none}.cdGr .cdQ span{display:block}
+ .cdOp{display:flex;flex-wrap:wrap;column-gap:22px}.cdGr .cdOp{display:block}.cdOp span+span::before{content:none}.cdOp .op{padding-left:1.6em}.cdOp b{position:relative;display:inline-block;width:1.6em;margin-left:-1.6em;font-weight:inherit}.cdMa{position:absolute;left:-9px;top:-1px;width:calc(100% + 8px);height:calc(100% + 1px);overflow:visible;fill:none;stroke:#1d2b57;stroke-width:2.3;stroke-linecap:round;text-indent:0}.cdMa.x{opacity:.55}.cdMa.ok{stroke:#17633b}
++/* O LIVRO QUE ELA LÊ (30/12, work/esbocos/biblioteca-so-o-util; dono: "livro como letra e formato de livro"): a página de livro é impressa — sem pauta, letra de livro, o título da parte em cima como cabeça de página. A letra de mão é só do que ela escreve */
++.cdPg.cdLv,.cdGr .cdPg.cdLv{background:linear-gradient(90deg,rgba(88,64,30,.38),rgba(88,64,30,.09) 5%,transparent 13%),radial-gradient(130% 110% at 96% -8%,rgba(255,246,220,.95),transparent 58%),#f3ead2}
++.cdPg.cdLv small{text-align:center;font:600 10.5px/16px var(--sans,system-ui),sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a7650;padding-bottom:8px}
++.cdPg.cdLv .cdLi,.cdGr .cdPg.cdLv .cdLi{font:400 calc(14.5px*var(--k,1))/calc(21px*var(--k,1)) Fraunces,Georgia,serif;color:#2b2620;padding:0;margin:0 0 calc(7px*var(--k,1))!important;text-align:left;hyphens:auto}
+ .cdLp{font:500 calc(21px*var(--k,1))/calc(23px*var(--k,1)) "Lápis da Stella",cursive;color:#6b6659;padding-top:8px}
+ .cdTt{font:700 calc(26px*var(--k,1))/calc(28px*var(--k,1)) "Tinta da Stella",cursive;color:#1d2b57;padding-top:8px}
+ .cdTt.x span:first-child{text-decoration:line-through;text-decoration-color:#c0392b;text-decoration-thickness:2px;opacity:.6}
