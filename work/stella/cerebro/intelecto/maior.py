@@ -407,14 +407,17 @@ def de_quem(frase, conhecidas=(), porta=PORTA):
 
 
 def com_quem(frase, mesa, falava='', fio=(), porta=PORTA):
-    """COM QUEM ELE FALA (dono 30/12: "os robôs ainda não entenderam perfeitamente com quem eu estou falando" · 20/12: "o intelecto é mais que suficiente para entender com quem eu estou falando"): uma leitura curta, só disto → os nomes
-    da mesa a quem a fala é dita, na ordem da mesa; () = ninguém em especial (a conversa segue com quem falava). mesa = os nomes de quem está na conversa · falava = quem respondeu por último · fio = as últimas falas, cada uma com
-    o nome de quem disse (o que o robô pensou não vai: ele não disse). Não olha o assunto. A aula: 'com-quem-fala'."""
-    livro, forma = aula('com-quem-fala'); M = [str(m).capitalize() for m in mesa]; nomes = {'type': 'array', 'maxItems': len(M), 'items': {'type': 'string', 'enum': M}}
-    forma = dict(forma, properties={k: nomes for k in forma['properties']}); eu = str(falava).capitalize(); F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
-    r = usa(porta, prazo=120)(livro, 'NA MESA: %s\nELE FALAVA COM: %s\nCONVERSA:\n%sdono: %s' % (', '.join(M), eu or 'ninguém', ''.join('%s: %s\n' % x for x in F), ' '.join(str(frase or '').split())[:600]), forma, 80)[0]
+    """COM QUEM ELE FALA (dono 30/12: "os robôs ainda não entenderam perfeitamente com quem eu estou falando" · 20/12: "o intelecto é mais que suficiente para entender com quem eu estou falando" · 29/12: "falar SOBRE um robô
+    não é chamá-lo"): uma leitura curta, só disto → os nomes da mesa a quem a fala é dita, na ordem da mesa; () = ninguém em especial (a conversa segue com quem falava). mesa = os nomes de quem está na conversa · falava = quem
+    respondeu por último · fio = as últimas falas, cada uma com o nome de quem disse (o que o robô pensou não vai: ele não disse). QUAIS NOMES ESTÃO ESCRITOS na fala é olhar letras, e quem olha é o programa (medido em 30/12: ela
+    "achava" nomes que não estavam lá); ENTENDER se cada um é chamado ou só citado, e se ele fala a todos, é dela. Não olha o assunto. A aula: 'com-quem-fala'."""
+    livro, forma = aula('com-quem-fala'); M = [str(m).capitalize() for m in mesa]; eu = str(falava).capitalize(); dita = casa.sem_acento(' '.join(str(frase or '').split())).lower()
+    E = [m for m in M if re.search(r'(?<![^\W_])%s(?![^\W_])' % re.escape(casa.sem_acento(m).lower()), dita)]   # os nomes da mesa escritos na fala, inteiros, com qualquer letra
+    F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
+    forma = dict(forma, properties={**{m: {'type': 'string', 'enum': ['chamado', 'citado']} for m in E}, **forma['properties']}, required=[*E, *forma['required']])
+    r = usa(porta, prazo=120)(livro, 'NA MESA: %s\nELE FALAVA COM: %s\nCONVERSA:\n%sdono: %s\nNOMES ESCRITOS NA FALA: %s' % (', '.join(M), eu or 'ninguém', ''.join('%s: %s\n' % x for x in F), ' '.join(str(frase or '').split())[:600], ', '.join(E) or 'nenhum'), forma, 80)[0]
     com_quem.leu = r   # a leitura inteira, para a medida ver cada campo (work/esbocos/o-que-fazer/mede_com_quem.py)
-    return _falou(tuple(M), r.get('para'))
+    return tuple(M) if r.get('a_todos') == 'sim' else tuple(m for m in E if r.get(m) == 'chamado')
 
 
 def sabe(tem, pensou, porta=PORTA):
