@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-101835-670",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "4a4383ffa00cb2883c43fa6efb4bbb594d07321f",
  "ramo": "pc/argus/argus-1230-101835-670",
  "pedido_em": "2026-12-30 10:18:35",
+ "commit": "4a4383ffa00cb2883c43fa6efb4bbb594d07321f",
  "comeco": "2026-12-30 10:18:50",
- "onde": "pc",
  "argus": [
   "argus-1230-101835-670"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-101835-670": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Pronto. Tirei da folha da escola 77 aulas das matérias que saíram (de 426 para 349), e elas foram para \"recusada\" com o motivo guardado; a recusada passou de 461 para 538. As outras filas não mudaram. Antes de mexer, foi feita uma cópia completa da fila. Essa cópia fica só neste computador, no caminho da cópia do pedido.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella` rodaram; `git status` não mostrou mudança nos arquivos. Antes de rodar, li o código de `limpa-folha` (em `work/stella/memoria/estudo.py`, função `tira_da_fila`): ele copia a fila antes e marca as aulas que sairam como \"recusada\" com o motivo; nenhuma linha é apagada. Rodei `python3 work/stella/memoria/estudo.py limpa-folha \"a matéria saiu da escola (dono 30/12 10:16)\"` uma vez, em primeiro plano; saída completa:\n{\"antes\": {\"feito\": 6042, \"recusada\": 461, \"dono\": 184, \"estudando\": 1, \"duvida\": 5718, \"fila\": 41, \"folha\": 426}, \"depois\": {\"feito\": 6042, \"recusada\": 538, \"dono\": 184, \"estudando\": 1, \"duvida\": 5718, \"fila\": 41, \"folha\": 349}, \"tirados\": 77, \"copia\": \"/mnt/d/LaFouch/Stella/central/aprendizado/backup-estudo-2026-12-30-101906.jsonl\"}\nNão usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos; a mudança foi feita pelo próprio comando, não por mim). Não fiz commit nem push.",
  "fim": "2026-12-30 10:19:16",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 4.057171155000001,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 300743,
+  "cache_read_input_tokens": 947542,
+  "output_tokens": 22,
+  "falas": 4
+ },
+ "voltas": 4,
+ "minutos": 0.4
 }
