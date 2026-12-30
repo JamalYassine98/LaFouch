@@ -201,7 +201,7 @@ def colegas(nome):
         try: t = open(ficha(r), encoding='utf-8').read()
         except (OSError, KeyError): continue
         m = re.search(r'^### O que el[ea] faz[^\n]*\n(.*?)(?=^#|\Z)', t, re.M | re.S)
-        o = re.sub(r'^%s = ' % r, '', ' '.join(m.group(1).split()).strip('“”"'), flags=re.I) if m else ''
+        o = re.sub(r'^%s = ' % r, '', m.group(1).strip().split('\n')[0].strip().strip('“”"'), flags=re.I) if m else ''   # a 1ª linha é o ofício; o resto da seção é para ele mesmo
         if o: C[r] = o if len(o) <= 320 else re.sub(r'(?<=[.!?])[^.!?]*$', '', o[:320]) or o[:320]
     return C
 
