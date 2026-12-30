@@ -256,6 +256,7 @@
 - **entrega-na-conversa** — implementado — v757 no Teste + PC + regra de teste; o dono testa
 - **esboco-no-celular** — IMPLEMENTAR (APP) — APROVADO pelo dono 02/12 15:17 (v3) — junto da v642 do LaFouch Teste; montável work/esbocos/esboco-no-celular/ (COMO-FAZER.md); ligar: NUVEM (esbocos/<id> na nuvem de testes) + ESBOCO (workflow que publica os esboços)
 - **escada-nova** — IMPLEMENTAR — APROVADO pelo dono 10/12 21:18 (por dentro; em 3 partes: soma sem o PC e escolhendo antes · piso e teto por robô · cota do Haiku do dia)
+- **escola-se-melhora-sozinha** — ANOTADO (dono 30/12 15:37 e 15:48): no tempo livre ela faz a prova, e com o boletim ruim um professor melhorado ajusta uma copia do livro; refaz a prova; nota subiu sem perder o que acertava = entra o livro novo; livro mestre de fora. Estudar o que ja existe e desenhar antes. Ver work/stella/CADERNO.md 30/12
 - **escritorio-argus** — esboço pronto — esperando o dono
 - **espera-por-logica** — implementado — PC no main + app v752 no Teste (publicando); o dono testa
 - **faixa-abre-a-mesa** — v745: o Claudinho ENTROU na mesa (19/12 07:57), chamado pelo chat; o Argus entra sozinho — falta o dono chamá-lo à tela e ver o cursor
