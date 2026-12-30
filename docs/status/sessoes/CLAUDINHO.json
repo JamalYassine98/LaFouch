@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Biblioteca parte B: o texto dos livros (PC + regra + app), estudo do código",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798630909.5174007,
+   "r": "Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono"
+  },
   {
    "t": 1798630213.917353,
    "r": "Biblioteca parte A pronta aqui (PC: caderno sem provas de livro, 3 estantes, nomes dos livros) — NÃO enviada: o dono conversa com a Elia; espera o 'pode enviar'"
@@ -38,10 +42,6 @@
   {
    "t": 1798627519.986108,
    "r": "limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo"
-  },
-  {
-   "t": 1798626591.146721,
-   "r": "limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código"
   }
  ],
  "bateria": {
