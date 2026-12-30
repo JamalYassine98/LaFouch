@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | plano das fichas: circuito (partes 1 e 2), depois medir (3) | — |
 
 ## Fila
 
