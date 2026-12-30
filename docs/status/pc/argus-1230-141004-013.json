@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-141004-013",
+ "papel": "ARGUS",
+ "tarefa": "Tarefa curta, sem olhos, sem mudar nenhum arquivo do projeto. Na pasta do projeto (onde existe work/stella/casa.py), ache o arquivo conserta_ficha_dono.py que está na pasta 'Claude outputs/junto' ao lado da pasta central do PC — o caminho sai deste comando: python3 -c \"import sys,os;sys.path.insert(0,'work/stella');import casa;print(os.path.join(os.path.dirname(casa.pc_central()),'Claude outputs','junto','conserta_ficha_dono.py'))\" . Rode-o DUAS vezes com python3, a partir da pasta do projeto: primeiro sem argumento (só mostra) e depois com o argumento faz. Mostre a saída inteira das duas vezes, sem resumir. Não edite o arquivo, não rode mais nada.",
+ "commit": "32d4c4dc3a581fb0ae0ce0ee41f6807ef095064c",
+ "quem": "ARGUS",
+ "em": "2026-12-30 14:10:04",
+ "modelo": "haiku"
+}
