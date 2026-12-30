@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-015546-162": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste de leituras em paralelo não terminou. O programa travou logo na parte das quatro leituras ao mesmo tempo, com um erro interno dele, e não deu o resultado. O servidor de leitura está ligado e com as quatro vagas livres, então o problema está no programa de teste, não no servidor. Não mexi no programa, porque o pedido proíbe mudar arquivos. Precisa de uma correção do programa antes de rodar de novo.\n\n— TÉCNICO: `git fetch origin main` trouxe origin/main até 0e68853f7. `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` atualizou os caminhos, e o git mostra `mede_arruma.py` e `mede_paralelo.py` como modificados e já no índice (efeito do checkout pedido; não editei nenhum arquivo). Rodei `python3 work/esbocos/o-que-fazer/mede_paralelo.py .` uma vez, em primeiro plano. Saída: `/props` e `/slots` mostram 4 vagas, todas livres (n_ctx 24576). Depois: `KeyError: 1` na linha 28 de `mede_paralelo.py`, no trecho `R[i][0] for i in Q`: a chave 1 não existe em `R` quando o programa monta a lista das leituras em fila. Código de saída 1. Não usei olho nem ferramenta de agentes, porque era a execução de um script e não havia parte a repartir. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 01:56:16",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }

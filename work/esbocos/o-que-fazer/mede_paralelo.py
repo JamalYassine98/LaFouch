@@ -1,7 +1,15 @@
 # A MEDIDA DO PARALELO (30/12, a "cereja" do dono: "a leitura pode ser MUITO mais eficiente… fazendo ele ler em paralelo"): com o Intelecto que JÁ está ligado, sem religar nada —
 # quantas leituras ao mesmo tempo ele aceita hoje (as vagas do servidor) e quanto tempo levam 4 leituras em fila × as mesmas 4 juntas. Só LÊ fichas inventadas (as de mede_arruma); nada é guardado.
 import sys, os, json, time, threading, urllib.request
-import mede_arruma as A   # (ele já se põe no python do plantão e acha a casa)
+try: import numpy  # noqa: F401
+except ImportError:   # o python do sistema não tem o que a Stella usa: roda com o MESMO python do plantão dela
+    import glob
+    for c in glob.glob('/proc/[0-9]*/cmdline'):
+        try: A = open(c, 'rb').read().split(b'\0')
+        except OSError: continue
+        if len(A) > 1 and any(x.endswith(b'plantao.py') for x in A[1:3]) and b'python' in A[0] and A[0].decode() != sys.executable: os.execv(A[0].decode(), [A[0].decode(), os.path.abspath(__file__), *sys.argv[1:]])
+    raise
+import mede_arruma as A   # as fichas inventadas, e a casa
 from intelecto import maior
 diz = lambda *a: (print(*a, flush=True), open(SAIDA, 'a', encoding='utf-8').write(' '.join(map(str, a)) + '\n'))
 SAIDA = os.path.join(os.path.dirname(A.SAIDA), 'paralelo.txt'); open(SAIDA, 'w', encoding='utf-8').close()

@@ -12,7 +12,7 @@ except ImportError:   # o python do sistema não tem o que a Stella usa: roda co
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
 from intelecto import maior
-SAIDA = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto', 'arrumacao.txt'); open(SAIDA, 'w', encoding='utf-8').close()
+SAIDA = os.path.join(os.path.dirname(casa.pc_central()), 'Claude outputs', 'junto', 'arrumacao.txt')
 def diz(*a):
     print(*a, flush=True)
     with open(SAIDA, 'a', encoding='utf-8') as f: f.write(' '.join(map(str, a)) + '\n')
@@ -30,7 +30,7 @@ F = [   # (o nome da ficha, as linhas, as que deixam de valer, o caso)
  ('telefone da oficina', ['O senhor contou que o telefone da oficina termina em 40.', S % 'Termina em 40, senhor.', 'O senhor disse que na verdade termina em 48.', S % 'Corrigido: 48.', 'O senhor repetiu: termina em 48.'], [1, 2], 'corrigiu um número'),
 ]
 if __name__ == '__main__':
-    ok = 0
+    open(SAIDA, 'w', encoding='utf-8').close(); ok = 0
     for nome, L, certo, caso in F:
         try: r = maior.vale(nome, L, maior.PORTA)
         except Exception as e: diz('ERRO · %s: %s' % (nome, str(e)[:300])); continue
