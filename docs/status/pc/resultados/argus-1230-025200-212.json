@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-025200-212",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "5f320cce5386c4c609b3fa92e3c51cda4bf859ba",
  "ramo": "pc/argus/argus-1230-025200-212",
  "pedido_em": "2026-12-30 02:52:00",
+ "commit": "5f320cce5386c4c609b3fa92e3c51cda4bf859ba",
  "comeco": "2026-12-30 02:52:16",
- "onde": "pc",
  "argus": [
   "argus-1230-025200-212"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-025200-212": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O teste de quem fala acertou nas 26 frases em três pontos: de quem é a fala, se ela dura e para quem vale. Em 25 de 26 também não inventou quem foi citado. O único erro foi \"A gente não trabalha aos domingos\": a ferramenta disse que a turma do vôlei foi citada, quando não foi nenhuma turma. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_de_quem.py .` uma vez, em primeiro plano, código 0. Saída final: \"de quem é: 26 de 26 · dura: 26 · para quem vale: 26 · quem cita: 25\". O erro está em \"A gente não trabalha aos domingos\" (cita: a turma do vôlei; o certo: ninguém). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 02:52:45",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.8864446050000008,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14450,
+  "cache_read_input_tokens": 261236,
+  "output_tokens": 23,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 0.5
 }
