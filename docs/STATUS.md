@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a escola, sem limpeza (dono 12:26): a régua da prova e a medida do antes de 'ouvir o que ele acabou de dizer, sem repetir nem inventar' | work/stella/escola/treina.py |
+| CLAUDINHO | os livros identicos as 06:21 (dono 12:55: 'So recupera os livros nada mais') | work/stella/escola/intelecto/base |
 
 ## Fila
 
