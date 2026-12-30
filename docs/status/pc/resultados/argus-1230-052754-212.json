@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-052754-212",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "ed9a1e8667070684d54eb66b3f949c29792e308a",
  "ramo": "pc/argus/argus-1230-052754-212",
  "pedido_em": "2026-12-30 05:27:54",
+ "commit": "ed9a1e8667070684d54eb66b3f949c29792e308a",
  "comeco": "2026-12-30 05:28:10",
- "onde": "pc",
  "argus": [
   "argus-1230-052754-212"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-052754-212": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O teste de quem fala acertou 31 de 32 em quem é o dono da fala. Quem erra desta vez: \"Lá em casa ninguém toma refrigerante\" (achou que foi o senhor quem falou, quando é um grupo de pessoas da casa) e \"Minha mãe prefere que a chamem de dona Rosa\" (achou que a fala vale só para quem está conversando, quando vale para todos). Em todas as frases a informação de \"dura\" e de \"quem foi citado\" saiu certa. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_de_quem.py .` uma vez, em primeiro plano, código 0. Saída final: \"de quem é: 31 de 32 · dura: 32 · para quem vale: 31 · quem cita: 32\". Erros: \"Lá em casa ninguém toma refrigerante\" (de quem: quem fala; o certo: um conjunto de pessoas); \"Minha mãe prefere que a chamem de dona Rosa\" (vale para: com quem ele fala; o certo: todos). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 05:28:45",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 3.356408505000002,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 14867,
+  "cache_read_input_tokens": 520250,
+  "output_tokens": 28,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 0.6
 }
