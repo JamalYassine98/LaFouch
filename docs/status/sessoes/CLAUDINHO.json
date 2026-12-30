@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "ensinar o passo que escolhe a forma da fala (exemplos pedido → forma) e provar só isso",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798594675.1831346,

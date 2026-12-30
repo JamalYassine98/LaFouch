@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ensinar o passo que escolhe a forma da fala (exemplos pedido → forma) e provar só isso | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
