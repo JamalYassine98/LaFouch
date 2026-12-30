@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | ler como o Intelecto dá o nome às fichas e como elas voltam (gostos do dia a dia) | — |
 
 ## Fila
 
