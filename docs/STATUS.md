@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 1: ler o caminho da Elia por inteiro e desenhar no circuito hoje × como fica (só leitura) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
