@@ -602,10 +602,12 @@ DITO, DITO_SO_A_FALA = .6, 1.3   # quanto um momento guardado tem de bater para 
 # momentos a palavra está: um assunto falado sete vezes deixava de ser raro, e quanto mais se falava dele menos ele vinha (a caixa do teste: nada veio, e ela pediu ajuda)
 
 
-def foi_dito(lembrar, frase='', n=3):
+def foi_dito(lembrar, frase='', n=3, robo=casa.STELLA):
     """O QUE FOI DITO, DO HISTÓRICO DA CONVERSA (28/12): a conversa inteira está guardada, palavra por palavra (memoria/conversa.py), e a mesa dela é pequena. Daqui vêm os MOMENTOS que batem com o que ela quis lembrar
     (a linha "lembrar" da vontade) e com a fala dele de agora, COMO FORAM DITOS: a fala dele e, junto, o que ela respondeu — uma ordem antiga sem a resposta parece ordem aberta (18:26) → [uma frase por momento], o que
-    mais bate primeiro. Não depende da ficha (a instrução foi guardada numa, o pedido de reler apontado a outra: 18:37) nem de ela ter escrito do que lembrar (escreveu "nada" em três de três: 18:48–18:58)."""
+    mais bate primeiro. Não depende da ficha (a instrução foi guardada numa, o pedido de reler apontado a outra: 18:37) nem de ela ter escrito do que lembrar (escreveu "nada" em três de três: 18:48–18:58).
+    robo = QUEM LÊ (dono 30/12 05:42: "todos se transformaram em Stella"): "eu respondi" é só a resposta DELE; a de outro vem com o nome de quem a deu. Até aqui o "eu" era sempre a Stella: o Argus recebia as
+    respostas dela como dele ("e eu respondi: Sou a Stella…"), e pensou "Eu sou a Stella, responsável por coordená-los"."""
     import collections, calendar, time, math
     from intelecto.porta import palavras
     wl, wf = palavras(lembrar or ''), palavras(frase or '')
@@ -626,7 +628,7 @@ def foi_dito(lembrar, frase='', n=3):
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
-    return ['no histórico da conversa, em %s, %s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if L[i][0][0] == casa.STELLA else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x)) for _, _, i in N]
+    return ['no histórico da conversa, em %s, %s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if L[i][0][0] == robo else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x)) for _, _, i in N]
 
 
 def _plano_do_assunto(assunto):
