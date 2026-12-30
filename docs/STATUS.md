@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o livro mestre: proteger as pessoas, sempre na mesa de quem pensa | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/base |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 03:39 — CLAUDINHO: o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar
 - 30/12 03:24 — CLAUDINHO: a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao
 - 30/12 03:00 — CLAUDINHO: parte 4: a ficha da pessoa ligada (d19c18f72): de quem é o fato, para quem vale, o tratamento pelo livro e pela ficha; medido 25 de 26; falta ver na conversa e a ficha da Stella
 - 30/12 02:27 — CLAUDINHO: parte 4a no ar (4a643863f): a ficha do senhor; espera o teste dele na mesa
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 01:13 — CLAUDINHO: arrumação ligada (47e1b483a), ponte quente 01:12; na mesa com o dono para testar
 - 30/12 01:08 — CLAUDINHO: livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando
 - 30/12 00:23 — CLAUDINHO: livro curto 'Conversar' no ar (81aa7c4a7), experiência do dono; fumaça: estrutura ok, opinião e boa-noite ainda falham; a Elia fica para depois de estudar a trava do versículo
-- 30/12 00:11 — CLAUDINHO: livro curto 'Entregar em linhas' no ar (4148750cc) por decisão do dono, visto no celular dele; próximo: livro 'Conversar' (parágrafo: resposta · apoio · fecho) pelos manuais
