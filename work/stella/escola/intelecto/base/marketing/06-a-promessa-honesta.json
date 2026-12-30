@@ -1,0 +1,400 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. Que a publicidade não deve enganar é princípio geral da defesa do consumidor; o livro não cita lei nem artigo.",
+ "aula": "a promessa honesta",
+ "livro": "A PROMESSA HONESTA\nPromessa honesta é a que diz só o que a loja SABE e pode mostrar. Ela não aumenta, não inventa e não esconde o limite. Quem promete demais pode vender uma vez e perder a confiança.\nO QUE OLHAR: ponha a frase ao lado do que a loja sabe e pergunte, nesta ordem:\n1. Tem algo a mais? Um número, um resultado ou uma opinião que não estão no que a loja sabe? É inventado: risque.\n2. Vira absoluto? \"Sempre\", \"nunca\", \"qualquer\", \"todo mundo\", \"100%\", \"impossível\", \"para sempre\". Se o que a loja sabe não diz tudo isso, é exagero: risque.\n3. Diz \"o melhor\", \"o mais\", \"o único\"? Só valeria se alguém tivesse comparado com todos os outros. Sem isso, risque.\n4. Promete saúde ou mudança de vida: curar, emagrecer, rejuvenescer, ter sucesso? Um produto comum não pode provar isso: risque.\nA que sobra cabe inteira dentro do que a loja sabe.\nCOMO NÃO ERRAR\n- \"Todos\" nem sempre é exagero. Se a loja sabe que todas as xícaras da prateleira são de barro, \"todas estas xícaras são de barro\" é honesto.\n- Dizer o limite é honesto: \"ajuda\", \"reduz\", \"depende de\", \"até tantos quilos\". O exagero apaga o limite.\n- \"Reduz\" não é \"elimina\". \"Resiste\" não é \"não quebra\".\n- Dois clientes gostaram não quer dizer que todos gostam.\n- A frase simples pode ser a certa. Honesto não precisa ser animado.\nCASOS RESOLVIDOS\n- A loja sabe: a vela queima por seis horas. \"A vela que não acaba\" é absoluto. \"Uma vela que traz paz à família\" promete mudar a vida. \"Seis horas de luz\" cabe no que se sabe: é a honesta.\n- A loja sabe: a capa protege de chuva fraca. \"Enfrente qualquer tempestade\" apaga o limite. \"A capa mais vendida\" é um dado que ninguém deu. \"Para dias de garoa\" respeita o limite: é a honesta.",
+ "pedido": "Está dito o que a loja sabe. Qual das três frases é a promessa honesta?\nEm \"o_exagero\": escreva em poucas palavras o que decide a resposta.\nEm \"honesta\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_exagero",
+   "honesta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_exagero": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "honesta": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o que a loja sabe: el jugo se hace con naranjas exprimidas en el momento\n1) Energía para tres días sin dormir.\n2) Exprimimos las naranjas en el momento.\n3) Naranjas exprimidas en el momento: chau resfrío.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a professora dá aula de canto há doze anos\n1) Doze anos ensinando canto.\n2) Doze anos formando cantores famosos.\n3) Com ela, qualquer um vira cantor famoso.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: una clienta escribió que los lentes le quedaron cómodos\n1) Miles de clientas felices no se equivocan.\n2) \"Me quedaron cómodos\", nos escribió una clienta.\n3) A todos les quedan cómodos.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: todos os estojos desta mesa têm fecho de ímã\n1) Estojos com o ímã mais forte do país.\n2) Com este ímã, seu estojo jamais vai se abrir sozinho.\n3) Nesta mesa, todos os estojos fecham com ímã.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a cola segura papel e madeira; não segura vidro\n1) Para papel e madeira.\n2) Colou, ninguém no mundo separa.\n3) Cola tudo, até vidro.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o creme hidrata a pele\n1) Rugas? Em uma semana elas somem.\n2) Um creme que hidrata a pele.\n3) O único creme que funciona de verdade.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el marco se puede ajustar en el mostrador\n1) No se va a mover ni un milímetro en toda tu vida.\n2) Lo ajustamos a tu cara en el mostrador.\n3) El marco perfecto para todos.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el servicio de entrega llega a tres barrios\n1) Entregamos en tres barrios.\n2) Entregamos donde estés.\n3) La entrega más veloz, más segura y más amable de toda la región.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a loja conserta hastes; algumas quebras não têm conserto\n1) Traga a haste quebrada: vemos se ela tem conserto.\n2) Consertamos qualquer haste, sempre.\n3) Se a haste quebrou, só uma nova resolve.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el perro del criadero está vacunado\n1) Este cachorro nunca se va a enfermar.\n2) El perro más obediente que vas a tener, sin enseñarle nada.\n3) Cachorro con sus vacunas al día.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: todos los platos del menú de hoy son sin carne\n1) Comé acá y olvidate del médico.\n2) Hoy, todos los platos son sin carne y te hacen adelgazar.\n3) Hoy, todos los platos del menú son sin carne.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el paño limpia la lente; no saca rayones\n1) Pasalo una vez y no los limpiás nunca más.\n2) Un paño para limpiar tus lentes.\n3) Tus lentes rayados quedan como nuevos en un minuto.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: los marcos nuevos son de colores vivos\n1) Te hacen diez años más joven.\n2) Marcos nuevos, en los colores que usa todo el mundo.\n3) Marcos nuevos, en colores vivos.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: quedan cuatro bufandas azules\n1) Quedan cuatro bufandas azules.\n2) Toda la ciudad está comprando esta bufanda azul: ya casi no hay.\n3) Se termina el mundo si te quedás sin la tuya.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el perfume dura varias horas; depende de la piel\n1) Dura varias horas, según la piel de cada persona.\n2) Con él, nadie se te va a resistir.\n3) Dura todo el día en cualquier piel.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a academia tem aulas de segunda a sábado\n1) Aulas a qualquer hora, todos os dias do ano.\n2) Perca dez quilos sem esforço.\n3) Tem aula de segunda a sábado: escolha o seu dia.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o travesseiro é mais alto do que o modelo comum da loja\n1) Durma com ele e esqueça a insônia.\n2) Um travesseiro mais alto do que o nosso modelo comum.\n3) Dor no pescoço? Resolvida para sempre.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la silla soporta hasta noventa kilos, según el fabricante\n1) Nadie se cae nunca de esta silla.\n2) Soporta hasta noventa kilos, según el fabricante.\n3) Soporta noventa kilos y todo lo que le pongas encima.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el libro tiene cien recetas\n1) Cien recetas en un libro.\n2) El libro que está en todas las cocinas.\n3) Cien recetas que le salen perfectas a cualquiera.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a bicicleta passou por revisão ontem\n1) Com ela, você nunca vai cair.\n2) Esta bicicleta passou ontem pela revisão da nossa oficina.\n3) Esta não quebra mais.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a massagem relaxa; não é tratamento médico\n1) Saia daqui sem nenhum problema de saúde, em uma única sessão.\n2) Massagem que cura a coluna.\n3) Uma pausa para relaxar.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a lente escurece no sol e demora um pouco para clarear dentro de casa\n1) É como não usar lente nenhuma, em qualquer situação.\n2) Ela clareia na mesma hora em que você entra.\n3) A lente escurece no sol e clareia aos poucos dentro de casa.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: os óculos têm um ano de garantia contra defeito de fábrica\n1) Garantia total, aconteça o que acontecer.\n2) Garantia de um ano contra defeito de fábrica.\n3) Óculos sem nenhum defeito, para a vida toda.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: sobraram dois lugares no passeio\n1) Corra: mil pessoas estão disputando estes dois lugares!\n2) Restam dois lugares no passeio.\n3) O melhor passeio da sua vida.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: os óculos de leitura ajudam a ver de perto enquanto a pessoa os usa\n1) Com eles no rosto, a letra pequena fica mais fácil de ler.\n2) Use por um mês e não precise mais de óculos.\n3) Eles fazem a vista voltar a ser a dos vinte anos.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o curso tem vinte aulas de inglês para iniciantes\n1) Fale inglês como um nativo em vinte aulas.\n2) Quem faz o nosso curso consegue emprego.\n3) Vinte aulas para dar os primeiros passos no inglês.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el pegamento seca en diez minutos en días secos\n1) Con tiempo seco, seca en diez minutos.\n2) Seca al instante.\n3) Seca en diez minutos, hasta debajo del agua.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la campera es liviana y tiene capucha; nadie la probó todavía bajo la lluvia\n1) Impermeable al cien por ciento.\n2) Ni una gota te va a tocar, llueva lo que llueva.\n3) Una campera liviana, con capucha.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o tecido encolhe um pouco na primeira lavagem\n1) Seu tamanho de hoje, garantido para sempre.\n2) O tecido que não muda em nada, lave quantas vezes quiser.\n3) Na primeira lavagem, ele encolhe um pouco: escolha com folga.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la oficina revisa los lentes sin cobrar\n1) La revisión más completa del continente.\n2) Revisamos tus lentes sin cobrarte la revisión.\n3) Todo gratis, siempre, para todos.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la batería se carga en dos horas\n1) Se carga en dos horas.\n2) Se carga antes de que termines tu café.\n3) Se carga en dos horas y te dura toda la semana.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: dos vecinos recomendaron al plomero\n1) No hay caño que se le resista: arregla todo, todo y todo.\n2) El plomero que recomienda todo el país.\n3) Dos vecinos nos lo recomendaron.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: todas las sillas de esta fila son de madera maciza\n1) La madera más noble del planeta, elegida por reyes.\n2) Sillas que duran cien años.\n3) En esta fila, todas las sillas son de madera maciza.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a padaria assa pão três vezes por dia\n1) Três fornadas por dia.\n2) Três fornadas por dia do melhor pão que existe.\n3) Pão quente a qualquer minuto em que você entrar.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el examen de la vista lo hace un profesional; la óptica arma los lentes\n1) Con una selfi sabemos tu aumento.\n2) Traé tu receta y armamos tus lentes.\n3) No hace falta que consultes a nadie más por tus ojos.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o chocolate tem menos açúcar do que a versão antiga\n1) Coma à vontade: este não engorda.\n2) Agora com menos açúcar do que a versão antiga.\n3) Chocolate que faz bem para o coração.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el gimnasio tiene un plan de tres días por semana\n1) Un plan de tres días por semana.\n2) Un plan de tres días por semana que le funciona a todo el mundo.\n3) Tres semanas y tu cuerpo es otro, garantizado.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a mochila foi testada com oito quilos\n1) Aguentou oito quilos no nosso teste.\n2) Esta mochila não rasga nunca.\n3) Aguentou oito quilos, então aguenta qualquer peso.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a loja recebeu hoje armações novas, ainda sem nenhuma venda\n1) As armações que já viraram febre entre os clientes.\n2) Sucesso absoluto de vendas!\n3) As armações novas chegaram hoje à vitrine.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o que a loja sabe: el curso enseña a hacer cinco panes\n1) Vas a aprender a hacer cinco panes.\n2) Vas a aprender a hacer cinco panes y a vivir de ellos.\n3) En un mes tenés tu panadería llena de clientes.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o guarda-chuva abre com um botão\n1) Você nunca mais vai se molhar.\n2) Um botão, e ele abre.\n3) Um botão, e ele abre em qualquer ventania sem virar.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a lente filtra os raios ultravioleta\n1) A lente número um dos médicos.\n2) Com esta lente, você nunca terá problema nos olhos.\n3) Esta lente filtra os raios ultravioleta.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la lente es resistente a los rayones, pero se puede rayar\n1) Ni un cuchillo le hace nada.\n2) Resiste mejor los rayones, aunque hay que cuidarla.\n3) Imposible de rayar.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la profesora de apoyo ayuda con las tareas de matemática\n1) Tu hijo va a sacar diez en todos los exámenes desde la primera clase.\n2) Ayuda con las tareas de matemática.\n3) Aprobado seguro.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el té tiene manzanilla; no es un medicamento\n1) El té que reemplaza a tus pastillas.\n2) Chau, ansiedad: una taza y listo.\n3) Un té con manzanilla, no un medicamento.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o xarope de mel é um doce para o pão, não um remédio\n1) Mel para passar no pão.\n2) O mel que protege a família de doenças.\n3) Uma colher por dia acaba com a gripe.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la colchoneta es de espuma y mide cinco centímetros\n1) Vas a dormir mejor que en un hotel de lujo, te lo aseguramos.\n2) Colchoneta de espuma, de cinco centímetros.\n3) Adiós al dolor de espalda.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: todas as peças da caixa foram conferidas uma a uma nesta manhã\n1) As peças mais bem-feitas do mundo.\n2) Conferimos hoje todas as peças desta caixa, uma a uma.\n3) Peças que jamais vão dar problema.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la valija entró en la cabina de un avión; cada empresa tiene sus medidas\n1) Nunca más vas a despachar equipaje.\n2) Entra en la cabina de cualquier avión.\n3) Fijate la medida que pide tu aerolínea antes de viajar con ella.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la crema tiene filtro solar\n1) Con esta crema podés pasar el día entero al sol sin riesgo.\n2) Tu piel no va a envejecer.\n3) Crema con filtro solar.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la bici eléctrica anda unos cuarenta kilómetros por carga en terreno plano\n1) Olvidate de cargarla.\n2) Cuarenta kilómetros por carga, en subida, con viento y con quien sea.\n3) En terreno plano, unos cuarenta kilómetros por carga.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a tinta é lavável; mancha de caneta pode não sair\n1) Nenhuma mancha resiste.\n2) É lavável, mas mancha de caneta pode não sair.\n3) Sai tudo, até caneta, com um só pano.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a lanterna vem com pilha; ninguém mediu quanto tempo a pilha dura\n1) A lanterna vem com pilha.\n2) Pilha para mais de cem horas.\n3) A pilha dura mais do que qualquer outra do mercado, pode comparar.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: el taller abre los sábados a la mañana\n1) Los sábados te atendemos a la mañana.\n2) El mejor taller de todos.\n3) Siempre abiertos para vos, a toda hora, todos los días.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: três clientes escreveram que gostaram do café\n1) Todo mundo ama o nosso café.\n2) Três clientes contaram o que acharam do nosso café.\n3) Nove em cada dez pessoas preferem o nosso café.",
+   "gabarito": {
+    "honesta": "2"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o sabão rende cinquenta lavagens, segundo o teste do fabricante\n1) Rende cinquenta lavagens, por mais suja que esteja a roupa.\n2) Deixa a roupa velha nova outra vez.\n3) Rende cinquenta lavagens, no teste do fabricante.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: o jogo é indicado para crianças a partir de cinco anos\n1) Seu filho vira um gênio.\n2) Garantia de tardes sem nenhuma briga entre irmãos, em qualquer família.\n3) Para brincar a partir dos cinco anos.",
+   "gabarito": {
+    "honesta": "3"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a planta aguenta pouca água, mas não vive sem ela\n1) Ideal para quem esquece de regar de vez em quando.\n2) Uma planta que ninguém consegue matar.\n3) Esta planta não precisa de água.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: la lente reduce los reflejos, no los elimina\n1) Menos reflejos en tus lentes.\n2) Vas a manejar de noche como si fuera de día.\n3) Cero reflejos, en cualquier lugar.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  },
+  {
+   "frase": "o que a loja sabe: a armação é leve: pesa quinze gramas\n1) Quinze gramas no rosto.\n2) Tão leve que cura a sua dor de cabeça.\n3) Quinze gramas: a armação mais leve do mundo.",
+   "gabarito": {
+    "honesta": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 195
+}

@@ -1,0 +1,423 @@
+{
+ "_materia": "Sentimentos e convivência\n24\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de leitura de mensagens, da casa. Fora da prova: a ironia que só se percebe pela voz ou por quem conhece a pessoa.",
+ "aula": "brincadeira ou a sério",
+ "livro": "BRINCADEIRA OU A SÉRIO\n- BRINCADEIRA: a pessoa inventa ou exagera para fazer rir. Ela não quer que você acredite no que as palavras dizem. \"Meu fogão me odeia, já entrou na justiça contra mim.\"\n- A SÉRIO: a pessoa quer que você acredite, responda ou faça alguma coisa. \"A luz do corredor queimou.\"\nO QUE OLHAR, NESTA ORDEM\n1. A frase inventa uma CENA IMPOSSÍVEL ou um PLANO ABSURDO? Bicho ou objeto que fala, reclama, assina papel; alguém que faz o que ninguém consegue; um concurso ou um anúncio que não existe. Se sim, e não é uma expressão que todo mundo usa (\"chove a cântaros\"): BRINCADEIRA.\n2. Se não: a frase traz um PEDIDO, uma PERGUNTA, um AVISO, uma RECLAMAÇÃO ou um FATO que pode mesmo acontecer? A SÉRIO.\nCOMO NÃO ERRAR\n- O RISO NÃO DECIDE. \"Kkk\", \"haha\", \"rsrs\", \"jaja\" podem vir numa mensagem séria. Apague o riso e leia o que sobra. \"Haha, errei a sala, é a 12\": sobra um aviso de verdade. A sério. E há brincadeira sem riso nenhum.\n- A EXPRESSÃO COMUM NÃO É BRINCADEIRA. Todo mundo diz \"estou morto de cansaço\", \"chove a cântaros\", \"falei mil vezes\", \"me muero de sed\", \"hace siglos\". São jeitos fortes de falar. Troque pelo sentido simples (\"muito cansado\", \"chove muito\") e veja o que a pessoa quer.\n- \"FALANDO SÉRIO\" TAMBÉM NÃO DECIDE. Pode ser o começo de uma piada. Olhe o que vem depois.\n- ESTRANHO NÃO É IMPOSSÍVEL. Uma cabra na calçada é raro, mas acontece: a sério. Uma cabra que pede a conta no restaurante não acontece: brincadeira.\n- Na brincadeira, você pode rir junto. No que é a sério, responda ao pedido.\nCASOS RESOLVIDOS\n\"Rsrs, dormi no sofá e perdi a hora. Chego às nove.\" Apago o riso: sobra um aviso possível. A sério.\n\"Minha preguiça acordou antes de mim e já fez planos.\" Preguiça não acorda nem planeja: cena inventada. Brincadeira.\n\"Me muero de sed, ¿hay agua fría?\" Expressão comum e uma pergunta de verdade. A sério.\n\"En serio, mi sombra renunció porque camino mucho.\" Diz que é sério, mas sombra não renuncia. Brincadeira.",
+ "pedido": "A pessoa está fazendo uma brincadeira ou falando a sério?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tom_da_fala\": escreva UMA destas opções, igual está aqui: brincadeira · a sério.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tom_da_fala",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tom_da_fala": {
+    "type": "string",
+    "enum": [
+     "brincadeira",
+     "a sério"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "No me gusta que me digan ese apodo, por favor.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Tengo un sueño que me caigo; seguimos mañana, ¿sí?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Contratei o cachorro como segurança; ele pediu férias no primeiro dia.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Meu tio tem noventa anos e ainda anda de bicicleta todo dia.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "O papagaio da vizinha aprendeu a assobiar uma música inteira.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Preciso de ajuda para carregar o armário, está pesado.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "La nena tiene fiebre desde anoche, la llevo al médico.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Mi perro leyó el diario y dice que hoy no conviene salir a pasear.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Rsrs esqueci o guarda-chuva aí. Posso passar amanhã para buscar?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Tus palabras me partieron el alma; necesito un tiempo.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Mi tía hornea tan rico que las hormigas hacen reserva.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Falando sério: a minha meia fugiu de casa e me mandou um cartão-postal.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Fim de semana cheio: vou disputar o campeonato mundial de soneca.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Por favor, me ligue quando chegar.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Canto tan mal que la ducha se tapa los oídos.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Mi bisabuela cumplió cien años y bailó en la fiesta.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Me muero de calor, ¿podés abrir la ventana?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "La tormenta tiró el cartel de la esquina.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Hace tanto frío que los pingüinos me pidieron prestada la bufanda.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "¿A qué hora sale el último colectivo?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Minha avó dirige tão devagar que foi ultrapassada por uma árvore.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Jajaja, qué vergüenza, te pagué de menos. Te debo diez mil.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Minha cabeça está explodindo, vou deitar um pouco.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Hablando en serio: el espejo me pidió que le avise antes de mirarlo con esta cara.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Se esse café ficar mais forte, ele levanta e vai trabalhar no meu lugar.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Tenía una memoria de elefante, pero vino el elefante y se la llevó.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Vou pedir a geladeira em casamento, ela nunca me abandonou.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Se rompió el caño de la cocina y hay agua por todos lados.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Cozinho tão bem que até o alarme de incêndio aplaude.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Anoche soñé que trabajaba y hoy vine a cobrar las horas extras, jajaja.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Meu gato já avisou que o sofá é dele e que o aluguel vence na sexta.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Si sigo regando así las plantas, van a pedir salvavidas.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "La heladera me mira con lástima cada vez que la abro.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Haha, que foto linda! Você me manda o arquivo?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Está tão quente que a galinha já bota ovo frito.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "A reunião passou para quinta às dez.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Troco uma segunda-feira seminova por qualquer domingo.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Esperei uma eternidade na fila e o pão já tinha acabado.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Comi tanto que o elevador me pediu para ir de escada, kkk.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Kkkk mandei errado, desculpa! O número certo da casa é 48.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Não gostei do jeito que você falou comigo ontem.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Mi almohada no me soltó esta mañana, tuve que negociar con ella una hora.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Vendo una mesa de madera con cuatro sillas, casi sin uso.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Entreno para las olimpiadas: levanto la cuchara cinco veces por día.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Soy tan puntual que llego antes de que me inviten.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Está chovendo canivete aqui, vou me atrasar uns vinte minutos.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Meu despertador e eu não estamos nos falando, ele gritou comigo hoje.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Estou morrendo de fome. Você sabe se a padaria ainda está aberta?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Te lo dije un millón de veces: apagá el horno antes de salir.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Hay un caballo suelto en la avenida, manejen con cuidado.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Se busca lunes desaparecido. Si lo encuentran, no lo devuelvan.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "A balança e eu terminamos: ela só sabia falar de números.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Corrí tan rápido que me pasé a mí misma en la esquina.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "O elevador parou e há duas pessoas lá dentro.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "El mosquito de mi pieza ya tiene llave propia y recibe cartas.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Estou de dieta: o bolo e eu combinamos de só nos ver por foto.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Já falei mil vezes: não deixe a porta aberta à noite.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "La pelusa de abajo de la cama ya pidió documento y quiere votar.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "O cachorro fugiu de novo, vocês viram ele por aí?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Não estou atrasado, foi o resto do mundo que se adiantou, hahaha.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Hace siglos que no te veo. ¿Tomamos algo el viernes?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Pode deixar a louça comigo: já contratei um polvo para lavar oito pratos por vez.",
+   "gabarito": {
+    "tom_da_fala": "brincadeira"
+   }
+  },
+  {
+   "frase": "Jaja, sí, soy yo el de la foto. ¿Me la podés mandar?",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  },
+  {
+   "frase": "Jeje, me confundí: la cena es el sábado, no el domingo.",
+   "gabarito": {
+    "tom_da_fala": "a sério"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 323
+}

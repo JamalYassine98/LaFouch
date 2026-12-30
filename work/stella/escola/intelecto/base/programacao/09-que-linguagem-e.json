@@ -1,0 +1,433 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (não se roda: a forma de cada linguagem diz qual é).",
+ "aula": "que linguagem é esta",
+ "livro": "QUE LINGUAGEM É ESTA\nCada linguagem tem um serviço e uma cara própria.\n- PYTHON: serve para quase tudo. Blocos marcados só pelo espaço na frente, dois-pontos no fim da linha, sem chaves nem ponto e vírgula. Palavras: def, elif, print(…), for … in.\n- JAVASCRIPT: faz a página da internet se mexer. Chaves { }, palavras const, let, function, a seta =>, console.log(…), document.\n- C: fica perto da máquina e é muito rápida. Diz o tipo antes do nome (int, char), usa printf, scanf, #include e o asterisco dos ponteiros.\n- HTML: é o ESQUELETO da página. Etiquetas entre < e >, quase sempre aos pares: <h2>…</h2>. Não faz contas.\n- CSS: é a ROUPA da página: cor, tamanho, espaço. Um alvo, chaves, e pares \"propriedade: valor;\". O ponto antes do nome (.menu) é classe, o # é um item só.\n- SQL: conversa com o BANCO DE DADOS. Frases em inglês: SELECT, INSERT, UPDATE, DELETE, FROM, WHERE.\nCOMO NÃO ERRAR\n- CSS e JavaScript usam chaves. No CSS dentro das chaves há \"nome: valor;\"; no JavaScript há ordens e contas.\n- JavaScript e C usam ponto e vírgula. Se aparece int, char ou printf, é C; const, let ou console, é JavaScript.\nA ORDEM DE PENSAR\n1. Tem < e > em volta de palavras? HTML. 2. Tem SELECT, INSERT, UPDATE ou DELETE? SQL. 3. É \"propriedade: valor;\" dentro de chaves? CSS. 4. int, char, printf? C. 5. const, let, function, =>? JavaScript. 6. Sem chaves, com dois-pontos? Python.\nCASOS RESOLVIDOS\n\"let vela = 3;\" → let: JavaScript. \"int vela = 3;\" → o tipo antes do nome: C. \"vela = 3\" → sem nada: Python.",
+ "pedido": "Em que linguagem está escrito este pedaço?\nEm \"linguagem\": escreva UMA destas opções, igual está aqui: Python · JavaScript · C · HTML · CSS · SQL.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "linguagem",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "linguagem": {
+    "type": "string",
+    "enum": [
+     "Python",
+     "JavaScript",
+     "C",
+     "HTML",
+     "CSS",
+     "SQL"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "UPDATE fila SET puntos = 20;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "int caixas = 48;\nprintf(\"%d\\n\", caixas);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "for fila in range(99):\n    print(fila)",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "if idade > 52:\n    total = 0\nelif idade == 3:\n    total = 1",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "<img src=\"livros.jpg\" alt=\"Hola\">",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "SELECT COUNT(*) FROM livros;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "function suma(fila) {\n  return fila + 68;\n}",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "const puntos = 12;\nconsole.log(puntos);",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "UPDATE peso SET dias = 3;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "function mostra(caixas) {\n  return caixas + 35;\n}",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "DELETE FROM puntos WHERE peso = 1;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "for peso in range(50):\n    print(peso)",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "int livros[56];\nint *p = &livros[0];",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "h1 { font-size: 85px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "for piezas in range(75):\n    print(piezas)",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "int idade = 58;\nprintf(\"%d\\n\", idade);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "let suma = puntos.map(x => x * 32);",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "int livros = 3;\nprintf(\"%d\\n\", livros);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "<h1>Bom dia</h1>\n<p>pontos 11</p>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "def suma(dias):\n    return dias + 63",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "int pontos[97];\nint *p = &pontos[0];",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": ".total {\n  color: #333;\n  padding: 79px;\n}",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": ".peso {\n  color: #333;\n  padding: 67px;\n}",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "#include <stdio.h>\nint main() {\n  printf(\"%d\", 4);\n  return 0;\n}",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "button:hover { background: navy; margin: 70px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "idade = [x * 2 for x in peso]\nprint(len(idade))",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "<h1>Lentes</h1>\n<p>dias 89</p>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "function abre(fila) {\n  return fila + 29;\n}",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "char dias[51];\nscanf(\"%s\", dias);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "<img src=\"pontos.jpg\" alt=\"Contacto\">",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "SELECT pecas FROM idade WHERE pecas > 16;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "button:hover { background: navy; margin: 66px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "SELECT fila FROM vasos WHERE fila > 38;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "let idade = copos.map(x => x * 74);",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "DELETE FROM vasos WHERE peso = 9;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "h1 { font-size: 18px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "if vasos > 89:\n    libros = 0\nelif vasos == 3:\n    libros = 1",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "button:hover { background: gray; margin: 59px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "<img src=\"caixas.jpg\" alt=\"Bom dia\">",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "document.getElementById(\"vasos\").textContent = \"Hola\";",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>libros</li>\n  <li>puntos</li>\n</ul>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "<img src=\"puntos.jpg\" alt=\"Contacto\">",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "document.getElementById(\"fila\").textContent = \"Bom dia\";",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "SELECT dias FROM copos WHERE dias > 60;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "let libros = peso.map(x => x * 59);",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "int total = 4;\nprintf(\"%d\\n\", total);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "for fila in range(88):\n    print(fila)",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "<ul>\n  <li>suma</li>\n  <li>cajas</li>\n</ul>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "DELETE FROM caixas WHERE pontos = 5;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "<img src=\"total.jpg\" alt=\"Bom dia\">",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "int cajas[28];\nint *p = &cajas[0];",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": ".copos {\n  color: navy;\n  padding: 47px;\n}",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "UPDATE libros SET puntos = 63;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": "button:hover { background: white; margin: 97px; }",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "int piezas[52];\nint *p = &piezas[0];",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "<h1>Obrigado</h1>\n<p>dias 53</p>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": "int pecas = 78;\nprintf(\"%d\\n\", pecas);",
+   "gabarito": {
+    "linguagem": "C"
+   }
+  },
+  {
+   "frase": "<a href=\"piezas.html\">Lentes</a>",
+   "gabarito": {
+    "linguagem": "HTML"
+   }
+  },
+  {
+   "frase": ".dias {\n  color: white;\n  padding: 56px;\n}",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  },
+  {
+   "frase": "document.getElementById(\"pontos\").textContent = \"Obrigado\";",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "for caixas in range(74):\n    print(caixas)",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "def suma(fila):\n    return fila + 66",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "const peso = 51;\nconsole.log(peso);",
+   "gabarito": {
+    "linguagem": "JavaScript"
+   }
+  },
+  {
+   "frase": "edad = [x * 2 for x in suma]\nprint(len(edad))",
+   "gabarito": {
+    "linguagem": "Python"
+   }
+  },
+  {
+   "frase": "SELECT COUNT(*) FROM peso;",
+   "gabarito": {
+    "linguagem": "SQL"
+   }
+  },
+  {
+   "frase": ".vasos {\n  color: gray;\n  padding: 63px;\n}",
+   "gabarito": {
+    "linguagem": "CSS"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 443
+}

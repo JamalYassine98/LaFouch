@@ -1,0 +1,399 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 (2ª leva), na mesma voz das aulas de atendimento que já existem. Os números de pedido, os modelos e o que a loja respondeu nas perguntas são inventados para a aula.",
+ "aula": "a segunda mensagem",
+ "livro": "A SEGUNDA MENSAGEM\nA pessoa já falou com a loja, saiu e voltou. Para ela, a conversa é uma só. A boa resposta CONTINUA DE ONDE PAROU.\nA RESPOSTA CERTA faz três coisas:\n1. USA o que já foi dito antes (a peça, o número, o uso), sem pedir de novo.\n2. RESPONDE ao que ela disse AGORA.\n3. DÁ O PASSO SEGUINTE: faz, avisa o que vai fazer ou pergunta só o que ainda falta.\nQUATRO JEITOS DE ERRAR\n- RECOMEÇA: pergunta o que ela já contou, ou repete a resposta antiga. \"Em que posso ajudar?\", como se fosse a primeira vez.\n- CONFUNDE: muda um dado: outra cor, outro número, outro lado, outro dia.\n- PARA: é gentil, comenta, conta uma história, e nada anda. \"Que bom!\"\n- COBRA: reclama da demora ou de ela ter sumido. Quem volta é bem recebido.\nCOMO NÃO ERRAR\n- Palavra curta se entende pela última fala da loja. \"Pode\", \"a primeira\", \"sim\": sim para o quê? Olhe o que a loja perguntou ou ofereceu.\n- Se ela mudou de ideia agora, vale o agora. O resto do que foi dito continua valendo.\n- Uma pergunta no fim é boa quando pede dado NOVO. É erro quando pede dado que já está na conversa.\n- Compare cor, número e lado, um por um: a resposta que confunde é quase igual à certa.\nA ORDEM DE PENSAR\n1. O que já se sabe? 2. O que ela disse agora? 3. O que falta?\nDepois risque: a que pergunta o que já se sabe; a que troca um dado; a que não anda; a que cobra.\nCASOS RESOLVIDOS\n1. Antes: \"tem bege?\" Loja: \"Tem no hexagonal. Mostro?\" Agora: \"mostra\". a) \"O que você quer ver?\" b) \"Aqui está o hexagonal bege. Gostou do tamanho?\" c) \"Aqui está o hexagonal branco.\" A primeira pergunta o que já se sabe, a terceira troca a cor. Certa: b.\n2. Antes: \"pedido 19, quero mudar o dia\". Loja: \"Para que dia?\" Agora: \"domingo não, segunda\". a) \"Segunda é um dia ótimo!\" b) \"Certo. Qual é o pedido?\" c) \"O 19 fica para segunda.\" A primeira não anda, a segunda pede o que ela já deu. Certa: c.",
+ "pedido": "Esta pessoa já tinha falado com a loja e voltou agora. Das três respostas numeradas, qual continua de onde a conversa parou?\nEm \"onde_parou\": diga o que já se sabe e o que a pessoa disse agora, em até 12 palavras.\nEm \"continua\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "onde_parou",
+   "continua",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "onde_parou": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "continua": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "antes, o cliente: recomendame algo para una fiesta\nantes, a loja: El dorado fino o el negro con brillo.\nagora, o cliente: fui a la fiesta sin lentes jaja. ahora quiero uno para todos los días\n1) Le había recomendado dos y no me contestó. Bueno, dígame.\n2) Para la fiesta, el dorado fino o el negro con brillo. ¿Cuál le gusta más?\n3) ¡Espero que la haya pasado bien! Para todos los días, uno liviano y liso. ¿Metal o plástico?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: se me perdió un tornillo del lente\nantes, a loja: ¿Es el de la patilla o el de adelante?\nagora, o cliente: creo que el de la patilla, dejame mirar... sí\n1) El de adelante, entonces. Traiga los lentes y le ponemos uno a medida.\n2) El de la patilla, entonces. Traiga los lentes y le ponemos uno a medida.\n3) Los tornillos son muy chiquitos, se pierden fácil. A mucha gente le pasa y nadie los encuentra después.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: tem esse modelo pra criança?\nantes, a loja: Tem, dos 4 aos 10 anos. Que idade ela tem?\nagora, o cliente: faz 6 mês que vem\n1) Parabéns adiantado! Seis anos é uma idade maravilhosa, eles aprendem a ler e perguntam tudo.\n2) Certo. E que idade tem a criança, para eu ver o tamanho?\n3) Então o tamanho de 6 anos deve servir. Ela prefere qual cor?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: me avisa se chegar o gatinho verde?\nantes, a loja: Aviso, sim. Prefere mensagem ou ligação?\nagora, o cliente: mensagem. e se vier em roxo também quero saber\n1) Mensagem, então. O gatinho verde é um dos mais pedidos, você tem um olho ótimo para óculos.\n2) Aviso por mensagem, então, se o gatinho verde chegar, e aviso também se ele vier na cor roxa.\n3) Ligação, então, para o gatinho verde e também para o roxo.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: necesito cambiar la dirección del pedido 73\nantes, a loja: Dígame la dirección nueva.\nagora, o cliente: Los Lapachos 215, casi la plaza\n1) Los Lapachos 215, qué linda zona. Cerca de la plaza siempre se está más fresco en verano.\n2) Los Lapachos 215. ¿De qué pedido me habla?\n3) Pedido 73, a Los Lapachos 215, casi la plaza. Lo cambio ahora.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: me gusta el negro, pero mi hermana tiene el mismo\nantes, a loja: Viene también en azul y en gris.\nagora, o cliente: jaja el gris entonces, así no nos copiamos\n1) ¡Perfecto, cada una con el suyo! Va el gris. ¿Es para sol o con aumento?\n2) Jaja, las hermanas siempre se copian. Yo conozco dos que se visten iguales todos los días.\n3) ¡Perfecto, cada una con el suyo! Va el azul. ¿Es para sol o con aumento?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: no entiendo la receta que me dieron\nantes, a loja: ¿Qué parte no entiende?\nagora, o cliente: eso que dice eje 90\n1) El eje es la dirección del astigmatismo: 90 no es más aumento, es para qué lado. ¿Hay otra parte que le explique?\n2) Entiendo. ¿Qué parte de la receta le cuesta?\n3) Las recetas son difíciles, sí. Los médicos escriben para ellos y no para la gente.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: meu pedido 415 não chegou\nantes, a loja: Vou verificar o 415 para você.\nagora, o cliente: e aí, alguma novidade?\n1) Novidade de quê? Me passe o número do pedido, por favor, e conte o que aconteceu.\n2) Ainda estou verificando o 415. Assim que eu souber onde ele está, escrevo aqui.\n3) Temos novidades, sim: chegaram modelos lindos de sol. Quer ver?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿tienen turno para medir la distancia de los ojos?\nantes, a loja: Sí. ¿Qué día le queda bien?\nagora, o cliente: el martes no, el miércoles tampoco. ¿jueves?\n1) El miércoles, entonces, para medir la distancia. ¿A la mañana o a la tarde?\n2) El jueves, entonces, para medir la distancia. ¿A la mañana o a la tarde?\n3) ¿Jueves? ¿Para qué sería el turno?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero trocar a cor do pedido 88\nantes, a loja: Para qual cor você quer trocar?\nagora, o cliente: desculpa, sumi, foi correria. pra cinza\n1) Sem problema, correria acontece! O pedido 88 passa para a cor cinza. Quer mudar mais alguma coisa nele?\n2) Cinza, certo. E qual é o número do pedido?\n3) Pois é, você sumiu mesmo e eu fiquei aqui esperando a resposta. Cinza, então, no pedido 88.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿el pago me quedó registrado? soy la del 812\nantes, a loja: Sí, el pago del 812 está registrado.\nagora, o cliente: genial. ¿y ahora qué sigue?\n1) Ahora se preparan los lentes del 812. Cuando estén, le escribimos para que pase a buscarlos.\n2) Sí, está registrado.\n3) Ahora sigue el pago: ¿lo hace con tarjeta o con transferencia? Le mando los datos.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: preciso de 3 estojos pretos\nantes, a loja: Anotado. Algo mais?\nagora, o cliente: muda pra 5, minha prima quer também\n1) Certo: 3 estojos pretos e mais 5 para a sua prima, 8 no total. Você retira ou quer que entregue?\n2) Mudei: 5 estojos pretos. Você retira ou quer que entregue?\n3) Que legal a sua prima querer também.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero cancelar o pedido 51\nantes, a loja: Entendi. Posso saber o motivo?\nagora, o cliente: comprei repetido sem querer, tenho o 50 igualzinho\n1) Entendi, acontece. E qual pedido você quer cancelar? Me passe o número, por favor, com calma.\n2) Entendi: cancelo o 50 e o 51 segue normal.\n3) Entendi: comprou duas vezes a mesma coisa. Cancelo o 51, que é o repetido, e o 50 segue normal.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: estos lentes me aprietan\nantes, a loja: ¿Le aprietan en la nariz o detrás de las orejas?\nagora, o cliente: atrás de las orejas, me duele la cabeza\n1) Uy, así no puede seguir. Tráigalos y abrimos un poco las patillas, que son las que aprietan ahí.\n2) ¿Dónde le aprietan?\n3) Uy, qué molestia. Tráigalos y ajustamos las plaquetas, que son las que aprietan en la nariz.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: o robô me disse que ia ter resposta hoje\nantes, a loja: Verdade. É sobre a troca do pedido 300, certo?\nagora, o cliente: isso\n1) Vou ver agora como está a troca do 300 e volto com a resposta.\n2) Certo! E sobre o que era mesmo a sua dúvida? Conte desde o começo, por favor.\n3) Isso mesmo. Obrigada por confirmar.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: me ajuda a escolher um de sol?\nantes, a loja: Ajudo! Vai usar mais onde?\nagora, o cliente: na moto\n1) Para a moto, um que fique firme e feche bem dos lados. Prefere preto ou marrom?\n2) Ajudo, sim! Me diga onde você mais vai usar os óculos, e eu mostro os que servem.\n3) Para o carro, um que não aperte atrás das orelhas. Prefere preto ou marrom?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: tô entre o redondo dourado e o redondo preto\nantes, a loja: O dourado aparece mais, o preto é mais discreto.\nagora, o cliente: pensei a noite toda. quero o mais discreto\n1) Discreto é bom. Que forma e que cor você tem em mente?\n2) O mais discreto é o preto, então fica o redondo preto. Vai ser com lente de grau ou de sol?\n3) Então é o redondo dourado. Vai ser com lente de grau ou de sol?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: mañana paso a buscar los lentes\nantes, a loja: ¿A nombre de quién están?\nagora, o cliente: de Ramón, pero voy yo, la hija\n1) Qué buena hija. Los padres se ponen contentos cuando los hijos ayudan con estas cosas de todos los días.\n2) Anotado: mañana los retira la hija de Ramón. Traiga el comprobante, por favor.\n3) Anotado: mañana los retira Ramón. Que traiga el comprobante, por favor.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: acho caro\nantes, a loja: Entendo. Quer ver modelos parecidos mais em conta?\nagora, o cliente: quero, mas só de metal\n1) Entendo que ache caro. Quer que eu mostre uns modelos mais em conta?\n2) Só de metal e mais em conta: já busco os parecidos com o que você viu.\n3) Só de metal, perfeito: o de metal mais bonito é justo o primeiro que você viu. Fechamos esse?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: gostei do oval vinho, mas vou falar com minha esposa\nantes, a loja: Claro, falem com calma.\nagora, o cliente: ela aprovou!\n1) Que bom! Então é o oval vinho. É só a armação ou vai com lente de grau?\n2) Mande um abraço para ela. Esposa que aprova as compras do marido é uma sorte na vida, cuide bem dela.\n3) Que ótimo! O que ela aprovou?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: tem o quadrado azul no tamanho G?\nantes, a loja: No G não, só no M. Quer que eu veja outro azul parecido?\nagora, o cliente: pode ser\n1) Combinado. Já separo o quadrado azul no tamanho M para você vir pagar e retirar.\n2) Combinado. Procuro outro azul parecido, no tamanho G, e mostro para você.\n3) Pode ser o quê?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero un estuche\nantes, a loja: Hay rígido y de tela. ¿Cuál prefiere?\nagora, o cliente: el que proteja más\n1) El de tela, entonces, que es más suave. ¿En negro o en marrón?\n2) Tenemos estuches rígidos y de tela. ¿Cuál de los dos prefiere?\n3) El que más protege es el rígido, así que va el rígido. ¿Lo quiere en negro o en marrón?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: separa o oval bege pra mim?\nantes, a loja: Separado. Até quando você vem?\nagora, o cliente: não vou conseguir ir essa semana :(\n1) Acontece. O oval bege está separado: que dia da outra semana fica bom para você?\n2) Acontece. Qual peça você queria separar?\n3) Que pena que não consegue vir. A semana anda corrida para todo mundo mesmo, eu imagino como deve estar a sua.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero comprar óculos pra minha mãe\nantes, a loja: Que bonito. Ela usa para quê?\nagora, o cliente: oi de novo! pra ler receita de bolo hahaha\n1) Oi! Tudo bem? Me conte o que você procura hoje.\n2) Hahaha! Bolo de quê? O de laranja da minha avó era famoso no bairro inteiro, até hoje tem gente que pede.\n3) Para ler, então! E a outra receita, a do oculista, ela já tem?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero uma armação leve pra ler\nantes, a loja: Tenho duas: a oval cinza e a retangular azul.\nagora, o cliente: a segunda\n1) A segunda o quê?\n2) A oval cinza. Quer que eu mostre as medidas dela para você conferir com calma?\n3) A segunda é a retangular azul, leve e boa para ler. Quer que eu mostre as medidas dela?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero cambiar los lentes que compré, pedido 505\nantes, a loja: ¿Por cuál los cambiaría?\nagora, o cliente: por el ovalado crema, el de la foto de portada\n1) La foto de portada quedó preciosa, gracias. La hicimos con luz de la mañana.\n2) Muy bien: en el pedido 505, los cambiamos por el ovalado crema. ¿Los que tiene están sin uso?\n3) Muy bien: los cambiamos por el ovalado crema. ¿Me pasa el número de su pedido, para hacer el cambio?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: vocês fazem lente com antirreflexo?\nantes, a loja: Fazemos. Quer nos seus óculos ou em um novo?\nagora, o cliente: nos meus\n1) Certo, antirreflexo nos óculos que você já tem, sem trocar a armação. A receita continua a mesma?\n2) Certo, um par novo com antirreflexo. De que cor você quer a armação?\n3) Fazemos lente com antirreflexo, sim! É uma camada que tira o reflexo da própria lente.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: meu rosto é largo, o que você indica?\nantes, a loja: O retangular preto e o quadrado marrom. Qual agrada mais?\nagora, o cliente: nenhum rs\n1) Ótimo, o retangular preto é uma boa escolha para o seu rosto. Posso separar?\n2) Que pena. O seu rosto é fino ou largo? Com isso eu consigo indicar melhor.\n3) Tudo bem! O que não agradou: a forma ou a cor? Procuro outros para rosto largo.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿puedo ver el ovalado violeta?\nantes, a loja: Aquí está. ¿Qué le parece?\nagora, o cliente: hermoso, pero lo quiero más grande\n1) Me alegra que le parezca hermoso. Es uno de los que más nos gustan a todos en la tienda.\n2) Busco el ovalado violeta en una talla más grande. ¿El suyo de ahora qué talla dice?\n3) Busco el ovalado violeta en una talla más chica. ¿El suyo de ahora qué talla dice?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: mi pedido es el 66, quiero agregar un cordón\nantes, a loja: Agregado. ¿Rojo o negro?\nagora, o cliente: negro no, que se pierde en la cartera\n1) Negro, entonces: el cordón va en el pedido 66, así todo combina con la cartera.\n2) Rojo, entonces, para que no se pierda en la cartera: el cordón rojo va en el pedido 66.\n3) Rojo, entonces. ¿A qué pedido se lo agrego?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿a qué hora abren mañana?\nantes, a loja: A las ocho.\nagora, o cliente: ¿y puedo ir con mi perro?\n1) Mañana abrimos a las ocho, como le dije.\n2) ¿Quiere saber a qué hora abrimos? Dígame qué día piensa venir y se lo averiguo.\n3) Mañana a las ocho lo esperamos; por el perro, lo consulto y le confirmo.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: vi que tienen lentes para nadar\nantes, a loja: No, para nadar no tenemos. De sol, sí.\nagora, o cliente: ah, qué lástima. bueno, mostrame los de sol\n1) Con gusto, van los de sol. ¿Los usaría en la playa o en la calle?\n2) Qué lástima, sí. Nadar es de los deportes más completos que hay, y cuida mucho la espalda.\n3) Con gusto, van los de nadar. ¿Los usaría en la pileta o en el mar?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: vocês entregam no centro?\nantes, a loja: Sim, entregamos. Qual é a rua?\nagora, o cliente: rua das Palmeiras, 40\n1) Certo. E em que bairro fica a sua casa? Preciso saber para ver se entregamos aí.\n2) Rua das Palmeiras é linda, passei por lá na primavera e estava toda florida.\n3) Anotado: rua das Palmeiras, 40, no centro. Que peça você quer receber lá?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: meu grau aumentou, preciso de lente nova\nantes, a loja: Certo. Você tem a receita nova?\nagora, o cliente: a consulta é só quinta\n1) Certo. Então me mande a receita nova agora, por favor, que eu já começo a preparar a sua lente.\n2) Quinta é um bom dia para consulta.\n3) Então esperamos a receita de quinta. Enquanto isso, quer manter a armação ou ver outra?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quanto custa o conserto?\nantes, a loja: Depende da peça. O que quebrou?\nagora, o cliente: a plaqueta\n1) Trocar a plaqueta é simples. É de um lado só ou dos dois?\n2) O valor do conserto depende da peça que quebrou, como eu já tinha explicado antes para você.\n3) Entendi. E o que foi que quebrou nos óculos? Preciso saber para passar o valor.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿me guardan el blanco hasta el sábado?\nantes, a loja: Guardado hasta el sábado.\nagora, o cliente: al final voy el viernes, ¿hay problema?\n1) El blanco está guardado hasta el sábado, no se preocupe, tiene tiempo de sobra para venir.\n2) Ninguno. El negro lo espera el viernes, tal como lo habíamos dejado guardado.\n3) Ninguno. El blanco lo espera el viernes.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: compré dos y me llegó uno, pedido 118\nantes, a loja: Lamento eso. ¿Cuál faltó?\nagora, o cliente: el de lectura. el de sol sí llegó\n1) Falta el de sol del 118. Ya reviso qué pasó con ese.\n2) Qué bueno que el de sol sí llegó, justo ahora que hace calor.\n3) Entonces falta el de lectura del pedido 118. Ya reviso qué pasó con ese y le escribo.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero la factura de mi compra\nantes, a loja: Con gusto. ¿Número de pedido?\nagora, o cliente: 2217. la necesito para el contador\n1) Factura del pedido 2217, enseguida. ¿Con qué nombre y documento la hago?\n2) Los contadores siempre piden todo a último momento, ¿no? Qué paciencia hay que tener.\n3) Con gusto. ¿Me repite qué necesita del pedido 2217 y para quién es?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: posso retirar amanhã no lugar de hoje?\nantes, a loja: Pode. Em nome de quem está?\nagora, o cliente: da minha irmã, Lívia\n1) Lívia é um nome bonito.\n2) Certo: retirada amanhã, no nome de Lívia. Traga o comprovante da compra, por favor.\n3) Certo: retirada hoje, no nome de Lívia. Pode vir com calma, que já está tudo separado para você.",
+   "gabarito": {
+    "continua": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "antes, o cliente: me llegó una lente rayada\nantes, a loja: ¿Me manda una foto y el número del pedido?\nagora, o cliente: ahí va la foto. el número no lo encuentro\n1) Gracias, la raya se ve clara. ¿A nombre de quién fue la compra? Así busco el número.\n2) Gracias. ¿Me manda también una foto de la raya? Sin eso no se puede seguir.\n3) Sin número no puedo hacer nada. Búsquelo bien y después me escribe, que yo ya se lo pedí.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero encargar el rectangular azul para mi marido\nantes, a loja: Muy bien. ¿Tiene la receta de él?\nagora, o cliente: dice que la manda él mismo a este número\n1) Perfecto. ¿Y qué armazón le gustaría encargar para su marido?\n2) Perfecto. Cuando su marido mande la receta a este número, la uno al pedido del rectangular azul.\n3) Perfecto. Cuando llegue su receta, la uno al rectangular negro.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿el cuadrado viene en rojo?\nantes, a loja: No, en rojo viene el ovalado. ¿Se lo muestro?\nagora, o cliente: dale\n1) Aquí va el ovalado rojo. Dígame si la forma le gusta.\n2) ¿Qué modelo quiere que le muestre? Tenemos cuadrados, redondos y ovalados, en muchos colores.\n3) Aquí va el cuadrado negro. Dígame si la forma le gusta.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero algo que no pese\nantes, a loja: El de titanio es muy liviano.\nagora, o cliente: busqué en casa cuánto quiero gastar y me alcanza. ¿lo tenés en negro?\n1) Qué bueno que le alcanza. Ordenar los gastos de la casa es una costumbre muy sana, lo felicito.\n2) ¿Qué modelo busca en negro? Hay muchos: cuadrados, redondos, ovalados y de aviador.\n3) Lo busco en negro. ¿Va a ser con aumento o de sol?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿cómo cuido los lentes nuevos?\nantes, a loja: Agua, una gota de jabón y paño suave.\nagora, o cliente: ¿y si no tengo paño?\n1) ¿Qué lentes son los que quiere cuidar?\n2) Con agua, una gota de jabón y un paño suave quedan como nuevos. Hágalo todos los días.\n3) Entonces, una tela de algodón limpia y suave también sirve. Lo que no conviene es el papel.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿me hacen precio si llevo dos?\nantes, a loja: Eso lo decide el dueño. Le paso su pedido.\nagora, o cliente: ¿ya te contestó?\n1) ¿Quién me tenía que contestar? Cuénteme de nuevo.\n2) Todavía no. Le insisto ahora por el precio de los dos y le aviso.\n3) Sí, claro, llévese los dos, que seguro el dueño le hace un muy buen precio cuando usted venga.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero pagar o pedido 77\nantes, a loja: Cartão ou transferência?\nagora, o cliente: era ontem que eu ia pagar né, foi mal. transferência\n1) Era ontem, sim. Tente não atrasar da próxima vez, por favor. Transferência, então.\n2) Sem problema! Pedido 77, no cartão: já mando o link para você pagar agora.\n3) Sem problema. Pedido 77, por transferência: já mando os dados da conta.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero falar do pedido 209\nantes, a loja: Claro. O que houve com ele?\nagora, o cliente: a caixa chegou aberta e amassada\n1) A caixa chegou aberta e amassada, entendi. Fico triste em saber.\n2) Entendo. Vou lhe pedir só o número do pedido e um resumo do que houve com a caixa.\n3) Isso não devia acontecer. Os óculos do 209 estão inteiros ou algo se quebrou?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero o aviador preto com grau\nantes, a loja: Ótimo. Pode me mandar a receita?\nagora, o cliente: voltei! achei a receita, tá aqui a foto\n1) Que bom que achou a receita!\n2) Olá! Em que posso ajudar? Se procura óculos, me conte qual modelo você tem em mente e se é com grau.\n3) Recebi a receita, obrigada. Com ela, já preparo o aviador preto com o seu grau, do jeito que você pediu.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: qual lente é boa pra pescar?\nantes, a loja: A polarizada: ela tira o reflexo da água.\nagora, o cliente: era o que eu precisava. tem no modelo esportivo?\n1) Vou conferir se o esportivo vem com a lente polarizada. Quer em preto ou em azul?\n2) Vou conferir se o esportivo vem com a lente transparente. Quer em preto ou em azul?\n3) Para pescar, a boa é a polarizada: ela tira o reflexo da água. Você pesca sempre?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quero devolver o verde que comprei\nantes, a loja: Pode me dizer o número do pedido?\nagora, o cliente: pera, tô no ônibus. pronto: 1502\n1) Obrigada! Pedido 1520, devolução do verde. Ele foi usado ou está na caixa?\n2) Obrigada! Pedido 1502, devolução do verde. Ele foi usado ou está na caixa?\n3) Obrigada! Pedido 1502. O que você gostaria de fazer com ele: trocar, devolver ou só consultar?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: a haste do meu óculos soltou\nantes, a loja: Pode me mandar uma foto da haste?\nagora, o cliente: segue a foto\n1) Recebi a foto da haste, obrigada. Agora traga os óculos, e vemos aqui como prender a haste de novo.\n2) Que foto é essa? Me conte o que aconteceu com os seus óculos e o que você precisa.\n3) Recebi a foto. Obrigada.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: quiero el redondo plateado\nantes, a loja: Muy bien. ¿Con aumento o sin aumento?\nagora, o cliente: perdón, me quedé sin batería. sin aumento\n1) ¡Hola! Bienvenido. ¿Qué modelo está buscando hoy?\n2) No se preocupe, a todos nos pasa. Queda el redondo plateado, sin aumento. ¿Lo retira o se lo enviamos?\n3) No se preocupe. Redondo plateado, con aumento. ¿Me manda la receta, por favor?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: busco lentes para mi papá, que maneja un camión\nantes, a loja: ¿Maneja más de día o de noche?\nagora, o cliente: de día, pleno sol\n1) Para manejar a pleno sol, le conviene un polarizado. ¿Su papá prefiere metal o plástico?\n2) De día, con el sol de frente, qué trabajo tan sacrificado. Mis respetos para su papá.\n3) Entiendo. ¿Y para qué los va a usar su papá? Así busco lo que mejor le sirva.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: no me decido, hablamos mañana\nantes, a loja: Hasta mañana. Le dejo anotados el verde y el lila.\nagora, o cliente: buen día, acá estoy\n1) ¡Buen día! Seguimos con el verde y el lila. ¿Cuál le gusta más hoy?\n2) ¡Buen día! ¿Qué está buscando? Cuénteme y le muestro.\n3) ¡Buen día! Ayer lo dejamos por la mitad porque usted no se decidía. Ojalá hoy sí.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: te escribo más tarde que entro a una reunión\nantes, a loja: Claro, sin apuro. Quedamos en el gris mediano.\nagora, o cliente: listo, ya salí. ¿en qué estábamos?\n1) En nada todavía. ¿Qué anda buscando?\n2) Hace rato que lo espero. Usted sabrá en qué estábamos, yo no llevo la cuenta de cada charla.\n3) En el gris mediano. Falta saber si lo quiere con lente de sol o con aumento.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: meus óculos vieram com a lente trocada, pedido 630\nantes, a loja: Sinto muito. Qual lado está errado?\nagora, o cliente: o direito. passei o dia sem enxergar direito\n1) Que dia difícil, sinto muito. É a lente do lado direito do pedido 630, então: é essa que vamos corrigir.\n2) Sinto muito. Qual é o número do pedido? Com ele, eu vejo a sua compra.\n3) Anotado: o lado esquerdo do pedido 630. É essa a lente que vamos corrigir.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "antes, o cliente: ¿dónde está mi pedido 940?\nantes, a loja: Lo estoy consultando.\nagora, o cliente: sigo esperando...\n1) Todos esperan, tenga paciencia. Ya le dije que lo estoy consultando, no hace falta insistir.\n2) Disculpe la espera. ¿Me dice qué necesita?\n3) Tiene razón, disculpe la espera. Sigo con el 940 y le escribo apenas tenga el dato.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "antes, o cliente: amanhã passo aí pra ajustar meus óculos\nantes, a loja: Esperamos você. De manhã ou à tarde?\nagora, o cliente: tarde. ah, e levo os do meu filho também\n1) À tarde. O que você precisa fazer nos óculos?\n2) À tarde, então. Traga os seus óculos e também os do seu filho, que olhamos os dois na mesma visita.\n3) De manhã, então, com os seus óculos e os do seu filho, para ajustar os dois.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: encargué uno marrón para mi abuelo\nantes, a loja: ¿Quiere saber cómo va?\nagora, o cliente: no, quiero saber si le puedo sumar una cadenita\n1) Claro. ¿Y para quién es el armazón?\n2) Claro, se puede. ¿La cadenita la quiere dorada o plateada, para el marrón de su abuelo?\n3) Va muy bien: el marrón de su abuelo se está preparando y no hubo ningún problema.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "antes, o cliente: vocês têm cordão?\nantes, a loja: Temos: de tecido e de corrente.\nagora, o cliente: quanto o de corrente?\n1) Temos cordão de tecido e de corrente. Os dois são práticos, e muita gente leva um de cada para variar.\n2) Já vejo o preço do cordão de corrente. Quer dourado ou prateado?\n3) Já vejo o preço do cordão de tecido. Quer liso ou estampado?",
+   "gabarito": {
+    "continua": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 242
+}

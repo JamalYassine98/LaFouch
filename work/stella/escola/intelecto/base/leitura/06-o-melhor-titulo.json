@@ -1,0 +1,399 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Os títulos achados (Prepara Enem, \"Cinco dicas sobre o título na redação\"; Universidad del Rosario, \"Claves para poner títulos y subtítulos\") tratam do mesmo assunto. O critério (nem largo demais, nem estreito demais, nem falso) é o usual nos exercícios de leitura. Os textos da prova são inventados.",
+ "aula": "o melhor título",
+ "livro": "O MELHOR TÍTULO\nO título é o nome do texto. O melhor é o que cabe no texto INTEIRO, nem maior nem menor, e não diz nada falso. É como roupa: larga demais cai, estreita demais não fecha, a de outra pessoa não serve.\nOS TRÊS TÍTULOS ERRADOS\nTexto de exemplo: \"A Vilma comprou um violino num leilão. Estava sem cordas e com um rasgo na caixa. Passou o inverno restaurando a peça. Em agosto, tocou nele a primeira valsa.\"\n- FALSO: diz uma coisa que o texto não diz, ou o contrário. \"O violino que não teve conserto\". O texto conta que ela tocou nele.\n- ESTREITO DEMAIS: fala de uma frase só, de um detalhe. \"Um rasgo na caixa\". É verdade, mas deixa de fora o leilão, o trabalho e a valsa.\n- LARGO DEMAIS: serve para mil textos diferentes. \"A música\". Não diz de que música, de quem, nem o que houve.\n- CERTO: \"O violino que a Vilma salvou\". Tem de quem se fala e o que aconteceu, do começo ao fim.\nO QUE OLHAR, NESTA ORDEM\n1. Leia o texto todo e diga em poucas palavras: de quem ou de que ele fala, e o que conta disso.\n2. Corte o título FALSO. Confira palavra por palavra: o texto disse mesmo isso?\n3. Corte o ESTREITO. Pergunte: de quantas frases do texto ele fala? Se é de uma só, saia dele.\n4. Corte o LARGO. Pergunte: ele só diz o tema geral e serviria para mil textos que contam outra coisa? Se serviria, é largo.\n5. Fica o que junta o assunto e o que se conta dele.\nCOMO NÃO ERRAR\n- O estreito engana porque é verdade. Ser verdade não basta.\n- O largo engana porque parece importante. Título bom não precisa parecer importante, precisa ser deste texto.\n- O falso às vezes usa palavras do texto, mas vira o sentido: o texto diz que voltou, o título diz que sumiu. Olhe bem o final.\n- Texto que ensina a fazer algo costuma ter título de ensinar: \"Como...\", \"Dónde...\", \"Consejos para...\". Mas confira o resto do título: ele também pode ser falso.\n- O tamanho não ajuda: o título certo pode ser o mais curto ou o mais comprido.\nCASOS RESOLVIDOS\n\"O Otávio pesca todo sábado e nunca pega nada. Leva café, cadeira e rádio. Diz que o peixe é só a desculpa.\"\n1) A pescaria sem peixe do Otávio 2) O rádio do Otávio 3) A pesca no Brasil\nO 2 é um detalhe. O 3 serve para mil textos. Fica o 1.\n\"Para plantar hortelã, use um vaso só para ela. A raiz se espalha e toma o lugar das outras plantas.\"\n1) Jardins 2) A hortelã, boa vizinha das outras plantas 3) Como plantar hortelã\nO 1 é largo. O 2 é falso: ela toma o lugar das outras. Fica o 3.",
+ "pedido": "Leia o texto. Qual dos três é o melhor título para ele?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"titulo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "titulo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "titulo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Batata guardada perto da cebola estraga antes. O certo é deixar cada uma num lugar seco, escuro e arejado, separadas.\n1) Por que guardar a cebola na geladeira\n2) Batata e cebola: longe uma da outra\n3) Os alimentos e a cozinha",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "O trem das montanhas anda a vinte por hora. Não serve para quem tem pressa. Os passageiros vão pela vista: cachoeiras, pontes de pedra e nuvens abaixo da janela.\n1) O trem mais rápido das montanhas\n2) Um trem lento que vale pela vista\n3) As pontes de pedra",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "El equipo femenino del barrio entrenaba de noche, con la luz de dos autos. Este año ganó el torneo. El premio lo gastaron en focos para la cancha.\n1) La luz de los dos autos que alumbraba la cancha\n2) De entrenar sin focos a ganar el torneo\n3) El deporte",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "A Dora e o Elias jogam dominó toda quarta há vinte anos. Ele trapaceia, ela finge que não vê. Nenhum dos dois faltou nem no dia da enchente.\n1) Vinte anos de dominó às quartas\n2) O dia da enchente\n3) A briga que acabou com o dominó",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O Caio levou a bicicleta para a praia. A areia entrou na corrente, o sal enferrujou os raios e, na volta, o pneu esvaziou. Ele jurou que da próxima vez vai a pé.\n1) Esportes ao ar livre\n2) A bicicleta que sofreu na praia\n3) Um pneu vazio na volta",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Para tirar mancha de café da toalha, aja logo. Seque com um pano, sem esfregar. Depois passe água fria e um pouco de sabão. Água quente só piora.\n1) Por que a água quente limpa melhor\n2) Como tirar mancha de café\n3) Cuidados com a casa",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "La tortuga de la escuela tiene más años que la directora. La cuidaron cuarenta grupos de alumnos. Cada diciembre, los que terminan le firman un cuaderno.\n1) La tortuga que acompaña a toda la escuela\n2) La tortuga que se fue de la escuela\n3) El cuaderno de diciembre",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Ninguém queria o último filhote, de orelha torta. A Luana foi buscar um gato e voltou com ele. Hoje o cachorro tem nome, cama e uma foto na parede.\n1) Luana leva um gato para casa\n2) Os animais de estimação\n3) O filhote que ninguém queria",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "La luna no tiene luz propia. Lo que vemos es la luz del sol que rebota en ella. Según dónde esté, la vemos entera, a medias o casi nada.\n1) La luna, una estrella con luz propia\n2) Por qué brilla y cambia la luna\n3) Los grandes secretos del universo",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "El mercado nuevo tiene techo, baños y estacionamiento. Los vendedores, sin embargo, extrañan la calle: dicen que ahí la gente compraba al pasar.\n1) Mercado nuevo, vendedores con nostalgia\n2) Los baños y el estacionamiento\n3) Vendedores felices con el cambio de lugar",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "A dona Zilda vendia bolo só para a vizinha. A vizinha contou para a prima, a prima contou no trabalho. Hoje são trinta bolos por semana, e a cozinha ficou pequena.\n1) A prima que contou no trabalho\n2) Zilda fecha a cozinha e para de vender\n3) Os bolos que ganharam fama de boca em boca",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "El viento tiró una letra del cartel de la heladería: la H. Todos empezaron a llamarla \"Eladería\". Al dueño le gustó y nunca la repuso.\n1) El viento de aquel día\n2) La heladería que perdió una letra\n3) La heladería que cambió de dueño",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "El semáforo de la avenida dejó de andar a las siete. Una señora con paraguas rojo se paró en el medio y ordenó el tránsito una hora. Los autos le hacían caso como a un policía.\n1) El tránsito y los problemas de las grandes ciudades\n2) Un paraguas rojo\n3) La señora que reemplazó al semáforo",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "A impressora só falhava às segundas. O técnico trocou peças, cabos e tinta. Até que a faxineira contou: aos domingos, ela tirava o aparelho da tomada para ligar a enceradeira.\n1) O mistério da impressora das segundas\n2) Os aparelhos do escritório\n3) A enceradeira que a faxineira ligava aos domingos",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Lente arranhada atrapalha a visão. Quase todo arranhão vem da limpeza com papel, camisa ou pano sujo. Lavar antes com água e sabão neutro tira o pó que risca.\n1) Tudo sobre óculos\n2) A limpeza com papel e com a camisa\n3) Como não arranhar a lente",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Los camellos no guardan agua en la joroba. Allí llevan grasa, que les da energía cuando no hay comida. El agua la aprovechan muy bien porque pierden poca.\n1) Los animales que viven en el desierto\n2) Lo que guarda la joroba del camello\n3) El agua escondida dentro de la joroba",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Cayó granizo diez minutos. Rompió techos, abolló autos y dejó la plaza blanca. Los chicos juntaron las piedras en baldes como si fuera nieve.\n1) Los baldes que llenaron los chicos\n2) Diez minutos de granizo y destrozos\n3) La naturaleza",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Cuando hay tormenta, no conviene ponerse debajo de un árbol solo. El rayo suele caer en lo más alto. Es más seguro un edificio o un auto cerrado.\n1) Dónde protegerse de los rayos\n2) El árbol, el mejor refugio en la tormenta\n3) El clima",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O correio da vila fechou. Agora, toda sexta, o padeiro leva as cartas junto com o pão e entrega de porta em porta.\n1) Vila fica sem receber cartas\n2) O pão que sai do forno na sexta-feira\n3) O padeiro que virou carteiro",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "La miel casi no se echa a perder. Tiene muy poca agua y mucha azúcar, y así los microbios no pueden crecer. Si se endurece, basta con calentarla despacio.\n1) Calentar la miel endurecida\n2) Por qué la miel dura tanto\n3) El fascinante mundo de las abejas",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "A rua das Acácias ganhou uma lombada depois de pedir por cinco anos. Os moradores juntaram assinaturas, filmaram o trânsito e foram a nove reuniões.\n1) As nove reuniões a que os moradores foram\n2) Moradores pedem que tirem a lombada\n3) Cinco anos de luta por uma lombada",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "As cigarras cantam mais nos dias quentes. Só os machos fazem o som, para chamar as fêmeas. Eles vibram uma membrana que fica na barriga.\n1) Como e por que a cigarra canta\n2) A membrana que fica na barriga\n3) Os insetos do verão",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "La receta decía una cucharada de sal; Olga leyó una taza. Nadie pudo comer el guiso. Desde ese día, cocina con los anteojos puestos.\n1) La cocina de antes\n2) Olga aprende a cocinar sin sal\n3) El guiso salado de Olga",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "El taller de costura de Mirta arregla lo que otros tiran. Un saco con agujeros se volvió cartera; una cortina, tres vestidos.\n1) Telas viejas con una vida nueva\n2) Mirta tira la ropa con agujeros\n3) La cortina de los tres vestidos",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O Rui tem medo de avião. Para ver a filha, viaja dois dias de ônibus, com travesseiro, palavras cruzadas e sanduíche. Diz que chega cansado e feliz.\n1) Dois dias de estrada para ver a filha\n2) Rui perde o medo de voar\n3) O travesseiro e as palavras cruzadas",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Meia hora antes do casamento, o noivo percebeu que tinha trazido dois sapatos esquerdos. O cunhado calçava o mesmo número. Trocaram no carro, e só a noiva reparou.\n1) As festas de casamento e os seus costumes\n2) Noivo desiste de casar na última hora\n3) Os dois sapatos esquerdos do noivo",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Nahuel quería ser mago. Practicó con cartas, monedas y el conejo de su prima. En el cumpleaños el conejo se escapó, y ese fue el truco más aplaudido.\n1) El truco que nadie aplaudió\n2) Las cartas y las monedas de Nahuel\n3) El mago y el conejo fugitivo",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "O despertador do meu avô é o galo. O bicho é pontual, menos aos domingos, quando resolve cantar às três da manhã. Meu avô jura que é de propósito.\n1) A vida no campo\n2) O galo que acorda o meu avô\n3) Os domingos às três da manhã",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Esta semana el río creció dos metros. Las canoas quedaron atadas al techo del muelle y la escuela dio clases en la iglesia. Nadie salió herido.\n1) El pueblo se quedó sin clases\n2) Una semana con el río crecido\n3) Las canoas atadas al techo del muelle",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Lidia escribe cartas para quien no sabe escribir. Se sienta en la plaza con una máquina vieja. Ha escrito pedidos de trabajo, disculpas y muchas cartas de amor.\n1) La escritora de cartas de la plaza\n2) Historias de amor\n3) La máquina de escribir vieja que usa Lidia",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O pátio da escola era só cimento. Os alunos trouxeram terra, mudas e garrafas cortadas. Um ano depois, tem alface na merenda e borboleta no recreio.\n1) As garrafas que os alunos cortaram\n2) A horta que nasceu no cimento\n3) Falta merenda na escola",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Mi abuelo silba para llamar a las vacas. Cada una tiene su silbido. Un día silbó mi hermano, y no vino ninguna.\n1) Mi hermano aprendió a llamar a las vacas con un silbido\n2) El trabajo de la gente en el campo\n3) Las vacas que solo obedecen a mi abuelo",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "El pan duro no se tira. Sirve para rallar, para budín, para tostadas o para espesar una sopa.\n1) Qué hacer con el pan duro\n2) Recetas de todo el mundo\n3) Una sopa más espesa",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "A torneira pinga e ninguém liga. Parece pouco, mas em um dia são muitos litros. Trocar a borrachinha leva dez minutos.\n1) A borrachinha da torneira\n2) A água no planeta\n3) Torneira pingando: muita água perdida",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Fiz a mudança com uma mala só. Vendi os móveis, dei os livros, guardei três fotos. Estranhei a primeira semana; na segunda, já nem lembrava o que tinha.\n1) A saudade que sinto dos meus móveis\n2) As três fotos que guardei\n3) Vida nova com uma mala só",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Dobre o papel ao meio, faça a ponta e abra as asas. Para voar longe, o segredo é a ponta pesada; para dar voltas, levante um pouco a borda da asa.\n1) Como fazer um avião de papel\n2) Brincadeiras de criança\n3) A borda da asa levantada",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "El cargador del celular dura más si no se dobla el cable junto a la ficha. Tampoco conviene tirar del cable para desenchufarlo ni enrollarlo muy apretado.\n1) Cómo cuidar el cable del cargador\n2) La tecnología en casa\n3) Cuándo conviene comprar otro celular",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O sal faz a água congelar a uma temperatura mais baixa. Por isso, em lugares muito frios, jogam sal nas ruas: o gelo derrete e os carros não escorregam.\n1) Por que se joga sal nas ruas geladas\n2) O inverno pelo mundo\n3) O sal que faz os carros escorregarem",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "No meu primeiro dia de garçom, troquei a mesa três pela oito, servi sopa fria e derrubei um copo. No fim, uma senhora deixou um bilhete: \"Não desista, vai melhorar\".\n1) Por que larguei o trabalho de garçom\n2) Uma sopa servida fria\n3) Meu difícil primeiro dia de garçom",
+   "gabarito": {
+    "titulo": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Para dormir mejor, apagá las pantallas un rato antes, bajá la luz y acostate siempre a la misma hora. El café, mejor por la mañana.\n1) Una vida sana\n2) El café de la mañana\n3) Consejos para dormir mejor",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "En la oficina pusieron un frasco: quien llega tarde deja una moneda. Al principio se llenaba en una semana y alcanzaba para un postre. Ahora tarda meses.\n1) El postre que se compraba con las monedas\n2) El frasco que redujo las llegadas tarde\n3) La vida en el trabajo",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "O mapa que os meninos acharam no sótão levava ao quintal. Cavaram a tarde toda. Encontraram uma lata com bolinhas de gude e um bilhete do avô, de 1962.\n1) O tesouro do avô no quintal\n2) Uma tarde inteira cavando\n3) Meninos cavam e não acham nada",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "La abuela de Iván aprendió a usar el celular a los ochenta. Manda audios de seis minutos, fotos de su propio dedo y mil flores. Iván los guarda todos.\n1) La abuela que descubrió el celular\n2) La abuela que no quiere usar celular\n3) Una foto del dedo de la abuela",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Aprender un idioma de grande se puede. Ayuda estudiar un poco cada día, hablar aunque salga mal y escuchar canciones. La vergüenza frena más que la edad.\n1) Los idiomas, solo para los niños\n2) Las canciones en otro idioma\n3) Aprender idiomas de adulto",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "A gata sumiu na segunda. O Téo colou cartazes, perguntou no mercado e dormiu com a janela aberta. Na quinta, ela apareceu gorda: morava no telhado do restaurante.\n1) A gata que ninguém mais achou\n2) O sumiço e a volta da gata\n3) Os cartazes do Téo",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "Quem abre um negócio pequeno costuma misturar o dinheiro da casa com o da loja. No fim do mês, não sabe se ganhou ou perdeu. Duas contas separadas resolvem boa parte do problema.\n1) O mundo dos negócios\n2) Dinheiro da casa e da loja: cada um na sua conta\n3) Vantagens de misturar as contas da casa e da loja",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "O farol da ilha não tem mais faroleiro. Uma lâmpada automática acende ao escurecer e apaga de manhã. Um técnico visita o lugar duas vezes por ano.\n1) Um farol que funciona sozinho\n2) As duas visitas que o técnico faz por ano\n3) O farol que deixou de acender",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Duas padarias abriram na mesma esquina. No começo, uma copiava a outra. Hoje uma só faz doce, a outra só faz salgado, e os clientes passam nas duas.\n1) O comércio de bairro\n2) As padarias rivais que se acertaram\n3) A padaria que fechou por causa da rival",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "La biblioteca del cerro es un burro con dos cajones de libros. Sube los martes. Los chicos lo esperan sentados en la piedra grande.\n1) La educación\n2) La piedra grande donde se sientan los chicos\n3) Un burro que lleva libros al cerro",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Un grupo de jubilados pinta los bancos de la ciudad. Eligen uno por semana, lo lijan y le dejan un color alegre. Ya van ochenta.\n1) El día en que lijaron un banco\n2) Los jubilados que les dan color a los bancos\n3) La vida de las personas después de jubilarse",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "El ascensor se trabó con cinco vecinos adentro. Nunca se habían saludado. En cuarenta minutos compartieron caramelos, chistes y teléfonos. Ahora cenan juntos los viernes.\n1) Los caramelos que compartieron cinco vecinos\n2) La amistad que nació en un ascensor\n3) Vecinos enojados por el ascensor",
+   "gabarito": {
+    "titulo": "2"
+   }
+  },
+  {
+   "frase": "El restaurante no tiene carta. El cocinero sale, pregunta qué te gusta y prepara algo. Algunos se van; la mayoría vuelve.\n1) Comer fuera de casa\n2) Los clientes que se van\n3) Un restaurante sin carta",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Compré una planta de plástico por error. La regué tres meses. Mi hija no se animaba a decírmelo; me lo contó el día que le puse abono.\n1) La planta que murió por falta de agua\n2) El día del abono\n3) La planta de plástico que regué tres meses",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "O cinema do centro passou oito anos fechado. Virou depósito, depois estacionamento. Neste mês, as poltronas voltaram e a primeira sessão lotou.\n1) O tempo em que o cinema foi depósito\n2) O cinema do centro vai virar estacionamento\n3) O cinema do centro está de volta",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "Para elegir una sandía, golpeala: tiene que sonar hueca. Mirá también la mancha del costado: si es amarilla, maduró en el campo; si es blanca, la cortaron antes.\n1) Cómo elegir una buena sandía\n2) Las frutas\n3) La mancha blanca del costado",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "O armário da sala parecia novo, mas deixava um pozinho no chão toda manhã. A dona bateu na madeira e ouviu um som oco. Eram cupins, e já tinham comido o fundo inteiro.\n1) Os cupins escondidos no armário\n2) Os móveis de madeira e a decoração da casa\n3) O som oco que a dona ouviu na madeira",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Três irmãs herdaram uma casa e não concordavam em nada: uma queria vender, outra alugar, a outra morar. Chamaram um mediador, fizeram contas e decidiram alugar por um ano.\n1) Três irmãs, uma casa e um acordo\n2) Os problemas das famílias\n3) A irmã que queria vender a casa",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "El colectivo 14 cambió de recorrido. Ya no pasa por el hospital; ahora dobla en la plaza. Muchos pasajeros se enteraron arriba del colectivo.\n1) Nuevo recorrido del colectivo 14\n2) El colectivo 14 deja de funcionar\n3) El transporte público",
+   "gabarito": {
+    "titulo": "1"
+   }
+  },
+  {
+   "frase": "Ramiro corre con su sobrino, que va en silla de ruedas. Empezaron dando la vuelta a la manzana. El domingo cruzaron la meta de los diez kilómetros.\n1) La vuelta a la manzana\n2) Ramiro deja la carrera a mitad de camino\n3) Tío y sobrino, juntos hasta la meta",
+   "gabarito": {
+    "titulo": "3"
+   }
+  },
+  {
+   "frase": "A ponte de corda balança, range e dá medo. Mesmo assim, as crianças do vale passam por ela todo dia, porque a escola fica do outro lado.\n1) Crianças do vale ficam sem escola\n2) A ponte no caminho da escola\n3) As pontes mais importantes do mundo",
+   "gabarito": {
+    "titulo": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 250
+}

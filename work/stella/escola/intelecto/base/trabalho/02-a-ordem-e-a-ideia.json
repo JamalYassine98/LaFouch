@@ -1,0 +1,436 @@
+{
+ "_materia": "Trabalho organizado\n25\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de atendimento e de trabalho da casa: só se executa o que a pessoa mandou fazer. Ficou fora da prova a pergunta solta com \"será que\", sem pedir conselho, porque dá para ler de dois jeitos.",
+ "aula": "a ordem e a ideia",
+ "livro": "A ORDEM E A IDEIA\nNem tudo o que uma pessoa fala é para ser feito. Antes de agir, veja qual das três é:\n- MANDOU FAZER: a pessoa quer que VOCÊ faça uma coisa. \"Varra a calçada.\" O que você faz: a tarefa.\n- SÓ PENSOU ALTO: a pessoa conta um sonho, uma vontade ou uma ideia que ainda não decidiu, e não pede nada. \"Um dia ponho um balanço nessa varanda.\" O que você faz: conversa sobre a ideia, e não executa.\n- PEDIU OPINIÃO: a pessoa quer saber o que você ACHA. \"O tapete combina com a poltrona?\" O que você faz: responde o que acha e o porquê. Não executa ainda.\nO QUE OLHAR, NESTA ORDEM\n1. A frase pergunta o que você acha, prefere, faria ou aconselha, ou se algo ficou bom? É PEDIU OPINIÃO. Isso vale mesmo que antes venha uma ideia: \"Pensei em trocar o piso. O que você acha?\" Vale o final, que é a pergunta.\n2. A frase pede que você faça, traga, pare ou conte alguma coisa? É MANDOU FAZER.\n3. A pessoa fala dela mesma, do futuro ou de um desejo (\"um dia\", \"talvez\", \"quem sabe\", \"seria bom\", \"ojalá\", \"capaz que\"), sem pergunta e sem pedido? É SÓ PENSOU ALTO.\nCOMO NÃO ERRAR\n- Ordem com ponto de interrogação continua ordem. \"Você pode abrir o portão?\" não quer saber se você consegue: quer o portão aberto. O mesmo vale para \"dá para…?\" e \"¿me pasás…?\".\n- \"Quero\" e \"gostaria\" enganam. \"Quero que você varra\" pede a você: mandou fazer. \"Quero um jardim enorme, um dia\" só conta um desejo: pensou alto.\n- \"Me diga\" engana também. \"Me diga que horas são\" pede uma informação: mandou fazer. \"Me diga se ficou bonito\" pede o seu gosto: pediu opinião.\n- \"Já decidi, pode fazer\" fecha a dúvida: mandou fazer. \"Ainda vou ver\" deixa aberta: só pensou alto.\n- Na dúvida entre ordem e ideia, não execute: pergunte \"Quer que eu faça agora?\".\nCASOS RESOLVIDOS\n\"¿Me traés un vaso de agua?\" Tem interrogação, mas quer o copo na mão. Mandou fazer.\n\"Ai, que vontade de morar perto da praia…\" Fala de si, não pergunta nem pede. Só pensou alto.\n\"Pensei em plantar roseiras no muro. Acha que combina?\" Começa com ideia, termina perguntando o que você acha. Pediu opinião.\n\"Pensei bem: plante as roseiras no muro.\" Começa com \"pensei\", mas termina com um pedido a você. Mandou fazer.",
+ "pedido": "O que a pessoa fez ao dizer isto: mandou fazer, só pensou alto ou pediu opinião?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"o_que_a_pessoa_quis\": escreva UMA destas opções, igual está aqui: mandou fazer · só pensou alto · pediu opinião.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "o_que_a_pessoa_quis",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "o_que_a_pessoa_quis": {
+    "type": "string",
+    "enum": [
+     "mandou fazer",
+     "só pensou alto",
+     "pediu opinião"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Si ganara la lotería, arreglaba todo el barrio.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Quiero que cambies esta foto por la del año pasado.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Queria tanto um cachorro… mas agora não é hora.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Feche a porta quando sair.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "¿Te parece mejor viajar de día o de noche?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Dá para você me passar o sal?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Entre estas dos tapas para el cuaderno, ¿cuál te gusta más?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Na sua opinião, vale a pena consertar esta máquina de costura?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Será que eu mudo o sofá de lugar? O que você me aconselha?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Sacá la mesa al jardín, por favor.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Tira essa bicicleta do corredor.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Por favor, leve o lixo para fora.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Às vezes me dá vontade de vender tudo e morar no sítio.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Este quintal pedia uma rede. Um dia, quem sabe.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Então está decidido: pinte o portão de cinza.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Tenho uma ideia de nome para o barco: Gaivota. Gostou?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "¿Me alcanzás la escalera?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Ah, se eu tivesse mais tempo, pintava esses quadros todos.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Me imagino esta casa llena de nietos.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Te pido que riegues la huerta mientras estoy de viaje.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "No dejes las llaves en la puerta.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Escribí este poema. ¿Se entiende?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Listo, me convenciste: comprá la alfombra azul.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Ando dándole vueltas a lo de mudarme, pero todavía no decidí nada.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Me diga quantas toalhas sobraram no armário.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Seria bonito ter uma horta aqui atrás…",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "¿Es buena idea regalarle un reloj a mi suegro?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Estou em dúvida entre o convite azul e o verde. Qual você escolheria?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Pensaba invitar también a los vecinos. ¿Estás de acuerdo?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Decime la verdad, ¿la sopa está muy salada para tu gusto?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Este bilhete ficou educado?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "¿Creés que el discurso quedó demasiado largo?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Ainda não resolvi se troco o fogão. Estou só matutando.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "A veces sueño con abrir una panadería chiquita.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Algún día voy a escribir un libro de recetas.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Me diz com sinceridade: este chapéu fica bem em mim?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Uno de estos años me compro un barco y chau.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Preciso dos relatórios em cima da mesa até as quatro.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Necesito que barras el patio antes de que lleguen.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Estaba pensando en dejarme la barba… en fin, ya veré.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Tal vez el próximo verano construyo un quincho. Es solo una idea.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "O que você acha de um banco embaixo da árvore?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Estava aqui imaginando essa sala sem a parede do meio.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Pode trocar a água das flores?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "¿Qué me recomendás, alfombra o piso de madera?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Contame qué dijo el mecánico.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Ojalá algún día pueda conocer la nieve.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Quem sabe no ano que vem a gente viaja para o mar.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Quiero poner un espejo en el pasillo. ¿Qué opinás?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "¿Vos qué harías en mi lugar?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Hum, talvez eu mude a mesa para perto da janela. Depois eu vejo.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Eu gostaria que você ligasse para o encanador ainda hoje.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Já pensei bastante. Pode desmontar a estante velha.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Este desenho está bom assim ou falta alguma coisa?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Qué lindo sería tener un techo de vidrio en el patio.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Andá apagando las luces, que ya cerramos.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Você faria a festa no salão ou no quintal?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Um dia ainda aprendo a tocar violão.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "Capaz que más adelante pongo una fuente en la entrada, no sé.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  },
+  {
+   "frase": "¿Cómo ves este color para el cuarto de los chicos?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Você prefere a cortina clara ou a escura?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Quero que você separe as revistas velhas das novas.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "¿Podrías bajar un poco la radio?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Estou pensando em cortar aquela árvore. O que lhe parece?",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "pediu opinião"
+   }
+  },
+  {
+   "frase": "Guardá las herramientas en la caja roja.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "mandou fazer"
+   }
+  },
+  {
+   "frase": "Fico pensando como seria acordar com barulho de rio.",
+   "gabarito": {
+    "o_que_a_pessoa_quis": "só pensou alto"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 332
+}

@@ -1,0 +1,443 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja.",
+ "aula": "a porcentagem simples",
+ "livro": "A PORCENTAGEM SIMPLES\nPorcentagem é \"de cada cem\". 100% é TUDO. 25% é 25 de cada 100.\nPASSO 1, ACHE A PARTE. Cada porcentagem tem o seu caminho:\n- 10%: divida por 10 (tire um zero do fim). 10% de 700 = 70.\n- 20%: ache os 10% e dobre. 20% de 700: 70 + 70 = 140.\n- 50%: é a metade. Divida por 2. 50% de 700 = 350.\n- 25%: é a metade da metade. Divida por 4. 25% de 700: 350, depois 175.\n- 75%: são três vezes os 25%. Ache os 25% e multiplique por 3. 75% de 700: 175 x 3 = 525.\nPASSO 2, VEJA O QUE A PERGUNTA QUER. Olhe a última frase.\n- A PARTE: a pergunta fala da mesma coisa que está junto da porcentagem. \"30 alunos, 10% faltaram. Quantos faltaram?\" Pare no passo 1: 3.\n- O RESTO: a pergunta fala da OUTRA coisa. \"30 alunos, 10% faltaram. Quantos vieram?\" Tire a parte do total: 30 - 3 = 27.\nPALAVRAS DO RESTO: sobraram, faltam, ficou com, ainda, os outros, continuam; em espanhol, quedan, faltan, me sobraron, el resto, las demás, siguen. Mas confira sempre pelo sentido: \"faltaram à festa\" pode ser a parte.\nCOMO NÃO ERRAR: a parte e o resto, somados, dão o total. 3 + 27 = 30: certo. Com 10%, 20% e 25%, a parte é pequena e o resto é grande. Com 75%, a parte é grande e o resto é pequeno.\nCASOS RESOLVIDOS (escreva a conta assim, curta)\n1. \"De 440 parafusos, 25% são longos. Quantos são longos?\" Metade 220, metade 110. Pede a parte: 110.\n2. \"Tinha 440 parafusos e perdi 20%. Com quantos fiquei?\" 10% = 44, 20% = 88. Pede o resto: 440 - 88 = 352.\n3. \"El 75% de 440 tornillos ya se usó. ¿Cuántos quedan?\" 25% = 110; 110 x 3 = 330. Pede o resto: 440 - 330 = 110.",
+ "pedido": "Leia a pergunta, ache a porcentagem e responda o que ela quer saber.\nEm \"conta\": escreva a conta, curta.\nEm \"porcento\": só o número, com algarismos, sem palavra nem símbolo junto.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "porcento",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "porcento": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "la reunión dura 60 minutos y ya pasó el 20%. ¿Cuántos minutos pasaron?",
+   "gabarito": {
+    "porcento": "12"
+   }
+  },
+  {
+   "frase": "20% dos 100 pedidos já foram entregues. Quantos ainda faltam entregar?",
+   "gabarito": {
+    "porcento": "80"
+   }
+  },
+  {
+   "frase": "de 20 armações, 25% são de metal e as outras são de acetato. Quantas são de acetato?",
+   "gabarito": {
+    "porcento": "15"
+   }
+  },
+  {
+   "frase": "50% das 100 mensagens da semana vieram à noite. Quantas vieram à noite?",
+   "gabarito": {
+    "porcento": "50"
+   }
+  },
+  {
+   "frase": "10% de 900 é quanto?",
+   "gabarito": {
+    "porcento": "90"
+   }
+  },
+  {
+   "frase": "de 60 empanadas, los invitados comieron el 75%. ¿Cuántas quedaron?",
+   "gabarito": {
+    "porcento": "15"
+   }
+  },
+  {
+   "frase": "de los 200 huevos, el 50% llegó roto. ¿Cuántos se rompieron?",
+   "gabarito": {
+    "porcento": "100"
+   }
+  },
+  {
+   "frase": "o livro tem 80 páginas e li 50% dele. Quantas páginas já li?",
+   "gabarito": {
+    "porcento": "40"
+   }
+  },
+  {
+   "frase": "a horta tem 40 mudas e 20% secaram. Quantas continuam vivas?",
+   "gabarito": {
+    "porcento": "32"
+   }
+  },
+  {
+   "frase": "75% dos 100 pedidos já foram entregues. Quantos ainda faltam entregar?",
+   "gabarito": {
+    "porcento": "25"
+   }
+  },
+  {
+   "frase": "mi hermana contestó el 75% de un examen de 120 preguntas. ¿Cuántas dejó sin contestar?",
+   "gabarito": {
+    "porcento": "30"
+   }
+  },
+  {
+   "frase": "el colectivo llevaba 20 pasajeros y el 10% bajó en el centro. ¿Cuántos bajaron?",
+   "gabarito": {
+    "porcento": "2"
+   }
+  },
+  {
+   "frase": "o trajeto tem 80 km e já andamos 20%. Quantos km já andamos?",
+   "gabarito": {
+    "porcento": "16"
+   }
+  },
+  {
+   "frase": "o celular já baixou 50% de um arquivo de 1060 mega. Quantos mega ainda faltam?",
+   "gabarito": {
+    "porcento": "530"
+   }
+  },
+  {
+   "frase": "quiero ahorrar el 20% de 740 mil guaraníes. ¿Cuántos miles ahorro?",
+   "gabarito": {
+    "porcento": "148"
+   }
+  },
+  {
+   "frase": "¿cuánto es el 75% de 780?",
+   "gabarito": {
+    "porcento": "585"
+   }
+  },
+  {
+   "frase": "de los 360 huevos, el 10% llegó roto. ¿Cuántos se rompieron?",
+   "gabarito": {
+    "porcento": "36"
+   }
+  },
+  {
+   "frase": "hice una encuesta a 220 vecinos y el 50% contestó que sí. ¿Cuántos dijeron que sí?",
+   "gabarito": {
+    "porcento": "110"
+   }
+  },
+  {
+   "frase": "o livro tem 80 páginas e li 25% dele. Quantas páginas já li?",
+   "gabarito": {
+    "porcento": "20"
+   }
+  },
+  {
+   "frase": "la reunión dura 80 minutos y ya pasó el 75%. ¿Cuántos minutos pasaron?",
+   "gabarito": {
+    "porcento": "60"
+   }
+  },
+  {
+   "frase": "10% dos 280 moradores do prédio têm bicicleta. Quantos têm?",
+   "gabarito": {
+    "porcento": "28"
+   }
+  },
+  {
+   "frase": "a festa tinha 20 convidados e 10% faltaram. Quantos foram?",
+   "gabarito": {
+    "porcento": "18"
+   }
+  },
+  {
+   "frase": "de 300 clientes, el 25% pagó en efectivo. ¿Cuántos pagaron en efectivo?",
+   "gabarito": {
+    "porcento": "75"
+   }
+  },
+  {
+   "frase": "de 360 pessoas que entraram, 75% levaram alguma coisa. Quantas levaram?",
+   "gabarito": {
+    "porcento": "270"
+   }
+  },
+  {
+   "frase": "das 120 cadeiras do salão, 50% estão ocupadas. Quantas estão vazias?",
+   "gabarito": {
+    "porcento": "60"
+   }
+  },
+  {
+   "frase": "de 240 estuches, el 20% es negro y el resto es azul. ¿Cuántos son azules?",
+   "gabarito": {
+    "porcento": "192"
+   }
+  },
+  {
+   "frase": "50% de 940 é quanto?",
+   "gabarito": {
+    "porcento": "470"
+   }
+  },
+  {
+   "frase": "llegaron 280 cajas y ya abrimos el 20%. ¿Cuántas siguen cerradas?",
+   "gabarito": {
+    "porcento": "224"
+   }
+  },
+  {
+   "frase": "gastei 25% dos 860 mil que levei à feira. Quantos mil sobraram?",
+   "gabarito": {
+    "porcento": "645"
+   }
+  },
+  {
+   "frase": "el equipo ganó el 10% de sus 20 partidos. ¿Cuántos ganó?",
+   "gabarito": {
+    "porcento": "2"
+   }
+  },
+  {
+   "frase": "de 180 pessoas que entraram, 20% levaram alguma coisa. Quantas levaram?",
+   "gabarito": {
+    "porcento": "36"
+   }
+  },
+  {
+   "frase": "el 10% de las 320 sillas es de madera; las demás, de plástico. ¿Cuántas son de plástico?",
+   "gabarito": {
+    "porcento": "288"
+   }
+  },
+  {
+   "frase": "numa escola de 1020 alunos, 10% usam óculos. Quantos usam?",
+   "gabarito": {
+    "porcento": "102"
+   }
+  },
+  {
+   "frase": "quiero ahorrar el 25% de 900 mil guaraníes. ¿Cuántos miles ahorro?",
+   "gabarito": {
+    "porcento": "225"
+   }
+  },
+  {
+   "frase": "llegaron 360 cajas y ya abrimos el 25%. ¿Cuántas siguen cerradas?",
+   "gabarito": {
+    "porcento": "270"
+   }
+  },
+  {
+   "frase": "¿cuánto es el 10% de 900?",
+   "gabarito": {
+    "porcento": "90"
+   }
+  },
+  {
+   "frase": "había 640 litros en el depósito y se usó el 20%. ¿Cuántos litros quedan?",
+   "gabarito": {
+    "porcento": "512"
+   }
+  },
+  {
+   "frase": "mi hermana contestó el 20% de un examen de 80 preguntas. ¿Cuántas dejó sin contestar?",
+   "gabarito": {
+    "porcento": "64"
+   }
+  },
+  {
+   "frase": "de 100 clientes, el 20% pagó en efectivo. ¿Cuántos pagaron en efectivo?",
+   "gabarito": {
+    "porcento": "20"
+   }
+  },
+  {
+   "frase": "a horta tem 180 mudas e 75% secaram. Quantas continuam vivas?",
+   "gabarito": {
+    "porcento": "45"
+   }
+  },
+  {
+   "frase": "a festa tinha 340 convidados e 50% faltaram. Quantos foram?",
+   "gabarito": {
+    "porcento": "170"
+   }
+  },
+  {
+   "frase": "o trajeto tem 380 km e já andamos 25%. Quantos km já andamos?",
+   "gabarito": {
+    "porcento": "95"
+   }
+  },
+  {
+   "frase": "ele tinha 280 figurinhas e deu 75% ao irmão. Com quantas ficou?",
+   "gabarito": {
+    "porcento": "70"
+   }
+  },
+  {
+   "frase": "tenía 260 caramelos y repartí el 25%. ¿Cuántos me sobraron?",
+   "gabarito": {
+    "porcento": "195"
+   }
+  },
+  {
+   "frase": "quero encher 75% de um tanque de 800 litros. São quantos litros?",
+   "gabarito": {
+    "porcento": "600"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a caixa tinha 300 paninhos e já usamos 50%. Quantos paninhos foram usados?",
+   "gabarito": {
+    "porcento": "150"
+   }
+  },
+  {
+   "frase": "quero encher 20% de um tanque de 1080 litros. São quantos litros?",
+   "gabarito": {
+    "porcento": "216"
+   }
+  },
+  {
+   "frase": "o celular já baixou 25% de um arquivo de 340 mega. Quantos mega ainda faltam?",
+   "gabarito": {
+    "porcento": "255"
+   }
+  },
+  {
+   "frase": "el colectivo llevaba 40 pasajeros y el 50% bajó en el centro. ¿Cuántos bajaron?",
+   "gabarito": {
+    "porcento": "20"
+   }
+  },
+  {
+   "frase": "numa escola de 660 alunos, 75% usam óculos. Quantos usam?",
+   "gabarito": {
+    "porcento": "495"
+   }
+  },
+  {
+   "frase": "de 280 estuches, el 75% es negro y el resto es azul. ¿Cuántos son azules?",
+   "gabarito": {
+    "porcento": "70"
+   }
+  },
+  {
+   "frase": "ele tinha 280 figurinhas e deu 10% ao irmão. Com quantas ficou?",
+   "gabarito": {
+    "porcento": "252"
+   }
+  },
+  {
+   "frase": "vendimos el 25% de las 240 entradas. ¿Cuántas quedan por vender?",
+   "gabarito": {
+    "porcento": "180"
+   }
+  },
+  {
+   "frase": "hice una encuesta a 100 vecinos y el 25% contestó que sí. ¿Cuántos dijeron que sí?",
+   "gabarito": {
+    "porcento": "25"
+   }
+  },
+  {
+   "frase": "gastei 20% dos 1020 mil que levei à feira. Quantos mil sobraram?",
+   "gabarito": {
+    "porcento": "816"
+   }
+  },
+  {
+   "frase": "el camino tiene 40 cuadras y caminé el 75%. ¿Cuántas me faltan?",
+   "gabarito": {
+    "porcento": "10"
+   }
+  },
+  {
+   "frase": "de 60 armações, 20% são de metal e as outras são de acetato. Quantas são de acetato?",
+   "gabarito": {
+    "porcento": "48"
+   }
+  },
+  {
+   "frase": "vendimos el 50% de las 280 entradas. ¿Cuántas quedan por vender?",
+   "gabarito": {
+    "porcento": "140"
+   }
+  },
+  {
+   "frase": "el 50% de las 180 sillas es de madera; las demás, de plástico. ¿Cuántas son de plástico?",
+   "gabarito": {
+    "porcento": "90"
+   }
+  },
+  {
+   "frase": "75% dos 140 moradores do prédio têm bicicleta. Quantos têm?",
+   "gabarito": {
+    "porcento": "105"
+   }
+  },
+  {
+   "frase": "de 280 empanadas, los invitados comieron el 10%. ¿Cuántas quedaron?",
+   "gabarito": {
+    "porcento": "252"
+   }
+  },
+  {
+   "frase": "había 220 litros en el depósito y se usó el 25%. ¿Cuántos litros quedan?",
+   "gabarito": {
+    "porcento": "165"
+   }
+  },
+  {
+   "frase": "el equipo ganó el 75% de sus 60 partidos. ¿Cuántos ganó?",
+   "gabarito": {
+    "porcento": "45"
+   }
+  },
+  {
+   "frase": "das 260 cadeiras do salão, 10% estão ocupadas. Quantas estão vazias?",
+   "gabarito": {
+    "porcento": "234"
+   }
+  },
+  {
+   "frase": "el camino tiene 20 cuadras y caminé el 10%. ¿Cuántas me faltan?",
+   "gabarito": {
+    "porcento": "18"
+   }
+  },
+  {
+   "frase": "10% das 160 mensagens da semana vieram à noite. Quantas vieram à noite?",
+   "gabarito": {
+    "porcento": "16"
+   }
+  },
+  {
+   "frase": "tenía 260 caramelos y repartí el 50%. ¿Cuántos me sobraron?",
+   "gabarito": {
+    "porcento": "130"
+   }
+  },
+  {
+   "frase": "a caixa tinha 340 paninhos e já usamos 25%. Quantos paninhos foram usados?",
+   "gabarito": {
+    "porcento": "85"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 130
+}

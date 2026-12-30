@@ -1,0 +1,424 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python; o programa certo e o errado foram rodados, e só entrou o que dá resultado diferente).",
+ "aula": "achar a linha com o defeito",
+ "livro": "ACHAR O DEFEITO\nO pior erro é o que não para o programa: ele roda até o fim e mostra a resposta errada. Para achar, compare o que ele DEVIA fazer com o que cada linha FAZ.\nOS DEFEITOS MAIS COMUNS\n- O começo errado: quem soma ou conta tem de começar em 0. Se a caixa começa em 7, o resultado sai com 7 a mais.\n- A volta errada: para somar, a linha é \"soma = soma + x\". \"soma = x\" joga fora o que já tinha; \"soma = soma + 1\" conta em vez de somar.\n- A pergunta errada: queria os MAIORES e escreveu \"<\".\n- A posição errada: o primeiro é [0], o último é [-1]. [1] é o segundo; [-2] é o penúltimo.\n- A conta errada: + no lugar de *, ou a mesma caixa usada duas vezes.\n- O print errado: a conta está certa, mas o programa mostra outra caixa.\nCOMO NÃO ERRAR\n- Só UMA linha está errada. Se trocar aquela linha conserta tudo, é ela.\n- Uma linha estranha, mas que faz o que se pediu, não é defeito.\nA ORDEM DE PENSAR\n1. Leia o que devia mostrar. 2. Linha por linha, diga em voz alta o que ela faz. 3. Pare na primeira que não ajuda a chegar lá.\nCASOS RESOLVIDOS\nDevia mostrar a soma. \"s = 0\", \"for x in [4, 4]:\", \"s = x\", \"print(s)\": a linha 3 não junta, troca. Linha 3.\nDevia mostrar o primeiro mais o último. \"p = t[1]\" na linha 2: [1] é o segundo. Linha 2.",
+ "pedido": "Em que linha está o defeito?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"a_errada\": escreva UMA destas opções, igual está aqui: linha 1 · linha 2 · linha 3 · linha 4.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "a_errada",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "a_errada": {
+    "type": "string",
+    "enum": [
+     "linha 1",
+     "linha 2",
+     "linha 3",
+     "linha 4"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O programa devia mostrar: o preço (dias) vezes a quantidade (fila).\nlinha 1:  dias = 25\nlinha 2:  fila = 6\nlinha 3:  copos = dias * dias\nlinha 4:  print(copos)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  total = [4, 8, 19, 9]\nlinha 2:  pecas = total[1]\nlinha 3:  idade = total[-1]\nlinha 4:  print(pecas + idade)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  vasos = [9, 20, 8, 23]\nlinha 2:  piezas = vasos[1]\nlinha 3:  cajas = vasos[-1]\nlinha 4:  print(piezas + cajas)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  libros = [24, 13, 25, 10]\nlinha 2:  dias = libros[1]\nlinha 3:  piezas = libros[-1]\nlinha 4:  print(dias + piezas)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  fila = 3\nlinha 2:  for x in [4, 3, 3]:\nlinha 3:      fila = fila + x\nlinha 4:  print(fila)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 4.\nlinha 1:  peso = 0\nlinha 2:  for x in [4, 2, 1, 3]:\nlinha 3:      if x < 4:\nlinha 4:          peso = peso + 1\nlinha 5:  print(peso)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  peso = 0\nlinha 2:  for x in [5, 5, 8]:\nlinha 3:      peso = peso - x\nlinha 4:  print(peso)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  dias = [16, 18, 29, 27]\nlinha 2:  cajas = dias[1]\nlinha 3:  edad = dias[-1]\nlinha 4:  print(cajas + edad)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  fila = 0\nlinha 2:  for x in [7, 4, 3]:\nlinha 3:      fila = fila + x\nlinha 4:  print(x)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  fila = [15, 25, 11, 7]\nlinha 2:  puntos = fila[0]\nlinha 3:  peso = fila[-1]\nlinha 4:  print(puntos - peso)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  piezas = 0\nlinha 2:  for x in [2, 8, 4]:\nlinha 3:      piezas = piezas + x\nlinha 4:  print(x)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 5.\nlinha 1:  caixas = 0\nlinha 2:  for x in [6, 4, 2, 9]:\nlinha 3:      if x > 5:\nlinha 4:          caixas = 1\nlinha 5:  print(caixas)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  fila = 3\nlinha 2:  for x in [2, 6, 4]:\nlinha 3:      fila = fila + x\nlinha 4:  print(fila)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  puntos = 0\nlinha 2:  for x in [5, 8, 5]:\nlinha 3:      puntos = x\nlinha 4:  print(puntos)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (dias) vezes a quantidade (copos).\nlinha 1:  dias = 34\nlinha 2:  copos = 3\nlinha 3:  caixas = dias * copos\nlinha 4:  print(dias)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  cajas = [27, 25, 26, 7]\nlinha 2:  edad = cajas[1]\nlinha 3:  peso = cajas[-1]\nlinha 4:  print(edad + peso)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  edad = 5\nlinha 2:  for x in [8, 5, 7]:\nlinha 3:      edad = edad + x\nlinha 4:  print(edad)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  peso = [23, 20, 7, 16]\nlinha 2:  copos = peso[1]\nlinha 3:  fila = peso[-1]\nlinha 4:  print(copos + fila)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (puntos) vezes a quantidade (peso).\nlinha 1:  puntos = 22\nlinha 2:  peso = 2\nlinha 3:  piezas = puntos * puntos\nlinha 4:  print(piezas)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  puntos = [23, 5, 4, 28]\nlinha 2:  vasos = puntos[1]\nlinha 3:  fila = puntos[-1]\nlinha 4:  print(vasos + fila)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  pecas = 0\nlinha 2:  for x in [8, 8, 2]:\nlinha 3:      pecas = x\nlinha 4:  print(pecas)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  cajas = [22, 16, 3, 15]\nlinha 2:  piezas = cajas[1]\nlinha 3:  libros = cajas[-1]\nlinha 4:  print(piezas + libros)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  dias = 1\nlinha 2:  for x in [4, 6, 2]:\nlinha 3:      dias = dias + x\nlinha 4:  print(dias)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  dias = [19, 10, 25, 15]\nlinha 2:  idade = dias[1]\nlinha 3:  livros = dias[-1]\nlinha 4:  print(idade + livros)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (dias) vezes a quantidade (caixas).\nlinha 1:  dias = 28\nlinha 2:  caixas = 5\nlinha 3:  pecas = dias * caixas\nlinha 4:  print(dias)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 4.\nlinha 1:  vasos = 0\nlinha 2:  for x in [5, 4, 3, 9]:\nlinha 3:      if x < 4:\nlinha 4:          vasos = vasos + 1\nlinha 5:  print(vasos)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  dias = 2\nlinha 2:  for x in [4, 6, 1, 9]:\nlinha 3:      if x > 3:\nlinha 4:          dias = dias + 1\nlinha 5:  print(dias)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  libros = 0\nlinha 2:  for x in [4, 8, 2, 5]:\nlinha 3:      if x >= 0:\nlinha 4:          libros = libros + 1\nlinha 5:  print(libros)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (pecas) vezes a quantidade (caixas).\nlinha 1:  pecas = 38\nlinha 2:  caixas = 6\nlinha 3:  fila = pecas + caixas\nlinha 4:  print(fila)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  idade = [22, 12, 9, 15]\nlinha 2:  livros = idade[0]\nlinha 3:  total = idade[-1]\nlinha 4:  print(livros - total)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 6.\nlinha 1:  vasos = 4\nlinha 2:  for x in [2, 4, 9, 1]:\nlinha 3:      if x > 6:\nlinha 4:          vasos = vasos + 1\nlinha 5:  print(vasos)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  idade = 0\nlinha 2:  for x in [5, 3, 6]:\nlinha 3:      idade = idade + x\nlinha 4:  print(x)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  piezas = [13, 26, 9, 27]\nlinha 2:  fila = piezas[1]\nlinha 3:  edad = piezas[-1]\nlinha 4:  print(fila + edad)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 4.\nlinha 1:  fila = 3\nlinha 2:  for x in [4, 9, 8, 5]:\nlinha 3:      if x > 4:\nlinha 4:          fila = fila + 1\nlinha 5:  print(fila)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  edad = 0\nlinha 2:  for x in [9, 4, 2, 5]:\nlinha 3:      if x > 3:\nlinha 4:          edad = edad + x\nlinha 5:  print(edad)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  peso = 5\nlinha 2:  for x in [5, 8, 7]:\nlinha 3:      peso = peso + x\nlinha 4:  print(peso)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  pontos = 7\nlinha 2:  for x in [7, 8, 5]:\nlinha 3:      pontos = pontos + x\nlinha 4:  print(pontos)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (dias) vezes a quantidade (fila).\nlinha 1:  dias = 10\nlinha 2:  fila = 4\nlinha 3:  pontos = dias + fila\nlinha 4:  print(pontos)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 5.\nlinha 1:  peso = 1\nlinha 2:  for x in [2, 6, 5, 9]:\nlinha 3:      if x > 5:\nlinha 4:          peso = peso + 1\nlinha 5:  print(peso)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  cajas = 0\nlinha 2:  for x in [5, 4, 2, 1]:\nlinha 3:      if x > 3:\nlinha 4:          cajas = cajas + x\nlinha 5:  print(cajas)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  puntos = 5\nlinha 2:  for x in [5, 6, 8]:\nlinha 3:      puntos = puntos + x\nlinha 4:  print(puntos)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (idade) vezes a quantidade (pontos).\nlinha 1:  idade = 16\nlinha 2:  pontos = 6\nlinha 3:  total = idade * pontos\nlinha 4:  print(idade)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (dias) vezes a quantidade (edad).\nlinha 1:  dias = 33\nlinha 2:  edad = 6\nlinha 3:  suma = dias * dias\nlinha 4:  print(suma)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  fila = [27, 19, 13, 10]\nlinha 2:  edad = fila[1]\nlinha 3:  libros = fila[-1]\nlinha 4:  print(edad + libros)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  piezas = 0\nlinha 2:  for x in [8, 6, 4, 3]:\nlinha 3:      if x > 3:\nlinha 4:          piezas = piezas + x\nlinha 5:  print(piezas)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  dias = [11, 18, 4, 29]\nlinha 2:  pecas = dias[0]\nlinha 3:  total = dias[-2]\nlinha 4:  print(pecas + total)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  edad = 9\nlinha 2:  for x in [6, 8, 5]:\nlinha 3:      edad = edad + x\nlinha 4:  print(edad)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (copos) vezes a quantidade (idade).\nlinha 1:  copos = 33\nlinha 2:  idade = 2\nlinha 3:  dias = copos * idade\nlinha 4:  print(copos)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  idade = [15, 4, 23, 16]\nlinha 2:  pontos = idade[0]\nlinha 3:  livros = idade[-1]\nlinha 4:  print(pontos + pontos)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  total = [27, 28, 23, 17]\nlinha 2:  livros = total[1]\nlinha 3:  peso = total[-1]\nlinha 4:  print(livros + peso)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  caixas = 0\nlinha 2:  for x in [3, 7, 3]:\nlinha 3:      caixas = caixas + x\nlinha 4:  print(x)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  idade = [6, 7, 24, 26]\nlinha 2:  dias = idade[1]\nlinha 3:  copos = idade[-1]\nlinha 4:  print(dias + copos)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  piezas = [14, 18, 29, 2]\nlinha 2:  fila = piezas[1]\nlinha 3:  edad = piezas[-1]\nlinha 4:  print(fila + edad)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (libros) vezes a quantidade (peso).\nlinha 1:  libros = 35\nlinha 2:  peso = 5\nlinha 3:  fila = libros * peso\nlinha 4:  print(libros)",
+   "gabarito": {
+    "a_errada": "linha 4"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  cajas = 3\nlinha 2:  for x in [4, 3, 8]:\nlinha 3:      cajas = cajas + x\nlinha 4:  print(cajas)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (livros) vezes a quantidade (copos).\nlinha 1:  livros = 19\nlinha 2:  copos = 5\nlinha 3:  idade = livros * livros\nlinha 4:  print(idade)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  fila = [26, 8, 17, 5]\nlinha 2:  pontos = fila[1]\nlinha 3:  caixas = fila[-1]\nlinha 4:  print(pontos + caixas)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  peso = 5\nlinha 2:  for x in [5, 7, 2, 1]:\nlinha 3:      if x > 3:\nlinha 4:          peso = peso + 1\nlinha 5:  print(peso)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o preço (copos) vezes a quantidade (total).\nlinha 1:  copos = 30\nlinha 2:  total = 3\nlinha 3:  pecas = copos * copos\nlinha 4:  print(pecas)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  pecas = [22, 15, 2, 8]\nlinha 2:  dias = pecas[1]\nlinha 3:  fila = pecas[-1]\nlinha 4:  print(dias + fila)",
+   "gabarito": {
+    "a_errada": "linha 2"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: o primeiro mais o último.\nlinha 1:  total = [21, 3, 28, 22]\nlinha 2:  caixas = total[0]\nlinha 3:  idade = total[-2]\nlinha 4:  print(caixas + idade)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  cajas = 8\nlinha 2:  for x in [9, 8, 7]:\nlinha 3:      cajas = cajas + x\nlinha 4:  print(cajas)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: contar quantos são maiores que 3.\nlinha 1:  piezas = 1\nlinha 2:  for x in [8, 7, 6, 4]:\nlinha 3:      if x > 3:\nlinha 4:          piezas = piezas + 1\nlinha 5:  print(piezas)",
+   "gabarito": {
+    "a_errada": "linha 1"
+   }
+  },
+  {
+   "frase": "O programa devia mostrar: a soma dos números.\nlinha 1:  edad = 0\nlinha 2:  for x in [6, 7, 6]:\nlinha 3:      edad = x\nlinha 4:  print(edad)",
+   "gabarito": {
+    "a_errada": "linha 3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 442
+}

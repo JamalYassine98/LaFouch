@@ -1,0 +1,558 @@
+{
+ "_sobre": "Escrito pelo professor na noite de 24/12, RASCUNHO: nenhuma prova feita ainda com a Stella. Regras da norma escrita (concordancia verbal e nominal, a partir da NGB e da gramatica normativa), escritas de memoria. A busca na internet desta noite devolveu so titulos e enderecos de paginas, sem texto: NENHUMA pagina foi lida, nem em resumo. Os titulos achados tratam das mesmas regras (os oculos no plural, \"faz dois anos\", \"meio-dia e meia\"), mas isso nao e leitura. Decisoes do professor: a aula cobra a norma escrita; o livro avisa que na conversa a pessoa pode falar diferente e mesmo assim se entende. Fora das provas, por ser discutivel ou aceito dos dois jeitos: \"a maioria\", \"um dos que\", \"e proibido\", \"os Estados Unidos\", nomes de cor como adjetivo, \"tem/tem\" so com acento, \"a gente\" com adjetivo.",
+ "aula": "a concordância",
+ "livro": "A CONCORDÂNCIA\nConcordar é combinar: as palavras que falam da mesma coisa ficam do mesmo jeito. Se uma vai para o plural, as que a acompanham vão junto. Se o nome é feminino, o que fala dele também é.\n1. O VERBO COMBINA COM QUEM FAZ\n- \"o menino corre\", \"os meninos correm\". Um só: verbo no singular. Dois ou mais: verbo no plural.\n- Quem faz pode vir depois do verbo: \"chegaram as malas\" (as malas chegaram).\n- Ache o nome principal: em \"a caixa de bombons sumiu\", quem sumiu foi a caixa, não os bombons.\n- Duas pessoas juntas valem plural: \"Ana e Rui cantaram\". Com \"eu\" no meio, vale \"nós\": \"eu e Rui cantamos\".\n- \"a gente\" e \"a turma\" falam de muitos, mas o verbo fica no singular: \"a gente canta\". Com \"nós\": \"nós cantamos\".\n- Existir, faltar e sobrar combinam com o que existe, falta ou sobra: \"existem gatos ali\", \"faltam pratos\".\n2. O ARTIGO E O ADJETIVO COMBINAM COM O NOME\n- \"o muro branco\", \"a parede branca\", \"os muros brancos\", \"as paredes brancas\". Todas as palavras do grupo mudam, não só a primeira.\n3. ÓCULOS É SEMPRE PLURAL\n- Mesmo sendo um objeto só: \"os óculos caíram\", \"meus óculos velhos\". Nunca se escreve \"o óculos\" nem \"meu óculos\".\n- Em \"o par de luvas rasgou\", quem manda é \"par\": singular.\n4. TEMPO QUE PASSOU NÃO TEM PLURAL\n- \"faz seis meses\", \"há seis meses\": o verbo fica no singular, mesmo com muitos meses. Se vier outro verbo ajudando, ele também fica: \"vai fazer seis meses\", \"deve fazer seis meses\".\n- \"Haver\" com sentido de existir também não muda: \"havia flores\", \"houve festas\".\n- As horas do relógio combinam com o número: \"é uma hora\", \"são duas horas\".\n5. PALAVRAS QUE ENGANAM\n- Quem agradece combina consigo: mulher diz \"obrigada\", homem diz \"obrigado\". Olhe quem está falando.\n- A metade da hora é \"meia\" (meia hora), também depois de \"meio-dia\": nunca \"e meio\".\n- \"Meia\" é metade de uma coisa feminina: \"meia laranja\". Quando quer dizer \"um pouco\", é \"meio\" e não muda: \"a sopa está meio fria\".\n- \"Menos\" nunca muda: \"menos água\". A palavra \"menas\" não existe.\nCOMO ESCOLHER ENTRE DUAS FRASES\nVeja o que é diferente nelas. Ache o nome de que se fala: é um ou são vários? É masculino ou feminino? A certa é aquela em que tudo combina com ele.\nEsta é a regra da escrita. Na conversa, muita gente fala de outro jeito, e você entende do mesmo modo.",
+ "pedido": "A mesma frase está escrita de dois jeitos. Em qual delas as palavras combinam como manda a regra?\nEm \"certa\": escreva 1 ou 2.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "[1] as lentes chegaram hoje cedo\n[2] as lentes chegou hoje cedo",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] meus óculos novos são leves\n[2] meu óculos novo é leve",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] fazem duas semanas que eu encomendei\n[2] faz duas semanas que eu encomendei",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a gente voltamos na sexta\n[2] a gente volta na sexta",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] os modelos redondos acabaram\n[2] os modelos redondo acabaram",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] \"Obrigado pela ajuda\", disse a noiva\n[2] \"Obrigada pela ajuda\", disse a noiva",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a loja fecha ao meio-dia e meio\n[2] a loja fecha ao meio-dia e meia",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] havia cinco pessoas na fila\n[2] haviam cinco pessoas na fila",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] os óculos dela quebraram\n[2] o óculos dela quebrou",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ela ficou meia confusa com o prazo\n[2] ela ficou meio confusa com o prazo",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] nós gostamos do dourado\n[2] nós gosta do dourado",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] essas armação é italiana\n[2] essas armações são italianas",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] existem modelos mais baratos\n[2] existe modelos mais baratos",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] chegou duas caixas sem etiqueta\n[2] chegaram duas caixas sem etiqueta",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] o preço das lentes subiram\n[2] o preço das lentes subiu",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] já são quatro horas\n[2] já é quatro horas",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] hoje tem menas fila no caixa\n[2] hoje tem menos fila no caixa",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] meus pais moram em Luque\n[2] meus pai mora em Luque",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a mesa e a cadeira está limpa\n[2] a mesa e a cadeira estão limpas",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] as hastes ficou torta\n[2] as hastes ficaram tortas",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] \"Obrigada, moça\", respondeu o senhor Pedro\n[2] \"Obrigado, moça\", respondeu o senhor Pedro",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] comprei meia dúzia de estojos\n[2] comprei meio dúzia de estojos",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] eles trouxeram a receita antiga\n[2] eles trouxe a receita antiga",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] sobrou uma cadeira vazia\n[2] sobrou uma cadeira vazio",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a cor das cortinas ficaram claras\n[2] a cor das cortinas ficou clara",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] faz muitos anos que não chove assim\n[2] fazem muitos anos que não chove assim",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] seus óculos escuros estão no balcão\n[2] seu óculos escuro está no balcão",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] vocês esqueceu a carteira\n[2] vocês esqueceram a carteira",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] uma cliente simpática me elogiou\n[2] uma cliente simpático me elogiou",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] dois estojos vieram amassados\n[2] dois estojo veio amassado",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] o vendedor e a gerente saíram agora\n[2] o vendedor e a gerente saiu agora",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] minhas duas irmã usa lente\n[2] minhas duas irmãs usam lente",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] houve muitos pedidos no sábado\n[2] houveram muitos pedidos no sábado",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a porta está meia aberta\n[2] a porta está meio aberta",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] esse óculos custa cem dólares\n[2] esses óculos custam cem dólares",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] são uma hora da tarde\n[2] é uma hora da tarde",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a equipe trabalhou no feriado\n[2] a equipe trabalharam no feriado",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] nossas lentes duram bastante\n[2] nossas lentes dura bastante",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] o gerente conferiu as notas fiscais\n[2] o gerente conferiu as notas fiscal",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] caiu três cartões do meu bolso\n[2] caíram três cartões do meu bolso",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] meu avô ficou animado com a viagem\n[2] meu avô ficou animada com a viagem",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] um óculos antigo apareceu na gaveta\n[2] uns óculos antigos apareceram na gaveta",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a gente adoramos o atendimento\n[2] a gente adorou o atendimento",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] o par de brincos sumiu\n[2] o par de brincos sumiram",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] as ruas ficou cheia de água\n[2] as ruas ficaram cheias de água",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] eu e o Carlos fomos ao centro\n[2] eu e o Carlos foi ao centro",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] devem fazer dez dias que ele viajou\n[2] deve fazer dez dias que ele viajou",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a encomenda dos noivos chegaram\n[2] a encomenda dos noivos chegou",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] falta dez minutos para fechar\n[2] faltam dez minutos para fechar",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a blusa vermelha combina com a saia\n[2] a blusa vermelho combina com a saia",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "[1] os pedidos saiu ontem à tarde\n[2] os pedidos saíram ontem à tarde",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] fazem oito dias que a vitrine está vazia\n[2] faz oito dias que a vitrine está vazia",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] seus óculos ficaram lindos\n[2] seu óculos ficou lindo",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a gente confia na senhora\n[2] a gente confiamos na senhora",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] \"Muito obrigada\", falou a Cecília\n[2] \"Muito obrigado\", falou a Cecília",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] cheguei às dez e meia\n[2] cheguei às dez e meio",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] as caixas azuis estão vazias\n[2] as caixas azul está vazia",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a loja dos meus tios abriram\n[2] a loja dos meus tios abriu",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] havia poucas vagas na rua\n[2] haviam poucas vagas na rua",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] minha mãe anda meio esquecida\n[2] minha mãe anda meia esquecida",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] apareceu dois interessados\n[2] apareceram dois interessados",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] nós mora longe do centro\n[2] nós moramos longe do centro",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] os óculos de sol estão em oferta\n[2] o óculos de sol está em oferta",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] é nove horas em ponto\n[2] são nove horas em ponto",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] hoje veio menos gente\n[2] hoje veio menas gente",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] um relógio antiga parou de funcionar\n[2] um relógio antigo parou de funcionar",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] as criança dormiu no carro\n[2] as crianças dormiram no carro",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a lista de preços mudaram\n[2] a lista de preços mudou",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] bebi meio garrafa de suco\n[2] bebi meia garrafa de suco",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ela e o marido escolheu o mesmo modelo\n[2] ela e o marido escolheram o mesmo modelo",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] os óculos da vitrine são caros\n[2] o óculos da vitrine é caro",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] sobraram seis estojos\n[2] sobrou seis estojos",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] vão fazer três anos que ele se casou\n[2] vai fazer três anos que ele se casou",
+   "gabarito": {
+    "certa": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a flor amarela murchou\n[2] a flor amarelo murchou",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] eles pediram nota fiscal\n[2] eles pediu nota fiscal",
+   "gabarito": {
+    "certa": "1",
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 11
+}

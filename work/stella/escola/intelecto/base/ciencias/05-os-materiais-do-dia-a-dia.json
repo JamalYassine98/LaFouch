@@ -1,0 +1,464 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Tudo Sala de Aula e Acessaber (propriedades dos materiais), LQES Unicamp (vidros).",
+ "aula": "os materiais do dia a dia",
+ "livro": "OS MATERIAIS DO DIA A DIA\nPara saber de que uma coisa é feita, olhe DE ONDE o material vem e COMO ele se comporta quando cai, molha, esquenta ou estica.\n- METAL (ferro, aço, alumínio, cobre): brilha, é resistente, deixa passar bem o calor e a eletricidade. Com força, amassa ou entorta, sem virar cacos. O ferro enferruja (em espanhol, se oxida) com água e ar, e o ímã o atrai. \"A panela de ferro.\"\n- VIDRO: faz-se fundindo areia num forno. É duro, liso, quase sempre transparente. Não amassa: quebra em cacos que cortam. Não enferruja nem absorve água. \"A lâmpada antiga caiu e estourou.\"\n- PLÁSTICO: quase todo vem do petróleo. É leve, ganha qualquer forma com calor, não enferruja, e muitos tipos amolecem perto do fogo. Demora muitíssimo para se desfazer na natureza. \"O balde leve da limpeza.\"\n- MADEIRA: vem do tronco das árvores. Serra-se, lixa-se e prega-se. Tem veios. Queima, o cupim a come, incha com a umidade, e muitas flutuam. Passa mal o calor. \"A estante do marceneiro.\"\n- BORRACHA (em espanhol, goma ou caucho): vem do látex da seringueira ou é feita do petróleo. É elástica: estica e VOLTA. Não deixa passar a eletricidade nem a água. \"O elástico do dinheiro.\"\n- PAPEL: fibras de madeira prensadas em folhas finas. Rasga com a mão, queima depressa e se desfaz na água. O papelão é da família. \"O envelope da carta.\"\n- TECIDO (em espanhol, tela): fios cruzados, de algodão, lã, seda ou fio sintético. É macio, costura-se, desfia, absorve água e seca sem se desfazer. \"A blusa bordada.\"\nO QUE OLHAR, NESTA ORDEM\n1. A frase diz de onde vem? Areia: vidro. Tronco: madeira. Fibras em folhas: papel. Fios: tecido. Látex: borracha.\n2. Se não diz, olhe o que acontece. Cacos: vidro. Ferrugem, ímã: metal. Estica e volta: borracha. Desfaz-se na água: papel. Desfia ou descostura: tecido. Leve e amolece com calor: plástico.\nCOMO NÃO ERRAR\n- Transparente pode ser vidro ou plástico. Pesado e faz cacos: vidro. Leve e não se estilhaça: plástico.\n- O papel vem da madeira, mas já não é madeira: é fino, dobra e rasga.\n- Papel e tecido molham. O papel se desfaz; o tecido seca e continua inteiro.\n- Plástico e borracha são parecidos. A borracha estica e volta.\nCASOS RESOLVIDOS\n\"O copo da festa é transparente, caiu e só quicou, de tão leve.\" Sem cacos e leve: plástico.\n\"O balão esticou e voltou a murchar.\" Esticou e voltou: borracha.\n\"O saco de pão rasgou e ficou mole com a chuva.\" Rasga e se desfaz molhado: papel.",
+ "pedido": "De que material esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"de_que_material\": escreva UMA destas opções, igual está aqui: metal · vidro · plástico · madeira · borracha · papel · tecido.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "de_que_material",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "de_que_material": {
+    "type": "string",
+    "enum": [
+     "metal",
+     "vidro",
+     "plástico",
+     "madeira",
+     "borracha",
+     "papel",
+     "tecido"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Estica, solta e volta ao tamanho de antes; prende o maço de notas.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "El vaso transparente se hizo añicos contra el piso.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "La puerta de roble se hinchó con la humedad.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "El espejo se rajó de lado a lado: la lámina transparente de adelante es de esto.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "A lenha estalou na fogueira e virou brasa.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "Molhou na chuva, e a carta se desfez na minha mão.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "El balde de los niños es liviano, no se oxida y se ablandó junto al fuego.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "A janela deixa passar a luz, mas não deixa passar o vento, e uma bolada a estilhaçou.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "El palo de la escoba sale del árbol y se puede serrar y lijar.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "O fio por dentro é de cobre, porque deixa a eletricidade passar bem.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "La hoja del cuaderno se rompe con la mano, y el lápiz escribe en ella.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "Las botas de lluvia son elásticas, no dejan pasar el agua, y se hacen con látex.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "El clip se dobló y quedó doblado; el imán lo levantó.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "A bolinha maciça e elástica bateu no chão e pulou alto.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "A cortina desfiou, e puxei um fio solto.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "A folha do jornal pegou fogo num instante.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "El cepillo de dientes es liviano, de color, y no se oxida.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "La caja de cartón se ablandó y se rompió con la lluvia.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "El boleto quedó en el bolsillo del pantalón, lo lavaron y salió hecho una pasta.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "O potinho leve entortou e amoleceu perto do fogão.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "O prego grudou no ímã da geladeira.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "El tornillo se oxidó.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "La servilleta de la cafetería se deshizo cuando se mojó y se rompió con los dedos.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "O marceneiro serrou a tábua e passou lixa.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "A lata de refrigerante amassou quando pisei nela, mas não se quebrou em cacos.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "A camiseta é feita de fios de algodão entrelaçados.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "Vem do tronco das árvores e serve para fazer mesas e portas.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "O portão ficou cheio de ferrugem depois de um ano de chuva.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "Viene del látex de un árbol y con ella se hacen neumáticos.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "El pantalón se descosió en la rodilla.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "La bolsa de supermercado flota en el río durante años sin deshacerse.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "La botella se rompió en pedazos que cortan, y se veía a través de ella.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "La moneda es brillante y conduce la electricidad.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "O pneu do carro gruda no asfalto e amortece os buracos.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "La pecera es pesada y transparente, y un golpe seco puede hacerla estallar en trozos filosos.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "O cabo da panela foi serrado de um tronco, para não queimar a mão.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "La sábana está hecha de hilos cruzados.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "Caiu no chão e virou mil cacos cortantes e transparentes.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "A garrafa PET é leve, transparente e, se cai, não se estilhaça.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "É fabricado a partir do petróleo e moldado com calor em baldes e brinquedos.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "O cupim furou a cadeira inteira.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "La toalla absorbe el agua, se escurre y no se deshace.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "Rasgou com a mão, fácil, e ficou mole quando caiu na água.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "Se hace con derivados del petróleo y se moldea con calor para hacer botellas livianas.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "O casaco de lã encolheu na lavagem.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "Se estira mucho y, al soltarla, vuelve a su forma.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "O lençol é macio, dobra sem quebrar e seca no varal.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "La gomita del pelo se estiró y volvió a ser chiquita.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "É feito de areia derretida num forno muito quente.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El tronco cortado flotó río abajo y después lo hicieron mueble.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "O chinelo dobra, volta à forma e não escorrega no piso molhado.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "É duro, liso e transparente, não amassa: ou fica inteiro ou se estilhaça.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "La olla de aluminio calienta rápido.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "El sorbete para la gaseosa es liviano, no se moja y tarda muchísimo en degradarse.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "A tampa da caneta é leve, colorida, e derreteu quando encostou no fogo.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "El mueble tiene vetas y se llenó de polillas que hacen agujeros.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "La bufanda de lana abriga y se teje con agujas.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "A sacola do mercado é leve, não molha e demora muitíssimo para sumir na natureza.",
+   "gabarito": {
+    "de_que_material": "plástico"
+   }
+  },
+  {
+   "frase": "El carpintero cortó la tabla y se ven las líneas del árbol.",
+   "gabarito": {
+    "de_que_material": "madeira"
+   }
+  },
+  {
+   "frase": "A colher esquecida na panela quente queimou a minha mão.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  },
+  {
+   "frase": "O caderno é feito de fibras de árvore prensadas em folhas finas.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "Dobrei a folha em quatro, e a marca da dobra ficou para sempre.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "El pañuelo es de seda, hecho con hilos muy finos.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "El electricista usa guantes de esto, gruesos y elásticos, para no recibir la corriente.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "Se hace con fibra de madera molida, aplastada en láminas muy finas.",
+   "gabarito": {
+    "de_que_material": "papel"
+   }
+  },
+  {
+   "frase": "O látex da seringueira vira este material.",
+   "gabarito": {
+    "de_que_material": "borracha"
+   }
+  },
+  {
+   "frase": "A costureira cortou o molde e coseu a manga.",
+   "gabarito": {
+    "de_que_material": "tecido"
+   }
+  },
+  {
+   "frase": "Se fabrica fundiendo arena, y se puede reciclar muchas veces.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "O pote transparente de geleia trincou com o choque de água fervendo.",
+   "gabarito": {
+    "de_que_material": "vidro"
+   }
+  },
+  {
+   "frase": "La llave es brillante, dura, y suena cuando cae al piso.",
+   "gabarito": {
+    "de_que_material": "metal"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 234
+}

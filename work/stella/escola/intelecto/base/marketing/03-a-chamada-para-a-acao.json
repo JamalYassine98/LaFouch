@@ -1,0 +1,400 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. ",
+ "aula": "a chamada para a ação",
+ "livro": "A CHAMADA PARA A AÇÃO\nÉ a frase, quase sempre no fim, que diz à pessoa O QUE FAZER AGORA. Sem ela, a pessoa gosta do post e vai embora.\nA boa chamada tem três coisas:\n1. Um verbo de fazer: escreva, toque, mande, passe, responda. Em espanhol: escribí, tocá, mandá, pasá.\n2. UM pedido só. Um caminho, um passo.\n3. O pedido leva ao que a loja quer naquele post.\nOS ERROS\n- A frase bonita que não pede nada: \"Beleza é viver.\" \"Conte conosco.\" A pessoa não sabe o que fazer.\n- O verbo que não diz o passo: \"Aproveite!\", \"Não perca!\", \"Viva este momento!\". Parece ordem, mas ninguém sabe onde clicar nem o que escrever.\n- Os muitos pedidos: \"Curta, comente e venha.\" Com três portas abertas, a pessoa não entra em nenhuma. Dois pedidos já são demais.\n- O pedido claro, mas de outra coisa: a loja quer uma inscrição, e a frase pede uma curtida.\nO QUE OLHAR, NESTA ORDEM\n1. Consigo fazer isso agora, exatamente como está escrito? Se não, risque.\n2. Conte os pedidos. Mais de um? Risque.\n3. Fazer isso leva ao que a loja quer? Se não, risque.\nA que sobra é a certa. Ela pode ser curta ou comprida, bonita ou simples: não importa.\nCOMO NÃO ERRAR\n\"Mande a foto do sofá com as medidas\" é UM pedido (mandar), com detalhes. \"Mande a foto e siga a página\" são DOIS (mandar e seguir). Conte os verbos que pedem algo.\nCASOS RESOLVIDOS\n- A loja quer: pedidos de pizza. \"A massa dos seus sonhos!\" não pede nada. \"Peça, avalie e chame a turma\" são três pedidos. \"Peça pelo botão vermelho\" é um pedido, claro, e leva à pizza: é a certa.\n- A loja quer: que tragam pilhas usadas. \"Cuide do planeta!\" não diz o passo. \"Veja nossas lanternas\" é claro, mas é outra coisa. \"Traga as pilhas no pote do balcão\" é a certa.",
+ "pedido": "A loja quer que a pessoa faça o que está dito. Qual das três frases é a melhor chamada para a ação?\nEm \"o_passo\": escreva em poucas palavras o que decide a resposta.\nEm \"chamada\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_passo",
+   "chamada",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_passo": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "chamada": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "a loja quer: probar el pan nuevo\n1) Probalo, llevate dos y contale a tu suegra.\n2) Pedí una rodaja de prueba en la caja.\n3) Un pan como los de antes, amasado con paciencia y con historia.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: encomenda de bolo\n1) Salve este post para ver a receita mais tarde.\n2) Não deixe para depois, a vida é agora e merece ser doce!\n3) Responda com o sabor do bolo.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: retirar el pedido\n1) Retirá tu pedido por la puerta lateral.\n2) Contanos qué te parece nuestro logo nuevo.\n3) Gracias por la confianza de todos los días, son lo más.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: escolher a cor do presente\n1) Presentear é uma arte!\n2) Marque a sua melhor amiga aqui.\n3) Diga qual das quatro cores ela usa mais.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: guardar la receta\n1) Guardá esta receta para el domingo.\n2) Guardala, imprimila, cocinala y mandanos la foto.\n3) Sabores de siempre, como los de la casa de la abuela.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: marcar a revisão da bicicleta\n1) Escolha um dia no calendário que está no nosso perfil.\n2) Conte para onde foi o seu último passeio.\n3) Pedale com segurança e com alegria.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: ler a história completa no site\n1) Uma história que você não pode perder!\n2) Leia o resto da história no link desta página.\n3) Leia, comente e compre o livro.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: elegir horario de entrega\n1) Llegamos con todo nuestro cariño hasta la puerta de tu casa.\n2) Elegí el horario y sumá otro producto al pedido.\n3) Elegí mañana o tarde.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: inscribir al hijo en fútbol\n1) Inscribilo, comprá la camiseta y seguí al equipo.\n2) ¡El futuro campeón está en tu casa!\n3) Completá la ficha de inscripción en la secretaría del club.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: doar um casaco\n1) Um gesto simples aquece o inverno.\n2) Deixe o casaco na caixa verde da entrada.\n3) Compre um casaco novo com a gente.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: que la persona mande la receta de sus lentes\n1) Tus ojos nos importan de verdad.\n2) Compartí esta publicación con tu familia.\n3) Envianos una foto de tu receta.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: inscrição na aula de dança\n1) Preencha a ficha que está no link do perfil.\n2) Conte nos comentários qual é a sua música preferida.\n3) Dance como se ninguém estivesse olhando!",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: tirar a dúvida sobre a lente\n1) Escreva, ligue, passe na loja ou mande e-mail.\n2) Escreva a sua dúvida nos comentários.\n3) Sua visão em boas mãos, hoje, amanhã e sempre.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: reservar mesa para o almoço\n1) Mande uma foto do seu prato favorito para a nossa galeria.\n2) O sabor que faltava no seu domingo.\n3) Diga na recepção para quantas pessoas é a mesa.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: unirse al grupo de caminatas\n1) Comprá zapatillas nuevas antes del otoño.\n2) Sumate al grupo con el botón verde.\n3) Cada paso cuenta, cada paso suma, cada paso es tuyo.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: sacar entrada para la obra\n1) Sacá la entrada, invitá a un amigo y contanos qué te pareció el afiche.\n2) El teatro te espera con el telón abierto.\n3) Sacá tu entrada en la boletería.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: donar libros usados\n1) Un libro es un amigo para siempre, a cualquier edad.\n2) Dejá los libros en la mesa de la entrada.\n3) Comprá dos libros y llevate un señalador con tu nombre.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: pedir turno en la peluquería\n1) Mandanos un mensaje, seguinos y traé a una amiga.\n2) Mandanos TURNO por mensaje.\n3) ¡Animate al cambio!",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: a pessoa perguntar o preço do conserto\n1) Conte aqui o que quebrou, e passamos o valor.\n2) Marque nos comentários alguém que ama consertar as próprias coisas em casa.\n3) Consertamos com capricho.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: fazer a pergunta ao professor na aula ao vivo\n1) Compre o curso completo.\n2) Deixe a sua pergunta na caixinha até começar a aula.\n3) O saber não ocupa lugar.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: buscar o pedido pronto\n1) Passe no balcão dois com o número do pedido.\n2) Tudo pronto, tudo lindo, tudo com a nossa cara e o nosso carinho!\n3) Avalie a loja com cinco estrelas na página de opiniões.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: consultar si llegó un color\n1) Colores para todos los gustos.\n2) Dejanos cinco estrellas.\n3) Preguntanos por el color que buscás.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: probarse los lentes de la foto\n1) Mirá el mundo con otros ojos.\n2) Pedí en el mostrador el modelo de la foto.\n3) Compartí la foto en tus historias.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: reservar el salón para un cumpleaños\n1) Escribinos la fecha, elegí el menú, seguí la página y mandá la lista de invitados.\n2) ¡Que empiece la diversión!\n3) Escribinos la fecha de la fiesta.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: visitar el local\n1) ¡Viví la experiencia!\n2) Pasá por el local de la esquina, al lado del kiosco.\n3) Visitanos, llamanos, escribinos o seguinos, como prefieras.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: confirmar la asistencia a la charla\n1) Contestá VOY.\n2) Confirmá, traé mate, invitá a tu vecina y llegá temprano.\n3) Las grandes ideas nacen de los buenos encuentros.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: a pessoa mandar a foto da receita dos óculos\n1) Fique à vontade, estamos sempre à disposição para o que precisar.\n2) Mande a foto da sua receita por aqui.\n3) Mande a receita, curta o post e visite o nosso site.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: que cuente qué le pasa a su lavarropas\n1) Contanos qué ruido hace tu lavarropas.\n2) Contanos el problema, seguinos en todas las redes y recomendanos en tu edificio.\n3) Expertos en soluciones.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: pedir a medida da janela para fazer a cortina\n1) Mande a medida, escolha o tecido, siga a página e indique um amigo.\n2) Cortinas que abraçam a sua casa!\n3) Mande a largura da janela.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: mandar la medida de la mesa para el mantel\n1) Manteles que visten tu hogar.\n2) Mirá nuestros almohadones nuevos en el perfil, que están hermosos.\n3) Pasanos el largo y el ancho de la mesa.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: anotarse en el taller de huerta\n1) Contanos cuál es tu verdura preferida y por qué.\n2) Sembrá sueños, cosechá futuro, viví en verde.\n3) Anotate en la planilla del enlace.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: escuchar el programa de radio\n1) Escuchanos hoy a las ocho en el enlace.\n2) Llamanos, escribinos y seguinos.\n3) La radio que te acompaña siempre.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: experimentar uma armação\n1) Olhares que contam histórias.\n2) Peça para provar a armação que aparece na foto.\n3) Compartilhe esta foto.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: bajar la guía de talles\n1) Tocá la flecha para bajar la guía.\n2) Una guía completa.\n3) Bajá la guía y dejá tu reseña.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: trocar a peça que ficou apertada\n1) Traga a peça com a etiqueta.\n2) Traga a peça, veja a coleção nova e deixe um elogio.\n3) Sua satisfação é a nossa razão de existir desde sempre.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: visita à loja nova\n1) Venha nos ver na rua do mercado, ao lado do correio.\n2) Ligue, escreva, venha ou siga a gente em todas as redes.\n3) Uma nova experiência espera por você.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: marcar horário para cortar o cabelo\n1) Marque, siga a página e conte para uma amiga.\n2) Seu cabelo merece o melhor!\n3) Escreva HORÁRIO aqui na conversa.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: ver el video completo\n1) Mirá el video, suscribite y comprá la remera.\n2) Mirá el video entero en el enlace del perfil.\n3) ¡No te lo podés perder por nada del mundo!",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: contar qué regalo busca\n1) Decinos para quién es el regalo.\n2) ¡Regalá emociones!\n3) Seguinos para ver las novedades de cada semana, que son un montón.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a loja quer: votar el nombre del gato de la librería\n1) Un gato con mucha personalidad.\n2) Votá: A para Tinta, B para Papel.\n3) Votá y adoptá un gato también.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: conhecer a turma de natação\n1) Assista ao vídeo da turma no primeiro link.\n2) Mergulhe nessa!\n3) Assista ao vídeo, faça a matrícula, compre a touca e chame os primos.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: activar la alarma del vivo\n1) Tocá la campanita para que te avise.\n2) ¡Va a estar increíble!\n3) Tocá la campanita, mandá tu pregunta y hacete socio del club.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: orçamento de pintura\n1) Siga a nossa página.\n2) Mande uma foto da parede por mensagem.\n3) Cores que transformam vidas.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: elegir el gusto de la torta\n1) Decinos en un comentario si la querés de chocolate o de vainilla.\n2) Elegí el gusto, pagá la seña y etiquetanos en la foto.\n3) La vida es más linda con una torta en el medio de la mesa.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: entrar no grupo de avisos da padaria\n1) Toque no link para entrar no grupo.\n2) Entre no grupo, ative o som, chame os vizinhos e avalie o pão.\n3) Pão quente é felicidade.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: que el cliente cuente cómo le fue con la compra\n1) Respondé este mensaje con una palabra: bien, regular o mal.\n2) Respondé, puntuá, comentá y volvé pronto.\n3) Siempre estamos cerca tuyo, en las buenas y en las malas.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: confirmar presença na oficina de pão\n1) Esperamos você de braços abertos!\n2) Confirme, traga um amigo e já compre o avental.\n3) Responda SIM para confirmar a sua vaga na oficina de sábado.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: pedir ajuda com um parafuso solto\n1) Mostre o parafuso solto em uma foto.\n2) Conte com a gente!\n3) Veja a promoção de lentes de sol no nosso perfil.",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: a pessoa votar no sabor do mês\n1) Os dois sabores são deliciosos e feitos com muito carinho.\n2) Comente 1 para coco ou 2 para limão.\n3) Vote, compartilhe, marque três amigos e ative o sininho.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: receber fotos do conserto pronto\n1) Clientes, enviem uma foto do móvel já em casa, por mensagem.\n2) Leia as nossas dicas de limpeza no site.\n3) Aproveite!",
+   "gabarito": {
+    "chamada": "1"
+   }
+  },
+  {
+   "frase": "a loja quer: responder à pesquisa\n1) Responda à pesquisa e depois ligue para a loja.\n2) Sua opinião vale muito!\n3) Responda às três perguntas da pesquisa, no link abaixo.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: salvar o post para consultar depois\n1) Dicas valem ouro para quem sabe usar.\n2) Salve, copie, imprima e mande para o grupo da família.\n3) Salve este post.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: ajustar una patilla floja\n1) Porque los detalles hacen la diferencia.\n2) Leé la historia de nuestra óptica, contada por sus fundadores.\n3) Acercate al mostrador con tus lentes.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: assinar o jornal do bairro\n1) Assine o jornal, indique um vizinho, mande a sua notícia e venha tomar um café.\n2) Informação é tudo.\n3) Deixe o seu e-mail na caixinha abaixo.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: ver os óculos no rosto, com o provador da página\n1) Você, só que com mais estilo.\n2) Curta a página, siga o perfil, mande uma mensagem e leve um amigo à loja.\n3) Abra o provador no ícone da câmera, no alto da página.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: cadastro para o sorteio\n1) Siga cinco páginas, marque dez amigos, compartilhe e comente.\n2) Escreva o seu primeiro nome nos comentários.\n3) A sorte sorri para quem sonha e acredita todos os dias.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: avisar si el paquete llegó roto\n1) Tu tranquilidad es nuestra tranquilidad.\n2) Mandanos una foto de la caja si llegó golpeada.\n3) Conocé nuestros paquetes para regalo.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: pedir que le envuelvan el regalo\n1) Contanos qué regalo te gustaría recibir este año y de quién.\n2) El envoltorio perfecto existe.\n3) Avisá en la caja que es para regalo.",
+   "gabarito": {
+    "chamada": "3"
+   }
+  },
+  {
+   "frase": "a loja quer: a pessoa baixar o catálogo\n1) Um catálogo pensado em cada detalhe.\n2) Toque no botão azul para baixar o catálogo.\n3) Veja o catálogo e avalie a loja.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  },
+  {
+   "frase": "a loja quer: pedir presupuesto para un mueble\n1) Muebles con alma.\n2) Mandanos un dibujo del mueble con sus medidas.\n3) Dale me gusta a la foto si te gusta la madera.",
+   "gabarito": {
+    "chamada": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 192
+}

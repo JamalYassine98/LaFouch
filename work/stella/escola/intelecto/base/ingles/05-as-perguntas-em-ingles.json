@@ -1,0 +1,325 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "inglês: as palavras de perguntar",
+ "livro": "AS PALAVRAS DE PERGUNTAR\nEm inglês, a palavra que pergunta vem no começo.\n- WHO = quem. A resposta é uma pessoa.\n- WHAT = o quê ou qual. A resposta é uma coisa, um nome, uma cor. (WHICH também é \"qual\", entre poucas opções.)\n- WHERE = onde. A resposta é um lugar: in, on, at, there, home.\n- WHEN = quando. A resposta é um momento: um dia, um mês, uma hora.\n- WHY = por quê. A resposta começa quase sempre com BECAUSE.\n- HOW = como. A resposta diz a maneira: with, by, ou um estado: fine, good.\nNas perguntas daqui a palavra está escondida (___). A RESPOSTA, depois do traço, mostra qual era.\nCOMO NÃO ERRAR\n- \"In May\" é momento (when); \"In Chile\" é lugar (where). Olhe o que vem depois do in.\n- \"With\" responde how, quando diz a ferramenta.\n- \"Because\" decide sozinho: why.\n- \"Fine\" e \"good\" respondem how: como está, como foi.\nA ORDEM DE PENSAR\n1. Leia a resposta. 2. É pessoa, coisa, lugar, momento, motivo ou maneira? 3. Escolha a palavra.\nCASOS RESOLVIDOS\n\"___ is the bank? — Near the church.\" → um lugar: onde.\n\"___ did you fix it? — With glue.\" → a maneira: como.\n\"___ is your cat's name? — Mimi.\" → um nome: o quê ou qual.",
+ "pedido": "Que palavra de perguntar falta no lugar de ___ ?\nEm \"pergunta_por\": escreva UMA destas opções, igual está aqui: quem · o quê ou qual · onde · quando · por quê · como.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pergunta_por",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pergunta_por": {
+    "type": "string",
+    "enum": [
+     "quem",
+     "o quê ou qual",
+     "onde",
+     "quando",
+     "por quê",
+     "como"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "___ will it be ready? — Tomorrow.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ does it work? — You press this button.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ do you wear a hat? — Because of the sun.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ wears these? — My grandfather.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ did they arrive? — On Monday.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ do you travel? — Next week.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ are you sad? — Because I lost my ring.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ do you go to work? — On foot.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ told you that? — A friend.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ wants coffee? — I do.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ can I sit? — Over there.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ size is it? — Medium.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ is my case? — On the table.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ did she say? — Nothing.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ is the bathroom? — On the left.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ do you spell it? — L, U, Z.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ did you open it? — With a key.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ is the door open? — Because it is hot.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ is your name? — Pedro.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ did it break? — Last night.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ bought the red ones? — Laura did.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ is the owner? — Mr. Silva.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ do I clean them? — With a soft cloth.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ did you buy it? — At a market.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ did she laugh? — Because the story was funny.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ are you reading? — A letter.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ was he angry? — Because nobody called.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ does the class start? — At seven.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ is in the box? — Two lenses.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ were you born? — In Brazil.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "___ are you? — Fine, thanks.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ did you leave? — Because it was late.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ color do you like? — Green.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ can I call you? — After lunch.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ was the trip? — Very good.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ did you come? — By bus.",
+   "gabarito": {
+    "pergunta_por": "como"
+   }
+  },
+  {
+   "frase": "___ do you live? — In Luque.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ are they waiting? — Because the bus is late.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ helped you? — The young man at the door.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ is that woman? — My teacher.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ is your birthday? — In March.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ do you want two? — Because one is a gift.",
+   "gabarito": {
+    "pergunta_por": "por quê"
+   }
+  },
+  {
+   "frase": "___ are they? — Outside.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ is calling? — My sister.",
+   "gabarito": {
+    "pergunta_por": "quem"
+   }
+  },
+  {
+   "frase": "___ do you need? — A new case.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  },
+  {
+   "frase": "___ was the party? — In December.",
+   "gabarito": {
+    "pergunta_por": "quando"
+   }
+  },
+  {
+   "frase": "___ did he go? — Home.",
+   "gabarito": {
+    "pergunta_por": "onde"
+   }
+  },
+  {
+   "frase": "___ happened? — It broke.",
+   "gabarito": {
+    "pergunta_por": "o quê ou qual"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 474
+}

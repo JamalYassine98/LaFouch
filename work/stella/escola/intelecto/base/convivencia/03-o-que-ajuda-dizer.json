@@ -1,0 +1,436 @@
+{
+ "_materia": "Sentimentos e convivência\n24\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de convivência e de atendimento: primeiro reconhecer o que a pessoa sente. A busca na internet sobre escuta empática devolveu só títulos (Healthline, PositivePsychology e outros): nenhuma página foi lida.",
+ "aula": "o que ajuda dizer",
+ "livro": "O QUE AJUDA DIZER\nQuando alguém conta uma coisa que está sentindo, a resposta que ajuda faz a pessoa se sentir ouvida. Ela não precisa resolver tudo, nem ser comprida.\nA RESPOSTA QUE AJUDA faz uma ou mais destas coisas:\n- mostra que entendeu o sentimento: \"Que situação chata, eu também ficaria sem saber o que fazer\";\n- pergunta com interesse: \"Como aconteceu?\";\n- oferece uma ajuda possível: \"Quer que eu ligue para o conserto?\";\n- se a notícia é boa, comemora junto: \"Que maravilha!\";\n- se a pessoa quer silêncio, respeita: \"Fique à vontade, estou por perto\".\nA RESPOSTA QUE ATRAPALHA tem um destes seis defeitos:\n1. DIMINUI: \"isso não é nada\", \"que exagero\", \"é só um…\".\n2. CULPA: \"eu avisei\", \"quem mandou?\", \"você sempre faz isso\".\n3. PUXA PARA SI: \"comigo foi pior\", \"o meu é maior\".\n4. MANDA SENTIR OUTRA COISA ou força: \"pare de chorar\", \"conte já\".\n5. PROMETE O QUE NÃO SABE: \"vai dar tudo certo, garanto\". Ninguém sabe o futuro.\n6. ESFRIA: zomba, estraga a notícia boa ou muda de assunto.\nO QUE OLHAR, NESTA ORDEM\n1. A notícia é boa ou ruim? A pessoa pediu silêncio?\n2. Em cada frase, procure um dos seis defeitos. Achou? Risque.\n3. A que sobra fala do que a pessoa sente, pergunta ou ajuda. É ela.\nCOMO NÃO ERRAR\n- A promessa bonita engana. \"Você vai ganhar, com certeza!\" parece carinho, mas é o defeito 5.\n- \"Dói mesmo\" reconhece. \"Não foi nada\" diminui.\n- \"Posso ajudar?\" oferece. \"Era só ter feito assim\" culpa.\n- Contar a própria história logo de saída puxa a conversa para si.\n- Não escolha pelo tamanho. Uma frase curta pode ser a que mais ajuda.\nCASOS RESOLVIDOS\n\"Meu violão caiu e rachou.\" 1) Violão se compra outro, ora. 2) Que dó, você toca nele todo dia. 3) Deixou em pé, claro que ia cair. A 1 diminui, a 3 culpa. Fica a 2.\n\"¡Gané la rifa!\" 1) Yo gané dos el año pasado. 2) Vas a ganar siempre, te lo juro. 3) ¡Qué suerte linda! ¿Qué te tocó? A 1 puxa para si, a 2 promete o que não sabe. Fica a 3.\n\"Estou de mau humor, me deixe um pouco.\" 1) Está bem, depois a gente conversa. 2) Sorria, vamos! 3) Você anda insuportável. A 2 manda sentir outra coisa, a 3 culpa. Fica a 1.",
+ "pedido": "Alguém disse a primeira frase. Qual das 3 respostas ajuda a pessoa?\nEm \"defeito_das_outras\": escreva em poucas palavras o que decide a resposta.\nEm \"resposta_que_ajuda\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "defeito_das_outras",
+   "resposta_que_ajuda",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "defeito_das_outras": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resposta_que_ajuda": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Mi hijo empieza la escuela y yo no paro de llorar.\n1) No llores. Parecés más chica que él.\n2) Es un día muy grande para los dos.\n3) El mío entró solito y yo, feliz de la vida.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "A mudança está uma bagunça e não acho nada.\n1) Eu falei para você etiquetar as caixas. Agora se vire.\n2) Que canseira! Por qual caixa eu começo a ajudar?\n3) Mudança é fácil. Você é que complica.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Perdi o ônibus e vou chegar atrasado à festa dela.\n1) Era só sair mais cedo de casa, coisa que você nunca aprende.\n2) Que azar! Eu aviso que você está a caminho.\n3) Ela nem vai notar o atraso. Dou a minha palavra.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Tirei a carteira de motorista!\n1) Que conquista! Para onde vai ser o primeiro passeio?\n2) A minha eu tirei bem mais nova, e logo de primeira.\n3) Grande coisa! Hoje em dia todo mundo tira.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Estoy cansada de ordenar sola toda la casa.\n1) Con razón estás cansada. ¿Qué parte de la casa hago yo?\n2) Ordenar relaja. No es para tanto.\n3) ¿Y quién te pidió que ordenaras? Yo no.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Mi amigo canceló la cena a último momento.\n1) No es para ponerse así, es una cena nada más.\n2) Será que se aburre con vos.\n3) Qué fastidio, ya tenías todo listo.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "O cachorro roeu o meu sapato novo.\n1) Ai, logo o novo! Dá uma raiva, né?\n2) Ele nunca mais vai fazer isso. Pode confiar.\n3) Sapato largado no chão! Você queria o quê?",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Perdí el celular con todas las fotos del viaje.\n1) Son solo fotos. Sacás otras.\n2) Hay que ser despistado. ¿Cómo se pierde un celular?\n3) Qué rabia, eran tus recuerdos. ¿Buscamos si quedó una copia?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "No me dieron el papel en la obra de teatro.\n1) Qué pena, con las ganas que le pusiste.\n2) Había gente mejor que vos, es así.\n3) El próximo papel es tuyo, te lo aseguro.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Cortaram demais o meu cabelo, estou me achando horrível.\n1) Semana que vem ele já vai estar do tamanho de antes.\n2) É ruim sair do salão sem se reconhecer.\n3) Cabelo cresce, para de reclamar.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Se me pinchó la rueda y llegué empapada.\n1) Un poco de agua no le hace mal a nadie.\n2) ¡Qué día! Tomá una toalla y sentate.\n3) ¿En bici con lluvia? ¿Y qué esperabas?",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Meu gato sumiu desde ontem.\n1) Imagino a sua aflição. Posso ajudar a procurar agora?\n2) Gato é assim mesmo. Depois você arranja outro e nem lembra deste.\n3) Quem mandou deixar a janela aberta?",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Meu melhor amigo vai se mudar para outra cidade.\n1) E você viu o jogo de ontem?\n2) Amigo se faz em qualquer esquina. Daqui a pouco você esquece.\n3) Vai fazer falta, né? Vocês são muito unidos.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Discutí con mi mejor amiga y no dejo de pensar en eso.\n1) Te duele porque la querés. ¿Qué pasó?\n2) Olvidate. Es una pavada.\n3) Seguro empezaste vos. Te conozco.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Meu bolo solou e a visita chega em uma hora.\n1) Bolo é bobagem. Ninguém liga para isso.\n2) Puxa, que hora ruim! Quer que eu busque outro na padaria?\n3) Eu avisei que essa receita era difícil, mas você nunca me escuta.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Fiz as pazes com o meu pai depois de meses!\n1) Vamos ver quanto tempo dura desta vez.\n2) Demorou, hein? O erro foi seu desde o começo.\n3) Que alegria! Deve ser um peso a menos. Como foi a conversa?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Se me quemó el arroz con todos los invitados en la mesa.\n1) ¡Uy, qué apuro! ¿Hiervo unos fideos rápido?\n2) Qué hambre tengo. ¿A qué hora se come?\n3) Te dije que no lo dejaras solo en el fuego, y no hiciste caso.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Consegui a vaga no coral!\n1) Coral dá um trabalho danado. Você vai se arrepender.\n2) Eu já cantei num coral bem maior que esse.\n3) Que notícia boa! Você queria tanto isso. Me conta como foi!",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Errei o nome do noivo no brinde e fiquei sem graça.\n1) Se tivesse ensaiado, não passava essa vergonha.\n2) Todo mundo vai rir disso por anos e anos. Pode esperar.\n3) Que aperto! Imagino como você ficou na hora.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Estou preocupada, meu filho ainda não ligou.\n1) Não aconteceu nada. Eu tenho certeza disso.\n2) Esperar notícia é difícil. Fico aqui com você.\n3) Você se preocupa demais, coitado desse menino, deixe ele viver.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Hoje eu só queria ficar quieta no meu canto.\n1) Entendo. Se precisar de mim, é só chamar.\n2) Que frescura, todo mundo anda cansado.\n3) Nada disso! Levanta, se arruma e vamos sair já!",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Me mudé hace un mes y todavía no conozco a nadie.\n1) Es que vos sos muy cerrado y así nadie se te va a acercar.\n2) En una semana vas a tener cien amigos. Es seguro.\n3) Empezar de cero cuesta. ¿Querés cenar con nosotros?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "¡Aprobé el examen de matemática!\n1) ¡Bien ahí! Tanto esfuerzo dio resultado.\n2) Ya era hora, después de tantas veces que te fue mal.\n3) Era fácil. Lo aprobó todo el mundo.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Se cortó la luz y perdí todo lo que había escrito.\n1) Escribilo otra vez y no hagas tanto lío.\n2) ¿No lo guardaste? Eso te pasa por distraído.\n3) ¡No! ¿Era mucho? Te ayudo a rehacerlo.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Meu desenho ganhou o concurso da escola!\n1) Parabéns! Você caprichou tanto nele, eu vi cada detalhe.\n2) Devia ter pouca gente concorrendo.\n3) Sei. E a louça de ontem, você já lavou?",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Nadie se rio de mi chiste y quedé colorado.\n1) Yo cuento uno cualquiera y se ríen todos, hasta los mozos.\n2) Qué silencio tan largo, ¿no? Te entiendo.\n3) Es que no tenés gracia para contar.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "¡Mi cuento salió en la revista del colegio!\n1) ¡Quiero leerlo! Debés estar orgullosa, y con toda la razón.\n2) A mí me publicaron tres, y en una revista más grande.\n3) Ahí publican cualquier cosa.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Me da miedo subir al avión.\n1) No se va a mover ni un poquito en todo el viaje, te lo prometo.\n2) Entiendo que te dé miedo. ¿Vamos charlando?\n3) Qué tontería, los chicos suben y ni se quejan.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "A chuva estragou o meu passeio, eu esperei o mês todo.\n1) Deixa de drama! É só água.\n2) Você devia ter olhado a previsão. A culpa é sua.\n3) Esperar tanto e dar nisso desanima. Quer combinar outro dia?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Mi planta de toda la vida se está secando.\n1) Se ve que le tenés cariño. ¿La miramos juntos?\n2) ¿Tanto lío? Es una planta, no una persona.\n3) Te olvidaste de regarla, como te olvidás siempre de todo.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Tengo que hablar con mi jefe y me sudan las manos.\n1) Calmate y listo.\n2) Te va a decir que sí a todo. Es seguro.\n3) Es una charla difícil. ¿Practicamos lo que le vas a decir?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Perdí las llaves y estoy afuera de casa.\n1) Siempre perdés todo. No tenés remedio.\n2) A mí me pasó algo peor: una vez esperé en la calle hasta la madrugada.\n3) Qué mal momento. Vení a esperar acá, conmigo.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Me equivoqué de hora y llegué a la boda cuando ya había terminado.\n1) Las bodas son todas iguales, no te perdiste nada.\n2) ¿No sabés leer una invitación?\n3) Qué bajón, y con todo listo para la ocasión.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Mi vecina no me saluda desde hace días y no sé por qué.\n1) A mí me saluda todos los días, es un amor.\n2) Debe ser incómodo no saber qué pasó.\n3) Algo le habrás hecho.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Fui mal na prova de inglês e estudei tanto.\n1) Se tivesse estudado de verdade, isso não acontecia.\n2) Na próxima você tira dez. Eu garanto.\n3) Que frustração, depois de tanto estudo. Quer desabafar um pouco?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Se suspendió el partido que esperé toda la semana.\n1) Hay cosas mucho más importantes que un partido, no exageres.\n2) Qué desilusión, con lo que lo esperabas.\n3) ¿Me pasás la sal?",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Meu time perdeu a final e eu estou arrasado.\n1) Perder logo na final dói.\n2) São só onze pessoas correndo atrás de uma bola.\n3) O meu ganhou, você viu que golaço?",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Briguei com a minha irmã e estou mal.\n1) Amanhã ela já esqueceu tudo. Tenho certeza absoluta.\n2) Briga com quem a gente gosta dói. Quer me contar?\n3) Com esse seu gênio, a culpa só pode ter sido sua.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Hoy no quiero hablar con nadie.\n1) ¡Qué mal humor! Así nadie te aguanta.\n2) Dale, contame ya qué te pasa, que no me voy hasta saberlo todo.\n3) Está bien, te dejo tranquilo. Cualquier cosa, me escribís.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Queimei o jantar e perdi a vontade de cozinhar.\n1) Você vive distraída com o celular na mão, só podia mesmo dar nisso.\n2) Que chato, depois de todo o trabalho. Eu faço um lanche para nós.\n3) Foi só um jantar. Precisa ficar assim?",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Passei a noite em claro com o bebê.\n1) Você deve estar exausta. Quer dormir enquanto eu fico com ele?\n2) Cansada? Cansado estou eu, que trabalhei a semana inteira sem parar.\n3) Quem quis ter filho foi você, agora aguente firme.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Estou com medo de falar na frente de todo mundo.\n1) Vai ser perfeito! Você não vai errar nenhuma palavra, eu prometo.\n2) Medo de quê? Isso é coisa de criança.\n3) Dá medo mesmo. Quer ensaiar comigo antes?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Caiu café em cima do meu caderno inteiro.\n1) Café perto do caderno? Quem faz isso merece.\n2) Que pena, tanta coisa anotada! Te empresto o meu.\n3) Ainda bem que não foi no meu, que está todo passado a limpo.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Se murió mi pececito.\n1) Seguro que le diste demasiada comida, eso los mata.\n2) Lo siento. Sé que lo cuidabas con cariño.\n3) Comprate otro. Son todos iguales.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Me toca cantar solo en el acto y estoy temblando.\n1) Cantar solo impone. Voy a estar en la primera fila.\n2) Dejá de temblar, que no es nada.\n3) Si te equivocás, se van a reír todos.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Terminei o namoro ontem. Não quero falar muito.\n1) Tudo bem, não precisa falar. Estou aqui.\n2) Eu sempre soube que não ia durar.\n3) Conta tudo agora! Não esconda nada.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Llevo dos horas en la fila y todavía falta.\n1) ¿Por qué no viniste más temprano? Es lo que hago yo.\n2) Qué espera tan larga. ¿Te llevo agua?\n3) Dos horas no es nada.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Esqueceram o meu aniversário lá no trabalho.\n1) Você também nunca lembra o de ninguém, então foi bem feito.\n2) E daí? Adulto não liga para aniversário.\n3) Poxa, isso magoa. Vamos comemorar nós dois hoje?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Rompí sin querer el juguete preferido de mi sobrino.\n1) Qué mal rato. Si querés, tratamos de arreglarlo.\n2) No es nada. Los juguetes están para romperse.\n3) Tenés manos de manteca.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "¡Me salió el pan casero por primera vez!\n1) El mío sale mejor y lleva menos harina.\n2) Comprarlo es más fácil. ¡Qué pérdida de tiempo!\n3) ¡Qué rico! Contame cómo lo hiciste.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Mi hermana se fue a vivir a otro país y la casa está vacía.\n1) Mejor. Tenés más lugar para tus cosas.\n2) Se debe sentir mucho su ausencia. ¿Cómo estás?\n3) Va a volver enseguida. Ya vas a ver.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Quebrei a xícara que era da minha avó.\n1) Você é desastrada mesmo, eu sempre digo isso.\n2) Ah, que pena. Ela era especial para você, cheia de lembranças.\n3) É só uma xícara. Tem igual no mercado.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "¡Terminé de armar mi propia moto!\n1) ¡Felicitaciones! Qué gusto da llegar al final.\n2) ¿Recién ahora? Yo armé la mía en la mitad de tiempo.\n3) Ahora se te va a empezar a romper.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Estou nervosa, é meu primeiro dia no trabalho.\n1) Primeiro dia mexe com a gente. Quer companhia até lá?\n2) Pare de ficar nervosa. Que besteira!\n3) No meu primeiro dia foi muito pior, senta que eu vou te contar.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Mañana doy mi primera clase y no puedo dormir.\n1) Dormite de una vez y dejá de dar vueltas.\n2) Se nota que te importa mucho. ¿La repasamos juntas?\n3) Te va a salir perfecta. No hay forma de que falle nada.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Minha filha vai dormir fora pela primeira vez e estou com o coração na mão.\n1) Eu deixei a minha ir com quatro anos e nem pensei nisso.\n2) Que exagero! É uma noite só.\n3) A primeira vez aperta o coração. Quer companhia esta noite?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Estou com saudade da minha terra.\n1) Do que você sente mais falta de lá?\n2) Então por que veio para cá?\n3) Saudade passa, pense em outra coisa e pronto.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Meu carro enguiçou e estou na beira da estrada.\n1) Eu não disse? Era para vender essa lata velha.\n2) Que susto! Você está num lugar seguro? Vou aí te buscar.\n3) O meu enguiçou três vezes só neste ano, acredita? Foi um sufoco.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Apaguei sem querer um trabalho de três horas.\n1) Nossa, três horas! Posso te ajudar a refazer?\n2) Por que você não salvou? Todo mundo sabe que tem que salvar.\n3) Faz de novo e pronto, não é o fim do mundo.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Não passei no teste de direção pela segunda vez.\n1) Na terceira você passa. Está garantido.\n2) Duas vezes cansa mesmo. Quer treinar comigo no domingo?\n3) Tem gente que não nasceu para dirigir, e você é uma dessas pessoas.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Consegui correr cinco quilômetros sem parar!\n1) Meu primo corre vinte brincando.\n2) Logo você desiste, como da outra vez.\n3) Cinco quilômetros! Que conquista!",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Não me chamaram para a festa do prédio.\n1) Ninguém é obrigado a chamar você.\n2) Foi só esquecimento. Eu juro para você.\n3) Ficar de fora incomoda. Quer falar sobre isso?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "¡Voy a ser abuela!\n1) ¡Qué emoción! ¿Para cuándo es?\n2) ¿Recién el primero? Yo ya tengo cinco nietos.\n3) Uf, se te acabó la tranquilidad.",
+   "gabarito": {
+    "resposta_que_ajuda": "1"
+   }
+  },
+  {
+   "frase": "Me quedé afuera del equipo por un punto.\n1) Un punto o veinte, es lo mismo: no entraste.\n2) Por un solo punto… eso duele.\n3) El entrenador te va a llamar mañana, te lo firmo.",
+   "gabarito": {
+    "resposta_que_ajuda": "2"
+   }
+  },
+  {
+   "frase": "Extraño a mis compañeros del trabajo anterior.\n1) No mires para atrás, basta.\n2) Vos decidiste irte, así que ahora no te quejes.\n3) ¿Qué era lo que más te gustaba de ese grupo?",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  },
+  {
+   "frase": "Me manché la camisa justo antes de la foto.\n1) Bah, nadie va a mirar tu camisa.\n2) ¿Otra vez? Siempre comés como un nene.\n3) ¡Qué mala suerte! Te presto mi saco para taparla.",
+   "gabarito": {
+    "resposta_que_ajuda": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 322
+}

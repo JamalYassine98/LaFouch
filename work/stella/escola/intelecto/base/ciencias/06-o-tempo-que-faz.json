@@ -1,0 +1,464 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Climatempo (Como se formam as nuvens de chuva), Prepara Enem (Nuvens; Fenômenos atmosféricos), Canaltech (Como se formam os raios).",
+ "aula": "o tempo que faz",
+ "livro": "O TEMPO QUE FAZ\nO ar tem água misturada e se mexe o tempo todo. Quase tudo o que o céu faz vem daí.\n- NUVEM (em espanhol, nube): gotinhas de água ou pedacinhos de gelo que flutuam NO ALTO. O ar úmido sobe, esfria, e o vapor vira gotinhas. Quando elas se juntam e ficam pesadas, chove. \"O céu amanheceu com uma mancha cinza.\"\n- NEBLINA (niebla): as mesmas gotinhas, mas PERTO DO CHÃO. Não deixa enxergar longe. \"Não se via a casa da frente.\"\n- VENTO (viento): o ar em movimento. Não se vê; vê-se o que ele empurra. \"O boné saiu rolando pela rua.\"\n- UMIDADE (humedad): o VAPOR de água que está no ar, invisível, contado em por cento. Alta: a roupa demora a secar e o suor fica na pele. Baixa: a boca e o nariz ressecam. \"O biscoito amoleceu no prato.\"\n- RELÂMPAGO (relámpago): a LUZ da descarga elétrica da tempestade. A descarga se chama raio (rayo). Nesta aula, o raio e o seu clarão têm a mesma resposta: relâmpago. \"A sala ficou clara por um segundo.\"\n- TROVÃO (trueno): o SOM dessa descarga. O raio esquenta o ar de repente, o ar se expande e faz o estrondo. \"O céu roncou.\"\n- GRANIZO: pedras de GELO que caem da nuvem de tempestade. \"O carro ficou amassado pelas pedras.\"\nO QUE OLHAR, NESTA ORDEM\n1. A frase fala de um barulho do céu? TROVÃO.\n2. Fala de clarão, risco de luz ou descarga elétrica? RELÂMPAGO.\n3. Cai gelo duro? GRANIZO.\n4. Algo foi empurrado ou balançou? VENTO.\n5. Há um branco ou cinza que se vê? No alto, NUVEM; junto ao chão, NEBLINA.\n6. Não se vê nada, mas o ar está seco, pegajoso ou cheio de vapor? UMIDADE.\nCOMO NÃO ERRAR\n- Luz e som nascem juntos, mas a luz é muito mais rápida: primeiro se vê, depois se ouve. Quanto mais tempo entre os dois, mais longe caiu o raio.\n- O perigo elétrico está no raio, não no trovão.\n- Nuvem e neblina são feitas da mesma coisa. Só muda o lugar.\n- Umidade não é chuva: o ar pode estar muito úmido sem cair uma gota.\nCASOS RESOLVIDOS\n\"Vi a luz e, quatro segundos depois, tapei os ouvidos.\" Do que ele se protegeu? Do som: trovão.\n\"O morro sumiu no branco que cobria a rua.\" Branco junto ao chão: neblina.\n\"Meu cabelo armou, e o ar parece molhado, mas o céu está limpo.\" Nada cai nem se vê: umidade.",
+ "pedido": "De qual destas coisas esta frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"coisa_do_tempo\": escreva UMA destas opções, igual está aqui: nuvem · neblina · vento · umidade · relâmpago · trovão · granizo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "coisa_do_tempo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "coisa_do_tempo": {
+    "type": "string",
+    "enum": [
+     "nuvem",
+     "neblina",
+     "vento",
+     "umidade",
+     "relâmpago",
+     "trovão",
+     "granizo"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Las galletas quedaron blandas fuera del paquete, por el vapor de agua del aire.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "Escuché un rugido largo a lo lejos y dije: viene lluvia.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "Llega primero a nosotros, porque es luz.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "La descarga eléctrica cayó en el árbol y lo partió.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Hoy bajó a quince por ciento, y me arde la garganta de tan seco que está el aire.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "El polvo de la calle entró por la ventana, y los árboles se inclinaban.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "Es agua que cae congelada, en bolas duras, durante una tormenta.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "A porta bateu sozinha com a janela aberta, e as cortinas se mexiam.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "Llega después de la luz, porque el sonido viaja más lento.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "Nos refugiamos bajo un techo porque lo que caía del cielo golpeaba fuerte y era hielo.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "Junté del suelo una piedra de hielo que cayó del cielo.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "O jornal disse que hoje ela está em noventa por cento.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "As folhas do quintal foram parar todas no mesmo canto.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "A pipa subiu alto hoje.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "É a quantidade de vapor de água que existe no ar.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "Pedrinhas de gelo caíram do céu e amassaram o capô do carro.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "Está muy alta, es gris y oscura, y de ella cae la lluvia.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "O céu piscou lá longe, e eu não ouvi nada.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Hace girar las aspas del molino.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "As janelas tremeram com o ronco que veio das nuvens.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "O ar úmido subiu, esfriou, e lá em cima as gotinhas formaram uma coisa branca.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "Um clarão iluminou o quarto inteiro por um instante.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "El cielo estaba limpio y ahora hay una sola, blanca, tapando el sol.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "Dentro da nuvem alta, as gotas congelaram, cresceram e caíram duras.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "El cielo negro se iluminó un segundo, como una foto con flash.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Milhões de gotinhas flutuam lá no alto e formam um desenho branco no céu.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "O vale amanheceu escondido num branco baixo; às dez o sol esquentou e deu para ver as casas.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Desde el avión la vimos abajo, blanca, como algodón.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "Manejé despacio porque no se veía a diez metros: todo estaba blanco.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Salí temprano y el puente había desaparecido detrás de un velo blanco, a la altura de la calle.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "De manhã, na estrada, só se viam os faróis: tudo branco rente ao chão.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Contei cinco segundos depois do clarão e então ouvi: bum!",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "Os pés de alface ficaram furados pelas bolas de gelo da tempestade.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "El aire está pegajoso y el sudor no se seca, aunque no llueve.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "O ar esquentou de repente, se expandiu e fez um barulho enorme.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "Vi um risco de luz descer do céu até o morro.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "O aeroporto fechou porque a pista sumiu num branco junto ao solo.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Es lo que se oye después de la descarga eléctrica.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "Caminé hasta la escuela con todo borroso y blanco alrededor, sin lluvia.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "La ropa bailaba en la cuerda y una sábana terminó en lo del vecino.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "El pararrayos del edificio está para recibir esta descarga.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Não machuca ninguém: é só o som da tempestade.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "El paraguas se dio vuelta y casi se me escapa.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "O sal grudou no saleiro, porque o ar anda carregado de água.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "O sol sumiu de repente atrás de uma mancha cinza no alto, e depois voltou.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "Quando as gotinhas dela se juntam e pesam, a chuva cai.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "O barulho no telhado parecia de pedras, e o quintal ficou cheio de bolinhas geladas.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "É como uma nuvem encostada no chão.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "O ar está seco, e os meus lábios racharam: ela está muito baixa.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El depósito cerrado huele a moho, porque el aire de adentro tiene mucha agua.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "Tiene gotitas de agua o cristales de hielo y flota en lo alto.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "El bebé se despertó con un estruendo que vino del cielo.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "La tormenta dejó el patio blanco de piedritas heladas.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "No la vemos, pero es el agua en forma de vapor que hay en el aire.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "A foto pegou o risco brilhante entre duas nuvens escuras.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Minha filha apontou para o alto e disse: \"aquela branca parece um coelho!\"",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "O ar está tão cheio de vapor que a roupa não seca no varal, mesmo sem chuva.",
+   "gabarito": {
+    "coisa_do_tempo": "umidade"
+   }
+  },
+  {
+   "frase": "Son gotitas de agua suspendidas junto al suelo, que no dejan ver lejos.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Retumbó en el cielo y mi abuela pegó un salto.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "El barco tocaba la bocina porque el puerto estaba tapado de blanco al ras del agua.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "Son altas y finas como plumas, y están hechas de hielo.",
+   "gabarito": {
+    "coisa_do_tempo": "nuvem"
+   }
+  },
+  {
+   "frase": "Se vio una luz blanca en zigzag sobre el río.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Cayeron bolitas de hielo del tamaño de una uva.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "É a eletricidade da nuvem que salta e brilha.",
+   "gabarito": {
+    "coisa_do_tempo": "relâmpago"
+   }
+  },
+  {
+   "frase": "Quebrou as telhas e depois virou água no chão.",
+   "gabarito": {
+    "coisa_do_tempo": "granizo"
+   }
+  },
+  {
+   "frase": "As gotinhas flutuavam na rua, e eu não enxergava o outro lado.",
+   "gabarito": {
+    "coisa_do_tempo": "neblina"
+   }
+  },
+  {
+   "frase": "O cachorro se escondeu debaixo da cama por causa do estrondo no céu.",
+   "gabarito": {
+    "coisa_do_tempo": "trovão"
+   }
+  },
+  {
+   "frase": "É o ar que se move de um lugar para outro.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "O chapéu voou da cabeça do meu pai.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  },
+  {
+   "frase": "Empuja las velas del barco.",
+   "gabarito": {
+    "coisa_do_tempo": "vento"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 235
+}

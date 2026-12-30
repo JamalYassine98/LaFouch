@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso. As datas são as mais aceitas; onde há discussão de poucos anos, nenhuma pergunta depende dela.",
+ "aula": "as invenções na linha do tempo",
+ "livro": "AS INVENÇÕES NA LINHA DO TEMPO\nDa mais antiga à mais nova (as datas são aproximadas):\n- A RODA: uns 3.500 anos antes de Cristo.\n- A ESCRITA: pouco depois, uns 3.200 anos antes de Cristo.\n- OS ÓCULOS: por volta de 1290, na Itália.\n- A IMPRENSA de Gutenberg: por volta de 1450. O livro deixou de ser copiado à mão.\n- O TELESCÓPIO: 1608.\n- A VACINA: 1796, contra a varíola.\n- A FOTOGRAFIA: por volta de 1826.\n- O TELEFONE: 1876.\n- O AVIÃO: começo dos anos 1900.\n- A TELEVISÃO: anos 1920.\n- O COMPUTADOR ELETRÔNICO: anos 1940. Enchia uma sala.\n- A CHEGADA À LUA: 1969.\n- AS PÁGINAS DA INTERNET (a web): começo dos anos 1990.\n- O CELULAR DE TELA DE TOQUE que todos conhecem: 2007.\nCOMO NÃO ERRAR\n- Os óculos são mais velhos que a imprensa, e muito mais velhos que o telescópio.\n- A chegada à Lua veio ANTES da internet das páginas.\n- A fotografia é mais velha que o telefone.\n- Leia se pede o PRIMEIRO ou o ÚLTIMO.\nA ORDEM DE PENSAR\n1. Ponha as três na ordem da lista. 2. Pede a primeira? A de cima. Pede a última? A de baixo.\nCASO RESOLVIDO\n\"Primeiro: a televisão, a vacina ou a escrita?\" → a escrita está mais acima na lista.",
+ "pedido": "Qual das três responde à pergunta?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"qual_invencao\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "qual_invencao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "qual_invencao": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Qual surgiu por último?\n1) o celular de tela de toque\n2) os óculos\n3) a fotografia",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) os óculos\n2) a internet das páginas (a web)\n3) a vacina",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) o computador eletrônico\n2) a roda\n3) a fotografia",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) el avión\n2) el teléfono\n3) la vacuna",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a roda\n2) a chegada à Lua\n3) a televisão",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el celular de pantalla táctil\n2) la computadora electrónica\n3) el telescopio",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) las páginas de internet (la web)\n2) los anteojos\n3) el teléfono",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a fotografia\n2) a vacina\n3) a chegada à Lua",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a televisão\n2) o celular de tela de toque\n3) o computador eletrônico",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) os óculos\n2) a escrita\n3) a internet das páginas (a web)",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) o celular de tela de toque\n2) o avião\n3) a televisão",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a chegada à Lua\n2) o telefone\n3) a televisão",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el telescopio\n2) las páginas de internet (la web)\n3) la llegada a la Luna",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la imprenta de tipos móviles de Gutenberg\n2) la llegada a la Luna\n3) el teléfono",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a fotografia\n2) o telefone\n3) a chegada à Lua",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la escritura\n2) las páginas de internet (la web)\n3) la televisión",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la vacuna\n2) los anteojos\n3) la rueda",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el telescopio\n2) la rueda\n3) las páginas de internet (la web)",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a escrita\n2) a vacina\n3) o avião",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a escrita\n2) o telescópio\n3) a vacina",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) o celular de tela de toque\n2) a chegada à Lua\n3) a televisão",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la rueda\n2) la televisión\n3) el avión",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) o telefone\n2) a roda\n3) a chegada à Lua",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) o celular de tela de toque\n2) a escrita\n3) a imprensa de tipos móveis de Gutenberg",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la computadora electrónica\n2) la rueda\n3) el celular de pantalla táctil",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a fotografia\n2) a roda\n3) o avião",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a vacina\n2) o computador eletrônico\n3) o telescópio",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la computadora electrónica\n2) el telescopio\n3) las páginas de internet (la web)",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la imprenta de tipos móviles de Gutenberg\n2) la fotografía\n3) la vacuna",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) el telescopio\n2) la llegada a la Luna\n3) la imprenta de tipos móviles de Gutenberg",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el celular de pantalla táctil\n2) la rueda\n3) la llegada a la Luna",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a roda\n2) o celular de tela de toque\n3) a vacina",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) os óculos\n2) a escrita\n3) a imprensa de tipos móveis de Gutenberg",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el telescopio\n2) las páginas de internet (la web)\n3) el avión",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a chegada à Lua\n2) os óculos\n3) a roda",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el telescopio\n2) la fotografía\n3) la rueda",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la llegada a la Luna\n2) los anteojos\n3) la vacuna",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) o telefone\n2) a internet das páginas (a web)\n3) o computador eletrônico",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la llegada a la Luna\n2) la fotografía\n3) el celular de pantalla táctil",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) os óculos\n2) a imprensa de tipos móveis de Gutenberg\n3) a fotografia",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a televisão\n2) a fotografia\n3) a escrita",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a escrita\n2) a imprensa de tipos móveis de Gutenberg\n3) o computador eletrônico",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la escritura\n2) la llegada a la Luna\n3) los anteojos",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la rueda\n2) el avión\n3) los anteojos",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la televisión\n2) la computadora electrónica\n3) la escritura",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Qual surgiu por último?\n1) o telescópio\n2) a televisão\n3) o telefone",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) o telefone\n2) o celular de tela de toque\n3) o computador eletrônico",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la llegada a la Luna\n2) la computadora electrónica\n3) la escritura",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) o avião\n2) o telefone\n3) a escrita",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la fotografía\n2) la escritura\n3) la computadora electrónica",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a internet das páginas (a web)\n2) a imprensa de tipos móveis de Gutenberg\n3) os óculos",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el celular de pantalla táctil\n2) el teléfono\n3) la fotografía",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la televisión\n2) la rueda\n3) la fotografía",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la computadora electrónica\n2) el avión\n3) el telescopio",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la televisión\n2) los anteojos\n3) la llegada a la Luna",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a chegada à Lua\n2) a fotografia\n3) a roda",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a televisão\n2) o avião\n3) a chegada à Lua",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la computadora electrónica\n2) los anteojos\n3) la fotografía",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) el avión\n2) las páginas de internet (la web)\n3) la vacuna",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la rueda\n2) la escritura\n3) la imprenta de tipos móviles de Gutenberg",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) a imprensa de tipos móveis de Gutenberg\n2) o telefone\n3) o telescópio",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) el teléfono\n2) la computadora electrónica\n3) el telescopio",
+   "gabarito": {
+    "qual_invencao": "2"
+   }
+  },
+  {
+   "frase": "Qual surgiu primeiro?\n1) a televisão\n2) a imprensa de tipos móveis de Gutenberg\n3) a roda",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció primero?\n1) la llegada a la Luna\n2) el avión\n3) los anteojos",
+   "gabarito": {
+    "qual_invencao": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál apareció último?\n1) la llegada a la Luna\n2) la televisión\n3) el telescopio",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  },
+  {
+   "frase": "Qual surgiu por último?\n1) o celular de tela de toque\n2) o telescópio\n3) a televisão",
+   "gabarito": {
+    "qual_invencao": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 492
+}

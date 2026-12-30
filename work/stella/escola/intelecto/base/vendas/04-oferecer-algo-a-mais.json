@@ -1,0 +1,400 @@
+{
+ "_materia": "Vender com honestidade\n28\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento, escrita pelo professor em 24/12 (3ª leva) com as próprias palavras, sem consulta à internet. As lojas, as peças e as falas são inventadas; nada aqui é preço, prazo ou promessa da loja. A ordem (primeiro ver se há algo em aberto, depois se a peça serve) foi escolhida pelo professor.",
+ "aula": "oferecer algo a mais",
+ "livro": "OFERECER ALGO A MAIS\nÀs vezes, junto com o que a pessoa leva, outra coisa a ajudaria: quem compra um violão pode precisar de cordas. Oferecer é um favor quando serve à pessoa e quando chega na hora certa. Fora disso, é empurrar.\nVocê recebe uma situação e o que se pensa em oferecer. Responda uma destas três:\n- faz sentido: a compra principal já está decidida, nada ficou em aberto, e a peça a mais ajuda a USAR ou CUIDAR do que ela leva, ou resolve algo que ela contou.\n- não faz sentido: a compra está decidida, mas a peça a mais não serve para essa pessoa: ela já tem, já disse que não quer, ou aquilo não combina com o que ela leva ou com o jeito como ela vive.\n- ainda não é hora: há algo EM ABERTO. A pessoa ainda escolhe, espera uma resposta, tem uma dúvida ou uma reclamação. Resolva isso primeiro; a oferta fica para depois.\nO QUE OLHAR, NESTA ORDEM\n1. Há algo em aberto? Procure: \"ainda não sabe\", \"está entre dois\", \"perguntou\", \"espera\", \"reclamou\", \"antes de decidir\", \"todavía\", \"recién\". Se há, pare: ainda não é hora, mesmo que a peça combine muito.\n2. Nada em aberto (\"já escolheu\", \"pagou\", \"confirmou\", \"se lleva\")? Veja o que a pessoa contou. A peça serve? Faz sentido. Ela já tem, já recusou ou não vai usar? Não faz sentido.\nCOMO NÃO ERRAR\n- Combinar com o produto não basta. Cordas combinam com violão, mas quem tem três jogos guardados não precisa.\n- \"Não quero mais nada\" é uma recusa: não faz sentido, por mais útil que a peça seja.\n- Quem reclama não está comprando. Primeiro se resolve o problema.\nCASOS RESOLVIDOS\n1. \"Ele pagou o violão e contou que uma corda sempre arrebenta. Oferecer: cordas.\" Em aberto? Não, pagou. Serve? Sim, pelo que ele contou. Faz sentido.\n2. \"Ele hesita entre o violão e o teclado. Oferecer: cordas.\" Em aberto? Sim, não escolheu. Ainda não é hora.\n3. \"Compró el piano y no toca la guitarra. Ofrecerle: cuerdas de guitarra.\" Em aberto? Não. Serve? Não, ele não toca guitarra. Não faz sentido.",
+ "pedido": "Leia a situação e o que se pensa em oferecer. Oferecer isso agora faz sentido, não faz sentido, ou ainda não é hora?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"oferta\": escreva UMA destas opções, igual está aqui: faz sentido · não faz sentido · ainda não é hora.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "oferta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "oferta": {
+    "type": "string",
+    "enum": [
+     "faz sentido",
+     "não faz sentido",
+     "ainda não é hora"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "La señora ya eligió los lentes y contó que los limpia con la remera. Ofrecerle: un paño especial para lentes.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "El cliente recién está mirando la vidriera y no eligió nada. Ofrecerle: el estuche que combina.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "El señor ya se decidió por un armazón y dijo que en su casa le sobran estuches. Ofrecerle: un estuche.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "La clienta confirmó el cuadro y dijo que en su casa no hay ni un clavo. Ofrecerle: los ganchos para colgarlo.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "La pareja discute todavía si quiere el sillón gris o el verde. Ofrecerles: los almohadones.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Se lleva la maceta grande y contó que la tierra de su patio no sirve para plantar. Ofrecerle: una bolsa de tierra fértil.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "A senhora levou os óculos de sol e contou que não usa corrente, porque enrosca no cabelo. Oferecer: uma corrente para óculos.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "A pintora já escolheu as tintas e contou que o único pincel dela perdeu os pelos. Oferecer: um pincel novo.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "La clienta todavía no sabe si le alcanza la plata para la cocina. Ofrecerle: el juego de ollas.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "La clienta escribió: \"mis lentes nuevos me marean, ¿es normal?\". Ofrecerle: unos lentes de sol.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "A cliente já separou o vestido e avisou: \"hoje é só isso mesmo, não quero mais nada\". Oferecer: um colar.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "El corredor eligió sus zapatillas y comentó que las medias de algodón le sacan ampollas. Ofrecerle: medias para correr.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "O cliente está pagando um ventilador de mesa; no quarto dele é proibido furar a parede. Oferecer: um suporte de parede.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "O rapaz pagou o celular e mostrou a capa nova que ganhou para esse mesmo modelo. Oferecer: outra capa.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "O pedido dele não chegou e ele perguntou onde está o pacote. Oferecer: a novidade da semana.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Decidida a compra do aquário, o pai disse que o peixe chega amanhã e que falta tudo. Oferecer: a comida do peixe.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "Ele quer saber se a máquina de lavar cabe no armário antes de decidir. Oferecer: o sabão para ela.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Se lleva un mantel redondo para su única mesa, que es redonda. Ofrecerle: un camino para mesa rectangular.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "El chico se está probando la tercera remera y ninguna lo convence. Ofrecerle: el cinturón.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Ela escreveu porque os óculos chegaram com a haste torta. Oferecer: um segundo par.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "O senhor acabou de entrar e disse apenas \"bom dia\". Oferecer: o paninho de limpar lente.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Ele confirmou a cafeteira de coador e disse que só compra café moído. Oferecer: cápsulas de café.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "El cliente eligió una lámpara y ya dijo dos veces que no quiere la garantía extra. Ofrecerle: la garantía extra.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Él compró una bicicleta fija para hacer ejercicio en el living. Ofrecerle: una luz trasera para la calle.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Ele fechou a compra da furadeira e disse que não tem nenhuma broca em casa. Oferecer: um jogo de brocas.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "La chica se lleva una cámara y mostró la tarjeta de memoria que ya compró para ella. Ofrecerle: otra tarjeta igual.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "O rapaz perguntou se a lente tem proteção UV e ninguém respondeu ainda. Oferecer: um cordão para os óculos.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Él vino a reclamar que la mochila se descosió al segundo día. Ofrecerle: una billetera de la misma línea.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "A moça já separou o vestido longo que vai levar e comentou que ele arrasta no chão. Oferecer: o serviço de bainha.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "Ele confirmou a bicicleta e disse que ela vai dormir na rua, na frente do trabalho. Oferecer: um cadeado.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "A mãe pagou a mochila do filho e contou que o lanche dele chega quente à escola. Oferecer: uma lancheira térmica.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "Ya está decidido el colchón, y la pareja contó que el perro duerme con ellos. Ofrecerles: una funda lavable.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "La clienta pagó las sandalias y contó que jamás usa medias. Ofrecerle: un paquete de medias.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Preguntó el precio de la cámara y todavía nadie se lo dijo. Ofrecerle: el trípode.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "La pareja confirmó la heladera y contó que un primo la lleva gratis en su camioneta. Ofrecerles: el servicio de envío.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Decidió comprar lentes de sol sin aumento y contó que lee perfecto sin nada. Ofrecerle: lentes de lectura.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "El señor ya eligió los anteojos para el taller y contó que el polvo se los ensucia a cada rato. Ofrecerle: un líquido para limpiarlos.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "El hombre está esperando que le digan si su reloj tiene arreglo. Ofrecerle: una malla nueva.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "A cliente está pagando a bota de camurça e contou que estragou a última com escova dura. Oferecer: a escova macia, própria para camurça.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A cliente ainda está entre duas armações e pediu para ver as duas de novo. Oferecer: o estojo.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "A cliente pediu desconto no casaco e disse que só resolve depois da resposta. Oferecer: o cachecol do conjunto.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Ele já escolheu a armação e respondeu \"não, obrigado\" quando ouviu falar do seguro. Oferecer: o seguro, outra vez.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "El cliente se lleva la impresora, que viene sin cable, y no tiene ninguno. Ofrecerle: el cable que corresponde.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "A cliente comprou uma panela para o fogão a gás, o único que ela tem. Oferecer: a placa que adapta panelas ao fogão elétrico.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "A moça ainda não sabe se leva a bicicleta ou o patinete. Oferecer: o cadeado da bicicleta.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "A mãe procura um sapato no número 27 e o vendedor foi ver se há. Oferecer: as meias que combinam com ele.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "La chica ya pagó el celular y contó que el anterior se le cayó tres veces. Ofrecerle: una funda.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "Ela já escolheu os óculos de sol e contou que vai jogá-los soltos na bolsa. Oferecer: um estojo rígido.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "O pai fechou a compra do berço e disse que o colchão certo já está em casa. Oferecer: um colchão de berço.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Dijo que tiene que medir la pared antes de decidirse por el televisor. Ofrecerle: el soporte.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "Ela fechou a compra do estojo e disse que tem três paninhos de limpar lente em casa. Oferecer: mais um paninho.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "O rapaz comprou a lanterna, que vem sem pilhas. Oferecer: as pilhas do tamanho dela.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "El joven ya pagó su mouse y avisó: \"solo vine por esto, no me ofrezcas nada más\". Ofrecerle: un teclado.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "La señora pagó la comida para su gato, el único animal de la casa. Ofrecerle: un hueso para perro.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "La abuela compró la lana para un suéter y dijo que perdió sus agujas. Ofrecerle: agujas del grosor justo.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "O cliente está furioso: cobraram duas vezes a mesma compra. Oferecer: um acessório para o produto que ele levou.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  },
+  {
+   "frase": "O senhor escolheu os óculos de leitura e contou que vive esquecendo os seus no sofá. Oferecer: um cordão para pendurá-los no pescoço.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "O cliente pagou os óculos de leitura e contou que já tem dois cordões e não usa nenhum. Oferecer: um cordão para óculos.",
+   "gabarito": {
+    "oferta": "não faz sentido"
+   }
+  },
+  {
+   "frase": "Él cerró la compra de la parrilla y dijo que en su casa da vuelta la carne con un tenedor. Ofrecerle: una pinza larga.",
+   "gabarito": {
+    "oferta": "faz sentido"
+   }
+  },
+  {
+   "frase": "La señora preguntó si el armazón viene en otro tamaño y espera la respuesta. Ofrecerle: el paño para lentes.",
+   "gabarito": {
+    "oferta": "ainda não é hora"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 363
+}

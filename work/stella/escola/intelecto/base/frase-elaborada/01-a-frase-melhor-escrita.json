@@ -1,0 +1,435 @@
+{
+ "_sobre": "Lido em 24/12 por ferramenta de leitura (resumo das páginas): Toda Matéria, \"Gerundismo\" (o \"vou estar + gerúndio\" no lugar do futuro; o gerúndio certo é o da ação em andamento) e \"Coesão referencial\" (trocar a palavra repetida por pronome ou tirá-la); gov.br, \"Escrevendo o seu texto\" (frase curta, ordem direta, cortar o que não acrescenta, evitar verbo virado em nome). Em espanhol, a Universidad de Piura (Castellano Actual), citando a Nueva gramática, diz que \"vamos a estar + gerundio\" é gramatical: preferir a forma direta nas duas línguas é regra de estilo desta aula, e o livro diz isso.",
+ "aula": "a frase melhor escrita",
+ "livro": "A FRASE MELHOR ESCRITA\nA frase bem escrita é a que a pessoa entende na primeira leitura, sem voltar atrás. Ela é completa, vai direto e diz cada coisa uma vez. Três frases podem querer dizer o mesmo, e só uma estar bem escrita: é a que não tem nenhum destes defeitos.\n1. REPETE a mesma palavra sem precisar. Ruim: \"Lavei a camisa e pendurei a camisa.\" Boa: \"Lavei a camisa e a pendurei.\" Troque a palavra repetida por o, a, ele, ela (em espanhol: lo, la), ou tire.\n2. GERÚNDIO DE TELEMARKETING: \"vou estar\" mais um verbo em -ndo, para uma coisa que se faz de uma vez. Ruim: \"Vou estar mandando o recibo.\" Boa: \"Vou mandar o recibo\" ou \"Mando o recibo\". Em espanhol a forma existe, mas aqui também se prefere a direta: \"le mando el recibo\", não \"le voy a estar mandando\".\n3. DÁ VOLTAS: troca um verbo simples por um nome comprido. Ruim: \"Fizemos a realização da limpeza.\" Boa: \"Limpamos.\"\n4. PALAVRA FORA DO LUGAR: a ordem faz entender outra coisa ou obriga a ler de novo. Ruim: \"Vendo cama para criança de ferro\" (a criança é de ferro?). Boa: \"Vendo cama de ferro para criança.\"\n5. VAGA OU QUEBRADA: usa \"coisa\", \"negócio\", \"aquilo\", \"cosa\", \"eso\" no lugar do nome, ou tira as palavras que ligam. Ruim: \"O negócio caiu.\" \"Prato caiu, chão.\" Boa: \"O prato caiu no chão.\"\nCOMO NÃO ERRAR\n- Nem todo gerúndio é ruim. Para o que está acontecendo agora, ou acontecia naquela hora, ele é certo: \"O pintor está pintando o muro\", \"ela estava lendo quando cheguei\". O defeito é o \"vou estar\" sem necessidade.\n- A mais curta nem sempre é a melhor: pode estar quebrada ou vaga. A mais comprida também não: pode dar voltas ou repetir.\n- Palavra difícil não deixa a frase melhor. \"Realizar a troca\" não é mais bonito que \"trocar\".\nA ORDEM DE PENSAR\nLeia as três. Em cada uma, procure os cinco defeitos, um por um. Risque as que têm algum. A que sobrou é a melhor.",
+ "pedido": "Quem escreveu queria dizer a mesma coisa nas três frases. Qual delas está mais bem escrita?\nPrimeiro diga na \"pista\" o defeito das outras duas.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"bem_escrita\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "bem_escrita",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "bem_escrita": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "1) A reunião mudou de sala: agora é no segundo andar.\n2) A reunião mudou de sala, e a sala da reunião agora é a sala do segundo andar.\n3) Reunião outra sala, segundo andar.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Este modelo é um modelo leve, um modelo que não marca o nariz.\n2) Este modelo é leve e não marca o nariz.\n3) Este modelo é leve e tem aquela coisa boa do nariz.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Encomenda chegou, caixa amassada, quebrado nada.\n2) A encomenda chegou com a caixa amassada, mas nada quebrou.\n3) A encomenda chegou com nada, mas a caixa amassada quebrou.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) El vaso tuvo una caída, pero no tuvo rotura.\n2) El vaso se cayó, pero el vaso, al caerse el vaso, no se rompió.\n3) El vaso se cayó, pero no se rompió.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) A costureira fez umas coisas na calça e no negócio que emperrou.\n2) Costureira encurtou calça, trocou zíper emperrado.\n3) A costureira encurtou a calça e trocou o zíper, que estava emperrado.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Marquei a consulta e avisei a minha chefe para quinta, às nove.\n2) Marquei a consulta para quinta, às nove, e avisei a minha chefe.\n3) Consulta marcada quinta nove, chefe avisada.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Vou estar enviando a foto do modelo ainda hoje.\n2) Vou enviar a foto do modelo ainda hoje.\n3) Vou realizar o envio da foto do modelo ainda hoje.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) O padeiro acorda quente às quatro para que o pão esteja às seis.\n2) O padeiro acorda às quatro para que o pão esteja quente às seis.\n3) O padeiro acorda às quatro para que às seis o padeiro tenha o pão, e o pão, quente.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Estou fazendo a procura da sua receita agora mesmo.\n2) Vou estar procurando a sua receita agora mesmo.\n3) Estou procurando a sua receita agora mesmo.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) El colectivo venía tan lleno que tuvimos que esperar el siguiente.\n2) Colectivo venía lleno, esperar siguiente.\n3) El colectivo venía tan lleno que tuvimos que esperar otro colectivo, el colectivo siguiente.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Me quedé sin batería en la mitad de la llamada.\n2) Me quedé sin batería en la mitad de la llamada, la llamada quedó en la mitad.\n3) Me quedé en la mitad sin la llamada de la batería.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) O cachorro latiu a noite toda do vizinho, e ninguém conseguiu dormir.\n2) Cachorro vizinho latiu, ninguém dormiu, noite toda.\n3) O cachorro do vizinho latiu a noite toda, e ninguém conseguiu dormir.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) O motorista esperou quinze minutos na esquina e depois foi embora.\n2) O motorista esperou na esquina e foi embora por quinze minutos.\n3) Motorista esperou esquina quinze minutos, embora.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) O gerente vai conferir a coisa e dar um negócio à senhora.\n2) O gerente vai estar conferindo o pedido e vai estar dando uma resposta à senhora.\n3) O gerente vai conferir o pedido e dar uma resposta à senhora.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Anote aquí el color de su nombre y el que prefiere, por favor.\n2) Anote aquí su nombre y el color que prefiere, por favor.\n3) Haga aquí la anotación de su nombre y del color de su preferencia, por favor.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Minha sobrinha está aprendendo uma coisa com uma professora paciente.\n2) Minha sobrinha está aprendendo com uma professora a nadar paciente.\n3) Minha sobrinha está aprendendo a nadar com uma professora paciente.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Antes de sair, desligue o ventilador e tranque a porta.\n2) Antes de sair, desligue o ventilador e, depois de desligar o ventilador, tranque a porta.\n3) Antes de sair, faça o desligamento do ventilador e o trancamento da porta.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Mi tía cocina muy bien, aunque nunca hizo un curso.\n2) Mi tía, cocina muy bien, nunca hizo curso.\n3) Mi tía nunca hizo un curso, aunque muy bien cocina, cocina.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Abuelo arregló radio, destornillador, paciencia.\n2) Mi abuelo arregló la radio con un destornillador y mucha paciencia.\n3) Mi abuelo arregló con un destornillador la radio y mucha paciencia.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Compramos pan, compramos queso y compramos aceitunas.\n2) Realizamos la compra de pan, queso y aceitunas.\n3) Compramos pan, queso y aceitunas.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Pusimos eso al sol porque estaba así.\n2) Pusimos las sillas mojadas porque estaban al sol.\n3) Pusimos las sillas al sol porque estaban mojadas.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) El niño se durmió en el sillón mientras su padre leía el diario.\n2) El niño se durmió en eso mientras su padre leía la cosa.\n3) El niño se durmió mientras su padre leía el diario en el sillón del niño, en el sillón.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) La sopa está fría; ¿me la puede calentar?\n2) La sopa está fría; ¿me puede calentar la sopa, que la sopa está fría?\n3) La sopa está fría; ¿me puede hacer el calentamiento?",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Guarde eso en el coso cuando no lo use.\n2) Guarde los lentes en el estuche cuando no los use.\n3) Guarde el estuche en los lentes cuando no los use.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Le hago el envío de la foto en cinco minutos.\n2) Le voy a estar mandando la foto en cinco minutos.\n3) Le mando la foto en cinco minutos.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Fechamos a janela porque começou a chover.\n2) Fechamos a janela porque a janela estava aberta e começou a chover na janela.\n3) Fizemos o fechamento da janela em razão do começo da chuva.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Escolha a cor com calma; eu separo os modelos.\n2) Faça a escolha da cor com calma; eu faço a separação dos modelos.\n3) Escolha a cor com calma; eu vou estar separando os modelos.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) A farmácia realizou a sua mudança de endereço.\n2) A farmácia fez uma mudança do endereço da farmácia.\n3) A farmácia mudou de endereço.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) A vizinha avisou que o negócio não está direito.\n2) A vizinha avisou que o portão não está fechando direito.\n3) A vizinha avisou o portão que não está fechando direito.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Hago la revisión del pedido y le doy el aviso.\n2) Voy a estar revisando el pedido y le voy a estar avisando.\n3) Reviso el pedido y le aviso.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) La farmacia de la plaza es una farmacia que abre temprano, pero la farmacia no recibe tarjeta.\n2) La farmacia abre temprano la plaza, pero no recibe tarjeta.\n3) La farmacia de la plaza abre temprano, pero no recibe tarjeta.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Tu paraguas quedó en mi auto; te lo llevo el lunes.\n2) Tu auto quedó en mi paraguas; te lo llevo el lunes.\n3) Paraguas quedó auto; lunes llevo.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Quem perdeu um guarda-chuva na portaria pode buscá-lo preto.\n2) Guarda-chuva preto perdido, portaria, buscar.\n3) Quem perdeu um guarda-chuva preto pode buscá-lo na portaria.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) O presente é para o sábado, que faz dez anos o meu sobrinho.\n2) O negócio é para o meu sobrinho, por causa daquela coisa no sábado.\n3) O presente é para o meu sobrinho, que faz dez anos no sábado.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Cerramos el paso porque se está realizando la pintura de la escalera.\n2) Cerramos el paso porque están pintando la escalera.\n3) Procedimos al cierre del paso porque están pintando la escalera.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Estamos buscando un armazón liviano para mi mamá, que usa lentes todo el día.\n2) Estamos buscando algo para mi mamá, por ese tema que tiene.\n3) Estamos buscando un armazón para mi mamá liviano, que usa lentes todo el día.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) El cosito de la patilla está así y hay que hacerle algo.\n2) El tornillo de la patilla está flojo y hay que ajustarlo.\n3) El tornillo está flojo y hay que ajustar la patilla del tornillo.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) As crianças estavam dormindo quando a luz acabou.\n2) As crianças estavam acabando quando a luz dormiu.\n3) Crianças estavam dormindo, luz acabou.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) El mecánico le hizo unas cosas al auto y también lo otro.\n2) Mecánico cambió filtro, frenos, auto lavado.\n3) El mecánico cambió el filtro, revisó los frenos y lavó el auto.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Achei o negócio embaixo da coisa do ônibus, com tudo dentro.\n2) Achei a carteira embaixo do banco do ônibus, com os documentos dentro.\n3) Achei a carteira embaixo do banco dentro, com os documentos do ônibus.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) O forno queimou porque esqueci o bolo ligado.\n2) O bolo queimou porque esqueci o forno ligado.\n3) O bolo queimou porque esqueci aquilo ligado.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Perdimos el tren por dos minutos.\n2) Perdimos el tren, y al tren lo perdimos por dos minutos.\n3) Se produjo la pérdida del tren por dos minutos.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Subí las cosas del viaje, pero todavía falta lo otro.\n2) Subí las fotos del viaje, pero todavía no escribí los nombres.\n3) Subí los nombres, pero todavía no escribí del viaje las fotos.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Deixei a mala no quarto e desci para jantar com os meus primos.\n2) Deixei a coisa no quarto e desci para lá com eles.\n3) Deixei a mala no quarto, desci, jantar, primos.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Ella habla despacio para lograr el entendimiento de todos.\n2) Ella habla despacio para que todos la entiendan.\n3) Ella habla para que todos la entiendan despacio.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "1) Ela pintou lá de verde e deixou a outra parte branca.\n2) Ela pintou a sala de verde e deixou o teto da sala, na sala, branco.\n3) Ela pintou a sala de verde e deixou o teto branco.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Mi vecina cuida a mis hijos cuando salgo tarde del trabajo.\n2) Mi vecina cuida a mis hijos del trabajo cuando salgo tarde.\n3) Mi vecina cuida eso cuando salgo tarde del trabajo.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Hice la elección del azul por la combinación con mi saco.\n2) Elegí el azul porque combina con mi saco.\n3) Elegí el azul porque el azul es un azul que combina con mi saco.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Prefiro a redonda, mas aquele outro negócio veste melhor.\n2) Prefiro redonda, quadrada veste melhor.\n3) Prefiro a armação redonda, mas a quadrada veste melhor em mim.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Vendí la bicicleta vieja para comprarme una más liviana.\n2) Vendí para comprarme la bicicleta vieja una más liviana.\n3) Vendí la bicicleta vieja para comprarme una bicicleta que fuera una bicicleta más liviana.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) O médico pediu ao meu pai que caminhasse meia hora por dia.\n2) Médico pediu pai caminhar meia hora dia.\n3) O médico pediu meia hora ao meu pai que caminhasse por dia.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) El aparato no anda porque se terminó la cosa esa.\n2) La impresora no funciona porque se terminó la tinta.\n3) La tinta no funciona porque se terminó la impresora.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Vamos estar precisando trocar a lâmpada do corredor.\n2) Precisamos trocar a lâmpada do corredor.\n3) Precisamos realizar a troca da lâmpada do corredor.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Vereda en arreglo; otra puerta.\n2) Se está haciendo el arreglo de la vereda; hagan la entrada por la otra puerta.\n3) Están arreglando la vereda; entren por la otra puerta.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Quando a senhora experimentar, veja o negócio lá atrás.\n2) Quando a senhora experimentar, veja se a haste aperta atrás da orelha.\n3) Veja se a haste, quando a senhora experimentar atrás da orelha, aperta.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Señora esquina vende flores, también coronas.\n2) La señora vende flores y también prepara coronas de la esquina.\n3) La señora de la esquina vende flores y también prepara coronas.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) Minha irmã fez a compra de um casaco de lã para a nossa mãe.\n2) Minha irmã comprou um casaco para a nossa mãe de lã.\n3) Minha irmã comprou um casaco de lã para a nossa mãe.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) O motoqueiro foi devagar porque a estrada estava molhada.\n2) Motoqueiro foi devagar, estrada molhada.\n3) O motoqueiro foi molhado porque a estrada estava devagar.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) El lente tiene una raya en el borde izquierdo.\n2) El lente tiene una cosa ahí, en el borde.\n3) El lente tiene una raya, y la raya del lente está en el borde izquierdo del lente.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Pintor terminó cocina, mañana comedor.\n2) El pintor terminó la cocina y mañana empieza con el comedor.\n3) El pintor terminó mañana la cocina y empieza con el comedor.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Limpe a coisa com o pano macio e guarde lá.\n2) Limpe a lente com o pano macio e guarde os óculos no estojo.\n3) Limpe a lente com o pano macio e, com a lente limpa, guarde a lente no estojo.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Los invitados llegaron en el momento justo del comienzo de la realización de la música.\n2) La música llegó justo cuando empezaban los invitados.\n3) Los invitados llegaron justo cuando empezaba la música.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  },
+  {
+   "frase": "1) O técnico vai ligar para a senhora à tarde.\n2) O técnico vai fazer uma ligação à senhora, e a ligação é à tarde.\n3) O técnico vai estar ligando para a senhora à tarde.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Meu tio vende frutas na feira e, aos domingos, conserta bicicletas.\n2) Meu tio vende frutas na feira e bicicletas, aos domingos, conserta na feira meu tio.\n3) Meu tio, frutas feira, domingo bicicletas.",
+   "gabarito": {
+    "bem_escrita": "1"
+   }
+  },
+  {
+   "frase": "1) Cuando la fiebre llegó, la doctora ya había bajado.\n2) Cuando llegó la doctora, la fiebre ya había bajado.\n3) Doctora llegó, fiebre ya bajada.",
+   "gabarito": {
+    "bem_escrita": "2"
+   }
+  },
+  {
+   "frase": "1) Mi hermano compró una mesa para el patio de madera.\n2) Mi hermano realizó la compra de una mesa de madera para el patio.\n3) Mi hermano compró una mesa de madera para el patio.",
+   "gabarito": {
+    "bem_escrita": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 71
+}

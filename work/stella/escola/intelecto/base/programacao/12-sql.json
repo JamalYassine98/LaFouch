@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (SQL, no sqlite).",
+ "aula": "SQL: perguntar ao banco de dados",
+ "livro": "SQL: PERGUNTAR AO BANCO DE DADOS\nUm banco de dados guarda TABELAS. Cada linha é uma coisa; cada coluna é uma informação dela. O SQL faz perguntas à tabela.\n- SELECT diz o que se quer ver. FROM diz de qual tabela.\n- WHERE é o filtro: só entram as linhas em que a condição é verdadeira.\n- COUNT(*) conta quantas LINHAS sobraram. SUM(coluna) soma os valores. MAX(coluna) é o maior; MIN, o menor.\n- AND no filtro: a linha tem de cumprir as DUAS condições.\nCOMO NÃO ERRAR\n- COUNT conta linhas; SUM soma os números. Três linhas de 20: COUNT dá 3, SUM dá 60.\n- \"> 40\" não inclui o 40. \"< 40\" também não.\n- Sem WHERE, entram todas as linhas da tabela.\n- No SQL, \"é igual a?\" é UM sinal só: =. E o texto vai entre aspas simples.\nA ORDEM DE PENSAR\n1. Há WHERE? Passe linha por linha e fique só com as que cumprem. 2. O que se pede das que ficaram: contar, somar ou o maior? 3. Faça só isso.\nCASOS RESOLVIDOS\nTabela plantas (tipo, altura): rosa 20 · cacto 10 · rosa 35.\n\"SELECT COUNT(*) FROM plantas WHERE tipo = 'rosa';\" → duas linhas são rosa: 2.\n\"SELECT SUM(altura) FROM plantas WHERE tipo = 'rosa';\" → 20 + 35: 55.\n\"SELECT COUNT(*) FROM plantas WHERE altura > 10;\" → 20 e 35; o 10 não entra: 2.",
+ "pedido": "Que número esta pergunta devolve?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"do_banco\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "do_banco",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "do_banco": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Tabela armacoes (cor, preco):\nazul, 50\ndourada, 90\npreta, 40\npreta, 10\nazul, 80\npreta, 20\nPergunta: SELECT SUM(preco) FROM armacoes WHERE cor = 'preta';",
+   "gabarito": {
+    "do_banco": "70"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 60\nLuque, 10\nAreguá, 20\nAreguá, 10\nItá, 50\nPergunta: SELECT COUNT(*) FROM pedidos WHERE ciudad = 'Areguá';",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 10\nLuque, 10\nAreguá, 80\nLuque, 20\nAreguá, 60\nLuque, 50\nPergunta: SELECT COUNT(*) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "6"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\ngn, 80\ngn, 20\ngn, 70\npt, 50\nes, 60\nes, 50\nPergunta: SELECT COUNT(*) FROM clientes;",
+   "gabarito": {
+    "do_banco": "6"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nLuque, 20\nLuque, 70\nAreguá, 50\nAreguá, 60\nPergunta: SELECT SUM(monto) FROM pedidos WHERE ciudad = 'Luque';",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\nviagem, 90\nviagem, 90\ncozinha, 80\narte, 50\ncozinha, 80\nPergunta: SELECT COUNT(*) FROM livros;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 60\npt, 40\npt, 50\ngn, 10\nes, 40\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'es';",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 70\nAreguá, 50\nItá, 60\nAreguá, 10\nAreguá, 40\nLuque, 90\nPergunta: SELECT MAX(monto) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 90\narte, 30\narte, 40\narte, 10\nviagem, 90\nviagem, 20\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'arte' AND paginas < 40;",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 90\nItá, 50\nItá, 50\nAreguá, 20\nItá, 70\nAreguá, 50\nPergunta: SELECT COUNT(*) FROM pedidos WHERE ciudad = 'Itá' AND monto < 50;",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 50\nLuque, 90\nAreguá, 90\nLuque, 40\nLuque, 60\nPergunta: SELECT MAX(monto) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 30\ncozinha, 30\nviagem, 40\narte, 30\nPergunta: SELECT COUNT(*) FROM livros WHERE paginas > 30;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 40\narte, 70\nviagem, 50\ncozinha, 20\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'cozinha';",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 80\npreta, 60\nazul, 90\npreta, 80\npreta, 90\npreta, 80\nPergunta: SELECT SUM(preco) FROM armacoes WHERE cor = 'preta';",
+   "gabarito": {
+    "do_banco": "310"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\nazul, 30\ndourada, 60\ndourada, 70\nazul, 20\npreta, 20\ndourada, 50\nPergunta: SELECT MAX(preco) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "70"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 40\ngn, 40\npt, 30\nes, 10\nPergunta: SELECT SUM(visitas) FROM clientes WHERE lengua = 'pt';",
+   "gabarito": {
+    "do_banco": "30"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 10\nes, 80\npt, 20\npt, 50\nes, 50\nes, 40\nPergunta: SELECT COUNT(*) FROM clientes;",
+   "gabarito": {
+    "do_banco": "6"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 50\nAreguá, 30\nLuque, 50\nItá, 60\nLuque, 80\nPergunta: SELECT SUM(monto) FROM pedidos WHERE ciudad = 'Luque';",
+   "gabarito": {
+    "do_banco": "130"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 40\nes, 50\ngn, 20\ngn, 10\ngn, 60\nPergunta: SELECT MAX(visitas) FROM clientes;",
+   "gabarito": {
+    "do_banco": "60"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 40\nazul, 20\ndourada, 90\npreta, 40\nPergunta: SELECT COUNT(*) FROM armacoes WHERE preco > 50;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 40\nes, 30\ngn, 20\ngn, 50\npt, 70\nPergunta: SELECT COUNT(*) FROM clientes;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 50\npt, 80\npt, 30\npt, 70\npt, 30\npt, 70\nPergunta: SELECT SUM(visitas) FROM clientes WHERE lengua = 'pt';",
+   "gabarito": {
+    "do_banco": "280"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 70\narte, 70\ncozinha, 40\ncozinha, 10\nviagem, 20\nPergunta: SELECT SUM(paginas) FROM livros WHERE tema = 'arte';",
+   "gabarito": {
+    "do_banco": "70"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 70\ngn, 30\nes, 60\nes, 20\nes, 60\nes, 40\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'pt' AND visitas < 70;",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\npreta, 30\ndourada, 30\nazul, 70\ndourada, 20\ndourada, 80\nPergunta: SELECT COUNT(*) FROM armacoes WHERE cor = 'azul' AND preco < 60;",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 50\npt, 50\npt, 70\ngn, 10\npt, 20\nes, 30\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'gn' AND visitas < 30;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\nazul, 40\npreta, 90\npreta, 10\ndourada, 70\ndourada, 10\nazul, 20\nPergunta: SELECT MAX(preco) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\narte, 70\narte, 10\narte, 10\narte, 50\narte, 50\ncozinha, 50\nPergunta: SELECT SUM(paginas) FROM livros WHERE tema = 'cozinha';",
+   "gabarito": {
+    "do_banco": "50"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 60\ncozinha, 50\nviagem, 20\nviagem, 20\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'viagem';",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 50\nLuque, 50\nAreguá, 70\nItá, 80\nAreguá, 50\nPergunta: SELECT COUNT(*) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 70\nazul, 20\npreta, 90\npreta, 90\nPergunta: SELECT SUM(preco) FROM armacoes WHERE cor = 'azul';",
+   "gabarito": {
+    "do_banco": "20"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 30\nazul, 20\nazul, 40\npreta, 40\ndourada, 60\nPergunta: SELECT SUM(preco) FROM armacoes WHERE cor = 'dourada';",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 60\nItá, 10\nAreguá, 50\nAreguá, 20\nLuque, 10\nPergunta: SELECT COUNT(*) FROM pedidos WHERE ciudad = 'Luque' AND monto < 30;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 60\narte, 20\narte, 40\ncozinha, 90\nviagem, 40\narte, 80\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'arte';",
+   "gabarito": {
+    "do_banco": "3"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\narte, 30\narte, 70\nviagem, 50\narte, 60\nPergunta: SELECT COUNT(*) FROM livros;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\npreta, 90\npreta, 40\ndourada, 60\npreta, 10\ndourada, 80\nPergunta: SELECT COUNT(*) FROM armacoes WHERE cor = 'dourada';",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 70\nItá, 10\nItá, 10\nLuque, 50\nLuque, 20\nPergunta: SELECT COUNT(*) FROM pedidos WHERE monto > 40;",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 30\nItá, 20\nLuque, 10\nItá, 60\nPergunta: SELECT COUNT(*) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\npreta, 40\nazul, 10\nazul, 50\npreta, 80\ndourada, 90\nazul, 30\nPergunta: SELECT COUNT(*) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "6"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\ngn, 50\ngn, 80\npt, 90\ngn, 20\ngn, 20\nPergunta: SELECT COUNT(*) FROM clientes WHERE visitas > 40;",
+   "gabarito": {
+    "do_banco": "3"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 20\ngn, 20\ngn, 80\ngn, 30\ngn, 80\ngn, 50\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'es' AND visitas < 60;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\nviagem, 50\nviagem, 10\narte, 30\nviagem, 80\nPergunta: SELECT SUM(paginas) FROM livros WHERE tema = 'arte';",
+   "gabarito": {
+    "do_banco": "30"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\nazul, 70\ndourada, 50\nazul, 60\npreta, 20\ndourada, 70\nPergunta: SELECT COUNT(*) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\nviagem, 60\ncozinha, 30\narte, 80\nviagem, 40\nviagem, 20\nPergunta: SELECT COUNT(*) FROM livros;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 80\nItá, 30\nItá, 30\nAreguá, 90\nAreguá, 80\nPergunta: SELECT COUNT(*) FROM pedidos WHERE ciudad = 'Areguá' AND monto < 30;",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 30\ngn, 30\ngn, 50\ngn, 60\ngn, 50\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'es';",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 20\nAreguá, 80\nLuque, 70\nAreguá, 50\nLuque, 10\nLuque, 10\nPergunta: SELECT MAX(monto) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "80"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\nviagem, 10\nviagem, 40\narte, 10\nviagem, 10\narte, 40\nPergunta: SELECT MAX(paginas) FROM livros;",
+   "gabarito": {
+    "do_banco": "40"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nAreguá, 80\nItá, 90\nItá, 40\nAreguá, 40\nPergunta: SELECT SUM(monto) FROM pedidos WHERE ciudad = 'Itá';",
+   "gabarito": {
+    "do_banco": "130"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\nazul, 30\nazul, 50\npreta, 40\npreta, 70\nPergunta: SELECT MAX(preco) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "70"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\npreta, 20\ndourada, 40\ndourada, 40\npreta, 60\ndourada, 20\nPergunta: SELECT MAX(preco) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "60"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\nviagem, 80\nviagem, 70\nviagem, 40\nviagem, 60\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'cozinha';",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\ngn, 30\npt, 80\npt, 10\nes, 70\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'gn';",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela pedidos (ciudad, monto):\nItá, 50\nLuque, 30\nAreguá, 60\nLuque, 80\nItá, 50\nPergunta: SELECT COUNT(*) FROM pedidos;",
+   "gabarito": {
+    "do_banco": "5"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\npreta, 40\npreta, 40\npreta, 70\ndourada, 60\nazul, 80\npreta, 70\nPergunta: SELECT SUM(preco) FROM armacoes WHERE cor = 'dourada';",
+   "gabarito": {
+    "do_banco": "60"
+   }
+  },
+  {
+   "frase": "Tabela livros (tema, paginas):\ncozinha, 30\narte, 40\ncozinha, 60\ncozinha, 40\nPergunta: SELECT COUNT(*) FROM livros WHERE tema = 'viagem' AND paginas < 60;",
+   "gabarito": {
+    "do_banco": "0"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 50\npt, 90\nes, 20\nes, 90\nes, 50\nes, 80\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'es' AND visitas < 70;",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\ngn, 40\npt, 10\npt, 30\nes, 80\nes, 60\ngn, 30\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'pt' AND visitas < 20;",
+   "gabarito": {
+    "do_banco": "1"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 90\npt, 80\npt, 80\nes, 60\nes, 80\nes, 20\nPergunta: SELECT COUNT(*) FROM clientes;",
+   "gabarito": {
+    "do_banco": "6"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 20\nes, 80\nes, 70\npt, 30\ngn, 50\npt, 80\nPergunta: SELECT MAX(visitas) FROM clientes;",
+   "gabarito": {
+    "do_banco": "80"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 60\nazul, 30\ndourada, 70\ndourada, 10\nPergunta: SELECT COUNT(*) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\nes, 40\ngn, 30\nes, 50\nes, 70\ngn, 70\nes, 60\nPergunta: SELECT COUNT(*) FROM clientes WHERE lengua = 'gn' AND visitas < 80;",
+   "gabarito": {
+    "do_banco": "2"
+   }
+  },
+  {
+   "frase": "Tabela armacoes (cor, preco):\ndourada, 70\npreta, 80\npreta, 60\ndourada, 40\nPergunta: SELECT COUNT(*) FROM armacoes;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 50\npt, 80\npt, 60\ngn, 90\nes, 80\npt, 10\nPergunta: SELECT MAX(visitas) FROM clientes;",
+   "gabarito": {
+    "do_banco": "90"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\ngn, 10\nes, 90\ngn, 30\npt, 30\nPergunta: SELECT COUNT(*) FROM clientes;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  },
+  {
+   "frase": "Tabela clientes (lengua, visitas):\npt, 80\ngn, 80\nes, 50\npt, 40\nes, 70\nes, 80\nPergunta: SELECT COUNT(*) FROM clientes WHERE visitas > 60;",
+   "gabarito": {
+    "do_banco": "4"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 447
+}

@@ -1,0 +1,434 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "e, ou, não: juntar perguntas",
+ "livro": "JUNTAR PERGUNTAS\nCada pergunta de um programa dá verdadeiro ou falso. Três palavras juntam as perguntas.\n- AND (e): só é verdadeiro se OS DOIS lados forem verdadeiros. Um falso estraga tudo.\n- OR (ou): é verdadeiro se PELO MENOS UM lado for verdadeiro. Só é falso quando os dois são falsos.\n- NOT (não): vira ao contrário. not verdadeiro = falso; not falso = verdadeiro.\n- Os parênteses são resolvidos primeiro: em \"not (A or B)\", descubra A or B e só depois vire.\nCOMO NÃO ERRAR\n- No código, OR com os dois verdadeiros continua verdadeiro. Não é \"um ou outro, mas não os dois\".\n- \"!=\" quer dizer diferente: 7 != 7 é falso; 7 != 8 é verdadeiro.\n- \"not\" vira só o que vem logo depois dele.\nA ORDEM DE PENSAR\n1. Troque os nomes pelos números. 2. Decida cada pergunta sozinha: V ou F. 3. Se há parênteses, resolva dentro. 4. Aplique o not. 5. Por fim, o and ou o or.\nCASOS RESOLVIDOS\nsol = 3, lua = 8. \"sol > 5 and lua > 5\": F e V. O and precisa dos dois: falso.\nsol = 3, lua = 8. \"sol > 5 or lua > 5\": F ou V. Basta um: verdadeiro.\nsol = 3. \"not sol > 5\": sol > 5 é falso; virado, verdadeiro.",
+ "pedido": "A conta de dentro do print dá verdadeiro ou falso?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"da\": escreva UMA destas opções, igual está aqui: verdadeiro · falso.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "da",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "da": {
+    "type": "string",
+    "enum": [
+     "verdadeiro",
+     "falso"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "vasos = 2\npuntos = 1\nprint(vasos < 18 and not puntos >= 14)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "livros = 6\ntotal = 4\nprint(not livros < 9)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 7\nedad = 15\nprint(dias == 12 and not edad == 11)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "cajas = 10\nsuma = 12\nprint(cajas != 6 and suma != 8)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "pontos = 18\nidade = 13\nprint(pontos > 16 and idade == 13)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "cajas = 10\nsuma = 6\nprint(cajas < 7 or suma == 6)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "fila = 12\npiezas = 4\nprint(fila < 12 and piezas < 4)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "libros = 13\nvasos = 13\nprint(libros < 12 and vasos < 15)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "fila = 19\ncopos = 8\nprint(not (fila < 7 or copos < 8))",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "fila = 13\npontos = 12\nprint(fila < 13 or pontos > 5)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "cajas = 19\nsuma = 14\nprint(not (cajas < 4 or suma < 13))",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "caixas = 20\nidade = 15\nprint(caixas == 17 or idade == 15)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 14\ndias = 6\nprint(peso > 14 and not dias > 5)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "idade = 13\ncopos = 7\nprint(idade < 13 or copos >= 3)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "piezas = 15\ncajas = 18\nprint(piezas != 7 and not cajas != 19)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "puntos = 1\nvasos = 19\nprint(puntos < 1 and vasos != 12)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "idade = 14\nfila = 12\nprint(not idade == 6)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "fila = 14\nidade = 19\nprint(fila != 17 or idade < 19)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "copos = 20\ndias = 16\nprint(not copos < 20)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "dias = 20\ntotal = 15\nprint(dias >= 20 and not total >= 19)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "total = 3\npontos = 4\nprint(total == 1 and pontos > 2)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "idade = 4\ndias = 13\nprint(not (idade == 14 or dias != 13))",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 2\ncopos = 17\nprint(not (peso >= 2 or copos < 17))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "fila = 13\nvasos = 15\nprint(not (fila != 8 or vasos != 15))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "fila = 10\nsuma = 8\nprint(not fila > 4)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "pontos = 6\ncaixas = 2\nprint(not pontos == 19)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "livros = 13\ndias = 2\nprint(not (livros >= 14 or dias == 8))",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 7\nfila = 16\nprint(peso < 4 and not fila >= 16)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "peso = 15\nidade = 20\nprint(peso >= 4 and not idade < 12)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "livros = 8\npeso = 12\nprint(livros != 18 and peso >= 18)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "peso = 7\npontos = 17\nprint(peso != 7 and not pontos < 10)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "total = 10\npecas = 6\nprint(total < 17 and not pecas != 3)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "peso = 9\ncajas = 5\nprint(not peso < 17)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 11\ncaixas = 16\nprint(dias != 4 or caixas != 4)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "caixas = 4\nidade = 5\nprint(caixas > 8 and idade != 15)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "suma = 8\ncajas = 7\nprint(not (suma != 16 or cajas != 15))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 9\npeso = 12\nprint(dias != 20 or peso >= 19)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "fila = 12\npeso = 6\nprint(not (fila > 7 or peso == 5))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "puntos = 18\npeso = 18\nprint(not (puntos == 4 or peso > 18))",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "piezas = 4\nfila = 13\nprint(not piezas < 5)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 15\nvasos = 5\nprint(dias == 12 and not vasos >= 5)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 16\ntotal = 2\nprint(dias > 13 and total < 12)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "idade = 9\npeso = 11\nprint(not idade > 3)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "caixas = 9\nlivros = 15\nprint(not caixas > 9)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "caixas = 1\ntotal = 11\nprint(caixas == 10 and not total != 2)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "edad = 11\ndias = 11\nprint(not edad >= 9)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "libros = 3\nsuma = 9\nprint(libros == 3 or suma != 20)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "vasos = 11\npuntos = 10\nprint(not (vasos > 15 or puntos < 20))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 14\nlibros = 15\nprint(dias == 14 or libros > 9)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "libros = 9\npeso = 10\nprint(libros > 15 and peso < 10)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "pontos = 12\ntotal = 18\nprint(pontos != 12 and not total >= 4)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "total = 9\npecas = 20\nprint(not (total < 10 or pecas < 16))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "piezas = 8\nlibros = 9\nprint(not (piezas < 8 or libros < 14))",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "dias = 13\npiezas = 14\nprint(dias == 13 or piezas != 7)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "total = 19\nfila = 15\nprint(total > 1 or fila < 15)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 5\npuntos = 4\nprint(peso == 5 or puntos < 13)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "pontos = 15\npeso = 12\nprint(pontos != 15 and peso < 11)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "peso = 16\npecas = 10\nprint(peso > 11 and pecas > 2)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "total = 11\nidade = 4\nprint(not total > 11)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "pecas = 5\ncaixas = 2\nprint(not pecas != 5)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 5\nfila = 2\nprint(not peso >= 2)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "libros = 8\ndias = 19\nprint(libros < 3 and not dias > 4)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "suma = 11\npiezas = 8\nprint(suma != 11 and piezas == 17)",
+   "gabarito": {
+    "da": "falso"
+   }
+  },
+  {
+   "frase": "piezas = 17\npuntos = 13\nprint(piezas == 17 or puntos > 20)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "idade = 2\npontos = 16\nprint(idade >= 2 and not pontos < 8)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  },
+  {
+   "frase": "peso = 5\nidade = 10\nprint(peso == 2 or idade == 10)",
+   "gabarito": {
+    "da": "verdadeiro"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 434
+}

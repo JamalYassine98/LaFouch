@@ -1,0 +1,432 @@
+{
+ "_materia": "História\n36\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso. As respostas foram calculadas por programa.",
+ "aula": "o século de um ano",
+ "livro": "O SÉCULO DE UM ANO\nUm século são cem anos. O século 1 vai do ano 1 ao ano 100. O século 2, do 101 ao 200. E assim por diante.\nO JEITO, sem contar nos dedos\n1. O ano termina em 00? Tire os dois zeros: o que ficou é o século. 1300 → 13.\n2. Não termina em 00? Tire os dois últimos algarismos e some 1. 1345 → 13, mais 1: 14.\nPOR QUE SOMAR 1: os anos 1 a 100 já são o século 1, embora comecem com zero centenas.\nCOMO NÃO ERRAR\n- 1345 NÃO é século 13: é 14. O número do século é um a mais que o começo do ano.\n- O ano redondo é o ÚLTIMO do século, e não o primeiro do seguinte. 1300 ainda é do século 13; 1301 já é do 14.\n- Ano com três algarismos: 645 → tira o 45, sobra 6, mais 1: século 7.\nEscreve-se muitas vezes com números romanos: século XIV é o século 14.\nA ORDEM DE PENSAR\n1. Olhe os dois últimos algarismos. São 00? 2. Se são, tire e pronto. 3. Se não são, tire e some 1.\nCASOS RESOLVIDOS\n\"O ano 1088.\" → 10, mais 1: 11.\n\"O ano 700.\" → termina em 00: 7.\n\"O ano 1601.\" → 16, mais 1: 17.",
+ "pedido": "De que século é?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"seculo\": só o número do século, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "seculo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "seculo": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Un libro escrito en 1753.",
+   "gabarito": {
+    "seculo": "18"
+   }
+  },
+  {
+   "frase": "El año 1779.",
+   "gabarito": {
+    "seculo": "18"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1583.",
+   "gabarito": {
+    "seculo": "16"
+   }
+  },
+  {
+   "frase": "O ano 200.",
+   "gabarito": {
+    "seculo": "2"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1502.",
+   "gabarito": {
+    "seculo": "16"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 401.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "O ano 1615.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "O ano 800.",
+   "gabarito": {
+    "seculo": "8"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1900.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1601.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "El año 1290.",
+   "gabarito": {
+    "seculo": "13"
+   }
+  },
+  {
+   "frase": "El año 1700.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "Aconteceu em 484.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 662.",
+   "gabarito": {
+    "seculo": "7"
+   }
+  },
+  {
+   "frase": "El año 1312.",
+   "gabarito": {
+    "seculo": "14"
+   }
+  },
+  {
+   "frase": "O ano 419.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Aconteceu em 400.",
+   "gabarito": {
+    "seculo": "4"
+   }
+  },
+  {
+   "frase": "O ano 1657.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1101.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1600.",
+   "gabarito": {
+    "seculo": "16"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 999.",
+   "gabarito": {
+    "seculo": "10"
+   }
+  },
+  {
+   "frase": "El año 1933.",
+   "gabarito": {
+    "seculo": "20"
+   }
+  },
+  {
+   "frase": "El año 1612.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 1900.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1802.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1506.",
+   "gabarito": {
+    "seculo": "16"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1130.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "O ano 1196.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "O ano 1901.",
+   "gabarito": {
+    "seculo": "20"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 266.",
+   "gabarito": {
+    "seculo": "3"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1179.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 201.",
+   "gabarito": {
+    "seculo": "3"
+   }
+  },
+  {
+   "frase": "Aconteceu em 306.",
+   "gabarito": {
+    "seculo": "4"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1307.",
+   "gabarito": {
+    "seculo": "14"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1808.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "Aconteceu em 401.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Ocurrió en 497.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Aconteceu em 470.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "O ano 1158.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 1100.",
+   "gabarito": {
+    "seculo": "11"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 700.",
+   "gabarito": {
+    "seculo": "7"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 601.",
+   "gabarito": {
+    "seculo": "7"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1447.",
+   "gabarito": {
+    "seculo": "15"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 849.",
+   "gabarito": {
+    "seculo": "9"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Uma casa construída em 1601.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1290.",
+   "gabarito": {
+    "seculo": "13"
+   }
+  },
+  {
+   "frase": "El año 601.",
+   "gabarito": {
+    "seculo": "7"
+   }
+  },
+  {
+   "frase": "O ano 900.",
+   "gabarito": {
+    "seculo": "9"
+   }
+  },
+  {
+   "frase": "O ano 1073.",
+   "gabarito": {
+    "seculo": "11"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1500.",
+   "gabarito": {
+    "seculo": "15"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1146.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 701.",
+   "gabarito": {
+    "seculo": "8"
+   }
+  },
+  {
+   "frase": "O ano 1801.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 842.",
+   "gabarito": {
+    "seculo": "9"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1800.",
+   "gabarito": {
+    "seculo": "18"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1558.",
+   "gabarito": {
+    "seculo": "16"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 1100.",
+   "gabarito": {
+    "seculo": "11"
+   }
+  },
+  {
+   "frase": "O ano 1601.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "O ano 1134.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  },
+  {
+   "frase": "El año 1038.",
+   "gabarito": {
+    "seculo": "11"
+   }
+  },
+  {
+   "frase": "Uma casa construída em 401.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Un libro escrito en 300.",
+   "gabarito": {
+    "seculo": "3"
+   }
+  },
+  {
+   "frase": "El año 401.",
+   "gabarito": {
+    "seculo": "5"
+   }
+  },
+  {
+   "frase": "Ocurrió en 1900.",
+   "gabarito": {
+    "seculo": "19"
+   }
+  },
+  {
+   "frase": "O ano 1627.",
+   "gabarito": {
+    "seculo": "17"
+   }
+  },
+  {
+   "frase": "Aconteceu em 1148.",
+   "gabarito": {
+    "seculo": "12"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 490
+}

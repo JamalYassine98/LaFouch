@@ -1,0 +1,436 @@
+{
+ "_materia": "Depois da compra\n29\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 sem consulta (a busca só devolve títulos). As compras, os dias e os motivos das perguntas são inventados para a aula: não são prazos nem regras da loja. O que se diz do cuidado com os óculos (calor, produto forte, encaixe, dias de costume com o grau novo) é conhecimento geral de óptica. A aula ensina só a ler o relato: quem decide troca ou conserto é a loja.",
+ "aula": "o defeito ou o jeito de usar",
+ "livro": "O DEFEITO OU O JEITO DE USAR\nO cliente conta um problema. Antes de responder, veja o que a frase já prova. Não acuse e não adivinhe.\nAS TRÊS RESPOSTAS\n- defeito da peça: o problema JÁ VEIO com ela (da fábrica ou da viagem, aqui dá no mesmo). A pessoa viu ao abrir, ou a peça veio incompleta, ou alguém mediu a lente e o grau não é o pedido. \"Tirei do plástico e um aro era menor.\"\n- uso ou ajuste: a pessoa conta o que aconteceu DEPOIS (queda, peso em cima, calor, produto forte, pano sujo, criança, bicho, muito tempo de uso), ou a queixa é de encaixe ou de limpeza: aperta, marca, escorrega, embaça, suja. O problema não veio com a peça: ela pede ajuste, limpeza ou conserto.\n- não dá para saber ainda: a frase não diz COMO nem QUANDO foi, ou não diz qual é o problema. \"Trincou.\" Pode ter vindo assim, pode ter caído. É preciso perguntar.\nO QUE OLHAR, NESTA ORDEM\n1. A frase diz qual é o problema? Não: não dá para saber ainda.\n2. É queixa de encaixe ou de limpeza? Sim: uso ou ajuste, mesmo no primeiro dia.\n3. A frase conta a causa, ou diz que já veio assim? Causa contada: uso ou ajuste. Já veio assim, ou mediram e o grau está errado: defeito da peça. Nenhuma das duas: não dá para saber ainda.\nCOMO NÃO ERRAR\n- Quebrado não quer dizer defeito. Pergunte: a frase diz como foi?\n- \"Vi agora\" não é \"veio assim\". A pessoa pode ter visto hoje um risco de ontem.\n- Peça nova que aperta não tem defeito: a armação se regula no rosto.\n- Ver mal ou sentir tontura com o grau novo pode ser falta de costume, que passa em alguns dias, ou pode ser lente errada. Só medindo se sabe: não dá para saber ainda. Se já mediram e o grau está errado, aí é defeito.\n- Esta resposta é para você entender o caso. Ao cliente não se diz \"a culpa foi sua\".\nCASOS RESOLVIDOS\n1. \"Meu gato derrubou e o aro abriu.\" O problema: o aro abriu. A causa: a queda. Uso ou ajuste.\n2. \"O aro abriu.\" O problema está dito. A causa, não. Não dá para saber ainda.\n3. \"O aro já estava aberto quando desembrulhei.\" Já veio assim. Defeito da peça.\n4. \"Desembrulhei agora e pesa no nariz.\" É encaixe, mesmo sendo novo. Uso ou ajuste.",
+ "pedido": "Um cliente contou isto sobre os óculos que comprou. Só pelo que ele disse, é defeito da peça, é uso ou ajuste, ou não dá para saber ainda?\nNesta aula, \"a pista\" é dizer qual é o problema e se a frase conta como ou quando ele apareceu.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"origem_do_problema\": escreva UMA destas opções, igual está aqui: defeito da peça · uso ou ajuste · não dá para saber ainda.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "origem_do_problema",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "origem_do_problema": {
+    "type": "string",
+    "enum": [
+     "defeito da peça",
+     "uso ou ajuste",
+     "não dá para saber ainda"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Después de un año de ponérmelos todos los días, el tornillo se fue aflojando.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Falta un tornillo, recién me doy cuenta.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "De fábrica trae una plaqueta más grande que la otra.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Los saqué de la caja y el color de una patilla es distinto del de la otra.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Meus óculos estão com problema.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Los abrí hoy, son hermosos, pero me marcan la nariz.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Se me empañan cuando uso tapabocas.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Se rompieron.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "El color ya no se ve igual que antes.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Sentei em cima e entortou.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Na primeira vez que abri o estojo, a armação tinha uma rachadura.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Tem alguma coisa errada com a peça que comprei.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "A haste quebrou.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Tirei do pacote agora: a lente direita é mais escura que a esquerda.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Los pisé sin querer y se partió una patilla.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Escorrega no nariz quando eu abaixo a cabeça.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Chegou hoje, está perfeito, só aperta um pouco atrás da orelha.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "No andan bien, fijate por favor.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Los lentes están raros.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Sinto dor de cabeça com a lente de grau nova.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Recebi hoje e a haste esquerda já chegou partida.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Uma das plaquetas já não estava lá quando tirei da embalagem.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Não gostei, está esquisito.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Vieram com uma haste mais curta do que a outra.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Caiu no chão do banheiro e lascou o canto.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "A pintura já chegou com uma bolha grande, nem tirei a etiqueta.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Recién los recibo y ya vinieron con un vidrio quebrado.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Quando tomo café quente, a lente embaça toda.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Achei um risco na lente, vi só agora.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Passei acetona para tirar tinta e a lente ficou esbranquiçada.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Traía una mancha adentro del lente desde el primer momento, y no sale con nada.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Vino con un solo tornillo; el otro lado estaba vacío.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "El óptico midió los lentes y la graduación está mal: no es la de la receta.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Com o grau novo eu vejo meio torto desde ontem.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Limpei com a barra da camisa cheia de areia e agora tem uns risquinhos.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Me aprietan en las sienes al final del día.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Nem cheguei a usar: ao abrir, vi um risco fundo no meio da lente.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Todavía tienen la etiqueta puesta y el marco ya vino despintado.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Los lavé con cloro y perdieron el brillo.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Al abrir el paquete encontré un lente rayado.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Uma plaqueta sumiu.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Durmo com eles no sofá e agora um lado está mais alto.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Hay una grieta en el marco, la vi hoy.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Me mareo un poco con la graduación nueva.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Me quedan un poco flojos, se me bajan al leer.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "La bisagra derecha ya vino sin el pasador.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "A lente vive com marca de dedo.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Se me cayeron por la escalera y saltó un lente.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Conferiram a lente no aparelho, e o grau não é o da minha receita.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Los dejé al lado de la cocina encendida y el marco se ablandó.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "Abri a caixa pela primeira vez e faltava um parafuso na haste.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Meu cachorro mordeu a ponta da haste.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "A pintura está saindo de um lado.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Los guardo en la cartera con las llaves y se fueron rayando.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "El marco llegó rajado, lo vi ni bien rompí el sobre.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Esqueci no painel do carro o dia inteiro, no sol, e a armação empenou.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "El lente tiene una raya y no sé desde cuándo.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "A armação rachou, não sei como foi.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Soltou a lente. E agora?",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Mi marido dice que a los suyos les pasa algo.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "Veo borroso con los lentes nuevos con receta.",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  },
+  {
+   "frase": "A dobradiça já veio travada: não abriu nem na primeira vez.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Mi nene los estiró jugando y quedaron abiertos.",
+   "gabarito": {
+    "origem_do_problema": "uso ou ajuste"
+   }
+  },
+  {
+   "frase": "A lente já veio solta, estava no fundo da caixa quando eu abri.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Ni los estrené: la patilla ya venía rota dentro del estuche cerrado.",
+   "gabarito": {
+    "origem_do_problema": "defeito da peça"
+   }
+  },
+  {
+   "frase": "Una patilla quedó suelta, ¿eso es normal?",
+   "gabarito": {
+    "origem_do_problema": "não dá para saber ainda"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 373
+}

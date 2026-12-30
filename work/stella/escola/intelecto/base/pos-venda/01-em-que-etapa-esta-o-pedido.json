@@ -1,0 +1,475 @@
+{
+ "_materia": "Depois da compra\n29\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 sem consulta (a busca só devolve títulos). As compras, os dias e os motivos das perguntas são inventados para a aula: não são prazos nem regras da loja. A separação em seis etapas é da casa, para a aula.",
+ "aula": "em que etapa está o pedido",
+ "livro": "EM QUE ETAPA ESTÁ O PEDIDO\nAntes de responder, descubra onde a pessoa está no caminho. Quase nunca ela diz o nome da etapa: ela conta um fato, e o fato mostra.\nAS SEIS ETAPAS, NA ORDEM DO CAMINHO\n- ainda escolhendo: não decidiu a peça. Pergunta, compara, pensa. \"Esse lilás combina com quê?\"\n- falta pagar: já decidiu qual quer, mas o dinheiro ainda não passou. \"Vou levar o bege, qual é a conta?\"\n- esperando a entrega: já pagou e a peça não está com ela. \"Está pago, e nada da caixa.\"\n- já recebeu: a peça está com ela, e ela não pede outra nem pede o dinheiro. Pode estar elogiando, com uma dúvida, querendo um ajuste ou mostrando um defeito.\n- quer trocar: a peça está com ela, e ela quer OUTRA no lugar.\n- quer devolver: a peça está com ela, e ela não quer ficar com nenhuma: quer o valor de volta.\nO QUE OLHAR, NESTA ORDEM\n1. A peça DESTA compra está com a pessoa? Se está, vá para o passo 2. Se não está, vá para o passo 3.\n2. O que ela pede? Outra peça: quer trocar. O valor de volta, ou só entregar sem levar nada: quer devolver. Nenhuma das duas coisas: já recebeu.\n3. Já pagou? Sim: esperando a entrega. Não, mas já sabe qual quer: falta pagar. Não, e ainda não sabe: ainda escolhendo.\nCOMO NÃO ERRAR\n- A palavra \"trocar\" engana. Trocar o endereço ou o horário não é trocar a peça. Trocar óculos antigos por novos é comprar.\n- Defeito não é troca. \"Veio com um furo\" só mostra um problema: já recebeu. Só é troca quando ela pede outra.\n- Olhe a compra de quem fala. O que chegou para a prima não é o dela.\n- Perguntar quanto demora a entrega não quer dizer que já comprou.\n- \"Entregue\" no sistema não vale, se ela diz que não tem nada na mão.\nCASOS RESOLVIDOS\n1. \"O correio trouxe, só que eu queria o de aro fino.\" A peça está com ela? Sim. Pede o quê? Outra. Quer trocar.\n2. \"O lilás é o meu! Aceitam cheque?\" Está com ela? Não. Pagou? Não. Sabe qual quer? Sim. Falta pagar.\n3. \"Meu primo já usa o dele. Vocês têm infantil?\" A peça do primo não conta. Ela não pagou nem decidiu. Ainda escolhendo.\n4. \"A caixa veio amassada, mas os óculos estão bons.\" Está com ela, e não pede nada. Já recebeu.",
+ "pedido": "Um cliente disse isto. Em que etapa está a compra dele?\nNesta aula, \"a pista\" é dizer se a peça está com ele e o que ele pede, ou se já pagou.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"etapa_do_pedido\": escreva UMA destas opções, igual está aqui: ainda escolhendo · falta pagar · esperando a entrega · já recebeu · quer trocar · quer devolver.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "etapa_do_pedido",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "etapa_do_pedido": {
+    "type": "string",
+    "enum": [
+     "ainda escolhendo",
+     "falta pagar",
+     "esperando a entrega",
+     "já recebeu",
+     "quer trocar",
+     "quer devolver"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Me llegó el cuadrado y prefiero el redondo, ¿cómo hacemos?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Estoy mirando nomás, ¿los ovalados vienen en talle chico?",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Veio trincado e perdi a vontade. Podem vir buscar e me reembolsar?",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Não preciso mais deles, ganhei outro. Como mando para vocês e recebo o valor?",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Abri a caixa agora e a lente tem um risco. Para quem eu mando a foto?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Quero trocar os meus óculos velhos, de dez anos, por uns novos. O que vocês têm de leve?",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Me llegó ayer y ya me dijeron tres personas que me queda bien.",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Separa o azul no meu nome que eu passo aí para acertar o valor.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Estou usando há uma semana os que comprei aí. Como eu limpo sem riscar?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Uso todos los días el que me vendieron el mes pasado. ¿Con qué jabón lo lavo?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Los pagué, pero el repartidor vino y yo no estaba, así que sigo sin mis lentes. ¿Vuelve a pasar?",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "É esse mesmo, o aviador marrom! Como eu faço o pagamento?",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Hice el pedido del ovalado ayer y todavía no pagué, lo hago hoy.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Estou em dúvida entre o redondo e o quadrado, qual marca menos o rosto?",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Tengo puestos los que les compré, ¿se pueden mojar con agua de mar?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Veio o modelo errado. Mandem o certo que eu entrego este.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Recebi o preto, mas me arrependi da cor. Posso levar o marrom em vez dele?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Comprei e paguei o redondo preto ontem. Já saiu daí?",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Já pus o quadrado no carrinho e parei na hora de pagar, faço a transferência à noite.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Elegí el cuadrado gris, pero la página se cerró antes de cobrarme.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Abrí la caja y vino rayado. Quiero uno sano.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Recebi e não gostei. Quero o meu dinheiro de volta.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Ya los recibí, pero no me los quedo. Tampoco busco otro par.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Este verde no es el verde que yo pensaba. Se los llevo y me dan el azul, ¿sí?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Me llegó, no me convence, y prefiero que me reintegren la plata.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Los que recibí me quedan chicos. ¿Me dan unos más anchos por estos?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Quiero el negro mate, ya está. Pasame los datos para transferir.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Não quero outro modelo, quero desfazer a compra. O pacote está aqui.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Vi vários na página e salvei três, amanhã olho de novo com a minha irmã.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Decidido: vou ficar com o de haste fina. Aceitam dinheiro?",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Paguei na segunda e até agora o entregador não apareceu.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Nada de cambio: les dejo la caja en el local y me anulan el cobro de la tarjeta.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Preciso trocar o endereço da entrega: a compra está paga, mas vou estar na casa da minha mãe.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Mi amiga ya recibió los suyos y me dio ganas. ¿Qué formas tienen?",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Se lo regalé a mi papá y no le gustó la forma; ¿puede llevar otra en su lugar?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Compré dos iguales y ya los tengo; uno lo quiero pasar a otro color.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "O comprovante já foi, agora é só aguardar o pacote, né?",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Me gustó el verde, pero quiero ver otros antes de pedirlo.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "¿Cuál es más liviano, el de metal o el transparente? Todavía no me decido.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Recibí la caja, todo en orden, no necesito nada más.",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Usei um dia e me arrependi. Vocês estornam no cartão?",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Recebi, mas uma plaqueta está meio dura. Dá para ajustar aí?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Ya aboné todo, ¿cuándo me lo traen?",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Mi hermana ya tiene el suyo, y el mío, que pagué el mismo día, no llegó.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Os óculos que vocês me mandaram já foram até para a praia comigo.",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Ya no busco más: es el de pasta marrón. Mañana te deposito.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "O de lente escura serve para dirigir? Ando procurando um para a estrada.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Compré dos: ya pagué, y todavía no tengo ninguno en la mano.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Me quedo con el dorado. ¿Puedo pagar con tarjeta?",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Si compro uno, ¿en cuántos días llega? Es para saber, estoy comparando modelos.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "A transferência do meu pedido voltou para a minha conta. Mando de novo?",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Gracias, el paquete llegó antes de lo que pensaba.",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Fechei com o gatinho vinho, mas o cartão deu recusado.",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "Me llegaron dos y compré de más; uno se lo regreso y me dan el dinero.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Reservé el rojo y me falta abonarlo, ¿hasta qué hora atienden?",
+   "gabarito": {
+    "etapa_do_pedido": "falta pagar"
+   }
+  },
+  {
+   "frase": "¿Me avisás cuando salga mi pedido? El pago ya se acreditó.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Ya los tengo, pero se me resbalan un poco. Si paso por ahí, ¿me los acomodan?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Fico sem óculos mesmo, obrigado. Só quero entregar estes e receber o que paguei.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "Ficou grande demais em mim, tem como pegar um tamanho menor no lugar?",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Devolvi um que comprei em outra loja e agora estou vendo os de vocês.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Chegaram hoje de manhã, amei, ficou perfeito no rosto!",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Busco algo para leer en la cama, ¿qué me recomendás?",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "Já paguei e no sistema diz que foi entregue, só que aqui em casa não chegou nada.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Pagué el martes y sigo sin tener novedades del paquete.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "Minha compra foi aprovada, só que o rastreio está parado na mesma cidade.",
+   "gabarito": {
+    "etapa_do_pedido": "esperando a entrega"
+   }
+  },
+  {
+   "frase": "El regalo llegó tarde, el cumpleaños ya pasó. Retírenlo y reembólsenme.",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  },
+  {
+   "frase": "O pacote está aqui comigo, veio também um paninho. Serve para a tela do celular?",
+   "gabarito": {
+    "etapa_do_pedido": "já recebeu"
+   }
+  },
+  {
+   "frase": "Ganhei do meu marido e não combina comigo; quero escolher outro pelo mesmo valor.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Não faço questão do dinheiro, quero só um que não aperte. Este que chegou aperta.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "A haste quebrou no segundo dia e eu quero outra peça igual, nova.",
+   "gabarito": {
+    "etapa_do_pedido": "quer trocar"
+   }
+  },
+  {
+   "frase": "Vocês têm esse modelo em cinza? Se tiver, eu penso.",
+   "gabarito": {
+    "etapa_do_pedido": "ainda escolhendo"
+   }
+  },
+  {
+   "frase": "¿Adónde llevo los lentes que recibí para recuperar lo que pagué?",
+   "gabarito": {
+    "etapa_do_pedido": "quer devolver"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 370
+}

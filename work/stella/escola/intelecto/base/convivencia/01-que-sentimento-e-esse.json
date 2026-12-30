@@ -1,0 +1,464 @@
+{
+ "_materia": "Sentimentos e convivência\n24\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. Não é fato de livro: são os sentidos comuns destas sete palavras. Fora da prova: a frase que mostra dois sentimentos com a mesma força.",
+ "aula": "que sentimento é esse",
+ "livro": "QUE SENTIMENTO É ESSE\nQuase ninguém diz o nome do que sente. A pessoa conta o que aconteceu e como o corpo ficou. Você descobre o nome por aí.\n- ALEGRIA: aconteceu uma coisa boa. \"Fui convidada para ser madrinha, que delícia!\"\n- ALÍVIO: a pessoa temia uma coisa ruim, e ela passou ou não aconteceu. \"Achei a chave do carro! Pensei que tinha caído no rio.\"\n- TRISTEZA: perdeu algo, ou algo não deu certo, e ela fica sem ânimo ou chora. \"Minha árvore preferida secou.\"\n- RAIVA: alguém fez o que não devia, e ela reclama ou quer cobrar. \"Usaram a minha toalha outra vez!\"\n- MEDO: algo ruim PODE acontecer. Ainda não aconteceu. \"E se o barco afundar?\"\n- VERGONHA: os outros viram, ou vão ver, um erro ou uma situação boba dela. \"Tropecei no meio do desfile.\"\n- SAUDADE: falta alguém, um lugar ou um tempo bom, e ela queria ter de volta. \"Como eu gostava das tardes com o meu tio!\" Em espanhol: \"te extraño\", \"echo de menos\", \"me hacés falta\".\nO QUE OLHAR, NESTA ORDEM\n1. O sentimento é bom? Se antes havia um susto ou uma preocupação, é ALÍVIO. Se não havia, é ALEGRIA. (Coisa boa que JÁ PASSOU e faz falta não entra aqui: veja o 5.)\n2. É ruim e o perigo está à frente (\"e se…\", \"vai que…\", pernas tremendo)? MEDO.\n3. O problema é o olhar dos outros (\"queria sumir\", rosto vermelho)? VERGONHA.\n4. Há um culpado, e ela reclama dele? RAIVA.\n5. Ela lembra de algo bom que está longe ou já passou, e queria de novo? SAUDADE.\n6. Sobrou a perda, o choro, o desânimo? TRISTEZA.\nCOMO NÃO ERRAR\n- \"Ufa\", \"ainda bem\", \"menos mal\", \"por fin\" quase sempre mostram ALÍVIO, não alegria.\n- RAIVA ou TRISTEZA? A raiva aponta para alguém e quer cobrar. A tristeza se recolhe.\n- SAUDADE ou TRISTEZA? A saudade fala do que era bom e quer de volta. A tristeza fala do que se perdeu ou deu errado.\n- MEDO ou VERGONHA? No medo, algo ruim pode vir. Na vergonha, o que pesa é o que os outros viram.\nCASOS RESOLVIDOS\n\"Derrubei a bandeja e o salão inteiro olhou.\" Sentimento ruim, já aconteceu, e pesa o olhar dos outros. Vergonha.\n\"El dentista dijo que no era nada. ¡Qué bueno, yo ya imaginaba lo peor!\" É bom, mas antes havia preocupação. Alívio.\n\"Minha vizinha pegou minhas flores sem pedir. Vou falar com ela agora!\" Há um culpado, e ela quer cobrar. Raiva.\n\"Nunca más comí un pan como el de mi tía. ¡Qué tiempos!\" Um tempo bom que passou. Saudade.",
+ "pedido": "Que sentimento esta pessoa mostra?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"sentimento\": escreva UMA destas opções, igual está aqui: alegria · alívio · tristeza · raiva · medo · vergonha · saudade.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "sentimento",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "sentimento": {
+    "type": "string",
+    "enum": [
+     "alegria",
+     "alívio",
+     "tristeza",
+     "raiva",
+     "medo",
+     "vergonha",
+     "saudade"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O vaso que eu mesma pintei caiu e se quebrou. Juntei os cacos chorando baixinho.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Suspendieron el viaje por la lluvia; nadie tiene la culpa. Ando desanimada desde la mañana.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "O peixinho do meu filho morreu e a casa ficou calada.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Chamei a professora de mãe na frente da turma toda. Queria sumir!",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "Ganhei a bicicleta no sorteio da escola! Estou pulando até agora.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Cada vez que truena me escondo debajo de la frazada.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "No apagues la luz, por favor, que en ese cuarto hay ruidos raros.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Fizeram um bolo surpresa para mim no trabalho. Que dia bom!",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Mi perro se quedó en el campo con mis tíos. ¡Qué falta me hace al llegar a casa!",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Treinei o ano todo e não fui escolhida. Hoje não tenho ânimo para nada.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Vinieron todos mis primos a almorzar y nos reímos hasta la noche.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Acenei para um desconhecido pensando que era meu primo. Todo mundo viu, que mico!",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "O cachorro solto está vindo na minha direção. Fiquei gelado.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Hermano, el mate no tiene el mismo sabor desde que te fuiste a otra ciudad.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "¡Me eligieron para cantar en la fiesta del barrio! Ando a los saltos desde ayer.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Só no fim da reunião vi que estava com a blusa do avesso. Fiquei vermelha.",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "Me colgaron el teléfono en la cara. ¡Quiénes se creen que son!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Me caí de la silla en pleno restaurante. ¡Tierra, trágame!",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "Meu time foi campeão e eu saí dançando pela rua!",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "El de arriba puso música a las tres de la mañana. ¡Ya me va a escuchar!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Queria um domingo daqueles de antigamente, com a mesa cheia de primos.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Desde que me mudé, echo de menos el ruido de mi vieja calle.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Esqueci a letra da música no palco e não sabia onde enfiar a cara.",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "Combinou às oito, chegou às dez e nem avisou. Que falta de respeito!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Furaram a fila na minha frente e ainda riram. Estou fervendo.",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Meu sobrinho nasceu hoje cedo e eu não paro de sorrir.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "El ascensor hizo un ruido feo. Ahora subo por la escalera, no vaya a ser que me quede encerrada.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Ufa, achei o passaporte! Já estava vendo a viagem ir embora.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Contaron mi idea como si fuera de ellos. ¡Esto no se lo voy a permitir!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Faz um mês que ele viajou. Conto as horas para ter de novo aquele abraço.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "No me alcanzaron los puntos para la beca. Volví a casa callado y sin hambre.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Guardo o avental da vovó só para sentir o cheirinho dela outra vez.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Creía que había borrado todas las fotos, pero estaban en la otra carpeta. Me volvió el alma al cuerpo.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Por fin aterrizó el avión. Ya puedo soltar el asiento.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Pensé que la olla iba a explotar y no pasó nada. ¡Uf, qué peso me saqué de encima!",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "¡Menos mal! Creí que había dejado la plancha prendida, pero estaba apagada.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Nem pensar em subir nessa escada! E se ela virar comigo em cima?",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Meu estômago roncou bem no silêncio da cerimônia. Nem levantei os olhos.",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "¡Otra vez me mandaron el pedido equivocado! Esto es una burla.",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Perdi o menino de vista por um minuto, mas ele estava atrás da cortina. Ainda bem!",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Passou a tempestade e o telhado aguentou. Enfim posso sossegar.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Miro las fotos de la escuela y daría lo que fuera por un recreo más con mis amigas.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Se me rompió la guitarra y no tiene arreglo. Tengo el corazón apretado.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Le mandé al jefe un mensaje cariñoso que era para mi novia. ¿Con qué cara lo miro ahora?",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "¡Nos vamos a la playa el sábado! Canto desde que me levanté.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Meu irmão comeu o doce que tinha o meu nome escrito. Quando ele chegar, vai ouvir!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Choveu no dia do piquenique e a festa nem começou. Fiquei num canto, com vontade de chorar.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Estou ouvindo passos no corredor e não tem mais ninguém em casa. Não saio da cama.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Ese puente se mueve mucho. Yo no cruzo, ¿y si se cae?",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O exame do gato não deu nada. Agora consigo respirar.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Mi abuelo contaba cuentos en el patio. ¡Quién pudiera volver a aquellas noches!",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Ninguém pôde ir ao meu aniversário. Guardei o bolo quase inteiro e fui dormir cedo, com o coração pesado.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Mi hija dijo su primera palabra y yo bailé con ella por toda la cocina.",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Faz dois anos que minha irmã foi morar longe. A casa não é a mesma sem as risadas dela.",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Amanhã é minha primeira viagem de avião e já estou com as pernas bambas.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Achei o vestido dos meus sonhos, e ainda na minha cor favorita, oba!",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "O celular caiu na pia e, por sorte, ainda liga. Tirei um peso das costas.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Le presté mi paraguas y lo dejó tirado en la calle. ¡Me hierve la sangre!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Se secó la planta que me regalaron. La miro y se me caen las lágrimas.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Empecé a aplaudir antes de tiempo y todos se dieron vuelta. Me puse colorado.",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "É a terceira vez que o vizinho estaciona na minha vaga! Assim não dá!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  },
+  {
+   "frase": "Mañana me sacan una muela y me tiemblan las manos de solo pensarlo.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Planté tomates por primera vez y hoy comí uno de mi propia huerta. ¡Qué gusto!",
+   "gabarito": {
+    "sentimento": "alegria"
+   }
+  },
+  {
+   "frase": "Me llamó mi hijo: llegó bien. Ahora sí puedo dormir.",
+   "gabarito": {
+    "sentimento": "alívio"
+   }
+  },
+  {
+   "frase": "Ouvi aquela música e voltei para as férias na fazenda. Como era bom!",
+   "gabarito": {
+    "sentimento": "saudade"
+   }
+  },
+  {
+   "frase": "Entré al salón equivocado y saludé a toda la clase. Salí tapándome la cara.",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "E se eu esquecer tudo na hora da prova? Nem consegui dormir.",
+   "gabarito": {
+    "sentimento": "medo"
+   }
+  },
+  {
+   "frase": "Hablé con todo el mundo con un pedazo de lechuga en el diente. ¡Qué papelón!",
+   "gabarito": {
+    "sentimento": "vergonha"
+   }
+  },
+  {
+   "frase": "No quedé en el coro. Hoy no tengo ganas ni de poner música.",
+   "gabarito": {
+    "sentimento": "tristeza"
+   }
+  },
+  {
+   "frase": "Rabiscaram de novo o meu muro recém-pintado. Não aguento mais esse desaforo!",
+   "gabarito": {
+    "sentimento": "raiva"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 320
+}

@@ -1,0 +1,394 @@
+{
+ "_sobre": "Frases e traduções escritas pelo professor, de memória. A busca de 24/12 devolveu só títulos e endereços, sem o texto das páginas: nada foi lido por dentro. Páginas achadas que tratam do assunto, por conferir: MosaLingua, \"Erros de espanhol: 7 erros a evitar\"; Quero Bolsa, \"Erros ao falar espanhol\". Decisão do professor: espanhol da América do Sul, com \"vos\" e \"usted\"; cada opção errada muda o sentido, usa palavra da outra língua ou está mal montada. Ficaram de fora formas que se ouvem no Paraguai e um professor poderia aceitar (\"estoy con hambre\").",
+ "aula": "como se diz na outra língua",
+ "livro": "COMO SE DIZ NA OUTRA LÍNGUA\nTraduzir é dizer a MESMA coisa do jeito que a outra língua diz. Não é trocar palavra por palavra. A boa tradução passa em três exames:\n1. O SENTIDO É O MESMO. Mesma pessoa, mesmo tempo, mesmo sim ou não. \"No vino nadie\" é \"ninguém veio\"; \"ninguém virá\" muda o tempo.\n2. AS PALAVRAS EXISTEM NA OUTRA LÍNGUA. \"Yo chego\" está errado: \"chegar\" não é espanhol. Mistura das duas línguas não vale.\n3. A FRASE ESTÁ MONTADA COMO A OUTRA LÍNGUA MONTA. Estas mudam:\n- Fome, sede, sono, medo: em português se está COM, em espanhol se TIENE. \"Estou com medo\", \"tengo miedo\".\n- Gostar: \"eu gosto DE uva\", \"ME GUSTA la uva\". Se são várias coisas: \"me gustaN las uvas\".\n- O que vai acontecer: em espanhol vai um \"a\" no meio. \"Vou sair\", \"voy A salir\". Em português não vai.\n- Dor: \"estou com dor no braço\", \"me duele el brazo\". Vários: \"me duelen los brazos\".\n- Tempo que passou: \"faz um mês\", \"hace un mes\". O verbo não vai para o plural em nenhuma das duas.\n- Ter, de existir: \"tem uma vaga\", \"hay una vacante\".\n- Ficar: lugar, \"queda\"; permanecer, \"quedarse\"; roupa, \"me queda bien\".\n- \"A gente\", quando é nós: \"nosotros\". Em espanhol, \"la gente\" são as pessoas.\n- Sem querer: \"se me perdió\", \"perdi\"; \"se me cayó\", \"deixei cair\".\nPALAVRAS QUE AJUDAM (português, espanhol)\nainda, todavía · achar (opinião), creer · procurar, buscar · costumar, soler · é preciso, hace falta · tomara, ojalá · acabei de, acabo de · cedo, temprano · presente, regalo · bolo, torta · garçom, mozo · calçada, vereda · filme, película · brincos, aros · cartão, tarjeta · errar, equivocarse · bravo, enojado · dar certo, salir bien · já volto, enseguida vuelvo\nCOMO NÃO ERRAR\n- A tradução mais parecida com a original pode ser a errada: cuidado com os falsos amigos.\n- Uma tradução pode ser bonita e bem escrita e dizer OUTRA coisa. Confira quem, quando, e o sim ou o não.\nA ORDEM DE PENSAR\n1. O que a frase quer dizer? 2. Risque a que diz outra coisa. 3. Risque a que tem palavra inventada ou da língua errada. 4. Risque a que está mal montada. Sobra uma.",
+ "pedido": "Qual das 3 frases diz a mesma coisa na outra língua, bem dita?\nEm \"traducao_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "traducao_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "traducao_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Tengo sed.\n1) Estou com sede.\n2) Tengo sede.\n3) Estou com sono.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Perdón, me equivoqué de puerta.\n1) Desculpe, errei a porta.\n2) Desculpe, quebrei a porta.\n3) Perdão, me equivoquei de puerta.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "A loja fecha às seis.\n1) La tienda cierra a las seis.\n2) La tienda abre a las seis.\n3) La tienda fecha a las seis.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Volvé temprano, que cenamos a las ocho.\n1) Volte temprano, que ceamos às oito.\n2) Volte tarde, que jantamos às oito.\n3) Volte cedo, que jantamos às oito.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Vou comprar pão.\n1) Voy a comprar paño.\n2) Voy comprar pan.\n3) Voy a comprar pan.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Cadê as chaves?\n1) ¿Cadé las llaves?\n2) ¿De quién son las llaves?\n3) ¿Dónde están las llaves?",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Te espero en la vereda.\n1) Esperei você na calçada.\n2) Espero você na varanda.\n3) Espero você na calçada.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Hace dos semanas que no la veo.\n1) Faz duas semanas que não a vejo.\n2) Faz duas semanas que a vejo.\n3) Fazem duas semanas que não a vejo.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Mi hijo es más chico que el tuyo.\n1) Meu filho é mais tchico que o seu.\n2) Meu filho é menor que o seu.\n3) Meu filho é maior que o seu.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Faz dois anos que moro aqui.\n1) Hace dos años que vivo aquí.\n2) Hace dos años que me fui de aquí.\n3) Hacen dos años que vivo aquí.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "A gente se vê amanhã.\n1) La gente se ve mañana.\n2) Nos vemos mañana.\n3) Nos vimos ayer.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Se me perdió la tarjeta.\n1) Se me perdeu a tarjeta.\n2) Perdi o cartão.\n3) Perdi a tarde.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Llueve desde ayer.\n1) Está chovendo desde ayer.\n2) Está chovendo desde ontem.\n3) Vai chover a partir de amanhã.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "O jantar está pronto.\n1) El jantar está listo.\n2) La cena llega pronto.\n3) La cena está lista.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "O que você está procurando?\n1) ¿Qué estás procurando?\n2) ¿Qué estás mirando?\n3) ¿Qué estás buscando?",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "¿Dónde queda la farmacia?\n1) Onde fica a farmácia?\n2) Quando abre a farmácia?\n3) Onde queda a farmácia?",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "La película empieza a las nueve.\n1) O filme termina às nove.\n2) O filme começa às nove.\n3) A película empeça às nove.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Ella suele llegar tarde.\n1) Ela costuma chegar tarde.\n2) Ela sole chegar tarde.\n3) Ela nunca chega tarde.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Ele ficou bravo comigo.\n1) Se enojó contigo.\n2) Se enojó conmigo.\n3) Él ficó bravo conmigo.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Hay mucha gente en la playa.\n1) Tem muita gente na praia.\n2) Tem muita gente na praça.\n3) Hay muita gente na praia.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Falta poco para las vacaciones.\n1) Falta pouco para as vacinas.\n2) Falta poco para as vacações.\n3) Falta pouco para as férias.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Mi oficina queda lejos.\n1) Meu escritório fica longe.\n2) Meu escritório queda longe.\n3) Minha oficina mecânica fica longe.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Preciso acordar cedo.\n1) Tengo que despertarme temprano.\n2) Tengo que acostarme temprano.\n3) Tengo que acordarme temprano.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "A blusa ficou grande em mim.\n1) La blusa ficó grande en mí.\n2) La blusa me queda chica.\n3) La blusa me queda grande.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Ayer no vino nadie a la clase.\n1) Ontem todo mundo veio à aula.\n2) Ontem ninguém veio à aula.\n3) Ontem não vino ninguém à aula.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Acho que vai chover.\n1) Creo que llovió.\n2) Creo que va a llover.\n3) Creo que va llover.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Quanto custam estes brincos?\n1) ¿Cuánto cuestan estos aros?\n2) ¿Cuánto cuesta estos aros?\n3) ¿Cuánto cuestan estos anillos?",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Eu gosto de música.\n1) Me gustan la música.\n2) Me gusta la música.\n3) Yo gosto de la música.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Pode me dar um copo de água?\n1) ¿Me puede dar un vaso de agua?\n2) ¿Le puedo dar un vaso de agua?\n3) ¿Me puede dar un copo de agua?",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Esqueci a senha.\n1) Olvidé la contraseña.\n2) Olvidé la seña.\n3) Me acordé de la contraseña.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Los anteojos son de mi abuelo.\n1) Os antolhos são de meu abuelo.\n2) Os óculos são da minha avó.\n3) Os óculos são do meu avô.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Voy a cenar con mi primo.\n1) Vou encenar com meu primo.\n2) Vou a jantar com meu primo.\n3) Vou jantar com meu primo.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Me duelen los pies.\n1) Me duelem os pés.\n2) Estou com dor nos pés.\n3) Estou com dor nas pernas.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "No hace falta que vengas.\n1) Você não faz falta.\n2) Você precisa vir.\n3) Você não precisa vir.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Vou ligar para você depois do almoço.\n1) Te voy a ligar después del almuerzo.\n2) Te voy a llamar después del almuerzo.\n3) Te llamé después del almuerzo.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Compramos una torta para el cumpleaños de Sofía.\n1) Compramos um bolo para o casamento da Sofia.\n2) Compramos um bolo para o aniversário da Sofia.\n3) Compramos um bolo para o cumpleanos da Sofia.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Se me cayó el vaso.\n1) Eu caí com o copo.\n2) Deixei o copo cair.\n3) Se me cayou o copo.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Ela ainda não chegou.\n1) Ella ya llegó.\n2) Ella ainda no llegó.\n3) Ella todavía no llegó.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Tengo que comprar pilas.\n1) Tinha que comprar pilhas.\n2) Tenho que comprar pias.\n3) Tenho que comprar pilhas.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Busco un regalo para mi madre.\n1) Procuro um presente para minha mãe.\n2) Ganhei um presente da minha mãe.\n3) Busco um regalo para minha mãe.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Choveu ontem à noite.\n1) Ontem a la noche llovió.\n2) Anoche llovió.\n3) Anoche lloró.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Sinto saudade da minha avó.\n1) Mi abuela me extraña.\n2) Siento saudade de mi abuela.\n3) Extraño a mi abuela.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "¿Cómo te llamás?\n1) Como você se chama?\n2) Como você te chamas?\n3) Quem você chamou?",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "No me acuerdo de su nombre.\n1) Não me lembro do nome dele.\n2) Não me acordo do nome dele.\n3) Não me lembro do sobrenome dele.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Obrigado pela ajuda.\n1) Gracias por la ayuda.\n2) Gracias por la visita.\n3) Obrigado por la ayuda.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Tomara que dê certo.\n1) Tomara que salga cierto.\n2) Ojalá salga bien.\n3) Por suerte salió bien.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Estou com fome.\n1) Tengo hambre.\n2) Estoy con fome.\n3) Tengo hombre.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Minha irmã tem quinze anos.\n1) Mi hermana tiene cinco años.\n2) Mi hermana tiene quince años.\n3) Mi hermana es quince años.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Nós moramos perto do rio.\n1) Vivimos lejos del río.\n2) Moramos perto del río.\n3) Vivimos cerca del río.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Ela é mais alta do que eu.\n1) Ella es más alta do que yo.\n2) Yo soy más alta que ella.\n3) Ella es más alta que yo.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "El mozo trajo la cuenta.\n1) O garçom trazeu a conta.\n2) O garçom levou o troco.\n3) O garçom trouxe a conta.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Não tem ninguém em casa.\n1) No había nadie en casa.\n2) No hay nadie en casa.\n3) No tiene nadie en casa.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Acabei de chegar.\n1) Acabo de llegar.\n2) Acabo de salir.\n3) Acabé de chegar.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "¿Me mostrás ese collar?\n1) Posso te mostrar esse colar?\n2) Você me muestra esse colar?\n3) Você me mostra esse colar?",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Comprei uma calça preta.\n1) Compré una calça negra.\n2) Compré un pantalón blanco.\n3) Compré un pantalón negro.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  },
+  {
+   "frase": "Estou com dor de cabeça.\n1) Me duele la cabeza.\n2) Me duelen la cabeza.\n3) Tengo dor de cabeza.",
+   "gabarito": {
+    "traducao_certa": "1"
+   }
+  },
+  {
+   "frase": "Me gustan los perros.\n1) Eu gosto de peras.\n2) Eu gosto de cachorros.\n3) Me gostam os cachorros.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Meus óculos quebraram.\n1) Se me perdieron los lentes.\n2) Se me rompieron los lentes.\n3) Mis óculos se rompieron.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "Me quedé en casa todo el domingo.\n1) Fico em casa todos os domingos.\n2) Fiquei em casa o domingo inteiro.\n3) Me quedei em casa o domingo inteiro.",
+   "gabarito": {
+    "traducao_certa": "2"
+   }
+  },
+  {
+   "frase": "El bebé ya se durmió.\n1) O bebê já se durmiu.\n2) O bebê já acordou.\n3) O bebê já dormiu.",
+   "gabarito": {
+    "traducao_certa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 77
+}

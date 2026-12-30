@@ -1,0 +1,396 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "os tipos: número, texto, verdadeiro ou falso, lista",
+ "livro": "OS TIPOS DE VALOR\nTodo valor num programa tem um tipo. O tipo diz o que se pode fazer com ele.\n- INTEIRO: número sem ponto. 15, 0, 1200.\n- DECIMAL: número com ponto. 2.75, 10.0. No código se usa ponto, não vírgula.\n- TEXTO: tudo o que está entre aspas. \"lente\", \"Ana Paula\", \"45\".\n- VERDADEIRO OU FALSO: só existem dois, sem aspas: True e False. Serve para responder sim ou não.\n- LISTA: vários valores entre colchetes, separados por vírgula. [4, 8], [\"sol\"], [1].\nCOMO NÃO ERRAR\n- As ASPAS mandam. \"45\" é texto, mesmo parecendo número. \"False\" com aspas é texto também.\n- Os COLCHETES mandam: [6] é uma lista com um só valor, não um número.\n- 10.0 é decimal, por causa do ponto, mesmo sendo dez certinho.\nA ORDEM DE PENSAR\n1. Começa com colchete? Lista. 2. Está entre aspas? Texto. 3. É True ou False? Verdadeiro ou falso. 4. Tem ponto? Decimal. 5. Sobrou: inteiro.\nCASOS RESOLVIDOS\nnota = \"9.8\" → tem aspas: texto, e não decimal.\nnota = [\"9.8\", \"7\"] → começa com colchete: lista (de textos).\nnota = 9.0 → sem aspas, com ponto: decimal.",
+ "pedido": "De que tipo é o valor guardado nesta linha?\nEm \"tipo\": escreva UMA destas opções, igual está aqui: inteiro · decimal · texto · verdadeiro ou falso · lista.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "tipo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "tipo": {
+    "type": "string",
+    "enum": [
+     "inteiro",
+     "decimal",
+     "texto",
+     "verdadeiro ou falso",
+     "lista"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "peso = \"7\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "fila = \"12\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "peso = 12.8",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "valor = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "dado = [43, \"hola\"]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "copos = \"hola\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "puntos = 302",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "livros = 377",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "nome = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "edad = False",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "libros = \"rua 9\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "pontos = [10, \"verde claro\", 25]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "dias = 558",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "ciudad = [\"bom dia\", 33]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "cajas = [2]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "fila = 78.9",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "puntos = 42.9",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "caixas = \"7\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "caixas = 787",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "cajas = 416",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "vasos = 407",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "puntos = 66.7",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "valor = [35, \"Marta\"]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "fila = \"bom dia\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "peso = 13.7",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "livros = \"12\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "piezas = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "peso = False",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "dias = 11.5",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "fila = 83.9",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "dias = False",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "pontos = [6, 31, \"12\"]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "fila = False",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "edad = \"caja\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "cajas = [13, \"óculos\", 47]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "livros = 384",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "pontos = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "edad = 420",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "nome = 38.5",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "fila = [12]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "fila = 93.9",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "copos = 467",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "edad = 60.3",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "fila = 65.3",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "idade = \"azul\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "suma = [\"Marta\", \"verde claro\", 10]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "libros = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "ciudad = \"Marta\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "dado = [\"True\", 34, \"7\"]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "edad = 521",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "peso = 289",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "libros = False",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "pontos = [\"rua 9\", 19, \"12\"]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  },
+  {
+   "frase": "fila = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "total = \"3.5\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "peso = 86.7",
+   "gabarito": {
+    "tipo": "decimal"
+   }
+  },
+  {
+   "frase": "dato = 85",
+   "gabarito": {
+    "tipo": "inteiro"
+   }
+  },
+  {
+   "frase": "piezas = \"caja\"",
+   "gabarito": {
+    "tipo": "texto"
+   }
+  },
+  {
+   "frase": "dado = True",
+   "gabarito": {
+    "tipo": "verdadeiro ou falso"
+   }
+  },
+  {
+   "frase": "dato = [6, 33]",
+   "gabarito": {
+    "tipo": "lista"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 431
+}

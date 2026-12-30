@@ -1,0 +1,435 @@
+{
+ "_sobre": "Lido em 24/12 pela ferramenta que abre a página e devolve um resumo dela (não o texto inteiro): Estratégia Concursos, \"Dicas de interpretação textual\", e Apostilas Opção, \"Interpretação de texto para concursos\": extrapolar é passar do que o texto diz; contradizer é concluir o contrário; só vale a conclusão com apoio no texto; \"pode\" não é garantia, e \"todos\", \"só\" e \"sempre\" mudam o alcance. Os textos da prova são inventados.",
+ "aula": "o que o texto diz e o que não diz",
+ "livro": "O QUE O TEXTO DIZ E O QUE NÃO DIZ\nVocê lê um texto curto e uma pergunta. Responda SÓ com o que está no texto, não com o que você imagina nem com o que costuma acontecer. São três respostas.\n- SIM: o texto afirma isso, com as mesmas palavras ou com outras, ou isso sai dele com certeza. \"A Dalva mora sozinha no último andar.\" Ela vive sem companhia em casa? Sim. As palavras mudaram, a ideia é a mesma.\n- NÃO: o texto afirma o CONTRÁRIO, ou o que ele diz torna isso impossível. \"A sopa acabou antes das oito.\" Havia sopa às nove? Não.\n- O TEXTO NÃO DIZ: o texto não traz essa informação. Pode ser verdade ou pode não ser; lendo só ele, ninguém sabe. \"O Rubens comprou flores.\" São para a mãe dele? O texto não diz.\nCOMO NÃO ERRAR\n1. \"Não\" é diferente de \"o texto não diz\". Para responder NÃO, você precisa apontar no texto as palavras que desmentem. Se não há nada para apontar, é O TEXTO NÃO DIZ.\n2. O provável não vale. Quem compra flores pode ter mil motivos. Causa, motivo, parentesco, sentimento e o que veio depois: se o texto não contou, não diz.\n3. A conta simples vale. \"Chegou às três e ficou uma hora\": saiu às quatro, com certeza. Isso é SIM, mesmo sem estar escrito.\n4. Olhe as palavras pequenas. \"Quase todos\", \"menos um\", \"fora ela\" (em espanhol: \"casi todos\", \"menos\", \"salvo\") querem dizer que NÃO são todos. \"Só\" (solo) deixa os outros de fora.\n5. \"Pode\", \"talvez\", \"tal vez\" e \"quizás\" são dúvida. Se perguntam se é CERTO ou se já está decidido, a resposta é não.\n6. Querer, prometer e pensar não é fazer. \"Ia viajar, mas ficou\": viajou? Não.\nA ORDEM DE PENSAR\nLeia a pergunta e procure no texto o pedaço que trata daquilo. Achou, e ele confirma: sim. Achou, e ele desmente: não. Não achou nada: o texto não diz.",
+ "pedido": "Leia o texto e a pergunta. Pelo texto, qual é a resposta? Em \"trecho\", copie do texto as poucas palavras que respondem; se não há nenhuma, escreva \"nada\".\nEm \"trecho\": escreva em poucas palavras o que decide a resposta.\nEm \"diz\": escreva UMA destas opções, igual está aqui: sim · não · o texto não diz.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "trecho",
+   "diz",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "trecho": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "diz": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não",
+     "o texto não diz"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Texto: O menino entrou na sala chorando, com o joelho ralado e o boné na mão.\nPergunta: O menino caiu da bicicleta?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: El pastel alcanzó justo: comieron los doce invitados y no quedó ni una miga.\nPregunta: ¿Se terminó el pastel?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Hugo pagó la mitad de la heladera y va a pagar el resto el mes que viene.\nPregunta: ¿Hugo ya terminó de pagar la heladera?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: El abuelo tiene ochenta años y lee el diario sin lentes.\nPregunta: ¿El abuelo se pone lentes para leer el diario?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Emilia y Teo viajaron en el mismo avión, en asientos separados.\nPregunta: ¿Emilia y Teo son hermanos?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Quase todos os convidados chegaram na hora; só a tia Neide se atrasou.\nPergunta: Todos os convidados foram pontuais?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Marcos encargó dos pares de lentes: unos para leer y otros para el sol.\nPregunta: ¿Marcos encargó lentes de sol?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: El local abre todos los días, menos los domingos.\nPregunta: ¿El local atiende el domingo a la mañana?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: A Pilar le gustan todos los armazones redondos de la vitrina, menos el verde.\nPregunta: ¿Hay un armazón redondo verde en la vitrina?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Aunque le dolía el pie, Nora corrió hasta cruzar la meta.\nPregunta: ¿Nora completó la carrera?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Simón trabaja de lunes a viernes. El sábado y el domingo descansa.\nPregunta: ¿Simón tiene libre el fin de semana?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: O elevador está parado desde segunda, e o técnico só vem amanhã.\nPergunta: O elevador está funcionando hoje?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Un hombre olvidó un paraguas negro en el mostrador esta mañana.\nPregunta: ¿El hombre volvió a buscar el paraguas?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Nenhum dos quatro filhos da dona Lúcia mora na mesma cidade que ela.\nPergunta: Os filhos da dona Lúcia moram todos fora da cidade dela?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Lorena todavía no tuvo ninguna noticia de su pedido.\nPregunta: ¿Ya le avisaron a Lorena que llegó el pedido?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: La película dura tres horas. Elsa se durmió a la media hora y se despertó con los aplausos del final.\nPregunta: ¿Elsa vio toda la película?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: O estojo vermelho custa mais que o preto.\nPergunta: O estojo vermelho é de couro?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: El paquete llegó con la caja mojada y la cinta despegada.\nPregunta: ¿Se arruinó lo que venía adentro?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Tal vez vayamos a la costa en enero; aún no lo decidimos.\nPregunta: ¿Ya está decidido el viaje a la costa?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: A Vera deixou os óculos no balcão da loja hoje de manhã. Agora à tarde voltou lá para buscar.\nPergunta: A Vera esteve na loja duas vezes hoje?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Beatriz eligió unos aros con forma de estrella y pagó en efectivo.\nPregunta: ¿Los aros son para su hija?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Na família da Bia todo mundo usa óculos, fora ela.\nPergunta: A Bia é a única da família que não usa óculos?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: El técnico revisó la computadora y la devolvió igual de lenta que antes.\nPregunta: ¿La computadora quedó más rápida?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Las tres primas cumplen años en mayo: Ana el 2, Eva el 10 y Luz el 25.\nPregunta: ¿El cumpleaños de Eva cae antes que el de Luz?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: A Ana e o Cláudio almoçam juntos toda quarta-feira no mesmo restaurante.\nPergunta: A Ana e o Cláudio são casados?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: La nena señaló el collar más brillante de la vitrina y sonrió.\nPregunta: ¿El collar brillante es de oro?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A loja nova da esquina tem vitrine azul, música e dois vendedores.\nPergunta: A loja da esquina vende roupa?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A Sandra ligou três vezes para a oficina e ninguém atendeu.\nPergunta: A Sandra falou com alguém da oficina nessas ligações?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Irene es la única mujer de los tres hermanos.\nPregunta: ¿Irene tiene una hermana?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Rodrigo cambió de trabajo en marzo. Ahora va en bicicleta.\nPregunta: ¿Rodrigo gana más en el trabajo nuevo?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: O hotel aceita cachorro, desde que seja pequeno. Gato, não.\nPergunta: Um cachorro pequeno pode ficar no hotel?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Apesar da chuva, a festa no quintal aconteceu. Foi até de madrugada.\nPergunta: Choveu no dia da festa?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: O Otávio estudou a noite toda e foi fazer a prova com sono.\nPergunta: O Otávio tirou nota boa na prova?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Minha vizinha viajou ontem e deixou a chave comigo para eu regar as plantas.\nPergunta: A vizinha volta na semana que vem?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: O Igor achou o filme comprido e chato. Saiu antes do fim e foi comer um pastel.\nPergunta: O Igor viu o filme inteiro?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: La farmacia ya cerró por hoy; vuelve a abrir mañana a las ocho.\nPregunta: ¿La farmacia abre mañana?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: A encomenda pode chegar amanhã, mas o correio não garante.\nPergunta: É certo que a encomenda chega amanhã?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: A Paula pediu para trocar a cor da armação que tinha encomendado.\nPergunta: A Paula quer a armação vermelha?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A dona Marli veio buscar os óculos do marido. Conferiu a caixa e agradeceu.\nPergunta: O marido da dona Marli está doente?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A Helena olhou a vitrine inteira, experimentou dois relógios e foi embora sem comprar nada.\nPergunta: A Helena levou algum relógio?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: O Nando disse que pagaria a conta, mas esqueceu a carteira. Quem pagou foi a prima.\nPergunta: O Nando pagou a conta?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: Comprei o presente na terça, um dia antes do aniversário do meu avô.\nPergunta: O aniversário do avô foi numa quarta?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Don Ernesto perdió los lentes en el río y desde entonces usa los viejos.\nPregunta: ¿Don Ernesto está usando sus lentes viejos?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: O Renato é mais velho que o Fábio, e o Fábio é mais velho que a Duda.\nPergunta: O Renato é mais velho que a Duda?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Los Benítez pintaron la casa de amarillo y cambiaron el portón.\nPregunta: ¿Antes la casa era blanca?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Texto: Cuando llueve, el gato siempre duerme adentro. Anoche llovió.\nPregunta: ¿El gato durmió adentro anoche?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Una chica de campera roja preguntó por unos lentes para manejar de noche.\nPregunta: ¿La chica compró los lentes?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Silvia mandó por mensaje una foto de su receta y pidió precio.\nPregunta: ¿Silvia usa lentes desde niña?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: O Caio toma três cafés por dia, todos sem açúcar.\nPergunta: O Caio põe açúcar no café da manhã?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: A moça procurou o estojo na bolsa e no carro, e nada. Foi dar com ele na gaveta da cozinha.\nPergunta: Ela achou o estojo?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: A reunião começou às nove em ponto e terminou às onze. Teve café e pão de queijo.\nPergunta: A reunião durou duas horas?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: O voo do Murilo saiu com duas horas de atraso. Ele leu um livro na espera.\nPergunta: O voo atrasou por causa do mau tempo?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Um senhor de chapéu esperou meia hora sentado perto da porta, sem reclamar.\nPergunta: O senhor de chapéu é aposentado?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A piscina do clube fecha às segundas para limpeza e abre nos outros dias.\nPergunta: A piscina abre todos os dias da semana?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: As duas irmãs têm o mesmo sorriso, mas só a mais nova usa óculos.\nPergunta: A irmã mais velha usa óculos?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: El restaurante estaba lleno y esperamos veinte minutos en la puerta.\nPregunta: ¿La comida estaba rica?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: Solo los socios pueden usar la cancha, y Damián no es socio.\nPregunta: ¿Damián puede usar la cancha?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: O Leandro comprou um relógio dourado para a esposa e pediu um laço azul.\nPergunta: O relógio é presente de aniversário?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: O rapaz levou a armação preta porque a marrom tinha acabado.\nPergunta: A armação marrom estava em falta?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Mi compañero llegó tarde otra vez y se sentó sin decir nada.\nPregunta: ¿Llegó tarde por el tránsito?",
+   "gabarito": {
+    "diz": "o texto não diz"
+   }
+  },
+  {
+   "frase": "Texto: A costureira prometeu o vestido para sexta e entregou já na quinta.\nPergunta: O vestido foi entregue antes do combinado?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Meu pai nunca dirigiu. Foi a vida toda de ônibus ou a pé.\nPergunta: Esse pai dirigia quando era jovem?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: El tren salió a las siete en punto y Julia llegó a la estación a las siete y diez.\nPregunta: ¿Julia llegó después de la salida del tren?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: La señora se compró el anillo con sus ahorros, sin pedirle nada a nadie.\nPregunta: ¿La señora pagó el anillo con dinero propio?",
+   "gabarito": {
+    "diz": "sim"
+   }
+  },
+  {
+   "frase": "Texto: Gustavo quería la cadena de plata, pero al final se llevó la de acero.\nPregunta: ¿Gustavo se llevó la cadena de plata?",
+   "gabarito": {
+    "diz": "não"
+   }
+  },
+  {
+   "frase": "Texto: De los diez vasos que mandaron, uno llegó roto.\nPregunta: ¿Los diez vasos llegaron enteros?",
+   "gabarito": {
+    "diz": "não"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 66
+}

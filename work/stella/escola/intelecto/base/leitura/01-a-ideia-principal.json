@@ -1,0 +1,395 @@
+{
+ "_materia": "Interpretação de texto\n15\n",
+ "_sobre": "Lido em 24/12 pela ferramenta que abre a página e devolve um resumo dela (não o texto inteiro): concepto.de, \"Ideas principales y secundarias de un texto\" (a principal é a que sustenta o texto; a secundária explica, dá exemplo e pode sair; pode vir em qualquer lugar ou nem estar escrita); Estratégia Concursos e Apostilas Opção, sobre os erros de leitura (dizer mais que o texto, ficar com um pedaço só, dizer o contrário). Os textos da prova são inventados.",
+ "aula": "a ideia principal",
+ "livro": "A IDEIA PRINCIPAL\nA ideia principal é o que o texto INTEIRO quer dizer, resumido numa frase. Todas as frases do texto trabalham para ela.\nO DETALHE é uma parte: um exemplo, uma causa, um número, uma cena. Ele está no texto e é verdade, mas o texto continua de pé sem ele.\nUM EXEMPLO\n\"A Marina plantou tomates na varanda. No começo, as folhas murcharam. Ela mudou o vaso para o sol e aprendeu a regar de manhã. Em dois meses, colheu a primeira salada.\"\n- IDEIA PRINCIPAL: \"a Marina aprendeu a cuidar dos tomates e deu certo\". Cabe tudo: o problema, o que ela fez e o fim.\n- SÓ UM DETALHE: \"as folhas murcharam\". É verdade, mas conta só um pedaço.\n- O QUE NÃO ESTÁ NO TEXTO: \"a Marina vende tomates\". Ninguém falou de venda.\n- O CONTRÁRIO DO TEXTO: \"os tomates morreram\". O texto diz que ela colheu.\nCOMO NÃO ERRAR\n1. O detalhe é a armadilha mais comum, porque é verdadeiro. Não basta ser verdade: tem de cobrir o texto todo.\n2. A ideia principal nem sempre está na primeira frase. Pode estar no fim, ou nem estar escrita. \"Perdeu a chave, rasgou a calça, pisou na lama\": ninguém escreveu, mas a ideia é \"deu tudo errado\".\n3. Cuidado com o resumo que exagera: \"sempre\", \"nunca\", \"todos\", \"só\". Se o texto não disse, não vale.\n4. Olhe a virada. Depois de \"mas\", \"mesmo assim\", \"no fim\", \"hoje\" (em espanhol: \"pero\", \"sin embargo\", \"igual\", \"al final\") costuma vir o mais importante.\n5. Não escolha pelo tamanho. A frase mais comprida não é a mais certa.\nA ORDEM DE PENSAR\nPrimeiro, leia até o fim. Depois pergunte: de quem ou de que fala o texto, e o que ele conta disso? Corte a frase que não está no texto ou diz o contrário. Entre as que sobram, corte a que fala só de um pedaço. Fica a que abraça tudo.",
+ "pedido": "Leia o texto. Qual das três frases diz a ideia principal dele?\nEm \"ideia\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "ideia",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "ideia": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "En otoño, muchos árboles sueltan las hojas por una razón. Con menos luz y más frío, les cuesta mantenerlas. Al soltarlas, ahorran agua y energía para el invierno.\n1) en otoño hay menos luz y hace más frío que en verano\n2) soltar las hojas ayuda a muchos árboles a pasar el invierno\n3) los árboles que se quedan sin hojas ya están muertos",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "En la plaza hay un señor que juega al ajedrez con quien quiera. No cobra, no presume y explica cada jugada. Varios chicos del barrio ya compiten en torneos gracias a él.\n1) un vecino enseña ajedrez gratis y con buen resultado\n2) el señor de la plaza ganó todos los torneos de la ciudad\n3) el señor explica cada jugada",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "O pão da padaria da esquina sai às seis. Às seis e meia já há fila, e às oito não sobra nenhum. Tem vizinho que põe o despertador só por causa dele.\n1) a padaria vai abrir outra loja maior\n2) às oito da manhã já não sobra pão\n3) o pão da esquina é muito disputado",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Minha avó guarda botões em potes de vidro. Separa por cor, por tamanho e por número de furos. Quando uma camisa perde um botão, a família toda corre para a casa dela. Em quarenta anos, ela nunca precisou comprar um.\n1) a avó vende botões para a vizinhança\n2) a avó separa os botões por número de furos\n3) os botões que a avó guarda servem à família toda",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "A Nina esquecia tudo: chave, carteira, aniversário da irmã. Começou a anotar num caderninho que leva no bolso. Faz três meses que não perde um compromisso.\n1) a Nina perdeu o caderninho que levava no bolso\n2) anotar tudo acabou com os esquecimentos da Nina\n3) a Nina esquecia o aniversário da irmã",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "La sal parece poca cosa. Sin embargo, da sabor, conserva los alimentos y hace siglos llegó a ser muy valiosa. Hubo pueblos que crecieron gracias a sus minas de sal.\n1) la sal es hoy uno de los productos más caros\n2) la sal, tan común, ha tenido una gran importancia\n3) la sal sirve para conservar los alimentos",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "La abuela Inés no usa recetas. Prueba, huele, agrega una pizca de algo y vuelve a probar. Si le preguntan cantidades, se ríe. Y nunca le sale mal.\n1) la abuela Inés cocina bien guiada por la experiencia\n2) la abuela Inés se ríe cuando le preguntan las cantidades\n3) la abuela Inés escribió un libro con todas sus recetas",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Carmen le puso nombre a cada gallina. Las conoce por el paso y por el canto. A la hora de comer las llama una por una, y vienen.\n1) Carmen quiere vender sus gallinas en el mercado\n2) Carmen conoce y trata a cada gallina como única\n3) Carmen llama a las gallinas a la hora de comer",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "El jardín de Raúl no tiene una sola flor comprada. Cambia semillas con los vecinos, recoge gajos de la calle y planta lo que otros tiran. En primavera, la gente se para a sacar fotos.\n1) Raúl hizo un jardín hermoso sin comprar plantas\n2) la gente se para a sacarle fotos al jardín de Raúl\n3) Raúl vende flores y semillas a los vecinos",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Pintar a sala parecia fácil. A tinta pingou no sofá, o rolo soltou pelos e a cor ficou manchada. No fim, chamei um pintor, que refez tudo em um dia.\n1) o pintor deixou a sala toda manchada\n2) o rolo soltou pelos e a tinta pingou no sofá\n3) pintar a sala sem ajuda não deu certo",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Viajar con poco equipaje tiene ventajas. No se espera la maleta, no se paga de más y se camina cómodo. Con tres mudas de ropa alcanza para una semana.\n1) conviene viajar con pocas cosas\n2) la gente viaja cada vez menos\n3) tres mudas de ropa alcanzan para una semana",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Elena heredó un piano que nadie tocaba. Lo hizo afinar, buscó un profesor y practica media hora cada noche. Los vecinos, que al principio se quejaban, ahora le piden canciones.\n1) Elena vendió el piano que había heredado\n2) los vecinos al principio se quejaban del piano\n3) Elena le devolvió la vida a un piano olvidado",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Joaquín habla poco. En las reuniones escucha, toma nota y espera. Cuando por fin abre la boca, todos se callan, porque casi siempre tiene razón.\n1) Joaquín habla poco, pero lo respetan\n2) Joaquín toma nota en las reuniones\n3) a Joaquín nadie le hace caso cuando habla",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Um bom sapato de caminhada não precisa ser bonito. Precisa firmar o calcanhar, deixar os dedos livres e não escorregar. A aparência, nesse caso, vem depois.\n1) o sapato de caminhada deve deixar os dedos livres\n2) no sapato de caminhada, a função vem antes da beleza\n3) todo sapato bonito machuca o pé de quem caminha",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "El puente nuevo acortó el viaje de una hora a quince minutos. Los comercios reciben más gente, los estudiantes duermen un rato más y la ambulancia llega antes.\n1) el puente nuevo le mejoró la vida a la gente\n2) los comercios perdieron clientes por culpa del puente\n3) los estudiantes duermen un rato más gracias al puente",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "O Davi queria um cachorro; a mãe não queria bagunça. Passaram semanas discutindo. Acabaram adotando uma cadela idosa, tranquila, que dorme quase o dia todo.\n1) a mãe não deixou o Davi ter um cachorro em casa\n2) o Davi e a mãe acharam uma saída boa para os dois\n3) a cadela que eles adotaram dorme quase o dia todo",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "El camión de la mudanza llegó tarde. El sofá no pasaba por la puerta, se rompieron dos platos y el gato se escondió en una caja. A medianoche, cansados, cenaron pizza en el piso.\n1) la mudanza fue larga y complicada\n2) el gato se escondió en una caja\n3) la familia se arrepintió y volvió a su casa anterior",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Crianças aprendem muito brincando. Com blocos, descobrem o equilíbrio. Brincando de loja, treinam as contas. No esconde-esconde, aprendem a esperar a vez.\n1) quem brinca muito vai mal na escola\n2) brincar de loja treina as contas\n3) a brincadeira também ensina",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "El teatro del pueblo estuvo cerrado veinte años. Los vecinos juntaron dinero, repararon el techo y cosieron el telón. El sábado volvió a llenarse.\n1) los vecinos cosieron el telón\n2) los vecinos lograron reabrir el teatro\n3) el teatro del pueblo se vendió para hacer un mercado",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "El perro de Tomás le tenía miedo al ascensor. Primero Tomás lo dejó oler la puerta; después entraron un segundo y salieron. Con paciencia y galletitas, hoy el perro sube tranquilo.\n1) el perro olió la puerta del ascensor antes de entrar\n2) Tomás y su perro ahora suben siempre por la escalera\n3) con paciencia, el perro perdió el miedo al ascensor",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "O ônibus atrasou, choveu no caminho e o Beto esqueceu o guarda-chuva. No trabalho, o elevador estava quebrado e ele subiu nove andares. Para completar, derramou café na camisa.\n1) o Beto teve um dia cheio de contratempos\n2) o Beto subiu nove andares porque o elevador estava quebrado\n3) o Beto decidiu procurar outro emprego",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "El mercado cierra a las dos, pero lo más barato aparece a la una y media. A esa hora los vendedores prefieren rebajar la fruta antes que cargarla de vuelta.\n1) la fruta que se vende en el mercado está siempre pasada\n2) cerca del cierre, la fruta del mercado baja de precio\n3) el mercado cierra a las dos de la tarde",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Os dois irmãos abriram um restaurante. Um cozinha bem e não sabe somar. O outro é ótimo com números e queima até ovo. Cada um faz a sua parte, e a casa vive cheia.\n1) um dos irmãos é ótimo com números, mas queima até ovo\n2) os irmãos vivem brigando por causa das contas\n3) o restaurante dá certo porque um irmão completa o outro",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "El museo abre de noche una vez al mes. Hay música baja, poca gente y se puede mirar cada cuadro sin apuro. Los que fueron dicen que parece otro museo.\n1) en la visita de noche ponen música baja\n2) el museo dejó de abrir de día porque iba poca gente a ver los cuadros\n3) de noche, la visita al museo es una experiencia distinta",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "As abelhas visitam as flores em busca de alimento. Nesse vai e vem, levam o pólen de uma planta para outra. Sem esse transporte, muitas frutas e verduras não nasceriam.\n1) as abelhas visitam as flores em busca de alimento\n2) as abelhas estragam as frutas e as verduras\n3) as abelhas têm papel importante na vida das plantas",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "A praça tem bancos novos, lâmpadas novas e um parquinho. Mesmo assim, continua vazia à noite. Os moradores dizem que falta segurança, e não enfeite.\n1) os moradores querem que a praça seja fechada\n2) a praça ganhou bancos, lâmpadas e um parquinho\n3) a reforma não bastou para encher a praça à noite",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "A sopa da dona Cida leva abóbora, gengibre e um segredo. Ela conta os dois primeiros para quem perguntar. O terceiro, nem para os filhos.\n1) dona Cida não revela a receita inteira da sopa\n2) os filhos da dona Cida não gostam da sopa dela\n3) a sopa da dona Cida leva abóbora e gengibre",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "A cliente experimentou seis armações. A redonda escorregava, a quadrada pesava, a azul não combinava com nada. A sétima, de metal fino, ela nem quis tirar do rosto.\n1) a cliente foi embora sem gostar de nenhuma armação\n2) depois de várias tentativas, a cliente achou a sua armação\n3) a armação quadrada pesava no rosto da cliente",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Antes de pintar una pared hay que limpiarla, tapar los agujeros y lijar. Ese trabajo aburrido es el que decide el resultado. La mejor pintura se cae de una pared sucia.\n1) al pintar, lo que decide el resultado es preparar la pared\n2) con una pintura cara no hace falta limpiar la pared\n3) antes de pintar hay que tapar los agujeros de la pared",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "El examen parecía larguísimo. Sofía leyó todo primero, empezó por lo que sabía y dejó lo difícil para el final. Entregó antes que nadie y aprobó.\n1) Sofía dejó las preguntas difíciles para el final\n2) Sofía entregó el examen sin terminar\n3) a Sofía le fue bien en el examen porque se organizó",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Comprar pela internet é cômodo, mas pede cuidado. Leia os comentários de outros compradores, confira o endereço do site e desconfie de oferta boa demais. Guarde sempre o comprovante.\n1) é preciso ter cuidado ao comprar pela internet\n2) é bom guardar o comprovante da compra\n3) comprar pela internet é sempre um golpe",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Para falar em público, respire fundo antes de começar. Olhe para uma pessoa de cada vez. Se perder o fio, faça uma pausa: ninguém repara tanto quanto você imagina.\n1) há jeitos simples de falar em público com mais calma\n2) ao falar em público, olhe para uma pessoa de cada vez\n3) quem é tímido não deve falar em público",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "En el barrio abrieron un taller de bicicletas. Además de arreglarlas, enseñan a cada dueño a cambiar una rueda. Muchos vecinos ya hacen solos los arreglos chicos.\n1) el taller arregla bicicletas y enseña a repararlas\n2) en el taller se aprende a cambiar una rueda\n3) los vecinos dejaron de andar en bicicleta",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Un reloj barato puede durar mucho, y uno caro puede fallar al mes. Lo que hace la diferencia es el cuidado: no mojarlo, no golpearlo, cambiarle la pila a tiempo.\n1) hay que cambiarle la pila al reloj a tiempo\n2) los relojes caros son siempre los que más duran\n3) el cuidado importa más que el precio del reloj",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Mi vecina pinta paredes, cambia enchufes, arregla canillas. Aprendió mirando a su padre. Cuando algo se rompe en el edificio, nadie llama a un técnico: le tocan el timbre a ella.\n1) la vecina aprendió a arreglar cosas mirando a su padre\n2) los vecinos se quejan de que la vecina cobra mucho\n3) la vecina arregla de todo y el edificio cuenta con ella",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Bruno ahorró un año para su guitarra. Dejó las gaseosas, vendió unos juegos viejos y cortó el pasto de medio barrio. Cuando por fin la tuvo en las manos, lloró.\n1) Bruno vendió unos juegos viejos para juntar dinero\n2) Bruno consiguió su guitarra con mucho esfuerzo\n3) a Bruno le regalaron la guitarra que tanto quería",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Meu tio conserta relógios. Usa uma lupa presa no olho e pinças finíssimas. Às vezes passa a tarde inteira atrás de uma peça do tamanho de um grão de areia. Ele diz que relógio não se conserta com pressa.\n1) hoje quase ninguém mais manda consertar relógio\n2) consertar relógios pede precisão e paciência\n3) o tio trabalha com uma lupa presa no olho",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Quisimos hacer un asado en la terraza. Se acabó el carbón, empezó a soplar viento y la carne quedó cruda. Igual nos reímos toda la noche con pan y ensalada.\n1) la reunión se suspendió a causa del viento\n2) el asado salió mal, pero la noche fue divertida\n3) en la terraza se acabó el carbón y sopló mucho viento",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Choveu forte por dez minutos. A rua da feira alagou, as barracas foram desmontadas às pressas e as verduras boiaram. Quando o sol voltou, já não havia o que vender.\n1) as barracas foram desmontadas às pressas\n2) uma chuva rápida acabou com a feira do dia\n3) a feira foi cancelada por falta de vendedores",
+   "gabarito": {
+    "ideia": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Reciclar en casa es sencillo. Basta con dos bolsas: una para lo húmedo y otra para lo seco. Se enjuagan los envases y se aplastan las cajas. En una semana ya es costumbre.\n1) hay que enjuagar los envases y aplastar las cajas\n2) reciclar en casa lleva demasiado tiempo\n3) separar la basura en casa es fácil",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Quando o vento entrava pela porta, os papéis voavam do balcão. A Lia já tinha usado pedra, livro e até um sapato para segurar. Ontem trouxe um peso de vidro, e nenhum papel saiu do lugar.\n1) a Lia resolveu o problema dos papéis que voavam\n2) a Lia passou a deixar a porta fechada\n3) a Lia usou até um sapato para segurar os papéis",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "O rio que corta a cidade já foi limpo. Famílias pescavam ali e as crianças tomavam banho. Depois vieram o lixo e o esgoto. Hoje só se passa por perto de nariz tapado.\n1) as crianças da cidade tomavam banho no rio\n2) o rio, que era limpo, ficou poluído\n3) a cidade já começou a limpar o rio",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "O celular virou máquina de foto, agenda, mapa e lanterna. Com ele se paga conta e se marca consulta. Aparelhos que antes enchiam uma gaveta cabem agora no bolso.\n1) o celular é o aparelho mais caro da casa\n2) o celular juntou muitas funções num aparelho só\n3) dá para marcar consulta e pagar conta pelo celular",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "El café se enfría, el teléfono suena, alguien entra a preguntar la hora. Para escribir su informe, Rita termina yendo a la biblioteca. Ahí, en una hora, hace lo que en la oficina le lleva un día.\n1) Rita quiere dejar la oficina y trabajar de bibliotecaria\n2) Rita rinde más lejos de las interrupciones\n3) el teléfono de la oficina suena mientras Rita escribe",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Laura dejó de discutir por mensajes. Dice que sin la voz todo suena peor y que una palabra mal leída arruina la tarde. Ahora, si algo le molesta, llama.\n1) Laura ya no quiere usar el teléfono\n2) Laura dice que una palabra mal leída arruina la tarde\n3) ante un problema, Laura prefiere hablar a escribir",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "O bairro ganhou uma feira aos sábados. Tem barraca de fruta, de queijo e de roupa usada. As crianças brincam na praça enquanto os pais compram. Muita gente que nem se conhecia agora conversa toda semana.\n1) a feira nova movimentou e aproximou o bairro\n2) a feira tem barraca de queijo e de roupa usada\n3) o bairro inteiro deixou de ir ao supermercado",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "O seu Olavo abre a barbearia às sete há trinta anos. Já cortou o cabelo de avôs, de pais e de netos da mesma família. Sabe o nome de todos e pergunta pela saúde de cada um.\n1) seu Olavo tem um laço antigo com os clientes\n2) seu Olavo vai se aposentar depois de trinta anos\n3) seu Olavo abre a barbearia às sete da manhã",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "Mi hermana probó correr, nadar y hacer yoga. De todo se cansaba a la semana. Con el baile lleva dos años y no falta nunca.\n1) mi hermana es profesora de baile desde hace dos años\n2) mi hermana probó nadar y se cansó a la semana\n3) mi hermana encontró en el baile lo que le gusta",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Dormir pouco atrapalha o dia seguinte. A pessoa esquece coisas, fica irritada e erra tarefas simples. Até dirigir fica mais perigoso.\n1) quem dorme pouco fica irritado\n2) a falta de sono prejudica o dia\n3) todo acidente de carro acontece por falta de sono",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "O cacto precisa de pouca água. No inverno, uma vez por mês basta. Quem rega todo dia apodrece a raiz sem perceber. Com sol e paciência, ele dura anos.\n1) no inverno, basta regar o cacto uma vez por mês\n2) o cacto vive sem água nenhuma\n3) para o cacto viver bem, é preciso regar pouco",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "O time perdeu os três primeiros jogos. O técnico mudou o treino, trocou o goleiro e conversou com cada jogador. Nas cinco partidas seguintes, só vitórias.\n1) o técnico trocou o goleiro depois de três derrotas\n2) as mudanças do técnico viraram o rumo do time\n3) o time ganhou todos os jogos desde o começo",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "O prédio onde moro não tem porteiro. Cada morador recebe as encomendas do outro, rega as plantas de quem viaja e avisa quando há vazamento. Na prática, todos cuidam de todos.\n1) no prédio, os vizinhos se ajudam\n2) os moradores querem contratar um porteiro\n3) os moradores regam as plantas de quem viaja",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "A biblioteca da escola mudou de lugar. Antes ficava no porão, escura e úmida, e quase ninguém entrava. Agora está ao lado do pátio, com janelas grandes. Os empréstimos dobraram em dois meses.\n1) a biblioteca antiga ficava num porão escuro e úmido\n2) a escola comprou o dobro de livros para os alunos\n3) a mudança de lugar fez bem à biblioteca",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "O inverno chegou cedo este ano. As lojas do centro já trocaram as vitrines, a fila do chocolate quente dobra a esquina e os casacos saíram do armário com cheiro de guardado.\n1) os casacos saíram do armário com cheiro de guardado\n2) este foi o inverno mais frio que a cidade já teve\n3) o frio adiantado mudou a rotina da cidade",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Un buen lugar para estudiar tiene luz, silencio y una mesa despejada. El celular, mejor en otra habitación. No hace falta un escritorio caro.\n1) sin un escritorio caro no se puede estudiar\n2) conviene dejar el celular en otra habitación\n3) para estudiar bien alcanza con un lugar sencillo y sin distracciones",
+   "gabarito": {
+    "ideia": "3"
+   }
+  },
+  {
+   "frase": "Llegué a la ciudad sin conocer a nadie. La panadera me guardaba el pan, el chofer del colectivo me avisaba la parada. A los tres meses ya me invitaban a los cumpleaños.\n1) extraño mucho mi ciudad anterior y quiero volver\n2) la gente de la ciudad me recibió bien\n3) el chofer del colectivo me avisaba dónde bajar",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "Ler antes de dormir virou costume aqui em casa. O mais novo escolhe a história, a do meio faz as vozes e eu viro as páginas. A televisão quase não liga mais depois do jantar.\n1) a leitura da noite virou um momento da família\n2) a televisão da casa quebrou e ninguém consertou\n3) a filha do meio faz as vozes das personagens",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "El mate pasa de mano en mano en la oficina. Nadie habla del trabajo en ese rato. Se cuentan cosas de los hijos, del fútbol, de la lluvia. Después todos vuelven a la silla con otra cara.\n1) el jefe prohibió hablar de trabajo en la oficina\n2) la ronda de mate es un descanso que une a los compañeros\n3) en la ronda de mate se habla de fútbol y de la lluvia",
+   "gabarito": {
+    "ideia": "2"
+   }
+  },
+  {
+   "frase": "La escuela cambió el timbre por música. Los chicos salen al recreo bailando y vuelven sin correr. Hasta los maestros dicen que las mañanas son más tranquilas.\n1) la música en lugar del timbre mejoró el clima de la escuela\n2) los chicos salen al recreo bailando\n3) la escuela empezó a dar clases de guitarra y de piano a los chicos",
+   "gabarito": {
+    "ideia": "1"
+   }
+  },
+  {
+   "frase": "A Rosa aprendeu a nadar aos sessenta e dois anos. No começo tinha medo até de molhar o rosto. Hoje atravessa a piscina e convida as amigas para a aula.\n1) a Rosa venceu o medo e aprendeu a nadar já madura\n2) a Rosa dá aula de natação para pessoas idosas\n3) a Rosa convida as amigas para a aula de natação",
+   "gabarito": {
+    "ideia": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 65
+}

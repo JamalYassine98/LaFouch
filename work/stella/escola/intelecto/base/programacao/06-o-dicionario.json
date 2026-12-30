@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "o dicionário: a chave e o valor",
+ "livro": "O DICIONÁRIO\nUm dicionário guarda pares: a CHAVE (a etiqueta) e o VALOR (o que está na gaveta com essa etiqueta).\n\"gavetas = {\"parafuso\": 14, \"prego\": 30}\"\n- gavetas[\"prego\"] abre a gaveta com a etiqueta prego: 30.\n- gavetas[\"prego\"] = 5 troca o que há nessa gaveta. O 30 sai, o 5 entra.\n- gavetas[\"cola\"] = 2 cria uma gaveta nova, porque essa etiqueta ainda não existia.\n- gavetas[\"prego\"] = gavetas[\"prego\"] + 1 pega o valor, soma 1 e guarda de volta.\n- len(gavetas) conta as gavetas (as chaves), não a soma dos valores.\nCOMO NÃO ERRAR\n- Procura-se pela CHAVE, nunca pela posição.\n- Não há duas gavetas com a mesma etiqueta: repetir a chave troca o valor e o len não muda.\n- Etiqueta nova: o len aumenta 1.\n- Mexer numa gaveta não muda as outras.\nA ORDEM DE PENSAR\n1. Escreva os pares. 2. A linha seguinte muda alguma chave? Atualize só essa. 3. Leia a chave que está no print.\nCASOS RESOLVIDOS\ngavetas = {\"parafuso\": 14, \"prego\": 30}; gavetas[\"parafuso\"] = 9; print(gavetas[\"prego\"]): mudou só parafuso. Aparece 30.\ngavetas = {\"parafuso\": 14}; gavetas[\"cola\"] = 2; print(len(gavetas)): etiqueta nova, agora são duas. Aparece 2.",
+ "pedido": "O que aparece na tela quando este código roda?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"do_dicionario\": só o número que aparece, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "do_dicionario",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "do_dicionario": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "peso = {\"sol\": 30, \"leitura\": 20}\nprint(peso[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "20"
+   }
+  },
+  {
+   "frase": "edad = {\"Ana\": 8, \"Luis\": 24}\nedad[\"Luis\"] = 10\nprint(edad[\"Ana\"])",
+   "gabarito": {
+    "do_dicionario": "8"
+   }
+  },
+  {
+   "frase": "caixas = {\"café\": 21, \"agua\": 37}\ncaixas[\"café\"] = caixas[\"café\"] + 18\nprint(caixas[\"café\"])",
+   "gabarito": {
+    "do_dicionario": "39"
+   }
+  },
+  {
+   "frase": "piezas = {\"pequeno\": 14, \"grande\": 6}\npiezas[\"pequeno\"] = piezas[\"pequeno\"] + 5\nprint(piezas[\"pequeno\"])",
+   "gabarito": {
+    "do_dicionario": "19"
+   }
+  },
+  {
+   "frase": "dias = {\"azul\": 32, \"verde\": 39}\nprint(dias[\"azul\"] + dias[\"verde\"])",
+   "gabarito": {
+    "do_dicionario": "71"
+   }
+  },
+  {
+   "frase": "piezas = {\"sol\": 36, \"leitura\": 33}\npiezas[\"otro\"] = 16\nprint(len(piezas))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "pecas = {\"sol\": 9, \"leitura\": 12}\npecas[\"leitura\"] = 4\nprint(pecas[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "9"
+   }
+  },
+  {
+   "frase": "total = {\"pequeno\": 35, \"grande\": 37}\nprint(total[\"grande\"])",
+   "gabarito": {
+    "do_dicionario": "37"
+   }
+  },
+  {
+   "frase": "vasos = {\"café\": 28, \"agua\": 18}\nvasos[\"café\"] = 16\nprint(len(vasos))",
+   "gabarito": {
+    "do_dicionario": "2"
+   }
+  },
+  {
+   "frase": "fila = {\"lunes\": 30, \"martes\": 31}\nfila[\"lunes\"] = 10\nprint(fila[\"lunes\"])",
+   "gabarito": {
+    "do_dicionario": "10"
+   }
+  },
+  {
+   "frase": "piezas = {\"azul\": 3, \"verde\": 23}\nprint(piezas[\"verde\"])",
+   "gabarito": {
+    "do_dicionario": "23"
+   }
+  },
+  {
+   "frase": "total = {\"caja\": 15, \"estuche\": 37}\ntotal[\"caja\"] = total[\"caja\"] + 7\nprint(total[\"caja\"])",
+   "gabarito": {
+    "do_dicionario": "22"
+   }
+  },
+  {
+   "frase": "peso = {\"lunes\": 32, \"martes\": 14}\npeso[\"lunes\"] = 8\nprint(peso[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "14"
+   }
+  },
+  {
+   "frase": "peso = {\"lunes\": 35, \"martes\": 32}\npeso[\"martes\"] = peso[\"martes\"] + 6\nprint(peso[\"lunes\"])",
+   "gabarito": {
+    "do_dicionario": "35"
+   }
+  },
+  {
+   "frase": "cajas = {\"Ana\": 33, \"Luis\": 12}\nprint(cajas[\"Ana\"] + cajas[\"Luis\"])",
+   "gabarito": {
+    "do_dicionario": "45"
+   }
+  },
+  {
+   "frase": "libros = {\"lunes\": 33, \"martes\": 31}\nlibros[\"martes\"] = libros[\"martes\"] + 2\nprint(libros[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "33"
+   }
+  },
+  {
+   "frase": "total = {\"azul\": 3, \"verde\": 33}\ntotal[\"extra\"] = 6\nprint(len(total))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "fila = {\"azul\": 29, \"verde\": 33}\nfila[\"verde\"] = fila[\"verde\"] + 17\nprint(fila[\"azul\"])",
+   "gabarito": {
+    "do_dicionario": "29"
+   }
+  },
+  {
+   "frase": "fila = {\"Ana\": 18, \"Luis\": 14}\nprint(fila[\"Luis\"])",
+   "gabarito": {
+    "do_dicionario": "14"
+   }
+  },
+  {
+   "frase": "edad = {\"sol\": 18, \"leitura\": 30}\nedad[\"sol\"] = 15\nprint(edad[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "30"
+   }
+  },
+  {
+   "frase": "livros = {\"café\": 28, \"agua\": 17}\nprint(livros[\"café\"] + livros[\"agua\"])",
+   "gabarito": {
+    "do_dicionario": "45"
+   }
+  },
+  {
+   "frase": "fila = {\"sol\": 39, \"leitura\": 6}\nfila[\"leitura\"] = 4\nprint(fila[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "39"
+   }
+  },
+  {
+   "frase": "livros = {\"caja\": 19, \"estuche\": 21}\nlivros[\"caja\"] = livros[\"caja\"] + 14\nprint(livros[\"caja\"])",
+   "gabarito": {
+    "do_dicionario": "33"
+   }
+  },
+  {
+   "frase": "pontos = {\"azul\": 7, \"verde\": 21}\npontos[\"verde\"] = pontos[\"verde\"] + 13\nprint(pontos[\"azul\"])",
+   "gabarito": {
+    "do_dicionario": "7"
+   }
+  },
+  {
+   "frase": "copos = {\"Ana\": 7, \"Luis\": 30}\ncopos[\"Luis\"] = copos[\"Luis\"] + 18\nprint(copos[\"Luis\"])",
+   "gabarito": {
+    "do_dicionario": "48"
+   }
+  },
+  {
+   "frase": "idade = {\"azul\": 36, \"verde\": 6}\nprint(idade[\"azul\"] + idade[\"verde\"])",
+   "gabarito": {
+    "do_dicionario": "42"
+   }
+  },
+  {
+   "frase": "copos = {\"caja\": 25, \"estuche\": 17}\nprint(copos[\"caja\"] + copos[\"estuche\"])",
+   "gabarito": {
+    "do_dicionario": "42"
+   }
+  },
+  {
+   "frase": "peso = {\"lunes\": 24, \"martes\": 15}\nprint(peso[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "15"
+   }
+  },
+  {
+   "frase": "livros = {\"lunes\": 25, \"martes\": 23}\nlivros[\"martes\"] = livros[\"martes\"] + 3\nprint(livros[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "26"
+   }
+  },
+  {
+   "frase": "edad = {\"azul\": 33, \"verde\": 23}\nedad[\"novo\"] = 14\nprint(len(edad))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "puntos = {\"caja\": 5, \"estuche\": 29}\nprint(puntos[\"caja\"])",
+   "gabarito": {
+    "do_dicionario": "5"
+   }
+  },
+  {
+   "frase": "suma = {\"pequeno\": 8, \"grande\": 2}\nprint(suma[\"pequeno\"] + suma[\"grande\"])",
+   "gabarito": {
+    "do_dicionario": "10"
+   }
+  },
+  {
+   "frase": "dias = {\"lunes\": 31, \"martes\": 11}\nprint(dias[\"lunes\"])",
+   "gabarito": {
+    "do_dicionario": "31"
+   }
+  },
+  {
+   "frase": "puntos = {\"sol\": 25, \"leitura\": 31}\npuntos[\"sol\"] = puntos[\"sol\"] + 4\nprint(puntos[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "29"
+   }
+  },
+  {
+   "frase": "fila = {\"azul\": 34, \"verde\": 36}\nprint(fila[\"azul\"])",
+   "gabarito": {
+    "do_dicionario": "34"
+   }
+  },
+  {
+   "frase": "piezas = {\"sol\": 26, \"leitura\": 19}\nprint(piezas[\"sol\"] + piezas[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "45"
+   }
+  },
+  {
+   "frase": "libros = {\"Ana\": 4, \"Luis\": 13}\nprint(libros[\"Ana\"] + libros[\"Luis\"])",
+   "gabarito": {
+    "do_dicionario": "17"
+   }
+  },
+  {
+   "frase": "puntos = {\"sol\": 23, \"leitura\": 8}\nprint(puntos[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "23"
+   }
+  },
+  {
+   "frase": "edad = {\"Ana\": 32, \"Luis\": 10}\nedad[\"novo\"] = 16\nprint(len(edad))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "puntos = {\"pequeno\": 11, \"grande\": 6}\npuntos[\"grande\"] = 8\nprint(len(puntos))",
+   "gabarito": {
+    "do_dicionario": "2"
+   }
+  },
+  {
+   "frase": "dias = {\"lunes\": 16, \"martes\": 27}\ndias[\"martes\"] = 3\nprint(dias[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "copos = {\"café\": 7, \"agua\": 33}\nprint(copos[\"café\"] + copos[\"agua\"])",
+   "gabarito": {
+    "do_dicionario": "40"
+   }
+  },
+  {
+   "frase": "peso = {\"café\": 34, \"agua\": 30}\npeso[\"agua\"] = peso[\"agua\"] + 8\nprint(peso[\"agua\"])",
+   "gabarito": {
+    "do_dicionario": "38"
+   }
+  },
+  {
+   "frase": "puntos = {\"sol\": 8, \"leitura\": 16}\npuntos[\"novo\"] = 17\nprint(len(puntos))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "pontos = {\"caja\": 27, \"estuche\": 11}\npontos[\"caja\"] = 7\nprint(pontos[\"estuche\"])",
+   "gabarito": {
+    "do_dicionario": "11"
+   }
+  },
+  {
+   "frase": "idade = {\"lunes\": 13, \"martes\": 23}\nprint(idade[\"martes\"])",
+   "gabarito": {
+    "do_dicionario": "23"
+   }
+  },
+  {
+   "frase": "copos = {\"azul\": 24, \"verde\": 37}\nprint(copos[\"verde\"])",
+   "gabarito": {
+    "do_dicionario": "37"
+   }
+  },
+  {
+   "frase": "peso = {\"sol\": 3, \"leitura\": 8}\npeso[\"leitura\"] = peso[\"leitura\"] + 11\nprint(peso[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "livros = {\"sol\": 27, \"leitura\": 40}\nlivros[\"sol\"] = livros[\"sol\"] + 13\nprint(livros[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "40"
+   }
+  },
+  {
+   "frase": "piezas = {\"sol\": 25, \"leitura\": 38}\npiezas[\"sol\"] = 16\nprint(piezas[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "38"
+   }
+  },
+  {
+   "frase": "fila = {\"lunes\": 18, \"martes\": 1}\nfila[\"martes\"] = fila[\"martes\"] + 7\nprint(fila[\"lunes\"])",
+   "gabarito": {
+    "do_dicionario": "18"
+   }
+  },
+  {
+   "frase": "fila = {\"caja\": 33, \"estuche\": 27}\nfila[\"estuche\"] = fila[\"estuche\"] + 9\nprint(fila[\"caja\"])",
+   "gabarito": {
+    "do_dicionario": "33"
+   }
+  },
+  {
+   "frase": "copos = {\"sol\": 40, \"leitura\": 37}\ncopos[\"sol\"] = copos[\"sol\"] + 11\nprint(copos[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "51"
+   }
+  },
+  {
+   "frase": "fila = {\"pequeno\": 28, \"grande\": 40}\nfila[\"grande\"] = fila[\"grande\"] + 18\nprint(fila[\"grande\"])",
+   "gabarito": {
+    "do_dicionario": "58"
+   }
+  },
+  {
+   "frase": "pecas = {\"Ana\": 5, \"Luis\": 17}\nprint(pecas[\"Ana\"] + pecas[\"Luis\"])",
+   "gabarito": {
+    "do_dicionario": "22"
+   }
+  },
+  {
+   "frase": "puntos = {\"pequeno\": 16, \"grande\": 35}\nprint(puntos[\"grande\"])",
+   "gabarito": {
+    "do_dicionario": "35"
+   }
+  },
+  {
+   "frase": "vasos = {\"café\": 18, \"agua\": 38}\nvasos[\"café\"] = 7\nprint(vasos[\"agua\"])",
+   "gabarito": {
+    "do_dicionario": "38"
+   }
+  },
+  {
+   "frase": "idade = {\"Ana\": 27, \"Luis\": 37}\nidade[\"extra\"] = 17\nprint(len(idade))",
+   "gabarito": {
+    "do_dicionario": "3"
+   }
+  },
+  {
+   "frase": "pontos = {\"sol\": 37, \"leitura\": 10}\npontos[\"leitura\"] = pontos[\"leitura\"] + 15\nprint(pontos[\"sol\"])",
+   "gabarito": {
+    "do_dicionario": "37"
+   }
+  },
+  {
+   "frase": "piezas = {\"caja\": 19, \"estuche\": 18}\npiezas[\"caja\"] = 13\nprint(piezas[\"estuche\"])",
+   "gabarito": {
+    "do_dicionario": "18"
+   }
+  },
+  {
+   "frase": "peso = {\"pequeno\": 29, \"grande\": 28}\npeso[\"grande\"] = peso[\"grande\"] + 18\nprint(peso[\"grande\"])",
+   "gabarito": {
+    "do_dicionario": "46"
+   }
+  },
+  {
+   "frase": "edad = {\"sol\": 35, \"leitura\": 4}\nprint(edad[\"sol\"] + edad[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "39"
+   }
+  },
+  {
+   "frase": "copos = {\"lunes\": 9, \"martes\": 24}\nprint(copos[\"lunes\"])",
+   "gabarito": {
+    "do_dicionario": "9"
+   }
+  },
+  {
+   "frase": "suma = {\"Ana\": 11, \"Luis\": 20}\nsuma[\"Ana\"] = suma[\"Ana\"] + 10\nprint(suma[\"Ana\"])",
+   "gabarito": {
+    "do_dicionario": "21"
+   }
+  },
+  {
+   "frase": "dias = {\"caja\": 27, \"estuche\": 19}\nprint(dias[\"caja\"])",
+   "gabarito": {
+    "do_dicionario": "27"
+   }
+  },
+  {
+   "frase": "dias = {\"sol\": 24, \"leitura\": 10}\ndias[\"leitura\"] = dias[\"leitura\"] + 16\nprint(dias[\"leitura\"])",
+   "gabarito": {
+    "do_dicionario": "26"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 440
+}

@@ -1,0 +1,438 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "ler o erro: por que o programa parou",
+ "livro": "POR QUE O PROGRAMA PAROU\nQuando um programa para, ele diz o motivo em inglês. Cada motivo tem uma causa.\n- NOME QUE NÃO EXISTE (NameError): usou um nome que ninguém guardou antes, ou escreveu com uma letra diferente.\n- TIPOS QUE NÃO COMBINAM (TypeError): misturou texto com número numa soma (\"sala\" + 4), ou pediu o tamanho de um número.\n- POSIÇÃO FORA DA LISTA (IndexError): a lista tem 3 valores (posições 0, 1, 2) e o código pediu a 3 ou mais.\n- CHAVE QUE NÃO EXISTE (KeyError): pediu ao dicionário uma etiqueta que não está nele.\n- DIVISÃO POR ZERO (ZeroDivisionError): o número de baixo deu 0. Pode estar escondido: 5 - 5, ou o tamanho de uma lista vazia.\n- ESCRITA ERRADA (SyntaxError): falta uma peça da escrita: os dois-pontos do if, do for ou do def; um parêntese, um colchete ou uma aspa que não fechou. O programa nem começa.\nCOMO NÃO ERRAR\n- Colchete em LISTA [ ] com número: posição. Colchete em DICIONÁRIO { } com etiqueta: chave.\n- Confira a escrita antes de tudo: sem ela, nada roda.\nA ORDEM DE PENSAR\n1. Tudo o que abriu fechou? Tem os dois-pontos? 2. Todos os nomes foram guardados antes, letra por letra? 3. Colchetes: a posição ou a chave existe? 4. Divisão: quanto dá embaixo? 5. Sobrou: tipos.\nCASOS RESOLVIDOS\nsala = [8, 1]; print(sala[2]) → posições 0 e 1; a 2 não há: posição fora da lista.\nporta = 6; print(portas) → guardou porta, pediu portas: nome que não existe.",
+ "pedido": "Este código para com um erro. Qual é o motivo?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"motivo\": escreva UMA destas opções, igual está aqui: nome que não existe · tipos que não combinam · posição fora da lista · chave que não existe · divisão por zero · escrita errada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "motivo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "motivo": {
+    "type": "string",
+    "enum": [
+     "nome que não existe",
+     "tipos que não combinam",
+     "posição fora da lista",
+     "chave que não existe",
+     "divisão por zero",
+     "escrita errada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "libros = [11, 23, 5, 26]\nprint(libros[6])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "idade = \"lente\"\nprint(idade + 12)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "caixas = (11 + 17\nprint(caixas)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "dias = 8\npeso = 0\nprint(dias / peso)",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "dias = 5\nprint(copos + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "caixas = \"sol\"\nprint(caixas + 13)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "vasos = 23\nprint(13 / (vasos - vasos))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "peso = 22\nprint(12 / (peso - peso))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "copos = [6, 9]\nprint(copos[5])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "piezas = []\nprint(sum(piezas) / len(piezas))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "suma = 9\nprint(len(suma))",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "libros = (21 + 30\nprint(libros)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "edad = [2, 12]\nprint(edad[4])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "pecas = {\"lunes\": 27}\nprint(pecas[\"martes\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "copos = 24\nprint(\"libro: \" + copos)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "idade = [11, 1]\nprint(idade[2])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "dias = [10, 14, 23, 3]\nprint(dias[7])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "dias = 6\nsuma = 0\nprint(dias / suma)",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "vasos = 16\nprint(dias + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "copos = \"flor\nprint(copos)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "puntos = {\"Ana\": 13}\nprint(puntos[\"Luis\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "puntos = \"azul\nprint(puntos)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "fila = {\"sol\": 13}\nprint(fila[\"leitura\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "peso = 19\nfila = 0\nprint(peso / fila)",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "livros = 8\nprint(livross_ + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "for i in range(8)\n    print(i)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "dias = 7\nprint(dia + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "pecas = {\"azul\": 17}\nprint(pecas[\"verde\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "dias = 3\nprint(peso + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "pontos = 19\nprint(len(pontos))",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "dias = 21\nprint(dia + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "livros = [2, 8, 12]\nprint(livros[6])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "idade = 22\nprint(\"rojo: \" + idade)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "suma = 1\nprint(len(suma))",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "copos = {\"azul\": 29}\nprint(copos[\"verde\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "pecas = 29\nprint(copos + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "suma = 4\nif suma > 1\n    print(\"sim\")",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "puntos = []\nprint(sum(puntos) / len(puntos))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "libros = {\"Ana\": 15}\nprint(libros[\"Luis\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "piezas = [14, 19]\nprint(piezas[4])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "idade = \"caja\nprint(idade)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "pontos = {\"caja\": 18}\nprint(pontos[\"estuche\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "caixas = \"lente\"\nprint(caixas + 8)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "copos = {\"lunes\": 27}\nprint(copos[\"martes\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "livros = {\"caja\": 4}\nprint(livros[\"estuche\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "puntos = 29\nprint(21 / (puntos - puntos))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "idade = {\"sol\": 21}\nprint(idade[\"leitura\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "piezas = 23\nprint(\"lente: \" + piezas)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "vasos = [3, 5\nprint(vasos)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "fila = 9\nprint(13 / (fila - fila))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "piezas = {\"pequeno\": 29}\nprint(piezas[\"grande\"])",
+   "gabarito": {
+    "motivo": "chave que não existe"
+   }
+  },
+  {
+   "frase": "piezas = 10\nprint(piezass_ + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "pontos = 19\nif pontos > 14\n    print(\"sim\")",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "dias = [24, 9, 14, 9]\nprint(dias[7])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "total = 11\nprint(livros + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "suma = \"rojo\nprint(suma)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "dias = [26, 3, 26, 1]\nprint(dias[5])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "dias = 17\npeso = 0\nprint(dias / peso)",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "suma = 13\nprint(sum + 1)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "total = [24, 24]\nprint(total[3])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "livros = []\nprint(sum(livros) / len(livros))",
+   "gabarito": {
+    "motivo": "divisão por zero"
+   }
+  },
+  {
+   "frase": "fila = 11\nprint(fil + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  },
+  {
+   "frase": "for i in range(9)\n    print(i)",
+   "gabarito": {
+    "motivo": "escrita errada"
+   }
+  },
+  {
+   "frase": "livros = 22\nprint(\"azul: \" + livros)",
+   "gabarito": {
+    "motivo": "tipos que não combinam"
+   }
+  },
+  {
+   "frase": "dias = [23, 8, 18]\nprint(dias[4])",
+   "gabarito": {
+    "motivo": "posição fora da lista"
+   }
+  },
+  {
+   "frase": "puntos = 5\nprint(puntoss_ + 1)",
+   "gabarito": {
+    "motivo": "nome que não existe"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 441
+}

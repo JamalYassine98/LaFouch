@@ -1,0 +1,399 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Os títulos achados (Currículum Nacional do Chile, LibreTexts em espanhol, Center for Applied Linguistics) tratam das mesmas pistas: explicação, contrário, exemplo e resultado. Os sentidos são os correntes no Brasil e na América do Sul, de memória. Irmã da aula \"o que a palavra quer dizer\": palavras e frases todas novas, metade em espanhol.",
+ "aula": "a palavra pelo contexto",
+ "livro": "A PALAVRA PELO CONTEXTO\nContexto é tudo o que está em volta da palavra: a frase inteira e o assunto dela. Muitas palavras têm dois ou três sentidos; o contexto escolhe um. E quando a palavra é desconhecida, o contexto explica.\nAS QUATRO PISTAS\n- O ASSUNTO: do que a frase fala? \"A asa da xícara quebrou\": o assunto é louça, então asa é a parte por onde se segura. \"A asa do pardal quebrou\": o assunto é bicho, então asa é a parte do corpo que serve para voar.\n- A EXPLICAÇÃO: depois de dois-pontos ou de vírgula, a frase costuma dizer o mesmo com outras palavras. \"Ela é perdulária: gasta tudo no dia do pagamento\". Perdulária é quem gasta demais.\n- O CONTRÁRIO: \"mas\", \"ao contrário\", \"já o outro\", em espanhol \"pero\" e \"en cambio\", mostram o oposto. \"Um é esbelto; o outro, ao contrário, é bem gordo\". Esbelto é magro e elegante.\n- O RESULTADO: o que aconteceu por causa daquilo? \"O café estava fervente e queimei a língua\". Fervente é muito quente.\nO QUE OLHAR, NESTA ORDEM\n1. Leia a frase até o fim e diga o assunto.\n2. Ache a pista: explicação, contrário ou resultado.\n3. Ponha cada sentido no lugar da palavra e leia de novo. Fica o que combina com a pista. Os outros deixam a frase estranha.\nCOMO NÃO ERRAR\n- Uma opção errada pode ser um sentido VERDADEIRO da palavra, só que de outra frase. Não escolha o sentido mais conhecido: escolha o que cabe aqui.\n- Se uma opção é o contrário da palavra, a pista do \"mas\" ou do resultado desfaz a dúvida.\n- Expressão se entende inteira, não pedaço por pedaço. \"Ele pisou na bola\" não fala de bola: quer dizer que errou com alguém. \"Meter la pata\" não fala de pata: é cometer um erro.\n- O espanhol daqui tem palavras próprias. Leia o que acontece na frase antes de pensar no português parecido.\nCASOS RESOLVIDOS\n\"O pé da mesa está bambo.\" 1) parte do corpo 2) peça que sustenta 3) árvore. O assunto é móvel. Fica o 2.\n\"La banda tocó hasta las dos.\" 1) grupo de músicos 2) tira de tela 3) grupo de ladrones. Quem toca até as duas são músicos. Fica o 1.\n\"Ele é avoado: esqueceu a panela no fogo de novo.\" 1) que viaja muito 2) cozinheiro 3) distraído. A explicação fala de esquecer. Fica o 3.\n\"Quedó afónico de tanto gritar en la cancha.\" 1) sin voz 2) sin dinero 3) sin amigos. O resultado de gritar muito é ficar sem voz. Fica o 1.",
+ "pedido": "O que a palavra (ou expressão) quer dizer NESTA frase?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"sentido_aqui\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "sentido_aqui",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "sentido_aqui": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Frase: O corte na testa foi fundo e levou quatro pontos.\nPalavra: pontos\n1) vantagens num jogo\n2) lugares onde o ônibus para\n3) laçadas que fecham a ferida",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Es terco: le mostré el mapa y siguió diciendo que el río quedaba para el otro lado.\nPalavra: terco\n1) que habla muy bajo y poco\n2) que no cambia de idea\n3) que aprende rápido",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Ela armou a rede entre duas árvores e dormiu a tarde toda.\nPalavra: rede\n1) malha de pegar peixe\n2) computadores ligados entre si\n3) pano pendurado para deitar",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: O Zeca é mão-aberta: paga o lanche da turma toda sem pensar.\nPalavra: mão-aberta\n1) que cumprimenta todo mundo\n2) que deixa cair tudo\n3) generoso com dinheiro",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: O irmão mais velho é taciturno; a caçula, ao contrário, conversa até com poste.\nPalavra: taciturno\n1) calado\n2) guloso\n3) falante",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: La llama subía el cerro cargando dos bultos de lana.\nPalavra: llama\n1) fuego pequeño\n2) animal de los Andes\n3) señora que grita",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: El control de la tele se quedó sin pila justo en la final.\nPalavra: pila\n1) pieza que da energía\n2) lugar donde cae el agua\n3) montón de cosas",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: A corrente da bicicleta saiu do lugar e sujou a minha calça de graxa.\nPalavra: corrente\n1) água em movimento\n2) tira de elos de metal\n3) energia que passa no fio",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: El arreglo del techo me salió un ojo de la cara; lo voy a pagar en doce meses.\nPalavra: un ojo de la cara\n1) una lastimadura\n2) un trabajo mal hecho\n3) mucho dinero",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: O gato afiou as unhas no braço do sofá e rasgou o tecido.\nPalavra: braço\n1) pedaço estreito de um rio\n2) parte do corpo que termina na mão\n3) a lateral do móvel",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: El sendero es tan angosto que hay que caminar uno detrás del otro.\nPalavra: angosto\n1) de poco ancho\n2) de muchos kilómetros\n3) de tierra roja",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Se rompió la canilla de la cocina y sale agua por todos lados.\nPalavra: canilla\n1) llave del agua\n2) olla con tapa\n3) parte de la pierna",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Hicimos una hora de cola bajo el sol para entrar al museo.\nPalavra: cola\n1) parte trasera de un animal\n2) fila de gente\n3) sustancia que pega",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Depois da sobremesa, pedimos a conta e dividimos entre os quatro.\nPalavra: conta\n1) cadastro feito num site\n2) bolinha de fazer colar\n3) valor a pagar",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Tire a calda do fogo agora: chegou no ponto, nem rala nem queimada.\nPalavra: ponto\n1) a hora certa de cozimento\n2) o sinal da escrita\n3) a parada do ônibus",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Com o calor, a tinta do banco ficou pegajosa e a minha saia grudou.\nPalavra: pegajosa\n1) que secou depressa\n2) que perdeu a cor\n3) que prende no que encosta",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: La cura de la pierna fue lenta: tardó tres meses en volver a caminar.\nPalavra: cura\n1) recuperación de la salud\n2) herida por accidente\n3) sacerdote de la iglesia",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Cochilei no ônibus, perdi o ponto e tive de voltar três quadras a pé.\nPalavra: ponto\n1) sinal no fim da frase\n2) lugar da parada\n3) laçada de linha na roupa",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Metí la carta en un sobre, lo cerré y le pegué la estampilla.\nPalavra: sobre\n1) envoltorio de papel\n2) encima de algo\n3) acerca de un tema",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Vivo a tres cuadras de la plaza; siempre voy caminando.\nPalavra: cuadras\n1) lugares para guardar caballos\n2) pinturas con marco\n3) tramos entre dos esquinas",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Con un poco de cola en la madera, la silla rota quedó firme otra vez.\nPalavra: cola\n1) bebida con gas\n2) fila de gente\n3) sustancia que pega",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Amasse um dente de alho e jogue no azeite quente.\nPalavra: dente\n1) gomo da cabeça do alho\n2) peça branca que mastiga a comida\n3) ponta do serrote",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: O fio arrebentou e as contas do colar rolaram pelo chão.\nPalavra: contas\n1) somas de matemática\n2) bolinhas furadas\n3) valores a pagar",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: O zelador é ranzinza: reclama do sol, da chuva e até do bom-dia.\nPalavra: ranzinza\n1) que trabalha demais\n2) que vive de mau humor\n3) que tem medo de tudo",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: O menino ganhou uma bateria e os vizinhos já reclamam do barulho.\nPalavra: bateria\n1) peça que guarda energia\n2) instrumento de percussão\n3) sequência de provas",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Ese chico está en las nubes: lo llamé tres veces y ni se dio vuelta.\nPalavra: está en las nubes\n1) anda distraído\n2) está enojado\n3) viaja en avión",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Levei um bolo: esperei duas horas no restaurante e ela não apareceu.\nPalavra: levei um bolo\n1) carreguei um doce\n2) fiquei esperando à toa\n3) ganhei um jantar",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: La llama de la vela tembló cuando abriste la puerta.\nPalavra: llama\n1) animal de los Andes\n2) fuego pequeño\n3) aviso por teléfono",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: A corrente era tão forte que o nadador não conseguia voltar para a margem.\nPalavra: corrente\n1) água em movimento\n2) tira de elos de metal\n3) grupo que pensa igual",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Leve só o essencial: água, documento e o remédio do coração.\nPalavra: essencial\n1) o perfume concentrado das flores\n2) o que sobra em casa\n3) o que não pode faltar",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: O desconto foi irrisório: de cem, baixou para noventa e nove.\nPalavra: irrisório\n1) enorme\n2) que faz dar gargalhada\n3) pequeno demais",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: A ladeira é íngreme: até os carros sobem gemendo em primeira marcha.\nPalavra: íngreme\n1) mal iluminada\n2) muito inclinada\n3) muito larga",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Falei dos riscos a tarde toda, mas não consegui dissuadi-lo: comprou a moto mesmo assim.\nPalavra: dissuadi-lo\n1) fazê-lo mudar de ideia\n2) ajudá-lo a escolher o modelo\n3) encontrá-lo em casa",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: No tires la toalla, que te falta un solo examen para recibirte.\nPalavra: tires la toalla\n1) ensucies el baño\n2) te rindas\n3) te apures",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Cuando el ruido del motor cesó, por fin se oyeron los grillos.\nPalavra: cesó\n1) aumentó\n2) empezó\n3) paró",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Fiquei sem bateria no meio da ligação e a voz dela sumiu.\nPalavra: bateria\n1) carga do aparelho\n2) grupo de soldados\n3) instrumento de tocar com baquetas",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Depois de três noites sem dormir por causa do bebê, ela está só o pó.\nPalavra: só o pó\n1) exausta\n2) muito feliz\n3) coberta de sujeira",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: A palestra foi maçante: metade da sala bocejava, a outra olhava o celular.\nPalavra: maçante\n1) curta demais para o assunto\n2) animada\n3) cansativa",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: La clave del guiso es cocinarlo despacio: sin eso, no sale rico.\nPalavra: clave\n1) ingrediente picante\n2) lo más importante\n3) contraseña para entrar",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Frase: La clase quedó atónita: nadie podía creer que el mago hubiera desaparecido.\nPalavra: atónita\n1) muy sorprendida\n2) muy aburrida\n3) vacía y con la luz apagada",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: El partido se suspendió por la lluvia en el segundo tiempo.\nPalavra: partido\n1) roto en pedazos\n2) grupo de políticos\n3) juego entre dos equipos",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Esta sopa está desabrida; le falta sal y un poco de limón.\nPalavra: desabrida\n1) sin gusto\n2) demasiado caliente\n3) sin tapa",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: El perro es manso: los bebés le tiran de las orejas y él mueve la cola.\nPalavra: manso\n1) flaco y enfermo\n2) bravo\n3) tranquilo",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: O tecido áspero da blusa irritou o pescoço do bebê.\nPalavra: áspero\n1) de cor escura\n2) que raspa na pele\n3) macio e liso como seda",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Me golpeé la canilla con la mesa baja y me quedó un moretón.\nPalavra: canilla\n1) llave por donde sale el agua\n2) hueso de la pierna\n3) manija del cajón",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Olvidé la clave y la computadora no me deja entrar.\nPalavra: clave\n1) la idea más importante\n2) contraseña\n3) signo de la música",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Armamos la carpa junto al lago antes de que oscureciera.\nPalavra: carpa\n1) bolsa para papeles\n2) pez de agua dulce que vive en lagos\n3) tienda de tela",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: A rede caiu e ninguém no escritório conseguiu abrir os e-mails.\nPalavra: rede\n1) pano para dormir\n2) ligação entre os computadores\n3) malha que divide a quadra",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Es un trabajo agotador: a la noche caigo en la cama con los zapatos puestos.\nPalavra: agotador\n1) que divierte\n2) que cansa mucho\n3) que se termina pronto",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: O relógio de parede parou porque a pilha acabou.\nPalavra: pilha\n1) peça que dá energia\n2) monte de coisas\n3) pessoa muito nervosa",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Mi tío me tomó el pelo: juró que los lunes no hay clases, y yo le creí.\nPalavra: me tomó el pelo\n1) se burló de mí\n2) me retó muy enojado\n3) me cortó el cabello con tijera",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: El abuelo está chocho con la nieta: le muestra la foto a todo el mundo.\nPalavra: chocho\n1) viejo y olvidadizo\n2) ofendido\n3) feliz y orgulloso",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Depois de muita conversa, os sócios chegaram a um consenso e todos assinaram o papel.\nPalavra: consenso\n1) acordo entre todos\n2) desentendimento muito sério\n3) escritório novo",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Na pia havia uma pilha de pratos sujos quase da minha altura.\nPalavra: pilha\n1) jogo de copos novos\n2) peça que dá energia ao rádio\n3) monte",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: Decían que el puente se iba a cerrar, pero el diario desmintió la noticia: sigue abierto.\nPalavra: desmintió\n1) la contó primero\n2) dijo que no era verdad\n3) la repitió con fotos",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Achei o preço salgado e vou esperar a promoção.\nPalavra: salgado\n1) justo\n2) alto\n3) temperado com sal",
+   "gabarito": {
+    "sentido_aqui": "2"
+   }
+  },
+  {
+   "frase": "Frase: Se me hinchó la muñeca de tanto escribir a mano.\nPalavra: muñeca\n1) unión de mano y brazo\n2) lapicera gastada\n3) juguete con forma de niña",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Esperavam dez caminhões de milho, mas a colheita foi ínfima: não encheu nem um.\nPalavra: ínfima\n1) muito pequena\n2) muito cara\n3) muito atrasada",
+   "gabarito": {
+    "sentido_aqui": "1"
+   }
+  },
+  {
+   "frase": "Frase: Levantaron el auto con el gato para cambiar la rueda.\nPalavra: gato\n1) ayudante del mecánico\n2) animal que maúlla\n3) herramienta que alza peso",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  },
+  {
+   "frase": "Frase: El mozo nos trajo la carta y elegimos el plato más barato.\nPalavra: carta\n1) pieza de un mazo de naipes\n2) mensaje para un amigo\n3) lista de comidas",
+   "gabarito": {
+    "sentido_aqui": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 251
+}

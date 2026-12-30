@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento (da casa), apoiada em guias de atendimento lidos em 24/12 por ferramenta de leitura (resumo das páginas): Salesforce Trailhead, \"Manage Dissatisfied Customers\" (reconhecer a preocupação primeiro; só depois dizer o que se sabe e o que vem a seguir) e Qualtrics, \"Customer service empathy phrases\" (validar o sentimento; não minimizar). As respostas de emergência da vista seguem a aula de óptica 01.",
+ "aula": "primeiro a pessoa, depois o assunto",
+ "livro": "PRIMEIRO A PESSOA, DEPOIS O ASSUNTO\nMuita mensagem traz duas coisas: um SENTIMENTO (raiva, tristeza, alegria, medo, pressa, vergonha, brincadeira) e um PEDIDO (o que ela quer saber ou resolver). A boa resposta cuida das duas, nesta ordem:\n1. A PESSOA: uma frase curta que mostra que você entendeu o que ela sente.\n2. O ASSUNTO: a resposta do pedido, ou a pergunta que falta para resolver.\nExemplo. cliente: \"derrubei café na minha armação nova, que ódio! como limpo?\"\nBOA: \"Que raiva, logo a nova! Passe água e uma gota de sabão neutro.\" Primeiro a raiva, depois a limpeza.\nOS QUATRO ERROS\n- ORDEM TROCADA: \"Passe água e sabão neutro. Que raiva, logo a nova!\" Diz as duas coisas, mas o sentimento chega tarde e parece sobra.\n- SÓ O ASSUNTO: \"Passe água e sabão neutro.\" Resolve, mas trata a pessoa como um número.\n- SÓ A PESSOA: \"Que raiva, logo a nova! Isso acontece com todo mundo.\" É gentil, mas ela continua sem saber como limpar.\n- SENTIMENTO ERRADO: \"Que alegria! Passe água e sabão neutro.\" A ordem está certa, mas ela está com raiva, não alegre.\nQUE FRASE COMBINA COM CADA SENTIMENTO\n- Raiva ou decepção: dê razão ao que ela sente, sem discutir, e peça desculpas se foi falha do atendimento.\n- Tristeza ou perda: \"sinto muito\". Nunca uma festa.\n- Alegria: comemore junto. Nunca um \"sinto muito\".\n- Medo, vergonha ou dúvida: diga que é normal e que pode perguntar.\n- Pressa: não faça discurso; mostre em duas palavras que entendeu e responda logo.\n- Brincadeira: ria junto, de leve.\nCOMO NÃO ERRAR\n- A resposta mais carinhosa pode ser a errada: veja se ela também responde ao pedido.\n- Se duas respostas dizem as mesmas coisas, olhe qual começa pela pessoa.\n- Perguntar um dado que falta (\"de que lado?\", \"qual é o número do pedido?\") também é cuidar do assunto.\nA ORDEM DE PENSAR\nDiga o que ela sente. Diga o que ela pede. Risque a resposta que esquece um dos dois ou erra o sentimento. Das que sobram, fique com a que começa pela pessoa.",
+ "pedido": "Leia a mensagem da pessoa. Qual das três respostas cuida primeiro da pessoa e depois do assunto?\nPrimeiro diga na \"pista\" o que ela sente e o que ela pede.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"acolhe_e_responde\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "acolhe_e_responde",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "acolhe_e_responde": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: \"terminei o namoro e quero mudar tudo, até os óculos\"\n1) Para mudar, você quer algo ousado ou só uma cor nova? Fim de namoro mexe com a gente.\n2) Fim de namoro mexe com a gente. Para mudar, você quer algo ousado ou só uma cor nova?\n3) Fim de namoro, que maravilha, parabéns! Para mudar, você quer algo ousado ou só uma cor nova?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"es la segunda vez que se me tuerce la patilla, ya me cansé. ¿por qué pasa?\"\n1) Puede ser por sacarte los lentes con una sola mano.\n2) Que se repita cansa, te entiendo. Puede ser por sacarte los lentes con una sola mano.\n3) Puede ser por sacarte los lentes con una sola mano. Que se repita cansa, te entiendo.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"mi bebé necesita lentes y no paro de llorar. ¿cómo hago para que no se le caigan?\"\n1) Es normal que la noticia duela. Para bebés hay armazones blandos, con una banda elástica atrás.\n2) Es normal que la noticia duela. Va a ser el bebé más lindo del mundo, con lentes o sin lentes, ya lo vas a ver.\n3) Para bebés hay armazones blandos, con una banda elástica atrás.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"me deixaram sem resposta ontem, achei falta de respeito. só quero um estojo rígido\"\n1) Ficar sem resposta é ruim mesmo, desculpe. O estojo é para óculos grandes ou pequenos?\n2) Ficar sem resposta é ruim mesmo, desculpe. Você tem razão.\n3) O estojo é para óculos grandes ou pequenos? Ficar sem resposta é ruim mesmo, desculpe.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"desde hoy veo destellos de luz, estoy asustada. ¿espero unos días?\"\n1) Entiendo el susto. A cualquiera le daría miedo algo así, y contarlo ya alivia un poco.\n2) No espere: los destellos de golpe se revisan hoy, con un oftalmólogo o en urgencias. Entiendo el susto.\n3) Entiendo el susto. No espere: los destellos de golpe se revisan hoy, con un oftalmólogo o en urgencias.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"mi papá está internado y perdió sus lentes ahí. quiero conseguirle otros\"\n1) ¡Qué linda noticia! ¿Tenés su receta o una foto de los que usaba?\n2) Siento mucho lo de tu papá. ¿Tenés su receta o una foto de los que usaba?\n3) ¿Tenés su receta o una foto de los que usaba? Siento mucho lo de tu papá.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"me robaron los lentes que tanto me costó comprar. quiero unos iguales\"\n1) ¿Te acordás de la forma y del color? Qué bronca, con lo que te costaron.\n2) Qué bronca, con lo que te costaron. ¿Te acordás de la forma y del color?\n3) Qué bronca, con lo que te costaron. La calle está cada vez peor y uno ya no puede andar tranquilo.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"amei esse modelo, que lindo!! como eu mostro pra minha irmã?\"\n1) Que bom que você amou! Mande a ela a foto e o nome do modelo.\n2) Que bom que você amou! Ele é lindo mesmo.\n3) Mande a ela a foto e o nome do modelo. Que bom que você amou!",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"tô com medo de escolher errado, me ajuda?\"\n1) Que notícia maravilhosa, parabéns! Você vai usar mais para trabalhar ou para ler?\n2) Você vai usar mais para trabalhar ou para ler? É normal ter esse receio, vamos com calma.\n3) É normal ter esse receio, vamos com calma. Você vai usar mais para trabalhar ou para ler?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"estoy entre dos modelos y me voy a volver loca jaja, ¿cómo decido?\"\n1) Jaja, es que los dos te gustan. Pensá cuál te pondrías mañana sin mirar el otro.\n2) Jaja, es que los dos te gustan. A todas nos pasa, con los lentes, con los zapatos y hasta con el postre.\n3) Pensá cuál te pondrías mañana sin mirar el otro. Jaja, es que los dos te gustan.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"por fin viernes!! me quiero dar un gusto: algo dorado\"\n1) Ánimo, ya va a pasar la tristeza. ¿Lo querés dorado brillante o dorado mate?\n2) ¡Por fin, a disfrutar! ¿Lo querés dorado brillante o dorado mate?\n3) ¿Lo querés dorado brillante o dorado mate? ¡Por fin, a disfrutar!",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"meu avô quase não enxerga e se recusa a usar óculos, tô preocupado. como convenço ele?\"\n1) Dá para ver o seu carinho por ele. Deixe que ele mesmo escolha a armação: ajuda a aceitar.\n2) Dá para ver o seu carinho por ele. Ele tem sorte.\n3) Deixe que ele mesmo escolha a armação: ajuda a aceitar. Dá para ver o seu carinho por ele.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"me separé hace poco y no me siento linda con estos lentes. quiero un cambio\"\n1) Son días duros, te entiendo. Para el cambio, ¿preferís otra forma u otro color?\n2) ¡Qué divertido, felicitaciones! Para el cambio, ¿preferís otra forma u otro color?\n3) Son días duros, te entiendo. El tiempo cura.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"me recibí de enfermera!! quiero unos lentes para estrenar\"\n1) ¿Los querés para leer o para todo el día?\n2) ¡Felicitaciones, te lo ganaste! ¿Los querés para leer o para todo el día?\n3) Lamento lo que te pasa. ¿Los querés para leer o para todo el día?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"se me rompieron los lentes en el trabajo y no veo nada, qué desesperación! ¿tienen arreglo?\"\n1) Qué momento feo, sin ver nada. ¿Se rompió el lente o el armazón? Con eso te oriento.\n2) Qué momento feo, sin ver nada. ¡Fuerza!\n3) ¿Se rompió el lente o el armazón? Con eso te oriento. Qué momento feo, sin ver nada.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"caí da bicicleta, tô bem, só a armação que entortou. eu mesmo desentorto?\"\n1) Que susto, ainda bem que você está inteiro! Descanse hoje e ponha gelo se alguma coisa começar a doer.\n2) Não force: ela pode partir. Peça a um profissional para ajustar.\n3) Que susto, ainda bem que você está inteiro! Não force: ela pode partir. Peça a um profissional para ajustar.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"ganhei um vale-presente, tô toda feliz! será que serve pra óculos de sol?\"\n1) Que pena, sinto muito por isso. Me diga o que está escrito no vale e eu confiro.\n2) Que presente gostoso de ganhar! Me diga o que está escrito no vale e eu confiro.\n3) Me diga o que está escrito no vale, na frente e no verso, e eu confiro se ele serve para óculos de sol.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"tô sem graça de dizer, mas ficou caro pra mim. tem algo mais simples?\"\n1) Até que valor fica bom para você? Pode dizer sem problema nenhum.\n2) Pode dizer sem problema nenhum. Até que valor fica bom para você?\n3) Pode dizer sem problema nenhum. Falar de dinheiro é normal, e aqui ninguém repara nisso.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"jajaja me senté sobre los lentes y quedaron como una mariposa. ¿los enderezo yo?\"\n1) Jajaja, ¡qué imagen! Mejor no los fuerce, que se pueden partir. Pida un ajuste.\n2) Mejor no los fuerce, que se pueden partir. Pida un ajuste.\n3) Comprendo su profundo dolor. Mejor no los fuerce, que se pueden partir. Pida un ajuste.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"meu cachorro comeu a haste dos meus óculos kkkkk tem salvação?\"\n1) É uma situação muito grave, e eu lamento. Me mostre numa foto o que sobrou, para eu ver se tem jeito.\n2) Me mostre numa foto o que sobrou, de frente e de lado, para eu ver se tem jeito de trocar a haste.\n3) Kkkkk, que fome a dele! Me mostre numa foto o que sobrou, para eu ver se tem jeito.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"cumplo cincuenta y me regalo unos lentes, me lo merezco!! ¿me ayudás a elegir?\"\n1) ¡Feliz cumpleaños, claro que sí! ¿Te gustan grandes o discretos?\n2) ¡Feliz cumpleaños, claro que sí! Cincuenta es una edad preciosa, para festejar con todos los que querés.\n3) Tranquilo, sé que duele cumplir años. ¿Te gustan grandes o discretos?",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"minha mãe opera a vista amanhã e eu tô muito nervosa. ela pode usar os óculos antigos depois?\"\n1) Sobre os óculos antigos, quem decide é o médico que vai operar: pergunte a ele amanhã, antes de sair do hospital.\n2) É natural ficar nervosa antes de uma cirurgia. Fique perto dela, segure a mão dela, que isso ajuda muito.\n3) É natural ficar nervosa antes de uma cirurgia. Sobre os óculos, quem decide é o médico dela: pergunte amanhã.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"me asusté mucho: el nene se golpeó y un lente se rajó. ¿los puede seguir usando?\"\n1) ¡Qué susto! Ojalá él esté bien. Que no los use: un lente rajado puede lastimarlo.\n2) Que no los use: un lente rajado puede lastimarlo. ¡Qué susto! Ojalá él esté bien.\n3) ¡Qué susto! Ojalá él esté bien. Dele un abrazo.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"os colegas riram dos óculos do meu filho e ele chorou a tarde toda. como acho um de que ele goste?\"\n1) Deixe que ele mesmo escolha a cor dos óculos.\n2) Deixe que ele escolha a cor: criança usa melhor o que ela mesma escolheu. Dói ver um filho assim.\n3) Dói ver um filho assim. Deixe que ele escolha a cor: criança usa melhor o que ela mesma escolheu.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"perdi meus óculos de sol na véspera da viagem, que raiva de mim! queria outro igual\"\n1) Que ótima notícia! Como eles eram? Procuro um parecido para você.\n2) Que azar, logo na véspera! Como eles eram? Procuro um parecido.\n3) Como eles eram? Procuro um parecido. Que azar, logo na véspera!",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"fui grosso com vocês ontem, desculpa. ainda posso ver aquele redondo?\"\n1) O redondo que você viu era o preto ou o dourado? Está tudo bem, não se preocupe.\n2) Está tudo bem, não se preocupe. O redondo que você viu era o preto ou o dourado?\n3) Foi grosso mesmo, e todos aqui notaram. O redondo que você viu era o preto ou o dourado?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"recebi alta do hospital hoje! quero comemorar com um óculos vermelho\"\n1) Vermelho vivo ou um vinho mais escuro? Que notícia boa, muita saúde!\n2) Que notícia boa, muita saúde! Vermelho vivo ou um vinho mais escuro?\n3) Que notícia boa, muita saúde! Aproveite a sua casa, a sua cama e uma comidinha gostosa.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"mi hija no quiere usar lentes y terminamos peleando siempre, ¿algún consejo?\"\n1) Esas peleas agotan, te entiendo. Probá que ella elija el color: así los siente suyos.\n2) Esas peleas agotan, te entiendo. Pasa en muchas casas.\n3) Probá que ella elija el color: así los siente suyos. Esas peleas agotan, te entiendo.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"mi novia me dijo que sí!!! necesito lentes lindos para la boda\"\n1) ¡Felicidades a los dos! Que sea el comienzo de una vida llena de amor y de alegría.\n2) ¿De qué color va a ser tu traje?\n3) ¡Felicidades a los dos! ¿De qué color va a ser tu traje?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"vuelvo a mi pueblo después de diez años, qué emoción! quiero llevarle lentes a mi madre\"\n1) ¡Qué lindo reencuentro! Disfrute mucho.\n2) ¿Su madre los usa para leer o para todo el día? ¡Qué lindo reencuentro!\n3) ¡Qué lindo reencuentro! ¿Su madre los usa para leer o para todo el día?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"tô numa correria danada, fala rápido: com que eu limpo a lente?\"\n1) Rapidinho, então: água, uma gota de sabão neutro e pano macio.\n2) Água, uma gota de sabão neutro e pano macio. Nossa, que correria a sua!\n3) Imagino a correria! Hoje ninguém tem tempo para nada, a gente vive correndo atrás do relógio.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"me gané unos lentes de sol en la rifa del barrio, yo que nunca gano nada! ¿cómo sé si protegen?\"\n1) ¡Qué suerte, felicitaciones! Fijate si dicen UV400; si no, hacelos medir en una óptica.\n2) Fijate si dicen UV400; si no, hacelos medir en una óptica. ¡Qué suerte, felicitaciones!\n3) Fijate si dicen UV400; si no, hacelos medir en una óptica.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"me da vergüenza preguntar, pero ¿cómo sé si mi cara es redonda?\"\n1) Preguntá tranquila, es una duda muy común. Si el largo y el ancho son parecidos y el mentón es suave, es redonda.\n2) Si el largo y el ancho son parecidos y el mentón es suave, es redonda. Preguntá tranquila, es una duda muy común.\n3) Preguntá tranquila, es una duda muy común. Todos la tuvimos.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"não entendo nada de lente, me sinto burra. o que é antirreflexo?\"\n1) É uma camada que diminui os reflexos na lente. Que nada, quase ninguém nasce sabendo isso.\n2) É uma camada que diminui os reflexos na lente.\n3) Que nada, quase ninguém nasce sabendo isso. É uma camada que diminui os reflexos na lente.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"siempre usé negro, me da miedo el color. ¿por dónde empiezo?\"\n1) Ese miedo es de lo más común. La vida es una sola, y hay que animarse a cosas nuevas.\n2) Empezá suave: un azul oscuro o un bordó. Ese miedo es de lo más común.\n3) Ese miedo es de lo más común. Empezá suave: un azul oscuro o un bordó.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"mi abuela ya no se acuerda de dónde deja los lentes, me parte el alma. ¿qué puedo hacer?\"\n1) Un cordón al cuello y un lugar fijo en la casa ayudan. Debe doler verla así.\n2) Debe doler verla así. Un cordón al cuello y un lugar fijo en la casa ayudan.\n3) Debe doler verla así. Las abuelas son un tesoro, y se nota cuánto querés a la tuya.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"minha lente riscou em poucos dias, tô decepcionada. o que eu faço?\"\n1) Entendo a decepção, com uma peça tão nova. É triste quando isso acontece, e ninguém gosta.\n2) Entendo a decepção, com uma peça tão nova. Me mande uma foto do risco, por favor.\n3) Me mande uma foto do risco, por favor.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"é tanta opção que já nem sei o que eu quero, tô perdida\"\n1) Que bom que você está se divertindo! Vamos por partes: armação fina ou grossa?\n2) Vamos por partes: armação fina ou grossa?\n3) Com tanta opção, qualquer um se perde. Vamos por partes: armação fina ou grossa?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"se burlaron de mis lentes gruesos en la oficina, qué bronca. ¿qué me pongo para que se note menos?\"\n1) Qué feo que se burlen. El problema es de ellos, no tuyo: andá con la cabeza bien alta.\n2) Qué gracioso, me alegro por vos. Si querés que se note menos, probá un armazón fino y claro.\n3) Qué feo que se burlen. Si querés que se note menos, probá un armazón fino y claro.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"me molestó mucho cómo me hablaron ayer. igual, busco lentes livianos\"\n1) En liviano, ¿prefiere metal fino o plástico? Le pido disculpas, tiene razón en molestarse.\n2) Le pido disculpas, tiene razón en molestarse. En liviano, ¿prefiere metal fino o plástico?\n3) En liviano, ¿prefiere metal fino o plástico?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"tenho vergonha de usar óculos. qual tipo de armação aparece menos?\"\n1) As finas e as sem aro são as que menos aparecem.\n2) Muita gente se sente assim no começo. As finas e as sem aro são as que menos aparecem.\n3) Muita gente se sente assim no começo. Com o tempo passa, e um dia você nem lembra que tinha vergonha.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"busqué mis lentes una hora y los tenía en la cabeza jajaja. ¿cómo hago para no perderlos?\"\n1) Lamento muchísimo su pérdida. Un cordón los deja siempre colgados al cuello.\n2) Un cordón los deja siempre colgados al cuello.\n3) Jajaja, nos pasa a todos. Un cordón los deja siempre colgados al cuello.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"veio a cor errada e o aniversário dela é hoje!!! e agora?\"\n1) Logo no dia da festa! Me desculpe por isso. Qual é o número do pedido e qual cor você queria?\n2) Qual é o número do pedido e qual cor você queria? Logo no dia da festa! Me desculpe por isso.\n3) Qual é o número do pedido e qual cor você queria?",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"estoy harto, pedí una cosa y me mandaron otra\"\n1) ¿Qué pediste y qué te llegó?\n2) ¿Qué pediste y qué te llegó? Tenés razón en enojarte, te pido disculpas.\n3) Tenés razón en enojarte, te pido disculpas. ¿Qué pediste y qué te llegó?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"me da miedo quedar ridículo con lentes. ¿cómo hago para elegir bien?\"\n1) Probátelos con tiempo y sacate una foto con cada uno. Le pasa a mucha gente, no estás solo.\n2) Le pasa a mucha gente, no estás solo. Lo que importa es lo de adentro, y el que se ríe no vale la pena.\n3) Le pasa a mucha gente, no estás solo. Probátelos con tiempo y sacate una foto con cada uno.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: \"vou ser avó pela primeira vez!! queria um óculos bonito pra foto com o bebê\"\n1) Para a foto, a senhora prefere algo clássico, discreto, ou uma armação colorida, que apareça mais?\n2) Parabéns, que alegria! Para a foto, a senhora prefere algo clássico ou colorido?\n3) Sinto muito pelo que a senhora está passando. Para a foto, prefere algo clássico ou colorido?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"me operaron la vista y salió todo bien, estoy feliz! ¿cuándo puedo volver a usar mis lentes?\"\n1) La fecha te la da tu médico: preguntale en el control. ¡Qué alegría que salió todo bien!\n2) La fecha te la da tu médico: preguntale en el control.\n3) ¡Qué alegría que salió todo bien! La fecha te la da tu médico: preguntale en el control.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"passei no concurso!! agora quero um óculos de gente séria rsrs\"\n1) Parabéns pela conquista! Séria como: preta clássica ou de metal discreto?\n2) Parabéns pela conquista! Você estudou, batalhou e merece aproveitar cada minuto desse momento.\n3) Séria como: preta clássica ou de metal discreto? Parabéns pela conquista!",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"minha filha conseguiu o primeiro emprego! quero dar uns óculos de presente, por onde começo?\"\n1) Calma, sei que é uma fase difícil. Comece pelo tamanho: a armação que ela usa hoje é grande ou pequena?\n2) Comece pelo tamanho: a armação que ela usa hoje é grande ou pequena?\n3) Que orgulho, parabéns a ela! Comece pelo tamanho: a armação que ela usa hoje é grande ou pequena?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"amanhã é a minha formatura e o parafuso sumiu!! dá pra usar sem?\"\n1) Melhor não: sem o parafuso, a lente pode cair. Que aflição, bem na véspera!\n2) Que aflição, bem na véspera! Melhor não: sem o parafuso, a lente pode cair.\n3) Melhor não: sem o parafuso, a lente pode cair.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"estoy apurada!! ¿el lente polarizado ayuda para manejar?\"\n1) ¡Uy, qué apuro! Hoy vivimos todos corriendo, y el cuerpo después pasa factura. Tomate un respiro.\n2) Voy al grano: sí, baja el reflejo de la ruta.\n3) Sí, baja el reflejo de la ruta. ¡Uy, qué apuro tenés!",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"desculpa incomodar tão tarde... posso deixar os óculos no carro com esse calor?\"\n1) Já é tarde mesmo, isso não é hora. Melhor não deixar: o calor do carro pode entortar a armação.\n2) Não incomoda nada. Pode escrever quando quiser, de dia ou de noite, sem ficar sem jeito.\n3) Não incomoda nada. Melhor não deixar: o calor do carro pode entortar a armação.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"hoy me sale todo mal, no sé ni para qué escribo. quería ver lentes redondos\"\n1) Vamos con los redondos: ¿finitos o gruesos?\n2) Hay días así, y qué bueno que escribiste. Vamos con los redondos: ¿finitos o gruesos?\n3) ¡Qué alegría leerte tan contento! Vamos con los redondos: ¿finitos o gruesos?",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"meu marido faleceu mês passado... o que as pessoas fazem com os óculos de quem se foi?\"\n1) Sinto muito pela sua perda. Muita gente guarda de lembrança; outras doam a armação.\n2) Muita gente guarda de lembrança; outras doam a armação. Sinto muito pela sua perda.\n3) Sinto muito pela sua perda. Muita força para a senhora.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"esperei a manhã inteira em casa e a encomenda não veio\"\n1) Me passe o número do pedido para eu ver o que houve. Perder a manhã esperando cansa mesmo, me desculpe.\n2) Perder a manhã esperando cansa mesmo, me desculpe. Ninguém merece isso.\n3) Perder a manhã esperando cansa mesmo, me desculpe. Me passe o número do pedido para eu ver o que houve.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"são meus primeiros óculos, tô animada e com medo. vou me acostumar?\"\n1) Essa mistura é normal na primeira vez. Em geral a vista se adapta em alguns dias; se não, fale com o seu médico.\n2) Essa mistura é normal na primeira vez. É como o primeiro dia de aula: a barriga gela, mas depois a gente até ri.\n3) Em geral a vista se adapta em alguns dias; se não, fale com o seu médico.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"não aguento mais a dor atrás da orelha com essa armação, o que pode ser?\"\n1) Passar o dia assim incomoda muito. Pode ser a haste apertada; um ajuste costuma aliviar.\n2) Pode ser a haste apertada; um ajuste costuma aliviar. Passar o dia assim incomoda muito.\n3) Pode ser a haste apertada; um ajuste costuma aliviar.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"esperé este regalo todo el año y llegó rayado, qué tristeza. ¿a quién le aviso?\"\n1) Avisame a mí: mandame una foto de la raya.\n2) Qué pena, con lo que lo esperaste. Avisame a mí: mandame una foto de la raya.\n3) Avisame a mí: mandame una foto de la raya. Qué pena, con lo que lo esperaste.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"já é a terceira vez que eu pergunto do meu pedido e ninguém responde\"\n1) Qual é o número do pedido, por favor?\n2) Qual é o número do pedido? O senhor tem razão de estar chateado, me desculpe.\n3) O senhor tem razão de estar chateado, me desculpe. Qual é o número do pedido?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"me hicieron ir dos veces por nada!! ¿ya está mi pedido, sí o no?\"\n1) Dos viajes en vano enojan a cualquiera, disculpe. Lo entiendo.\n2) ¿Me da el número del pedido y lo miro? Dos viajes en vano enojan a cualquiera, disculpe.\n3) Dos viajes en vano enojan a cualquiera, disculpe. ¿Me da el número del pedido y lo miro?",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"quebrei os óculos hoje e amanhã tenho prova na faculdade! tem conserto?\"\n1) Que hora ruim para quebrar! Me diga se foi na haste ou na lente, para eu ver o conserto.\n2) Que hora ruim para quebrar! Boa sorte na prova.\n3) Me diga se foi na haste ou na lente, para eu ver o conserto. Que hora ruim para quebrar!",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"qué nervios, mañana doy mi primera clase y quiero verme seria. ¿armazón negro o transparente?\"\n1) Para verte seria, el negro marca más.\n2) Los nervios son normales el primer día. Respirá hondo, sonreí al entrar y vas a ver que los alumnos te quieren.\n3) Los nervios son normales el primer día. Para verte seria, el negro marca más.",
+   "gabarito": {
+    "acolhe_e_responde": "3"
+   }
+  },
+  {
+   "frase": "cliente: \"hace días que me duele la cabeza con los lentes nuevos, estoy preocupada. ¿es normal?\"\n1) Entiendo que te preocupe. Unos días de adaptación son comunes; si sigue, hablá con quien te dio la receta.\n2) Unos días de adaptación son comunes; si sigue, hablá con quien te dio la receta. Entiendo que te preocupe.\n3) Unos días de adaptación son comunes cuando cambia la graduación. Pero si el dolor sigue, hablá con quien te dio la receta.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"tô apavorado, minha vista piorou muito de ontem pra hoje. o que eu faço?\"\n1) Imagino o seu medo. Piora de um dia para o outro é caso de médico hoje: vá ao oftalmologista ou ao pronto-socorro.\n2) Imagino o seu medo. Qualquer pessoa ficaria assim no seu lugar, e você fez muito bem em escrever para contar.\n3) Vá ao oftalmologista ou ao pronto-socorro hoje: piora de um dia para o outro é caso de médico. Imagino o seu medo.",
+   "gabarito": {
+    "acolhe_e_responde": "1"
+   }
+  },
+  {
+   "frase": "cliente: \"fiquei velho, agora só leio de óculos kkk qual o mais discreto?\"\n1) Kkk, bem-vindo ao clube! A idade é só um número, e o senhor parece ter espírito jovem.\n2) Kkk, bem-vindo ao clube! Os de metal fino e os sem aro são os mais discretos.\n3) Lamento muito essa fase tão difícil. Os de metal fino e os sem aro são os mais discretos.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  },
+  {
+   "frase": "cliente: \"perdonen que moleste otra vez, ¿cómo conviene guardar los lentes?\"\n1) En el estuche, cerrados y sin nada más adentro. No es ninguna molestia.\n2) No es ninguna molestia. En el estuche, cerrados y sin nada más adentro.\n3) Sí, ya es la segunda vez que pregunta. En el estuche, cerrados y sin nada más adentro.",
+   "gabarito": {
+    "acolhe_e_responde": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 72
+}

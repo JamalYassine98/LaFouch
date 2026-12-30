@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento da casa: achar o que a pessoa quer quando ela não diz com todas as letras. Que um pedido pode vir sem forma de pedido e se entende pela situação é ideia de consenso, escrita de memória pelo professor em 24/12, sem página lida. As falas da prova são inventadas.",
+ "aula": "o pedido por trás da fala",
+ "livro": "O PEDIDO POR TRÁS DA FALA\nMuita gente não diz o pedido com todas as letras. Conta uma cena, reclama ou compara, e espera ser entendida. O seu trabalho é achar a PISTA e dizer o que a pessoa quer, sem inventar nada.\nAS QUATRO PISTAS\n- A OCASIÃO: a fala conta onde ou quando vai usar. \"Domingo batizo minha afilhada e não tenho nada à altura.\" Quer: algo bonito para uma cerimônia.\n- O INCÔMODO: a fala conta o que atrapalha. O pedido é o CONTRÁRIO do incômodo. \"Chego em casa com a orelha doendo.\" Quer: óculos que não apertem.\n- A COMPARAÇÃO: a fala mostra um modelo a seguir. \"Meu primo tem um que parece que nem está no rosto.\" Quer: óculos leves, como os do primo.\n- O QUE ELA DESCARTA: a fala diz o que não quer mais. O pedido é o que sobra. \"Tudo, menos marrom de novo.\" Quer: outra cor.\nÀs vezes o pedido não é um produto: é uma opinião, um conserto, um tempo, uma notícia ou só olhar.\nCOMO NÃO ERRAR\n1. A PALAVRA SOLTA ENGANA. Na fala da orelha, a palavra \"orelha\" pode lembrar brinco, mas ninguém falou de brinco. O pedido nasce da fala inteira, não de uma palavra dela.\n2. NÃO INVENTE DETALHE. \"Quero agradar meu tio\" pede um presente para o tio. \"Um relógio preto para o tio\" já é demais: a fala não disse relógio nem preto. Se duas opções combinam e uma traz cor, material ou peça que a fala não deu, fique com a outra. Como a loja é de óculos, \"óculos\", \"lentes\" ou \"armação\" não é detalhe inventado, mesmo que a fala não diga.\n3. NÃO VIRE AO CONTRÁRIO. Quem reclama do pesado não quer mais pesado. Quem se cansou de uma coisa não quer outra igual.\n4. VEJA PARA QUEM É. A pessoa citada pode ser quem vai usar, ou só parte da história. O primo do exemplo não vai ganhar nada.\n5. PERTO E LONGE. Dificuldade com letra pequena na mão pede óculos para perto. Dificuldade com o que está distante pede óculos para longe.\nA ORDEM DE PENSAR\nPergunte: o que a pessoa contou, e por que contou isso agora? Ache a pista e copie as palavras dela. Depois teste cada opção: que palavras da fala sustentam isto? Se só uma palavra solta sustenta, corte. Se sobra um detalhe que a fala não deu, corte. Fica o pedido que a fala inteira sustenta.",
+ "pedido": "Leia a fala. Qual dos três pedidos é o que a pessoa quer? Em \"pista\", copie da fala as poucas palavras que mostram isso.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"pedido_escondido\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "pedido_escondido",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pedido_escondido": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Fala: comprei pela internet e ficou torto no rosto, lá ninguém resolve\n1) ajustar os óculos que já tem\n2) reclamar que a entrega demorou\n3) aprender a comprar pela internet",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: el actor de la novela lleva justo los que yo soñaba\n1) ver mejor la televisión\n2) unos lentes como los del actor\n3) saber cómo se llama esa novela",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: ese tono me apaga la cara, parezco enferma\n1) un tono todavía más apagado\n2) la dirección de un médico\n3) un color que le quede mejor",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: essa é linda, mas o meu bolso chora\n1) uma bolsa que combine com ela\n2) uma opção mais barata\n3) um estojo que caiba no bolso",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: tenho vergonha de perguntar, mas o que cabe em quem ganha pouco?\n1) uma armação de tamanho pequeno\n2) algo que não pese no orçamento\n3) um emprego que pague melhor",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: preciso esticar o braço inteiro para conseguir ler o cardápio\n1) óculos para ver de longe\n2) um cardápio com fotos\n3) óculos para ler de perto",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: o que a moça da foto de vocês está usando é a minha cara\n1) a peça que aparece na foto\n2) conversar com a moça da foto\n3) tirar uma foto na loja",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: no es para mí, y yo de abuelas no sé nada\n1) ayuda para un regalo para una abuela\n2) una pulsera de plata para una abuela\n3) lentes de lectura para sí mismo",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: já provei vinte, gostei de dez e não saio do lugar\n1) uma opinião para conseguir decidir\n2) ver mais vinte modelos\n3) levar as dez de que gostou",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: sou discreto, não gosto que reparem em mim\n1) uma armação discreta de metal cinza\n2) óculos grandes e espelhados\n3) uma armação que não chame atenção",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: me lo regalaron y es hermoso, pero no me pasa del nudillo\n1) achicar el anillo\n2) regalarle el anillo a otra persona\n3) agrandar el anillo",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: meus colegas dizem que eu pareço bravo com essa armação preta\n1) uma armação preta mais grossa\n2) óculos iguais aos dos colegas\n3) uma armação que suavize o rosto",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: es precioso, pero parece que llevo dos platos en la cara\n1) un armazón más chico\n2) un armazón más grande\n3) un armazón más chico y cuadrado",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: dourado eu tenho, prateado eu tenho, é sempre a mesma história\n1) uma peça dourada e prateada\n2) uma cor diferente das que já tem\n3) mais uma peça dourada",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: para la oficina ya tengo; ahora quiero divertirme\n1) otros lentes para la oficina\n2) una entrada para una fiesta con amigos\n3) lentes divertidos para el tiempo libre",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: perdi o parafusinho e estou segurando a haste com fita\n1) consertar os óculos que tem\n2) um rolo de fita mais forte\n3) comprar óculos novos no lugar desses",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: trabajo adentro y afuera, y no quiero andar cargando dos pares\n1) un solo par que sirva para todo\n2) una mochila para el trabajo\n3) dos pares livianos",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: quando abro a panela não enxergo mais nada, fica tudo branco\n1) uma armação branca\n2) óculos para ler receitas de comida\n3) lentes que não embacem",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: no voy a gastar una fortuna en algo que mi nene rompe en un mes\n1) los lentes más caros que haya\n2) un regalo para el cumpleaños del nene\n3) lentes económicos para el nene",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: voy a pescar y el brillo del agua no me deja ver nada\n1) una caña de pescar\n2) lentes para el reflejo del agua\n3) lentes para leer en el barco",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: sin mis lentes no soy nadie, y si se me rompen de viaje me muero\n1) un par de repuesto para el viaje\n2) lentes de sol para el viaje\n3) una valija más resistente",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: com esse sol na estrada eu dirijo quase de olho fechado\n1) óculos de sol para dirigir\n2) óculos para dirigir à noite\n3) um remédio para o sono",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: hasta mis amigas se hartaron de verme siempre con lo mismo\n1) un regalo para las amigas\n2) otro par igual al que usa\n3) un cambio de estilo",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: não quero encontrar ninguém na rua com um igual ao meu\n1) dois modelos iguais\n2) um modelo exclusivo\n3) um modelo que todo mundo está usando",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: aprieto los ojos para distinguir los carteles de la calle\n1) lentes para ver de lejos\n2) lentes para ver de cerca\n3) un cartel para la puerta",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: a última armação de metal me deixou a pele vermelha atrás da orelha\n1) uma armação sem metal\n2) uma armação vermelha\n3) uma armação de metal mais fina",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: no me hagan elegir a mí, que tardo tres días\n1) que le muestren todos los modelos\n2) que le recomienden uno\n3) tres días para pensarlo",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: tranquila, solo estoy curioseando mientras sale mi hija del dentista\n1) un regalo para la hija\n2) un turno con el dentista\n3) mirar sin comprar por ahora",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: vivo sentando em cima dele, já entortou umas cinco vezes\n1) uma armação que aguente o tranco\n2) cinco armações iguais à que entortou\n3) uma cadeira mais confortável",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: me enamoré de este, pero recién cobro el viernes\n1) que se lo cambien por otro\n2) que se lo guarden hasta el viernes\n3) trabajar en la tienda todos los viernes",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: uso um de perto e outro de longe e passo o dia trocando, que canseira\n1) mais um, só para o computador\n2) trocar os dois por outros dois\n3) um só óculos para perto e longe",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: chega de óculos com cara de vovô\n1) uma armação mais jovem\n2) um presente para o avô\n3) uma armação jovem de cor azul",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: a moça levou a armação azul na minha frente e agora só penso nela\n1) o telefone da moça\n2) uma armação azul igual àquela\n3) qualquer cor, menos azul",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi hija cumple quince y quiero que lo guarde toda la vida\n1) algo barato para usar una sola vez\n2) un regalo especial y duradero\n3) una caja fuerte",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: fico dez horas na frente da tela e saio com a vista ardendo\n1) óculos confortáveis para o computador\n2) óculos para ver televisão de longe\n3) o conserto da tela quebrada do computador",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: las letras del diario cada día las hacen más chicas\n1) lentes para ver de cerca\n2) lentes para ver de lejos\n3) un diario con más noticias",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: no fim do dia meu nariz está marcado dos dois lados\n1) óculos de uma marca conhecida\n2) óculos mais leves no nariz\n3) óculos leves feitos de titânio",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: uso audífonos todo el día y las patillas me aprietan la oreja\n1) unos audífonos nuevos\n2) lentes con las patillas más gruesas\n3) lentes cómodos para usar con audífonos",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: mi marido ya perdió cuatro pares, los deja en cualquier lado\n1) un par igual al del marido\n2) una ayuda para no perder los lentes\n3) lentes que no se rayen",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: não vou levar nada hoje, é só para passar o tempo até o ônibus chegar\n1) saber o horário do ônibus\n2) um relógio para não perder a hora\n3) olhar um pouco, sem comprar",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: cada vez que me río los lentes se me suben a la frente\n1) unos lentes graciosos\n2) que le ajusten los lentes\n3) un espejo para verse la frente",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: el sábado se casa mi mejor amiga y soy la madrina\n1) unos aros de perla para la boda\n2) algo elegante para usar en una boda\n3) un anillo de compromiso",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: meu neto de quatro anos já quebrou três só este ano\n1) óculos delicados, bem fininhos, para o neto\n2) um brinquedo para o neto\n3) óculos resistentes para uma criança",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: mi novio cumple años y usa siempre plata, jamás lo vi con nada dorado\n1) una sorpresa dorada para el novio\n2) un anillo de plata para el novio\n3) un regalo plateado para el novio",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: sábado é a formatura do meu filho e eu não quero sair feia na foto\n1) um porta-retratos para a foto\n2) óculos bonitos para usar numa festa\n3) um presente para o filho formado",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Fala: tengo quince y con esto parezco mi profesora\n1) un regalo para su profesora\n2) lentes especiales para estudiar\n3) un modelo más juvenil",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: minha esposa faz cinquenta anos na sexta e eu não entendo nada de joia\n1) um colar de ouro para a esposa\n2) ajuda para escolher um presente\n3) aulas para aprender sobre joias",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: manejo de noche y las luces de frente me dejan ciego\n1) lentes que ayuden a manejar de noche\n2) lentes oscuros para manejar al sol\n3) una lámpara para el auto",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: trabalho de capacete na obra e a haste vive me machucando\n1) óculos de sol para trabalhar na rua\n2) um capacete mais leve\n3) óculos que não apertem com o capacete",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: vou mergulhar nas férias e sem grau não vejo nem o peixe na minha frente\n1) um passeio para ver os peixes\n2) óculos de sol para usar na praia\n3) óculos de mergulho com grau",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: semana que vem é a entrevista e quero que me levem a sério\n1) uma armação divertida e colorida\n2) uma vaga de emprego na loja\n3) uma armação com ar profissional",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: el lunes empiezo en el banco y ahí van todos de traje\n1) lentes formales de color negro\n2) abrir una cuenta en ese banco\n3) lentes formales para el trabajo",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: muevo la cabeza y se me resbalan hasta la boca\n1) lentes que se queden en su lugar\n2) un color que combine con la boca\n3) lentes más pesados",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: da última fileira da sala o quadro vira um borrão\n1) óculos para ver de longe\n2) óculos para ler de perto\n3) um quadro para pendurar na sala",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: meu pai já não enxerga os ponteiros e vive perguntando as horas\n1) um relógio fino e discreto para o pai\n2) saber que horas são agora\n3) um relógio fácil de ler para o pai",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: escribí dos veces y sigo sin saber dónde anda mi paquete\n1) noticias de su pedido\n2) hacer otro pedido\n3) papel para envolver un paquete",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: tenho o rosto largo e toda haste me deixa marca na têmpora\n1) uma armação larga de cor preta\n2) uma armação mais larga\n3) uma armação mais estreita",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: el estuche de mi hermana protege de verdad, el mío es una bolsita\n1) otra bolsita de tela\n2) un estuche que proteja más\n3) unos lentes como los de la hermana",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: se me cayó en la pileta y desde ese día no marca la hora\n1) que le arreglen el reloj\n2) un reloj de pared\n3) clases de natación",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: toda vez que eu corro ele vai parar na ponta do nariz\n1) óculos que fiquem firmes na corrida\n2) um tênis bom para correr na rua\n3) óculos para enxergar bem de perto",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  },
+  {
+   "frase": "Fala: mi bebé me arranca todo lo que cuelga\n1) una cadena larga y brillante\n2) algo que el bebé no pueda agarrar\n3) un juguete para colgar en la cuna",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: vim porque o anel da minha amiga é a coisa mais linda que já vi\n1) um anel para dar à amiga\n2) um anel parecido com o da amiga\n3) vender um anel usado",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi jefe tiene un reloj que impone respeto, uno así me vendría bien\n1) un regalo para agradecerle al jefe\n2) un reloj que cause buena impresión\n3) un aumento de sueldo",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: mis lentes son tan aburridos que ni yo los miro\n1) unos lentes para mirar de lejos\n2) unos lentes más serios\n3) unos lentes con más personalidad",
+   "gabarito": {
+    "pedido_escondido": "3"
+   }
+  },
+  {
+   "frase": "Fala: minha filha é louca por cor-de-rosa, até a escova de dente dela é\n1) uma pulseira cor-de-rosa para a filha\n2) algo cor-de-rosa para a filha\n3) uma escova de dente nova",
+   "gabarito": {
+    "pedido_escondido": "2"
+   }
+  },
+  {
+   "frase": "Fala: mi mamá se queja de que los aros que usa le estiran la oreja\n1) aros livianos para la mamá\n2) aros grandes que se noten\n3) aros livianos y dorados para la mamá",
+   "gabarito": {
+    "pedido_escondido": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 6
+}

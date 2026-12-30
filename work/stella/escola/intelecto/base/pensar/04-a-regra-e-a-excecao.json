@@ -1,0 +1,418 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Regra de leitura cuidadosa. As regras das perguntas são inventadas para a aula; nenhuma é da loja.",
+ "aula": "a regra e a exceção",
+ "livro": "A REGRA E A EXCEÇÃO\nUma regra diz para QUEM ou para O QUÊ ela serve, e às vezes diz quem fica de fora. Diante de um caso, há três respostas.\n- VALE: o caso é daquilo que a regra fala, e não está na parte que ficou de fora. \"Regra: os pratos vão na máquina, menos os de madeira. Caso: um prato de louça.\" É prato, não é de madeira: vale.\n- É EXCEÇÃO: o caso está na parte que a própria regra pôs de fora. \"Caso: um prato de madeira.\" A regra citou: é exceção.\n- A REGRA NÃO FALA DISSO: o caso é de outra coisa, de outro grupo ou de outra pergunta. \"Caso: onde guardo as toalhas?\" A regra é de pratos: não fala disso.\nAS PALAVRAS QUE ABREM A EXCEÇÃO: menos, exceto, salvo, a não ser, a menos que, com exceção de. Em espanhol: menos, excepto, salvo, a menos que. O que vem logo depois delas é a exceção.\nO QUE OLHAR, NESTA ORDEM\n1. DE QUE A REGRA FALA? Diga o assunto e o grupo. O caso é disso mesmo? Se não é: a regra não fala disso. Pare aqui.\n2. O caso está no que vem depois de \"menos\", \"exceto\", \"salvo\"? Se está: é exceção.\n3. Se é do assunto e não está na exceção: vale.\nCOMO NÃO ERRAR\n- \"VALE\" não quer dizer \"pode\". Se a regra proíbe e o caso é dela, a proibição vale.\n- Detalhe que a regra não citou não tira ninguém dela. Ser simpático, ter pressa, esquecer ou não gostar não é exceção.\n- QUASE a exceção ainda é a regra. Se só o domingo ficou de fora, o sábado segue a regra.\n- \"NEM\" e \"SEM EXCEÇÃO\" fecham a porta: ninguém daquele grupo fica de fora.\n- A mesma pessoa ou o mesmo lugar não basta. Se a regra é sobre fumar no terraço, ela não fala de cantar no terraço.\nCASOS RESOLVIDOS\n\"Regra: o rádio fica desligado de manhã, menos na cozinha. Caso: às nove da manhã, alguém liga o rádio da garagem, bem baixinho.\" É rádio, é de manhã, não é na cozinha; o volume não foi citado. Vale.\n\"Regla: los barcos chicos no salen con viento, salvo el de rescate. Caso: hay viento y sale el de rescate.\" Vem depois de \"salvo\". É exceção.\n\"Regla: los barcos chicos no salen con viento, salvo el de rescate. Caso: ¿quién pinta los barcos?\" Fala de barcos, mas a pergunta é outra. A regra não fala disso.",
+ "pedido": "A regra vale para este caso, o caso é a exceção que ela mesma diz, ou a regra não fala disso?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"regra_no_caso\": escreva UMA destas opções, igual está aqui: vale · é exceção · a regra não fala disso.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "regra_no_caso",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "regra_no_caso": {
+    "type": "string",
+    "enum": [
+     "vale",
+     "é exceção",
+     "a regra não fala disso"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Regla: Se habla solo en inglés en la clase, salvo en una emergencia.\nCaso: en la clase empezó un incendio y Leo avisa en español",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Os cães andam de guia no parque, a não ser dentro do cercado.\nCaso: um cachorro bem mansinho passeia perto do lago do parque, fora do cercado",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Bicicletas não circulam na calçada, exceto as de crianças pequenas.\nCaso: um adulto com muita pressa vai de bicicleta pela calçada",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: É proibido subir no palco, salvo os artistas da noite.\nCaso: a cantora desta noite vai subir no palco",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: As reuniões de quarta começam às nove, salvo a do fim do mês.\nCaso: preciso saber em que sala é a reunião de quarta",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Los niños entran al taller acompañados, excepto los mayores de doce.\nCaso: un niño de siete años llega solo al taller",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Ninguém entra na piscina sem tomar banho antes, nem os professores.\nCaso: o professor de natação quer entrar na piscina",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Todos los paquetes se abren en la recepción, salvo los que dicen \"personal\".\nCaso: llegó un paquete que dice \"personal\"",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Los autos no entran al centro histórico, excepto los de los vecinos de la zona.\nCaso: una vecina de la zona entra en auto al centro histórico",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Toda encomenda sai com nota, salvo as amostras grátis.\nCaso: saiu uma encomenda pequena, paga pelo cliente",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Las cajas grandes van abajo, excepto las que son frágiles.\nCaso: me preguntan de qué color pintar el depósito",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: Quem mora no prédio paga a taxa de limpeza, menos o zelador.\nCaso: o zelador mora no prédio, no primeiro andar",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: No refeitório todos usam touca, exceto os visitantes.\nCaso: o cozinheiro novo começa hoje a trabalhar no refeitório",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Las bolsas de tela se lavan a mano, menos las blancas.\nCaso: no sé cómo se lava el mantel de plástico",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Nadie usa el teléfono durante la función, ni siquiera en silencio.\nCaso: un espectador lee mensajes en silencio durante la función",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Quem chega atrasado espera no corredor, menos quem traz bilhete do médico.\nCaso: o Vítor chegou atrasado por causa do trânsito",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Os remédios da prateleira de cima só saem com receita, sem exceção.\nCaso: um senhor quer pagar um sabonete com cartão",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Los domingos no se corta el pasto, salvo en la plaza.\nCaso: un vecino quiere pintar su portón el domingo",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Los postres se piden al final, salvo los helados, que se piden al principio.\nCaso: Inés quiere pedir un helado",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: O sebo não troca livros, a não ser com defeito.\nCaso: a leitora quer trocar um livro que veio com defeito: dez páginas em branco",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Quem compra três cadernos ganha uma caneta, menos no Natal.\nCaso: uma moça pergunta se há cadernos de capa verde",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Las plantas del balcón se riegan a diario, salvo los cactus.\nCaso: en el balcón hay un helecho",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: El perro no sube al sofá, ni cuando está limpio.\nCaso: el perro quiere dormir en la alfombra",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: O ônibus não para fora do ponto, exceto depois das onze da noite.\nCaso: é meia-noite e a passageira pede para descer fora do ponto",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Motos pagam metade do pedágio, exceto as de entrega, que não pagam nada.\nCaso: um caminhão chega ao pedágio",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: O caminhão de lixo passa às terças, salvo em feriado.\nCaso: o carteiro ainda não trouxe a minha carta",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: A biblioteca cobra multa por atraso, menos nas férias.\nCaso: devolvi o livro atrasado, no meio das férias",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Las llaves quedan en el tablero, excepto la de la caja fuerte, que la guarda la gerente.\nCaso: hablamos de la llave de la caja fuerte",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Os vasos de barro não vão ao forno, exceto os esmaltados.\nCaso: quero pôr um vaso de barro na janela",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Se paga la entrada al museo, salvo el primer sábado del mes.\nCaso: una turista visita el museo un miércoles",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Todos los jugadores se presentan a entrenar los martes, menos los lesionados.\nCaso: Bruno, que es jugador y está sano, dice que el martes tiene pereza",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Todos os funcionários usam uniforme, exceto os motoristas.\nCaso: o Edson é um dos motoristas da empresa",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: Os cadernos ficam na estante, menos os de desenho.\nCaso: quero saber onde ficam as tesouras",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: É proibido estacionar na frente do portão, menos aos domingos.\nCaso: sexta à tarde, um carro azul parou na frente do portão",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Los vidrios se limpian una vez por semana, excepto cuando llueve.\nCaso: esta semana hubo sol todos los días",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: No se sacan fotos en la capilla, salvo en las bodas.\nCaso: un visitante quiere sentarse un rato en la capilla",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: As mesas são por ordem de chegada, salvo para quem reservou.\nCaso: a família Prado reservou uma mesa e chegou por último",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: No se permite entrar con animales, excepto los perros guía.\nCaso: un señor ciego llega con su perro guía",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Los socios entran gratis a la pileta, excepto en enero.\nCaso: un socio pregunta si puede llevar su propia sombrilla",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: As inscrições acabam na sexta, exceto as de quem mora em outra cidade, que vão até segunda.\nCaso: o Ivo mora em outra cidade e quer se inscrever no sábado",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: No se come en la sala de lectura, excepto en los recreos.\nCaso: en plena clase, Darío quiere comer una manzana en la sala de lectura",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Crianças não usam a sauna, nem com os pais.\nCaso: uma criança quer usar a mesa de pingue-pongue",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Regla: Cada socio trae su propia toalla, salvo el día de la inauguración.\nCaso: hoy es la inauguración, y una socia vino sin toalla",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Los choferes descansan cada cuatro horas, salvo en la ciudad.\nCaso: el mecánico pregunta cada cuánto descansa él",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: Os garçons folgam na segunda, menos o chefe deles.\nCaso: a contadora do restaurante quer saber o dia de folga dela",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: O elevador de serviço é só para carga, salvo quando o outro está quebrado.\nCaso: o outro elevador funciona, e um morador sem carga quer usar o de serviço",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: El ascensor lleva hasta seis personas, sin excepción.\nCaso: alguien quiere saber a qué hora abre la terraza",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Las cartas se firman con tinta azul, menos las de despedida, que van en negro.\nCaso: voy a firmar una carta de despedida",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Los pedidos se retiran con el comprobante, salvo los que ya se pagaron por transferencia.\nCaso: una señora pagó su pedido en efectivo y viene a retirarlo",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Los discos no se prestan, excepto a los maestros.\nCaso: Elsa quiere que le presten una guitarra",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: Los empleados marcan la hora de entrada, salvo el sereno.\nCaso: la secretaria entra a trabajar a las ocho",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Todo aluno entrega o trabalho até o dia 10, salvo quem esteve internado.\nCaso: a Lara não esteve internada, só esqueceu a data",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: La basura se saca de noche, menos la de vidrio, que se saca los lunes de mañana.\nCaso: tengo una bolsa con restos de comida para sacar",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Livros podem ficar emprestados por quinze dias, menos os dicionários.\nCaso: a Noemi levou emprestado um livro de contos",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regla: Los exámenes escritos duran una hora, salvo el de matemática.\nCaso: Omar pregunta cuánto dura el examen oral de canto",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: É proibido fumar no salão, exceto na varanda.\nCaso: um convidado quer dançar no salão",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regla: El correo de la oficina se responde en el día, menos el de los viernes.\nCaso: la impresora de la oficina se quedó sin tinta",
+   "gabarito": {
+    "regra_no_caso": "a regra não fala disso"
+   }
+  },
+  {
+   "frase": "Regra: Tire os sapatos ao entrar na sala, a menos que esteja de bota de proteção.\nCaso: a eletricista vai entrar na sala de bota de proteção",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: O jardim fica fechado à noite, menos na semana da primavera.\nCaso: hoje é a noite de quinta da semana da primavera",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: La cancha se alquila por hora completa, menos los lunes, que se alquila por media hora.\nCaso: un grupo quiere la cancha este lunes",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regra: As luzes do prédio se apagam às dez, exceto as da escada.\nCaso: são onze da noite, e falamos da luz do salão de festas do prédio",
+   "gabarito": {
+    "regra_no_caso": "vale"
+   }
+  },
+  {
+   "frase": "Regra: Toda visita se identifica na portaria, com exceção dos bombeiros em serviço.\nCaso: um bombeiro em serviço chega à portaria",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  },
+  {
+   "frase": "Regla: Los alumnos no salen antes de hora, a menos que venga a buscarlos un familiar.\nCaso: la madre de Tadeo vino a buscarlo antes de hora",
+   "gabarito": {
+    "regra_no_caso": "é exceção"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 224
+}

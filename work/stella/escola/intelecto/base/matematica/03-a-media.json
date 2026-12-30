@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "a média: repartir por igual",
+ "livro": "A MÉDIA\nA média responde: \"se todos fossem iguais, quanto seria cada um?\". Em espanhol se diz \"promedio\".\nA CONTA: some todos os valores e divida por QUANTOS valores são.\n50, 70 e 90: somam 210; são três; 210 / 3 dá 70.\nCOMO NÃO ERRAR\n- Conte os valores com cuidado: é por essa quantidade que se divide, e não por 2 sempre.\n- Ponha a soma entre parênteses: (50 + 70 + 90) / 3. Sem eles, só o último seria dividido.\n- A média fica sempre ENTRE o menor e o maior. Se saiu fora, há erro na conta.\n- A média não é o valor do meio nem o que mais aparece. 1, 2 e 60 têm média 21, embora o do meio seja 2.\nA ORDEM DE PENSAR\n1. Liste os valores. 2. Conte quantos são. 3. Escreva (a soma deles) / quantos.\nCASOS RESOLVIDOS\n\"Choveu 44, 52, 60 e 48 milímetros em quatro meses.\" → (44 + 52 + 60 + 48) / 4: 51.\n\"Dormiu 5 e 9 horas.\" → (5 + 9) / 2: 7.\n\"Los puntajes fueron 80, 100 y 90.\" → (80 + 100 + 90) / 3: 90.",
+ "pedido": "Qual é a média?\nEm \"conta\": escreva a conta, curta.\nEm \"media\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "media",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "media": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Pesaram 21, 10 e 17 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "16"
+   }
+  },
+  {
+   "frase": "As notas foram 26, 37 e 30. Qual é a média?",
+   "gabarito": {
+    "media": "31"
+   }
+  },
+  {
+   "frase": "Pesaram 29, 25, 31 e 23 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "27"
+   }
+  },
+  {
+   "frase": "Pesaram 12 e 2 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "7"
+   }
+  },
+  {
+   "frase": "Pesaram 16, 24, 15, 21 e 29 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "21"
+   }
+  },
+  {
+   "frase": "En 5 semanas leyó 35, 35, 38, 43 y 34 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "37"
+   }
+  },
+  {
+   "frase": "As notas foram 18, 17, 27, 26 e 22. Qual é a média?",
+   "gabarito": {
+    "media": "22"
+   }
+  },
+  {
+   "frase": "En 2 semanas leyó 7 y 17 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "12"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 17, 21, 20, 18 y 39 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "23"
+   }
+  },
+  {
+   "frase": "As notas foram 43, 32, 41, 33 e 36. Qual é a média?",
+   "gabarito": {
+    "media": "37"
+   }
+  },
+  {
+   "frase": "Pesaram 22, 24, 22, 20 e 37 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "25"
+   }
+  },
+  {
+   "frase": "Em 5 dias vieram 8, 5, 7, 8 e 2 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "6"
+   }
+  },
+  {
+   "frase": "En 2 semanas leyó 35 y 43 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "39"
+   }
+  },
+  {
+   "frase": "As notas foram 29, 34, 34 e 19. Qual é a média?",
+   "gabarito": {
+    "media": "29"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 2 y 6 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "4"
+   }
+  },
+  {
+   "frase": "As notas foram 5, 6 e 7. Qual é a média?",
+   "gabarito": {
+    "media": "6"
+   }
+  },
+  {
+   "frase": "Pesaram 7, 1 e 4 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "4"
+   }
+  },
+  {
+   "frase": "As notas foram 18, 16, 13 e 29. Qual é a média?",
+   "gabarito": {
+    "media": "19"
+   }
+  },
+  {
+   "frase": "En 3 semanas leyó 44, 44 y 32 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "40"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 23, 27, 20, 19 y 16 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "21"
+   }
+  },
+  {
+   "frase": "Pesaram 34, 33, 27 e 30 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "31"
+   }
+  },
+  {
+   "frase": "Pesaram 35, 36, 39 e 38 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "37"
+   }
+  },
+  {
+   "frase": "En 3 semanas leyó 36, 32 y 34 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "34"
+   }
+  },
+  {
+   "frase": "Pesaram 15, 23 e 13 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "17"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 26, 23, 21, 22 y 38 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "26"
+   }
+  },
+  {
+   "frase": "En 5 semanas leyó 3, 8, 9, 13 y 2 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "7"
+   }
+  },
+  {
+   "frase": "As notas foram 28, 35, 29, 26 e 32. Qual é a média?",
+   "gabarito": {
+    "media": "30"
+   }
+  },
+  {
+   "frase": "Pesaram 42, 41 e 31 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "38"
+   }
+  },
+  {
+   "frase": "Em 3 dias vieram 35, 37 e 21 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "31"
+   }
+  },
+  {
+   "frase": "As notas foram 23, 30 e 34. Qual é a média?",
+   "gabarito": {
+    "media": "29"
+   }
+  },
+  {
+   "frase": "Em 3 dias vieram 23, 20 e 17 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "20"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 37, 39 y 35 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "37"
+   }
+  },
+  {
+   "frase": "Pesaram 30, 33 e 36 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "33"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 32, 24, 34 y 26 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "29"
+   }
+  },
+  {
+   "frase": "En 3 semanas leyó 9, 15 y 9 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "11"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 23, 23, 19 y 3 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "17"
+   }
+  },
+  {
+   "frase": "Pesaram 29, 25, 25, 25 e 51 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "31"
+   }
+  },
+  {
+   "frase": "Em 2 dias vieram 35 e 41 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "38"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 22 y 12 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "17"
+   }
+  },
+  {
+   "frase": "Em 2 dias vieram 10 e 16 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "13"
+   }
+  },
+  {
+   "frase": "Pesaram 7, 4, 13 e 8 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "8"
+   }
+  },
+  {
+   "frase": "En 4 semanas leyó 11, 17, 9 y 23 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "15"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 38, 42, 39 y 25 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "36"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 17 y 15 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "16"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Pesaram 17 e 25 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "21"
+   }
+  },
+  {
+   "frase": "As notas foram 35, 44, 44 e 29. Qual é a média?",
+   "gabarito": {
+    "media": "38"
+   }
+  },
+  {
+   "frase": "En 2 semanas leyó 42 y 36 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "39"
+   }
+  },
+  {
+   "frase": "As notas foram 39, 36, 35, 41 e 49. Qual é a média?",
+   "gabarito": {
+    "media": "40"
+   }
+  },
+  {
+   "frase": "Em 2 dias vieram 3 e 13 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "8"
+   }
+  },
+  {
+   "frase": "Em 3 dias vieram 32, 30 e 25 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "29"
+   }
+  },
+  {
+   "frase": "Pesaram 26, 23, 23, 19 e 14 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "21"
+   }
+  },
+  {
+   "frase": "Pesaram 16, 13, 16, 8 e 7 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "12"
+   }
+  },
+  {
+   "frase": "Em 2 dias vieram 8 e 16 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "12"
+   }
+  },
+  {
+   "frase": "Pesaram 36, 43, 35 e 34 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "37"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 19, 18 y 5 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "14"
+   }
+  },
+  {
+   "frase": "As notas foram 42 e 38. Qual é a média?",
+   "gabarito": {
+    "media": "40"
+   }
+  },
+  {
+   "frase": "Pesaram 19 e 15 quilos. Qual é o peso médio?",
+   "gabarito": {
+    "media": "17"
+   }
+  },
+  {
+   "frase": "En 4 semanas leyó 8, 9, 5 y 2 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "6"
+   }
+  },
+  {
+   "frase": "As notas foram 26, 20, 31 e 23. Qual é a média?",
+   "gabarito": {
+    "media": "25"
+   }
+  },
+  {
+   "frase": "En 3 semanas leyó 26, 32 y 29 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "29"
+   }
+  },
+  {
+   "frase": "Em 5 dias vieram 39, 29, 39, 39 e 29 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "35"
+   }
+  },
+  {
+   "frase": "Los tiempos fueron 43, 39, 40, 41 y 27 minutos. ¿Cuál es el promedio?",
+   "gabarito": {
+    "media": "38"
+   }
+  },
+  {
+   "frase": "En 5 semanas leyó 21, 19, 17, 23 y 35 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "23"
+   }
+  },
+  {
+   "frase": "Em 2 dias vieram 18 e 10 pessoas. Qual é a média por dia?",
+   "gabarito": {
+    "media": "14"
+   }
+  },
+  {
+   "frase": "As notas foram 23, 26 e 26. Qual é a média?",
+   "gabarito": {
+    "media": "25"
+   }
+  },
+  {
+   "frase": "En 4 semanas leyó 30, 31, 28 y 27 páginas. ¿Cuál es el promedio por semana?",
+   "gabarito": {
+    "media": "29"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 462
+}

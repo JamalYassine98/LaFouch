@@ -1,0 +1,426 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso. As respostas foram montadas por programa.",
+ "aula": "inglês: os números",
+ "livro": "OS NÚMEROS EM INGLÊS\nDE 0 A 12: zero, one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve.\nOS \"-TEEN\" (13 a 19): thirteen 13, fourteen 14, fifteen 15, sixteen 16, seventeen 17, eighteen 18, nineteen 19.\nAS DEZENAS (-TY): twenty 20, thirty 30, forty 40, fifty 50, sixty 60, seventy 70, eighty 80, ninety 90.\nJUNTAR: dezena, traço, unidade: \"twenty-one\" é 21.\nHUNDRED é cem: \"three hundred\" é 300. Depois vem \"and\" e o resto: \"three hundred and five\" é 305.\nTHOUSAND é mil: \"ten thousand\" é 10000.\nCOMO NÃO ERRAR\n- -TEEN e -TY são os que mais se confundem: sixteen é 16, sixty é 60; thirteen é 13, thirty é 30.\n- \"hundred and five\" é 105 e não 150: o que vem depois do and vale o que diz, sozinho.\n- \"hundred and fifty\" é 150.\nA ORDEM DE PENSAR\n1. Há thousand? O que vem antes, vezes mil. 2. Há hundred? O que vem antes, vezes cem. 3. Junte a dezena e a unidade do fim.\nCASOS RESOLVIDOS\n\"eight hundred and twenty-one\" → 800 + 21: 821.\n\"one hundred and thirteen\" → 100 + 13: 113.\n\"seventeen\" → termina em -teen: 17.",
+ "pedido": "Que número é este, em inglês?\nEm \"o_numero\": só o número, em algarismos, sem ponto\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_numero",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_numero": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "twelve",
+   "gabarito": {
+    "o_numero": "12"
+   }
+  },
+  {
+   "frase": "We sold nine hundred and nineteen last month.",
+   "gabarito": {
+    "o_numero": "919"
+   }
+  },
+  {
+   "frase": "We sold nine hundred and seventy-one last month.",
+   "gabarito": {
+    "o_numero": "971"
+   }
+  },
+  {
+   "frase": "It costs nine hundred and forty-nine dollars.",
+   "gabarito": {
+    "o_numero": "949"
+   }
+  },
+  {
+   "frase": "We sold thirty last month.",
+   "gabarito": {
+    "o_numero": "30"
+   }
+  },
+  {
+   "frase": "I need eighteen boxes.",
+   "gabarito": {
+    "o_numero": "18"
+   }
+  },
+  {
+   "frase": "I need thirty boxes.",
+   "gabarito": {
+    "o_numero": "30"
+   }
+  },
+  {
+   "frase": "I need three hundred and fifty-three boxes.",
+   "gabarito": {
+    "o_numero": "353"
+   }
+  },
+  {
+   "frase": "sixty-eight",
+   "gabarito": {
+    "o_numero": "68"
+   }
+  },
+  {
+   "frase": "It costs eighty dollars.",
+   "gabarito": {
+    "o_numero": "80"
+   }
+  },
+  {
+   "frase": "It costs seven thousand dollars.",
+   "gabarito": {
+    "o_numero": "7000"
+   }
+  },
+  {
+   "frase": "Room twenty, please.",
+   "gabarito": {
+    "o_numero": "20"
+   }
+  },
+  {
+   "frase": "I need twelve boxes.",
+   "gabarito": {
+    "o_numero": "12"
+   }
+  },
+  {
+   "frase": "We sold five hundred and eighty-seven last month.",
+   "gabarito": {
+    "o_numero": "587"
+   }
+  },
+  {
+   "frase": "It costs fifteen dollars.",
+   "gabarito": {
+    "o_numero": "15"
+   }
+  },
+  {
+   "frase": "We sold seven hundred and forty-two last month.",
+   "gabarito": {
+    "o_numero": "742"
+   }
+  },
+  {
+   "frase": "We sold fifty-four last month.",
+   "gabarito": {
+    "o_numero": "54"
+   }
+  },
+  {
+   "frase": "I need eleven boxes.",
+   "gabarito": {
+    "o_numero": "11"
+   }
+  },
+  {
+   "frase": "nineteen",
+   "gabarito": {
+    "o_numero": "19"
+   }
+  },
+  {
+   "frase": "He is number forty-three in the list.",
+   "gabarito": {
+    "o_numero": "43"
+   }
+  },
+  {
+   "frase": "two hundred and nine",
+   "gabarito": {
+    "o_numero": "209"
+   }
+  },
+  {
+   "frase": "It costs forty-six dollars.",
+   "gabarito": {
+    "o_numero": "46"
+   }
+  },
+  {
+   "frase": "I need eighty-seven boxes.",
+   "gabarito": {
+    "o_numero": "87"
+   }
+  },
+  {
+   "frase": "He is number seven hundred and forty-nine in the list.",
+   "gabarito": {
+    "o_numero": "749"
+   }
+  },
+  {
+   "frase": "He is number eighteen in the list.",
+   "gabarito": {
+    "o_numero": "18"
+   }
+  },
+  {
+   "frase": "Room seven thousand, please.",
+   "gabarito": {
+    "o_numero": "7000"
+   }
+  },
+  {
+   "frase": "Room four hundred and twenty-seven, please.",
+   "gabarito": {
+    "o_numero": "427"
+   }
+  },
+  {
+   "frase": "He is number seventy-two in the list.",
+   "gabarito": {
+    "o_numero": "72"
+   }
+  },
+  {
+   "frase": "It costs one hundred and ninety-five dollars.",
+   "gabarito": {
+    "o_numero": "195"
+   }
+  },
+  {
+   "frase": "I need five hundred and five boxes.",
+   "gabarito": {
+    "o_numero": "505"
+   }
+  },
+  {
+   "frase": "He is number sixty-four in the list.",
+   "gabarito": {
+    "o_numero": "64"
+   }
+  },
+  {
+   "frase": "It costs sixty dollars.",
+   "gabarito": {
+    "o_numero": "60"
+   }
+  },
+  {
+   "frase": "thirty-one",
+   "gabarito": {
+    "o_numero": "31"
+   }
+  },
+  {
+   "frase": "I need one hundred and forty-four boxes.",
+   "gabarito": {
+    "o_numero": "144"
+   }
+  },
+  {
+   "frase": "We sold forty last month.",
+   "gabarito": {
+    "o_numero": "40"
+   }
+  },
+  {
+   "frase": "two hundred and five",
+   "gabarito": {
+    "o_numero": "205"
+   }
+  },
+  {
+   "frase": "It costs ninety dollars.",
+   "gabarito": {
+    "o_numero": "90"
+   }
+  },
+  {
+   "frase": "sixty",
+   "gabarito": {
+    "o_numero": "60"
+   }
+  },
+  {
+   "frase": "I need forty-one boxes.",
+   "gabarito": {
+    "o_numero": "41"
+   }
+  },
+  {
+   "frase": "I need fifty boxes.",
+   "gabarito": {
+    "o_numero": "50"
+   }
+  },
+  {
+   "frase": "fourteen",
+   "gabarito": {
+    "o_numero": "14"
+   }
+  },
+  {
+   "frase": "It costs seventeen dollars.",
+   "gabarito": {
+    "o_numero": "17"
+   }
+  },
+  {
+   "frase": "We sold fifty-three last month.",
+   "gabarito": {
+    "o_numero": "53"
+   }
+  },
+  {
+   "frase": "We sold nineteen last month.",
+   "gabarito": {
+    "o_numero": "19"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "I need sixty boxes.",
+   "gabarito": {
+    "o_numero": "60"
+   }
+  },
+  {
+   "frase": "four thousand",
+   "gabarito": {
+    "o_numero": "4000"
+   }
+  },
+  {
+   "frase": "Room six thousand, please.",
+   "gabarito": {
+    "o_numero": "6000"
+   }
+  },
+  {
+   "frase": "I need six hundred and sixty-three boxes.",
+   "gabarito": {
+    "o_numero": "663"
+   }
+  },
+  {
+   "frase": "He is number sixty-seven in the list.",
+   "gabarito": {
+    "o_numero": "67"
+   }
+  },
+  {
+   "frase": "We sold five thousand last month.",
+   "gabarito": {
+    "o_numero": "5000"
+   }
+  },
+  {
+   "frase": "It costs eight thousand dollars.",
+   "gabarito": {
+    "o_numero": "8000"
+   }
+  },
+  {
+   "frase": "He is number four hundred and seventy-seven in the list.",
+   "gabarito": {
+    "o_numero": "477"
+   }
+  },
+  {
+   "frase": "six hundred and fifty-five",
+   "gabarito": {
+    "o_numero": "655"
+   }
+  },
+  {
+   "frase": "seven hundred and thirty-three",
+   "gabarito": {
+    "o_numero": "733"
+   }
+  },
+  {
+   "frase": "We sold two hundred and forty-six last month.",
+   "gabarito": {
+    "o_numero": "246"
+   }
+  },
+  {
+   "frase": "Room sixty, please.",
+   "gabarito": {
+    "o_numero": "60"
+   }
+  },
+  {
+   "frase": "fifty-three",
+   "gabarito": {
+    "o_numero": "53"
+   }
+  },
+  {
+   "frase": "It costs ninety-nine dollars.",
+   "gabarito": {
+    "o_numero": "99"
+   }
+  },
+  {
+   "frase": "I need sixty-three boxes.",
+   "gabarito": {
+    "o_numero": "63"
+   }
+  },
+  {
+   "frase": "He is number forty-nine in the list.",
+   "gabarito": {
+    "o_numero": "49"
+   }
+  },
+  {
+   "frase": "Room thirteen, please.",
+   "gabarito": {
+    "o_numero": "13"
+   }
+  },
+  {
+   "frase": "Room eighteen, please.",
+   "gabarito": {
+    "o_numero": "18"
+   }
+  },
+  {
+   "frase": "It costs five hundred and seventy dollars.",
+   "gabarito": {
+    "o_numero": "570"
+   }
+  },
+  {
+   "frase": "He is number eighty-five in the list.",
+   "gabarito": {
+    "o_numero": "85"
+   }
+  },
+  {
+   "frase": "We sold two thousand last month.",
+   "gabarito": {
+    "o_numero": "2000"
+   }
+  },
+  {
+   "frase": "I need twenty-seven boxes.",
+   "gabarito": {
+    "o_numero": "27"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 473
+}

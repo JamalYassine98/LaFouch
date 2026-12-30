@@ -1,0 +1,425 @@
+{
+ "_materia": "O computador e o celular\n26\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o básico estável e de consenso, sem marca. A busca na internet devolveu só títulos e endereços: nenhuma página foi lida. Títulos achados sobre o assunto: MDN (como a internet funciona), TechTarget (wi-fi e internet), Cloudflare (o que é a nuvem).",
+ "aula": "internet, wi-fi, nuvem ou servidor",
+ "livro": "INTERNET, WI-FI, NUVEM E SERVIDOR\n- INTERNET: a rede MUNDIAL que liga redes e computadores de todos os países. Chega à casa por uma empresa, por cabo ou antena, ou ao celular pelos dados móveis. \"Caiu na cidade inteira.\"\n- WI-FI: a ligação SEM FIO, de alcance curto, entre o aparelho e o ROTEADOR (em espanhol, router). Tem nome e senha. \"Qual é a senha da rede daqui?\"\n- SERVIDOR: um COMPUTADOR que atende outros: recebe pedidos e responde, entregando páginas, mensagens ou arquivos. Costuma ficar sempre ligado. \"A máquina que entrega o site.\"\n- NUVEM (em espanhol, nube): GUARDAR e USAR as suas coisas à distância, pela internet, nos servidores de uma empresa. Você entra com a sua conta, de qualquer aparelho. \"Minhas fotos estão na conta, não no celular.\"\nO QUE OLHAR NA FRASE, NESTA ORDEM\n1. Fala de coisas da pessoa (fotos, textos, contatos) guardadas on-line, na conta, abertas em vários aparelhos? NUVEM.\n2. Fala de UMA máquina ou computador que responde, entrega ou atende os outros? SERVIDOR.\n3. Fala do caminho ATÉ o roteador: sem fio, senha da rede, sinal forte ou fraco, perto e longe? WI-FI. Mas, se o sinal está bom e nada abre, vá ao 4.\n4. Fala da rede do mundo, da empresa que traz a ligação, ou diz que o roteador vai bem e nada abre? INTERNET.\nCOMO NÃO ERRAR\n- Wi-fi não é internet. O wi-fi vai do aparelho ATÉ o roteador; a internet vai do roteador PARA o mundo. Pode haver wi-fi cheio e nenhuma internet. E pode haver internet sem wi-fi: por cabo ou pelos dados do celular.\n- Nuvem e servidor: a nuvem funciona em servidores. Se a frase olha para a MÁQUINA que atende, é servidor. Se olha para as COISAS guardadas e o acesso pela conta, é nuvem.\n- Um site só fora do ar: o problema costuma ser o servidor dele. Todos os sites fora do ar: falta internet.\nCASOS RESOLVIDOS\n\"Tenho todas as barrinhas, e mesmo assim nada carrega, em nenhum aparelho.\" As barrinhas são do wi-fi, e ele está bom. Falta o que vem depois do roteador: internet.\n\"Na varanda as barrinhas somem.\" Depende da distância do roteador: wi-fi.\n\"Escrevi a receita no tablet e a li no celular da minha mãe, com a minha conta.\" Coisa minha, em vários aparelhos: nuvem.\n\"A máquina do site da rádio desligou.\" É a máquina que entrega: servidor.",
+ "pedido": "De qual destas quatro coisas a frase fala (a que ela descreve, a que se usa ou a que falta)?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"coisa_da_rede\": escreva UMA destas opções, igual está aqui: wi-fi · internet · nuvem · servidor.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "coisa_da_rede",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "coisa_da_rede": {
+    "type": "string",
+    "enum": [
+     "wi-fi",
+     "internet",
+     "nuvem",
+     "servidor"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Une o notebook ao roteador sem usar cabo.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Contraté espacio en línea para guardar los videos que no caben en mi computadora.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "As páginas estão nela, mas ela é maior que as páginas: é a rede toda.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Pasé las fotos viejas a mi cuenta en línea; ya no están en el celular, pero todavía las miro.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Mi agenda se ve igual en el celular y en la tableta porque está guardada en mi cuenta.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Duas pessoas mexem na mesma planilha, guardada na conta on-line, cada uma na sua casa.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "En el pasillo del hotel hay una red sin cable para los huéspedes.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Una computadora común también puede serlo, si su trabajo es atender a las otras.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Hubo un corte en toda la ciudad y nadie pudo entrar a ninguna página.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "El celular encuentra varias redes de los vecinos, todas con candado.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Hay edificios llenos de estas máquinas, encendidas las 24 horas para responder pedidos.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Mi celular pide y ella responde: así llega cada página.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Trabalha numa sala fria, sem ninguém sentado na frente, atendendo pedidos da rede.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "O alcance é curto: da esquina já não pega.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Tanta gente entrou ao mesmo tempo que a máquina da loja virtual não deu conta de responder.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "É um computador que passa o dia respondendo aos pedidos de outros computadores.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Se esse computador desligar, os outros da empresa ficam sem quem lhes responda.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "El proveedor avisó que esta noche la ciudad quedará sin conexión con el resto del mundo.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Las rayitas están llenas, y eso solo dice que llego bien al router.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Con un cable, sin nada inalámbrico, mi computadora llega a páginas de otros continentes.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "O sinal do roteador está cheio, mas nenhum site abre em aparelho nenhum da casa: o que falta?",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Um cabo se rompeu na rua, e no bairro todo ninguém abre página, nem com fio nem sem fio.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Comecei o texto no trabalho e terminei em casa, em outro computador: bastou entrar na minha conta.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Cambié la contraseña de la red de casa y ahora todos los aparatos sin cable piden la nueva.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Meus documentos não ocupam espaço no aparelho: ficam guardados à distância, com uma empresa.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "El juego en línea avisa que la máquina que une a los jugadores está en mantenimiento.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "El técnico reinició la máquina que reparte los documentos a las demás computadoras de la oficina.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "No es una sola empresa ni una sola máquina: son millones de redes unidas entre sí.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Es guardar mis cosas en máquinas ajenas y usarlas a distancia, sin ver nunca esas máquinas.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Todo lo demás abre; solo falla la tienda en línea, porque se apagó la máquina que la atiende.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Guardo uma cópia das fotos fora do celular, na minha conta, sem pen drive.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "No escritório, um computador fica só para entregar documentos aos outros dez.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Por ela passam os e-mails, as páginas e as chamadas de vídeo entre países.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Cheguei ao café e pedi o nome da rede e a senha.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "O computador queimou, mas as minhas coisas continuaram a salvo na conta on-line.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Mudei o roteador para o meio da casa e a sala ganhou sinal.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "As paredes grossas atrapalham as ondas que saem do roteador.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Es la conexión por el aire entre el teléfono y el router, nada más.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "A foto não está no aparelho: está na minha conta, e eu a vejo de onde estiver.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Chega por cabo, por antena ou por satélite, e une as redes de todos os países.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Es la red de redes: une las de las casas, las empresas y los países.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Cambié de teléfono y mis contactos volvieron solos al poner mi cuenta.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Con cable la computadora anda; sin cable, no encuentra el router.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "A empresa que contratei traz até a minha casa a ligação com a rede mundial.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Desde la ruta, con los datos del celular, leo una página de Japón.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "A impressora e o computador conversam pelo ar, na rede da casa, sem abrir página nenhuma.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Digito um endereço, e o meu pedido chega a uma máquina que devolve a página.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "É a máquina que recebe a correspondência eletrônica e a entrega quando o destinatário pede.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "No quarto dos fundos o sinal do roteador chega fraco.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Perdi o celular, entrei na minha conta pelo novo e as fotos apareceram.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "El vecino me pasó la clave de la red inalámbrica de su casa.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "No llevé memoria USB: en la oficina entré con mi clave y ahí estaba la presentación.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "No es para jugar ni para escribir: está prendida siempre para contestarles a otras máquinas.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "A máquina que hospeda o jornal parou, e só essa página saiu do ar.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "No sítio não há roteador; chego a ela pelos dados do celular.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Llego bien al router, pero del router hacia afuera no sale nada.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Es la computadora que entrega la página cuando alguien la pide.",
+   "gabarito": {
+    "coisa_da_rede": "servidor"
+   }
+  },
+  {
+   "frase": "Não sei em que cidade está o meu álbum; só sei que o abro em qualquer aparelho com a minha senha.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "En el patio se corta; cerca del router vuelve.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Desliguei isso no celular, e ele deixou de usar a rede da casa e passou para os dados da operadora.",
+   "gabarito": {
+    "coisa_da_rede": "wi-fi"
+   }
+  },
+  {
+   "frase": "Liga computadores do mundo inteiro uns aos outros.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  },
+  {
+   "frase": "Compartí el álbum con mi hermana; ella lo mira en línea, sin que yo le mande foto por foto.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Se mojó la notebook, pero el informe estaba guardado en línea y lo abrí en otra.",
+   "gabarito": {
+    "coisa_da_rede": "nuvem"
+   }
+  },
+  {
+   "frase": "Pago una cuenta al mes para que mi casa esté unida a la red mundial.",
+   "gabarito": {
+    "coisa_da_rede": "internet"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 342
+}

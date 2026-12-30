@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de escrita. A busca de 24/12 devolveu só os títulos das páginas, não o texto: o conteúdo foi escrito de memória pelo professor. Páginas achadas que tratam do assunto, por conferir: gov.br, \"Escrevendo o seu texto\"; Unicamp, \"Guia de linguagem simples\"; Serpro, \"Manual de linguagem simples\". Os textos difíceis e as explicações são inventados para a aula; o que cada tratamento de lente faz também foi escrito de memória (títulos achados: All About Vision, \"Types of eyeglass lenses\"; FramesDirect, \"Optical glossary\"). A resposta se decide só comparando com o texto da pergunta.",
+ "aula": "dizer simples o que é difícil",
+ "livro": "DIZER SIMPLES O QUE É DIFÍCIL\nExplicar bem a um cliente é dizer A MESMA COISA com palavras de casa. A boa explicação passa em dois testes, nesta ordem:\nTESTE 1: ESTÁ CERTA? Ela diz o mesmo que o texto difícil. Compare quem, quanto, quando, onde e o sim ou não. Está errada a explicação que:\n- vira o contrário: o texto diz \"antes\" e ela diz \"depois\";\n- troca uma coisa por outra: o texto diz que a peça está torta e ela diz que se perdeu;\n- promete demais: o texto diz \"reduz\", \"pode\", \"menos risco\", e ela diz \"nunca\", \"sempre\", \"ninguém\".\nTESTE 2: ESTÁ SIMPLES? Não sobrou nenhuma palavra de técnico, de médico, de advogado ou de escritório. Exemplos de palavra difícil e da troca: \"ingerir\" = comer ou beber; \"efetuar\" = fazer; \"residência\" = casa; \"é vedado\" = é proibido. Em espanhol: \"abonar\" = pagar; \"adquirir\" = comprar.\nA certa é a que passa NOS DOIS testes.\nCOMO NÃO ERRAR\n- A explicação cheia de palavras difíceis costuma estar certa e parecer séria. Mesmo assim, risque: o cliente não vai entender.\n- A explicação fácil de ler pode estar errada. Fácil não quer dizer verdadeira: volte ao texto e compare.\n- Trocar um nome por um exemplo do dia a dia é permitido, se o sentido fica igual: \"utensílio cortante\" pode virar \"faca ou tesoura\".\n- Não escolha pelo tamanho. A simples às vezes é mais comprida, porque troca uma palavra difícil por três fáceis.\nA ORDEM DE PENSAR\n1. Leia o texto e diga para você, em cinco palavras, o que ele quer dizer. 2. Risque a que diz outra coisa. 3. Risque a que ainda tem palavra difícil. 4. Fique com a que sobrou.\nCASOS RESOLVIDOS\nCaso 1. Texto: \"Não expor o produto a temperaturas elevadas.\"\na) \"Evite a exposição térmica do produto.\" Está certa, mas \"exposição térmica\" é difícil: risca.\nb) \"Deixe o produto no sol para secar.\" Diz o contrário: risca.\nc) \"Não deixe isto em lugar muito quente.\" Diz o mesmo, com palavras de casa: é a certa.\nCaso 2. Texto: \"O medicamento pode ocasionar náuseas.\"\na) \"Este remédio sempre faz vomitar.\" O texto diz \"pode\"; \"sempre\" promete demais: risca.\nb) \"Este remédio pode dar enjoo.\" Certa: \"enjoo\" é a palavra de casa para \"náusea\".\nc) \"Este remédio cura o enjoo.\" Contrário: risca.\nCaso 3. Texto: \"Se requiere reserva previa.\"\na) \"Es requisito la reserva con antelación.\" Palavras de escritório: risca.\nb) \"Hay que reservar antes de venir.\" Certa.\nc) \"Podés venir y reservar acá.\" Trocou o antes pelo depois: risca.",
+ "pedido": "Qual das três explica este texto a um cliente sem palavra difícil e sem erro?\nPrimeiro diga na \"pista\" o defeito das outras duas.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"explica_simples\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "explica_simples",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "explica_simples": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Texto: \"Para o mesmo grau, a lente de alto índice apresenta menor espessura.\"\n1) Esta lente é mais fina porque tem menos grau.\n2) O grau é o mesmo, só que esta lente é mais fina.\n3) O maior índice de refração reduz a espessura da lente.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"A tinta é atóxica, mas não deve ser ingerida.\"\n1) A tinta não é veneno, mas não é para comer nem beber.\n2) A tinta não é veneno, então pode engolir sem medo.\n3) A ingestão é contraindicada, embora a tinta seja atóxica.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"O morador está isento da taxa de limpeza.\"\n1) O morador não paga a taxa de limpeza.\n2) O morador goza de isenção da referida taxa.\n3) O morador paga só metade da taxa de limpeza.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"La protección ultravioleta del lente puede ser incolora.\"\n1) La protección ultravioleta puede carecer de pigmentación.\n2) Un lente transparente también puede cuidar los ojos del sol.\n3) Solo los lentes oscuros pueden cuidar los ojos del sol.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O elevador encontra-se inoperante para manutenção preventiva.\"\n1) O elevador está funcionando, mas faz barulho.\n2) Inoperância do elevador em virtude de manutenção preventiva.\n3) O elevador está parado porque estão fazendo uma revisão, para ele não quebrar.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"É vedada a entrada de animais, exceto cães-guia.\"\n1) Cachorro nenhum pode entrar, nem o que guia pessoa cega.\n2) Fica vedado o ingresso de animais, salvo os cães-guia.\n3) Animal não entra; só o cachorro que guia pessoa cega.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El menor debe concurrir acompañado por un adulto responsable.\"\n1) La concurrencia del menor exige la presencia de un adulto responsable.\n2) El chico tiene que venir con una persona grande que lo cuide.\n3) El chico tiene que venir solo, sin personas grandes.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"El tratamiento hidrofóbico reduce la adherencia de gotas al lente.\"\n1) Cuando llueve, el lente se limpia solo y ya no hace falta lavarlo.\n2) Cuando llueve, el agua resbala y casi no queda en el lente.\n3) Por ser hidrofóbico, el lente disminuye la adherencia de gotas.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"A sessão terá início, impreterivelmente, às vinte horas.\"\n1) Começa às oito da noite, sem falta e sem atraso.\n2) Começa às oito, mas pode ser que mudem para as nove.\n3) O início da sessão dar-se-á impreterivelmente às vinte horas.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"A lente fotossensível escurece sob radiação ultravioleta e clareia na ausência dela.\"\n1) A lente altera a sua tonalidade conforme a radiação ultravioleta incidente.\n2) No sol a lente fica escura; longe do sol, ela clareia de novo.\n3) Dentro de casa a lente fica escura; no sol, ela clareia de novo.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O veículo está com a documentação irregular.\"\n1) Os papéis do carro não estão em dia.\n2) O motor do carro está com um defeito.\n3) A situação documental do veículo é irregular.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"Toda lesión ocular requiere atención médica inmediata.\"\n1) Ante una lesión ocular, procúrese asistencia facultativa.\n2) Si te lastimaste el ojo, andá al médico ya mismo.\n3) Si te lastimaste el ojo, esperá unos días a ver si mejora.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"El queso debe consumirse a temperatura ambiente.\"\n1) Sacá el queso de la heladera un rato antes de comerlo.\n2) Comé el queso bien frío, recién sacado de la heladera.\n3) Calentá el queso en el horno antes de comerlo.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"É imprescindível a apresentação de documento com foto.\"\n1) Se tiver um documento com foto, traga; se não, tudo bem.\n2) Traga uma foto sua para colar no documento.\n3) Traga um documento que tenha a sua foto: sem ele, não dá para fazer.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"O creme é de uso tópico.\"\n1) Este creme destina-se exclusivamente à aplicação tópica.\n2) Este creme é para usar só nos dias quentes.\n3) Este creme é para passar na pele, não para engolir.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"Las plazas son limitadas y se asignan por orden de inscripción.\"\n1) Hay pocos lugares: el que se anota primero, entra.\n2) Hay pocos lugares y se reparten por sorteo.\n3) La asignación de plazas se rige por el orden de inscripción.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"A lente polarizada atenua o ofuscamento provocado por superfícies refletoras.\"\n1) Ela acende uma luz para você enxergar no escuro.\n2) Ela diminui aquele clarão do sol quando ele bate na água ou na estrada.\n3) Ela atenua o ofuscamento oriundo de superfícies refletoras.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O produto é inflamável; manter distante de fontes de calor.\"\n1) Isto pega fogo fácil: deixe longe do fogão.\n2) Isto não pega fogo: pode deixar perto do fogão.\n3) Isto estraga no frio: não ponha na geladeira.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"O reservatório encontra-se abaixo do nível mínimo para operação.\"\n1) Tem tão pouca água na caixa que não dá para usar.\n2) A caixa está cheia demais e a água vai derramar.\n3) O nível do reservatório é insuficiente para a operação.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El vuelo registra una demora estimada de cuarenta minutos.\"\n1) La aeronave registra una demora estimada de cuarenta minutos.\n2) El viaje en avión dura unos cuarenta minutos.\n3) El avión va a salir unos cuarenta minutos más tarde.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"O tecido da mochila é impermeável, porém o zíper permite infiltração.\"\n1) A água não passa pelo pano, mas pode entrar pelo zíper.\n2) O zíper não impede a infiltração, apesar do tecido impermeável.\n3) A água passa pelo pano, mas não entra pelo zíper.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El margen de tolerancia por atraso es de diez minutos.\"\n1) La tolerancia horaria no excederá los diez minutos.\n2) Te esperamos hasta diez minutos, no más.\n3) Vas a tener que esperar diez minutos.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"A conta vence no dia dez; após o vencimento, incidem juros.\"\n1) Espere passar o dia dez, que a conta fica mais barata.\n2) Após o vencimento, haverá incidência de juros sobre o débito.\n3) Pague até o dia dez; depois disso, a conta fica mais cara.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"A comercialização de alimentos neste local está suspensa.\"\n1) Por enquanto, não se pode comer aqui.\n2) Por enquanto, não se vende comida aqui.\n3) Está suspensa a comercialização de gêneros alimentícios.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O aparelho possui autonomia de seis horas.\"\n1) A bateria leva seis horas para carregar.\n2) O aparelho dispõe de seis horas de autonomia energética.\n3) Com a bateria cheia, ele funciona seis horas.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"O não comparecimento acarretará o cancelamento da matrícula no curso.\"\n1) A ausência ensejará o cancelamento da matrícula.\n2) Quem se inscreveu no curso e não aparecer perde a vaga.\n3) Quem faltar pode vir em outra semana, sem problema.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"La montura es apta para graduaciones elevadas.\"\n1) La montura es compatible con dioptrías elevadas.\n2) Este armazón es para quien ve bien y no usa aumento.\n3) En este armazón se pueden poner lentes de mucho aumento.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El arancel de inscripción no es reembolsable.\"\n1) Si te anotás y después no venís, esa plata no se devuelve.\n2) El arancel abonado no será objeto de reembolso.\n3) Si te anotás y después no venís, te devuelven la mitad.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El lente bifocal tiene una zona superior para visión lejana y una inferior para visión próxima.\"\n1) La zona inferior corrige la visión próxima y la superior, la lejana.\n2) Por arriba se lee y por abajo se mira de lejos.\n3) Por arriba se mira de lejos y por abajo se lee.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"Administrar uma cápsula a cada doze horas.\"\n1) Tome uma cápsula por hora, até completar doze.\n2) Tome uma cápsula de manhã e outra doze horas depois.\n3) A posologia é de uma cápsula por intervalo de doze horas.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O trajeto do ônibus sofrerá alteração em decorrência de obras na via.\"\n1) Obras na via ocasionarão alteração do itinerário do coletivo.\n2) O ônibus vai mudar de caminho por causa da obra na rua.\n3) O ônibus vai parar de passar até a obra na rua terminar.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"El suministro de agua se interrumpirá de 14 a 17 horas.\"\n1) Habrá una interrupción del suministro hídrico de 14 a 17.\n2) No va a haber agua de dos a cinco de la tarde.\n3) Va a haber agua solamente de dos a cinco de la tarde.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O desconto não é cumulativo com outras promoções.\"\n1) Dá para juntar este desconto com todos os outros.\n2) O benefício não admite cumulatividade com outras promoções.\n3) Vale um desconto só: ele não se soma a outro.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"A haste esquerda dos óculos apresenta desalinhamento.\"\n1) A perna esquerda dos óculos caiu e sumiu.\n2) Verifica-se desalinhamento na haste esquerda.\n3) A perna esquerda dos óculos está torta.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"O paciente deve permanecer em jejum por oito horas antes da coleta de sangue.\"\n1) Fique oito horas sem comer antes de tirar o sangue.\n2) Mantenha jejum de oito horas previamente à coleta sanguínea.\n3) Fique oito horas sem comer depois de tirar o sangue.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"La deuda puede fraccionarse en tres cuotas.\"\n1) Lo que se debe se puede pagar en tres veces.\n2) Lo que se debe ya se pagó tres veces.\n3) Es factible el fraccionamiento de la deuda en tres cuotas.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"A garantia do liquidificador exclui danos decorrentes de mau uso.\"\n1) Se ele quebrar por descuido de quem usa, a garantia não paga.\n2) Danos por mau uso estão excluídos da cobertura contratual.\n3) Quebrou por descuido? A garantia paga do mesmo jeito.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El jarabe puede provocar somnolencia.\"\n1) Después de tomar este jarabe es posible que le dé sueño.\n2) Con este jarabe se le va a ir el sueño.\n3) La somnolencia es un posible efecto adverso.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"La suela posee propiedades antideslizantes.\"\n1) Con esta suela es más difícil que uno se resbale en el piso mojado.\n2) La suela optimiza la adherencia al pavimento.\n3) Con esta suela nadie se resbala jamás.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"La tormenta ocasionó la caída del tendido eléctrico.\"\n1) El fenómeno meteorológico afectó el tendido eléctrico.\n2) La tormenta rompió los caños del agua.\n3) La tormenta tiró los cables de la luz.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El inmueble se encuentra desocupado.\"\n1) Esa casa está en venta.\n2) El inmueble carece de ocupantes en la actualidad.\n3) En esa casa no vive nadie.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"Se debe medir la distancia interpupilar.\"\n1) Hay que medir el ancho de la cara, de oreja a oreja.\n2) Es preciso efectuar la medición interpupilar.\n3) Hay que medir cuánto hay del centro de un ojo al centro del otro.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El trámite es personal e intransferible.\"\n1) Si vos no podés, que venga alguien de tu familia.\n2) Tenés que venir vos: nadie puede hacerlo en tu lugar.\n3) El trámite reviste carácter personal e intransferible.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"El conductor circulaba a velocidad excesiva.\"\n1) El que manejaba iba mirando el teléfono.\n2) El conductor excedía la velocidad reglamentaria.\n3) El que manejaba el auto iba mucho más rápido de lo que debía.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"Consérvese en ambiente seco y al abrigo de la luz.\"\n1) Guardalo cerca de una ventana, donde le dé la luz.\n2) Guardalo donde no haya humedad y no le dé la luz.\n3) Mantener libre de humedad ambiental y radiación lumínica.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Texto: \"A armação hipoalergênica reduz o risco de reações cutâneas.\"\n1) Por ser hipoalergênica, ela minimiza as reações cutâneas.\n2) Com esta armação, a chance de a pele ficar vermelha ou coçar é menor.\n3) Esta armação nunca irrita a pele de ninguém.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"A lente multifocal corrige a visão em múltiplas distâncias.\"\n1) Com estes óculos você enxerga só de perto.\n2) Com os mesmos óculos, você enxerga de longe e de perto.\n3) Ela proporciona correção visual em múltiplas distâncias focais.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"La lámpara es de bajo consumo energético.\"\n1) Esta lámpara alumbra poco.\n2) La lámpara presenta una elevada eficiencia energética.\n3) Esta lámpara gasta poca electricidad, así que la cuenta de la luz sube menos.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"La pileta permanecerá clausurada hasta nuevo aviso.\"\n1) La pileta cerró para siempre.\n2) Se dispuso la clausura de la pileta hasta nueva comunicación.\n3) La pileta está cerrada; cuando abra, les avisamos.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"La función fue reprogramada para el jueves.\"\n1) La función del jueves se repite otro día.\n2) La función no se hace el día que decía antes: ahora es el jueves.\n3) La función del jueves se canceló.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O apoio nasal é ajustável mediante plaquetas móveis.\"\n1) As pecinhas do nariz são duras e não se mexem.\n2) As pecinhas do nariz se mexem, e dá para acertar no seu rosto.\n3) As plaquetas móveis conferem ajustabilidade ao apoio nasal.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"El adhesivo alcanza su máxima resistencia a las veinticuatro horas.\"\n1) El pegamento recién queda bien firme al día siguiente.\n2) El pegamento aguanta un día y después se despega.\n3) La resistencia óptima del adhesivo se logra en veinticuatro horas.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"O formulário deve ser preenchido a tinta e assinado no verso.\"\n1) Escreva à caneta e ponha o seu nome na parte de trás do papel.\n2) Preencha o formulário a tinta e aponha a assinatura no verso.\n3) Escreva a lápis e ponha o seu nome na parte de trás.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"Queda terminantemente prohibido el estacionamiento frente al portón.\"\n1) No se puede dejar el auto delante del portón.\n2) El auto se deja delante del portón.\n3) Rige la prohibición de estacionamiento vehicular en el acceso.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El perro presenta un cuadro de deshidratación.\"\n1) El animal cursa un cuadro de deshidratación.\n2) El perro tomó agua de más.\n3) Al perro le falta agua en el cuerpo porque tomó poca o perdió mucha.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"La fabricación de esa pieza fue discontinuada.\"\n1) Se discontinuó el proceso productivo de esa pieza.\n2) Esa pieza ya no se hace más.\n3) Esa pieza se rompe con facilidad.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"A entrega está sujeita a atraso por condições climáticas adversas.\"\n1) Se o tempo estiver ruim, a entrega chega mais cedo.\n2) Se chover muito ou ventar forte, pode ser que a entrega atrase.\n3) Condições climáticas adversas podem acarretar atraso.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"Recomenda-se evitar esforço físico no período pós-operatório.\"\n1) Depois da operação, é bom não carregar peso nem fazer força.\n2) O esforço físico não é recomendado no pós-operatório imediato.\n3) Antes da operação, é bom não carregar peso.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"A massa deve repousar até duplicar de volume.\"\n1) Bata a massa sem parar até ela dobrar de tamanho.\n2) Aguarde o repouso até a duplicação volumétrica da massa.\n3) Deixe a massa parada até ela ficar com o dobro do tamanho.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"O sinal sonoro indica o término da lavagem.\"\n1) Quando a máquina apitar, ponha a roupa para lavar.\n2) O alerta sonoro sinaliza a conclusão do ciclo.\n3) Quando a máquina apitar, a roupa já está lavada.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El armazón flexible recupera su forma original tras la deformación.\"\n1) La estructura flexible revierte la deformación sufrida.\n2) Este armazón se dobla y se queda doblado.\n3) Este armazón se dobla y vuelve solo a como estaba.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  },
+  {
+   "frase": "Texto: \"El importe se abona en efectivo al momento del retiro.\"\n1) Se paga en billetes cuando uno pasa a buscarlo.\n2) Se paga con tarjeta antes de pasar a buscarlo.\n3) El abono del importe se efectúa en efectivo contra retiro.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El uso prolongado de pantallas puede ocasionar fatiga visual.\"\n1) Mirar mucho rato el celular puede cansar la vista.\n2) Mirar mucho rato el celular deja ciega a la gente.\n3) La exposición prolongada a pantallas induce fatiga visual.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El edificio posee accesibilidad para personas con movilidad reducida.\"\n1) Al edificio se puede entrar en silla de ruedas.\n2) El edificio es chico y casi no hay lugar para moverse.\n3) El edificio contempla la accesibilidad universal.",
+   "gabarito": {
+    "explica_simples": "1"
+   }
+  },
+  {
+   "frase": "Texto: \"El envase debe desecharse a los treinta días de su apertura.\"\n1) Esperá treinta días antes de abrir el frasquito.\n2) Treinta días después de abrirlo, tirá el frasquito.\n3) Proceda al descarte del envase a los treinta días de abierto.",
+   "gabarito": {
+    "explica_simples": "2"
+   }
+  },
+  {
+   "frase": "Texto: \"O antirreflexo minimiza a reflexão luminosa na superfície da lente.\"\n1) Ele deixa a lente mais brilhante.\n2) Ele minimiza a reflexão luminosa na face externa da lente.\n3) Ele tira boa parte daquele brilho que aparece na lente.",
+   "gabarito": {
+    "explica_simples": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 260
+}

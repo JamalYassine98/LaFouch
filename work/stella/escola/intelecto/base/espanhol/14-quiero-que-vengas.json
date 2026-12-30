@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: RAE, Gramática, \"Inductores del modo\" e \"Elección del modo con preposiciones, adverbios e interjecciones\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Fora da prova, por aceitarem os dois modos: quizás, tal vez, aunque, \"busco a alguien que sabe/sepa\", \"decir que\". O subjuntivo com vos vai na forma \"vengas\"; a outra que se ouve (\"vengás\") não aparece como opção errada.",
+ "aula": "quiero que vengas (o subjuntivo, espanhol)",
+ "livro": "QUIERO QUE VENGAS\nDepois de \"que\", o verbo pode contar um FATO (vienes, venís, viene) ou falar de algo que se QUER, se TEME ou ainda NÃO aconteceu (vengas, venga). Esta segunda forma se chama subjuntivo.\nCOMO SE FORMA: verbo em -ar troca para E (cantar: cante, cantes). Verbo em -er ou -ir troca para A (beber: beba; subir: suba). Irregulares: sea, esté, vaya, haya, sepa, haga, tenga, venga, pueda. Se o meio muda no presente, muda aqui também: duerme, duerma; juega, juegue. Com vos também se ouve \"vengás\": entenda, mas escreva \"vengas\".\nUSE O SUBJUNTIVO (cante, beba, venga)\n1. Um quer que OUTRO faça: querer, pedir, esperar, necesitar, preferir + que. \"Quiero que cantes.\"\n2. Ojalá: \"ojalá venga\".\n3. Para que, antes de que: \"cierro para que no suba el gato\".\n4. Cuando, hasta que, en cuanto, falando do FUTURO: \"cuando venga Rita, cenamos\". Em português se diz \"quando vier\"; em espanhol não vai nem futuro nem infinitivo.\n5. Opinião ou sentimento: es importante, es mejor, está bien, no hace falta, es raro, es una lástima, me alegra, me molesta, tengo miedo de + que. \"Es raro que cante.\"\n6. Negar, duvidar ou achar só possível: no creo que, dudo que, es posible que. \"No creo que venga.\"\nUSE O FATO (canta, bebe, viene)\n- Creo que, sé que, veo que, me parece que, es verdad que, estoy seguro de que: \"creo que viene\".\n- Cuando com COSTUME ou PASSADO: \"cuando viene Rita, siempre cenamos\"; \"cuando vino Rita, cenamos\".\nUSE O INFINITIVO (cantar, beber, venir)\n- Sem \"que\", quando é a MESMA pessoa: \"quiero cantar\" (eu quero, eu canto); ou quando não se diz quem: \"es importante descansar\".\n- Depois de para, sin, antes de, después de, sem \"que\": \"para cantar\".\n- Depois de \"tengo que\" e \"hay que\" (obrigação): \"tengo que cantar\".\nO QUE OLHAR, NESTA ORDEM\n1. Há \"que\", \"cuando\", \"en cuanto\" ou \"ojalá\" antes do espaço? Se não há: infinitivo. Com \"ojalá\": subjuntivo.\n2. É \"cuando\", \"en cuanto\" ou \"hasta que\"? Ainda vai acontecer: subjuntivo. É costume ou já passou: fato.\n3. É \"para que\" ou \"antes de que\"? Subjuntivo. É só \"que\"? Veja o que vem antes. Afirma que é assim (creo, sé, veo, es verdad): fato. Quer, pede, sente, julga, nega ou duvida: subjuntivo.\nCASOS RESOLVIDOS\n- \"Pido que ___ la música\" (bajan / bajen / bajar): pede a outros. Bajen.\n- \"Sé que ___ la música\" (bajan / bajen / bajar): afirma. Bajan.\n- \"Pido ___ la palabra\" (tener / tenga / tengo): sem \"que\", mesma pessoa. Tener.",
+ "pedido": "Qual das três formas completa a frase no lugar de ___ ?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"modo_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "modo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "modo_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "No hace falta que ___ nada, ya hay comida\n1) traés\n2) traigas\n3) traer",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Es mejor que ___ ahora, se hace tarde\n1) saldremos\n2) salimos\n3) salgamos",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Veo que ya ___ sin bastón\n1) camines\n2) caminás\n3) caminar",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Guardá la ropa antes de que ___\n1) llover\n2) lloverá\n3) llueva",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Me parece que ___ a llover\n1) va\n2) ir\n3) vaya",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Abro la ventana para que ___ aire fresco\n1) entre\n2) entra\n3) entrar",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Sé que ese perro no ___\n1) morder\n2) muerda\n3) muerde",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Es importante ___ bien para crecer sano\n1) comemos\n2) coma\n3) comer",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Es raro que Pablo no ___ todavía\n1) contesta\n2) contestar\n3) conteste",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Necesito ___ temprano a casa\n1) llegue\n2) llego\n3) llegar",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cuando ___ a mi abuela los domingos, siempre me da dulces\n1) visito\n2) visite\n3) visitar",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "No creo que el examen ___ tan difícil\n1) es\n2) sea\n3) ser",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Quiero ___ a bailar este año\n1) aprender\n2) aprenda\n3) aprendo",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Me alegra que ya ___ mejor de la gripe\n1) estar\n2) estés\n3) estás",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "¿Querés ___ un café conmigo?\n1) tomás\n2) tomar\n3) tomes",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Es una lástima que no ___ quedarte\n1) puedas\n2) poder\n3) podés",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Todos los días, cuando ___ del trabajo, paso por el mercado\n1) salgo\n2) salir\n3) salga",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "En cuanto ___ el médico mañana, te llamo\n1) llegará\n2) llegue\n3) llegar",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Tengo miedo de que el perro ___\n1) se escape\n2) escaparse\n3) se escapa",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "La profesora quiere que ___ el cuento en voz alta\n1) leer\n2) leamos\n3) leemos",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Te pido que no ___ tan fuerte\n1) grites\n2) gritar\n3) gritás",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "De chico, cuando ___, yo salía a jugar en el barro\n1) llover\n2) llueva\n3) llovía",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Prefiero que ___ en mi casa, hay más lugar\n1) cenar\n2) cenamos\n3) cenemos",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Está bien que ___ dudas, preguntá\n1) tener\n2) tengas\n3) tenés",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ojalá ___ lugar en el estacionamiento\n1) haber\n2) haya\n3) hay",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Salió sin ___ la puerta\n1) cerrar\n2) cierre\n3) cerró",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "No creo que el cartero ___ hoy\n1) pasa\n2) pasar\n3) pase",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Te explico el camino para que no te ___\n1) perder\n2) pierdas\n3) perdés",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Cuando ___ calor, siempre dormimos con la ventana abierta\n1) haga\n2) hace\n3) hacer",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ojalá ___ sol el domingo\n1) haga\n2) hace\n3) hará",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "El mes que viene, cuando ___ el sueldo, me compraré unos zapatos\n1) cobrar\n2) cobraré\n3) cobre",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cuando ___ grande, voy a ser piloto\n1) sea\n2) seré\n3) ser",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Es importante que ___ mucha agua en verano\n1) tomes\n2) tomar\n3) tomás",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Es posible que ___ esta noche en la sierra\n1) nieve\n2) nevar\n3) nieva",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Mi mamá quiere que ___ la mesa entre todos\n1) pongamos\n2) ponemos\n3) poner",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Es verdad que esa ruta ___ por el bosque\n1) pasar\n2) pase\n3) pasa",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Necesitamos ___ un rato\n1) descansamos\n2) descansar\n3) descansemos",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Me molesta que los vecinos ___ el portón abierto\n1) dejar\n2) dejen\n3) dejan",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Es verdad que los gatos ___ mucho\n1) duermen\n2) dormir\n3) duerman",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Sé que me ___ la verdad\n1) digas\n2) decir\n3) decís",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Ayer, cuando ___ el tren, todos aplaudieron\n1) llegue\n2) llegó\n3) llegar",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Voy a esperar acá hasta que ___ el último tren\n1) saldrá\n2) salir\n3) salga",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Dejo la llave acá para que ___ cuando quieras\n1) pasar\n2) pases\n3) pasás",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Espero que te ___ la comida\n1) gusta\n2) gustar\n3) guste",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Mañana, cuando ___ a Encarnación, te aviso\n1) llegaré\n2) llegar\n3) llegue",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Esperamos que el vuelo no ___\n1) se atrase\n2) atrasarse\n3) se atrasa",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Prefiero ___ a pie, está cerca\n1) ir\n2) voy\n3) vaya",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Creo que esta calle ___ sin salida\n1) sea\n2) ser\n3) es",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cuando ___ a Marta esta tarde, dale este sobre\n1) veas\n2) ver\n3) verás",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Quieren que yo ___ primero\n1) hable\n2) hablo\n3) hablar",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Necesito que me ___ con esta caja\n1) ayudar\n2) ayudes\n3) ayudás",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ojalá mi equipo ___ esta noche\n1) gana\n2) gane\n3) ganará",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "No te muevas hasta que yo te ___\n1) diré\n2) diga\n3) decir",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Creo que mi hermana ___ en el patio\n1) está\n2) esté\n3) estar",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Estoy seguro de que anoche ___ la luz\n1) apagar\n2) apagué\n3) apague",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Avisame cuando la comida ___ lista\n1) esté\n2) estará\n3) estar",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Estudio para ___ enfermera\n1) sea\n2) ser\n3) soy",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Me alegra ___ otra vez\n1) te veo\n2) verte\n3) te vea",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Apagá el horno antes de ___\n1) salís\n2) salgas\n3) salir",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cuando ___ de llover, saldremos a caminar\n1) parar\n2) pare\n3) parará",
+   "gabarito": {
+    "modo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ojalá no ___ la luz otra vez\n1) se cortará\n2) se corta\n3) se corte",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Mi abuelo pide que le ___ el diario\n1) comprar\n2) compramos\n3) compremos",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Después de ___, lavamos los platos\n1) cenar\n2) cenemos\n3) cenamos",
+   "gabarito": {
+    "modo_certo": "1"
+   }
+  },
+  {
+   "frase": "Dudo que esa escalera ___ mi peso\n1) aguantar\n2) aguanta\n3) aguante",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Mi hermano quiere ___ un perro\n1) tiene\n2) tenga\n3) tener",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  },
+  {
+   "frase": "Bajo el volumen para que el bebé ___\n1) duerme\n2) dormir\n3) duerma",
+   "gabarito": {
+    "modo_certo": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 295
+}

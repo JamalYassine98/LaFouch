@@ -1,0 +1,435 @@
+{
+ "_sobre": "Regra de atendimento (da casa): não repetir a fala anterior nem perguntar o que já foi dito, como nas aulas \"a fala com palavras\" e \"o que já foi dito e o que falta\". Sobre trocar palavras para não repetir, lido em 24/12 por ferramenta de leitura (resumo da página): Toda Matéria, \"Coesão referencial\". Não copiar a abertura da fala anterior é regra desta aula, para haver uma resposta só. Fatos de óptica das respostas, lidos no mesmo dia e do mesmo jeito: limpeza, água quente, álcool, camisa e calor do carro (Which?, Healthline, Warby Parker); tirar com as duas mãos e não entortar sozinho (Warby Parker); ponte e distância das pupilas (ScienceInsights); lente escura não é proteção e o polarizado diminui o reflexo (American Academy of Ophthalmology); borda grossa (Warby Parker). Escritos de memória, sem fonte lida: a origem do modelo aviador, o fotocromático, o antirreflexo, o titânio e a alergia, e o contraste da lente marrom.",
+ "aula": "variar sem repetir",
+ "livro": "VARIAR SEM REPETIR\nNuma conversa, cada fala do robô tem de fazer a conversa ANDAR. Quem repete o que acabou de dizer parece uma gravação, e a pessoa sente que ninguém a escutou.\nA fala que continua bem faz três coisas:\n1. RESPONDE ao que a pessoa disse AGORA, na última fala.\n2. TRAZ algo novo: uma resposta, uma explicação ou a próxima pergunta.\n3. COMEÇA de outro jeito: não usa a mesma abertura da fala anterior do robô.\nOS QUATRO JEITOS DE REPETIR (todos errados)\n- A MESMA FRASE. robô: \"O cordão evita quedas.\" cliente: \"e aperta?\" Errado: \"O cordão evita quedas.\"\n- A MESMA IDEIA COM OUTRAS PALAVRAS. Errado: \"Com o cordão, os óculos não caem.\" Mudou a roupa, mas a pessoa perguntou se aperta. Certo: \"Não, ele fica solto na nuca.\"\n- A MESMA PERGUNTA. robô: \"É para homem ou mulher?\" cliente: \"mulher\". Errado: \"Seria para um homem ou para uma mulher?\" Ela já disse. Certo: \"Ela prefere cores vivas ou neutras?\"\n- A MESMA ABERTURA. robô: \"Maravilha! Qual é a cor?\" cliente: \"verde\". Errado: \"Maravilha! E o tamanho?\" Certo: \"Verde, anotado. E o tamanho?\"\nCOMO NÃO ERRAR\n- Compare cada opção com a última fala do robô: começa igual? Diz a mesma ideia? Pergunta o que já foi respondido? Então risque.\n- Repetir UMA palavra do assunto não é defeito. Se falam de \"cordão\", a palavra pode voltar. O defeito é repetir a frase, a ideia, a pergunta ou a abertura.\n- Quando a pessoa diz que NÃO ENTENDEU, o assunto continua o mesmo, mas a explicação tem de ser outra: mais simples, com um exemplo ou com o \"para que serve\". Dizer as mesmas palavras em outra ordem não ajuda.\n- Se duas opções trazem a mesma novidade, fique com a que não copia a abertura.\nA ORDEM DE PENSAR\nLeia a última fala do robô. Leia o que a pessoa disse depois. Risque as opções que repetem. A que sobrou tem de responder à pessoa.",
+ "pedido": "Qual das três falas continua a conversa sem repetir a fala anterior do robô?\nPrimeiro diga na \"pista\" o que a pessoa disse ou perguntou agora.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"continua\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "continua",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "continua": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "robô: \"Genial. ¿Para cuándo lo necesitás?\"\ncliente: \"para el cumple de papá, el veinte\"\n1) ¿En qué fecha lo vas a necesitar?\n2) El veinte, anotado. ¿Qué colores le gustan a él?\n3) Genial. ¿Qué colores le gustan a él?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"El lente fotocromático se oscurece con el sol.\"\ncliente: \"no entendí, ¿foto qué?\"\n1) Es uno que cambia solo: adentro es claro y afuera se pone oscuro.\n2) Con el sol, el lente fotocromático se oscurece.\n3) Fotocromático. Es el lente que se oscurece con el sol.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"O antirreflexo diminui os reflexos na superfície da lente.\"\ncliente: \"não entendi nada kkk\"\n1) Os reflexos na superfície da lente diminuem com o antirreflexo.\n2) O antirreflexo é o que diminui, na superfície da lente, os reflexos que se formam nela.\n3) Sabe aquele brilho que aparece nos óculos em foto? É isso que ele tira.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Que pena que a haste quebrou! Foi a direita ou a esquerda?\"\ncliente: \"a esquerda, bem na dobra\"\n1) E qual das duas quebrou, a esquerda ou a direita?\n2) Entendi. Consegue me mandar uma foto dessa dobra?\n3) Que pena que a haste quebrou! Consegue mandar uma foto?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"No uses alcohol en el lente.\"\ncliente: \"¿y qué uso entonces?\"\n1) Alcohol no uses.\n2) Agua y una gota de jabón neutro.\n3) Lo importante es que en el lente no uses alcohol.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"¿Te muestro modelos grandes o chicos?\"\ncliente: \"grandes, me encantan\"\n1) ¿Te muestro modelos chicos también, o grandes?\n2) Dale. ¿Cuadrados o redondos?\n3) ¿De qué tamaño te gustan los modelos?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Claro! Qual formato a senhora prefere?\"\ncliente: \"redondo, acho que combina comigo\"\n1) Boa escolha. E a cor: escura ou clara?\n2) Qual formato combina mais com a senhora?\n3) Claro! E a cor, a senhora prefere escura ou clara?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"El 52 es el ancho del lente.\"\ncliente: \"¿y el 18 que está al lado?\"\n1) El ancho del lente es el número 52.\n2) Es el puente: el espacio entre los dos lentes, en milímetros.\n3) Ahí el 52 te está diciendo cuánto mide de ancho cada lente.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Ótima pergunta! O titânio é leve e resistente.\"\ncliente: \"e dá alergia?\"\n1) É raro; costuma ser boa opção para pele sensível.\n2) O titânio tem as duas coisas: resistência e leveza.\n3) Ótima pergunta! É raro dar alergia.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"El armazón de metal es más fino.\"\ncliente: \"¿y se dobla fácil?\"\n1) Más fino que el de metal no hay: es un armazón realmente muy fino.\n2) Si te sentás encima, sí; el de titanio aguanta más.\n3) Lo que tiene el de metal es que es más fino.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"¡Hasta mañana! Que descanses.\"\ncliente: \"esperá, una última pregunta\"\n1) ¡Que descanses, hasta mañana!\n2) Hasta mañana, decime.\n3) Decime, te leo.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Los lentes para leer se usan de cerca.\"\ncliente: \"¿y si miro la tele con ellos?\"\n1) Son para usar de cerca, para leer un libro o el celular.\n2) De lejos vas a ver borroso; para la tele, mejor sacátelos.\n3) De cerca se usan los lentes para leer.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Las plaquetas son las gomitas que apoyan en la nariz.\"\ncliente: \"las mías están amarillas, ¿qué hago?\"\n1) Es por el uso. Se pueden cambiar por unas nuevas.\n2) En la nariz apoyan las plaquetas, que son unas gomitas.\n3) Son esas dos gomitas que van apoyadas a los costados de la nariz.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Os óculos de sol precisam ter proteção UV.\"\ncliente: \"como eu sei se os meus têm?\"\n1) É preciso que os óculos de sol tenham proteção UV, isso é muito importante para todos.\n2) Procure a marca UV400 na etiqueta, ou peça para medir numa ótica.\n3) Sem proteção UV não dá: os óculos de sol precisam ter.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Fico no aguardo da sua foto.\"\ncliente: \"mandei agora, chegou?\"\n1) Pode mandar a foto, estou esperando por ela aqui.\n2) Sigo no aguardo da sua foto.\n3) Chegou, sim. A rachadura fica perto do parafuso?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Para limpar a lente, use água e sabão neutro.\"\ncliente: \"e na rua, sem pia?\"\n1) Use água e sabão neutro para limpar a lente.\n2) Aí serve um spray próprio para lentes, com pano de microfibra.\n3) A lente se limpa com sabão neutro e água, é o melhor jeito de todos.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Você prefere retirar ou receber em casa?\"\ncliente: \"receber, moro longe\"\n1) Vai querer retirar, ou é melhor receber em casa?\n2) Você prefere que chegue em casa ou retirar?\n3) Certo. Qual é o seu bairro?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Que bom que gostou! Quer ver a marrom também?\"\ncliente: \"não, fico com a preta mesmo\"\n1) E a marrom, não quer dar uma olhada nela?\n2) Preta, então. Prefere estojo rígido ou macio?\n3) Que bom que gostou! Prefere estojo rígido ou macio?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"A receita traz os números de cada olho.\"\ncliente: \"e aquele DP, o que é?\"\n1) Na receita vêm os números do olho direito e os do esquerdo.\n2) É a distância entre as suas pupilas; serve para centrar a lente.\n3) Cada olho tem os seus números na receita.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"¡Hola! ¿Buscás lentes de sol o de receta?\"\ncliente: \"de sol, para manejar\"\n1) Para la ruta ayuda el polarizado: baja el reflejo. ¿Te interesa?\n2) ¿Los lentes que buscás son de receta o de sol?\n3) ¡Hola! Para la ruta ayuda el polarizado. ¿Te interesa?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Obrigado pela foto! O seu rosto é oval.\"\ncliente: \"e isso é bom ou ruim?\"\n1) Pela foto, o formato do seu rosto é oval.\n2) Nem um nem outro: só quer dizer que muitos formatos servem.\n3) Obrigado pela foto! Quer dizer que muitos formatos servem.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"No conviene limpiar el lente con la remera.\"\ncliente: \"siempre lo hago jaja, ¿qué tiene de malo?\"\n1) Que limpiar el lente con la remera es algo que no conviene hacer nunca.\n2) Con la remera no conviene limpiar el lente.\n3) La tela junta polvo, y ese polvo raya de a poco.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Boa tarde! Procura algo para você?\"\ncliente: \"boa tarde, é pro meu pai, ele faz 70\"\n1) É para você mesmo que está procurando?\n2) Boa tarde! Ele usa óculos só para ler?\n3) Que bonito, setenta anos! Ele usa óculos só para ler?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Imagina, é um prazer ajudar!\"\ncliente: \"você é muito atencioso, obrigada de novo\"\n1) É um prazer ajudar, sempre um prazer!\n2) Fico feliz com o seu carinho. Até a próxima!\n3) Imagina, até a próxima!",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Disculpá, no entendí. ¿Me lo repetís?\"\ncliente: \"que si el lente se puede mojar\"\n1) Sí, se puede. Después secalo con un paño suave.\n2) Disculpá. Sí, se puede. Después secalo con un paño suave.\n3) No te entendí bien, ¿qué me dijiste?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Perdón por la confusión, ese mensaje era para otra persona.\"\ncliente: \"jaja tranquilo, no pasa nada\"\n1) Gracias por la paciencia. ¿Seguimos con tus lentes?\n2) Perdón por la confusión. ¿Seguimos con tus lentes?\n3) Ese mensaje no era para vos, era para otra persona.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Entiendo el enojo. ¿Qué llegó mal?\"\ncliente: \"el estuche, vino roto\"\n1) Qué feo recibirlo así. ¿Me pasás una foto?\n2) Entiendo el enojo. ¿Me pasás una foto del estuche?\n3) ¿Y qué fue lo que te llegó mal?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"¿Te explico la diferencia entre los dos lentes?\"\ncliente: \"dale\"\n1) Uno corrige una sola distancia; el otro sirve de lejos y de cerca.\n2) Entre los dos lentes hay una diferencia, y yo te la puedo explicar.\n3) ¿Querés que te cuente en qué se diferencian?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"¡Felicidades por el casamiento! ¿Cuándo es?\"\ncliente: \"en mayo, falta un montón\"\n1) ¡Felicidades por el casamiento! ¿Cómo es el vestido?\n2) ¿Y para qué fecha es el casamiento?\n3) Qué bueno, así elegís sin apuro. ¿Cómo es el vestido?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Sinto muito pelo atraso. Qual é o número do pedido?\"\ncliente: \"8812\"\n1) Obrigado. Vou procurar o 8812.\n2) Sinto muito pelo atraso. Vou procurar o 8812.\n3) Pode me passar o número do pedido, por favor?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Anotei: armação verde, para presente.\"\ncliente: \"espera, é azul, não verde\"\n1) Anotei: verde. O presente é para homem ou mulher?\n2) Está anotado aqui: a verde, para dar de presente.\n3) Corrigido: é azul. O presente é para homem ou mulher?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Guarde os óculos no estojo para não riscar.\"\ncliente: \"já faço isso e mesmo assim riscou\"\n1) Pode ser o pano: poeira seca arranha. Molhe a lente antes de esfregar.\n2) Para não riscar, o melhor é guardar os óculos dentro do estojo sempre que não estiver usando.\n3) No estojo os óculos não riscam; é lá que eles devem ficar.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Me conta: o que incomoda nos óculos de agora?\"\ncliente: \"eles pesam e marcam o nariz\"\n1) Me conta: você usa os óculos o dia todo?\n2) O que você não gosta nos óculos que usa agora?\n3) Então vamos procurar algo leve, com apoio macio. Você usa o dia todo?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"O aviador tem a lente em forma de gota.\"\ncliente: \"de onde vem esse nome?\"\n1) Dos pilotos de avião, que usavam esse modelo para voar.\n2) O aviador é aquele modelo que tem as duas lentes no formato de uma gota.\n3) A lente em gota é a marca do aviador.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Lamento lo que pasó. ¿De qué lado está la raya?\"\ncliente: \"del derecho, abajo\"\n1) ¿La raya quedó del lado derecho o del izquierdo?\n2) Lamento lo que pasó. ¿La notás cuando mirás de lejos?\n3) Gracias. ¿La notás cuando mirás de lejos?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Não posso dizer qual é o seu grau.\"\ncliente: \"e quem pode?\"\n1) O seu grau eu não posso dizer.\n2) O oftalmologista, no exame de vista.\n3) Infelizmente, dizer qual é o seu grau é uma coisa que eu não posso.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Buen día. ¿Cómo sigue su mamá?\"\ncliente: \"mejor, gracias por preguntar\"\n1) Me alegro mucho. ¿Pudo usar los lentes nuevos?\n2) ¿Y su mamá, cómo está?\n3) Buen día. ¿Pudo usar los lentes nuevos?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Podés probar dos tamaños distintos.\"\ncliente: \"ya probé, los dos me aprietan en la sien\"\n1) Lo mejor es que pruebes con dos tamaños distintos.\n2) ¿Y si probás dos tamaños?\n3) Seguramente te quedan angostos. Busquemos uno más ancho.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"¡Gracias por avisar! ¿Tu cita era a la mañana?\"\ncliente: \"sí, a las diez, no llego\"\n1) No hay problema. ¿Qué otro horario te queda bien?\n2) ¡Gracias por avisar! ¿Qué otro horario te queda bien?\n3) ¿La cita que tenías era de mañana o de tarde?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"A lente escura não protege só por ser escura.\"\ncliente: \"ué, como assim?\"\n1) É isso: ser escura não basta para a lente proteger.\n2) Só por ser escura, a lente não protege, mesmo que ela seja bem escura.\n3) A cor tira a claridade; quem barra os raios do sol é o filtro UV.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Com certeza! Para que dia é a festa?\"\ncliente: \"sábado que vem\"\n1) Anotei: sábado. Qual é a cor da roupa que você vai usar?\n2) Com certeza! Qual é a cor da roupa que você vai usar?\n3) E a festa, quando vai ser?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Te queda mejor el marrón.\"\ncliente: \"¿por qué lo decís?\"\n1) El marrón te queda mejor que el otro, sin ninguna duda.\n2) Porque el marrón es el que mejor te queda.\n3) Porque es un color cálido, como el tono de tu piel.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"El estuche rígido protege más.\"\ncliente: \"pero ocupa mucho en la cartera\"\n1) Lo que pasa es que el estuche rígido es el que da más protección a los lentes.\n2) Protege más el rígido.\n3) Entonces llevá uno blando en la cartera y dejá el rígido en casa.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Os dois ficam bem em você.\"\ncliente: \"mas qual combina com mais roupas?\"\n1) Você fica bem com os dois.\n2) Tanto um como o outro ficam bem em você.\n3) O preto: vai com quase tudo.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"El lente gris no cambia los colores.\"\ncliente: \"¿y el marrón?\"\n1) Los colores no cambian con el lente gris.\n2) El marrón aumenta el contraste y da un tono más cálido.\n3) Con el gris, los colores que ves no cambian, quedan como son.",
+   "gabarito": {
+    "continua": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "robô: \"Qué bueno que te quedaron cómodos. ¿Los usás todo el día?\"\ncliente: \"sí, hasta para cocinar jaja\"\n1) ¿Y los tenés puestos el día entero?\n2) Jaja, ojo con el vapor: los empaña un ratito.\n3) Qué bueno que te quedaron cómodos. Ojo con el vapor, los empaña.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Quer que eu separe a armação azul?\"\ncliente: \"sim, por favor\"\n1) Combinado. Em nome de quem?\n2) Quer que eu separe a azul em nome de quem?\n3) Você gostaria que eu deixasse a azul separada?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Un tono parecido al de tu pelo queda natural.\"\ncliente: \"pero yo quiero que se note!\"\n1) Entonces andá por el contraste: un rojo o un verde fuerte.\n2) Lo más natural es elegir un color que esté cerca del color de tu pelo.\n3) Queda muy natural un tono que se parezca al de tu pelo.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Una persona del equipo te va a responder.\"\ncliente: \"hace una hora que espero...\"\n1) Enseguida alguien del equipo te va a responder.\n2) Te va a responder una persona de nuestro equipo, no te preocupes, ya te responde.\n3) Una hora es mucho, disculpá. Contame tu consulta y veo qué puedo adelantar.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"¡Buenas! Contame qué necesitás.\"\ncliente: \"un regalo para mi hermana\"\n1) ¡Buenas! ¿Tu hermana es más clásica o más atrevida?\n2) Decime qué estás necesitando.\n3) Qué lindo detalle. ¿Ella es más clásica o más atrevida?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Boa noite! Em que posso ajudar?\"\ncliente: \"boa noite, perdi o parafuso da haste\"\n1) Boa noite! A haste se soltou ou ainda está presa?\n2) Posso ajudar em alguma coisa?\n3) Acontece. A haste se soltou ou ainda está presa?",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Lave a lente com água fria ou morna, nunca quente.\"\ncliente: \"por que não pode quente?\"\n1) Porque a água para lavar a lente tem de ser fria ou morna, e nunca pode ser quente.\n2) Porque o calor pode estragar as camadas que protegem a lente.\n3) Água quente nunca, só fria ou morna.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"A armação fina é mais leve no rosto.\"\ncliente: \"e a grossa, tem alguma vantagem?\"\n1) A vantagem da fina é ser mais leve no rosto.\n2) No rosto, a armação que pesa menos é a fina, por ser mais leve.\n3) Tem: o aro esconde boa parte da borda da lente.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Perfecto. ¿A nombre de quién?\"\ncliente: \"Lorena\"\n1) ¿Me decís a nombre de quién va?\n2) Listo, Lorena. ¿Querés agregar un estuche?\n3) Perfecto. ¿Querés agregar un estuche?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Respire, vamos resolver. O que aconteceu?\"\ncliente: \"pisei nos óculos e a lente pulou fora\"\n1) Que susto. A lente saiu inteira ou trincou?\n2) Respire, vamos resolver. A lente saiu inteira ou trincou?\n3) Me conte o que foi que aconteceu com os óculos.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"A ponte é a parte que apoia no nariz.\"\ncliente: \"a minha escorrega toda hora\"\n1) A ponte dos óculos é justamente aquela parte do meio, a que fica apoiada em cima do nariz.\n2) É no nariz que a ponte dos óculos se apoia.\n3) Então ela pode estar larga para você; um ajuste costuma resolver.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"La patilla va de la bisagra a la oreja.\"\ncliente: \"¿y la bisagra qué es?\"\n1) La patilla es la parte que va desde la bisagra hasta la oreja.\n2) La pieza chiquita que deja abrir y cerrar los lentes.\n3) De la bisagra a la oreja: esa es la patilla.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Te recomiendo consultar a un oftalmólogo.\"\ncliente: \"ya fui, me dio esta receta\"\n1) ¿Ya consultaste a un oftalmólogo?\n2) Buenísimo. Mandame una foto de la receta y la leemos.\n3) Mi recomendación es que hagas una consulta con un oftalmólogo.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Na miopia alta, a lente pode ficar grossa na borda.\"\ncliente: \"tem jeito de esconder isso?\"\n1) Tem: armação pequena, com aro em volta da lente toda, disfarça bastante.\n2) É assim mesmo: com miopia alta, a lente às vezes fica com a borda bem grossa.\n3) A borda da lente pode engrossar quando a miopia é alta.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Entendo. Prefere metal ou acetato?\"\ncliente: \"o que é acetato?\"\n1) É um tipo de plástico firme, que aceita muitas cores.\n2) Entre metal e acetato, qual dos dois você prefere?\n3) Entendo. É um tipo de plástico firme, que aceita muitas cores.",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Bom dia! Como posso ajudar?\"\ncliente: \"bom dia, só tô olhando\"\n1) Bom dia! Fique à vontade.\n2) Fique à vontade. Se algum modelo chamar a sua atenção, me diga.\n3) Em que posso ajudar o senhor hoje?",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Desculpe a demora! Encontrei a sua ficha.\"\ncliente: \"ah que bom, e qual era a minha armação?\"\n1) Desculpe a demora! Era de metal, na cor cinza.\n2) Era de metal, tamanho médio, na cor cinza.\n3) A sua ficha está aqui, consegui encontrar.",
+   "gabarito": {
+    "continua": "2"
+   }
+  },
+  {
+   "frase": "robô: \"Te cuento: hay redondos, cuadrados y ovalados.\"\ncliente: \"mostrame los ovalados\"\n1) ¿Cuáles querés ver: redondos, cuadrados u ovalados?\n2) Hay ovalados, cuadrados y también redondos.\n3) Acá van. El primero es fino y el segundo, más ancho.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Este lente es de plástico liviano, no de vidrio.\"\ncliente: \"¿entonces no se rompe?\"\n1) De plástico liviano es, de vidrio no.\n2) No es de vidrio: es de un plástico que pesa muy poco.\n3) Se rompe menos, pero un golpe fuerte lo puede partir.",
+   "gabarito": {
+    "continua": "3"
+   }
+  },
+  {
+   "frase": "robô: \"Con gusto. ¿Es para vista o para sol?\"\ncliente: \"para vista, leo mucho de noche\"\n1) Qué lindo hábito. ¿Tenés la receta a mano?\n2) ¿Los querés para sol o para vista?\n3) Con gusto. ¿Tenés la receta a mano?",
+   "gabarito": {
+    "continua": "1"
+   }
+  },
+  {
+   "frase": "robô: \"Parabéns pelo bebê! Os óculos são para a senhora?\"\ncliente: \"são, e ele puxa tudo do meu rosto kkk\"\n1) Kkk, eles adoram! Uma armação firme e flexível aguenta melhor.\n2) Parabéns pelo bebê! Uma armação firme e flexível aguenta melhor.\n3) É a senhora quem vai usar os óculos?",
+   "gabarito": {
+    "continua": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 74
+}

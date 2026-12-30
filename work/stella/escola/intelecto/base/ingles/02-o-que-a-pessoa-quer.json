@@ -1,0 +1,397 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "inglês: o que a pessoa quer",
+ "livro": "O QUE A PESSOA QUER, EM INGLÊS\nNão é preciso entender cada palavra: procure a palavra que decide.\n- O PREÇO: how much, price, cost, cheap, cheaper, expensive, total.\n- O HORÁRIO: what time, open, close, until, hours. Fala de quando a loja funciona.\n- O ENDEREÇO: where, street, near, far, location, address. Fala de como chegar.\n- A ENTREGA: deliver, delivery, ship, shipping, send, arrive, package. Fala de a compra ir até a pessoa.\n- TROCAR OU DEVOLVER: return, exchange, change, swap, refund, money back.\n- AGRADECER: thank you, thanks, appreciate, grateful. Não pede nada.\nCOMO NÃO ERRAR\n- \"How much\" é quanto custa. \"How long\" é quanto TEMPO: com shipping, é a entrega.\n- \"Send me the location\" é o endereço (manda uma informação); \"send it to my house\" é a entrega (manda a compra).\n- \"Open\" fala da loja aberta: horário.\n- Uma frase que só diz \"thanks\" ou \"love\" agradece, mesmo citando os óculos.\nA ORDEM DE PENSAR\n1. Tem thank ou grateful e nenhum pedido? Agradecer. 2. Quer mudar o que já comprou? Trocar. 3. How much, cost? Preço. 4. Where, address? Endereço. 5. Open, close, time? Horário. 6. Send it, arrive, ship? Entrega.\nCASOS RESOLVIDOS\n\"How much is the case?\" → how much: o preço.\n\"How long until it gets here?\" → quanto tempo até chegar: a entrega.",
+ "pedido": "O que a pessoa quer?\nEm \"quer_o_que\": escreva UMA destas opções, igual está aqui: o preço · o horário · o endereço · a entrega · trocar ou devolver · agradecer.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quer_o_que",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quer_o_que": {
+    "type": "string",
+    "enum": [
+     "o preço",
+     "o horário",
+     "o endereço",
+     "a entrega",
+     "trocar ou devolver",
+     "agradecer"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Do you open early in the morning?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "Do you deliver to my hotel?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "My box has not arrived yet.",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "Can you send me your location?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "What do they cost?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "Are you near the bus station?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Are these expensive?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "Where can I find you?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Has my order been sent?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "Thank you, have a nice day!",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Can I exchange them for a bigger size?",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "I would like a refund.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "Is it possible to give them back?",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "Can I come after six?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "Until what time can I come?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "Is there a cheaper one?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "How do I get there?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "How much is it?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "That was very helpful, thanks!",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Is it far from downtown?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Many thanks for your patience.",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Are you open on Sunday?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "I bought them yesterday and want to exchange them.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "I am very grateful.",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "When do you close today?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "They do not fit; I want another pair.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "I love them, thanks!",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Could you send me the address?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Are you closed at lunch time?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "I really appreciate it.",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "I changed my mind and want my money back.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "How much for two pairs?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "Could someone bring it to my house?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "Can you send it to another city?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "I received the wrong color, please change it.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "How much are the black ones?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "How long does shipping take?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "What are your opening hours?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "What street are you on?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Thank you so much!",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Do you have anything under fifty dollars?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "Do you ship to Brazil?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Do you open on holidays?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "They look great, thank you!",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Is the store open now?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "Can I swap the brown ones for black?",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "When will my package arrive?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "How will I receive it?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "These are too small. Can I change them?",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "What is the total?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "How much is the blue frame?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "What time do you open?",
+   "gabarito": {
+    "quer_o_que": "o horário"
+   }
+  },
+  {
+   "frase": "Thanks for your help.",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Is delivery available on weekends?",
+   "gabarito": {
+    "quer_o_que": "a entrega"
+   }
+  },
+  {
+   "frase": "Is the store on the corner?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "Could you tell me the price of the round ones?",
+   "gabarito": {
+    "quer_o_que": "o preço"
+   }
+  },
+  {
+   "frase": "I want to return these.",
+   "gabarito": {
+    "quer_o_que": "trocar ou devolver"
+   }
+  },
+  {
+   "frase": "Where is the store?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  },
+  {
+   "frase": "You were very kind, thank you.",
+   "gabarito": {
+    "quer_o_que": "agradecer"
+   }
+  },
+  {
+   "frase": "Which building is it?",
+   "gabarito": {
+    "quer_o_que": "o endereço"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 471
+}

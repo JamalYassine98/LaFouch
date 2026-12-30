@@ -1,0 +1,446 @@
+{
+ "_sobre": "Contas feitas por programa: a resposta certa de cada pergunta foi calculada, nenhuma à mão. Os números e os preços são inventados para a aula; não são os da loja.",
+ "aula": "a conta está certa?",
+ "livro": "A CONTA ESTÁ CERTA?\nAlguém fez uma conta e disse o resultado. O seu trabalho é conferir: certa ou errada.\n- certa: o resultado dito é EXATAMENTE o que dá.\n- errada: o resultado dito é outro, mesmo que por pouco. Errar por 1 já é errar.\nA ORDEM DE CONFERIR\n1. Tape o resultado dito. Não olhe para ele ainda.\n2. Veja o que a frase pede: o total, o troco, a parte, o preço final, a diferença, a hora.\n3. Faça a conta você, do começo.\n4. Só agora compare os dois números.\nOS ERROS MAIS COMUNS DOS OUTROS\n- Esquecer o \"vai um\": 47 + 36 dito 73. São 7 + 6 = 13 e 40 + 30 = 70: dá 83. Errada.\n- Troco com 10 a mais: 100 - 64 dito 46. O certo é 36. Confira somando de volta: 64 + 36 = 100.\n- Parar no meio: pediram o preço com desconto e disseram só o desconto. 300 mil com 10% menos: o desconto é 30, mas o preço final é 270.\n- Tirar a porcentagem como se fosse dinheiro: 300 mil com 10% menos não é 290.\n- Esquecer uma parte: a entrega, o material, ou o preço à vista quando perguntam \"quanto a mais\".\n- Um grupo a menos: 6 x 14 dito 70. Isso é 5 x 14. O certo é 84.\n- A hora: 9:40 mais 35 minutos dito 9:15. Os 60 minutos viraram hora: é 10:15.\nCOMO NÃO ERRAR: um resultado redondo ou bonito não quer dizer certo, e um número estranho não quer dizer errado. Muitas contas estão certas: não procure defeito onde a sua conta deu igual.\nCASOS RESOLVIDOS (escreva a conta assim, curta)\n1. \"5 sacos de 18 quilos. Disseram 90 quilos.\" 5 x 18 = 90. Disse 90: certa.\n2. \"Una radio de 500 mil con 20% menos. Dijeron que queda en 100 mil.\" 20% = 100; 500 - 100 = 400. Disse 100: errada.\n3. \"4 lápis a 6 mil e 15 mil de entrega. Pagou 39 mil.\" 4 x 6 = 24; 24 + 15 = 39. Disse 39: certa.",
+ "pedido": "Refaça a conta. O resultado que a pessoa disse está certo?\nEm \"conta\": escreva a conta, curta.\nEm \"conferencia\": escreva UMA destas opções, igual está aqui: certa · errada.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "conferencia",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "conferencia": {
+    "type": "string",
+    "enum": [
+     "certa",
+     "errada"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Cada paquete pesa 26 kilos y son 8 paquetes. Calcularon 208 kilos en total.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Un viaje de 105 km hecho en 7 días, lo mismo cada día. Calcularon 15 km por día.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "136 parafusos em 4 potes iguais. O rapaz calculou 34 em cada pote.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Três contas: 15 mil, 35 mil e 30 mil. Ela somou e deu 80 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "72 parafusos em 3 potes iguais. O rapaz calculou 34 em cada pote.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Compré pan por 70 mil, queso por 60 mil y jugo por 30 mil. Me cobraron 150 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "De 240 fotos, borré el 10%. Según mi cuenta, borré 24 fotos.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Un viaje de 51 km hecho en 3 días, lo mismo cada día. Calcularon 16 km por día.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Começou às 10:30 e durou 50 minutos. Anotaram que acabou às 11:20.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "7 fileiras de 26 cadeiras. O ajudante contou 156 cadeiras.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Al contado 240 mil; en 6 cuotas de 45 mil. Calculó que en cuotas paga 30 mil más.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Compra de 48 mil, paga com 200 mil. O caixa devolveu 152 mil de troco.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Trabajó 4 horas a 23 mil la hora. Le pagaron 82 mil por todo.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Li 53 páginas ontem e 47 hoje. Contei 90 páginas ao todo.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Uma mesa de 520 mil teve o preço baixado em 10%. Na etiqueta nova está: 468 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "O caminho tem 200 km e andamos 89. O motorista disse que faltam 111 km.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "72 balas repartidas igualmente entre 3 crianças. A tia calculou 23 para cada uma.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "4 horas de serviço a 8 mil a hora e 10 mil de material. O recibo diz 42 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "O caminho tem 200 km e andamos 136. O motorista disse que faltam 74 km.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Entramos 7 personas, 13 mil cada una, y el estacionamiento costó 25 mil. Gastamos 91 mil en total, según él.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Entramos 6 personas, 15 mil cada una, y el estacionamiento costó 20 mil. Gastamos 110 mil en total, según él.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "20% dos 280 alunos vão a pé. A diretora calculou que 20 vão a pé.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "20% dos 400 alunos vão a pé. A diretora calculou que 80 vão a pé.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Tenía 83 figuritas y me regalaron 77. Dije que ahora tengo 160.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "À vista 460 mil, ou 8 vezes de 65 mil. Ele disse que a prazo se paga 60 mil a mais.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Salió a las 15:35 y tardó 40 minutos. Escribió que llegó a las 16:15.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 24 lentes cada. No papel está escrito: 226 lentes ao todo.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Começou às 14:45 e durou 50 minutos. Anotaram que acabou às 14:35.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Pedí 7 empanadas a 24 mil cada una y el envío costó 10 mil. Pagué 202 mil por todo.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Uma mesa de 520 mil teve o preço baixado em 25%. Na etiqueta nova está: 130 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Compré pan por 55 mil, queso por 30 mil y jugo por 10 mil. Me cobraron 95 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Cada paquete pesa 22 kilos y son 7 paquetes. Calcularon 132 kilos en total.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "El 10% de las 400 naranjas está maduro. El verdulero calculó 10 maduras.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "La cuenta era de 191 mil y entregué 300 mil. Me dieron 119 mil de vuelto.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Había 200 hojas y se usaron 59. En la planilla pusieron que quedan 140.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Trabajó 8 horas a 21 mil la hora. Le pagaron 168 mil por todo.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "126 balas repartidas igualmente entre 6 crianças. A tia calculou 21 para cada uma.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Zapatos de 280 mil con 25% de descuento. Ella calculó que paga 210 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Três contas: 15 mil, 20 mil e 50 mil. Ela somou e deu 95 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Al contado 100 mil; en 3 cuotas de 40 mil. Calculó que en cuotas paga 30 mil más.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "El 25% de las 240 naranjas está maduro. El verdulero calculó 60 maduras.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Separei 75% de 160 mil para guardar. Pela minha conta, guardei 40 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Tenía 58 figuritas y me regalaron 47. Dije que ahora tengo 106.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Pagaron 136 mil entre 4 amigos, partes iguales. Uno calculó 34 mil para cada uno.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "A flanela custou 78 mil e o estojo 27 mil. Ele cobrou 95 mil pelos dois.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Vinieron 56 personas el sábado y 45 el domingo. Anotaron 101 en total.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Salió a las 17:30 y tardó 55 minutos. Escribió que llegó a las 17:25.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Pedí 8 empanadas a 23 mil cada una y el envío costó 30 mil. Pagué 214 mil por todo.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 21 lentes cada. No papel está escrito: 189 lentes ao todo.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Separei 20% de 320 mil para guardar. Pela minha conta, guardei 64 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Pagaron 70 mil entre 5 amigos, partes iguales. Uno calculó 16 mil para cada uno.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Mala de 520 mil com 20% de desconto. O vendedor disse que o preço final é 416 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Vinieron 87 personas el sábado y 23 el domingo. Anotaron 100 en total.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Zapatos de 480 mil con 25% de descuento. Ella calculó que paga 120 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "7 cadernos a 14 mil cada, mais 25 mil de entrega. A conta veio de 137 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "A flanela custou 86 mil e o estojo 49 mil. Ele cobrou 135 mil pelos dois.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Había 250 hojas y se usaron 216. En la planilla pusieron que quedan 34.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Compra de 157 mil, paga com 300 mil. O caixa devolveu 142 mil de troco.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "À vista 575 mil, ou 7 vezes de 85 mil. Ele disse que a prazo se paga 595 mil a mais.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "De 240 fotos, borré el 20%. Según mi cuenta, borré 20 fotos.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "La silla vale 200 mil y tiene 20% menos hoy. Me dijeron que sale 160 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "7 fileiras de 21 cadeiras. O ajudante contou 147 cadeiras.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "4 cadernos a 13 mil cada, mais 30 mil de entrega. A conta veio de 82 mil.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "La cuenta era de 201 mil y entregué 250 mil. Me dieron 49 mil de vuelto.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "Li 55 páginas ontem e 59 hoje. Contei 114 páginas ao todo.",
+   "gabarito": {
+    "conferencia": "certa"
+   }
+  },
+  {
+   "frase": "La silla vale 600 mil y tiene 10% menos hoy. Me dijeron que sale 60 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "4 horas de serviço a 18 mil a hora e 20 mil de material. O recibo diz 110 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  },
+  {
+   "frase": "Mala de 160 mil com 30% de desconto. O vendedor disse que o preço final é 48 mil.",
+   "gabarito": {
+    "conferencia": "errada"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 134
+}

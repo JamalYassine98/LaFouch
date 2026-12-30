@@ -1,0 +1,432 @@
+{
+ "_materia": "Matemática\n33\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "a fração de uma quantidade",
+ "livro": "A FRAÇÃO DE UMA QUANTIDADE\nUma fração tem dois números. O de BAIXO diz em quantas partes iguais se reparte. O de CIMA diz quantas dessas partes se pegam.\n3/7 de 35: reparte-se 35 em 7 partes iguais (cada uma tem 5) e pegam-se 3 delas (15).\nA CONTA: a quantidade, dividida pelo de baixo, vezes o de cima. 35 / 7 * 3.\nOS NOMES: 1/2 é a metade, 1/3 um terço, 1/4 um quarto, 1/5 um quinto, 1/10 um décimo.\nCOMO NÃO ERRAR\n- Divide-se pelo de BAIXO, multiplica-se pelo de CIMA. Trocar os dois dá um número maior que o todo, e uma fração como 3/7 é sempre MENOR que o todo.\n- A pergunta é quantos foram usados, e não quantos sobraram. Se perguntar o que SOBROU, aí se tira do total.\n- Quanto maior o número de baixo, menor cada parte: 1/9 é menor que 1/3.\nA ORDEM DE PENSAR\n1. Qual é a quantidade inteira? 2. Escreva: quantidade / baixo * cima. 3. Deu menos que o inteiro? Está no caminho.\nCASOS RESOLVIDOS\n\"Quanto é 2/9 de 45?\" → 45 / 9 * 2: 10.\n\"De 28 bolas, 3/7 são azuis.\" → 28 / 7 * 3: 12.\n\"Tenía 60 fotos y borré 1/12.\" → 60 / 12 * 1: 5.",
+ "pedido": "Quanto dá?\nEm \"conta\": escreva a conta, curta.\nEm \"parte\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "parte",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "parte": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Quanto é 1/2 de 24 lápis?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Tenía 27 botones y regalé 1/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "9"
+   }
+  },
+  {
+   "frase": "Tenía 21 vasos y regalé 1/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "De 33 biscoitos, separei 1/3. Quantos separei?",
+   "gabarito": {
+    "parte": "11"
+   }
+  },
+  {
+   "frase": "Hay 24 vasos; 2/3 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "16"
+   }
+  },
+  {
+   "frase": "Tenía 45 botones y regalé 3/5. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "27"
+   }
+  },
+  {
+   "frase": "Havia 8 biscoitos e 1/4 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "Tenía 24 vasos y regalé 1/4. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "6"
+   }
+  },
+  {
+   "frase": "Havia 16 botões e 1/2 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "8"
+   }
+  },
+  {
+   "frase": "Tenía 36 vasos y regalé 1/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Havia 24 lápis e 1/4 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "6"
+   }
+  },
+  {
+   "frase": "De 12 lápis, separei 1/2. Quantos separei?",
+   "gabarito": {
+    "parte": "6"
+   }
+  },
+  {
+   "frase": "De 54 copos, separei 1/6. Quantos separei?",
+   "gabarito": {
+    "parte": "9"
+   }
+  },
+  {
+   "frase": "De 16 botões, separei 3/4. Quantos separei?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "¿Cuánto es 3/4 de 32 libros?",
+   "gabarito": {
+    "parte": "24"
+   }
+  },
+  {
+   "frase": "Hay 6 botones; 1/3 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "Tenía 60 bizcochos y regalé 1/6. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "10"
+   }
+  },
+  {
+   "frase": "Tenía 40 botones y regalé 3/4. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "30"
+   }
+  },
+  {
+   "frase": "¿Cuánto es 2/5 de 25 lápices?",
+   "gabarito": {
+    "parte": "10"
+   }
+  },
+  {
+   "frase": "Hay 4 lápices; 1/2 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "Quanto é 3/10 de 20 lápis?",
+   "gabarito": {
+    "parte": "6"
+   }
+  },
+  {
+   "frase": "Quanto é 3/5 de 35 livros?",
+   "gabarito": {
+    "parte": "21"
+   }
+  },
+  {
+   "frase": "Hay 14 botones; 1/2 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "Quanto é 3/5 de 50 ovos?",
+   "gabarito": {
+    "parte": "30"
+   }
+  },
+  {
+   "frase": "Havia 24 botões e 1/6 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "4"
+   }
+  },
+  {
+   "frase": "Quanto é 1/4 de 44 biscoitos?",
+   "gabarito": {
+    "parte": "11"
+   }
+  },
+  {
+   "frase": "Hay 16 botones; 1/2 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "8"
+   }
+  },
+  {
+   "frase": "Tenía 100 huevos y regalé 7/10. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "70"
+   }
+  },
+  {
+   "frase": "De 64 biscoitos, separei 3/8. Quantos separei?",
+   "gabarito": {
+    "parte": "24"
+   }
+  },
+  {
+   "frase": "Hay 40 huevos; 2/5 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "16"
+   }
+  },
+  {
+   "frase": "Hay 21 botones; 2/3 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "14"
+   }
+  },
+  {
+   "frase": "Havia 6 botões e 1/3 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "De 10 botões, separei 2/5. Quantos separei?",
+   "gabarito": {
+    "parte": "4"
+   }
+  },
+  {
+   "frase": "Havia 36 biscoitos e 1/3 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Havia 32 lápis e 7/8 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "28"
+   }
+  },
+  {
+   "frase": "Quanto é 1/3 de 9 lápis?",
+   "gabarito": {
+    "parte": "3"
+   }
+  },
+  {
+   "frase": "Tenía 6 lápices y regalé 1/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "De 10 livros, separei 1/5. Quantos separei?",
+   "gabarito": {
+    "parte": "2"
+   }
+  },
+  {
+   "frase": "Quanto é 3/5 de 15 botões?",
+   "gabarito": {
+    "parte": "9"
+   }
+  },
+  {
+   "frase": "De 6 livros, separei 1/2. Quantos separei?",
+   "gabarito": {
+    "parte": "3"
+   }
+  },
+  {
+   "frase": "Quanto é 4/5 de 10 copos?",
+   "gabarito": {
+    "parte": "8"
+   }
+  },
+  {
+   "frase": "Havia 40 livros e 5/8 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "25"
+   }
+  },
+  {
+   "frase": "Havia 40 biscoitos e 1/8 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "5"
+   }
+  },
+  {
+   "frase": "Quanto é 1/4 de 40 ovos?",
+   "gabarito": {
+    "parte": "10"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Tenía 18 libros y regalé 2/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Havia 36 botões e 1/4 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "9"
+   }
+  },
+  {
+   "frase": "Quanto é 3/10 de 20 ovos?",
+   "gabarito": {
+    "parte": "6"
+   }
+  },
+  {
+   "frase": "Tenía 10 botones y regalé 1/2. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "5"
+   }
+  },
+  {
+   "frase": "De 24 livros, separei 1/2. Quantos separei?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "De 72 botões, separei 5/6. Quantos separei?",
+   "gabarito": {
+    "parte": "60"
+   }
+  },
+  {
+   "frase": "De 20 copos, separei 3/4. Quantos separei?",
+   "gabarito": {
+    "parte": "15"
+   }
+  },
+  {
+   "frase": "Tenía 21 lápices y regalé 1/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "Havia 18 biscoitos e 2/3 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Havia 55 lápis e 4/5 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "44"
+   }
+  },
+  {
+   "frase": "De 120 lápis, separei 1/10. Quantos separei?",
+   "gabarito": {
+    "parte": "12"
+   }
+  },
+  {
+   "frase": "Hay 30 bizcochos; 5/6 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "25"
+   }
+  },
+  {
+   "frase": "Havia 16 lápis e 7/8 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "14"
+   }
+  },
+  {
+   "frase": "¿Cuánto es 1/3 de 24 vasos?",
+   "gabarito": {
+    "parte": "8"
+   }
+  },
+  {
+   "frase": "Tenía 14 libros y regalé 1/2. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "Tenía 56 botones y regalé 1/8. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "¿Cuánto es 2/5 de 25 vasos?",
+   "gabarito": {
+    "parte": "10"
+   }
+  },
+  {
+   "frase": "Hay 100 lápices; 1/10 son para mañana. ¿Cuántos son para mañana?",
+   "gabarito": {
+    "parte": "10"
+   }
+  },
+  {
+   "frase": "Tenía 30 bizcochos y regalé 4/5. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "24"
+   }
+  },
+  {
+   "frase": "Tenía 36 libros y regalé 2/3. ¿Cuántos regalé?",
+   "gabarito": {
+    "parte": "24"
+   }
+  },
+  {
+   "frase": "Havia 35 botões e 1/5 foram usados. Quantos foram usados?",
+   "gabarito": {
+    "parte": "7"
+   }
+  },
+  {
+   "frase": "Quanto é 7/10 de 30 copos?",
+   "gabarito": {
+    "parte": "21"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 460
+}

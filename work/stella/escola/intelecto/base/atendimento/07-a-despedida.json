@@ -1,0 +1,399 @@
+{
+ "_sobre": "Regra de atendimento da casa, não é fato de livro. Escrito pelo professor em 24/12 (2ª leva), na mesma voz das aulas de atendimento que já existem. Os combinados das perguntas (dias, horas, pedidos) são inventados para a aula: não são prazos da loja.",
+ "aula": "a despedida",
+ "livro": "A DESPEDIDA\nA pessoa está terminando a conversa. A última mensagem é a que ela leva com ela. A boa despedida faz TRÊS coisas:\n1. AGRADECE: diz obrigada, gracias ou \"eu que agradeço\".\n2. DIZ O QUE FICOU COMBINADO, igual ao que foi combinado: o quê, quando, onde, quem. Se não ficou nada combinado, ela só agradece e deixa a porta aberta, sem inventar nada.\n3. NÃO PRENDE: deixa a pessoa ir. Não faz pergunta nova e não oferece outra coisa.\nQUATRO JEITOS DE ERRAR\n- PRENDE: \"Antes de ir, já viu os estojos?\" Quem se despediu tem de responder outra vez.\n- ESQUECE: só diz \"volte sempre\", e havia um combinado. A pessoa sai sem a certeza.\n- TROCA ou INVENTA: outro dia, outra hora, outra pessoa, ou um combinado que não existiu.\n- SECA: diz o combinado, mas não agradece. \"Segunda. Tchau.\"\nCOMO NÃO ERRAR\n- Compare com a linha \"o que ficou combinado\", ponto por ponto. Um dia trocado já estraga a frase.\n- \"Se precisar, é só escrever\" não prende: não pede resposta. \"Quer ver mais um?\" prende.\n- Quando ficou \"nada\", desconfie de reserva, entrega e turno na despedida: foram inventados.\n- Carinho não substitui o combinado: um abraço para a família é bonito, mas não diz o dia.\n- Quem tem pressa merece uma despedida igual: agradecer, combinado, tchau.\nA ORDEM DE PENSAR\n1. Leia o combinado. 2. Risque a que pergunta ou oferece. 3. Risque a que troca, inventa ou esquece o combinado. 4. Risque a que não agradece. A que sobra é a certa.\nCASOS RESOLVIDOS\n1. Combinado: o lilás sai na quarta-feira. a) \"Obrigada! O lilás sai na quarta-feira.\" b) \"Obrigada, um beijo!\" c) \"O lilás sai na quarta-feira.\" A segunda esquece o lilás. A terceira não agradece. Certa: a.\n2. Combinado: nada. a) \"Obrigada! Seu pedido vai amanhã.\" b) \"Obrigada! Quer ver os novos?\" c) \"Obrigada pela conversa!\" A primeira inventa um pedido. A segunda prende. Certa: c.",
+ "pedido": "A conversa está terminando. Leia o que ficou combinado e a última fala do cliente. Das três despedidas numeradas, qual fecha bem: agradece, diz o combinado (se houve) e não prende?\nEm \"o_combinado\": diga o combinado e o defeito das outras duas, em até 12 palavras.\nEm \"despedida_certa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_combinado",
+   "despedida_certa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_combinado": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "despedida_certa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o que ficou combinado: medir la distancia de los ojos, viernes a las nueve\ncliente: anotado, viernes a las nueve\n1) Viernes a las nueve. Sea puntual.\n2) ¡Muchas gracias! El viernes a las siete le medimos la distancia de los ojos.\n3) ¡Muchas gracias! El viernes a las nueve le medimos la distancia de los ojos.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, no hacen el arreglo que pidió\ncliente: bueno, busco en otro lado\n1) Gracias por consultarnos, y ojalá lo resuelva pronto.\n2) En otro lado tampoco se lo van a hacer.\n3) Gracias. Su arreglo queda agendado para el lunes a primera hora, entonces.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: cambio del pedido 45 por una talla más grande\ncliente: perfecto, quedo a la espera\n1) Gracias por su confianza, y que tenga muy buenas tardes en compañía de los suyos.\n2) Gracias por su confianza. Seguimos con el cambio del pedido 45 por la talla más chica.\n3) Gracias por su confianza. Seguimos con el cambio del pedido 45 por la talla más grande.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, la dueña de casa quiere consultarlo con el marido\ncliente: lo hablo con mi marido\n1) Claro, háblenlo tranquilos. Gracias por escribirnos.\n2) Claro. ¿A qué hora vuelve él? Lo llamo yo y le explico, así cerramos esta misma noche.\n3) Gracias. Lo dejo comprado, entonces, y su marido lo paga cuando pueda.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: pedido 703 chega entre duas e quatro da tarde\ncliente: maravilha, vou ficar em casa\n1) Obrigada! O 703 chega entre duas e quatro da tarde.\n2) Que maravilha! Obrigada, e aproveite bem o seu dia em casa, que descansar é importante.\n3) Obrigada! O 703 chega entre dez e meio-dia, então fique em casa de manhã.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: el rojo reservado, falta que elija el lente\ncliente: después te digo qué lente quiero\n1) Gracias. El rojo ya sale con lente de sol, entonces, y se lo mandamos.\n2) Cuando lo tenga decidido, me dice. Gracias, y el rojo sigue reservado.\n3) Gracias. ¿Pero no lo sabe ya? Son solo dos opciones, elija una ahora y terminamos con esto de una vez.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: él deposita y manda el comprobante\ncliente: voy al banco y te lo mando\n1) Vaya tranquilo, y gracias. Cuando tenga el comprobante del depósito, me lo manda por aquí.\n2) Gracias. No hace falta el comprobante, con su palabra alcanza y ya le despacho todo.\n3) Bueno, mándelo.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: lentes novas na armação dela, prontas na quarta\ncliente: então até quarta, um abraço\n1) Outro para você, e obrigada! Na quarta, a sua armação nova estará aqui.\n2) Outro para você! Obrigada pelo carinho de sempre com a nossa equipe toda, que gosta muito de você.\n3) Outro para você, e obrigada! Na quarta, a sua armação estará aqui com as lentes novas.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ella manda la medida de la nariz del nene\ncliente: cuando despierte lo mido\n1) Déjelo dormir, y gracias. Cuando lo mida, me manda el número.\n2) Gracias. ¿Cuántos años tiene? ¿Duerme bien? ¿Es su primer par de lentes?\n3) Gracias. No lo mida, le mandamos el tamaño más grande y seguro que le sirve.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ella prueba los modelos con la cámara y después escribe\ncliente: los pruebo en casa y te cuento\n1) ¡Gracias! ¿Y si los probamos ahora, juntas? Abra la cámara, que yo le voy diciendo cuál le queda mejor.\n2) ¡Gracias! Pruébelos con la cámara, tranquila, y después me cuenta.\n3) ¡Gracias! Le mando los modelos a su casa para que los pruebe.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ele devolve o marrom pelo correio\ncliente: vou postar hoje ainda\n1) Obrigada por avisar! Quando o marrom chegar pelo correio, seguimos com a devolução.\n2) Obrigada por avisar! Não quer ficar com o marrom? Ele combina tanto com você, pense de novo.\n3) Poste o marrom, então.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ela paga por transferência e manda o comprovante\ncliente: vou fazer agora, brigada\n1) Eu que agradeço! Pague no cartão com calma, que o link continua valendo.\n2) Eu que agradeço! Faça a transferência com calma; quando puder, mande o comprovante por aqui mesmo.\n3) Mande o comprovante.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: a loja vai falar com o dono e responder amanhã\ncliente: ok, aguardo\n1) Obrigada por esperar. Falo com o dono e respondo amanhã.\n2) Obrigada, até mais, e tenha uma ótima noite com a sua família!\n3) Obrigada por esperar. O dono já aprovou tudo, pode ficar tranquilo e comemorar.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, preguntó si atienden en guaraní\ncliente: qué bueno, era para mi mamá\n1) Bueno. Chau.\n2) ¡Gracias por preguntar! Su mamá es bienvenida.\n3) ¡Gracias por preguntar! Su mamá ya tiene turno para mañana, entonces la esperamos.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, a loja não tinha a peça que ele queria\ncliente: que pena, fica pra próxima\n1) Obrigada! A sua peça chega na segunda e já está reservada no seu nome.\n2) Fica para a próxima! Obrigada por ter procurado por nós.\n3) Fica, não é? Fazer o quê.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, solo preguntó la dirección\ncliente: ah, ya sé dónde es, gracias\n1) ¡Gracias a usted por escribir! Cuando guste, lo esperamos.\n2) ¡Gracias a usted! Su turno queda para mañana a la mañana, entonces.\n3) ¿Y qué va a venir a buscar? Cuénteme, así se lo voy preparando.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: dois cordões separados até sexta\ncliente: sexta eu apareço aí\n1) Obrigada! Os dois cordões ficam separados até domingo.\n2) Obrigada! Vou separar mais três cordões para você ver, e também uns estojos. Prefere de que cor?\n3) Obrigada! Os dois cordões ficam separados até sexta.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: orçamento por mensagem ainda hoje\ncliente: tô no trânsito, depois eu leio\n1) Obrigada! Enquanto está no trânsito, me diga rapidinho: vai querer com antirreflexo ou sem?\n2) Dirija com calma, e obrigada! Mando o orçamento amanhã.\n3) Dirija com calma, e obrigada! Mando o orçamento por mensagem ainda hoje e você lê quando puder.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ele vai perguntar à filha qual cor ela quer\ncliente: vou perguntar pra ela e te aviso\n1) Obrigada! Pergunte à sua filha com calma e me avise a cor quando ela decidir.\n2) Obrigada! Quantos anos ela tem? Como ela se chama? Usa óculos faz tempo?\n3) Obrigada! Enquanto isso, separo o rosa, que toda menina gosta.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ajuste das plaquetas, sexta às dez\ncliente: anotado aqui, sexta às dez\n1) Obrigada, então nos vemos na sexta, às duas, para ajustar as plaquetas.\n2) Certo, sexta às dez.\n3) Obrigada, então nos vemos na sexta, às dez, para ajustar as plaquetas dos seus óculos.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ele tirou uma dúvida de limpeza da lente\ncliente: ajudou demais\n1) Obrigada! O seu líquido de limpeza sai para entrega amanhã.\n2) Fico feliz em ajudar, e obrigada por perguntar! Quando aparecer outra dúvida, é só escrever.\n3) Que bom. Já que ajudei, que tal ver os líquidos de limpeza que temos à venda?",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ele só perguntou o horário\ncliente: valeu, até mais\n1) Obrigada! Mas já vai? Me conte pelo menos que tipo de óculos você gosta de usar.\n2) Obrigada! Então o seu pedido fica separado, e a gente se vê na retirada.\n3) Obrigada pelo contato, e até mais!",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ela retira o oval preto no sábado\ncliente: era isso, obrigada!\n1) Eu que agradeço! O oval preto fica à sua espera no sábado.\n2) O oval preto fica à sua espera no sábado.\n3) Obrigada! Antes de ir, já viu os cordões que chegaram? Tem um que combina com o oval preto.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: seis armazones para el coro, retiro el sábado\ncliente: el coro les manda un aplauso\n1) ¡Un aplauso para el coro, y gracias! Los esperamos el domingo con los seis armazones.\n2) ¡Un aplauso para el coro! El sábado, los seis.\n3) ¡Un aplauso para el coro, y gracias! Los seis armazones los esperan el sábado.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: el catálogo va por correo electrónico\ncliente: me llaman a comer, hablamos\n1) ¡Buen provecho, y gracias!\n2) ¡Buen provecho, y gracias! El catálogo le llega por correo electrónico.\n3) ¡Buen provecho! Gracias, pero espere, que le muestro dos modelos antes de que se siente a la mesa.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ella retira el cuadrado gris el lunes\ncliente: listo, nos vemos el lunes\n1) El lunes, el cuadrado gris.\n2) ¡Gracias! El cuadrado gris la espera el lunes.\n3) ¡Gracias! La esperamos el lunes. ¿Y no quiere que le aparte también un estuche y un cordón a juego?",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ela desistiu da compra\ncliente: desisti, mas obrigada pela atenção\n1) Tudo bem.\n2) Desistiu por quê? Me explique, porque ainda posso fazer você mudar de ideia.\n3) Está tudo bem. Obrigada por ter conversado conosco, e a porta continua aberta para você.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: presupuesto esta tarde, por mensaje\ncliente: estoy manejando, después lo miro\n1) Maneje tranquilo, y gracias. El presupuesto le llega esta tarde, por mensaje, y lo mira cuando pueda.\n2) Maneje tranquilo, y gracias por escribirnos.\n3) Gracias. Ya que está manejando, dígame rápido, ¿lo quiere con estuche o sin estuche?",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: la hija retira el pedido 58\ncliente: va mi hija, yo trabajo\n1) Muy bien, y gracias. El pedido 58 se lo entregamos a su hija, así usted trabaja tranquila.\n2) Muy bien, y gracias. ¿Su hija no necesita lentes también?\n3) Muy bien, y gracias. El pedido 58 lo guardamos hasta que usted salga del trabajo.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: o irmão dela retira o pedido 34\ncliente: meu irmão passa aí então. beijo\n1) Obrigada, um beijo! Você passa aqui para retirar o pedido 34.\n2) Obrigada, um beijo! Seu irmão também usa óculos? Tenho uns ótimos para homem.\n3) Obrigada, um beijo! Entregamos o pedido 34 ao seu irmão quando ele passar por aqui.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ele estava só olhando\ncliente: tava só dando uma olhadinha\n1) Só olhando? Todo mundo diz isso. Me conte a verdade: qual deles chamou a sua atenção?\n2) Olhe sempre que quiser! Obrigada pela visita.\n3) Obrigada! Já anotei o seu interesse e amanhã a loja liga para fechar a compra.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ela perguntou se há estacionamento\ncliente: ah ótimo, era só pra saber\n1) Ótimo. Tchau.\n2) Obrigada por perguntar, e venha quando quiser!\n3) Obrigada! Então a sua vaga no estacionamento está guardada para amanhã cedo.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: el arreglo está listo el jueves\ncliente: dale, el jueves paso\n1) ¡Gracias a usted! ¿Y ya pensó en un segundo par, por si este se vuelve a romper algún día?\n2) ¡Gracias a usted! El jueves tiene listo el arreglo.\n3) ¡Gracias a usted! El martes tiene listo el arreglo.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: él pregunta en el trabajo si le hacen la factura a la empresa\ncliente: averiguo lo de la factura y te confirmo\n1) Gracias. Averigüe con calma lo de la factura a la empresa, y después me confirma.\n2) Gracias. ¿En qué empresa trabaja? ¿Son muchos? Quizás a los demás también les interesan unos lentes.\n3) Gracias. La factura ya sale a nombre de la empresa, no hace falta averiguar.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: la tienda le escribe cuando lleguen los lentes\ncliente: bueno, espero el mensaje\n1) Espere el mensaje.\n2) Gracias por esperar. Escríbanos usted cada tanto, a ver si llegaron los lentes.\n3) Gracias por esperar. Le escribimos apenas lleguen los lentes.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: los lentes del abuelo, a nombre de la nieta\ncliente: los busca mi hija, la nieta\n1) A nombre de la nieta.\n2) Gracias, quedamos así: los lentes del abuelo están a nombre de la nieta.\n3) Gracias, quedamos así: los lentes de la nieta están a nombre del abuelo.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ela vai pensar\ncliente: vou pensar e qualquer coisa eu volto\n1) Obrigada! Então deixo a sua compra fechada e espero você voltar.\n2) Pensar em quê? Me diga o que está faltando para fecharmos agora.\n3) Pense com calma, sem compromisso nenhum. Obrigada pela visita, e volte quando quiser!",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ela recebe as fotos dos três modelos por e-mail\ncliente: tô entrando numa reunião, tchau!\n1) Boa reunião!\n2) Boa reunião, e obrigada! As fotos dos três modelos vão para o seu e-mail.\n3) Obrigada! Antes da reunião, me diga qual dos três você prefere, que eu já adianto.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: troca do pedido 90, ele traz a caixa amanhã\ncliente: fechado, amanhã eu levo\n1) Obrigada! E o que mais você quer trocar? Aproveite que amanhã já vem até aqui.\n2) Combinado, e obrigada! Amanhã passamos na sua casa para buscar a caixa do pedido 90.\n3) Combinado, e obrigada! Amanhã você traz a caixa do pedido 90 e fazemos a troca.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o que ficou combinado: ele vai mandar a receita hoje à noite\ncliente: preciso ir, meu ônibus chegou\n1) Vá tranquilo, e obrigada! Fico esperando a receita hoje à noite.\n2) Obrigada! Só mais uma coisinha rápida: você prefere a armação em preto ou em marrom?\n3) Obrigada, boa viagem! Qualquer coisa, estamos aqui.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: entrega na quinta, no trabalho dela\ncliente: perfeito, tchau tchau\n1) Obrigada pela compra! A entrega é na quinta, na sua casa.\n2) Obrigada pela compra! A entrega é na quinta, no seu trabalho.\n3) Obrigada pela compra! Volte sempre que quiser.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: quatro óculos para o time, retirada na sexta\ncliente: o time agradece! até sexta\n1) Nós é que agradecemos ao time! Os quatro óculos estarão aqui na sexta.\n2) Nós é que agradecemos ao time! Os quatorze óculos estarão aqui na sexta.\n3) Até sexta. Estarão aqui os quatro.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ella compró en otra tienda\ncliente: ya conseguí en otro lado, gracias igual\n1) Ah, bueno.\n2) ¿En cuál tienda? ¿Cuánto pagó? Capaz todavía puede devolverlos.\n3) ¡Me alegra que lo haya conseguido! Gracias por avisar, y que los disfrute mucho.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, estaba mirando precios\ncliente: solo estaba comparando precios\n1) Gracias. Le respeto el precio que vio hasta fin de mes, quédese tranquilo.\n2) Compare tranquilo, que está muy bien. Gracias por pasar.\n3) Gracias. Pero dígame, ¿cuánto le cobran en la otra tienda? No se vaya sin contarme.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: la tienda consulta con el dueño el pago en cuotas\ncliente: avisame qué dice\n1) Gracias, y cualquier otra cosa que necesite, acá estamos.\n2) Gracias por esperar. Consulto con el dueño lo de las cuotas y le aviso.\n3) Gracias por esperar. El dueño va a decir que sí, cuente con las cuotas y quédese tranquilo.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: el blanco apartado hasta el martes\ncliente: el martes sin falta estoy ahí\n1) ¡Gracias! El blanco queda apartado hasta el jueves.\n2) ¡Gracias! Le aparto también el beige y el crema, por si cambia de idea. ¿Quiere que le muestre los dos?\n3) ¡Gracias! El blanco queda apartado hasta el martes.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: envío el miércoles, a la casa de la mamá\ncliente: genial, chau\n1) ¡Gracias por su compra, y saludos a su mamá, que seguro va a estar feliz con la sorpresa!\n2) ¡Gracias por su compra! El miércoles llega a su oficina.\n3) ¡Gracias por su compra! El miércoles llega a la casa de su mamá.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, solo mandó un saludo de fin de año\ncliente: felices fiestas para todos\n1) ¡Qué lindo gesto, gracias! Felices fiestas para usted y su familia.\n2) Igualmente.\n3) ¡Felices fiestas! ¿Ya compró todos los regalos? Tenemos ideas para cada miembro de la familia.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, ele só veio elogiar o atendimento\ncliente: só passei pra dizer isso mesmo, abraço\n1) Que carinho o seu, obrigada! Um abraço para você também.\n2) Abraço.\n3) Obrigada! Já que está aqui, posso lhe mostrar as novidades da semana? São só cinco minutinhos.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: lentes nuevos en el armazón de su papá, listos el viernes\ncliente: papá va a estar feliz, hasta el viernes\n1) ¡Qué alegría! Gracias, y el viernes tiene un armazón nuevo para su papá.\n2) ¡Qué alegría! Gracias, y un abrazo grande a su papá de parte de todos los que trabajamos acá.\n3) ¡Qué alegría! Gracias, y el viernes tiene el armazón de su papá con los lentes nuevos.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: nada, él aprendió qué es el eje de la receta\ncliente: ahora sí entendí, mil gracias\n1) De nada.\n2) ¡Qué bueno! Ahora que entendió, ¿encargamos los lentes con esa receta? Tengo varios para mostrarle.\n3) ¡Qué bueno! Gracias a usted por preguntar. Si surge otra duda, me escribe y la vemos.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: a loja avisa por mensagem quando a lente ficar pronta\ncliente: tá bom, vou esperar\n1) Tá bom.\n2) Obrigada pela paciência! Aviso por mensagem quando a lente ficar pronta.\n3) Obrigada pela paciência! Você nos liga daqui a uns dias para saber se a lente ficou pronta.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: a loja liga na segunda de manhã\ncliente: tá certo, boa noite\n1) Boa noite! Ligamos na segunda de manhã.\n2) Boa noite, e obrigada! Ligue para nós na segunda de manhã.\n3) Boa noite, e obrigada! Ligamos para você na segunda de manhã.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: ela vai medir os óculos antigos e mandar o número\ncliente: vou medir em casa e te falo\n1) Obrigada! Meça os antigos com calma e me mande o número.\n2) Obrigada! E enquanto isso, me diga: qual é a sua cor favorita? E a segunda? Já vou separando umas para você.\n3) Obrigada! Não precisa medir nada, eu já escolho o tamanho por você e mando.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: o verde fica reservado, sem pagamento ainda\ncliente: beleza, amanhã vejo se consigo pagar\n1) Sem problema, obrigada! O verde continua reservado para você.\n2) Obrigada! Não dá para pagar agora mesmo? Leva um minuto só, eu espero aqui com você na conversa até terminar.\n3) Obrigada! O verde já está pago e segue para a sua casa.",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: llamada el lunes por la tarde\ncliente: quedamos así, buenas noches\n1) Buenas noches, y muchas gracias. El lunes por la mañana lo llamamos.\n2) El lunes lo llamamos por la tarde. Buenas noches.\n3) Buenas noches, y muchas gracias. El lunes por la tarde lo llamamos.",
+   "gabarito": {
+    "despedida_certa": "3"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: él manda la foto de la patilla rota mañana\ncliente: ahora no puedo, mañana te mando la foto\n1) Gracias, que descanse.\n2) No hay apuro, y gracias por avisar. Mañana, con la foto de la patilla, vemos el arreglo.\n3) Gracias. ¿Y no puede ahora? Es un segundito, saque la foto y me la manda, yo lo espero en línea.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: os óculos do filho, no nome da avó\ncliente: qualquer coisa a vó dele busca\n1) Certo, obrigada! Avó é uma bênção na vida da gente, dê um abraço nela.\n2) Certo, obrigada! Os óculos do seu filho ficam no nome da avó.\n3) Certo, obrigada! Os óculos da avó ficam no nome do seu filho.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: pedido 1210, llega el sábado antes del mediodía\ncliente: buenísimo, me quedo esperando\n1) ¡Gracias! El 1210 llega el sábado, antes del mediodía.\n2) ¡Gracias! El 1210 llega el sábado, después del mediodía, así que duerma tranquilo.\n3) ¡Gracias! Qué lindo es esperar algo que uno eligió con tanto cariño, ¿verdad?",
+   "gabarito": {
+    "despedida_certa": "1"
+   }
+  },
+  {
+   "frase": "o que ficou combinado: o conserto fica pronto na terça\ncliente: ótimo, até terça então\n1) Até. Terça.\n2) Até terça! Obrigada por confiar o conserto a nós, os seus óculos estarão aqui.\n3) Obrigada! Até quinta, então, que é quando o conserto fica pronto e você pode passar aqui para buscar.",
+   "gabarito": {
+    "despedida_certa": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 244
+}

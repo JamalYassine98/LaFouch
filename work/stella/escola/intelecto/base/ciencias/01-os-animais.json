@@ -1,0 +1,439 @@
+{
+ "_materia": "Ciências\n23\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o que é consenso na ciência escolar. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: Toda Matéria (Animais vertebrados), Educa Mais Brasil.",
+ "aula": "os grupos de animais",
+ "livro": "OS GRUPOS DE ANIMAIS\nO grupo NÃO depende de onde o animal vive nem de ele voar ou nadar. Depende do CORPO e de como o filhote cresce.\n- MAMÍFERO: o filhote mama, e o corpo tem pelo (muito ou pouco). Respira com pulmões. \"O cachorro\", \"a baleia\": ela vive no mar, mas dá leite.\n- AVE: tem penas, bico, duas pernas e duas asas. Põe ovos de casca dura. \"O pombo\", \"a ema\": ela não voa, mas tem penas.\n- RÉPTIL: pele seca com escamas ou placas duras; alguns têm casco. Respira com pulmões e quase todos põem ovos em terra. Aquece-se ao sol. \"A cobra\", o jacaré, o lagarto, a tartaruga.\n- PEIXE: vive na água, tem nadadeiras e respira por brânquias (em espanhol, branquias) A VIDA TODA. Quase todos têm escamas. \"O bagre\", o tubarão, a raia, o cavalo-marinho.\n- ANFÍBIO: pele fina e úmida, sem escamas, sem pelo e sem penas. Nasce na água, com brânquias (o filhote do sapo é o girino; em espanhol, renacuajo), e adulto costuma ter pulmões e viver também na terra. O sapo, a rã, a perereca, a salamandra.\n- INSETO: não tem ossos. Tem seis patas, duas antenas e o corpo em três partes; muitos têm asas. \"O cupim\", a mosca, a abelha, o besouro, a barata.\nO QUE OLHAR, NESTA ORDEM\n1. Mama ou tem pelo? MAMÍFERO.\n2. Tem penas? AVE.\n3. Tem seis patas e antenas? INSETO.\n4. Respira por brânquias mesmo adulto, com nadadeiras? PEIXE.\n5. Sobrou pele: SECA com escamas ou casco, RÉPTIL; ÚMIDA e sem escamas, ANFÍBIO.\nCOMO NÃO ERRAR\n- Voar não faz a ave. O morcego voa, mas tem pelo e mama: mamífero.\n- Nadar não faz o peixe. Baleia e golfinho mamam: mamíferos. A tartaruga do mar tem casco e pulmões: réptil.\n- Escama não basta: peixe e réptil têm. Brânquias a vida toda é peixe; pulmões é réptil.\n- Lagarto e salamandra se parecem. Olhe a pele: seca, réptil; molhada, anfíbio.\nCASOS RESOLVIDOS\n\"Vive no rio, é peludo e mama.\" Rio não decide. Pelo e leite: mamífero.\n\"É comprida, sem patas, com escamas secas, e respira com pulmões.\" Não mama, não tem penas. Pele seca: réptil.\n\"Nasceu na água com brânquias e hoje tem pulmões e a pele molhada.\" As brânquias não ficaram: anfíbio.",
+ "pedido": "De que grupo é o animal desta frase?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"grupo_do_animal\": escreva UMA destas opções, igual está aqui: mamífero · ave · réptil · peixe · anfíbio · inseto.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "grupo_do_animal",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "grupo_do_animal": {
+    "type": "string",
+    "enum": [
+     "mamífero",
+     "ave",
+     "réptil",
+     "peixe",
+     "anfíbio",
+     "inseto"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Tiene cuatro patas y la piel fina, mojada y sin escamas.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "De chico vivía solo en el agua; de grande salta por la tierra y tiene la piel húmeda.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "El búho caza de noche; tiene plumas suaves y pico curvo.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "A formiga carrega a folha com a ajuda das suas seis patas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "A tartaruga marinha vive no mar, mas sai para pôr os ovos na areia.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "A raia é achatada, nada perto da areia e tem brânquias.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "A abelha faz mel e tem o corpo dividido em três partes.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "Entrou voando pela varanda à noite: tinha asas de pele e o corpo coberto de pelo.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "No aquário, ele mexe as nadadeiras e nunca sobe para respirar: tira o oxigênio da própria água, já adulto.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "A galinha está chocando os ovos no galinheiro.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "A rã tem a pele lisa e úmida e pula perto do lago.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "La iguana trepa a los árboles y tiene la piel seca con escamas.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "El salmón nada contra la corriente del río.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "O jacaré passa o dia na água, mas respira com pulmões e tem escamas duras.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "O grilo canta à noite e tem antenas compridas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "O jabuti tem casco, pele seca com escamas e vive longe da água.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "O papagaio da vizinha tem bico curvo e penas verdes.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "La libélula vuela sobre el charco; tiene cuatro alas y seis patas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "A lagartixa anda pelo teto; a pele dela é seca e cheia de escamas.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "A perereca grudou na parede do banheiro, com a pele molhada e sem escamas.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "O tubarão é enorme, mas respira por brânquias.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "La trucha vive en ríos de agua fría.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "El saltamontes tiene seis patas, y las de atrás son muy fuertes.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "El renacuajo del estanque ya está perdiendo la cola.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "El pingüino camina parado en dos patas y tiene plumas cortas.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "El mosquito pica al anochecer y tiene seis patas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "O pato mergulha no lago e sacode as penas ao sair.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "Encontré una pluma azul en el patio: ¿de qué grupo es el animal que la perdió?",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "Começou a vida com brânquias e terminou com pulmões e quatro pernas.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "El ternero toma leche de la vaca.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "O golfinho sobe à superfície para respirar, e a mãe dá leite ao filhote.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "La rana puso los huevos en el charco.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "La foca descansa en la roca y da de mamar a su cría.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "El tucán come fruta con su pico enorme.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "La piraña tiene dientes filosos, aletas y branquias.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "La sardina nada en grupos grandes y tiene aletas.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "El ratón de la despensa tiene el pelo gris.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "La tortuga de mi tía esconde la cabeza en el caparazón.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "Tem escamas, respira com pulmões e põe os ovos em terra firme.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "Vuela de noche, no tiene plumas y alimenta a su cría con leche.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "A égua amamenta o potro no curral.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "La mosca se paró en el pan.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Vive no mar e tem nadadeiras, mas mamou quando era pequeno.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "Não voa, nada no mar gelado, tem bico e o corpo todo de penas.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "El cocodrilo abre la boca al sol en la orilla del río.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "El mono tiene el cuerpo peludo y carga a su bebé, que todavía mama.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "El gallo canta temprano y tiene plumas rojizas.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "Quando filhote era girino, nadava com cauda; adulto, ganhou pernas e pulmões.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "La víbora cambió la piel y dejó las escamas secas entre las piedras.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "Tiene escamas y aletas, y toda la vida respira por branquias.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "La cucaracha corrió debajo de la heladera.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "Tomava sol numa pedra para se aquecer: pele seca, escamas e quatro patas curtas.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "El sapo del jardín come mosquitos y necesita lugares húmedos.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "A gata deu cria no armário e os filhotes mamam o dia todo.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "La mariquita es roja con puntos negros y tiene dos antenas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "O avestruz corre muito e não consegue voar, mas tem o corpo coberto de penas.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "A capivara passa horas dentro do rio e tem o corpo peludo.",
+   "gabarito": {
+    "grupo_do_animal": "mamífero"
+   }
+  },
+  {
+   "frase": "A borboleta tem duas antenas e pousa na flor.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  },
+  {
+   "frase": "A salamandra parece um lagarto, mas a pele é úmida e sem escamas.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "El atún es grande y rápido, y respira por branquias.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "Os ovos dele parecem gelatina e ficam na água; o adulto pula na terra.",
+   "gabarito": {
+    "grupo_do_animal": "anfíbio"
+   }
+  },
+  {
+   "frase": "O dourado do rio tem nadadeiras e escamas e não respira fora da água.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "O cavalo-marinho nada em pé e respira por brânquias a vida inteira.",
+   "gabarito": {
+    "grupo_do_animal": "peixe"
+   }
+  },
+  {
+   "frase": "El lagarto se calienta al sol sobre el muro.",
+   "gabarito": {
+    "grupo_do_animal": "réptil"
+   }
+  },
+  {
+   "frase": "El colibrí tiene el pico largo y plumas brillantes.",
+   "gabarito": {
+    "grupo_do_animal": "ave"
+   }
+  },
+  {
+   "frase": "O besouro tem uma casca dura e seis patas.",
+   "gabarito": {
+    "grupo_do_animal": "inseto"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 230
+}

@@ -1,0 +1,559 @@
+{
+ "_sobre": "Escrito pelo professor na noite de 24/12, RASCUNHO: nenhuma prova feita ainda. Fonte: NGB (Portaria MEC 36/1959): preterito, presente e futuro. A locucao com \"ir\" valendo futuro: uso descrito pela gramatica normativa; conferir em Bechara antes de valer.",
+ "aula": "o tempo do verbo",
+ "livro": "O TEMPO DO VERBO\nA forma do verbo mostra quando a coisa acontece. São três tempos: o que já passou (pretérito), o que é agora ou é sempre assim (presente) e o que ainda vai ser (futuro).\nOlhe para o verbo, não só para as outras palavras.\n- Já passou: \"a chuva molhou o tapete\": \"molhou\" mostra que já aconteceu. \"eu morava ali\": \"morava\" era assim antes e também já passou. \"tinha gente na fila\": \"tinha\" já passou.\n- É agora ou sempre: \"o rio passa ali\": \"passa\" é sempre assim. \"a água está fervendo\": \"está\" mais a forma em -ndo é o que acontece neste momento. \"eu acordo cedo\": costume, é presente.\n- Ainda vai ser: \"a turma viajará em maio\": \"viajará\" ainda não aconteceu. \"vou plantar uma muda\": \"vou\" mais o verbo em -r conta o que ainda não foi feito, mesmo que \"vou\" sozinho seja presente. \"ela vai cozinhar\": também é futuro.\nCUIDADO\n- \"eu chego amanhã\": o verbo está no presente, mas a palavra \"amanhã\" avisa que ainda não aconteceu: ainda vai ser.\n- \"falou\" já passou; \"fala\" é agora; \"falará\" ainda vai ser.\n- Quando há dois verbos juntos, olhe os dois, começando pelo primeiro: \"estava fervendo\" já passou; \"está fervendo\" é agora; \"vai ferver\" ainda vai ser, porque \"vou, vai, vamos, vão\" com um verbo em -r fala do que vem depois.\n- Quando a frase traz um costume ou uma verdade de todo dia (\"o sol nasce cedo\", \"o gato dorme muito\"), é agora ou sempre.\n- Na dúvida, procure a palavra de tempo da frase: ela confirma o que o verbo mostra.\n- \"acabei de limpar a mesa\": \"acabei\" já passou, mesmo que faça pouco tempo.",
+ "pedido": "Nesta frase, o que o verbo conta já passou, é agora ou sempre, ou ainda vai ser?\nEm \"quando\": escolha uma: já passou · é agora ou sempre · ainda vai ser.\nSe não der para saber: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "quando",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "quando": {
+    "type": "string",
+    "enum": [
+     "já passou",
+     "é agora ou sempre",
+     "ainda vai ser"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o cliente devolveu a armação azul",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a loja abre às nove",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vou buscar o pedido no sábado",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha lente arranhou",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estou olhando os modelos novos",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles vão entregar na segunda",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu usava óculos quadrados",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês aceitam cartão",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a coleção nova chegará em março",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "paguei metade no balcão",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "meu filho enxerga bem de longe",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a gente vai casar em junho",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a haste quebrou na mochila",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "esse estojo serve em bolsa pequena",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "amanhã eu passo aí",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "tinha um modelo igual na vitrine",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ela está provando o dourado",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o técnico vai trocar o parafuso",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "acabei de fazer a reserva",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o frete custa vinte mil",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vamos precisar de dois estojos",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ninguém respondeu minha mensagem",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu trabalho no centro",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "na próxima semana ela viaja",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estava chovendo e eu não fui",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o espelho mostra o rosto inteiro",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o pai dela pagará tudo",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "escolhi o redondo",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles moram perto da ponte",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vou pensar mais um pouco",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a vendedora explicou direitinho",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "os óculos apertam do lado",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles voltarão com a receita",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "perdi o recibo",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "essa cor combina com o meu cabelo",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "hoje à noite eu decido",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a lente vinha com risco",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o preço muda com o dólar",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vai ter promoção no Natal",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "meu avô comprava aí",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estamos esperando na entrada",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha irmã vai retirar",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o pedido saiu ontem",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eu prefiro armação leve",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "depois eu mando a foto",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a caixa veio amassada",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês consertam óculos antigos",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o Semp vai postar às seis",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o Titan conferiu o câmbio",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a Elia lê um versículo por dia",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o moço embrulhou para presente",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a armação pesa pouco",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vou levar os dois",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha mãe está lendo o catálogo",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o carteiro passará cedo",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "deixaram a encomenda no vizinho",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o estojo fecha com ímã",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "sexta eu acerto o resto",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a tela travou duas vezes",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vocês fazem entrega em Hernandarias",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "ele vai gostar desse",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "antes eu enxergava melhor",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o sol machuca minha vista",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "vamos abrir outra loja",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "troquei de número",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a ponte apoia no nariz",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "em janeiro chega o resto",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a menina chorou na prova",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "estou sem sinal aqui",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "eles compraram três iguais",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o chaveiro atende na esquina",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "domingo eu trago a caixa",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "a promoção acabou cedo",
+   "gabarito": {
+    "quando": "já passou",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "minha irmã está escolhendo a cor",
+   "gabarito": {
+    "quando": "é agora ou sempre",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "o banco abrirá mais tarde",
+   "gabarito": {
+    "quando": "ainda vai ser",
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 9
+}

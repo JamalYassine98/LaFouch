@@ -1,0 +1,423 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Os títulos achados (Wikipedia: \"Correlation does not imply causation\" e \"Post hoc ergo propter hoc\"; Universidade de Hong Kong; Saylor) tratam da mesma regra: vir depois não é o mesmo que ser causado. Fora da prova, por ser discutível: duas coisas com uma terceira causa em comum, e hábitos de saúde.",
+ "aula": "a causa e a coincidência",
+ "livro": "A CAUSA E A COINCIDÊNCIA\nDuas coisas acontecem. A primeira FEZ a segunda acontecer, ou elas só caíram perto uma da outra?\n- CAUSA: a primeira produziu a segunda. Dá para contar o caminho entre elas. \"O leite ficou esquecido no fogo aceso. Transbordou\": o fogo esquenta, o leite ferve, sobe e cai. Há caminho.\n- COINCIDÊNCIA: aconteceram juntas, ou uma depois da outra, mas a primeira não fez nada para a segunda acontecer. \"Comprei um chapéu e à noite o rio subiu\": um chapéu não enche rio.\nO QUE OLHAR, NESTA ORDEM\n1. Separe as duas coisas: qual veio primeiro e qual veio depois.\n2. Procure o CAMINHO: como a primeira faria a segunda acontecer? Diga em poucas palavras, só com o que existe de verdade.\n3. Faça o teste do SEM: sem a primeira, a segunda teria acontecido do mesmo jeito? Se sim, coincidência. Se não teria, causa.\nCOMO NÃO ERRAR\n- DEPOIS não quer dizer POR CAUSA. Tudo o que acontece vem depois de alguma coisa.\n- SORTE E AZAR não são caminho. Roupa da sorte, espelho quebrado, gato preto, sexta-feira treze, sonho: nada disso empurra o que acontece depois. É coincidência, mesmo que a pessoa acredite, e mesmo que tenha acontecido muitas vezes.\n- PROCURE A CAUSA VERDADEIRA ESCONDIDA. Às vezes o próprio texto diz o motivo real: a pessoa estudou, a sola já estava gasta, um raio caiu. Se o motivo real é esse, a outra coisa é coincidência.\n- O TEMPO NÃO DECIDE. Uma causa pode demorar anos (a semente e a árvore), e uma coincidência pode ser no mesmo segundo.\n- O texto quase nunca escreve \"por causa de\". Mesmo assim, se o caminho é claro, é causa.\n- Faz sentido a pessoa não gostar da resposta. Com cliente, não zombe de quem fala em sorte: a resposta aqui é só para você pensar certo.\nCASOS RESOLVIDOS\n\"Deixei a gaiola aberta. O passarinho sumiu.\" Caminho: porta aberta, ele sai voando. Sem a porta aberta, ficaria. Causa.\n\"Usei a caneca nova e o chefe me elogiou pelo relatório.\" A caneca não faz relatório; o elogio veio do trabalho. Sem a caneca, viria igual. Coincidência.\n\"Bati palmas e a chuva parou.\" Palma não mexe com nuvem. Foi no mesmo segundo, mas sem caminho. Coincidência.\n\"Tomou chuva o dia todo de sapato de pano. Os pés ficaram encharcados.\" Pano deixa a água passar. Causa.",
+ "pedido": "A primeira coisa fez a segunda acontecer (causa), ou as duas só aconteceram perto uma da outra (coincidência)?\nEm \"caminho\": escreva em poucas palavras o que decide a resposta.\nEm \"causa_ou_acaso\": escreva UMA destas opções, igual está aqui: causa · coincidência.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "caminho",
+   "causa_ou_acaso",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "caminho": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "causa_ou_acaso": {
+    "type": "string",
+    "enum": [
+     "causa",
+     "coincidência"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Llegué a la parada y en ese segundo apareció el bus, puntual como siempre.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Desde que penduraram a ferradura na porta, a loja vende mais. Foi quando a rua ganhou um terminal de ônibus.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "O Nando não pôs despertador. Acordou uma hora atrasado.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "O bebê passou a noite chorando no quarto do casal. De manhã os pais estavam exaustos.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Dejé el pan demasiado tiempo en el horno. Salió negro.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Ninguém regou a horta no mês mais seco. As alfaces murcharam.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "A Lena espirrou e a campainha tocou. Era o carteiro.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "A Bia tropeçou no fio do abajur. O abajur caiu.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Comprei um vaso de flores. No mesmo dia, o vizinho ganhou um sobrinho.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Escribí mal la dirección en el sobre. La carta volvió a mi casa.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Practicó guitarra todos los días durante un año. Ahora toca sin mirar las cuerdas.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Cambié la cortina del baño. Esa semana subió el dólar.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Toda vez que lavo o carro, chove! Hoje lavei, e choveu de novo.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Mi tía cumple años el mismo día que el panadero.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Se cayó un árbol sobre los cables. El barrio quedó a oscuras.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Deixei o sorvete fora do congelador a tarde inteira. Virou um caldo.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "A menina comeu três pratos de feijoada. Passou a tarde de barriga pesada.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Entrei no banco com o pé direito. A fila estava pequena, porque era cedo.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "El viernes trece perdí el paraguas: lo olvidé en el taxi.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Cantó un pájaro en la ventana. A la hora llegó una carta de España, enviada diez días antes.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Cortei o cabelo na terça. Na quarta choveu.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Mi vecino y yo compramos la misma lámpara sin haberlo hablado.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "El perro mordió el control remoto. El botón del volumen dejó de andar.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Estrené una mochila azul. Esa tarde, mi equipo perdió.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "O pneu passou por cima de um prego. Meia hora depois estava murcho.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Me acordé de una canción vieja y justo la pasaron en la radio.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Me puse el anillo de la suerte. Aprobé el examen, que había preparado durante semanas.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Pus a camisa listrada e o meu time ganhou. Agora só vou ao jogo com ela.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Esqueci a janela aberta e veio um temporal. O tapete da sala ficou ensopado.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "No cargué el teléfono anoche. Hoy se apagó a media mañana.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Mudei de caneta. Na mesma semana, o preço do tomate subiu.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "O meu irmão nasceu no dia em que inauguraram a ponte.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Troquei a lâmpada queimada por uma nova. O corredor voltou a ter luz.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Ele pisou na lente caída no chão. A lente rachou.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "A dona da padaria trocou de óculos. Naquela tarde, faltou luz no bairro por causa de um raio.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Assim que falei o nome dela, ela apareceu na esquina, voltando do trabalho como todo dia.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "El reloj de pared se paró. Ese mismo minuto, mi hermana se recibió de enfermera.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Faltou energia no prédio. O elevador parou entre dois andares.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Echamos aceite en la bisagra. La puerta dejó de chillar.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Plantei um caroço de abacate anos atrás. Hoje há um abacateiro no quintal.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "A rua ficou fechada para obra. O ônibus fez outro caminho.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Apaguei sem querer o número da oficina. Não consegui mais ligar para lá.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Le puse demasiada agua al arroz. Quedó hecho una pasta.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Mi tío se durmió al sol sin sombrero. A la noche tenía la cara colorada.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Desde que uso medias verdes, gano al ajedrez. También empecé a tomar clases con un maestro.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Cerré la puerta con la llave adentro. Tuve que llamar al cerrajero.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Um gato preto atravessou a rua. Mais adiante, um prego furou o meu pneu.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Lavei a blusa branca junto com uma meia vermelha nova. A blusa saiu rosa.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Se cortó la cadena de la bici. Tuve que volver caminando.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "El niño sopló las velas. Se apagaron.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Abrí el paraguas dentro de casa. Al otro día, un niño rompió el vidrio con la pelota.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Regué las plantas y a la noche hubo un eclipse.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Derramé la sal en la mesa. Al rato, mi hijo se peleó con su amigo en la escuela por una pelota.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Guardé los lentes sin estuche, junto con las llaves. Aparecieron rayados.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Pus sal no lugar do açúcar. O bolo ficou intragável.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "El camión cargó más peso del que aguantaba. Se le rompió un eje.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Dois colegas chegaram hoje de sapato marrom. Nenhum sabia do outro.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Coloquei uma moeda no bolso para dar sorte. Tirei nota alta, depois de estudar um mês.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Quebrei um espelho em março. Em maio, a fábrica onde trabalho perdeu pedidos e fechou.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Bostecé y se cortó la luz en toda la ciudad.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Le pusieron un techo a la parada. Ahora la gente espera sin mojarse.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Sonhei com peixe. No dia seguinte, meu primo de longe telefonou.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  },
+  {
+   "frase": "Cortaron el agua en la cuadra. No pudimos lavar los platos.",
+   "gabarito": {
+    "causa_ou_acaso": "causa"
+   }
+  },
+  {
+   "frase": "Pasé debajo de una escalera. Después se me rompió el zapato, que ya tenía la suela gastada.",
+   "gabarito": {
+    "causa_ou_acaso": "coincidência"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 221
+}

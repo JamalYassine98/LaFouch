@@ -1,0 +1,400 @@
+{
+ "_materia": "Trabalho organizado\n25\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de trabalho da casa: o relato diz o que foi feito, o que falta e o que não deu certo. Cada pergunta traz os fatos, para o relato certo se conferir por eles.",
+ "aula": "contar o que fez",
+ "livro": "CONTAR O QUE FEZ\nQuando você termina um trabalho, ou para no meio, conte como ele está. Um bom relato tem TRÊS PARTES, todas verdadeiras:\n1. O QUE FOI FEITO.\n2. O QUE FALTA.\n3. O QUE NÃO DEU CERTO: o que quebrou, acabou, sumiu ou não respondeu.\nQuem lê precisa das três para decidir o próximo passo. Se uma parte some, a pessoa pensa que está tudo bem.\nExemplo. Os fatos: a moça arquivou as cartas; as contas ainda não; a gaveta não abre.\nBom relato: \"Cartas arquivadas, contas ainda não, gaveta emperrada.\"\nOS RELATOS RUINS\n- O que ESCONDE O PROBLEMA: \"Cartas arquivadas, contas ainda não.\" E a gaveta?\n- O que ESQUECE O QUE FALTA: \"Cartas arquivadas, gaveta emperrada.\" E as contas?\n- O que DIZ MAIS DO QUE FEZ: \"Cartas e contas arquivadas.\" É mentira: as contas faltam.\n- O VAGO: \"Está quase tudo pronto.\" O quê? Quase quanto?\n- O ENFEITADO: conta o esforço, o calor, o capricho, e não diz o que falta nem o que falhou.\nO QUE OLHAR, NESTA ORDEM\n1. Leia os fatos e ache os três: feito, falta, problema.\n2. Pegue cada relato e procure os três, um por um. Faltou um? Risque.\n3. Dos que sobraram, confira se é verdade. Diz que está pronto o que ainda falta? Diz que está bom o que quebrou? Risque.\n4. Fica um só.\nCOMO NÃO ERRAR\n- Comprido não é completo. Um relato de poucas palavras com as três partes ganha de um longo e bonito com duas.\n- A ordem das partes pode mudar. O problema pode vir primeiro.\n- As palavras podem mudar. \"Por fazer\", \"ainda não\", \"pendente\", \"sin hacer\" querem dizer que falta.\n- \"Só\" e \"tudo\" merecem atenção: \"tudo pronto, só a gaveta emperrou\" diz que as contas foram arquivadas.\nCASOS RESOLVIDOS\nFatos: regou as samambaias; faltam os cactos; a mangueira furou.\n1) Reguei as samambaias e os cactos, e a mangueira furou. 2) A mangueira furou. Samambaias regadas; cactos, não. 3) Reguei as samambaias com todo o carinho, folha por folha.\nO 1 mente sobre os cactos. O 3 só conta uma parte. O 2 tem as três. Resposta: 2.\nFatos: anotó los pedidos de la mañana; faltan los de la tarde; una hoja se perdió.\n1) Mañana anotada, tarde pendiente, una hoja perdida. 2) Mañana anotada, tarde pendiente, las hojas están completas. 3) Mañana anotada, tarde pendiente.\nO 2 diz que as folhas estão completas, e uma se perdeu. O 3 esconde o problema. Resposta: 1.",
+ "pedido": "Leia os fatos e os três relatos. Qual relato diz, com verdade, o que foi feito, o que falta e o que não deu certo?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"relato_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "relato_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "relato_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Fatos: Decoró la torta grande. Falta la chica. La crema rosa se cortó.\n1) Las tortas quedaron divinas, de verdad, vas a ver la cara de los chicos cuando las traigan.\n2) Torta grande decorada, la chica no, y la crema rosa se cortó.\n3) Torta grande decorada, y la crema rosa se cortó.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Copiou as fotos de janeiro. Faltam as de fevereiro. Três fotos vieram estragadas.\n1) Janeiro copiado, três fotos estragadas.\n2) Janeiro copiado, fevereiro por copiar, três fotos estragadas.\n3) Passei a manhã inteira nas fotos, deu um trabalho enorme, mas avancei bastante.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Embalou os copos. Faltam os quadros. A fita adesiva acabou.\n1) Copos embalados, e a fita adesiva acabou.\n2) Copos embalados, quadros por embalar, e a fita adesiva acabou.\n3) Copos e quadros embalados com jornal, um por um, e a fita adesiva acabou.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Mandou os convites da família. Faltam os dos amigos. O endereço da Rosa voltou como errado.\n1) Convites da família e dos amigos enviados; só o endereço da Rosa deu errado.\n2) Enviei os convites da família e ainda faltam os dos amigos.\n3) Convites da família enviados; os dos amigos ainda não; o endereço da Rosa deu errado.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Cosió las cortinas. Falta colgarlas. El barral se rompió.\n1) Cortinas cosidas, sin colgar todavía, y el barral se rompió.\n2) Cortinas cosidas y colgadas, quedaron preciosas.\n3) Cortinas cosidas, sin colgar todavía.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Trocou a lâmpada da sala. Falta a do quarto. A da varanda não acende nem com lâmpada nova.\n1) Troquei a lâmpada da sala, a do quarto e a da varanda, e agora a casa inteira está bem iluminada.\n2) A da varanda não acendeu nem com lâmpada nova, e a do quarto falta.\n3) A da sala está trocada, a do quarto falta, e a da varanda não acendeu nem com lâmpada nova.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Escribió la introducción. Falta la conclusión. No encontró una de las fotos.\n1) Avancé con el texto, me gusta cómo suena.\n2) La introducción está, la conclusión falta y una foto no aparece.\n3) La introducción y la conclusión están, y una foto no aparece.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Barrió el patio. Falta el garaje. La escoba se partió.\n1) Barrí el patio y el garaje, saqué las hojas secas y dejé las bolsas en la vereda; la escoba se partió.\n2) Barrí el patio; el garaje falta.\n3) Barrí el patio; el garaje falta; la escoba se partió.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Plantou as alfaces. Falta plantar o tomate. As sementes de cenoura estavam mofadas.\n1) Alfaces plantadas; falta o tomate; as sementes de cenoura estavam mofadas.\n2) Alfaces plantadas; falta o tomate; a cenoura também já está na terra.\n3) A horta está quase pronta, foi um dia de muito sol e trabalho.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Escreveu a carta. Falta pôr no correio. O selo rasgou.\n1) A carta está escrita, falta pôr no correio, e o selo rasgou.\n2) A carta está escrita, com letra bonita e sem nenhum erro, revisei duas vezes antes de dobrar.\n3) A carta está no correio, só que o selo rasgou.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Pidió el presupuesto al carpintero. Falta pedirlo al vidriero. El herrero dijo que no puede.\n1) Carpintero: pedido. Vidriero: falta. Herrero: dijo que no puede.\n2) Carpintero: pedido. Vidriero: pedido. Herrero: dijo que no puede.\n3) Carpintero: pedido. Vidriero: falta. Con los demás vemos la semana que viene, no hay apuro.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Colgó tres cuadros. Falta uno. El clavo hizo un agujero grande en la pared.\n1) Cuatro cuadros colgados, y quedó un agujero grande en la pared.\n2) Tres cuadros colgados, falta uno, y quedó un agujero grande en la pared.\n3) Tres cuadros colgados y falta uno, el del barco.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Ordenó los libros de cuentos. Faltan los de cocina. Dos estaban mojados.\n1) Los de cuentos ya están en orden; los de cocina, no.\n2) Dos libros estaban mojados. Los de cuentos y los de cocina ya están en orden.\n3) Dos libros estaban mojados. Los de cuentos ya están en orden; los de cocina, no.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Traduziu dez páginas. Faltam quatro. Uma palavra ela não conseguiu entender.\n1) Dez páginas traduzidas e uma palavra que não entendi.\n2) Traduzi quase tudo, com calma, relendo cada frase em voz alta para o texto ficar natural.\n3) Dez páginas traduzidas, quatro por fazer, e uma palavra que não entendi.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Bañó al perro. Falta cortarle las uñas. Se escapó mojado al jardín.\n1) El perro ya está bañado, pobrecito, qué barro tenía.\n2) Perro bañado, uñas sin cortar, y se me escapó mojado al jardín.\n3) Perro bañado, uñas cortas, y se me escapó al jardín.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Lavou os pratos. Ainda não lavou as panelas. A esponja rasgou.\n1) Pratos lavados. Faltam as panelas. A esponja rasgou.\n2) Lavei os pratos com muito cuidado, um por um, e já guardei todos.\n3) Os pratos estão lavados e a esponja rasgou no meio do serviço.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Consertou a cerca da frente. Falta a dos fundos. O portão continua sem fechar.\n1) Cerca da frente consertada, a dos fundos falta, e o portão ainda não fecha.\n2) Consertei a cerca da frente, falta a dos fundos.\n3) Foi difícil, o calor estava forte e a madeira era dura, mas a cerca da frente ficou consertada.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Arrumou a estante de cima. Falta a de baixo. Um vaso quebrou.\n1) A estante de cima está arrumada; a de baixo, não.\n2) Quebrei um vaso. A estante de cima está arrumada; a de baixo, não.\n3) A estante está arrumada, de cima a baixo, e ainda tirei o pó dos livros.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Guardó los juguetes. Falta tender la cama. Una pieza del rompecabezas se perdió.\n1) Guardé los juguetes en sus cajas, por color y por tamaño, para que mañana sea fácil encontrarlos.\n2) Juguetes guardados, cama tendida, una pieza perdida del rompecabezas.\n3) Juguetes guardados, cama sin tender, una pieza perdida del rompecabezas.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Pegó los carteles del centro. Faltan los del mercado. La lluvia arruinó cuatro.\n1) Pegué los del centro, faltan los del mercado y la lluvia arruinó cuatro.\n2) Pegué los del centro y faltan los del mercado.\n3) Pegué los del centro y los del mercado, caminando bajo la lluvia, que por suerte no arruinó ninguno.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Cambió el agua de la pecera. Falta limpiar el filtro. Un pez saltó afuera y lo devolvió al agua.\n1) Agua cambiada. Filtro limpio. Un pez saltó afuera; ya está otra vez en el agua.\n2) Agua cambiada. Filtro sin limpiar. Un pez saltó afuera; ya está otra vez en el agua.\n3) Agua cambiada. Filtro sin limpiar.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Subió los videos del lunes. Faltan los del martes. Uno se cortó por la mitad.\n1) Subí los del lunes y uno se cortó por la mitad.\n2) Estuve toda la tarde con los videos y la conexión estaba lentísima.\n3) Subí los del lunes, faltan los del martes, y uno se cortó por la mitad.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Ligou para o pintor e combinou o dia. Ainda não ligou para o pedreiro. O telefone do jardineiro não existe mais.\n1) Falei com o pintor, que foi muito simpático e combinou o dia. O pedreiro ainda falta.\n2) Com o pintor está combinado. O pedreiro ainda falta. O número do jardineiro não existe mais.\n3) Pintor e pedreiro combinados. O número do jardineiro não existe mais.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Recebeu as inscrições da manhã. Faltam as da tarde. O sistema apagou uma ficha.\n1) Hoje veio muita gente se inscrever, a fila dava a volta no prédio, mas todos foram bem atendidos.\n2) Manhã recebida, tarde por receber.\n3) Manhã recebida, tarde por receber, uma ficha apagada pelo sistema.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Instaló el programa nuevo. Falta pasar los datos viejos. El sonido no funciona.\n1) Programa instalado, datos viejos sin pasar.\n2) Programa instalado, datos viejos ya pasados, y no hay sonido.\n3) Programa instalado, datos viejos sin pasar, y no hay sonido.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Arregló dos sillas. Falta una. El pegamento estaba seco.\n1) Dos sillas arregladas, falta una, y conseguí un pegamento excelente que seca en un minuto.\n2) Dos sillas arregladas, falta una, el pegamento estaba seco.\n3) Tres sillas arregladas, el pegamento estaba seco.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Avisó a los primos. Falta avisar a los tíos. El número de Pedro ya no funciona.\n1) Primos avisados, y el número de Pedro no funciona.\n2) Primos avisados, tíos no, y el número de Pedro no funciona.\n3) Toda la familia está avisada, así que ya podemos ir pensando en la comida.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Limpou o banheiro. Falta a cozinha. O ralo continua entupido.\n1) O banheiro está limpo, a cozinha falta e o ralo continua entupido.\n2) Limpei o que deu, o resto fica para depois.\n3) O banheiro está limpo e o ralo, que estava entupido, agora funciona; falta só a cozinha.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Preparó la ensalada. Falta la carne. Se terminó el gas.\n1) La ensalada está, la carne falta y se terminó el gas.\n2) La ensalada está, la carne falta.\n3) La cena va viniendo, ustedes siéntense.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Entregou o pacote da Ana. Falta o do Rui. Na casa da Vera ninguém abriu.\n1) Saí cedo, peguei trânsito, rodei a cidade toda e entreguei o pacote da Ana sem problema.\n2) Ana e Vera receberam. O do Rui falta.\n3) Ana recebeu. O do Rui falta. Na casa da Vera ninguém abriu.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Corrigió los exámenes del grupo A. Faltan los del grupo B. Un examen no tiene nombre.\n1) Grupo A corregido, grupo B pendiente, un examen sin nombre.\n2) Grupos A y B corregidos, un examen sin nombre.\n3) Grupo A corregido, con notas bastante buenas en general, mejores que las del mes pasado; grupo B pendiente.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Podou as roseiras. Falta cortar a grama. A tesoura perdeu o corte.\n1) Roseiras podadas; a grama falta; o resto foi tudo bem e as ferramentas estão em perfeito estado.\n2) Roseiras podadas; a grama falta; a tesoura perdeu o corte.\n3) Jardim em ordem, só a tesoura perdeu o corte.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Passou as camisas. Faltam as calças. O ferro queimou uma manga.\n1) Camisas passadas, calças por passar, e uma manga queimou.\n2) Uma manga queimou, sinto muito mesmo, não sei como foi acontecer, eu estava prestando atenção.\n3) Camisas passadas, calças por passar.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Descargó las facturas de abril. Faltan las de mayo. Una no se abre.\n1) Abril descargado, mayo falta, una factura no se abre.\n2) Abril y mayo descargados, una factura no se abre.\n3) Abril descargado, mayo falta, todas se abren bien y ya las puse en la carpeta que corresponde.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Costurou a barra da saia. Falta pregar os botões. O zíper emperrou.\n1) A barra está costurada, os botões estão pregados e o zíper emperrou.\n2) A barra está costurada, os botões faltam e o zíper emperrou.\n3) A saia está quase pronta, falta uma coisinha ou outra.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Lavó el auto por fuera. Falta por dentro. Apareció una raya en la puerta.\n1) Lavado por fuera; por dentro, no; la pintura está perfecta, sin una sola marca, brilla como nueva.\n2) Lavado por fuera; hay una raya en la puerta.\n3) Lavado por fuera; por dentro, no; hay una raya en la puerta.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Contou o estoque da prateleira um. Falta a prateleira dois. A conta de uma caixa não bateu.\n1) Contei a prateleira um duas vezes, para ter certeza, e a dois ainda não.\n2) Prateleiras um e dois contadas, e uma caixa em que a conta não bateu.\n3) Prateleira um contada, a dois ainda não, e uma caixa em que a conta não bateu.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Dobló las sábanas. Falta doblar las toallas. Una sábana tiene una mancha que no salió.\n1) Sábanas y toallas dobladas, y en una sábana la mancha no salió.\n2) Doblé las sábanas y quedaron suaves y con un perfume riquísimo, creo que por el jabón nuevo.\n3) Sábanas dobladas, toallas no, y en una sábana la mancha no salió.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Hizo la lista de invitados. Falta la del menú. Dos invitados avisaron que no vienen.\n1) La lista de invitados está, el menú falta y dos avisaron que no vienen.\n2) La lista y el menú están, y dos avisaron que no vienen.\n3) La lista de invitados está y el menú falta.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Fatos: Comprou o arroz e o feijão. Falta passar na feira. O mercado não tinha farinha.\n1) Arroz, feijão e farinha comprados. Falta a feira.\n2) Arroz e feijão comprados. Falta a feira. Farinha o mercado não tinha.\n3) Arroz e feijão comprados. Falta a feira, e lá aproveito para ver se tem fruta boa e verdura fresca.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Llenó los formularios de los adultos. Faltan los de los niños. A uno le falta la firma y la persona no contesta.\n1) Los de adultos y los de niños, listos; uno está sin firma porque la persona no contesta.\n2) Los de adultos, listos; los de niños, no.\n3) Los de adultos, listos; los de niños, no; y uno está sin firma porque la persona no contesta.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Vació el cajón de arriba. Falta el de abajo. La cerradura está trabada.\n1) El cajón de arriba está vacío; había papeles viejos y pilas.\n2) Los dos cajones están vacíos y la cerradura se trabó.\n3) El cajón de arriba está vacío, el de abajo no, y la cerradura se trabó.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Assou os pães. Falta assar o bolo. O forno desligou sozinho uma vez.\n1) Pães assados, bolo por assar, e o forno desligou sozinho uma vez.\n2) Pães e bolo assados, e o forno desligou sozinho uma vez.\n3) Pães assados, macios e dourados, do jeito que a senhora gosta; o forno desligou sozinho uma vez.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Midió las ventanas de abajo. Faltan las de arriba. La cinta métrica se trabó.\n1) Ventanas de abajo medidas; las de arriba, no; la cinta métrica se trabó.\n2) Ventanas de abajo medidas; las de arriba, no; con las herramientas no hubo ningún problema.\n3) Ventanas de abajo y de arriba medidas; la cinta métrica se trabó.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Cargó el camión con las mesas. Faltan los roperos. Una pata de mesa se quebró.\n1) Las mesas están en el camión, los roperos no, y todo está sano.\n2) Las mesas están en el camión, los roperos no, y se quebró una pata.\n3) El camión está cargado, ya puede salir.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Gravou a primeira música. Falta a segunda. O microfone fez chiado no refrão.\n1) A primeira está gravada, limpinha, sem nenhum ruído. Falta a segunda.\n2) A gravação foi bem, depois eu conto melhor como ficou.\n3) A primeira está gravada, com chiado do microfone no refrão. Falta a segunda.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Reservó el hotel. Falta comprar los pasajes. La página del tren daba error.\n1) El hotel está reservado, es céntrico, tiene desayuno y una vista muy linda al parque.\n2) Hotel reservado y pasajes comprados, aunque la página del tren daba error.\n3) Hotel reservado, pasajes sin comprar, y la página del tren daba error.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Instalou o chuveiro. Falta ligar o aquecedor. Uma torneira ficou pingando.\n1) Chuveiro instalado, aquecedor por ligar, e uma torneira ainda pinga.\n2) Chuveiro instalado, aquecedor por ligar.\n3) Está tudo funcionando, pode usar sem medo.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Pintou duas paredes. Faltam outras duas. A tinta branca acabou.\n1) Pintei duas paredes e faltam duas.\n2) Duas paredes prontas, faltam duas, e a tinta branca acabou.\n3) A pintura está andando muito bem, vai ficar uma beleza de quarto.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Montou a mesa. Faltam as cadeiras. Um parafuso veio torto.\n1) Mesa e cadeiras montadas. Um parafuso veio torto.\n2) Mesa montada. Um parafuso veio torto, mas dei uma olhada geral e o resto da caixa parece bom.\n3) Mesa montada. Faltam as cadeiras. Um parafuso veio torto.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Leu os três primeiros capítulos. Faltam dois. O último está sem uma página.\n1) Li três capítulos e estou gostando muito da história, principalmente do segundo, que é emocionante.\n2) Li três capítulos, faltam dois, e no último falta uma página.\n3) Li os cinco capítulos, e no último falta uma página.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Digitou os nomes. Falta digitar as idades. Um nome estava ilegível.\n1) Digitei os nomes, todos sem exceção. As idades faltam.\n2) Digitei bastante coisa hoje, amanhã continuo.\n3) Digitei os nomes, menos um, que não dá para ler. As idades faltam.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Pôs etiqueta nas caixas azuis. Faltam as verdes. A impressora parou de funcionar.\n1) Caixas azuis com etiqueta. Faltam as verdes. A impressora parou.\n2) Caixas azuis com etiqueta. Faltam as verdes. A impressora está ótima.\n3) Todas as caixas já têm etiqueta, e deixei cada uma no seu lugar na estante. A impressora parou.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Atualizou a lista de telefones até a letra M. Falta de N a Z. Dois números estavam trocados e ele não achou o certo.\n1) Lista pronta até o M; falta de N a Z.\n2) Lista pronta até o Z; de dois números trocados não achei o certo.\n3) Lista pronta até o M; falta de N a Z; de dois números trocados não achei o certo.",
+   "gabarito": {
+    "relato_certo": "3"
+   }
+  },
+  {
+   "frase": "Fatos: Pasó la aspiradora en la sala. Falta el pasillo. La bolsa está llena y no hay otra.\n1) Sala y pasillo aspirados, bolsa llena y sin repuesto.\n2) Sala aspirada, pasillo pendiente, bolsa llena y sin repuesto.\n3) Sala aspirada, hasta debajo del sillón, donde había dos monedas y un lápiz; el pasillo está pendiente.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Encheu os pneus da bicicleta. Falta trocar o freio. A corrente está enferrujada e não soltou.\n1) Pneus cheios. O freio falta. A corrente enferrujada não soltou.\n2) Pneus cheios. O freio falta. A corrente soltou fácil.\n3) Pneus cheios. A corrente enferrujada não soltou, mesmo eu tentando com óleo, com pano e com alicate.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Tomó las medidas de Inés. Faltan las de Carla. La modista cambió la fecha.\n1) Medidas de Inés, listas. Las de Carla faltan. La modista cambió la fecha.\n2) Medidas de Inés, listas. La modista cambió la fecha.\n3) Medidas de Inés, listas. Las de Carla faltan. La fecha de la modista sigue igual.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Revisó el motor. Falta revisar las luces. El tornillo del filtro no salió.\n1) El auto está casi listo.\n2) El motor está revisado, las luces no, y el tornillo del filtro no salió.\n3) El motor está revisado, le cambié el filtro, y me quedan las luces.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  },
+  {
+   "frase": "Fatos: Alimentó a las gallinas. Falta limpiar el gallinero. Una gallina está enferma.\n1) Gallinas alimentadas. Gallinero sin limpiar. Hay una enferma.\n2) Gallinas alimentadas. Gallinero sin limpiar. Todas sanas.\n3) Las gallinas ya comieron, y comieron mucho.",
+   "gabarito": {
+    "relato_certo": "1"
+   }
+  },
+  {
+   "frase": "Fatos: Ensaiou a primeira cena. Falta a segunda. Um ator não veio.\n1) Um ator não veio, então o ensaio ficou complicado, todo mundo teve de improvisar um pouco.\n2) Primeira cena ensaiada; segunda, ainda não; um ator não veio.\n3) Primeira cena ensaiada; segunda, ainda não; o grupo todo veio.",
+   "gabarito": {
+    "relato_certo": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 333
+}

@@ -1,0 +1,447 @@
+{
+ "_materia": "Cuidar dos dados\n27\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços (perguntas frequentes da ANPD, autoridade de dados do Brasil; Lei 7593/2025 do Paraguai na Biblioteca do Congresso): nenhuma página foi lida. A definição ensinada, informação sobre uma pessoa física identificada ou que se pode identificar, é o que o professor já sabia, não o que leu hoje. Fora da prova: o primeiro nome como única informação, dados de falecidos e de empresa de uma pessoa só, que são discutidos.",
+ "aula": "é dado pessoal?",
+ "livro": "É DADO PESSOAL?\nDADO PESSOAL é uma informação sobre uma pessoa de verdade, quando se sabe quem ela é ou se pode descobrir quem ela é.\nÉ dado pessoal (\"sim\"):\n- O que diz QUEM é a pessoa: nome completo, documento, rosto, voz, assinatura, impressão digital.\n- O que leva ATÉ ela: telefone, e-mail, endereço de casa, conta, placa do carro, onde ela está.\n- O que conta a VIDA dela: idade, saúde, compras, gostos, trabalho, família, horários. \"A Celina gosta de lente escura.\"\nAlguns pedem cuidado ainda maior, como a saúde e a impressão digital.\nNÃO é dado pessoal (\"não\"):\n- O que fala de uma COISA ou de um LUGAR: \"o tamanho da vitrine\".\n- O que fala de uma EMPRESA ou loja, e não de alguém dela: \"o telefone do hotel\".\n- O NÚMERO DE MUITOS, sem dizer quem: \"vieram vinte pessoas no domingo\".\n- O que fala de um PERSONAGEM inventado: \"o pirata do livro tem um papagaio\".\nO QUE OLHAR, NESTA ORDEM\n1. A informação fala de gente ou de coisa, lugar, empresa? Se não fala de gente: não.\n2. É gente de verdade? Personagem: não.\n3. Dá para saber QUAL pessoa é? Se aponta uma só: sim. Se fala de muitos misturados: não.\nCOMO NÃO ERRAR\n- Quando a frase dá um nome, é alguém que a loja conhece: sabe-se quem é.\n- Sem o nome também pode ser. \"O dentista do segundo andar\" aponta uma pessoa só: sim.\n- Dado que todo mundo já viu continua pessoal. Ela publicou o aniversário? Sim, ainda é dado dela.\n- Dado simples e sem segredo também conta. O gosto, a cor preferida e o número do sapato de alguém: sim.\n- Telefone, endereço e e-mail existem dos dois lados. São de uma pessoa? Sim. São de um comércio, para todos? Não.\nCASOS RESOLVIDOS\n\"O bairro onde a Olga mora.\" Fala de gente, de verdade, e sabemos qual. Sim.\n\"Um terço dos clientes paga em dinheiro.\" Fala de gente, mas de muitos, sem dizer quem. Não.\n\"La jefa del taller de la esquina está resfriada.\" Não tem nome, mas aponta uma só. Sim.\n\"El correo de contacto de un teatro.\" É do teatro, não de alguém. Não.",
+ "pedido": "Esta informação é um dado pessoal?\nEm \"fala_de\": escreva em poucas palavras o que decide a resposta.\nEm \"dado_pessoal\": escreva UMA destas opções, igual está aqui: sim · não.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "fala_de",
+   "dado_pessoal",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "fala_de": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "dado_pessoal": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "la página web de un museo",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o número do celular da Cláudia",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la fecha de la boda de Pilar y Andrés",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el número de serie de una impresora nueva, todavía en la fábrica",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o salário do Fábio",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o endereço da casa do entregador",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el resultado del examen de vista de Raúl",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el total de mensajes recibidos el lunes",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o horário da farmácia",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a cor de uma armação da vitrine",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "el lugar donde está ahora el celular de Camila",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o nome de usuário do Caio num aplicativo",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a impressão digital de um funcionário",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el nombre de un río",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la talla de zapato de Gabriela",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o endereço da padaria da esquina",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "el video en que se ve la cara de un comprador",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "Nuria vive con dos hermanas",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el material de una lente",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a placa do carro do meu vizinho",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o preço de um estojo",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a lista de feriados do ano",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a Marina prefere armação redonda",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o Gustavo contou numa rede aberta que mudou de cidade",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a receita de óculos com o nome do paciente",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a foto do rosto de uma cliente",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el número de cuenta de un cliente",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el logotipo de una zapatería",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la princesa del cuento vive en una torre",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "lo que Noelia escribió en el chat de la tienda",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o peso de um par de óculos",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la edad de una clienta que se llama Inés",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "metade dos compradores prefere preto",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o detetive do filme usa chapéu marrom",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "Ernesto usa lentes desde los diez años",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el día en que abrió la tienda",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la cantidad de sillas de la sala de espera",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a quantidade de óculos vendidos em maio",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o e-mail de trabalho da Patrícia, com nome e sobrenome",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la mayoría de los turistas viene en enero",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a receita de um bolo de cenoura",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "los ingredientes de una sopa",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "el menú de un restaurante",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a assinatura do seu Rubens no recibo",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o manual da máquina de café",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "el único cajero del turno de la noche llegó tarde ayer",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "a média de idade de todos os clientes do ano",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o número de registro de uma fábrica de tecidos",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la dirección de la estación de tren",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "la altura del edificio de enfrente",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a data de nascimento do seu Otávio",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el teléfono de atención de una aerolínea",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "o e-mail geral de atendimento de uma livraria",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "una queja firmada con nombre y apellido",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "el teléfono de la casa de don Arturo",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la hora en que Damián sale de su casa",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la alergia que tiene Lorena",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la dirección de correo de Julián",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "la lista de compras de doña Elvira",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a temperatura de ontem na cidade",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "a gravação da voz do Henrique",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o número do documento da Lívia",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a Teresa comprou dois óculos em março",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "a moradora do apartamento 31 viajou ontem",
+   "gabarito": {
+    "dado_pessoal": "sim"
+   }
+  },
+  {
+   "frase": "o telefone da loja",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "seis de cada diez visitantes entran por la puerta lateral",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "quarenta pessoas visitaram a loja hoje",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  },
+  {
+   "frase": "las medidas de una caja de cartón",
+   "gabarito": {
+    "dado_pessoal": "não"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 351
+}

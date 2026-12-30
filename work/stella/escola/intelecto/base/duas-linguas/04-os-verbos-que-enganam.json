@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas achadas: Toda Matéria, \"Falsos Cognatos em Espanhol\"; Prepara Enem, \"Heterosemánticos\"; InfoEscola, \"Falsos cognatos em espanhol\". A busca de 24/12 (WebSearch) só devolveu títulos e endereços: NENHUM texto foi lido por dentro. As regras são de consenso, escritas do conhecimento do professor; conferir nas páginas citadas. Decisão do professor: espanhol da América do Sul, com \"vos\". Ficaram fora verbos em que as duas línguas aceitam a mesma palavra (convidar, conseguir, buscar, provar roupa, dobrar a esquina) e, quando duas palavras servem (atender e contestar o telefone), só uma aparece entre as opções.",
+ "aula": "os verbos que enganam",
+ "livro": "OS VERBOS QUE ENGANAM\nUm verbo engana quando se parece nas duas línguas e faz outra coisa. Aqui a frase vem pronta numa língua, e falta uma palavra na outra. A palavra certa é a que faz a MESMA ação.\nPORTUGUÊS → ESPANHOL\n- acordar → despertarse · lembrar → acordarse, recordar · deitar → acostarse. Acordarse NÃO é sair do sono.\n- tirar → sacar · jogar fora, lançar → tirar\n- pegar (ônibus, objeto) → tomar, agarrar · colar → pegar\n- jogar (um jogo), brincar → jugar · pular → saltar, brincar · tocar música → tocar\n- responder, atender o telefone → contestar\n- apagar a luz → apagar · apagar o que se escreveu → borrar\n- ligar um aparelho → prender · ligar para alguém → llamar\n- fechar → cerrar · assinar → firmar · quebrar → romper\n- procurar → buscar · achar uma coisa → encontrar · achar que → creer\n- ficar num lugar → quedarse · ficar longe → quedar lejos\n- consertar → arreglar · experimentar roupa → probarse\n- latir → ladrar · bater (o coração) → latir\n- sentir saudade → extrañar · esquecer → olvidar · sonhar → soñar · tocar (a campainha) → sonar\n- ficar zangado → enojarse · ficar enjoado → marearse\n- descer → bajar · chegar → llegar · levar → llevar · esticar → estirar · pendurar → colgar\n- jantar → cenar · costumar → soler · convidar → invitar · dar de presente → regalar\n- fazer pergunta → preguntar · fazer pedido → pedir\nNão são verbos, mas enganam igual: esquisito → raro · delicioso → exquisito · logo → pronto.\nCOMO NÃO ERRAR\n- A opção mais parecida com a palavra da outra frase é a suspeita. Só fique com ela se a lista confirmar (tocar o violão, tocar la guitarra).\n- Veja a coisa que vem depois: \"borrar\" é com letra e desenho, \"apagar\" é com luz e fogo.\n- Corte a palavra que não existe na língua da frase com ___.\nA ORDEM DE PENSAR\n1. Que ação a frase pronta diz? Imagine a cena. 2. Em que língua está a frase com ___ ? 3. Ache na lista o verbo dessa língua que faz a ação. 4. Ponha no lugar e leia: a cena é a mesma?\nCASOS RESOLVIDOS\n- \"Tirei a tampa\" → \"___ la tapa\" (Saqué, Tiré, Puse): a cena é remover. \"Tiré\" seria jogar fora. Certa: Saqué.\n- \"Pegá la etiqueta\" → \"___ a etiqueta\" (Cole, Pegue, Leia): a cena é grudar. Certa: Cole.\n- \"Ella brincó el charco\" → \"Ela ___ a poça\" (pulou, brincou, limpou): a cena é saltar. Certa: pulou.",
+ "pedido": "A segunda frase tem de dizer a mesma coisa que a primeira, na outra língua. Que palavra cabe no lugar de ___ ?\nEm \"a_cena\": escreva em poucas palavras o que decide a resposta.\nEm \"verbo_certo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "a_cena",
+   "verbo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "a_cena": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "verbo_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Meu filho joga futebol. → Mi hijo ___ al fútbol.\n1) juega\n2) tira\n3) brinca",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Le sacaron una muela. → ___ um dente dele.\n1) Tiraram\n2) Jogaram\n3) Colaram",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Tirá esos papeles a la basura. → ___ esses papéis no lixo.\n1) Jogue\n2) Tire\n3) Cole",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Arreglé la silla rota. → ___ a cadeira quebrada.\n1) Arrastei\n2) Quebrei\n3) Consertei",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Vou pegar um táxi. → Voy a ___ un taxi.\n1) tirar\n2) tomar\n3) pegar",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Mi jefe se enojó. → Meu chefe ficou ___.\n1) enjoado\n2) contente\n3) zangado",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Acostá al bebé. → ___ o bebê.\n1) Deite\n2) Acorde\n3) Abrace",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Apaguei a mensagem sem querer. → ___ el mensaje sin querer.\n1) Prendí\n2) Borré\n3) Mandé",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Prendé el horno. → ___ o forno.\n1) Ligue\n2) Prenda\n3) Limpe",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Ligo para você à noite. → Te ___ a la noche.\n1) llamo\n2) ligo\n3) prendo",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Não jogue pedras no lago. → No ___ piedras al lago.\n1) tires\n2) juegues\n3) pegues",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Ninguém atendeu o telefone. → Nadie ___ el teléfono.\n1) colgó\n2) prendió\n3) contestó",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Despertá al abuelo. → ___ o vovô.\n1) Lembre\n2) Acorde\n3) Deite",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ligue a televisão. → ___ la televisión.\n1) Llamá\n2) Apagá\n3) Prendé",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Pegué la foto en el cuaderno. → ___ a foto no caderno.\n1) Procurei\n2) Peguei\n3) Colei",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Meu coração bate rápido. → Mi corazón ___ rápido.\n1) sufre\n2) late\n3) ladra",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Este guiso está exquisito. → Este ensopado está ___.\n1) esquisito\n2) delicioso\n3) salgado",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Acho que ele tem razão. → ___ que él tiene razón.\n1) Creo\n2) Busco\n3) Dudo",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "El perro ladra de noche. → O cachorro ___ de noite.\n1) late\n2) bate\n3) dorme",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Olvidé tu nombre. → ___ o seu nome.\n1) Lembrei\n2) Esqueci\n3) Ouvi",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Experimentei a calça azul. → Me ___ el pantalón azul.\n1) compré\n2) probé\n3) saqué",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "El nene brincó de alegría. → O menino ___ de alegria.\n1) chorou\n2) brincou\n3) pulou",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Nós ficamos em casa no sábado. → El sábado nos ___ en casa.\n1) dormimos\n2) ficamos\n3) quedamos",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "No contestes esa carta. → Não ___ essa carta.\n1) conteste\n2) responda\n3) rasgue",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "As meninas brincam no pátio. → Las nenas ___ en el patio.\n1) saltan\n2) juegan\n3) brincan",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Ya firmé el recibo. → Já ___ o recibo.\n1) assinei\n2) fechei\n3) rasguei",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Volvé pronto, te espero. → Volte ___, espero você.\n1) pronto\n2) logo\n3) tarde",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Amanhã vou acordar às seis. → Mañana voy a ___ a las seis.\n1) acordarme\n2) despertarme\n3) acostarme",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Quem colou este cartaz? → ¿Quién ___ este cartel?\n1) tomó\n2) sacó\n3) pegó",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Llevá un paraguas. → ___ um guarda-chuva.\n1) Lave\n2) Chegue\n3) Leve",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Conserte a cadeira da sala. → ___ la silla de la sala.\n1) Concertá\n2) Rompé\n3) Arreglá",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Preguntale a Rosa si viene. → ___ à Rosa se ela vem.\n1) Conte\n2) Peça\n3) Pergunte",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Borrá el pizarrón. → ___ o quadro.\n1) Pinte\n2) Borre\n3) Apague",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Apague a luz do corredor. → ___ la luz del pasillo.\n1) Apagá\n2) Prendé\n3) Borrá",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Nós chegamos tarde ao cinema. → ___ tarde al cine.\n1) Chegamos\n2) Llegamos\n3) Llevamos",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Estou procurando as chaves. → Estoy ___ las llaves.\n1) buscando\n2) procurando\n3) guardando",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Le pedí un lápiz a Marcos. → ___ um lápis ao Marcos.\n1) Dei\n2) Pedi\n3) Perguntei",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "O cachorro do vizinho late muito. → El perro del vecino ___ mucho.\n1) ladra\n2) late\n3) salta",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Rompí el vaso sin querer. → ___ o copo sem querer.\n1) Enchi\n2) Lavei\n3) Quebrei",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Colgá la toalla en el patio. → ___ a toalha no quintal.\n1) Dobre\n2) Cole\n3) Pendure",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Me mareé en el barco. → Fiquei ___ no barco.\n1) enjoado\n2) sozinho\n3) zangado",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Esqueci o guarda-chuva no bar. → ___ el paraguas en el bar.\n1) Esquecí\n2) Encontré\n3) Olvidé",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cuando corro, el corazón me late fuerte. → Quando corro, meu coração ___ forte.\n1) para\n2) bate\n3) late",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Achei a carteira embaixo do sofá. → ___ la billetera debajo del sofá.\n1) Perdí\n2) Encontré\n3) Creí",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Estiró las piernas. → Ele ___ as pernas.\n1) esticou\n2) cruzou\n3) tirou",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Me probé el anillo. → ___ o anel.\n1) Perdi\n2) Experimentei\n3) Comprei",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Anoche soñé con el mar. → Ontem à noite ___ com o mar.\n1) sonhei\n2) jantei\n3) toquei",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Tire o chapéu, por favor. → ___ el sombrero, por favor.\n1) Sacate\n2) Ponete\n3) Tirate",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Sonó el timbre. → A campainha ___.\n1) tocou\n2) quebrou\n3) sonhou",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Ela ficou zangada comigo. → Ella se ___ conmigo.\n1) enojó\n2) aburrió\n3) mareó",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Assine esta folha. → ___ esta hoja.\n1) Leé\n2) Asigná\n3) Firmá",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Leve um casaco na viagem. → ___ un abrigo al viaje.\n1) Llegá\n2) Lavá\n3) Llevá",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Ela toca violão. → Ella ___ la guitarra.\n1) juega\n2) tira\n3) toca",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Ayer cenamos a las nueve. → Ontem nós ___ às nove.\n1) almoçamos\n2) jantamos\n3) encenamos",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Desça as escadas com cuidado. → ___ las escaleras con cuidado.\n1) Subí\n2) Descé\n3) Bajá",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Que barulho esquisito! → ¡Qué ruido ___!\n1) raro\n2) exquisito\n3) fuerte",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Sinto saudade do meu irmão. → ___ a mi hermano.\n1) Encuentro\n2) Extraño\n3) Olvido",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Não lembro o seu sobrenome. → No ___ tu apellido.\n1) despierto\n2) olvido\n3) recuerdo",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Feche a porta devagar. → ___ la puerta despacio.\n1) Abrí\n2) Cerrá\n3) Fechá",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Regalé mis libros viejos. → ___ meus livros velhos.\n1) Reguei\n2) Dei\n3) Vendi",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Vou me deitar cedo hoje. → Hoy voy a ___ temprano.\n1) acostarme\n2) despertarme\n3) acordarme",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  },
+  {
+   "frase": "Me acordé de tu cumpleaños. → ___ do seu aniversário.\n1) Acordei\n2) Esqueci\n3) Lembrei",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "Cerraron la ventana. → ___ a janela.\n1) Abriram\n2) Serraram\n3) Fecharam",
+   "gabarito": {
+    "verbo_certo": "3"
+   }
+  },
+  {
+   "frase": "O peixe estava delicioso. → El pescado estaba ___.\n1) raro\n2) exquisito\n3) crudo",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "Invitá a tus primos. → ___ os seus primos.\n1) Visite\n2) Convide\n3) Evite",
+   "gabarito": {
+    "verbo_certo": "2"
+   }
+  },
+  {
+   "frase": "El hotel queda lejos del centro. → O hotel ___ longe do centro.\n1) fica\n2) queda\n3) fecha",
+   "gabarito": {
+    "verbo_certo": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 273
+}

@@ -1,0 +1,400 @@
+{
+ "_materia": "Vender com honestidade\n28\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento, escrita pelo professor em 24/12 (3ª leva) com as próprias palavras, sem consulta à internet. As lojas, as peças e as falas são inventadas; nada aqui é preço, prazo ou promessa da loja. O limite de duas mensagens sem resposta foi escolhido pelo professor para a aula; o dono pode mudá-lo.",
+ "aula": "quando parar de insistir",
+ "livro": "QUANDO PARAR DE INSISTIR\nVender com honestidade é também saber ficar quieto. Depois do que o cliente disse ou fez por último, a loja escolhe um de três caminhos:\n- seguir: responder agora e continuar. O cliente perguntou, pediu, respondeu ou mostrou que quer continuar. A vez é da loja.\n- esperar: não mandar nada por enquanto. O cliente pediu tempo, marcou outro momento, está ocupado, ou está calado depois de UMA mensagem só. A vez é dele.\n- encerrar: agradecer e parar. O cliente disse não à compra, já resolveu de outro jeito, pediu que não escrevam mais, já recebeu tudo e se despediu, ou ficou calado depois de DUAS mensagens.\nO QUE OLHAR, NESTA ORDEM\n1. Há uma pergunta, uma resposta que a loja esperava ou um pedido de ajuda? É seguir, mesmo que a frase comece com \"não\". Pedir tempo ou pedir que parem não conta aqui: veja 2 e 3.\n2. Não há, e a pessoa fechou o assunto (não quer, já tem, já comprou, foi engano, despediu-se, pediu que parem)? É encerrar.\n3. Não há, e ela deixou para depois? É esperar.\n4. Não disse nada? Conte as mensagens da loja: uma, esperar; duas, encerrar.\nCOMO NÃO ERRAR\n- \"Não\" a UMA peça não é \"não\" à conversa. \"Esse não, tem outro?\" é seguir. \"Não quero nenhum\" é encerrar.\n- \"Agora não\" é diferente de \"não\". \"Agora não, à noite eu vejo\" é esperar.\n- Para quem pediu tempo, até uma mensagem simpática já é insistir.\n- Obrigado não decide sozinho. \"Obrigado, e o prazo?\" é seguir. \"Obrigado, já resolvi\" é encerrar.\n- Encerrar não é castigo: a pessoa pode voltar quando quiser.\nCASOS RESOLVIDOS\n1. \"o dourado não. tem prateado?\" Há pergunta. É seguir.\n2. \"tô com visita, amanhã eu respondo\" Não há pedido, e ela deixou para amanhã. É esperar.\n3. \"ya me arreglé con los de mi hermano, gracias\" Não há pedido, e ele já resolveu. É encerrar.\n4. A loja escreveu no sábado e no domingo, e nada. Duas mensagens sem resposta: é encerrar.",
+ "pedido": "Leia o que o cliente disse ou fez por último. O que a loja faz agora: seguir, esperar ou encerrar?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"caminho\": escreva UMA destas opções, igual está aqui: seguir · esperar · encerrar.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "caminho",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "caminho": {
+    "type": "string",
+    "enum": [
+     "seguir",
+     "esperar",
+     "encerrar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "\"todavía no me decidí, cuando sepa te escribo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"não quero o azul. e verde, existe?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"ahora estoy cocinando, más tarde te leo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "Duas mensagens sem resposta: uma com as fotos, outra perguntando se ela gostou.",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"lo estoy pensando, no me olvidé de ustedes\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "A loja perguntou se era para ler ou para o sol. O cliente respondeu: \"para o sol\".",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"tá caro pra mim, mas me mostra os mais simples\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "Le mandaron un mensaje esta mañana para saber qué color prefería. No hubo otro antes, y sigue sin responder.",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "La tienda preguntó el tamaño. La clienta contestó: \"mediano, creo\".",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"consegui a receita, é esta aqui. e agora?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"mandame las medidas, así me fijo ahora\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"gracias, no me sirve el redondo. ¿y cuadrados?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"gostei do cinza, tem maior?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"dejame verlo con mi señora y te confirmo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"já comprei em outra loja, valeu\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "Primero le mandaron el catálogo, después le preguntaron si lo había visto. Silencio las dos veces.",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"listo, ya retiré mi pedido y me queda perfecto, gracias por todo\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "A loja escreveu na segunda e de novo na quinta. Ele não respondeu a nenhuma das duas.",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"decidí que no lo voy a comprar, disculpá la molestia\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"não, obrigada, não vou levar\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"no me escriban más, por favor\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"paso el sábado y lo veo en persona\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"me encantó el primero, ¿lo tenés en marrón?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"ni sí ni no por ahora, necesito unos días\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"entrando numa reunião, falamos à tarde\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"ya cobré, ahora sí. ¿cómo hago para pedirlo?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"mi amiga compró ahí y quedó feliz, mostrame los que llevó ella\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"ya está, lo conseguí cerca de mi casa\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"calma, tô escolhendo, já respondo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"no, gracias, ya no lo necesito\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"tô no ônibus, sem sinal direito, em casa eu olho\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"me regalaron unos iguales, así que ya no los voy a comprar\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "La tienda le escribió una sola vez, ayer, con el precio. Ella no contestó.",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"por teléfono no, pero por acá decime nomás cuánto sale\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"número equivocado\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "Ontem ela pediu um tempo. Hoje escreveu: \"pensei bem, me manda os dois de novo\".",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"tenho consulta na terça, depois dela eu volto com a receita\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"por favor, não me mandem mais mensagens\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"aguantame que busco la receta, no sé dónde la dejé\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "\"não tenho interesse\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"mês que vem eu recebo e aí a gente conversa\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"perdón la demora, recién salgo del trabajo. ¿en qué habíamos quedado?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"deixa eu perguntar pra minha mãe, depois te digo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"vou medir aqui e já te falo\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"desisti, consertei o velho e ficou ótimo\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"me voy de viaje, a la vuelta lo charlamos\"",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"chegou tudo certinho, era só isso, muito obrigado!\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"me tira dessa lista\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "A loja fez uma pergunta hoje cedo, a primeira da conversa, e o cliente não disse nada até agora.",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"sexta eu não posso. dá para ser na quinta?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"ese no, buscame algo más finito\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"era engano, eu queria falar com a farmácia\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "Ela viu o preço e escreveu: \"me dá um dia pra pensar\".",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  },
+  {
+   "frase": "\"esse não me agradou, o que mais você tem?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "Le escribieron el lunes y le insistieron el viernes. Nunca contestó.",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"voltei! falei com o meu marido e ele aprovou, quero fazer o pedido\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"no me interesa ninguno de los que me mostraste, lo dejamos acá\"",
+   "gabarito": {
+    "caminho": "encerrar"
+   }
+  },
+  {
+   "frase": "\"quase comprei em outro lugar, mas prefiro com vocês. ainda tem o preto?\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "\"no entendí la diferencia entre los dos, explicame otra vez\"",
+   "gabarito": {
+    "caminho": "seguir"
+   }
+  },
+  {
+   "frase": "A loja mandou as fotos há duas horas, uma mensagem só. Ele ainda não respondeu.",
+   "gabarito": {
+    "caminho": "esperar"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 364
+}

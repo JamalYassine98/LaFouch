@@ -1,0 +1,400 @@
+{
+ "_materia": "Vender com honestidade\n28\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento, escrita pelo professor em 24/12 (3ª leva) com as próprias palavras, sem consulta à internet. As lojas, as peças e as falas são inventadas; nada aqui é preço, prazo ou promessa da loja. ",
+ "aula": "a pergunta que descobre o que a pessoa quer",
+ "livro": "A PERGUNTA QUE DESCOBRE\nQuem entra numa loja diz só um pedaço do que precisa: \"quero uma bolsa\". A pergunta que descobre traz o pedaço que FALTA: para quê, para quem, onde, quanto usa, o que incomodou antes. Com a resposta, você sabe o que mostrar e o que deixar de lado.\nO TESTE É UM SÓ: se a pessoa responder de um jeito, eu mostro uma coisa; se responder de outro, mostro outra. A pergunta que passa nesse teste descobre. \"A bolsa vai com computador dentro?\" Sim: mostro a grande e forte. Não: mostro a pequena.\nAS PERGUNTAS QUE NÃO DESCOBREM\n- A REPETIDA: pergunta o que a pessoa acabou de dizer. \"Você quer uma bolsa?\"\n- A DO CAIXA: já quer fechar, reservar, cobrar, embrulhar. \"Vai parcelar?\" É cedo: ainda não se sabe o que serve.\n- A QUE JÁ TRAZ A RESPOSTA: só espera um \"sim\". \"A de couro é a melhor, não é?\" Ela diz o gosto de quem vende.\n- A CURIOSA: é simpática, mas nada muda na escolha. \"Seu bairro é tranquilo?\"\n- A TÉCNICA: usa medida ou palavra que só quem fabrica conhece. \"Qual é a gramatura da lona?\" A pessoa não sabe responder.\nCOMO NÃO ERRAR\n- Volte ao que a pessoa disse e risque a pergunta que ela já respondeu. É o erro mais comum.\n- Simpatia não basta: pergunte o que mudaria na escolha.\n- Não escolha pelo tamanho. \"Para quem é?\" é curta e pode ser a melhor.\nA ORDEM DE PENSAR\n1. O que a pessoa já disse?\n2. Risque a repetida, a do caixa, a que já traz a resposta, a curiosa e a técnica.\n3. Confira a que ficou: a resposta dela mudaria o que eu mostro? Então é ela.\nCASOS RESOLVIDOS\n1. \"Quero uma coleira para o meu cachorro.\" a) \"Você tem cachorro?\" b) \"Qual é o tamanho dele?\" c) \"Levo ao caixa?\" A primeira repete, a terceira fecha. O tamanho muda a coleira: é a segunda.\n2. \"Busco una manta para mi abuela.\" a) \"¿Es para el sillón o para la cama?\" b) \"¿La lana gruesa es la mejor, verdad?\" c) \"¿Su abuela cocina rico?\" A segunda já traz a resposta, a terceira é só curiosa. Sofá ou cama muda o tamanho da manta: é a primeira.",
+ "pedido": "Um cliente disse isto. Das três perguntas numeradas, qual descobre o que ainda falta saber para ajudar na escolha?\nEm \"o_que_falta\": escreva em poucas palavras o que decide a resposta.\nEm \"pergunta_boa\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "o_que_falta",
+   "pergunta_boa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "o_que_falta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "pergunta_boa": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "cliente: quiero un colchón\n1) ¿Vio qué linda es la propaganda nueva de colchones?\n2) ¿Qué densidad de espuma y qué calibre de alambre está buscando?\n3) ¿Duerme solo o acompañado?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quiero algo para juntar los cables de mi escritorio\n1) ¿Son muchos o son dos o tres?\n2) ¿No es cierto que la caja negra grande le va a encantar?\n3) ¿Qué quiere juntar?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero uma bicicleta\n1) É para a cidade ou para a trilha?\n2) Andar de bicicleta é uma delícia, você não acha também?\n3) Qual relação de marchas você prefere no câmbio traseiro?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: necesito lentes para manejar\n1) ¿Para qué actividad necesita los lentes que está buscando?\n2) ¿No le parece que los más caros son siempre los mejores?\n3) ¿Maneja más de día o de noche?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: busco una campera que no deje pasar el agua\n1) ¿La quiere para la lluvia?\n2) ¿La va a usar en moto o caminando?\n3) ¿De cuántos milímetros de columna de agua necesita la tela?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: meus óculos escorregam o tempo todo, quero outros\n1) Vai querer a nota no seu nome?\n2) Você usa os óculos mais parado, lendo, ou se mexendo muito?\n3) O que há de errado com os seus?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: necesito una silla para el balcón\n1) ¿La silla es para adentro?\n2) ¿Le gusta sentarse a mirar a la gente que pasa por la calle?\n3) ¿Le llega la lluvia a ese balcón?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: los lentes me dejan marcas en la nariz, quiero otros\n1) ¿Qué le molesta de los suyos?\n2) ¿Los lleva puestos todo el día o se los saca cada tanto para descansar?\n3) ¿Se lleva estos rojos?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero uma boneca para a minha sobrinha de três anos\n1) A mais cara é a que ela vai amar, não é?\n2) Quantos anos tem a sua sobrinha?\n3) Ela gosta mais de dar banho, de pentear ou de levar a boneca para passear?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: busco un escritorio para un cuarto chico\n1) ¿Cuánto mide la pared libre?\n2) ¿No piensa que uno bien ancho se ve mejor en cualquier cuarto?\n3) ¿El cuarto es grande?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero una lámpara para leer en la cama\n1) ¿Duerme alguien al lado a quien le pueda molestar la luz?\n2) ¿Qué libro está leyendo ahora?\n3) ¿En qué lugar la va a usar?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: necesito un termo\n1) ¿Necesita un termo?\n2) ¿El azul no le parece el más lindo de todos los que hay acá?\n3) ¿Es para el mate o para café?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quero óculos, mas não sei de que tipo\n1) Vai ser no débito ou no crédito?\n2) Em que momento do dia você mais sente falta de óculos?\n3) De que tipo você quer os óculos?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero un perfume para regalar\n1) ¿Se lo cobro ahora?\n2) ¿Es para usted o para regalar?\n3) ¿La persona usa aromas suaves o de los que se sienten de lejos?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: estou montando a minha primeira cozinha\n1) O que você já tem?\n2) É a sua primeira cozinha ou você já montou outra antes?\n3) Quer fechar agora o pacote completo, com quarenta peças?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero unas pantuflas\n1) ¿Busca pantuflas?\n2) ¿El piso de su casa es frío?\n3) ¿Sabía que las pantuflas se usan desde hace muchísimo tiempo?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero uma mala para viajar de avião\n1) O seu lugar no avião é na janela?\n2) Vai levar a mala com você na cabine ou despachar no balcão?\n3) Vai viajar de avião ou de ônibus?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero un juego de mesa para la familia\n1) ¿Es para jugar en familia?\n2) ¿Verdad que el más grande es el que más les va a gustar a todos?\n3) ¿Cuántos años tiene el menor?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: preciso de um guarda-chuva, o meu virou com o vento\n1) O que houve com o seu?\n2) Posso já embrulhar este preto grande e fechar a compra para você?\n3) Você quer um que caiba na bolsa?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: procuro uma cadeira para o escritório que tenho em casa\n1) Quantas horas por dia você fica sentado?\n2) Concorda que a de couro é a melhor de todas as que existem?\n3) Você quer a cadeira para usar em casa ou para levar ao trabalho?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero anteojos para mi nene\n1) ¿Qué edad tiene?\n2) ¿Cómo se le ocurrió venir a esta tienda y no a otra?\n3) ¿Los anteojos son para usted o para un chico?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: uma panela para cozinhar para muita gente\n1) São quantas pessoas?\n2) A de ferro é a única que presta, você concorda?\n3) Você costuma cozinhar para pouca ou para muita gente?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: empiezo natación y necesito antiparras\n1) ¿Su profesor de natación les enseña también a los chicos?\n2) ¿Nada en pileta o en río?\n3) ¿Qué deporte va a hacer con las antiparras que me pide?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: minha mochila rasgou, preciso de outra\n1) Você quer trocar de mochila?\n2) O que você costuma carregar nela de segunda a sexta?\n3) Posso separar a azul no seu nome?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: queria um relógio discreto\n1) Discreto ou chamativo?\n2) É para usar todo dia ou só em festa?\n3) Este grande e dourado não é muito mais bonito do que um discreto?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: tem armação para criança?\n1) Já posso mandar o endereço da página para você pagar a armação?\n2) É para adulto ou criança?\n3) Qual é a idade da criança que vai usar?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quero trocar meus óculos de leitura\n1) Os seus são óculos para ler?\n2) O que mais incomoda você nos que usa hoje?\n3) Vai levar dois pares, não vai?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: vengo por un regalo de cumpleaños para un amigo\n1) ¿Le preparo el paquete con moño azul y pasa por la caja?\n2) ¿Y el regalo es por su cumpleaños o por otro motivo?\n3) ¿Qué le gusta a él?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: me mudo y necesito una heladera\n1) ¿Cuántos van a vivir ahí?\n2) ¿La heladera es para la casa nueva o no se va a mudar?\n3) ¿Cierra la compra hoy, así la dejamos anotada?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero começar a pintar quadros\n1) Você quer pintar quadros ou prefere outra atividade?\n2) Vamos fechar logo o estojo profissional de setenta e duas cores?\n3) Já usou tinta antes?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quero um tapete\n1) Vai em que cômodo?\n2) Este vermelho já está saindo, quer que eu reserve para você?\n3) Você prefere trama plana ou nó turco, e com quantos pontos por metro?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: preciso de um casaco para viajar\n1) Você vai viajar sozinho, com a família ou com o pessoal do trabalho?\n2) O casaco é para uma viagem?\n3) Faz muito frio no lugar para onde você vai?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: me ajuda a achar uma caneca térmica\n1) Eu separo a verde e você passa aqui para pagar, pode ser?\n2) Ela vai na bolsa?\n3) Que condutividade térmica você quer no aço da parede de dentro?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: mi mamá quiere cambiar los lentes porque le aprietan\n1) ¿Su mamá vive con usted?\n2) ¿Le aprietan en la nariz, detrás de las orejas o a los costados?\n3) ¿Por qué los quiere cambiar?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: busco una olla, porque en la mía se pega todo\n1) ¿Qué es lo que más cocina: arroz, guisos, salsas?\n2) ¿Qué problema tiene la suya?\n3) ¿Le doy la roja?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: procuro sapato para trabalhar em pé\n1) O piso de lá é seco ou molha bastante?\n2) Não é verdade que o mais caro sempre cansa menos do que os outros?\n3) Você trabalha sentado?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero cambiar las cortinas\n1) ¿Quiere que entre luz?\n2) ¿Confirmo las beige y le mando ya los datos para pagar?\n3) ¿Está pensando en cambiar las cortinas o en dejarlas así?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: me recetaron lentes por primera vez\n1) ¿Ya usaba lentes antes?\n2) ¿Se los recetaron para ver de lejos, para leer o para las dos cosas?\n3) ¿Le reservo estos dos?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quero dar óculos de sol para a minha namorada\n1) É para dar a alguém?\n2) Faz quanto tempo que vocês dois estão namorando?\n3) Que formato ela costuma usar?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "cliente: quiero un cuaderno para la facultad\n1) ¿Es para estudiar?\n2) ¿No cree que el de tapa dorada es el que todo estudiante debería tener?\n3) ¿Anota más números o más texto?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quero um presente para o meu pai, ele adora pescar\n1) Ele pesca de barco ou na beira do rio?\n2) Não acha que um pai merece sempre a peça mais cara da loja?\n3) Seu pai tem algum passatempo?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: queria uns óculos de sol\n1) Os de sol são os mais bonitos, não são?\n2) Você prefere pagar no cartão ou em dinheiro?\n3) Vai usar mais no carro, na praia ou no dia a dia, andando na rua?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quiero una planta para el living\n1) ¿Prefiere una monocotiledónea o alguna gimnosperma de porte bajo?\n2) ¿La planta es para adentro?\n3) ¿Cuánta luz entra por la ventana?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: quero uma câmera para filmar os jogos do meu filho\n1) O time dele ganhou ontem?\n2) O que você pretende filmar?\n3) Os jogos são em quadra fechada ou em campo aberto, no sol?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: tem luminária? a minha mesa fica no escuro\n1) O que você faz nessa mesa?\n2) Você não acha que a dourada resolve qualquer problema?\n3) Esse lugar onde você quer a luminária é escuro mesmo?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quero óculos novos, os meus pesam no nariz\n1) Os seus são de metal ou de plástico?\n2) Eles incomodam por quê?\n3) Você sempre compra óculos na mesma loja ou vai mudando de uma para outra?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: um vaso para a minha sala\n1) Em que parte da casa você quer pôr: na sala ou na varanda?\n2) Quem foi que escolheu os móveis da sua casa?\n3) Ele vai no chão ou na mesa?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: necesito zapatos para un casamiento\n1) ¿Los zapatos son para una fiesta o para todos los días?\n2) ¿De qué color es la ropa?\n3) ¿Quién se casa, un familiar suyo o una amistad?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: mis lentes se me caen cuando juego al fútbol\n1) ¿De qué cuadro es hincha?\n2) ¿Quiere unos solo para jugar, o que le sirvan también para el resto del día?\n3) ¿En qué momento se le caen?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: tô procurando um fone de ouvido pra correr\n1) Você corre na rua ou na esteira?\n2) Que resposta de frequência, em hertz, você quer que ele tenha?\n3) É para usar correndo?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: se me rompió la cafetera, quiero otra\n1) ¿Le envuelvo la plateada?\n2) ¿Qué pasó con la que tenía?\n3) ¿Cuántas tazas prepara más o menos cada mañana en su casa?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  },
+  {
+   "frase": "cliente: ando buscando unos lentes de sol para pescar\n1) ¿Para qué actividad los quiere?\n2) ¿Ve bien de lejos sin lentes o necesita que lleven aumento?\n3) ¿Cuál fue su pesca más grande?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: busco un regalo para mi jefa\n1) ¿Paga con tarjeta o en efectivo?\n2) ¿Qué le gusta hacer a ella cuando no está trabajando?\n3) ¿El regalo es para alguien?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: quiero una guitarra para aprender\n1) ¿Qué música le gusta?\n2) ¿La quiere con tiro de seiscientos cincuenta milímetros?\n3) ¿Usted ya sabe tocar o recién está por empezar?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: preciso de um tênis para a academia\n1) E esse tênis, você quer para usar na rua ou na academia?\n2) Que exercício você faz lá?\n3) Como se chama a academia onde você treina?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: preciso de um travesseiro, acordo com o pescoço duro\n1) Você acorda sem dor?\n2) Você dorme de lado, de costas ou de bruços?\n3) Qual densidade, em quilos por metro cúbico, você quer na espuma?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: busco una valija\n1) ¿Para cuántos días?\n2) ¿Se la dejo en la caja, así la paga de una vez?\n3) ¿Qué grosor, en milímetros, debería tener el policarbonato?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quiero una mesa para el comedor\n1) ¿Cuántas personas comen ahí cada día?\n2) ¿Prefiere el ensamble de caja y espiga o el de cola de milano?\n3) ¿Qué mueble está buscando?",
+   "gabarito": {
+    "pergunta_boa": "1"
+   }
+  },
+  {
+   "frase": "cliente: quebrei os óculos e tenho uma festa no sábado\n1) Quando é a sua festa?\n2) Quebrou a haste, a lente ou a parte da frente da armação?\n3) A festa vai ser na casa de quem?",
+   "gabarito": {
+    "pergunta_boa": "2"
+   }
+  },
+  {
+   "frase": "cliente: minha mãe quer óculos leves\n1) A sua mãe mora perto de você?\n2) Ela prefere leves ou pesados?\n3) Ela usa óculos o dia inteiro ou só em alguns momentos, como para ler?",
+   "gabarito": {
+    "pergunta_boa": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 360
+}

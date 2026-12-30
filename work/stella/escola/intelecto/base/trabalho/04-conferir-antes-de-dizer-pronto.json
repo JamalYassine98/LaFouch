@@ -1,0 +1,400 @@
+{
+ "_materia": "Trabalho organizado\n25\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. É regra de trabalho da casa: conferir o resultado, comparado com o pedido, antes de dizer que está pronto.",
+ "aula": "conferir antes de dizer pronto",
+ "livro": "CONFERIR ANTES DE DIZER PRONTO\n\"Fiz\" e \"ficou certo\" são coisas diferentes. Antes de dizer que está pronto, olhe o RESULTADO e compare com o PEDIDO.\nConferir bem é responder: se eu olhar isto, fico sabendo que o que pediram aconteceu?\nO QUE CONFERIR EM CADA TRABALHO\n- CONSERTO: use a coisa. Consertou o rádio? Ligue e escute.\n- MENSAGEM OU ARQUIVO: abra onde ele deve estar e veja a pessoa e o conteúdo. Mandou a nota ao contador? Abra a conversa do contador.\n- QUANTIDADE: conte o que está pronto, não o que sobrou no armário.\n- TEXTO: leia o texto final, palavra por palavra, não o rascunho.\n- COMPRA: leia na embalagem o que foi pedido: a cor, o tamanho, o número.\n- DIA E HORA: leia a anotação já gravada: o nome, o dia, a hora.\n- VÁRIAS COISAS: olhe todas, uma por uma, até a última.\nTRÊS CONFERÊNCIAS QUE NÃO VALEM\n- A LEMBRANÇA: \"lembro que apertei\", \"sempre faço\". Lembrar não é olhar.\n- A PARTE: olhar uma e achar que as outras estão iguais. O erro pode estar na que você não olhou.\n- A VIZINHA: olhar outra coisa, que até é verdade, mas não prova o pedido. Guardar o martelo não mostra se o quadro ficou reto.\nO QUE OLHAR, NESTA ORDEM\n1. Diga em uma frase o que foi pedido, com os detalhes (quantos, para quem, que cor, que dia).\n2. Para cada opção, pergunte: \"isto pode estar certo e o pedido estar errado?\". Se pode, ela não serve.\n3. Fica a que olha o resultado, no lugar onde ele deve estar.\nCASOS RESOLVIDOS\nTrabalho: consertar o ventilador.\n1) ver se a tomada é branca 2) ligar o ventilador e ver se gira 3) lembrar que o motor foi limpo\nA tomada branca não prova nada; o motor pode estar limpo e parado. Ligar mostra o resultado. Resposta: 2.\nTrabalho: pôr sal nos cinco saleiros.\n1) olhar os cinco saleiros 2) olhar um saleiro 3) ver se o pacote de sal está aberto\nUm cheio não prova os outros quatro. O pacote pode estar aberto e os saleiros, vazios. Resposta: 1.\nTrabajo: enviar la dirección a Celia.\n1) ver si la dirección está bien escrita en el papel 2) recordar que se tocó \"enviar\" 3) abrir el chat de Celia y leer la dirección\nO papel pode estar certo e a mensagem não ter ido. Lembrar não é olhar. Resposta: 3.",
+ "pedido": "O trabalho foi feito. Qual destas conferências mostra que ele ficou como foi pedido?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"melhor_conferencia\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "melhor_conferencia",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "melhor_conferencia": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Trabalho: fechar a loja com chave\n1) tentar abrir a porta\n2) olhar se a rua está vazia\n3) ver se a chave está no bolso",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: avisar todos os cinco vizinhos da falta de água\n1) ver se a água já voltou\n2) lembrar que o aviso estava bem escrito e foi elogiado por um deles\n3) riscar da lista cada vizinho avisado e ver se não sobra nome",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: ligar a internet na casa da tia\n1) ver se o aparelho tem uma luz acesa\n2) abrir uma página no celular da tia, pela rede da casa\n3) ver se o fio do aparelho ficou bem escondido atrás do móvel",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: subir el sillón al tercer piso\n1) ver que el sillón está en el piso tres, sin golpes\n2) ver que el sillón ya no está en la calle ni en el camión\n3) ver si el camión ya se fue",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: sacar el volumen de la televisión para que el bebé duerma\n1) escuchar si la televisión quedó en silencio\n2) ver si el control remoto tiene pilas nuevas\n3) ver si la película ya terminó",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: enviar el contrato al correo de la señora Paz\n1) ver si llegaron mensajes nuevos a la bandeja de entrada\n2) abrir los enviados y mirar la dirección y el archivo\n3) mirar si el contrato está en la computadora",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: trocar a lâmpada do corredor\n1) ver se a caixa da lâmpada velha foi para o lixo certo\n2) lembrar se a lâmpada foi bem rosqueada\n3) apertar o interruptor e ver se acende",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: destapar el lavamanos\n1) mirar si el espejo está limpio\n2) ver si el jabón está en su lugar\n3) dejar correr el agua y ver si baja",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: coser el bolsillo roto del saco\n1) mirar si el saco tiene todos los botones\n2) ver si el hilo que sobró está en la caja\n3) meter la mano y ver que no pase por ningún agujero",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: escrever \"Feliz aniversário, Débora\" no bolo\n1) ler o nome no papel do pedido, sem olhar o bolo\n2) perguntar se o bolo é de chocolate\n3) ler o que está escrito no bolo",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: copiar las recetas de la abuela sin cambiar nada\n1) contar cuántas recetas eran dulces\n2) poner el original al lado y comparar línea por línea\n3) ver si la letra de la copia es prolija y si el papel es bueno",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: dejar un volante en cada una de las diez casas de la cuadra\n1) releer el volante para ver si es gracioso\n2) ver si el volante está en la puerta de la primera casa\n3) pasar otra vez por las diez casas y buscar el volante en cada puerta",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: mandar a foto da festa para a Bete\n1) lembrar que o botão foi apertado\n2) abrir a conversa da Bete e ver a foto lá\n3) ver se a foto ficou bonita",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: llevar a Emilia a la parada de la línea 14\n1) mirar si la parada tiene techo\n2) leer el número en el cartel de la parada\n3) ver si Emilia lleva abrigo",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: poner la mesa para que coman siete\n1) contar siete lugares, cada uno con plato, vaso y cubiertos\n2) ver si el mantel está planchado\n3) contar siete vasos y suponer que los platos y cubiertos también están",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: hacer dos copias de la llave del depósito\n1) ver si las copias brillan\n2) probar cada copia en la puerta del depósito\n3) poner las dos copias en un llavero y colgarlo en la entrada",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: imprimir o convite na frente e no verso\n1) pegar a folha impressa e olhar os dois lados\n2) ver se ainda há papel na impressora\n3) ver na tela do computador se o arquivo do convite abriu",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: arreglar el timbre\n1) ver si el cable viejo se tiró a la basura\n2) mirar si el botón del timbre quedó bien limpio\n3) salir, tocar el timbre y oír si suena",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: sacar turno para el pasaporte el día 20\n1) ver si la oficina queda lejos\n2) leer el comprobante del turno y mirar la fecha\n3) ver si la foto del pasaporte viejo todavía se parece a la persona",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: borrar la foto borrosa del álbum digital\n1) abrir el álbum y ver que esa foto ya no está\n2) recordar por qué esa foto había salido borrosa\n3) ver si las otras fotos tienen fecha",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: encher o pneu da bicicleta da Lia\n1) apertar o pneu e ver se está firme\n2) ver se a bomba foi guardada\n3) ver se o banco está na altura certa para a Lia",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: comprar un cuaderno rayado de cien hojas\n1) mirar si el dibujo de la tapa es lindo y si los colores son alegres\n2) leer en la tapa si es rayado y cuántas hojas tiene\n3) ver si la librería cierra tarde",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: limpiar los vidrios de la vitrina\n1) ver si queda líquido en la botella\n2) ver si el trapo quedó sucio\n3) mirar los vidrios a contraluz y buscar marcas",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: secar la ropa antes de doblarla\n1) contar cuántas camisas, medias y pantalones hay para doblar\n2) tocar las costuras y los bolsillos para ver si hay humedad\n3) mirar si salió el sol",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: dejar encerrado al perro en el patio\n1) mirar el perro y probar el portón\n2) ver si el plato del perro es de metal\n3) ver si el perro tiene collar",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: pesar medio kilo de harina\n1) leer en la balanza si marca quinientos gramos\n2) ver si el paquete de harina tiene la fecha impresa\n3) mirar si la harina es bien blanca y no tiene grumos",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: somar as despesas do mês\n1) ver se a caneta não borrou a folha\n2) refazer a soma e ver se dá o mesmo total\n3) ver se os números têm letra bonita",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: apagar o fogo do fogão antes de sair\n1) olhar todas as bocas e ver que não há chama\n2) pensar que sempre se apaga o fogo antes de sair de casa\n3) ver se as panelas estão guardadas",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: trocar a pilha do relógio de parede\n1) ver se a pilha velha foi separada\n2) ver se o ponteiro anda e se a hora está certa\n3) ver se o prego da parede está firme",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: inflar veinte globos\n1) ver si la bolsa de globos está vacía\n2) mirar si los globos tienen brillo\n3) contar los globos inflados",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: cortar doce porciones de tarta\n1) probar un pedacito de la masa para ver si está rica\n2) lavar el cuchillo y guardarlo en el cajón\n3) contar las porciones cortadas",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: pôr o despertador para as 5h40 de amanhã\n1) ver que horas são agora\n2) ver se a música do alarme é animada\n3) abrir o alarme e ler a hora, o dia e se está ligado",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: cambiar la clave del wifi y dársela a Bruno\n1) ver si Bruno tiene el teléfono cargado\n2) ver si la clave nueva tiene letras, números y es fácil de recordar\n3) pedirle a Bruno que se conecte con la clave nueva",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: comprar tinta verde-clara, dois litros\n1) ler na nota só o nome da loja\n2) ler na lata a cor e a quantidade\n3) ver só se a lata tem alça",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: ajustar a barra da calça para o Beto\n1) medir outra calça parecida\n2) ver se a linha usada era forte\n3) olhar a calça vestida no Beto",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: montar a prateleira para aguentar livros\n1) pôr alguns livros e ver se ela fica firme\n2) ver se a cor da madeira combina com a parede da sala\n3) ver se sobrou madeira",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: dar comida ao gato do vizinho\n1) olhar se o prato do gato tem ração fresca\n2) ver se o gato está no telhado\n3) ver se o saco de ração está fechado",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: descongelar o frango para o jantar\n1) ver se o congelador está fechado\n2) apertar o meio do frango\n3) olhar só a embalagem por fora",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: deixar a cadeira sem balançar\n1) sentar na cadeira e ver se ela não mexe\n2) ver se a cadeira está limpa\n3) contar os parafusos que sobraram",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Trabalho: colar a asa da xícara\n1) olhar se o pires combina com a xícara colada\n2) ler no tubo de cola quanto tempo ela dura depois de aberta\n3) esperar secar e puxar a asa de leve",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: salvar o texto no pendrive\n1) abrir o texto direto do pendrive\n2) ler o texto na tela, sem abrir o pendrive\n3) ver se o pendrive está encaixado no computador",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: consertar a torneira que pingava\n1) guardar as ferramentas e secar a pia\n2) fechar a torneira e esperar para ver se cai gota\n3) ver se a peça nova é da mesma cor da velha",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: corregir los acentos del cartel\n1) ver si el cartel se lee de lejos\n2) leer la primera línea, ver que está bien y dar el resto por bueno\n3) leer el cartel palabra por palabra y mirar cada acento",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabalho: tirar o nome do Igor da lista de presença\n1) ver se o Igor já foi embora\n2) contar quantas folhas tem a lista\n3) ler a lista e ver que o Igor não aparece mais",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: regar las macetas del balcón\n1) tocar la tierra y ver si está húmeda\n2) ver si llovió la semana pasada\n3) mirar si la regadera es la nueva",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: guardar el número nuevo de Gastón\n1) ver si Gastón tiene foto\n2) abrir el contacto de Gastón y comparar el número\n3) mirar cuántos contactos hay guardados en el teléfono",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: traduzir o aviso inteiro para o espanhol\n1) ver se a folha tem margem\n2) comparar os dois textos frase por frase, até o fim\n3) ler com muita atenção o título e a primeira linha em espanhol",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabajo: cargar la batería de la cámara\n1) encender la cámara y mirar la batería\n2) recordar que alguien la enchufó anoche antes de dormir\n3) ver si el cable es largo y llega hasta la mesa",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: levar a encomenda ao apartamento 72\n1) ver se o elevador funciona\n2) ler o número da porta antes de entregar\n3) ver se o pacote é pesado",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: lavar a mancha de molho da toalha\n1) estender a toalha e procurar a mancha\n2) ver se a máquina de lavar já terminou de girar\n3) cheirar o sabão para ver se ele é perfumado",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: dejar la heladera a cuatro grados\n1) ver si la puerta tiene imanes\n2) escuchar un rato si el motor de la heladera hace ruido\n3) leer la temperatura que marca adentro, después de un rato",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: hervir los huevos hasta que estén duros\n1) abrir uno y mirar si la yema está firme\n2) ver si la olla es grande y si la tapa cierra bien\n3) mirar si el agua de la olla está haciendo burbujas",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: responder às três perguntas da carta do seu Olavo\n1) ver se a resposta ficou comprida\n2) ver se a primeira pergunta tem resposta e fechar o envelope\n3) reler as três perguntas e ver se cada uma tem resposta",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: apagar la computadora de la recepción\n1) mirar si la luz del equipo está apagada\n2) ver si la silla quedó en su lugar\n3) recordar que alguien dijo, a la tarde, que iba a apagarla",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabajo: pintar de azul las cuatro puertas\n1) mirar de cerca la primera puerta\n2) recorrer las cuatro puertas y mirar el color\n3) ver si quedó pintura en el tarro",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: pôr a etiqueta \"frágil\" nas seis caixas de copos\n1) olhar uma caixa e supor que as outras estão iguais\n2) olhar as seis caixas e achar a etiqueta em cada uma\n3) ver se sobraram etiquetas no rolo",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: pôr nove pratos na mesa\n1) contar os pratos que estão na mesa\n2) ver se os pratos que ficaram no armário estão limpos\n3) contar os talheres da gaveta",
+   "gabarito": {
+    "melhor_conferencia": "1"
+   }
+  },
+  {
+   "frase": "Trabalho: trocar no cartaz a palavra \"sexta\" por \"sábado\"\n1) ver se o cartaz está reto na parede\n2) perguntar ao colega quem foi que fez o cartaz da outra vez\n3) ler o cartaz e ver \"sábado\" no lugar de \"sexta\"",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  },
+  {
+   "frase": "Trabajo: colgar el espejo derecho\n1) ver si el martillo volvió a la caja\n2) poner un nivel arriba del espejo y mirar la burbuja\n3) limpiar el espejo con un paño",
+   "gabarito": {
+    "melhor_conferencia": "2"
+   }
+  },
+  {
+   "frase": "Trabalho: marcar a consulta do Davi para quinta às 9h\n1) lembrar que a conversa com a secretária foi boa e demorada\n2) ver se quinta vai fazer sol\n3) abrir a agenda e ler o nome, o dia e a hora",
+   "gabarito": {
+    "melhor_conferencia": "3"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 334
+}

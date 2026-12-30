@@ -1,0 +1,439 @@
+{
+ "_materia": "O computador e o celular\n26\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o básico estável e de consenso, sem marca. A busca na internet devolveu só títulos e endereços: nenhuma página foi lida. Títulos achados sobre o assunto: GCFGlobal (baixar e enviar), Educ.ar (glossário).",
+ "aula": "baixar, enviar, atualizar, instalar, copiar ou salvar",
+ "livro": "AS PALAVRAS DO DIA A DIA NO COMPUTADOR E NO CELULAR\n- BAIXAR (em espanhol, descargar ou bajar): TRAZER algo da internet PARA o seu aparelho. \"Baixei a apostila do site.\"\n- ENVIAR (enviar, mandar; subir para um site): algo SAI do seu aparelho para outra pessoa ou para a internet. \"Enviei o recibo por e-mail.\"\n- INSTALAR (instalar): pôr no aparelho um programa ou aplicativo que ele NÃO TINHA e deixá-lo pronto para usar. \"Instalei um editor de fotos.\"\n- ATUALIZAR (actualizar): trocar o que você JÁ TEM pela versão mais nova. Também se diz de carregar a página outra vez para ver o que mudou. \"Atualizei o relógio do celular.\"\n- COPIAR (copiar): fazer OUTRO igual; o primeiro continua no lugar. Muitas vezes vem com \"colar\" (em espanhol, pegar). \"Copiei a frase e colei no bilhete.\"\n- SALVAR (em espanhol, guardar): GRAVAR o que você fez ou mudou, para não perder. \"Salvei o relatório antes de sair.\"\nO QUE OLHAR NA FRASE, NESTA ORDEM\n1. Ficaram DOIS iguais dentro das suas coisas, ou houve colar? COPIAR.\n2. É o trabalho que a pessoa está fazendo, e ela não quer perdê-lo? SALVAR.\n3. É programa, aplicativo, sistema ou página? Não tinha e passou a funcionar: INSTALAR. Já tinha e ficou mais novo: ATUALIZAR.\n4. É algo que viaja pela internet? Veja a DIREÇÃO. Chega ao meu aparelho: BAIXAR. Sai do meu aparelho: ENVIAR.\nCOMO NÃO ERRAR\n- Baixar e enviar são o mesmo caminho em sentidos contrários. Pergunte: onde estava antes, e onde está agora?\n- Baixar e instalar: baixar só traz o arquivo; instalar deixa o programa pronto para abrir.\n- Instalar e atualizar: a pergunta é \"já tinha?\".\n- Copiar e salvar: copiar faz um segundo igual; salvar grava o que você acabou de fazer.\n- Em espanhol, \"guardar\" um documento é salvar, e \"pegar\" um texto é colar.\nCASOS RESOLVIDOS\n\"O calendário do site está agora no meu celular.\" Estava no site, chegou a mim: baixar.\n\"O calendário que fiz já está no site do clube.\" Estava comigo, saiu: enviar.\n\"O calendário do celular ganhou a versão nova.\" Eu já tinha: atualizar.\n\"Mudei uma data no calendário e gravei a mudança.\" É o que acabei de fazer: salvar.",
+ "pedido": "Qual destas ações a frase conta ou pede?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"acao\": escreva UMA destas opções, igual está aqui: baixar · enviar · atualizar · instalar · copiar · salvar.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "acao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "acao": {
+    "type": "string",
+    "enum": [
+     "baixar",
+     "enviar",
+     "atualizar",
+     "instalar",
+     "copiar",
+     "salvar"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O jogo gravou até onde cheguei; amanhã continuo dali.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "A foto continua no computador, e agora há outra igual no pen drive.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "O arquivo do jogo já chegou; falta fazer o jogo funcionar no computador, seguindo \"avançar\" até \"concluir\".",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Recarreguei a página para ver o placar de agora.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "El programa de radio estaba en internet; lo traje al teléfono para oírlo en la ruta sin señal.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "Cliquei no link e o manual em PDF veio para o meu computador.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "Cerré el editor sin conservar los cambios y perdí una hora de trabajo: ¿qué me faltó hacer?",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "El antivirus ya estaba; hoy recibió la lista de virus más reciente.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "La tableta se reinició y volvió con el sistema más reciente.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "Pus no site da escola as fotos que estavam no meu celular.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Selecionei o endereço no texto e colei na mensagem; no texto ele continua.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "Retoqué la foto y quiero que el retoque siga ahí mañana.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Hice un duplicado de la carpeta antes de ordenar la original.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "Mi tarea pasó del celular a la plataforma del colegio.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Ao fechar, o editor perguntou se eu queria manter as alterações, e eu disse que sim.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Fiz um segundo contrato igual, para mexer nele sem estragar o primeiro.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "Quero o mesmo parágrafo em dois documentos, sem digitar de novo.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "Terminó el asistente y apareció en el escritorio el ícono del programa nuevo.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "El editor avisa que hay cambios sin conservar; toco el botón para no perderlos.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Escribí la lista, le puse \"compras\" de nombre y quedó en el disco.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "O computador veio vazio; o técnico deixou nele o editor de texto pronto para o uso.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Comprei a impressora e pus no notebook, pela primeira vez, o programa dela.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Por primera vez tengo un antivirus funcionando en esta computadora.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Subí a la página las imágenes que tenía en mi notebook.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Puse en la computadora un programa de dibujo que antes no tenía.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "A cada dez minutos gravo o texto que estou escrevendo.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Apertei o aviãozinho e a mensagem partiu.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "De mi aparato a la web: así fue el video.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "En este celular no estaba la aplicación del clima; ahora sí, lista para usar.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Dupliquei a planilha de abril para começar a de maio.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "A barrinha mostra 60%: o documento do site ainda está chegando ao meu computador.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "Toqué el enlace y el formulario de la página quedó en mi celular.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "La aplicación que uso hace años cambió de aspecto con la versión nueva.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "A barrinha avança: o meu documento está indo para o site da prefeitura.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "La conexión es lenta y el libro digital tarda en llegar a mi tableta.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "Antes da viagem, trouxe o mapa da internet para o celular.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "O filme estava na internet; agora está no tablet, para ver no avião.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "O programa que eu já usava deixou de falhar depois que aceitei a versão deste mês.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "Es el mismo programa: tenía la versión 2 y ahora tiene la 3.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "Anexei o currículo e mandei para a empresa.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Tomé una frase de mi apunte y la pegué, tal cual, en la carta.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "O aplicativo da agenda é o mesmo, só que hoje ficou mais novo.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Seleccioné la receta y la pegué en otro documento, sin borrarla del primero.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "A música saiu do site e entrou no meu telefone.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "Traje de la página web las fotos del acto a mi computadora.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "No fim surgiu o ícone do aplicativo novo, que eu nunca tinha usado neste celular.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "O sistema do telefone passou da versão 14 para a 15.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "Dei um nome ao desenho que acabei de fazer e escolhi a pasta onde ele vai ficar.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Publiquei na internet a planilha que estava no meu computador.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Terminei a carta e toquei no disquete, para não perder o que escrevi.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Ahora hay dos canciones iguales: una en la computadora y otra en la memoria USB.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "El formulario firmado salió de mi computadora por correo.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "De la web a mi aparato: así vino esta planilla.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "El navegador viejo no abría la página; lo llevé a su última versión y abrió.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "O vídeo saiu do meu telefone e chegou ao da minha irmã.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "Cambié dos números en el informe y los dejé grabados antes de salir.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "Apareceu \"nova versão disponível\"; aceitei, e o programa de sempre voltou com melhorias.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  },
+  {
+   "frase": "Nunca tive leitor de livros no tablet; hoje pus um, e ele já abre.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Seleccioné un teléfono en el aviso y lo pegué en la agenda; en el aviso sigue estando.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "Le mandé el audio a mi jefe.",
+   "gabarito": {
+    "acao": "enviar"
+   }
+  },
+  {
+   "frase": "A luz caiu, mas as mudanças da planilha já estavam gravadas.",
+   "gabarito": {
+    "acao": "salvar"
+   }
+  },
+  {
+   "frase": "El archivo del programa ya bajó, pero falta dejarlo listo para que abra en la máquina.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "El mismo dibujo está ahora en dos carpetas de mi computadora.",
+   "gabarito": {
+    "acao": "copiar"
+   }
+  },
+  {
+   "frase": "El adjunto estaba en el correo en línea; ahora lo tengo en el disco de mi computadora.",
+   "gabarito": {
+    "acao": "baixar"
+   }
+  },
+  {
+   "frase": "O programa ainda não existia no meu computador; agora está pronto para abrir.",
+   "gabarito": {
+    "acao": "instalar"
+   }
+  },
+  {
+   "frase": "Volví a cargar la página y apareció la noticia de último momento.",
+   "gabarito": {
+    "acao": "atualizar"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 344
+}

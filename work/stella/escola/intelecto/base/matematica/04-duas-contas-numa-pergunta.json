@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "duas contas na mesma pergunta",
+ "livro": "DUAS CONTAS NA MESMA PERGUNTA\nMuitos problemas pedem duas contas. O segredo é escrever as duas numa conta só, com parênteses quando for preciso.\nA REGRA DA ORDEM: primeiro o que está entre PARÊNTESES; depois VEZES e DIVIDIR; por fim MAIS e MENOS.\n- 7 + 3 * 10 é 37: a multiplicação vem antes.\n- (7 + 3) * 10 é 100: os parênteses mandam somar antes.\nAS PALAVRAS\n- \"cada um\", \"de … cada\": vezes. \"repartir entre\": dividir. \"mais\", \"junto com\": somar. \"sobrou\", \"quebraram\", \"me queda\": tirar.\nCOMO NÃO ERRAR\n- \"Cada um ganhou MAIS\": a soma vem depois da divisão.\n- Se algo se soma e o TOTAL se repete ou se reparte, a soma vai entre parênteses.\n- Dois tipos de coisa, cada um com o seu preço: duas multiplicações, somadas no fim.\nA ORDEM DE PENSAR\n1. O que a pessoa quer saber no fim? 2. O que acontece primeiro na história? 3. Escreva a conta inteira. 4. Algo precisa ser feito antes de multiplicar ou dividir? Parênteses.\nCASOS RESOLVIDOS\n\"4 bancos de 50 e um tapete de 90.\" → 4 * 50 + 90: 290.\n\"Juntei 25 e 35 selos e reparti entre 3 primos.\" → (25 + 35) / 3: 20.\n\"Tinha 100 e comprei 2 vasos de 30.\" → 100 - 2 * 30: 40.",
+ "pedido": "Quanto dá?\nEm \"conta\": escreva a conta, curta.\nEm \"total_da_conta\": só o número, em algarismos\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "total_da_conta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "total_da_conta": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Repartimos 30 figurinhas entre 3 amigos e depois cada um ganhou mais 12. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "22"
+   }
+  },
+  {
+   "frase": "Tenía 51 y compré 5 flores de 9 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "6"
+   }
+  },
+  {
+   "frase": "Comprei 6 cadernos de 8 cada um e paguei mais 2 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "50"
+   }
+  },
+  {
+   "frase": "Repartimos 44 figurinhas entre 4 amigos e depois cada um ganhou mais 6. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "17"
+   }
+  },
+  {
+   "frase": "Comprei 2 cadernos de 7 cada um e paguei mais 9 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "23"
+   }
+  },
+  {
+   "frase": "Tenía 41 y compré 3 flores de 10 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "11"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 13 copos; 7 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "110"
+   }
+  },
+  {
+   "frase": "São 4 caixas com 11 copos; 2 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "42"
+   }
+  },
+  {
+   "frase": "Comprei 4 cadernos de 4 cada um e paguei mais 10 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "26"
+   }
+  },
+  {
+   "frase": "Tenía 27 y compré 5 flores de 5 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "2"
+   }
+  },
+  {
+   "frase": "Somei a camiseta de 25 com o boné de 17 e levei 2 conjuntos iguais. Quanto deu?",
+   "gabarito": {
+    "total_da_conta": "84"
+   }
+  },
+  {
+   "frase": "Somei a camiseta de 32 com o boné de 15 e levei 9 conjuntos iguais. Quanto deu?",
+   "gabarito": {
+    "total_da_conta": "423"
+   }
+  },
+  {
+   "frase": "Comprei 6 cadernos de 9 cada um e paguei mais 5 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "59"
+   }
+  },
+  {
+   "frase": "Tenía 33 y compré 4 flores de 6 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "9"
+   }
+  },
+  {
+   "frase": "Repartimos 16 figurinhas entre 2 amigos e depois cada um ganhou mais 10. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "18"
+   }
+  },
+  {
+   "frase": "Repartimos 20 figurinhas entre 4 amigos e depois cada um ganhou mais 2. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "7"
+   }
+  },
+  {
+   "frase": "Llevé 7 cuadernos de 5 y 8 lápices de 8. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "99"
+   }
+  },
+  {
+   "frase": "Repartimos 18 figurinhas entre 2 amigos e depois cada um ganhou mais 5. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "14"
+   }
+  },
+  {
+   "frase": "Tenía 72 y compré 5 flores de 12 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "12"
+   }
+  },
+  {
+   "frase": "Junté 2 y 10 monedas y las repartí entre 2 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "6"
+   }
+  },
+  {
+   "frase": "Llevé 5 cuadernos de 3 y 7 lápices de 2. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "29"
+   }
+  },
+  {
+   "frase": "Llevé 9 cuadernos de 12 y 2 lápices de 8. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "124"
+   }
+  },
+  {
+   "frase": "Repartimos 48 figurinhas entre 6 amigos e depois cada um ganhou mais 11. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "19"
+   }
+  },
+  {
+   "frase": "Comprei 2 cadernos de 8 cada um e paguei mais 12 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "28"
+   }
+  },
+  {
+   "frase": "Somei a camiseta de 22 com o boné de 10 e levei 6 conjuntos iguais. Quanto deu?",
+   "gabarito": {
+    "total_da_conta": "192"
+   }
+  },
+  {
+   "frase": "Repartimos 45 figurinhas entre 5 amigos e depois cada um ganhou mais 9. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "18"
+   }
+  },
+  {
+   "frase": "Repartimos 33 figurinhas entre 3 amigos e depois cada um ganhou mais 2. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "13"
+   }
+  },
+  {
+   "frase": "São 6 caixas com 13 copos; 3 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "75"
+   }
+  },
+  {
+   "frase": "Tenía 55 y compré 9 flores de 5 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "10"
+   }
+  },
+  {
+   "frase": "Junté 17 y 11 monedas y las repartí entre 4 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "7"
+   }
+  },
+  {
+   "frase": "Llevé 6 cuadernos de 3 y 3 lápices de 8. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "42"
+   }
+  },
+  {
+   "frase": "Llevé 8 cuadernos de 9 y 5 lápices de 5. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "97"
+   }
+  },
+  {
+   "frase": "Llevé 5 cuadernos de 5 y 2 lápices de 5. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "35"
+   }
+  },
+  {
+   "frase": "Tenía 94 y compré 7 flores de 12 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "10"
+   }
+  },
+  {
+   "frase": "São 4 caixas com 11 copos; 4 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "40"
+   }
+  },
+  {
+   "frase": "São 4 caixas com 14 copos; 7 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "49"
+   }
+  },
+  {
+   "frase": "Repartimos 56 figurinhas entre 7 amigos e depois cada um ganhou mais 7. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "15"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 8 copos; 8 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "64"
+   }
+  },
+  {
+   "frase": "Llevé 8 cuadernos de 7 y 5 lápices de 10. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "106"
+   }
+  },
+  {
+   "frase": "Tenía 41 y compré 5 flores de 7 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "6"
+   }
+  },
+  {
+   "frase": "Comprei 6 cadernos de 11 cada um e paguei mais 5 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "71"
+   }
+  },
+  {
+   "frase": "Comprei 9 cadernos de 9 cada um e paguei mais 4 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "85"
+   }
+  },
+  {
+   "frase": "Junté 25 y 11 monedas y las repartí entre 9 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "4"
+   }
+  },
+  {
+   "frase": "Comprei 5 cadernos de 5 cada um e paguei mais 3 de entrega. Quanto gastei?",
+   "gabarito": {
+    "total_da_conta": "28"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Somei a camiseta de 28 com o boné de 16 e levei 9 conjuntos iguais. Quanto deu?",
+   "gabarito": {
+    "total_da_conta": "396"
+   }
+  },
+  {
+   "frase": "Tenía 78 y compré 9 flores de 8 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "6"
+   }
+  },
+  {
+   "frase": "Junté 78 y 12 monedas y las repartí entre 9 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "10"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 17 copos; 6 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "147"
+   }
+  },
+  {
+   "frase": "São 2 caixas com 16 copos; 2 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "30"
+   }
+  },
+  {
+   "frase": "Repartimos 99 figurinhas entre 9 amigos e depois cada um ganhou mais 8. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "19"
+   }
+  },
+  {
+   "frase": "Junté 84 y 4 monedas y las repartí entre 8 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "11"
+   }
+  },
+  {
+   "frase": "Repartimos 4 figurinhas entre 2 amigos e depois cada um ganhou mais 10. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "12"
+   }
+  },
+  {
+   "frase": "Llevé 3 cuadernos de 2 y 5 lápices de 6. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "36"
+   }
+  },
+  {
+   "frase": "Tenía 48 y compré 5 flores de 9 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "3"
+   }
+  },
+  {
+   "frase": "Tenía 95 y compré 9 flores de 10 cada una. ¿Cuánto me queda?",
+   "gabarito": {
+    "total_da_conta": "5"
+   }
+  },
+  {
+   "frase": "Llevé 5 cuadernos de 7 y 6 lápices de 3. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "53"
+   }
+  },
+  {
+   "frase": "São 9 caixas com 17 copos; 3 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "150"
+   }
+  },
+  {
+   "frase": "Junté 26 y 4 monedas y las repartí entre 3 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "10"
+   }
+  },
+  {
+   "frase": "Somei a camiseta de 30 com o boné de 9 e levei 7 conjuntos iguais. Quanto deu?",
+   "gabarito": {
+    "total_da_conta": "273"
+   }
+  },
+  {
+   "frase": "Llevé 2 cuadernos de 2 y 9 lápices de 2. ¿Cuánto gasté en total?",
+   "gabarito": {
+    "total_da_conta": "22"
+   }
+  },
+  {
+   "frase": "Repartimos 24 figurinhas entre 2 amigos e depois cada um ganhou mais 12. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "24"
+   }
+  },
+  {
+   "frase": "Junté 32 y 3 monedas y las repartí entre 5 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "7"
+   }
+  },
+  {
+   "frase": "São 5 caixas com 15 copos; 2 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "73"
+   }
+  },
+  {
+   "frase": "Repartimos 9 figurinhas entre 3 amigos e depois cada um ganhou mais 12. Com quantas cada um ficou?",
+   "gabarito": {
+    "total_da_conta": "15"
+   }
+  },
+  {
+   "frase": "Junté 10 y 4 monedas y las repartí entre 7 personas. ¿Cuántas recibe cada una?",
+   "gabarito": {
+    "total_da_conta": "2"
+   }
+  },
+  {
+   "frase": "São 8 caixas com 14 copos; 7 copos quebraram. Quantos copos bons restam?",
+   "gabarito": {
+    "total_da_conta": "105"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 463
+}

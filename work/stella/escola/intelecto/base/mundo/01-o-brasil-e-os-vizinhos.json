@@ -1,0 +1,418 @@
+{
+ "_materia": "O Paraguai e o mundo\n21\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com fatos estáveis e de consenso. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. Títulos achados sobre o assunto: InfoEscola (Capitais da América do Sul), Toda Matéria (Países da América do Sul), EBC (a moeda de cada país da América do Sul). A capital da Bolívia não é perguntada: Sucre é a da Constituição e o governo fica em La Paz.",
+ "aula": "o Brasil e os vizinhos",
+ "livro": "O BRASIL E OS VIZINHOS\nDe cada país, guarde três coisas: a CAPITAL (a cidade do governo do país), a LÍNGUA oficial e a MOEDA.\n- Brasil: Brasília; português; real.\n- Paraguai: Assunção; espanhol e guarani; guarani.\n- Argentina: Buenos Aires; espanhol; peso argentino.\n- Uruguai: Montevidéu; espanhol; peso uruguaio.\n- Chile: Santiago; espanhol; peso chileno.\n- Colômbia: Bogotá; espanhol; peso colombiano.\n- Peru: Lima; espanhol; sol (em espanhol, soles).\n- Bolívia: espanhol; boliviano. A Constituição diz que a capital é Sucre, mas o governo trabalha em La Paz.\n- Venezuela: Caracas; espanhol; bolívar.\n- Equador: Quito; espanhol; dólar, o mesmo dos Estados Unidos.\n- Guiana (Guyana): Georgetown; inglês; dólar da Guiana.\n- Suriname (Surinam): Paramaribo; holandês; dólar do Suriname.\nQUEM ENCOSTA EM QUEM\n- O Brasil encosta em todos os da lista, MENOS o Chile e o Equador.\n- Sem mar: Bolívia e Paraguai. Os outros têm.\n- Oceano Atlântico: Brasil, Uruguai, Argentina, Guiana e Suriname. Oceano Pacífico: Chile, Peru e Equador. A Colômbia tem o Pacífico e o mar do Caribe; a Venezuela, o mar do Caribe.\n- O rio da Prata fica entre Buenos Aires e o Uruguai.\nCOMO NÃO ERRAR\n- A capital nem sempre é a cidade maior ou mais famosa. Rio de Janeiro e São Paulo são grandes, mas a capital é Brasília.\n- \"Peso\" é o nome de várias moedas diferentes. O peso de um país não é o do outro.\n- Boliviano é da Bolívia; bolívar é da Venezuela.\n- Só o Brasil tem o português. Guiana fala inglês e Suriname, holandês.\n- Vários destes países, como a Bolívia e o Peru, têm também línguas indígenas oficiais.\nO QUE OLHAR, NESTA ORDEM\n1. A pergunta pede capital, língua, moeda ou fronteira? 2. Ache a linha do país. 3. Há NÃO, ERRADA ou MAL? Então a certa é a que não combina.\nCASOS RESOLVIDOS\n\"Que moeda se usa em Buenos Aires?\" A cidade é da Argentina: peso argentino.\n\"O Brasil tem fronteira com a Venezuela?\" Ela não é o Chile nem o Equador: tem.\n\"Pagou em pesos: de que país é?\" Pode ser de vários. Falta saber qual peso.",
+ "pedido": "Qual das três respostas está certa?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"resposta_dos_vizinhos\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "resposta_dos_vizinhos",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "resposta_dos_vizinhos": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Em Bogotá, com que moeda se paga o táxi?\n1) sol\n2) peso colombiano\n3) peso argentino",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estas ciudades es la capital de su país?\n1) Brasília\n2) Rio de Janeiro\n3) São Paulo",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Qual destas duplas de país e capital está certa?\n1) Chile e Lima\n2) Peru e Santiago\n3) Uruguai e Montevidéu",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Venezuela?\n1) Caracas\n2) Georgetown\n3) Bogotá",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Una carta viene de Georgetown. ¿De qué país la mandaron?\n1) de Surinam\n2) de Venezuela\n3) de Guyana",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Que água fica entre Buenos Aires e o Uruguai?\n1) o oceano Pacífico\n2) o rio da Prata\n3) o rio Amazonas",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos países tiene el español y el guaraní como lenguas oficiales?\n1) Uruguay\n2) Chile\n3) Paraguay",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿En cuál de estos países el inglés es la lengua oficial?\n1) en Guyana\n2) en Colombia\n3) en Surinam",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿Qué pareja de país y capital está bien?\n1) Colombia y Bogotá\n2) Ecuador y Caracas\n3) Venezuela y Quito",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Mi tía volvió de la capital argentina. ¿Dónde estuvo?\n1) en Buenos Aires\n2) en Montevideo\n3) en Santiago",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿Cuál es la lengua oficial de Brasil?\n1) el inglés\n2) el español\n3) el portugués",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Santiago é a capital de qual país?\n1) Chile\n2) Colômbia\n3) Equador",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿Qué comparten el Ecuador y los Estados Unidos?\n1) la frontera\n2) la capital\n3) la moneda",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Em que língua um jornal do Chile é escrito?\n1) inglês\n2) português\n3) espanhol",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital do Brasil?\n1) São Paulo\n2) Rio de Janeiro\n3) Brasília",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual destas duplas de país e moeda está ERRADA?\n1) Venezuela e sol\n2) Uruguai e peso\n3) Brasil e real",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Paramaribo é a capital de qual país?\n1) Guiana\n2) Suriname\n3) Venezuela",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital de Chile?\n1) Montevideo\n2) Lima\n3) Santiago",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital del Uruguay?\n1) Montevideo\n2) Buenos Aires\n3) Santiago",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial no Suriname?\n1) inglês\n2) espanhol\n3) holandês",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Uma pessoa nascida em Brasília vem de um país que fala qual língua?\n1) espanhol\n2) português\n3) holandês",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "En Santiago compré una bufanda. ¿Qué moneda usé?\n1) peso uruguayo\n2) peso chileno\n3) sol",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos países no tiene costa en ningún mar?\n1) Perú\n2) Bolivia\n3) Uruguay",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Brasil limita con casi toda América del Sur, pero no con uno de estos. ¿Con cuál?\n1) Colombia\n2) Ecuador\n3) Bolivia",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Em qual destes países o espanhol NÃO é a língua oficial?\n1) Peru\n2) Suriname\n3) Venezuela",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Voy a Quito. ¿Qué billetes llevo para no tener que cambiar?\n1) soles\n2) dólares\n3) reales",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital del Perú?\n1) Santiago\n2) Lima\n3) Quito",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Um casal vai passear em Montevidéu. Em que país?\n1) Chile\n2) Uruguai\n3) Argentina",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Saindo do Brasil por terra, em qual país se entra direto, sem passar por outro?\n1) Argentina\n2) Chile\n3) Equador",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Qual destes nomes é o de uma capital de língua inglesa?\n1) Bogotá\n2) Paramaribo\n3) Georgetown",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual destes países tem praia no oceano Pacífico?\n1) Brasil\n2) Uruguai\n3) Chile",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Qué país limita a la vez con el Paraguay y con el Brasil?\n1) Chile\n2) Ecuador\n3) Bolivia",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál es la capital del Ecuador?\n1) Quito\n2) Guayaquil\n3) Lima",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "En la billetera llevaba billetes de diez soles. ¿De qué país venía?\n1) de Colombia\n2) de Perú\n3) de Chile",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Qué país está entre la Argentina y el Brasil, junto al Atlántico?\n1) Chile\n2) Ecuador\n3) Uruguay",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual destes países NÃO encosta no Brasil?\n1) Chile\n2) Peru\n3) Uruguai",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "O peso argentino e o peso chileno são a mesma moeda?\n1) sim, e valem no Brasil\n2) não, são duas moedas\n3) sim, a mesma",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Un turista viene de un país donde el holandés es oficial. ¿De cuál?\n1) del Ecuador\n2) de Surinam\n3) de Guyana",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Que língua é a oficial na Guiana, a de capital Georgetown?\n1) inglês\n2) espanhol\n3) português",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿Qué océano baña la costa del Uruguay?\n1) el Atlántico\n2) el Índico\n3) el Pacífico",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Caracas é a capital de onde?\n1) da Colômbia\n2) da Bolívia\n3) da Venezuela",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Salí de Montevideo en barco y crucé el Río de la Plata. ¿A qué capital llegué?\n1) a Buenos Aires\n2) a Asunción\n3) a Lima",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "El bolívar y el boliviano se parecen en el nombre. ¿Cuál es de Bolivia?\n1) ninguno de los dos\n2) el boliviano\n3) el bolívar",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Un cliente quiere pagar con reales. ¿De qué país es ese dinero?\n1) de la Argentina\n2) del Uruguay\n3) de Brasil",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿De qué país es la moneda llamada guaraní?\n1) del Paraguay\n2) de Bolivia\n3) del Perú",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Qual destas moedas é a do Peru?\n1) o sol\n2) o bolívar\n3) o real",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Qual é o único país da América do Sul com o português como língua oficial?\n1) Uruguai\n2) Guiana\n3) Brasil",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital da Argentina?\n1) Buenos Aires\n2) Montevidéu\n3) Córdoba",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "Que moeda circula no Equador?\n1) peso\n2) dólar\n3) sol",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "¿Con cuál de estos países tiene frontera el Brasil?\n1) con el Ecuador\n2) con el Perú\n3) con Chile",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Estoy en un café de Montevideo. ¿Con qué moneda pago?\n1) peso uruguayo\n2) peso argentino\n3) real",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "\"A capital do Brasil é o Rio de Janeiro.\" O que se responde a quem diz isso?\n1) Certo, é o Rio.\n2) Não: é Brasília.\n3) Não: é São Paulo.",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Minha prima mandou uma foto de Quito, a capital. Em que país ela está?\n1) Equador\n2) Peru\n3) Bolívia",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿En qué grupo los tres países tienen el español como lengua oficial?\n1) Chile, Brasil y Perú\n2) Guyana, Perú y Chile\n3) Chile, Perú y Uruguay",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "O cliente mostrou uma nota de vinte bolivianos. De que país é essa nota?\n1) Peru\n2) Venezuela\n3) Bolívia",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Cuál de estos países tiene costa en el Pacífico?\n1) Brasil\n2) Paraguay\n3) Perú",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "¿Qué pareja de país y lengua está MAL?\n1) Guyana e inglés\n2) Chile y español\n3) Brasil y español",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "Qual é a capital da Colômbia?\n1) Bogotá\n2) Caracas\n3) Quito",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  },
+  {
+   "frase": "¿En qué grupo los tres países usan una moneda llamada peso?\n1) Argentina, Perú y Brasil\n2) Argentina, Chile y Uruguay\n3) Colombia, Ecuador y Chile",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Vou passar uma semana em Lima. Que dinheiro vou usar lá?\n1) peso\n2) boliviano\n3) sol",
+   "gabarito": {
+    "resposta_dos_vizinhos": "3"
+   }
+  },
+  {
+   "frase": "O bolívar é o dinheiro de qual país?\n1) Bolívia\n2) Venezuela\n3) Colômbia",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Que dinheiro se usa no comércio brasileiro?\n1) peso\n2) real\n3) sol",
+   "gabarito": {
+    "resposta_dos_vizinhos": "2"
+   }
+  },
+  {
+   "frase": "Quais são os dois países da América do Sul sem saída para o mar?\n1) Bolívia e Paraguai\n2) Uruguai e Peru\n3) Chile e Equador",
+   "gabarito": {
+    "resposta_dos_vizinhos": "1"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 211
+}

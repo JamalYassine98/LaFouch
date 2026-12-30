@@ -1,0 +1,435 @@
+{
+ "_sobre": "Lido em 24/12 por ferramenta de leitura (resumo das páginas): Gran Cursos, \"Redundância\" (tirar a palavra e ver se o sentido muda; \"subir para cima\"); gov.br, \"Escrevendo o seu texto\" (não florear; evitar expressão que não acrescenta conteúdo; preferir uma palavra quando ela basta). A anotação com os dados é recurso do professor, para a resposta certa ser uma só.",
+ "aula": "cortar o que sobra",
+ "livro": "CORTAR O QUE SOBRA\nA frase enxuta diz TUDO o que a pessoa precisa saber e NADA além disso. São duas exigências juntas: completa e sem enchimento.\nAqui você recebe uma ANOTAÇÃO com os dados que têm de ser ditos, separados por ponto e vírgula, e três frases. A certa traz todos os dados e nenhuma palavra que não trabalha.\nO QUE SOBRA (tire)\n1. ENTRADA VAZIA: \"gostaria de informar que\", \"venho por meio desta\", \"cabe destacar\", \"é importante ressaltar\". Ruim: \"Gostaria de informar que o café acabou.\" Boa: \"O café acabou.\"\n2. A MESMA IDEIA DUAS VEZES: \"entrar para dentro\", \"repetir de novo\", \"está vazio, não tem nada\". Ruim: \"O pote está vazio, não tem nada nele.\" Boa: \"O pote está vazio.\"\n3. ENFEITE OU COMENTÁRIO que ninguém pediu: \"com imensa satisfação\", \"no caso\", \"assim\", \"na minha opinião\".\n4. VOLTA COMPRIDA para dizer pouco: \"o lugar onde fica guardado o sal é a gaveta\". Boa: \"O sal fica na gaveta.\"\nO QUE NÃO SOBRA (deixe)\n- Todo dado da anotação: o quê, quem, onde, quando, quanto, a cor, o lado. Anotação: \"trem; plataforma 2; meio-dia\". \"O trem sai da plataforma 2\" é curta demais: faltou a hora. \"O trem sai da plataforma 2 ao meio-dia\": completa.\nCOMO NÃO ERRAR\n- A mais curta não ganha sempre: se perdeu um dado, está errada, mesmo bonita.\n- A mais comprida não ganha por ser educada: se tem enchimento, está errada, mesmo completa.\n- Dado trocado por palavra vaga também é dado perdido: \"umas horas\" no lugar de \"duas horas\", \"cedo\" no lugar de \"às seis\".\n- Dizer o dado com outras palavras vale: \"grátis\" e \"não se paga\" são o mesmo dado.\nA ORDEM DE PENSAR\n1. Conte os dados da anotação. 2. Procure cada um em cada frase; faltou um, risque a frase. 3. Nas que sobram, tente tirar palavras: se dá para tirar um pedaço sem perder dado, risque. 4. Fica a que está completa e não tem o que tirar.",
+ "pedido": "Qual das três frases diz todos os dados da anotação, sem nada sobrando?\nPrimeiro diga na \"pista\" quantos dados há e o defeito de uma das outras.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"enxuta\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "enxuta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "enxuta": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Anotação: perro ya paseó; correa detrás de la puerta\n1) Te cuento, por si te interesa saberlo, que el perro ya paseó. La correa está detrás de la puerta.\n2) El perro ya paseó. La correa está detrás de la puerta.\n3) El perro ya paseó, ya salió, ya dio su vuelta. La correa está detrás de la puerta.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: torneira; pinga; desde domingo\n1) A torneira pinga desde domingo.\n2) Eu queria comentar com você que a torneira está pingando já faz um tempo.\n3) A torneira pinga desde domingo, e de domingo para cá não para de pingar.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: heladera; hace ruido; no enfría\n1) La heladera anda mal y no enfría.\n2) La heladera hace ruido.\n3) La heladera hace ruido y no enfría.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: curso; ocho clases; los jueves\n1) El curso tiene ocho clases, los jueves.\n2) El curso tiene ocho clases.\n3) El curso tiene varias clases, los jueves.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: gato gris; se escapó anoche\n1) El gato gris se escapó anoche, se fue de la casa.\n2) El gato gris se escapó anoche.\n3) El gato se escapó anoche.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: torta de limón; diez porciones; retirar el sábado\n1) La torta de limón, bien grande, se retira el sábado.\n2) La torta de limón, de diez porciones, ya se puede retirar.\n3) La torta de limón, de diez porciones, se retira el sábado.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: bolo; três ovos; quarenta minutos de forno\n1) O bolo leva três ovos e depois vai ao forno.\n2) O bolo leva ovos e assa por quarenta minutos.\n3) O bolo leva três ovos e assa por quarenta minutos.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: haste direita; solta\n1) A haste direita está solta, não está firme no lugar.\n2) Assim, no caso, a haste direita, na minha opinião, está solta.\n3) A haste direita está solta.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: sofá; dois metros; não passa na porta\n1) O sofá tem dois metros e não passa na porta.\n2) O sofá é grande e não passa na porta.\n3) O sofá tem dois metros.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: lâmpada do banheiro; trocada\n1) Só passando para dizer que troquei a lâmpada do banheiro.\n2) Troquei a lâmpada do banheiro por outra lâmpada diferente da que estava.\n3) Troquei a lâmpada do banheiro.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: tornillo; perdido\n1) Lo que pasa es que, en realidad, se perdió el tornillo.\n2) Se perdió el tornillo.\n3) Se perdió el tornillo y ahora no está, no aparece.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: gotas; dos en cada ojo; antes de dormir\n1) Póngase unas gotas en cada ojo antes de dormir.\n2) Póngase dos gotas en cada ojo antes de dormir.\n3) Póngase dos gotas antes de dormir.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: pedreiro; termina o muro; sexta\n1) O pedreiro termina o muro na sexta, dia em que o muro ficará terminado.\n2) O pedreiro termina o muro na sexta.\n3) Fiquei sabendo que o pedreiro, se tudo correr bem, termina o muro em breve.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: reserva; cuatro personas; a nombre de Julia\n1) La reserva es para cuatro, a nombre de Julia.\n2) La reserva que está reservada es para cuatro, a nombre de Julia.\n3) La reserva es a nombre de Julia.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: armazón negro; falta un tornillo\n1) Al armazón negro le falta un tornillo.\n2) Al armazón negro le falta un tornillo, o sea, está incompleto.\n3) Al armazón negro le falta algo.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: caixa chegou; faltou o cabo\n1) A caixa chegou, porém, no entanto, chegou sem o cabo.\n2) A caixa chegou.\n3) A caixa chegou sem o cabo.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: gato já comeu; ração no armário\n1) O gato já comeu, já se alimentou. A ração fica no armário.\n2) O gato já comeu. A ração fica no armário.\n3) Antes de mais nada, quero dizer que o gato já comeu. A ração fica no armário.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: reunião; quinta; nove horas\n1) A reunião vai ser na quinta, às nove.\n2) A reunião vai ser na quinta, às nove, ou seja, é na quinta mesmo.\n3) Gostaria de comunicar a todos que a reunião vai ser na quinta, às nove.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: prova; vinte questões; uma hora\n1) A prova tem uma quantidade de vinte questões e dura um tempo de uma hora.\n2) A prova tem vinte questões e dura um bom tempo.\n3) A prova tem vinte questões e dura uma hora.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: obra de teatro; dos horas; sin intervalo\n1) La obra tiene una duración que dura dos horas, sin intervalo.\n2) La obra dura unas horas, sin intervalo.\n3) La obra dura dos horas, sin intervalo.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: museo; gratis los martes\n1) El museo es gratis los martes, sin pagar nada.\n2) Es importante mencionar que el museo es gratis los martes.\n3) El museo es gratis los martes.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: Rosa; nueva encargada\n1) Quisiera aprovechar la oportunidad para contarles que Rosa es la nueva encargada.\n2) Rosa es la nueva encargada.\n3) Rosa es la nueva encargada, la que ahora está a cargo.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: festa adiada; motivo: chuva\n1) Adiaram a festa para mais tarde, para depois, por causa da chuva.\n2) Adiaram a festa por causa da chuva.\n3) Como todos já devem estar sabendo, adiaram a festa por causa da chuva.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: chave; com o porteiro\n1) O porteiro está com a chave.\n2) Quanto à questão da chave, o porteiro está com ela.\n3) O porteiro está com a chave, é ele que tem a chave.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: doblar a la derecha en la farmacia; casa con reja verde\n1) En la farmacia doble a la derecha: es la casa de reja verde.\n2) En la farmacia doble a la derecha: es la casa con reja.\n3) Doble a la derecha: es la casa de reja verde.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: carro; falta óleo; pneu careca\n1) O carro está sem óleo e com um pneu careca.\n2) O carro está sem óleo e também, além disso, ainda por cima, com um pneu careca.\n3) O carro está sem óleo.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: xarope; depois do almoço; cinco dias\n1) Tome o xarope por cinco dias.\n2) Tome o xarope depois do almoço, por cinco dias.\n3) Tome o xarope depois do almoço.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: portão azul quebrado; entrar pela rua de trás\n1) Por motivos alheios à nossa vontade, o portão azul quebrou. Entre pela rua de trás.\n2) O portão azul quebrou. Entre pela rua de trás.\n3) O portão azul quebrou. Entre pela rua de trás, que é por onde se entra agora que o portão azul quebrou.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: feria; domingo; plaza del barrio\n1) La feria es el domingo.\n2) La feria es el domingo en la plaza del barrio.\n3) Con mucha alegría les contamos que la feria es el domingo en la plaza del barrio.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: puente roto; usar el camino viejo\n1) El puente está roto. Usen el camino viejo y no el puente, porque está roto.\n2) El puente está roto. Usen el camino viejo.\n3) Como es de público conocimiento, el puente está roto. Usen el camino viejo.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: campera azul; olvidada en el segundo piso\n1) Alguien olvidó una campera en el segundo piso.\n2) Alguien olvidó una campera azul en el edificio.\n3) Alguien olvidó una campera azul en el segundo piso.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: excursión; sale a las seis; llevar abrigo\n1) La excursión sale temprano; lleven abrigo.\n2) La excursión sale a las seis; lleven abrigo.\n3) La excursión sale a las seis; vengan preparados.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: levar documento; duas fotos; sala 8\n1) Leve o documento e as fotos à sala 8.\n2) Leve o documento e duas fotos à sala.\n3) Leve o documento e duas fotos à sala 8.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: piscina; fecha segunda; motivo: limpeza\n1) A piscina fecha um dia para limpeza.\n2) A piscina fecha na segunda.\n3) A piscina fecha na segunda para limpeza.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: pantalla; rota; por una caída\n1) Bueno, resulta que lo que pasó es que la pantalla se rompió al caer.\n2) La pantalla se rompió.\n3) La pantalla se rompió al caer.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: cuadro; colgar en la sala; lejos de la ventana\n1) Cuelgue el cuadro en la sala.\n2) Cuelgue el cuadro en la sala, lejos de la ventana.\n3) Cuelgue el cuadro lejos de la ventana.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: zapatillas grises; talle 40\n1) Busco zapatillas grises, talle 40.\n2) Hola, qué tal, estoy buscando, a ver si tengo suerte, unas zapatillas grises.\n3) Busco zapatillas de color gris, que sean grises, talle 40.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: lente esquerda; risco; perto da borda\n1) A lente esquerda tem um risco perto da borda.\n2) A lente esquerda tem um risco.\n3) Uma das lentes tem um risco perto da borda.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: médica; terça e quinta; só de manhã\n1) A médica atende às terças e quintas, só de manhã.\n2) A médica atende às terças e quintas.\n3) A médica atende duas vezes por semana, só de manhã.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: Tomás; alérgico al maní y a la miel\n1) Tomás es alérgico al maní y a la miel.\n2) Tomás es alérgico al maní.\n3) Tomás es alérgico a dos comidas.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: lente izquierdo; mancha; en el centro\n1) El lente izquierdo tiene algo en el centro.\n2) El lente tiene una mancha en el centro.\n3) El lente izquierdo tiene una mancha en el centro.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: mala preta; fita amarela na alça\n1) A mala é preta e tem uma fita amarela na alça.\n2) A mala é preta e tem uma fita na alça.\n3) A mala é escura, com uma fita amarela na alça.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: Nico; llega el domingo; en tren\n1) Nico llega el domingo en tren.\n2) Nico llega el domingo.\n3) Nico llega pronto en tren.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: descer na terceira parada; virar à esquerda\n1) Desça na terceira parada e vire.\n2) Desça na terceira parada e vire à esquerda.\n3) Desça do ônibus e vire à esquerda.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: escalera; termina en el quinto piso\n1) Cabe destacar que la escalera termina en el quinto piso.\n2) La escalera sube para arriba y termina en el quinto piso.\n3) La escalera termina en el quinto piso.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Anotação: passeio; sai às seis; levar água\n1) O passeio sai cedo. Leve água.\n2) O passeio sai às seis. Leve água, pois a água é muito importante para a hidratação.\n3) O passeio sai às seis. Leve água.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: farmácia; rua de cima; ao lado do banco\n1) A farmácia fica na rua de cima.\n2) A farmácia fica ali perto, ao lado do banco.\n3) A farmácia fica na rua de cima, ao lado do banco.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: ônibus; plataforma 5; sete horas\n1) O ônibus sai às sete da plataforma 5.\n2) É importante ressaltar que o ônibus sai às sete da plataforma 5.\n3) O ônibus sai às sete da plataforma 5, e é dessa plataforma que ele sai.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: clase de mañana; cancelada\n1) Se canceló la clase de mañana.\n2) Se canceló la clase de mañana, así que mañana no hay clase.\n3) Por la presente se les comunica que se canceló la clase de mañana.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: padaria; não aceita cheque\n1) No que diz respeito a cheque, a padaria não aceita cheque.\n2) A padaria não aceita cheque.\n3) Cumpre esclarecer que a padaria não aceita cheque.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: Marta falta hoje; Caio no lugar\n1) O Caio fica hoje no lugar de uma colega.\n2) A Marta falta hoje, e o Caio fica no lugar dela.\n3) A Marta falta hoje, e alguém fica no lugar dela.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: armação dourada; veio sem estojo\n1) A armação dourada veio sem estojo.\n2) Então, tipo assim, a armação dourada, no caso, veio sem estojo.\n3) A armação veio sem estojo.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: sua senha; painel da esquerda\n1) A sua senha aparece no painel.\n2) A sua senha, que é a senha do senhor, aparece no painel da esquerda.\n3) A sua senha aparece no painel da esquerda.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: café; sin azúcar; para llevar\n1) Un café sin azúcar, para llevar.\n2) Quería ver si podría ser un café sin azúcar, para llevar.\n3) Un café sin azúcar, sin nada de dulce, para llevar.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: ensayo; en el patio\n1) El ensayo es en el patio.\n2) El lugar en donde se va a realizar el ensayo es el patio.\n3) El ensayo es en el patio, ahí en el patio es.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: senha do wi-fi; no verso do cartão\n1) A senha do wi-fi está no verso do cartão.\n2) A senha do wi-fi está no verso do cartão, atrás dele, na parte de trás.\n3) Em resposta à sua pergunta, a senha do wi-fi está no verso do cartão.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: patilla izquierda; torcida\n1) La patilla izquierda está torcida, no está derecha.\n2) Con respecto al tema de la patilla izquierda, la misma está torcida.\n3) La patilla izquierda está torcida.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: mi vuelo; demorado\n1) Mi vuelo está demorado.\n2) En este preciso momento en que te escribo, mi vuelo está demorado.\n3) Mi vuelo está demorado, con demora, todavía no sale.",
+   "gabarito": {
+    "enxuta": "1"
+   }
+  },
+  {
+   "frase": "Anotação: té de la abuela; con miel; sin leche\n1) La abuela toma el té con miel.\n2) La abuela toma el té con miel y sin leche: leche no le pone.\n3) La abuela toma el té con miel y sin leche.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: plomero; a las cuatro; trae el repuesto\n1) El plomero viene a las cuatro y, cuando venga a esa hora, trae el repuesto.\n2) El plomero viene a las cuatro y trae el repuesto.\n3) El plomero viene a la tarde y trae el repuesto.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: jantar; oito horas; casa da Lia\n1) O jantar é às oito.\n2) O jantar é às oito, na casa da Lia.\n3) Venho por meio desta avisar que o jantar é às oito, na casa da Lia.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: elevador; já funciona\n1) Informamos que, no presente momento, o elevador já funciona.\n2) O elevador já voltou a funcionar de novo outra vez.\n3) O elevador já funciona.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: curso; começa em março; à noite\n1) É com imensa satisfação que anunciamos que o curso começa em março, à noite.\n2) O curso começa em março, à noite.\n3) O curso começa em março.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: cartel; fondo blanco; letras negras\n1) Pinte el cartel de blanco.\n2) Pinte el cartel de blanco, con letras negras.\n3) Pinte el cartel de color blanco, que sea blanco, con letras de color negro.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  },
+  {
+   "frase": "Anotação: estufa; apagarla; antes de salir\n1) Apaguen la estufa.\n2) Apaguen la estufa antes de salir, no la dejen prendida al salir.\n3) Apaguen la estufa antes de salir.",
+   "gabarito": {
+    "enxuta": "3"
+   }
+  },
+  {
+   "frase": "Anotação: blusa vermelha; encolheu na máquina\n1) A blusa encolheu na máquina.\n2) A blusa vermelha encolheu na máquina.\n3) A blusa vermelha encolheu de tamanho na máquina e ficou menor.",
+   "gabarito": {
+    "enxuta": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 73
+}

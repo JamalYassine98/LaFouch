@@ -1,0 +1,418 @@
+{
+ "_materia": "Pensar com cuidado\n22\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. A separação em três (o texto garante, o texto desmente, o texto não diz) é a mesma dos exercícios de inferência usados em testes de leitura; na busca apareceu o corpus SNLI, da Universidade de Stanford, só como título.",
+ "aula": "dá para concluir?",
+ "livro": "DÁ PARA CONCLUIR?\nVocê recebe um texto curto e uma conclusão. A pergunta é: o TEXTO garante essa conclusão? Vale só o que o texto diz e o sentido comum das palavras. O que costuma acontecer não conta.\n- SIM: se o texto é verdade, a conclusão é verdade COM CERTEZA. \"Todos os copos são de vidro. Peguei um copo. Conclusão: peguei algo de vidro.\" Não há como escapar.\n- NÃO: se o texto é verdade, a conclusão é FALSA. O texto a desmente. \"O poço está seco. Conclusão: há água no poço.\" As duas coisas não cabem juntas.\n- FALTA INFORMAÇÃO: a conclusão pode ser verdade e pode não ser. O texto não garante nem desmente. \"O Lauro comprou pão. Conclusão: o Lauro está com fome.\" Pode ser que sim; pode ser para outra pessoa.\nO QUE OLHAR, NESTA ORDEM\n1. Imagine que o texto é todo verdade.\n2. Tente imaginar um caso em que a conclusão é FALSA sem desmentir o texto. Não consegue? SIM.\n3. Conseguiu? Agora tente um caso em que ela é VERDADEIRA. Não consegue? NÃO.\n4. Conseguiu os dois? FALTA INFORMAÇÃO.\nCOMO NÃO ERRAR\n- TODOS, CADA, NENHUM, SÓ: valem para cada um do grupo. Se o texto diz que a pessoa ou a coisa é desse grupo, a resposta é firme.\n- ALGUNS, A MAIOR PARTE: não dizem QUAIS. De uma pessoa só, falta informação.\n- NÃO VIRE A FRASE AO CONTRÁRIO. \"Todo sapo pula\" não diz que tudo o que pula é sapo. \"Se neva, a estrada fecha\" não diz que, se fechou, nevou: pode ter fechado por outro motivo.\n- PARECE não é GARANTE. Se a conclusão é o motivo ou a intenção de alguém e o texto não disse, falta informação.\n- \"NÃO\" é para a conclusão DESMENTIDA. Se o texto só ficou calado, a resposta é \"falta informação\", e não \"não\".\nCASOS RESOLVIDOS\n\"Todo sapo pula. O bicho no quintal pula. Conclusão: é um sapo.\" Pode ser sapo, pode ser grilo. Falta informação.\n\"O Ari é mais novo que a Zélia. Conclusão: a Zélia é mais nova que o Ari.\" Não cabem juntas. Não.\n\"El té está en la lata roja o en la lata azul. En la roja no está. Conclusión: está en la azul.\" Só sobrou uma. Sim.\n\"Bia saiu correndo da sala. Conclusão: Bia estava atrasada.\" O motivo não foi dito. Falta informação.",
+ "pedido": "O texto garante a conclusão (sim), mostra que ela é falsa (não), ou não diz o bastante (falta informação)?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"da_para_concluir\": escreva UMA destas opções, igual está aqui: sim · não · falta informação.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "da_para_concluir",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "da_para_concluir": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não",
+     "falta informação"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O restaurante estava cheio no sábado à noite.\nConclusão: a comida desse restaurante é barata",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Quedaban dos entradas. Yo compré una y mi primo compró la otra.\nConclusión: ya no quedan entradas",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Cada alumno recibió un cuaderno. Nico es uno de los alumnos.\nConclusión: Nico recibió un cuaderno",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O Raul tem três filhas e nenhum filho homem.\nConclusão: o Raul é pai",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Só quem tem crachá entra no depósito. A Vera está dentro do depósito e seguiu a regra.\nConclusão: a Vera tem crachá",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O portão ficou trancado a noite inteira.\nConclusão: o portão esteve aberto à meia-noite",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Tres amigos comieron una pizza entera, y nadie más probó.\nConclusión: la pizza se terminó",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O Marcos é mais velho que a Cíntia. O Marcos é mais velho que o Hugo.\nConclusão: a Cíntia é mais velha que o Hugo",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "A mochila custou menos que o tênis.\nConclusão: a mochila foi mais cara que o tênis",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "El señor habla francés muy bien.\nConclusión: el señor nació en Francia",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Todos os bilhetes da rifa foram vendidos.\nConclusão: sobraram alguns bilhetes da rifa",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "O Caio é mais alto que a Rita. A Rita é mais alta que o Beto.\nConclusão: o Caio é mais alto que o Beto",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Hay dos cajas: una tiene libros y la otra tiene platos. Abrí una de las dos.\nConclusión: la caja que abrí tiene libros",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "A sala tem quatro janelas, e todas estão fechadas.\nConclusão: há uma janela aberta na sala",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "En la bolsa hay solo bolitas azules. Saqué una sin mirar.\nConclusión: la bolita que saqué es azul",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O Edu nunca saiu do país onde nasceu, que é o Chile.\nConclusão: o Edu já morou no Japão",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "O carro do Júlio está na oficina desde segunda e só sai na sexta.\nConclusão: na quarta o carro do Júlio estava na garagem da casa dele",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Mi abuelo vivió ochenta y seis años.\nConclusión: mi abuelo murió a los setenta",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "O telefone tocou cinco vezes e ninguém atendeu.\nConclusão: não havia ninguém em casa",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "La carta tiene una sola página.\nConclusión: la firma de la carta está en la tercera página",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "La mesa redonda es más baja que la cuadrada.\nConclusión: la mesa cuadrada es la más baja de las dos",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Algunas de estas llaves abren el portón. Agarré una de estas llaves.\nConclusión: la llave que agarré abre el portón",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "A vizinha comprou três latas de tinta.\nConclusão: a vizinha vai pintar o quarto",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "O trem das nove sai sempre depois do trem das oito. Hoje os dois saíram, como sempre.\nConclusão: o trem das oito saiu primeiro",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Alguns alunos da turma usam óculos. O Téo é da turma.\nConclusão: o Téo usa óculos",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Se chove, o jogo é cancelado. O jogo de hoje foi cancelado.\nConclusão: choveu hoje",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "El paquete verde pesa cinco kilos y el gris pesa ocho.\nConclusión: el paquete gris pesa más que el verde",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "La biblioteca no abre ningún domingo. Hoy es domingo.\nConclusión: hoy la biblioteca está cerrada",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Hugo tiene cuarenta monedas. Su hermana tiene la mitad que él.\nConclusión: la hermana de Hugo tiene veinte monedas",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "A maior parte dos passageiros desceu no centro. A Gil era uma passageira.\nConclusão: a Gil desceu no centro",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Nenhum dos quartos tem televisão. Eu dormi no quarto 5.\nConclusão: dormi num quarto sem televisão",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Carla vendió su auto la semana pasada.\nConclusión: Carla se compró un auto nuevo",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "La tienda vende solamente zapatos.\nConclusión: esa tienda también vende sombreros",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Ninguno de mis gatos es negro. Michi es uno de mis gatos.\nConclusión: Michi es negro",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Nenhum convidado trouxe presente. A Lia foi uma das convidadas.\nConclusão: a Lia trouxe um presente",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "O Davi é filho único.\nConclusão: o Davi tem duas irmãs",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Rosa es la menor de cinco hermanos.\nConclusión: Rosa tiene un hermano más chico que ella",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Todos los médicos del hospital usan guardapolvo blanco. Vi a un hombre de guardapolvo blanco en la calle.\nConclusión: ese hombre es médico del hospital",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "A caixa tinha doze ovos. Quebraram dois e ninguém pôs outros.\nConclusão: sobraram menos de doze ovos inteiros",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Julia llegó tarde al trabajo.\nConclusión: el bus de Julia se atrasó",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Todas as gavetas do armário estão vazias. Os panos estavam numa dessas gavetas até ontem.\nConclusão: os panos não estão mais na gaveta",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Encontré una billetera en el asiento del taxi.\nConclusión: la billetera es del chofer",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A Paula saiu de casa com o guarda-chuva na mão.\nConclusão: estava chovendo quando a Paula saiu",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Se a luz vermelha acende, a impressora está sem papel. A luz vermelha acendeu agora.\nConclusão: a impressora está sem papel",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O corredor é tão estreito que só passa uma pessoa por vez.\nConclusão: duas pessoas passam lado a lado no corredor",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "El museo cierra a las seis en punto y después no queda nadie adentro.\nConclusión: a las ocho hay visitantes en el museo",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Lucía nació en 1990 y su hermano Iván nació en 1995.\nConclusión: Lucía es mayor que Iván",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Todos los platos del menú llevan cebolla. Pedí un plato del menú.\nConclusión: mi plato lleva cebolla",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Si el horno está roto, no hay pan. Hoy no hay pan.\nConclusión: el horno está roto",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "O curso dura seis meses inteiros e começou em fevereiro.\nConclusão: em abril o curso ainda estava acontecendo",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Todas as rosas deste jardim são brancas. Ganhei uma rosa branca.\nConclusão: a rosa que ganhei veio deste jardim",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Na loja há camisas azuis e camisas verdes. A Ivone comprou uma camisa.\nConclusão: a camisa da Ivone é azul",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "El partido terminó cero a cero.\nConclusión: el equipo local metió dos goles en el partido",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "El tanque está completamente vacío.\nConclusión: queda un poco de nafta en el tanque",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "La película empieza a las nueve.\nConclusión: la película termina antes de las once",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Ana llegó antes que Pedro. Pedro llegó antes que Luz.\nConclusión: Ana llegó antes que Luz",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "O professor de violão trabalha às terças.\nConclusão: o professor de violão folga às quintas",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "Mi primo tiene un hijo que va a la escuela.\nConclusión: el hijo de mi primo tiene ocho años",
+   "gabarito": {
+    "da_para_concluir": "falta informação"
+   }
+  },
+  {
+   "frase": "A chave está na bolsa ou no casaco. Procurei bem na bolsa e não está.\nConclusão: a chave está no casaco",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Ningún bus de la línea 4 pasa por el puente. Vine en un bus de la línea 4.\nConclusión: el bus en que vine no pasó por el puente",
+   "gabarito": {
+    "da_para_concluir": "sim"
+   }
+  },
+  {
+   "frase": "Viajei sozinha, do começo ao fim.\nConclusão: uma amiga viajou comigo",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "Hoy faltaron todos los profesores.\nConclusión: la profesora de música dio su clase en la escuela hoy",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  },
+  {
+   "frase": "O bolo saiu do forno às cinco. A festa tinha acabado às quatro.\nConclusão: o bolo ficou pronto antes de a festa acabar",
+   "gabarito": {
+    "da_para_concluir": "não"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 222
+}

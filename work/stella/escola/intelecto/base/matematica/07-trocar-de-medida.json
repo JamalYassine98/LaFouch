@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: matemática da escola básica. As respostas foram calculadas por programa.",
+ "aula": "trocar de medida: multiplicar ou dividir",
+ "livro": "TROCAR DE MEDIDA\nA TABELA\n1 quilômetro = 1000 metros · 1 metro = 100 centímetros · 1 centímetro = 10 milímetros\n1 quilo = 1000 gramas · 1 litro = 1000 mililitros\n1 semana = 7 dias · 1 dia = 24 horas · 1 hora = 60 minutos · 1 minuto = 60 segundos\n1 dúzia = 12 unidades (em espanhol, \"docena\")\nA REGRA\n- Do GRANDE para o PEQUENO: multiplique. Cabem muitos pequenos num grande, então o número CRESCE.\n- Do PEQUENO para o GRANDE: divida. O número DIMINUI.\nCOMO NÃO ERRAR\n- O tempo não vai de 100 em 100: a hora tem 60 minutos e o dia tem 24 horas.\n- Se a frase traz um resto na medida pequena (\"20 metros e mais 30 centímetros\"), troque só a parte grande e some o resto.\n- Confira pelo tamanho: 20 metros não podem ser 2 centímetros.\nA ORDEM DE PENSAR\n1. Qual é a medida grande e qual é a pequena? 2. Quantas pequenas há em uma grande? 3. Para onde vou: multiplico ou divido? 4. Há resto? Some.\nCASOS RESOLVIDOS\n\"20 metros são quantos centímetros?\" → 20 * 100: 2000.\n\"900 minutos são quantas horas?\" → 900 / 60: 15.\n\"15 quilos e mais 40 gramas: quantos gramas?\" → 15 * 1000 + 40: 15040.",
+ "pedido": "Quanto dá?\nEm \"conta\": escreva a conta, curta.\nEm \"na_outra_medida\": só o número, em algarismos, sem ponto\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "conta",
+   "na_outra_medida",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "conta": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "na_outra_medida": {
+    "type": "string",
+    "maxLength": 24
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "¿9 kilómetros son cuántos metros?",
+   "gabarito": {
+    "na_outra_medida": "9000"
+   }
+  },
+  {
+   "frase": "216 horas são quantos dias?",
+   "gabarito": {
+    "na_outra_medida": "9"
+   }
+  },
+  {
+   "frase": "9 minutos e mais 3 segundos: quantos segundos ao todo?",
+   "gabarito": {
+    "na_outra_medida": "543"
+   }
+  },
+  {
+   "frase": "¿10 centímetros son cuántos milímetros?",
+   "gabarito": {
+    "na_outra_medida": "100"
+   }
+  },
+  {
+   "frase": "¿14 días son cuántas semanas?",
+   "gabarito": {
+    "na_outra_medida": "2"
+   }
+  },
+  {
+   "frase": "8 días y 5 horas más: ¿cuántas horas en total?",
+   "gabarito": {
+    "na_outra_medida": "197"
+   }
+  },
+  {
+   "frase": "¿8000 mililitros son cuántos litros?",
+   "gabarito": {
+    "na_outra_medida": "8"
+   }
+  },
+  {
+   "frase": "8 minutos e mais 3 segundos: quantos segundos ao todo?",
+   "gabarito": {
+    "na_outra_medida": "483"
+   }
+  },
+  {
+   "frase": "6 kilos y 120 gramos más: ¿cuántos gramos en total?",
+   "gabarito": {
+    "na_outra_medida": "6120"
+   }
+  },
+  {
+   "frase": "¿8 semanas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "56"
+   }
+  },
+  {
+   "frase": "¿7 kilos son cuántos gramos?",
+   "gabarito": {
+    "na_outra_medida": "7000"
+   }
+  },
+  {
+   "frase": "¿11 metros son cuántos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "1100"
+   }
+  },
+  {
+   "frase": "4 litros y 5 mililitros más: ¿cuántos mililitros en total?",
+   "gabarito": {
+    "na_outra_medida": "4005"
+   }
+  },
+  {
+   "frase": "84 unidades são quantas dúzias?",
+   "gabarito": {
+    "na_outra_medida": "7"
+   }
+  },
+  {
+   "frase": "6 quilos são quantos gramas?",
+   "gabarito": {
+    "na_outra_medida": "6000"
+   }
+  },
+  {
+   "frase": "70 dias são quantas semanas?",
+   "gabarito": {
+    "na_outra_medida": "10"
+   }
+  },
+  {
+   "frase": "¿80 milímetros son cuántos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "8"
+   }
+  },
+  {
+   "frase": "¿7000 gramos son cuántos kilos?",
+   "gabarito": {
+    "na_outra_medida": "7"
+   }
+  },
+  {
+   "frase": "¿8 metros son cuántos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "800"
+   }
+  },
+  {
+   "frase": "8 semanas são quantos dias?",
+   "gabarito": {
+    "na_outra_medida": "56"
+   }
+  },
+  {
+   "frase": "9 quilômetros e mais 7 metros: quantos metros ao todo?",
+   "gabarito": {
+    "na_outra_medida": "9007"
+   }
+  },
+  {
+   "frase": "10 dias e mais 3 horas: quantas horas ao todo?",
+   "gabarito": {
+    "na_outra_medida": "243"
+   }
+  },
+  {
+   "frase": "1100 centímetros são quantos metros?",
+   "gabarito": {
+    "na_outra_medida": "11"
+   }
+  },
+  {
+   "frase": "12 litros e mais 19 mililitros: quantos mililitros ao todo?",
+   "gabarito": {
+    "na_outra_medida": "12019"
+   }
+  },
+  {
+   "frase": "7 horas y 5 minutos más: ¿cuántos minutos en total?",
+   "gabarito": {
+    "na_outra_medida": "425"
+   }
+  },
+  {
+   "frase": "¿200 centímetros son cuántos metros?",
+   "gabarito": {
+    "na_outra_medida": "2"
+   }
+  },
+  {
+   "frase": "10000 gramas são quantos quilos?",
+   "gabarito": {
+    "na_outra_medida": "10"
+   }
+  },
+  {
+   "frase": "¿1100 centímetros son cuántos metros?",
+   "gabarito": {
+    "na_outra_medida": "11"
+   }
+  },
+  {
+   "frase": "10000 mililitros são quantos litros?",
+   "gabarito": {
+    "na_outra_medida": "10"
+   }
+  },
+  {
+   "frase": "¿168 horas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "7"
+   }
+  },
+  {
+   "frase": "¿192 horas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "8"
+   }
+  },
+  {
+   "frase": "4 quilômetros são quantos metros?",
+   "gabarito": {
+    "na_outra_medida": "4000"
+   }
+  },
+  {
+   "frase": "12 metros y 5 centímetros más: ¿cuántos centímetros en total?",
+   "gabarito": {
+    "na_outra_medida": "1205"
+   }
+  },
+  {
+   "frase": "¿9 horas son cuántos minutos?",
+   "gabarito": {
+    "na_outra_medida": "540"
+   }
+  },
+  {
+   "frase": "¿600 segundos son cuántos minutos?",
+   "gabarito": {
+    "na_outra_medida": "10"
+   }
+  },
+  {
+   "frase": "2000 metros são quantos quilômetros?",
+   "gabarito": {
+    "na_outra_medida": "2"
+   }
+  },
+  {
+   "frase": "¿144 horas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "6"
+   }
+  },
+  {
+   "frase": "¿264 horas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "11"
+   }
+  },
+  {
+   "frase": "7 centímetros são quantos milímetros?",
+   "gabarito": {
+    "na_outra_medida": "70"
+   }
+  },
+  {
+   "frase": "3 litros y 5 mililitros más: ¿cuántos mililitros en total?",
+   "gabarito": {
+    "na_outra_medida": "3005"
+   }
+  },
+  {
+   "frase": "¿1200 centímetros son cuántos metros?",
+   "gabarito": {
+    "na_outra_medida": "12"
+   }
+  },
+  {
+   "frase": "10 litros y 5 mililitros más: ¿cuántos mililitros en total?",
+   "gabarito": {
+    "na_outra_medida": "10005"
+   }
+  },
+  {
+   "frase": "9 metros são quantos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "900"
+   }
+  },
+  {
+   "frase": "35 dias são quantas semanas?",
+   "gabarito": {
+    "na_outra_medida": "5"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "12 semanas são quantos dias?",
+   "gabarito": {
+    "na_outra_medida": "84"
+   }
+  },
+  {
+   "frase": "3000 metros são quantos quilômetros?",
+   "gabarito": {
+    "na_outra_medida": "3"
+   }
+  },
+  {
+   "frase": "7 kilómetros y 134 metros más: ¿cuántos metros en total?",
+   "gabarito": {
+    "na_outra_medida": "7134"
+   }
+  },
+  {
+   "frase": "3 dúzias e mais 3 unidades: quantas unidades ao todo?",
+   "gabarito": {
+    "na_outra_medida": "39"
+   }
+  },
+  {
+   "frase": "¿28 días son cuántas semanas?",
+   "gabarito": {
+    "na_outra_medida": "4"
+   }
+  },
+  {
+   "frase": "9 horas e mais 9 minutos: quantos minutos ao todo?",
+   "gabarito": {
+    "na_outra_medida": "549"
+   }
+  },
+  {
+   "frase": "540 minutos são quantas horas?",
+   "gabarito": {
+    "na_outra_medida": "9"
+   }
+  },
+  {
+   "frase": "11 docenas y 5 unidades más: ¿cuántas unidades en total?",
+   "gabarito": {
+    "na_outra_medida": "137"
+   }
+  },
+  {
+   "frase": "12 minutos y 5 segundos más: ¿cuántos segundos en total?",
+   "gabarito": {
+    "na_outra_medida": "725"
+   }
+  },
+  {
+   "frase": "¿6 semanas son cuántos días?",
+   "gabarito": {
+    "na_outra_medida": "42"
+   }
+  },
+  {
+   "frase": "120 milímetros são quantos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "12"
+   }
+  },
+  {
+   "frase": "300 segundos são quantos minutos?",
+   "gabarito": {
+    "na_outra_medida": "5"
+   }
+  },
+  {
+   "frase": "¿300 segundos son cuántos minutos?",
+   "gabarito": {
+    "na_outra_medida": "5"
+   }
+  },
+  {
+   "frase": "¿70 días son cuántas semanas?",
+   "gabarito": {
+    "na_outra_medida": "10"
+   }
+  },
+  {
+   "frase": "240 segundos são quantos minutos?",
+   "gabarito": {
+    "na_outra_medida": "4"
+   }
+  },
+  {
+   "frase": "¿8 litros son cuántos mililitros?",
+   "gabarito": {
+    "na_outra_medida": "8000"
+   }
+  },
+  {
+   "frase": "11 horas e mais 3 minutos: quantos minutos ao todo?",
+   "gabarito": {
+    "na_outra_medida": "663"
+   }
+  },
+  {
+   "frase": "¿84 días son cuántas semanas?",
+   "gabarito": {
+    "na_outra_medida": "12"
+   }
+  },
+  {
+   "frase": "8 metros são quantos centímetros?",
+   "gabarito": {
+    "na_outra_medida": "800"
+   }
+  },
+  {
+   "frase": "4000 mililitros são quantos litros?",
+   "gabarito": {
+    "na_outra_medida": "4"
+   }
+  },
+  {
+   "frase": "¿4000 gramos son cuántos kilos?",
+   "gabarito": {
+    "na_outra_medida": "4"
+   }
+  },
+  {
+   "frase": "9 docenas y 1 unidades más: ¿cuántas unidades en total?",
+   "gabarito": {
+    "na_outra_medida": "109"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 466
+}

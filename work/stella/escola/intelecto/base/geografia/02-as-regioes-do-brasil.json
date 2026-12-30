@@ -1,0 +1,396 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o que é básico, estável e de consenso.",
+ "aula": "as regiões do Brasil",
+ "livro": "AS REGIÕES DO BRASIL\nO Brasil se divide em cinco regiões.\n- NORTE (7): Acre (Rio Branco), Amapá (Macapá), Amazonas (Manaus), Pará (Belém), Rondônia (Porto Velho), Roraima (Boa Vista), Tocantins (Palmas). É a região da floresta amazônica e a de maior tamanho.\n- NORDESTE (9): Maranhão (São Luís), Piauí (Teresina), Ceará (Fortaleza), Rio Grande do Norte (Natal), Paraíba (João Pessoa), Pernambuco (Recife), Alagoas (Maceió), Sergipe (Aracaju), Bahia (Salvador). É a que tem mais estados, todos com mar.\n- CENTRO-OESTE (3 e o Distrito Federal): Goiás (Goiânia), Mato Grosso (Cuiabá), Mato Grosso do Sul (Campo Grande), Distrito Federal (Brasília). Fica no meio, sem mar.\n- SUDESTE (4): Minas Gerais (Belo Horizonte), Espírito Santo (Vitória), Rio de Janeiro, São Paulo. É a que tem mais gente.\n- SUL (3): Paraná (Curitiba), Santa Catarina (Florianópolis), Rio Grande do Sul (Porto Alegre). É a mais fria.\nCOMO NÃO ERRAR\n- O nome engana: Rio Grande do NORTE é Nordeste; Mato Grosso do SUL é Centro-Oeste.\n- Tocantins é Norte, e não Centro-Oeste. Bahia é Nordeste. Espírito Santo é Sudeste.\nA ORDEM DE PENSAR\n1. É cidade? Ache o estado dela. 2. Ache o estado na lista. 3. Leia a região.",
+ "pedido": "Em que região do Brasil fica?\nEm \"regiao\": escreva UMA destas opções, igual está aqui: Norte · Nordeste · Centro-Oeste · Sudeste · Sul.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "regiao",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "regiao": {
+    "type": "string",
+    "enum": [
+     "Norte",
+     "Nordeste",
+     "Centro-Oeste",
+     "Sudeste",
+     "Sul"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "A cidade de Goiânia.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "O estado Rio de Janeiro.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "O estado Tocantins.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Moro em Campo Grande, capital de Mato Grosso do Sul.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Porto Alegre. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Moro em Salvador, capital de Bahia.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "O estado Paraná.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Espírito Santo.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Viajo para Cuiabá. Em que região fica?",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Moro em Manaus, capital de Amazonas.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "O estado Sergipe.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Moro em Vitória, capital de Espírito Santo.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "A cidade de Campo Grande.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "A cidade de Palmas.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Viajo para São Paulo. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Moro em Recife, capital de Pernambuco.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Viajo para Vitória. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Viajo para Recife. Em que região fica?",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Moro em Brasília, capital de Distrito Federal.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Curitiba. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Paraíba.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Moro em Florianópolis, capital de Santa Catarina.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Moro em Rio Branco, capital de Acre.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Pernambuco.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Moro em Palmas, capital de Tocantins.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Alagoas.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "A cidade de Brasília.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "A cidade de Teresina.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Amazonas.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "A cidade de Curitiba.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Mato Grosso do Sul.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "O estado Roraima.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Moro em Belo Horizonte, capital de Minas Gerais.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Moro em Curitiba, capital de Paraná.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "O estado Minas Gerais.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "A cidade de Florianópolis.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Viajo para Belo Horizonte. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Viajo para Goiânia. Em que região fica?",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Belém. Em que região fica?",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "O estado Rio Grande do Sul.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "A cidade de Maceió.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Viajo para Rio de Janeiro. Em que região fica?",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "O estado Maranhão.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Rio Grande do Sul.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "O estado Rio Grande do Norte.",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Paraná.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Acre.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Tocantins.",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "O estado Goiás.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Campo Grande. Em que região fica?",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Boa Vista. Em que região fica?",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "O Distrito Federal.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  },
+  {
+   "frase": "Viajo para Manaus. Em que região fica?",
+   "gabarito": {
+    "regiao": "Norte"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de São Paulo.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "A cidade de Vitória.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Un cliente vive en el estado de Santa Catarina.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Moro em Porto Alegre, capital de Rio Grande do Sul.",
+   "gabarito": {
+    "regiao": "Sul"
+   }
+  },
+  {
+   "frase": "Viajo para São Luís. Em que região fica?",
+   "gabarito": {
+    "regiao": "Nordeste"
+   }
+  },
+  {
+   "frase": "O estado São Paulo.",
+   "gabarito": {
+    "regiao": "Sudeste"
+   }
+  },
+  {
+   "frase": "Moro em Cuiabá, capital de Mato Grosso.",
+   "gabarito": {
+    "regiao": "Centro-Oeste"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 481
+}

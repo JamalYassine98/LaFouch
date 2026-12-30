@@ -1,0 +1,558 @@
+{
+ "_sobre": "Escrito pelo professor na noite de 24/12, RASCUNHO: nenhuma prova feita ainda com a Stella. Tempos e modos: NGB (Portaria MEC 36/1959: indicativo, subjuntivo, imperativo) e a correlacao dos tempos na gramatica normativa, escritos de memoria. A busca na internet desta noite devolveu so titulos e enderecos de paginas, sem texto: NENHUMA pagina foi lida, nem em resumo. Decisoes do professor: a aula cobra a norma escrita e o livro nao usa a palavra \"subjuntivo\" como coisa a decorar, so mostra as formas. Fora das provas, por serem aceitos ou discutidos: \"se eu tivesse, eu comprava\", \"nao acho que e\", \"se a lente risca\", \"quando ele vir\" (que tambem e do verbo ver) e o presente valendo futuro (\"amanha eu volto\") como o ponto que decide a resposta.",
+ "aula": "o tempo certo na frase",
+ "livro": "O TEMPO CERTO NA FRASE\nNa aula anterior sobre o tempo, você viu se a coisa já passou, é agora ou ainda vai ser. Agora você vai ver qual forma do verbo cabe em cada frase. Uma parte da frase pede a forma da outra.\n1. A PALAVRA DE TEMPO MANDA\n- Com \"ontem\", \"anteontem\", \"na semana passada\", \"antigamente\", o verbo conta o que já passou: \"ontem eu fui à feira\". \"Ontem eu irei\" está errado.\n- Com \"amanhã\", \"daqui a pouco\", \"no próximo ano\", o verbo não pode estar no passado: \"amanhã eu irei à feira\". \"Amanhã eu fui\" está errado.\n2. O QUE É SÓ IMAGINADO: \"-sse\" COM \"-ria\"\n- \"se eu tivesse asas, voaria\": não tenho asas; só imagino. A parte do \"se\" termina em -sse (tivesse, fosse, pudesse, soubesse) e a outra termina em -ria (voaria, seria, teria).\n- \"se eu tivesse asas, voarei\" está errado: mistura o imaginado com o que vai acontecer mesmo.\n3. O QUE AINDA PODE ACONTECER: \"se\", \"quando\", \"assim que\", \"logo que\"\n- \"quando ele vier, conversaremos\". \"se o bebê dormir, jantaremos\". O verbo depois de \"se\" e \"quando\" toma a forma do que ainda não aconteceu.\n- Em muitos verbos ela é igual ao nome do verbo: chegar, abrir, terminar. Em outros, muda: querer → quiser; poder → puder; vir → vier; fazer → fizer; saber → souber; ter → tiver; estar → estiver; ser e ir → for; haver → houver; dar → der; trazer → trouxer.\n- \"se ela querer\", \"se eu poder\", \"quando ele fazer\" estão errados: o certo é \"se ela quiser\", \"se eu puder\", \"quando ele fizer\".\n4. DESEJO, DÚVIDA E CONDIÇÃO: a forma de \"que ele chegue\"\n- Depois de \"espero que\", \"quero que\", \"tomara que\", \"duvido que\", \"talvez\", \"embora\", \"caso\", \"antes que\", \"para que\", \"é bom que\", o verbo muda o final: chega → chegue; volta → volte; vende → venda; abre → abra.\n- Alguns mudam mais: é → seja; está → esteja; dá → dê; tem → tenha; vem → venha; faz → faça; sabe → saiba; traz → traga.\n- \"tomara que dê tempo\". \"talvez ele venha\". \"embora seja tarde, fico\".\n5. O PEDIDO OU DESEJO NO PASSADO: outra vez \"-sse\"\n- \"eu queria que ele dormisse\". \"o avô pediu que eu cantasse\". Se o primeiro verbo já passou, o segundo vai para -sse.\n6. DUAS COISAS NO PASSADO\n- \"enquanto ela cozinhava, eu varria\". Se as duas aconteceram juntas antes, as duas ficam no passado.\nCOMO ESCOLHER ENTRE DUAS FRASES\nAche o verbo que está diferente. Olhe a palavra que manda (ontem, amanhã, se, quando, espero que, talvez) e a outra parte da frase. A certa é aquela em que as duas partes combinam.",
+ "pedido": "A mesma frase está escrita de dois jeitos. Em qual delas o verbo está no tempo e na forma certos?\nEm \"tempo_certo\": escreva 1 ou 2.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "tempo_certo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "tempo_certo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "[1] se eu tivesse dinheiro, levarei os dois\n[2] se eu tivesse dinheiro, levaria os dois",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando a encomenda chegou, eu avisarei\n[2] quando a encomenda chegar, eu avisarei",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] espero que a cor agrade\n[2] espero que a cor agrada",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ontem o técnico consertou a haste\n[2] ontem o técnico consertará a haste",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se o senhor querer, eu embrulho\n[2] se o senhor quiser, eu embrulho",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] tomara que o sol apareça\n[2] tomara que o sol aparece",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] amanhã ela fará o exame\n[2] amanhã ela fez o exame",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] talvez eles sabem o endereço\n[2] talvez eles saibam o endereço",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se você poder, passe cedo\n[2] se você puder, passe cedo",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando vocês fazerem o pedido, escolham a cor\n[2] quando vocês fizerem o pedido, escolham a cor",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] eu queria que ela viesse comigo\n[2] eu queria que ela vem comigo",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] semana passada nós vendemos muito\n[2] semana passada nós venderemos muito",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] é melhor que você traz a receita\n[2] é melhor que você traga a receita",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] embora custa caro, vale a pena\n[2] embora custe caro, vale a pena",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se chovesse, a festa seria aqui dentro\n[2] se chovesse, a festa será aqui dentro",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] no ano que vem eles abriram outra loja\n[2] no ano que vem eles abrirão outra loja",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] assim que eu souber, ligo para a senhora\n[2] assim que eu saber, ligo para a senhora",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] duvido que ele consiga hoje\n[2] duvido que ele consegue hoje",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se nós soubéssemos, teremos ajudado\n[2] se nós soubéssemos, teríamos ajudado",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quero que você prove este aqui\n[2] quero que você prova este aqui",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] anteontem choverá a noite toda\n[2] anteontem choveu a noite toda",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando eu era criança, morarei no interior\n[2] quando eu era criança, morava no interior",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se a lente riscar, nós trocaremos\n[2] se a lente riscasse, nós trocaremos",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] tomara que o conserto dê certo\n[2] tomara que o conserto dá certo",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ela pediu que eu espero na porta\n[2] ela pediu que eu esperasse na porta",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se houver troca, leve a nota\n[2] se haver troca, leve a nota",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] daqui a dois dias o pacote saiu\n[2] daqui a dois dias o pacote sairá",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] é possível que falte luz\n[2] é possível que falta luz",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] no domingo passado fomos ao rio\n[2] no domingo passado iremos ao rio",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando você estiver pronta, saímos\n[2] quando você estar pronta, saímos",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se ele fosse mais alto, alcançará a prateleira\n[2] se ele fosse mais alto, alcançaria a prateleira",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] caso o cartão falhe, pague em dinheiro\n[2] caso o cartão falha, pague em dinheiro",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] antes que a loja feche, compre o estojo\n[2] antes que a loja fecha, compre o estojo",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] para que todos enxergam, aumente a letra\n[2] para que todos enxerguem, aumente a letra",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se eu era você, levaria o azul\n[2] se eu fosse você, levaria o azul",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se vocês vieram amanhã, tragam a caixa\n[2] se vocês vierem amanhã, tragam a caixa",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] há dois meses ela pintou o quarto\n[2] há dois meses ela pintará o quarto",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se a senhora preferisse, mandaremos por motoboy\n[2] se a senhora preferir, mandaremos por motoboy",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ainda bem que você veio ontem\n[2] ainda bem que você virá ontem",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] enquanto eu lia, ele dormirá\n[2] enquanto eu lia, ele dormia",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se eu posso voltar no tempo, estudaria música\n[2] se eu pudesse voltar no tempo, estudaria música",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando o bebê nascer, faremos uma festa\n[2] quando o bebê nasceu, faremos uma festa",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] espero que vocês tenham gostado\n[2] espero que vocês têm gostado",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] logo que o dinheiro caiu, eu pagarei\n[2] logo que o dinheiro cair, eu pagarei",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ele já tinha saído quando eu liguei\n[2] ele já terá saído quando eu liguei",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] a professora quer que a turma lê mais\n[2] a professora quer que a turma leia mais",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] no próximo mês a rua ficou fechada\n[2] no próximo mês a rua ficará fechada",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se der certo, eu conto para todos\n[2] se dar certo, eu conto para todos",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] era importante que todos ouvem\n[2] era importante que todos ouvissem",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando o filme acabar, apague a luz\n[2] quando o filme acabou, apague a luz",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "[1] se eu soubesse cozinhar, faria um jantar\n[2] se eu soubesse cozinhar, farei um jantar",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] amanhã cedo o padeiro abrirá a porta\n[2] amanhã cedo o padeiro abriu a porta",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] tomara que o ônibus passa logo\n[2] tomara que o ônibus passe logo",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando ela terminou a prova, sairá\n[2] quando ela terminar a prova, sairá",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se vocês quererem, eu tiro outra foto\n[2] se vocês quiserem, eu tiro outra foto",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] na quinta passada o correio trará a caixa\n[2] na quinta passada o correio trouxe a caixa",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] espero que o senhor volta\n[2] espero que o senhor volte",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] talvez a chave esteja no carro\n[2] talvez a chave está no carro",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] embora é pequeno, o estojo é forte\n[2] embora seja pequeno, o estojo é forte",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando nós fomos ao centro, compraremos pão\n[2] quando nós formos ao centro, compraremos pão",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se ele trouxer a nota, eu troco\n[2] se ele trazer a nota, eu troco",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] eu pedi que eles falam baixo\n[2] eu pedi que eles falassem baixo",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se fizesse frio, eu usaria casaco\n[2] se fizesse frio, eu usarei casaco",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] daqui a uma hora o jogo começou\n[2] daqui a uma hora o jogo começará",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] caso a senhora mude de ideia, me ligue\n[2] caso a senhora muda de ideia, me ligue",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] ontem à noite faltará água\n[2] ontem à noite faltou água",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] assim que você puder, me responda\n[2] assim que você poder, me responda",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quero que tudo fica simples\n[2] quero que tudo fique simples",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se eu ganhasse na loteria, viajaria\n[2] se eu ganhasse na loteria, viajarei",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] antigamente meu tio venderá chapéus\n[2] antigamente meu tio vendia chapéus",
+   "gabarito": {
+    "tempo_certo": "2",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] quando o sinal abrir, atravesse\n[2] quando o sinal abriu, atravesse",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] é bom que ela descanse\n[2] é bom que ela descansa",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] se a chuva parar, iremos a pé\n[2] se a chuva parasse, iremos a pé",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] duvido que eles cheguem cedo\n[2] duvido que eles chegam cedo",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  },
+  {
+   "frase": "[1] no mês passado nós pintamos a casa\n[2] no mês passado nós pintaremos a casa",
+   "gabarito": {
+    "tempo_certo": "1",
+    "duvida": ""
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 12
+}

@@ -1,0 +1,400 @@
+{
+ "_materia": "Depois da compra\n29\ncaderno: Conversa\n",
+ "_sobre": "Regra de atendimento da casa, escrita pelo professor em 24/12 sem consulta (a busca só devolve títulos). As compras, os dias e os motivos das perguntas são inventados para a aula: não são prazos nem regras da loja. ",
+ "aula": "avisar um atraso",
+ "livro": "AVISAR UM ATRASO\nUm atraso irrita. Um atraso escondido, ou uma data nova que também falha, irrita muito mais. O bom aviso conta a verdade, inteira e simples.\nO AVISO CERTO faz três coisas:\n1. DIZ QUE ATRASOU ou o que deu errado, com todas as letras.\n2. PASSA TUDO O QUE SE SABE: o motivo e a data nova, se já existem.\n3. PARA ONDE ACABA O QUE SE SABE. Se não há data, diz que não há. Dizer \"não sei ainda\" é claro e é honesto.\nPode oferecer uma saída (esperar ou escolher outro) e pedir desculpas. Pode dizer \"eu aviso\": isso só depende da loja.\nOS TRÊS AVISOS ERRADOS\n- INVENTA: põe uma data, uma hora ou um motivo que ninguém informou. \"Até domingo está aí!\"\n- ESCONDE: não diz que atrasou, ou diz que atrasou e guarda a informação que já existe. \"Tivemos uns contratempos.\" \"Em breve.\"\n- EMPURRA: põe a culpa no cliente, ou em outro quando o erro foi da loja, ou faz pouco do problema.\nCOMO NÃO ERRAR\n- Compare palavra por palavra com o que se sabe. Uma data a mais, um motivo a mais, e o aviso inventa. Uma data a menos, e ele esconde.\n- Um aviso que começa certo pode terminar errado. Leia até o fim: muitas vezes a invenção está na última frase.\n- \"Previsto para o dia 5\" não é o mesmo que \"chega no dia 5\". Passe como foi dito.\n- Simpatia não salva um aviso vago, e o tamanho não diz nada: o certo pode ser curto ou longo.\nA ORDEM DE PENSAR\n1. O que se sabe? Há motivo? Há data?\n2. Risque o aviso que tem algo a mais.\n3. Risque o que deixou de fora o atraso, o motivo ou a data que já se sabe.\n4. Risque o que culpa ou brinca. Sobrou um.\nCASOS RESOLVIDOS\n1. Sabe-se: o parafuso acabou, sem data. a) \"Sem parafuso, sem data ainda.\" b) \"Acabou o parafuso, sexta tem.\" c) \"Falta um detalhe.\" O segundo tem uma data a mais. O terceiro esconde. É o primeiro.\n2. Sabe-se: fica para o dia 30. a) \"Vai demorar mais.\" b) \"Fica para o dia 30.\" c) \"Fica para o dia 30, ou até antes!\" O primeiro guarda a data. O terceiro inventa uma esperança. É o segundo.",
+ "pedido": "A loja precisa avisar um cliente. A primeira linha é tudo o que se sabe. Qual dos três avisos é claro, diz o que se sabe e não inventa nada?\nNesta aula, \"a pista\" é dizer o que há a mais ou a menos nos dois avisos errados.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"melhor_aviso\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "melhor_aviso",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "melhor_aviso": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "o que se sabe: o cliente ia receber hoje; o entregador só vai amanhã\n1) Hoy no llega, el repartidor va mañana.\n2) Hoy el repartidor tiene muchísimas entregas y la tuya es una de tantas, así que vas a tener que esperar.\n3) Hoy puede ser que llegue y puede ser que no; quedate en tu casa todo el día por las dudas.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a ponte fechou e a entrega de hoje foi cancelada; a prefeitura prevê abrir amanhã\n1) A entrega de hoje foi cancelada: a ponte fechou. A prefeitura prevê abrir amanhã; confirmo quando abrir.\n2) A entrega de hoje foi cancelada porque a ponte fechou. Amanhã às nove em ponto o pacote está na sua porta, pode esperar em casa sem medo.\n3) A entrega de hoje foi cancelada por motivos de força maior.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote voltou para a loja; faltava o número da casa; com o número, ele é mandado de novo\n1) O pacote voltou para a loja. Uma hora ele vai de novo.\n2) O pacote voltou para a loja porque você não colocou o número da casa. Sem isso ninguém entrega nada, preste mais atenção da próxima vez.\n3) O pacote voltou para a loja: faltava o número da casa. Qual é o número? Com ele, mandamos de novo.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: a entrega de hoje passou para sábado, já confirmado\n1) A entrega de hoje passou para sábado.\n2) A entrega de hoje mudou, mas foi coisa do sistema, nada grave. Qualquer novidade a gente fala.\n3) A entrega de hoje passou para outro dia da semana, o que for melhor para a rota.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: faltou água e a loja abre só amanhã; a retirada fica para amanhã\n1) Hoy no abrimos, falta agua. Tus lentes, mañana.\n2) Hoy no abrimos, pero golpeá la puerta con fuerza, que seguro hay alguien adentro y te los da.\n3) Hoy no abrimos por la falta de agua, y no tenemos idea de qué va a pasar con las retiradas.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o caminhão da entrega quebrou; não se sabe quando fica pronto\n1) Tu pedido sigue su curso normal. Gracias por elegirnos.\n2) Tu pedido no llega hoy, se descompuso el camión. Mañana al mediodía lo tenés.\n3) Tu pedido no llega hoy: se descompuso el camión. Todavía no sé cuándo lo arreglan; apenas me digan algo, te escribo.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: a entrega atrasou; a transportadora marcou a nova data: quinta-feira\n1) A entrega atrasou um pouquinho. A transportadora disse quinta, mas eu conheço o pessoal e amanhã já está aí.\n2) A entrega atrasou, e a transportadora marcou quinta-feira.\n3) A entrega atrasou, mas não se preocupe com isso: vamos resolver tudo o mais rápido possível para você.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a máquina que corta a lente quebrou; o técnico vem na terça; o dia da lente só se sabe depois\n1) A sua lente atrasou: a máquina quebrou. O técnico vem na terça, então na quarta às dez a lente está pronta e à tarde já chega à sua casa.\n2) A sua lente atrasou. Problemas técnicos, sabe como é.\n3) A sua lente atrasou: a máquina que corta quebrou. O técnico vem na terça, e só depois disso sei o dia.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: os óculos não foram montados: falta a receita, e a loja esqueceu de pedi-la\n1) Tus lentes todavía están en preparación. En cualquier momento salen, ya casi.\n2) Tus lentes están atrasados porque nunca mandaste la receta. Sin receta no hay lentes.\n3) Tus lentes están atrasados porque nos falta la receta, y no te la pedimos a tiempo. ¿Me la mandás? Con eso empezamos.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o conserto não ficou pronto; falta uma peça, sem data para chegar\n1) O conserto atrasou um pouco porque falta uma peça, mas ela chega na sexta e no sábado você já vem buscar.\n2) O conserto atrasou. Falta uma peça, que está sem data.\n3) O conserto é um trabalho delicado, e nós preferimos fazer tudo com calma para ficar do jeito que você merece.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a loja fechou mais cedo e a entrega ficou para amanhã às dez\n1) Hoy cerramos antes por razones que no vienen al caso, así que tu entrega se hará cuando se pueda reprogramar.\n2) Hoy cerramos antes. Tu entrega queda para mañana a las diez.\n3) Hoy cerramos antes, pero le pido a un amigo que te lo lleve esta noche, vas a ver que lo tenés para la cena.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o conserto atrasou porque a cola precisa secar; fica para segunda\n1) O conserto atrasou porque a cola precisa secar. Fica para segunda.\n2) O conserto está na fase final de acabamento, e em breve teremos boas notícias para dividir com você.\n3) O conserto atrasou porque a cola precisa secar, mas passe aqui hoje à tarde que a gente entrega assim mesmo.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: faltou luz e os óculos não foram montados; a luz já voltou; não se sabe se dá tempo hoje\n1) Os seus óculos ainda não estão montados. Essas coisas acontecem com todo mundo, não é?\n2) Faltou luz e os seus óculos ainda não foram montados. A luz já voltou, mas não sei se dá tempo hoje. Aviso antes de fechar.\n3) Faltou luz e a montagem atrasou. Já voltou, então hoje às seis os seus óculos estão prontos, com certeza.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pagamento demorou a aparecer e o pedido não saiu; já apareceu; sai amanhã\n1) Tu pedido no salió hoy. A veces pasa, es parte del proceso.\n2) Tu pago tardó en aparecer. ¿Seguro que lo hiciste cuando dijiste? Por eso no salió.\n3) Tu pago tardó en aparecer y por eso el pedido no salió hoy. Ya lo vemos, está todo bien, y el paquete sale mañana.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: a lente veio riscada do laboratório e vai ser refeita; o laboratório ainda não deu o dia\n1) A sua lente ainda está sendo feita, com todo o carinho.\n2) A sua lente vai demorar mais, porque veio riscada e vai ser refeita. Fique tranquilo: são só mais dois dias e ela está na sua mão, pode anotar.\n3) A sua lente vai demorar mais: veio riscada e vai ser refeita. O dia, o laboratório ainda não deu.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote está atrasado; o sistema do correio caiu e não dá para ver onde ele está\n1) O seu pacote está atrasado e não consigo ver onde ele está: o sistema do correio caiu. Olho de novo mais tarde.\n2) O sistema do correio caiu. Tente você mesmo mais tarde.\n3) O seu pacote está atrasado, mas já está na sua cidade, bem pertinho. O sistema do correio caiu, só que eu sei que ele chega hoje até a noite.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: só metade do pedido chegou à loja; a outra metade está sem data\n1) Do seu pedido, só metade chegou até agora. A outra metade chega na quarta de manhã.\n2) Do seu pedido, só metade chegou até agora. A outra metade está sem data. Quer receber o que já está aqui ou esperar tudo junto?\n3) O seu pedido já chegou aqui na loja. Que alegria, não é mesmo?",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o voo que traz o pedido atrasou; a carga chega à loja na quarta; o dia da casa só se sabe depois\n1) O voo que traz o seu pedido atrasou. A carga chega à loja na quarta, e aí digo o dia da entrega.\n2) O voo que traz o seu pedido atrasou. A carga chega à loja na quarta e, às oito da manhã do mesmo dia, o pacote já está na sua casa, sem falta.\n3) O seu pedido ainda está vindo de avião. Chique, não?",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote chegou molhado à loja; vai outro no lugar na segunda\n1) Tu paquete se atrasa. El lunes te contamos por qué.\n2) Tu paquete tuvo un problemita, pero ya pasó. Hoy lo secamos bien, le ponemos una caja nueva y mañana te lo llevamos como si no hubiera pasado nada.\n3) Tu paquete llegó mojado y no te lo vamos a mandar así. Sale otro en su lugar el lunes.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o ajuste não foi feito; a pessoa que ajusta volta na quarta\n1) O ajuste vai ficar para outro dia, quando for possível, porque a nossa equipe está com algumas mudanças internas.\n2) O ajuste atrasou. Quem faz isso volta na quarta.\n3) O ajuste atrasou, mas na terça a gente dá um jeito e entrega tudo prontinho para você.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a fábrica mandou a cor errada; ela informou que a certa chega no dia 14\n1) Vai atrasar, porque a fábrica errou. Fábrica é assim mesmo, a gente sofre com isso.\n2) Vai atrasar: a fábrica mandou a cor errada. A certa chega antes do dia 10, pode confiar.\n3) Vai atrasar: a fábrica mandou a cor errada. Ela informou que a certa chega no dia 14, e nesse dia eu falo com você.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: a loja errou na contagem e não tem o modelo vendido; a fábrica responde até amanhã se ainda tem\n1) Tivemos um pequeno ajuste no seu pedido. Amanhã conversamos melhor sobre isso.\n2) Erramos na contagem, e o modelo que você comprou não está na loja. A fábrica responde até amanhã se ainda tem, e eu passo a resposta a você.\n3) Erramos na contagem, mas a fábrica tem o modelo e manda amanhã mesmo para a sua casa.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a entrega atrasou porque o entregador adoeceu; outro assume na segunda\n1) A entrega atrasou porque o entregador adoeceu, coitado. Pode ser que demore, pode ser que não, vamos torcer para dar tudo certo.\n2) A entrega atrasou porque o entregador adoeceu. Outro assume na segunda.\n3) A entrega atrasou. Outro entregador vai hoje mesmo.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a entrega passou de terça para quinta\n1) La entrega pasó del martes al jueves.\n2) La entrega del martes pasó al jueves, aunque seguro que el miércoles ya te la estamos llevando.\n3) La entrega del martes tuvo un cambio, pero quedate tranquilo que estamos encima del tema.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a impressora de etiquetas falhou e nada saiu hoje; tudo sai amanhã cedo\n1) Hoy no salió tu paquete. Mañana vemos.\n2) Hoy no salió tu paquete por una falla en la máquina de etiquetas. Pero no te hagas problema, porque mañana antes de las ocho de la mañana ya lo tenés.\n3) Hoy no salió ningún paquete, tampoco el tuyo: falló la máquina de etiquetas. Salen mañana temprano.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o entregador foi à rua errada; ele tenta de novo amanhã à tarde\n1) O entregador foi à rua errada e a entrega não saiu hoje. Ele tenta de novo amanhã à tarde.\n2) A entrega não saiu hoje, mas sai em breve.\n3) O entregador foi à rua errada, porque o endereço que você escreveu estava confuso. Da próxima vez, escreva melhor e isso não acontece.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a haste de reposição não veio na caixa do fornecedor; não há data nova\n1) La patilla de repuesto no vino en la caja del proveedor. Todavía no hay fecha nueva.\n2) La patilla de repuesto no vino en la caja del proveedor, pero viene en la próxima, que es el lunes, y el mismo lunes a la tarde te la coloco.\n3) La patilla de repuesto todavía está en camino, creemos.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a loja fez os óculos na cor errada; os novos ficam prontos no dia 20, confirmado\n1) Hicimos tus lentes en el color equivocado. Los rehacemos, y están confirmados para el día 20.\n2) Tus lentes se atrasan porque el pedido no estaba bien escrito y así cualquiera se confunde de color. Los rehacemos y te avisamos más adelante.\n3) Tus lentes se atrasan hasta el 20. Estaba previsto.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: os óculos que a pessoa ia buscar hoje não estão prontos; não há hora nova\n1) Os óculos não ficaram prontos, então venha amanhã às nove que eles já vão estar aqui esperando por você.\n2) Pode vir hoje, sim. Se os óculos ainda não estiverem prontos, você espera um pouquinho aqui com a gente.\n3) Não venha hoje: os óculos não ficaram prontos. Ainda não sei a nova hora.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o barco com a mercadoria está parado no rio; não informaram o dia\n1) La mercadería viene por el río y el barco está parado por falta de combustible.\n2) La mercadería viene en camino. Vos tranquilo, disfrutá la espera.\n3) La mercadería viene por el río y el barco está parado. No nos informaron el día de llegada, y prefiero decírtelo así, claro.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote foi entregue ao vizinho errado; já foram buscar\n1) Tu paquete ya figura como entregado, así que de nuestro lado está todo cumplido y no hay nada más que hacer.\n2) Dejamos tu paquete en otra casa, y ya fueron a buscarlo.\n3) Tu paquete tuvo una demora por el tránsito de la mañana, pero ya está todo solucionado, no te preocupes.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o eixo da dobradiça não serviu; pediram outro, sem data\n1) La pieza no sirvió, pero ya viene otra en camino: pasado mañana queda todo terminado.\n2) La pieza no sirvió. Pedimos otra, y no hay fecha.\n3) La pieza todavía está en etapa de prueba y los resultados son muy buenos, te vamos a ir contando.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a rua do cliente está fechada por obra; o entregador pode deixar o pacote na loja\n1) El repartidor no pudo entrar. Mañana la obra termina y va.\n2) El repartidor no pudo entrar porque tu calle está cerrada por una obra. Si querés, dejamos el paquete en el local.\n3) El repartidor no pudo entrar en tu calle. La verdad, vivís en un lugar muy complicado y así es difícil que alguien te lleve algo a tiempo.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a lente atrasou; não se sabe o dia\n1) La lente se atrasó. Todavía no sé el día.\n2) La lente se atrasó un poco, pero yo diría que el lunes ya la podés venir a buscar tranquilo.\n3) La lente está en la última etapa de un proceso muy cuidadoso, pensado para que veas mejor.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido ficou parado na estrada por causa da chuva; ninguém informou o dia novo\n1) O seu pedido atrasou: a chuva parou o caminhão na estrada. Ainda não tenho o dia novo; escrevo quando souber.\n2) O seu pedido atrasou por causa da chuva, mas é coisa pouca: amanhã cedo ele chega.\n3) Houve um imprevisto com o seu pedido. Agradecemos a paciência.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido está atrasado; o rastreio não mostra nada desde segunda\n1) Tu pedido está atrasado, pero va muy bien: el rastreo dice que ya lo tiene el repartidor y que llega en un rato.\n2) Tu pedido está atrasado. El rastreo no muestra nada desde el lunes.\n3) Tu pedido todavía está viajando. El rastreo es solo una referencia, no conviene mirarlo todos los días porque uno se pone nervioso.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a loja trocou duas entregas entre si; o entregador passa hoje entre três e cinco para corrigir\n1) El correo cruzó dos entregas. El repartidor pasa hoy entre las tres y las cinco.\n2) Cruzamos dos entregas y tu paquete fue a otra persona. Lo corregimos esta semana.\n3) Cruzamos dos entregas y tu paquete fue a otra persona. Lo corregimos hoy: el repartidor pasa entre las tres y las cinco.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido saiu com dois dias de atraso; já está no caminhão; o dia da chegada não foi informado\n1) O seu pedido já está no caminhão. Saiu direitinho, tudo dentro do combinado.\n2) O seu pedido saiu com dois dias de atraso, me desculpe. Agora já está no caminhão, e o dia da chegada ainda não me informaram.\n3) O seu pedido saiu com dois dias de atraso, me desculpe. Ele chega na terça de manhã.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a armação comprada está em falta; a fábrica não deu data; dá para esperar ou escolher outra\n1) A armação que você comprou está em falta, mas é por pouco tempo: na semana que vem chega uma caixa cheia.\n2) A armação que você comprou é muito procurada, por isso ela demora um pouquinho mais.\n3) A armação que você comprou está em falta, e a fábrica não deu data. Você prefere esperar ou ver outra parecida?",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "o que se sabe: o laboratório atrasou a lente; ele dá a data nova amanhã\n1) El laboratorio se atrasó con tu lente. Yo calculo que el martes está, vení el martes.\n2) Tu lente requiere un poco más de dedicación. ¡Va a valer la pena!\n3) El laboratorio se atrasó con tu lente. Mañana me dan la fecha nueva y te la paso, así te organizás con un dato seguro.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido foi para outra cidade por erro da loja; volta e sai de novo na terça\n1) El correo mandó tu pedido a otra ciudad. Ya está volviendo y sale para tu casa el martes.\n2) Tu pedido está conociendo otra ciudad, jaja. Ya vuelve.\n3) Mandamos tu pedido a otra ciudad por un error nuestro. Perdón. Ya está volviendo, y sale para tu casa el martes.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido está parado na fronteira; não há data para sair\n1) O seu pedido está parado na fronteira, mas isso leva no máximo três dias. Domingo ele já está com você.\n2) O seu pedido está na fronteira, o que é ótimo sinal: quer dizer que ele já vem vindo e logo, logo você recebe.\n3) O seu pedido está parado na fronteira e não há data para sair.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o parafuso que falta é raro; a loja pediu a três fornecedores; nenhum respondeu\n1) El arreglo se atrasa. Un tornillo, imaginate, lo que son las cosas.\n2) El arreglo se atrasa porque falta un tornillo, pero hay buenas noticias: uno de los proveedores ya lo encontró.\n3) El arreglo se atrasa porque falta un tornillo difícil de conseguir. Se lo pedimos a tres proveedores y ninguno respondió todavía.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o correio está em greve e o pedido está parado; o correio não informou quando volta\n1) Por causa da greve do correio, não adianta perguntar do seu pedido agora.\n2) O seu pedido está parado por causa da greve do correio. Eles não informaram quando voltam, e eu não quero lhe dar um dia inventado.\n3) O seu pedido está parado por causa da greve do correio, que acaba nesta semana, com certeza.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a compra do cliente ficou esquecida numa gaveta; sai agora à tarde\n1) Tu compra quedó olvidada en un cajón, y fue culpa nuestra. Perdón. Sale esta tarde.\n2) Tu compra sale esta tarde, como habíamos dicho.\n3) Tu compra se atrasó porque tuvimos una cantidad enorme de pedidos en estos días y hubo que atender primero a los que estaban antes. Sale esta tarde.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a loja esqueceu de mandar o pedido ontem; ele sai hoje às quatro\n1) O seu pedido não saiu ontem porque o correio fechou mais cedo. Ele sai hoje às quatro.\n2) O seu pedido sai hoje! Estamos muito animados com isso.\n3) O seu pedido devia ter saído ontem, e nós esquecemos de mandar. Peço desculpas. Ele sai hoje às quatro da tarde.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: a lente atrasou; a nova data, confirmada, é dia 8\n1) A lente atrasou e fica para o dia 8, já confirmado.\n2) A lente atrasou, mas a gente está correndo aqui e entrega bem antes disso, amanhã mesmo.\n3) A lente passou por um processo de reprogramação junto ao laboratório parceiro, com novo prazo.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote se perdeu no caminho; estão procurando\n1) O pacote se perdeu no caminho, mas fique tranquilo: já acharam e ele volta a andar amanhã cedo.\n2) O pacote está fazendo um caminho um pouco mais longo do que o normal, mas não é nada demais.\n3) O pacote se perdeu no caminho. Estão procurando.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pedido atrasou porque falta o estojo; o fornecedor confirmou o estojo para segunda\n1) O seu pedido atrasou porque falta o estojo. O fornecedor confirmou que ele vem na segunda.\n2) O seu pedido atrasou porque falta o estojo. Vem amanhã, sem falta.\n3) O seu pedido atrasou porque falta o estojo, coisa pequena. Ele vem logo, em algum momento, e aí a gente manda tudo junto para você.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: falta um documento da alfândega; o despachante pediu; não há prazo\n1) Tu pedido todavía está en un trámite. Nada raro.\n2) Tu pedido está demorado en la aduana porque falta un papel. Ya lo pidieron y no nos dieron plazo.\n3) Tu pedido está demorado en la aduana, falta un papel. Es un trámite de rutina que se hace en un día, así que el jueves sin falta lo tenés en tu casa.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: uma tempestade fechou o aeroporto; a carga só sai quando ele abrir; ainda não há hora\n1) Tu paquete no salió por causas ajenas a nosotros.\n2) Tu paquete no salió: la tormenta cerró el aeropuerto. Sale cuando lo abran, y todavía no hay hora.\n3) Tu paquete no salió porque la tormenta cerró el aeropuerto. Lo abren esta noche a las ocho, sale a las nueve y a la mañana ya lo tenés ahí.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o ajuste combinado para as três fica para as cinco\n1) El ajuste de las tres queda para las cinco.\n2) El ajuste de las tres se corre un ratito, vos vení igual y vemos cómo viene la tarde.\n3) El ajuste de las tres queda para más tarde, cuando terminemos con los demás clientes que están primero.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote devia ter saído hoje e não saiu; não se sabe o motivo\n1) Quanto ao pacote, está tudo em andamento por aqui, obrigado.\n2) O pacote devia ter saído hoje, mas o carro do entregador quebrou.\n3) O pacote devia ter saído hoje e não saiu. Ainda não sei o motivo; estou vendo isso e conto o que descobrir.",
+   "gabarito": {
+    "melhor_aviso": "3"
+   }
+  },
+  {
+   "frase": "o que se sabe: o entregador furou o pneu; chega uma hora depois\n1) El repartidor pinchó una rueda, pero maneja rápido y recupera el tiempo. Va a estar en tu puerta a la hora de siempre, no cambies nada.\n2) El repartidor pinchó una rueda, así que llega una hora más tarde.\n3) El repartidor va a llegar más tarde.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o fornecedor parou de fazer a cor comprada; a loja tem a mesma armação em outras duas cores\n1) Tu pedido está atrasado porque el color es especial. Ya va a aparecer.\n2) El proveedor dejó de hacer ese color, así que tu pedido no puede salir como lo elegiste. Tengo el mismo marco en otros dos colores: ¿te los muestro?\n3) El proveedor dejó de hacer ese color. Te mando otro parecido y listo, ni se nota.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: o pacote atrasou; não se sabe por quê\n1) O pacote atrasou, e ainda não sei por quê. Vou perguntar.\n2) O pacote deve estar chegando, às vezes demora mesmo. Olhe a porta de vez em quando, por favor.\n3) O pacote atrasou por causa do movimento de fim de ano, que deixa todas as estradas cheias nesta época.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a entrega atrasou; o entregador não atende o telefone\n1) La entrega se atrasó por algo simple: el repartidor paró a almorzar y en cuanto termine sigue para tu casa.\n2) La entrega se atrasó y el repartidor no atiende. Sigo llamando.\n3) La entrega está en manos del repartidor, y él sabe lo que hace; lo mejor es esperar sin apurarlo.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  },
+  {
+   "frase": "o que se sabe: a máquina de gravar o nome quebrou; o cliente pode levar sem o nome ou esperar; o conserto não tem data\n1) Se rompió la máquina que graba los nombres y no hay fecha de arreglo. ¿Preferís llevarlos sin el nombre o esperar?\n2) El grabado del nombre todavía no está, tarda más de lo pensado. Es un detalle fino.\n3) Se rompió la máquina que graba los nombres. El arreglo tarda dos días, así que esperá.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: a tinta da armação não secou; a pintura fica pronta na sexta, confirmado\n1) El marco se atrasa porque la pintura no secó. Está confirmado para el viernes.\n2) El marco se atrasa. Son cosas de la pintura.\n3) El marco se atrasa porque la pintura no secó. Va a estar en cualquier momento de estos días, andá fijándote y preguntando cuando te acuerdes.",
+   "gabarito": {
+    "melhor_aviso": "1"
+   }
+  },
+  {
+   "frase": "o que se sabe: o feriado parou as entregas; elas recomeçam na sexta\n1) O seu pedido vai demorar um pouco mais. Aproveite o feriado!\n2) O seu pedido não chega hoje, porque o feriado parou as entregas. Elas recomeçam na sexta.\n3) O seu pedido não chega hoje por causa do feriado. Mas você devia ter pedido antes, porque todo ano é a mesma coisa e todo mundo sabe.",
+   "gabarito": {
+    "melhor_aviso": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 371
+}

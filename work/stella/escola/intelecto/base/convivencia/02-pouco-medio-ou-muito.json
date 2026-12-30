@@ -1,0 +1,436 @@
+{
+ "_materia": "Sentimentos e convivência\n24\ncaderno: Conversa\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A régua (palavra que diminui = pouco; nome do sentimento sozinho = médio; palavra que aumenta, palavra forte ou corpo tomado = muito) é uma regra da casa para ler mensagens. Fora da prova: \"bastante\" e \"bem\", que cada um mede de um jeito.",
+ "aula": "pouco, médio ou muito",
+ "livro": "POUCO, MÉDIO OU MUITO\nDuas pessoas podem sentir a mesma coisa com forças diferentes. A força está nas palavras. Aqui há três medidas.\n- POUCO: há uma palavra que DIMINUI o sentimento. \"Um pouco\", \"meio\", \"levemente\", \"uma pontinha\", \"quase não\", \"nada demais\", ou o diminutivo (\"medinho\"). Em espanhol: \"un poco\", \"algo\", \"medio\", \"apenas\", \"leve\", \"nada grave\". Exemplo: \"Fiquei meio cansada da conversa.\"\n- MÉDIO: o sentimento (\"triste\", \"tenho medo\", \"me enojé\") vem SOZINHO, sem nada que diminua nem aumente. Exemplo: \"Estou irritado com o trânsito.\"\n- MUITO: há uma palavra que AUMENTA (\"muito\", \"demais\", \"tanto\", \"nunca senti\", \"morrendo de\", \"explodindo de\", o final \"-íssimo\"), ou a palavra já é FORTE sozinha (furioso, apavorado, arrasado, radiante; em espanhol, furioso, aterrado, destrozado), ou o sentimento TOMA O CORPO OU O DIA (tremer, gritar, chorar por horas, perder a fome).\nO QUE OLHAR, NESTA ORDEM\n1. Ache a palavra do sentimento.\n2. Olhe o que está COLADO nela. Diminui? POUCO. Aumenta? MUITO.\n3. Nada colado? Veja se a própria palavra é forte, ou se o corpo foi tomado. Se sim, MUITO.\n4. Nada disso? MÉDIO.\nCOMO NÃO ERRAR\n- \"NÃO… MUITO\" é POUCO. \"Não estou muito ansiosa\" quer dizer que está só um pouco. Em espanhol é igual: \"no estoy muy triste\".\n- \"NÃO PODERIA ESTAR MAIS…\" é MUITO: chegou ao máximo.\n- \"MEDIO\" em espanhol, antes do sentimento, quer dizer \"meio\": é POUCO. Não confunda com a resposta \"médio\".\n- O \"muito\" que fala de OUTRA coisa não conta. \"O sol estava muito forte e fiquei irritada\": forte é o sol. O sentimento veio sozinho: médio. O mesmo vale para \"enorme\", \"demais\" e \"pouco\" quando falam da casa, da comida ou da viagem.\n- Se a pessoa se corrige ou o sentimento cresce, vale o que ela sente no FIM da frase.\nCASOS RESOLVIDOS\n\"Estou com um medinho dessa ponte.\" Diminutivo colado no medo. Pouco.\n\"A fila estava grande demais e perdi a paciência, fiquei irritada.\" \"Demais\" é da fila; \"irritada\" vem sozinha. Médio.\n\"Ando medio preocupada.\" \"Medio\" colado no sentimento diminui. Pouco.\n\"Ela ficou radiante com as flores.\" Nada colado, mas a palavra já é forte. Muito.",
+ "pedido": "Com que força a pessoa sente isso, pelas palavras da frase?\nEm \"palavra_que_mede\": escreva em poucas palavras o que decide a resposta.\nEm \"forca\": escreva UMA destas opções, igual está aqui: pouco · médio · muito.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "palavra_que_mede",
+   "forca",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "palavra_que_mede": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "forca": {
+    "type": "string",
+    "enum": [
+     "pouco",
+     "médio",
+     "muito"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Mi papá está preocupado por el techo de la casa.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Ela ficou levemente irritada com o barulho da obra.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Fiquei felicíssima com o convite.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "El viaje duró muy poco, pero volvimos felices.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Extraño a mis compañeros de la escuela.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Siento una leve preocupación por el ruidito del auto.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Lo extraño un poquitín cuando paso por la cancha.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Ela ficou com vergonha de falar ao microfone.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Tenho um tantinho de medo de barata.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Estoy tristísimo, se me fue el hambre por completo.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Estou com saudade da comida da minha mãe.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Me muero de vergüenza, no vuelvo más a esa peluquería.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "La película era larguísima y salí aburrido.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Ele ficou um pouquinho sem graça com o elogio.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Me quedó una tristeza chiquita al cerrar el libro.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Fiquei meio chateada com o atraso, mas nada demais.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Senti uma pontinha de inveja do sapato dela, e logo passou.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Fiquei contente com o resultado.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Había muchísima gente en la plaza y me dio miedo perderme.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Estou furioso com essa bagunça!",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Estoy contento con mi trabajo nuevo.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Ele está com raiva do irmão por causa do controle remoto.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Estoy medio triste hoy, pero ya se me pasa.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "El cambio de planes me fastidió un pelín, y listo.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Estou apavorada, não consigo nem abrir a porta.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Eu não poderia estar mais contente com a casa nova.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "El nene quedó aterrado con los truenos y no soltó a su mamá en toda la noche.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Tenho medo de cachorro grande.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Quase morri de vergonha quando o microfone ligou sozinho.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Ando nervoso esta semana por causa da mudança.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Ele está arrasado: não come nem conversa desde domingo.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Dá só um friozinho na barriga antes de entrar no palco, coisa à toa.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Me dio un poquito de vergüenza pedir otro plato.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Nunca senti tanto medo na minha vida.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "No estoy muy enojado con vos, quedate tranquilo.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Estamos contentísimos con el cachorro nuevo.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "¡Salté, grité y lloré de alegría cuando dijeron mi nombre!",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Temblaba de pies a cabeza cuando vi la víbora.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Estoy triste porque se fue mi prima.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "A notícia me deixou ligeiramente preocupado, mas sigo com o meu dia.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Estoy nerviosa porque mañana empiezo las clases.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Nos alegró recibir tu carta.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Estoy un poco nerviosa por el examen, pero dormí bien.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Pensei que era só um pouco de ciúme, mas não: estou me roendo por dentro.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Al principio me molestó un poco; ahora estoy indignadísima.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "O bolo era enorme e as crianças ficaram felizes.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Jamás estuve tan enojado con alguien.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Choveu muito e fiquei chateado, porque a feira fechou.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Estou só um pouco ansioso com a entrevista.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Me enojé con el vecino por la basura.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "No me dio mucho miedo la película; hasta comí palomitas.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Apenas me enojé: a los dos minutos ya estábamos charlando.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Quedé algo molesto con la respuesta, nada grave.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Não caibo em mim de alegria, vou ser tia!",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Me deu uma raivinha boba quando o ônibus passou direto.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Estou morrendo de saudade da minha filha!",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Me dio vergüenza llegar tarde a la boda.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Estou triste porque o passeio foi cancelado.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Não fiquei muito triste com a derrota, já até esqueci.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "¡Estoy que exploto de bronca!",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Te extraño demasiado, no hay hora en que no piense en vos.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Comi demais na festa e voltei para casa alegre.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  },
+  {
+   "frase": "Chorei a noite inteira por causa daquela carta.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Quase não me incomodei com a mudança de horário.",
+   "gabarito": {
+    "forca": "pouco"
+   }
+  },
+  {
+   "frase": "Mi hermana está furiosa: dio un portazo y no quiere ver a nadie.",
+   "gabarito": {
+    "forca": "muito"
+   }
+  },
+  {
+   "frase": "Estou preocupada com a prova de sexta.",
+   "gabarito": {
+    "forca": "médio"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 321
+}

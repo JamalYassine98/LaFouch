@@ -1,0 +1,456 @@
+{
+ "_sobre": "Regra de atendimento da casa: como ler o que a última fala faz na conversa. Continua as aulas 1 e 2 de contexto (as falas sobre a própria conversa não abrem assunto novo). Escrita pelo professor em 24/12, sem página lida; as conversas são inventadas.",
+ "aula": "a fala curta na conversa",
+ "livro": "A FALA CURTA NA CONVERSA\nUma fala curta só se entende olhando o que veio antes dela. A pergunta é: o que a ÚLTIMA fala FAZ na conversa? São cinco respostas.\n- RESPONDEU: deu a informação que o robô acabou de perguntar, mesmo com uma palavra só. Robô: \"Qual cor?\" Cliente: \"verde\".\n- PEDIU DE OUTRO JEITO: quer a MESMA resposta mais curta, mais clara, repetida ou com exemplo. \"Resume\", \"mais simples\", \"repete\", \"perdi o fio\", \"não ficou claro\", \"dá outro exemplo\". Em espanhol: \"más claro\", \"no entendí\".\n- CORRIGIU: diz que algo dito ou entendido antes estava ERRADO. O erro pode ser do robô ou da própria pessoa. \"Não era isso\", \"é o contrário\", \"deixa eu dizer de novo\", \"me equivoqué\". Às vezes só repete a palavra certa. Robô: \"Anotei quinta.\" Cliente: \"quarta\".\n- MUDOU DE ASSUNTO: pergunta ou pede OUTRA coisa, que se entende sozinha, sem a conversa de antes. Falavam de lente e ele diz: \"vocês furam orelha?\".\n- ENCERROU: agradece e fecha, despede-se, ou diz que já basta. \"Era só isso, obrigado.\"\nCOMO NÃO ERRAR\n1. Falar DA conversa não é assunto novo. \"Resume\" não traz tema nenhum: resume o quê? O que o robô disse. É pedir de outro jeito.\n2. Pedir de outro jeito ou corrigir? Se a resposta estava certa e a pessoa só não acompanhou, ela pede de outro jeito. Se a resposta partiu de um engano, ela corrige.\n3. \"Não\" nem sempre corrige. Se o robô perguntou \"É para hoje?\" e a pessoa diz \"não, amanhã\", ela respondeu.\n4. O robô perguntou, mas a pessoa volta atrás e aponta um engano: corrigiu.\n5. \"Obrigado\" sozinho fecha. Com outra coisa junto, vale a outra coisa: \"obrigado, e chaveiro, tem?\" mudou de assunto; \"obrigado, mas repete\" pediu de outro jeito.\n6. Se o robô pergunta \"mais alguma coisa?\" ou oferece mais, e a pessoa diz que não precisa, ela encerrou.\nA ORDEM DE PENSAR\nLeia a última fala do robô. A pessoa aponta um engano? Corrigiu. Quer a mesma explicação de novo ou melhor? Pediu de outro jeito. Fecha a conversa? Encerrou. Dá o que o robô perguntou? Respondeu. Só se nada disso serve, e a fala traz um tema próprio, mudou de assunto.",
+ "pedido": "Leia a conversa. O que a ÚLTIMA fala da pessoa faz?\nEm \"fala_curta\": escreva UMA destas opções, igual está aqui: respondeu · pediu de outro jeito · corrigiu · mudou de assunto · encerrou.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "fala_curta",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "fala_curta": {
+    "type": "string",
+    "enum": [
+     "respondeu",
+     "pediu de outro jeito",
+     "corrigiu",
+     "mudou de assunto",
+     "encerrou"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "CONVERSA:\ndono: Argus, mostrame lo que falta\nrobô: Quedan dos pantallas, señor. ¿Sigo con la primera?\ndono: suficiente por hoy, buenas noches",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: titânio enferruja?\nrobô: Não, ele resiste bem ao suor e à umidade.\ncliente: ótimo, vou dormir que amanhã acordo cedo. tchau",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quiero unos aros de perla\nrobô: ¿Pequeños o grandes?\ncliente: ¿puedo entrar a la tienda con mi perro?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, ¿qué publicamos mañana?\nrobô: Una foto de la vitrina nueva, señor.\ndono: recordame llamar al contador a las cinco",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿el sol daña la vista?\nrobô: La luz ultravioleta puede hacer daño, por eso conviene usar lentes con protección.\ncliente: gracias, qué bueno saberlo. ¿y relojes de pared venden?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero dar um colar para minha mãe\nrobô: Que bonito. Ela usa mais dourado ou prateado?\ncliente: os dois",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: ¡Hola! ¿Qué necesita hoy?\ncliente: ¿qué es el astigmatismo?\nrobô: Es una curvatura desigual del ojo que hace ver borroso o deformado.\ncliente: más cortito, porfa",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre acetato e metal?\nrobô: O acetato é um plástico mais encorpado; o metal permite aros mais finos.\ncliente: não peguei a diferença",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿puedo mojar esta pulsera?\nrobô: Un poco sí, pero séquela después.\ncliente: listo, con eso me alcanza",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: mi turno es el jueves\nrobô: Perfecto, queda anotado el jueves.\ncliente: perdón, me confundí, es el martes",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quería dos estuches\nrobô: Muy bien, anoté doce estuches.\ncliente: jaja doce no, dos",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: qual a diferença entre lente fina e lente comum?\nrobô: A fina usa um material que dobra mais a luz, por isso ocupa menos espaço.\ncliente: vocês têm brinco de argola?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿esta lente sirve para la computadora?\nrobô: Sí, sirve para esa distancia.\ncliente: ya está, gracias por todo",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: ¿La receta es de este año?\ncliente: no, de hace dos",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: então o pano de microfibra não risca?\nrobô: Não risca, se estiver limpo.\ncliente: valeu pela paciência, até mais!",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, ¿qué encontraste en la página?\nrobô: Un botón corrido hacia la izquierda y un título más grande que los otros, señor.\ndono: me distraje, volvé a decirlo",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿el dorado combina con el plateado?\nrobô: Sí, se pueden mezclar sin problema.\ncliente: dale, no te molesto más, que descanses",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: perdí el estuche\nrobô: Qué pena. ¿De qué tamaño son sus lentes?\ncliente: grandes, me tapan media cara",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, confere uma tela para mim\nrobô: Qual delas, senhor?\ndono: a do estoque",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o pedido está no nome de Marli\nrobô: Achei um pedido no nome de Marlene.\ncliente: obrigada, mas não é esse, é Marli, com i no fim",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como limpo a lente?\nrobô: Lave com água e detergente neutro, enxágue e seque com um pano macio.\ncliente: fala outra vez?",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quiero probarme unos lentes\nrobô: Con gusto. ¿Para leer o para ver de lejos?\ncliente: para leer nomás",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu grau é dois\nrobô: Anotado: dois graus.\ncliente: ops, falei errado, é um e meio",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Luna, mandale el mensaje a Rosa\nrobô: Listo, le escribo a Rosana, señor.\ndono: Rosana no, Rosa",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: Boa tarde! O que o traz aqui?\ncliente: queria consertar a haste\nrobô: Entendi, quer comprar uma haste nova.\ncliente: nada disso, é arrumar a que eu tenho",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿cómo guardo la cadena de plata?\nrobô: En una bolsita cerrada, seca, lejos de la humedad y separada de otras piezas.\ncliente: me mareé, ¿lo ponés más fácil?",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: Em que nome está o pedido?\ncliente: Valdirene",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: Oi! Como posso ajudar?\ncliente: como guardo o colar sem embolar?\nrobô: Feche o fecho e pendure, ou guarde sozinho num saquinho.\ncliente: você me ajudou demais, fica com Deus",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que é distância pupilar?\nrobô: É a medida entre o centro de uma pupila e o centro da outra.\ncliente: tipo o quê? me mostra com um caso",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero um relógio de pulso\nrobô: Digital ou de ponteiro?\ncliente: tem vaga de emprego aí?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: los lentes son para mí\nrobô: Bien. ¿Y a la niña qué color le gusta?\ncliente: acá no hay ninguna niña",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿esta cadena es de acero?\nrobô: Sí, de acero inoxidable.\ncliente: ¿hacen lentes para niños?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o estojo é duro?\nrobô: É, sim, e forrado por dentro.\ncliente: choveu aí também?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como se limpa a prata?\nrobô: Com um pano macio e seco, sem esfregar com força.\ncliente: legal, obrigado! e exame de vista, vocês fazem?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿el estuche viene con paño?\nrobô: Sí, viene con un paño adentro.\ncliente: mil gracias, chau chau",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: busco un regalo para mi jefa\nrobô: ¿Más clásico o más moderno?\ncliente: clásico",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: Olá! Em que posso ajudar?\ncliente: meu relógio parou\nrobô: Faz quanto tempo que a pilha foi trocada?\ncliente: uns três anos",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿cómo cuido el reloj?\nrobô: Evite los golpes, no lo deje al sol, séquelo si se moja y revise la pila cuando empiece a atrasar.\ncliente: demasiada letra, andá al grano",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿para qué sirve la plaqueta?\nrobô: Es la pieza que apoya el armazón en la nariz y reparte el peso.\ncliente: ¿eh? me quedé en blanco",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: se rompió la patilla derecha\nrobô: Entonces revisamos la izquierda. ¿Cómo se rompió?\ncliente: te dije la derecha",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quero uma armação prata\nrobô: Separei as pretas para você ver.\ncliente: prata, não preta",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, como foi a semana?\nrobô: Na segunda o movimento foi fraco, na terça melhorou, na quarta caiu de novo e na sexta passou da média, senhor.\ndono: encurta isso aí",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: dá para lavar o estojo?\nrobô: Dá, com pano úmido e sabão neutro.\ncliente: perfeito, não preciso de mais nada",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: se me salió un tornillo\nrobô: ¿De qué lado?\ncliente: izquierdo",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, quanto vendemos ontem?\nrobô: Já levantei o total, senhor.\ndono: Semp, escreve uma frase para o Dia das Mães",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "CONVERSA:\ncliente: dá para ajustar a haste?\nrobô: Dá, sim. Ela está larga ou apertada?\ncliente: larga, obrigada por perguntar",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Semp, preparame un texto para la vitrina\nrobô: ¿Con qué tono, señor?\ndono: alegre, pero sin gritar",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um óculos para dirigir à noite\nrobô: Com grau ou sem grau?\ncliente: com",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: busco lentes para nadar\nrobô: Aquí tiene unos lentes para navegar.\ncliente: nadar dije, de pileta",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que é lente antirreflexo?\nrobô: É a lente com uma camada fina que reduz os reflexos na superfície.\ncliente: agora em português de gente kkk",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿qué son los lentes progresivos?\nrobô: Son lentes con varias graduaciones en el mismo cristal, sin línea visible.\ncliente: decímelo como a un nene de cinco años",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: quiero cambiar la pulsera\nrobô: ¿Qué pasó con ella?\ncliente: me queda chica",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿de qué material es este armazón?\nrobô: De titanio, un metal liviano.\ncliente: necesito la factura de una pulsera que compré el año pasado",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: a armação volta a ficar reta?\nrobô: Volta, com o ajuste. Mais alguma coisa?\ncliente: não, por hoje é só",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: vi uma armação na vitrine\nrobô: Lembra como ela era?\ncliente: redondinha, transparente, com a ponte dourada",
+   "gabarito": {
+    "fala_curta": "respondeu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: eu uso óculos só para ler\nrobô: Então você enxerga mal de longe.\ncliente: você entendeu torto, de longe eu enxergo bem",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\nrobô: Buenas tardes, ¿en qué le ayudo?\ncliente: se me rayó un lente\nrobô: ¿Está rayado en el centro o en el borde?\ncliente: ¿tienen anillos de compromiso?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: queria um anel\nrobô: Para qual dedo?\ncliente: me ajuda a entender minha receita de óculos?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: me molesta la nariz con estos lentes\nrobô: Para un resfrío conviene descansar y tomar líquido.\ncliente: me expliqué mal, lo que molesta es el puente",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: como se mede o anel?\nrobô: Passe um fio em volta do dedo, marque onde ele fecha e meça o fio com uma régua.\ncliente: obrigado, mas me perdi no meio, começa do zero?",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, ¿terminaste de revisar el sitio?\nrobô: Falta una página, señor.\ndono: ¿va a hacer calor el domingo?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Titan, me passa o total da semana\nrobô: Está na sua tela, senhor. Quer o detalhe de cada dia?\ndono: pode parar aí, já tenho o que preciso",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ndono: Argus, tira o aviso da tela de vendas\nrobô: Certo, vou tirar a tela de vendas.\ndono: a tela fica, é só o aviso",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: o que está escrito na haste?\nrobô: O primeiro número é a largura da lente, o segundo é a ponte e o terceiro é o comprimento da haste.\ncliente: complicou, troca em miúdos",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: levo o redondo ou o quadrado?\nrobô: O redondo suaviza o rosto; o quadrado marca mais.\ncliente: já me decidi, nem precisa explicar mais. abraço",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: meu óculos entortou\nrobô: Pode trazer, a gente olha. Foi uma queda?\ncliente: vocês compram ouro usado?",
+   "gabarito": {
+    "fala_curta": "mudou de assunto"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿por qué se empañan los lentes?\nrobô: Porque el aire caliente y húmedo toca el cristal frío.\ncliente: buenísimo, me quedó clarísimo, un saludo",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: é um presente para minha sogra\nrobô: Que carinho com a sua mãe. De que cor ela gosta?\ncliente: sogra, eu disse sogra",
+   "gabarito": {
+    "fala_curta": "corrigiu"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿la patilla se puede apretar?\nrobô: Sí, se ajusta el tornillo. ¿Necesita algo más?\ncliente: nada más, muy amable",
+   "gabarito": {
+    "fala_curta": "encerrou"
+   }
+  },
+  {
+   "frase": "CONVERSA:\ncliente: ¿qué quiere decir lente polarizado?\nrobô: Que tiene un filtro que corta el reflejo de las superficies planas.\ncliente: ¿y eso cómo se ve en la vida real? poneme un caso",
+   "gabarito": {
+    "fala_curta": "pediu de outro jeito"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 4
+}

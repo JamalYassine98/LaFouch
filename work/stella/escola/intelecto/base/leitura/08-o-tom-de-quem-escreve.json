@@ -1,0 +1,431 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. O tom é a emoção que as palavras mostram; os cinco nomes são os que esta escola escolheu. Fora da prova: frases em que caberiam dois tons (medo com raiva, agradecimento com piada).",
+ "aula": "o tom de quem escreve",
+ "livro": "O TOM DE QUEM ESCREVE\nO tom é o que a pessoa SENTE enquanto escreve. Numa mensagem não há voz nem rosto: o tom está nas palavras.\nOS CINCO TONS\n- BRINCANDO: quer fazer rir. Conta uma coisa impossível ou exagerada, ou usa \"kkk\", \"rsrs\", \"jaja\". \"Minha preguiça acordou antes de mim, kkk.\"\n- IRRITADO: está com raiva de algo que fizeram com ela. Reclama, cobra, diz \"chega\", \"de novo\", \"absurdo\", \"harta\". \"De novo sem água! Que falta de respeito!\"\n- PREOCUPADO: tem medo de que algo ruim aconteça, ou já tenha acontecido. Diz \"será que\", \"e se\", \"ojalá\", \"tenho medo\". \"A tosse dele não passa, isso me assusta.\"\n- AGRADECIDO: recebeu um bem e reconhece. Diz obrigado e POR QUÊ, ou conta como a ajuda foi boa. \"O senhor me ajudou tanto com a mala, que gentileza!\"\n- NEUTRO: só informa, pede ou pergunta. Não mostra emoção nenhuma. \"O curso começa dia 8.\"\nO QUE OLHAR, NESTA ORDEM\n1. O que ACONTECEU na mensagem: um mal feito a ela, um perigo, um favor recebido, uma piada, ou só uma informação?\n2. As palavras de emoção combinam com isso? Se elogio e fato não combinam, vale o FATO.\n3. Se não há emoção nenhuma, é NEUTRO. Não invente sentimento.\nCOMO NÃO ERRAR\n- ELOGIO QUE É QUEIXA (ironia). \"Que lindo serviço: quebraram a minha porta!\" A palavra é bonita, o fato é ruim. Irritado. O mesmo com \"obrigado\", \"parabéns\" e \"gracias\" seguidos de um estrago.\n- \"OBRIGADO\" NO FIM DE UM PEDIDO é só educação. \"Me passa o número? Obrigado.\" Ainda não recebeu nada: neutro. Agradecido é quem fala do bem que recebeu.\n- \"POR FAVOR\" também é educação, não emoção.\n- IRRITADO OU PREOCUPADO? O irritado olha para a culpa de alguém: \"vocês fizeram\". O preocupado olha para o perigo: \"e se acontecer\".\n- EXAGERO: \"já falei um milhão de vezes\" com cobrança é raiva; exagero sem cobrança, para rir de si mesmo, é brincadeira.\n- Ponto de exclamação sozinho não decide: serve para raiva, alegria e agradecimento.\nCASOS RESOLVIDOS\n\"Felicitaciones, perdieron mi valija por segunda vez.\" Felicita, mas o fato é ruim e alguém tem culpa. Irritado.\n\"Mi heladera me extraña: cada noche me llama.\" Coisa impossível, sem queixa. Brincando.\n\"As crianças já deviam ter voltado da trilha, e está escurecendo.\" Há perigo, e ninguém é acusado. Preocupado.\n\"Me confirma o tamanho da caixa? Obrigada.\" Pedido com educação. Neutro.",
+ "pedido": "Que tom tem esta mensagem?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tom\": escreva UMA destas opções, igual está aqui: brincando · irritado · preocupado · agradecido · neutro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tom",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tom": {
+    "type": "string",
+    "enum": [
+     "brincando",
+     "irritado",
+     "preocupado",
+     "agradecido",
+     "neutro"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "O pacote está na portaria, com o nome do Sérgio.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Se eu comer mais uma coxinha, vocês vão ter que me levar rolando para casa, kkk.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Que bom ter vizinhos assim. Vocês me salvaram ontem.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Mil gracias por quedarse después de hora; no cualquiera hace eso.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Canto tan lindo que los vecinos me pagan para que pare, jajaja.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "A piscina fecha às segundas para limpeza.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Avisa o meu sofá que eu volto logo, ele sente saudade de mim.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Dejé los papeles firmados sobre el escritorio.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "É a quarta vez que eu explico a mesma coisa. Vocês leem o que eu escrevo?",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "¿Y si el examen sale mal? No puedo pensar en otra cosa.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Chega. Não quero mais desculpa, quero o portão funcionando.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "No me digas que me calme. Me mintieron en la cara.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Me tienen harta con tantos mensajes a cualquier hora.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Você está pálido. Comeu alguma coisa hoje? Quer que eu chame alguém?",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Mi hija viaja sola por primera vez y no dejo de mirar el reloj.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Obrigada por nada: fiquei uma hora na chuva e ninguém apareceu.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Preciso de uma cópia da chave do portão, por favor.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Corrí tan rápido que mi sombra llegó cinco minutos después.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Hoy el despertador y yo peleamos. Ganó la almohada, jaja.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Ele saiu às seis e até agora não deu notícia. Será que aconteceu alguma coisa?",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Fiquei emocionada com o bolo. Ninguém nunca tinha feito isso por mim.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Encontraron mi billetera y me la trajeron hasta casa. ¡Qué gente buena!",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Cambié de número: desde hoy, escríbanme a este.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Si me buscan, estoy en una reunión importantísima con la heladera.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Me asusta que el abuelo suba a esa escalera tan vieja.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Les mando un abrazo enorme por la ayuda con la mudanza.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "El martes no hay clase de pintura.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Basta de dar vueltas: díganme la verdad de una vez.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Parabéns, conseguiram molhar a casa inteira para trocar uma torneira!",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Esse barulho no motor não é normal. E se o carro parar no meio da estrada?",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Mi gato pidió aumento de sueldo: ahora cobra en atún, jajaja.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Nem sei como retribuir: vocês cuidaram da minha avó como se fosse da família.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Escalei a montanha mais alta da casa: a pilha de roupa para passar, hahaha.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Não durmo direito pensando se o dinheiro vai dar até o fim do mês.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Si no fuera por usted, todavía estaría perdido en esa ruta.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Vou chegar por volta das quatro e meia.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "A água do rio está subindo rápido, e a minha mãe mora bem na beira.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Já pedi mil vezes para não estacionarem na minha garagem!",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Valeu demais pela carona, moço, cheguei na hora certinha!",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Qué lindo gesto guardarme el asiento. ¡Gracias de corazón!",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "¡No puede ser! Me cobraron dos veces y encima se ríen.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "El perro se escapó y ya está oscureciendo. ¿Alguien lo vio?",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "¿A qué hora pasa el último colectivo? Gracias.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "A reunião passou para a sala dois.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Meu cachorro leu o jornal e disse que hoje é dia de passear.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "São três caixas: duas grandes e uma pequena.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Hay olor a gas en la cocina y no sé de dónde viene. Vengan, por favor.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Muito obrigada pela paciência, o senhor foi um anjo comigo.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Atenção, família: quem acabou com o sorvete está condenado a lavar louça até o ano 3000, hahaha!",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Pode me mandar a foto do recibo? Obrigado.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "La reserva está a nombre de Ferreira, para dos personas.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Ojalá que no sea nada grave; los resultados están recién el lunes.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Estou com medo de a febre dela subir de novo esta noite.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Qué maravilla: la tercera camisa que me arruinan en la lavandería.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Sou tão bom de cozinha que até a água eu queimo, kkkk.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Te agradezco el consejo: lo seguí y todo salió bien.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Gracias por avisar, eh. Viajé dos horas y estaba cerrado.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Estoy criando una planta invisible: va muy bien, nunca la tengo que regar, jaja.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Que absurdo! Furaram a fila na minha frente e a moça ainda achou graça.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "¡Otra vez la música a todo volumen a las tres de la mañana! Esto no se aguanta más.",
+   "gabarito": {
+    "tom": "irritado"
+   }
+  },
+  {
+   "frase": "Faz dois dias que o passarinho não come nada, não sei mais o que fazer.",
+   "gabarito": {
+    "tom": "preocupado"
+   }
+  },
+  {
+   "frase": "Me llevo la remera azul y dejo la blanca.",
+   "gabarito": {
+    "tom": "neutro"
+   }
+  },
+  {
+   "frase": "Nunca me voy a olvidar de lo buenos que fueron con mi hijo.",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  },
+  {
+   "frase": "Fiz dieta a manhã inteira: perdi a paciência e nenhum quilo, rsrs.",
+   "gabarito": {
+    "tom": "brincando"
+   }
+  },
+  {
+   "frase": "Graças a você consegui terminar a tempo. Te devo um café!",
+   "gabarito": {
+    "tom": "agradecido"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 253
+}

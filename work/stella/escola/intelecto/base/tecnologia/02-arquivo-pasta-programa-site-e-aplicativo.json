@@ -1,0 +1,432 @@
+{
+ "_materia": "O computador e o celular\n26\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, só com o básico estável e de consenso, sem marca. A busca na internet devolveu só títulos e endereços: nenhuma página foi lida. \"Programa\" no computador e \"aplicativo\" no celular é a divisão do uso comum, combinada para esta aula (todo aplicativo é um programa). Títulos achados sobre o assunto: Educ.ar (glossário), GCFGlobal.",
+ "aula": "arquivo, pasta, programa, site ou aplicativo",
+ "livro": "ARQUIVO, PASTA, PROGRAMA, SITE E APLICATIVO\n- ARQUIVO (em espanhol, archivo): UMA coisa guardada, com um nome: uma foto, um texto, uma música, um vídeo, uma planilha. Muitas vezes o nome termina em .pdf, .jpg ou .mp3. \"O recibo em PDF.\"\n- PASTA (em espanhol, carpeta): o lugar que JUNTA arquivos e até outras pastas. Serve para arrumar. \"Documentos da casa.\"\n- PROGRAMA: a ferramenta que FAZ um trabalho, instalada no COMPUTADOR (de mesa ou notebook). \"O programa de desenho do computador.\"\n- APLICATIVO (aplicación, app): a ferramenta instalada no CELULAR ou no TABLET. Abre-se pelo ícone. \"O aplicativo da agenda, no celular.\"\n- SITE (sitio web, página web): um conjunto de páginas na internet. Abre-se no NAVEGADOR, pelo endereço ou por um link, SEM instalar. \"O site da escola.\"\nNesta aula, a mesma ferramenta é PROGRAMA quando está no computador e APLICATIVO quando está no celular ou no tablet.\nO QUE OLHAR NA FRASE, NESTA ORDEM\n1. Abre no navegador, por endereço ou link, sem instalar nada? SITE.\n2. Tem outras coisas DENTRO, ou junta documentos? PASTA.\n3. É uma coisa só, feita ou guardada (foto, texto, áudio)? ARQUIVO.\n4. É uma ferramenta que faz algo? Veja ONDE ela está: no computador, PROGRAMA; no celular ou no tablet, APLICATIVO.\nCOMO NÃO ERRAR\n- O que faz e o que é feito: o editor é o programa; a carta é o arquivo.\n- O navegador é uma ferramenta: no computador, programa; no celular, aplicativo. O que ele MOSTRA é o site.\n- Abrir uma página no celular não a transforma em aplicativo: se foi pelo navegador, sem instalar, é site.\n- Um documento com muitas páginas é um arquivo só. Pasta tem arquivos separados dentro.\nCASOS RESOLVIDOS\n\"Instalei no tablet para ouvir rádio.\" É ferramenta, e está no tablet: aplicativo.\n\"Ouço rádio abrindo um endereço no navegador do tablet.\" Navegador, sem instalar: site.\n\"O programa de rádio que gravei ontem e guardei em .mp3.\" Aqui \"programa\" é o de rádio; o que ficou é uma gravação só: arquivo.\n\"Rádio, com as doze gravações dentro.\" Junta várias: pasta.",
+ "pedido": "O que é isto de que a frase fala?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"tipo_de_coisa\": escreva UMA destas opções, igual está aqui: arquivo · pasta · programa · site · aplicativo.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "tipo_de_coisa",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "tipo_de_coisa": {
+    "type": "string",
+    "enum": [
+     "arquivo",
+     "pasta",
+     "programa",
+     "site",
+     "aplicativo"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "El audio que grabé en la reunión y quedó en el celular.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "A página onde consulto o horário dos ônibus; não instalei nada, só escrevi o endereço.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Está instalado en la computadora y sirve para leer y escribir correos.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Tiene varias páginas enlazadas y una dirección propia en internet.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "No instalé nada: entré por el navegador del celular y leí las noticias.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "El juego que está instalado en la computadora de escritorio.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Al abrirlo por primera vez en el teléfono, pidió permiso para usar el micrófono.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Tirei do celular porque eu nunca abria; o ícone sumiu junto.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "O vídeo do aniversário era pesado; apaguei só ele.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Un documento escaneado, con la firma.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Uma música guardada no computador, com nome e tamanho.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Lo instalé desde la tienda del celular para contar mis pasos.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Toquei no ícone do celular e o mapa abriu.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Escribo la dirección en el navegador y aparece el menú del restaurante.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "La herramienta de planos instalada en la computadora del arquitecto.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "\"Trabajo 2025\", con los informes y los contratos de ese año adentro.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "A enciclopédia que consulto no navegador, uma página atrás da outra.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "O jornal que leio no navegador, escrevendo o endereço que termina em \".com\".",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Sirve para ordenar: agrupa documentos y fotos bajo un mismo nombre.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "Mandei o link e ela viu a vitrine inteira pelo navegador.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "La tienda que visito con el navegador, sin instalar nada en el teléfono.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Ocupa espaço no celular e manda avisos quando chega mensagem.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Le cambié el nombre a la foto para encontrarla después.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Hago doble clic y no se abre un texto: aparece la lista de los documentos que tiene adentro.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "Quedó instalado en la notebook; es lo que abre y toca las canciones.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Borré una sola cosa y se fueron con ella los veinte documentos que tenía adentro.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "El navegador que vino instalado en mi celular.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "La carta que escribí en la computadora y voy a imprimir.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Está instalado no computador e faz planilhas; a planilha é o que ele produz.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "O contrato que chegou por e-mail e termina em \".pdf\".",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Não precisa instalar: o mesmo endereço abre no celular e no computador.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Não é um documento: é o lugar onde juntei os documentos do imposto.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "O tradutor que instalei no celular antes da viagem.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "O joguinho que a criança abre no tablet, pelo ícone.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "No computador da loja, instalei o editor de texto para escrever cartas.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Abri \"Escola\" no computador e lá estavam os trabalhos de todas as matérias.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "La calculadora del celular.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Puse todas las fotos del casamiento juntas, en un lugar que llamé \"Boda\".",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "O currículo que escrevi ontem e mandei anexado.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "La imagen \"playa.jpg\" que me mandó mi prima.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "É o que instalei no notebook para cortar e juntar vídeos.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Criei uma para cada cliente e pus os documentos de cada um na sua.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "Tengo una que se llama \"Música\" y adentro hay cien canciones.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "Troquei de notebook e tive de instalar outra vez o que uso para desenhar.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Lo tengo instalado en la computadora y con él retoco fotos; la foto es otra cosa.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "En el navegador guardé su dirección entre los favoritos para volver mañana.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Son páginas que se leen en línea con el navegador; sin conexión no cargan.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Estava vazia; arrastei para dentro dela as três planilhas.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "Digitei o endereço no navegador e a página do museu abriu.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "La página de la universidad: abro el enlace y veo las carreras.",
+   "gabarito": {
+    "tipo_de_coisa": "site"
+   }
+  },
+  {
+   "frase": "Tem trinta páginas de texto, mas é um documento só.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Puse uno en la tableta para aprender inglés; lo abro desde su ícono.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "O antivírus que roda no computador do escritório.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Lo instalé en la computadora para hacer las facturas.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "Separé los recibos por mes: los de enero en una, los de febrero en otra.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "El de la biblioteca, que tengo instalado en el teléfono y abro con mi huella.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "No es la herramienta de dibujo: es el dibujo que hice con ella y guardé.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Instalei no celular para pedir táxi.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "Uma foto só, tirada ontem na praça.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "Dentro dela há fotos, textos e outras três iguais a ela.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "\"Praia\": lá dentro há oitenta imagens.",
+   "gabarito": {
+    "tipo_de_coisa": "pasta"
+   }
+  },
+  {
+   "frase": "A calculadora que já veio no computador.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  },
+  {
+   "frase": "A planilha de gastos de março, que eu abro, mudo e salvo.",
+   "gabarito": {
+    "tipo_de_coisa": "arquivo"
+   }
+  },
+  {
+   "frase": "No telefone, o despertador que já veio instalado.",
+   "gabarito": {
+    "tipo_de_coisa": "aplicativo"
+   }
+  },
+  {
+   "frase": "O navegador instalado no computador, aquele com que abro as páginas da internet.",
+   "gabarito": {
+    "tipo_de_coisa": "programa"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 341
+}

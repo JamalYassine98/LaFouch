@@ -1,0 +1,435 @@
+{
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta: só o básico estável da linguagem. A resposta certa de cada pergunta foi obtida RODANDO o código no computador (Python).",
+ "aula": "a condição: if, elif, else",
+ "livro": "A CONDIÇÃO\nCom if o programa escolhe um caminho.\n- \"if\" (se): faz a pergunta. Deu verdadeiro? Roda as linhas mais para dentro, logo abaixo, e PULA o resto da escolha.\n- \"elif\" (senão, se): só é olhado se tudo o que veio antes deu falso.\n- \"else\" (senão): não faz pergunta. Roda quando nenhuma das de cima deu verdadeiro.\nNum mesmo bloco if / elif / else roda UM caminho só: o primeiro verdadeiro.\nOS SINAIS\n> maior · < menor · >= maior OU igual · <= menor OU igual · == igual · != diferente\nCOMO NÃO ERRAR\n- O valor bem no limite: 18 > 18 é falso; 18 >= 18 é verdadeiro. Olhe se o sinal tem o =.\n- Mesmo que o elif também fosse verdadeiro, ele não roda se o if já rodou.\nA ORDEM DE PENSAR\n1. Anote o valor. 2. Troque o nome pelo valor na primeira pergunta. Verdadeiro? Acabou: é esse. 3. Falso? Vá para o elif. 4. Falso também? É o else.\nCASOS RESOLVIDOS\naltura = 18; if altura > 18: \"A\"; elif altura >= 10: \"B\"; else: \"C\". 18 > 18 é falso; 18 >= 10 é verdadeiro. Aparece B.\naltura = 50; if altura >= 18: \"A\"; elif altura >= 10: \"B\"; else: \"C\". 50 >= 18 já é verdadeiro. Aparece A, e o elif nem é olhado.",
+ "pedido": "Que letra aparece na tela?\nEm \"passos\": escreva os valores, passo a passo, bem curto.\nEm \"letra\": escreva UMA destas opções, igual está aqui: A · B · C.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "passos",
+   "letra",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "passos": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "letra": {
+    "type": "string",
+    "enum": [
+     "A",
+     "B",
+     "C"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "fila = 9\nif fila >= 22:\n    print(\"A\")\nelif fila >= 9:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "pecas = 26\nif pecas > 26:\n    print(\"A\")\nelif pecas > 8:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "livros = 22\nif livros > 22:\n    print(\"A\")\nelif livros > 14:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "copos = 20\nif copos >= 32:\n    print(\"A\")\nelif copos > 20:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "cajas = 24\nif cajas > 28:\n    print(\"A\")\nelif cajas > 19:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "cajas = 22\nif cajas > 25:\n    print(\"A\")\nelif cajas > 19:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "vasos = 7\nif vasos >= 35:\n    print(\"A\")\nelif vasos > 23:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "dias = 22\nif dias > 22:\n    print(\"A\")\nelif dias > 19:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "peso = 30\nif peso >= 30:\n    print(\"A\")\nelif peso > 8:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "edad = 14\nif edad >= 27:\n    print(\"A\")\nelif edad > 18:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "peso = 33\nif peso > 23:\n    print(\"A\")\nelif peso > 12:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "copos = 25\nif copos >= 25:\n    print(\"A\")\nelif copos >= 21:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "dias = 23\nif dias >= 30:\n    print(\"A\")\nelif dias >= 23:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "copos = 32\nif copos > 30:\n    print(\"A\")\nelif copos > 12:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pontos = 20\nif pontos >= 28:\n    print(\"A\")\nelif pontos > 20:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "piezas = 12\nif piezas > 21:\n    print(\"A\")\nelif piezas > 12:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "piezas = 9\nif piezas > 25:\n    print(\"A\")\nelif piezas > 8:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "peso = 21\nif peso > 21:\n    print(\"A\")\nelif peso > 10:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "piezas = 28\nif piezas >= 28:\n    print(\"A\")\nelif piezas >= 10:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pecas = 30\nif pecas >= 30:\n    print(\"A\")\nelif pecas > 9:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pecas = 21\nif pecas >= 21:\n    print(\"A\")\nelif pecas >= 13:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "libros = 34\nif libros > 34:\n    print(\"A\")\nelif libros > 24:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "vasos = 5\nif vasos > 25:\n    print(\"A\")\nelif vasos > 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "pecas = 15\nif pecas >= 24:\n    print(\"A\")\nelif pecas > 15:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "suma = 11\nif suma > 26:\n    print(\"A\")\nelif suma >= 13:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "libros = 29\nif libros >= 32:\n    print(\"A\")\nelif libros > 29:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "copos = 11\nif copos > 23:\n    print(\"A\")\nelif copos >= 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "libros = 30\nif libros >= 30:\n    print(\"A\")\nelif libros >= 10:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "total = 15\nif total > 29:\n    print(\"A\")\nelif total >= 15:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "peso = 26\nif peso >= 26:\n    print(\"A\")\nelif peso >= 22:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "peso = 29\nif peso >= 25:\n    print(\"A\")\nelif peso > 20:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pontos = 39\nif pontos >= 27:\n    print(\"A\")\nelif pontos >= 7:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "peso = 28\nif peso > 28:\n    print(\"A\")\nelif peso >= 6:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "edad = 26\nif edad >= 26:\n    print(\"A\")\nelif edad >= 18:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "puntos = 1\nif puntos > 30:\n    print(\"A\")\nelif puntos >= 20:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "pecas = 6\nif pecas >= 24:\n    print(\"A\")\nelif pecas > 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "livros = 19\nif livros > 25:\n    print(\"A\")\nelif livros > 19:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "cajas = 26\nif cajas >= 26:\n    print(\"A\")\nelif cajas >= 15:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "fila = 13\nif fila >= 27:\n    print(\"A\")\nelif fila >= 17:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "libros = 40\nif libros > 20:\n    print(\"A\")\nelif libros > 6:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "libros = 20\nif libros >= 31:\n    print(\"A\")\nelif libros >= 14:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "puntos = 14\nif puntos > 26:\n    print(\"A\")\nelif puntos >= 14:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "fila = 38\nif fila > 26:\n    print(\"A\")\nelif fila > 16:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "copos = 5\nif copos >= 32:\n    print(\"A\")\nelif copos > 5:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "dias = 14\nif dias >= 22:\n    print(\"A\")\nelif dias > 16:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "caixas = 32\nif caixas >= 24:\n    print(\"A\")\nelif caixas >= 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "vasos = 17\nif vasos >= 34:\n    print(\"A\")\nelif vasos > 31:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "pontos = 25\nif pontos > 20:\n    print(\"A\")\nelif pontos > 16:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "fila = 23\nif fila > 23:\n    print(\"A\")\nelif fila > 7:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "vasos = 15\nif vasos > 27:\n    print(\"A\")\nelif vasos > 15:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "idade = 3\nif idade >= 24:\n    print(\"A\")\nelif idade > 13:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "caixas = 23\nif caixas > 23:\n    print(\"A\")\nelif caixas >= 10:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "pontos = 4\nif pontos >= 23:\n    print(\"A\")\nelif pontos >= 13:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "idade = 14\nif idade > 22:\n    print(\"A\")\nelif idade >= 14:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "total = 7\nif total > 28:\n    print(\"A\")\nelif total > 7:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "fila = 28\nif fila > 23:\n    print(\"A\")\nelif fila > 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pontos = 7\nif pontos > 24:\n    print(\"A\")\nelif pontos > 8:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "vasos = 35\nif vasos >= 32:\n    print(\"A\")\nelif vasos > 25:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "cajas = 26\nif cajas >= 26:\n    print(\"A\")\nelif cajas > 9:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "pecas = 35\nif pecas > 35:\n    print(\"A\")\nelif pecas >= 27:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "suma = 6\nif suma > 24:\n    print(\"A\")\nelif suma >= 6:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "total = 32\nif total > 23:\n    print(\"A\")\nelif total >= 7:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "piezas = 11\nif piezas >= 26:\n    print(\"A\")\nelif piezas > 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "C"
+   }
+  },
+  {
+   "frase": "total = 21\nif total > 21:\n    print(\"A\")\nelif total >= 7:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  },
+  {
+   "frase": "cajas = 39\nif cajas > 21:\n    print(\"A\")\nelif cajas > 11:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "A"
+   }
+  },
+  {
+   "frase": "copos = 14\nif copos >= 24:\n    print(\"A\")\nelif copos > 9:\n    print(\"B\")\nelse:\n    print(\"C\")",
+   "gabarito": {
+    "letra": "B"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 433
+}

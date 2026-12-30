@@ -1,0 +1,419 @@
+{
+ "_materia": "Óptica\n12\n",
+ "_sobre": "Lido em 24/12 nos trechos que a busca devolveu (não as páginas inteiras): American Academy of Ophthalmology: Recommended Types of Sunglasses, UV Eye Protection e Are Blue Light-Blocking Glasses Worth It?; Zeiss e Product Safety Australia: categorias 0 a 4; Western Michigan University Unified Clinics e All About Vision: tipos de lente.",
+ "aula": "as lentes e para que servem",
+ "livro": "AS LENTES E PARA QUE SERVEM\nA pessoa conta o que precisa; você liga a necessidade à lente. Cada uma resolve uma coisa.\n- PROGRESSIVA (multifocal): longe, meio e perto na mesma lente, SEM linha aparecendo. \"Quero um óculos só para tudo, sem risco no meio\": progressiva.\n- BIFOCAL: duas forças na mesma lente, longe em cima e perto embaixo, COM uma linha que se vê. \"Aquela com a meia-lua embaixo\": bifocal.\n- POLARIZADA: tira o REFLEXO forte que bate na água, no asfalto e no capô do carro. Não quer dizer que protege do ultravioleta: isso é outra coisa.\n- FOTOSSENSÍVEL (fotocromática): clara dentro de casa e escura no sol, muda sozinha.\n- ANTIRREFLEXO: uma camada que tira o reflexo NA PRÓPRIA LENTE: a luz do teto, do farol, da tela; nas fotos, os olhos aparecem.\n- ALTO ÍNDICE: material que deixa a lente mais FINA e mais leve. É para grau alto, quando a lente fica grossa.\n- POLICARBONATO: material leve que RESISTE A PANCADA. É muito usado em óculos de criança, de esporte e de proteção.\n- PROTEÇÃO UV: barra os raios ultravioleta do sol. Procura-se no selo: UV400 ou cem por cento UV. A cor escura NÃO garante: lente escura sem UV não protege.\n- CATEGORIA DO FILTRO: um número de 0 a 4 que diz QUÃO ESCURA é a lente de sol: 0 quase transparente, 3 para dia de sol, 4 escuríssima. A 4 não serve para dirigir.\nO QUE CONFUNDE\n- Reflexo na água ou na estrada: polarizada. Reflexo na lente: antirreflexo.\n- Escura não é o mesmo que protegida: escuro é a categoria; proteção é o UV.\n- Lente de luz azul: a academia americana de oftalmologia não recomenda óculos especiais para tela, porque não há prova de que a luz da tela faça mal nem de que esse filtro tire o cansaço. Nunca prometa isso.\nCOMO RESPONDER: ache a NECESSIDADE (longe e perto, reflexo, sol, peso, pancada, escuro) e diga a lente.",
+ "pedido": "De qual lente ou característica esta pessoa está falando?\nEm \"escolha\": escreva UMA destas opções, igual está aqui: progressiva · bifocal · polarizada · fotossensível · antirreflexo · alto índice · policarbonato · proteção UV · categoria do filtro.\nSe não tiver certeza: escolha a mais provável e escreva em \"duvida\" o porquê.\nSe não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "escolha",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "escolha": {
+    "type": "string",
+    "enum": [
+     "progressiva",
+     "bifocal",
+     "polarizada",
+     "fotossensível",
+     "antirreflexo",
+     "alto índice",
+     "policarbonato",
+     "proteção UV",
+     "categoria do filtro"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 140
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "quiero que el mismo anteojo sea transparente en casa y oscuro en la calle",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "minha avó usa a lente com a janelinha embaixo para ler",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "busco lentes para todas las distancias, sin que se note la división",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "¿qué diferencia hay entre categoría dos y categoría tres?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "busco un material fuerte para gafas de seguridad",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "entro e saio o dia todo e não quero trocar de óculos no sol",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "quero a lente mais resistente a batida",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "el reflejo del asfalto mojado me molesta al manejar",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "¿hay un lente que sirva para manejar, la compu y leer, sin raya?",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "meu grau é alto e a lente fica grossa como fundo de garrafa",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "cansei de trocar de óculos, quero um só e que ninguém perceba",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "los cristales me pesan porque son muy gruesos",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "pratico basquete e tenho medo de a lente quebrar no meu rosto",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "necesito lentes que aguanten golpes para mi trabajo en el taller",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "qual é a mais escura de todas, a de alta montanha?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "na praia o reflexo do mar me incomoda muito",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "el sello dice cien por ciento UV, ¿qué es?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "tengo ocho de aumento, ¿se puede afinar el lente?",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "quero a que tem uma linha separando o longe do perto",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "comprei um bem escuro na rua, será que protege do ultravioleta?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "¿estos lentes bloquean los rayos dañinos del sol?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "quero ter certeza de que o sol não faz mal aos olhos do meu bebê",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "aquela lente que reage à luz do dia",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "dice cat. 3 en la patilla, ¿qué significa?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "a tela do computador reflete nos meus óculos",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "a borda da lente sai para fora da armação de tão grossa",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "¿qué le ponen al lente para que no brille en las fotos?",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "são duas forças na mesma lente e dá para ver a divisão",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "quiero que se me vean los ojos y no el reflejo del techo en el cristal",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "¿qué quiere decir UV400?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "quero óculos de sol que cortem o brilho do lago",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "qual lente não estilhaça se levar uma bolada?",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "el sol rebota en el capó del auto y no veo nada",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "de noche las luces de los autos rebotan en mis lentes",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "quiero que mis lentes no queden tan gruesos, tengo mucha graduación",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "quero uma lente que escureça sozinha quando eu saio",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "nas fotos meus óculos ficam brancos de brilho",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "a lente com o risco no meio, dessas antigas",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "tem um número 3 gravado na haste do óculos de sol, o que é?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "mi abuelo tiene unos con una media luna abajo para leer",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "busco esos que cambian de color con el sol",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "busco lentes de sol que quiten el brillo del agua para remar",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "¿qué número de oscuridad me conviene para un día nublado?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "uma lente só para longe, meio e perto, lisinha",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "existe multifocal em que a passagem é suave?",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "quero ver longe e perto no mesmo óculos, sem aquela linha",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "mi nena de cinco años tira los anteojos al piso a cada rato, ¿qué material resiste?",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "¿cómo se llaman los lentes con la rayita en el medio?",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "existe lente mais fina para seis de miopia?",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "na videochamada só aparece a janela refletida na minha lente",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "pesco no rio e o brilho da água me cega",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "quiero ver de lejos, a media distancia y de cerca sin cambiar de anteojos y sin línea",
+   "gabarito": {
+    "escolha": "progressiva"
+   }
+  },
+  {
+   "frase": "vejo a luz da lâmpada refletida dentro da minha própria lente",
+   "gabarito": {
+    "escolha": "antirreflexo"
+   }
+  },
+  {
+   "frase": "o brilho da estrada ao meio-dia me atrapalha",
+   "gabarito": {
+    "escolha": "polarizada"
+   }
+  },
+  {
+   "frase": "prefiero esos que tienen la línea visible, lejos arriba y cerca abajo",
+   "gabarito": {
+    "escolha": "bifocal"
+   }
+  },
+  {
+   "frase": "meu filho joga bola e já quebrou duas lentes",
+   "gabarito": {
+    "escolha": "policarbonato"
+   }
+  },
+  {
+   "frase": "como eu sei se a lente protege os olhos dos raios do sol?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "o que barra os raios ultravioleta na lente?",
+   "gabarito": {
+    "escolha": "proteção UV"
+   }
+  },
+  {
+   "frase": "meu irmão tem um óculos que muda de claro para escuro sozinho",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  },
+  {
+   "frase": "o vendedor disse que a 4 não pode para dirigir, 4 do quê?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "quão escura é a lente de número 2?",
+   "gabarito": {
+    "escolha": "categoria do filtro"
+   }
+  },
+  {
+   "frase": "quero grau forte, mas com lente fina e leve",
+   "gabarito": {
+    "escolha": "alto índice"
+   }
+  },
+  {
+   "frase": "¿tienen lentes que adentro son claros y afuera oscuros?",
+   "gabarito": {
+    "escolha": "fotossensível"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 42
+}

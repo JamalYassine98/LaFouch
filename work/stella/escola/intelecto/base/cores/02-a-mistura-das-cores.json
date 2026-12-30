@@ -1,0 +1,464 @@
+{
+ "_materia": "Cores e formas\n31\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras, sem consulta na internet: só o que é consenso no ensino escolar de cores e formas. É a mistura de TINTA, com as primárias da escola (vermelho, amarelo, azul); a mistura da luz, nas telas, é outra.",
+ "aula": "a mistura das cores",
+ "livro": "A MISTURA DAS CORES\nAqui se fala de TINTA e de massinha. (A luz das telas se mistura de outro jeito: não entra nesta aula.)\nCom tinta, três cores são as PRIMÁRIAS: vermelho, amarelo e azul. Delas saem as outras.\nDUAS PRIMÁRIAS\n- azul + amarelo = VERDE\n- vermelho + amarelo = LARANJA\n- vermelho + azul = ROXO\nCOM BRANCO E PRETO\n- vermelho + branco = ROSA\n- azul + branco = AZUL CLARO\n- preto + branco = CINZA\nAS TRÊS PRIMÁRIAS JUNTAS\n- vermelho + amarelo + azul = MARROM\nTambém dá marrom juntar uma cor já misturada com a primária que FALTA nela: o verde já tem azul e amarelo, falta o vermelho. O laranja já tem vermelho e amarelo, falta o azul. O roxo já tem vermelho e azul, falta o amarelo.\nEM ESPANHOL\nrojo = vermelho · naranja = laranja · morado = roxo · celeste = azul claro · gris = cinza · negro = preto · \"revolver\" = mexer, misturar.\nO QUE OLHAR, NESTA ORDEM\n1. Escreva em \"pista\" as cores que ENTRARAM MESMO na mistura. Risque a que a pessoa queria usar e trocou, a que acabou e a que saiu quando o pincel foi lavado.\n2. Se a frase diz qual primária ficou de FORA, entraram as outras duas.\n3. Conte as primárias. Três: marrom. Duas: verde, laranja ou roxo. Uma, com branco: rosa ou azul claro. Nenhuma: cinza.\nCOMO NÃO ERRAR\n- \"Queria verde, mas…\": a cor que ela queria não é a que saiu. Olhe só o que foi misturado.\n- Pincel sujo leva a cor velha para a mistura. Pincel lavado não leva.\nCASOS RESOLVIDOS\n\"Queria marrom, mas esqueci o azul: só pus vermelho e amarelo.\" Entraram duas: laranja.\n\"Todas as primárias, menos a amarela.\" Entraram vermelho e azul: roxo.\n\"O pincel sujo de azul entrou no laranja.\" O laranja já tem vermelho e amarelo; com o azul são três: marrom.",
+ "pedido": "Que cor sai da mistura de tinta ou de massinha que esta frase conta?\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"cor_que_sai\": escreva UMA destas opções, igual está aqui: verde · laranja · roxo · rosa · cinza · marrom · azul claro.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "cor_que_sai",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "cor_que_sai": {
+    "type": "string",
+    "enum": [
+     "verde",
+     "laranja",
+     "roxo",
+     "rosa",
+     "cinza",
+     "marrom",
+     "azul claro"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "Vermelho, amarelo e azul, tudo junto.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Quería naranja, pero el frasco que agarré no era el amarillo, sino el azul, y lo mezclé con el rojo.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "La plastilina color carbón y la de color leche, amasadas juntas.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "A massinha amarela e a azul foram amassadas até virar uma bola só.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Lavé el pincel del rojo, y con él limpio mezclé azul y blanco.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "El agua teñida de azul recibió otro tanto de tinta roja.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Al azul le agregué, en la misma cantidad, el color de los girasoles.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Juntei o laranja com o azul.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "O verde ainda estava molhado quando misturei nele a mesma quantidade de vermelho.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Iba a hacer celeste, pero en vez de azul usé rojo con el blanco.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Para pintar as folhas da árvore, misturei duas primárias e deu a cor certa.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Queria roxo, mas troquei o azul pelo amarelo e misturei com o vermelho.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Massinha branca com massinha vermelha, bem amassadas.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "El azul estaba muy fuerte, y lo fui aclarando con blanco.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Unas gotas de rojo cayeron en la pintura blanca, y las revolví.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Para la mandarina del dibujo junté dos primarias.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Azul com bastante branco.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "El azul del dibujo estaba fresco, y el nene lo revolvió con el pincel lleno de amarillo.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Blanco y negro, revueltos hasta quedar parejos.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Pintei a berinjela do cartaz juntando duas primárias.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Preto com branco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "La plastilina blanca y la azul, amasadas hasta ser una.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Lavé el pincel del amarillo; después, ya limpio, mezclé un poco de negro en el blanco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Rojo más azul, mitad y mitad.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Fui pondo branco no vermelho, para clarear.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Iba a hacer rosa, pero en lugar del blanco le eché amarillo al rojo.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Um pingo de preto na lata de tinta branca, e mexi bem.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "A criança amassou numa bola só a massinha amarela, a azul e a vermelha.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Iba a hacer celeste, pero el frasco no era azul, sino negro, y lo mezclé con blanco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Para o céu do cartaz, clareei uma primária com branco.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Blanco con un poco de azul.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Ia fazer laranja, mas o amarelo tinha acabado: usei o branco com o vermelho.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Ia fazer laranja, mas no lugar do vermelho peguei o azul e misturei com o amarelo.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Na água já tingida de amarelo caiu a mesma quantidade de tinta vermelha.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "La plastilina roja y la azul terminaron en una sola bola.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Uma bolinha de massa cor de tomate e outra cor de gema viraram uma só.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "De las tres primarias, la única que no entró en la mezcla fue la azul.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Pintei a nuvem de chuva clareando o preto com o branco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Misturei as três primárias, em partes iguais, no mesmo prato.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Das três primárias, só não usei o vermelho; as outras duas eu misturei.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Para el chanchito del cuento mezclé el blanco con una sola primaria.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Das primárias, só o amarelo ficou fora da mistura.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Vermelho e amarelo, metade de cada um.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Al verde ya hecho le agregué la primaria que le faltaba.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Azul y amarillo, en partes iguales, bien revueltos.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Naranja y azul, bien revueltos.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Queria cinza, mas no lugar do preto peguei o vermelho e misturei com o branco.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Saco el amarillo de las tres primarias y mezclo las que quedan.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Queria roxo; troquei o vermelho pelo branco e misturei com o azul.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Um pouco de vermelho num pote cheio de tinta branca, bem mexido.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Ia fazer verde; em vez do amarelo, usei o vermelho com o azul.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "Rojo con mucho blanco.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Mezclé el rojo con el amarillo hasta que quedó un solo color.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Quería morado, pero en vez de rojo le puse amarillo al azul.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Não entrou nenhuma primária: só o branco e o preto que sobraram na caixa.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Las dos primarias que no son el rojo, juntas.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Lavé bien el pincel que tenía azul; ya limpio, junté con él amarillo y rojo.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Queria rosa, mas no lugar do vermelho pus o preto no branco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Al blanco le agregué un poco del color de la frutilla madura.",
+   "gabarito": {
+    "cor_que_sai": "rosa"
+   }
+  },
+  {
+   "frase": "Para el tronco del árbol junté el morado con el amarillo.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Uma colher de tinta azul num balde de tinta branca, bem mexido.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Ia fazer verde, mas em vez do amarelo misturei o branco com o azul.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Para el elefante del mural aclaré el negro con blanco.",
+   "gabarito": {
+    "cor_que_sai": "cinza"
+   }
+  },
+  {
+   "frase": "Misturei duas primárias; o pote de azul nem foi aberto.",
+   "gabarito": {
+    "cor_que_sai": "laranja"
+   }
+  },
+  {
+   "frase": "Ninguna de las tres primarias quedó afuera de la mezcla.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Juntei a tinta azul com a amarela no mesmo potinho.",
+   "gabarito": {
+    "cor_que_sai": "verde"
+   }
+  },
+  {
+   "frase": "Azul com vermelho, em partes iguais.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  },
+  {
+   "frase": "No lavé el pincel, que estaba lleno de rojo y amarillo: lo metí en el azul y revolví.",
+   "gabarito": {
+    "cor_que_sai": "marrom"
+   }
+  },
+  {
+   "frase": "Quería gris, pero en lugar del negro puse azul en el blanco.",
+   "gabarito": {
+    "cor_que_sai": "azul claro"
+   }
+  },
+  {
+   "frase": "Lavei o pincel sujo de branco e, com ele limpo, misturei vermelho e azul.",
+   "gabarito": {
+    "cor_que_sai": "roxo"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 421
+}

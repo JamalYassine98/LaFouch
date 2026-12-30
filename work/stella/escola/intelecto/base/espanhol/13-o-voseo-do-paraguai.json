@@ -1,0 +1,435 @@
+{
+ "_sobre": "Páginas procuradas: RAE, Diccionario panhispánico de dudas, \"voseo\"; Nueva gramática, \"La conjugación regular (II). Las variantes del voseo\"; Glosario de términos gramaticales, \"voseo\". A busca de 24/12 só devolveu títulos e endereços: confirma que a página existe, mas NENHUM texto foi lido. As regras foram escritas do conhecimento do professor, só as de consenso; conferir nas páginas citadas. Fora da prova: a ordem negativa (no digas/no digás) e o subjuntivo com vos, que variam. Traduções em português com \"você\", que é o tratamento da casa.",
+ "aula": "o voseo do Paraguai (espanhol)",
+ "livro": "O VOSEO DO PARAGUAI\nNo Paraguai, com quem é próximo, se diz \"vos\" em vez de \"tú\". \"Vos\" é UMA pessoa só: você. O verbo ganha uma forma própria. Isso se chama voseo e é espanhol correto.\n- \"Usted\" é tratamento de respeito, para uma pessoa: o senhor, a senhora. \"Usted canta.\"\n- \"Ustedes\" são várias pessoas: vocês. \"Ustedes cantan.\"\nCOMO SE FORMA O PRESENTE\nTire o final do verbo e ponha -ás, -és ou -ís, com a força no fim. O meio do verbo não muda.\n- cantar: vos cantás. beber: vos bebés. subir: vos subís.\n- volver: vos volvés (com tú: vuelves). pedir: vos pedís (com tú: pides).\n- Saem da regra ser (vos sos), ir (vos vas) e haber (vos has visto). \"Vas\" e \"has\" não levam acento. Estar segue a regra: vos estás.\nCOMO SE FORMA A ORDEM\nTire o R do verbo e acentue o fim: cantar, cantá; beber, bebé; subir, subí. Ordem de ir: andá.\n- Com uma palavra curta colada no fim (me, te), o acento escrito some: \"llamame\" (ligue para mim), \"sentate\" (sente-se), \"fijate\" (veja, repare).\nO QUE NÃO MUDA\n- \"te\" e \"tu\" continuam: \"vos te lavás\", \"vos y tu primo\".\n- Depois de para, con, de, a: \"vos\". \"Lo hice con vos.\" Com vos não se usa \"contigo\" nem \"ti\".\n- No passado, vos usa a forma de tú: \"vos cantaste\".\nCOMO NÃO ERRAR\n- \"Vos\" não é \"vocês\" nem \"vós\".\n- Nos verbos em -ir, a forma em -í tem dois sentidos (nos em -er, só o passado: \"bebí\" é eu bebi, a ordem é \"bebé\"). \"Subí\" pode ser a ordem (suba) ou o passado de eu (eu subi). A frase decide: com \"ayer\" ou \"el mes pasado\", é eu, no passado. Com \"por favor\", ou falando do que você deve fazer, é ordem.\n- O acento separa: \"cantá\" (cante!), \"canta\" (ele canta), \"cantó\" (ele cantou).\nORDEM PARA PENSAR\nPara completar: é ordem? Verbo sem R, com acento no fim. É presente? -ás, -és, -ís. Rejeite a forma de tú (cantas, vuelves).\nPara traduzir: 1. Veja quem faz: eu, você, ele ou vocês. 2. Veja se é ordem, pergunta ou passado. 3. Escolha a frase que tem as duas coisas iguais.",
+ "pedido": "No Paraguai se trata de \"vos\". Escolha o número da opção que completa a frase do jeito do Paraguai, ou que diz em português o que a frase quer dizer.\nEm \"pista\": escreva em poucas palavras o que decide a resposta.\nEm \"voseo\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "pista",
+   "voseo",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "pista": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "voseo": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "¿Qué quiere decir? «Vos y yo somos amigos.»\n1) Vocês e eu somos amigos.\n2) Ele e eu somos amigos.\n3) Você e eu somos amigos.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Poné el abrigo en la silla.»\n1) Ele põe o casaco na cadeira.\n2) Eu pus o casaco na cadeira.\n3) Ponha o casaco na cadeira.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿Querés un caramelo?»\n1) Vocês querem uma bala?\n2) Você quer uma bala?\n3) Eu quero uma bala?",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿vos ___ carne? (comer)\n1) comés\n2) come\n3) comes",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ un poco de paciencia (tener)\n1) tiene\n2) ten\n3) tené",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Hacé lo que te dije.»\n1) Eu fiz o que você me disse.\n2) Faça o que eu disse a você.\n3) Ele faz o que eu disse a você.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Vení temprano.»\n1) Venha cedo.\n2) Ele vem cedo.\n3) Eu vim cedo.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos nunca ___ las llaves (encontrar)\n1) encuentra\n2) encontrás\n3) encuentras",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿Usted quiere agua?»\n1) Eu quero água?\n2) O senhor quer água?\n3) Vocês querem água?",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «No podés entrar con el perro.»\n1) Vocês não podem entrar com o cachorro.\n2) Você não pode entrar com o cachorro.\n3) Eu não posso entrar com o cachorro.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (tratando de vos): vos y ___ hermano son iguales\n1) tú\n2) vos\n3) tu",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ poco de noche (dormir)\n1) duermes\n2) duerme\n3) dormís",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Salí de la lluvia, te vas a enfermar.»\n1) Saí da chuva e você adoeceu.\n2) Saia da chuva, você vai adoecer.\n3) Ele saiu da chuva e adoeceu.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Escribime cuando llegues.»\n1) Escreva para mim quando chegar.\n2) Eu escrevo para você quando chegar.\n3) Ele me escreveu quando chegou.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Vos tenés la culpa.»\n1) A culpa é de vocês todos.\n2) A culpa é minha.\n3) A culpa é sua.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ una hermana en Luque, ¿no? (tener)\n1) tenés\n2) tienes\n3) tiene",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Tené cuidado con el escalón.»\n1) Tenha cuidado com o degrau.\n2) Ele tem cuidado com o degrau.\n3) Tenho cuidado com o degrau.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos siempre ___ la verdad (decir)\n1) decís\n2) dice\n3) dices",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ con la mano izquierda (escribir)\n1) escribes\n2) escribís\n3) escribo",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Sos muy buena cocinera.»\n1) Eu sou uma ótima cozinheira.\n2) Ela é uma ótima cozinheira.\n3) Você é uma ótima cozinheira.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ despacio, que está caliente (comer)\n1) comí\n2) come\n3) comé",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Escribí dos cartas la semana pasada.»\n1) Você escreveu duas cartas na semana passada.\n2) Escreva duas cartas na semana que vem.\n3) Eu escrevi duas cartas na semana passada.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Contame qué pasó.»\n1) Conte para mim o que aconteceu.\n2) Ele me contou o que aconteceu.\n3) Eu contei a você o que aconteceu.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿en qué ___ vos? (pensar)\n1) pienso\n2) pensás\n3) piensas",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿vos ___ mañana a la fiesta? (venir)\n1) venís\n2) vengo\n3) vienes",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ este helado, es riquísimo (probar)\n1) pruebo\n2) probá\n3) prueba",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ muy bien las empanadas (hacer)\n1) haces\n2) hago\n3) hacés",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Anoche comí en lo de mi tía.»\n1) Ontem à noite eu comi na casa da minha tia.\n2) Ontem à noite ele comeu na casa da minha tia.\n3) Hoje à noite, coma na casa da minha tia.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ en el tercer piso (vivir)\n1) vive\n2) vivís\n3) vives",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿Sabés manejar?»\n1) Vocês sabem dirigir?\n2) Você sabe dirigir?\n3) Ele sabe dirigir?",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿Qué hacés mañana?»\n1) O que você faz amanhã?\n2) O que eu faço amanhã?\n3) O que vocês fazem amanhã?",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ a la panadería antes que cierre (ir)\n1) ve\n2) va\n3) andá",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ la tarea y después jugás (hacer)\n1) hacé\n2) hace\n3) haz",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Llevá el paraguas.»\n1) Eu levei o guarda-chuva.\n2) Leve o guarda-chuva.\n3) Ele leva o guarda-chuva.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Volvé antes de las diez.»\n1) Eu voltei antes das dez.\n2) Ele volta antes das dez.\n3) Volte antes das dez.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Te llamo mañana a vos.»\n1) Eu ligo para você amanhã.\n2) Ligue para mim amanhã.\n3) Eu ligo para vocês amanhã.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ la luz al salir (apagar)\n1) apagó\n2) apagá\n3) apaga",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (tratando de vos): ¿puedo ir con ___?\n1) te\n2) vos\n3) contigo",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ la mesa, ya comemos (poner)\n1) poné\n2) pongo\n3) pon",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Fijate si quedó leche.»\n1) Veja se sobrou leite.\n2) Ele viu se sobrou leite.\n3) Eu vi que sobrou leite.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Ustedes son de acá, ¿verdad?»\n1) Vocês são daqui, não é?\n2) Você é daqui, não é?\n3) Nós somos daqui, não é?",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Esperame en la esquina.»\n1) Ele me espera na esquina.\n2) Eu espero você na esquina.\n3) Espere por mim na esquina.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Podés sentarte.»\n1) Eu posso me sentar.\n2) Você pode se sentar.\n3) Vocês podem se sentar.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ español y portugués (hablar)\n1) habla\n2) hablas\n3) hablás",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «El año pasado aprendí a nadar.»\n1) Aprenda a nadar neste ano.\n2) No ano passado você aprendeu a nadar.\n3) No ano passado eu aprendi a nadar.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "Completá (con vos): ¿___ ayudarme un minuto? (poder)\n1) podés\n2) puedes\n3) puedo",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (tratando de vos): traje un regalo para ___\n1) vos\n2) te\n3) tú",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ muy callado hoy (estar)\n1) estás\n2) está\n3) estas",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿vos ___ al fútbol los domingos? (jugar)\n1) jugás\n2) juegas\n3) juega",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Dejá la caja en el piso.»\n1) Deixe a caixa no chão.\n2) Ele deixa a caixa no chão.\n3) Eu deixei a caixa no chão.",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Elegí el que más te guste.»\n1) Ele escolhe o que mais agradar a você.\n2) Eu escolhi o que mais agradou a você.\n3) Escolha o que mais agradar a você.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿vos ___ la dirección? (saber)\n1) sabe\n2) sabes\n3) sabés",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ lo que pensás (decir)\n1) dice\n2) decí\n3) di",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Andá con tu hermana.»\n1) Eu ando com a sua irmã.\n2) Vá com a sua irmã.\n3) Ele anda com a sua irmã.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿adónde ___ vos tan apurada? (ir)\n1) vás\n2) van\n3) vas",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Ayer salí a las ocho.»\n1) Amanhã saia às oito.\n2) Ontem você saiu às oito.\n3) Ontem eu saí às oito.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá (con vos): vos ___ la más alta del grupo (ser)\n1) es\n2) eres\n3) sos",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ acá, que te muestro algo (venir)\n1) ven\n2) vení\n3) viene",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿qué ___ tomar vos? (querer)\n1) quieres\n2) querés\n3) quieren",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Abrí la ventana, por favor.»\n1) Eu abri a janela, pode olhar.\n2) Abra a janela, por favor.\n3) Ele abre a janela, por favor.",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «Decí la verdad.»\n1) Eu disse a verdade.\n2) Ele diz a verdade.\n3) Diga a verdade.",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿De dónde sos?»\n1) De onde você é?\n2) De onde ele é?\n3) De onde eles são?",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá (con vos): ¿a qué hora ___ vos del trabajo? (salir)\n1) salen\n2) salís\n3) sales",
+   "gabarito": {
+    "voseo": "2"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ tu nombre en la hoja (escribir)\n1) escribí\n2) escribo\n3) escribe",
+   "gabarito": {
+    "voseo": "1"
+   }
+  },
+  {
+   "frase": "Completá la orden (con vos): ___ bien antes de cruzar (mirar)\n1) miró\n2) mira\n3) mirá",
+   "gabarito": {
+    "voseo": "3"
+   }
+  },
+  {
+   "frase": "¿Qué quiere decir? «¿Vivís sola?»\n1) Ela mora sozinha?\n2) Você mora sozinha?\n3) Eu moro sozinha?",
+   "gabarito": {
+    "voseo": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 94
+}

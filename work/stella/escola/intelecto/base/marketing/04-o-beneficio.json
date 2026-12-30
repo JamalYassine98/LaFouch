@@ -1,0 +1,400 @@
+{
+ "_materia": "Marketing\n19\n",
+ "_sobre": "Escrito pelo professor em 24/12, com as próprias palavras; princípios básicos e de consenso da comunicação de vendas. A busca na internet devolveu só títulos e endereços, sem texto: nenhuma página foi lida. As lojas e os produtos dos exemplos são inventados; nada aqui é preço, prazo ou promessa da loja. O que cada tratamento de lente faz é conhecimento geral de óptica, já ensinado na matéria de óptica da escola.",
+ "aula": "o benefício, não só a característica",
+ "livro": "O BENEFÍCIO, NÃO SÓ A CARACTERÍSTICA\nCaracterística é o que o produto TEM ou É: material, medida, peça, cor. \"A bota é forrada de lã.\"\nBenefício é o que MUDA NA VIDA de quem usa, por causa daquela característica. \"Seu pé fica quente na geada.\"\nA pessoa não compra a lã: compra o pé quente. Por isso o texto de venda diz o benefício.\nO QUE OLHAR, NESTA ORDEM\n1. A frase mostra a vida da pessoa? Alguma coisa ficou mais fácil, mais cômoda, mais segura para ela? Se só descreve o produto, é característica: risque.\n2. A frase diz algo concreto? \"Bota incrível!\" é elogio vazio: serve para qualquer produto e não conta nada. Risque.\n3. Isso vem DESTA característica? Pergunte \"por causa disso?\". Lã esquenta: \"pé quente\" combina. \"Você não escorrega\" não vem da lã: é benefício de outra coisa. Risque.\nA PONTE: diga a característica, depois \"por isso\", depois a frase. Se faz sentido, é o benefício certo. \"A bota é forrada de lã, por isso seu pé fica quente.\" Certo. \"A bota é forrada de lã, por isso você não escorrega.\" Errado.\nCOMO NÃO ERRAR\n- Mais um detalhe técnico não é benefício. \"A lã tem quatro milímetros\" continua falando da bota.\n- O benefício nem sempre diz \"você\". Pode ser uma cena: \"Geada lá fora, dedos quentes.\"\n- Frase animada não é benefício. Procure o que muda, não o entusiasmo.\nCASOS RESOLVIDOS\n- Característica: o balde tem marcas de litros. \"As marcas são azuis\" descreve: não. \"Um balde fora de série!\" é elogio: não. \"Você mistura o produto na medida certa, sem copo\" vem das marcas e ajuda a pessoa: é este.\n- Característica: a rede vem com sacola. \"A rede aguenta duas pessoas\" não vem da sacola. \"A sacola é verde\" descreve. \"Leve a rede para o rio sem embolar as cordas\" vem da sacola: é este.",
+ "pedido": "A característica do produto está dita. Qual das três frases diz o benefício que vem DELA?\nEm \"por_isso\": escreva em poucas palavras o que decide a resposta.\nEm \"beneficio\": escreva UMA destas opções, igual está aqui: 1 · 2 · 3.\nSe não tiver certeza: responda o mais provável e escreva em \"duvida\" o porquê. Se não tem dúvida: deixe \"duvida\" vazia.",
+ "formulario": {
+  "type": "object",
+  "required": [
+   "por_isso",
+   "beneficio",
+   "duvida"
+  ],
+  "additionalProperties": false,
+  "properties": {
+   "por_isso": {
+    "type": "string",
+    "maxLength": 90
+   },
+   "beneficio": {
+    "type": "string",
+    "enum": [
+     "1",
+     "2",
+     "3"
+    ]
+   },
+   "duvida": {
+    "type": "string",
+    "maxLength": 80
+   }
+  }
+ },
+ "prova": [
+  {
+   "frase": "característica: la plancha se apaga sola\n1) Ya no volvés de la esquina a ver si la dejaste prendida.\n2) Tu ropa no destiñe.\n3) El corte automático actúa a los ocho minutos sin movimiento.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el despertador tiene luz que aumenta de a poco\n1) Abrís los ojos sin el sobresalto del timbre.\n2) La luz tarda media hora en llegar al máximo de su intensidad.\n3) ¡Un despertador genial!",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a lanterna funciona com manivela\n1) Mesmo sem pilha em casa, você não fica no escuro.\n2) Você acha a lanterna pela cor, mesmo dentro da gaveta cheia.\n3) A manivela dobra e encaixa na lateral da lanterna.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: o aplicativo da biblioteca avisa a data de devolver\n1) Você não paga multa por esquecimento.\n2) O aviso é uma mensagem automática que o sistema envia na véspera.\n3) Você lê mais depressa.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el asiento de la bici es ancho y acolchado\n1) El asiento está relleno de gel y forrado con una tela negra.\n2) El asiento definitivo, creado para los que no se conforman.\n3) Llegás al trabajo sin dolor de tanto ir sentado.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: la escoba tiene mango largo\n1) Barrés debajo de la cama sin agacharte.\n2) La escoba junta también los líquidos.\n3) El mango es de aluminio pintado.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: la carpa se arma sola al abrirla\n1) La carpa trae un aro de alambre cosido por dentro de la tela.\n2) Llegás de noche al camping y enseguida estás durmiendo.\n3) La carpa número uno.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: la silla es apilable\n1) La silla es tan blanda como un sillón.\n2) Se pueden poner hasta ocho sillas, una encima de la otra.\n3) Fiesta terminada, patio libre otra vez.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a plaquinha do nariz é de silicone macio\n1) A lente fica protegida de riscos e de poeira o dia todo.\n2) Chega de marca vermelha no fim da tarde.\n3) São duas plaquinhas ovais.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: a jaqueta tem faixa que brilha com o farol\n1) Jaqueta top!\n2) A faixa é prateada e bem larga.\n3) À noite, o motorista vê você de longe.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: la agenda tiene un mes entero en dos páginas\n1) De un vistazo sabés qué fin de semana tenés libre.\n2) Tu letra se ve más prolija.\n3) La agenda trae veinticuatro páginas de calendario y diez de notas.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el casco trae visera que se levanta\n1) La visera gira sobre dos tornillos, uno de cada lado del casco.\n2) Un casco con toda la onda, para motociclistas con mucha personalidad.\n3) Le hablás al de la estación de servicio sin sacártelo.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: el lavarropas tiene un ciclo corto\n1) El lavarropas no hace ningún ruido, ni cuando centrifuga.\n2) El ciclo dura quince minutos y usa agua fría.\n3) La remera del partido está lista para la tarde.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: la lente tiene una capa más dura contra rayones\n1) Con esta lente vas a ver de noche como de día.\n2) Tus lentes siguen claros aunque los uses todos los días.\n3) La capa se aplica en las dos caras.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: la lente progresiva sirve para lejos y para cerca\n1) Leés el menú y saludás al mozo con los mismos anteojos.\n2) La graduación cambia de arriba hacia abajo de la lente.\n3) ¡Una lente fantástica, de primerísimo nivel!",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a lente é feita de material resistente a impacto\n1) O nome do material é policarbonato, e ele também é usado em capacetes.\n2) Uma bolada no jogo tem menos chance de quebrar a lente.\n3) Você não precisa mais limpar a lente depois do jogo.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: el pan viene ya cortado\n1) El pan dura fresco un mes entero, sin heladera.\n2) Cada paquete trae dieciséis rodajas del mismo grosor.\n3) Desayuno listo aunque salgas apurado.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a cadeira tem altura regulável\n1) Seus pés apoiam no chão, seja qual for a sua altura.\n2) A regulagem é feita por uma alavanca embaixo do assento, do lado direito.\n3) A cadeira combina com qualquer parede.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a garrafa mantém a água gelada\n1) A garrafa tem parede dupla de aço.\n2) A garrafa dos campeões!\n3) Depois de horas de caminhada, o gole ainda refresca.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a lente escurece no sol e clareia dentro de casa\n1) Seus óculos não escorregam mais quando você se abaixa.\n2) A lente muda de cor com a luz ultravioleta.\n3) Você sai para a rua sem trocar de óculos.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: el sobre trae cierre autoadhesivo\n1) Tus cartas llegan antes que las de los demás.\n2) Veinte cartas, cero pegamento.\n3) El adhesivo está cubierto por una tirita de papel que se saca.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: el paraguas tiene varillas flexibles\n1) El rey de los paraguas.\n2) Viene una ráfaga y no terminás con un paraguas roto en la mano.\n3) Las varillas son de fibra de vidrio.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o relógio tem números grandes\n1) Dá para ver a hora sem acender a luz do abajur nem pegar os óculos.\n2) O relógio não atrasa nem um segundo.\n3) Cada número tem dois centímetros de altura.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: las patillas del marco infantil llevan una banda elástica\n1) La banda se engancha en las dos patillas.\n2) Tu hijo corre en el recreo y los anteojos siguen en su lugar.\n3) Un marco súper divertido, súper lindo y súper canchero.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o tapete vai na máquina de lavar\n1) Um luxo de tapete!\n2) Caiu suco? Amanhã ele está limpo de novo.\n3) O tapete é de algodão.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o fogão portátil pesa pouco\n1) Pequeno gigante, amado por todos os aventureiros do planeta!\n2) Ele tem duzentos e oitenta gramas e três pés que dobram.\n3) Cabe na trilha sem castigar as costas.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: la heladera avisa si la puerta queda abierta\n1) El aviso es un pitido que suena cada treinta segundos.\n2) Una heladera impresionante, de otro planeta.\n3) La leche no se corta por un descuido.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: el estuche de los lentes es rígido\n1) Se te cae la cartera y tus lentes salen enteros.\n2) El estuche está hecho de metal, forrado con una tela gris muy suave.\n3) Los lentes se limpian solos adentro.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: la campera tiene bolsillo interior con cierre\n1) No pasás frío ni con diez grados bajo cero.\n2) Viajás en colectivo lleno sin tocar a cada rato si está la billetera.\n3) El bolsillo está del lado izquierdo.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: el libro tiene letra grande\n1) Un libro inolvidable.\n2) La abuela vuelve a leer sola antes de dormir.\n3) La letra es de tamaño dieciocho, con más espacio entre los renglones.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: la lente filtra los rayos ultravioletas\n1) Una maravilla de lente que enamora a todos los que la ven pasar.\n2) El filtro forma parte del material con el que se fabrica la lente.\n3) Tus ojos van protegidos mientras tomás mate en la vereda.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: el cierre de la valija lleva candado\n1) Despachás tu ropa y subís al avión con menos preocupación.\n2) Una valija de ensueño para gente que ama viajar.\n3) El candado usa una clave de tres números.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: o sapato tem sola de borracha com ranhuras\n1) Um sapato maravilhoso.\n2) As ranhuras da sola têm três milímetros.\n3) Você atravessa a calçada molhada com mais firmeza.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a lente tem tratamento contra reflexos\n1) São várias camadas finas aplicadas na lente.\n2) Nas fotos, aparecem os seus olhos, e não o brilho da janela.\n3) Uma tecnologia de outro mundo!",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: el teclado tiene luz propia\n1) Terminás la tarea sin prender la lámpara y sin despertar a tu hermana.\n2) La luz es blanca.\n3) No te vas a cansar nunca de escribir, aunque escribas todo el día.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: la olla tiene tapa de vidrio\n1) Ves si el guiso hierve sin levantar la tapa.\n2) La tapa es de vidrio templado, con un borde de acero alrededor.\n3) El guiso no se pega.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el maletín pesa medio kilo\n1) Diseño, estilo, clase, distinción: todo eso es este maletín.\n2) El maletín es de lona.\n3) Llevás la computadora, y no el cansancio, de una reunión a otra.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a mesa dobra e fica fina\n1) A mesa não mancha com vinho.\n2) A visita vai embora, e a sala volta a ter espaço.\n3) Dobrada, ela tem seis centímetros de espessura.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o caderno tem folhas que se destacam\n1) As folhas têm uma linha de furinhos perto da espiral.\n2) Entregue a tarefa sem aquela borda rasgada.\n3) Você escreve com menos dor na mão, até no fim da aula.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  }
+ ],
+ "paralela": [
+  {
+   "frase": "característica: la linterna se sujeta a la cabeza\n1) La batería alcanza para una semana entera de campamento sin recargar.\n2) La correa es elástica y se regula con una hebilla de plástico.\n3) Te deja las dos manos para cambiar la rueda.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: o estojo tem fecho de ímã\n1) O ímã fica escondido na borda.\n2) Você abre com uma mão só, com o bebê no colo.\n3) A lente nunca mais fica embaçada com o café.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o aspirador é sem fio\n1) O aparelho usa uma bateria recarregável de lítio.\n2) Aspirador é este, o resto é conversa.\n3) Aspire a escada inteira sem caçar tomada.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a armação tem hastes flexíveis\n1) Tirar os óculos com pressa já não é um susto.\n2) Você enxerga letras menores do que antes, mesmo com pouca luz.\n3) As hastes levam uma pequena mola perto da dobradiça.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el detergente se enjuaga rápido\n1) Simplemente, otro nivel de detergente.\n2) Terminás los platos y todavía llegás a ver el final de la película.\n3) El detergente trae medio litro.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o colchão tem molas separadas umas das outras\n1) O melhor colchão que já existiu.\n2) Cada mola fica dentro do seu próprio saquinho de tecido.\n3) Um vira de lado e o outro continua dormindo.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a tinta quase não tem cheiro\n1) Pinte o quarto de manhã e receba a visita à tarde sem constrangimento.\n2) Uma tinta revolucionária!\n3) A fórmula é à base de água.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: o portão tem motor silencioso\n1) Você chega tarde e não acorda a rua.\n2) Um portão nota mil, sem igual no bairro e na cidade!\n3) O motor pesa sete quilos e fica preso na parede.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a armação é de titânio, um metal muito leve\n1) Você passa o dia com ela e quase esquece que está de óculos.\n2) Uma armação simplesmente espetacular!\n3) O titânio é um metal usado em várias peças, e também nesta armação.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: el cuaderno tiene tapa dura\n1) Escribís parado, sin mesa.\n2) Un cuaderno divino, de los que ya no se ven.\n3) La tapa es de cartón de dos milímetros, forrado en tela.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a camisa é de tecido que não amassa\n1) Elegância em estado puro, para pessoas que sabem o que é bom.\n2) O tecido mistura dois tipos de fio.\n3) Sai da mala direto para a reunião.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a lente dos óculos de sol é polarizada\n1) A lente leva um filtro por dentro, entre duas camadas bem finas.\n2) O brilho da água não atrapalha mais a sua pescaria.\n3) Os óculos flutuam se caírem no rio, e você não perde nenhum.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: o carrinho de bebê dobra com um botão\n1) Ônibus chegando, e o carrinho já está fechado.\n2) Um carrinho dos sonhos, feito para famílias especiais.\n3) O botão é cinza e fica no guidão, do lado direito de quem empurra.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a panela tem cabo que não esquenta\n1) Dá para tirar do fogo sem procurar o pano.\n2) O cabo mede dezoito centímetros e é preso com dois parafusos.\n3) A comida fica pronta na metade do tempo.",
+   "gabarito": {
+    "beneficio": "1"
+   }
+  },
+  {
+   "frase": "característica: a bolsa tem alça comprida, que cruza o peito\n1) A bolsa não molha por dentro na chuva.\n2) A alça tem um metro e vinte e regula por uma fivela.\n3) As duas mãos ficam livres na feira.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: o forno tem luz e porta de vidro\n1) A lâmpada do forno é de quinze watts.\n2) O forno que toda cozinha merece.\n3) Você acompanha o bolo sem abrir a porta e sem perder o calor.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: el marco viene con plaquetas ajustables\n1) El marco más lindo.\n2) Las plaquetas van unidas al marco por un alambre fino que se puede doblar.\n3) Los anteojos se acomodan a tu nariz y no al revés.",
+   "gabarito": {
+    "beneficio": "3"
+   }
+  },
+  {
+   "frase": "característica: a mochila tem capa de chuva embutida\n1) A capa fica num bolso com zíper na parte de baixo da mochila.\n2) Seus cadernos chegam secos mesmo com temporal.\n3) Seus ombros ficam livres do peso dos livros.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: la pintura para pared se limpia con un trapo húmedo\n1) La pintura tiene terminación satinada y viene en balde de cuatro litros.\n2) Los dedos con chocolate de tu nieto ya no son un drama.\n3) La pared queda seca en dos minutos, con una sola mano de pintura.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: a lente de grau alto é feita de material mais fino\n1) Qualidade incomparável, do início ao fim.\n2) Seu grau é alto, mas ninguém precisa notar pela borda da lente.\n3) O índice do material é maior.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  },
+  {
+   "frase": "característica: la manguera se achica cuando está vacía\n1) Regar con ella es entrar en el paraíso de las plantas y las flores.\n2) La guardás en un balde y el patio queda ordenado.\n3) Sin agua, la manguera mide cinco metros; con agua, llega a quince.",
+   "gabarito": {
+    "beneficio": "2"
+   }
+  }
+ ],
+ "respondido": [],
+ "_ordem": 193
+}
