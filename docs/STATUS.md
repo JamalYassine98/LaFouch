@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudar como o Intelecto e a bibliotecária guardam e arrumam fichas e livros (para o upgrade da arrumação) | — |
 
 ## Fila
 
