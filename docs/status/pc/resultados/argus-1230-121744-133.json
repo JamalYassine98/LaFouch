@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-121744-133",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "187ab53836f956fb71ed86e7412c7bba84920430",
  "ramo": "pc/argus/argus-1230-121744-133",
  "pedido_em": "2026-12-30 12:17:44",
+ "commit": "187ab53836f956fb71ed86e7412c7bba84920430",
  "comeco": "2026-12-30 12:17:58",
- "onde": "pc",
  "argus": [
   "argus-1230-121744-133"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-121744-133": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Restaurei a memória da Stella até as 9:37 de 30/12. Antes, fiz uma cópia completa em `central/backup-2026-12-30-antes-da-volta-0937`. Conversas, lições, fichas, fila do estudo e o caderno voltaram ao ponto das 9:37. Uma coisa ficou sem mexer: a linha dos \"upgrades\" do dono não foi achada na memória, então não alterei essa parte.\n\n— TÉCNICO: Rodei `volta_memoria.py faz .` uma vez, na mesma pasta. A cópia foi feita antes (7 arquivos). Depois conferi sem `faz`:\n- conversas 2728 → 2666 (saíram 62)\n- lições 106450 → 106444 (saíram 6)\n- fichas 10711 → 10705\n- fila do estudo: 77 aulas da folha voltaram a esperar\n- caderno 1303 → 1302 e o-que-vale 167 → 144\n\nNa conferência final, a ficha \"dificuldade da stella em realizar tarefas\" ficou em 2 linhas e a ficha \"o dono\" não tem a linha dos upgrades (o script não mexeu nela; precisa de decisão sua se for para recriar). Não mexi em arquivo do projeto, não apaguei o pedido anterior (ESBOCO.md, mudanca.patch, retratos/) e não usei olhos. O pedido foi guardado como plano e marcado como implementado. Não testei nada além da própria saída do script. Pasta continua no ramo `lf-pc/argus/argus-1230-102559-917`.",
  "fim": "2026-12-30 12:18:39",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 9.142643354999997,
+ "tokens": {
+  "input_tokens": 8,
+  "cache_creation_input_tokens": 14917,
+  "cache_read_input_tokens": 787048,
+  "output_tokens": 31,
+  "falas": 4
+ },
+ "voltas": 4,
+ "minutos": 0.7
 }
