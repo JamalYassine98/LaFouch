@@ -256,7 +256,8 @@ def com_o_livro(materia, a):
     finally: _DADA.pop(materia, None)
 
 
-DA_FALA = ('fala-em-linhas',)   # OS LIVROS CURTOS DA FALA, um por TIPO (dono 29/12 12:49–12:51: "quanto mais específico, menor a chance de erro · quanto menor a quantidade, maior a chance de sucesso ·
+CONVERSA = 'fala-em-conversa'   # o livro curto de quando a forma é "conversa" (dono 30/12 00:17: o manual de etiqueta diz O QUE fazer, os manuais de IA dizem COMO escrever); sem ele na pasta, a conversa é a do livro grande
+DA_FALA = ('fala-em-linhas', CONVERSA)   # OS LIVROS CURTOS DA FALA, um por TIPO (dono 29/12 12:49–12:51: "quanto mais específico, menor a chance de erro · quanto menor a quantidade, maior a chance de sucesso ·
 # quanto menos ambíguo, melhor" · "pode ter mais de um livro, e esse livro pode abranger um certo tipo" · "exatamente o jeito da situação"): cada um é uma MATÉRIA da escola, com a sua prova. Só vale
 # na conversa depois de PASSAR nela (a aula estar na pasta da matéria); até lá, a fala é a do livro grande (tempo-livre)
 
@@ -282,6 +283,12 @@ def _em_linhas(x):
         if g.lower() != antes: antes, k = g.lower(), 0; P += [g] * bool(g)
         k += 1; P.append('%d. %s' % (k, t) if l.get('passo') == 'sim' else '- ' + t)
     return P + [s(x.get('nota'))] * (s(x.get('nota')).strip(' ."').lower() not in ('', 'nada'))
+
+
+def _em_frases(x):
+    """o formulário de uma fala de conversa → os pedaços, para a junção (cola): a resposta, cada frase de apoio, e o fecho — um parágrafo, na ordem do parágrafo (a ideia · o que a sustenta · o que fecha)"""
+    s = lambda t: ' '.join(str(t or '').split()); nada = lambda t: t.strip(' ."').lower() in ('', 'nada')
+    return [t for t in (s(x.get('resposta')), *map(s, x.get('apoio') or []), s(x.get('fecho'))) if not nada(t)]
 
 
 def _capitulo(nome):
@@ -435,10 +442,11 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
         T = _tipos_de_fala() if fala_ else {}
         # A FORMA SE ENSINA COM EXEMPLOS (dono 29/12 22:40: "talvez o que você acrescentou ela já sabe" — o livro curto ensinava a montar as linhas, que o formulário já fazia; o passo onde ela errava, este,
         # era uma linha sem exemplo nenhum): a ordem ao pé da letra, e os pares pedido → forma que cada livro curto traz ("formas"), provados junto com ele
-        tipo = 'conversa' if not T else pensa('## O que fazer\n\nVocê já escolheu falar. Leia a última fala dele na CONVERSA. Marque em "forma" o nome de UMA linha desta lista:\n- conversa — a resposta é uma coisa só, um comentário, um agradecimento ou uma pergunta\n'
-                           + '\n'.join('- %s — %s' % (m, a['quando']) for m, a in T.items()) + '\n\n## Exemplos\n\n' + '\n'.join('Ele disse: "%s"\nforma: %s\n' % (x['pedido'], x['forma']) for a in T.values() for x in a.get('formas') or []),
-                           ja + 'AGORA, A FORMA: marque "forma".', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *T]}}}, 30)[0].get('forma')   # (sem livro curto nenhum não há o que perguntar: é conversa)
-        if isinstance(tipo, str) and tipo in T: r.update(forma=tipo, promete='nada', fala=cola(_em_linhas(pensa(T[tipo]['livro'] + '\n\n' + T[tipo]['pedido'], ja + 'AGORA, ENTREGAR: preencha o formulário, até o último item.', T[tipo]['formulario'], 1700, solta=T[tipo].get('solta', SOLTA))[0])))   # a soltura é da AULA do tipo (provada junto com o texto): uma lista tem forma certa, e pede menos sorteio que uma conversa
+        tipo = 'conversa' if not [m for m in T if m != CONVERSA] else pensa('## O que fazer\n\nVocê já escolheu falar. Leia a última fala dele na CONVERSA. Marque em "forma" o nome de UMA linha desta lista:\n- conversa — a resposta é uma coisa só, um comentário, um agradecimento ou uma pergunta\n'
+                           + '\n'.join('- %s — %s' % (m, a['quando']) for m, a in T.items() if m != CONVERSA) + '\n\n## Exemplos\n\n' + '\n'.join('Ele disse: "%s"\nforma: %s\n' % (x['pedido'], x['forma']) for a in T.values() for x in a.get('formas') or []),
+                           ja + 'AGORA, A FORMA: marque "forma".', {'type': 'object', 'required': ['forma'], 'additionalProperties': False, 'properties': {'forma': {'type': 'string', 'enum': ['conversa', *(m for m in T if m != CONVERSA)]}}}, 30)[0].get('forma')   # (sem livro curto nenhum não há o que perguntar: é conversa)
+        if tipo == 'conversa' and CONVERSA in T: tipo = CONVERSA   # a conversa tem o seu livro curto
+        if isinstance(tipo, str) and tipo in T: r.update(forma=tipo, promete='nada', fala=cola((_em_frases if tipo == CONVERSA else _em_linhas)(pensa(T[tipo]['livro'] + '\n\n' + T[tipo]['pedido'], ja + 'AGORA, ENTREGAR: preencha o formulário, até o último item.', T[tipo]['formulario'], 1700, solta=T[tipo].get('solta', SOLTA))[0])))   # a soltura é da AULA do tipo (provada junto com o texto): uma lista tem forma certa, e pede menos sorteio que uma conversa
         else: r.update(pensa(livro, ja + (
             'AGORA, FALAR: escreva a "trama". Ele não leu o que você desenvolveu: o que é para ele ler vai INTEIRO nos "digo", até o fim.' if fala_ else 'AGORA, DUAS COISAS. Em "com": o que você ENTREGA à ferramenta "%s", inteiro e sozinho — ela não ouviu a conversa. Em "fala": O AVISO, UMA frase curta dizendo a ele o que você VAI FAZER. Você ainda não olhou: não adiante a resposta.' % r['escolha']), pede(B), 1700 if fala_ else 130, ve=_ao_escrever('Vontade', antes=antes), solta=SOLTA)[0])
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
