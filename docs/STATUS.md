@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | estudo e desenho no circuito: quem eu sou, com quem falo, quem sao os outros (sem mexer em codigo) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 04:21 — CLAUDINHO: a raiz desenhada no circuito (quadro da mesa): quem eu sou, com quem falo, quem sao os outros; nada de codigo mexido; espera o dono ver
 - 30/12 04:13 — CLAUDINHO: tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito
 - 30/12 03:39 — CLAUDINHO: o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar
 - 30/12 03:24 — CLAUDINHO: a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 01:51 — CLAUDINHO: circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir
 - 30/12 01:27 — CLAUDINHO: lido como o Intelecto dá nome às fichas e como elas voltam: uma ficha por fala, nome pela conversa do momento; nada mudado
 - 30/12 01:13 — CLAUDINHO: arrumação ligada (47e1b483a), ponte quente 01:12; na mesa com o dono para testar
-- 30/12 01:08 — CLAUDINHO: livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando
