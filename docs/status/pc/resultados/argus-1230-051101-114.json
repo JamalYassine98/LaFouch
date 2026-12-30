@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-051101-114": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste com frases inventadas acertou 19 de 22 de novo, com os mesmos três erros da rodada anterior: \"Você acha que a Stella entenderia isso?\", \"Pergunta para a Elia se ela já terminou\" e \"Quero. E fala para o Argus conferir depois\" (em todas, o robô viu alguém chamado quando não foi). Com as falas reais da mesa, desde 29/12, as duas leituras deram o mesmo em 237 de 244, e diferiram em 7. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_com_quem.py .` uma vez, em primeiro plano, código 0. Parte 1: \"inventadas: 19 de 22\" (erros: \"Você acha que a Stella entenderia isso?\" → ['Stella']; \"Pergunta para a Elia se ela já terminou\" → ['Elia']; \"Quero. E fala para o Argus conferir depois\" → ['Argus']); cada leitura de 0,3 a 0,5 s. Parte 2: \"244 falas de mesa desde 29/12 · as duas leituras deram no mesmo em 237 · deram em robôs diferentes em 7\"; as 7 diferenças estão listadas na saída (ex.: \"Argus, me chame de senhor Jamal\": a curta disse Argus, a grande disse Stella). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 05:13:12",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
