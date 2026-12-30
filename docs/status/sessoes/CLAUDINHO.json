@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza 3: o caderno e a Biblioteca dela (só leitura)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798629486.7618606,
+   "r": "limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço"
+  },
   {
    "t": 1798629356.609824,
    "r": "obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita"
@@ -38,10 +42,6 @@
   {
    "t": 1798626085.9970207,
    "r": "limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)"
-  },
-  {
-   "t": 1798625399.4318912,
-   "r": "limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé"
   }
  ],
  "bateria": {

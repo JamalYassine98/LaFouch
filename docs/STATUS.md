@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza 3: o caderno e a Biblioteca dela (só leitura) | — |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:18 — CLAUDINHO: limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço
 - 30/12 08:15 — CLAUDINHO: obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita
 - 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
 - 30/12 08:10 — CLAUDINHO: limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 07:29 — CLAUDINHO: limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código
 - 30/12 07:24 — CLAUDINHO: limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA
 - 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)
-- 30/12 07:09 — CLAUDINHO: limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé
