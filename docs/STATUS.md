@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | escola, licao 2: a ficha de uma pessoa (o tratamento novo troca o antigo) | work/stella/escola/intelecto/base/o-que-ainda-vale |
 
 ## Fila
 
