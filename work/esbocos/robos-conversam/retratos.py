@@ -1,5 +1,5 @@
 """Retratos HOJE × PROPOSTA dos robôs conversando (falas inventadas) + comparação elemento a elemento.
-Uso: /home/jamal/.argus/venv/bin/python work/esbocos/robos-conversam/retratos.py
+Uso: /home/jamal/.argus/venv/bin/python <esta pasta>/retratos.py (a raiz é a pasta acima que tem o build.js)
 HOJE = cópia temporária de www/ com app.js e style.css do HEAD (apagada no fim)."""
 import os, sys, json, shutil, subprocess, threading, functools, datetime
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -7,7 +7,8 @@ from playwright.sync_api import sync_playwright
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))
+RAIZ = AQUI
+while not os.path.exists(os.path.join(RAIZ, 'build.js')): RAIZ = os.path.dirname(RAIZ)
 sys.path.insert(0, os.path.join(RAIZ, 'work', 'kit')); from sim import letras_conf
 ENV = dict(os.environ, FONTCONFIG_FILE=letras_conf('android'))
 SAIDA = os.path.join(AQUI, 'retratos'); os.makedirs(SAIDA, exist_ok=True)
@@ -25,9 +26,9 @@ agora = datetime.datetime.now(datetime.timezone.utc)
 def iso(seg=0, dias=0): return (agora - datetime.timedelta(seconds=seg, days=dias)).strftime('%Y-%m-%dT%H:%M:%S.000Z')
 
 DONO = {'de': 'dono', 'texto': 'Stella, dá para fazer uma promoção no Dia das Mães?', 'em': iso(60)}
-P_TITAN = {'com': 'titan', 'pergunta': 'Titan, o senhor quer uma promoção para o Dia das Mães. Que desconto cabe sem prejuízo?'}
+P_TITAN = {'de': 'stella', 'com': 'titan', 'pergunta': 'Titan, o senhor quer uma promoção para o Dia das Mães. Que desconto cabe sem prejuízo?'}
 R_TITAN = 'Até 15%. Acima disso, 10 preços ficam abaixo do custo.'
-P_SEMP = {'com': 'semp', 'pergunta': 'Semp, com até 15% de desconto, que campanha de Dia das Mães você faria?'}
+P_SEMP = {'de': 'stella', 'com': 'semp', 'pergunta': 'Semp, com até 15% de desconto, que campanha de Dia das Mães você faria?'}
 R_SEMP = 'Um kit presente com cartão, anunciado uma semana antes.'
 T = dict(P_TITAN, resposta=R_TITAN); S_ = dict(P_SEMP, resposta=R_SEMP)
 def pensando(col): return {'de': 'stella', 'texto': '', 'em': iso(50), 'pensando': 1, 'pedidos': [], 'passo': 'perguntando ao Titan…', 'colegas': col}
@@ -41,6 +42,8 @@ CENAS = {
     '2b-dobrada-tocada': ([DONO, pronta([T])], True),
     '3a-dois-dobrada': ([DONO, pronta([T, S_], 'Dá sim, senhor: até 15%, e o Semp sugere um kit presente.')], False),
     '3b-dois-aberta': ([DONO, pronta([T, S_], 'Dá sim, senhor: até 15%, e o Semp sugere um kit presente.')], True),
+    '4-tres-colegas': ([DONO, pronta([T, dict(S_, com='laulinet'), dict(S_, com='lulinet')])], False),
+    '7-nao-respondeu': ([DONO, pronta([P_TITAN, S_], 'O Semp sugere um kit presente, senhor. O Titan ainda não me respondeu sobre o desconto.')], True),
 }
 SEM = [  # conversa SEM colegas e com um dia de antes
     {'de': 'dono', 'texto': 'Titan, quanto custa o frete de teste?', 'em': iso(300, 1)},
@@ -48,7 +51,16 @@ SEM = [  # conversa SEM colegas e com um dia de antes
     DONO, {'de': 'stella', 'texto': 'Posso preparar as ideias, senhor.', 'em': iso(40)},
 ]
 
-DUMP = """() => { const L = document.querySelector('#chatUnico .tvLista'), b = L.getBoundingClientRect();
+ANTES6 = [  # a correção: um dia de antes com várias falas, a do dono em duas linhas (a hora saía do balão)
+    {'de': 'dono', 'texto': 'Titan, quanto custa o frete de teste para uma caixa pequena?', 'em': iso(300, 1)},
+    {'de': 'titan', 'texto': 'No exemplo, G$ 25.000, senhor.', 'em': iso(290, 1)},
+    {'de': 'dono', 'texto': 'E para duas caixas?', 'em': iso(280, 1)},
+    {'de': 'titan', 'texto': 'No exemplo, G$ 40.000, senhor.', 'em': iso(270, 1)},
+    {'de': 'stella', 'texto': 'Anotei os dois valores.', 'em': iso(260, 1)},
+    DONO, {'de': 'stella', 'texto': 'Posso preparar as ideias, senhor.', 'em': iso(40)},
+]
+
+DUMP = """() => { const L = document.querySelector('#chatUnico .tvLista'), b0 = L.getBoundingClientRect(), b = { x: b0.x + parseFloat(getComputedStyle(L).paddingLeft), y: b0.y };   // x a partir do CONTEÚDO da lista (a caixa ganhou folga dos lados)
  return [...L.querySelectorAll('*')].map(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e);
   return { tag: e.tagName.toLowerCase(), cls: e.getAttribute('class') || '', col: !!e.closest('.cvCol'),
    tx: [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(),
@@ -64,7 +76,7 @@ MEDE = """() => { const L = document.querySelector('#chatUnico .tvLista'), lr = 
    if (s && c.open && B.length) o.vaoSummary = Math.round((B[0].top - s.getBoundingClientRect().bottom)*10)/10;
    const prox = c.nextElementSibling; if (prox) o.vaoAteFala = Math.round(prox.getBoundingClientRect().top - c.getBoundingClientRect().bottom);
    o.acima = c.previousElementSibling ? Math.round(c.getBoundingClientRect().top - c.previousElementSibling.getBoundingClientRect().bottom) : null;
-   o.colX = Math.round(c.getBoundingClientRect().x - lr.x);
+   o.colX = Math.round(c.getBoundingClientRect().x - lr.x - parseFloat(getComputedStyle(L).paddingLeft));
    o.margemCvL = getComputedStyle(c.querySelector('.cvL') || c).margin; }
  o.fora = [...L.querySelectorAll('*')].filter(e => { const r = e.getBoundingClientRect(); return r.width && (r.right > lr.right + .5 || r.left < lr.left - .5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX === 'visible' && getComputedStyle(e).display !== 'inline'); }).map(e => e.className || e.tagName);
  o.rostos = [...L.querySelectorAll('img')].map(i => i.getAttribute('src') + (i.naturalWidth ? '' : ' (QUEBRADA)'));
@@ -75,6 +87,10 @@ VAOS_ANTES = """() => { const d = document.querySelector('#chatUnico .cvAnt[open
  return { linha: Math.round(s.height*10)/10, vaoSummary: B[0].top - s.bottom, vaos: B.slice(1).map((r, i) => Math.round((r.top - B[i].bottom)*10)/10) }; }"""
 # só o conserto do vão, aplicado no HOJE: se depois disso der 0 pixel, a diferença do Antes aberto é só ele
 SO_CONSERTO = '.cvz .cvAnt[open]::details-content{display:flex;flex-direction:column;gap:8px}'
+
+SETA = """() => [...document.querySelectorAll('#chatUnico summary')].map(s => { const c = e => { const r = e.getBoundingClientRect(); return Math.round((r.top + r.height/2)*10)/10; }; return { texto: c(s.querySelector('span')), seta: c(s.querySelector('.dbSt')), linha: c(s) }; })"""
+# rolando até o fim, a última fala aparece inteira?
+ROLA = """() => { const L = document.querySelector('#chatUnico .tvLista'), a = L.scrollTop; L.scrollTop = 1e6; const r = L.getBoundingClientRect(), u = L.lastElementChild.getBoundingClientRect(); return { inteira: u.bottom <= r.bottom + .5, antes: Math.round(a), fim: Math.round(L.scrollTop) }; }"""
 
 def abre(b, url, w, h, erros):
     c = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2, color_scheme='dark', service_workers='block', has_touch=True, is_mobile=True, reduced_motion='reduce')
@@ -139,10 +155,10 @@ def main():
                     pgh.screenshot(path=fh); pgp.screenshot(path=fp)
                     lado(fh, fp, os.path.join(SAIDA, '%s-%s.jpg' % (nome, t)), nome + ' ' + t)
                     print('\n==', nome, t, json.dumps(pgp.evaluate(MEDE), ensure_ascii=False))
-                    if t == '390x844':
-                        c = compara(pgh.evaluate(DUMP), pgp.evaluate(DUMP))
-                        print('  apareceu', c['apareceu']); print('  sumiu', c['sumiu'])
-                        for m in c['mudou']: print('  mudou', m[:3], {k: v for k, v in m[3].items()})
+                    c = compara(pgh.evaluate(DUMP), pgp.evaluate(DUMP))
+                    print('  apareceu', c['apareceu']); print('  sumiu', c['sumiu'])
+                    for m in c['mudou']: print('  mudou', m[:3], m[3])
+                    print('  seta', pgp.evaluate(SETA), '| rolado', pgp.evaluate(ROLA))
                 # o que fica aberto depois de redesenhar (fala nova) e o toque que fecha
                 L = CENAS['2a-dobrada-fechada'][0]
                 mostra(pgp, L)
@@ -155,14 +171,11 @@ def main():
                 print('\nTOQUE/REDESENHO', t, 'tocou', a1, '| fala nova', a2, '| tocou de novo', a3, '| outra fala', a4)
                 # pensando (aberta) -> pronta: dobra
                 mostra(pgp, [DONO, pensando([T])]); mostra(pgp, [DONO, pronta([T])]); print('pensando->pronta', est())
-                # três colegas de nome longo: a linha cabe?
-                mostra(pgp, [DONO, pronta([T, dict(S_, com='laulinet'), dict(S_, com='lulinet')])]); print('3 colegas', json.dumps(pgp.evaluate(MEDE), ensure_ascii=False))
-                pgp.screenshot(path=os.path.join(SAIDA, '4-tres-colegas-%s.jpg' % t), type='jpeg', quality=88)
                 # SEM colegas, com dia de antes dobrado (e depois aberto)
-                for nome, toca in (('5-sem-colegas', False), ('5b-sem-colegas-antes-aberto', True)):
+                for nome, L5, toca in (('5-sem-colegas', SEM, False), ('5b-sem-colegas-antes-aberto', SEM, True), ('6-correcao-antes', ANTES6, True)):
                     fh, fp = os.path.join(tmp, 'h.png'), os.path.join(tmp, 'p.png')
                     ch.close(); cp.close(); ch, pgh = abre(b, uh, w, h, erros); cp, pgp = abre(b, up, w, h, erros)
-                    mostra(pgh, SEM); mostra(pgp, SEM)
+                    mostra(pgh, L5); mostra(pgp, L5)
                     if toca:
                         for pg in (pgh, pgp): pg.locator('#chatUnico .cvAnt>summary').tap(); pg.wait_for_timeout(300)
                     pgh.screenshot(path=fh); pgp.screenshot(path=fp)
