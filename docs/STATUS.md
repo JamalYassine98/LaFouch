@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a escola, sem limpeza (dono 12:26): a régua da prova e a medida do antes de 'ouvir o que ele acabou de dizer, sem repetir nem inventar' | work/stella/escola/treina.py |
 
 ## Fila
 
