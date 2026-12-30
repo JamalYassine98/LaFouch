@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Biblioteca parte B refeita: o livro abre como caderno (estudo do app) | — |
 
 ## Fila
 
