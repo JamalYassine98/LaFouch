@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a ficha do senhor chega como ficha (COM QUEM EU FALO), sem ordem dentro",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/cerebro/livre.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798611862.8500009,
+   "r": "a ficha do senhor chega como ficha, COM QUEM EU FALO, sem ordem dentro (c27329c4a); falta o dono testar a repeticao"
+  },
   {
    "t": 1798610417.8503256,
    "r": "parte 4: a ficha da pessoa ligada (d19c18f72): de quem é o fato, para quem vale, o tratamento pelo livro e pela ficha; medido 25 de 26; falta ver na conversa e a ficha da Stella"
@@ -41,10 +42,6 @@
   {
    "t": 1798600304.138726,
    "r": "livro curto 'Entregar em linhas' no ar (4148750cc) por decisão do dono, visto no celular dele; próximo: livro 'Conversar' (parágrafo: resposta · apoio · fecho) pelos manuais"
-  },
-  {
-   "t": 1798598541.3797057,
-   "r": "a entrega em linhas plana, pelos manuais (70d588996): recheio resolvido (17/17 listas inteiras); prova 8/10, não instalado (forma do café da manhã, e a prova para antes da pesquisa)"
   }
  ],
  "bateria": {
