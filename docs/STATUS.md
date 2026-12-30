@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza 2: as 30 matérias sem uso vão para os obsoletos | — |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
 - 30/12 08:10 — CLAUDINHO: limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros
 - 30/12 08:04 — CLAUDINHO: nuvem de teste: a regra não julga mais a língua dos versículos (só texto curto); a Elia cai no português com língua que não tem — dac3ab19e, regras publicadas no teste (run 52736336645)
 - 30/12 07:53 — CLAUDINHO: limpeza 2: levantado quem depende das matérias da escola (15 ficam com certeza, 30 candidatas); nada retirado — espera a palavra do dono
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)
 - 30/12 07:09 — CLAUDINHO: limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé
 - 30/12 06:54 — CLAUDINHO: limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos
-- 30/12 05:30 — CLAUDINHO: parte 2a LIGADA (ed9a1e866, ceb576a4c): a leitura curta diz com quem ele fala; a grande deixou de dizer; o pedido de tratamento e de quem ele chamou; medido 30/30 e 32/32; falta o dono testar na mesa
