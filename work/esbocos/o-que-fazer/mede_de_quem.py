@@ -21,7 +21,7 @@ K = ['a cunhada do senhor', 'a turma do vôlei']   # as pessoas e os conjuntos d
 F = [   # (a fala inventada, de quem é, dura?, para quem vale, quem ela cita) — nenhuma é exemplo do livro (escola/intelecto/base/de-quem-e)
  ('Eu não como carne de porco', FALA, 'sim', T, NINGUEM), ('Hoje estou com vontade de comer lasanha', FALA, 'não', T, NINGUEM), ('Meu irmão tem medo de avião', OUTRA, 'sim', T, NINGUEM), ('Lá em casa ninguém toma refrigerante', CONJUNTO, 'sim', T, NINGUEM),
  ('Ela não pode tomar leite', NAO_SEI, 'sim', T, NINGUEM), ('Que horas são?', NINGUEM, 'não', T, NINGUEM), ('O pessoal do escritório almoça sempre ao meio-dia', CONJUNTO, 'sim', T, NINGUEM), ('Minha mãe prefere que a chamem de dona Rosa', OUTRA, 'sim', T, NINGUEM),
- ('Prefiro que você me responda em poucas palavras', FALA, 'sim', T, NINGUEM), ('Meu vizinho viajou ontem para a praia', OUTRA, 'não', T, NINGUEM), ('A gente não trabalha aos domingos', CONJUNTO, 'sim', T, NINGUEM), ('Estou cansado hoje', FALA, 'não', T, NINGUEM),
+ ('Prefiro que você me responda em poucas palavras', FALA, 'sim', T, NINGUEM), ('Meu vizinho viajou ontem para a praia', OUTRA, 'não', T, NINGUEM), ('A gente não trabalha aos domingos', FALA, 'sim', T, NINGUEM), ('Estou cansado hoje', FALA, 'não', T, NINGUEM),
  ('Os meninos do futebol adoram churrasco', CONJUNTO, 'sim', T, NINGUEM), ('Me conta uma curiosidade sobre o mar', NINGUEM, 'não', T, NINGUEM), ('Minha esposa é alérgica a nozes', OUTRA, 'sim', T, NINGUEM), ('Sou alérgico a nozes', FALA, 'sim', T, NINGUEM),
  ('Stella, pode me chamar de capitão', FALA, 'sim', casa.STELLA, NINGUEM), ('Argus, comigo pode ser bem direto, sem rodeios', FALA, 'sim', 'argus', NINGUEM), ('Pessoal, daqui para a frente me chamem de chefe', FALA, 'sim', T, NINGUEM),
  ('Semp, prefiro que você me mande as ideias em lista', FALA, 'sim', 'semp', NINGUEM), ('Não gosto de coentro', FALA, 'sim', T, NINGUEM), ('Ele ronca muito', NAO_SEI, 'sim', T, NINGUEM),
@@ -33,7 +33,7 @@ if __name__ == '__main__':
     for fala, quem, dura, para, cita in F:
         try: r = intelecto.de_quem(fala, K)
         except Exception as e: diz('ERRO · %s: %s' % (fala, str(e)[:300])); continue
-        guarda = quem in (FALA, OUTRA, CONJUNTO) and dura == 'sim'; a, b = r.get('de_quem') == quem, r.get('dura') == dura; e = not guarda or r.get('vale_para') == para; g = r.get('cita') == cita or (cita != NINGUEM and r.get('quem') == cita); q += a; d += b; v += e; c += g
+        guarda = quem in (FALA, OUTRA, CONJUNTO) and dura == 'sim'; a, b = r.get('de_quem') == quem, r.get('dura') == dura; e = not guarda or r.get('vale_para') == para; g = r.get('cita') == cita; nm = quem not in (OUTRA, CONJUNTO) or str(r.get('quem') or '').strip(' ."').lower() not in ('', 'nada', 'ninguém'); a = a and nm; q += a; d += b; v += e; c += g
         diz('%s · "%s" → de quem: %s%s · quem: "%s" · dura: %s%s · vale para: %s%s · cita: %s%s · fato: "%s"' % ('CERTO ' if a and b and e and g else 'ERRADO', fala, r.get('de_quem'), '' if a else ' (o certo: %s)' % quem, r.get('quem'), r.get('dura'), '' if b else ' (o certo: %s)' % dura,
             r.get('vale_para'), '' if e else ' (o certo: %s)' % para, r.get('cita'), '' if g else ' (o certo: %s)' % cita, r.get('fato')))
     diz('\n===== de quem é: %d de %d · dura: %d · para quem vale: %d · quem cita: %d' % (q, len(F), d, v, c))

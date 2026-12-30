@@ -492,7 +492,8 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None):
     sys.path.insert(0, casa.memoria()); import aprende
     limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; V = [a for a in aprende.fichas() if a.get('de') == VIVEU]; fato, dq, K = limpo(P.get('fato'), 300), P.get('de_quem'), conhecidas()
     base = (SENHOR if dq == DELE else limpo(P.get('quem'), 60).strip(' ."').lower() if dq in (DE_OUTRA, DE_VARIAS) else '') if fato and fato.strip(' ."').lower() != 'nada' and P.get('dura') == 'sim' else ''
-    if dq != DELE and (not aprende._chave(base) or aprende._chave(base) == aprende._chave(SENHOR)): base = ''   # sem nome que a memória guarde, ou o nome do próprio dono: não é ficha de outra pessoa
+    if dq in (DE_OUTRA, DE_VARIAS) and P.get('cita') in K: base = P['cita']   # é alguém de quem ele já falou: o nome é o da ficha que já existe (o nome dito de outro jeito faria uma ficha gêmea)
+    if dq != DELE and aprende._chave(base) in ('', aprende._chave(SENHOR), aprende._chave(DE_NINGUEM), 'nada'): base = ''   # sem nome que a memória guarde, o nome do próprio dono, ou as saídas "ninguém" e "nada" do formulário: não é ficha de outra pessoa
     if base: nome, de = base, dq; f = next((a for a in V if _e_pessoa(a) and aprende._chave(a['assunto']) == aprende._chave(nome)), None)
     else:
         qual, F = str(anotou.get('ficha') or '') if ela else '', {aprende._chave(a['assunto']): a for a in V if not _e_pessoa(a)}; de = ''
