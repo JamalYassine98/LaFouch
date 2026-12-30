@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-102559-917",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "404a942678d0421b926e76fa350defd1388743a7",
  "ramo": "pc/argus/argus-1230-102559-917",
  "pedido_em": "2026-12-30 10:25:59",
+ "commit": "404a942678d0421b926e76fa350defd1388743a7",
  "comeco": "2026-12-30 10:26:14",
- "onde": "pc",
  "argus": [
   "argus-1230-102559-917"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-102559-917": "sonnet"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O esboço está pronto, só preparado: não publiquei nada no seu app. Quando um robô pergunta a um colega, a conversa mostra a pergunta e a resposta em balões menores; depois que ele responde ao senhor, a troca vira a linha \"Stella perguntou ao Titan\", que abre com um toque. A foto é do app montado aqui, com falas inventadas. No seu celular ainda não vi.\nConsertei junto um defeito: nos dias de antes, ao abrir, os balões ficavam colados e a hora saía do seu balão.\nPara aparecer de verdade, falta o computador mandar a pergunta do colega, o que ainda não existe. Para o senhor ver a troca enquanto acontece, a nuvem de teste também precisa de uma liberação nova.\nARQUIVO{work/esbocos/robos-conversam/retratos/3b-dois-aberta-390x844.jpg}\n— TÉCNICO:\n**Ramo:** `pc/argus/argus-1230-102559-917` (a pasta voltou a `lf-pc/argus/argus-1230-102559-917`). Não fiz commit nem push; main e nuvem sem mudança. Base do patch: app/atualiza-ao-vivo v817.\n\n**Arquivos em `work/esbocos/robos-conversam/`:**\n- `ESBOCO.md`: o que muda, fundamento, como fazer, formato para a ponte, diferenças do comparador e o que não foi conferido.\n- `mudanca.patch`: `src/nucleo/conversa.js`, `src/nucleo/chat-unico.js` e `www/style.css`. Depois de aplicar, rodar `node build.js`.\n- `retratos/`: Hoje × Proposta em 390×844 e 360×740.\n- `retratos.py` e `prova_correcao.py`: os programas que tiraram os retratos.\n\n**Plano:** as palavras do dono foram guardadas em `work/stella/memoria/planos/argus.md`, como aprovada.\n\n**Formato novo:**\n- Em cada fala (`resposta`, `mais` e `ja`): `colegas:[{com,pergunta,resposta}]`.\n- Ao vivo: campo `colegas` do pedido, em texto JSON.\n- A ponte precisa montar o campo e não cortá-lo em 200 letras. O campo ao vivo precisa de regra nova em `firestore.rules` (**precisa do dono / da NUVEM**). Detalhes no `ESBOCO.md`.\n\n**Olhos e conferências:** OLHO2 montou, OLHO4 estudou a ponte, OLHO3 e OLHO5 tiraram os retratos (todos no sonnet). As quatro conferências por código passaram, com a porta rápida do app.\n- A primeira tentativa falhou porque rodei a porta com o Python sem a biblioteca de imagem. Repetida com o ambiente do Argus, passou.\n- A correção dos balões colados eu fiz direto, depois do achado do OLHO3. O OLHO5 conferiu o resultado nos retratos.\n- O comparador `s430` é só do site; a comparação foi por código. Conversa sem colegas, com \"Antes\" fechado: 0 pixel de diferença.\n\n**Não conferido:** celular do dono, troca chegando ao vivo, animação, teclado aberto, porta completa e selo. Em 360×740 com dois colegas abertos, a fala final precisa de rolagem.",
  "fim": "2026-12-30 11:08:33",
- "conferencia": "a conferência do app passou"
+ "conferencia": "a conferência do app passou",
+ "custo_usd": 8.887140654999998,
+ "tokens": {
+  "input_tokens": 162,
+  "cache_creation_input_tokens": 892717,
+  "cache_read_input_tokens": 9536565,
+  "output_tokens": 662,
+  "falas": 81
+ },
+ "voltas": 71,
+ "minutos": 42.4
 }
