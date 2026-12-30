@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza da escola, 2º lote (o treino antigo) + levantamento da pasta obsoletos | work/stella/escola/lora.py |
 
 ## Fila
 

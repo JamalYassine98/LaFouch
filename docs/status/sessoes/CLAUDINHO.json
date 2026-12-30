@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "limpeza da escola, 2º lote (o treino antigo) + levantamento da pasta obsoletos",
+ "arquivos": [
+  "work/stella/escola/lora.py"
+ ],
  "ultimas": [
   {
    "t": 1798624484.539892,
