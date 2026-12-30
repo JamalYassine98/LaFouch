@@ -238,7 +238,7 @@ def diz_a_materia(materia, arquivo=''):
     return materia.replace('-', ' ').capitalize() + '\n'
 
 
-DIARIO, CONVERSA = 'Diário', 'Conversa'   # o que não é de matéria: o que ela fez sem aula · e onde moram as conversas da folha
+DIARIO, ESTUDOS, CONVERSA = 'Diário', 'Estudos', 'Conversa'   # os cadernos DELA (dono 30/12 10:08: livro é o que ela lê, caderno é o que ela escreve): o que fez sem aula · o que anotou ao estudar e ao rever · e onde moram as conversas da folha
 
 
 def caderno_de(materia, arquivo=''):
@@ -253,7 +253,7 @@ def estantes(esperam=()):
     """AS ESTANTES DA BIBLIOTECA (aprovado 24/12 23:56: work/esbocos/biblioteca-com-o-material) → [{e: o nome da estante, c: [os cadernos]}], na ordem de escola/ESTANTES.txt.
     Só os cadernos que ela tem: os das matérias da escola, os das provas que ela fez, os das aulas que `esperam` por ela (em branco até ela estudar) e os dois que não são
     de matéria. O caderno que o arquivo não diz entra na última estante."""
-    tem = {caderno_de(os.path.basename(d)) for d in materias()} | {caderno_de(m) for m, arq, *_ in provas(minimo=ENSAIO) if dela(arq)} | {x['c'] for x in esperam} | {DIARIO}
+    tem = {caderno_de(os.path.basename(d)) for d in materias()} | {caderno_de(m) for m, arq, *_ in provas(minimo=ENSAIO) if dela(arq)} | {x['c'] for x in esperam} | {DIARIO, ESTUDOS}
     E = [(l.split(':', 1)[0].strip(), [c.strip() for c in l.split(':', 1)[1].split('·')]) for l in open(casa.escola('ESTANTES.txt'), encoding='utf-8').read().split('\n') if ':' in l and not l.startswith('#')]
     E[-1][1].extend(sorted(tem - {c for _, C in E for c in C}))
     return [{'e': e, 'c': C} for e, C in ((e, [c for c in C if c in tem]) for e, C in E) if C]
@@ -305,7 +305,7 @@ def caderno(CX):
         ERROU.update(errou or {}); C.extend([dict(x)] if x else [])
     for x in C:
         p = x.get('p')
-        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = caderno_de(m) if m else DIARIO; x['saiu'] = bool(p.get('aula')) and not (m and os.path.isdir(pasta_da(m)))   # a aula de uma matéria que saiu da escola (30/12)
+        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = ESTUDOS if p.get('aula') or p['escolha'] == 'rever' else DIARIO;  x['saiu'] = bool(p.get('aula')) and not (m and os.path.isdir(pasta_da(m)))   # a aula de uma matéria que saiu da escola (30/12)
     C = [x for x in C if not x.get('saiu')]
     for k, (id_, t, m, f) in enumerate(livros()):   # OS LIVROS QUE ELA LÊ, cada um no caderno dele, antes do que ela escreveu (em = a ordem deles)
         try: pg = _uma_vez('livro', f, livro, os.path.getmtime)
@@ -456,7 +456,7 @@ def _conta_o_que_mudou(CX, log, poe):
     except Exception: folha = 0
     feito = tuple((f, _hora(f)) for f in sorted(feitas()))
     for lugar, marca, conta in ((BOLETIM, (feito, m(f for d in materias() for f in glob.glob(os.path.join(d, '*')))), lambda: poe(BOLETIM, boletim())),
-                                (CADERNO, (len(livre.paginas(CX)), feito), lambda: conta_caderno(CX, poe)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha), lambda: conta_material(CX, poe))):
+                                (CADERNO, (len(livre.paginas(CX)), feito), lambda: conta_caderno(CX, poe)), (MATERIAL, (q(CX, 'aulas', '*.json'), folha, len(glob.glob(casa.escola('intelecto', 'folha', '*', '*', '*.json')))), lambda: conta_material(CX, poe))):
         if _CONTOU.get(lugar) == marca: continue
         try: conta(); _CONTOU[lugar] = marca; foi.append(lugar)
         except Exception as x:   # não deu: tenta de novo quando a ponte acordar; o mesmo erro não se repete no registro
