@@ -89,6 +89,7 @@
 - **15-previas-de-link** — descartado — analisar o porquê
 - **150-robos-conversam** — IMPLEMENTAR — parte 2a LIGADA 30/12 05:27 (ed9a1e866): 'com quem ele fala' é uma leitura só disso — falta o dono testar na mesa — depois 2b: perguntar ao colega
 - **151-limpeza-da-stella** — esboço pronto — esperando o dono
+- **152-desenhos-e-videogame-saem** — esperando a vez
 - **16-padrao-de-luxo** — estudo feito — base para o design de luxo da loja
 - **16-peca-incompleta-nao-vai-ao-site** — ✅ v575 (5.50.0, 20/11) — marca e coleção obrigatórias; 19 peças de teste completas e marcadas · APP · pedido 19/11 23:07
 - **17-inicio-com-modelos** — esboço pronto — esperando o dono

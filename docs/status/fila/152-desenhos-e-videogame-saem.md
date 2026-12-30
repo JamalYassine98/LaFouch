@@ -1,0 +1,2 @@
+esperando a vez
+dono 30/12 08:57: os desenhos e o videogame da Stella podem ir embora (o diário fica). PC: cerebro/livre.py (a escolha desenhar, _artes, o desenho a pedido), fonte/ferramentas(+ensino), intelecto/maior.py, escola/aula_ao_vivo.py, central/trabalho.py, base/artes, e as linhas dos livros tempo-livre e resposta-do-dono; app: src/familias/stella-jogo.js (191 linhas) e os ganchos em chat-unico.js e stella-agora.js, cdDesenho em stella-caderno.js, CSS; nuvem: o campo desenho da página. Com cópia antes e contagem.
