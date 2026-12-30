@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudar como o Intelecto e a bibliotecária guardam e arrumam fichas e livros (para o upgrade da arrumação)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798603709.5478024,
+   "r": "livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando"
+  },
   {
    "t": 1798600994.4490488,
    "r": "livro curto 'Conversar' no ar (81aa7c4a7), experiência do dono; fumaça: estrutura ok, opinião e boa-noite ainda falham; a Elia fica para depois de estudar a trava do versículo"
@@ -38,10 +42,6 @@
   {
    "t": 1798558904.591036,
    "r": "a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra"
-  },
-  {
-   "t": 1798557687.4430475,
-   "r": "a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)"
   }
  ],
  "bateria": {

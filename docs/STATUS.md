@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | estudar como o Intelecto e a bibliotecária guardam e arrumam fichas e livros (para o upgrade da arrumação) | — |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 01:08 — CLAUDINHO: livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando
 - 30/12 00:23 — CLAUDINHO: livro curto 'Conversar' no ar (81aa7c4a7), experiência do dono; fumaça: estrutura ok, opinião e boa-noite ainda falham; a Elia fica para depois de estudar a trava do versículo
 - 30/12 00:11 — CLAUDINHO: livro curto 'Entregar em linhas' no ar (4148750cc) por decisão do dono, visto no celular dele; próximo: livro 'Conversar' (parágrafo: resposta · apoio · fecho) pelos manuais
 - 29/12 23:42 — CLAUDINHO: a entrega em linhas plana, pelos manuais (70d588996): recheio resolvido (17/17 listas inteiras); prova 8/10, não instalado (forma do café da manhã, e a prova para antes da pesquisa)
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 13:04 — CLAUDINHO: quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo
 - 29/12 12:52 — CLAUDINHO: lidos os tipos que a leitura já decide (ele · que_acao · o_que_fazer · bate) e o resolve das fichas; nada mudado
 - 29/12 12:41 — CLAUDINHO: a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra
-- 29/12 12:21 — CLAUDINHO: a prova da fala está construída e rodou no PC com o livro de hoje: 16 de 20 (15 de verdade: uma passava negando a resposta; conserto enviado)
