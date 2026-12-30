@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a hora do aviso (dono 16:20 Concordo): livro tempo-livre aula 8 + o pedido do passo da ferramenta em maior.py | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
