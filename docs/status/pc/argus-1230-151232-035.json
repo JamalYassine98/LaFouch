@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-151232-035",
+ "papel": "ARGUS",
+ "tarefa": "REFAZER O ESBOÇO 'os robôs conversam na tela' pela ideia do DONO (30/12 15:12, palavras dele): \"não é mais fácil que os próprios robôs falem? Em vez de abrir um chat dentro do chat?\". Ou seja: SEM balão recuado, SEM bloco dobrável, SEM 'chat dentro do chat'. Cada robô fala na conversa de sempre, com o balão de sempre, o rosto e o nome dele: a Stella pergunta ao Titan num balão normal dela (a fala começa pelo nome do colega: 'Titan, ...'), o Titan responde num balão normal dele, e depois a Stella responde ao senhor num balão normal. Enquanto o colega pensa, o balão 'pensando' que JÁ EXISTE, no nome dele. Colega que não responde: a Stella diz isso na fala dela, como já faz. Trabalhe no MESMO ramo pc/argus/argus-1230-102559-917 (o esboço anterior fica guardado no histórico; mova os retratos antigos para uma pasta 'anterior/' dentro do esboço, não apague). Faça: ESBOCO.md novo e curto, os retratos Hoje × Proposta dos mesmos casos (um colega; dois colegas; colega sem resposta; sem colegas = igual a hoje) nos tamanhos 360x740 e 390x844, e o mudanca.patch — que deve ficar MUITO menor: use só o balão, o 'pensando' e a ordem das falas que já existem (regra 12 do CLAUDE.md: nada de função nem CSS novo se o que existe serve; ver se JÁ EXISTE antes de criar). Diga no fim: o que o app precisa mudar (talvez quase nada), e o que a ponte precisa mandar para cada fala de colega aparecer como fala normal — só a lista, com arquivo e função. git apply --check contra o Teste (ramo app/atualiza-ao-vivo), commit no mesmo ramo, push sem forçar. Use os olhos. PROIBIDO: main, publicar no Teste, reiniciar a ponte, mexer em work/stella, usar o Intelecto ou rodar provas da escola.",
+ "commit": "8bf3d8a4c943d83b40bae79b751e53881e362592",
+ "quem": "ARGUS",
+ "em": "2026-12-30 15:12:32",
+ "modelo": "sonnet"
+}
