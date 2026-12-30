@@ -31,3 +31,10 @@ prova_plantao com as mesmas 2 falhas que já existiam, de 148).
 3. Tirar do `maior.py` o que só eles usavam (`liga(escola=)`, `anota(lora=, dose=)`, a dose zero e o `carregados()` depois de o servidor estar puro) e do plantão o `lora.py` de `PLACA_TODA`.
 4. Conferir com a placa que o estudo do B (`mede_dentro.py estado`) ainda carrega o modelo — ela sai da placa uns minutos.
 5. No PC: o que fazer com `lingua-real.gguf` e com a pasta `escola/intelecto/lora/` (as lições e provas do juiz moram lá dentro).
+
+## PARTE 2 — FEITA em 30/12 (CLAUDINHO; dono 07:03: "pode, e deve, é lixo")
+- `escola/lora.py` foi inteiro para `work/obsoletos/escola/` (ninguém o importava mais: `mede_dentro.py`, `juiz.py` e `mede_um_intelecto.py` já tinham saído).
+- Do `maior.py` saíram `anota(lora=, dose=)` com a dose zero, `carregados()`, `liga(escola=)`/`ligado(escola=)`, `SILENCIO`, `USADO` e `usado()`. Cada leitura deixa de perguntar ao servidor que LoRAs ele carrega.
+- Do plantão saíram `PLACA_TODA`, `estudo_pede_a_placa` e `camadas_do_maior`: o Intelecto fica sempre inteiro na placa; de pé fora dela, é religado inteiro com ninguém a usá-lo.
+- A trava: os casos 30a–30f de `provas/prova_plantao.py` (rodados sozinhos: 6 de 6).
+- NÃO mexido: no PC, `cerebro/intelecto/lora/lingua-real.gguf` e a pasta `escola/intelecto/lora/` (só com o dono).
