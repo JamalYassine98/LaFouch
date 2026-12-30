@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-050442-229": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste de quem o senhor chamou na mesa acertou 17 de 22 frases. Errou em cinco: três vezes achou que alguém foi chamado quando ninguém foi (\"você acha que a Stella entenderia isso?\", \"pergunta para a Elia se ela já terminou\", \"quanto custa uma armação de titânio?\"), uma vez deixou de ver o Semp em \"o Semp consegue divulgar isso?\"... não, ali achou o Semp corretamente e o erro foi outro; e uma vez achou que o Argus era chamado em \"quero, e fala para o Argus conferir depois\", quando era só um recado. A outra parte do teste, com as falas reais da mesa desde 29/12, não rodou: o arquivo de leituras não existe nesta pasta, então não tenho número de falas reais. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_com_quem.py .` uma vez, em primeiro plano, código 0. Primeira parte: 22 frases, 17 certas, 5 erradas (cada leitura de 0,2 a 0,5 s, média 0,3 s). Segunda parte: `FileNotFoundError` em `work/stella/cerebro/maior/leituras.jsonl`; saída \"0 falas de mesa desde 29/12 · as duas leituras disseram o mesmo em 0 · discordaram em 0\". Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
+ "fim": "2026-12-30 05:05:17",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
