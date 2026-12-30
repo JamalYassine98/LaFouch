@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Os robôs conversam: Hoje × Proposta</title>
+<style>
+:root{color-scheme:dark;--bg:#0f1216;--tela:#141920;--robo:#1c232d;--eu:#3a3340;--line:#2a3441;--fg:#e7edf5;--mute:#8b9bb0;--az:#5cc8ff;--rosa:#d59ab5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px 12px 40px}
+h1{font-size:19px;margin:0 0 4px;font-weight:650}p.sub{margin:0 auto 16px;color:var(--mute);font-size:13.5px;max-width:860px}h1,h2{max-width:860px;margin-left:auto;margin-right:auto}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:860px;margin:0 auto}
+@media (max-width:560px){.duo{grid-template-columns:1fr}}
+.tela{background:var(--tela);border:1px solid var(--line);border-radius:16px;padding:8px 8px 16px;min-height:420px;min-width:0}
+.rot{font-size:11px;letter-spacing:1.6px;color:var(--mute);text-align:center;margin:0 0 8px;font-weight:700}.rot.p{color:var(--az)}
+.eu{margin:0 0 16px auto;max-width:88%;width:fit-content;background:var(--eu);border-radius:16px 16px 4px 16px;padding:8px 12px;font-size:14px}
+.fala{display:flex;gap:8px;align-items:flex-start;margin:0 0 16px}
+.av{flex:none;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2f7fb0,#123f5e);border:1px solid #3a86b3;display:grid;place-items:center;font-size:12px;font-weight:700;color:#d9efff}
+.bal{background:var(--robo);border:1px solid #232c38;border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:14px;max-width:calc(100% - 40px)}
+.nm{font-size:11.5px;color:var(--mute);font-weight:600;margin:0 0 2px}
+.hr{float:right;font-size:10px;color:var(--mute);margin:8px 0 0 8px}
+/* a conversa entre eles: a mesma família de balão, menor e recuada, presa a uma linha fina */
+.entre{margin:0 0 16px 16px;padding:0 0 0 16px;border-left:1px solid var(--line);overflow:hidden;transition:max-height .5s cubic-bezier(.16,.8,.24,1),opacity .4s}
+.entre .fala{margin:0 0 8px;gap:8px}.entre .av{width:24px;height:24px;font-size:10px}
+.entre .bal{font-size:12.5px;padding:8px 8px;background:#171d26;color:#c9d4e2;border-radius:12px 12px 12px 4px}
+.entre .nm{font-size:10.5px}.entre .nm b{color:var(--az);font-weight:600}
+.dobra{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px 16px;padding:0 8px 0 16px;border-left:1px solid var(--line);color:var(--mute);font-size:12.5px;background:none;border-top:0;border-right:0;border-bottom:0;width:calc(100% - 16px);text-align:left;font-family:inherit;cursor:pointer}
+.dobra b{color:var(--fg);font-weight:600}.dobra .s{margin-left:auto;font-size:14px;transition:transform .3s}.dobra.ab .s{transform:rotate(180deg)}
+.some{opacity:0;transform:translateY(6px)}.vem{opacity:1;transform:none;transition:opacity .45s,transform .45s cubic-bezier(.16,.8,.24,1)}
+@media (prefers-reduced-motion:reduce){.vem,.entre{transition:none}}
+button.de{display:block;margin:16px auto 24px;height:44px;padding:0 24px;border-radius:22px;border:1px solid var(--az);background:none;color:var(--az);font:600 14px system-ui;cursor:pointer}
+h2{font-size:15px;margin-top:24px;margin-bottom:8px}table{border-collapse:collapse;max-width:860px;margin:0 auto;font-size:13.5px;width:100%}
+td,th{border-top:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:12px}td:first-child{width:34%;font-weight:600}
+ul{max-width:860px;margin:0 auto;padding-left:20px;font-size:13.5px;color:#c9d4e2}li{margin:0 0 8px}
+</style></head><body>
+<h1>Os robôs conversam entre si</h1>
+<p class="sub">Esboço · Hoje × Proposta · a mesma pergunta nos dois lados. A fala é inventada. O “Hoje” mostra o que acontece agora: ela responde sozinha, sem ter o ofício do Titan. Feito à mão a partir da tela do senhor (v814), para o senhor ver a ideia; o esboço montável, no código do app, vem antes de implementar.</p>
+<div class="duo">
+ <div class="tela"><p class="rot">HOJE</p>
+  <div class="eu">Stella, dá para fazer uma promoção no Dia das Mães?</div>
+  <div class="fala"><div class="av">✝</div><div><p class="nm">Stella</p><div class="bal">Acho uma ótima ideia, senhor! Podemos pensar num desconto especial para as mães. Que tal 20%?<span class="hr">04:30</span></div></div></div>
+ </div>
+ <div class="tela" id="p"><p class="rot p">PROPOSTA</p>
+  <div class="eu">Stella, dá para fazer uma promoção no Dia das Mães?</div>
+  <div class="entre" id="entre">
+   <div class="fala some" id="a"><div class="av">✝</div><div><p class="nm">Stella <b>→ Titan</b></p><div class="bal">Titan, o senhor quer uma promoção para o Dia das Mães. Que desconto cabe sem prejuízo?</div></div></div>
+   <div class="fala some" id="b"><div class="av">T</div><div><p class="nm">Titan <b>→ Stella</b></p><div class="bal">Até 15%. Acima disso, 10 preços ficam abaixo do custo.</div></div></div>
+  </div>
+  <button class="dobra some" id="dobra" aria-expanded="false"><span>A Stella consultou o <b>Titan</b></span><span class="s">⌄</span></button>
+  <div class="fala some" id="c"><div class="av">✝</div><div><p class="nm">Stella</p><div class="bal">Dá sim, senhor. O Titan me confirmou que cabe até 15% sem prejuízo. Quer que eu peça ao Semp uma ideia de campanha?<span class="hr">04:30</span></div></div></div>
+ </div>
+</div>
+<button class="de" id="de">Ver de novo</button>
+
+<h2>O que muda</h2>
+<table>
+ <tr><th>O quê</th><th>Hoje</th><th>Proposta</th></tr>
+ <tr><td>Quem responde ao senhor</td><td>quem o senhor chamou</td><td>igual: só quem o senhor chamou</td></tr>
+ <tr><td>O assunto é de outro ofício</td><td>ela responde do que não é dela</td><td>ela pergunta ao dono do ofício, e o senhor vê a pergunta e a resposta</td></tr>
+ <tr><td>A conversa entre eles</td><td>não existe</td><td>aparece enquanto acontece; quando ela responde ao senhor, dobra numa linha, que abre de novo com um toque</td></tr>
+ <tr><td>De onde veio a informação</td><td>não diz</td><td>ela diz de quem veio (“o Titan me confirmou”)</td></tr>
+</table>
+
+<h2>Por que assim (o fundamento de cada escolha)</h2>
+<ul>
+ <li><b>Balões menores e recuados, presos a uma linha fina.</b> O que é dito ao senhor fica no tamanho de sempre; o que eles dizem entre si fica um degrau abaixo. É a regra de hierarquia do design da casa: a mesma coisa com o mesmo jeito, e o que importa mais, maior.</li>
+ <li><b>A mesma família de balão, não um desenho novo.</b> Regra 13 e 15 do projeto: mesma função, mesma peça. Uma fala de robô é uma fala de robô; aqui ela só é menor.</li>
+ <li><b>“Stella → Titan” no nome.</b> Mostra de quem para quem em duas palavras. O Titan fala com ela, não com o senhor: por isso não é intromissão.</li>
+ <li><b>Dobra numa linha com ⌄ depois da resposta.</b> Regra 16 do projeto: “ler” é uma linha com ⌄, que abre ali mesmo. A conversa não enche de bastidor, e o senhor relê quando quiser. A linha tem 44 px de altura, o mínimo de toque da casa.</li>
+ <li><b>Espaços de 8 e 16.</b> Os da regra 14.</li>
+</ul>
+
+<h2>O que este esboço não decide</h2>
+<ul>
+ <li>O rosto de cada robô no balão pequeno. Usei a letra “T” só para marcar o lugar: o rosto do Titan é o que o app já tiver para ele.</li>
+ <li>Se a conversa deles fica aberta ou dobrada quando o senhor volta à conversa mais tarde. Aqui ela fica dobrada.</li>
+ <li>O último pedaço da fala dela (“quer que eu peça ao Semp…”) é só exemplo de como uma consulta pode puxar outra. Não é para sair assim.</li>
+</ul>
+<script>
+const $=i=>document.getElementById(i),E=$('entre'),D=$('dobra');let T=[];
+function roda(){T.forEach(clearTimeout);T=[];['a','b','c','dobra'].forEach(i=>{$(i).classList.remove('vem');$(i).classList.add('some')});
+ E.style.maxHeight='400px';E.style.opacity=1;D.classList.remove('ab');D.setAttribute('aria-expanded','false');D.style.display='none';
+ const v=(i,t)=>T.push(setTimeout(()=>$(i).classList.add('vem'),t));v('a',700);v('b',2300);v('c',4200);
+ T.push(setTimeout(()=>{E.style.maxHeight='0px';E.style.opacity=0;D.style.display='flex';$('dobra').classList.add('vem')},6200));}
+D.onclick=()=>{const ab=D.classList.toggle('ab');D.setAttribute('aria-expanded',ab);E.style.maxHeight=ab?'400px':'0px';E.style.opacity=ab?1:0};
+$('de').onclick=roda;roda();
+</script>
+</body></html>
