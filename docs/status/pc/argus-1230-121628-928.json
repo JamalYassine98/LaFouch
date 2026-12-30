@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-121628-928",
+ "papel": "ARGUS",
+ "tarefa": "Traga o main mais novo para a sua pasta (git fetch origin main e git checkout origin/main -- work/stella work/esbocos/volta-0937) e rode exatamente este comando, mostrando a saída inteira: python3 work/esbocos/volta-0937/volta_memoria.py . É só leitura: sem a palavra 'faz' ele não muda nada. Não rode com 'faz'. Não mude nenhum arquivo. Não use olhos.",
+ "commit": "6bc6f39d5e24bbc2da73eae77b29c0f758e8a8f5",
+ "quem": "ARGUS",
+ "em": "2026-12-30 12:16:28",
+ "modelo": "haiku"
+}
