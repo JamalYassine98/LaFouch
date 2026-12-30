@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | atualizar o circuito da Stella com o código de agora (parte 1 do plano das fichas) | — |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 01:51 — CLAUDINHO: circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir
 - 30/12 01:27 — CLAUDINHO: lido como o Intelecto dá nome às fichas e como elas voltam: uma ficha por fala, nome pela conversa do momento; nada mudado
 - 30/12 01:13 — CLAUDINHO: arrumação ligada (47e1b483a), ponte quente 01:12; na mesa com o dono para testar
 - 30/12 01:08 — CLAUDINHO: livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 23:11 — CLAUDINHO: o mesmo Intelecto para todos, parte 1 no ar (76b04b774): Argus, Titan, Semp, Lulinet e Laulinet respondem ao dono pela vontade (livre.responde robo=); fumaça no PC: funciona; falta a conversa de verdade (conferência) e a Elia. Forma da fala com exemplos: prova 9/10 passou, mas as falas trazem a página copiada — não instalado
 - 29/12 22:37 — CLAUDINHO: livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)
 - 29/12 13:26 — CLAUDINHO: a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)
-- 29/12 13:04 — CLAUDINHO: quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo

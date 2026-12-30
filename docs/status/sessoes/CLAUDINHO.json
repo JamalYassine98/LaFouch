@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "atualizar o circuito da Stella com o código de agora (parte 1 do plano das fichas)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798606285.8037193,
+   "r": "circuito atualizado com o código de agora (parte 1 do plano das fichas); espera o dono conferir"
+  },
   {
    "t": 1798604838.644313,
    "r": "lido como o Intelecto dá nome às fichas e como elas voltam: uma ficha por fala, nome pela conversa do momento; nada mudado"
@@ -38,10 +42,6 @@
   {
    "t": 1798561580.2493594,
    "r": "a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)"
-  },
-  {
-   "t": 1798560295.6186285,
-   "r": "quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo"
   }
  ],
  "bateria": {
