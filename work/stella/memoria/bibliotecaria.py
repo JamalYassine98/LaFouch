@@ -507,8 +507,8 @@ def mexidas():
 
 def o_que_vale(nome, log=print):
     """DEPOIS DA CONVERSA, A SEGUNDA CADEIRA OLHA A FICHA (dono 28/12 15:47 e 29/12 05:48–07:03; o desenho: o circuito, LEMBRAR): o mesmo Intelecto, ligado noutra porta e fora da placa (maior.FORA), lê a ficha que ganhou linhas e diz
-    quais deixaram de valer (maior.vale). POR ENQUANTO SÓ OLHA: o que ele tiraria vai ao registro da caixa (VALE) e à linha do dia; a ficha fica como está — o dono vê umas dezenas em conversa de verdade antes de ela mexer (29/12: duas
-    peças novas que já nasceram decidindo pioraram a Stella). Uma por vez; a que chega com outra em curso espera a próxima conversa. Nunca derruba nada."""
+    quais deixaram de valer (maior.vale) — e ELAS SAEM DA FICHA (dono 30/12 01:10: "Vamos experimentar. Implementa", depois de o livro reescrito ao pé da letra acertar 10 de 10 fichas inventadas; até ali ela só olhava). Nada se
+    perde: o registro da caixa (VALE) guarda a ficha INTEIRA como era antes, e o que saiu. A ficha que ganhou linha enquanto ele lia fica como está e é lida de novo na próxima conversa. Uma por vez; a que chega com outra em curso espera a próxima conversa. Nunca derruba nada."""
     import time, subprocess; sys.path[:0] = [casa.memoria(), casa.cerebro(), casa.central()]; import aprende; from intelecto import maior
     f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None); L = list((f or {}).get('contou') or [])
     if len(L) < 2: return
@@ -517,8 +517,13 @@ def o_que_vale(nome, log=print):
     try:
         with maior.ligado(log=lambda *_: None, porta=porta, camadas=maior.FORA): r = maior.vale(f['assunto'], L, porta)
         N = sorted({int(i) for i in r.get('nao_valem') or [] if 1 <= int(i) <= len(L)}) if r.get('corrigiu') == 'sim' else []
-        with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'ficha': f['assunto'], 'linhas': L, 'corrigiu': r.get('corrigiu'), 'o_que_vale': r.get('o_que_vale'), 'sairiam': N, 's': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
-        log('a segunda cadeira (só olhando) leu a ficha "%s" (%d linhas) em %.0f s: %s' % (f['assunto'][:60], len(L), time.time() - t, 'sairiam %s · vale: "%s"' % (', '.join('%d "%s"' % (i, L[i - 1][:50]) for i in N), str(r.get('o_que_vale'))[:120]) if N else 'nada deixou de valer'))
+        with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'ficha': f['assunto'], 'linhas': L, 'corrigiu': r.get('corrigiu'), 'o_que_vale': r.get('o_que_vale'), 'sairam': N, 's': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
+        def tira(F):
+            a = next((a for a in F if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None)
+            if not a or list(a.get('contou') or []) != L: N.clear(); _MEXIDAS.append(nome); return None   # ela ganhou linha enquanto ele lia: os números já não são os mesmos
+            a['contou'] = [x for i, x in enumerate(L, 1) if i not in N]; return F
+        if N: aprende._muda_fichas(tira)
+        log('a segunda cadeira leu a ficha "%s" (%d linhas) em %.0f s: %s' % (f['assunto'][:60], len(L), time.time() - t, 'saíram %s · vale: "%s"' % (', '.join('%d "%s"' % (i, L[i - 1][:50]) for i in N), str(r.get('o_que_vale'))[:120]) if N else 'nada deixou de valer'))
     except Exception as e: log('a segunda cadeira não leu a ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
     finally:
         try:   # o programa é do Windows: o que o plantão ligou do Ubuntu só sai de verdade pelo Windows (como na medida de 28/12)
