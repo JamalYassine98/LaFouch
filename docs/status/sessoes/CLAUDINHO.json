@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza 1: ler o caminho da Elia por inteiro e desenhar no circuito hoje × como fica (só leitura)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798626591.146721,
+   "r": "limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código"
+  },
   {
    "t": 1798626261.1463664,
    "r": "limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA"
@@ -40,10 +42,6 @@
   {
    "t": 1798616216.8480296,
    "r": "robos conversam, parte 1 medida: Titan, Semp, Lulinet e Laulinet pensam mas nao sabem quem sao (a ficha deles nao tem a parte Para falar); esperando o dono"
-  },
-  {
-   "t": 1798615683.8438523,
-   "r": "esboco da tela (a mao): a conversa entre dois robos aparece no chat e dobra numa linha; esperando o dono"
   }
  ],
  "bateria": {
