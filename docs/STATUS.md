@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Biblioteca parte B: o texto dos livros (PC + regra + app), estudo do código | — |
 
 ## Fila
 
