@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 3: o caderno e a Biblioteca dela (só leitura) | — |
 
 ## Fila
 
