@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza: tirar a LoRA por inteiro (escola/lora.py, a tabela do plantão, as entradas do Intelecto) — dono 07:03 'pode, e deve, é lixo'",
- "arquivos": [
-  "work/stella/escola/lora.py",
-  "work/stella/central/plantao.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798625399.4318912,
+   "r": "limpeza, 2º lote: a LoRA saiu por inteiro (3a9e1fb02) — escola/lora.py em obsoletos, plantão e Intelecto sem o treino; plantão e Stella de volta 07:09, Intelecto de pé"
+  },
   {
    "t": 1798624484.539892,
    "r": "limpeza da escola, 1º lote: três medidas antigas (mede_placa_voz, mede_placa_maior, lado) foram para work/obsoletos/escola (eee03be76); escola 13→10 arquivos"
@@ -42,10 +42,6 @@
   {
    "t": 1798614788.9051538,
    "r": "tratamento sem nome vale para o robo com quem ele fala (e62f4f745, ramo); estudo aberto: o fio entre os robos (quem ele chamou responde, o dono do oficio e consultado) - falta desenhar no circuito"
-  },
-  {
-   "t": 1798612749.3782463,
-   "r": "o livro mestre no ar (b500c52a9): proteger as pessoas, na frente dos livros de quem pensa e fala; falta o dono testar"
   }
  ],
  "bateria": {
