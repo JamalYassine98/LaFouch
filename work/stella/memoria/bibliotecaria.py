@@ -444,7 +444,7 @@ def perto(T, frase, n, corte=.5):
 # A FICHA DA PESSOA (dono 30/12 01:35: "saber informações importantes que a pessoa compartilha, e guardar na ficha da pessoa" · 01:47: "falar de outra pessoa" · o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1): o que a pessoa
 # conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre à mesa de quem pensa (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
 # A ficha guarda o que a pessoa é e gosta, e como quer ser tratada — NUNCA poder: quem é dono vem só do carimbo (casa.ve).
-SENHOR = 'o senhor'   # o nome da ficha de quem fala, quando é o dono
+SENHOR = 'o dono'   # o nome da ficha de quem fala, quando é o dono (30/12 02:35: chamava-se "o senhor", e a memória tira "senhor" do nome ao guardar: a ficha ficava sem nome e não nascia — a alergia dita não foi guardada)
 DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM = 'quem fala', 'outra pessoa', 'um conjunto de pessoas', 'não sei', 'ninguém'   # de quem é o fato contado (ouve_dela: de_quem)
 VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
 CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
