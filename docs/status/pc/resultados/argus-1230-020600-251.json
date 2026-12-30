@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-020600-251",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "427b338ce5be7f93c295a268e4a2b2b59a7df3dd",
  "ramo": "pc/argus/argus-1230-020600-251",
  "pedido_em": "2026-12-30 02:06:00",
+ "commit": "427b338ce5be7f93c295a268e4a2b2b59a7df3dd",
  "comeco": "2026-12-30 02:06:14",
- "onde": "pc",
  "argus": [
   "argus-1230-020600-251"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-020600-251": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: O teste de quem fala em cada frase acertou 15 de 16 nas duas partes (quem é e se a informação dura). A única falha foi \"Prefiro que você me responda em poucas palavras\": ele entendeu que a preferência era de outra pessoa, quando é do próprio dono, e não a guardou como coisa que dura. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_de_quem.py .` uma vez, em primeiro plano; saída final \"===== de quem é: 15 de 16 · dura: 15 de 16\". Erro único: \"Prefiro que você me responda em poucas palavras\" → de quem: ninguém (o certo: quem fala), dura: não (o certo: sim). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 02:06:29",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 2.8293528050000005,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 13529,
+  "cache_read_input_tokens": 208706,
+  "output_tokens": 17,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 0.3
 }
