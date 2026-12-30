@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-043421-367",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "f29f3b8211b2c99f1df6d2b51ad3f35db1397068",
  "ramo": "pc/argus/argus-1230-043421-367",
  "pedido_em": "2026-12-30 04:34:21",
+ "commit": "f29f3b8211b2c99f1df6d2b51ad3f35db1397068",
  "comeco": "2026-12-30 04:34:40",
- "onde": "pc",
  "argus": [
   "argus-1230-043421-367"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-043421-367": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Os sete robôs responderam às perguntas de colega (quem são e o que cuidam, cálculo, post, versículo). A conta do óculos saiu certa (255.000 guaranis). Três respostas merecem atenção: o Titan disse que encontrou um versículo sobre paciência, mas não citou nenhum texto bíblico; a Laulinet se identificou como \"Gemma 4\"; e o Titan disse que cuida de \"amor e respeito\" sem explicar. Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. Rodei `python3 work/esbocos/o-que-fazer/mede_colega.py .` uma vez, em primeiro plano, código 0. Saída final: \"responderam (ou pediram ajuda): 7 de 7\". Os sete: Titan (3 perguntas, uma usou a calculadora, outra a pesquisa na internet), Semp (2), Lulinet (1), Laulinet (1). Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 04:36:33",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 3.083874255000001,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 155112,
+  "cache_read_input_tokens": 177172,
+  "output_tokens": 19,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 1.9
 }
