@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Fila 152: app — tirar o desenho e o videogame",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798634501.4867523,
+   "r": "Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar"
+  },
   {
    "t": 1798634365.2820582,
    "r": "Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar"
@@ -38,10 +42,6 @@
   {
    "t": 1798629953.7514508,
    "r": "esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono"
-  },
-  {
-   "t": 1798629486.7618606,
-   "r": "limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço"
   }
  ],
  "bateria": {

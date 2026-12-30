@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Fila 152: app — tirar o desenho e o videogame | — |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 09:41 — CLAUDINHO: Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar
 - 30/12 09:39 — CLAUDINHO: Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar
 - 30/12 09:30 — CLAUDINHO: Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda
 - 30/12 09:27 — CLAUDINHO: Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 08:41 — CLAUDINHO: Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono
 - 30/12 08:30 — CLAUDINHO: Biblioteca parte A pronta aqui (PC: caderno sem provas de livro, 3 estantes, nomes dos livros) — NÃO enviada: o dono conversa com a Elia; espera o 'pode enviar'
 - 30/12 08:25 — CLAUDINHO: esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono
-- 30/12 08:18 — CLAUDINHO: limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço
