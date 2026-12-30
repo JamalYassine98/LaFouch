@@ -18,6 +18,9 @@
  "motores": {
   "argus-1229-234559-390": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste com as três frases rodou e as três responderam. A lista do acampamento saiu completa. A receita de arroz doce não veio: a Stella decidiu pesquisar e a saída fica sem texto, então não sei ainda se a pesquisa trouxe a receita.\n\n— TÉCNICO: busquei o main (`git fetch origin main`). Os caminhos `work/stella` e `work/esbocos/o-que-fazer` já estavam iguais ao main; não reescrevi nada. Rodei `mede_fumaca.py` com as três frases em primeiro plano: 3 de 3 FUNCIONA. Não alterei arquivos e não chamei olhos.",
+ "fim": "2026-12-29 23:47:14",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
