@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | ligar a arrumação: as linhas que deixaram de valer saem da ficha | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
@@ -338,6 +337,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 01:13 — CLAUDINHO: arrumação ligada (47e1b483a), ponte quente 01:12; na mesa com o dono para testar
 - 30/12 01:08 — CLAUDINHO: livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando
 - 30/12 00:23 — CLAUDINHO: livro curto 'Conversar' no ar (81aa7c4a7), experiência do dono; fumaça: estrutura ok, opinião e boa-noite ainda falham; a Elia fica para depois de estudar a trava do versículo
 - 30/12 00:11 — CLAUDINHO: livro curto 'Entregar em linhas' no ar (4148750cc) por decisão do dono, visto no celular dele; próximo: livro 'Conversar' (parágrafo: resposta · apoio · fecho) pelos manuais
@@ -347,4 +347,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 29/12 13:26 — CLAUDINHO: a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)
 - 29/12 13:04 — CLAUDINHO: quebra minha das 12:59 às 13:04 consertada (aa72cbfa4): toda fala caía e subia ao Claude; livro curto e prova 2 de 3 enviados, a prova precisa rodar de novo
 - 29/12 12:52 — CLAUDINHO: lidos os tipos que a leitura já decide (ele · que_acao · o_que_fazer · bate) e o resolve das fichas; nada mudado
-- 29/12 12:41 — CLAUDINHO: a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra

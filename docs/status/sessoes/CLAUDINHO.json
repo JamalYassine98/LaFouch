@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "ligar a arrumação: as linhas que deixaram de valer saem da ficha",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798604005.3765016,
+   "r": "arrumação ligada (47e1b483a), ponte quente 01:12; na mesa com o dono para testar"
+  },
   {
    "t": 1798603709.5478024,
    "r": "livro da arrumação reescrito ao pé da letra (1380894ec) e medido no PC com dez fichas inventadas: 10 de 10; a segunda cadeira continua só olhando"
@@ -40,10 +42,6 @@
   {
    "t": 1798559537.4219575,
    "r": "lidos os tipos que a leitura já decide (ele · que_acao · o_que_fazer · bate) e o resolve das fichas; nada mudado"
-  },
-  {
-   "t": 1798558904.591036,
-   "r": "a escola provou a aula nova da fala hoje × novo: NÃO PASSOU (18 contra 20 em 26; 4 pioraram) e não entrou; a prova mostrou que o mesmo livro muda de resposta de uma rodada para outra"
   }
  ],
  "bateria": {
