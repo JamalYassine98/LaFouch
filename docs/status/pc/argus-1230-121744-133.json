@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-121744-133",
+ "papel": "ARGUS",
+ "tarefa": "O dono mandou (30/12 12:13: 'restaurar TUDO, até as 9:37, e isso inclui eliminar até esse ponto as memórias da Stella' · 'rollback completo até as 9:37'). Rode exatamente este comando, uma vez só, mostrando a saída inteira: python3 work/esbocos/volta-0937/volta_memoria.py faz . Ele mesmo faz a cópia inteira antes (central/backup-2026-12-30-antes-da-volta-0937) e muda a memória pela vez. Depois rode, só para conferir: python3 work/esbocos/volta-0937/volta_memoria.py  (sem 'faz') e mostre a saída. Não mude nenhum arquivo do projeto, não apague o que sobrou do pedido anterior nesta pasta (ESBOCO.md, mudanca.patch, retratos/), não use olhos.",
+ "commit": "187ab53836f956fb71ed86e7412c7bba84920430",
+ "quem": "ARGUS",
+ "em": "2026-12-30 12:17:44",
+ "modelo": "haiku"
+}
