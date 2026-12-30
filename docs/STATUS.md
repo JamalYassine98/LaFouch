@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o livro de cliente separado (dono 16:02): a leitura dos robos que trabalham com ele (situacao aula 7) e o que e so de cliente para a Lulinet/Laulinet | work/stella/escola/intelecto/base/situacao |
 
 ## Fila
 
@@ -342,6 +341,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 16:12 — CLAUDINHO: livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria
 - 30/12 15:00 — CLAUDINHO: escola: licoes 1,3,4,5,6 no ar e testadas na mesa (o que e dele; quem e quem/tratamento; surpresa; fecho; a hora de falar); licao 2 reprovada; Argus corrigindo o esboco dos robos
 - 30/12 14:20 — CLAUDINHO: escola: licao 1 (o que e dele) e licao 3 (quem e quem nas palavras, 5a9fd06e9) no ar e testadas na mesa; licao 2 reprovada e retirada; ficha do dono consertada; falta o dono testar
 - 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
@@ -351,4 +351,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 10:14 — CLAUDINHO: Biblioteca: livros × cadernos (Estudos), folha grande, 240 aulas da folha fora — PC cae2b2cc1 e app v817 no Teste; falta o dono ver no celular e a conferência do Argus na câmera
 - 30/12 09:41 — CLAUDINHO: Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar
 - 30/12 09:39 — CLAUDINHO: Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar
-- 30/12 09:30 — CLAUDINHO: Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda
