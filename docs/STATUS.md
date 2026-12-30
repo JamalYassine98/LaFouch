@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo e desenho no circuito: quem eu sou, com quem falo, quem sao os outros (sem mexer em codigo) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
