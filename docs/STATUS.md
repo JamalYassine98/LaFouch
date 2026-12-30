@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | esboço: a Biblioteca com os livros dela e o que é dela | — |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:25 — CLAUDINHO: esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono
 - 30/12 08:18 — CLAUDINHO: limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço
 - 30/12 08:15 — CLAUDINHO: obsoletos 1: saíram 178 imagens e vídeos (111 MB) que ninguém cita — 345799009; ficam 472 citados (192 MB) para ler quem cita
 - 30/12 08:13 — CLAUDINHO: limpeza 2 FEITA: 30 matérias da escola nos obsoletos (ficam 15) — 8f9fc68a5; obsoletos medidos, esperando o dono
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 07:45 — CLAUDINHO: limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo
 - 30/12 07:29 — CLAUDINHO: limpeza 1: lido o caminho da Elia e desenhado no circuito (quadro ELIA: onde ela falha hoje × como fica); nada mudou no código
 - 30/12 07:24 — CLAUDINHO: limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA
-- 30/12 07:21 — CLAUDINHO: limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)

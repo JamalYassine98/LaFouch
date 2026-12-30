@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "esboço: a Biblioteca com os livros dela e o que é dela",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798629953.7514508,
+   "r": "esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono"
+  },
   {
    "t": 1798629486.7618606,
    "r": "limpeza 3: lido como o caderno e a Biblioteca são montados; nada mexido — é tela, vai por esboço"
@@ -38,10 +42,6 @@
   {
    "t": 1798626261.1463664,
    "r": "limpeza: saíram os 270 pedidos ao PC de sessões extintas e os 16 resultados (6a33de562); ficam 49 do ARGUS e 2 da STELLA"
-  },
-  {
-   "t": 1798626085.9970207,
-   "r": "limpeza: os 19 pedidos da TRACO ao PC saíram (2c1d05130)"
   }
  ],
  "bateria": {
