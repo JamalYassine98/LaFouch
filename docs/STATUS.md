@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | limpeza 2: as 4 matérias com tratamento próprio (só leitura) | — |
 
 ## Fila
 
