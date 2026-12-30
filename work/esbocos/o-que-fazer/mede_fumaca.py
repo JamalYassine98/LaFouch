@@ -22,5 +22,7 @@ if __name__ == '__main__':
     ferramentas.viva = lambda nome, *a, **k: 'nada'
     for frase in sys.argv[1:] or ['Boa noite, Stella. Tudo bem com você?', 'Me passa o que levar num piquenique, em formato de lista.']:
         t = time.time()
-        try: q = livre.responde(frase, (), log=lambda *a: None) or {}; diz('FUNCIONA (%.0f s) · %s → escolha %s · fala: %r' % (time.time() - t, frase, q.get('escolha'), str(q.get('fala') or '')[:400]))
+        robo, _, fr = frase.rpartition('|'); robo = robo.strip().lower() or casa.STELLA; fr = fr.strip()   # "argus| a fala" = quem responde é outro robô (29/12 22:55: o mesmo Intelecto para todos); sem nome, a Stella
+        E = []; viu = lambda t: E.append(str(t)) if str(t).startswith('a vontade dela:') else None   # o que quis e escolheu em cada volta (a ferramenta, e depois a fala)
+        try: q = livre.responde(fr, (), log=viu, cumpre=lambda e: {'veio': 'feito (na fumaça nada roda de verdade)', 'texto': 'Feito.'}, robo=robo) or {}; diz('FUNCIONA (%.0f s) · %s · %s → usou %s · escolha %s · fala: %r\n   %s' % (time.time() - t, robo, fr, [n for n, _ in q.get('usou') or []], q.get('escolha'), str(q.get('fala') or '')[:400], '\n   '.join(x[:300] for x in E)))
         except Exception: diz('ERRO · %s\n%s' % (frase, traceback.format_exc()[-900:]))

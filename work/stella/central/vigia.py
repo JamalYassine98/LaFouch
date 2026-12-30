@@ -202,18 +202,19 @@ def _ela_segue(CX, log, conversa=None):
     except Exception as e: log('a segunda cadeira (segue): %s' % str(e)[:160])
 
 
-def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None):
-    """A STELLA RESPONDE PELA VONTADE DELA (dono 26/12; o desenho: o circuito, COMO FICARIA): o cartão, a frase pronta e a marca da ficha não decidem por ela → o que ela quis (cerebro/livre.responde), ou None = o caminho de
+def _pela_vontade(ap, texto, quem, log, para=lambda: False, cumpre=None, q=casa.STELLA):
+    """QUEM RESPONDE (q), RESPONDE PELA VONTADE DELE — o MESMO Intelecto para todos (dono 29/12 22:49; até aqui só a Stella: os outros iam à frase pronta da ficha e, sem ela, subiam ao Claude toda vez).
+    A STELLA RESPONDE PELA VONTADE DELA (dono 26/12; o desenho: o circuito, COMO FICARIA): o cartão, a frase pronta e a marca da ficha não decidem por ela → o que ela quis (cerebro/livre.responde), ou None = o caminho de
     reserva: não é o dono (a vontade e o diário são só para ele), o Intelecto não leu esta fala (a nuvem, o PC sem ele), ou a fala é de PERIGO, e aí a resposta é a que já está escrita, com quem chamar."""
     try:
         sys.path[:0] = [casa.cerebro(), casa.memoria()]; import intelecto, bibliotecaria, livre
         if quem != 'dono' or not intelecto.entendeu(texto): return None
-        f = ap.lida(texto, casa.STELLA, quem=quem)
+        f = ap.lida(texto, q, quem=quem)
         if f and f.get('grupo') == bibliotecaria.PERIGO: return None
-        r = (f or {}).get('resolve') or {}; from fonte import ferramentas; q = livre.responde(texto, bibliotecaria.fio(casa.STELLA, texto), ferramentas.ganha_de(f) or (r.get('ferramenta') if r.get('passos') else ''),   # a receita que virou ferramenta DELA tem o nome dela (28/12 20:44: a dica dizia "mãos", e ela, com a pesquisa na lista, pedia ajuda)
-                                log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)))
-        return q and dict(q, entendeu=intelecto.entendeu(texto), lida=f)
-    except Exception as e: log('a vontade dela não veio (segue pela reserva): %s' % str(e)[:200]); return None
+        r = (f or {}).get('resolve') or {}; from fonte import ferramentas; v = livre.responde(texto, bibliotecaria.fio(q, texto), ferramentas.ganha_de(f) or (r.get('ferramenta') if r.get('passos') else ''),   # a receita que virou ferramenta DELA tem o nome dela (28/12 20:44: a dica dizia "mãos", e ela, com a pesquisa na lista, pedia ajuda)
+                                log=log, para=para, cumpre=cumpre and (lambda e: cumpre(e, f)), robo=q)
+        return v and dict(v, entendeu=intelecto.entendeu(texto), lida=f)
+    except Exception as e: log('a vontade de %s não veio (segue pela reserva): %s' % (q, str(e)[:200])); return None
 
 
 # O CORPO DIZ QUEM É (dono 10/12 08:51, "um Argus só" parte 1): o Argus vive em dois lugares (o PC e a nuvem) e ninguém sabia qual tinha
@@ -303,10 +304,10 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
     → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
     ap = _aprende(CX)
     try:
-        ela = _pela_vontade(ap, texto, quem, log) if ap and v == casa.STELLA else None
-        if ela:   # a Stella fala se quis falar; o resto é de quem respondeu primeiro
+        ela = _pela_vontade(ap, texto, quem, log, q=v) if ap and v not in casa.SO_DO_DONO else None
+        if ela:   # fala se quis falar; o resto é de quem respondeu primeiro
             if ela['escolha'] != 'falar' or vale and not vale(): return None
-            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), pensou=ela.get('pensou'), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: STELLA · entrou na conversa de mesa'); return t_
+            import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), pensou=ela.get('pensou'), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: %s · entrou na conversa de mesa' % v.upper()); return t_
         pr = ap.pronta(v, texto, quem=quem) if ap else None
         if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _no_registro(v, _ultima_do_intelecto()))); return None
@@ -402,10 +403,10 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
             # A STELLA NÃO PASSA POR AQUI (dono 26/12): ela quer e escolhe (_pela_vontade), e o que escolheu se cumpre no mesmo lugar (_segue_a_memoria, com o que ela disse)
             seguiu, aula_ = None, aula if q in casa.SO_DO_DONO else None; como = []
             def cumpre(e, f): sys.path.insert(0, casa.robo('argus', 'motor')); import pede_stella; return pede_stella._segue_a_memoria(texto, f, None, como, quem=QUEM, sessao=cabeca(q), dito=e)
-            ela = _pela_vontade(ap, texto, quem, log, levada, cumpre) if q == casa.STELLA else None
+            ela = _pela_vontade(ap, texto, quem, log, levada, cumpre, q) if q not in casa.SO_DO_DONO else None   # todos, menos quem é só do dono (a Elia: a aula e a Bíblia dela vêm depois)
             if levada(): return rp
             if ela:
-                rp['lida'] = (ela['lida'] or {}).get('assunto'); seguiu = ela.get('seguiu'); pr = hes = None; como.insert(0, 'a vontade dela: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto()))
+                rp['lida'] = (ela['lida'] or {}).get('assunto'); seguiu = ela.get('seguiu'); pr = hes = None; como.insert(0, 'a vontade de quem responde: %s%s · o intelecto: %s' % (''.join('%s → ' % n for n, _ in ela['usou']), ela['escolha'], _ultima_do_intelecto()))
                 if ela['escolha'] == 'falar': pensa = lambda *a: {'texto': ela['fala'], 'degrau': 'Vontade', 'caminho': como, 'consultas': [n for n, _ in ela['usou']], 'resultado': _o_que_fez(ela), 'pensou': ela.get('pensou')}
                 elif seguiu: pensa = lambda *a: seguiu   # o trabalho da sessão
                 # pediu ajuda: sobe a quem pensa (pensa, o de quem chamou)
@@ -480,7 +481,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if ap:
             try:
                 ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), pensou=rp.pop('pensou', None), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
-                if ela and disse: import bibliotecaria; bibliotecaria.guarda_momento(texto, ' '.join(disse))   # A ENTREGA INTEIRA (28/12): o que ele contou e o que ELA respondeu vão à ficha em que o Intelecto juntou a fala; só quando foi ela quem respondeu
+                if ela and q == casa.STELLA and disse: import bibliotecaria; bibliotecaria.guarda_momento(texto, ' '.join(disse))   # A ENTREGA INTEIRA (28/12): o que ele contou e o que ELA respondeu vão à ficha em que o Intelecto juntou a fala; só quando foi ela quem respondeu
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
