@@ -441,6 +441,11 @@ def perto(T, frase, n, corte=.5):
 # é a bibliotecária e ela leva até a mesa dele"). O que o dono conta à Stella fica na ficha do assunto, na mesma memória das outras fichas (aprende.fichas: de = VIVEU, oficio = a Stella): ao ouvir, o Intelecto anota o que foi
 # contado e aponta, no CATÁLOGO (só os nomes), de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Ninguém mede parecença: quem sabe que duas falas são do mesmo assunto é quem entende.
 # Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
+# A FICHA DA PESSOA (dono 30/12 01:35: "saber informações importantes que a pessoa compartilha, e guardar na ficha da pessoa" · 01:47: "falar de outra pessoa" · o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1): o que a pessoa
+# conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre à mesa de quem pensa (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
+# A ficha guarda o que a pessoa é e gosta, e como quer ser tratada — NUNCA poder: quem é dono vem só do carimbo (casa.ve).
+SENHOR = 'o senhor'   # o nome da ficha de quem fala, quando é o dono
+DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM = 'quem fala', 'outra pessoa', 'um conjunto de pessoas', 'não sei', 'ninguém'   # de quem é o fato contado (ouve_dela: de_quem)
 VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
 CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
 _APONTADA = {}   # {a fala: (o nome da ficha em que o Intelecto a juntou, o que ele contou, a ficha como estava ANTES desta fala)}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
@@ -449,7 +454,7 @@ _APONTADA = {}   # {a fala: (o nome da ficha em que o Intelecto a juntou, o que 
 def catalogo():
     """os nomes das fichas do que ela viveu, a mexida por último primeiro"""
     sys.path.insert(0, casa.memoria()); import aprende
-    return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU), key=lambda a: str(a.get('em')), reverse=True)][:CATALOGO]
+    return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) != aprende._chave(SENHOR)), key=lambda a: str(a.get('em')), reverse=True)][:CATALOGO]   # (a ficha da pessoa não é escolhida aqui: entra-se nela por de_quem e dura)
 
 
 def ouve_dela():
@@ -459,6 +464,12 @@ def ouve_dela():
     return (('contou', 300, 'os FATOS desta fala, dizendo QUEM fez: quem, o quê, com quem, quando, os nomes e os números. Escreva de fora, nunca com "eu": o dono é "o senhor" (ele diz "troquei": escreva "o senhor trocou"); a Stella é "a Stella". '
                             'Não troque a coisa pela categoria dela: "o senhor trocou a corrente da bicicleta do sobrinho dele, de manhã", e nunca "comenta sobre um hobby". A pessoa só perguntou, sem contar nada: escreva o que ela perguntou '
                             '("o senhor perguntou qual cor a Stella acha mais calma").', 'interpretacao'),
+            ('de_quem', (DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM), 'de quem é o fato que você escreveu em "contou". Marque UMA: "%s": o fato é do próprio senhor ("eu", "meu", "prefiro", e também o jeito como ele quer ser tratado: '
+                        '"me chame de…", "prefiro respostas curtas"). "%s": o fato é de UMA pessoa que não é o senhor, e a fala diz quem é ("minha irmã", "o Caio"). "%s": o fato vale para várias pessoas juntas ("lá em casa", "a gente", '
+                        '"o pessoal da obra"). "%s": o fato é de uma pessoa, e a fala NÃO diz quem é ("ela", "ele", sem o nome). "%s": a fala não conta nada sobre pessoa nenhuma (só perguntou, pediu uma coisa ou cumprimentou).'
+                        % (DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM), 'interpretacao'),
+            ('dura', ('sim', 'não'), '"sim" se o fato de "contou" continua verdade nos outros dias: o que a pessoa é, o que nunca come, o que sempre prefere, do que tem medo, como quer ser chamada, um horário de sempre. "não" se é só de hoje ou de um '
+                     'dia: uma vontade de agora ("hoje quero pizza"), um cansaço, uma viagem, uma coisa que aconteceu, um plano que pode mudar. A fala não conta nada sobre pessoa nenhuma: "não".', 'interpretacao'),
             ('ficha', (*C, NOVA, NENHUMA), 'com qual ficha do CATÁLOGO DA MEMÓRIA DELA esta fala se junta: a do mesmo assunto, a mesma coisa, a mesma pessoa ou o mesmo acontecimento, ainda que dito com outras palavras (perguntar "o que foi que eu '
                                            'consertei?" junta-se à ficha da coisa consertada; perguntar de novo "qual a sua cor favorita?" junta-se à ficha da cor favorita). "%s": o assunto ainda não tem ficha; ela nasce com o nome que você '
                                            'escreve em "assunto_do_pedido", que então é a coisa em si ("bicicleta do sobrinho", "cor favorita da Stella"), e nunca a categoria ("hobby", "pergunta"). "%s": a fala não conta nem pergunta nada que '
@@ -472,7 +483,8 @@ def junta(frase, anotou, assunto):
     if frase in _APONTADA or not (anotou or {}).get('ficha'): return
     sys.path.insert(0, casa.memoria()); import aprende
     limpo = lambda t, k: ' '.join(str(t or '').split())[:k]; qual, F = str(anotou['ficha']), {aprende._chave(a['assunto']): a for a in aprende.fichas() if a.get('de') == VIVEU}
-    nome = qual if aprende._chave(qual) in F else limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''; f = F.get(aprende._chave(nome)) if nome else None
+    dele = anotou.get('de_quem') == DELE and anotou.get('dura') == 'sim' and limpo(anotou.get('contou'), 300)   # o que ele contou DE SI e DURA: a ficha é a dele, qualquer que seja a conversa
+    nome = SENHOR if dele else qual if aprende._chave(qual) in F else limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''; f = F.get(aprende._chave(nome)) if nome else None
     _APONTADA[frase] = (f['assunto'] if f else nome if aprende._chave(nome) else '', limpo(anotou.get('contou'), 300), list((f or {}).get('contou') or []))
     while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
 
@@ -480,7 +492,20 @@ def junta(frase, anotou, assunto):
 def apontada(frase):
     """a ficha em que esta fala foi juntada, inteira, como estava antes dela → o texto para quem pensa, ou '' (nenhuma, ou a ficha nasce agora)"""
     nome, _, antes = _APONTADA.get(frase) or ('', '', [])
-    return 'a ficha "%s", com o que já foi dito disto:\n%s' % (nome, '\n'.join('- ' + x for x in antes)) if antes else ''
+    return _a_ficha(nome, antes)
+
+
+def _a_ficha(nome, linhas):   # a ficha como chega a quem pensa: a da pessoa diz o que é; as outras, o assunto
+    import aprende
+    return ('O QUE O SENHOR CONTOU DE SI, E VALE SEMPRE:' if aprende._chave(nome) == aprende._chave(SENHOR) else 'a ficha "%s", com o que já foi dito disto:' % nome) + '\n' + '\n'.join('- ' + x for x in linhas) if linhas else ''
+
+
+def da_pessoa():
+    """A FICHA DE QUEM FALA, inteira → o texto para quem pensa, ou '' (ele ainda não contou nada de si que dure). Vai à mesa em TODA fala dele, de qualquer assunto e para qualquer robô (livre.responde): não depende de busca
+    nem de a fala apontar para ela (30/12: a alergia dita num dia ficava na ficha daquela conversa, e "me sugere uma sobremesa" apontava outra)."""
+    sys.path.insert(0, casa.memoria()); import aprende
+    f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(SENHOR)), None)
+    return _a_ficha(SENHOR, list((f or {}).get('contou') or []))
 
 
 def guarda_momento(frase, resposta):
@@ -489,12 +514,12 @@ def guarda_momento(frase, resposta):
     nome, contou, _ = _APONTADA.get(frase) or ('', '', [])
     if not nome: return
     import time; sys.path.insert(0, casa.memoria()); import aprende
-    r = ' '.join(str(resposta or '').split())[:300]; linhas, k = [x for x in (contou, 'a Stella respondeu: "%s"' % r if r else '') if x], aprende._chave(nome)
+    r = ' '.join(str(resposta or '').split())[:300]; k = aprende._chave(nome); dele = k == aprende._chave(SENHOR); linhas = [x for x in (contou, 'a Stella respondeu: "%s"' % r if r and not dele else '') if x]
     def poe(F):
         f = next((a for a in F if a.get('de') == VIVEU and aprende._chave(a['assunto']) == k), None); ja = list((f or {}).get('contou') or [])
         if not linhas or ja[-len(linhas):] == linhas: return None
         if not f: f = aprende._nasce(F, nome, casa.STELLA); f['de'] = VIVEU
-        f['contou'] = (ja + linhas)[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F
+        f['contou'] = ja + linhas if dele else (ja + linhas)[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F
     aprende._muda_fichas(poe); _APONTADA[frase] = ('', '', [])   # entregue: não se guarda outra vez
     if linhas: _MEXIDAS.append(nome)   # esta ficha ganhou linhas nesta conversa: é o motivo para a segunda cadeira olhá-la depois (o_que_vale)
 
