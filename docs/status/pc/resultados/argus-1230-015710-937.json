@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-015710-937": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste de leituras em paralelo travou de novo, com o mesmo erro interno do pedido anterior. O servidor está ligado, com as quatro vagas livres. O problema está no programa de teste, que não guarda a leitura número 1. Não mexi no programa, porque o pedido proíbe mudar arquivos. Precisa de uma correção do programa antes de rodar de novo.\n\n— TÉCNICO: `git fetch origin main` trouxe origin/main em a871116f5, que inclui o commit 0e68853f7 (a medida do paralelo roda com o python do plantão). `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` atualizou os caminhos e `git status` ficou sem alterações pendentes. Rodei `python3 work/esbocos/o-que-fazer/mede_paralelo.py .` uma vez, em primeiro plano. Saída: `/props` e `/slots` mostram 4 vagas livres (n_ctx 24576). Depois: `KeyError: 1` na linha 28 de `mede_paralelo.py`, em `R[i][0] for i in Q`. Código de saída 1. Não usei olho nem ferramenta de agentes, porque era a execução de um script. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push. Não testei se o erro depende do python usado; a mensagem é de chave ausente, não de interpretador.",
+ "fim": "2026-12-30 01:57:36",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
