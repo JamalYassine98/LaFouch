@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | limpeza da escola, 2º lote (o treino antigo) + levantamento da pasta obsoletos | work/stella/escola/lora.py |
+| CLAUDINHO | limpeza: tirar a LoRA por inteiro (escola/lora.py, a tabela do plantão, as entradas do Intelecto) — dono 07:03 'pode, e deve, é lixo' | work/stella/escola/lora.py, work/stella/central/plantao.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 

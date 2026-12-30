@@ -1,8 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "limpeza da escola, 2º lote (o treino antigo) + levantamento da pasta obsoletos",
+ "agora": "limpeza: tirar a LoRA por inteiro (escola/lora.py, a tabela do plantão, as entradas do Intelecto) — dono 07:03 'pode, e deve, é lixo'",
  "arquivos": [
-  "work/stella/escola/lora.py"
+  "work/stella/escola/lora.py",
+  "work/stella/central/plantao.py",
+  "work/stella/cerebro/intelecto/maior.py"
  ],
  "ultimas": [
   {
