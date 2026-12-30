@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Fila 152: ler os desenhos por dentro (só leitura) | — |
 
 ## Fila
 
