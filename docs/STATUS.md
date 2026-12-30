@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Biblioteca: os cadernos em branco 'a estudar' das matérias que saíram ainda aparecem — achar de onde vêm | — |
+| CLAUDINHO | a escola funcionar: a prova pergunta a qualquer robô, julga o resultado, antes × depois | — |
 
 ## Fila
 
