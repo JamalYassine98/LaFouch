@@ -271,7 +271,7 @@ def _em_frases(x):
 
 
 def _capitulo(nome):
-    """(o livro com o pedido, o formulário) de um capítulo do tempo livre que tem a sua página (o caderno): na mesa vai só o dele, e não o livro
+    """(o livro com o pedido, o formulário) de um capítulo do tempo livre que tem a sua página (o caderno, o desenho): na mesa vai só o dele, e não o livro
     inteiro (29/12: os três iam juntos em toda fala — quem respondia ao dono lia também as medidas do papel de desenho)"""
     aula('tempo-livre'); a = json.load(open(_AULA['tempo-livre'][0][0], encoding='utf-8'))
     return a['livro_' + nome] + '\n\n' + a['pedido'], a['formulario_' + nome]
@@ -490,6 +490,13 @@ def passa(texto, lingua='es', porta=PORTA):
     """O MESMO TEXTO NOUTRA LÍNGUA, sem mudar o que diz (a explicação da Elia está escrita em português, e ele fala com ela em espanhol: montada de novo, a resposta mudava) → o texto. As marcas vão como [1], [2]…"""
     nome, trato = {'es': ('espanhol', 'señor'), 'pt': ('português', 'senhor')}[lingua]
     return str(usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(PASSA % (nome, trato), texto, {'type': 'object', 'required': ['texto'], 'additionalProperties': False, 'properties': {'texto': {'type': 'string'}}}, 900)[0].get('texto') or '').strip()
+
+
+def desenha(ficha, quero, porque, ja, aconteceu='', aprendi='', lembrou='', porta=PORTA):
+    """ELA DESENHA (dono 22/12 01:12 "desenhar e colorir" · 01:22 "Deixa ela fazer quando tem vontade"): o que quis → {'nome', 'partes': [{parte, forma,
+    pontos, cor}]}, na ordem da mão. aprendi = o que as aulas de Artes ensinam · lembrou = o que ela foi lembrar disto, em palavras (com os pontos do desenho de antes ela o copiava: 9 borboletas iguais, 27/12). A aula: 'tempo-livre', o livro do desenho. É uma página grande: o prazo é maior que o da conversa."""
+    livro, forma = _capitulo('desenho')
+    return usa(porta, prazo=240)(livro, 'DESENHAR\n\nQUEM EU SOU:\n%s\n\nO QUE ACONTECEU: %s\n\nO QUE JÁ DESENHEI ANTES:\n%s\n\nO QUE EU APRENDI DE DESENHO:\n%s\n\nDO QUE EU ME LEMBREI:\n%s\n\nO QUE EU QUIS: %s\nPOR QUÊ: %s' % (ficha, aconteceu or '-', ja or 'nada ainda', aprendi or 'nada ainda', lembrou or 'nada: é a primeira vez', quero, porque), forma, 3000, solta=SOLTA)[0]
 
 
 def _fonte():

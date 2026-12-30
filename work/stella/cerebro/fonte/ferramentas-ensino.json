@@ -232,7 +232,7 @@
  "maos": {
   "fez": "Mexeu no celular",
   "acao": "mexe",
-  "nao": "muda, conserta, desenha, recorta nem apaga: não mexe no que a tela É, só abre, toca e fotografa;",
+  "nao": "muda, conserta, desenha, recorta nem apaga: não mexe no que a tela É, só abre, toca e fotografa; a foto dos desenhos da Stella é de foto_do_caderno",
   "usa": [
    "vai na tela de Clientes",
    "toca em Vender",
@@ -350,10 +350,66 @@
    ]
   ]
  },
+ "desenhar": {
+  "fez": "Desenhou no caderno",
+  "acao": "cria",
+  "nao": "faz esboço de tela do app nem do site (é de esboco_montavel), nem arte para publicar; mostrar um desenho já feito é de foto_do_caderno",
+  "usa": [
+   "faz um desenho para mim",
+   "desenha uma casinha com um jardim",
+   "quero ver você desenhando no caderno",
+   "mostra o que você sabe fazer com o lápis",
+   "dibújame un barquito"
+  ],
+  "nao_usa": [
+   [
+    "desenha como ficaria a tela de Vendas com o total em cima",
+    "esboco_montavel"
+   ],
+   [
+    "que desenho bonito o seu",
+    "falar"
+   ],
+   [
+    "o que é aquela forma vermelha que você desenhou?",
+    "falar"
+   ],
+   [
+    "quais desenhos você fez hoje?",
+    "andamento"
+   ]
+  ]
+ },
+ "foto_do_caderno": {
+  "fez": "Mandou a foto do desenho",
+  "acao": "cria",
+  "nao": "faz desenho novo (é de desenhar) nem fotografa tela do app (é de maos)",
+  "usa": [
+   "me manda a foto do seu desenho",
+   "mostra aqui no chat o que você desenhou",
+   "tira uma foto do seu caderno",
+   "mandame una foto de tus dibujos",
+   "quero ver os seus desenhos"
+  ],
+  "nao_usa": [
+   [
+    "me mostra uma foto da tela de Vendas",
+    "maos"
+   ],
+   [
+    "desenha um passarinho",
+    "desenhar"
+   ],
+   [
+    "adorei a foto do seu desenho",
+    "falar"
+   ]
+  ]
+ },
  "foto_do_boletim": {
   "fez": "Mandou a foto do boletim",
   "acao": "cria",
-  "nao": "faz prova nem começa os estudos (é de estudar)",
+  "nao": "faz prova nem começa os estudos (é de estudar), nem mostra desenho (é de foto_do_caderno)",
   "usa": [
    "me mostra o seu boletim",
    "quero ver as suas notas",
@@ -363,15 +419,15 @@
   ],
   "nao_usa": [
    [
+    "mostra aqui o que você desenhou",
+    "foto_do_caderno"
+   ],
+   [
     "vai estudar agora",
     "estudar"
    ],
    [
     "parabéns pelas notas",
-    "falar"
-   ],
-   [
-    "você gostou da prova de hoje?",
     "falar"
    ]
   ]
@@ -442,7 +498,7 @@
  "esboco_montavel": {
   "fez": "Foi fazer um esboço",
   "acao": "cria",
-  "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela",
+  "nao": "muda o app de verdade; como ficou uma tela já aprovada é de tela; um desenho no caderno é de desenhar",
   "usa": [
    "faz um esboço da tela de Clientes com a busca em cima",
    "desenha como ficaria o Início sem o aviso"
