@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | atualizar o circuito da Stella com o código de agora (parte 1 do plano das fichas) | — |
 
 ## Fila
 
