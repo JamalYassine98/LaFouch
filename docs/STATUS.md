@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | Biblioteca parte B refeita: o livro abre como caderno (estudo do app) | — |
 
 ## Fila
 
@@ -340,6 +339,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 08:49 — CLAUDINHO: Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono
 - 30/12 08:41 — CLAUDINHO: Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono
 - 30/12 08:30 — CLAUDINHO: Biblioteca parte A pronta aqui (PC: caderno sem provas de livro, 3 estantes, nomes dos livros) — NÃO enviada: o dono conversa com a Elia; espera o 'pode enviar'
 - 30/12 08:25 — CLAUDINHO: esboço da Biblioteca pronto (work/esbocos/biblioteca-so-o-util); PC: apagados a cópia de treino do modelo (15,3 GB) e o modelo do juiz (2,2 GB) com a palavra do dono
@@ -349,4 +349,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 08:10 — CLAUDINHO: limpeza 2: lidas as 4 matérias especiais — só a prova antiga as usa; espera a palavra do dono para retirar os livros
 - 30/12 08:04 — CLAUDINHO: nuvem de teste: a regra não julga mais a língua dos versículos (só texto curto); a Elia cai no português com língua que não tem — dac3ab19e, regras publicadas no teste (run 52736336645)
 - 30/12 07:53 — CLAUDINHO: limpeza 2: levantado quem depende das matérias da escola (15 ficam com certeza, 30 candidatas); nada retirado — espera a palavra do dono
-- 30/12 07:45 — CLAUDINHO: limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo

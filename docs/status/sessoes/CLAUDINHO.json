@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "Biblioteca parte B refeita: o livro abre como caderno (estudo do app)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798631384.6257474,
+   "r": "Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono"
+  },
   {
    "t": 1798630909.5174007,
    "r": "Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono"
@@ -38,10 +42,6 @@
   {
    "t": 1798627995.5690296,
    "r": "limpeza 2: levantado quem depende das matérias da escola (15 ficam com certeza, 30 candidatas); nada retirado — espera a palavra do dono"
-  },
-  {
-   "t": 1798627519.986108,
-   "r": "limpeza 1: a Elia no caminho de todos (fb2b98289), ponte quente 07:43; medida no PC: responde sempre, 4 de 7 pelo gabarito (2 respostas de cabeça sem a ferramenta); falta o dono testar ao vivo"
   }
  ],
  "bateria": {
