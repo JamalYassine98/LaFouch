@@ -40,7 +40,7 @@ if __name__ == '__main__':
     # 2) as de verdade: só na caixa do PC
     L = []
     try:
-        for l in open(os.path.join(casa.cerebro(), 'maior', 'leituras.jsonl'), encoding='utf-8'):
+        for l in open(os.path.join(os.path.dirname(casa.pc_central()), 'cerebro', 'maior', 'leituras.jsonl'), encoding='utf-8'):
             try: a = json.loads(l)
             except ValueError: continue
             if a.get('passo') == 'ler' and a.get('quem') == 'dono' and 'para' in (a.get('pensou') or {}) and a.get('em', '') >= '2026-12-29': L.append(a)

@@ -411,7 +411,7 @@ def com_quem(frase, mesa, falava='', fio=(), porta=PORTA):
     da mesa a quem a fala é dita, na ordem da mesa; () = ninguém em especial (a conversa segue com quem falava). mesa = os nomes de quem está na conversa · falava = quem respondeu por último · fio = as últimas falas, cada uma com
     o nome de quem disse (o que o robô pensou não vai: ele não disse). Não olha o assunto. A aula: 'com-quem-fala'."""
     livro, forma = aula('com-quem-fala'); M = [str(m).capitalize() for m in mesa]; nomes = {'type': 'array', 'maxItems': len(M), 'items': {'type': 'string', 'enum': M}}
-    forma = dict(forma, properties={'nomes': nomes, 'para': nomes}); eu = str(falava).capitalize(); F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
+    forma = dict(forma, properties={k: nomes for k in forma['properties']}); eu = str(falava).capitalize(); F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
     r = usa(porta, prazo=120)(livro, 'NA MESA: %s\nELE FALAVA COM: %s\nCONVERSA:\n%sdono: %s' % (', '.join(M), eu or 'ninguém', ''.join('%s: %s\n' % x for x in F), ' '.join(str(frase or '').split())[:600]), forma, 80)[0]
     return _falou(tuple(M), r.get('para'))
 
