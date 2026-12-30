@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | parte 4a: a ficha do senhor (de quem é o fato → a ficha da pessoa → sempre à mesa) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "parte 4a: a ficha do senhor (de quem é o fato → a ficha da pessoa → sempre à mesa)",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py",
+  "work/stella/cerebro/livre.py"
+ ],
  "ultimas": [
   {
    "t": 1798607319.0480256,
