@@ -1,12 +1,13 @@
 {
+ "estado": "erro",
+ "onde": "pc",
  "id": "argus-1230-151614-717",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "8bf3d8a4c943d83b40bae79b751e53881e362592",
  "ramo": "pc/argus/argus-1230-151614-717",
  "pedido_em": "2026-12-30 15:16:14",
+ "commit": "8bf3d8a4c943d83b40bae79b751e53881e362592",
  "comeco": "2026-12-30 15:12:47",
- "onde": "pc",
  "argus": [
   "argus-1230-151232-035",
   "argus-1230-151614-717"
@@ -20,9 +21,22 @@
   "argus-1230-151232-035": "sonnet",
   "argus-1230-151614-717": "sonnet"
  },
- "estado": "erro",
  "conta": "plano",
  "resumo": "PARA O DONO: Acrescentei ao esboço a parte \"Quem pode falar\": um colega só fala se o senhor o chamar, ou se outro robô lhe perguntar nesta troca.\nA trava do intrometido que já está consertada continua lá, mas a ideia não passa por ela. Robô perguntando a robô é um caminho novo, e precisa de proteções próprias antes de ligar. Listei cada uma no esboço.\nO senhor decide: hoje, quando o senhor abre um assunto, até 2 colegas ainda podem entrar sem ser chamados. Isso acaba também?\nARQUIVO{work/esbocos/robos-conversam/retratos/5-so-a-stella-390x844.jpg}\n— TÉCNICO:\n- **Commit:** `a014ddde2`, no mesmo ramo, enviado sem forçar. Entraram a seção no `ESBOCO.md`, o retrato `5-so-a-stella` (0 pixel em relação a hoje) e as duas frases do dono no plano, que segue aprovado e não implementado.\n- **Trava de hoje** (só leitura):\n  - `work/stella/central/vigia.py`, `com_vontade` (277), commit `8fd9a3e57`.\n  - `memoria/aprende.py`, `pela_mesa` (602–621).\n  - `cerebro/intelecto/maior.py`, `com_quem` (386).\n  - O OLHO5 não achou prova de `com_vontade` nem de `com_quem` em `work/stella/provas`.\n- **Brechas a fechar:**\n  - A fala de robô ser lida como fala do dono.\n  - O carimbo `quem='dono'` gravar a pergunta na memória.\n  - Laço entre robôs.\n  - `com_vontade` somar mais gente à troca.\n  - A próxima fala sem nome ir para o colega.\n  - A Elia entrar na troca.\n- **Conferência:** a do OLHO5 não passou, por não confirmar o número 277, mesmo no opus. O `git grep` mostra `com_vontade` na linha 277.\n- **Para a sessão:** o plantão gravou um \"rodando\" enquanto a pasta estava no meu ramo provisório do Teste. O ramo `pc/argus/argus-1230-151614-717` ficou com o histórico do Teste e uma pasta temporária minha (`tmp-esboco-confere/`). O main e o Teste não mudaram. A pasta voltou a `lf-pc/argus/argus-1230-151232-035`, então o próximo envio desse ramo pode ser recusado.",
  "fim": "2026-12-30 15:45:50",
- "motivo": "a conferência não passou: número sem fonte (277): confirme no degrau de cima e rode de novo com --compara"
+ "motivo": "a conferência não passou: número sem fonte (277): confirme no degrau de cima e rode de novo com --compara",
+ "custo_usd": 11.391835140000001,
+ "tokens": {
+  "input_tokens": 180,
+  "cache_creation_input_tokens": 739742,
+  "cache_read_input_tokens": 8210520,
+  "output_tokens": 755,
+  "falas": 89
+ },
+ "voltas": 23,
+ "minutos": 33.1,
+ "gasto_de": [
+  "argus-1230-151232-035",
+  "argus-1230-151614-717"
+ ]
 }
