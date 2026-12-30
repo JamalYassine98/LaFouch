@@ -1,0 +1,10 @@
+{
+ "pedido": "argus-1230-142940-118",
+ "olho": "OLHO3",
+ "modelo": "opus",
+ "peso": "normal",
+ "passou": false,
+ "motivo": "a resposta está nas palavras do olho (o código confere os números, não as palavras); o opus NÃO confirmou os números (11, 22)",
+ "fazer": "usar a resposta do degrau de cima",
+ "modelo_cima": "opus"
+}
