@@ -339,7 +339,7 @@ def _a_fala(q, a, materia):
     """A PROVA DA FALA (dono 29/12: "a escola é termômetro, não escola" · "se fizermos um sistema onde a própria escola muda o livro até ir melhorando?"): a pergunta passa
     pela fala DE VERDADE (cerebro/livre.responde: ela pensa, escolhe e escreve, com quem ela é e o que lembra), com o livro `a` no lugar do de hoje, e para na PRIMEIRA
     escolha: nenhuma ferramenta roda (a que ela escolheu fica anotada) e nada é guardado. O que se corrige é CONSEQUÊNCIA do que ela fez, como o tipo no montar-frase:
-    'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
+    'escolha' (a primeira) · 'buscou' (sim = não escolheu falar) · 'marcou' (a forma que ela marcou antes de escrever: conversa ou o livro curto; vazio se não escolheu falar) · 'forma' (linhas = cada item na sua linha · corrida) · 'tem' (o que o gabarito pede que a fala traga:
     veio → o mesmo texto; não veio → vazio) · 'sem' (o que a fala NÃO pode trazer: ficou de fora → o mesmo texto. 29/12: "a chave não está na gaveta azul, está no vaso" trazia
     "gaveta azul" e negava — o vaso era o exemplo do livro, dito como fato). A pergunta: "CONVERSA:\\ndono: …\\nrobô: …\\ndono: a fala" — as de antes são o fio. → (a resposta, os segundos, 0, {})"""
     import livre; from fonte import ferramentas; from intelecto import maior
@@ -357,12 +357,12 @@ def _a_fala(q, a, materia):
     # CONTRA A SORTE (29/12: o MESMO livro respondeu diferente à mesma pergunta em duas rodadas — a lista da praia errada às 12:20 e certa às 12:40): cada pergunta é feita as vezes da entrada da
     # escola (a 1ª e mais REPETE: 2 de 3 decide), e vale, em cada linha do gabarito, o que saiu mais vezes
     import entrada; t = time.time(); V = [uma() for _ in range(entrada.REPETE + 1)]
-    return dict({k: collections.Counter(v[k] for v in V).most_common(1)[0][0] for k in ('escolha', 'buscou', 'forma', 'tem', 'sem')}, falas=[v['fala'] for v in V], vezes=[{k: v[k] for k in q['gabarito']} for v in V]), round(time.time() - t, 2), 0, {}
+    return dict({k: collections.Counter(v[k] for v in V).most_common(1)[0][0] for k in ('escolha', 'buscou', 'marcou', 'forma', 'tem', 'sem')}, falas=[v['fala'] for v in V], vezes=[{k: v[k] for k in ('marcou', *q['gabarito'])} for v in V]), round(time.time() - t, 2), 0, {}
 
 
 def _medida(r, fala, tem, sem, na_fala):
     """o que a fala dela fez, em linhas que se corrigem (_a_fala)"""
-    return {'escolha': r.get('escolha') or '', 'buscou': 'não' if r.get('escolha') == 'falar' else 'sim', 'forma': 'linhas' if len(re.findall(r'(?m)^\s*(?:[-•–]|\d+[.)])\s', fala)) >= 2 else 'corrida',
+    return {'escolha': r.get('escolha') or '', 'buscou': 'não' if r.get('escolha') == 'falar' else 'sim', 'marcou': (r.get('forma') or 'conversa') if r.get('escolha') == 'falar' else '', 'forma': 'linhas' if len(re.findall(r'(?m)^\s*(?:[-•–]|\d+[.)])\s', fala)) >= 2 else 'corrida',
             'tem': tem if tem and na_fala(tem) else '', 'sem': sem if sem and not na_fala(sem) else '', 'fala': fala}
 
 

@@ -1,7 +1,41 @@
 {
  "_sobre": "2ª VERSÃO (29/12 22:22), pelo que o dono viu (\"ela toma no sentido literal as coisas\" · \"ela é MEGA obediente\") e pelos manuais lidos (Google para modelos de aparelho e modelos menores; Anthropic): blocos marcados com ##, só ordens literais, três exemplos diferentes entre si em vez de um (ela copiou \"O que precisa\" do exemplo único), nenhum \"ERRADO\", e a escrita com menos sorteio (\"solta\": 0.2). A 1ª versão (13:00) tirou 5 de 10 — \"UM item em cada linha\" foi lido como um item. O PRIMEIRO LIVRO CURTO DA FALA (29/12 13:00), pelas pistas do dono (12:49–12:51): ensina o método (preencher em ordem, como a aula da situação), um caso só, pouco texto, um jeito só. Nasce do que a prova da fala mediu (lista e passo a passo: 1 de 4, e balançando) e do que o dono ensinou no chat às 12:47 (receita vai em lista). Em prova: só vale na conversa se passar na escola.",
  "aula": "entregar em linhas",
- "quando": "ele pediu uma coisa que se lê de cima para baixo: uma lista, uma receita, um passo a passo",
+ "quando": "a resposta é uma lista de várias coisas, uma receita, ou vários passos em ordem",
+ "formas": [
+  {
+   "pedido": "Me faz a lista do que comprar na feira.",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Você gosta de acampar?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "Qual é a receita de pão de queijo?",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Quanto tempo o arroz leva para cozinhar?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "Como eu planto um pé de tomate? Me explica as etapas.",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Bom dia! Tudo bem com você?",
+   "forma": "conversa"
+  },
+  {
+   "pedido": "O que eu preciso levar para acampar?",
+   "forma": "fala-em-linhas"
+  },
+  {
+   "pedido": "Qual é o nome da minha rua?",
+   "forma": "conversa"
+  }
+ ],
  "livro": "## O que fazer\n\nEle pediu uma lista, uma receita ou um passo a passo. Entregue a coisa inteira nesta fala. Preencha os três campos, nesta ordem.\n\n\"abre\": escreva uma frase curta que apresenta a coisa e termina em dois-pontos. Ponha \"senhor\" na frase.\n\n\"partes\": escreva uma parte para cada grupo de itens. Em cada parte:\n- \"nome\": escreva o nome deste grupo, com as palavras do assunto dele.\n- \"numerada\": escreva \"sim\" se os itens são passos que se fazem em ordem. Escreva \"não\" se são coisas de uma lista.\n- \"itens\": escreva todos os itens deste grupo. Cada item ocupa uma linha de \"itens\". Escreva o item sem traço e sem número: o programa põe.\n\n\"nota\": escreva uma dica curta sobre o assunto. Se não tem dica, escreva \"nada\".\n\nOs itens vêm do que você sabe, do que ele disse na CONVERSA e do que a ferramenta trouxe em O QUE JÁ FIZ DESDE ENTÃO.\n\n## Exemplos\n\nPedido: o que levar para pescar, em lista.\nabre: \"Para a pescaria, senhor:\"\npartes:\n  nome: \"Equipamento\" · numerada: \"não\" · itens: \"a vara\" / \"o molinete\" / \"os anzóis\" / \"a isca\" / \"o balde\"\nnota: \"nada\"\n\nPedido: a receita de limonada.\nabre: \"A limonada, senhor:\"\npartes:\n  nome: \"Ingredientes\" · numerada: \"não\" · itens: \"4 limões\" / \"1 litro de água\" / \"açúcar a gosto\" / \"gelo\"\n  nome: \"Modo de preparo\" · numerada: \"sim\" · itens: \"Esprema os limões.\" / \"Misture o suco com a água e o açúcar.\" / \"Sirva com gelo.\"\nnota: \"Fica melhor bem gelada.\"\n\nPedido: como trocar o pneu do carro, passo a passo.\nabre: \"Para trocar o pneu, senhor:\"\npartes:\n  nome: \"Passos\" · numerada: \"sim\" · itens: \"Pare o carro num lugar plano.\" / \"Afrouxe os parafusos da roda.\" / \"Levante o carro com o macaco.\" / \"Troque a roda e aperte os parafusos.\"\nnota: \"nada\"\n\n## Por quê\n\nQuem lê uma lista procura com os olhos, de cima para baixo. Com todos os itens na fala, ele não precisa pedir de novo.",
  "pedido": "Preencha \"abre\", depois \"partes\", depois \"nota\".",
  "formulario": {
