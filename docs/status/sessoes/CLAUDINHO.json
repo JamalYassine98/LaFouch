@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "as fichas do Titan, do Semp, da Lulinet e da Laulinet no formato da do Argus (Para falar), sem mudar o texto",
+ "arquivos": [
+  "work/stella/robos"
+ ],
  "ultimas": [
   {
    "t": 1798616216.8480296,

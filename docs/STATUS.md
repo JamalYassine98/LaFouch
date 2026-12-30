@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | as fichas do Titan, do Semp, da Lulinet e da Laulinet no formato da do Argus (Para falar), sem mudar o texto | work/stella/robos |
 
 ## Fila
 
