@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | v816: a letra da página do livro; documentos; conferência; ir ao ar; foto na mesa | — |
+| CLAUDINHO | Biblioteca: as aulas da folha das matérias que saíram ainda aparecem como cadernos — tirar da folha | — |
 
 ## Fila
 
