@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: a Biblioteca com os livros dela e o que é dela | — |
 
 ## Fila
 
