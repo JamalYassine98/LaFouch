@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | os livros identicos as 06:21 (dono 12:55: 'So recupera os livros nada mais') | work/stella/escola/intelecto/base |
 
 ## Fila
 
@@ -341,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 12:56 — CLAUDINHO: os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar
 - 30/12 12:19 — CLAUDINHO: ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta
 - 30/12 10:14 — CLAUDINHO: Biblioteca: livros × cadernos (Estudos), folha grande, 240 aulas da folha fora — PC cae2b2cc1 e app v817 no Teste; falta o dono ver no celular e a conferência do Argus na câmera
 - 30/12 09:41 — CLAUDINHO: Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar
@@ -350,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 09:13 — CLAUDINHO: esboço: o livro com letra e formato de livro, Dela sem Desenhos — enviado; implementação pronta AQUI (PC, regra, app), não enviada
 - 30/12 08:58 — CLAUDINHO: levantado onde moram os desenhos e o videogame (Fila 152); nada retirado
 - 30/12 08:49 — CLAUDINHO: Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono
-- 30/12 08:41 — CLAUDINHO: Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono

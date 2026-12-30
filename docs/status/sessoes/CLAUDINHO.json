@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "os livros identicos as 06:21 (dono 12:55: 'So recupera os livros nada mais')",
- "arquivos": [
-  "work/stella/escola/intelecto/base"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798646218.0691404,
+   "r": "os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar"
+  },
   {
    "t": 1798643953.6442497,
    "r": "ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta"
@@ -40,10 +42,6 @@
   {
    "t": 1798631384.6257474,
    "r": "Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono"
-  },
-  {
-   "t": 1798630909.5174007,
-   "r": "Biblioteca parte B: o livro aberto esboçado com o app de verdade; PC (aula_ao_vivo.livros/livro) e app (stella-caderno.js) prontos AQUI, não enviados — espera o dono"
   }
  ],
  "bateria": {
