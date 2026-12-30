@@ -36,13 +36,13 @@
    "forma": "conversa"
   }
  ],
- "livro": "## O que fazer\n\nEle pediu uma lista, uma receita ou um passo a passo. Entregue a coisa inteira nesta fala. Preencha os três campos, nesta ordem.\n\n\"abre\": escreva uma frase curta que apresenta a coisa e termina em dois-pontos. Ponha \"senhor\" na frase.\n\n\"partes\": escreva uma parte para cada grupo de itens. Em cada parte:\n- \"nome\": escreva o nome deste grupo, com as palavras do assunto dele.\n- \"numerada\": escreva \"sim\" se os itens são passos que se fazem em ordem. Escreva \"não\" se são coisas de uma lista.\n- \"itens\": escreva todos os itens deste grupo. Cada item ocupa uma linha de \"itens\". Escreva o item sem traço e sem número: o programa põe.\n\n\"nota\": escreva uma dica curta sobre o assunto. Se não tem dica, escreva \"nada\".\n\nOs itens vêm do que você sabe, do que ele disse na CONVERSA e do que a ferramenta trouxe em O QUE JÁ FIZ DESDE ENTÃO.\n\n## Exemplos\n\nPedido: o que levar para pescar, em lista.\nabre: \"Para a pescaria, senhor:\"\npartes:\n  nome: \"Equipamento\" · numerada: \"não\" · itens: \"a vara\" / \"o molinete\" / \"os anzóis\" / \"a isca\" / \"o balde\"\nnota: \"nada\"\n\nPedido: a receita de limonada.\nabre: \"A limonada, senhor:\"\npartes:\n  nome: \"Ingredientes\" · numerada: \"não\" · itens: \"4 limões\" / \"1 litro de água\" / \"açúcar a gosto\" / \"gelo\"\n  nome: \"Modo de preparo\" · numerada: \"sim\" · itens: \"Esprema os limões.\" / \"Misture o suco com a água e o açúcar.\" / \"Sirva com gelo.\"\nnota: \"Fica melhor bem gelada.\"\n\nPedido: como trocar o pneu do carro, passo a passo.\nabre: \"Para trocar o pneu, senhor:\"\npartes:\n  nome: \"Passos\" · numerada: \"sim\" · itens: \"Pare o carro num lugar plano.\" / \"Afrouxe os parafusos da roda.\" / \"Levante o carro com o macaco.\" / \"Troque a roda e aperte os parafusos.\"\nnota: \"nada\"\n\n## Por quê\n\nQuem lê uma lista procura com os olhos, de cima para baixo. Com todos os itens na fala, ele não precisa pedir de novo.",
- "pedido": "Preencha \"abre\", depois \"partes\", depois \"nota\".",
+ "livro": "## O que fazer\n\nEle pediu uma lista, uma receita ou um passo a passo. Entregue a coisa inteira nesta fala, em JSON, com três campos:\n\n- \"abre\": uma frase curta que apresenta a coisa e termina em dois-pontos. Ponha \"senhor\" na frase.\n- \"linhas\": a lista inteira, uma linha para cada coisa ou para cada passo. Cada linha tem:\n  - \"grupo\": o nome do grupo desta linha. As linhas do mesmo grupo ficam juntas e levam o MESMO nome.\n  - \"passo\": \"sim\" se esta linha é um passo que se faz em ordem; \"não\" se é uma coisa de uma lista.\n  - \"texto\": a coisa, ou o passo. Sem traço e sem número: o programa põe.\n- \"nota\": uma dica curta sobre o assunto. Se não tem dica, escreva \"nada\".\n\nEscreva em \"linhas\" TODAS as coisas e TODOS os passos, até o último. A lista aceita até 30 linhas.\nO que vai nas linhas vem do que você sabe, do que ele disse na CONVERSA e do que a ferramenta trouxe em O QUE JÁ FIZ DESDE ENTÃO.\n\n## Exemplos\n\n<EXEMPLO>\nPedido: o que levar para pescar, em lista.\nResposta:\n{\"abre\": \"Para a pescaria, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"a vara\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"o molinete\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"os anzóis\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"a isca\"},\n  {\"grupo\": \"Equipamento\", \"passo\": \"não\", \"texto\": \"o balde\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"água\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"um lanche\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"chapéu\"},\n  {\"grupo\": \"Para o dia\", \"passo\": \"não\", \"texto\": \"protetor solar\"}\n ],\n \"nota\": \"nada\"}\n</EXEMPLO>\n\n<EXEMPLO>\nPedido: a receita de limonada.\nResposta:\n{\"abre\": \"A limonada, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"4 limões\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"1 litro de água\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"açúcar a gosto\"},\n  {\"grupo\": \"Ingredientes\", \"passo\": \"não\", \"texto\": \"gelo\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Esprema os limões.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Misture o suco com a água e o açúcar.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Mexa até o açúcar sumir.\"},\n  {\"grupo\": \"Modo de preparo\", \"passo\": \"sim\", \"texto\": \"Sirva com gelo.\"}\n ],\n \"nota\": \"Fica melhor bem gelada.\"}\n</EXEMPLO>\n\n<EXEMPLO>\nPedido: como trocar o pneu do carro, passo a passo.\nResposta:\n{\"abre\": \"Para trocar o pneu, senhor:\",\n \"linhas\": [\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Pare o carro num lugar plano.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Afrouxe os parafusos da roda.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Levante o carro com o macaco.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Tire a roda e ponha o estepe.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Aperte os parafusos.\"},\n  {\"grupo\": \"Passos\", \"passo\": \"sim\", \"texto\": \"Baixe o carro.\"}\n ],\n \"nota\": \"nada\"}\n</EXEMPLO>\n\n## Por quê\n\nQuem lê uma lista procura com os olhos, de cima para baixo. Com tudo na fala, até o último passo, ele não precisa pedir de novo.",
+ "pedido": "Preencha \"abre\", depois \"linhas\" até a última, depois \"nota\".",
  "formulario": {
   "type": "object",
   "required": [
    "abre",
-   "partes",
+   "linhas",
    "nota"
   ],
   "additionalProperties": false,
@@ -51,38 +51,33 @@
     "type": "string",
     "maxLength": 160
    },
-   "partes": {
+   "linhas": {
     "type": "array",
     "minItems": 1,
-    "maxItems": 4,
+    "maxItems": 30,
     "items": {
      "type": "object",
      "required": [
-      "nome",
-      "numerada",
-      "itens"
+      "grupo",
+      "passo",
+      "texto"
      ],
      "additionalProperties": false,
      "properties": {
-      "nome": {
+      "grupo": {
        "type": "string",
        "maxLength": 48
       },
-      "numerada": {
+      "passo": {
        "type": "string",
        "enum": [
         "sim",
         "não"
        ]
       },
-      "itens": {
-       "type": "array",
-       "minItems": 1,
-       "maxItems": 12,
-       "items": {
-        "type": "string",
-        "maxLength": 220
-       }
+      "texto": {
+       "type": "string",
+       "maxLength": 220
       }
      }
     }
@@ -169,5 +164,5 @@
    "pedido": "conversa: frases, e não lista"
   }
  ],
- "solta": 0.2
+ "solta": 0.1
 }

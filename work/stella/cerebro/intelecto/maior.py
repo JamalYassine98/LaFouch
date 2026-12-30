@@ -271,12 +271,16 @@ def _tipos_de_fala():
 
 
 def _em_linhas(x):
-    """o formulário de uma entrega em linhas → os pedaços, para a junção (cola): a frase que abre, o nome de cada parte sozinho, cada item com o seu traço ou o seu número, e a nota.
-    O traço e o número são do programa: o que ela escrever na frente do item sai"""
-    s = lambda t: ' '.join(str(t or '').split()); P = [s(x.get('abre'))]
-    for p in x.get('partes') or []:
-        I = [i for i in (re.sub(r'^(?:[-•–]|\d+[.)])\s*', '', s(i)) for i in p.get('itens') or []) if i]
-        P += [s(p.get('nome')).rstrip(':')] * bool(I and s(p.get('nome'))) + [('%d. %s' % (k + 1, i) if p.get('numerada') == 'sim' else '- ' + i) for k, i in enumerate(I)]
+    """o formulário de uma entrega em linhas → os pedaços, para a junção (cola): a frase que abre, o nome de cada grupo sozinho (uma vez, quando ele muda), cada linha com o seu traço ou o seu número, e a nota.
+    O formulário é UMA lista só, de linhas iguais (o grupo, se é passo, o texto) — como nos manuais (dono 29/12 23:25: "pesquisa manuais de referência e pegue de lá o manual vs o resultado": a receita do
+    manual do Gemini e a do llama.cpp são listas diretas, um nível só; lista dentro de lista é o que um modelo pequeno erra). Até aqui eram "partes" com "itens" dentro: em 18 de 21 respostas ela punha um
+    item por parte, repetindo o nome, e a lista acabava na quarta. O traço e o número são do programa: o que ela escrever na frente do texto sai"""
+    s = lambda t: ' '.join(str(t or '').split()); P = [s(x.get('abre'))]; antes, k = None, 0
+    for l in x.get('linhas') or []:
+        t, g = re.sub(r'^(?:[-•–]|\d+[.)])\s*', '', s(l.get('texto'))), s(l.get('grupo')).rstrip(':')
+        if not t: continue
+        if g.lower() != antes: antes, k = g.lower(), 0; P += [g] * bool(g)
+        k += 1; P.append('%d. %s' % (k, t) if l.get('passo') == 'sim' else '- ' + t)
     return P + [s(x.get('nota'))] * (s(x.get('nota')).strip(' ."').lower() not in ('', 'nada'))
 
 
