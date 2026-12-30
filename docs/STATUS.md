@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | escola, licao 1: o que e dele, so ele da (uma frase no passo DESENVOLVA) | work/stella/escola/intelecto/base/tempo-livre |
 
 ## Fila
 
