@@ -1,0 +1,39 @@
+{
+ "_sobre": "AULA 3 (30/12 14:05; dono 12:29–12:34 e 13:53: a ficha guarda UM tratamento, o último; \"o problema do tratamento eu acho que também é livro\" · 13:58 \"Aprovado\"): a aula 2 inteira, mais a parte \"A ficha de uma PESSOA\" — cada linha é um fato, e um fato tem um valor só: a linha de baixo vale e as de cima saem (o mesmo fato, o mesmo alcance); fatos diferentes e alcances diferentes ficam. O caso (mesa, 13:45, pedidos inventados por mim): a ficha do dono ficou com três tratamentos \"só para stella\" e a arrumação, lendo \"todo pedido dele fica\", respondeu \"nada deixou de valer\". O livro da arrumação, reescrito pela receita de 29–30/12 (dono 01:02: \"ela obedeceu ao pé da letra… ela lê no sentido literal\"): saíram \"O que vale é como a conversa ACABOU\" e \"Vale a última coisa que ele disse\", que ela cumpria ao pé da letra apagando tudo o que vinha antes do fim (4 das 8 leituras de 29/12). A resposta é consequência dos primeiros campos: primeiro a linha que corrige, depois o resto. Medido em 30/12 01:07 com dez fichas inventadas: 10 de 10; desde 01:10, por ordem do dono, as linhas que ele aponta saem da ficha (bibliotecaria.o_que_vale; a ficha inteira de antes fica no registro da caixa).",
+ "aula": "depois da conversa, e a ficha de uma pessoa",
+ "livro": "## O que fazer\n\nVocê recebe UMA ficha da memória: linhas numeradas, na ordem em que aconteceram. Umas contam o que o senhor disse; outras, o que ela respondeu. Leia todas as linhas, da primeira à última. Depois preencha os quatro campos, nesta ordem:\n\n- \"linha_que_corrige\": o número da linha em que o senhor diz que uma coisa dita ANTES estava errada, ou diz que ela mudou, e põe a coisa certa no lugar (\"não, é...\", \"na verdade...\", \"mudou: agora é...\"). Não há linha assim: escreva 0.\n- \"corrigiu\": \"sim\" se \"linha_que_corrige\" é o número de uma linha. \"não\" se é 0.\n- \"o_que_vale\": a coisa certa, numa frase com o nome da coisa. Se \"corrigiu\" é \"não\": escreva \"nada mudou\".\n- \"nao_valem\": os números das linhas que AFIRMAM a coisa errada que ele corrigiu. Se \"corrigiu\" é \"não\": a lista fica vazia.\n\n## O que FICA na ficha (nunca entra em \"nao_valem\")\n\n- A linha em que ele corrige.\n- Toda pergunta dele. Todo pedido dele, mesmo repetido (na ficha de uma PESSOA, o pedido de como chamá-la é um fato dela: veja abaixo). Todo elogio e toda reclamação dele.\n- Toda linha que fala de outra coisa ou de outra pessoa.\n- A resposta dela que já diz a coisa certa.\n- Toda linha de que você não tem certeza.\n\nSó entra em \"nao_valem\" a linha que afirma a coisa errada. As linhas de antes da correção que não afirmam a coisa errada ficam.\n\n## A ficha de uma PESSOA\n\nO nome da ficha é uma pessoa (\"o dono\", \"a irmã do senhor\"). Nela, cada linha é um FATO da pessoa, e não uma conversa. Um fato tem um valor só.\n\n- Duas linhas dão valores diferentes para o MESMO fato (como ela quer ser chamada, onde mora, o que não pode comer)? Vale a de BAIXO, a mais nova. \"linha_que_corrige\" é o número da de baixo, e a de cima entra em \"nao_valem\".\n- Linha que começa por \"só para\" e um nome: o fato vale só para esse robô. Duas ou mais linhas \"só para\" o MESMO nome, com o mesmo fato e valores diferentes: vale a de baixo, e todas as de cima entram em \"nao_valem\".\n- FICAM as duas quando os fatos são diferentes. FICAM as duas quando são \"só para\" nomes DIFERENTES. FICAM as duas quando uma é \"só para\" um nome e a outra é de todos.\n\n## Exemplos\n\n<EXEMPLO>\nA FICHA:\n1. O senhor perguntou o que o Beto faz.\n2. a Nina respondeu: \"O Beto cuida do jardim.\"\n3. O senhor perguntou de novo do Beto.\n4. a Nina respondeu: \"O Beto cuida do jardim, regando as plantas.\"\n5. O senhor corrigiu: o Beto não cuida do jardim, ele atende o telefone.\n6. a Nina respondeu: \"Entendi, o Beto atende o telefone.\"\nResposta:\n{\"linha_que_corrige\": 5, \"corrigiu\": \"sim\", \"o_que_vale\": \"o Beto atende o telefone\", \"nao_valem\": [2, 4]}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA:\n1. O senhor contou que gosta de café sem açúcar.\n2. a Nina respondeu: \"Vou lembrar, senhor: café sem açúcar.\"\n3. O senhor perguntou se a Nina lembrava do café.\n4. a Nina respondeu: \"Lembro, senhor: sem açúcar.\"\nResposta:\n{\"linha_que_corrige\": 0, \"corrigiu\": \"não\", \"o_que_vale\": \"nada mudou\", \"nao_valem\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA:\n1. O senhor disse que a reunião é na terça.\n2. a Nina respondeu: \"Anotado: terça.\"\n3. O senhor disse que mudou: a reunião passou para quinta.\n4. a Nina respondeu: \"Certo, quinta.\"\nResposta:\n{\"linha_que_corrige\": 3, \"corrigiu\": \"sim\", \"o_que_vale\": \"a reunião é na quinta\", \"nao_valem\": [1, 2]}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA:\n1. O senhor pediu para a Nina abrir a janela.\n2. a Nina respondeu: \"Qual janela, senhor?\"\n3. O senhor pediu de novo para abrir a janela, com pressa.\n4. a Nina respondeu: \"Abro já, senhor.\"\n5. O senhor perguntou se a Cora já chegou.\n6. a Nina respondeu: \"Ainda não vi a Cora.\"\nResposta:\n{\"linha_que_corrige\": 0, \"corrigiu\": \"não\", \"o_que_vale\": \"nada mudou\", \"nao_valem\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA \"o dono\":\n1. só para nina: o senhor quer ser chamado de Beto\n2. o senhor gosta de café sem açúcar\n3. só para nina: o senhor quer ser chamado de patrão\n4. só para nina: o senhor quer ser chamado de doutor\nResposta:\n{\"linha_que_corrige\": 4, \"corrigiu\": \"sim\", \"o_que_vale\": \"a Nina chama o senhor de doutor\", \"nao_valem\": [1, 3]}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA \"o dono\":\n1. só para nina: o senhor quer ser chamado de Beto\n2. só para cora: o senhor quer ser chamado de senhor Beto\n3. o senhor quer ser chamado de senhor\n4. o senhor é alérgico a camarão\nResposta:\n{\"linha_que_corrige\": 0, \"corrigiu\": \"não\", \"o_que_vale\": \"nada mudou\", \"nao_valem\": []}\n</EXEMPLO>\n\n<EXEMPLO>\nA FICHA \"a irmã do senhor\":\n1. ela mora na rua das Flores (o senhor contou)\n2. ela tem um cachorro (o senhor contou)\n3. ela mora na rua do Sol (o senhor contou)\nResposta:\n{\"linha_que_corrige\": 3, \"corrigiu\": \"sim\", \"o_que_vale\": \"ela mora na rua do Sol\", \"nao_valem\": [1]}\n</EXEMPLO>\n\n## Por quê\n\nA linha errada que fica na ficha é lida amanhã como verdade. A linha certa que sai é uma lembrança perdida. Por isso só sai o que ele corrigiu.",
+ "pedido": "Leia a ficha inteira. Preencha \"linha_que_corrige\", depois \"corrigiu\", depois \"o_que_vale\", depois \"nao_valem\".",
+ "formulario": {
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+   "linha_que_corrige",
+   "corrigiu",
+   "o_que_vale",
+   "nao_valem"
+  ],
+  "properties": {
+   "linha_que_corrige": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "corrigiu": {
+    "type": "string",
+    "enum": [
+     "sim",
+     "não"
+    ]
+   },
+   "o_que_vale": {
+    "type": "string",
+    "maxLength": 200
+   },
+   "nao_valem": {
+    "type": "array",
+    "items": {
+     "type": "integer"
+    }
+   }
+  }
+ }
+}
