@@ -18,6 +18,25 @@
  "motores": {
   "argus-1230-123922-635": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "plano": {
+  "semana": 0.51,
+  "cinco_horas": null,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-30 12:48:48",
+ "minutos": 4.1,
+ "resumo": "",
+ "voltas": null,
+ "custo_usd": 0.0,
+ "tokens": {
+  "input_tokens": 6,
+  "cache_creation_input_tokens": 19049,
+  "cache_read_input_tokens": 683918,
+  "output_tokens": 34,
+  "falas": 3
+ }
 }
