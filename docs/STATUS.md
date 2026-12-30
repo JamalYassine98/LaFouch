@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | implementar: a Biblioteca só com o que é útil (estudo do código antes) | work/stella/escola/aula_ao_vivo.py |
 
 ## Fila
 

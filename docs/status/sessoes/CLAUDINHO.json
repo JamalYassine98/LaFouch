@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "implementar: a Biblioteca só com o que é útil (estudo do código antes)",
+ "arquivos": [
+  "work/stella/escola/aula_ao_vivo.py"
+ ],
  "ultimas": [
   {
    "t": 1798629953.7514508,
