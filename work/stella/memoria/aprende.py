@@ -656,7 +656,7 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
         if t_: t_.start()
         i = intelecto.gaveta(pergunta, [candidata(f) for f in C], quem_responde=bibliotecaria.quem_responde(robo, aula) + dela_, teto=len(C), fio=fio, mesa=tuple(x.capitalize() for x in de) if de and len(de) > 1 else (),
                              faz=ferramentas.saidas(robo, aula), anota=(tuple(biblia.leitura(aula, fio)) if dela else ()) + (bibliotecaria.ouve_dela() if ela_ else ()), pensada=u['resposta'] if u.get('degrau') not in (None, 'Memória', 'Ferramenta') else '', quem=quem)   # a ficha do robô chega com as fichas da situação, antes de ele ler (19/12)   # sem candidata (só trabalho por perto): ele não leu
-        if t_: t_.join(90); a_ = intelecto.assunto(pergunta); bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '', ela_, dict(P_))   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
+        if t_: t_.join(90); a_ = intelecto.assunto(pergunta); c_ = [str(x).lower() for x in intelecto.para_quem() or ()]; bibliotecaria.junta(pergunta, intelecto.anotou(pergunta), a_[0] if a_ else '', ela_, dict(P_), com=c_[0] if len(c_) == 1 else '' if de and len(de) > 1 else robo)   # ele juntou: a bibliotecária acha a ficha e a separa para quem pensa
         H = intelecto.hesitou() if i is False else None   # ele ficou em DÚVIDA (18/12): a frase sobe, e as duas fichas da dúvida ficam para o Estuda
         if H and not dela: _HESITOU[robo] = [C[k]['assunto'] for k in H]
     except Exception: return None

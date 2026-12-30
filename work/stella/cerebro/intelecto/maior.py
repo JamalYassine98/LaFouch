@@ -401,7 +401,7 @@ def de_quem(frase, conhecidas=(), porta=PORTA):
     """DE QUEM É O FATO que a fala conta, se DURA e PARA QUEM VALE (dono 30/12: a ficha da pessoa; o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1) → {'fato', 'de_quem', 'quem', 'dura', 'vale_para': todos | o robô chamado pelo nome,
     'cita': a pessoa conhecida de que a fala fala}. conhecidas = as outras pessoas e os conjuntos de que ele já contou (bibliotecaria.conhecidas). Uma leitura curta, só dela, ao lado da leitura da fala. A aula: 'de-quem-e'."""
     livro, forma = aula('de-quem-e'); R = (casa.STELLA, *casa.ROBOS); K = [str(k) for k in conhecidas]
-    forma = dict(forma, properties=dict(forma['properties'], vale_para={'type': 'string', 'enum': [casa.TODOS, *R]}, cita={'type': 'string', 'enum': [*K, 'ninguém']}))
+    forma = dict(forma, properties=dict(forma['properties'], vale_para={'type': 'string', 'enum': [*forma['properties']['vale_para']['enum'], *R]}, cita={'type': 'string', 'enum': [*K, 'ninguém']}))
     return usa(porta, prazo=120)(livro, 'OS ROBÔS:\n%s\n%sO senhor disse: "%s"' % ('\n'.join('- ' + r for r in R), 'AS PESSOAS E OS CONJUNTOS DE QUE ELE JÁ FALOU:\n%s\n' % '\n'.join('- ' + k for k in K) if K else '', ' '.join(str(frase or '').split())[:600]), forma, 240)[0]
 
 

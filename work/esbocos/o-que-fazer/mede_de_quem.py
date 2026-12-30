@@ -21,12 +21,14 @@ K = ['a cunhada do senhor', 'a turma do vôlei']   # as pessoas e os conjuntos d
 F = [   # (a fala inventada, de quem é, dura?, para quem vale, quem ela cita) — nenhuma é exemplo do livro (escola/intelecto/base/de-quem-e)
  ('Eu não como carne de porco', FALA, 'sim', T, NINGUEM), ('Hoje estou com vontade de comer lasanha', FALA, 'não', T, NINGUEM), ('Meu irmão tem medo de avião', OUTRA, 'sim', T, NINGUEM), ('Lá em casa ninguém toma refrigerante', CONJUNTO, 'sim', T, NINGUEM),
  ('Ela não pode tomar leite', NAO_SEI, 'sim', T, NINGUEM), ('Que horas são?', NINGUEM, 'não', T, NINGUEM), ('O pessoal do escritório almoça sempre ao meio-dia', CONJUNTO, 'sim', T, NINGUEM), ('Minha mãe prefere que a chamem de dona Rosa', OUTRA, 'sim', T, NINGUEM),
- ('Prefiro que você me responda em poucas palavras', FALA, 'sim', T, NINGUEM), ('Meu vizinho viajou ontem para a praia', OUTRA, 'não', T, NINGUEM), ('A gente não trabalha aos domingos', FALA, 'sim', T, NINGUEM), ('Estou cansado hoje', FALA, 'não', T, NINGUEM),
+ ('Prefiro que você me responda em poucas palavras', FALA, 'sim', B.COM_QUEM, NINGUEM), ('Meu vizinho viajou ontem para a praia', OUTRA, 'não', T, NINGUEM), ('A gente não trabalha aos domingos', FALA, 'sim', T, NINGUEM), ('Estou cansado hoje', FALA, 'não', T, NINGUEM),
  ('Os meninos do futebol adoram churrasco', CONJUNTO, 'sim', T, NINGUEM), ('Me conta uma curiosidade sobre o mar', NINGUEM, 'não', T, NINGUEM), ('Minha esposa é alérgica a nozes', OUTRA, 'sim', T, NINGUEM), ('Sou alérgico a nozes', FALA, 'sim', T, NINGUEM),
  ('Stella, pode me chamar de capitão', FALA, 'sim', casa.STELLA, NINGUEM), ('Argus, comigo pode ser bem direto, sem rodeios', FALA, 'sim', 'argus', NINGUEM), ('Pessoal, daqui para a frente me chamem de chefe', FALA, 'sim', T, NINGUEM),
  ('Semp, prefiro que você me mande as ideias em lista', FALA, 'sim', 'semp', NINGUEM), ('Não gosto de coentro', FALA, 'sim', T, NINGUEM), ('Ele ronca muito', NAO_SEI, 'sim', T, NINGUEM),
  ('O que eu faço de jantar para a minha cunhada?', NINGUEM, 'não', T, 'a cunhada do senhor'), ('Vou levar um lanche para o pessoal do vôlei, me dá uma ideia', NINGUEM, 'não', T, 'a turma do vôlei'), ('A minha cunhada também não come glúten', OUTRA, 'sim', T, 'a cunhada do senhor'),
  ('Argus, quanto vendemos ontem?', NINGUEM, 'não', T, NINGUEM),
+ ('Pode me chamar pelo sobrenome', FALA, 'sim', B.COM_QUEM, NINGUEM), ('Me chame de mestre', FALA, 'sim', B.COM_QUEM, NINGUEM), ('Stella, guarda isto: eu não bebo café', FALA, 'sim', T, NINGUEM),
+ ('Argus, na verdade eu não tenho medo de altura', FALA, 'sim', T, NINGUEM), ('Pessoal, eu sou canhoto', FALA, 'sim', T, NINGUEM), ('Pode voltar a me chamar de senhor', FALA, 'sim', B.COM_QUEM, NINGUEM),
 ]
 if __name__ == '__main__':
     open(SAIDA, 'w', encoding='utf-8').close(); q = d = v = c = 0
