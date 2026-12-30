@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "livro curto 'entregar em linhas' reescrito pelos manuais e pela pista do dono (ordens literais, 3 exemplos variados, escrita com menos sorteio) e a escola provando de novo",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py",
-  "work/stella/escola/intelecto/folha/2026-12-29a/fala-em-linhas/entregar-em-linhas.json"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798594675.1831346,
+   "r": "livro curto 2ª versão (ordens literais, 3 exemplos, soltura 0,2) provado pela escola: 7 de 10, igual a só o formulário; não passou (precisa 9) e não entrou; a conversa foi conferida com uma fala de verdade (funciona)"
+  },
   {
    "t": 1798561580.2493594,
    "r": "a escola provou o livro curto 'entregar em linhas' (3 vezes cada): NÃO PASSOU (5 de 10; só com o formulário, sem o livro: 7 de 10) e não entrou; v815 (emojis inteiros) enviada ao Teste (c4b5ccbe2)"
@@ -41,10 +42,6 @@
   {
    "t": 1798554920.7728405,
    "r": "caminho de subir e aprender lido por inteiro; a volta desenhada no circuito em cima dele (só desenho, nada implementado)"
-  },
-  {
-   "t": 1798554344.0982106,
-   "r": "circuito atualizado: no quadro da escola, o livro da fala sem prova (hoje) e, tracejadas, a prova da fala e a volta (proposta); nada implementado"
   }
  ],
  "bateria": {
