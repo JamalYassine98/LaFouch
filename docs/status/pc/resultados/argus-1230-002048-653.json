@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-002048-653": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: o teste com as cinco frases rodou e todas responderam. Três pontos para você olhar: a Stella respondeu sobre o sorvete com uma frase sem sentido sobre \"o Argus me ensinou\" e levantou a ideia de perguntar aos robôs; ao \"vou dormir\", ela falou de um pedido urgente guardado e perguntou se o senhor está bem, citando o 911 no pensamento; e o Argus pediu mais dados sobre o sábado em vez de responder.\n\n— TÉCNICO: busquei o main (`git fetch origin main`). Os caminhos `work/stella` e `work/esbocos/o-que-fazer` já estavam iguais ao main; não reescrevi nada. Rodei `mede_fumaca.py` com as cinco frases em primeiro plano: 5 de 5 FUNCIONA. Não alterei arquivos e não chamei olhos.",
+ "fim": "2026-12-30 00:22:23",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
