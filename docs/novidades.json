@@ -1,7 +1,8 @@
 {
- "nome": "5.93.4",
+ "nome": "5.93.5",
  "notas": [
-  "Os emojis da conversa aparecem inteiros: antes, enquanto a fala era escrita letra por letra, alguns viravam \"?\" e o coração ficava branco."
+  "A Biblioteca da Stella mostra o que é útil: os livros que ela lê, com letra e página de livro, os da Elia, o Diário e o caderno de Voz e ouvido. As páginas de prova saíram.",
+  "O jogo na televisão dela e os desenhos saíram."
  ],
- "build": 815
+ "build": 816
 }
