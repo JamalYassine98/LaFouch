@@ -1,5 +1,5 @@
 diff --git a/src/familias/stella-caderno.js b/src/familias/stella-caderno.js
-index fd5f94c2d..15c46ff10 100644
+index fd5f94c2d..689343d68 100644
 --- a/src/familias/stella-caderno.js
 +++ b/src/familias/stella-caderno.js
 @@ -39,7 +39,7 @@
@@ -7,7 +7,7 @@ index fd5f94c2d..15c46ff10 100644
      var a = (d.lapis || '').length, r = a + (d.marca ? CD_TRACO : 0), b = r + (d.tinta || '').length, fim = n >= b, feito = function (de) { return Math.max(0, Math.min(1, (n - de) / CD_TRACO)); }, M = {};
      if (d.marca) M[d.marca] = [feito(a), d.mau && fim ? 'x' : '']; if (d.certa) M[d.certa] = [feito(b), 'ok'];
 -    return '<div class="cdPg"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
-+    return '<div class="cdPg' + (d.livro ? ' cdLv' : '') + '"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.livro ? String(d.lapis || '').split('\n').map(function (l) { return '<p class="cdLi">' + esc(l) + '</p>'; }).join('') : d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
++    return '<div class="cdPg' + (d.livro ? ' cdLv' : '') + '"' + (d.branco ? '' : ' data-act="cdGrande"') + ' data-k="' + esc(d.k) + '" data-n="' + d.n + '"><div class="cdTx"><small>' + esc(d.topo) + '</small>' + (d.pede ? '<p class="cdPq">' + esc(d.pede) + '</p>' : '') + cdLinhas(d.q) + (d.livro ? String(d.livro).split('\n').map(function (l) { return '<p class="cdLi">' + esc(l) + '</p>'; }).join('') : d.vaga ? '<p class="cdLp cdIn">' + Array(26).join('o ') + '</p>' : cdTexto('cdLp', d.lapis, n, 0)) + cdLinhas(d.op, M) + cdTexto('cdTt' + (d.mau && fim ? ' x' : ''), d.tinta, n, r) +
        (d.desenho ? cdDesenho(d.desenho, n - b) : '') + (d.fez ? '<p class="cdFz ' + (d.mau ? 'mau' : 'ok') + (fim ? '' : ' cdIn') + '">' + esc(d.fez) + (d.mau ? '' : ' ✓') + '</p>' : '') + cdTexto('cdCt', d.certo, n, b + (d.certa ? CD_TRACO : 0)) + '</div></div>';
    }
    // O DESENHO DELA (dono 22/12 01:12 "desenhar e colorir"): as partes que ela fez, na ordem da mão — primeiro o lápis, traço por traço; depois a cor,
@@ -16,7 +16,7 @@ index fd5f94c2d..15c46ff10 100644
    function cdDaProva(u, num, i, aula) { var m = cdMarca(u); return { n: i, conta: 'pergunta ' + num, topo: u.de ? (u.de === 'dono' ? 'O dono' : 'O cliente') + ' escreveu' : aula, pede: u.de ? '' : u.p, q: m.q, op: m.op, vaga: u.pronta === false && u.de && m.op.length, lapis: u.e, marca: m.r[0], tinta: m.r[1], fez: u.fez || (u.pronta === false ? '' : u.c ? 'Acertou' : 'Errou'), mau: u.pronta !== false && !u.c, certa: m.g[0], certo: m.g[1] }; }
    function cdNome(t) { return 'Prova: ' + t.charAt(0).toUpperCase() + t.slice(1); }   // como o índice do PC a chama
 -  function cdDoLivre(p, i, t) { return { n: i, topo: (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
-+  function cdDoLivre(p, i, t) { return { n: i, livro: p.faz === 'livro', topo: p.faz === 'livro' ? t : (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
++  function cdDoLivre(p, i, t) { return { n: i, livro: p.livro, topo: p.livro ? t : (p.faz === 'estudar' ? t : ST_QUIS[p.faz] || 'Tempo livre') + ' · ' + p.h, lapis: p.lapis || p.quero, tinta: p.desenho ? '' : p.tinta || p.porque, desenho: p.desenho }; }
    // O CADERNO INTEIRO: as partes guardadas e, depois delas, as páginas da prova que ela faz agora
    function cdTem(st) { return (st.indice || []).reduce(function (s, x) { return s + x.n; }, 0); }
    function cdPag(st, x, k) { var L = (st.pags || {})[x.id]; if (!L || L.length < x.n) cdBusca(x.id); return L && L[k]; }   // a página k da parte x (undefined enquanto não chega)

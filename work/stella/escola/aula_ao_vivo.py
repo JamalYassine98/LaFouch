@@ -223,7 +223,7 @@ def boletim(pasta=None, aulas=None):
 
 
 DESDE = time.mktime((2026, 12, 21, 23, 30, 0, 0, 0, -1))   # as provas entram no caderno a partir da aula 10, a primeira que ela preparou (dono 22/12 01:21)
-FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'pedir': ('Fez um pedido ao senhor',) * 2, 'riscar': ('Riscou um pedido',) * 2, 'anotar': ('Anotou a resposta do senhor',) * 2, 'desenhar': ('Desenhou',) * 2, 'descansar': ('Descansou',) * 2, 'escrever': ('Escreveu no diário',) * 2, 'falar': ('Falou com o senhor',) * 2, 'esperar': ('Guardou para o senhor',) * 2}
+FAZ_LIVRE = {'rever': ('Reviu um erro', 'Reviu %d erros'), 'estudar': ('Estudou uma aula',) * 2, 'reler': ('Releu a conversa',) * 2, 'perguntar': ('Deixou uma pergunta',) * 2, 'pedir': ('Fez um pedido ao senhor',) * 2, 'riscar': ('Riscou um pedido',) * 2, 'anotar': ('Anotou a resposta do senhor',) * 2, 'descansar': ('Descansou',) * 2, 'escrever': ('Escreveu no diário',) * 2, 'falar': ('Falou com o senhor',) * 2, 'esperar': ('Guardou para o senhor',) * 2}
 
 
 def diz_a_materia(materia, arquivo=''):
@@ -238,7 +238,7 @@ def diz_a_materia(materia, arquivo=''):
     return materia.replace('-', ' ').capitalize() + '\n'
 
 
-DIARIO, DESENHOS, CONVERSA = 'Diário', 'Desenhos', 'Conversa'   # os dois que não são de matéria: o que ela fez sem aula, e o que desenhou · e onde moram as conversas da folha
+DIARIO, CONVERSA = 'Diário', 'Conversa'   # o que não é de matéria: o que ela fez sem aula · e onde moram as conversas da folha
 
 
 def caderno_de(materia, arquivo=''):
@@ -253,7 +253,7 @@ def estantes(esperam=()):
     """AS ESTANTES DA BIBLIOTECA (aprovado 24/12 23:56: work/esbocos/biblioteca-com-o-material) → [{e: o nome da estante, c: [os cadernos]}], na ordem de escola/ESTANTES.txt.
     Só os cadernos que ela tem: os das matérias da escola, os das provas que ela fez, os das aulas que `esperam` por ela (em branco até ela estudar) e os dois que não são
     de matéria. O caderno que o arquivo não diz entra na última estante."""
-    tem = {caderno_de(os.path.basename(d)) for d in materias()} | {caderno_de(m) for m, arq, *_ in provas(minimo=ENSAIO) if dela(arq)} | {x['c'] for x in esperam} | {DIARIO, DESENHOS}
+    tem = {caderno_de(os.path.basename(d)) for d in materias()} | {caderno_de(m) for m, arq, *_ in provas(minimo=ENSAIO) if dela(arq)} | {x['c'] for x in esperam} | {DIARIO}
     E = [(l.split(':', 1)[0].strip(), [c.strip() for c in l.split(':', 1)[1].split('·')]) for l in open(casa.escola('ESTANTES.txt'), encoding='utf-8').read().split('\n') if ':' in l and not l.startswith('#')]
     E[-1][1].extend(sorted(tem - {c for _, C in E for c in C}))
     return [{'e': e, 'c': C} for e, C in ((e, [c for c in C if c in tem]) for e, C in E) if C]
@@ -290,26 +290,27 @@ def caderno(CX):
     sys.path.insert(0, casa.cerebro()); import livre
     quando = lambda e: time.strftime('%d/%m, %H:%M', time.localtime(e)); C = []; ERROU = {}   # a pergunta errada → a matéria da prova: o erro revisto fica no caderno dela
     for p in livre.paginas(CX):
+        if p['escolha'] == 'desenhar': continue   # os desenhos saíram (dono 30/12): o que ela desenhou fica no que ela viveu, e não é mais mostrado
         e = time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')); pg = dict({'faz': p['escolha'], 'h': p['em'][11:16]}, **{k: _texto(p.get(k)) for k in ('quero', 'porque', 'lapis', 'tinta') if p.get(k)}, **({'s': p['s']} if p.get('s') else {}))
-        if p.get('desenho'):
-            lim = lambda v, m: max(0, min(m, int(v)))
-            pg['desenho'] = {'nome': _texto(p['desenho'].get('nome'))[:60], 'partes': [{'forma': x['forma'], 'cor': x['cor'], 'pontos': ' '.join('%d,%d' % (lim(a, 300), lim(b, 165)) for a, b in x['pontos'])} for x in p['desenho']['partes']]}
         u = C[-1] if C else None
         if p.get('aula'): pg['t'] = 'Estudou: %s · %d de %d' % (_texto(p['aula'])[:48], p['certas'], p['total'])
-        if u and u['chave'] == (p.get('motivo'), p['escolha']) and not p.get('desenho') and not p.get('aula'): u['paginas'].append(pg); u['em'] = e; continue
+        if u and u['chave'] == (p.get('motivo'), p['escolha']) and not p.get('aula'): u['paginas'].append(pg); u['em'] = e; continue
         C.append({'chave': (p.get('motivo'), p['escolha']), 'id': 'l-' + re.sub(r'\D', '', p['em']), 'em': e, 'd': quando(e), 'paginas': [pg], 'p': p})
     for x in C: um, varios = FAZ_LIVRE.get(x['chave'][1], (x['chave'][1],) * 2); n = len(x['paginas']); x['t'] = um if n == 1 else varios % n if '%d' in varios else varios
     for x in C:
         x['t'] = x['paginas'][0].pop('t', x['t'])
-        if x['paginas'][0].get('desenho'): x['t'] = 'Desenhou: ' + x['paginas'][0]['desenho']['nome']
     for f in feitas():
         try: errou, x = (None, None) if _hora(f) < DESDE else _uma_vez('prova', f, _na_pagina)
         except (OSError, ValueError): continue
         ERROU.update(errou or {}); C.extend([dict(x)] if x else [])
     for x in C:
         p = x.get('p')
-        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = DESENHOS if p['escolha'] == 'desenhar' else caderno_de(m) if m else DIARIO; x['saiu'] = bool(p.get('aula')) and not (m and os.path.isdir(pasta_da(m)))   # a aula de uma matéria que saiu da escola (30/12)
+        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = caderno_de(m) if m else DIARIO; x['saiu'] = bool(p.get('aula')) and not (m and os.path.isdir(pasta_da(m)))   # a aula de uma matéria que saiu da escola (30/12)
     C = [x for x in C if not x.get('saiu')]
+    for k, (id_, t, m, f) in enumerate(livros()):   # OS LIVROS QUE ELA LÊ, cada um no caderno dele, antes do que ela escreveu (em = a ordem deles)
+        try: pg = _uma_vez('livro', f, livro, os.path.getmtime)
+        except (OSError, ValueError, KeyError): continue
+        if pg: C.append({'id': id_, 'c': caderno_de(m), 't': t[:1].upper() + t[1:], 'd': 'para ler', 'em': k, 'paginas': pg})
     return [{'id': x['id'], 'c': x['c'], 't': x['t'][:80], 'd': x['d'], 'n': len(x['paginas']), 'em': x['em'], 'paginas': x['paginas']} for x in sorted(C, key=lambda x: x['em'])]
 
 
@@ -318,9 +319,9 @@ def fora(CX):
     sys.path.insert(0, casa.cerebro()); import livre; P = livre.paginas(CX)
     U = [p['escolha'] for p in P if p.get('motivo') == P[-1].get('motivo')] if P else []; n = U.count('rever')
     A = list(dict.fromkeys(p['aula'] for p in P if p.get('aula') and p.get('motivo') == P[-1].get('motivo')))
-    f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'desenhou' if 'desenhar' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '', 'riscou um pedido' if 'riscar' in U else '', 'anotou o que o senhor respondeu' if 'anotar' in U else '') if x]
+    f = [x for x in ('estudou ' + ', '.join(A[:2]) if A else '', 'reviu %d erro%s' % (n, 's' if n > 1 else '') if n else '', 'releu a conversa' if 'reler' in U else '', 'deixou uma pergunta' if 'perguntar' in U else '', 'deixou um pedido para o senhor' if 'pedir' in U else '', 'riscou um pedido' if 'riscar' in U else '', 'anotou o que o senhor respondeu' if 'anotar' in U else '') if x]
     diz = lambda: ' e '.join([', '.join(f[:-1]), f[-1]] if len(f) > 1 else f)
-    if len(diz()) > 120 and A: f[0] = 'estudou %d aula%s' % (len(A), 's' if len(A) > 1 else '')   # a nuvem recusa a frase maior, e com ela o índice INTEIRO: o desenho estava feito e o caderno, em branco (26/12 22:59)
+    if len(diz()) > 120 and A: f[0] = 'estudou %d aula%s' % (len(A), 's' if len(A) > 1 else '')   # a nuvem recusa a frase maior, e com ela o índice INTEIRO (26/12 22:59)
     while len(diz()) > 120: f.pop()
     return diz()
 
@@ -339,7 +340,7 @@ def conta_caderno(CX, poe):
     """as páginas das partes que mudaram, e depois o índice (assim o app nunca pede uma página que ainda não chegou). O que já foi fica anotado na caixa
     (caderno-na-tela.json): religar não reenvia o caderno inteiro."""
     C = caderno(CX); _paginas(CX, poe, {x['id']: x['paginas'] for x in C})
-    meus = [x['id'] for x in C if x['id'][0] == 'l'][-1000:]; cabem = set(meus + [x['id'] for x in C if x['id'][0] == 'p'][::-1][:1000 - len(meus)])   # cabem 1.000 partes: quem dá o lugar são as provas mais velhas, e não o que ela desenhou e escreveu (26/12)
+    meus = [x['id'] for x in C if x['id'][0] == 'b']; meus += [x['id'] for x in C if x['id'][0] == 'l'][-(1000 - len(meus)):]; cabem = set(meus + [x['id'] for x in C if x['id'][0] == 'p'][::-1][:1000 - len(meus)])   # cabem 1.000 partes: os livros sempre; quem dá o lugar são as provas mais velhas, e não o que ela escreveu (26/12)
     poe(CADERNO, {'fora': fora(CX), 'indice': [{k: x[k] for k in ('id', 'c', 't', 'd', 'n')} for x in C if x['id'] in cabem]})
 
 
@@ -366,6 +367,37 @@ def _aula_lida(arquivo, materia, titulo):
     R = _regras(velho.get('livro'), novo['livro'])
     if R and R[0].get('c', '').lower() == titulo.lower(): R[0] = {'x': R[0]['x']}   # o título já está em cima
     return {'regras': [r for r in R if len(r) > 1 or r['x']], 'prova': [fala(q['frase'])[1][:200] for q in Q if q['frase'] not in ja][:80]}, len(Q)
+
+
+FOLHA = 800   # letras por página de LIVRO (a nuvem aceita 1.000): impressa, cabe mais do que a página escrita à mão (TETO)
+
+
+def livro(arquivo):
+    """O LIVRO QUE ELA LÊ, INTEIRO, em páginas de caderno (aprovado 30/12 08:27, e 08:46 "reaproveitar o esboço dos cadernos": work/esbocos/biblioteca-so-o-util) → [{faz: 'livro', h, livro:
+    a página}]. Nada é cortado: a página enche (FOLHA) e o texto segue na seguinte, partindo no fim de uma linha ou de uma frase. É o texto do arquivo da aula, sem cópia."""
+    P = ['']
+    for l in filter(None, (x.strip() for x in json.load(open(arquivo, encoding='utf-8'))['livro'].split('\n'))):
+        l = re.sub(r'^[#=]+\s*|\s*=+$', '', l)   # o título de uma parte fica como linha do texto
+        while l:
+            cabe = FOLHA - len(P[-1]) - bool(P[-1])
+            if cabe < 120: P.append(''); continue   # sobrou pouco: o parágrafo começa na página seguinte
+            k = len(l) if len(l) <= cabe else next((x for x in (l.rfind('. ', cabe // 2, cabe) + 1, l.rfind(' ', 0, cabe)) if x > 0), cabe)   # no fim de uma frase; sem ele, no fim de uma palavra
+            P[-1] = (P[-1] + '\n' + l[:k]).strip(); l = l[k:].strip()
+            if l: P.append('')
+    return [{'faz': 'livro', 'h': '-', 'livro': x} for x in P if x]
+
+
+def livros():
+    """OS LIVROS DA ESTANTE → [(o id da parte do caderno, o título, a matéria, o arquivo)]: de cada matéria da escola, o que ela lê hoje — a aula mais nova (intelecto.maior.aula) e, nas da Bíblia, todas
+    (a Elia lê todas: fonte/biblia._linhas)."""
+    L = []
+    for d in sorted(glob.glob(casa.escola('intelecto', 'base', '*'))):
+        m = os.path.basename(d); A = sorted(glob.glob(os.path.join(d, '*.json')))
+        for f in A if m.endswith('biblia') else A[-1:]:
+            try: t = str(_uma_vez('aula', f, _da_base, os.path.getmtime).get('aula') or '')
+            except (OSError, ValueError): continue
+            L.append(('b-%04d%010d' % (len(L), zlib.crc32(('%s/%s' % (m, os.path.basename(f))).encode()) % 10 ** 10), t or nome_da_aula(f).replace('-', ' '), m, f))   # b = livro (l = o tempo livre dela, p = prova)
+    return L
 
 
 def material(CX):

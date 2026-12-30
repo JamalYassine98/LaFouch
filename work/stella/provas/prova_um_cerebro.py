@@ -12,6 +12,6 @@ FIOS = {'a vontade vai à memória, no meio do pensamento': 'busca(quis)' in ins
         'ela pensa antes de querer, e desenvolve antes da fala': all(x in inspect.getsource(maior.quer) for x in ("'penso'", "P['desenvolve']", "'trama': F['trama']")),
         'o que ela pensou fica com a fala, e volta': "q['pensou']" in inspect.getsource(livre.responde) and "c['pensou']" in inspect.getsource(aprende.caso) and 'PENSOU' in inspect.getsource(bibliotecaria.fio) and 'pensou=' in inspect.getsource(vigia),
         'o que ela guardou, ela relê antes de querer de novo': 'for g in tinha]' in inspect.getsource(livre._vive), 'do que ela gostou fica no diário': "q.get('gostei')" in inspect.getsource(livre._vive),
-        'o que ela lembrou chega à mão': "q.get('lembrou')" in inspect.getsource(livre._vive) and "q.get('lembrou')" in inspect.getsource(livre.desenha)}
+        'o que ela lembrou chega à mão': "q.get('lembrou')" in inspect.getsource(livre._vive)}
 for n, ok in FIOS.items(): print('ok ' if ok else 'FIO CORTADO', n)
 sys.exit(0 if all(FIOS.values()) else 1)
