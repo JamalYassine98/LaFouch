@@ -24,7 +24,7 @@ if __name__ == '__main__':
     le(2, {})   # uma leitura antes, para o livro já estar lido pelo servidor
     for n in (1, 2, 4):
         R = {}; t = time.time()
-        for i in Q[:n] * (4 // n): le(i, R) if n == 1 else None
+        if n == 1: [le(i, R) for i in Q]
         if n == 1: diz('EM FILA · 4 leituras, uma de cada vez: %.1f s no total · cada uma: %s' % (time.time() - t, [R[i][0] for i in Q])); continue
         tot = 0.0
         for lote in [Q[k:k + n] for k in range(0, 4, n)]:
