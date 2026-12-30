@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | robos conversam, parte 2b: a ferramenta de perguntar ao colega | work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 

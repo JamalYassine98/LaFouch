@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "robos conversam, parte 2b: a ferramenta de perguntar ao colega",
+ "arquivos": [
+  "work/stella/cerebro/fonte/ferramentas.py"
+ ],
  "ultimas": [
   {
    "t": 1798619425.6335332,
