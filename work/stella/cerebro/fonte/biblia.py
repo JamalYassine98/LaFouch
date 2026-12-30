@@ -987,7 +987,7 @@ def baloes(fala, na_lingua=None):
     """A FALA COMO O APP A MOSTRA (o desenho que o dono viu, 25/12): cada VERSICULO{…} é um cartão — o texto, do livre.txt — no alto do balão que traz o que vem
     depois dele; o que vem antes fica no balão anterior. PERGUNTA{…} vira 'el' na 1ª: a pergunta da aula continua no ar. na_lingua = a que ele escolheu para os versículos
     (sem escolha, a da fala); a fala que a troca (BIBLIA{es}) leva 'biblia' → [{'texto', 'versiculo'?: {'r', 't'}, 'el'?: {'id', 'trecho'}, 'biblia'?}, …]"""
-    q = NO_AR.search(fala); l = NA_LINGUA.search(fala); na_lingua = l.group(1) if l else na_lingua; P = MARCA.split(NA_LINGUA.sub('', NO_AR.sub('', fala))); out = [{'texto': P[0].strip()}] if P[0].strip() else []
+    q = NO_AR.search(fala); l = NA_LINGUA.search(fala); na_lingua = l.group(1) if l else na_lingua if na_lingua in TRADUCAO else None; P = MARCA.split(NA_LINGUA.sub('', NO_AR.sub('', fala))); out = [{'texto': P[0].strip()}] if P[0].strip() else []
     for r, x in zip(P[1::2], P[2::2]):
         v = versiculo(r, na_lingua or ('es' if re.search(r'·\s*es\s*$', r) else 'pt')); x = x.strip().lstrip('.,;: ').strip()
         if v or x: out.append({'texto': x[:1].upper() + x[1:], **({'versiculo': v} if v else {})})

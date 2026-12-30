@@ -141,7 +141,7 @@ service cloud.firestore {
              // A AULA DA ELIA (25/12): a que o dono tem aberta na tela — o nome dela ('rm-3-27') e o trecho ('Romanos 3:27-31'), opcionais
              && (!('aula' in p.dados) || (p.dados.aula is string && p.dados.aula.matches('^[0-9]?[a-z]{2,8}-[0-9]{1,3}-[0-9]{1,3}$')))
              && (!('trecho' in p.dados) || texto(p.dados.trecho, 60))
-             && (!('biblia' in p.dados) || p.dados.biblia == 'es')   // os versículos em espanhol, quando ele pediu (S.elia.biblia)
+             && (!('biblia' in p.dados) || texto(p.dados.biblia, 8))   // a língua dos versículos que ele pediu à Elia (S.elia.biblia): aqui só cabe ser um texto curto — QUAIS línguas existem, quem sabe é a Elia, no PC (biblia.TRADUCAO; dono 30/12: o crachá já diz quem manda)
              // O FUSO DO DONO (dono 12/12 10:09: "se algum dia eu viajo, ele acompanha"): o celular diz onde ele está — um fuso IANA, opcional
              && (!('fuso' in p.dados) || (p.dados.fuso is string && p.dados.fuso.size() <= 40 && p.dados.fuso.matches('^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$')))
              // A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que o dono citou (arrastou para responder) — o veredito vai a ELA, não à última
