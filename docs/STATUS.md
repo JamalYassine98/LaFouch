@@ -340,6 +340,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 15:00 — CLAUDINHO: escola: licoes 1,3,4,5,6 no ar e testadas na mesa (o que e dele; quem e quem/tratamento; surpresa; fecho; a hora de falar); licao 2 reprovada; Argus corrigindo o esboco dos robos
 - 30/12 14:20 — CLAUDINHO: escola: licao 1 (o que e dele) e licao 3 (quem e quem nas palavras, 5a9fd06e9) no ar e testadas na mesa; licao 2 reprovada e retirada; ficha do dono consertada; falta o dono testar
 - 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
 - 30/12 13:33 — CLAUDINHO: volta ao ponto das 10:17: main 647e3cdf0 (identico), app v819 = v817 (64d2114c0), regra da nuvem de teste pedida; falta: eu testar ela, terminar a escola, conversa entre robos
@@ -349,4 +350,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 09:41 — CLAUDINHO: Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar
 - 30/12 09:39 — CLAUDINHO: Fila 152: desenhos retirados do PC, da regra e dos livros AQUI (provas rápidas ok); falta o app (desenho + videogame) — nada no ar
 - 30/12 09:30 — CLAUDINHO: Fila 152: desenhos lidos e mapeados (PC, nuvem, livros, provas, app); nada retirado ainda
-- 30/12 09:27 — CLAUDINHO: Biblioteca com página de livro cheia pronta AQUI (regra, PC, app); videogame levantado (só no app); desenhos por ler — nada no ar
