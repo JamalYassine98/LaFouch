@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | livro curto 'entregar em linhas' reescrito pelos manuais e pela pista do dono (ordens literais, 3 exemplos variados, escrita com menos sorteio) e a escola provando de novo | work/stella/cerebro/intelecto/maior.py, work/stella/escola/intelecto/folha/2026-12-29a/fala-em-linhas/entregar-em-linhas.json |
 
 ## Fila
 
