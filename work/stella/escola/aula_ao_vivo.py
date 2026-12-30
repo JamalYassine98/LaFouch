@@ -270,13 +270,14 @@ def _da_aula(p, T={}):
     return T.get(p.get('aula'))
 
 
-def _na_pagina(f, PD):
-    """uma prova feita, como o caderno a mostra → ({a pergunta errada: a matéria}, a parte do caderno, ou None: a que só mede e o ensaio). PD = o que cada aula pergunta (caderno)"""
+def _na_pagina(f):
+    """uma prova feita, como o caderno a mostra → ({a pergunta errada: a matéria}, a parte do caderno, ou None: a que só mede, o ensaio e a de um LIVRO — dono 30/12: "o caderno era para
+    ser os livros dela, não essa goroba": no caderno fica só a prova do ouvido (escola/voz/base), que é o que ela escutou e escreveu)"""
     import livre; e = _hora(f); r = json.load(open(f, encoding='utf-8')); L = r.get('linhas') or []
     if not dela(r.get('arquivo')): return {}, None
     errou = {livre.nome_do_erro(q): r.get('materia') for q in L if not all(q['certo'].values())}
-    if len(L) < ENSAIO: return errou, None
-    au = dict(PD.get((r.get('materia'), nome_da_aula(r.get('arquivo')))) or {}, **({'pedido': r['pedido']} if r.get('pedido') else {}))   # (a prova guarda a pergunta de quando foi feita)
+    if len(L) < ENSAIO or not os.path.isdir(casa.escola('voz', 'base', str(r.get('materia')))): return errou, None
+    au = {'pedido': r['pedido']} if r.get('pedido') else {}   # (a prova guarda a pergunta de quando foi feita)
     nome = str(r.get('nome') or nome_da_aula(r.get('arquivo')).replace('-', ' ')); certas = sum(all(q['certo'].values()) for q in L); quando = time.strftime('%d/%m, %H:%M', time.localtime(e))
     return errou, {'c': caderno_de(r.get('materia')), 'id': 'p-' + time.strftime('%Y%m%d%H%M%S', time.localtime(e)), 'em': e, 't': 'Prova: ' + nome[:1].upper() + nome[1:60], 'd': '%s · %d de %d' % (quando, certas, len(L)),
                    'paginas': [dict({'faz': 'prova', 'h': quando[-5:]}, **da_resposta(q, q.get('resposta'), all(q['certo'].values()), au)) for q in L]}
@@ -301,17 +302,14 @@ def caderno(CX):
     for x in C:
         x['t'] = x['paginas'][0].pop('t', x['t'])
         if x['paginas'][0].get('desenho'): x['t'] = 'Desenhou: ' + x['paginas'][0]['desenho']['nome']
-    PD = {}   # o que cada aula da escola pergunta, e o formulário dela (as opções)
-    for f in glob.glob(casa.escola('intelecto', 'base', '*', '*.json')):
-        try: PD[os.path.basename(os.path.dirname(f)), nome_da_aula(f)] = {k: v for k, v in _uma_vez('aula', f, _da_base, os.path.getmtime).items() if k != 'aula'}
-        except (OSError, ValueError): pass
     for f in feitas():
-        try: errou, x = (None, None) if _hora(f) < DESDE else _uma_vez('prova', f, lambda f: _na_pagina(f, PD))
+        try: errou, x = (None, None) if _hora(f) < DESDE else _uma_vez('prova', f, _na_pagina)
         except (OSError, ValueError): continue
         ERROU.update(errou or {}); C.extend([dict(x)] if x else [])
     for x in C:
         p = x.get('p')
-        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = DESENHOS if p['escolha'] == 'desenhar' else caderno_de(m) if m else DIARIO
+        if p: m = _da_aula(p) if p.get('aula') else ERROU.get(p.get('sobre')); x['c'] = DESENHOS if p['escolha'] == 'desenhar' else caderno_de(m) if m else DIARIO; x['saiu'] = bool(p.get('aula')) and not (m and os.path.isdir(pasta_da(m)))   # a aula de uma matéria que saiu da escola (30/12)
+    C = [x for x in C if not x.get('saiu')]
     return [{'id': x['id'], 'c': x['c'], 't': x['t'][:80], 'd': x['d'], 'n': len(x['paginas']), 'em': x['em'], 'paginas': x['paginas']} for x in sorted(C, key=lambda x: x['em'])]
 
 
