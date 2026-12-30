@@ -7,7 +7,7 @@ except ImportError:   # o python do sistema não tem o que a Stella usa: roda co
     for c in glob.glob('/proc/[0-9]*/cmdline'):
         try: A = open(c, 'rb').read().split(b'\0')
         except OSError: continue
-        if len(A) > 1 and any(x.endswith(b'plantao.py') for x in A[1:3]) and b'python' in A[0] and A[0].decode() != sys.executable: os.execv(A[0].decode(), [A[0].decode(), os.path.abspath(__file__)])
+        if len(A) > 1 and any(x.endswith(b'plantao.py') for x in A[1:3]) and b'python' in A[0] and A[0].decode() != sys.executable: os.execv(A[0].decode(), [A[0].decode(), os.path.abspath(__file__), *sys.argv[1:]])
     raise
 sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa
 sys.path[:0] = [casa.cerebro(), casa.memoria(), casa.central(), casa.escola()]
