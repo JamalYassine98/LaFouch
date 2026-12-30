@@ -1,12 +1,13 @@
 {
+ "estado": "pronto",
+ "onde": "pc",
  "id": "argus-1230-051621-632",
  "papel": "ARGUS",
  "quem": "ARGUS",
- "commit": "2f2d477e9527bebd5f59d0418bbcf918fec2e210",
  "ramo": "pc/argus/argus-1230-051621-632",
  "pedido_em": "2026-12-30 05:16:21",
+ "commit": "2f2d477e9527bebd5f59d0418bbcf918fec2e210",
  "comeco": "2026-12-30 05:16:37",
- "onde": "pc",
  "argus": [
   "argus-1230-051621-632"
  ],
@@ -18,9 +19,18 @@
  "motores": {
   "argus-1230-051621-632": "haiku"
  },
- "estado": "pronto",
  "conta": "plano",
  "resumo": "PARA O DONO: Desta vez o teste com frases inventadas acertou 22 de 22 sobre quem foi chamado, incluindo as três que vinham errando. Nas falas reais da mesa, desde 29/12, as duas leituras deram o mesmo resultado em 236 de 244 e discordaram em 8. Nas oito, a leitura grande costuma pôr o Argus ou a Stella como destinatários sem o nome deles na fala (\"Para de pensar\", \"Confere a tela de vendas por favor\"). Não mexi em nada, porque o pedido proíbe mudar arquivos.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; `git status` ficou limpo. O arquivo `mede_com_quem.py` tem o mesmo tamanho e data da rodada anterior, mas as respostas dos modelos variam. Rodei `python3 work/esbocos/o-que-fazer/mede_com_quem.py .` uma vez, em primeiro plano, código 0. Parte 1: \"inventadas: 22 de 22\" (cada leitura de 0,2 a 0,6 s, média 0,3 s). Parte 2: \"244 falas de mesa desde 29/12 · as duas leituras deram no mesmo em 236 · deram em robôs diferentes em 8\". As oito diferenças estão listadas na saída. Não usei olho nem ferramenta de agentes. Não gravei plano em `planos.guarda` (o pedido proíbe mudar arquivos). Não fiz commit nem push.",
  "fim": "2026-12-30 05:17:56",
- "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho",
+ "custo_usd": 3.2723893550000014,
+ "tokens": {
+  "input_tokens": 4,
+  "cache_creation_input_tokens": 13764,
+  "cache_read_input_tokens": 464946,
+  "output_tokens": 24,
+  "falas": 2
+ },
+ "voltas": 3,
+ "minutos": 1.3
 }
