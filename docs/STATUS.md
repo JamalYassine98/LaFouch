@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | Biblioteca: os cadernos em branco 'a estudar' das matérias que saíram ainda aparecem — achar de onde vêm | — |
 
 ## Fila
 
