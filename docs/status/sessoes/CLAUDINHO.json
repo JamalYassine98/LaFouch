@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "volta ao ponto das 10:17 (antes do susto), dono 13:20: 'pode'",
- "arquivos": [
-  "work/stella"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798648383.546747,
+   "r": "volta ao ponto das 10:17: main 647e3cdf0 (identico), app v819 = v817 (64d2114c0), regra da nuvem de teste pedida; falta: eu testar ela, terminar a escola, conversa entre robos"
+  },
   {
    "t": 1798646218.0691404,
    "r": "os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar"
@@ -40,10 +42,6 @@
   {
    "t": 1798631911.3082156,
    "r": "levantado onde moram os desenhos e o videogame (Fila 152); nada retirado"
-  },
-  {
-   "t": 1798631384.6257474,
-   "r": "Biblioteca parte B refeita com o caderno: esboço enviado; PC (aula_ao_vivo), regra (regras-teste.py) e app prontos AQUI, não enviados — espera o dono"
   }
  ],
  "bateria": {
