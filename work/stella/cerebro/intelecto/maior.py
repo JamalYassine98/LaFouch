@@ -13,13 +13,11 @@ PORTA = 8137
 # ONDE ELE RODA (dono 17/12 07:20–07:25: "é possível ter o intelecto maior fora da placa, quando ela estuda? Se parar de estudar o intelecto volta
 # para a placa" — "Sim"; troca a decisão de 00:43, o compacto de 24 camadas, que com o treino da situação só cabia no limite da placa). INTEIRO =
 # todo na placa (3.471 MiB, 1,4 s por leitura); FORA = todo no processador e na memória do PC (748 MiB na placa, 17 s por leitura; a medida
-# escola/mede_placa_maior.py de 16/12). É o MESMO modelo: a resposta é a mesma, só demora mais — por isso o prazo de cada leitura acompanha
-# (PRAZO). Quem decide e troca é quem o mantém de pé (central/plantao.maior_de_pe); aqui moram os números, o tamanho de pé e o "foi usado".
+# de 16/12). É o MESMO modelo: a resposta é a mesma, só demora mais — por isso o prazo de cada leitura acompanha
+# (PRAZO). Quem o mantém de pé é o plantão (central/plantao.maior_de_pe), sempre inteiro; aqui moram os números e o tamanho de pé.
 INTEIRO, FORA = 99, 0        # camadas do modelo na placa
 PRAZO = {INTEIRO: 20, FORA: 30}   # segundos que a conversa espera UMA leitura, conforme onde ele roda (dono 17/12 07:21: "por que não aumenta o prazo para 30?")
-SILENCIO = 600               # segundos sem a conversa o usar até ele poder sair da placa de novo (com o treino rodando)
 DE_PE = {'camadas': None}    # o tamanho do que está de pé (quem liga ou confere anota aqui; None = ainda não lido)
-USADO = {'em': 0.0}          # a última vez que ESTE processo (a conversa: a ponte mora no plantão) o usou
 
 
 def _comando(porta):
@@ -36,11 +34,6 @@ def camadas(porta=PORTA):
 def de_outro_jeito(porta=PORTA):
     """o que está de pé nesta porta foi ligado de um jeito que o da conversa não pode ter (com as vagas pedidas pelo nome, ou com a visão)? Quem o religa é o plantão (maior_de_pe)"""
     c = _comando(porta) or ''; return ' -np ' in c or '--mmproj' in c
-
-
-def usado():
-    """há quantos segundos a conversa usou o maior pela última vez"""
-    return time.time() - USADO['em']
 
 
 def placa():
@@ -101,22 +94,18 @@ def _vaga(sistema):
 
 
 def usa(porta=PORTA, prazo=120):
-    """anota(sistema, frase, forma, teto, lora) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
+    """anota(sistema, frase, forma, teto) → (o formulário preenchido, os segundos, os pedaços escritos, os tempos do servidor), no maior desta porta.
     forcas = {o campo: o molde do valor dele} de que se quer a CERTEZA (forca, acima): vêm no formulário em '_forca' = {o campo: [(a força, as
     alternativas) de cada vez que o campo foi escrito]} — pedidas no mesmo pedido, sem tempo a mais; o que não veio fica de fora.
-    lora = a MATÉRIA cujo LoRA (loras, abaixo) vale SÓ NESTE PEDIDO; sem ele, o modelo puro.
     A ESCRITA É TRAVADA NO FORMULÁRIO DESDE O 1º PEDAÇO (o texto montado pelo molde do próprio modelo + /completion com o formulário): não sobra
     lugar para ele raciocinar por escrito antes de anotar — a medida de 15/12 pelo chat veio vazia em 22 de 50 (ele gastava o limite pensando).
     Se esse caminho não existir nesta versão do programa, vai pelo chat e o que ele pensou fica anotado ('pensou')."""
-    def anota(sistema, frase, forma, teto=120, lora=None, dose=1.0, forcas=None, ve=None, solta=0):   # solta = o quanto ela varia (SOLTA): 0 = sempre a mais provável, para LER · dose = quanto do LoRA entra (1.0 = inteiro; a escola mede doses menores) · ve = quem vê a resposta enquanto ela é escrita (_pede)
-        t0 = USADO['em'] = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
-        C = carregados(porta); i = C.get(lora) if lora else None
-        L = {'lora': [{'id': j, 'scale': dose if j == i else 0.0} for j in C.values()]} if C else {}   # TODO pedido diz a dose de TODOS os carregados: o pedido na dose dele, os outros em 0. Sem dizer, o servidor liga todos (medida de 17/12 19:05, escola/mede_lora_conversa.py instrumento: "sem o campo" = "todos em 1" em 10 de 12 e = modelo puro em 0 de 12, mesmo ligado com --lora-init-without-apply)
-        if lora and i is None: mais['sem_lora'] = lora   # pediu o LoRA de uma matéria que este servidor não carrega: respondeu o modelo puro, e fica dito
+    def anota(sistema, frase, forma, teto=120, forcas=None, ve=None, solta=0):   # solta = o quanto ela varia (SOLTA): 0 = sempre a mais provável, para LER · ve = quem vê a resposta enquanto ela é escrita (_pede)
+        t0 = time.time(); M = [{'role': 'system', 'content': sistema}, {'role': 'user', 'content': frase}]; mais = {}
         try:
             pedido = _pede(porta, '/apply-template', {'messages': M}, prazo)['prompt']
             for vez in range(4):   # A MESA DELE CHEIA (HTTP 500: as leituras feitas ao mesmo tempo passam do que ele segura de uma vez): esta espera uma acabar e tenta de novo, em vez de se perder (26/12)
-                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': solta, 'n_predict': teto, 'cache_prompt': True, 'id_slot': _vaga(sistema)}, **dict(L, **({'n_probs': 5} if forcas else {}))), prazo, ve); break
+                try: r = _pede(porta, '/completion', dict({'prompt': pedido, 'json_schema': forma, 'temperature': solta, 'n_predict': teto, 'cache_prompt': True, 'id_slot': _vaga(sistema)}, **({'n_probs': 5} if forcas else {})), prazo, ve); break
                 except urllib.error.HTTPError as e:
                     if e.code != 500 or vez == 3: raise
                     time.sleep(1.2)
@@ -125,7 +114,7 @@ def usa(porta=PORTA, prazo=120):
             if F: mais['_forca'] = F
         except (urllib.error.URLError, KeyError, ValueError) as e:
             r = _pede(porta, '/v1/chat/completions', dict({'messages': M, 'temperature': solta, 'max_tokens': teto, 'cache_prompt': True, 'id_slot': _vaga(sistema), 'response_format': {'type': 'json_schema', 'schema': forma},
-                                                           'chat_template_kwargs': {'enable_thinking': False}}, **L), prazo)
+                                                           'chat_template_kwargs': {'enable_thinking': False}}), prazo)
             m = r['choices'][0]['message']; txt, n = m.get('content') or '', (r.get('usage') or {}).get('completion_tokens'); mais['pelo_chat'] = '%s: %s' % (type(e).__name__, e)
             if m.get('reasoning_content'): mais['pensou'] = str(m['reasoning_content'])[:3000]
         try: f = json.loads(txt[txt.find('{'):txt.rfind('}') + 1])
@@ -134,40 +123,28 @@ def usa(porta=PORTA, prazo=120):
     return anota
 
 
-# O MAIOR DA CONVERSA É PURO: SEM LoRA (dono 17/12 21:47: "vamos com esse juiz, tira o lora" · 18/12: "pode tirar o lora"). O LoRA era um
-# arquivo ao lado do modelo com o que ela aprendia de uma matéria; saiu porque ela esquecia mais do que ganhava. Desde 18/12 a conversa nunca
-# liga o servidor com um (liga(), abaixo, não lê mais o que "valia" no cérebro) e quem o mantém de pé (central/plantao.maior_de_pe) desliga e
-# religa PURO o que ainda estiver de pé carregando um — é o que carregados() conta. Na escola, a medida antiga da nota de um LoRA ainda sabe
-# ligar um servidor À PARTE com o dela (liga(escola=…), anota(lora=…)): sai na parte 2 da arrumação (work/esbocos/tirar-o-lora/ESTUDO.md).
-def carregados(porta=PORTA):
-    """{a matéria: o número dele no servidor} dos LoRAs que o maior desta porta AINDA carrega; {} = nenhum, puro (ou ele não respondeu)"""
-    try: return {os.path.basename(str(x['path']).replace('\\', '/'))[:-5]: x['id'] for x in _pede(porta, '/lora-adapters', prazo=5)}
-    except Exception: return {}
-
-
-def liga(porta=PORTA, camadas=INTEIRO, escola=None, visao=False):
+# O MAIOR É PURO: SEM LoRA (dono 17/12 21:47: "vamos com esse juiz, tira o lora" · 30/12 07:03: "pode, e deve, é lixo"). O LoRA era um arquivo ao lado do modelo com o que
+# ela aprendia de uma matéria; saiu porque ela esquecia mais do que ganhava. O treino dele e tudo o que só servia a ele saíram em 30/12 (work/obsoletos/escola).
+def liga(porta=PORTA, camadas=INTEIRO, visao=False):
     """LIGA o llama-server com o arquivo do modelo e devolve (o processo, o registro dele) sem esperar carregar (quem liga espera com vivo()).
     camadas = quantas camadas do modelo vão à PLACA (99 = todas; menos = o resto fica na memória e no processador, mais devagar; 0 = nada
-    na placa). escola = {a matéria: o arquivo} de LoRAs da ESCOLA (a medida antiga da nota deles), só num servidor à parte — o da conversa
-    nasce PURO.
+    na placa).
     O programa é do Windows: chamado do Ubuntu do PC (o plantão), os caminhos vão no jeito do Windows."""
     exe = casa.pc_ferramenta('intelecto', 'llama-cpp', 'llama-server.exe'); pasta = casa.pc_escola('candidatos', GERADOR[0], materia='intelecto')
     win = lambda p: p if os.name == 'nt' else (subprocess.run(['wslpath', '-w', p], capture_output=True, text=True).stdout.strip() or p)
-    L = [x for p in (escola or {}).values() for x in ('--lora', win(p))]   # só o servidor À PARTE da escola carrega um (o da conversa: puro)
     saida = open(os.path.join(pasta, 'llama-server.log' if porta == PORTA else 'llama-server-%d.log' % porta), 'w', encoding='utf-8')   # cada porta com o seu registro: a segunda cadeira não apaga o da conversa
     # a visão (o arquivo dela) só vai com quem a pede (`visao`); o da conversa ainda não os leva: falta medir se, com ela, o servidor continua a dar o contexto inteiro às vagas
     V = ['--mmproj', win(os.path.join(pasta, VISAO))] if visao and os.path.isfile(os.path.join(pasta, VISAO)) else []
-    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off']
-                            + (['--lora-init-without-apply'] + L if L else []), stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
+    return casa.acorda_quando_sair(subprocess.Popen([exe, '-m', win(os.path.join(pasta, GERADOR[1]))] + V + ['-ngl', str(camadas), '-c', '24576', '--host', '127.0.0.1', '--port', str(porta), '--no-webui', '--reasoning', 'off'], stdout=saida, stderr=subprocess.STDOUT)), saida   # caiu: o plantão acorda e o põe de pé
 
 
 @contextlib.contextmanager
-def ligado(log=print, porta=PORTA, camadas=INTEIRO, escola=None):
+def ligado(log=print, porta=PORTA, camadas=INTEIRO):
     """O MAIOR PARA UM TRABALHO (a aula, a medida): entrega o anota de usa(). Usa o servidor que já está ligado nesta porta e deixa como achou;
-    sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` e `escola` (liga) só valem para quem liga: não mudam um já ligado."""
+    sem ele, liga um (liga), espera carregar e, ao sair, desliga o que ligou. `camadas` (liga) só vale para quem liga: não muda um já ligado."""
     if vivo(porta):
         log('o maior já estava ligado na porta %d: uso o mesmo · a placa: %s MiB' % (porta, placa())); yield usa(porta); return
-    antes = placa(); srv, saida = liga(porta, camadas, escola)
+    antes = placa(); srv, saida = liga(porta, camadas)
     try:
         fim = time.time() + 240
         while not vivo(porta):   # o modelo carregando na placa

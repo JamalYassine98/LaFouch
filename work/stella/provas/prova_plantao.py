@@ -451,9 +451,8 @@ print(json.dumps(R, default=str))
     caso('24 QUEM LIGA CONTA À CENTRAL (18/12): o Estuda que estuda de verdade aparece (começo e fim); o que só esperou não conta nada', bool(R24.get('livre')) and R24['livre']['contou'] == ['comeco', 'fim'] and R24['dono']['contou'] == [])
     caso('24 no máximo uma olhada por minuto', R24.get('de_minuto') is True)
 
-# 30 · ONDE O INTELECTO MAIOR RODA (dono 17/12 07:20–07:25: fora da placa quando ela estuda, volta quando para; antes, 00:43–00:45: "o treino fica todo na placa, e o intelecto fica mais compacto quando ela ta
-# treinando" · "treinar o máximo e compactar intelecto"): fora da placa só com o TREINO do LoRA rodando e a conversa calada; a conversa usou → inteiro;
-# o treino acabou → inteiro; nunca troca com uma conversa sendo atendida nem com OUTRO estudo rodando; nunca sai da placa (desligado → liga de novo).
+# 30 · O INTELECTO MAIOR FICA DE PÉ, PURO E INTEIRO NA PLACA (30/12: o treino do LoRA, a única coisa que o tirava dela, saiu — dono: "pode, e deve, é lixo"): o que estiver de pé
+# fora da placa é religado inteiro, nunca com uma conversa sendo atendida nem com um estudo rodando (a aula usa este mesmo servidor).
 if S:
     CX30 = os.path.join(T, 'caixa30'); os.makedirs(os.path.join(CX30, 'pedidos'))
     roda30 = r'''
@@ -464,42 +463,29 @@ sys.path.insert(0, casa.cerebro()); from intelecto import maior as MA
 EST = {'roda': None, 'script': None, 'args': [], 'curso': False, 'de_pe': MA.INTEIRO, 'vivo': True}; ATOS = []
 PL.E.rodando = lambda: EST['roda']; PL.E.o_que_roda = lambda: (EST['script'], EST['args']); PL.conversa_em_curso = lambda: EST['curso']
 PL._desliga_maior = lambda m: (ATOS.append('desliga'), EST.update(vivo=False), (PL.MAIOR.update(proc=None), MA.DE_PE.update(camadas=None)))
-MA.vivo = lambda *a, **k: EST['vivo']; MA.camadas = lambda *a: EST['de_pe']; MA.carregados = lambda *a: dict(EST.get('lora') or {}); MA.placa = lambda: '0'
-MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas, lora={}), (None, None))[2]   # quem liga, liga PURO
-def olha(usado_ha):
-    ATOS.clear(); MA.USADO['em'] = time.time() - usado_ha; PL.MAIOR['olhou'] = 0
+MA.vivo = lambda *a, **k: EST['vivo']; MA.camadas = lambda *a: EST['de_pe']; MA.placa = lambda: '0'
+MA.liga = lambda porta=MA.PORTA, camadas=MA.INTEIRO: (ATOS.append('liga %%d' %% camadas), EST.update(vivo=True, de_pe=camadas), (None, None))[2]
+def olha():
+    ATOS.clear(); PL.MAIOR['olhou'] = 0
     PL.maior_de_pe(lambda t: None)
     if not EST['vivo']: PL.maior_de_pe(lambda t: None)
     return list(ATOS)
 (PL.MAIOR.update(proc=None), MA.DE_PE.update(camadas=None))
-R['30a sem estudo, inteiro: nada muda'] = olha(9999) == []
-EST.update(roda='t1', script='work/stella/escola/lora.py', args=['vigia', 'situacao'])
-R['30b o treino do LoRA roda e a conversa está calada: sai da placa'] = olha(9999) == ['desliga', 'liga %%d' %% MA.FORA]
-R['30c já fora da placa: nada muda'] = olha(9999) == []
-EST['curso'] = True
-R['30d a conversa o usou mas ainda está sendo atendida: espera'] = olha(5) == []
-EST['curso'] = False
-R['30e a conversa o usou e acabou de ser atendida: volta a inteiro, com o treino rodando'] = olha(5) == ['desliga', 'liga %%d' %% MA.INTEIRO]
-R['30f o silêncio passou: fora da placa de novo'] = olha(MA.SILENCIO + 1) == ['desliga', 'liga %%d' %% MA.FORA]
+R['30a sem estudo, inteiro: nada muda'] = olha() == []
+EST.update(de_pe=MA.FORA, curso=True); MA.DE_PE['camadas'] = None
+R['30b de pé fora da placa e uma conversa sendo atendida: espera'] = olha() == []
+EST.update(curso=False, roda='a1', script='work/stella/escola/treina.py', args=['aula', 'situacao'])
+R['30c de pé fora da placa e um estudo rodando (a aula usa este servidor): não troca'] = olha() == []
 EST.update(roda=None, script=None, args=[])
-R['30g o treino acabou: inteiro'] = olha(9999) == ['desliga', 'liga %%d' %% MA.INTEIRO]
-EST.update(roda='a1', script='work/stella/escola/treina.py', args=['aula', 'situacao'], de_pe=MA.FORA); MA.DE_PE['camadas'] = None
-R['30h outro estudo rodando (a aula usa este servidor): não troca'] = olha(9999) == []
-EST.update(script='work/stella/escola/lora.py', args=['rotula', 'situacao'], de_pe=MA.INTEIRO); MA.DE_PE['camadas'] = None
-R['30i a aula com correção do LoRA (rotula) não é o treino: fica inteiro'] = olha(9999) == []
-# O MAIOR DA CONVERSA É PURO (dono 17–18/12: "tira o lora"): o que está de pé ainda carregando um LoRA é religado sem ele — nunca no meio de uma conversa
-EST.update(roda=None, script=None, args=[], de_pe=MA.INTEIRO, lora={'lingua-real': 0}, curso=True); MA.DE_PE['camadas'] = None
-R['30j de pé com um LoRA e uma conversa sendo atendida: espera'] = olha(9999) == []
-EST['curso'] = False
-R['30k de pé com um LoRA e ninguém a usá-lo: desliga e liga PURO'] = olha(9999) == ['desliga', 'liga %%d' %% MA.INTEIRO] and MA.carregados() == {}
-R['30l puro: nada muda'] = olha(9999) == []
-R['30m o maior não sabe mais ligar com o LoRA do cérebro (saíram loras e falta)'] = not hasattr(MA, 'loras') and not hasattr(MA, 'falta')
+R['30d de pé fora da placa e ninguém a usá-lo: desliga e liga inteiro'] = olha() == ['desliga', 'liga %%d' %% MA.INTEIRO]
+R['30e inteiro: nada muda'] = olha() == []
+R['30f o maior não sabe mais nada de LoRA'] = not any(hasattr(MA, x) for x in ('loras', 'falta', 'carregados', 'SILENCIO', 'usado')) and not hasattr(PL, 'PLACA_TODA')
 print(json.dumps(R))
 ''' % os.path.join(PL, 'plantao.py')
     r30 = subprocess.run([sys.executable, '-c', roda30], capture_output=True, text=True, timeout=120, env=dict(amb, ARGUS_CAIXA=CX30), cwd=T)
     try: R30 = json.loads(r30.stdout.strip().splitlines()[-1])
     except Exception: R30 = {}; print(r30.stdout[-1500:], r30.stderr[-1500:])
-    for nome in ['30a sem estudo, inteiro: nada muda', '30b o treino do LoRA roda e a conversa está calada: sai da placa', '30c já fora da placa: nada muda', '30d a conversa o usou mas ainda está sendo atendida: espera', '30e a conversa o usou e acabou de ser atendida: volta a inteiro, com o treino rodando', '30f o silêncio passou: fora da placa de novo', '30g o treino acabou: inteiro', '30h outro estudo rodando (a aula usa este servidor): não troca', '30i a aula com correção do LoRA (rotula) não é o treino: fica inteiro', '30j de pé com um LoRA e uma conversa sendo atendida: espera', '30k de pé com um LoRA e ninguém a usá-lo: desliga e liga PURO', '30l puro: nada muda', '30m o maior não sabe mais ligar com o LoRA do cérebro (saíram loras e falta)']: caso(nome, R30.get(nome) is True)
+    for nome in ['30a sem estudo, inteiro: nada muda', '30b de pé fora da placa e uma conversa sendo atendida: espera', '30c de pé fora da placa e um estudo rodando (a aula usa este servidor): não troca', '30d de pé fora da placa e ninguém a usá-lo: desliga e liga inteiro', '30e inteiro: nada muda', '30f o maior não sabe mais nada de LoRA']: caso(nome, R30.get(nome) is True)
 
 caso('9 nada mexido no projeto', git_sujo() == antes)
 shutil.rmtree(T, ignore_errors=True)

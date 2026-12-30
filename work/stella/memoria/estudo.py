@@ -390,11 +390,10 @@ def desle():
     muda(volta); return n[0]
 
 
-def tira_da_fila(porque, sai=lambda x: x.get('estado') == 'fila'):
+def tira_da_fila(porque):
     """O DONO LIMPOU A FILA DO ESTUDA (19/12: "Limpa esses 106 itens, eu vou fazer um novo material para ela"): o que esperava o Estuda ('fila')
     sai da vez dele ('recusada', com o porquê) — a linha FICA guardada, com o 'de' dela: é por ele que a lista() sabe que aquele caso já
     virou item e não o põe de novo. Antes de mexer, a fila inteira é copiada ao lado (backup-estudo-<a hora>.jsonl, só nesta máquina).
-    sai = quais saem (dono 30/12 10:16: "só falta eliminar os livros inúteis em branco… tem aulas pendentes desses livros": aula_sem_materia).
     → {'antes': {estado: quantos}, 'depois': {…}, 'tirados', 'copia'}"""
     import collections
     conta = lambda F: dict(collections.Counter(x.get('estado') for x in F))
@@ -404,9 +403,9 @@ def tira_da_fila(porque, sai=lambda x: x.get('estado') == 'fila'):
     def tira(F):
         n[0] = 0
         for x in F:
-            if sai(x): x['estado'] = 'recusada'; x['onde_parou'] = porque; n[0] += 1
+            if x.get('estado') == 'fila': x['estado'] = 'recusada'; x['onde_parou'] = porque; n[0] += 1
         return F if n[0] else None
-    depois = conta(muda(tira) if any(map(sai, F)) else F)
+    depois = conta(muda(tira) if antes.get('fila') else F)
     return {'antes': antes, 'depois': depois, 'tirados': n[0], 'copia': copia}
 
 
@@ -576,12 +575,6 @@ AREAS = casa.oficios()   # os robôs, a Stella e o saber de todos (o ofício de 
 sys.path.insert(0, casa.cerebro()); from intelecto import mesma_coisa   # "dizem a mesma coisa" é do INTELECTO (12/12; antes aqui). A regra parecida e o juntar (parecida · JUNTA) são da BIBLIOTECÁRIA desde 19/12: memoria/bibliotecaria.vizinha · guarda_regra
 
 
-def aula_sem_materia(x):
-    """a aula que espera na folha e é de uma matéria que saiu da escola (não tem pasta em escola/<intelecto|voz>/base): não tem para onde entrar"""
-    n = x.get('novo') or {}
-    return x.get('estado') == 'folha' and n.get('tipo') == 'aula' and not any(os.path.isdir(casa.escola(e, 'base', str(n.get('materia')))) for e in ('intelecto', 'voz'))
-
-
 def copia(porque):
     """a cópia da memória antes de uma mudança grande (só nesta máquina), em dia com a nuvem → a pasta"""
     import shutil, aprende; onde = os.path.join(os.path.dirname(_arq()), 'copias', time.strftime('%Y-%m-%d-%H%M-') + porque); le(); aprende.fichas(); aprende._le('licoes.jsonl')
@@ -601,7 +594,6 @@ def na_memoria(linhas):
 
 if __name__ == '__main__':   # python3 estudo.py limpa-fila "o porquê"  (roda no PC, como pedido 'estuda')
     if sys.argv[1:2] == ['limpa-fila'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2]), ensure_ascii=False))
-    if sys.argv[1:2] == ['limpa-folha'] and len(sys.argv) > 2: print(json.dumps(tira_da_fila(sys.argv[2], aula_sem_materia), ensure_ascii=False))   # as aulas das matérias que saíram da escola
     elif sys.argv[1:2] == ['tira-fichas'] and len(sys.argv) > 2:   # as fichas COLHIDAS de nome <…> saem da memória, com cópia antes (aprende.tira_colhida)
         import aprende; print(json.dumps(aprende.tira_colhida(sys.argv[2:]), ensure_ascii=False))
     elif sys.argv[1:2] == ['para-a-folha'] and len(sys.argv) > 2:   # a colheita (*.jsonl) e as aulas (<matéria>/<nome>.json) de uma pasta do projeto vão para a FOLHA, com cópia da memória antes; "estuda" no fim = o dono mandou estudar já (o mesmo estado do botão INICIAR)
