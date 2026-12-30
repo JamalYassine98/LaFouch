@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o pedido de tratamento vale para o robô com quem ele fala; o fato sobre ele vale para todos | work/stella/escola/intelecto/base/de-quem-e, work/stella/memoria/aprende.py, work/stella/cerebro/intelecto/maior.py |
+| CLAUDINHO | estudo: o fio entre os robôs (quem ele chamou responde; o dono do ofício é consultado) | work/stella/cerebro/livre.py |
 
 ## Fila
 
