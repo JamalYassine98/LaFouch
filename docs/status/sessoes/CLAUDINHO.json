@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo (só leitura): o que já existe da escola que se melhora sozinha (Fila 153)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798659434.4321682,
+   "r": "estudo (só leitura) da escola que se melhora sozinha: o que existe (prova com livro candidato, trava hoje×novo, entrada automática, ela escolhe estudar) e o que falta (o professor que ajusta a cópia; provas de 7 matérias)"
+  },
   {
    "t": 1798659161.8367035,
    "r": "estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'"
@@ -38,10 +42,6 @@
   {
    "t": 1798643953.6442497,
    "r": "ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta"
-  },
-  {
-   "t": 1798636443.7072256,
-   "r": "Biblioteca: livros × cadernos (Estudos), folha grande, 240 aulas da folha fora — PC cae2b2cc1 e app v817 no Teste; falta o dono ver no celular e a conferência do Argus na câmera"
   }
  ],
  "bateria": {
