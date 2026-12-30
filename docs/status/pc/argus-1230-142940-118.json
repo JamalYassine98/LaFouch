@@ -1,0 +1,9 @@
+{
+ "id": "argus-1230-142940-118",
+ "papel": "ARGUS",
+ "tarefa": "CONTINUAR O ESBOÇO 'os robôs conversam entre si na tela' (o seu pedido argus-1230-102559-917, que terminou às 11:08 e ficou SEM commit). O dono quer este trabalho andando enquanto o Claudinho cuida da escola da Stella; use os seus olhos (ele quer ver nas câmeras). PASSOS: 1) ache a pasta daquele pedido no PC (o ramo dela é lf-pc/argus/argus-1230-102559-917 ou pc/argus/argus-1230-102559-917; lá estão ESBOCO.md, mudanca.patch e retratos/). NÃO apague nem refaça o que está lá. 2) Releia o ESBOCO.md e o mudanca.patch por inteiro e confira contra o código de AGORA do main (git fetch origin main): o main voltou hoje ao ponto das 10:17 e depois ganhou só livros da escola (.json); diga se o patch ainda aplica limpo (git apply --check) e, se não aplicar, o que mudou — NÃO force. 3) Confira o esboço contra as regras do CLAUDE.md (regra 11: Hoje × Proposta com as telas; regra 12: lógica, sem remendo, nada de função duplicada; ver se JÁ EXISTE antes de criar). 4) Faça o commit do esboço NO RAMO DELE (o ramo pc/… daquele pedido, não o main) e git push sem forçar, para o Claudinho ler daqui. 5) Responda curto: o que o esboço propõe em 5 linhas, os arquivos que o patch muda, se aplica limpo, o nome do ramo e do commit, e o que você achou que falta. PROIBIDO: mexer no main, publicar no Teste, reiniciar a ponte, mudar qualquer arquivo de work/stella no main, rodar provas da escola ou qualquer coisa que use o Intelecto (o Claudinho está testando a Stella na mesa agora).",
+ "commit": "e136fc9505dde611d95244edf331a3a8e6d07b57",
+ "quem": "ARGUS",
+ "em": "2026-12-30 14:29:40",
+ "modelo": "sonnet"
+}
