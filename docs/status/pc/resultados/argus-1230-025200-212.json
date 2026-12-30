@@ -1,0 +1,23 @@
+{
+ "id": "argus-1230-025200-212",
+ "papel": "ARGUS",
+ "quem": "ARGUS",
+ "commit": "5f320cce5386c4c609b3fa92e3c51cda4bf859ba",
+ "ramo": "pc/argus/argus-1230-025200-212",
+ "pedido_em": "2026-12-30 02:52:00",
+ "comeco": "2026-12-30 02:52:16",
+ "onde": "pc",
+ "argus": [
+  "argus-1230-025200-212"
+ ],
+ "lugar": "argus",
+ "continua": "51ab642e-5648-4fb8-83d4-5069e133853f",
+ "sessao": "continua (30 vezes nesta conversa)",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "argus-1230-025200-212": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
