@@ -52,3 +52,24 @@ Em 360×740 o caso 2 precisa rolar (57 px), igual nos dois.
 - `tests/run.py` inteiro não chega lá: para na linha 1354 (`[data-id=lotes]`), também no v819 sem a mudança.
 - Não conferido: celular do dono, som de verdade, a troca vinda da nuvem, porta completa e selo.
 - Fora deste esboço (defeito à parte, continua no app): no dia "Antes" aberto os balões ficam colados.
+
+## Quem pode falar
+Dono 30/12 15:13: "Os robôs não devem atrapalhar entre si. Para não gerar justamente o problema de ser intrometido de novo (que já está consertado)".
+
+Um colega só fala quando foi CHAMADO: pelo senhor, pelo nome, ou pela pergunta que outro robô lhe fez nesta troca. Ninguém entra sem ser chamado.
+Retrato: `retratos/5-so-a-stella-*` (o senhor fala com a Stella: só ela responde; igual a hoje).
+
+**Onde mora a trava de hoje** (só lido, `origin/main`):
+- `work/stella/central/vigia.py`, `com_vontade` (277; condição 288-289), commit 8fd9a3e57 (29/12): colega só entra por vontade quando o senhor abre assunto novo.
+- `work/stella/memoria/aprende.py`, `pela_mesa` (602-621): o assunto não troca quem responde.
+- `work/stella/cerebro/intelecto/maior.py`, `com_quem` (386): "chamado" é separado de "citado".
+
+**A proposta não passa por ela**: hoje nenhum robô chama outro, então é um caminho novo, sem proteção. Para não abrir brecha, num lugar só e com prova de cada uma, antes de ligar:
+1. A fala de um robô nunca passa por `pela_mesa`/`com_quem` (seria lida como do senhor; um "gente, …" chamaria a mesa). O destino é um campo do programa, com um nome só.
+2. Carimbo próprio de colega (não `quem='dono'`): sem mãos, sem ficha, e a pergunta não vai à memória como fala do senhor.
+3. Uma pergunta por fala do senhor; o perguntado só responde; depois fala só quem perguntou. Sem laço.
+4. Havendo pergunta a colega, `com_vontade` não roda; fala nova do senhor no meio cancela a troca.
+5. A próxima fala sem nome não vai para o colega perguntado (no app, `com` é o último balão).
+6. A Elia não pergunta nem é perguntada (o que o senhor conta a ela não vai aos outros).
+
+**O senhor decide:** a regra "só quem foi chamado" é mais dura que a de hoje, que ainda deixa até 2 colegas entrarem sem chamado quando o senhor abre conversa. Isso acaba também?

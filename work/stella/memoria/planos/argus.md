@@ -887,3 +887,4 @@
 ## Os robos conversam na tela
 - [aprovada] decisão (2026-12-30 · dono) “Aprovado pode implementar (30/12 04:32); 10:25: quer ver os olhos trabalhando nas cameras”
 - [aprovada] decisão (2026-12-30 15:12 · dono) “não é mais fácil que os próprios robôs falem? Em vez de abrir um chat dentro do chat?”
+- [aprovada] decisão (2026-12-30 15:13 · dono) “Os robôs não devem atrapalhar entre si. Para não gerar justamente o problema de ser intrometido de novo (que já está consertado)”
