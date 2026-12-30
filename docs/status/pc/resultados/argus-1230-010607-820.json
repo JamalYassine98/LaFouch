@@ -18,6 +18,9 @@
  "motores": {
   "argus-1230-010607-820": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "pronto",
+ "conta": "plano",
+ "resumo": "PARA O DONO: O teste de arrumar a conversa passou nos 10 casos. Quando a pessoa corrige algo, a fala antiga sai e a corrigida fica (cor da sala, gato, aniversário, caminho para a feira, telefone). Quando não há correção, nada muda. Não usei nenhum olho, porque era uma conferência que eu mesmo podia rodar.\n\n— TÉCNICO: `git fetch origin main` e `git checkout origin/main -- work/stella work/esbocos/o-que-fazer` rodaram; depois de atualizar, `git status` ficou limpo, sem arquivos alterados. Rodei `python3 work/esbocos/o-que-fazer/mede_arruma.py .` uma vez, em primeiro plano. Resultado: \"===== 10 de 10\", todos CERTO. Não alterei nenhum arquivo. Não gravei o plano em `planos.guarda`, porque o pedido proíbe mudar arquivos e isso exigiria um commit; se quiserem que eu grave, digam. Não fiz commit nem push.",
+ "fim": "2026-12-30 01:06:37",
+ "conferencia": "feito pelo Argus com as ferramentas dele, sem olho"
 }
