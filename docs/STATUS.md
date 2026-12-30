@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | levantar o que são os desenhos e o videogame da Stella (só leitura) | — |
 
 ## Fila
 
