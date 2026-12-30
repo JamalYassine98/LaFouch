@@ -883,3 +883,6 @@
 
 ## as câmeras não mostram os olhos
 - [aprovada] decisão (2026-12-26 13:26 · dono) “Eu sei que é. Mas não custa nada você me falar o que  esta trabalhando, já que eu não consigo ver as câmeras por que esta BUGADO”
+
+## Os robos conversam na tela
+- [aprovada] decisão (2026-12-30 · dono) “Aprovado pode implementar (30/12 04:32); 10:25: quer ver os olhos trabalhando nas cameras”
