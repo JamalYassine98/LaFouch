@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | esboço: o livro com letra e formato de livro; Dela sem Desenhos (aprovado 09:11) | — |
 
 ## Fila
 
