@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 30/12 16:32 — CLAUDINHO: estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'
 - 30/12 16:24 — CLAUDINHO: esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado
 - 30/12 16:12 — CLAUDINHO: livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria
 - 30/12 15:00 — CLAUDINHO: escola: licoes 1,3,4,5,6 no ar e testadas na mesa (o que e dele; quem e quem/tratamento; surpresa; fecho; a hora de falar); licao 2 reprovada; Argus corrigindo o esboco dos robos
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 12:56 — CLAUDINHO: os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar
 - 30/12 12:19 — CLAUDINHO: ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta
 - 30/12 10:14 — CLAUDINHO: Biblioteca: livros × cadernos (Estudos), folha grande, 240 aulas da folha fora — PC cae2b2cc1 e app v817 no Teste; falta o dono ver no celular e a conferência do Argus na câmera
-- 30/12 09:41 — CLAUDINHO: Fila 152: app sem o desenho e sem o videogame, AQUI (compila; a Biblioteca abre no simulador) — nada no ar; falta a letra do livro e levar ao ar
