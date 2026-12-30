@@ -279,10 +279,11 @@ def _em_linhas(x):
     item por parte, repetindo o nome, e a lista acabava na quarta. O traço e o número são do programa: o que ela escrever na frente do texto sai"""
     s = lambda t: ' '.join(str(t or '').split()); P = [s(x.get('abre'))]; antes, k = None, 0
     for l in x.get('linhas') or []:
-        t, g = re.sub(r'^(?:[-•–]|\d+[.)])\s*', '', s(l.get('texto'))), s(l.get('grupo')).rstrip(':')
+        t, g = re.sub(r'^(?:[-•–]\s*|\d+[.)]\s+)', '', s(l.get('texto'))), s(l.get('grupo')).rstrip(':')   # o número de lista é "1. " ou "1) ", com espaço depois (30/12 04:57: a conta deu "10.080.000 Wh", e saiu "080.000 Wh")
         if not t: continue
         if g.lower() != antes: antes, k = g.lower(), 0; P += [g] * bool(g)
-        k += 1; P.append('%d. %s' % (k, t) if l.get('passo') == 'sim' else '- ' + t)
+        if l.get('passo') == 'sim': k += 1; P.append('%d. %s' % (k, t))   # só os passos contam (30/12 03:55: quatro ingredientes e dois passos saíram "5." e "6.")
+        else: P.append('- ' + t)
     return P + [s(x.get('nota'))] * (s(x.get('nota')).strip(' ."').lower() not in ('', 'nada'))
 
 
@@ -403,6 +404,16 @@ def de_quem(frase, conhecidas=(), porta=PORTA):
     livro, forma = aula('de-quem-e'); R = (casa.STELLA, *casa.ROBOS); K = [str(k) for k in conhecidas]
     forma = dict(forma, properties=dict(forma['properties'], vale_para={'type': 'string', 'enum': [*forma['properties']['vale_para']['enum'], *R]}, cita={'type': 'string', 'enum': [*K, 'ninguém']}))
     return usa(porta, prazo=120)(livro, 'OS ROBÔS:\n%s\n%sO senhor disse: "%s"' % ('\n'.join('- ' + r for r in R), 'AS PESSOAS E OS CONJUNTOS DE QUE ELE JÁ FALOU:\n%s\n' % '\n'.join('- ' + k for k in K) if K else '', ' '.join(str(frase or '').split())[:600]), forma, 240)[0]
+
+
+def com_quem(frase, mesa, falava='', fio=(), porta=PORTA):
+    """COM QUEM ELE FALA (dono 30/12: "os robôs ainda não entenderam perfeitamente com quem eu estou falando" · 20/12: "o intelecto é mais que suficiente para entender com quem eu estou falando"): uma leitura curta, só disto → os nomes
+    da mesa a quem a fala é dita, na ordem da mesa; () = ninguém em especial (a conversa segue com quem falava). mesa = os nomes de quem está na conversa · falava = quem respondeu por último · fio = as últimas falas, cada uma com
+    o nome de quem disse (o que o robô pensou não vai: ele não disse). Não olha o assunto. A aula: 'com-quem-fala'."""
+    livro, forma = aula('com-quem-fala'); M = [str(m).capitalize() for m in mesa]; nomes = {'type': 'array', 'maxItems': len(M), 'items': {'type': 'string', 'enum': M}}
+    forma = dict(forma, properties={'nomes': nomes, 'para': nomes}); eu = str(falava).capitalize(); F = [(n if n in M else 'dono', ' '.join(str(t).split())[:300]) for n, t in ((eu if q == 'robô' else str(q).capitalize(), t) for q, t in fio) if n in M or n == 'Dono'][-4:]   # as falas dele próprio vêm como "robô" (bibliotecaria.fio): levam o nome de quem falava
+    r = usa(porta, prazo=120)(livro, 'NA MESA: %s\nELE FALAVA COM: %s\nCONVERSA:\n%sdono: %s' % (', '.join(M), eu or 'ninguém', ''.join('%s: %s\n' % x for x in F), ' '.join(str(frase or '').split())[:600]), forma, 80)[0]
+    return _falou(tuple(M), r.get('para'))
 
 
 def sabe(tem, pensou, porta=PORTA):
