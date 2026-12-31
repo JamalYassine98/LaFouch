@@ -91,7 +91,9 @@
     pc.onconnectionstatechange = function () {
       if (pc.connectionState === 'connected' && saAberta()) render();
       if (saVsNoBalao(id)) chatDesenha();   // a câmera do balão: o vídeo chegou (ou caiu)
-      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
+      // A LIGAÇÃO QUE CAIU É FECHADA DE VERDADE, DOS DOIS LADOS (dono 31/12 11:27 e 15:35: "tem uma ligação pendente que não foi fechada corretamente"): até aqui ela só saía da lista — continuava aberta neste celular, e o pedido de
+      // filme ficava na caixa com a oferta viva: a câmera seguinte do PC respondia a ele, com ninguém do outro lado. saVsFecha fecha a ligação e avisa o PC (a oferta vazia)
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) saVsFecha(id); if (saAberta()) render(); }   // volta a foto
     };
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
       return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
@@ -124,9 +126,11 @@
   // A CÂMERA DO PC DENTRO DE UM BALÃO DA CONVERSA (29/12: a pesquisa da Stella; cmdCamera a pede a cada desenho): a mesma apresentação das câmeras da sala — a oferta, e a resposta do PC, buscada até chegar
   // (de 1,5 em 1,5 s, só enquanto o balão espera e a ligação não fechou: acaba sozinha)
   function saVsNoBalao(id) { return (S.chat || []).some(function (m) { return m.pensando && m.camera === id; }); }
-  function saVsBalao(id) {
+  function saVsBalao(id, balao) {
     if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
-    var v = SA_VS[id]; if (!v) { saVsNova(id); v = SA_VS[id]; }
+    var v = SA_VS[id];
+    if (v && v.balao && v.balao !== balao) { saVsFecha(id); v = null; }   // CADA PESQUISA ABRE A SUA LIGAÇÃO (31/12): a que sobrou de outro balão não é reaproveitada — era ela que deixava este em "ligando a câmera…" para sempre
+    if (!v) { saVsNova(id); v = SA_VS[id]; v.balao = balao; }
     if (v.buscando || v.pc.currentRemoteDescription) return;
     v.buscando = 1;
     (function busca() {

@@ -709,7 +709,7 @@
     // A CÂMERA DO PC (29/12; o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): quem trabalha FORA do app (a Stella pesquisando no navegador do PC) é filmado pelo PC — o
     // balão mostra o vídeo de verdade (89b: saVsBalao), e o toque do dono na câmera vai ao PC (a prova de "não sou um robô" é ele quem toca)
     if (m.pensando && m.camera) {
-      saVsBalao(m.camera); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
+      saVsBalao(m.camera, m); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
       return '<span class="cvCam cvCamPC' + (nv && !REDUCED ? ' abre' : '') + '" aria-label="A câmera do PC, ao vivo">' + (tem ? '<video data-vs="' + m.camera + '" autoplay muted playsinline></video>' : '<small class="cvCamLig">ligando a câmera…</small>') + '</span>' +
         '<small class="cvCamVivo"><i></i>AO VIVO · navegador do PC</small>';
     }
@@ -4017,9 +4017,9 @@ function svg(text,px){var M=make(text),n=M.length,b=4,d='';for(var y=0;y<n;y++)f
 window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={svg:svg,make:make};
 })();
   // Número desta versão do app (vem do sw.js na hora de montar) e da parte "nativa" (APK). Usado pela atualização automática.
-  var APP_BUILD = 819;
+  var APP_BUILD = 820;
   var APP_NAT = 2; // 2 (26/11): APK com a atualização ao vivo (CapacitorUpdater). Sobe só quando uma mudança precisa de APK novo (ex.: canais de som, permissões); aí a atualização automática espera o APK
-  var APP_NOME = '5.93.8'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
+  var APP_NOME = '5.93.9'; // nome da versão que o dono vê (ex.: 3.4); o número acima é o interno
   // Bibliotecas de terceiros que o app usa de vez em quando VÊM DENTRO do app.js, como texto (o build.js põe aqui o conteúdo de lib/*.js),
   // e só são lidas pelo aparelho na hora do uso (item 35, 20/11/2026):
   //  · a atualização automática só leva app.js e style.css — arquivo solto novo não chega a quem já tem o aplicativo instalado
@@ -25369,7 +25369,9 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
     pc.onconnectionstatechange = function () {
       if (pc.connectionState === 'connected' && saAberta()) render();
       if (saVsNoBalao(id)) chatDesenha();   // a câmera do balão: o vídeo chegou (ou caiu)
-      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
+      // A LIGAÇÃO QUE CAIU É FECHADA DE VERDADE, DOS DOIS LADOS (dono 31/12 11:27 e 15:35: "tem uma ligação pendente que não foi fechada corretamente"): até aqui ela só saía da lista — continuava aberta neste celular, e o pedido de
+      // filme ficava na caixa com a oferta viva: a câmera seguinte do PC respondia a ele, com ninguém do outro lado. saVsFecha fecha a ligação e avisa o PC (a oferta vazia)
+      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) saVsFecha(id); if (saAberta()) render(); }   // volta a foto
     };
     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
       return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
@@ -25402,9 +25404,11 @@ window.LFqr={svg:svg,make:make};if(typeof module!=='undefined')module.exports={s
   // A CÂMERA DO PC DENTRO DE UM BALÃO DA CONVERSA (29/12: a pesquisa da Stella; cmdCamera a pede a cada desenho): a mesma apresentação das câmeras da sala — a oferta, e a resposta do PC, buscada até chegar
   // (de 1,5 em 1,5 s, só enquanto o balão espera e a ligação não fechou: acaba sozinha)
   function saVsNoBalao(id) { return (S.chat || []).some(function (m) { return m.pensando && m.camera === id; }); }
-  function saVsBalao(id) {
+  function saVsBalao(id, balao) {
     if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
-    var v = SA_VS[id]; if (!v) { saVsNova(id); v = SA_VS[id]; }
+    var v = SA_VS[id];
+    if (v && v.balao && v.balao !== balao) { saVsFecha(id); v = null; }   // CADA PESQUISA ABRE A SUA LIGAÇÃO (31/12): a que sobrou de outro balão não é reaproveitada — era ela que deixava este em "ligando a câmera…" para sempre
+    if (!v) { saVsNova(id); v = SA_VS[id]; v.balao = balao; }
     if (v.buscando || v.pc.currentRemoteDescription) return;
     v.buscando = 1;
     (function busca() {
