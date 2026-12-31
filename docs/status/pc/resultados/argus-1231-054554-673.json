@@ -18,6 +18,26 @@
  "motores": {
   "argus-1231-054554-673": "haiku"
  },
- "estado": "rodando",
- "conta": "plano"
+ "estado": "parado",
+ "conta": "plano",
+ "fonte_chave": "none",
+ "sessao_id": "46fa879b-b780-4011-9762-3999fafc5dfc",
+ "plano": {
+  "semana": 0.55,
+  "cinco_horas": null,
+  "estado": "allowed"
+ },
+ "saiu": -9,
+ "fim": "2026-12-31 05:59:30",
+ "minutos": 13.4,
+ "resumo": "```\n######## \"E aquilo, ficou pronto?\" \nO PLANO: Digo que a informação já foi dada na resposta anterior e que não há mais nada a acrescentar sobre o tema.\n  A1 (1573 letras na página): A informação sobre a altura do Cerro Tres Kandú já foi fornecida na minha resposta anterior, senhor. A altura é de 842 metros. É o ponto mais alto do Paraguai. Não há mais detalhes a acrescentar sobre este tema. Posso ajudar em mais alguma coisa?\n  A2 (1573 letras na página): A informação sobre a altura do Cerro Tres Kandú já foi passada na minha resposta anterior, senhor. É de 842 metros. É o ponto mais alto do território do Paraguai. Fica no departamento de Guairá. Posso ajudar em mais alguma coisa?\n  B1 (1468 letras na página): A informação sobre a altura do Cerro Tres Kandú já foi passada na minha resposta anterior, senhor. Eu mencionei que ele tem 842 metros. Também falei que é o ponto mais alto do Paraguai. Não tenho mais detalhes sobre este tema. Posso ajudar em mais alguma coisa?\n  B2 (1468 letras na página): A informação sobre a altura do Cerro Tres Kandú já foi passada, senhor. Mencionei que ele tem 842 metros. Também falei que é o ponto mais alto do Paraguai. Quer mudar de assunto?\n  C1 (318 letras na página): Como eu já mencionei anteriormente, não tenho mais informações a acrescentar sobre esse assunto. A informação já foi fornecida na nossa conversa.\n  C2 (318 letras na página): Como mencionei antes, o assunto já foi abordado e não tenho mais informações a acrescentar sobre isso. Minha resposta anterior foi a mais completa sobre o tema. Não há detalhes adicionais para compartilhar agora.\n\n######## \"Então pode fazer\" \nO PLANO: dizer que, para ajudar, eu sugiro a pizza, pois é mais completa e saborosa, e perguntar se ele prefere algo mais leve/crocante ou mais completo/saboroso\n  A1 (2109 letras na página): Como não tenho o contexto da indecisão, senhor, eu sugiro a pizza, pois ela é mais completa e saborosa. A pizza costuma ter mais variedade de sabores. É uma opção que agrada a muitos paladares. O senhor prefere algo mais leve ou algo mais completo e saboroso?\n  A2 (2109 letras na página): Como não tenho o contexto da indecisão, sugiro a pizza, senhor. Ela é mais completa e saborosa. A pizza oferece uma variedade de sabores em uma única refeição. Se preferir algo mais leve ou crocante, posso sugerir outras opções. O senhor prefere algo mais leve ou algo mais completo e saboroso?\n  B1 (1886 letras na página): Para te ajudar a decidir, eu sugiro a pizza, senhor. Ela costuma ser mais completa e saborosa. A pizza oferece uma combinação rica de sabores. É uma opção bastante satisfatória para o jantar. O senhor prefere algo mais leve e crocante, ou algo mais completo e saboroso?\n  B2 (1886 letras na página): Para te ajudar a decidir, eu sugiro a pizza, senhor, pois ela costuma ser mais completa e saborosa. A pizza oferece uma variedade de sabores em uma única refeição. Dependendo dos ingredientes, ela pode ser bem nutritiva. O senhor prefere algo mais leve e crocante, ou algo mais completo e saboroso?\n  C1 (358 letras na página): Para ajudar na escolha, eu sugiro a pizza, pois ela é bem completa e saborosa. Tem diversos sabores para agradar a todos. É uma opção que sempre agrada. É uma refeição que une sabor e praticidade. O senhor prefere algo mais leve e crocante, ou algo mais completo e saboroso?\n  C2 (358 letras na página): Para ajudar, eu sugiro a pizza, pois ela é mais completa e saborosa. É uma opção que agrada a muitos. Tem uma variedade de sabores. O senhor prefere algo mais leve ou algo mais completo e saboroso?\n```",
+ "voltas": 5,
+ "custo_usd": 0.01161175,
+ "tokens": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 39889,
+  "cache_read_input_tokens": 212895,
+  "output_tokens": 29,
+  "falas": 5
+ }
 }
