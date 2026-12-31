@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | pendências pequenas da conversa (vigia.tambem, agenda do plantão, gatilho do publicar-app) + a conferidora com marca fina | work/stella/central/vigia.py, work/stella/central/plantao.py |
 
 ## Fila
 

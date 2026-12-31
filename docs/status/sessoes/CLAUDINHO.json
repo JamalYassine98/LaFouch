@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "pendências pequenas da conversa (vigia.tambem, agenda do plantão, gatilho do publicar-app) + a conferidora com marca fina",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1798738714.54183,
