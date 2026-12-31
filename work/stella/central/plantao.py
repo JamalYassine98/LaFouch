@@ -156,7 +156,7 @@ def ferramentas():
 def voz_python():
     """Quem ouve a voz: o python das vozes do PC do dono (Whisper e fonemas na placa de vídeo), chamado do Ubuntu pelo
     próprio Windows. Na nuvem: o python desta máquina. Config: ~/.argus/plantao.json {"voz_python": "..."}."""
-    for x in (C.get('voz_python'), '/mnt/d/Backup LaFouch Voices/LaFouch-voz/venv-voz/Scripts/python.exe'):
+    for x in (C.get('voz_python'), casa.PC_VOZ_PYTHON):
         if x and os.path.exists(x): return x
     return sys.executable
 
@@ -296,7 +296,6 @@ def faz_voz(p, pid, saida):
 
 LP_WIN = casa.pc_ferramenta('gesto', 'LivePortrait')
 QWEN_WIN = casa.pc_ferramenta('voz', 'qwen-tts')
-PY310 = '/mnt/c/Users/jamal/AppData/Local/Programs/Python/Python310/python.exe'
 TORCH = ['torch==2.6.0', 'torchvision==0.21.0', 'torchaudio==2.6.0', '--extra-index-url', 'https://download.pytorch.org/whl/cu124']
 GESTO_EXTRA = ['onnxruntime-gpu==1.18.0', 'requests']   # o que o LivePortrait usa e não está no requirements_base
 QWEN_REQ = ['qwen-tts', 'soundfile']                    # Qwen3-TTS (Apache 2.0): voz nova desenhada por descrição
@@ -316,7 +315,7 @@ def venv_python(pasta, req, log):
     w = lambda x: subprocess.run(['wslpath', '-w', x], capture_output=True, text=True).stdout.strip()
     os.makedirs(pasta, exist_ok=True)
     if not os.path.exists(py):
-        subprocess.run([PY310, '-m', 'venv', w(os.path.join(pasta, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
+        subprocess.run([casa.PC_PYTHON310, '-m', 'venv', w(os.path.join(pasta, 'venv'))], stdout=log, stderr=subprocess.STDOUT, check=True)
     pip = [py, '-m', 'pip', 'install', '--disable-pip-version-check']
     subprocess.run(pip + ['--upgrade', 'pip'], stdout=log, stderr=subprocess.STDOUT, check=True)
     subprocess.run(pip + TORCH, stdout=log, stderr=subprocess.STDOUT, check=True)

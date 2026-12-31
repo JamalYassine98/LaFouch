@@ -267,16 +267,16 @@ def _no_registro(q, t):
     return re.sub(r'^".*"$|(?<=\()".*?"(?=\))|"[^"]*"|“[^”]*”|(?<=o assunto: ).*?(?= \((?:continua|novo)\))', '"…"', str(t), flags=re.S) if q in casa.SO_DO_DONO else str(t)   # (com aspas dentro da fala, também: sai a fala inteira)
 
 
-def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
+def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None, aula=None):
     """OUTRO DA MESA TAMBÉM RESPONDE À MESMA FALA — os outros a quem o dono falou junto (a leitura diz): SÓ PELA MEMÓRIA (a mesma
     leitura da frase, a fala montada com a ficha DELE; nunca sobe à cabeça: custo zero). QUEM O DONO CHAMOU RESPONDE JUNTO (dono 25/12: todos ao
     mesmo tempo, sem fila): a ponte o chama assim que a leitura diz a quem ele fala, ao lado do primeiro, e cada um pega outras palavras da ficha
-    (aprende.pronta); vale() = a fala do primeiro fechou, e saiu? (uma fala seguida pode ter levado esta: o que não saiu não se guarda). Quem entra por
-    VONTADE fala depois, para comentar: o fio já traz o que os outros disseram.
+    (aprende.pronta); vale() = a fala do primeiro fechou, e saiu? (uma fala seguida pode ter levado esta: o que não saiu não se guarda).
+    Primeiro a VONTADE dele (_pela_vontade, o mesmo Intelecto de quem respondeu primeiro; a Elia, com a aula que o dono tem aberta: aula); sem ela, as palavras da ficha.
     → a fala dele, ou None (a memória dele não tem as palavras, ou a situação é trabalho: fica calado)."""
     ap = _aprende(CX)
     try:
-        ela = _pela_vontade(ap, texto, quem, log, q=v) if ap else None
+        ela = _pela_vontade(ap, texto, quem, log, q=v, aula=aula if v in casa.SO_DO_DONO else None) if ap else None
         if ela:   # fala se quis falar; o resto é de quem respondeu primeiro
             if ela['escolha'] != 'falar' or vale and not vale(): return None
             import intelecto; t_ = intelecto.junta(ela['fala'], dele=texto); ap.caso(v, texto, None, t_, em=em, degrau='Vontade', lugar=lugar, consultas=[n for n, _ in ela['usou']], resultado=_o_que_fez(ela), pensou=ela.get('pensou'), quem=quem); log('cérebro respondeu (Vontade): quem respondeu: %s · entrou na conversa de mesa' % v.upper()); return t_

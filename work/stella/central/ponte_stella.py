@@ -584,7 +584,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     de_ = 'dono' if doc.get('de') == 'dono' else 'cliente'
     if de_ != 'dono': log('conversa SEM o carimbo de dono (de=%s): atendida como cliente — só a memória, sem mãos nem cabeça' % str(doc.get('de'))[:20])
     comeca = d['com'] if d.get('com') in casa.mesa(de_) else robo   # (o app de antes de 20/12 não manda `com`: fala com o robô da conversa)
-    aula = _aula(CX, d) if comeca in casa.SO_DO_DONO else None   # A AULA QUE ELE TEM NA TELA (a Elia): vai com a fala até a leitura e a montagem (vigia.atende)
+    aula = aula_tela = _aula(CX, d) if comeca in casa.SO_DO_DONO else None   # A AULA QUE ELE TEM NA TELA (a Elia): vai com a fala até a leitura e a montagem (vigia.atende); aula_tela = a mesma, para a Elia quando outro responde primeiro (vigia.tambem)
     minha = doc['_junta']
     # O BALÃO DO APP NASCE SEM DONO (dono 21/12 07:15: "não é legal ele retornar como 'stella' e de repente é o Argus que responde"): o app não
     # chuta mais quem estava falando — o rosto e o nome só aparecem quando o pedido diz quem responde. Por isso o nome vai SEMPRE, na hora em
@@ -616,7 +616,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if tambem:   # QUEM ELE CHAMOU JUNTO COMEÇA JÁ, ao lado do primeiro (vigia.tambem; dono 25/12): o Intelecto atende vários ao mesmo tempo
                 # (nas falas juntadas, abaixo, não: o texto muda e a leitura dele ainda vai ser feita — ali respondem um depois do outro)
                 import concurrent.futures; P_ = concurrent.futures.ThreadPoolExecutor(len(tambem))
-                for v in tambem: juntos[v] = P_.submit(vigia.tambem, v, texto, em, lugar, CX, log, quem=de_, vale=lambda: saiu.wait() and not minha['trocada'])
+                for v in tambem: juntos[v] = P_.submit(vigia.tambem, v, texto, em, lugar, CX, log, quem=de_, vale=lambda: saiu.wait() and not minha['trocada'], aula=aula_tela)
                 P_.shutdown(wait=False)
             return None
         log('mensagens seguidas para %s: %d juntas numa conversa só' % (q, len(minha['textos'])))
@@ -737,7 +737,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         outros = r.get('tambem') or []
         if outros and not ch and not rc: o1 = a_fala(); ja()
         for v in outros:
-            t_ = juntos[v].result() if v in juntos else vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
+            t_ = juntos[v].result() if v in juntos else vigia.tambem(v, texto, em, lugar, CX, log, quem=de_, aula=aula_tela)
             if t_: mais.append(_fala_de(v, t_))
             if t_ and o1 and v is not outros[-1]: ja()
     except Exception as e: log('a conversa de mesa (segue só com quem respondeu): %s' % str(e)[:160])
