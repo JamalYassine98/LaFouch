@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito por dentro: a cabeça (o Claude do PC) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 11:34 — CLAUDINHO: circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)
 - 31/12 11:31 — CLAUDINHO: câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede
 - 31/12 11:25 — CLAUDINHO: a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha
 - 31/12 11:19 — CLAUDINHO: circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 10:16 — CLAUDINHO: circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste
 - 31/12 09:50 — CLAUDINHO: circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido
 - 31/12 09:46 — CLAUDINHO: circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado
-- 31/12 09:35 — CLAUDINHO: circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido

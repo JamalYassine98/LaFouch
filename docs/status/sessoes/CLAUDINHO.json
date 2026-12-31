@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito por dentro: a cabeça (o Claude do PC)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798727654.7299626,
+   "r": "circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)"
+  },
   {
    "t": 1798727484.5644004,
    "r": "câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede"
@@ -40,10 +42,6 @@
   {
    "t": 1798721218.168013,
    "r": "circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado"
-  },
-  {
-   "t": 1798720528.8138108,
-   "r": "circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido"
   }
  ],
  "bateria": {
