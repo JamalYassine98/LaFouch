@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | terminar a organização do circuito no mesmo padrão; depois o relatório curto das pendências | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
