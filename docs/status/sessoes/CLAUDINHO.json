@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "plantão: tirar o pedido de rodar as provas pela caixa (lixo, dono 12:36); circuito: o estúdio no cérebro",
- "arquivos": [
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798731737.0207272,
+   "r": "plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados"
+  },
   {
    "t": 1798730246.3334258,
    "r": "plantão: conferi no PC o que ainda é usado; 3 capacidades paradas esperam o 'sai ou fica' do dono"
@@ -40,10 +42,6 @@
   {
    "t": 1798726753.5475857,
    "r": "circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)"
-  },
-  {
-   "t": 1798725804.8011844,
-   "r": "circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa"
   }
  ],
  "bateria": {
