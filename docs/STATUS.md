@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | teste na mesa: perguntas ambíguas (dono 31/12 05:28: ela ainda repete como papagaio?) | — |
 
 ## Fila
 
