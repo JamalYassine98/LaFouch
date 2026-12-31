@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "as 3 coisas quebradas, pela raiz: (1) a frase repetida — ler maior.quer por dentro",
+ "arquivos": [
+  "work/stella/cerebro/intelecto/maior.py"
+ ],
  "ultimas": [
   {
    "t": 1798729481.7641056,

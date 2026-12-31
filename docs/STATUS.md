@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | as 3 coisas quebradas, pela raiz: (1) a frase repetida — ler maior.quer por dentro | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
