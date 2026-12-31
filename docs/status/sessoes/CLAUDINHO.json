@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: os robôs uma vez só (a categoria abre nos seis robôs)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798736412.26574,
+   "r": "circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas"
+  },
   {
    "t": 1798736311.3289654,
    "r": "circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)"
@@ -40,10 +42,6 @@
   {
    "t": 1798732500.2772112,
    "r": "circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código"
-  },
-  {
-   "t": 1798731737.0207272,
-   "r": "plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados"
   }
  ],
  "bateria": {

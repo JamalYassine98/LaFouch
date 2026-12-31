@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito: os robôs uma vez só (a categoria abre nos seis robôs) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:00 — CLAUDINHO: circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas
 - 31/12 13:58 — CLAUDINHO: circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)
 - 31/12 13:55 — CLAUDINHO: circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)
 - 31/12 13:51 — CLAUDINHO: circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 13:13 — CLAUDINHO: circuito: a bateria conferida no código (7 de 49)
 - 31/12 12:59 — CLAUDINHO: circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)
 - 31/12 12:55 — CLAUDINHO: circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código
-- 31/12 12:42 — CLAUDINHO: plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados
