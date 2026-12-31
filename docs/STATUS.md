@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | terminar o circuito: as 5 páginas, o treino, as setas | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
