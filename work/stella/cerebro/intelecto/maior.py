@@ -415,7 +415,7 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     ja_fiz = o que já fez desde que aquilo aconteceu. ainda = o que pediu ao dono e ainda quer (dono 25/12). quis = o 1º tempo já pensado nesta mesma resposta (uma ferramenta trouxe alguma coisa e ela escolhe de novo). A aula: 'tempo-livre',
     capítulo 1. Levanta se o maior não está ligado."""
     livro, forma = aula('tempo-livre'); F = forma['properties']; pensa_ = usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO])); m_ = aula(MESTRE)[0].strip(); pensa = lambda l, *a, **k: pensa_(m_ + '\n\n' + l, *a, **k); pede = lambda P: dict(forma, properties=P, required=list(P))
-    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
+    corpo = 'ESCOLHER\n\nQUEM EU SOU:\n%s\n\nAGORA É: %s%s%s\n\nO QUE ACONTECEU:\n%s%s\n\nO QUE JÁ FIZ DESDE ENTÃO:\n%s%s' % (ficha, agora_e(), '\n\nO QUE VIVI HOJE:\n' + vivi if vivi else '', '\n\nO QUE EU AINDA QUERO:\n' + ainda if ainda else '',
         aconteceu, '\n\n' + conversa if conversa else '', 'está no fim desta página, depois do que posso fazer' if quis and ja_fiz else ja_fiz or 'nada ainda', '\n\nO QUE EU ENTENDI DO QUE ELE DISSE AGORA:\n' + entendi if entendi else '')
     feito = '\n\nO QUE JÁ FIZ DESDE ENTÃO (depois de querer isso):\n' + ja_fiz if quis and ja_fiz else ''   # NA VOLTA DEPOIS DE UMA FERRAMENTA, o que ela trouxe é a última coisa da página (28/12: ficava no meio, e a página acabava em "o que eu quis: pesquisar" — ela continuava dali e repetia o aviso, com a resposta na mão)
     if not quis:
@@ -458,6 +458,14 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if str(r.get('quero') or '').strip(' ."').lower() in {*pode, 'falar', ''}: r.pop('quero', None)   # escreveu o nome da escolha no lugar do que quer (27/12, no PC: "quer: esperar"): vale o que quis no 1º tempo
     if conversa and 'forma' not in r: r['fala'] = cola(x['digo'] for x in r.get('trama') or []) if 'trama' in r else ' '.join(str(r.get('fala') or '').split())   # PENSAR E FALAR AO MESMO TEMPO (dono 27/12): cada pedaço de fala nasce do pensamento logo antes dele; ele só ouve o 'digo'
     return dict(quis, **r)
+
+
+def agora_e():
+    """O RELÓGIO DELA (dono 31/12 05:35 e 06:22: "se ela ter um relógio, ela vai saber sugerir um café da manhã" — às 05:30 ela sugeriu o jantar, e às 04:59 respondeu "Boa noite" a um "Bom dia!"): o dia e a hora de agora, na hora
+    dele (casa: TZ), como uma pessoa diz. É informação, e não regra: o que fazer com a hora, ela decide"""
+    t = time.localtime(); h = t.tm_hour
+    return '%s, %s, %s (%s)' % (('segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo')[t.tm_wday], time.strftime('%d/%m/%Y', t), time.strftime('%H:%M', t),
+                                'de madrugada' if h < 5 else 'de manhã cedo' if h < 8 else 'de manhã' if h < 12 else 'de tarde' if h < 18 else 'de noite')
 
 
 def aprendi(frase, pode, lembra=(), receita=''):
