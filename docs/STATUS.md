@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | revisar o circuito por inteiro contra o código de hoje (atualizar, não acrescentar), depois o código | — |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 08:38 — CLAUDINHO: circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA
 - 31/12 08:28 — CLAUDINHO: a organização da memória no circuito (AS CASAS DA MEMÓRIA) e no estudo (LEIA.md, c934825f1); o guardar das fichas de situação para dono está pronto para o dono rodar no PC (primeiro só a conta)
 - 31/12 07:59 — CLAUDINHO: de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém
 - 31/12 07:49 — CLAUDINHO: saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 06:12 — CLAUDINHO: na escrita da fala vale só o plano (006ef40a3): testado na mesa com 4 falas vagas — não piorou, mas esta sequência não mostrou a melhora; o papagaio desta vez nasceu no PLANO (a mesma pergunta em 3 planos)
 - 31/12 05:59 — CLAUDINHO: conferência da escrita: o pedido ao Argus não andou em 13 min (parado por mim); o script está no PC em Claude outputs/junto/confere_escrita.py, esperando rodar
 - 31/12 05:34 — CLAUDINHO: teste na mesa de 4 perguntas ambíguas: ela ainda repete (a 1ª frase inteira copiada; 'indecisão' 3x; a mesma pergunta do fim 2x); nada mudado
-- 31/12 05:24 — CLAUDINHO: o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu

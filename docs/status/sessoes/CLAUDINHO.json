@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "revisar o circuito por inteiro contra o código de hoje (atualizar, não acrescentar), depois o código",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798717101.4093652,
+   "r": "circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA"
+  },
   {
    "t": 1798716484.2916372,
    "r": "a organização da memória no circuito (AS CASAS DA MEMÓRIA) e no estudo (LEIA.md, c934825f1); o guardar das fichas de situação para dono está pronto para o dono rodar no PC (primeiro só a conta)"
@@ -38,10 +42,6 @@
   {
    "t": 1798706043.3268888,
    "r": "teste na mesa de 4 perguntas ambíguas: ela ainda repete (a 1ª frase inteira copiada; 'indecisão' 3x; a mesma pergunta do fim 2x); nada mudado"
-  },
-  {
-   "t": 1798705460.738157,
-   "r": "o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu"
   }
  ],
  "bateria": {
