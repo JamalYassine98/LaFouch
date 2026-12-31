@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a correção do dono alcança a ficha do assunto (a segunda cadeira relê onde o falso está); depois o relógio (dono 31/12 06:45 Pode) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
