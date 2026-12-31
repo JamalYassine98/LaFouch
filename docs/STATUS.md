@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: o pensar e o intelecto limpos como a entrada (o caminho em cima, o resto abre por dentro) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
