@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "terminar o circuito até onde der, hoje: os robôs por nascer, depois os quadros que já rodam",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798740507.1499116,
+   "r": "circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno"
+  },
   {
    "t": 1798740223.2454965,
    "r": "circuito: 25 de 69 conferidas; medido o que falta (384 peças sem endereço em 44 páginas); anotado no caderno"
@@ -40,10 +42,6 @@
   {
    "t": 1798737239.0221205,
    "r": "circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página"
-  },
-  {
-   "t": 1798736946.8808734,
-   "r": "circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho"
   }
  ],
  "bateria": {
