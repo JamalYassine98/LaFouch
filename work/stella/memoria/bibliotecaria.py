@@ -451,7 +451,7 @@ VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que 
 COM_QUEM = 'com quem ele fala'   # a saída do livro 'de-quem-e' para o pedido de como tratá-lo: vale para o robô com quem ele fala. Quem é esse robô, diz a leitura "com quem ele fala" (intelecto.com_quem), e não esta
 CONHECIDAS, SO_PARA = 30, 'só para %s: '   # quantas pessoas e conjuntos vão à leitura dele · o começo da linha da ficha de uma pessoa que vale para UM robô só (da_pessoa)
 DE_AGORA, PARECIDAS, MOSTRA, CONTADO = 2, 4, 6, 30   # as fichas que vão à mesa dele para ele escolher: as mexidas por último (a conversa de agora) e as mais parecidas com a fala · quantas linhas de cada uma ele vê (as mais novas) · e quantas linhas uma ficha guarda
-_APONTADA = {}   # ('conversa': quando o fato foi à ficha de uma pessoa, a ficha da conversa a que a fala também se junta — guarda_momento) {a fala: {'nome': a ficha em que o Intelecto a juntou, 'contou': o que ele contou, 'antes': a ficha como estava ANTES desta fala, 'pessoa': de quem é (ficha de pessoa) ou '', 'so': o robô a quem vale, 'fato': o fato da pessoa, 'cita': a pessoa conhecida de que a fala fala}}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
+_APONTADA = {}   # {a fala: {'nome': a ficha em que o Intelecto a juntou, 'contou': o que ele contou, 'antes': a ficha como estava ANTES desta fala, 'pessoa': de quem é (ficha de pessoa) ou '', 'so': o robô a quem vale, 'fato': o fato da pessoa, 'cita': a pessoa conhecida de que a fala fala}}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
 
 
 def _e_pessoa(a):   # a ficha é de uma pessoa ou de um conjunto? (a marca 'pessoa'; a do dono também pelo nome: as de 30/12 02:39 nasceram sem a marca)
@@ -502,12 +502,12 @@ def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
     base = (SENHOR if dq == DELE else limpo(P.get('quem'), 60).strip(' ."').lower() if dq in (DE_OUTRA, DE_VARIAS) else '') if fato and fato.strip(' ."').lower() != 'nada' and P.get('dura') == 'sim' else ''
     if dq in (DE_OUTRA, DE_VARIAS) and P.get('cita') in K: base = P['cita']   # é alguém de quem ele já falou: o nome é o da ficha que já existe (o nome dito de outro jeito faria uma ficha gêmea)
     if dq != DELE and aprende._chave(base) in ('', aprende._chave(SENHOR), aprende._chave(DE_NINGUEM), 'nada'): base = ''   # sem nome que a memória guarde, o nome do próprio dono, ou as saídas "ninguém" e "nada" do formulário: não é ficha de outra pessoa
-    qual, F = str(anotou.get('ficha') or '') if ela else '', {aprende._chave(a['assunto']): a for a in V if not _e_pessoa(a)}; da_conversa = F[aprende._chave(qual)]['assunto'] if qual and aprende._chave(qual) in F else ''   # a ficha da conversa que já existe e a que esta fala se junta
+    qual, F = str(anotou.get('ficha') or '') if ela else '', {aprende._chave(a['assunto']): a for a in V if not _e_pessoa(a)}
     if base: nome, de = base, dq; f = next((a for a in V if _e_pessoa(a) and aprende._chave(a['assunto']) == aprende._chave(nome)), None)
     else:
-        de = ''; nome = da_conversa or (limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''); f = F.get(aprende._chave(nome)) if nome else None
+        de = ''; nome = qual if qual and aprende._chave(qual) in F else limpo(assunto, 60).strip(' ."').lower() if qual == NOVA else ''; f = F.get(aprende._chave(nome)) if nome else None
     _APONTADA[frase] = {'nome': f['assunto'] if f else nome if aprende._chave(nome) else '', 'contou': limpo(anotou.get('contou'), 300), 'fato': fato, 'antes': list((f or {}).get('contou') or []), 'pessoa': de,
-                        'so': com if de and P.get('vale_para') == COM_QUEM else '', 'cita': P.get('cita') if P.get('cita') in K else '', 'conversa': da_conversa if de else ''}
+                        'so': com if de and P.get('vale_para') == COM_QUEM else '', 'cita': P.get('cita') if P.get('cita') in K else ''}
     while len(_APONTADA) > 12: _APONTADA.pop(next(iter(_APONTADA)))
 
 
@@ -548,13 +548,8 @@ def guarda_momento(frase, resposta, robo=None):
         f['contou'] = ja + linhas if pessoa else (ja + linhas)[-CONTADO:]; f['em'] = time.strftime('%Y-%m-%dT%H:%M:%S'); return F
     aprende._muda_fichas(poe); _APONTADA[frase] = {}   # entregue: não se guarda outra vez
     if linhas: _MEXIDAS.append(nome)   # esta ficha ganhou linhas nesta conversa: é o motivo para a segunda cadeira olhá-la depois (o_que_vale)
-    # A CORREÇÃO ALCANÇA A FICHA DO ASSUNTO (dono 31/12 06:36–06:45: "Lembra o mecanismo de ela corrigir o tratamento?… toda vez que ela corrige algo, ela TEM que corrigir"): o fato dele foi à ficha DELE, e a segunda cadeira só relia essa
-    # — a frase que a Stella tinha dito errado mora na ficha da CONVERSA, que não ganhava linha e ninguém olhava ("Entendi, senhor", e o falso continuava guardado). O que ele disse agora vai à segunda cadeira junto com a ficha da
-    # conversa, de passagem: ela a relê com isso na frente e tira o que deixou de valer. Nada entra a mais na ficha (o fato já está na dele)
-    if pessoa and a.get('conversa') and a.get('contou'): _DISSE[aprende._chave(a['conversa'])] = a['contou']; _MEXIDAS.append(a['conversa'])
 
 
-_DISSE = {}   # {a ficha da conversa: o que ele disse agora, e que foi guardado na ficha de uma pessoa}: a segunda cadeira lê com a ficha, uma vez (o_que_vale)
 _MEXIDAS, _ARRUMA, VALE = [], __import__('threading').Lock(), 'o-que-vale.jsonl'   # as fichas que ganharam linhas e ainda não foram olhadas · uma arrumação por vez · o registro do que ela faria, na caixa do PC
 def mexidas():
     """as fichas que ganharam linhas desde a última vez, uma vez cada → os nomes (e a lista esvazia)"""
@@ -568,19 +563,18 @@ def o_que_vale(nome, log=print):
     import time, subprocess; sys.path[:0] = [casa.memoria(), casa.cerebro(), casa.central()]; import aprende; from intelecto import maior
     f = next((a for a in aprende.fichas() if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None); L = list((f or {}).get('contou') or [])
     if not _ARRUMA.acquire(blocking=False): _MEXIDAS.append(nome); return
-    disse = _DISSE.pop(aprende._chave(nome), '')   # o que ele disse agora e foi à ficha de uma pessoa (guarda_momento): vai por último na leitura, e nunca sai (não é linha desta ficha)
-    if len(L) + bool(disse) < 2: _ARRUMA.release(); return
+    if len(L) < 2: _ARRUMA.release(); return
     porta, t = maior.PORTA + 2, time.time()
     try:
-        with maior.ligado(log=lambda *_: None, porta=porta, camadas=maior.FORA): r = maior.vale(f['assunto'], L + [disse] * bool(disse), porta)
+        with maior.ligado(log=lambda *_: None, porta=porta, camadas=maior.FORA): r = maior.vale(f['assunto'], L, porta)
         N = sorted({int(i) for i in r.get('nao_valem') or [] if 1 <= int(i) <= len(L)}) if r.get('corrigiu') == 'sim' else []
-        with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'ficha': f['assunto'], 'linhas': L, **({'ele_disse': disse} if disse else {}), 'corrigiu': r.get('corrigiu'), 'o_que_vale': r.get('o_que_vale'), 'sairam': N, 's': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
+        with open(casa.pc_central(VALE), 'a', encoding='utf-8') as a: a.write(json.dumps({'em': time.strftime('%Y-%m-%dT%H:%M:%S'), 'ficha': f['assunto'], 'linhas': L, 'corrigiu': r.get('corrigiu'), 'o_que_vale': r.get('o_que_vale'), 'sairam': N, 's': round(time.time() - t, 1)}, ensure_ascii=False) + '\n')
         def tira(F):
             a = next((a for a in F if a.get('de') == VIVEU and aprende._chave(a['assunto']) == aprende._chave(nome)), None)
             if not a or list(a.get('contou') or []) != L: N.clear(); _MEXIDAS.append(nome); return None   # ela ganhou linha enquanto ele lia: os números já não são os mesmos
             a['contou'] = [x for i, x in enumerate(L, 1) if i not in N]; return F
         if N: aprende._muda_fichas(tira)
-        log('a segunda cadeira leu a ficha "%s" (%d linhas%s) em %.0f s: %s' % (f['assunto'][:60], len(L), ', com o que ele disse agora' if disse else '', time.time() - t, 'saíram %s · vale: "%s"' % (', '.join('%d "%s"' % (i, L[i - 1][:50]) for i in N), str(r.get('o_que_vale'))[:120]) if N else 'nada deixou de valer'))
+        log('a segunda cadeira leu a ficha "%s" (%d linhas) em %.0f s: %s' % (f['assunto'][:60], len(L), time.time() - t, 'saíram %s · vale: "%s"' % (', '.join('%d "%s"' % (i, L[i - 1][:50]) for i in N), str(r.get('o_que_vale'))[:120]) if N else 'nada deixou de valer'))
     except Exception as e: log('a segunda cadeira não leu a ficha "%s" (segue): %s' % (nome[:60], str(e)[:160]))
     finally:
         try:   # o programa é do Windows: o que o plantão ligou do Ubuntu só sai de verdade pelo Windows (como na medida de 28/12)
