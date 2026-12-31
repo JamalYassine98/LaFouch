@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | organizar o circuito inteiro no mesmo padrão (só anotando as pendências no caderno): o pensar | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:57 — CLAUDINHO: organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno
 - 31/12 14:52 — CLAUDINHO: mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)
 - 31/12 14:48 — CLAUDINHO: pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida
 - 31/12 14:38 — CLAUDINHO: mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 14:09 — CLAUDINHO: circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho
 - 31/12 14:06 — CLAUDINHO: circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho
 - 31/12 14:02 — CLAUDINHO: circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido
-- 31/12 14:00 — CLAUDINHO: circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas

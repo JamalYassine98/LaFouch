@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar o circuito inteiro no mesmo padrão (só anotando as pendências no caderno): o pensar",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798739852.0820053,
+   "r": "organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno"
+  },
   {
    "t": 1798739553.986336,
    "r": "mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)"
@@ -40,10 +42,6 @@
   {
    "t": 1798736570.388721,
    "r": "circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido"
-  },
-  {
-   "t": 1798736412.26574,
-   "r": "circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas"
   }
  ],
  "bateria": {
