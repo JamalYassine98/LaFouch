@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "mega conferida do circuito: fechar a categoria da conversa (Claudinho, casas, segurança, central, mesa), lendo o código de cada peça",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798738714.54183,
+   "r": "mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)"
+  },
   {
    "t": 1798738195.0620031,
    "r": "a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever"
@@ -40,10 +42,6 @@
   {
    "t": 1798736121.386119,
    "r": "circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)"
-  },
-  {
-   "t": 1798735906.4079146,
-   "r": "circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho"
   }
  ],
  "bateria": {

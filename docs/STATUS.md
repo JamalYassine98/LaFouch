@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | mega conferida do circuito: fechar a categoria da conversa (Claudinho, casas, segurança, central, mesa), lendo o código de cada peça | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:38 — CLAUDINHO: mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)
 - 31/12 14:29 — CLAUDINHO: a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever
 - 31/12 14:22 — CLAUDINHO: circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho
 - 31/12 14:13 — CLAUDINHO: circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 14:00 — CLAUDINHO: circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas
 - 31/12 13:58 — CLAUDINHO: circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)
 - 31/12 13:55 — CLAUDINHO: circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)
-- 31/12 13:51 — CLAUDINHO: circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho
