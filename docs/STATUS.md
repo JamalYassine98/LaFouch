@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: juntar o caminho da fala (conversa, fala, intelecto, pensar) — cada coisa num quadro só | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
