@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | na hora de escrever a fala vale só o plano: a linha 'o que eu quero' só entra quando não há plano (dono 31/12 06:05) | work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
