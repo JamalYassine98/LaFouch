@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | organizar o circuito inteiro no mesmo padrão (só anotando as pendências no caderno): o pensar | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
