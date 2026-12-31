@@ -555,14 +555,15 @@ def faz_escolha(item, pensa=None):
 def junta_colheita(pasta):
     """A COLHEITA DE 11/12 (dono 11/12 22:05, "alimentar MUITO a memória da Stella"; 12/12: "colocar a colheita na memória devidamente
     organizado") entra na memória: os arquivos <pasta>/<ofício>/<categoria>.jsonl (work/stella/escola/intelecto/colheita — já
-    conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Roda onde há o crachá (o PC ou o corpo da nuvem)."""
-    import glob, aprende
+    conferidos pelos olhos: fato inventado tirado), pela entrada única (junta_colhido). Só as do ATENDIMENTO (para cliente e para todos) e as de perigo: com o dono os robôs não usam ficha de situação. Roda onde há o crachá (o PC ou o corpo da nuvem)."""
+    import glob, aprende, bibliotecaria
     N = []
     for p in sorted(glob.glob(os.path.join(pasta, '*', '*.jsonl'))):
         if os.path.basename(os.path.dirname(p)) == 'estudo': continue   # os vereditos do passo 2 não são frase
         for l in open(p, encoding='utf-8'):
             x = json.loads(l)
             if x.get('oficio') not in AREAS or not x.get('respostas'): continue
+            if x.get('para') == 'dono' and x.get('grupo') != bibliotecaria.PERIGO: continue   # as fichas de situação são do ATENDIMENTO (dono 31/12 08:08): a "para dono" não entra mais, só a de perigo. Até aqui, cada vez que a ponte nascia, a colheita do disco devolvia à memória as que tinham sido guardadas (28/12 e 31/12 09:15: 6.215 fichas)
             N.append({'id': 'colheita-%d' % (zlib.crc32(('%s|%s|%s' % (x['oficio'], x.get('lingua'), x.get('situacao'))).encode()) % 10 ** 9),
                       'area': x['oficio'], 'pergunta': x.get('assunto') or x.get('situacao'), 'assunto': x.get('assunto') or '', 'situacao': x.get('situacao'),
                       **{c: x.get(c) for c in aprende.DA_COLHEITA},   # o que a colheita passa à ficha (um lugar só: a marca "o que resolve" e a "da voz" ficavam de fora)
