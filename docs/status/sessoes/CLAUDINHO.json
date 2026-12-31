@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito + código: a bateria",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798733618.5051734,
+   "r": "circuito: a bateria conferida no código (7 de 49)"
+  },
   {
    "t": 1798732760.5647497,
    "r": "circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)"
@@ -40,10 +42,6 @@
   {
    "t": 1798727654.7299626,
    "r": "circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)"
-  },
-  {
-   "t": 1798727484.5644004,
-   "r": "câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede"
   }
  ],
  "bateria": {
