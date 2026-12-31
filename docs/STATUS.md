@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito por dentro: o caminho de uma fala (categoria a conversa), lendo central/vigia.py | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
