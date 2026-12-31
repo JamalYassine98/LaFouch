@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | tirar o atalho das 06:47 (a correção pela ficha da conversa) | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 07:49 — CLAUDINHO: saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele
 - 31/12 07:29 — CLAUDINHO: organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)
 - 31/12 06:55 — CLAUDINHO: a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)
 - 31/12 06:27 — CLAUDINHO: a lembrança diz de quem é cada frase (d15b2f3c9): testado na mesa — NÃO resolveu (ela ainda disse 'o senhor me contou'; a afirmação errada de 06:16 já estava na conversa); o relógio aprovado ainda NÃO foi feito
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 05:24 — CLAUDINHO: o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu
 - 31/12 05:07 — CLAUDINHO: teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois
 - 30/12 16:37 — CLAUDINHO: estudo (só leitura) da escola que se melhora sozinha: o que existe (prova com livro candidato, trava hoje×novo, entrada automática, ela escolhe estudar) e o que falta (o professor que ajusta a cópia; provas de 7 matérias)
-- 30/12 16:32 — CLAUDINHO: estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'
