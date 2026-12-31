@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | tirar a entrada por vontade (sobra do jeito antigo): código + circuito + teste | work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
