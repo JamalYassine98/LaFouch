@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | teste na mesa: a hora do aviso (enviado 30/12 16:25, sem teste) | — |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 05:07 — CLAUDINHO: teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois
 - 30/12 16:37 — CLAUDINHO: estudo (só leitura) da escola que se melhora sozinha: o que existe (prova com livro candidato, trava hoje×novo, entrada automática, ela escolhe estudar) e o que falta (o professor que ajusta a cópia; provas de 7 matérias)
 - 30/12 16:32 — CLAUDINHO: estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'
 - 30/12 16:24 — CLAUDINHO: esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
 - 30/12 13:33 — CLAUDINHO: volta ao ponto das 10:17: main 647e3cdf0 (identico), app v819 = v817 (64d2114c0), regra da nuvem de teste pedida; falta: eu testar ela, terminar a escola, conversa entre robos
 - 30/12 12:56 — CLAUDINHO: os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar
-- 30/12 12:19 — CLAUDINHO: ROLLBACK COMPLETO ao ponto das 09:37 de 30/12 por ordem do dono (a Stella passou a repetir e a inventar depois da limpeza da escola): codigo, livros, escola, regra da nuvem de teste, app (v818 = v815) e a MEMORIA dela (62 falas, 6 fichas, 6 licoes, 1 pagina do caderno; copia inteira no PC em central/backup-2026-12-30-antes-da-volta-0937). A limpeza (Fila 151 e 152) fica DESFEITA: so volta uma peca por vez, com o dono testando antes e depois. Nao visto: a Stella conversando depois da volta
