@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar o circuito: parte 1, ler o mapa do código e o inventário que já existem",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798721218.168013,
+   "r": "circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado"
+  },
   {
    "t": 1798720528.8138108,
    "r": "circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido"
@@ -40,10 +42,6 @@
   {
    "t": 1798712982.486738,
    "r": "organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)"
-  },
-  {
-   "t": 1798710935.0964625,
-   "r": "a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)"
   }
  ],
  "bateria": {

@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | organizar o circuito: parte 1, ler o mapa do código e o inventário que já existem | work/esbocos/sessoes-potenciadas/MAPA-DO-CODIGO.md |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 09:46 — CLAUDINHO: circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado
 - 31/12 09:35 — CLAUDINHO: circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido
 - 31/12 09:25 — CLAUDINHO: estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)
 - 31/12 09:19 — CLAUDINHO: tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 07:59 — CLAUDINHO: de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém
 - 31/12 07:49 — CLAUDINHO: saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele
 - 31/12 07:29 — CLAUDINHO: organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)
-- 31/12 06:55 — CLAUDINHO: a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)
