@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar a memória · 1º: ele escolhe a ficha vendo o que está dentro",
- "arquivos": [
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798712982.486738,
+   "r": "organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)"
+  },
   {
    "t": 1798710935.0964625,
    "r": "a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)"
@@ -40,10 +42,6 @@
   {
    "t": 1798659161.8367035,
    "r": "estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'"
-  },
-  {
-   "t": 1798658675.9969385,
-   "r": "esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado"
   }
  ],
  "bateria": {
