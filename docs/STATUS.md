@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | arrumar o código pelo circuito: tirar o remendo da câmera, e as repetições (quem responde montado de dois jeitos) | work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 

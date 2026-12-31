@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "arrumar o código pelo circuito: tirar o remendo da câmera, e as repetições (quem responde montado de dois jeitos)",
+ "arquivos": [
+  "work/stella/cerebro/fonte/pesquisa.py"
+ ],
  "ultimas": [
   {
    "t": 1798743465.1225374,
