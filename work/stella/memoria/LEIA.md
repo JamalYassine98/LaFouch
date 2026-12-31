@@ -755,8 +755,8 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   fala: `lugar`, `fuso`, `com` (quem estava falando na tela) e `responde` (a HORA da fala que o dono arrastou para responder). O PC usa o
   `responde` só para dois fins: "só ele responde" e levar o veredito àquela fala (`aprende.veredito(cita=)`). A fala arrastada NÃO entra no
   fio — o gesto que diz "é DESTE assunto que eu falo" existe e o fio não o aproveita.
-- **A VONTADE e o TAMBÉM (`vigia.com_vontade`, `tambem`):** quem entra por vontade responde só pela memória, com a MESMA leitura da frase, e
-  o que ele diz vai para o caderno dele (é dali que sai o fio seguinte). Não cria recorte novo.
+- **O TAMBÉM (`vigia.tambem`):** quem o dono chamou junto responde só pela memória, com a MESMA leitura da frase, e o que ele diz vai para o
+  caderno dele (é dali que sai o fio seguinte). A entrada por vontade (`vigia.com_vontade`) saiu em 31/12: sem chamar ninguém, responde só quem estava falando.
 - **"Nasce leve" × a conversa:** a regra de nascer leve é de 15/12 e a de continuar a conversa, de 13/12 — as duas de quando a cabeça só
   fazia TRABALHO. A cabeça virar quem conversa (a Stella "é literalmente um claude"; uma cabeça só para todos) é de 20/12. Ninguém refez a
   conta para conversa: não achei no código nada que trate o assunto aberto no renascer.

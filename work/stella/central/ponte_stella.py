@@ -711,10 +711,8 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         log('conversa → esperando um motor: %s' % doc.get('_id')); return None
     rc, ch = r.get('recado'), r.get('chama')
     eu = r.get('quem') or comeca; stella = eu == casa.STELLA; aula = aula if eu in casa.SO_DO_DONO else None   # QUEM RESPONDEU de fato (o assunto pode ter dito outro da mesa): daqui em diante tudo é dele
-    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória): os outros a quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" —
-    # r['tambem'], da leitura), que montaram a deles ao lado do primeiro (juntos), ou, quando ele não falou com ninguém em especial, quem tem VONTADE
-    # de entrar numa conversa de mesa que a memória respondeu (vigia.com_vontade: a ficha de personalidade de cada um) — esses, um de cada vez, depois
-    # de ouvir (o fio já traz o que os outros disseram)
+    # QUEM MAIS RESPONDE À MESMA FALA (vigia.tambem: só pela memória): os outros a quem o dono FALOU junto ("bom dia a todos", "Argus e Stella, …" — r['tambem'], da leitura), que montaram a deles ao lado do primeiro
+    # (juntos). Sem chamar ninguém, responde só quem estava falando (dono 31/12: a entrada por vontade saiu — o Intelecto já entende a quem ele se refere)
     mais = []
     def a_fala():   # a fala de quem respondeu, como vai ao app (um lugar só: a que vai antes das dos outros e a do fim)
         o = {'texto': ' '.join(falas) or casa.sem_motor(eu), 'degrau': r.get('degrau'), 'de': eu}   # de = quem respondeu: o balão do app é dele
@@ -735,7 +733,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         try: andamento(doc, json.dumps(_com_mais(o1, mais, d.get('biblia')), ensure_ascii=False), tok or cracha(robo), 'ja')
         except Exception as e: log('a fala pronta, ao app (segue; vai com as outras): %s' % str(e)[:120])
     try:
-        outros = r.get('tambem') or (vigia.com_vontade(eu, na_mesa, vigia._aprende(CX), r.get('gaveta') or r.get('lida'), texto, lambda v: _ocupado(CX, v), log) if na_mesa and not r.get('para') and r.get('degrau') in ('Memória', 'Vontade') and not ch else [])
+        outros = r.get('tambem') or []
         if outros and not ch and not rc: o1 = a_fala(); ja()
         for v in outros:
             t_ = juntos[v].result() if v in juntos else vigia.tambem(v, texto, em, lugar, CX, log, quem=de_)
@@ -833,13 +831,6 @@ def _aula(CX, d):
         import vigia; desde = time.strftime('%Y-%m-%dT%H:%M', time.gmtime(time.time() - 12 * 3600))
         return _biblia().aula(d.get('aula'), d.get('trecho'), [x.get('texto') or '' for x in vigia._memoria(CX)._todas('elia') if x.get('de') == 'elia' and str(x.get('em')) >= desde])
     except Exception: return None
-
-
-def _ocupado(CX, quem):
-    """quem está com um TRABALHO rodando na cabeça dele (uma conversa que subiu e ainda não voltou: a caixa das pendentes) — fica quieto na conversa de mesa"""
-    import vigia
-    try: return any(t.get('sessao') == vigia.cabeca(quem) for c in json.load(open(os.path.join(CX, PENDENTES), encoding='utf-8')) for t in c.get('trabalhos') or [])
-    except (OSError, ValueError): return False
 
 
 def baixa_foto(CX, cam, robo, log=print, tok=None):

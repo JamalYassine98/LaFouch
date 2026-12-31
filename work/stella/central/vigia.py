@@ -267,41 +267,8 @@ def _no_registro(q, t):
     return re.sub(r'^".*"$|(?<=\()".*?"(?=\))|"[^"]*"|“[^”]*”|(?<=o assunto: ).*?(?= \((?:continua|novo)\))', '"…"', str(t), flags=re.S) if q in casa.SO_DO_DONO else str(t)   # (com aspas dentro da fala, também: sai a fala inteira)
 
 
-# A CONVERSA É "DE MESA" quando a ficha lida é de TODOS e de uma destas categorias da memória: aí quem mais está na mesa pode entrar POR VONTADE
-# (dono 20/12: "imagina eu chego no trabalho e dou bom dia, geralmente responde quem quer"). Pedido de trabalho nunca: é de quem responde.
-DE_MESA = ('cumprimento', 'dia a dia', 'datas')
-MAIS = 2   # quantos, além de quem respondeu, podem entrar por vontade numa fala (três balões no total) — o dono muda aqui
-_ENTROU = {}   # quem entrou por vontade na última conversa de mesa: quem tem vontade MÉDIA entra uma sim, uma não (a variação: nunca os mesmos sempre)
-
-
-def com_vontade(respondeu, na_mesa, ap, gaveta, texto, ocupado=lambda v: False, log=print):
-    """QUEM MAIS QUER RESPONDER a esta fala → os nomes, na ordem da mesa (até MAIS). Só quando a ficha lida é de todos e a conversa é de mesa
-    (DE_MESA). A vontade de cada um é LIDA NA FICHA DE PERSONALIDADE dele pelo Intelecto (intelecto.vontade — uma vez por ficha; dono: "existe
-    literalmente a personalidade de cada robô"): alta = entra · média = uma sim, uma não · baixa = só chamado ou no assunto dele. Quem está
-    OCUPADO (um trabalho dele rodando) fica quieto. Na conversa com quem é só do dono (a Elia) ninguém entra: é dos dois. E SÓ QUANDO ELE ABRE
-    UMA CONVERSA, não quando continua uma (dono 29/12: "tá atrapalhando na conversa, como se alguém se intrometesse"): quem diz se a fala
-    continua o assunto ou abre um novo é a leitura do Intelecto (intelecto.assunto) — continua, ou ele não leu = ninguém entra."""
-    if respondeu in casa.SO_DO_DONO: return []
-    f = ap._ficha(ap.fichas(), gaveta or '') if ap and gaveta else None
-    if not f or (f.get('oficio') or casa.TODOS) != casa.TODOS or f.get('categoria') not in DE_MESA: return []
-    sys.path.insert(0, casa.cerebro()); import intelecto
-    a_ = intelecto.assunto(texto)
-    if not a_ or a_[1]: log('a conversa de mesa: ele continua a conversa com %s (o assunto %s) — ninguém entra por vontade' % (respondeu, 'segue' if a_ else 'não foi lido')); return []
-    out, R = [], []
-    for v in na_mesa:
-        if v == respondeu: continue
-        if ocupado(v): R.append('%s está trabalhando: quieto' % v); continue
-        vt = intelecto.vontade(casa.personalidade(v, falar=True))   # só o jeito dele (quem é, o que faz, a personalidade) — a mesma parte que vai à mesa do Intelecto em toda fala
-        entra = len(out) < MAIS and (vt == 'alta' or (vt == 'media' and not _ENTROU.get(v)))
-        if entra: out.append(v)
-        R.append('%s: vontade %s → %s' % (v, vt or 'não lida', 'entra' if entra else 'fica calado'))
-    for v in na_mesa: _ENTROU[v] = v in out
-    log('a conversa de mesa ("%s", de todos): respondeu %s · %s' % (f.get('situacao') or f['assunto'], respondeu, ' · '.join(R) or 'ninguém mais na mesa'))   # o registro diz quem quis entrar e por quê (como o "quem respondeu" de toda fala)
-    return out
-
-
 def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
-    """OUTRO DA MESA TAMBÉM RESPONDE À MESMA FALA — quem entrou por vontade (com_vontade) e os outros a quem o dono falou junto: SÓ PELA MEMÓRIA (a mesma
+    """OUTRO DA MESA TAMBÉM RESPONDE À MESMA FALA — os outros a quem o dono falou junto (a leitura diz): SÓ PELA MEMÓRIA (a mesma
     leitura da frase, a fala montada com a ficha DELE; nunca sobe à cabeça: custo zero). QUEM O DONO CHAMOU RESPONDE JUNTO (dono 25/12: todos ao
     mesmo tempo, sem fila): a ponte o chama assim que a leitura diz a quem ele fala, ao lado do primeiro, e cada um pega outras palavras da ficha
     (aprende.pronta); vale() = a fala do primeiro fechou, e saiu? (uma fala seguida pode ter levado esta: o que não saiu não se guarda). Quem entra por
@@ -317,7 +284,7 @@ def tambem(v, texto, em, lugar, CX, log=print, *, quem, vale=None):
         if vale and not vale(): return None
         if not (pr and pr.get('resposta')): log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (v, _no_registro(v, _ultima_do_intelecto()))); return None
         f = None if pr.get('juntou') else ap._ficha(ap.fichas(), (pr.get('licao') or {}).get('assunto') or '')
-        if f and ap.resolve_de(f, texto)[0] == 'sessao': return None   # trabalho não se faz por vontade
+        if f and ap.resolve_de(f, texto)[0] == 'sessao': return None   # trabalho é só de quem responde
         ap.caso(v, texto, None, pr['resposta'], em=em, degrau='Memória', juntou=pr.get('juntou'), lugar=lugar, gaveta=None if pr.get('juntou') else (pr.get('licao') or {}).get('assunto'), licao=pr.get('licao'), consultas=pr.get('consultas'), quem=quem)   # o caso e a conversa dele (o caderno: é dali que sai o fio do próximo)
         log('cérebro respondeu (Memória) a %s: quem respondeu: %s · entrou na conversa de mesa (a mesma leitura; a fala montada com a ficha dele)' % (_no_registro(v, '"%s"' % str(texto)[:60]), v.upper()))
         return pr['resposta']

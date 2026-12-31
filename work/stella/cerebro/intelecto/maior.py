@@ -307,23 +307,6 @@ def a_conversa(frase, fio, quem):
     return 'CONVERSA:\n' + ''.join('%s: %s\n' % (q, t) for q, t in fio) + ('dono' if quem == 'dono' else 'cliente') + ': ' + frase
 
 
-@functools.lru_cache(maxsize=32)   # uma leitura por ficha: enquanto a ficha não muda, a vontade é a mesma
-def _vontade(ficha, porta):
-    livro, forma = aula('vontade')
-    return usa(porta, prazo=PRAZO.get(DE_PE['camadas'], PRAZO[INTEIRO]))(livro, 'FICHA:\n' + ficha, forma, 120)[0]
-
-
-def vontade(ficha, porta=PORTA):
-    """A VONTADE DE CONVERSAR de um robô, LIDA NA FICHA DE PERSONALIDADE dele (dono 20/12: "pense como se eles tivessem vontade de
-    responder… geralmente responde quem quer" · "existe literalmente a personalidade de cada robô"): com o livro e o formulário da aula
-    'vontade' da escola → 'alta' | 'media' | 'baixa', ou None (sem ficha, o maior desligado ou sem resposta a tempo: ninguém entra por
-    vontade). Lida UMA vez por ficha (relida só se o dono mudar a ficha)."""
-    if not ficha or not vivo(porta, prazo=2): return None
-    try: v = str(_vontade(ficha, porta).get('vontade') or '')
-    except Exception: return None
-    return v if v in ('alta', 'media', 'baixa') else None
-
-
 def cola(pedacos):
     """OS PEDAÇOS DA FALA, LIDOS EM SEGUIDA, COM AS LINHAS DELA (dono 29/12 08:11–09:09: pediu a receita "em formato de receita" quatro vezes; ela numerou os passos e saiu tudo numa linha — os pedaços eram colados com um espaço, e a
     linha pulada dentro deles virava espaço também. O molde não deixava). MEDIDO no PC (29/12 09:36, work/esbocos/o-que-fazer/mede_copia.py): numa lista ela escreve UM ITEM POR PEDAÇO — o nome da parte num, cada item noutro. Então:
