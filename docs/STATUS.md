@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a leitura 'de quem é o fato' reconhece a correção, e a arrumação vai à ficha certa | work/stella/escola/intelecto/base/de-quem-e, work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 

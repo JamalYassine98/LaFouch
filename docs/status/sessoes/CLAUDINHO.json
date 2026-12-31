@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a leitura 'de quem é o fato' reconhece a correção, e a arrumação vai à ficha certa",
+ "arquivos": [
+  "work/stella/escola/intelecto/base/de-quem-e",
+  "work/stella/memoria/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1798714199.2228334,
