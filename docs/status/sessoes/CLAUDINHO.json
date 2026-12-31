@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a câmera da pesquisa: ler por dentro, desenhar, fazer falar no registro",
- "arquivos": [
-  "work/stella/central/video.py",
-  "work/stella/cerebro/fonte/pesquisa.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798727145.2648418,
+   "r": "a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha"
+  },
   {
    "t": 1798726753.5475857,
    "r": "circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)"
@@ -41,10 +42,6 @@
   {
    "t": 1798719930.7050514,
    "r": "estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)"
-  },
-  {
-   "t": 1798719596.0529733,
-   "r": "tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas"
   }
  ],
  "bateria": {
