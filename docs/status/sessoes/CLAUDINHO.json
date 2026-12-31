@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito por dentro: a cabeça (o Claude do PC)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798727484.5644004,

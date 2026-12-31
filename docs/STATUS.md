@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito por dentro: a cabeça (o Claude do PC) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
