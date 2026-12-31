@@ -39,7 +39,7 @@ def main(args):
     for p in apaga:
         if git('ls-files', '--error-unmatch', '--', p, ok=False).returncode != 0: para('para apagar, precisa existir no projeto: %s' % p)
         git('rm', '-q', '-r', '--', p)
-    autoria = 'Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>'
+    autoria = 'Co-Authored-By: Claude <noreply@anthropic.com>'   # sem o nome de um modelo: o modelo muda, e o nome escrito à mão ficava velho (31/12)
     if os.environ.get('CLAUDE_SESSION'): autoria += '\nClaude-Session: ' + os.environ['CLAUDE_SESSION']
     git('commit', '-q', '-m', msg, '-m', autoria)
     levou = set(git('show', '--name-only', '--format=', 'HEAD').stdout.split())

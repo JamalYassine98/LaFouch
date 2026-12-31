@@ -179,11 +179,11 @@ def main(a):
     try: o=json.load(open(f,encoding='utf-8'))
     except Exception: print('não achei o pedido',pid);return 2
     if c=='para-pc':
-      o['para']=True;json.dump(o,open(f,'w',encoding='utf-8'),ensure_ascii=False,indent=1);envia('status: parar o pedido %s'%pid);print('ok, o PC para na próxima volta (até 1 min)');return 0
+      o['para']=True;json.dump(o,open(f,'w',encoding='utf-8'),ensure_ascii=False,indent=1);envia('status: parar o pedido %s'%pid);print('ok, pedido de parar enviado: o PC para quando o aviso do envio chegar a ele');return 0
     rm='pc/%s/%s'%(o['papel'].lower(),pid)
     if GIT: git('fetch','-q','origin','+refs/heads/%s:refs/remotes/origin/%s'%(rm,rm))
     r=git('show','origin/%s:docs/status/pc/resultados/%s.json'%(rm,pid)) if GIT else None
-    if not r or r.returncode: print('o PC ainda não começou %s (o plantão olha a cada minuto; o PC pode estar desligado)'%pid);return 0
+    if not r or r.returncode: print('o PC ainda não começou %s (o plantão acorda pelo aviso do envio, sem relógio; o PC pode estar desligado)'%pid);return 0
     v=json.loads(r.stdout);print('estado:',v.get('estado'),'·',v.get('modelo') or '','·',v.get('minutos') or '','min ·',v.get('motivo') or '')
     if v.get('resumo'): print(v['resumo'])
     print(git('diff','--stat','%s...origin/%s'%(o['commit'],rm)).stdout.strip());return 0
