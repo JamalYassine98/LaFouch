@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o circuito inteiro no padrão de fluxograma (só local e no artefato) | — |
 
 ## Fila
 
