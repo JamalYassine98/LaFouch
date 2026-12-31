@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito + código: as casas e o privado",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798733618.5051734,

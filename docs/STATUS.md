@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito + código: as casas e o privado | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
