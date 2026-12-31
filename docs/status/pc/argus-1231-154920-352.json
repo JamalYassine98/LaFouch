@@ -5,5 +5,6 @@
  "commit": "a70f6e37431b1ef06a3436b8b5f28a812cf6ff8b",
  "quem": "ARGUS",
  "em": "2026-12-31 15:49:20",
- "modelo": "sonnet"
+ "modelo": "sonnet",
+ "para": true
 }
