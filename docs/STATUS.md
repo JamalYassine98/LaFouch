@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a lembrança da conversa em duas vozes nomeadas (o que o senhor disse · o que EU respondi); depois o relógio (dono 31/12 06:22) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
