@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito por dentro: a saída (como a fala chega ao balão) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
