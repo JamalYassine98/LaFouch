@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito + código: a Central (os controles no app) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
