@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | teste na mesa: a hora do aviso (enviado 30/12 16:25, sem teste) | — |
 
 ## Fila
 
