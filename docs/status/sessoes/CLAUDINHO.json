@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a câmera da pesquisa (a ligação do vídeo cai) e a pesquisa que não lê",
- "arquivos": [
-  "work/stella/cerebro/fonte"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798743465.1225374,
+   "r": "v820 no Teste (a câmera do balão sem ligação pendente), esperando o teste do dono; a cerca no celular e a frase repetida enviadas e testadas"
+  },
   {
    "t": 1798740937.2716744,
    "r": "circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos"
@@ -40,10 +42,6 @@
   {
    "t": 1798738714.54183,
    "r": "mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)"
-  },
-  {
-   "t": 1798738195.0620031,
-   "r": "a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever"
   }
  ],
  "bateria": {
