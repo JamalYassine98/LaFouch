@@ -1,8 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo: a proteção de perigo no livro mestre e as receitas na lista de ferramentas (antes de tirar o caminho antigo)",
+ "agora": "",
  "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798719930.7050514,
+   "r": "estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)"
+  },
   {
    "t": 1798719596.0529733,
    "r": "tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas"
@@ -38,10 +42,6 @@
   {
    "t": 1798709236.4943671,
    "r": "a lembrança diz de quem é cada frase (d15b2f3c9): testado na mesa — NÃO resolveu (ela ainda disse 'o senhor me contou'; a afirmação errada de 06:16 já estava na conversa); o relógio aprovado ainda NÃO foi feito"
-  },
-  {
-   "t": 1798708335.353306,
-   "r": "na escrita da fala vale só o plano (006ef40a3): testado na mesa com 4 falas vagas — não piorou, mas esta sequência não mostrou a melhora; o papagaio desta vez nasceu no PLANO (a mesma pergunta em 3 planos)"
   }
  ],
  "bateria": {

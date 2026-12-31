@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | estudo: a proteção de perigo no livro mestre e as receitas na lista de ferramentas (antes de tirar o caminho antigo) | — |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 09:25 — CLAUDINHO: estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)
 - 31/12 09:19 — CLAUDINHO: tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas
 - 31/12 08:54 — CLAUDINHO: as 9.750 fichas de situação para dono foram guardadas pelo dono no PC (14.634 → 4.884; lições 106.450 → 38.744; cópias ao lado); na mesa Stella, Argus e Elia responderam pela vontade; circuito e LEIA atualizados (4b94a7412). Falta tirar do código o caminho antigo
 - 31/12 08:38 — CLAUDINHO: circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 07:29 — CLAUDINHO: organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)
 - 31/12 06:55 — CLAUDINHO: a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)
 - 31/12 06:27 — CLAUDINHO: a lembrança diz de quem é cada frase (d15b2f3c9): testado na mesa — NÃO resolveu (ela ainda disse 'o senhor me contou'; a afirmação errada de 06:16 já estava na conversa); o relógio aprovado ainda NÃO foi feito
-- 31/12 06:12 — CLAUDINHO: na escrita da fala vale só o plano (006ef40a3): testado na mesa com 4 falas vagas — não piorou, mas esta sequência não mostrou a melhora; o papagaio desta vez nasceu no PLANO (a mesma pergunta em 3 planos)
