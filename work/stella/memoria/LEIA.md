@@ -34,6 +34,7 @@ com `aprende.colhe`), menos a estante de PERIGO (a fala de perigo não vai à vo
 **Medido em 31/12:** `assuntos` 14.634 = 14.409 de situação (para dono 9.815 · cliente 4.238 · todos 356) + 217 do que ela viveu + 2 de pessoa ·
 `licoes` 106.450 (106.408 respostas colhidas) · 1.509 leituras de falas do DONO saíram "O cliente…", quase todas com 14 fichas de situação na
 mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (150 têm 2 linhas).
+**Guardadas em 31/12, 08:43** (`aprende.tira_colhida`, pelo dono, no PC): as 9.750 fichas de situação `para: dono` e as 67.706 respostas colhidas delas — `assuntos` 14.634 → 4.884, `licoes` 106.450 → 38.744; as cópias de antes: `backup-assuntos-2026-12-31-084319.jsonl` e `backup-licoes-…`, ao lado. Ficaram 4.238 para cliente, 356 para todos, 32 de perigo e 35 com receita ou marca do dono. Na mesa, logo depois, Stella, Argus e Elia responderam pela vontade. FALTA tirar do código o caminho que as levava à mesa na conversa com o dono.
 **Feito em 31/12:** o Intelecto escolhe a ficha vendo o que está dentro (`bibliotecaria.candidatas`) · a leitura "de quem é o fato" diz
 `corrige` e `quem ouve`, e a correção de um fato de pessoa troca a linha na ficha dela (`bibliotecaria._CORRIGIU` → `o_que_vale`).
 
