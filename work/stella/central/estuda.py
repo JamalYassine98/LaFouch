@@ -1,7 +1,7 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # O PEDIDO "ESTUDA" (work/esbocos/pedido-estudar/ESBOCO.md, dono 08/12: "como vocês vão ser parte da Stella, é natural que possam usar
-# a placa de vídeo de forma LIVRE"): qualquer sessão põe na caixa do PC (D:\LaFouch\Stella\central\pedidos\<id>.json, pela ponte do app, ou
-# stellaPedidos acao 'estuda' pela nuvem)
+# a placa de vídeo de forma LIVRE"): qualquer sessão põe na caixa do PC (D:\LaFouch\Stella\central\pedidos\<id>.json: estuda.pede; pela nuvem
+# ele não vem: a regra não o aceita)
 #   {"id": "...", "acao": "estuda", "dados": {"commit": "<do main>", "materia": "intelecto|voz", "script": "work/.../x.py", "args": [...],
 #                                             "dados_de": "<opcional; sem ele, a pasta da matéria: casa.pc_escola(materia=…)>", "quem": "CLAUDINHO", "porque": "..."}}
 # A ESCOLA COM UM MÉTODO SÓ (G2, dono 14/12): todo estudo é de uma MATÉRIA (casa.MATERIAS) — ela escolhe o python (o venv dela) e a pasta.

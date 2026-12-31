@@ -208,9 +208,6 @@ def conta_maquina(CX, log, manda=None, fs=FS):
 # os pedidos de longe que a ponte atende: as VOZES e os da MÁQUINA (Central, dono 05/12): pausar, retomar e religar viram na caixa
 # do PC o MESMO que o menu do escudinho faz (a pausa da caixa; o pedido religar, que o escudinho atende) — um jeito só
 ACOES_MAQUINA = ('pausar', 'retomar', 'religar', 'sala_entra')   # sala_entra: o laboratório ligou → o vigia do Argus entra (passo 3)
-# estuda / para_estudos (pedido-estudar, dono 08/12): o estudo de uma sessão vira o pedido na caixa do PC (central/estuda.py) — a resposta
-# diz o id; o andamento fica em resultados/<id>.json e .log
-ACOES_MAQUINA += ('estuda', 'para_estudos')
 ACOES_MAQUINA += ('controle',)   # os Controles da Stella (Central, aprovado 19/12): dados {que: 'estudo', faz: 'inicia' | 'pausa' | 'continua' | 'cancela'} ou {que: 'voz', faz: 'liga' | 'desliga'} ou {que: 'aula', faz: <o id do rascunho>} (aprovar a aula que a Stella preparou)
 ACOES_CONVERSA = ('conversa',)   # o dono fala com o robô na Sala dele ou na Mesa de reunião, sem código (dono 05/12 15:41)
 ACOES_DA_PONTE = ACOES_MAQUINA + ACOES_CONVERSA
@@ -331,8 +328,7 @@ def atende(CX, doc, liga=None):
 
 def _atende(CX, doc, liga=None):
     a, pausa = doc.get('acao'), os.path.join(CX, 'pausa.json')
-    if a != 'estuda':   # o dono mexeu na Central (o 'estuda' pode vir de uma sessão): está trabalhando — o estudo sozinho espera
-        import dono; dono.falou(CX, 'central')
+    import dono; dono.falou(CX, 'central')   # o dono mexeu na Central: está trabalhando — o estudo sozinho espera
     if a == 'sala_entra':   # o app abriu a sala do corpo: um corpo só por sala (a linha dele diz se já está lá)
         d = doc.get('dados') or {}; cod = str(d.get('codigo', ''))
         if not (cod.isdigit() and len(cod) == 6): raise ValueError('sala_entra sem código válido')   # se a sala já acabou, ela mesma recusa a entrada
@@ -349,11 +345,6 @@ def _atende(CX, doc, liga=None):
     if a == 'religar':   # o escudinho lê a saída do plantão (esta ponte mora nele) e religa na hora — sem olhar a caixa de 5 em 5 s
         print('RELIGAR pedido pelo dono (Central)', flush=True)
         return json.dumps({'religar': True})
-    if a in ('estuda', 'para_estudos'):
-        import estuda
-        if a == 'para_estudos': return json.dumps({'para_estudos': estuda.pede_parar(CX, 'dono (Central)')})
-        estuda.valida(doc)   # pedido fora do combinado volta 'falhou' já aqui, com o motivo
-        return json.dumps({'estudo': estuda.pede(CX, doc.get('dados') or {}, 'estudo-' + str(doc.get('_id', int(time.time()))))})
     if a == 'controle':   # os Controles da Stella: a geração das VOZES (liga · desliga) e o estudo da FOLHA (o dono inicia, pausa, continua ou cancela; quem estuda é o plantão: estudo_da_folha)
         import estuda; d = doc.get('dados') or {}
         if d.get('que') == 'voz' and d.get('faz') in ('liga', 'desliga'):   # do jeito das outras pausas da caixa: um arquivo; tirar = volta
