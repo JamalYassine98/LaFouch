@@ -39,7 +39,6 @@
       '<button type="button" class="go pri" data-act="tvParar">Fechar a mesa</button>';
   }
   var TV_VEZ = { de: '', em: 0, fila: [], sim: {}, pediu: {}, quer: {} };   // quer = quem espera a vez (a ordem puxa que ainda não respondeu)   // a vez da tela do dono (tvCumpre, "OS DOIS LUGARES")
-  var TV_OLHAR = { quem: '', indo: null, denovo: false, laco: null };   // quem olha a tela do dono (TV_FAZ.olhar)
   // quem pode mandar ordens à tela: os olhos da mesa (da lista única, SA_NOMES — 89a-sala-argus.js, que nasce depois deste arquivo: por isso
   // a lista é montada na 1ª vez que se usa), a sessão do Claude de fora e o Argus. As funções têm a mesma (functions/nomes.json, da casa da Stella).
   var TV_SES = null;
@@ -58,10 +57,6 @@
       return;
     }
     var b = 'TESTE · v' + APP_BUILD;
-    if (TV_OLHAR.laco) {   // A SUA TELA AO VIVO: a faixa de sempre fica verde e para na hora (o mesmo verde da mesa ligada — regra 17)
-      f.textContent = (TV_OLHAR.quem || 'ARGUS') + ' VENDO A SUA TELA · PARAR'; f.classList.add('tvOn', 'tvBt'); f.classList.remove('tvFim');
-      f.setAttribute('aria-hidden', 'false'); f.setAttribute('role', 'button'); f.setAttribute('data-act', 'tvParaVer'); cmdFaixa(); return;
-    }
     var m = tvMesa();   // a faixa só fica verde com a mesa aberta (o Claudinho) ou com alguém na tela do dono; o corpo sozinho não muda a faixa
     f.textContent = b + (TV_VEZ.de ? ' · ' + tvOlhoNome(TV_VEZ.de).toUpperCase() + ' NA SUA TELA' : m ? ' · ' + ((TV.sessoes || []).indexOf('CLAUDINHO') >= 0 ? 'CLAUDINHO NA MESA' : 'CHAMANDO O CLAUDINHO') : '');
     f.classList.toggle('tvOn', m || !!TV_VEZ.de);
@@ -281,18 +276,18 @@
       e.dispatchEvent(new Event('change', { bubbles: true })); return tvPausa(300);
     }).then(function () { e.blur(); return tvOlhoJeito(''); });   // escreveu, solta o campo: com o cursor lá o teclado do dono subia a cada fala que chegava (09/12)
   }
-  // SOBE UMA FOTO DA SALA (a ordem 'foto' e o quadro do 'olhar'): do jeito do próprio Firebase (multipart: os dados da foto + a foto) —
+  // SOBE UMA FOTO DA SALA (as ordens 'foto' e 'olhar'): do jeito do próprio Firebase (multipart: os dados da foto + a foto) —
   // só o cabeçalho não leva o tipo, e a regra pede image/jpeg (o mesmo jeito do Argus no PC, motor/aovivo.py, já provado na nuvem de teste)
-  function tvSobeFoto(cam, b64, tipo) {   // tipo: image/jpeg (sem dizer) · video/mp4 (os 20 s da tela)
-    tipo = tipo || 'image/jpeg';
+  function tvSobeFoto(cam, b64) {
     var bin = atob(b64), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
-    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: tipo }) +
-      '\r\n--' + f + '\r\nContent-Type: ' + tipo + '\r\n\r\n', u, '\r\n--' + f + '--']);
+    var f = 'lffoto' + Date.now(), corpo = new Blob(['--' + f + '\r\nContent-Type: application/json; charset=utf-8\r\n\r\n' + JSON.stringify({ name: cam, contentType: 'image/jpeg' }) +
+      '\r\n--' + f + '\r\nContent-Type: image/jpeg\r\n\r\n', u, '\r\n--' + f + '--']);
     return relConta().then(function (c) {
       return fetch('https://firebasestorage.googleapis.com/v0/b/' + CANAL.nuvem.balde + '/o?name=' + encodeURIComponent(cam), {
         method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + f, 'X-Goog-Upload-Protocol': 'multipart', Authorization: 'Firebase ' + c.tok }, body: corpo });
     }).then(relResposta);
   }
+  function tvMinhaTela() { var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto; return F && F.tela ? F.tela() : cmdRetrata(); }   // a tela do dono como ela está → {jpg}: um lugar só (foto · olhar)
   var TV_FAZ = {
     // a aba de baixo é um botão como os outros: o mesmo tocar (o olho anda, vira seta, a onda, e só então toca)
     aba: function (o) {
@@ -333,29 +328,14 @@
     // LfFotoPlugin.java, PixelCopy); sem o plugin (o navegador, um APK antigo), a mesma tela pelo motor da WebView (cmdRetrata).
     // → Storage de teste salas/{código}/fotos/{n}.jpg (a regra: o aparelho dono da sala, viva, image/jpeg < 400 KB)
     foto: function (o) {
-      var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto, p = tvSozinha(o.sessao) ? cmdFoto(o.sessao) : F && F.tela ? F.tela() : cmdRetrata();
+      var p = tvSozinha(o.sessao) ? cmdFoto(o.sessao) : tvMinhaTela();
       var cam = 'salas/' + TV.codigo + '/fotos/' + (o.doc || tvN4(o.n)) + '.jpg';   // o mesmo nome da ordem ({SESSÃO}-{nnnn})
       return p.then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; });
     },
-    // A SUA TELA AO VIVO (esboço aprovado pelo dono 13/12 15:25/16:16, work/esbocos/tela-ao-vivo): o dono pede no chat ("Argus, olha a
-    // minha tela") e o pedido já é o "Pode"; o Argus manda 'olhar' e o ANDROID pede a permissão dele (a janela do sistema, a cada vez).
-    // Enquanto vê: o vídeo da tela grava no celular (LfTela: só os últimos 20 s, num anel), um quadro sobe a cada mudança (no máximo 1/s,
-    // sempre dono-tela.jpg) para a câmera ao vivo, e a faixa fica verde: "<QUEM> VENDO A SUA TELA · PARAR". Para sozinho: PARAR, o app
-    // fechado, ou 10 min sem o pedido de novo. Sem o app novo (o APK com o LfTela) nada muda: o dono vê "precisa do app novo".
-    olhar: function (o) {
-      var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela;
-      if (!T || !T.comeca) { lfToast('Para o ' + tvOlhoNome(o.sessao || 'ARGUS') + ' ver a sua tela, precisa do app novo', 'atencao'); throw new Error('precisa do app novo'); }
-      return T.comeca().then(function () {
-        TV_OLHAR.quem = o.sessao || TV_OLHAR.quem; tvOlharAnda(); tvFaixa();
-        return tvOlharFoto();   // a resposta vai DEPOIS de a 1ª foto subir: quem pediu baixa a foto uma vez, sem esperar de tempo em tempo
-      }).then(function () { return { foto: 'salas/' + TV.codigo + '/fotos/dono-tela.jpg' }; });
-    },
-    // os últimos 20 s em vídeo (o bug que pisca entre duas fotos): só enquanto a tela está sendo vista
-    video: function () {
-      var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela, cam = 'salas/' + TV.codigo + '/fotos/dono-video.mp4';
-      if (!T || !T.video || !TV_OLHAR.laco) throw new Error('a tela não está sendo vista');
-      return T.video().then(function (r) { return tvSobeFoto(cam, r.mp4, 'video/mp4'); }).then(function () { return { foto: cam }; });
-    },
+    // A SUA TELA: o dono pede para olhar ("olha a minha tela") e o app se fotografa, como na FOTO — sem pedir nada e sem mudar a tela dele.
+    // (Até a v820 a ordem também abria a janela do Android de compartilhar a tela, para gravar 20 s em vídeo: "esse era um método ANTIGO
+    // que não funcionou", dono 31/12 17:00.) O que se vê é o app LaFouch; outro app aberto não aparece
+    olhar: function () { var cam = 'salas/' + TV.codigo + '/fotos/dono-tela.jpg'; return tvMinhaTela().then(function (r) { return tvSobeFoto(cam, r.jpg); }).then(function () { return { foto: cam }; }); },
     // PUXA · SOLTA (a vez da tela do dono, acima): 'puxa' = pegar a vez (ou entrar na fila); 'solta' = devolvê-la — a sessão volta
     // ao cômodo dela, o olho dela sai da tela dele e o primeiro da fila entra
     puxa: function (o) {
@@ -398,29 +378,6 @@
   // dele e a faixa diz "<SESSÃO> NA SUA TELA" — até 'solta', o dono tirar (a janela Mesa: "Tirar da minha tela"), ela sair da mesa ou
   // (até 21/12: ou ficar 2 min sem ordem com alguém esperando). O sim vale o TESTE INTEIRO (dono 15/12 15:15): só o dono o tira ("Tirar da minha tela", "Parar o teste"). TV_VEZ = { de, em, fila, sim, pediu } (declarada em cima).
   var TV_DE_TELA = { aba: 1, view: 1, toca: 1, rola: 1, digita: 1, coleta: 1, diagnostico: 1 };
-  // o quadro da câmera ao vivo (TV_FAZ.olhar) — POR LÓGICA (dono 21/12 18:08–18:10: "elimine tudo"; até aqui um relógio de 1 s conferia se a
-  // tela mudou e 10 min sem pedido a paravam): a tela MUDOU (o que se vê muda ou rola) = uma foto nova sobe por cima da anterior; mudou de novo
-  // enquanto uma sobe = mais uma ao terminar (nunca duas ao mesmo tempo). Para com o PARAR da faixa, a sala que acaba ou o app saindo da frente.
-  function tvOlharPara() {
-    if (TV_OLHAR.laco) { TV_OLHAR.laco.disconnect(); removeEventListener('scroll', tvOlharFoto); }
-    TV_OLHAR.laco = null; TV_OLHAR.denovo = false;
-    var C = window.Capacitor, T = C && C.Plugins && C.Plugins.LfTela; if (T && T.para) T.para().catch(function () {});
-    tvFaixa();
-  }
-  function tvOlharFoto() {
-    if (!TV.codigo) return Promise.resolve();
-    if (TV_OLHAR.indo) { TV_OLHAR.denovo = true; return TV_OLHAR.indo; }
-    var C = window.Capacitor, F = C && C.Plugins && C.Plugins.LfFoto;
-    TV_OLHAR.indo = (F && F.tela ? F.tela() : cmdRetrata()).then(function (r) { return tvSobeFoto('salas/' + TV.codigo + '/fotos/dono-tela.jpg', r.jpg); })
-      .then(function () { TV_OLHAR.indo = null; if (TV_OLHAR.denovo && TV_OLHAR.laco) { TV_OLHAR.denovo = false; tvOlharFoto(); } }, function () { TV_OLHAR.indo = null; });
-    return TV_OLHAR.indo;
-  }
-  function tvOlharAnda() {
-    if (TV_OLHAR.laco) return;
-    TV_OLHAR.laco = new MutationObserver(function () { tvOlharFoto(); });
-    TV_OLHAR.laco.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
-    addEventListener('scroll', tvOlharFoto, { passive: true });
-  }
   function tvSozinha(ses) { return cmdLiga() && TV_VEZ.de !== ses; }   // a sessão trabalha no cômodo dela (o dono fica onde está)
   // quem tinha a vez sai da tela do dono (o olho dele também; o "sim" do dono valia para aquela vez só) e entra o primeiro da fila a
   // quem o dono JÁ DEU a vez — sem o "Pode ›" dele ninguém entra (dono 09/12 19:51: a vez não pode depender só da palavra na mesa)
@@ -556,7 +513,7 @@
   }
   function tvNovaSala(chama) {
     var velho = TV.codigo, cod = tvCodigo(), vence = Date.now() + 55 * 60000;
-    tvOlharPara(); tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
+    tvLido = {}; tvApaga(velho); // abrir de novo apaga a sala velha: o código de dentro antigo morre na hora
     // OS CHAMADOS SÃO DESTA MESA (19/12): a lista nasce com quem a abriu — vazia pela faixa. Até a v744 só o pedido do chat a escrevia
     // (reuAbre) e ninguém a limpava: a mesa aberta pela faixa herdava os chamados de mesas de dias atrás
     S.reuChama = (chama || []).slice(); saveSoon();
@@ -578,13 +535,12 @@
   }
   document.addEventListener('DOMContentLoaded', function () {
     if (!tvLigado()) return;
-    ACT.tvParaVer = function () { tvOlharPara(); lfToast('Pronto: ninguém vê mais a sua tela', 'ok'); };
     ACT.tvTeste = function () { if (!TV.codigo) tvNovaSala(); tvJanela(); };   // a faixa: a janela da Mesa (a sala do corpo que caiu abre de novo)
     // CHAMAR O CLAUDINHO (a mesa aberta = só ele entrar): o chamado da sala (a nuvem deixa entrar quem está no 'chama') e o recado copiado
     // para a conversa dele — os dois que já existiam (reuChamaNaTela, ACT.reuChama), num toque
     ACT.tvChama = function () { reuChamaNaTela(['CLAUDINHO']); ACT.reuChama('CLAUDINHO'); if (tvJn) tvJanela(); if (typeof pedidoVivo === 'function') pedidoVivo(); };   // a mesa abriu: a escuta do sinal abre (as ordens dele)
     if (!tvVolta()) tvNovaSala([]);   // O CORPO, SEMPRE: reiniciou com a sala → volta para ela (dono 06/12 22:06); sem sala → abre uma
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) tvRonda(); else tvOlharPara(); });   // de volta à frente: a sala ainda vive? · saiu da frente: ninguém vê mais a tela   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tvRonda(); });   // de volta à frente: a sala ainda vive? (e as ordens que chegaram)
     tvFaixa();   // a faixa nasce botão (19/12): com a sala fechada é por ela que o dono abre a Mesa
     ACT.tvVezTira = function () { tvVezTira(); };
     ACT.tvVezChama = function (id) { tvVezChama(id); };
