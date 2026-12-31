@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | organizar o circuito pela organização aprovada (7 casas), depois o código | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
