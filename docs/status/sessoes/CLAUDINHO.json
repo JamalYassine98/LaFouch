@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito por dentro: a conversa de mesa (quem responde), lendo aprende.pela_mesa, maior.com_quem, vigia.com_vontade e tambem",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798725457.3510382,

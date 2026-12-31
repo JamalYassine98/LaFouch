@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito por dentro: a conversa de mesa (quem responde), lendo aprende.pela_mesa, maior.com_quem, vigia.com_vontade e tambem | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
