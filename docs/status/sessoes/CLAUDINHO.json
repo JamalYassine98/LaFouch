@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "raiz: a memória se corrigir (ficha falsa, contradição, fichas gêmeas) — estudo do código, sem mudar nada",
- "arquivos": [],
+ "agora": "raiz: ficha nova do mesmo assunto, informação falsa e a arrumação (estudo, sem mudar código)",
+ "arquivos": [
+  "work/stella/cerebro/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1798710935.0964625,

@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | raiz: a memória se corrigir (ficha falsa, contradição, fichas gêmeas) — estudo do código, sem mudar nada | — |
+| CLAUDINHO | raiz: ficha nova do mesmo assunto, informação falsa e a arrumação (estudo, sem mudar código) | work/stella/cerebro/bibliotecaria.py |
 
 ## Fila
 
