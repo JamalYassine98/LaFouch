@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 11:31 — CLAUDINHO: câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede
 - 31/12 11:25 — CLAUDINHO: a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha
 - 31/12 11:19 — CLAUDINHO: circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)
 - 31/12 11:03 — CLAUDINHO: circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 09:50 — CLAUDINHO: circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido
 - 31/12 09:46 — CLAUDINHO: circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado
 - 31/12 09:35 — CLAUDINHO: circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido
-- 31/12 09:25 — CLAUDINHO: estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)

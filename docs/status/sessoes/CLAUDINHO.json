@@ -4,6 +4,10 @@
  "arquivos": [],
  "ultimas": [
   {
+   "t": 1798727484.5644004,
+   "r": "câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede"
+  },
+  {
    "t": 1798727145.2648418,
    "r": "a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha"
   },
@@ -38,10 +42,6 @@
   {
    "t": 1798720528.8138108,
    "r": "circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido"
-  },
-  {
-   "t": 1798719930.7050514,
-   "r": "estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)"
   }
  ],
  "bateria": {
