@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | reler por dentro as 28 páginas só com endereço; depois tirar o repetido | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
