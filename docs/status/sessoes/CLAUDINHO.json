@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "o código inteiro, página por página, igual ao circuito — começa pela FALA (vigia.atende)",
+ "arquivos": [
+  "work/stella/robos/argus/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798759362.7480001,

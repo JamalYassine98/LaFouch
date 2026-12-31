@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o código inteiro, página por página, igual ao circuito — começa pela FALA (vigia.atende) | work/stella/robos/argus/vigia.py |
 
 ## Fila
 
