@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito por dentro: o caminho de uma fala (categoria a conversa), lendo central/vigia.py",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798725457.3510382,
+   "r": "circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono"
+  },
   {
    "t": 1798723893.2941282,
    "r": "preparado: as fichas antigas viram informação e o histórico recomeça (conversa.guarda_a_parte, 3ee4d9bb2; roteiro no PC esperando o dono rodar)"
@@ -40,10 +42,6 @@
   {
    "t": 1798717101.4093652,
    "r": "circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA"
-  },
-  {
-   "t": 1798716484.2916372,
-   "r": "a organização da memória no circuito (AS CASAS DA MEMÓRIA) e no estudo (LEIA.md, c934825f1); o guardar das fichas de situação para dono está pronto para o dono rodar no PC (primeiro só a conta)"
   }
  ],
  "bateria": {
