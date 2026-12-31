@@ -46,14 +46,17 @@ class Camera:
     """A CÂMERA DA PESQUISA, NO BALÃO DA CONVERSA (o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): o passo vai ao balão pela conversa (escada.ouvinte: 'passo') e diz ao app
     qual câmera abrir; o filme é o do Transmissor (central/video), direto PC → celular; e o toque dele na câmera chega pela mesma ligação. Sem conversa (rodando à mão) ou sem vídeo, a pesquisa segue igual, sem câmera."""
     def __init__(self, pg):
-        self.pg, self.T, self.t = pg, None, 0.0
+        self.pg, self.T, self.t, self.erro = pg, None, 0.0, None
         e_ = sys.modules.get('escada'); self.ouve = e_.ouvinte() if e_ else None
         if not self.ouve: return
         try: sys.path.insert(0, casa.central()); import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
-        except Exception: self.T = None
+        except Exception as e: self.T = None; self.erro = '%s: %s' % (type(e).__name__, str(e)[:80])
 
     def passo(self, texto):
         if self.ouve: self.ouve('passo', 'camera:%s|%s' % (CAMERA, texto) if self.T else texto)
+
+    def estado(self):   # em que ponto a câmera ficou, para a pesquisa contar (video.Transmissor.estado)
+        return self.T.estado() if self.T else 'o transmissor não abriu (%s)' % self.erro if self.erro else 'sem conversa, sem câmera'
 
     def olhando(self): return bool(self.T and self.T.ligado())   # ele já VÊ o filme (e não só pediu)
 
@@ -135,7 +138,7 @@ def responde(busca, robo=None, abre=_abre):
     if len(q) < 3: return 'NÃO PESQUISEI: faltou dizer o que procurar.'
     if DA_CASA.search(q): return 'NÃO PESQUISEI: isso é assunto da casa, e não vai para a internet.'
     from playwright.sync_api import sync_playwright
-    import time; nao = []; pediu = set()
+    import time; nao = []; pediu = set(); camera = ''
     with sync_playwright() as pw:
         b, pg = abre(pw); cam = Camera(pg)
         try:
@@ -162,8 +165,8 @@ def responde(busca, robo=None, abre=_abre):
                     except Exception: pass
                 if not li: diz.append('Abri as páginas e nenhuma tinha o que ler nem ver (páginas fechadas): só os títulos acima.')
                 return '\n'.join(diz)
-        finally: cam.fecha(); b.close()
-    return 'NÃO CONSEGUI LER NADA sobre "%s": %s.%s' % (q, '; '.join(nao), ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')
+        finally: camera = cam.estado(); cam.fecha(); b.close()
+    return 'NÃO CONSEGUI LER NADA sobre "%s": %s. A câmera: %s.%s' % (q, '; '.join(nao), camera, ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')
 
 
 if __name__ == '__main__': print(responde(' '.join(sys.argv[1:])))

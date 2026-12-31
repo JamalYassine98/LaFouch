@@ -32,7 +32,7 @@ window.vsResponde = async (oferta, taxa, id) => {
   const pc = new RTCPeerConnection({ iceServers: _vs.stun }); pc._id = id; _vs.pcs.push(pc);
   const env = _vs.stream.getTracks().map(t => pc.addTrack(t, _vs.stream));
   pc.ondatachannel = e => { e.channel.onmessage = m => { (_vs.toques = _vs.toques || []).push(String(m.data).slice(0, 80)); }; };   // O TOQUE DE QUEM OLHA (29/12: a prova de "não sou um robô" é o dono quem toca, pela câmera): vem direto do celular, por dentro da mesma ligação do vídeo
-  pc.onconnectionstatechange = () => { if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
+  pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') _vs.caiu = (_vs.caiu || 0) + 1; if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
   await pc.setRemoteDescription(JSON.parse(oferta));
   await pc.setLocalDescription(await pc.createAnswer());
   // o teto e o "nunca baixar a resolução" valem só DEPOIS da negociação (antes dela, o setParameters falhava calado e nada valia)
@@ -42,6 +42,7 @@ window.vsResponde = async (oferta, taxa, id) => {
 };
 window.vsToques = () => { const t = (window._vs && _vs.toques) || []; if (window._vs) _vs.toques = []; return t; };
 window.vsLigados = () => (window._vs ? _vs.pcs.filter(p => p.connectionState === 'connected').length : 0);   // quem JÁ recebe o filme (olhando conta também quem ainda está ligando)
+window.vsEstado = () => (window._vs ? { caiu: _vs.caiu || 0, pcs: _vs.pcs.map(p => p.connectionState + '/' + p.iceConnectionState) } : null);   // em que ponto cada ligação está (Transmissor.estado)
 window.vsOlhando = () => (window._vs ? _vs.pcs.filter(p => ['new', 'connecting', 'connected'].includes(p.connectionState)).length : 0);
 window.vsFechaId = id => { _vs.pcs.filter(p => p._id === id).forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = _vs.pcs.filter(p => p._id !== id); };
 window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = []; } };
@@ -53,13 +54,13 @@ class SinalEscritorio:
     que o celular do dono deixou em stellaVideoPede/<OLHO> e responde em stellaVideoResp/<OLHO> (a oferta e a resposta, uma vez).
     A REDE NUNCA SEGURA A CONFERÊNCIA (mesa 14/12 10:18: a conferência ficou parada): a leitura e a resposta correm ao lado (uma linha de
     trabalho só); pedido() devolve o que já chegou. A rede falhou (o crachá não veio): a câmera desiste nesta conferência, fica a foto."""
-    def __init__(self, quem): self.quem, self.ultimo, self.ocupado, self.desistiu = quem, None, False, False
+    def __init__(self, quem): self.quem, self.ultimo, self.ocupado, self.desistiu, self.erro = quem, None, False, False, None   # erro = por que a apresentação falhou (Transmissor.estado o conta: a câmera que não liga não fica muda)
     def _ao_lado(self, f):
         if self.ocupado or self.desistiu: return
         self.ocupado = True
         def faz():
             try: f()
-            except Exception: self.desistiu = True
+            except Exception as e: self.desistiu = True; self.erro = 'ler o pedido do celular: %s: %s' % (type(e).__name__, str(e)[:80])
             finally: self.ocupado = False
         threading.Thread(target=faz, daemon=True).start()
     def pedido(self):
@@ -71,7 +72,8 @@ class SinalEscritorio:
     def responde(self, id_, resposta):
         def grava():
             sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo
-            aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
+            try: aovivo.grava('stellaVideoResp/' + self.quem, {'id': id_, 'resposta': resposta, 'em': int(time.time() * 1000)})
+            except Exception as e: self.erro = 'gravar a resposta do PC: %s: %s' % (type(e).__name__, str(e)[:80])
         threading.Thread(target=grava, daemon=True).start()   # a resposta sempre sai (não espera a leitura)
 
 
@@ -126,7 +128,7 @@ class Transmissor:
         elif p and p['id'] != self.visto:
             self.visto = p['id']
             try: self.sinal.responde(p['id'], self.tx.evaluate('([o,t,i])=>vsResponde(o,t,i)', [p['oferta'], TAXA, p['id']]))
-            except Exception as e: self.log('vídeo: não deu para responder (%s)' % str(e)[:120])
+            except Exception as e: self.falhou = str(e)[:120]; self.log('vídeo: não deu para responder (%s)' % self.falhou)
         g = bool(self.olho) and self.sessao_olhando()
         if g != self.gravando: self.gravando = g; self.log('olho: %s' % ('uma sessão está olhando — gravando os quadros' if g else 'nenhuma sessão olhando'))
         self._filma(bool(self.tx.evaluate('()=>vsOlhando()')) or g)
@@ -135,6 +137,17 @@ class Transmissor:
         elif m is None: self._medida = (t, self.quadros, self.tx.evaluate('()=>_vs.q'))
         elif t - m[0] >= 10:
             d = self.tx.evaluate('()=>_vs.q'); self.log('vídeo: em %.0f s o Chrome filmou %d quadros (%.1f por segundo) e a transmissora desenhou %d' % (t - m[0], self.quadros - m[1], (self.quadros - m[1]) / (t - m[0]), d - m[2])); self._medida = (t, self.quadros, d)
+
+    def estado(self):
+        """em que ponto a ligação com quem olha ficou, em palavras — para quem chamou contar (31/12: a câmera da pesquisa ficou em "ligando…" no balão do dono, e o registro não dizia por quê)"""
+        if getattr(self.sinal, 'erro', None): return 'a apresentação falhou (%s)' % self.sinal.erro
+        if getattr(self, 'falhou', None): return 'o PC não conseguiu responder ao celular (%s)' % self.falhou
+        if self.visto is None: return 'o pedido do celular não chegou ao PC'
+        try: e = self.tx.evaluate('()=>vsEstado()') or {}
+        except Exception as x: return 'a aba transmissora não respondeu (%s)' % type(x).__name__
+        P = e.get('pcs') or []
+        if any(p.startswith('connected') for p in P): return 'ligada'
+        return 'o PC respondeu ao celular, mas a ligação do vídeo não fechou (%s; caiu %d)' % (', '.join(P) or 'nenhuma aberta', e.get('caiu') or 0)
 
     def ligado(self):
         """alguém já está RECEBENDO o filme? (filmando = alguém pediu; a ligação leva uns segundos)"""
