@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: entrada simples (5 categorias) + quadros mudar e Claudinho",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798734848.7406237,
+   "r": "circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido"
+  },
   {
    "t": 1798733733.4966214,
    "r": "circuito: as casas e a segurança revistas (endereços conferidos na maior parte; não contam como conferidas ainda)"
@@ -40,10 +42,6 @@
   {
    "t": 1798729087.5559464,
    "r": "circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)"
-  },
-  {
-   "t": 1798728367.5223262,
-   "r": "saiu a entrada por vontade (ed9c721c0), circuito atualizado, testado na mesa: 'boa tarde' só a Stella; 'boa tarde a todos' os três"
   }
  ],
  "bateria": {
