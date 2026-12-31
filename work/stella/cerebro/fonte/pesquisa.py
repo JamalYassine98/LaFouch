@@ -51,12 +51,6 @@ class Camera:
         if not self.ouve: return
         try: sys.path.insert(0, casa.central()); import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
         except Exception as e: self.T = None; self.erro = '%s: %s' % (type(e).__name__, str(e)[:80])
-        # O QUE JÁ ESTAVA PENDENTE NÃO É PARA ESTA CÂMERA (dono 31/12 11:27: "só fechar o que está pendente"): o pedido de filme que ficou de uma pesquisa anterior continuava na caixa, e a câmera nova
-        # respondia a ELE primeiro — uma ligação com ninguém do outro lado, que caía (o registro: "caiu 1"), e o pedido de agora ficava para depois. Ela nasce antes de o balão saber dela (o passo, abaixo): o que
-        # estiver na caixa neste instante é velho, por lógica, e fica marcado como já visto
-        if self.T:
-            try: sys.path.insert(0, casa.robo('argus', 'motor')); import aovivo; self.T.visto = (aovivo.le('stellaVideoPede/' + CAMERA) or {}).get('id')
-            except Exception as e: self.erro = 'ler o que estava pendente: %s: %s' % (type(e).__name__, str(e)[:80])
 
     def passo(self, texto):
         if self.ouve: self.ouve('passo', 'camera:%s|%s' % (CAMERA, texto) if self.T else texto)
