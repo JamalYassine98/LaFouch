@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | as 3 coisas quebradas, pela raiz: (1) a frase repetida — ler maior.quer por dentro | work/stella/cerebro/intelecto/maior.py |
+| CLAUDINHO | circuito por dentro: o plantão (só organizar; os consertos ficam para depois, dono 12:07) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
