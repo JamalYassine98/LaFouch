@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito + código: a nuvem (quando o PC está desligado)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798731737.0207272,

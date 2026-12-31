@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito + código: a nuvem (quando o PC está desligado) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
