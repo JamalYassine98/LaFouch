@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito + código: a Central (os controles no app)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798732760.5647497,
+   "r": "circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)"
+  },
   {
    "t": 1798732500.2772112,
    "r": "circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código"
@@ -40,10 +42,6 @@
   {
    "t": 1798727484.5644004,
    "r": "câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede"
-  },
-  {
-   "t": 1798727145.2648418,
-   "r": "a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha"
   }
  ],
  "bateria": {
