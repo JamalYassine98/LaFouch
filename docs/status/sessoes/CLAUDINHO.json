@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a leitura 'de quem é o fato' reconhece a correção, e a arrumação vai à ficha certa",
- "arquivos": [
-  "work/stella/escola/intelecto/base/de-quem-e",
-  "work/stella/memoria/bibliotecaria.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798714752.3476892,
+   "r": "de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém"
+  },
   {
    "t": 1798714199.2228334,
    "r": "saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele"
@@ -41,10 +42,6 @@
   {
    "t": 1798704434.98888,
    "r": "teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois"
-  },
-  {
-   "t": 1798659434.4321682,
-   "r": "estudo (só leitura) da escola que se melhora sozinha: o que existe (prova com livro candidato, trava hoje×novo, entrada automática, ela escolhe estudar) e o que falta (o professor que ajusta a cópia; provas de 7 matérias)"
   }
  ],
  "bateria": {
