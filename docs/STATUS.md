@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito por dentro: o caminho da mensagem (ponte_stella._conversa) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
