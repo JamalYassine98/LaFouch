@@ -6,7 +6,8 @@ Aqui nada é escondido e nada é dado como feito sem conferir:
   2. o envio leva SÓ o que foi pedido (o que estiver mexido e não foi pedido fica como está);
   3. a mensagem leva a autoria (Co-Authored-By e, se a sessão informar CLAUDE_SESSION, o Claude-Session);
   4. traz o que outras sessões enviaram antes (rebase), envia e CONFERE no GitHub arquivo por arquivo;
-  5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py."""
+  5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py;
+  6. depois do envio, a conferidora do circuito diz que quadros do mapa ficaram a rever (circuito, abaixo)."""
 import os, re, sys, subprocess
 CONVERSA = re.compile(r'(^|/)docs/status/pc/resultados(/|$)')   # a trava (dono 24/12): o que o PC respondeu numa conversa fica no PC (central/trabalho.conversa)
 
@@ -55,6 +56,20 @@ def main(args):
         if aqui != la: para('no GitHub, %s está diferente do enviado' % f, 6)
     h = git('rev-parse', '--short', 'HEAD').stdout.strip()
     print('enviado: %d de %d arquivos, conferido no GitHub (%s)' % (len(levou), len(queria), h))
+    circuito(levou)
+
+
+def circuito(levou):
+    """A CONFERIDORA DO CIRCUITO RODA SOZINHA A CADA ENVIO (dono 31/12 14:27: "você arrumaria o código baseado no circuito, e o circuito se atualiza baseado no código, com a conferidora garantindo
+    qualidade"): o mapa do código (work/esbocos/sessoes-potenciadas, cuja versão de hoje só existe na sessão que o mantém) guarda a marca do código de cada quadro conferido. Mudou o código, ela diz na hora
+    que quadros ficaram A REVER — foi por faltar isto que o quadro da Elia ficou velho calado (o código mudou em 30/12, o desenho não). Sem o mapa aqui, não faz nada. Nunca derruba o envio."""
+    try:
+        c = os.path.join('work', 'esbocos', 'sessoes-potenciadas', 'circuito_gera.py')
+        if not os.path.exists(c) or '--so-confere' not in open(c, encoding='utf-8').read() or all(f.startswith('docs/status/') for f in levou): return   # só onde mora o mapa de hoje (a cópia velha do GitHub não tem o modo leve)
+        r = subprocess.run([sys.executable, c, '--so-confere'], capture_output=True, text=True, timeout=60)
+        for l in r.stdout.splitlines():
+            if l.startswith('A REVER'): print('O CIRCUITO — ' + l)
+    except Exception: pass
 
 if __name__ == '__main__':
     main(sys.argv[1:])
