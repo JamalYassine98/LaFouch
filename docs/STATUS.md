@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | organizar o circuito (entrada única) e aplicar no código a organização das fichas; testar na mesa aos poucos | work/esbocos/sessoes-potenciadas/quadros.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
