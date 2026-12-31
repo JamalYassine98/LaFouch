@@ -1,0 +1,9 @@
+{
+ "id": "argus-1231-054554-673",
+ "papel": "ARGUS",
+ "tarefa": "Tarefa curta, sem olhos, sem mudar nenhum arquivo do projeto e sem enviar nada. Na pasta do projeto (onde existe work/stella/casa.py), ache o arquivo confere_escrita.py que está na pasta 'Claude outputs/junto' ao lado da pasta central do PC — o caminho sai deste comando: python3 -c \"import sys,os;sys.path.insert(0,'work/stella');import casa;print(os.path.join(os.path.dirname(casa.pc_central()),'Claude outputs','junto','confere_escrita.py'))\" . Rode-o UMA vez, a partir da pasta do projeto, com o python do plantão (~/.argus/venv/bin/python; se não existir, python3). Ele só LÊ: faz 12 perguntas ao Intelecto que já está ligado e imprime as respostas. Mostre a saída INTEIRA, sem resumir nem comentar. Não edite o arquivo, não rode mais nada.",
+ "commit": "265dc02ddc44b44e78b74833fb828e99acd47530",
+ "quem": "ARGUS",
+ "em": "2026-12-31 05:45:54",
+ "modelo": "haiku"
+}
