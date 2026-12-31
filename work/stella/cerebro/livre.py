@@ -400,6 +400,9 @@ def _diz(CX, m, antes, P):
     return '\n'.join(T)
 
 
+ENSAIO_VOLTA = False   # O FIO CORTADO PARA TESTAR (dono 31/12 18:41): o que ela pensou volta na fala seguinte; o que ela ENSAIOU dizer já virou fala e não volta. Continua a ensaiar antes de falar, e o ensaio fica no registro ("desenvolveu"). Não deu certo = True, e tudo volta a ser como era
+
+
 def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None, usei='pedir ajuda'):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
@@ -435,7 +438,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         except Exception as x:
             if not fez: raise
             log('ela fez, e não conseguiu contar (vai o aviso): %s' % str(x)[:160]); q = {}
-        q['pensou'] = ' '.join(inteira(x + '.' * (x[-1:] not in '.!?')) for x in (' '.join(str(t or '').split()) for t in (q.get('penso'), q.get('desenvolve'), *(x['penso'] for x in q.get('trama') or []))) if x.strip(' ."').lower() not in ('', 'nada'))   # O PENSAMENTO FICA (27/12): vai ao caso da fala dela e volta no fio (bibliotecaria.fio), só para ela
+        q['pensou'] = ' '.join(inteira(x + '.' * (x[-1:] not in '.!?')) for x in (' '.join(str(t or '').split()) for t in (q.get('penso'), *((q.get('desenvolve'), *(x['penso'] for x in q.get('trama') or [])) if ENSAIO_VOLTA else ()))) if x.strip(' ."').lower() not in ('', 'nada'))   # O PENSAMENTO FICA (27/12): vai ao caso da fala dela e volta no fio (bibliotecaria.fio), só para ela
         quis = {k: q[k] for k in ('penso', 'importa', 'quero', 'porque', 'lembrar', 'lembrou') if k in q} if q.get('lembrou') is not None else quis   # o 1º tempo da vontade vale para a resposta inteira
         e = q.get('escolha') if q.get('escolha') in pode or not fez else 'falar'
         if e not in pode: raise RuntimeError('a escolha dela não veio: %s' % str(q)[:120])
