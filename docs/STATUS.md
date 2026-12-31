@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | plantão: tirar o pedido de rodar as provas pela caixa (lixo, dono 12:36); circuito: o estúdio no cérebro | work/stella/central/plantao.py |
 
 ## Fila
 
