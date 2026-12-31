@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | terminar o circuito: as 5 páginas, o treino, as setas | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 15:15 — CLAUDINHO: circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos
 - 31/12 15:12 — CLAUDINHO: circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno
 - 31/12 15:08 — CLAUDINHO: circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno
 - 31/12 15:03 — CLAUDINHO: circuito: 25 de 69 conferidas; medido o que falta (384 peças sem endereço em 44 páginas); anotado no caderno
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 14:48 — CLAUDINHO: pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida
 - 31/12 14:38 — CLAUDINHO: mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)
 - 31/12 14:29 — CLAUDINHO: a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever
-- 31/12 14:22 — CLAUDINHO: circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho

@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "terminar o circuito: as 5 páginas, o treino, as setas",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798740937.2716744,
+   "r": "circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos"
+  },
   {
    "t": 1798740724.088644,
    "r": "circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno"
@@ -40,10 +42,6 @@
   {
    "t": 1798738195.0620031,
    "r": "a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever"
-  },
-  {
-   "t": 1798737749.1733785,
-   "r": "circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho"
   }
  ],
  "bateria": {
