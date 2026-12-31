@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudar e tirar da conversa com o dono o caminho antigo das fichas de situação (fica o perigo e as receitas)",
- "arquivos": [
-  "work/stella/memoria/aprende.py",
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798719596.0529733,
+   "r": "tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas"
+  },
   {
    "t": 1798718064.5564852,
    "r": "as 9.750 fichas de situação para dono foram guardadas pelo dono no PC (14.634 → 4.884; lições 106.450 → 38.744; cópias ao lado); na mesa Stella, Argus e Elia responderam pela vontade; circuito e LEIA atualizados (4b94a7412). Falta tirar do código o caminho antigo"
@@ -41,10 +42,6 @@
   {
    "t": 1798708335.353306,
    "r": "na escrita da fala vale só o plano (006ef40a3): testado na mesa com 4 falas vagas — não piorou, mas esta sequência não mostrou a melhora; o papagaio desta vez nasceu no PLANO (a mesma pergunta em 3 planos)"
-  },
-  {
-   "t": 1798707558.3565245,
-   "r": "conferência da escrita: o pedido ao Argus não andou em 13 min (parado por mim); o script está no PC em Claude outputs/junto/confere_escrita.py, esperando rodar"
   }
  ],
  "bateria": {
