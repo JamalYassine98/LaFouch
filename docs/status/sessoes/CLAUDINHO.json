@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "eliminar o caminho velho das palavras: ler o atendimento inteiro e desenhar hoje x como fica",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1798745536.8657794,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | eliminar o caminho velho das palavras: ler o atendimento inteiro e desenhar hoje x como fica | work/stella/central/vigia.py, work/stella/central/ponte_stella.py |
 
 ## Fila
 
