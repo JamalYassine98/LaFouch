@@ -5,5 +5,6 @@
  "commit": "265dc02ddc44b44e78b74833fb828e99acd47530",
  "quem": "ARGUS",
  "em": "2026-12-31 05:45:54",
- "modelo": "haiku"
+ "modelo": "haiku",
+ "para": true
 }
