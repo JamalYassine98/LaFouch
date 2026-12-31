@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: entrada simples (5 categorias) + quadros mudar e Claudinho | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
