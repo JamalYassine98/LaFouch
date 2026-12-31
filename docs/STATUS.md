@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: os comandos por palavra, um a um (o que o Intelecto e as ferramentas já cobrem) | work/stella/central/vigia.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudo: os comandos por palavra, um a um (o que o Intelecto e as ferramentas já cobrem)",
+ "arquivos": [
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798729087.5559464,
