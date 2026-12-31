@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a ferramenta que ela escolhe chega à cabeça com o nome, e não vira aula | work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 17:48 — CLAUDINHO: a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia
 - 31/12 17:46 — CLAUDINHO: o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas
 - 31/12 16:32 — CLAUDINHO: passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)
 - 31/12 16:14 — CLAUDINHO: câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 15:08 — CLAUDINHO: circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno
 - 31/12 15:03 — CLAUDINHO: circuito: 25 de 69 conferidas; medido o que falta (384 peças sem endereço em 44 páginas); anotado no caderno
 - 31/12 15:00 — CLAUDINHO: circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno
-- 31/12 14:57 — CLAUDINHO: organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno

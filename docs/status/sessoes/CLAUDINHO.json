@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a ferramenta que ela escolhe chega à cabeça com o nome, e não vira aula",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/robos/argus/motor/pede_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798750120.22464,
+   "r": "a ferramenta que ela escolhe chega à cabeça com o nome; o resultado não vira aula; saiu o recado que ninguém lia"
+  },
   {
    "t": 1798749999.2459862,
    "r": "o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas"
@@ -42,10 +42,6 @@
   {
    "t": 1798740025.1942687,
    "r": "circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno"
-  },
-  {
-   "t": 1798739852.0820053,
-   "r": "organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno"
   }
  ],
  "bateria": {
