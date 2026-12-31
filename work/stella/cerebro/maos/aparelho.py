@@ -214,7 +214,7 @@ def faz(A, o):
 # vídeo dele) fica só para quando o app do dono não está com a mesa (o exercício, as provas). O caminho do "vai" é o do mapa (caminhos.py).
 
 
-GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 've_video': None, 'fecha': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
+GESTOS = {'olha': None, 'vai': 'tela', 'toca': 'texto', 'foto': None, 'vem': None, 'sai': None, 've_dono': None, 'fecha': None}   # os gestos que o corpo sabe (no_comodo) e o alvo de cada um
 
 
 def no_comodo(S, o):
@@ -248,21 +248,10 @@ def no_comodo(S, o):
         r = ordem({'faz': 'foto'})
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não tirou a foto'}
         b = S.baixa(r['foto']); return {'jpg': b, 'tela': r.get('tela', '')} if b else {'erro': 'a foto não chegou'}
-    if faz_ == 've_dono':   # A SUA TELA AO VIVO (aprovada 13/12): o quadro de agora (o celular tira a cada mudança; sem mudança, o último vale).
-        r = ordem({'faz': 'olhar'})   # o app responde DEPOIS de a 1ª foto da tela subir (TV_FAZ.olhar): a foto já está lá
+    if faz_ == 've_dono':   # A TELA DO DONO: o app dele se fotografa (TV_FAZ.olhar), sem pedir nada e sem precisar da vez
+        r = ordem({'faz': 'olhar'})   # o app responde DEPOIS de a foto subir
         if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não respondeu'}
         b = S.baixa(r['foto']); return {'jpg': b} if b else {'erro': 'a tela não chegou'}
-    if faz_ == 've_video':   # os últimos 20 s em vídeo → a Visão marca (piscou/travou/apagou, sem IA) → só as fotos desses momentos
-        r = ordem({'faz': 'olhar'})
-        if r.get('ok'): r = ordem({'faz': 'video'})
-        if not r.get('ok') or not r.get('foto'): return {'erro': r.get('erro') or 'o celular não mandou o vídeo'}
-        b = S.baixa(r['foto'])
-        if not b: return {'erro': 'o vídeo não chegou'}
-        import tempfile; sys.path.insert(0, casa.cerebro()); import visao   # a VISÃO (cerebro/visao.py): marca piscou/travou/apagou, sem IA
-        d = tempfile.mkdtemp(prefix='lf-tela-'); arq = os.path.join(d, 'tela.mp4'); open(arq, 'wb').write(b)
-        Q = visao.quadros(arq); M = visao.fotos(Q, visao.olha(Q), os.path.join(d, 'momentos'))
-        return {'momentos': [{k: v for k, v in m.items() if k != 'i'} for m in M], 'segundos': round(Q[-1][0], 1) if Q else 0,
-                'jpg': visao.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
     if faz_ == 'vai':
         sys.path.insert(0, casa.cerebro()); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')

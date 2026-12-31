@@ -210,7 +210,7 @@ def _maos(busca, robo, quem=None, passos=None):
                 m = _foto(r)
                 if r.get('erro') or not (m or r.get('textos')): return 'não deu: %s' % (r.get('erro') or 'nada voltou')
                 if m: marcas.append(m)
-                return 'vi a tela' if g.get('faz') in ('olha', 've_dono', 've_video') else 'tirei a foto'
+                return 'vi a tela' if g.get('faz') in ('olha', 've_dono') else 'tirei a foto'
             return str(r)
         fala, deu, F = vigia.executa(passos, um)
         if not deu: return 'não achei como fazer agora: ' + fala   # não deu: quem decide é a conversa (pede_stella._segue_a_memoria)
@@ -381,8 +381,8 @@ FERRAMENTAS = {
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz e onde ele fica', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
-    'tela_do_dono': ('VER A TELA DO CELULAR DO DONO: o que está aberto no celular dele agora, ou o que piscou, travou ou apagou nele há pouco (os últimos 20 segundos) — é o que fazer quando ele pede para olhar o celular ou a tela dele; você TEM como ver, por aqui', None,
-                     'python3 work/stella/cerebro/maos/olho.py ARGUS ve_dono   (o .jpg da tela dele agora: leia a imagem com o Read)  ·  ve_video   (os últimos 20 s: os momentos em que piscou, travou ou apagou, com as fotos)  ·  não veio = diga a ele o motivo que voltou, e nunca descreva uma tela que você não viu'),
+    'tela_do_dono': ('VER A TELA DO CELULAR DO DONO: o que está aberto no app dele agora — é o que fazer quando ele pede para olhar o celular ou a tela dele; você TEM como ver, por aqui', None,
+                     'python3 work/stella/cerebro/maos/olho.py ARGUS ve_dono   (o .jpg da tela dele agora: leia a imagem com o Read)  ·  só aparece o app LaFouch: outro app aberto no celular não se vê  ·  não veio = diga a ele o motivo que voltou, e nunca descreva uma tela que você não viu'),
     'exercicio_do_bug': ('FAZER O EXERCÍCIO DO BUG: uma cópia do app com um defeito escondido, e os olhos do Argus o procuram (uns 2 minutos)', _exercicio_do_bug, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
     'ir_para_a_nuvem': ('SAIR DO PC E IR PARA A NUVEM por alguns minutos: a nuvem atende o dono no lugar do PC, que volta sozinho', _ir_para_a_nuvem, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),

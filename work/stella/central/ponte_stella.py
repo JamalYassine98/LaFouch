@@ -925,8 +925,7 @@ def _diz_passo(g):   # um passo da aula em palavras (o cartão)
     if g.get('ferramenta'): return 'consultar ' + g['ferramenta']
     if g.get('programa'): return 'rodar "%s" (%s, só lê)' % (os.path.basename(g['programa']) + ''.join(' ' + a for a in g.get('args') or []), 'o programa que ela fez agora' if g.get('codigo') else 'já existe no projeto')
     return {'vai': 'ir à tela que o senhor disser' if da_frase else 'ir a "%s"' % alvo, 'toca': 'tocar no que o senhor disser' if da_frase else 'tocar em "%s"' % alvo,
-            'foto': 'tirar a foto', 'olha': 'olhar a tela', 'vem': 'ir à sua tela', 'sai': 'sair da sua tela', 've_dono': 'ver a sua tela',
-            've_video': 'ver o vídeo da sua tela'}.get(g['faz'], g['faz'])
+            'foto': 'tirar a foto', 'olha': 'olhar a tela', 'vem': 'ir à sua tela', 'sai': 'sair da sua tela', 've_dono': 'ver a sua tela'}.get(g['faz'], g['faz'])
 
 
 def _material_da_fala(dito, j, pid, CX):

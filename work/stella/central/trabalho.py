@@ -439,7 +439,7 @@ def instrucao(P, continua_=False, aberto=True):
             'com os gestos do corpo e as ferramentas da lista (ENSINE A FAZER — dono 21/12 21:29: "o motor me entrega o que solicitei, MAS ensina exatamente o '
             'intelecto tudo que precisa para não depender mais do motor"); FALTOU UMA FERRAMENTA? você a deixa pronta (passos, abaixo); sessao, só se o pedido '
             'MUDA alguma coisa (o projeto, a loja, publicar) ou precisa mesmo pensar de novo a cada vez; conversa, se você só respondeu pela conversa (dizer o que ele pediu antes, explicar, conversar)>", "passos": [<com receita: '
-            'DE ONDE TIRAR, em ordem — os gestos do corpo {"faz": "vai"|"toca"|"olha"|"foto"|"vem"|"sai"|"ve_dono"|"ve_video"} (o alvo "tela"/"texto": '
+            'DE ONDE TIRAR, em ordem — os gestos do corpo {"faz": "vai"|"toca"|"olha"|"foto"|"vem"|"sai"|"ve_dono"} (o alvo "tela"/"texto": '
             '"<frase>" quando é o que ele disser, ou o nome fixo), as consultas da lista {"ferramenta": "<nome>"} e QUALQUER PROGRAMA QUE SÓ LÊ {"programa": "<endereço>.py", "args": ["<…>"]}: '
             'PRIMEIRO o que já existe: rode python3 work/stella/cerebro/fonte/ferramentas.py e leia a lista do que ela JÁ TEM (as fixas e as que o dono já aprovou) — o que ela pede já está lá? então não se faz outra: '
             'ensina-se a usar aquela, ou conserta-se aquela (com o MESMO nome em "situacao", para ficar uma só); e o que já existe no projeto (o endereço a partir da raiz; ex.: {"programa": "work/stella/central/estuda.py", "args": ["notas"]}). Não existe? escreva um '
