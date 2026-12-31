@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | terminar o circuito até onde der, hoje: os robôs por nascer, depois os quadros que já rodam | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
