@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | organizar o circuito (entrada única) e aplicar no código a organização das fichas; testar na mesa aos poucos | work/esbocos/sessoes-potenciadas/quadros.py, work/stella/memoria/bibliotecaria.py, work/stella/memoria/aprende.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 10:16 — CLAUDINHO: circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste
 - 31/12 09:50 — CLAUDINHO: circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido
 - 31/12 09:46 — CLAUDINHO: circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado
 - 31/12 09:35 — CLAUDINHO: circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 08:38 — CLAUDINHO: circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA
 - 31/12 08:28 — CLAUDINHO: a organização da memória no circuito (AS CASAS DA MEMÓRIA) e no estudo (LEIA.md, c934825f1); o guardar das fichas de situação para dono está pronto para o dono rodar no PC (primeiro só a conta)
 - 31/12 07:59 — CLAUDINHO: de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém
-- 31/12 07:49 — CLAUDINHO: saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele

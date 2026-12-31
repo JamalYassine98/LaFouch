@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar o circuito (entrada única) e aplicar no código a organização das fichas; testar na mesa aos poucos",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py",
-  "work/stella/memoria/bibliotecaria.py",
-  "work/stella/memoria/aprende.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798722988.6783214,
+   "r": "circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste"
+  },
   {
    "t": 1798721455.6419592,
    "r": "circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido"
@@ -42,10 +42,6 @@
   {
    "t": 1798714752.3476892,
    "r": "de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém"
-  },
-  {
-   "t": 1798714199.2228334,
-   "r": "saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele"
   }
  ],
  "bateria": {
