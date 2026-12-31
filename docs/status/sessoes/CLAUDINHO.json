@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a organização da memória: circuito + LEIA da memória + guardar as fichas de situação para dono (com a função que já existe)",
+ "arquivos": [
+  "work/stella/memoria/LEIA.md"
+ ],
  "ultimas": [
   {
    "t": 1798714752.3476892,

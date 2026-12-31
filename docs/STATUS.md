@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a organização da memória: circuito + LEIA da memória + guardar as fichas de situação para dono (com a função que já existe) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
