@@ -684,10 +684,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if not esc.get('marcado'): esc['marcado'] = 1; threading.Timer(falta, lambda: (esc.pop('marcado', None), ult.__setitem__(0, time.time()), escreve_())).start()
             return
         ult[0] = time.time(); threading.Thread(target=escreve_, daemon=True).start()
-    # FICA NA ESCADA só o que só ela tem: as MÃOS no celular do dono ("toque em…"), a TELA dele ao vivo ("olha a minha tela") e o cérebro
-    # que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
-    # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23)
-    fica_na_escada = de_ == 'dono' and tem_corpo and bool(pensa or os.environ.get('STELLA_TRABALHO') or vigia.mandou_mexer(texto) or video or intelecto_.VE_DONO.search(texto))
+    # FICA NA ESCADA só o que só ela tem: a TELA do dono ao vivo ("olha a minha tela") e o cérebro que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
+    # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23).
+    # A ORDEM DE TOCAR NÃO FICA MAIS (dono 31/12 12:01, a print: "Stella, vai chover hoje?" e quem pensou foi o Argus): a lista de verbos de toque (regua.TOQUE) tem "vai", "ir", "vem", "abre", "mostra" —
+    # palavras de qualquer conversa —, e com uma delas na frase a mesa era desligada: ninguém lia a quem ele falava. Tocar e ir são a ferramenta "maos", que quem responde escolhe pela leitura
+    fica_na_escada = de_ == 'dono' and tem_corpo and bool(pensa or os.environ.get('STELLA_TRABALHO') or video or intelecto_.VE_DONO.search(texto))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa(de_) if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
