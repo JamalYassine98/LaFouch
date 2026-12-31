@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a conferidora do circuito: enxergar o resto do código (nuvem da loja, ferramentas, robôs do GitHub, livros) e rodar sozinha a cada envio",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
-  "tools/envia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798738195.0620031,
+   "r": "a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever"
+  },
   {
    "t": 1798737749.1733785,
    "r": "circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho"
@@ -41,10 +42,6 @@
   {
    "t": 1798735906.4079146,
    "r": "circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho"
-  },
-  {
-   "t": 1798735586.9060814,
-   "r": "circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)"
   }
  ],
  "bateria": {

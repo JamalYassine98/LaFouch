@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conferidora do circuito: enxergar o resto do código (nuvem da loja, ferramentas, robôs do GitHub, livros) e rodar sozinha a cada envio | work/esbocos/sessoes-potenciadas/circuito_gera.py, tools/envia.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:29 — CLAUDINHO: a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever
 - 31/12 14:22 — CLAUDINHO: circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho
 - 31/12 14:13 — CLAUDINHO: circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página
 - 31/12 14:09 — CLAUDINHO: circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 13:58 — CLAUDINHO: circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)
 - 31/12 13:55 — CLAUDINHO: circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)
 - 31/12 13:51 — CLAUDINHO: circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho
-- 31/12 13:46 — CLAUDINHO: circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)
