@@ -157,8 +157,8 @@ def _ao_lado(P):
 
 # O ARGUS É UMA SESSÃO QUE CONTINUA (aprovado 13/12 13:01, parte 2): ele não nasce a cada pedido — a conversa dele (o id que o Claude
 # Code dá) fica guardada aqui e a próxima vez RETOMA (`--resume`), na MESMA pasta (o Claude Code guarda a conversa por pasta). Quem
-# decide renascer é a BATERIA do Argus (robos/argus/bateria.py, a conta do dono: o que ainda vai gastar aqui × o que custa nascer, ou parada > 1 h):
-# renascer = começar uma conversa nova, que lê a memória (os planos) — o que importa já está guardado nela e nos resultados.
+# decide recarregar é a BATERIA do Argus (robos/argus/bateria.py, a conta do dono: o que ainda vai gastar aqui × o que custa nascer, ou parada > 1 h):
+# recarregar = começar uma conversa nova, que lê a memória (os planos) — o que importa já está guardado nela e nos resultados.
 def _sessao_arq(pasta_sessoes=SESSOES, lugar='argus'): return os.path.join(pasta_sessoes, lugar + '-sessao.json')
 
 
@@ -177,10 +177,10 @@ def continua(pasta_sessoes=SESSOES, lugar='argus'):
     if not s or not s.get('id'): return None, 'primeira vez'
     arq = _conversa_de(s['id'])
     if not arq: return None, 'a conversa de antes não está nesta máquina'
-    sys.path.insert(0, casa.robo('argus')); import bateria   # a bateria é do ARGUS (dono 13/12 13:54: só ele e as sessões dele renascem)
+    sys.path.insert(0, casa.robo('argus')); import bateria   # a bateria é do ARGUS (dono 13/12 13:54: só ele e as sessões dele recarregam)
     tam = bateria.passos(arq)
     m = bateria.mede(tam, None, parada=bateria.pausa(arq), faltam=bateria.por_fala(arq))   # faltam = os passos de uma fala COMUM (sem o nascer)
-    if m and m['renascer']: return None, 'a bateria mandou renascer: ' + m['motivo']
+    if m and m['recarregar']: return None, 'a bateria mandou recarregar: ' + m['motivo']
     return s['id'], 'continua (%d vezes nesta conversa)' % int(s.get('vezes') or 1)
 
 

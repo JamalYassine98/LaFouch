@@ -381,7 +381,7 @@ FERRAMENTAS = {
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz e onde ele fica', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
-    'tela_do_dono': ('VER O QUE O DONO VÊ no celular dele agora: a tela dele neste instante, ou os últimos 20 segundos quando algo piscou, travou ou apagou — a sua sessão olha a foto e responde', None,
+    'tela_do_dono': ('VER A TELA DO CELULAR DO DONO: o que está aberto no celular dele agora, ou o que piscou, travou ou apagou nele há pouco (os últimos 20 segundos) — é o que fazer quando ele pede para olhar o celular ou a tela dele; você TEM como ver, por aqui', None,
                      'python3 work/stella/cerebro/maos/olho.py ARGUS ve_dono   (o .jpg da tela dele agora: leia a imagem com o Read)  ·  ve_video   (os últimos 20 s: os momentos em que piscou, travou ou apagou, com as fotos)  ·  não veio = diga a ele o motivo que voltou, e nunca descreva uma tela que você não viu'),
     'exercicio_do_bug': ('FAZER O EXERCÍCIO DO BUG: uma cópia do app com um defeito escondido, e os olhos do Argus o procuram (uns 2 minutos)', _exercicio_do_bug, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
     'ir_para_a_nuvem': ('SAIR DO PC E IR PARA A NUVEM por alguns minutos: a nuvem atende o dono no lugar do PC, que volta sozinho', _ir_para_a_nuvem, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
@@ -401,7 +401,7 @@ FERRAMENTAS = {
     'confere_parte': ('conferir a parte que um olho devolveu (OBRIGATÓRIO na sessão: o app/site pela porta, a resposta pela fonte e os números medidos; a escada aprende com o resultado)', None,
                       'python3 work/stella/cerebro/fonte/confere.py parte <pedido> <OLHO> <motor> <peso> --resposta "<o que o olho disse>" --fonte <arquivos que ele leu; a tela do aparelho dele: tela:<OLHO>>  ·  "subir" → a mesma parte no motor de cima e de novo com --compara "<a resposta de cima>" --modelo-cima <motor>'),
     'status': ('quem faz o quê, a Fila e os recados; marcar antes de mexer (a sua sessão)', None, 'python3 tools/status.py ler|comeco|fim|fila|recado <SESSÃO> …'),
-    'bateria': ('o peso da conversa da sua sessão: diz quando renascer e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
+    'bateria': ('o peso da conversa da sua sessão: diz quando recarregar e por quê', None, 'python3 work/stella/robos/argus/bateria.py'),
 }
 
 _ENSINO = [None, {}]   # (quando o arquivo mudou, o que ele diz)

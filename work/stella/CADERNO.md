@@ -107,7 +107,7 @@ Depois: os ROBÔS → as VOZES (a régua segue EM PARALELO) → as ANIMAÇÕES �
 - **A MESA, as 5 partes:** a Reunião (v655 em diante, OK ESBOCO) · a porta das sessões (crachá = o código da sala; MESA SEM PRAZO — o
   crachá se renova sozinho) · o aparelho e as MÃOS do Argus no PC, com o ponteiro, e a MESA EM VÍDEO V1 (v666–v667: um ponteiro só
   com vídeo ao vivo; o ponteiro anda até a aba) · o esboço abre dentro do app e "‹ Início" na Reunião (v665) · a visita. A escuta das
-  sessões só acorda quem o dono chama pelo nome (regra 1d) · a FÊNIX (a sessão pesada renasce sozinha, regra 1e).
+  sessões só acorda quem o dono chama pelo nome (regra 1d) · RECARREGAR A BATERIA (a sessão pesada segue numa conversa nova, regra 1e).
 - **UMA STELLA SÓ** (dono 07/12 04:47: "a Stella é a colmeia, MORA na nuvem e fica mais forte com o PC"): o cérebro na nuvem de teste
   (stellaAprendizado, stellaMemoria; cerebro/guarda.py — uma cópia em cada máquina, nada se perde sem internet, nunca falha calado) ·
   as chaves do Groq e do Claude no cofre do teste · o corpo da nuvem (B8) e a presença do PC · um atendimento só (vigia.atende) e uma

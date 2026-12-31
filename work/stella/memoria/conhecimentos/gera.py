@@ -51,7 +51,7 @@ FIXAS = {
   ('As palavras que mandam: ESBOÇO, APROVADO, IMPLEMENTAR, PUBLICAR, PARAR — "aprovado" guarda e entra na Fila; "implementar" faz exatamente o esboço.', 'CLAUDE.md regra 6'),
   ('RETRATO = a planta de hoje de uma tela (trava) · PROJETO/PROPOSTA = o esboço aprovado · a PLANTA = Retrato × Proposta, tela por tela.', 'memória 30/11; caderno (a planta e o selo)'),
   ('A MESA = o escritório do Argus (a Reunião) · o LABORATÓRIO = o LaFouch Teste · o OFICIAL = a loja de verdade · o SELO = o ok do Argus para publicar.', 'mapa §3; CLAUDE.md'),
-  ('FÊNIX = a sessão pesada que renasce numa conversa nova com o mesmo nome · os OLHOS = as ferramentas do Argus (oito, iguais, sem nome); a sessão é o Argus, uma só.', 'CLAUDE.md regra 1e; casa.OLHOS_TODOS; dono 15/12 e 28/12'),
+  ('RECARREGAR A BATERIA = a sessão pesada segue numa conversa nova com o mesmo nome · os OLHOS = as ferramentas do Argus (oito, iguais, sem nome); a sessão é o Argus, uma só.', 'CLAUDE.md regra 1e; casa.OLHOS_TODOS; dono 15/12 e 28/12'),
   ('O dono mistura português e espanhol na mesma frase ("pantalla", "señor", "acá"): entender os dois.', 'robos/COMO-SAO-OS-ROBOS.md §4'),
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [

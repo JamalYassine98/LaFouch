@@ -82,7 +82,7 @@ def grava(n,o):
   os.makedirs(os.path.join(D,'sessoes'),exist_ok=True);json.dump(o,open(os.path.join(D,'sessoes',n+'.json'),'w'),ensure_ascii=False,indent=1)
 def bateria(o):
   """A BATERIA DOS OLHOS (dono 08/12): a cada comeco/fim, o peso da conversa desta sessão (work/stella/robos/argus/bateria.py) vai no estado dela —
-  o Argus lê e diz quem deve renascer; e a própria sessão vê o conselho no comeco e no fim (11/12: a bateria nova ativa a Fênix).
+  o Argus lê e diz quem deve recarregar; e a própria sessão vê o conselho no comeco e no fim (11/12).
   Sem o registro da conversa aqui, só a pausa fala (bateria.sem_medida)."""
   try:
     sys.path.insert(0,os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),'work','stella','robos','argus'));import bateria as B
@@ -95,7 +95,7 @@ def todas(): return [os.path.basename(p)[:-5] for p in sorted(glob.glob(os.path.
 def enderecos(dias=30):
   """o endereço MAIS NOVO da conversa da sessão (dono 21:47, botão "Chamar ›" da Reunião): tirado das assinaturas Claude-Session dos
   commits que ela mesma escreve com a assinatura ('CLAUDINHO: …' — os commits que este comando faz sozinho não levam assinatura). A
-  sessão que renasce assina com o endereço novo no 1º commit."""
+  sessão que recarrega assina com o endereço novo no 1º commit."""
   import re
   try: out=subprocess.run(['git','-C',RAIZ,'log','--since=%d days ago'%dias,'--format=%x1e%s%x1f%b'],capture_output=True,text=True).stdout
   except Exception: return {}
@@ -132,12 +132,12 @@ def main(a):
   if c=='comeco':
     n,ass,arqs=a[1],a[2],a[3:]
     o=sess(n);o['agora']=ass;o['arquivos']=arqs;b=bateria(o);grava(n,o);envia('status: %s começa %s'%(n,ass));print('ok, marcado')
-    if b and o.get('bateria',{}).get('renascer'): print(b+' — work/esbocos/FENIX.md')
+    if b and o.get('bateria',{}).get('recarregar'): print(b+' — work/esbocos/BATERIA.md')
     return 0
   if c=='fim':
     n,res=a[1],a[2];o=sess(n)
     o['ultimas']=([{'t':time.time(),'r':res}]+o['ultimas'])[:10];o['agora']='';o['arquivos']=[];b=bateria(o);grava(n,o);envia('status: %s terminou — %s'%(n,res));print('ok, anotado')
-    if b and o['bateria'].get('renascer'): print(b+' — work/esbocos/FENIX.md')
+    if b and o['bateria'].get('recarregar'): print(b+' — work/esbocos/BATERIA.md')
     return 0
   if c=='fila':
     # status.py fila <SESSAO> <NN-assunto> "estado" ["descrição"]  — cria ou atualiza um item (1ª linha = estado)

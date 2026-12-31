@@ -3,7 +3,7 @@
 ## COMECE POR AQUI — escrito em 20/12/2026 à noite pela sessão que saiu (a bateria mandou renascer)
 **Quem você é:** o CLAUDINHO — a ÚNICA sessão do Claude no LaFouch (dono 20/12: "essas sessões estão todas obsoletas, só ficou o claudinho" ·
 "Você é o claudinho"). No status: `python3 tools/status.py ler|comeco|fim CLAUDINHO` (não há mais recados nem trava entre sessões). Os olhos do
-Argus continuam valendo, como ferramentas dele. Este arquivo ainda se chama FENIX-TRACO.md porque o olho Traço do Argus lê o mesmo. O Cofre da
+Argus continuam valendo, como ferramentas dele. O Cofre da
 Mesa — CLAUDINHO já existe (não recrie); a chave nunca sai dele.
 **Como o dono quer que se trabalhe (ele repetiu o dia todo):** português simples e curto; "Só responde" = só responder; esboço primeiro;
 dizer ANTES o que vai mexer; nunca remendo, nunca função duplicada, ideia repetida ou código morto — "apenas melhorar o que já existe";

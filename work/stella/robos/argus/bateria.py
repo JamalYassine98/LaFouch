@@ -1,25 +1,25 @@
 #!/usr/bin/env python3
 """A BATERIA DA SESSÃO (dono 08/12: "o Argus se encarrega de recarregar essa bateria dos olhos"; work/esbocos/reuniao-unica/ESBOCO.md):
-mede, pela própria conversa da sessão (o arquivo .jsonl do Claude Code), se renascer (Fênix) sai mais barato que continuar.
-A CONTA DO DONO (08/12 22:5x: "o gasto que é para renascer vs quanto eu estou gastando por manter a conversa longa demais"),
+mede, pela própria conversa da sessão (o arquivo .jsonl do Claude Code), se recarregar sai mais barato que continuar.
+A CONTA DO DONO (08/12 22:5x: "o gasto que é para recarregar vs quanto eu estou gastando por manter a conversa longa demais"),
 com o PONTO CERTO de 11/12 (dono 18:50–18:54, work/esbocos/sessoes-potenciadas/ESBOCO.md "AS CONTAS MEDIDAS"):
 
-    R = o que custa RENASCER = o que esta conversa pagou para se ligar (do nascer até o 1º "status.py comeco": ler o cartão, as regras,
+    R = o que custa RECARREGAR = o que esta conversa pagou para se ligar (do nascer até o 1º "status.py comeco": ler o cartão, as regras,
         o status, o código) — a nova paga o mesmo de novo
     G = o que esta conversa JÁ GASTOU A MAIS relendo o que cresceu desde que se ligou = LER · (C − P), somado passo a passo
         (C = o peso de cada passo; P = o peso logo depois de se ligar, o tamanho em que a nova vai trabalhar)
     E = LER · (C − P) = o que CADA PASSO daqui em diante custa a mais aqui do que na sessão nova
-    N = R / E = em quantos passos, no peso de agora, renascer se paga
+    N = R / E = em quantos passos, no peso de agora, recarregar se paga
     F = os passos que FALTAM: a média das tarefas desta conversa (de cada "status.py comeco" ao "fim" seguinte), ou o que a sessão disser
         (--faltam N) quando sabe que a próxima tarefa é maior
-    RENASCER quando F ≥ N (o que ainda vai gastar aqui passa do custo de nascer), ou quando a conversa ficou PARADA mais que a guarda do
-    serviço (PAUSA) e acordá-la (ESCREVER · C: tudo relido pelo preço cheio) custa mais que nascer (R). Nunca no meio de um passo.
+    RECARREGAR quando F ≥ N (o que ainda vai gastar aqui passa do custo de recarregar), ou quando a conversa ficou PARADA mais que a guarda do
+    serviço (PAUSA) e acordá-la (ESCREVER · C: tudo relido pelo preço cheio) custa mais que recarregar (R). Nunca no meio de um passo.
     G = o que já gastou a mais (só informa). OLHAR PARA FRENTE (dono 12/12: "de essa melhoria na bateria"): até 12/12 a regra era G ≥ R —
-    o que já foi gasto não volta, renascendo ou não; mandava renascer mesmo com pouco trabalho pela frente.
+    o que já foi gasto não volta, recarregando ou não; mandava recarregar mesmo com pouco trabalho pela frente.
 
 Os preços (em "vezes o preço de entrada") saíram dos registros dos olhos–PC de 08–09/12: reler 0,20 e ler novo 8 por milhão, com a
 entrada a 4 → LER 0,05 · ESCREVER 2. Antes (08/12–11/12) a regra era um limite fixo (N ≤ 20) com 0,1 e 1,25, e antes ainda
-12,5·B/(C−B), que mandava renascer logo depois de se ligar (o dono: "a gente acabou de começar?").
+12,5·B/(C−B), que mandava recarregar logo depois de se ligar (o dono: "a gente acabou de começar?").
 Sem o registro da conversa nesta máquina (a sessão da nuvem depois de continuar por resumo: medido 11/12 19:45) não há como medir o
 peso: a bateria DIZ isso e só aconselha pela pausa (sem_medida).
 
@@ -116,28 +116,28 @@ def mede(tam, ligou=None, parada=0, faltam=None):
     E = LER * (C - P)
     N = R / E if E > 0 else float('inf')
     F = round(faltam) if faltam else None
-    motivo = ('os ~%d passos que faltam custam aqui %dk a mais; nascer custa %dk' % (F, F * E // 1000, R // 1000) if F and F >= N else
-              'parada há mais de 1 h: acordar custa mais que nascer' if parada > PAUSA and ESCREVER * C > R else None)
+    motivo = ('os ~%d passos que faltam custam aqui %dk a mais; recarregar custa %dk' % (F, F * E // 1000, R // 1000) if F and F >= N else
+              'parada há mais de 1 h: acordar custa mais que recarregar' if parada > PAUSA and ESCREVER * C > R else None)
     return {'C': C, 'B': B, 'P': P, 'R': round(R), 'G': round(G), 'E': round(E), 'N': round(N, 1) if N != float('inf') else None, 'F': F,
-            'passos': len(tam) - ini, 'renascer': bool(motivo), 'motivo': motivo}
+            'passos': len(tam) - ini, 'recarregar': bool(motivo), 'motivo': motivo}
 
 
 def sem_medida(ultima, agora=None):
     """sem o registro da conversa aqui: só a PAUSA fala (ultima = a hora do último trabalho anotado no status). None = nada a dizer."""
     import time
     if ultima and (agora or time.time()) - ultima > PAUSA:
-        return {'C': 0, 'N': None, 'renascer': True, 'sem_medida': True,
+        return {'C': 0, 'N': None, 'recarregar': True, 'sem_medida': True,
                 'motivo': 'sem medida desta conversa aqui; parada há mais de 1 h: acordar relê tudo pelo preço cheio'}
     return None
 
 
 def linha(m):
     if not m: return 'bateria: não achei a conversa (sem medida)'
-    if m.get('sem_medida'): return 'bateria: %s → RENASCER agora, antes de começar (FENIX.md)' % m['motivo']
-    if m['N'] is None and not m['renascer']: return 'bateria: leve (C %dk = o peso de trabalho) — seguir' % (m['C'] // 1000)
-    return ('bateria: C %dk · ligada em P %dk · nascer custa %dk · cada passo aqui custa %.1fk a mais (renascer se paga em %s passos) · faltam ~%s · %s' %
+    if m.get('sem_medida'): return 'bateria: %s → RECARREGAR agora, antes de começar (BATERIA.md)' % m['motivo']
+    if m['N'] is None and not m['recarregar']: return 'bateria: leve (C %dk = o peso de trabalho) — seguir' % (m['C'] // 1000)
+    return ('bateria: C %dk · ligada em P %dk · recarregar custa %dk · cada passo aqui custa %.1fk a mais (recarregar se paga em %s passos) · faltam ~%s · %s' %
             (m['C'] // 1000, m['P'] // 1000, m['R'] // 1000, m.get('E', 0) / 1000, m['N'], m.get('F') or '?',
-             ('RENASCER no próximo intervalo (FENIX.md): ' + m['motivo']) if m['renascer'] else 'seguir'))
+             ('RECARREGAR no próximo intervalo (BATERIA.md): ' + m['motivo']) if m['recarregar'] else 'seguir'))
 
 
 def agora(arq, faltam=None):

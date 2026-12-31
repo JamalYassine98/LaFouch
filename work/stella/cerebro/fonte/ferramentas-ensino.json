@@ -529,7 +529,7 @@
   "acao": "olha",
   "nao": "mede a bateria do celular",
   "usa": [
-   "mede o peso da conversa da sua sessão e renasce se precisar"
+   "mede o peso da conversa da sua sessão e recarrega se precisar"
   ],
   "nao_usa": [
    [
@@ -574,7 +574,7 @@
   "fez": "Olhou a tela do dono",
   "faz": "olhando a sua tela",
   "acao": "olha",
-  "nao": "toca nem muda nada; a tela do robô, e não a dele, é de maos; o que foi aprovado é de tela",
+  "nao": "toca nem muda nada no celular dele, e não olha as telas do robô (é de maos)",
   "usa": [
    "dá uma espiada no que está aberto no meu celular",
    "o que apareceu aqui na minha tela?",

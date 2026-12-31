@@ -18,7 +18,7 @@ PERG = [('01-jeito', 'como o robô responde quando não sabe a causa e com pesso
         ('03-botoes', 'o que cada botão faz mesma função mesmo botão'), ('04-telas', 'como cada tela deve ser aprovado mapa retratos tela vazia'),
         ('05-design', 'regras de design alinhamento espaços 8 16 24 margens'), ('06-loja', 'regras da loja mudar preço cupom só com a digital'),
         ('07-quem', 'quem conserta o quê APP SITE NUVEM papéis'), ('08-defeitos', 'defeitos conhecidos aviso não trava consertar nas fases'),
-        ('09-vocab', 'vocabulário do dono esboço aprovado implementar publicar parar Fênix'), ('10-casos', 'casos resolvidos trava das mãos Feito parei')]
+        ('09-vocab', 'vocabulário do dono esboço aprovado implementar publicar parar recarregar a bateria'), ('10-casos', 'casos resolvidos trava das mãos Feito parei')]
 indice.monta(forca=True)
 for pref, q in PERG:
     A = indice.busca(q, n=4)

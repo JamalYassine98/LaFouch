@@ -28,7 +28,7 @@ caso('sem nome segue com quem o dono chamou (o Argus e o Titan no meio não roub
 h = M(('dono', 'Claudinho, oi'), (C, 'oi'), ('dono', 'Titan, veja o caixa'))
 caso('nome na frente chama só ele', acorda(h) == set() and Q(h) == {'TITAN'})
 caso('nome no MEIO não chama', acorda(M(('dono', 'Claudinho, oi'), (C, 'oi'), ('dono', 'se o argus reinicia a mesa fecha?'))) == {C})
-caso('"todos" acorda a sessão', acorda(M(('dono', 'Todos, fênix'))) == set(mesa.SESSOES) == {C})
+caso('"todos" acorda a sessão', acorda(M(('dono', 'Todos, recarreguem a bateria'))) == set(mesa.SESSOES) == {C})
 t = M(('dono', 'Todos, bom dia'), (C, 'bom dia'), ('ARGUS', 'Bom dia, senhor.'), ('dono', 'e o vídeo?'))
 caso('depois de "todos" (a sessão é uma só), sem nome segue com ela', acorda(t) == {C})
 caso('nenhum olho é chamado pelo nome: "olho1" e os nomes antigos não são de ninguém', not mesa.chamados('Olho1, confere a tela') and not mesa.chamados('Traço, oi') and not mesa.chamados('Oficina, liga a placa'))
@@ -62,6 +62,6 @@ h = M(('dono', 'Argus vou te explicar, quando disse sem energia é da minha casa
       (C, 'Senhor, recebi. A v669 já foi publicada no Teste.'), (C, 'Senhor, o senhor tem razão sobre o Argus.'),
       ('dono', 'O Pc esta ligado, o nobreak está mantendo ele'))
 caso('a sessão que FALOU COM o dono ("Senhor, …") recebe a mensagem sem nome que vem (não o Argus do fio antigo)', Q.para_quem(h[-1], lambda: h) == {C} and acorda(h) == {C})
-h = M(('dono', 'Argus, olha a tela'), ('ARGUS', 'Olhando, senhor.'), (C, 'Claudinho renascido, na mesa.'), ('dono', 'e agora?'))
+h = M(('dono', 'Argus, olha a tela'), ('ARGUS', 'Olhando, senhor.'), (C, 'Claudinho de bateria nova, na mesa.'), ('dono', 'e agora?'))
 caso('o aviso no meio (sem falar com o dono) continua sem roubar o fio', Q.para_quem(h[-1], lambda: h) == {'ARGUS'})
 print('\n'.join(casos)); print('%d/%d' % (ok, len(casos))); sys.exit(0 if ok == len(casos) else 1)

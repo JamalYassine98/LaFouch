@@ -50,7 +50,7 @@ def para_quem(m, todas):
     if ch: return claude(ch)
     # QUEM FALOU COM O DONO (dono 09/12 04:52: a sessão com quem ele falava viu a resposta sair de outro): depois da última mensagem do
     # dono, a SESSÃO que se dirigiu a ele ("Senhor, …") é com quem ele está conversando — a mensagem sem nome vai a ela, não ao fio
-    # antigo. O aviso no meio (sem falar com ele: "Claudinho renascido, na mesa.") continua sem roubar o fio (07/12).
+    # antigo. O aviso no meio (sem falar com ele: "Claudinho de bateria nova, na mesa.") continua sem roubar o fio (07/12).
     ult_dono = max([k for k, x in enumerate(antes) if x.get('de') == 'dono'] or [-1])
     fala_com = [(x.get('sessao') or '').upper() for x in antes[ult_dono + 1:] if x.get('de') != 'dono'
                 and (x.get('sessao') or '').upper() in NOMES and re.match(r'\s*senhor\b', x.get('texto') or '', re.I)]

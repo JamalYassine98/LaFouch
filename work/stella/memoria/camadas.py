@@ -1,12 +1,12 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 # (f) A MEMÓRIA EM CAMADAS QUE NUNCA PERDE (dono 08/12: "o resumo precisa ser MUITO bem elaborado, para não esquecer partes essenciais — vocês
-# farão parte da memória e as Fênix precisam dos detalhes do projeto"). Com (h) as sessões são parte do cérebro e (i) as regiões da memória.
+# farão parte da memória e as sessões novas precisam dos detalhes do projeto"). Com (h) as sessões são parte do cérebro e (i) as regiões da memória.
 #   1 · O BRUTO fica INTEIRO para sempre: a lista viva (docs/FALTA-APROVAR-15-11.md), a memória do projeto, as atas, os casos, os commits.
 #   2 · OS RESUMOS EM CAMADAS: o DIA (camadas/dia-AAAA-MM-DD.md: cada linha com o LINK para a linha do bruto de onde veio — sem link, não
 #       entra) → o ASSUNTO e o "ONDE ESTAMOS" (o caderno da Stella). O índice da memória busca em todos.
 #   3 · A PROVA DA MEMÓRIA (prova_memoria.json): as decisões do dono que todo "onde estamos" tem de guardar; um resumo novo só entra se
 #       guardar TODOS os fatos que o anterior guardava (como a lição que não pode piorar a prova).
-#   4 · A Fênix lê o "onde estamos" e BUSCA o detalhe no bruto (indice.py busca) quando precisa.
+#   4 · A sessão nova lê o "onde estamos" e BUSCA o detalhe no bruto (indice.py busca) quando precisa.
 # Prova: work/stella/provas/prova_camadas.py
 import os, re, json
 LISTA = 'docs/FALTA-APROVAR-15-11.md'
@@ -63,8 +63,8 @@ def aceita(novo, antigo, fatos=None):
     return not perdeu, perdeu
 
 
-# (h) AS SESSÕES SÃO PARTE DA MEMÓRIA: antes de uma Fênix renascer (ou de reescrever o "onde estamos"), a sessão confere o que escreveu:
-#   python3 work/stella/memoria/camadas.py prova work/stella/CADERNO.md work/esbocos/FENIX-<SESSÃO>.md   → os fatos que FALTAM (nenhum = ok)
+# (h) AS SESSÕES SÃO PARTE DA MEMÓRIA: antes de a sessão recarregar (ou de reescrever o "onde estamos"), a sessão confere o que escreveu:
+#   python3 work/stella/memoria/camadas.py prova work/stella/CADERNO.md work/esbocos/BATERIA-<SESSÃO>.md   → os fatos que FALTAM (nenhum = ok)
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['prova']:
