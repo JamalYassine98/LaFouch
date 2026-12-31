@@ -403,7 +403,7 @@ PROVADAS = 'ferramentas-provadas.json'   # na caixa do PC: a prova das ferrament
 def marca():
     """o que a prova das ferramentas mede, num número: a lista de cada um, o ensino e a aula que ele usa (a leitura: 'situacao'). Mudou = ela faz a prova de novo (cerebro/ciclo)."""
     import zlib; from intelecto import maior
-    return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps(ensino(), ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))
+    return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps({n: {k: v for k, v in x.items() if k not in DO_BALAO} for n, x in ensino().items()}, ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))   # o que o balão mostra (DO_BALAO) não é da prova
 
 
 FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho', 'foto_do_boletim'); DO_CADERNO = ('foto_do_boletim',)   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
@@ -468,6 +468,21 @@ def viva(nome, robo='argus', busca='', aula=None, quem=None):
     try: t = F[k][1](busca, robo, quem) if quem and F[k][1].__code__.co_argcount >= 3 else F[k][1](busca, robo)   # quem = o carimbo de quem pede: a que ela ganhou só roda com ele (_maos)
     except Exception: return None
     return (t or '').strip()[:LONGAS.get(k, TAM)] or None if isinstance(t, (str, type(None))) else t
+
+
+DO_BALAO = ('faz', 'avisa')   # as linhas do ensino que só dizem o que o balão da conversa mostra: a prova das ferramentas não as mede (marca)
+
+
+def avisa(nome):
+    """ela FALA antes de usar esta ferramenta ("Vou pesquisar isso, senhor")? Só a que o ensino marca: a pesquisa, que abre a câmera (dono 31/12 05:13–05:16). Nas outras, quem diz o que ela está fazendo é o balão (no_balao)"""
+    return bool(ensino(nome).get('avisa'))
+
+
+def no_balao(nome=None):
+    """O PASSO DELA VAI AO BALÃO, no lugar do "pensando…" (dono 31/12 05:13: "Carregando ferramenta · Usando calculadora"), pelo caminho que a câmera da pesquisa já usa (escada.ouvinte: 'passo' → ponte_stella: andamento).
+    Sem nome = ela ainda prepara o que entrega; com nome = o que o ensino dela diz ("faz"; a que ainda não tem, pelo próprio nome). Fora de uma conversa não há quem ouça, e nada acontece."""
+    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
+    if ouve: ouve('passo', (ensino(nome).get('faz') or 'usando %s' % str(nome).replace('_', ' ')) + '…' if nome else 'carregando a ferramenta…')
 
 
 def linha(nome, robo='argus', aula=None):

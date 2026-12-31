@@ -448,6 +448,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
         if e == 'falar': from intelecto import juncao; fala = juncao.sem_o_dito(fala, antes); fala = '\n\n'.join(antes + [fala] * bool(fala)); q = dict(q, fala=fala)
         if e == 'falar' and fez: f = next(iter(fez.values())); return dict(q, usou=usou, escolha='falar', fala=' '.join(x for x in (next((g['foto'] for g in fez.values() if g.get('foto')), ''), fala or f['texto']) if x))
         if e in ('falar', 'pedir ajuda'): return dict(q, usou=usou, escolha='falar' if fala and e == 'falar' else 'pedir ajuda')
+        if not ferramentas.avisa(e): ferramentas.no_balao(e)   # O QUE ELA ESTÁ FAZENDO, QUEM DIZ É O BALÃO (dono 31/12 05:13: "Usando calculadora"); a que avisa (a pesquisa) já falou, e a câmera dela é o passo
         if e == 'estudar' and q.get('aula') in N:   # escolheu QUAL: abre-a assim que acabar de falar com ele (_vive), e a fila não liga
             f = {'veio': 'escolhi a aula "%s": abro e faço a prova dela logo que eu acabar de responder ao senhor' % q['aula'], 'texto': 'Vou abrir a aula "%s" agora, senhor, e fazer a prova dela.' % q['aula']}; _ABRE['q'] = dict(q); fez[e] = f; usou.append((e, f['veio'])); continue
         if not ferramentas.so_consulta(e, r, aula):
