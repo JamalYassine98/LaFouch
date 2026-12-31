@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | desfazer a cerca das mãos no celular (o laboratório é para testar) e achar o que o dono já decidiu nas pendências | work/stella/cerebro/maos/aparelho.py |
 
 ## Fila
 

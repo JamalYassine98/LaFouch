@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "desfazer a cerca das mãos no celular (o laboratório é para testar) e achar o que o dono já decidiu nas pendências",
+ "arquivos": [
+  "work/stella/cerebro/maos/aparelho.py"
+ ],
  "ultimas": [
   {
    "t": 1798744459.4453616,
