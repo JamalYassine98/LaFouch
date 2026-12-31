@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: o quadro da memória refeito como modelo (7 casas, caixas curtas, 3 colunas, história no caderno) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
