@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | mega conferida do circuito: fechar a categoria da conversa (Claudinho, casas, segurança, central, mesa), lendo o código de cada peça | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
