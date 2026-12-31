@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a organização da memória: circuito + LEIA da memória + guardar as fichas de situação para dono (com a função que já existe) | work/stella/memoria/LEIA.md |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 08:28 — CLAUDINHO: a organização da memória no circuito (AS CASAS DA MEMÓRIA) e no estudo (LEIA.md, c934825f1); o guardar das fichas de situação para dono está pronto para o dono rodar no PC (primeiro só a conta)
 - 31/12 07:59 — CLAUDINHO: de-quem-é ganhou 'corrige' e 'quem ouve' (24af0df26): testado na mesa — a correção trocou a linha na ficha do dono; o fato de quem ouve não foi à ficha de ninguém
 - 31/12 07:49 — CLAUDINHO: saiu o atalho das 06:47 (6db035426); circuito LEMBRAR · ORGANIZAR redesenhado com a ideia do dono (a ficha é informação · estantes) — espera a palavra dele
 - 31/12 07:29 — CLAUDINHO: organizar a memória 1º (042930197): o Intelecto escolhe a ficha vendo o conteúdo — testado na mesa: a 2ª pergunta da chuva entrou na ficha que já existia; a correção do suco ainda falha (de-quem-é inventou 'a pessoa'; a 2ª cadeira tirou a linha certa)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 05:59 — CLAUDINHO: conferência da escrita: o pedido ao Argus não andou em 13 min (parado por mim); o script está no PC em Claude outputs/junto/confere_escrita.py, esperando rodar
 - 31/12 05:34 — CLAUDINHO: teste na mesa de 4 perguntas ambíguas: ela ainda repete (a 1ª frase inteira copiada; 'indecisão' 3x; a mesma pergunta do fim 2x); nada mudado
 - 31/12 05:24 — CLAUDINHO: o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu
-- 31/12 05:07 — CLAUDINHO: teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois
