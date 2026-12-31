@@ -376,7 +376,7 @@ def vale(nome, linhas, porta):
 
 
 def de_quem(frase, conhecidas=(), porta=PORTA):
-    """DE QUEM É O FATO que a fala conta, se DURA e PARA QUEM VALE (dono 30/12: a ficha da pessoa; o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1) → {'fato', 'de_quem', 'quem', 'dura', 'vale_para': todos | com quem ele fala (um pedido de como tratá-lo: quem é esse robô, diz com_quem),
+    """DE QUEM É O FATO que a fala conta, se DURA e PARA QUEM VALE (dono 30/12: a ficha da pessoa; o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1) → {'fato', 'corrige': sim | não (a fala diz que uma coisa de antes está errada), 'de_quem' (uma pessoa, um conjunto, ou 'quem ouve': o robô com quem ele fala), 'quem', 'dura', 'vale_para': todos | com quem ele fala (um pedido de como tratá-lo: quem é esse robô, diz com_quem),
     'cita': a pessoa conhecida de que a fala fala}. conhecidas = as outras pessoas e os conjuntos de que ele já contou (bibliotecaria.conhecidas). Uma leitura curta, só dela, ao lado da leitura da fala. A aula: 'de-quem-e'."""
     livro, forma = aula('de-quem-e'); K = [str(k) for k in conhecidas]
     forma = dict(forma, properties=dict(forma['properties'], cita={'type': 'string', 'enum': [*K, 'ninguém']}))
