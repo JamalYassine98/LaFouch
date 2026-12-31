@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: a escola abre direto no quadro dela | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
