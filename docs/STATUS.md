@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito por dentro: a conversa de mesa (quem responde), lendo aprende.pela_mesa, maior.com_quem, vigia.com_vontade e tambem | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 11:03 — CLAUDINHO: circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa
 - 31/12 10:57 — CLAUDINHO: circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono
 - 31/12 10:31 — CLAUDINHO: preparado: as fichas antigas viram informação e o histórico recomeça (conversa.guarda_a_parte, 3ee4d9bb2; roteiro no PC esperando o dono rodar)
 - 31/12 10:16 — CLAUDINHO: circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 09:25 — CLAUDINHO: estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)
 - 31/12 09:19 — CLAUDINHO: tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas
 - 31/12 08:54 — CLAUDINHO: as 9.750 fichas de situação para dono foram guardadas pelo dono no PC (14.634 → 4.884; lições 106.450 → 38.744; cópias ao lado); na mesa Stella, Argus e Elia responderam pela vontade; circuito e LEIA atualizados (4b94a7412). Falta tirar do código o caminho antigo
-- 31/12 08:38 — CLAUDINHO: circuito: LEMBRAR e A MEMÓRIA atualizados (não acrescentados); achado: as fichas de situação já foram guardadas em 28/12 04:30 com a mesma função e voltaram — falta descobrir quem as devolve antes de guardar de novo; faltam os quadros INTELECTO e ESCOLA
