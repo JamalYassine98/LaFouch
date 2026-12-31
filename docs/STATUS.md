@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o passo no balão para toda ferramenta; a fala de aviso só na pesquisa; sai a aula 8 do tempo-livre (dono 31/12 05:16 Pode) | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 05:24 — CLAUDINHO: o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu
 - 31/12 05:07 — CLAUDINHO: teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois
 - 30/12 16:37 — CLAUDINHO: estudo (só leitura) da escola que se melhora sozinha: o que existe (prova com livro candidato, trava hoje×novo, entrada automática, ela escolhe estudar) e o que falta (o professor que ajusta a cópia; provas de 7 matérias)
 - 30/12 16:32 — CLAUDINHO: estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 14:20 — CLAUDINHO: escola: licao 1 (o que e dele) e licao 3 (quem e quem nas palavras, 5a9fd06e9) no ar e testadas na mesa; licao 2 reprovada e retirada; ficha do dono consertada; falta o dono testar
 - 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
 - 30/12 13:33 — CLAUDINHO: volta ao ponto das 10:17: main 647e3cdf0 (identico), app v819 = v817 (64d2114c0), regra da nuvem de teste pedida; falta: eu testar ela, terminar a escola, conversa entre robos
-- 30/12 12:56 — CLAUDINHO: os livros da escola identicos as 06:21 (f51fb333f): 189 voltaram, 12 capas, os 3 novos sairam; codigo nao mudou; falta o dono testar
