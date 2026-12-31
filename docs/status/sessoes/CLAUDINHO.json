@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito: os robôs uma vez só (a categoria abre nos seis robôs)",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798736311.3289654,

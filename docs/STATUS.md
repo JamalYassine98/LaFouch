@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: os robôs uma vez só (a categoria abre nos seis robôs) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
