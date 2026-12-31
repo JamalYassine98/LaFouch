@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito: texto que sai da caixa e caixas soltas, em todos os quadros",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadro.py"
+ ],
  "ultimas": [
   {
    "t": 1798734848.7406237,

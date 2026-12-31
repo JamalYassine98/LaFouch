@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: texto que sai da caixa e caixas soltas, em todos os quadros | work/esbocos/sessoes-potenciadas/quadro.py |
 
 ## Fila
 
