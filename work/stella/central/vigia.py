@@ -486,7 +486,7 @@ def atende(texto, em, hist, fala, CX, log, lugar='sala', pedidos=None, tela=None
         if ap:
             try:
                 ap.caso(q, texto, tl, ' '.join(disse), rp.get('acao') or quis, rp.get('resultado'), em=em, estranhos=rp.get('estranhos'), degrau=rp.get('degrau') if r and r.get('texto') else ap.NINGUEM, juntou=rp.get('juntou'), lugar=lugar, consultas=rp.get('consultas'), gaveta=rp.get('gaveta'), herdou=rp.get('herdou'), tipo=rp.get('tipo'), hesitou=rp.get('hesitou'), licao=rp.get('licao'), pensou=rp.pop('pensou', None), quem=quem)   # o caso vai à CONVERSA (14/12), com o que ele disse; o cérebro fora = 'ninguém' · quem = o carimbo da porta por onde a fala chegou (18/12; lido de verdade desde 20/12)
-                if ela and disse: import bibliotecaria; bibliotecaria.guarda_momento(texto, ' '.join(disse), q)   # A ENTREGA INTEIRA (28/12): o que ele contou e o que ELA respondeu vão à ficha da conversa, só quando foi ela quem respondeu; o fato de uma pessoa que dura vai à ficha da pessoa, quem quer que responda (30/12)
+                if ela and disse: import bibliotecaria; bibliotecaria.guarda_momento(texto, q)   # A ENTREGA (28/12; 31/12: só a INFORMAÇÃO — o que foi dito mora no histórico): o que a fala trouxe vai à ficha do assunto, só quando foi ela quem respondeu; o fato de uma pessoa que dura vai à ficha da pessoa, quem quer que responda (30/12)
                 threading.Thread(target=_anota, args=(ap.PASTA, log), daemon=True).start()   # quem atendeu anota o que ela não soube (a fila do estudo), sem atrasar a conversa
             except Exception as e: log('aprendizado: %s' % str(e)[:160])
         return rp
