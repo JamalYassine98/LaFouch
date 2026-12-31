@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito, partes 2 e 3: a tabela de endereços (cinco categorias) e a conferência | work/esbocos/sessoes-potenciadas/quadros.py, work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 

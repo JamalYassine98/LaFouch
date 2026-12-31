@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito, partes 2 e 3: a tabela de endereços (cinco categorias) e a conferência",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py",
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py"
+ ],
  "ultimas": [
   {
    "t": 1798721218.168013,
