@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "desfazer a cerca das mãos no celular (o laboratório é para testar) e achar o que o dono já decidiu nas pendências",
- "arquivos": [
-  "work/stella/cerebro/maos/aparelho.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798745536.8657794,
+   "r": "passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)"
+  },
   {
    "t": 1798744459.4453616,
    "r": "câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa"
@@ -40,10 +42,6 @@
   {
    "t": 1798739553.986336,
    "r": "mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)"
-  },
-  {
-   "t": 1798739287.489577,
-   "r": "pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida"
   }
  ],
  "bateria": {

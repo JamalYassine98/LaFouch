@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | desfazer a cerca das mãos no celular (o laboratório é para testar) e achar o que o dono já decidiu nas pendências | work/stella/cerebro/maos/aparelho.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 16:32 — CLAUDINHO: passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)
 - 31/12 16:14 — CLAUDINHO: câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa
 - 31/12 15:57 — CLAUDINHO: v820 no Teste (a câmera do balão sem ligação pendente), esperando o teste do dono; a cerca no celular e a frase repetida enviadas e testadas
 - 31/12 15:15 — CLAUDINHO: circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 15:00 — CLAUDINHO: circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno
 - 31/12 14:57 — CLAUDINHO: organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno
 - 31/12 14:52 — CLAUDINHO: mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)
-- 31/12 14:48 — CLAUDINHO: pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida
