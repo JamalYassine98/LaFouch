@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | as fichas de situação para dono foram guardadas (14.634 → 4.884): testar na mesa a Stella, o Argus e a Elia | — |
 
 ## Fila
 
