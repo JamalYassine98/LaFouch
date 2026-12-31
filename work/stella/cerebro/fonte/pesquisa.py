@@ -171,7 +171,10 @@ def responde(busca, robo=None, abre=_abre):
                     except Exception: pass
                 if not li: diz.append('Abri as páginas e nenhuma tinha o que ler nem ver (páginas fechadas): só os títulos acima.')
                 return '\n'.join(diz)
-        finally: camera = cam.estado(); cam.fecha(); b.close()
+        finally:
+            camera = cam.estado(); cam.fecha(); b.close()
+            try: open(os.path.join(casa.pc_central(), 'camera.log'), 'a', encoding='utf-8').write('%s %s\n' % (time.strftime('%d/%m %H:%M:%S'), camera))   # o estado inteiro da câmera, a cada pesquisa (no registro da conversa ele sai cortado)
+            except OSError: pass
     return 'NÃO CONSEGUI LER NADA sobre "%s": %s. A câmera: %s.%s' % (q, '; '.join(nao), camera, ' Não toquei na prova: preciso do toque do senhor, pela câmera.' if any('robô' in n for n in nao) else '')
 
 

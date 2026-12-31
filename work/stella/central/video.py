@@ -34,15 +34,18 @@ window.vsResponde = async (oferta, taxa, id) => {
   pc.ondatachannel = e => { e.channel.onmessage = m => { (_vs.toques = _vs.toques || []).push(String(m.data).slice(0, 80)); }; };   // O TOQUE DE QUEM OLHA (29/12: a prova de "não sou um robô" é o dono quem toca, pela câmera): vem direto do celular, por dentro da mesma ligação do vídeo
   pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed') _vs.caiu = (_vs.caiu || 0) + 1; if (['failed', 'closed'].includes(pc.connectionState)) { _vs.pcs = _vs.pcs.filter(x => x !== pc); try { pc.close(); } catch (e) {} } };
   await pc.setRemoteDescription(JSON.parse(oferta));
+  _vs.ultimoCaminho = { pc: [], celular: vsCaminhos(JSON.parse(oferta)) };
   await pc.setLocalDescription(await pc.createAnswer());
   // o teto e o "nunca baixar a resolução" valem só DEPOIS da negociação (antes dela, o setParameters falhava calado e nada valia)
   env.forEach(s => { try { const p = s.getParameters(); (p.encodings && p.encodings.length ? p.encodings : (p.encodings = [{}])).forEach(e => { e.maxBitrate = taxa; e.scaleResolutionDownBy = 1; }); p.degradationPreference = 'maintain-resolution'; s.setParameters(p); } catch (e) {} });
   await new Promise(r => { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = () => pc.iceGatheringState === 'complete' && r(); });
+  _vs.ultimoCaminho.pc = vsCaminhos(pc.localDescription);   // fica guardado mesmo depois de a ligação cair e sair da lista
   return JSON.stringify(pc.localDescription);
 };
 window.vsToques = () => { const t = (window._vs && _vs.toques) || []; if (window._vs) _vs.toques = []; return t; };
 window.vsLigados = () => (window._vs ? _vs.pcs.filter(p => p.connectionState === 'connected').length : 0);   // quem JÁ recebe o filme (olhando conta também quem ainda está ligando)
-window.vsEstado = () => (window._vs ? { caiu: _vs.caiu || 0, pcs: _vs.pcs.map(p => p.connectionState + '/' + p.iceConnectionState) } : null);   // em que ponto cada ligação está (Transmissor.estado)
+window.vsCaminhos = d => ((d && d.sdp) || '').split('\n').filter(l => l.startsWith('a=candidate:')).map(l => { const f = l.trim().split(' '); return f[7] + ' ' + f[2] + ' ' + (f[4].endsWith('.local') ? 'nome.local' : f[4].includes(':') ? 'ipv6' : f[4].split('.').slice(0, 2).join('.') + '.x.x'); });   // por onde cada lado diz que dá para chegar: o tipo, o protocolo e o começo do endereço (o resto não vai ao registro)
+window.vsEstado = () => (window._vs ? { caiu: _vs.caiu || 0, pcs: _vs.pcs.map(p => p.connectionState + '/' + p.iceConnectionState), pc: [...new Set(_vs.pcs.flatMap(p => vsCaminhos(p.localDescription)))], celular: [...new Set(_vs.pcs.flatMap(p => vsCaminhos(p.remoteDescription)))], ultimo: _vs.ultimoCaminho || null } : null);   // em que ponto cada ligação está (Transmissor.estado)
 window.vsOlhando = () => (window._vs ? _vs.pcs.filter(p => ['new', 'connecting', 'connected'].includes(p.connectionState)).length : 0);
 window.vsFechaId = id => { _vs.pcs.filter(p => p._id === id).forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = _vs.pcs.filter(p => p._id !== id); };
 window.vsFecha = () => { if (window._vs) { _vs.pcs.forEach(p => { try { p.close(); } catch (e) {} }); _vs.pcs = []; } };
@@ -147,7 +150,8 @@ class Transmissor:
         except Exception as x: return 'a aba transmissora não respondeu (%s)' % type(x).__name__
         P = e.get('pcs') or []
         if any(p.startswith('connected') for p in P): return 'ligada'
-        return 'o PC respondeu ao celular, mas a ligação do vídeo não fechou (%s; caiu %d)' % (', '.join(P) or 'nenhuma aberta', e.get('caiu') or 0)
+        u = e.get('ultimo') or {}   # POR ONDE CADA LADO DISSE QUE DÁ PARA CHEGAR (31/12: a ligação ficava em "checking" e o registro não dizia que caminhos os dois tinham oferecido)
+        return 'o PC respondeu ao celular, mas a ligação do vídeo não fechou (%s; caiu %d) · os caminhos do PC: %s · os do celular: %s' % (', '.join(P) or 'nenhuma aberta', e.get('caiu') or 0, '; '.join(e.get('pc') or u.get('pc') or ()) or 'nenhum', '; '.join(e.get('celular') or u.get('celular') or ()) or 'nenhum')
 
     def ligado(self):
         """alguém já está RECEBENDO o filme? (filmando = alguém pediu; a ligação leva uns segundos)"""
