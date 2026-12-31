@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | terminar a organização do circuito no mesmo padrão; depois o relatório curto das pendências | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 15:00 — CLAUDINHO: circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno
 - 31/12 14:57 — CLAUDINHO: organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno
 - 31/12 14:52 — CLAUDINHO: mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)
 - 31/12 14:48 — CLAUDINHO: pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 14:13 — CLAUDINHO: circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página
 - 31/12 14:09 — CLAUDINHO: circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho
 - 31/12 14:06 — CLAUDINHO: circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho
-- 31/12 14:02 — CLAUDINHO: circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido

@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "terminar a organização do circuito no mesmo padrão; depois o relatório curto das pendências",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798740025.1942687,
+   "r": "circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno"
+  },
   {
    "t": 1798739852.0820053,
    "r": "organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno"
@@ -40,10 +42,6 @@
   {
    "t": 1798736761.9379363,
    "r": "circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho"
-  },
-  {
-   "t": 1798736570.388721,
-   "r": "circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido"
   }
  ],
  "bateria": {
