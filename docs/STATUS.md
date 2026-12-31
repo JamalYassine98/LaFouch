@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: a ajudante do circuito (a conferência avisa quando o código muda, diz onde mora cada coisa e aponta o repetido) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
