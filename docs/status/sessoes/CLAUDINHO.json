@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "estudo: os comandos por palavra, um a um (o que o Intelecto e as ferramentas já cobrem)",
- "arquivos": [
-  "work/stella/central/vigia.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798729481.7641056,
+   "r": "o 'vai' não desliga mais a leitura de a quem o dono fala (7900482a1), testado na mesa; estudo dos comandos por palavra anotado"
+  },
   {
    "t": 1798729087.5559464,
    "r": "circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)"
@@ -40,10 +42,6 @@
   {
    "t": 1798723893.2941282,
    "r": "preparado: as fichas antigas viram informação e o histórico recomeça (conversa.guarda_a_parte, 3ee4d9bb2; roteiro no PC esperando o dono rodar)"
-  },
-  {
-   "t": 1798722988.6783214,
-   "r": "circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste"
   }
  ],
  "bateria": {
