@@ -12,7 +12,7 @@ os.makedirs(pkg, exist_ok=True)
 shutil.copy('android-extra/LfPrinterPlugin.java', os.path.join(pkg, 'LfPrinterPlugin.java'))
 shutil.copy('android-extra/LfSharePlugin.java', os.path.join(pkg, 'LfSharePlugin.java'))  # v427: compartilhar direto no app
 shutil.copy('android-extra/LfInstallPlugin.java', os.path.join(pkg, 'LfInstallPlugin.java'))  # S334: instalar o APK novo de dentro do app
-for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfOuvePlugin.java', 'LfTelaPlugin.java', 'LfTelaServico.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo · 14/12: a sua tela ao vivo (LfTela)
+for f in ('LfBarsPlugin.java', 'LfFotoPlugin.java', 'LfOuvePlugin.java', 'LfMesaPlugin.java', 'LfMesaServico.java'):  # v464: barras do Android no tema (o LfNotif do PIX pelo Nubank saiu na v633) · v647: a foto da tela do Teste ao vivo
     shutil.copy('android-extra/' + f, os.path.join(pkg, f))
 
 # MainActivity: registerPlugin antes do super.onCreate
@@ -46,12 +46,8 @@ if 'LfOuvePlugin' not in s:  # 10/12: o ouvido do modo conversa (o microfone do 
     s = s.replace('registerPlugin(LfFotoPlugin.class);', 'registerPlugin(LfFotoPlugin.class);\n        registerPlugin(LfOuvePlugin.class);', 1)
     open(ma, 'w').write(s)
 assert 'registerPlugin(LfOuvePlugin.class)' in s, 'MainActivity sem o LfOuve'
-if 'LfTelaPlugin' not in s:  # 14/12 (aprovado 13/12 15:25/16:16): a sua tela ao vivo — o vídeo da tela pelo Android, só o LaFouch Teste chama
-    s = s.replace('registerPlugin(LfOuvePlugin.class);', 'registerPlugin(LfOuvePlugin.class);\n        registerPlugin(LfTelaPlugin.class);', 1)
-    open(ma, 'w').write(s)
-assert 'registerPlugin(LfTelaPlugin.class)' in s, 'MainActivity sem o LfTela'
 if 'LfMesaPlugin' not in s:  # 15/12 (dono 15:15 e 17:14): a mesa aberta em segundo plano — o serviço que mantém o app acordado, só o LaFouch Teste chama
-    s = s.replace('registerPlugin(LfTelaPlugin.class);', 'registerPlugin(LfTelaPlugin.class);\n        registerPlugin(LfMesaPlugin.class);', 1)
+    s = s.replace('registerPlugin(LfOuvePlugin.class);', 'registerPlugin(LfOuvePlugin.class);\n        registerPlugin(LfMesaPlugin.class);', 1)
     open(ma, 'w').write(s)
 assert 'registerPlugin(LfMesaPlugin.class)' in s, 'MainActivity sem o LfMesa'
 
@@ -70,8 +66,7 @@ perms = [
     '<uses-feature android:name="android.hardware.bluetooth" android:required="false" />',
     '<uses-permission android:name="android.permission.RECORD_AUDIO" />',  # 10/12: o microfone do modo conversa (LfOuve)
     '<uses-feature android:name="android.hardware.microphone" android:required="false" />',
-    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',  # 14/12: a sua tela ao vivo (o serviço que grava, LfTelaServico)
-    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />',  # o Android 14 exige o tipo do serviço
+    '<uses-permission android:name="android.permission.FOREGROUND_SERVICE" />',  # o serviço da mesa em segundo plano (LfMesaServico)
     '<uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />',  # 15/12: a mesa aberta em segundo plano (LfMesaServico)
     '<uses-permission android:name="android.permission.WAKE_LOCK" />',  # o processador acordado enquanto a mesa vive (a tela pode apagar)
 ]
@@ -79,11 +74,6 @@ add = [p for p in perms if re.search(r'android:name="([^"]+)"', p).group(1) not 
 if add:
     m = m.replace('<application', '\n    '.join(add) + '\n    <application', 1)
     open(mf, 'w').write(m)
-# 14/12: o serviço que grava a tela (o Android exige declarar, com o tipo mediaProjection)
-if 'LfTelaServico' not in m:
-    m = m.replace('</application>', '    <service android:name=".LfTelaServico" android:exported="false" android:foregroundServiceType="mediaProjection" />\n    </application>', 1)
-    open(mf, 'w').write(m)
-assert 'LfTelaServico' in m, 'manifesto sem o serviço da tela'
 # 15/12: o serviço da mesa aberta em segundo plano (tipo "uso especial": o Android 14 pede o tipo e a frase do para quê)
 if 'LfMesaServico' not in m:
     m = m.replace('</application>', '    <service android:name=".LfMesaServico" android:exported="false" android:foregroundServiceType="specialUse">\n'
