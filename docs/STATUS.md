@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a câmera da pesquisa: ler por dentro, desenhar, fazer falar no registro | work/stella/central/video.py, work/stella/cerebro/fonte/pesquisa.py |
 
 ## Fila
 

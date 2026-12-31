@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a câmera da pesquisa: ler por dentro, desenhar, fazer falar no registro",
+ "arquivos": [
+  "work/stella/central/video.py",
+  "work/stella/cerebro/fonte/pesquisa.py"
+ ],
  "ultimas": [
   {
    "t": 1798726753.5475857,
