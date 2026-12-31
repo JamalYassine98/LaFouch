@@ -1,0 +1,77 @@
+diff --git a/docs/APP-COMO-FUNCIONA.md b/docs/APP-COMO-FUNCIONA.md
+index cbfdb96b2..df9174d56 100644
+--- a/docs/APP-COMO-FUNCIONA.md
++++ b/docs/APP-COMO-FUNCIONA.md
+@@ -851,3 +851,4 @@ Como fazer: work/esboco/atualiza/COMO-FAZER-ATUALIZA-AO-VIVO.md. Causa do "volto
+ - **v759 (20/12) — quem fala vem da porta, a mesa (dono 22:41: "na mesa precisariamos reforçar a segurança então, tem que exigir o login também"; work/esbocos/quem-fala-vem-da-porta, no main):** a FALA do dono na mesa (`chatEnvia` → `tvFalaDono(código, dd)`, teste-ao-vivo.js) vai com o LOGIN DELE (`nvToken`, o mesmo crachá do pedido da conversa), não mais com o login anônimo do aparelho; a regra da nuvem de teste (`tools/regras-teste.py`, salas/…/mensagens) só aceita `de: 'dono'` com `dono()`. O aparelho (`tvPede` → `relConta`) continua fazendo a ronda, as ordens, as respostas e a foto; os dois usam o mesmo envio (`tvCom`). Sem login na nuvem: o balão fica "não foi" e o aviso que passa diz "Entre com o e-mail e a senha do catálogo." (o mesmo do `nvErro`). Nenhuma tela mudou.
+ - **v757 (20/12) — a entrega única na conversa (aprovado: "aprovado"; work/esbocos/entrega-na-conversa):** a resposta do PC pode trazer `arquivo` = `{cam, tipo, nome, tam, seg}` (o que a ponte subiu: work/stella/central/ponte_stella.arquivo_da_fala — `stellaFotos/r-<pedido>.<ext>`; tipo = imagem · video · doc) → `chatOuveRobo` guarda em `ele.arquivo`. O balão mostra conforme o tipo (`cvArq`, src/nucleo/conversa.js): a IMAGEM é a peça de sempre (`.cvFt`, baixada por `bfBaixa`, amplia ao tocar); o VÍDEO e o DOCUMENTO são um cartão da família do cartão da aula (`.cvAula.cvArq`: o quadro com ▶ ou a sigla, o nome sem a extensão, "Vídeo · 0:08 · 2,1 MB", "›") — tocar (`chatArquivoAbre`) pede o endereço de abrir (`bfLink`, src/nucleo/falas.js: o link com a senha do próprio arquivo, que só quem pode lê-lo consegue pedir) e o vídeo toca onde a foto amplia (`zoomFoto(src, 'video')`, src/10-estoque-detalhe.js — o visualizador único: foto · `'video'` · `'texto'`); o TEXTO PURO (v772: `CV_LE` = txt, md, csv, ao lado de `CV_ARQ`, com `cvArqExt` em src/nucleo/conversa.js) é baixado inteiro por `bfBaixa`, lido com `fetch().text()` e mostrado em `zoomFoto(texto, 'texto')` (um `<pre class="fgTexto">`: a letra e as cores do app, rola; tocar nele não fecha); outro o documento abre fora, no aparelho (`window.open`: dentro do aplicativo um link de baixar comum não abre nada). Estados do cartão: "Baixando…" e "Não carregou. Toque de novo.". SAÍRAM `m.fotoNuvem`, `chatFotoDe`, `cvFoto`, `CHAT_FOTOS` e o campo `foto` da resposta (v751); as imagens guardadas no formato antigo passam ao novo uma vez, ao abrir a conversa.
+ - **v819 (30/12) — VOLTA à v817 (dono 13:18–13:25: "voltar pelo menos ao ponto antes do meu susto… com a escola terminada" · "pode"):** `stella-agora.js`, `stella-caderno.js`, `stella-jogo.js`, `chat-unico.js` e o CSS voltam a ser os da v817 (a Biblioteca só com o útil, livros de um lado e cadernos do outro, a folha grande; sem desenhos). Nada novo.
++- **A câmera do PC no balão, sem ligação pendente (v820, 31/12)**: `saVsBalao(id, balao)` (89b) — a ligação é do balão que a abriu; a que sobrou de outro balão é fechada (`saVsFecha`) e nasce outra. A ligação que cai (`failed`/`closed`) passa por `saVsFecha`: fecha neste celular e avisa o PC com a oferta vazia em `stellaVideoPede/<OLHO>` (antes só saía da lista, e o pedido ficava na caixa com a oferta viva).
+diff --git a/docs/novidades.json b/docs/novidades.json
+index 505ae00f4..f6bb6b1e6 100644
+--- a/docs/novidades.json
++++ b/docs/novidades.json
+@@ -1 +1 @@
+-{"nome": "5.93.8", "notas": ["A Biblioteca nova volta (livros de um lado, cadernos do outro, uma folha só), como na v817: o ponto das 10:17, antes do susto."], "build": 819}
+\ No newline at end of file
++{"nome": "5.93.9", "notas": ["A câmera da pesquisa da Stella: cada pesquisa abre a ligação dela, e a que cai é fechada de verdade (sem ligação pendente)."], "build": 820}
+\ No newline at end of file
+diff --git a/src/89b-sala-argus-vivo.js b/src/89b-sala-argus-vivo.js
+index 9053de4b4..7fb6bfa6b 100644
+--- a/src/89b-sala-argus-vivo.js
++++ b/src/89b-sala-argus-vivo.js
+@@ -91,7 +91,9 @@
+     pc.onconnectionstatechange = function () {
+       if (pc.connectionState === 'connected' && saAberta()) render();
+       if (saVsNoBalao(id)) chatDesenha();   // a câmera do balão: o vídeo chegou (ou caiu)
+-      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) delete SA_VS[id]; if (saAberta()) render(); }   // volta a foto
++      // A LIGAÇÃO QUE CAIU É FECHADA DE VERDADE, DOS DOIS LADOS (dono 31/12 11:27 e 15:35: "tem uma ligação pendente que não foi fechada corretamente"): até aqui ela só saía da lista — continuava aberta neste celular, e o pedido de
++      // filme ficava na caixa com a oferta viva: a câmera seguinte do PC respondia a ele, com ninguém do outro lado. saVsFecha fecha a ligação e avisa o PC (a oferta vazia)
++      if (pc.connectionState === 'failed' || pc.connectionState === 'closed') { if (SA_VS[id] === v) saVsFecha(id); if (saAberta()) render(); }   // volta a foto
+     };
+     pc.createOffer().then(function (o) { return pc.setLocalDescription(o); }).then(function () {
+       return new Promise(function (r) { setTimeout(r, 3000); if (pc.iceGatheringState === 'complete') r(); pc.onicegatheringstatechange = function () { if (pc.iceGatheringState === 'complete') r(); }; });
+@@ -124,9 +126,11 @@
+   // A CÂMERA DO PC DENTRO DE UM BALÃO DA CONVERSA (29/12: a pesquisa da Stella; cmdCamera a pede a cada desenho): a mesma apresentação das câmeras da sala — a oferta, e a resposta do PC, buscada até chegar
+   // (de 1,5 em 1,5 s, só enquanto o balão espera e a ligação não fechou: acaba sozinha)
+   function saVsNoBalao(id) { return (S.chat || []).some(function (m) { return m.pensando && m.camera === id; }); }
+-  function saVsBalao(id) {
++  function saVsBalao(id, balao) {
+     if (!CANAL_NUVEM_TESTE || !S.nuvem.rt) return;
+-    var v = SA_VS[id]; if (!v) { saVsNova(id); v = SA_VS[id]; }
++    var v = SA_VS[id];
++    if (v && v.balao && v.balao !== balao) { saVsFecha(id); v = null; }   // CADA PESQUISA ABRE A SUA LIGAÇÃO (31/12): a que sobrou de outro balão não é reaproveitada — era ela que deixava este em "ligando a câmera…" para sempre
++    if (!v) { saVsNova(id); v = SA_VS[id]; v.balao = balao; }
+     if (v.buscando || v.pc.currentRemoteDescription) return;
+     v.buscando = 1;
+     (function busca() {
+diff --git a/src/nucleo/comodos.js b/src/nucleo/comodos.js
+index b12e9f8ad..3792ededf 100644
+--- a/src/nucleo/comodos.js
++++ b/src/nucleo/comodos.js
+@@ -207,7 +207,7 @@
+     // A CÂMERA DO PC (29/12; o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): quem trabalha FORA do app (a Stella pesquisando no navegador do PC) é filmado pelo PC — o
+     // balão mostra o vídeo de verdade (89b: saVsBalao), e o toque do dono na câmera vai ao PC (a prova de "não sou um robô" é ele quem toca)
+     if (m.pensando && m.camera) {
+-      saVsBalao(m.camera); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
++      saVsBalao(m.camera, m); var tem = saVsTem(m.camera), nv = !m.camAberta; m.camAberta = 1;
+       return '<span class="cvCam cvCamPC' + (nv && !REDUCED ? ' abre' : '') + '" aria-label="A câmera do PC, ao vivo">' + (tem ? '<video data-vs="' + m.camera + '" autoplay muted playsinline></video>' : '<small class="cvCamLig">ligando a câmera…</small>') + '</span>' +
+         '<small class="cvCamVivo"><i></i>AO VIVO · navegador do PC</small>';
+     }
+diff --git a/www/sw.js b/www/sw.js
+index 3799e2bc0..14c40e3a1 100644
+--- a/www/sw.js
++++ b/www/sw.js
+@@ -1,4 +1,4 @@
+-const C='lafouch-v819',O='lafouch-ocr',OH=['cdnjs.cloudflare.com','cdn.jsdelivr.net','tessdata.projectnaptha.com','unpkg.com'],T=['tess/ocr.js','tess/ocr-worker.js','tess/core-simd.js','tess/core.js','tess/eng-data.wasm'],F=['./','index.html','style.css','app.js','manifest.json','logo-app.png','icon-192.png','icon-512.png'];
++const C='lafouch-v820',O='lafouch-ocr',OH=['cdnjs.cloudflare.com','cdn.jsdelivr.net','tessdata.projectnaptha.com','unpkg.com'],T=['tess/ocr.js','tess/ocr-worker.js','tess/core-simd.js','tess/core.js','tess/eng-data.wasm'],F=['./','index.html','style.css','app.js','manifest.json','logo-app.png','icon-192.png','icon-512.png'];
+ self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>caches.open(O)).then(o=>Promise.all(T.map(u=>o.match(u).then(m=>m||fetch(u).then(r=>r.ok&&o.put(u,r)).catch(()=>{}))))));self.skipWaiting()});
+ self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==O).map(x=>caches.delete(x)))));self.clients.claim()});
+ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method==='GET'&&u.origin===self.location.origin&&(u.pathname.indexOf('/tess/')>=0)){e.respondWith(caches.open(O).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r&&r.ok)c.put(e.request,r.clone());return r}))));return}if(e.request.method==='GET'&&OH.includes(u.hostname)){e.respondWith(caches.open(O).then(c=>c.match(e.request).then(m=>m||fetch(e.request).then(r=>{if(r&&(r.ok||r.type==='opaque'))c.put(e.request,r.clone());return r}))));return}
+diff --git a/www/version.json b/www/version.json
+index 0fdb4d9bb..1d5c9b895 100644
+--- a/www/version.json
++++ b/www/version.json
+@@ -1 +1 @@
+-{"v":819,"nat":2,"nome":"5.93.8","notas":["A Biblioteca nova volta (livros de um lado, cadernos do outro, uma folha só), como na v817: o ponto das 10:17, antes do susto."]}
++{"v":820,"nat":2,"nome":"5.93.9","notas":["A câmera da pesquisa da Stella: cada pesquisa abre a ligação dela, e a que cai é fechada de verdade (sem ligação pendente)."]}
