@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito por dentro: a saída (como a fala chega ao balão) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 11:58 — CLAUDINHO: circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)
 - 31/12 11:46 — CLAUDINHO: saiu a entrada por vontade (ed9c721c0), circuito atualizado, testado na mesa: 'boa tarde' só a Stella; 'boa tarde a todos' os três
 - 31/12 11:34 — CLAUDINHO: circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)
 - 31/12 11:31 — CLAUDINHO: câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 10:57 — CLAUDINHO: circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono
 - 31/12 10:31 — CLAUDINHO: preparado: as fichas antigas viram informação e o histórico recomeça (conversa.guarda_a_parte, 3ee4d9bb2; roteiro no PC esperando o dono rodar)
 - 31/12 10:16 — CLAUDINHO: circuito com entrada única e cinco categorias; no código (1a754c2fc): a ficha guarda informação e nasce com endereço, e com o dono um jeito só para os três robôs; testado na mesa (Stella, Argus, Elia); falta: fichas antigas, histórico antigo, perigo sem teste
-- 31/12 09:50 — CLAUDINHO: circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido
