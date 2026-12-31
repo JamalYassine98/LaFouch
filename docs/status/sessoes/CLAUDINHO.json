@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o relógio: o dia e a hora de agora no que ela lê antes de pensar (dono 31/12 06:22 aprovado)",
- "arquivos": [
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798710935.0964625,
+   "r": "a correção alcança a ficha do assunto (baba3958c): testado — NÃO deu certo (a correção foi a uma ficha nova, e a 2ª cadeira tirou a própria correção); o relógio (1a3291de9) está no PC, sem teste (o dono me parou)"
+  },
   {
    "t": 1798709236.4943671,
    "r": "a lembrança diz de quem é cada frase (d15b2f3c9): testado na mesa — NÃO resolveu (ela ainda disse 'o senhor me contou'; a afirmação errada de 06:16 já estava na conversa); o relógio aprovado ainda NÃO foi feito"
@@ -40,10 +42,6 @@
   {
    "t": 1798658675.9969385,
    "r": "esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado"
-  },
-  {
-   "t": 1798657965.0135615,
-   "r": "livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria"
   }
  ],
  "bateria": {
