@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "circuito + código: os quadros mudar e Claudinho, pelas quatro regras",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/quadros.py"
+ ],
  "ultimas": [
   {
    "t": 1798736412.26574,

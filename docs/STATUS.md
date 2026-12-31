@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito + código: os quadros mudar e Claudinho, pelas quatro regras | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
