@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | mega conferida, 2ª leva: o cérebro (intelecto e pensar) | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
