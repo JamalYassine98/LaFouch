@@ -439,7 +439,8 @@ def perto(T, frase, n, corte=.5):
 
 # AS FICHAS DO QUE ELA VIVEU (dono 28/12 04:45–04:48: a ficha não é a resposta pronta, é o CONHECIMENTO do assunto, e o contexto da conversa · "quem escolhe a ficha é o intelecto" · "QUEM ORGANIZA as fichas na biblioteca,
 # é a bibliotecária e ela leva até a mesa dele"). O que o dono conta à Stella fica na ficha do assunto, na mesma memória das outras fichas (aprende.fichas: de = VIVEU, oficio = a Stella): ao ouvir, o Intelecto anota o que foi
-# contado e aponta, no CATÁLOGO (só os nomes), de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Ninguém mede parecença: quem sabe que duas falas são do mesmo assunto é quem entende.
+# contado e aponta de qual ficha é, ou dá o nome de uma nova; ela guarda ali e leva a ficha inteira a quem pensa. Quem sabe que duas falas são do mesmo assunto é quem entende: a bibliotecária só ACHA as fichas que podem ser e as leva, com o que
+# está escrito dentro (candidatas, 31/12). Até 31/12 ele escolhia num catálogo só de NOMES (os 60 mais novos), sem ver o conteúdo: em três dias nasceram 216 fichas, umas 150 com uma fala só, e gêmeas ("gosta de chuva" e "gostar de chuva").
 # Até 28/12 as conversas de outras horas voltavam pela nota (lembrancas, daqui, e livre.lembra): no teste das cinco falas, 0 de 3; pelas fichas, 3 de 3 (work/esbocos/o-que-fazer/cerebro.py).
 # A FICHA DA PESSOA (dono 30/12 01:35: "saber informações importantes que a pessoa compartilha, e guardar na ficha da pessoa" · 01:47: "falar de outra pessoa" · o desenho: o circuito, LEMBRAR, COMO TEM DE FICAR · 1): o que a pessoa
 # conta DE SI e que DURA não fica na ficha da conversa em que foi dito: fica na ficha DELA, que vai sempre ao lado da ficha de quem responde (da_pessoa). É uma ficha comum do que ela viveu, com o nome da pessoa. 1ª etapa: só o senhor.
@@ -449,7 +450,7 @@ DELE, DE_OUTRA, DE_VARIAS, NAO_DISSE, DE_NINGUEM = 'quem fala', 'outra pessoa', 
 VIVEU, NOVA, NENHUMA = 'viveu', 'nova', 'nenhuma'   # a marca (de) da ficha que nasceu do que ele contou · e as duas saídas que não são um nome do catálogo
 COM_QUEM = 'com quem ele fala'   # a saída do livro 'de-quem-e' para o pedido de como tratá-lo: vale para o robô com quem ele fala. Quem é esse robô, diz a leitura "com quem ele fala" (intelecto.com_quem), e não esta
 CONHECIDAS, SO_PARA = 30, 'só para %s: '   # quantas pessoas e conjuntos vão à leitura dele · o começo da linha da ficha de uma pessoa que vale para UM robô só (da_pessoa)
-CATALOGO, CONTADO = 60, 30   # quantos nomes vão à mesa dele (os de ficha mexida por último) e quantas linhas uma ficha guarda (as mais novas) — não medido com muitas fichas
+DE_AGORA, PARECIDAS, MOSTRA, CONTADO = 2, 4, 6, 30   # as fichas que vão à mesa dele para ele escolher: as mexidas por último (a conversa de agora) e as mais parecidas com a fala · quantas linhas de cada uma ele vê (as mais novas) · e quantas linhas uma ficha guarda
 _APONTADA = {}   # ('conversa': quando o fato foi à ficha de uma pessoa, a ficha da conversa a que a fala também se junta — guarda_momento) {a fala: {'nome': a ficha em que o Intelecto a juntou, 'contou': o que ele contou, 'antes': a ficha como estava ANTES desta fala, 'pessoa': de quem é (ficha de pessoa) ou '', 'so': o robô a quem vale, 'fato': o fato da pessoa, 'cita': a pessoa conhecida de que a fala fala}}, as 12 últimas: a mesma fala é lida mais de uma vez, e junta-se e guarda-se uma vez só
 
 
@@ -457,10 +458,13 @@ def _e_pessoa(a):   # a ficha é de uma pessoa ou de um conjunto? (a marca 'pess
     import aprende; return bool(a.get('pessoa')) or aprende._chave(a['assunto']) == aprende._chave(SENHOR)
 
 
-def catalogo():
-    """os nomes das fichas do que ela viveu, a mexida por último primeiro (a ficha de uma pessoa não é escolhida aqui: entra-se nela por de_quem e dura)"""
+def candidatas(frase):
+    """AS FICHAS QUE PODEM SER A DESTA FALA, para o Intelecto escolher VENDO O QUE ESTÁ DENTRO (dono 31/12 06:39–07:24: "é uma desorganização que o próprio intelecto não tem como saber" · "temos que organizar"; o desenho: o
+    circuito, LEMBRAR, ORGANIZAR · 1º) → as fichas do que ela viveu (a de uma pessoa não é escolhida aqui: entra-se nela por de_quem e dura): primeiro as mexidas por último — a conversa de agora, para a fala curta que só continua
+    ("e a outra?") —, depois as mais parecidas com a fala pelo sentido (perto, que já existia: o nome e as últimas linhas de cada uma). A bibliotecária não decide nada: acha e leva."""
     sys.path.insert(0, casa.memoria()); import aprende
-    return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and not _e_pessoa(a)), key=lambda a: str(a.get('em')), reverse=True)][:CATALOGO]
+    V = sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and not _e_pessoa(a)), key=lambda a: str(a.get('em')), reverse=True)
+    return [V[i] for i in dict.fromkeys([*range(min(DE_AGORA, len(V))), *perto(['%s. %s' % (a['assunto'], ' '.join((a.get('contou') or [])[-8:])) for a in V], frase, PARECIDAS)])]
 
 
 def conhecidas():
@@ -469,24 +473,27 @@ def conhecidas():
     return [a['assunto'] for a in sorted((a for a in aprende.fichas() if a.get('de') == VIVEU and a.get('pessoa') in (DE_OUTRA, DE_VARIAS)), key=lambda a: str(a.get('em')), reverse=True)][:CONHECIDAS]
 
 
-def ouve_dela():
+def ouve_dela(frase=''):
     """O QUE O INTELECTO ANOTA A MAIS QUANDO A STELLA OUVE (intelecto.gaveta: anota), logo depois de interpretar: o que foi contado, de fora ("o senhor trocou": lido com "eu", ela repetia "eu troquei"), e EM QUAL FICHA ele junta
-    esta fala. O nome de uma ficha nova não é outra linha: é o assunto que ele já diz em toda leitura (assunto_do_pedido). Até 28/12 06:30 havia a linha "nome_da_ficha", que vinha em branco, e nada era guardado.
+    esta fala — entre as que a bibliotecária achou para ela (candidatas), cada uma com o que já está escrito dentro. O nome de uma ficha nova não é outra linha: é o assunto que ele já diz em toda leitura (assunto_do_pedido). Até 28/12 06:30 havia a linha "nome_da_ficha", que vinha em branco, e nada era guardado.
     DE QUEM é o fato, se dura e para quem vale NÃO se anota aqui: é uma leitura curta, só dela (intelecto.de_quem; 30/12 02:46: pedido aqui dentro, sem exemplos, acertou 5 de 10)."""
-    C = catalogo()
+    C = candidatas(frase); curta = lambda x: x if len(x) <= 220 else x[:219] + '…'
     return (('contou', 300, 'os FATOS desta fala, dizendo QUEM fez: quem, o quê, com quem, quando, os nomes e os números. Escreva de fora, nunca com "eu": o dono é "o senhor" (ele diz "troquei": escreva "o senhor trocou"); a Stella é "a Stella". '
                             'Não troque a coisa pela categoria dela: "o senhor trocou a corrente da bicicleta do sobrinho dele, de manhã", e nunca "comenta sobre um hobby". A pessoa só perguntou, sem contar nada: escreva o que ela perguntou '
                             '("o senhor perguntou qual cor a Stella acha mais calma").', 'interpretacao'),
-            ('ficha', (*C, NOVA, NENHUMA), 'com qual ficha do CATÁLOGO DA MEMÓRIA DELA esta fala se junta: a do mesmo assunto, a mesma coisa, a mesma pessoa ou o mesmo acontecimento, ainda que dito com outras palavras (perguntar "o que foi que eu '
-                                           'consertei?" junta-se à ficha da coisa consertada; perguntar de novo "qual a sua cor favorita?" junta-se à ficha da cor favorita). "%s": o assunto ainda não tem ficha; ela nasce com o nome que você '
+            ('ficha', (*(a['assunto'] for a in C), NOVA, NENHUMA), 'com qual das FICHAS DA MEMÓRIA DELA, abaixo, esta fala se junta. Leia o que está escrito DENTRO de cada uma, e não só o nome. É a do mesmo assunto, a mesma coisa, a mesma pessoa ou o mesmo '
+                                           'acontecimento, ainda que dito com outras palavras (perguntar "o que foi que eu consertei?" junta-se à ficha da coisa consertada; perguntar de novo "qual a sua cor favorita?" junta-se à ficha da cor favorita). '
+                                           'A fala que CORRIGE ou desmente uma coisa junta-se à ficha em que essa coisa está escrita ("não foi isso que eu falei da cerca" junta-se à ficha em que a cerca está escrita). A fala curta que só continua a conversa '
+                                           '("e a outra?", "tanto faz") junta-se à ficha da conversa de agora, que é a primeira da lista. "%s": nenhuma destas fala disto; a ficha nasce com o nome que você '
                                            'escreve em "assunto_do_pedido", que então é a coisa em si ("bicicleta do sobrinho", "cor favorita da Stella"), e nunca a categoria ("hobby", "pergunta"). "%s": a fala não conta nem pergunta nada que '
-                                           'se guarde (um cumprimento, um obrigado).\nO CATÁLOGO DA MEMÓRIA DELA (o nome de cada ficha):\n%s' % (NOVA, NENHUMA, '\n'.join('- ' + n for n in C) or '(ainda não há nenhuma ficha)'), 'interpretacao'))
+                                           'se guarde (um cumprimento, um obrigado).\nAS FICHAS DA MEMÓRIA DELA (o nome de cada uma e, embaixo, o que já está escrito nela):\n%s'
+                                           % (NOVA, NENHUMA, '\n'.join('"%s"\n%s' % (a['assunto'], '\n'.join('   - ' + curta(x) for x in (a.get('contou') or [])[-MOSTRA:])) for a in C) or '(ainda não há nenhuma ficha)'), 'interpretacao'))
 
 
 def junta(frase, anotou, assunto, ela=True, pessoa=None, com=''):
     """O INTELECTO JUNTOU (dono 28/12 06:31: "Quem junta é o intelecto, ele entrega a bibliotecaria e ela organiza a biblioteca"). A bibliotecária não entende nada: só acha o lugar e separa a ficha, como está, para quem pensa.
     1) O FATO DE UMA PESSOA QUE DURA (pessoa = intelecto.de_quem(frase); dono 30/12) vai à ficha DA PESSOA, qualquer que seja a conversa: a do dono (SENHOR), a de outra pessoa ou a de um conjunto (o nome que ele escreveu em "quem");
-    vale_para = COM_QUEM (um pedido de como tratá-lo): a linha é só do robô com quem ele fala (com: o que a leitura "com quem ele fala" disse — aprende._do_intelecto), e leva SO_PARA. 2) Senão, e só quando a Stella ouve (ela): anotou['ficha'] diz a ficha da conversa — um nome do catálogo, NOVA (o assunto que ele acabou de dizer: `assunto`) ou NENHUMA.
+    vale_para = COM_QUEM (um pedido de como tratá-lo): a linha é só do robô com quem ele fala (com: o que a leitura "com quem ele fala" disse — aprende._do_intelecto), e leva SO_PARA. 2) Senão, e só quando a Stella ouve (ela): anotou['ficha'] diz a ficha da conversa — uma das que foram à mesa dele (candidatas), NOVA (o assunto que ele acabou de dizer: `assunto`) ou NENHUMA.
     Guardar é depois, com o momento inteiro (guarda_momento). Uma vez por fala. anotou = intelecto.anotou(frase)"""
     anotou, P = anotou or {}, pessoa or {}
     if frase in _APONTADA or not (anotou or P): return

@@ -240,7 +240,7 @@ def aprendido(t, CX=None):
 
 
 def para_entender():
-    """O INTELECTO É DELA: ao ouvir, já vem o que ela queria → o texto para a leitura da frase (aprende._do_intelecto), ou ''. O que ela viveu chega pelo catálogo das fichas (bibliotecaria.ouve_dela)"""
+    """O INTELECTO É DELA: ao ouvir, já vem o que ela queria → o texto para a leitura da frase (aprende._do_intelecto), ou ''. O que ela viveu chega pelas fichas que a bibliotecária acha para a fala (bibliotecaria.ouve_dela)"""
     return '\n\n### O que a Stella queria até agora\n%s' % _QUER['quero'] if _QUER.get('quero') else ''
 
 
