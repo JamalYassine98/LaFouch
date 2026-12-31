@@ -1,12 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "tirar a entrada por vontade (sobra do jeito antigo): código + circuito + teste",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py",
-  "work/stella/cerebro/intelecto/maior.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798728367.5223262,
+   "r": "saiu a entrada por vontade (ed9c721c0), circuito atualizado, testado na mesa: 'boa tarde' só a Stella; 'boa tarde a todos' os três"
+  },
   {
    "t": 1798727654.7299626,
    "r": "circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)"
@@ -42,10 +42,6 @@
   {
    "t": 1798721455.6419592,
    "r": "circuito, partes 2 e 3: cinco categorias fixas (as pastas do código) e a conferência que acusa endereço que não existe; plano no MAPA-DO-CODIGO.md; artefato atualizado; código da Stella não mexido"
-  },
-  {
-   "t": 1798721218.168013,
-   "r": "circuito, parte 1: lidos o mapa do código de 15/12 e o inventário; medido o que o mapa não tem (bibliotecaria.py, livre.py…); nada mudado"
   }
  ],
  "bateria": {
