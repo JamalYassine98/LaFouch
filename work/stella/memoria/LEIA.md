@@ -38,6 +38,13 @@ mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (
 **Feito em 31/12:** o Intelecto escolhe a ficha vendo o que está dentro (`bibliotecaria.candidatas`) · a leitura "de quem é o fato" diz
 `corrige` e `quem ouve`, e a correção de um fato de pessoa troca a linha na ficha dela (`bibliotecaria._CORRIGIU` → `o_que_vale`).
 
+### Aplicado no código em 31/12, 10:04 (1a754c2fc) e testado na mesa
+- **A ficha guarda a informação, e não a conversa** (`bibliotecaria.ouve_dela`: "contou" é a informação da fala; a que só pergunta ou conversa dá "nada" · `guarda_momento`: a resposta dela não é mais copiada; o que foi dito vem do histórico, por `foi_dito`). Mesa 10:07: "o pão de queijo leva polvilho, queijo, ovo e leite…" virou uma linha só. 10:08: "você gosta de dia de vento?" não criou ficha.
+- **Toda ficha nasce com endereço** (`bibliotecaria.CATEGORIAS`, as sete, fixas · `grupos()` · os campos "categoria" e "grupo" da leitura · `junta`: estante). Mesa: pão de queijo → dia a dia › receitas; o bolo de fubá entrou no mesmo grupo. A ficha de pessoa mora em "pessoas".
+- **Com o dono, um jeito só para os três robôs** (`aprende._a_mesa_do_dono`, `mesa`, `_do_intelecto`): à mesa de quem ouve só vão as fichas de perigo e as receitas dele. Mesa 10:12–10:13: Argus e Elia pela vontade, lendo "o dono quer saber…".
+- **O erro das 09:15 era meu**: um comentário no meio da linha engoliu dois comandos, e o Intelecto não lia nenhuma fala (não era da Elia).
+- **Falta**: as 217 fichas antigas ainda têm a conversa copiada (10:09: ela recitou a do bolo de fubá) · a informação que ELA diz ao responder não é aproveitada · o histórico antigo ainda fala por ela (10:08: trouxe "não tenho sentimentos", de 18/12) · a reserva com o Intelecto desligado · a fala de perigo não foi testada.
+
 ## 1. O que a memória guarda (medido no PC, 19/12)
 | O quê | Onde | Quanto | Para que serve |
 |---|---|---|---|
