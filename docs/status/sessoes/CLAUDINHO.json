@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "eliminar o caminho velho das palavras: ler o atendimento inteiro e desenhar hoje x como fica",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/ponte_stella.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798749999.2459862,
+   "r": "o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas"
+  },
   {
    "t": 1798745536.8657794,
    "r": "passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)"
@@ -41,10 +42,6 @@
   {
    "t": 1798739852.0820053,
    "r": "organização do circuito: pensar refeito e conferido (18 de 69); pendências anotadas no caderno"
-  },
-  {
-   "t": 1798739553.986336,
-   "r": "mega conferida, 2ª leva: o Intelecto relido inteiro; quadro 'ele ouve' e o índice dos livros conferidos (17 de 69)"
   }
  ],
  "bateria": {
