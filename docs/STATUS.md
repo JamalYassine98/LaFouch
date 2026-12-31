@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | raiz: a memória se corrigir (ficha falsa, contradição, fichas gêmeas) — estudo do código, sem mudar nada | — |
 
 ## Fila
 
