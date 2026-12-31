@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | conferência rápida no PC (só leitura): por que o plano dela é bom e a fala perde força | — |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 05:59 — CLAUDINHO: conferência da escrita: o pedido ao Argus não andou em 13 min (parado por mim); o script está no PC em Claude outputs/junto/confere_escrita.py, esperando rodar
 - 31/12 05:34 — CLAUDINHO: teste na mesa de 4 perguntas ambíguas: ela ainda repete (a 1ª frase inteira copiada; 'indecisão' 3x; a mesma pergunta do fim 2x); nada mudado
 - 31/12 05:24 — CLAUDINHO: o aviso só na ferramenta que avisa (a pesquisa) e o passo no balão nas outras: enviado e3bd8de60, testado na mesa (conta sem 'vou usar'; pesquisa com aviso). Não vi o passo no balão (a foto do celular falhou); a aula 8 do tempo-livre saiu
 - 31/12 05:07 — CLAUDINHO: teste na mesa da hora do aviso (aula 8 + frase do maior.py): NÃO funcionou — na conta ela ainda avisou 'Vou usar a calculadora'; nada mudado depois
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 16:12 — CLAUDINHO: livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria
 - 30/12 15:00 — CLAUDINHO: escola: licoes 1,3,4,5,6 no ar e testadas na mesa (o que e dele; quem e quem/tratamento; surpresa; fecho; a hora de falar); licao 2 reprovada; Argus corrigindo o esboco dos robos
 - 30/12 14:20 — CLAUDINHO: escola: licao 1 (o que e dele) e licao 3 (quem e quem nas palavras, 5a9fd06e9) no ar e testadas na mesa; licao 2 reprovada e retirada; ficha do dono consertada; falta o dono testar
-- 30/12 13:56 — CLAUDINHO: escola licao 1 (a7c25b87b) testada na mesa: nao inventa mais o que e dele; aceita esperar; falta: fala longa/desculpas, tratamento
