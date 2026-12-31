@@ -12,7 +12,7 @@ def pausado(setor=None, arq=None):
     try: p = json.load(open(arq, encoding='utf-8-sig'))
     except Exception: return False
     if p.get('ate') and time.time() > p['ate']: os.remove(arq); return False   # "Pausar por 1 hora" acabou
-    if p.get('so_conferir') and setor in ('voz', 'gesto', 'stella', 'estudo', 'trabalho'): return False   # o trabalho das sessões não usa a placa
+    if p.get('so_conferir') and setor in ('voz', 'gesto', 'estudo', 'trabalho'): return False   # o trabalho das sessões não usa a placa
     return True
 def pausa(horas=None):
     os.makedirs(os.path.dirname(os.path.abspath(PAUSA)), exist_ok=True)
