@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito: a Elia atualizada (o que já foi feito em 30/12 deixa de aparecer como 'a fazer') | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
