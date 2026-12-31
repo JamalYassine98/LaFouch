@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | tirar o atalho das 06:47 (a correção pela ficha da conversa) | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 

@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "tirar o atalho das 06:47 (a correção pela ficha da conversa)",
+ "arquivos": [
+  "work/stella/memoria/bibliotecaria.py"
+ ],
  "ultimas": [
   {
    "t": 1798712982.486738,
