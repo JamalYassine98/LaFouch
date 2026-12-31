@@ -367,7 +367,7 @@ def _ir_para_a_nuvem(busca, robo, quem=None):
 # em outra lista (OLHOS_FERRAMENTA), a linha "Ferramentas" escrita à mão no caderno (que ainda filtrava) e o texto fixo da conversa.
 # nome → (para que serve — vai na pergunta · a função que roda NA HORA, ou None = quem roda é a SESSÃO dele · o comando da sessão).
 # Na conversa ele pede qualquer uma do mesmo jeito ({"consulta": …}): a que tem função roda na hora; a que não tem, o pedido vai à sessão
-# dele já com o comando (para_sessao). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
+# dele já com o nome dela (vigia.pedido_do_olho). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
 FERRAMENTAS = {
     'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'onde_estou'),
     'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria,
@@ -554,13 +554,6 @@ def conclui(f, pensada=''):
     elif f.get('o_que_fazer') == OUTRA and ele == 'perguntou' and f.get('bate') == 'sim': f['o_que_fazer'] = CONVERSAR
     elif f.get('o_que_fazer') == CONVERSAR and (ele in ('mandou', 'respondeu') and f.get('que_acao') in ACAO or volta and pensada): f['o_que_fazer'] = OUTRA
     return f
-
-
-def para_sessao(pedido, mensagem):
-    """o pedido à sessão do Argus quando a conversa pede uma ferramenta que é dela: qual, para quê e as palavras do dono (o comando ela
-    lê nesta lista: ferramentas.py) — curto: cabe no pedido"""
-    n = str(pedido.get('onde') or '').strip().lower()
-    return 'use a sua ferramenta %s (o comando: ferramentas.py) para: %s. O dono escreveu: "%s"' % (n, str(pedido.get('busca') or '')[:80], str(mensagem or '')[:230])
 
 
 def consulta(pedido, robo='argus'):

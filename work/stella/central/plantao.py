@@ -407,8 +407,8 @@ def uma():
 
 
 # O ESTUDO SOZINHO DA STELLA (work/esbocos/cerebro-final/ESBOCO.md §5 'Ligar tudo', dono 08/12 "vamos começar"): o plantão chama o
-# CICLO do cérebro (cerebro/ciclo.py — a lista do que ela não sabe, o Titan, o estudo) com as funções DE VERDADE; o ciclo mesmo só age
-# de 30 em 30 min. Roda numa linha AO LADO (o estudo leva minutos: os pedidos do dono e a voz nunca esperam), uma de cada vez; o
+# CICLO do cérebro (cerebro/ciclo.py — a lista do que ela não sabe, o Titan, o estudo) com as funções DE VERDADE; quando o
+# motivo acontece. Roda numa linha AO LADO (o estudo leva minutos: os pedidos do dono e a voz nunca esperam), uma de cada vez; o
 # escudinho pausando o 'estudo' pausa também este. A volta que agiu vai ao log do plantão e a <caixa>/ciclo.json.
 CICLO = {'linha': None, 'olhou': 0.0}
 
@@ -607,7 +607,7 @@ if __name__ == '__main__':
         except Exception as e: print('o Intelecto maior (segue):', e, flush=True)
         try: por_motivo(lambda t: print(t, flush=True))   # os livros e a lista do que ela não sabe: quando o motivo acontece, não de 30 em 30 min
         except Exception as e: print('o cérebro por motivo (segue):', e, flush=True)
-        try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (ele mesmo só age de 30 em 30 min)
+        try: estudo_sozinho(lambda t: print(t, flush=True))   # o ciclo do cérebro (uma volta por minuto, no máximo, e só se algo acordar o plantão)
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         try: estudo_da_folha(lambda t: print(t, flush=True))   # a folha: ligada pelo dono (Controles da Stella) ou porque encheu
         except Exception as e: print('o estudo da folha (segue):', e, flush=True)

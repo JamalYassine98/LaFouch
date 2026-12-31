@@ -724,7 +724,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
         if eu in casa.SO_DO_DONO:
             try: fio_ = (fio_ + '\nO QUE A FONTE TEM:\n' + (_biblia().mostra(texto, aula, F_) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(texto)]
             except Exception as e: log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
-        else:
+        elif not ch.get('ferramenta'):   # ela escolheu a ferramenta: não falta ficha nem aula para esta fala
             f_ = None
             try: ap_ = vigia._aprende(CX); f_ = ap_._ficha(ap_.fichas(), r['gaveta']) if ap_ and r.get('gaveta') else None
             except Exception as e: log('a ficha desta fala (segue sem ela): %s' % str(e)[:120])
@@ -736,7 +736,7 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
     if pedir:
         try:
             T = [{'sessao': s, 'id': trabalho.pede_local(s, t, 'chat', modelo=escada.modelo_sessao(texto, s)[0] if escada and s in trabalho.SO_DO_DONO else None, robo=eu, trabalho=mandou_, fala=texto)} for s, t in pedir]   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
-            _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] in (trabalho.STELLA, *trabalho.SO_DO_DONO)), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto} if ch else None, mais=mais)
+            _pendente(CX, doc, T, stella=bool(ch and ch['sessao'] in (trabalho.STELLA, *trabalho.SO_DO_DONO)), fala={'quem': eu, 'em': em, 'lugar': lugar, 'texto': texto, **({'ferramenta': ch['ferramenta']} if ch.get('ferramenta') else {})} if ch else None, mais=mais)
             if stella and falas:   # o "recebido" que a memória dela disse aparece já, no lugar do "pensando…" (o mesmo jeito do "sem motor"); a resposta da cabeça vem depois
                 try: andamento(doc, ' '.join(falas)[:200], tok or cracha(robo))
                 except Exception as e: log('andamento (segue): %s' % str(e)[:120])
@@ -1096,8 +1096,10 @@ def bibliotecaria_():
     sys.path[:0] = [p for p in (casa.memoria(), casa.cerebro()) if p not in sys.path]; import bibliotecaria; return bibliotecaria
 
 
-def _ela_aprendeu(CX, frase, explicou, fala, log):
-    """ela guarda no diário o que lhe explicaram e, já sabendo, segue livre (vigia._ela_segue)"""
+def _ela_aprendeu(CX, frase, explicou, fala, log, ferramenta=None):
+    """ela guarda no diário o que lhe explicaram e, já sabendo, segue livre (vigia._ela_segue). ferramenta = ela não pediu ajuda: escolheu uma ferramenta que a cabeça roda (a tela dele, a foto…); o que veio é o RESULTADO, e não uma
+    lição — não vai ao diário como "aprendi" (31/12 16:59: a pergunta dela depois de olhar a tela virou uma página de aprendizado)"""
+    if ferramenta: import vigia; return vigia._ela_segue(CX, log, ('ele disse "%s"; eu escolhi a ferramenta "%s", e veio: %s' % (frase[:300], ferramenta, explicou[:600]), fala))
     try: import livre; livre.guarda(frase, explicou, CX, log)
     except Exception as e: log('o que ela aprendeu não foi ao diário (segue): %s' % str(e)[:160])
     import vigia; vigia._ela_segue(CX, log, ('ele disse "%s"; eu não sabia, pedi ajuda, e me explicaram: %s' % (frase[:300], explicou[:600]), fala))
@@ -1161,9 +1163,9 @@ def fecha_pendentes(CX, tok, log=print, raiz=None, ff=None):
             res['texto'], arq_ = arquivo_da_fala(res['texto'], R[0][0]['id'], CX, ff, log)
             if arq_: res['arquivo'] = arq_
         if ela and 'texto' in res:
-            import livre; s_ = c['fala']; explicou = res['texto']; dito = livre.aprendeu(s_['texto'], explicou, bibliotecaria_().fio(casa.STELLA, s_['texto']), CX, log)
+            import livre; s_ = c['fala']; explicou = res['texto']; dito = livre.aprendeu(s_['texto'], explicou, bibliotecaria_().fio(casa.STELLA, s_['texto']), CX, log, ferramenta=s_.get('ferramenta'))
             if dito: res['texto'] = dito if cartao or len(explicou) <= 700 else dito + '\n\n' + explicou   # o que ele pediu para receber inteiro vai inteiro; com o material, ele lê no cartão, e a explicação do professor é só dela (27/12)
-            threading.Thread(target=_ela_aprendeu, args=(CX, s_['texto'], explicou, res['texto'], log), daemon=True).start()
+            threading.Thread(target=_ela_aprendeu, args=(CX, s_['texto'], explicou, res['texto'], log, s_.get('ferramenta')), daemon=True).start()
         if dela and 'texto' in res:   # A TRAVA DO VERSÍCULO: o que a cabeça escreveu também passa por ela — sem a conferência, não sai
             try: res['texto'] = _biblia().trava(res['texto'], c['fala']['texto'], a=_aula(CX, c['doc'].get('dados') or {}), segue=R[0][1].get('estado') != 'pronto')   # (não respondeu: a pergunta da aula continua no ar)
             except Exception as e: log('a trava do versículo (a fala não sai sem ela): %s' % str(e)[:160]); res['texto'] = ''

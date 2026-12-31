@@ -219,7 +219,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     dela = nome if por == 'ferramenta' and ferramentas_().da_sessao(nome) else None   # a ferramenta que quem roda é a sessão (conferir o app, o esboço…)
     if por == 'sessao' or dela:
         caminho.append('trabalho para a sessão (o plano primeiro)' + (', com a ferramenta %s' % dela if dela else ''))
-        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': sessao, 'tarefa': ferramentas_().para_sessao({'onde': dela, 'busca': lido}, mensagem) if dela else (mensagem or '')[:400]}, degrau='Escada', caminho=caminho, consultas=[])
+        return dict(base, texto=SESSAO_RECEBE, chama={'sessao': sessao, 'tarefa': (mensagem or '')[:400], **({'ferramenta': dela} if dela else {})}, degrau='Escada', caminho=caminho, consultas=[])
     return None
 
 
@@ -323,8 +323,8 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)): break
-        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o comando
-            j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': ferramentas.para_sessao(j['consulta'], mensagem)}); j.pop('consulta'); break
+        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o nome (vigia.pedido_do_olho)
+            j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': mensagem, 'ferramenta': j['consulta']['onde']}); j.pop('consulta'); break
         if n_cons[0] >= ferramentas.MAX_CONSULTAS: break
         n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(dict(c, quem=maos_de) if c.get('onde') in ferramentas.FAZEM else c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
         achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
@@ -346,7 +346,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
             n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou), de='motor')
             caminho.append('a dúvida do intelecto: %s disse que não é nenhuma — %d aula(s) na hora' % (r['degrau'], n)); hesitou = None
     ch = j.get('chama') if j else None   # o Argus passa o trabalho à sessão dele (pelo PC), que o reparte entre os olhos: uma tarefa curta
-    ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
+    ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400], **({'ferramenta': ch['ferramenta']} if ferramentas.da_sessao(ch.get('ferramenta')) else {})} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
           and casa.olho(ch['sessao']) == 'ARGUS' and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
     rc = j.get('recado') if j else None   # o recado do dono à sessão de fora (dono 09/12: avisar a sessão de que acabou a luz; desde 20/12 só existe o Claudinho)
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)

@@ -280,10 +280,10 @@ def fotografa_o_boletim():
     return '%s tirei a foto do meu boletim e ela já está no chat, com a nota da última prova de %d matérias%s' % (_revela(I, 'boletim'), len(B), '. As de hoje: ' + ', '.join('%s %d' % (x['n'], x['v']) for x in H) if H else '; hoje não fiz prova')
 
 
-def aprendeu(frase, explicou, fio, CX=None, log=print, I=None):
+def aprendeu(frase, explicou, fio, CX=None, log=print, I=None, ferramenta=None):
     """QUEM PENSA ENSINA, E ELA CONTA (dono 26/12 23:29: "o motor devia ter ajudado a ensinar a ela"): ela pediu ajuda, e o que lhe explicaram chega a ela como chega o que uma ferramenta traz; ela entende e diz ao senhor
-    com as palavras dela → a fala, ou None (não conseguiu: vai a explicação). O que ficou para ela vai ao diário (guarda)"""
-    try: q = responde(frase, fio, CX=CX, I=I, log=log, ajuda=explicou); return q and q['escolha'] == 'falar' and q.get('fala') or None
+    com as palavras dela → a fala, ou None (não conseguiu: vai a explicação). O que ficou para ela vai ao diário (guarda). ferramenta = o que ela usou, quando não foi pedir ajuda (a da cabeça)"""
+    try: q = responde(frase, fio, CX=CX, I=I, log=log, ajuda=explicou, usei=ferramenta or 'pedir ajuda'); return q and q['escolha'] == 'falar' and q.get('fala') or None
     except Exception as e: log('ela não conseguiu contar o que aprendeu (vai a explicação): %s' % str(e)[:160]); return None
 
 
@@ -400,7 +400,7 @@ def _diz(CX, m, antes, P):
     return '\n'.join(T)
 
 
-def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None):
+def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None, usei='pedir ajuda'):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
     21:36). Uma coisa feita por fala: depois dela, só falar, ou olhar. O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
@@ -416,7 +416,7 @@ def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: Fa
     import bibliotecaria; D = bibliotecaria.foi_dito('', frase, robo=r) + (aprendido(frase, CX) if ela else []); V = '\n'.join(map(poe, [x for x in (bibliotecaria.apontada(frase),) if x] + D + (vivi(CX) if ela else []))); veio_ = {}; busca = lambda q: [veio_.get(x) or veio_.setdefault(x, poe(x)) for x in _busca(q, ela, r) if x not in D]; quis = None   # o que ela for buscar também ganha número · D = O QUE A FALA DELE PEDE DO HISTÓRICO CHEGA ANTES DE ELA PENSAR (28/12 19:09: chegava depois do 1º tempo, ela já tinha pensado "não tenho isso", e respondia as duas coisas)
     try: import estuda; N = {} if ajuda or not ela or estuda.folha(CX).get('estado') == 'estudando' else _novas()   # a fila já rodando: quem estuda é ela, e não há o que abrir
     except Exception as x: N = {}; log('as aulas novas (segue sem elas): %s' % str(x)[:120])
-    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (casa.personalidade(r, falar=True), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in casa.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r, aula), [('pedir ajuda', ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
+    _ABRE.clear(); ficha, T, usou, fez, veio = '\n\n'.join(x for x in (casa.personalidade(r, falar=True), 'OS MEUS COLEGAS (os outros da casa e o que cada um faz):\n' + '\n'.join('- %s: %s' % (casa.o_a(c), o) for c, o in casa.colegas(r).items()), bibliotecaria.da_pessoa(r, frase)) if x), ferramentas.de_quem(r, aula), [(usei, ajuda[:3000])] if ajuda else [], {}, {}   # ajuda = o que lhe explicaram (aprendeu): já sabe, e agora só conta
     ainda = '\n'.join('"%s" (guardei para quando o senhor falasse comigo, e ele falou agora)' % p['tinta'] for p in (esperam(paginas(CX)) if ela else ()))   # o que esperava por ele chega com a fala dele
     def tem_isso(qs):
         """SABER OU IMAGINAR (dono 29/12 05:03–05:20), entre o pensar e o escolher: o Intelecto LÊ se o que ela pensou saber está escrito no que ela tem — quem ela é, o que ELE e os outros disseram, o que lembrou, aprendeu ou viveu.
