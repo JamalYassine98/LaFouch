@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "organizar o CÓDIGO do plantão junto com o quadro (dono 12:16): o que sobra, com prova de que ninguém usa",
- "arquivos": [
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798730246.3334258,
+   "r": "plantão: conferi no PC o que ainda é usado; 3 capacidades paradas esperam o 'sai ou fica' do dono"
+  },
   {
    "t": 1798729766.1945372,
    "r": "circuito: quadro 'o plantão' conferido no código (5 de 49); as 3 quebradas anotadas, sem remendo novo"
@@ -40,10 +42,6 @@
   {
    "t": 1798725804.8011844,
    "r": "circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa"
-  },
-  {
-   "t": 1798725457.3510382,
-   "r": "circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono"
   }
  ],
  "bateria": {

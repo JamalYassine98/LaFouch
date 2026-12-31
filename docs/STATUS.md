@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | organizar o CÓDIGO do plantão junto com o quadro (dono 12:16): o que sobra, com prova de que ninguém usa | work/stella/central/plantao.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 12:17 — CLAUDINHO: plantão: conferi no PC o que ainda é usado; 3 capacidades paradas esperam o 'sai ou fica' do dono
 - 31/12 12:09 — CLAUDINHO: circuito: quadro 'o plantão' conferido no código (5 de 49); as 3 quebradas anotadas, sem remendo novo
 - 31/12 12:04 — CLAUDINHO: o 'vai' não desliga mais a leitura de a quem o dono fala (7900482a1), testado na mesa; estudo dos comandos por palavra anotado
 - 31/12 11:58 — CLAUDINHO: circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 11:25 — CLAUDINHO: a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha
 - 31/12 11:19 — CLAUDINHO: circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)
 - 31/12 11:03 — CLAUDINHO: circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa
-- 31/12 10:57 — CLAUDINHO: circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono
