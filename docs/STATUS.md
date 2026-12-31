@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a conferidora do circuito: enxergar o resto do código (nuvem da loja, ferramentas, robôs do GitHub, livros) e rodar sozinha a cada envio | work/esbocos/sessoes-potenciadas/circuito_gera.py, tools/envia.py |
 
 ## Fila
 

@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a conferidora do circuito: enxergar o resto do código (nuvem da loja, ferramentas, robôs do GitHub, livros) e rodar sozinha a cada envio",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas/circuito_gera.py",
+  "tools/envia.py"
+ ],
  "ultimas": [
   {
    "t": 1798737749.1733785,
