@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito por dentro: o caminho da mensagem (ponte_stella._conversa) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 11:19 — CLAUDINHO: circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)
 - 31/12 11:03 — CLAUDINHO: circuito por dentro: o caminho de uma fala conferido (25 peças) e a conversa de mesa revista (23 de 34 peças conferidas no código); achado: ninguém mais entra por vontade na mesa
 - 31/12 10:57 — CLAUDINHO: circuito: a entrada virou circuito com ligações; primeiro quadro conferido no código (o caminho de uma fala, vigia.atende); fichas antigas e histórico organizados no PC; a colheita não devolve mais as fichas para dono
 - 31/12 10:31 — CLAUDINHO: preparado: as fichas antigas viram informação e o histórico recomeça (conversa.guarda_a_parte, 3ee4d9bb2; roteiro no PC esperando o dono rodar)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 09:35 — CLAUDINHO: circuito: a memória refeita pelas sete casas (quadro memoria), o método das fichas de situação separado em 'atendimento', LEMBRAR só com o caminho; artefato publicado; código não mexido
 - 31/12 09:25 — CLAUDINHO: estudo do perigo e das receitas feito; a causa da Elia NÃO está achada (a que eu dei estava errada)
 - 31/12 09:19 — CLAUDINHO: tentei tirar o caminho antigo (8c41192e5) e DESFIZ (e6a586044): com o filtro a Elia deixou de ser lida e a fala subiu ao Claude do PC; as fichas guardadas continuam guardadas
-- 31/12 08:54 — CLAUDINHO: as 9.750 fichas de situação para dono foram guardadas pelo dono no PC (14.634 → 4.884; lições 106.450 → 38.744; cópias ao lado); na mesa Stella, Argus e Elia responderam pela vontade; circuito e LEIA atualizados (4b94a7412). Falta tirar do código o caminho antigo
