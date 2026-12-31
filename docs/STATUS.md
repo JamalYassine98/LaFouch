@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o passo no balão para toda ferramenta; a fala de aviso só na pesquisa; sai a aula 8 do tempo-livre (dono 31/12 05:16 Pode) | work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py, work/stella/cerebro/fonte/ferramentas.py |
 
 ## Fila
 
