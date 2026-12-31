@@ -628,7 +628,11 @@ def foi_dito(lembrar, frase='', n=3, robo=casa.STELLA):
     def quando(em):
         try: return time.strftime('%d/%m às %H:%M', time.localtime(calendar.timegm(time.strptime(str(em)[:19], '%Y-%m-%dT%H:%M:%S'))))
         except ValueError: return str(em)[:16]
-    return ['no histórico da conversa, em %s, %s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if L[i][0][0] == robo else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x)) for _, _, i in N]
+    # DE QUEM É CADA FRASE (dono 31/12 06:18–06:22: "Ele já me contou? Ele quem?" — o gosto que ELA tinha dito em 29/12, "o suco de laranja traz alegria e leveza", voltou nesta linha e ela o deu como coisa que ELE contou; e era desta
+    # mesma linha que saía a fala recontada e a frase copiada): o momento vem como foi dito, e a linha DIZ de quem é cada parte. O começo de cada parte não muda (o livro de pensar e livre.tem_isso leem "e eu respondi:")
+    def dela(i): return L[i][0][0] == robo
+    return ['no histórico da conversa, em %s, %s%s' % (quando(L[i][0][1]), ' e '.join(x for x in ('o senhor disse: "%s"' % L[i][1][0][:600] if L[i][1][0] else '', '%s: "%s"' % ('eu respondi' if dela(i) else '%s respondeu' % L[i][0][0].capitalize(), L[i][1][1][:250]) if L[i][1][1] else '') if x),
+            ' (a primeira fala é DELE; a segunda é %s)' % ('MINHA: fui eu que disse, com palavras minhas, e ele já leu' if dela(i) else 'de %s, e não minha nem dele' % L[i][0][0].capitalize()) if L[i][1][0] and L[i][1][1] else '') for _, _, i in N]
 
 
 def _plano_do_assunto(assunto):
