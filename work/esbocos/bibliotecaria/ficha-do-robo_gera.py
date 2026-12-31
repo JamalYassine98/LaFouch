@@ -4,10 +4,10 @@
 # "a bibliotecária traz a ficha completinha. Ela é instantânea. Quem determina qual ferramenta usar é o intelecto maior" — ele só pega o que
 # precisa, não lê tudo. (A caixa de ferramentas e o martelo foram só a analogia dele para passar a ideia: não entram no desenho.)
 # É o PLANO. O que já foi montado dele (a parte A, no ramo ficha-do-robo) está em work/stella/memoria/LEIA.md §9.17.
-#   python3 ficha-do-robo_gera.py [--png]        (o lápis é o da memória: work/stella/memoria/desenho.py)
+#   python3 ficha-do-robo_gera.py [--png]        (o lápis é o da memória: work/esbocos/desenho.py)
 import os, sys, pathlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella/memoria')); from desenho import *
+sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/esbocos')); from desenho import *
 W = 1500
 EX, EW, MX, MW, DX, DW = 40, 380, 460, 580, 1080, 380      # esquerda (a ficha) · meio (o caminho da frase) · direita (a memória)
 def t(x, y, s, c='t'): S.append(f'<text x="{x}" y="{y}" class="{c}">{esc(s)}</text>')

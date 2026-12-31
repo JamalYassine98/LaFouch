@@ -119,7 +119,6 @@ Porteiro do site e do app: um motor só, dois setores. Plano: PLANO-ARGUS.md · 
 - Prova: provas/parte8_relatorio.py — 9/9.
 - Conferência nova do site "camadas" (setor_site/etapas.py): Início, Catálogo, Peça, Carrinho com uma peça e Menu, como a cliente chega — nenhum texto aparece através de outro. Site de hoje: ACHADO na Peça, no Carrinho e no Menu; 19/11: ok. Prova 7c agora 13/13.
 - PONTE app × site (setor_site/ponte.py, conferência "ponte com o app"): o app monta o que mandaria ao site para cada peça (vitProduto + vitDocBody, o mesmo código do envio; a loja de teste não tem peça marcada para o site, então vale como se todas estivessem, menos o lote aberto); o site abre com esses documentos (lfsite.abre(produtos=…)) e o cabeçalho de cada peça tem de mostrar o código, o nome, o preço (o número do app no formato do site) e o aviso de estoque. Foto fica fora: a loja de teste do app não tem fotos. Prova: provas/parte8b_ponte.py — 3/3 (15 peças iguais; outro preço e "Esgotado" com estoque, de propósito, vistos).
-- Mapa das telas do app para o próximo lote de retratos: retratos/lotes/mapa_app.py → mapa_app_1.jpg, mapa_app_2.jpg (24 lugares, cada um com a foto de hoje e o estado do retrato). O dono diz, por tela, "retrato = hoje" ou qual aprovado falta nela.
 
 ## 26/11 · o Argus antigo saiu (dono 06:23: "elimine o argus antigo, atualize as regras")
 - work/fiscal → work/obsoletos/argus-antigo-26-11 (regra 7: o superado vai para obsoletos). Nada do Argus novo usa ele.

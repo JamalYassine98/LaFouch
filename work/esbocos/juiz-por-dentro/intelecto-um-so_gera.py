@@ -2,10 +2,10 @@
 # 'intelecto maior' se tornam apenas 'intelecto', um só"). A analogia dele: "a 'consciência' de uma pessoa, a capacidade de duvidar do
 # próprio fundamento, verificar os fatos primeiro antes do próprio 'achismo'" · "se eles virarem um só: o juiz aprende junto com o intelecto".
 # Só desenho: nada foi mexido. Os fatos do dia: work/stella/memoria/LEIA.md §9.19.
-#   python3 intelecto-um-so_gera.py [--png]        (o lápis é o da memória: work/stella/memoria/desenho.py)
+#   python3 intelecto-um-so_gera.py [--png]        (o lápis é o da memória: work/esbocos/desenho.py)
 import os, sys, pathlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella/memoria')); from desenho import *
+sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/esbocos')); from desenho import *
 W = 1500
 AX, BX, LW = 40, 780, 680
 def t(x, y, s, c='t'): S.append(f'<text x="{x}" y="{y}" class="{c}">{esc(s)}</text>')

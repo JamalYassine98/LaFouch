@@ -1,9 +1,9 @@
 # O FLUXOGRAMA PEQUENO DAS FICHAS MISTURADAS (dono 19/12: "vamos fazer um pequeno fluxograma que permite ver onde está o problema e a
 # possível solução") — o caso do Argus dizendo "Sou o marketing". Só desenho: nada foi mexido. Os fatos: ESBOCO.md, "AS FICHAS MISTURADAS".
-#   python3 fichas-misturadas_gera.py [--png]        (o lápis é o da memória: work/stella/memoria/desenho.py)
+#   python3 fichas-misturadas_gera.py [--png]        (o lápis é o da memória: work/esbocos/desenho.py)
 import os, sys, pathlib
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella/memoria')); from desenho import *
+sys.path.insert(0, str(next(p for p in pathlib.Path(AQUI).parents if (p / 'work/stella/casa.py').is_file()) / 'work/esbocos')); from desenho import *
 W = 1500
 AX, BX, LW = 40, 780, 680
 def t(x, y, s, c='t'): S.append(f'<text x="{x}" y="{y}" class="{c}">{esc(s)}</text>')

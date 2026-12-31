@@ -23,7 +23,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   5 · ARRUMA, FORA DA CONVERSA — arruma(): dá estante à ficha que nasce do uso (pelas vizinhas dela no índice; depois de refazer o índice,
 #       cerebro/ciclo._catalogo) · estantes(): mostra as estantes grandes demais, as de uma ficha só e o que ficou sem lugar (só mostra: mexer
 #       em estante é com o dono vendo antes).
-# O QUE AINDA FALTA DELA (o esboço: work/esbocos/bibliotecaria/ESBOCO.md · o desenho: memoria/fluxograma.png): trazer por DETALHE do pedido
+# O QUE AINDA FALTA DELA (o esboço: work/esbocos/bibliotecaria/ESBOCO.md · o desenho: o circuito da Stella, A MEMÓRIA): trazer por DETALHE do pedido
 # (vem junto com a melhoria do Intelecto maior e do juiz — dono 19/12).
 # SOBRA CONHECIDA (não mexida em 19/12): a RÉGUA DA DÚVIDA (regua.json), do tempo em que este leitor escolhia a ficha sozinho — ninguém a usa
 # na conversa, mas ligado() ainda a exige e a escola ainda a mede (treina.duvida); sai num passo próprio, com a escola.
