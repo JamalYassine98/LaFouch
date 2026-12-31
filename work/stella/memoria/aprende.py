@@ -567,11 +567,12 @@ def mesa(pergunta, robo, quem, M=None, da_conversa=True):
     """A MESA DO INTELECTO, um lugar só (a conversa — _do_intelecto — e a escola, que monta a prova como a conversa: escola/supergerar.
     gerar_situacao): as fichas que a BIBLIOTECÁRIA traz, as mais próximas da frase pelo sentido (bibliotecaria.proximas), só as que vão à mesa
     do maior (_le_o_maior), de quem vai responder (_de_quem) e para quem fala (_para), a mais perto primeiro — até o dobro do que ele lê
-    (quem chama corta). [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
+    (quem chama corta). Na conversa com o DONO, só as que protegem ou são receita dele (_a_mesa_do_dono); a escola (da_conversa = False) e o cliente recebem todas as suas. [] = sem a bibliotecária nesta máquina ou nenhuma por perto. UMA SITUAÇÃO, UMA FICHA: a que um robô diz do jeito dele (a_dele)
     não vai — vai a de todos, com o mesmo nome. da_conversa = False: a escola (bibliotecaria.proximas)."""
     import intelecto, bibliotecaria; M = M or _mapa_fichas()
     return [f for f in (M['chave'].get(_chave(a)) for a in bibliotecaria.proximas(pergunta, robo, quem, 2 * intelecto.maior.DO_CATALOGO, da_conversa) or ())
-            if f and f.get('de') != bibliotecaria.VIVEU and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)]   # a ficha do que ela viveu não é candidata: vai pelo catálogo (bibliotecaria.ouve_dela)
+            if f and f.get('de') != bibliotecaria.VIVEU and _le_o_maior(f) and _de_quem(f, robo) and _para(f, quem) and (f.get('oficio') == TODOS or _gemea(f, TODOS, M) is None)
+            and (quem != 'dono' or not da_conversa or _a_mesa_do_dono(f))]   # a ficha do que ela viveu não é candidata: vai pelo catálogo (bibliotecaria.ouve_dela)
 
 
 def _gemea(f, oficio, M=None):
@@ -645,8 +646,8 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
     _HESITOU.pop(robo, None)
     if quem != 'dono': return None
     try:
-        ela_ = casa.STELLA in (de or (robo,))   # A STELLA OUVE SEM CANDIDATA (28/12): sozinha na conversa, nenhuma ficha de situação vai à mesa; o que ela viveu vai pelas fichas que a bibliotecária acha para a fala (bibliotecaria.candidatas)
-        C = [] if set(de or (robo,)) == {casa.STELLA} else mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
+        ela_ = casa.STELLA in (de or (robo,))   # o que ela viveu vai pelas fichas que a bibliotecária acha para a fala (bibliotecaria.candidatas)
+        C = mesa(pergunta, de or robo, quem, M)[:intelecto.maior.DO_CATALOGO]   # UM JEITO SÓ PARA TODOS (31/12): até aqui a Stella sozinha ouvia sem ficha nenhuma (nem a de perigo) e, com outro robô na mesa, com 14 de situação; fio = bibliotecaria.fio(robo, aula=aula, citou=pergunta); u = (casos(robo) or [{}])[-1]
         import livre   # UM CÉREBRO SÓ (dono 27/12 03:52): a Stella entende com o que viveu e com o que lhe importa
         P_ = {}   # DE QUEM É O FATO desta fala (a ficha da pessoa, 30/12): uma leitura curta, ao mesmo tempo que a leitura da fala (o servidor lê as duas juntas); a Elia fica de fora, com a leitura dela
         def _pessoa():
@@ -751,6 +752,14 @@ _ULTIMA = {}   # (robô, assunto) → a lição que respondeu da última vez (a 
 
 
 TRABALHO = 'trabalho'   # a categoria da colheita que é PEDIDO DE TRABALHO (olhar uma tela, abrir o Teste, o preço): pede FAZER, não falar
+def _a_mesa_do_dono(f):
+    """NA CONVERSA COM O DONO, A FICHA DE SITUAÇÃO SÓ VAI À MESA SE PROTEGE OU SE É RECEITA DELE (dono 31/12 08:08–09:13: "O Argus, a Elia e a Stella têm um mesmo intelecto. O sistema de como
+    vai utilizar as fichas é um só quando falam comigo. A ficha para clientes é o que a Laulinet e a Lulinet vão usar"): a estante de PERIGO (a fala de perigo não vai à vontade: vigia._pela_vontade)
+    e a que leva a marca dele no que a resolve (a receita que virou ferramenta: ferramentas.ganha_de). As outras são jeitos de dizer e frases prontas — do atendimento. Com elas na mesa, 1.509 leituras
+    de falas dele saíram "O cliente…" (medido em 31/12)."""
+    import bibliotecaria; r = f.get('resolve'); return f.get('grupo') == bibliotecaria.PERIGO or isinstance(r, dict) and r.get('de') == 'dono'
+
+
 def _le_o_maior(f): return f.get('categoria') != TRABALHO   # as fichas que vão à mesa do Intelecto maior (as ordens de trabalho ficam fora até a aula das ordens): num lugar só
 
 
