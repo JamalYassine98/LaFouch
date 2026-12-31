@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | revisar o circuito por inteiro contra o código de hoje (atualizar, não acrescentar), depois o código | — |
 
 ## Fila
 
