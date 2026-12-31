@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "reler por dentro as 28 páginas só com endereço; depois tirar o repetido",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798740724.088644,
+   "r": "circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno"
+  },
   {
    "t": 1798740507.1499116,
    "r": "circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno"
@@ -40,10 +42,6 @@
   {
    "t": 1798737749.1733785,
    "r": "circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho"
-  },
-  {
-   "t": 1798737239.0221205,
-   "r": "circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página"
   }
  ],
  "bateria": {

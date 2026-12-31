@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | reler por dentro as 28 páginas só com endereço; depois tirar o repetido | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 15:12 — CLAUDINHO: circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno
 - 31/12 15:08 — CLAUDINHO: circuito: todas as páginas com endereço e sem caixa solta; relidas por dentro ~34, só endereço ~33; pendências no caderno
 - 31/12 15:03 — CLAUDINHO: circuito: 25 de 69 conferidas; medido o que falta (384 peças sem endereço em 44 páginas); anotado no caderno
 - 31/12 15:00 — CLAUDINHO: circuito inteiro no mesmo padrão (3 colunas, 3 linhas); lista das pendências por tipo no caderno
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 14:38 — CLAUDINHO: mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)
 - 31/12 14:29 — CLAUDINHO: a conferidora do circuito: enxerga a nuvem da loja, as ferramentas, o app e os livros; e roda sozinha a cada envio (tools/envia.py, 1e0f92ff2), dizendo que quadros ficaram a rever
 - 31/12 14:22 — CLAUDINHO: circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho
-- 31/12 14:13 — CLAUDINHO: circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página
