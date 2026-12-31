@@ -1,0 +1,23 @@
+{
+ "id": "argus-1231-054554-673",
+ "papel": "ARGUS",
+ "quem": "ARGUS",
+ "commit": "265dc02ddc44b44e78b74833fb828e99acd47530",
+ "ramo": "pc/argus/argus-1231-054554-673",
+ "pedido_em": "2026-12-31 05:45:54",
+ "comeco": "2026-12-31 05:46:04",
+ "onde": "pc",
+ "argus": [
+  "argus-1231-054554-673"
+ ],
+ "lugar": "argus",
+ "continua": null,
+ "sessao": "a bateria mandou renascer: os ~14 passos que faltam custam aqui 106k a mais; nascer custa 91k",
+ "modelo": "haiku",
+ "peso": "muito",
+ "motores": {
+  "argus-1231-054554-673": "haiku"
+ },
+ "estado": "rodando",
+ "conta": "plano"
+}
