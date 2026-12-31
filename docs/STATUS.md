@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudo: a proteção de perigo no livro mestre e as receitas na lista de ferramentas (antes de tirar o caminho antigo) | — |
 
 ## Fila
 
