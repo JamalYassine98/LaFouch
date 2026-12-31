@@ -5,7 +5,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # escreve, aperta Enter, LÊ o que apareceu e abre a primeira página. Sem disfarce: o navegador se apresenta como é. O site pediu a prova de que não é um robô → ela NÃO toca nem contorna: passa ao
 # próximo site e conta; se todos pedirem, diz que precisa do toque do dono.
 #   responde(o que procurar) → o texto do que LEU (os resultados com o endereço, e o começo da primeira página), ou a verdade de por que não leu. Nunca completa de cabeça.
-import re, urllib.parse
+import os, re, time, urllib.parse
 SITES = (('DuckDuckGo', 'https://duckduckgo.com/'), ('Bing', 'https://www.bing.com/'), ('Google', 'https://www.google.com/'))   # na ordem em que ela tenta
 CAIXA = 'textarea[name=q], input[name=q]'   # a caixa de busca dos três
 PROVA = re.compile(r'captcha|not a robot|n[aã]o sou um rob[oô]|unusual traffic|tr[aá]fego incomum|verify (that )?you( are|.re) (a )?human|confirme que (voc[eê] )?[eé] humano|/sorry/|challenge|bots tamb[eé]m usam|feita por um ser humano|made by a human', re.I)   # a página que pede a prova de que não é um robô
