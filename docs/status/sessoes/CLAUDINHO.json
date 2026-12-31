@@ -1,11 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "pendências pequenas da conversa (vigia.tambem, agenda do plantão, gatilho do publicar-app) + a conferidora com marca fina",
- "arquivos": [
-  "work/stella/central/vigia.py",
-  "work/stella/central/plantao.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798739287.489577,
+   "r": "pequenas da conversa enviadas e testadas na mesa (b6f33c586); a conferidora com marca fina; dúvida do publicar-app resolvida"
+  },
   {
    "t": 1798738714.54183,
    "r": "mega conferida, 1ª leva: a categoria da conversa fechada (13 quadros conferidos; 15 de 69 páginas); mesa em dia; status.py e envia.py com duas descrições corrigidas (7209f2723)"
@@ -41,10 +42,6 @@
   {
    "t": 1798736311.3289654,
    "r": "circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)"
-  },
-  {
-   "t": 1798736121.386119,
-   "r": "circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)"
   }
  ],
  "bateria": {
