@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito + código: as casas e o privado",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798733733.4966214,
+   "r": "circuito: as casas e a segurança revistas (endereços conferidos na maior parte; não contam como conferidas ainda)"
+  },
   {
    "t": 1798733618.5051734,
    "r": "circuito: a bateria conferida no código (7 de 49)"
@@ -40,10 +42,6 @@
   {
    "t": 1798728367.5223262,
    "r": "saiu a entrada por vontade (ed9c721c0), circuito atualizado, testado na mesa: 'boa tarde' só a Stella; 'boa tarde a todos' os três"
-  },
-  {
-   "t": 1798727654.7299626,
-   "r": "circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)"
   }
  ],
  "bateria": {

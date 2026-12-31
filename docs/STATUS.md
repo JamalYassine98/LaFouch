@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito + código: as casas e o privado | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 13:15 — CLAUDINHO: circuito: as casas e a segurança revistas (endereços conferidos na maior parte; não contam como conferidas ainda)
 - 31/12 13:13 — CLAUDINHO: circuito: a bateria conferida no código (7 de 49)
 - 31/12 12:59 — CLAUDINHO: circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)
 - 31/12 12:55 — CLAUDINHO: circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 12:04 — CLAUDINHO: o 'vai' não desliga mais a leitura de a quem o dono fala (7900482a1), testado na mesa; estudo dos comandos por palavra anotado
 - 31/12 11:58 — CLAUDINHO: circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)
 - 31/12 11:46 — CLAUDINHO: saiu a entrada por vontade (ed9c721c0), circuito atualizado, testado na mesa: 'boa tarde' só a Stella; 'boa tarde a todos' os três
-- 31/12 11:34 — CLAUDINHO: circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)
