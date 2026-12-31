@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: texto que sai da caixa e caixas soltas, em todos os quadros",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadro.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798735586.9060814,
+   "r": "circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)"
+  },
   {
    "t": 1798734848.7406237,
    "r": "circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido"
@@ -40,10 +42,6 @@
   {
    "t": 1798729481.7641056,
    "r": "o 'vai' não desliga mais a leitura de a quem o dono fala (7900482a1), testado na mesa; estudo dos comandos por palavra anotado"
-  },
-  {
-   "t": 1798729087.5559464,
-   "r": "circuito: quadro 'a saída' refeito e conferido no código (4 de 49 conferidos)"
   }
  ],
  "bateria": {
