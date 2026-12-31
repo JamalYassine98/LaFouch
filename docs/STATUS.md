@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | raiz: ficha nova do mesmo assunto, informação falsa e a arrumação (estudo, sem mudar código) | work/stella/cerebro/bibliotecaria.py |
+| CLAUDINHO | organizar a memória · 1º: ele escolhe a ficha vendo o que está dentro | work/stella/memoria/bibliotecaria.py |
 
 ## Fila
 
