@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | conferência rápida no PC (só leitura): por que o plano dela é bom e a fala perde força | — |
 
 ## Fila
 
