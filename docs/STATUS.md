@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito + código: a nuvem (quando o PC está desligado) | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 12:55 — CLAUDINHO: circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código
 - 31/12 12:42 — CLAUDINHO: plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados
 - 31/12 12:17 — CLAUDINHO: plantão: conferi no PC o que ainda é usado; 3 capacidades paradas esperam o 'sai ou fica' do dono
 - 31/12 12:09 — CLAUDINHO: circuito: quadro 'o plantão' conferido no código (5 de 49); as 3 quebradas anotadas, sem remendo novo
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 11:34 — CLAUDINHO: circuito: quadro 'a cabeça' refeito e conferido no código (3 de 49 conferidos)
 - 31/12 11:31 — CLAUDINHO: câmera da pesquisa: pedido pendente velho não é mais respondido (1831d9589); a ligação de agora ainda cai — falta a rede
 - 31/12 11:25 — CLAUDINHO: a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha
-- 31/12 11:19 — CLAUDINHO: circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)

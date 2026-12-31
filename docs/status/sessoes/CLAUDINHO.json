@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito + código: a nuvem (quando o PC está desligado)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798732500.2772112,
+   "r": "circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código"
+  },
   {
    "t": 1798731737.0207272,
    "r": "plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados"
@@ -40,10 +42,6 @@
   {
    "t": 1798727145.2648418,
    "r": "a câmera da pesquisa agora conta por que não ligou (16fcb0c54); testado na mesa: a apresentação funciona, a ligação direta do vídeo não fecha"
-  },
-  {
-   "t": 1798726753.5475857,
-   "r": "circuito: quadro 'o caminho da mensagem' refeito e conferido no código (2 de 49 conferidos)"
   }
  ],
  "bateria": {
