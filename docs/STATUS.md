@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a lembrança da conversa em duas vozes nomeadas (o que o senhor disse · o que EU respondi); depois o relógio (dono 31/12 06:22) | work/stella/memoria/bibliotecaria.py, work/stella/cerebro/livre.py, work/stella/cerebro/intelecto/maior.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 06:27 — CLAUDINHO: a lembrança diz de quem é cada frase (d15b2f3c9): testado na mesa — NÃO resolveu (ela ainda disse 'o senhor me contou'; a afirmação errada de 06:16 já estava na conversa); o relógio aprovado ainda NÃO foi feito
 - 31/12 06:12 — CLAUDINHO: na escrita da fala vale só o plano (006ef40a3): testado na mesa com 4 falas vagas — não piorou, mas esta sequência não mostrou a melhora; o papagaio desta vez nasceu no PLANO (a mesma pergunta em 3 planos)
 - 31/12 05:59 — CLAUDINHO: conferência da escrita: o pedido ao Argus não andou em 13 min (parado por mim); o script está no PC em Claude outputs/junto/confere_escrita.py, esperando rodar
 - 31/12 05:34 — CLAUDINHO: teste na mesa de 4 perguntas ambíguas: ela ainda repete (a 1ª frase inteira copiada; 'indecisão' 3x; a mesma pergunta do fim 2x); nada mudado
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 30/12 16:32 — CLAUDINHO: estudo (só leitura) da separação do cliente na memória: a regra existe (casa.VE, aprende._para, bibliotecaria 76 e 155); falta contar no PC as lições com 'cliente' por carimbo 'para'
 - 30/12 16:24 — CLAUDINHO: esboço novo do Argus lido (cada robô no balão dele; quem pode falar) e telas mandadas ao dono; nada implementado
 - 30/12 16:12 — CLAUDINHO: livro de cliente separado (7467eb988): leitura de quem fala (situacao aula 7) + leitura-de-cliente.md para Lulinet/Laulinet; teste: 'O cliente' caiu de 11/24 para 2/6 (so nas contas); falta ver as situacoes da memoria
-- 30/12 15:00 — CLAUDINHO: escola: licoes 1,3,4,5,6 no ar e testadas na mesa (o que e dele; quem e quem/tratamento; surpresa; fecho; a hora de falar); licao 2 reprovada; Argus corrigindo o esboco dos robos
