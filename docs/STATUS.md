@@ -342,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 13:55 — CLAUDINHO: circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)
 - 31/12 13:51 — CLAUDINHO: circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho
 - 31/12 13:46 — CLAUDINHO: circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)
 - 31/12 13:34 — CLAUDINHO: circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido
@@ -351,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 12:55 — CLAUDINHO: circuito + código: a nuvem conferida (6 de 49); só uma descrição errada corrigida no código
 - 31/12 12:42 — CLAUDINHO: plantão organizado: saiu o pedido de rodar as provas pela caixa (dc2121f88), testado; circuito: o estúdio foi para o cérebro; criar voz e gesto marcados como parados
 - 31/12 12:17 — CLAUDINHO: plantão: conferi no PC o que ainda é usado; 3 capacidades paradas esperam o 'sai ou fica' do dono
-- 31/12 12:09 — CLAUDINHO: circuito: quadro 'o plantão' conferido no código (5 de 49); as 3 quebradas anotadas, sem remendo novo
