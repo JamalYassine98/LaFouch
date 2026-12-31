@@ -403,7 +403,7 @@ def _diz(CX, m, antes, P):
 def responde(frase, fio, receita='', CX=None, log=print, I=None, para=lambda: False, cumpre=None, ajuda='', robo=casa.STELLA, aula=None):
     """O SENHOR FALOU COM ELA: ela já ouviu (a leitura da frase: memoria/aprende.pela_mesa) e agora QUER, com quem ela é, o que ficou nela, o que aprendeu e o que lembra, e ESCOLHE: falar, uma das ferramentas dela, ou
     pedir ajuda. O que a ferramenta trouxe volta a ela, e ela quer de novo, já sabendo: a que CONSULTA, e a que FAZ (cumpre(o nome) a roda: vigia.atende) — quem conta ao senhor é ela, e não o aviso do programa (dono 26/12
-    21:36). Uma coisa feita por fala: depois dela, só falar, olhar, ou desenhar ("pausa os estudos, eu quero ver o seu desenho"). O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
+    21:36). Uma coisa feita por fala: depois dela, só falar, ou olhar. O aviso fica de reserva: se ela não conseguir contar, o que foi feito não se perde, nem se faz outra vez. O trabalho da sessão e a ajuda, quem
     atende cumpre ('seguiu') → {'escolha', 'fala', 'importa', 'quero', 'porque', 'usou': [(a ferramenta, o que trouxe)], 'seguiu'},
     ou None (para(): uma fala seguida levou esta). receita = a ferramenta que a aula desta situação ensinou.
     robo = QUEM RESPONDE (dono 29/12 22:49: "se livrar do intelecto velho do Argus, e assim todos os robôs terem o mesmo intelecto"): o MESMO pensar, querer e escolher, com a ficha e as ferramentas dele. O que é só DELA

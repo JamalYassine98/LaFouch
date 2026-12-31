@@ -235,6 +235,10 @@ def no_comodo(S, o):
             t = str((p or {}).get('texto') or '').strip()
             if t and t not in nomes: nomes.append(t[:60])
         return {'tela': r.get('tela', ''), 'textos': ([c['titulo']] if c.get('titulo') else []) + nomes[:30]}
+    def toca_(nome):
+        """A CERCA VALE NO CELULAR TAMBÉM (31/12; até aqui a lista do que as mãos nunca tocam — apagar, vender, publicar, o botão da mesa — só valia no navegador do PC: maos.Maos.toca): a MESMA trava, num lugar só (maos.trava), antes de a ordem ir à sala"""
+        m = maos.trava({'nome': nome})
+        return {'ok': False, 'erro': 'as minhas mãos não tocam nisto: ' + m} if m else ordem({'faz': 'toca', 'nome': nome})
     faz_ = (o or {}).get('faz')
     if faz_ == 'olha': return olha_()
     # A TELA DO DONO (14/12, aprovado: "um olho por vez"): o Argus vai como as sessões vão — PEDE a vez ('puxa'; o dono vê "Posso ir até a
@@ -269,14 +273,14 @@ def no_comodo(S, o):
         if not p: return 'não conheço o caminho para "%s" (sei: %s)' % (o.get('tela'), ', '.join(caminhos.telas()))
         feitos = []
         for tipo, alvo in p['passos']:
-            x = {'faz': 'aba', 'aba': caminhos.ABAS.index(alvo)} if tipo == 'aba' else {'faz': 'toca', 'nome': alvo}
-            r = ordem(x)
+            r = ordem({'faz': 'aba', 'aba': caminhos.ABAS.index(alvo)}) if tipo == 'aba' else toca_(alvo)
             if not r.get('ok'): return 'parei antes de "%s": %s (fiz: %s)' % (alvo, r.get('erro'), ' → '.join(feitos) or 'nada')
             feitos.append(alvo.split(' ')[0] if tipo == 'toca' else alvo)
         return 'cheguei em %s: %s' % (p['tela'], ' → '.join(feitos))
     alvo = str((o or {}).get('texto') or '').strip()
     if faz_ != 'toca' or not alvo: return 'não entendi o gesto pedido'
-    r = ordem({'faz': 'toca', 'nome': alvo})
+    r = toca_(alvo)
+    if str(r.get('erro') or '').startswith('as minhas mãos não tocam'): return 'não toquei em "%s": %s' % (alvo, r['erro'])
     if not r.get('ok') and _e_tela(alvo): return no_comodo(S, {'faz': 'vai', 'tela': alvo})   # o nome é de uma tela: anda até ela (_e_tela)
     return ('toquei em "%s": fiquei em %s' % (alvo, r.get('tela', ''))) if r.get('ok') else 'não achei "%s" (%s)' % (alvo, r.get('erro'))
 

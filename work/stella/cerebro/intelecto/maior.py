@@ -342,7 +342,7 @@ def _ao_escrever(degrau, cala='(?!)', antes=''):
 LEMBRADO = ('a conversa', 'quem eu sou', 'com quem eu falo', 'não é lembrança', 'não lembro')   # o que mais pode estar atrás do que ela diz, além de uma lembrança com número (a aula tempo-livre, cap. 1)
 
 
-SOLTA = .7   # querer, falar, escrever e desenhar variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
+SOLTA = .7   # querer, falar e escrever variam, como em qualquer pessoa (dono 27/12 04:06). Entender o que ele disse, escolher a ficha e a prova da escola seguem em 0: a mesma frase, a mesma leitura. Até ali era 0 em tudo: na mesma situação, a mesma frase e o mesmo traço
 
 
 def olha(foto, pergunta, porta=PORTA, teto=140):
@@ -412,7 +412,10 @@ def quer(ficha, aconteceu, ja_fiz, pode, aulas=(), ainda='', conversa='', entend
     if conversa: P['lembro'] = {'type': 'array', 'minItems': 1, 'maxItems': 4, 'items': {'type': 'string', 'enum': [*map(str, range(1, (conta() if conta else 0) + 1)), *LEMBRADO]}}
     P['escolha'] = {'type': 'string', 'enum': list(pode)}   # só o que pode: a cerca é a lista
     if aulas: P['aula'] = {'type': 'string', 'enum': ['nenhuma', *aulas]}
-    corpo += '\n\n=== AGORA, ESCOLHER ===\n\nO QUE EU PENSEI: %s\nO QUE EU QUIS: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (quis.get('penso') or 'nada', quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
+    # NA VOLTA DE UMA FERRAMENTA, O QUE ELA QUIS JÁ FOI FEITO, E A PÁGINA DIZ ISSO (31/12 12:03, a frase repetida: a página trazia "O QUE EU QUIS: pesquisar…" como se fosse de agora, com o que a ferramenta trouxe só no fim; ela desenvolveu de novo
+    # o plano já cumprido — "Vou pesquisar…" — e ele foi parar na fala. O livro já ensina que, depois de olhar, o querer muda: faltava a página dizer que o querer de antes é de ANTES)
+    antes_, quis_ = ('O QUE EU PENSEI ANTES DE FAZER', 'O QUE EU QUIS ANTES, E JÁ FIZ (o que veio está no fim da página)') if feito else ('O QUE EU PENSEI', 'O QUE EU QUIS')
+    corpo += '\n\n=== AGORA, ESCOLHER ===\n\n%s: %s\n%s: %s\nPOR QUÊ: %s\n\nFUI ME LEMBRAR DE: %s\n%s%s\n\nO QUE POSSO FAZER:\n%s' % (antes_, quis.get('penso') or 'nada', quis_, quis.get('quero'), quis.get('porque'), quis.get('lembrar') or 'nada', '\n'.join('- ' + x for x in quis['lembrou']) or '- não me lembrei de nada disso',
         '\n\nO QUE EU SEI FAZER E ME AJUDA AGORA:\n' + aprendi if aprendi else '', '\n'.join('%s — %s' % x for x in pode.items())) + ('\n\nISTO EU PENSEI, E NÃO ESTÁ ESCRITO NO QUE EU TENHO: "%s". Então eu não sei: vou buscar (QUANDO EU NÃO SEI).' % quis['falta'] if buscar else '') + feito
     r = pensa(livro, corpo, pede(P), 420 if conversa else 300, solta=SOLTA)[0]
     # UMA PERGUNTA, UMA RESPOSTA (dono 28/12 05:01: "esse o que você quer fazer está mal estruturado" · o desenho aprovado em 29/12 02:26): ESCOLHER é um pedido, e o que se escreve depois depende da escolha — a FALA inteira só quando
