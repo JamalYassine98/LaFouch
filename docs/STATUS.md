@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | terminar o circuito de verdade: conferir no código as páginas que faltam (memória primeiro), tirar o repetido, arrumar as setas | work/esbocos/sessoes-potenciadas |
 
 ## Fila
 

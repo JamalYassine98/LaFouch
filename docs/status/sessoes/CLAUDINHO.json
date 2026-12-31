@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "terminar o circuito de verdade: conferir no código as páginas que faltam (memória primeiro), tirar o repetido, arrumar as setas",
+ "arquivos": [
+  "work/esbocos/sessoes-potenciadas"
+ ],
  "ultimas": [
   {
    "t": 1798740025.1942687,
