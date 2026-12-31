@@ -1,7 +1,11 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a ferramenta que ela escolhe chega à cabeça com o nome, e não vira aula",
+ "arquivos": [
+  "work/stella/central/vigia.py",
+  "work/stella/central/ponte_stella.py",
+  "work/stella/robos/argus/motor/pede_stella.py"
+ ],
  "ultimas": [
   {
    "t": 1798749999.2459862,

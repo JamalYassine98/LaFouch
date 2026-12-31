@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a ferramenta que ela escolhe chega à cabeça com o nome, e não vira aula | work/stella/central/vigia.py, work/stella/central/ponte_stella.py, work/stella/robos/argus/motor/pede_stella.py |
 
 ## Fila
 
