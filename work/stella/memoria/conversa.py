@@ -15,22 +15,17 @@ def _arq(robo):
     p = PASTA or casa.pc_central('memoria'); os.makedirs(p, exist_ok=True); return os.path.join(p, robo + '.jsonl')
 
 
-def _velhas(robo):
-    """a 1ª vez: a memória nasce das conversas que a ponte guardava por lugar (conversa/<robô>/sala.jsonl, mesa.jsonl, diario.jsonl)"""
-    base = os.path.join(os.path.dirname(PASTA or casa.pc_central('memoria')), 'conversa', robo); L = []
-    for nome, lg in (('sala.jsonl', 'sala'), ('mesa.jsonl', 'mesa'), ('diario.jsonl', None)):
-        try: L += [dict(x, lugar=x.get('lugar') or lg) for x in (json.loads(l) for l in open(os.path.join(base, nome), encoding='utf-8') if l.strip())]
-        except FileNotFoundError: pass
-    return sorted(L, key=lambda x: x.get('em', ''))
-
-
 def _todas(robo):   # a memória mora na NUVEM (guarda.py; dono 07/12 04:47) — o arquivo é a cópia desta máquina
-    import guarda
-    L = guarda.le('stellaMemoria', robo, _arq(robo))
-    if not L:   # a primeira vez: a memória nasce das conversas que a ponte guardava por lugar (nada se perde na mudança)
-        V = [dict(x, robo=robo) for x in _velhas(robo)]
-        if V: guarda.grava('stellaMemoria', robo, _arq(robo), V); L = V
-    return L
+    import guarda; return guarda.le('stellaMemoria', robo, _arq(robo))
+
+
+def guarda_a_parte(robo):
+    """O HISTÓRICO RECOMEÇA (dono 31/12 10:27: "Não é mais fácil limpar o histórico e dali em diante fica mais organizado?" — as respostas da Stella de antes de ela ser alguém voltavam à mesa dela como coisa que ela
+    tinha dito, e ela as repetia): o caderno inteiro é copiado ao lado (backup-<robô>-<a hora>.jsonl, só nesta máquina) e fica vazio. Nada se apaga. Até aqui o caderno vazio renascia das conversas de antes de
+    07/12 (conversa/<robô>/sala.jsonl…): essa mudança foi feita uma vez, há semanas, e a volta dela saiu daqui. → (quantas linhas tinha, a cópia)"""
+    import guarda, time; L = _todas(robo); c = os.path.join(os.path.dirname(_arq(robo)), 'backup-%s-%s.jsonl' % (robo, time.strftime('%Y-%m-%d-%H%M%S')))
+    open(c, 'w', encoding='utf-8').writelines(json.dumps(x, ensure_ascii=False) + '\n' for x in L)
+    guarda.muda('stellaMemoria', robo, _arq(robo), lambda X: [] if X else None); return len(L), c
 
 
 def lembra(robo, lugar, em, texto, fala, caso=None):
