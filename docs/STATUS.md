@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | terminar as setas do circuito; depois o código (a cerca do celular, a frase repetida, o caminho velho das palavras) e os testes na mesa | work/esbocos/sessoes-potenciadas |
+| CLAUDINHO | a câmera da pesquisa (a ligação do vídeo cai) e a pesquisa que não lê | work/stella/cerebro/fonte |
 
 ## Fila
 
