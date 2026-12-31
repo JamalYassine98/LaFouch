@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | circuito + código: a bateria | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
