@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito: a ajudante do circuito (a conferência avisa quando o código muda, diz onde mora cada coisa e aponta o repetido) | work/esbocos/sessoes-potenciadas/circuito_gera.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:22 — CLAUDINHO: circuito: a ajudante — a conferência agora avisa quando o código de um quadro conferido muda (a rever), responde 'onde mora' e lista o repetido e o que pode estar velho
 - 31/12 14:13 — CLAUDINHO: circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página
 - 31/12 14:09 — CLAUDINHO: circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho
 - 31/12 14:06 — CLAUDINHO: circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 13:55 — CLAUDINHO: circuito: páginas de categoria em 3 colunas; a memória abre direto nas sete casas (sem a página repetida)
 - 31/12 13:51 — CLAUDINHO: circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho
 - 31/12 13:46 — CLAUDINHO: circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)
-- 31/12 13:34 — CLAUDINHO: circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido
