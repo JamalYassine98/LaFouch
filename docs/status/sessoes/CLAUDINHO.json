@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: a Elia atualizada (o que já foi feito em 30/12 deixa de aparecer como 'a fazer')",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798737239.0221205,
+   "r": "circuito: a Elia em dia — o que foi feito em 30/12 deixou de aparecer como 'a fazer' (conferido no código); 35 → 17 peças na página"
+  },
   {
    "t": 1798736946.8808734,
    "r": "circuito: o pensar (45 → 18 na página) e o intelecto (22 → 14) limpos — o caminho em cima, o resto abre por dentro; saiu 1 peça repetida. Só desenho"
@@ -40,10 +42,6 @@
   {
    "t": 1798734848.7406237,
    "r": "circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido"
-  },
-  {
-   "t": 1798733733.4966214,
-   "r": "circuito: as casas e a segurança revistas (endereços conferidos na maior parte; não contam como conferidas ainda)"
   }
  ],
  "bateria": {
