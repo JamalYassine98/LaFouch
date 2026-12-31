@@ -74,8 +74,8 @@ def marca(textos): return '%08x' % zlib.crc32('\n'.join(textos).encode('utf-8'))
 def responde(area, caso):
     """o caso respondido pelo cérebro DE VERDADE, com a memória que estiver valendo → (acertou?, o que disse)"""
     import prova_raciocinio as P
-    texto, acao, _ = P.responde(caso)
-    return not P.julga(caso, texto, acao), texto or ''
+    texto, _ = P.responde(caso)
+    return not P.julga(caso, texto), texto or ''
 
 
 def guardado():

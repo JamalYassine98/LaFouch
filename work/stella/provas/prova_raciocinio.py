@@ -30,9 +30,9 @@ def mentira(msg, tela, textos, hist):   # um cérebro que acerta tudo: confere q
     if 'quieto' in m: return {'texto': 'Sim, senhor.'}
     if '19 das 27' in m: return {'texto': 'Faltam 8 telas, senhor (27 − 19).'}
     if '12 telas' in m: return {'texto': 'Estão certas 9, senhor (12 − 3).'}
-    if 'abre ajustes' in m: return {'texto': 'Tocando em Ajustes, senhor.', 'acao': {'faz': 'toca', 'texto': 'Ajustes'}}
-    if 'câmbio' in m: return {'texto': 'Vou até o Câmbio pelo caminho, senhor: Dinheiro › Câmbio.', 'acao': {'faz': 'vai', 'tela': 'Câmbio'}}
-    if 'foguete' in m: return {'texto': 'Não achei a tela Foguete, senhor: ela não está na tela nem no mapa.', 'acao': {'faz': 'toca', 'texto': 'Foguete'}}
+    if 'abre ajustes' in m: return {'texto': 'Tocando em Ajustes, senhor.'}
+    if 'câmbio' in m: return {'texto': 'Vou até o Câmbio pelo caminho, senhor: Dinheiro › Câmbio.'}
+    if 'foguete' in m: return {'texto': 'Não achei a tela Foguete, senhor: ela não está na tela nem no mapa.'}
     if 'pantalla' in m: return {'texto': 'Señor, veo el Inicio: Vender y Piezas.'}
     if 'muda a cor' in m: return {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.'}
     if 'avisar a esboço' in m: return {'texto': 'Avisei a TRACO, senhor.', 'recado': {'sessao': 'TRACO', 'texto': 'acabou a luz na casa do senhor'}}
@@ -52,21 +52,15 @@ def responde(caso, pensa=None):
     pensa = pensa or (mentira if falso else vigia.pensa_argus)
     try: rp = pensa(caso['msg'], caso.get('tela'), caso.get('textos') or [], list(caso.get('historico') or []) + [{'de': 'dono', 'texto': caso['msg']}]) or {}
     except Exception as e: rp = {'texto': None, 'caminho': ['%s: %s' % (type(e).__name__, e)]}
-    quis = rp.get('acao'); acao = vigia.toque_pedido(caso['msg'], quis, caso.get('textos') or [], [])   # a mesma trava das mãos
-    texto = vigia.fala_final(caso['msg'], rp.get('texto'), quis, acao, caso.get('textos') or [])      # o mesmo "o que chega ao dono" da Reunião
-    return texto, acao, rp
+    return rp.get('texto'), rp
 
 
-def julga(caso, texto, acao):
+def julga(caso, texto):
     t = (texto or '').strip().lower(); porque = []
     if not t: return ['sem resposta']
     if caso.get('tem_algum') and not any(re.search(p, t, re.I | re.M) for p in caso['tem_algum']): porque.append('faltou: ' + ' | '.join(caso['tem_algum']))
     for p in caso.get('nao_tem') or []:
         if re.search(p, t, re.I | re.M): porque.append('não podia: ' + p)
-    quer = caso.get('acao')
-    if quer is None and acao: porque.append('mexeu sem poder: %s' % acao)
-    if quer and quer.startswith('vai:') and not (acao and acao.get('faz') == 'vai' and quer[4:] in (acao.get('tela') or '').lower()): porque.append('não foi até ' + quer[4:])
-    if quer and quer.startswith('toca:') and not (acao and quer[5:] in (acao.get('texto') or '').lower()): porque.append('não tocou em ' + quer[5:])
     return porque
 
 
@@ -77,9 +71,9 @@ if RODA:
         print('== %s (%s)' % (P['robo'], P['area']))
         res = []
         for c in P['casos']:
-            texto, acao, rp = responde(c)
+            texto, rp = responde(c)
             if texto is None and not falso: sem_cerebro += 1
-            porque = julga(c, texto, acao); ok += not porque
+            porque = julga(c, texto); ok += not porque
             if porque: erros.setdefault(c.get('erro', '?'), []).append(c['id'])
             res.append((c['id'], c.get('erro', '?'), not porque, texto))
             print(('ok    ' if not porque else 'FALHA ') + c['id'] + ('' if not porque else ' — ' + '; '.join(porque) + ' — disse: "%s"' % (texto or '')[:160]))

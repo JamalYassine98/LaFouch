@@ -626,37 +626,11 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if fecha and not minha['trocada']: minha['quem'] = None
             return bool(minha['trocada'])
     tem_corpo = comeca in casa.CORPOS
-    sobe = lambda m, tl, tx, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
+    sobe = lambda m, h: {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': None, 'tarefa': texto},   # a sessão quem diz é o atendimento: a cabeça de QUEM RESPONDE (vigia.cabeca)
                                  'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
-    img = {'arqs': [foto] if foto else [], 'de': 'dono'}   # as imagens que vão ao cérebro: a foto do chat, ou a TELA do dono (abaixo)
-    maos_de = [None]   # de quem são as mãos da ferramenta (abaixo: o olho chamado, o que o dono olha, ou o Argus)
-    p4 = lambda m, tl, tx, h: vigia.pela_escada(m, tl, tx, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(a) for a in img['arqs']], foto_de=img['de'], maos_de=maos_de[0])
+    p4 = lambda m, h: vigia.pela_escada(m, h, 'chat', log, pensa=pensa, imagens=[para_o_cerebro(foto)] if foto else [], maos_de='ARGUS')
     falas = []
     cita = str(d.get('responde') or '')[:30] or None   # A CITAÇÃO (dono 14/12 09:12): a hora da fala do Argus que ele arrastou para responder
-    # AS MÃOS NA CONVERSA — UM CORPO SÓ (dono 21/12 18:41 "Concordo": o do celular): as mãos são as do corpo (aparelho.fila: o vigia na sala —
-    # o cômodo do Argus e, com a vez, a tela do dono), as mesmas da ferramenta e da sessão. Por elas também se vê a tela do DONO (mv).
-    quem_, maos, mv = 'ARGUS', None, None
-    try:
-        sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
-        maos = mv = aparelho.fila(quem_) if de_ == 'dono' and comeca not in casa.SO_DO_DONO else None   # as mãos só com o carimbo de dono — e a Elia não as tem
-    except Exception as e: log('as mãos de %s (segue sem mãos): %s' % (quem_, str(e)[:160]))
-    maos_de[0] = quem_
-    tl_ = (lambda: vigia._olhos(maos)) if maos is not None else None
-    sys.path.insert(0, casa.cerebro()); import intelecto as intelecto_
-    video = intelecto_.VIDEO_DONO.search(texto)
-    if mv is not None and not foto and (video or intelecto_.VE_DONO.search(texto)) and not vigia.mandou_mexer(texto):   # A SUA TELA AO VIVO (aprovada 13/12): o que ele vê vai ao cérebro
-        import queue as _q; volta = _q.Queue(); mv.put(({'faz': 've_video' if video else 've_dono'}, volta))
-        q = volta.get()   # sem prazo (21/12: por lógica): a mão sempre responde — a tela, o erro, ou que o corpo saiu; o "Começar a gravar?" é do dono
-        q = q if isinstance(q, dict) else {'erro': str(q)}
-        pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True); marca_ = doc.get('_id') or int(time.time())
-        if q.get('momentos'):   # a Visão achou: só as fotos desses momentos (antes · o momento · depois), no máximo 2 momentos
-            img['arqs'] = [f for m in q['momentos'][:2] for f in m.get('fotos', [])]
-            img['de'] = 'video:' + '; '.join('%s aos %.1f s' % (m['o'], m['em']) for m in q['momentos'][:4])
-        elif q.get('ultimo') or q.get('jpg'):
-            arq = os.path.join(pasta, 'tela-%s.jpg' % marca_); open(arq, 'wb').write(q.get('jpg') or q['ultimo']); img['arqs'] = [arq]
-            img['de'] = 'video:a Visão não achou nada piscando, travando nem apagando nos últimos %s s' % q.get('segundos', 20) if video else 'tela'
-        if not img['arqs']: img['de'] = 'sem_tela:%s' % str(q.get('erro') or 'o celular não respondeu')[:120]   # não veio: o cérebro sabe POR QUÊ (dono 14/12: "precisa do app novo" não chegava a ele)
-        log('conversa: a tela do dono → %s' % img['de'])
     # ESCREVENDO (dono 14/12 13:22: "ele escrevendo em vez de mandar a mensagem de uma vez"): o que o motor escreve vai ao pedido aos
     # pedaços (no máximo 2 por segundo: a nuvem cobra cada escrita) e o app mostra no balão no lugar do "pensando…". A escrita vai por fora da
     # conversa (não a prende) e em ordem, a mais nova (24/12); t vazio = o que se escreveu não vai sair: vai um espaço, e o app limpa o balão
@@ -684,18 +658,17 @@ def _conversa(CX, doc, robo, pensa=None, log=print, tok=None):   # tok = o crach
             if not esc.get('marcado'): esc['marcado'] = 1; threading.Timer(falta, lambda: (esc.pop('marcado', None), ult.__setitem__(0, time.time()), escreve_())).start()
             return
         ult[0] = time.time(); threading.Thread(target=escreve_, daemon=True).start()
-    # FICA NA ESCADA só o que só ela tem: a TELA do dono ao vivo ("olha a minha tela") e o cérebro que quem chama passou (a prova). O corpo da NUVEM (o PC desligado)
-    # também fica: lá a cabeça é paga, e gasto novo só com a palavra do dono (regra 23).
-    # A ORDEM DE TOCAR NÃO FICA MAIS (dono 31/12 12:01, a print: "Stella, vai chover hoje?" e quem pensou foi o Argus): a lista de verbos de toque (regua.TOQUE) tem "vai", "ir", "vem", "abre", "mostra" —
-    # palavras de qualquer conversa —, e com uma delas na frase a mesa era desligada: ninguém lia a quem ele falava. Tocar e ir são a ferramenta "maos", que quem responde escolhe pela leitura
-    fica_na_escada = de_ == 'dono' and tem_corpo and bool(pensa or os.environ.get('STELLA_TRABALHO') or video or intelecto_.VE_DONO.search(texto))
+    # FICA NA ESCADA só o corpo da NUVEM (o PC desligado): lá não há Intelecto, a cabeça é paga, e gasto novo só com a palavra do dono (regra 23) — e o cérebro que quem chama passou (a prova). NENHUMA PALAVRA
+    # DA FRASE DECIDE ISSO (dono 31/12 12:02, "é um remendo antigo que deve ser eliminado"): "vai", "abre" ou "minha tela" desligavam a mesa, e ninguém lia a quem ele falava. Tocar, ir e ver a tela dele são ferramentas
+    # (maos, tela_do_dono), que quem responde escolhe pela leitura
+    fica_na_escada = de_ == 'dono' and tem_corpo and bool(pensa or os.environ.get('STELLA_TRABALHO'))
     try: import escada; escada.escrevendo(ouve)
     except Exception: escada = None
     na_mesa = casa.mesa(de_) if 'com' in d and not d.get('responde') and not fica_na_escada else None   # a mesa ouve: a leitura diz quem responde. Sem mesa = só quem estava falando: ele arrastou a fala (o gesto), ou é coisa que só a escada do Argus tem
     # A MESA ABERTA É SÓ PARA O CLAUDINHO ENTRAR (dono 21/12 16:41): ele entra na mesa da leitura como os outros — a leitura diz se a fala é dele
     claudinho = de_ == 'dono' and na_mesa is not None and vigia.claudinho_na_mesa()
     if claudinho: na_mesa = na_mesa + (casa.SESSAO.lower(),)
-    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(img['arqs']), cita=cita, tela=tl_ if fica_na_escada else None, pedidos=maos if tem_corpo else None, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None, aula=aula)
+    try: r = vigia.atende(texto, em, [], falas.append, CX, log, lugar=lugar, pensa=p4 if fica_na_escada else sobe, com_foto=bool(foto), cita=cita, responde=comeca, quem=de_, mesa=na_mesa, junta=junta, trocada=trocada, ao_claudinho=vigia.ao_claudinho if claudinho else None, aula=aula)
     finally:
         saiu.set()
         if escada: escada.escrevendo(None)

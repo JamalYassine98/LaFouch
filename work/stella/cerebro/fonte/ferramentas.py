@@ -207,7 +207,7 @@ def _maos(busca, robo, quem=None, passos=None):
             if usou and str(r).startswith(('toquei', 'cheguei')): resto = _depois(resto, usou)
             if str(r).startswith('sem o meu corpo'): return 'não achei o meu corpo no celular agora'
             if isinstance(r, dict):   # o que o corpo VIU (a foto, a tela do dono): a imagem vai no balão; o resto é a frase do que fez
-                m = _foto(r if r.get('jpg') else {'jpg': r.get('ultimo')})
+                m = _foto(r)
                 if r.get('erro') or not (m or r.get('textos')): return 'não deu: %s' % (r.get('erro') or 'nada voltou')
                 if m: marcas.append(m)
                 return 'vi a tela' if g.get('faz') in ('olha', 've_dono', 've_video') else 'tirei a foto'
@@ -347,6 +347,21 @@ def _onde_estou(busca, robo):   # o corpo que está respondendo AGORA (10/12: o 
     sys.path.insert(0, casa.central()); import vigia; return vigia.quem_sou()
 
 
+def _exercicio_do_bug(busca, robo, quem=None):
+    """o exercício do bug (dono 07/12 00:00) com os olhos e as mãos do Argus: dois aparelhos novos no PC, uns 2 minutos (aparelho.exercicio). Só o dono pede (quem)."""
+    if not quem: return ''
+    if os.environ.get('STELLA_TRABALHO'): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
+    sys.path[:0] = [casa.maos(), casa.robo('argus', 'motor'), casa.kit()]; import aparelho
+    r = aparelho.exercicio(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]
+
+
+def _ir_para_a_nuvem(busca, robo, quem=None):
+    """o PC sai da conversa pelo prazo que o dono disse, ou 15 minutos (vigia.vai_para_a_nuvem). Só o dono pede (quem)."""
+    if not quem: return ''
+    sys.path.insert(0, casa.central()); import vigia; m = re.search(r'(\d{1,3})\s*min', busca)
+    r = vigia.vai_para_a_nuvem(casa.pc_central(), int(m.group(1)) if m else None); return r[:1].lower() + r[1:]
+
+
 # AS FERRAMENTAS DO ARGUS — UMA LISTA SÓ, TODAS SEMPRE COM ELE (dono 15/12 12:47: "Todas as ferramentas dele precisam estar sempre com
 # ele, independente do motor ou se ta usando a memória"; 12:53: "TA TUDO ESPALHADO"). Antes: as 8 consultas aqui, os 9 comandos da sessão
 # em outra lista (OLHOS_FERRAMENTA), a linha "Ferramentas" escrita à mão no caderno (que ainda filtrava) e o texto fixo da conversa.
@@ -366,6 +381,10 @@ FERRAMENTAS = {
     'tela': ('como uma tela do app foi aprovada (o que tem nela)', _tela, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'tela'),
     'botao': ('o que um botão do app faz e onde ele fica', _botao, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'botao'),
     'maos': ('TOCAR um botão ou IR a uma tela no aparelho (o código acha o alvo na frase e na tela; a busca = a frase do dono)', _maos, 'python3 work/stella/cerebro/maos/olho.py <OLHO> ' + 'olha | vai "<tela>" | toca "<botão>"   (cada olho tem o aparelho dele, filmado ao vivo para o dono; o seu é ARGUS)'),
+    'tela_do_dono': ('VER O QUE O DONO VÊ no celular dele agora: a tela dele neste instante, ou os últimos 20 segundos quando algo piscou, travou ou apagou — a sua sessão olha a foto e responde', None,
+                     'python3 work/stella/cerebro/maos/olho.py ARGUS ve_dono   (o .jpg da tela dele agora: leia a imagem com o Read)  ·  ve_video   (os últimos 20 s: os momentos em que piscou, travou ou apagou, com as fotos)  ·  não veio = diga a ele o motivo que voltou, e nunca descreva uma tela que você não viu'),
+    'exercicio_do_bug': ('FAZER O EXERCÍCIO DO BUG: uma cópia do app com um defeito escondido, e os olhos do Argus o procuram (uns 2 minutos)', _exercicio_do_bug, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
+    'ir_para_a_nuvem': ('SAIR DO PC E IR PARA A NUVEM por alguns minutos: a nuvem atende o dono no lugar do PC, que volta sozinho', _ir_para_a_nuvem, 'python3 work/stella/cerebro/fonte/ferramentas.py (só pela conversa)'),
     'estudar': ('COMEÇAR os estudos da folha agora (o professor lê o que espera nela — o material aprovado e o que você não soube — e a escola prova) — é o que fazer quando o dono pede para estudar; nunca só dizer que vai estudar', _estudos('estudar'), 'python3 work/stella/central/estuda.py (o mesmo estudo da folha dos Controles da Stella)'),
     'parar_estudos': ('PARAR os estudos agora (a placa fica livre; a folha pausada continua de onde ficou)', _estudos('parar'), 'python3 work/stella/central/estuda.py (o mesmo parar dos Controles da Stella)'),
     'parar_trabalho': ('PARAR NA HORA o que está sendo FEITO para o dono, por você ou pelos outros: o trabalho que ele mandou, a resposta que ainda estão pensando', _parar_trabalho, 'python3 tools/status.py para-pc <id>'),
@@ -406,7 +425,7 @@ def marca():
     return '%08x' % zlib.crc32((''.join(lista(robo=r) for r in casa.CONVERSAM) + json.dumps({n: {k: v for k, v in x.items() if k not in DO_BALAO} for n, x in ensino().items()}, ensure_ascii=False, sort_keys=True) + maior.aula('situacao')[0]).encode('utf-8'))   # o que o balão mostra (DO_BALAO) não é da prova
 
 
-FAZEM = ('maos', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho', 'foto_do_boletim'); DO_CADERNO = ('foto_do_boletim',)   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
+FAZEM = ('maos', 'exercicio_do_bug', 'ir_para_a_nuvem', 'confere_tela', 'estudar', 'parar_estudos', 'parar_trabalho', 'foto_do_boletim'); DO_CADERNO = ('foto_do_boletim',)   # as que FAZEM: o que devolvem já é a resposta ao dono, sem motor (pede_stella._segue_a_memoria); as
                                    # outras LEEM — a memória manda consultar antes de pensar e o motor só diz o que elas acharam
 
 

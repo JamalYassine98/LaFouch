@@ -262,7 +262,7 @@ def no_comodo(S, o):
         d = tempfile.mkdtemp(prefix='lf-tela-'); arq = os.path.join(d, 'tela.mp4'); open(arq, 'wb').write(b)
         Q = visao.quadros(arq); M = visao.fotos(Q, visao.olha(Q), os.path.join(d, 'momentos'))
         return {'momentos': [{k: v for k, v in m.items() if k != 'i'} for m in M], 'segundos': round(Q[-1][0], 1) if Q else 0,
-                'ultimo': visao.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
+                'jpg': visao.cv2.imencode('.jpg', Q[-1][2])[1].tobytes() if Q else None}
     if faz_ == 'vai':
         sys.path.insert(0, casa.cerebro()); from fonte import caminhos
         p = caminhos.plano(o.get('tela') or '')

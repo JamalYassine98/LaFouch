@@ -104,12 +104,6 @@ ONDE = {'laboratorio': 'na SALA DO LABORATÓRIO, conversando com o dono pelo app
         'mesa': 'na MESA DE REUNIÃO da Stella, com o dono (os outros robôs ainda não chegaram: você é o primeiro)'}
 
 
-def _telas():
-    try:
-        sys.path.insert(0, casa.cerebro()); from fonte import caminhos; return caminhos.telas()
-    except Exception: return []
-
-
 def sem_fonte(fatos, fontes, mensagem=''):
     """PENSAR E CONFERIR = EXERCÍCIO (dono 07/12): os fatos que NÃO aparecem na fonte que ela disse. Um fato vale se a maior parte das
     palavras dele está na fonte; 'conta' vale se as palavras saem da mensagem (a conta pode dar um número novo); regra e língua são
@@ -132,11 +126,9 @@ def sem_fonte(fatos, fontes, mensagem=''):
 
 
 def _mesma_resposta(a, b):
-    """duas respostas da conversa CONCORDAM? (texto livre nunca sai igual): o mesmo toque (ou nenhum) e os mesmos números."""
-    import re
-    ac = lambda j: json.dumps(j.get('acao'), sort_keys=True, ensure_ascii=False).lower() if isinstance(j.get('acao'), dict) else ''
+    """duas respostas da conversa CONCORDAM? (texto livre nunca sai igual): os mesmos números."""
     num = lambda j: sorted(re.findall(r'\d+(?:[.,]\d+)?', j.get('resposta') or ''))
-    return ac(a) == ac(b) and num(a) == num(b)
+    return num(a) == num(b)
 
 
 PROMETE = re.compile(r'\bvou (pedir|chamar|verificar|conferir|perguntar|avisar)|respondo assim que|\b(avisei|chamei|enviei|mandei)\b|\bfo(i|ram) enviad', re.I)   # a promessa de buscar ou fazer — e o "já avisei/enviei" — sem recado nem chamada: a conversa a cumpre, chamando a sessão dele
@@ -210,7 +202,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
         if R and all(r[0] == 'sessao' for r in R): por, nome = 'sessao', None; caminho.append('o intelecto ficou entre situações que só a sessão faz: a sessão decide')
         # (15/12: "Toca na aba ajustes" ficou entre conferir uma tela e tocar — e ia à sessão por haver UMA de trabalho; a dúvida que não é
         # toda da sessão segue para a conversa, onde o cérebro escolhe o gesto e as mãos do aparelho fazem)
-    base = {'acao': None, 'acoes': None, 'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
+    base = {'recado': None, 'gasto': {'usd': 0.0, 'pedacos': 0}, 'gaveta': (ficha_ or {}).get('assunto'),
             'hesitou': hesitou if not ficha_ else None, 'herdou': getattr(_o_que_pede, 'herdou', False), 'tipo': None, 'lingua': None, 'estranhos': []}
     if por == 'ferramenta' and nome in ferramentas_().FAZEM:   # a que FAZ: o resultado dela é a resposta
         t_ = time.time(); res = ferramentas_().consulta({'onde': nome, 'busca': mensagem, 'quem': quem, 'passos': r_.get('passos')}, (sessao or 'ARGUS').lower())   # quem = de quem são as mãos; passos = o como fez que a aula guardou
@@ -246,7 +238,7 @@ def ferramentas_():
     sys.path.insert(0, casa.cerebro()); from fonte import ferramentas; return ferramentas
 
 
-def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', foto_de='dono', maos_de=None):
+def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lugar='laboratorio', imagens=(), caminho_='conversa', maos_de=None):
     """a resposta do Argus a UMA mensagem do dono. Volta {'texto', 'degrau', 'caminho'}; texto None = ninguém conseguiu pensar."""
     ferramentas = ferramentas_()   # B3: as ferramentas de consulta (a casa da Stella)
     h = ' | '.join('%s: %s' % ('dono' if m.get('de') == 'dono' else (m.get('sessao') or 'claude'), (m.get('texto') or '')[:200]) for m in list(historico)[-6:])
@@ -257,19 +249,15 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'o dono vê pela tua câmera) agora: %s%s. A conversa até aqui: %s. A mensagem do dono vem NO FIM, depois destas instruções.\nResponda como o Argus, na língua da mensagem (português ou '
          'espanhol), no máximo 3 frases curtas. PENSE COMO UMA PESSOA LÓGICA (dono 09/12: "por que você dá regras que impedem o Argus de '
          'ter raciocínio lógico?"): deduza, faça contas, junte o que o dono disse com o que você vê, explique, converse. Os limites DUROS '
-         'não são seus — o CÓDIGO os garante: o selo e a conferência das telas são das suas regras fixas; um toque sem ordem do dono é '
-         'barrado; nada mexe na loja. Por isso, na conversa, você é livre para pensar. UM cuidado só: um FATO DO PROJETO que você não leu '
+         'não são seus — o CÓDIGO os garante: o selo e a conferência das telas são das suas regras fixas; nada '
+         'mexe na loja. Por isso, na conversa, você é livre para pensar. UM cuidado só: um FATO DO PROJETO que você não leu '
          '(uma causa, um número, uma decisão, o que um botão faz) não se afirma como certo — consulte, passe ao olho, ou diga "acho" / '
          '"não sei". O que o DONO te conta (a casa, a luz, o PC, o que ele fez) é fato: acredite. Gente (a mãe, um cliente, um '
          'cumprimento) é gente: responda caloroso, no seu jeito sério. Se o dono disser que você não entendeu, REPENSE e responda '
-         'diferente. AS SUAS FERRAMENTAS são a lista de consultas abaixo — TODAS, sempre com você (dono 15/12) — mais os gestos e os olhos; abaixo, o jeito de '
+         'diferente. AS SUAS FERRAMENTAS são a lista de consultas abaixo — TODAS, sempre com você (dono 15/12) — mais os olhos; abaixo, o jeito de '
          'pedir cada uma (a que a sua sessão roda você pede igual: o pedido vai a ela). O que nenhuma faz, a sua sessão no PC faz (adiante): um '
-         'pedido do dono nunca se recusa por faltar ferramenta. VOCÊ TEM DUAS TELAS (dono 14/12): a SUA (o seu aparelho — a tela acima, onde as suas '
-         'mãos tocam e que a sua câmera mostra) e a do DONO (o celular dele). TOCAR só quando o dono MANDAR ("acao": {"faz": "toca", '
-         '"texto": "<o texto do botão>"}, e diga em "resposta" o que vai tocar) — na SUA tela. Se ele mandar fazer NA TELA DELE ("vem na minha '
-         'tela", "mostra no meu celular"), o 1º passo é {"faz": "vem"} (você pede a vez; ele toca "Pode" — um olho por vez) e os passos '
-         'seguintes acontecem na tela dele: "acoes": [{"faz": "vem"}, {"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão>"}]; '
-         'no fim você sai sozinho. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
+         'pedido do dono nunca se recusa por faltar ferramenta. MEXER NUMA TELA (tocar, abrir, ir até ela) é a consulta "maos", e só quando o dono MANDAR; '
+         'ver a tela DELE é a "tela_do_dono"; nunca diga que tocou, abriu ou viu sem ela ter respondido. A conversa não é a tela (não comente as mensagens como se estivessem nela). Pedido de '
          'silêncio = só "Sim, senhor." '
          'CONSULTAR, NÃO INVENTAR (B3): se precisar de um FATO que não está aqui (uma decisão do dono, o que mudou hoje, como uma tela foi '
          'aprovada, o que um botão faz, um caso parecido), NÃO responda ainda: ponha SÓ {"consulta": {"onde": "<ferramenta>", "busca": "<o '
@@ -292,24 +280,16 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
          'tirou — [{"diz": "o botão Salvar não está na tela", "fonte": "tela"}]; fontes: tela · conversa · mensagem · ficha · conta (com os '
          'números da mensagem) · regra (lógica ou o seu trabalho) · língua · pessoas (a gentileza) · consulta (o que a consulta achou). Não invente botão, número nem causa. '
          'Por exemplo: '
-         '{"resposta": "…", "certeza": 0.9} ou {"resposta": "…", "certeza": 0.9, "acao": {"faz": "toca", "texto": "…"}} ou, para IR até uma tela (o caminho o seu '
-         'aparelho já sabe), {"resposta": "…", "certeza": 0.9, "acao": {"faz": "vai", "tela": "<nome da tela>"}}, ou, para VÁRIOS passos de uma ordem só (ir a uma tela E tocar lá), {"resposta": "…", "certeza": 0.9, "acoes": [{"faz": "vai", "tela": "<tela>"}, {"faz": "toca", "texto": "<botão de lá>"}]} (até 4, em ordem; o seu aparelho confere cada um e para no que não der) — telas: ' + ', '.join(_telas()) + '.'
+         '{"resposta": "…", "certeza": 0.9}.'
          ) % (_ficha(mensagem), ONDE.get(lugar, ONDE['laboratorio']), tela or ('(não consegui ler a tela)' if lugar == 'laboratorio' else '(daqui você não vê a tela dele)'), (' — o que aparece nela (o que dá para tocar): ' + ' · '.join(list(textos)[:30])) if textos else '',
               h or '(começo da conversa)')
-    if imagens and foto_de.startswith('video:'): p += ('\n\nA TELA DO DONO EM VÍDEO (os últimos 20 s, a sua tela ao vivo aprovada 13/12): a Visão do PC marcou: %s. As '
-                                                        'fotos anexadas são desses momentos (antes · o momento · depois), ou a tela de agora. Olhe-as para '
-                                                        'responder (fonte "foto"); não invente o que não dá para ver.' % foto_de[6:])
-    elif foto_de.startswith('sem_tela:'): p += ('\n\nO DONO PEDIU QUE VOCÊ VISSE A TELA DELE, MAS ELA NÃO VEIO: %s. Diga isso a ele numa frase, com o motivo '
-                                                 '(ex.: "precisa do app novo"), e não descreva uma tela que você não viu.' % foto_de[9:])
-    elif imagens and foto_de == 'tela': p += ('\n\nA TELA DO DONO AGORA (14/12): anexada aqui está a tela do celular DELE como ele a vê neste instante '
-                                         '(não é a sua tela). Olhe-a para responder (o que você vê nela é fonte "foto"); não invente o que não dá para ver.')
-    elif imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
+    if imagens: p += ('\n\nA FOTO (aprovado 13/12): o dono mandou %s junto com a mensagem — ela está anexada aqui; olhe-a e responda sobre ela '
                       '(o que você vê nela é fonte "foto"). Não invente o que não dá para ver.' % ('uma foto' if len(imagens) == 1 else '%d fotos' % len(imagens)))
     minimo = escada.cfg()['certeza_minima']; n_cons = [0]; trabalho_ = [False]   # B3: quantas consultas nesta mensagem
     def serve(j):   # uma resposta escrita E com certeza (sem o número = aceita, como antes); na dúvida, sobe um degrau
         if isinstance(j.get('consulta'), dict) and n_cons[0] < ferramentas.MAX_CONSULTAS: return True   # B3: pedir uma consulta também serve
         if not (isinstance(j.get('resposta'), str) and j['resposta'].strip()): return False
-        if trabalho_[0] and not n_cons[0] and not any(j.get(k) for k in ('acao', 'acoes', 'chama', 'recado')):
+        if trabalho_[0] and not n_cons[0] and not any(j.get(k) for k in ('chama', 'recado')):
             return False   # O PEDIDO DE TRABALHO SE FAZ (G1, dono 14/12 07:55 "Sim": "Conferindo a tela Ajustes, senhor." sem conferir): só falar não serve — sobe
         try: return j.get('certeza') is None or float(j['certeza']) >= minimo
         except (TypeError, ValueError): return True
@@ -346,7 +326,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o comando
             j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': ferramentas.para_sessao(j['consulta'], mensagem)}); j.pop('consulta'); break
         if n_cons[0] >= ferramentas.MAX_CONSULTAS: break
-        n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
+        n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(dict(c, quem=maos_de) if c.get('onde') in ferramentas.FAZEM else c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))
         achou.append(res); caminho.append('consultou %s "%s"%s' % (c.get('onde'), str(c.get('busca') or '')[:40], (' → ' + res[:220]) if 'FALHOU' in res else ''))   # a falha da ferramenta aparece no registro
         p += ('\n\nCONSULTA %d (%s · "%s") — O QUE ACHOU (fonte "consulta"):\n%s\n' % (n_cons[0], c.get('onde'), str(c.get('busca') or '')[:60], res)
               + ('Agora RESPONDA (sem mais consultas).' if n_cons[0] >= ferramentas.MAX_CONSULTAS else 'Responda, ou peça mais UMA consulta se ainda faltar.'))
@@ -365,23 +345,13 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         elif k == 0:   # "não é nenhuma" também ensina (18/12): a frase vira "parece mas não é" das fichas da dúvida
             n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou), de='motor')
             caminho.append('a dúvida do intelecto: %s disse que não é nenhuma — %d aula(s) na hora' % (r['degrau'], n)); hesitou = None
-    # O GESTO QUE VALE — um lugar só para o "acao" e os passos (dono 14/12: "vem a minha tela" respondia "peço a vez" e o {"faz": "vem"}
-    # que o pedido ensina era jogado fora aqui: só toca e vai passavam). tocar (o texto) · ir (a tela) · vir à tela do dono · sair dela
-    gesto = lambda x: isinstance(x, dict) and ((x.get('faz') == 'toca' and isinstance(x.get('texto'), str) and x['texto'].strip())
-                                               or (x.get('faz') == 'vai' and isinstance(x.get('tela'), str) and x['tela'].strip())
-                                               or x.get('faz') in ('vem', 'sai'))
-    a = j.get('acao') if j else None
-    a = {'faz': a['faz']} if gesto(a) and a['faz'] in ('vem', 'sai') else a if gesto(a) else None
-    # B2 (ligado 09/12, a nota do cérebro 19/19 no PC): VÁRIOS PASSOS num pedido — a lista em ordem, cada gesto na mesma forma do "acao"
-    acoes = [({'faz': x['faz']} if x['faz'] in ('vem', 'sai') else x) for x in (j.get('acoes') or []) if gesto(x)] if j and isinstance(j.get('acoes'), list) else []
-    if len(acoes) == 1 and not a: a, acoes = acoes[0], []   # um passo só é o "acao" de sempre
     ch = j.get('chama') if j else None   # o Argus passa o trabalho à sessão dele (pelo PC), que o reparte entre os olhos: uma tarefa curta
     ch = {'sessao': casa.olho(ch['sessao']), 'tarefa': ch['tarefa'].strip()[:400]} if (isinstance(ch, dict) and isinstance(ch.get('sessao'), str)
           and casa.olho(ch['sessao']) == 'ARGUS' and isinstance(ch.get('tarefa'), str) and ch['tarefa'].strip()) else None
     rc = j.get('recado') if j else None   # o recado do dono à sessão de fora (dono 09/12: avisar a sessão de que acabou a luz; desde 20/12 só existe o Claudinho)
     rc = {'sessao': casa.olho(rc['sessao']), 'texto': rc['texto'].strip()[:400]} if (isinstance(rc, dict) and isinstance(rc.get('sessao'), str)
           and casa.olho(rc['sessao']) == casa.SESSAO and isinstance(rc.get('texto'), str) and rc['texto'].strip()) else None
-    feito_ = bool(usou or a or acoes)   # algo rodou de verdade nesta resposta (uma consulta, um gesto)
+    feito_ = bool(usou)   # algo rodou de verdade nesta resposta (uma consulta)
     if t and not ch and not rc and (mensagem or '').strip() and (PROMETE.search(t) or (not feito_ and intelecto.so_conferencia(t))):
         # prometeu sem chamar ninguém, ou disse "Conferido" sem nada ter rodado (o print do dono 15/12 12:41: "muda a cor do botão" → "Conferido,
         # senhor."): o pedido do dono vai à sessão dele, que faz de verdade (antes: "pergunte de novo que eu chamo")
@@ -391,7 +361,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     fontes = {'tela': ' '.join([tela or ''] + list(textos)), 'conversa': ' '.join((m.get('texto') or '') for m in historico),
               'mensagem': mensagem or '', 'ficha': _ficha(mensagem), 'consulta': ' '.join(achou)}
     estranhos = sem_fonte(j.get('fatos'), fontes, mensagem) if j else []
-    return {'texto': t.strip() if t else None, 'acao': None if acoes else a, 'acoes': acoes or None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
+    return {'texto': t.strip() if t else None, 'chama': ch, 'recado': rc, 'degrau': r['degrau'], 'caminho': r['caminho'], 'gasto': gasto, 'consultas': usou, 'gaveta': gaveta, 'hesitou': hesitou, 'herdou': _o_que_pede.herdou,
             'tipo': str(j.get('tipo') or '')[:20] or None if j else None,   # o TIPO que o motor disse (G3): o veredito do dono ensina a escada por ele
             'lingua': j.get('lingua') if j and j.get('lingua') in ('pt', 'es') else None,   # quem escreveu sabe a língua (11/12): vai ao estúdio da voz
             'estranhos': [{'diz': str(f.get('diz'))[:200], 'fonte': str(f.get('fonte'))[:20]} for f in estranhos]}

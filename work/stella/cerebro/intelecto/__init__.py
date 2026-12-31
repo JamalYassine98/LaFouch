@@ -3,4 +3,4 @@ from .porta import _CURTAS   # a lista, para quem precisa ler o que o intelecto 
 from .juncao import junta, so_conferencia, pela_hora   # a SAÍDA: a junção monta a resposta, e o cumprimento é pela hora do dono (juncao.py)
 from .maior import gaveta, monta, ultima, hesitou, quer, sabe, vale, de_quem, com_quem, olha, aprendi, a_conversa, caderno, respondeu, passa, para_quem, assunto, entendeu, decidiu, mandou, anotou   # o intelecto ENTENDE a frase da conversa e MONTA a fala: o MAIOR (maior.py) lê primeiro (interpreta), escolhe a situação entre o que a memória trouxe para o que ele entendeu (gaveta) e monta com as respostas dela (monta)
 from .formas import unidades, forma, sentidos   # as formas e os sentidos das palavras (a colheita junta as situações repetidas por eles). O "menor" (o leitor treinado, o catálogo) é a BIBLIOTECÁRIA DA STELLA: memoria/bibliotecaria.py (19/12)
-from .regua import peso, ficha, mandou_mexer, TOQUE, ANUNCIA, VE_DONO, VIDEO_DONO   # A RÉGUA DA FRASE (13/12): o que a frase É
+from .regua import peso, ficha   # A RÉGUA DA FRASE (13/12): o que a frase É

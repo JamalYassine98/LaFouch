@@ -56,11 +56,11 @@ for frase in ('Argus, confere a tela', 'confere a tela de Peças', 'Argus, corri
     caso('a escada nunca manda ao PC pelo verbo: "%s" → só o motor de pensar' % frase, escada.decide(frase)[0] in ('conversa', 'claude'), escada.decide(frase))
 LOGS = []; FALAS.clear()
 _pa = V.pensa_argus; V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'A tela de Peças está aberta, senhor.', 'degrau': 'Groq', 'caminho': []}
-r = V.atende('Argus, confere a tela', '2026-12-14T00:10:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='sala', quem='dono')
+r = V.atende('Argus, confere a tela', '2026-12-14T00:10:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='sala', pensa=lambda m, h: V.pela_escada(m, h, 'chat', LOGS.append), quem='dono')
 caso('"confere a tela": o cérebro responde e nada vai ao PC', not r.get('chama') and FALAS == ['A tela de Peças está aberta, senhor.'], (r.get('chama'), FALAS))
 V.pensa_argus = lambda m, tl, tx, h, **k: {'texto': 'Recebido, senhor. Minha sessão no PC faz, confere e eu respondo aqui.', 'degrau': 'Groq', 'caminho': [],
                                           'chama': {'sessao': 'ARGUS', 'tarefa': 'corrigir o alinhamento da tela de Peças'}}
-FALAS.clear(); r = V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-14T00:11:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='sala', quem='dono')
+FALAS.clear(); r = V.atende('Argus, corrige o alinhamento da tela de Peças', '2026-12-14T00:11:00', [], FALAS.append, tempfile.mkdtemp(), LOGS.append, lugar='sala', pensa=lambda m, h: V.pela_escada(m, h, 'chat', LOGS.append), quem='dono')
 pm = V.pedido_do_olho(r['chama'], 'Argus, corrige o alinhamento da tela de Peças') if r.get('chama') else ''
 caso('o cérebro escolheu a última ferramenta: a sessão ARGUS recebe a ordem de fazer', (r.get('chama') or {}).get('sessao') == 'ARGUS' and 'ORDEM DE FAZER' in pm, (r.get('chama'), pm[:200]))
 pc = V.pedido_do_olho({'sessao': 'ARGUS', 'tarefa': 'x'}, 'corrige isso', ' FOTO: f.jpg.')

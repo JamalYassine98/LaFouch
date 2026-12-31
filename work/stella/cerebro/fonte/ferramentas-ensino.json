@@ -569,5 +569,81 @@
    ]
   ],
   "avisa": true
+ },
+ "tela_do_dono": {
+  "fez": "Olhou a tela do dono",
+  "faz": "olhando a sua tela",
+  "acao": "olha",
+  "nao": "toca nem muda nada; a tela do robô, e não a dele, é de maos; o que foi aprovado é de tela",
+  "usa": [
+   "dá uma espiada no que está aberto no meu celular",
+   "o que apareceu aqui na minha tela?",
+   "a minha tela piscou agora, você viu?",
+   "mirá lo que tengo en mi pantalla"
+  ],
+  "nao_usa": [
+   [
+    "me mostra uma foto da tela de Câmbio",
+    "maos"
+   ],
+   [
+    "a minha tela é pequena para ler",
+    "falar"
+   ],
+   [
+    "o que era para ter na tela de Dinheiro?",
+    "tela"
+   ]
+  ]
+ },
+ "exercicio_do_bug": {
+  "fez": "Fez o exercício do bug",
+  "faz": "fazendo o exercício do bug",
+  "acao": "mexe",
+  "nao": "estuda a folha (é de estudar) nem conserta defeito do app",
+  "usa": [
+   "Argus, treina a caça ao defeito",
+   "faz o exercício do bug agora",
+   "procura o defeito escondido, quero ver se você acha"
+  ],
+  "nao_usa": [
+   [
+    "começa os estudos da folha",
+    "estudar"
+   ],
+   [
+    "fiz exercício na academia hoje",
+    "falar"
+   ],
+   [
+    "conserta o defeito da tela de Peças",
+    "subir"
+   ]
+  ]
+ },
+ "ir_para_a_nuvem": {
+  "fez": "Foi para a nuvem",
+  "faz": "indo para a nuvem",
+  "acao": "mexe",
+  "nao": "abre tela, guarda nada na nuvem nem diz onde você está (é de onde_estou)",
+  "usa": [
+   "passa para a nuvem por 10 minutos, vou desligar o PC",
+   "atende pela nuvem um pouco",
+   "andá a la nube por media hora"
+  ],
+  "nao_usa": [
+   [
+    "você está na nuvem ou no PC?",
+    "onde_estou"
+   ],
+   [
+    "guarda as fotos na nuvem",
+    "subir"
+   ],
+   [
+    "o céu está cheio de nuvem hoje",
+    "falar"
+   ]
+  ]
  }
 }

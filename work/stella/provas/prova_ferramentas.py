@@ -9,7 +9,7 @@ from fonte import ferramentas
 ok_ = tot = 0
 def ok(n, c, d=''):
     global ok_, tot
-    tot += 1; ok_ += bool(c); print(('ok   ' if c else 'FALHA'), n, ('· %s' % d) if d and not c else '')
+    tot += 1; ok_ += bool(c); print(('ok   ' if c else 'FALHA'), n, ('· %s' % (d,)) if d and not c else '')
 # as ferramentas de verdade
 t = ferramentas.consulta({'onde': 'memoria', 'busca': 'chat único aprovado'})
 ok('memoria: acha a decisão do dono no mapa (o chat único, 08/12)', 'APP-MAPA' in t and '08/12' in t, t[:200])
@@ -147,12 +147,12 @@ _A._muda('assuntos.jsonl', lambda _: _A.fichas() + [{'assunto': 'tocar-um-botao'
 P.clear(); _A.lida = _le('tocar-um-botao'); _A.hesitou = lambda robo, quem='dono': None
 r = pede_stella.conversa('Retratos, aperta ajustes e depois em atualização', 'Início', ['Início'], [], maos_de='RETRATOS')
 ok('as mãos são ferramenta: dois toques em ordem, no aparelho do olho chamado, SEM motor', not P and r['degrau'] == 'Ferramenta' and GESTOS == [('RETRATOS', {'faz': 'toca', 'texto': 'Ajustes'}), ('RETRATOS', {'faz': 'toca', 'texto': 'Atualização 5.86.22'})], (len(P), GESTOS, r['caminho'][-2:]))
-GESTOS.clear(); ROTEIRO[:] = [{'resposta': 'Tocando em Atualização, senhor.', 'certeza': 0.9, 'acao': {'faz': 'toca', 'texto': 'Atualização'}}]
+GESTOS.clear(); ROTEIRO[:] = [{'consulta': {'onde': 'maos', 'busca': 'toque em atualização'}}, {'resposta': 'Toquei em Atualização, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('toque nele', 'Ajustes', ['Atualização'], [], maos_de='RETRATOS')
-ok('"toque nele": o código não acha o alvo e o cérebro decide pela conversa (nunca a sessão)', len(P) == 1 and not GESTOS and not r['chama'] and (r['acao'] or {}).get('texto') == 'Atualização', (len(P), GESTOS, r['caminho'][-2:]))
-P.clear(); ROTEIRO[:] = [{'resposta': 'Tocando, senhor.', 'certeza': 0.9}]
+ok('"toque nele": o código não acha o alvo; quem pensa sabe o que é "ele" e usa a MESMA ferramenta das mãos (nunca a sessão)', len(P) == 2 and [g for g in GESTOS if g[1]['faz'] == 'toca'] and not r['chama'], (len(P), GESTOS, r['caminho'][-2:]))
+P.clear(); GESTOS.clear(); ROTEIRO[:] = [{'resposta': 'Não toquei, senhor.', 'certeza': 0.9}]
 r = pede_stella.conversa('Argus, toca em atualização', 'Início', ['Início'], [], maos_de=None)
-ok('sem as mãos do aparelho (o cômodo da mesa): a ferramenta não age, o cérebro pede o gesto', len(P) == 1 and not GESTOS, (len(P), GESTOS))
+ok('sem as mãos do aparelho (o cômodo da mesa): a ferramenta não age, e quem pensa responde', len(P) == 1 and not GESTOS, (len(P), GESTOS))
 del sys.modules['aparelho']
 _A.lida, _A.hesitou = _lida, _hes
 # FERRAMENTA NOVA, ELA JÁ SE ADAPTA (dono 24/12 16:40): a que entra na lista sem dizer o que não faz, sem as falas que a pedem e as parecidas que não, não passa daqui

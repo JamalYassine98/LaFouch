@@ -3,7 +3,7 @@
 import os, sys
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 for p in ('cerebro/maos', 'robos/argus/motor', 'cerebro', 'central', '../kit'): sys.path.insert(0, os.path.join(R, p))
-import esboco, loja, aparelhos, sim, maos, aparelho, vigia
+import esboco, loja, aparelhos, sim, maos, aparelho
 from fonte import caminhos
 from playwright.sync_api import sync_playwright
 ok_ = tot = 0
@@ -14,10 +14,6 @@ ok('o caminho de Despesas vem do retrato aprovado (Dinheiro → Despesas)', [t f
 ok('"a aba de câmbio" acha o Câmbio', caminhos.plano('a aba de câmbio')['tela'] == 'Câmbio')
 ok('"Ajustes do catálogo" ganha de "Ajustes" (o nome mais comprido)', caminhos.plano('abre ajustes do catálogo')['tela'] == 'Ajustes do catálogo')
 ok('tela que não existe: sem caminho', caminhos.plano('a tela do foguete') is None)
-H = [{'de': 'claude', 'sessao': 'ARGUS', 'texto': 'Entrei.'}]
-ok('portão: "Argus, abre Despesas" + vai Despesas = passa', vigia.toque_pedido('Argus, abre Despesas', {'faz': 'vai', 'tela': 'Despesas'}, [], H) == {'faz': 'vai', 'tela': 'Despesas'})
-ok('portão: sem ordem ("o que é Despesas?") = não vai', vigia.toque_pedido('o que é Despesas?', {'faz': 'vai', 'tela': 'Despesas'}, [], H) is None)
-ok('portão: tela inventada = não vai', vigia.toque_pedido('Argus, vai no foguete', {'faz': 'vai', 'tela': 'Foguete'}, [], H) is None)
 www = esboco.hoje(); esboco.serve(www, aparelho.PORTA)
 W, Hh, dpr, toque = aparelhos.FAIXA[aparelhos.DONO]
 with sync_playwright() as pw:

@@ -17,7 +17,7 @@ FIXAS = {
   ('Precisa de um fato que não tem: CONSULTA (memoria, casos, mudou_hoje, tela, botao) antes de responder; não achou = diz que não sabe.', 'B3, cerebro/fonte/ferramentas.py (08/12)'),
   ('A certeza é dita: com pouca, diz "não tenho certeza, senhor" — e o caso vira estudo.', 'item (g) do cérebro'),
   ('Nunca diz "feito" sem ter feito: o código confere cada passo; parou = conta onde parou.', 'B2, central/vigia.executa e maos/aparelho.vai'),
-  ('Só toca com ORDEM do dono (um verbo de toque) e só no aparelho dele; nunca diz que fez sem ter feito, e o selo vem da conferência, nunca de um pedido.', 'central/vigia.toque_pedido; ficha do Argus'),
+  ('Só toca com ORDEM do dono (o Intelecto a entende e escolhe a ferramenta das mãos) e só no aparelho dele; nunca diz que fez sem ter feito, e o selo vem da conferência, nunca de um pedido.', 'cerebro/fonte/ferramentas._maos; ficha do Argus'),
   ('Responde na língua do dono (português ou espanhol; misturou = a que mais apareceu), em frases curtas, chamando-o de "senhor".', 'robos/COMO-SAO-OS-ROBOS.md §3–4'),
   ('Na dúvida se é visita: É VISITA — só o público; nada de números, clientes, planos nem pendências em voz alta.', 'robos/COMO-SAO-OS-ROBOS.md §5')]),
 '03-botoes': ('O QUE CADA BOTÃO FAZ', [
@@ -56,7 +56,7 @@ FIXAS = {
   ('"Senhor" para o dono; os robôs: Semp, Titan, Elia, Lulinet (a Luna), Laulinet (a Lana), Argus.', 'robos/COMO-SAO-OS-ROBOS.md §1')]),
 '10-casos-resolvidos': ('OS CASOS RESOLVIDOS (o que já deu errado e como ficou)', [
   ('Os casos de cada pedido (o que deu certo e errado) se consultam em "casos"; aqui ficam os grandes.', 'memoria/aprende.py'),
-  ('A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 — a trava só troca a resposta quando ela anuncia um gesto que não aconteceu.', 'central/vigia.fala_final; c81bd6fed'),
+  ('A trava das mãos apagava a resposta certa ("Não toquei" no lugar de "9"): consertada em 07/12 ; desde 31/12 a trava saiu: tocar é só pela ferramenta das mãos, e o que ela contou é a resposta.', 'cerebro/fonte/ferramentas._maos'),
   ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"); desde 21/12 o andamento é a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos), usada quando a pergunta precisa.', 'cerebro/fonte/ferramentas._andamento (21/12; antes pede_stella._andamento, 08/12)'),
   ('Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.', 'cerebro/escada.soma (08/12)'),
   ('"Não possuo dados sobre sua mãe": a gentileza com pessoas não pede dados.', 'caso mae-apresenta (08/12)'),
