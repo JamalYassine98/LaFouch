@@ -1,0 +1,9 @@
+{
+ "id": "argus-1231-154920-352",
+ "papel": "ARGUS",
+ "tarefa": "Aplicar o conserto da câmera do balão (v820) e publicar no TESTE. 1) No ramo app/atualiza-ao-vivo, aplicar work/esbocos/camera-sem-pendente/mudanca.patch (está no main; leia o LEIA.md ao lado), rodar node build.js e node build.js --check. 2) Rodar a conferência do app que couber (porta.py rapida e, se passar, a inteligente só para este pedido: nenhuma tela muda, é só a ligação do vídeo em src/89b-sala-argus-vivo.js e a chamada em src/nucleo/comodos.js). 3) Com o selo, enviar ao ramo app/atualiza-ao-vivo (sem forçar) e disparar o robô publicar-app nesse ramo. 4) Responder curto: a versão publicada, o que a conferência disse, e o que não foi conferido. Não mexer em mais nada.",
+ "commit": "a70f6e37431b1ef06a3436b8b5f28a812cf6ff8b",
+ "quem": "ARGUS",
+ "em": "2026-12-31 15:49:20",
+ "modelo": "sonnet"
+}
