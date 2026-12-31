@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | organizar o CÓDIGO do plantão junto com o quadro (dono 12:16): o que sobra, com prova de que ninguém usa | work/stella/central/plantao.py |
 
 ## Fila
 

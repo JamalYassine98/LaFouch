@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "organizar o CÓDIGO do plantão junto com o quadro (dono 12:16): o que sobra, com prova de que ninguém usa",
+ "arquivos": [
+  "work/stella/central/plantao.py"
+ ],
  "ultimas": [
   {
    "t": 1798729766.1945372,
