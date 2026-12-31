@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | circuito: juntar o caminho da fala (conversa, fala, intelecto, pensar) — cada coisa num quadro só | work/esbocos/sessoes-potenciadas/quadros.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 31/12 14:06 — CLAUDINHO: circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho
 - 31/12 14:02 — CLAUDINHO: circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido
 - 31/12 14:00 — CLAUDINHO: circuito: os seis robôs uma vez só — a categoria abre direto no quadro deles, em três colunas
 - 31/12 13:58 — CLAUDINHO: circuito: a escola abre direto no caminho dela, repartida em 4 quadros de três colunas (mesmas peças e ligações)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 13:34 — CLAUDINHO: circuito: a entrada ficou com as 5 categorias (eram 48 peças e 57 linhas); cada categoria abre a página dos quadros dela. Só o desenho; nenhum código da Stella mexido
 - 31/12 13:15 — CLAUDINHO: circuito: as casas e a segurança revistas (endereços conferidos na maior parte; não contam como conferidas ainda)
 - 31/12 13:13 — CLAUDINHO: circuito: a bateria conferida no código (7 de 49)
-- 31/12 12:59 — CLAUDINHO: circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)

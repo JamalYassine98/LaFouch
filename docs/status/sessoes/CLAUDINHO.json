@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: juntar o caminho da fala (conversa, fala, intelecto, pensar) — cada coisa num quadro só",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798736761.9379363,
+   "r": "circuito: o caminho da fala contado uma vez — parte 1: saiu do intelecto o trecho que repetia o caminho de uma fala (27 → 22 peças). Só desenho"
+  },
   {
    "t": 1798736570.388721,
    "r": "circuito: mudar conferido lendo functions/aplica.js (8 de 59); Claudinho revisto em três colunas (13 de 16 peças com endereço conferido). Nenhum código mexido"
@@ -40,10 +42,6 @@
   {
    "t": 1798733618.5051734,
    "r": "circuito: a bateria conferida no código (7 de 49)"
-  },
-  {
-   "t": 1798732760.5647497,
-   "r": "circuito: a Central revista (14 de 18 peças conferidas; faltam 4 telas do app por ler por dentro)"
   }
  ],
  "bateria": {
