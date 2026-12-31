@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "circuito: o quadro da memória refeito como modelo (7 casas, caixas curtas, 3 colunas, história no caderno)",
- "arquivos": [
-  "work/esbocos/sessoes-potenciadas/quadros.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798735906.4079146,
+   "r": "circuito: a memória refeita como modelo (a regra + 7 casas; cada casa abre um quadro pequeno; caixas curtas; 3 colunas; a história guardada à parte). Só desenho"
+  },
   {
    "t": 1798735586.9060814,
    "r": "circuito: o texto cabe na caixa em todos os quadros (regra num lugar só, quadro.cabe); caixas soltas contadas na conferência (30 em 5 quadros ainda não conferidos)"
@@ -40,10 +42,6 @@
   {
    "t": 1798729766.1945372,
    "r": "circuito: quadro 'o plantão' conferido no código (5 de 49); as 3 quebradas anotadas, sem remendo novo"
-  },
-  {
-   "t": 1798729481.7641056,
-   "r": "o 'vai' não desliga mais a leitura de a quem o dono fala (7900482a1), testado na mesa; estudo dos comandos por palavra anotado"
   }
  ],
  "bateria": {
