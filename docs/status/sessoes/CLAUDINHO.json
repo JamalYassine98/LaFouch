@@ -1,7 +1,10 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "estudar e tirar da conversa com o dono o caminho antigo das fichas de situação (fica o perigo e as receitas)",
+ "arquivos": [
+  "work/stella/memoria/aprende.py",
+  "work/stella/central/vigia.py"
+ ],
  "ultimas": [
   {
    "t": 1798718064.5564852,

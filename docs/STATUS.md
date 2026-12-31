@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | estudar e tirar da conversa com o dono o caminho antigo das fichas de situação (fica o perigo e as receitas) | work/stella/memoria/aprende.py, work/stella/central/vigia.py |
 
 ## Fila
 
