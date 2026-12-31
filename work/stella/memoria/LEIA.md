@@ -7,6 +7,36 @@ Lido no código e medido no PC em **19/12/2026** (a TRACO). **O DESENHO: `fluxog
 da memória (24/12): o que ela guarda, como a bibliotecária traz, guarda e arruma, e os conflitos do §9 ainda ABERTOS, pelo nome: 1 a nota errada · 2 a regra só vai ao
 motor · 3 a regra por palavra em comum · 5 os alarmes falsos · 10 uma ficha por frase · 11 o tema, não o pedido. O desenho com os 12: `work/obsoletos/circuito-ate-24-12-noite/`. O desenho do sistema inteiro: work/esbocos/sessoes-potenciadas/circuito.png.
 
+## 0. A ORGANIZAÇÃO, COMO TEM DE FICAR (elaborada com o dono em 31/12; o desenho: o circuito, LEMBRAR · AS CASAS DA MEMÓRIA)
+O que ainda NÃO está feito fica dito em cada linha. As seções de baixo descrevem o que a memória ERA em 19/12 e seguem como registro.
+
+**Sete casas, e o lugar diz o que a coisa é. Cada coisa existe uma vez só.**
+| Casa | Guarda | Onde mora hoje |
+|---|---|---|
+| HISTÓRICO | o que foi dito, palavra por palavra | `conversa` (memoria/<robô>.jsonl) |
+| FICHAS | o que ela sabe: INFORMAÇÃO — do assunto (o fato, sem dono) ou da pessoa (o que é de alguém; opinião só com o nome de quem acha) | `assuntos` (de = viveu; `pessoa`) |
+| LIVROS | como se comportar | escola/intelecto/base |
+| PLANOS | o que o dono planeja: assunto, estado, e onde está a fala | memoria/planos (hoje copia as palavras: repete o histórico) |
+| FOLHA | o que ela ainda NÃO sabe: entra, a escola ensina e prova, e sai como ficha ou como livro | hoje em quatro lugares: a fila do estudo, as dúvidas do caderno, as vontades em aberto do diário, as fichas da dúvida |
+| FICHA PESSOAL DO ROBÔ | quem ele é | `casa.personalidade` |
+| ATENDIMENTO | o que é só para cliente (Lulinet e Laulinet): as fichas de situação `para: cliente` | `assuntos` (de = colheita) |
+
+**Três marcas em tudo, que toda ficha e todo plano já têm:** o OFÍCIO (de qual robô é o trabalho; nos planos, `toca` = quem mais mexe) · PARA QUEM
+(dono · cliente · todos) · a ESTANTE (categoria › grupo › assunto). A estante serve para ACHAR; o ofício diz QUEM trabalha com aquilo.
+**Sete categorias fixas** (só o dono cria outra): pessoas · dia a dia · saber geral · a loja · o app e o site · a Bíblia · os robôs. O grupo ela
+escolhe entre os que existem; novo, só quando nenhum serve. Ainda não está no código: hoje são 216 estantes, com nomes gêmeos.
+
+**Com o dono, no app, Stella, Argus e Elia pensam pelo MESMO caminho** (`vigia._pela_vontade` → `livre.responde(robo=)`), cada um com a ficha
+pessoal dele, e falam de tudo. As fichas de SITUAÇÃO (a colheita: uma situação e os jeitos de dizer) não são informação: as `para: cliente`
+são do atendimento; as `para: dono` saem da conversa com ele (guardadas com `aprende.tira_colhida`, que copia os dois cadernos antes; devolve-se
+com `aprende.colhe`), menos a estante de PERIGO (a fala de perigo não vai à vontade) e as RECEITAS que o dono aprovou (as ferramentas ganhas).
+
+**Medido em 31/12:** `assuntos` 14.634 = 14.409 de situação (para dono 9.815 · cliente 4.238 · todos 356) + 217 do que ela viveu + 2 de pessoa ·
+`licoes` 106.450 (106.408 respostas colhidas) · 1.509 leituras de falas do DONO saíram "O cliente…", quase todas com 14 fichas de situação na
+mesa · as 217 do que ela viveu guardam a conversa copiada, uma ficha por fala (150 têm 2 linhas).
+**Feito em 31/12:** o Intelecto escolhe a ficha vendo o que está dentro (`bibliotecaria.candidatas`) · a leitura "de quem é o fato" diz
+`corrige` e `quem ouve`, e a correção de um fato de pessoa troca a linha na ficha dela (`bibliotecaria._CORRIGIU` → `o_que_vale`).
+
 ## 1. O que a memória guarda (medido no PC, 19/12)
 | O quê | Onde | Quanto | Para que serve |
 |---|---|---|---|
