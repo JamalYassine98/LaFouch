@@ -156,6 +156,11 @@ for n, (q, f, r, quem) in enumerate((('stella', 'onde guardei o serrote azul?', 
 import o_que_foi_dito; D = lambda t: ' '.join(o_que_foi_dito.acha(t, n=1)); a = D('o serrote azul'), D('gerador da oficina'), D('armação de titânio')
 caso('um “não sei” de depois não esconde a resposta certa; o que um robô disse sozinho se acha; e o que um cliente disse não vira fala do senhor (P60)', 'galpão' in a[0] and 'gerador' in a[1] and 'um cliente disse' in a[2] and 'o senhor disse' not in a[2], a)
 
+import datetime; o_que_foi_dito._hoje = lambda: datetime.date(2027, 1, 1); H = o_que_foi_dito._hora(em(0)).strftime('%H:%M'); D = lambda t, f='': ' '.join(o_que_foi_dito.acha(t, f)); dia = lambda t: o_que_foi_dito.o_dia(t)
+caso('o dia e a hora que a fala diz: com o ano, sem ele, só o dia, ontem; e a conta que parece data não é', [dia(t) for t in ('o que eu disse em 30/12/2026 às 13:05?', 'e no 30/12?', 'no dia 30 eu falei', 'anteontem às 9h', 'leva 1/2 xícara')] == [(datetime.date(2026, 12, 30), 785), (datetime.date(2026, 12, 30), None), (datetime.date(2026, 12, 30), None), (datetime.date(2026, 12, 30), 540), (None, None)], [dia(t) for t in ('o que eu disse em 30/12/2026 às 13:05?', 'e no 30/12?', 'no dia 30 eu falei', 'anteontem às 9h', 'leva 1/2 xícara')])
+caso('o que foi dito se acha pelo dia e pela hora, e sem palavra em comum (01/01)', 'serrote' in D('', 'o que eu disse em 30/12 às %s?' % H) and 'disse' in D('a conversa de 30/12') and 'serrote' in D('o serrote do dia 30'), D('', 'o que eu disse em 30/12 às %s?' % H))
+caso('de um dia antes do começo do histórico, ela sabe que não tem, e desde quando tem', 'começa em 30/12' in D('', 'o que eu disse em 29/12 às 13:05?') and 'serrote' not in D('a conversa de 29/12'), D('a conversa de 29/12'))
+
 # ── COM O DONO NÃO É ATENDIMENTO ───────────────────────────────────────────────────────────────────
 atendimento.colhe([dict(area='todos', lingua='pt', para='dono', situacao='dono-elogia', categoria='x', grupo='y', resolve={'por': 'conversa', 'de': 'dono'}, colhido={'jeitos': ['sim', 'show'], 'respostas': ['Obrigado, senhor.']}), dict(area='lulinet', lingua='pt', para='cliente', situacao='pergunta-do-jogo', colhido={'jeitos': ['tem jogo da fazenda'], 'respostas': ['Jogo não, mas óculos sim!']})])
 bibliotecaria.proximas = lambda *a, **k: [x['assunto'] for x in fichas.todas()]
