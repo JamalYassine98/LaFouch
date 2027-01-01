@@ -28,20 +28,20 @@ def rtdb(robo, caminho, valor=None):
 ESPERA_ESCRITORIO = 180   # o escritório pela nuvem: 3 min sem conversa nova e o trabalho sai (a função da nuvem liga outro na próxima)
 
 # OS OLHOS NA MESMA MÁQUINA (dono 12/12 15:28: "É UM ÚNICO argus… no pc mais fortes ou na nuvem"; juntar a casa nuvem, parte 1): o Argus da
-# nuvem chama o olho AQUI, como o do PC — o mesmo trabalho.py (o pedido local, a pasta do olho, a escada, a conferência). No PC quem dá a
+# nuvem chama o olho AQUI, como o do PC — o mesmo caminho_da_cabeca (o pedido local, a pasta do olho, a escada, a conferência). No PC quem dá a
 # volta dos olhos é o plantão; aqui, o próprio corpo, quando há olho para começar ou para fechar (por motivo, nunca por relógio).
 # O projeto: o corpo nasce só com a Stella (nuvem/mesa.py PARTE, ~4 s); o 1º olho abre o recorte para o projeto inteiro MENOS o que não
 # cabe na máquina (as pastas velhas e as fotos/vídeos: ~2 GB de 2,3 GB) — ~80 MB; a pasta de cada olho (git worktree) herda o recorte.
 OLHO_PARTE = ('/*', '!/work/obsoletos/', '!/work/ideias/', '!/work/s[0-9]*/', '!*.jpg', '!*.jpeg', '!*.png', '!*.webp', '!*.gif', '!*.mp4',
               '!*.wav', '!*.mp3', '!*.ogg', '!*.apk', '!*.zip')
 _ABERTO = []
-CLAUDE = os.path.expanduser('~/.local/bin/claude')   # onde o instalador oficial põe o programa dos olhos (trabalho.comeca procura aqui)
+CLAUDE = os.path.expanduser('~/.local/bin/claude')   # onde o instalador oficial põe o programa dos olhos (caminho_da_cabeca.comeca procura aqui)
 
 
 def volta(log=print):
     """a volta dos olhos no corpo da nuvem: o programa dos olhos (uma vez por acordada), o projeto aberto (uma vez) e começa/fecha os
     olhos dos pedidos locais. Nunca levanta erro."""
-    import subprocess, shutil, trabalho as T
+    import subprocess, shutil, caminho_da_cabeca
     raiz = casa.raiz()
     if not (shutil.which('claude') or os.access(CLAUDE, os.X_OK)):   # a imagem é leve (acorda rápido): o 1º olho da acordada baixa o programa
         log('olhos: baixando o programa dos olhos (o 1º olho desta acordada)')
@@ -52,21 +52,21 @@ def volta(log=print):
         if r.returncode: log('olhos: não abri o projeto (%s)' % r.stderr.strip()[-200:]); return []
         _ABERTO.append(raiz); log('olhos: o projeto aberto para os olhos (sem as pastas velhas nem as fotos)')
     os.environ['STELLA_ONDE'] = 'nuvem'   # o resultado diz onde o olho trabalhou
-    return T.olha(raiz, avisa=log, so_locais=True)
+    return caminho_da_cabeca.olha(raiz, avisa=log, so_deste_pc=True)
 
 
 def trabalhando(CX):
     """há olho rodando ou conversa esperando a resposta de um olho? (o corpo da nuvem não sai no meio — motivo, não relógio)"""
-    import trabalho as T, conversas_em_espera
-    return bool(T._RODANDO or conversas_em_espera.lista(CX))
+    import vagas, conversas_em_espera
+    return bool(vagas.RODANDO or conversas_em_espera.lista(CX))
 
 
 def escritorio_volta(robo, log=print):
     """UMA volta do escritório na nuvem: os olhos chamados (começar, fechar, entregar) e as conversas novas do chat. Devolve True se
     atendeu alguma conversa."""
-    import caminho_da_mensagem as caminho, conversas_em_espera, pedido_do_app, trabalho as T
+    import caminho_da_mensagem as caminho, conversas_em_espera, pedido_a_cabeca, pedido_do_app
     veio = False; atende = lambda doc: caminho.atende(caminho.Mensagem(TRAB, doc, log))
-    if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
+    if trabalhando(TRAB) or pedido_a_cabeca.da_caixa_do_pc():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
         volta(log); conversas_em_espera.olha(TRAB, atende, log)
     for doc in pedido_do_app.novos(robo, ('conversa',)):
         if (doc.get('dados') or {}).get('com') in casa.SO_DO_DONO: continue   # A ELIA ESPERA O PC (o plano dela, 25/12): o Intelecto e a cabeça dela são os de lá, e aqui a cabeça é paga. O pedido fica 'novo': a ponte o atende quando o PC ligar

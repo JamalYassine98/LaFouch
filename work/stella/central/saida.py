@@ -6,7 +6,7 @@
 quando termina (conversas_em_espera), e a Stella, quando é ela quem chama (chama_o_dono)."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import os, re, shutil, subprocess, time, urllib.error, urllib.parse
-import aprende, conversa, cracha, pedido_do_app, trabalho
+import aprende, conversa, cracha, pedido_do_app, resposta_da_cabeca
 from fonte import biblia
 from voz import banco_da_voz
 
@@ -62,7 +62,7 @@ def _sobe_a_nuvem(nome, pid, CX):
     """ELE SOBE À NUVEM → {cam: o endereço, tipo, nome, tam, seg}. Só entra o que está na pasta da sessão que o fez, ou a foto que um olho
     tirou; e a nuvem só deixa criar (não troca nem apaga): o que já subiu não sobe de novo"""
     import aparelho, mundo
-    da_sessao = trabalho.no_lugar(pid, nome); arq = da_sessao or os.path.realpath(nome)
+    da_sessao = resposta_da_cabeca.no_lugar(pid, nome); arq = da_sessao or os.path.realpath(nome)
     fim = os.path.splitext(arq)[1].lower(); tipo = next((k for k, v in ENTREGA.items() if fim in v[0]), None)
     foto_do_olho = tipo == 'imagem' and arq.startswith(os.path.realpath(aparelho.OLHOS_PEDIDOS) + os.sep)
     if not (da_sessao or foto_do_olho) or not os.path.isfile(arq) or not tipo: raise ValueError('o arquivo não está na pasta da sessão (nem é foto de um olho) ou não é de um tipo que a conversa entrega')

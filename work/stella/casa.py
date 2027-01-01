@@ -162,13 +162,13 @@ def robo(nome, *m):
     if nome not in ROBOS: raise KeyError('robô desconhecido: %s (a casa conhece: %s)' % (nome, ', '.join(ROBOS)))
     return _l('robos', nome, *m)
 # QUEM CHEGA À CASA ALCANÇA TODOS OS CÔMODOS (o circuito; a base desde 13/12, os outros desde 31/12): depois do `import casa`, é só
-# `import aprende`, `import escada`, `import trabalho`… Um lugar só: até 31/12 cada arquivo punha os caminhos por conta própria (470 vezes), e
+# `import aprende`, `import escada`, `import saida`… Um lugar só: até 31/12 cada arquivo punha os caminhos por conta própria (470 vezes), e
 # dentro das funções, a cada fala, a lista crescia. Vão para o FIM da busca, nesta ordem: nunca passam na frente do que cada um pôs na dele.
 # Ficam de fora os que repetem nomes (a voz e o setor do site têm a "porta", o "estudo" e o "aprende" deles): quem precisa deles os chama
 # pelo endereço.
 if _RAIZ is not None:
     import sys as _sys
-    for _c in (base(), central(), memoria(), cerebro(), maos(), escola(), robo('argus', 'motor'), robo('argus', 'setor_app'), kit()):
+    for _c in (base(), central(), central('cabeca'), memoria(), cerebro(), maos(), escola(), robo('argus', 'motor'), robo('argus', 'setor_app'), kit()):
         if _c not in _sys.path: _sys.path.append(_c)
 STELLA = 'stella'   # ela mesma: o nome pelo qual o dono a chama na conversa (dono 20/12: "ela é literalmente um claude")
 def quem_le(oficio): return ROBOS[0] if oficio == TODOS else oficio   # quem lê a frase de uma situação deste ofício, na escola: o dono dela (a da Stella, ela); a de todos, o Argus

@@ -9,7 +9,7 @@ Aqui nada é escondido e nada é dado como feito sem conferir:
   5. qualquer falha sai com código ≠ 0 e a mensagem do git. Prova: work/stella/provas/prova_envia.py;
   6. depois do envio, a conferidora do circuito diz que quadros do mapa ficaram a rever (circuito, abaixo)."""
 import os, re, sys, subprocess
-CONVERSA = re.compile(r'(^|/)docs/status/pc/resultados(/|$)')   # a trava (dono 24/12): o que o PC respondeu numa conversa fica no PC (central/trabalho.conversa)
+CONVERSA = re.compile(r'(^|/)docs/status/pc/resultados(/|$)')   # a trava (dono 24/12): o que o PC respondeu numa conversa fica no PC (central/cabeca/resposta_da_cabeca.py)
 
 def git(*a, ok=True):
     r = subprocess.run(['git'] + list(a), capture_output=True, text=True)

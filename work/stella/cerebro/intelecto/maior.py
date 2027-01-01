@@ -657,7 +657,7 @@ def decidiu(frase):
 
 def mandou(frase):
     """A PESSOA MANDOU FAZER alguma coisa com esta frase (também no "sim" ao que o robô ofereceu)? True · False = só conversa ou pergunta · None = pediu para olhar, ou ele não leu esta. Com isso a
-    cabeça sabe se é trabalho ou conversa (central/trabalho._reparte)."""
+    cabeça sabe se é trabalho ou conversa (vagas.reparte)."""
     return _desta(frase or '').get('mandou')
 
 

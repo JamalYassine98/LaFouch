@@ -1,13 +1,13 @@
 """A AULA QUE VEM NA FALA: quem sobe à cabeça, aprende.
 
-    a fala da cabeça termina com o bloco AULA{…} (trabalho._pedidos_txt diz o formato) → ◇ propõe uma aula? o bloco sai da fala
+    a fala da cabeça termina com o bloco AULA{…} (o formato: cabeca/instrucao.A_AULA) → ◇ propõe uma aula? o bloco sai da fala
     → a ficha ou a conversa: entra na memória na hora (aprende_na_hora)
     → o material e a receita: viram cartão, e esperam o senhor aprovar (aprova)
 
 É o "propõe uma aula?" da página A SAÍDA e o cartão da página O COMO FEZ do circuito. O rascunho mora no PC: <caixa>/aulas/<id do pedido>.json."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, re, time, zlib
-import bibliotecaria, estudo, trabalho
+import bibliotecaria, estudo, resposta_da_cabeca
 from fonte import biblia, ferramentas, programa
 
 EM_ESPANHOL = {'respuestas': 'respostas', 'asunto': 'assunto', 'situacion': 'situacao', 'idioma': 'lingua', 'de_quien': 'de_quem', 'maneras': 'jeitos'}   # falando em espanhol, a cabeça às vezes escreve em espanhol também o nome do campo
@@ -81,7 +81,7 @@ def _passos(P, pid, porque):
         elif g.get('programa'):
             n = str(g['programa']).strip(); x = {'programa': n[:160], 'args': [str(a)[:120] for a in (g.get('args') if isinstance(g.get('args'), list) else [])][:6]}
             if not programa.existe(n):
-                feito = trabalho.no_lugar(pid, n)
+                feito = resposta_da_cabeca.no_lugar(pid, n)
                 if not feito or not feito.endswith('.py'): porque.append('não achei o programa "%s"' % n[:60]); return None
                 x['codigo'] = open(feito, encoding='utf-8').read(); x['programa'] = os.path.basename(feito)[:80]
                 if len(x['codigo']) > programa.CODIGO: porque.append('o programa "%s" é grande demais para a ficha' % x['programa']); return None
@@ -108,7 +108,7 @@ def _o_material(fala, j, pid, CX):
     dela, cada pergunta tem a resposta certa) e guardado no PC; aprovado, vai à FOLHA. O que não serve é dito na fala, nunca calado."""
     import entrada
     try:
-        arq = trabalho.no_lugar(pid, j['material'])
+        arq = resposta_da_cabeca.no_lugar(pid, j['material'])
         if not arq or not arq.endswith('.json'): raise ValueError('não achei o arquivo da aula')
         a = json.load(open(arq, encoding='utf-8')); materia = str(j.get('materia') or '').strip(); nome_bom = re.fullmatch('[a-z-]+', materia); ja_tem = entrada._aulas(materia) if nome_bom else []
         if not ja_tem and not (nome_bom and str(a.get('_materia') or '').strip()): raise ValueError('a matéria "%s" não existe na escola, e a aula não diz o nome dela ("_materia")' % materia)

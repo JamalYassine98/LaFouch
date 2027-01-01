@@ -262,7 +262,7 @@ def _papel(W, H):
 
 def _revela(I, nome):
     """a foto na pasta de onde o chat a leva → a marca do arquivo"""
-    import trabalho; n = '%s-%d.jpg' % (nome, int(time.time() * 1000)); pasta = os.path.join(trabalho.SESSOES, 'argus', 'fotos'); os.makedirs(pasta, exist_ok=True); I.save(os.path.join(pasta, n), quality=90)
+    from resposta_da_cabeca import FOTOS; n = '%s-%d.jpg' % (nome, int(time.time() * 1000)); os.makedirs(FOTOS, exist_ok=True); I.save(os.path.join(FOTOS, n), quality=90)
     return 'ARQUIVO{fotos/%s}' % n
 
 

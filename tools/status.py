@@ -12,7 +12,7 @@ Comandos:
   status.py comeco CLAUDINHO "assunto" arq1 arq2 anota o que vai mexer
   status.py fim   CLAUDINHO "resumo"             anota em 'últimas' e monta o STATUS.md
   status.py fila  CLAUDINHO <NN-assunto> "estado" ["descrição"]   cria/atualiza item da Fila
-  status.py pede-pc ARGUS "tarefa" [haiku|sonnet|opus] [estudo]   o Argus no PC faz o trabalho, repartindo entre os olhos dele (aprovado 08/12; os olhos sem nome: 28/12)
+  status.py pede-pc ARGUS "tarefa" [haiku|sonnet|opus]   o Argus no PC faz o trabalho, repartindo entre os olhos dele (aprovado 08/12; os olhos sem nome: 28/12)
   status.py pc <id>                              o andamento/resultado do pedido (o que mudou no ramo dele)
   status.py para-pc <id>                         para o pedido no PC
   status.py nota-pc <id> certo|corrigido ["o que foi corrigido"]   a NOTA do resultado do olho (dono 11/12: o acerto precisa de número)
@@ -145,14 +145,12 @@ def main(a):
     desc=a[4] if len(a)>4 else (ant[1] if len(ant)>1 else '')
     open(f,'w',encoding='utf-8').write(est+'\n'+desc.strip()+'\n');envia('status: fila %s — %s (%s)'%(nome,est[:60],n));print('ok, fila atualizada');return 0
   if c=='pede-pc':
-    # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao Argus no PC (o plantão: work/stella/central/trabalho.py)
-    # extras (em qualquer ordem): o modelo (haiku|sonnet|opus) e "estudo" — o pedido que pode rodar ao lado de outro estudo do mesmo papel (A COLHEITA, dono 11/12 22:20)
-    papel=a[1].upper();tarefa=a[2];ex=[x.lower() for x in a[3:]];mod=next((x for x in ex if x!='estudo'),None)
+    # SESSÕES POTENCIADAS (work/esbocos/sessoes-potenciadas, aprovado 08/12): o pedido ao Argus no PC (o plantão: work/stella/central/cabeca/)
+    papel=a[1].upper();tarefa=a[2];mod=a[3].lower() if len(a)>3 else None   # o modelo: haiku|sonnet|opus (sem ele, a escada escolhe)
     pid='%s-%s-%03d'%(papel.lower(),time.strftime('%m%d-%H%M%S'),int(time.time()*1000)%1000)   # (o milésimo: vários pedidos no mesmo segundo)
     commit=(git('rev-parse','origin/main').stdout.strip() if GIT else '0'*40)
     o={'id':pid,'papel':papel,'tarefa':tarefa,'commit':commit,'quem':papel,'em':time.strftime('%Y-%m-%d %H:%M:%S')}
     if mod: o['modelo']=mod
-    if 'estudo' in ex: o['estudo']=True
     os.makedirs(os.path.join(D,'pc'),exist_ok=True);json.dump(o,open(os.path.join(D,'pc',pid+'.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
     envia('status: %s pede ao PC %s'%(papel,pid));print('ok, pedido ao PC:',pid);return 0
   if c=='nota-pc':

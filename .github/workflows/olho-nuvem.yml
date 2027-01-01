@@ -3,8 +3,8 @@ name: Olho na nuvem (o PC desligado)
 #  — tools/configura-olho-nuvem.sh; trocar pede o dono rodar o configura de novo. O que roda aqui é o ARGUS na casa nuvem: 13/12.)
 
 # OS O ARGUS NA NUVEM (dono 09/12: "Sim use o github actions"; work/esbocos/olhos-nuvem): o pedido às sessões (docs/status/pc/<id>.json
-# no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — o mesmo trabalho.py, o mesmo ramo pc/<papel>/<id>.
-# Só o TESTE (a lista do que o olho pode — trabalho.py PODE/NUNCA — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
+# no main) que o PC não pegou em 6 min (desligado) roda AQUI pelos CRÉDITOS da API — a mesma cabeça (central/cabeca), o mesmo ramo pc/<papel>/<id>.
+# Só o TESTE (a lista do que o olho pode — central/cabeca/travas.py — vale igual; o oficial continua fechado). A CHAVE da API é LIDA na hora
 # do COFRE DA CASA (Secret Manager do lafouch-stella; dono 09/12: "eu criei uma chave versão nuvem") por uma ponte só deste robô
 # (tools/configura-olho-nuvem.sh, uma vez no Cloud Shell) — nunca copiada para o GitHub. Sem a ponte, não faz nada. UMA hierarquia só e
 # POR MOTIVO (dono 12/12 12:13): o PLANO primeiro (stella-claude-plano no cofre), os créditos depois; e a presença do PC decide quem faz.

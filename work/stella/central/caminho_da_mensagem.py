@@ -9,7 +9,7 @@
 É a página "O CAMINHO DA MENSAGEM" do circuito, e se lê como ela. Quem chama é a ponte, no PC (ponte_stella) e na nuvem (lugar): o mesmo caminho."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import datetime, os, re, threading, urllib.parse, urllib.request
-import aprende, balao, bibliotecaria, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_do_app, saida, trabalho
+import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, resposta_da_cabeca, saida
 import caminho_da_fala as caminho
 from fonte import biblia
 from voz import banco_da_voz
@@ -119,16 +119,16 @@ def sobe_a_cabeca(M):
     """SOBE À CABEÇA: vai a fala, o fio e a ferramenta que ele escolheu. O “recebido” aparece já; a resposta, depois. → True: subiu. Não foi: ele diz"""
     F = M.fala; chama, recado = F.r.get('chama'), F.r.get('recado'); sessao = (chama or recado)['sessao']
     try:
-        if chama: pedido = trabalho.pedido_da_conversa(chama, F.texto, (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % M.foto if M.foto else '') + o_que_a_cabeca_precisa(F))
+        if chama: pedido = pedido_a_cabeca.da_conversa(chama, F.texto, (' Ele mandou uma FOTO junto: %s — leia a imagem (Read) antes de começar.' % M.foto if M.foto else '') + o_que_a_cabeca_precisa(F))
         else: pedido = 'Recado do dono, trazido pelo Argus (chat do app LaFouch): "%s" — a mensagem dele: "%s". Leia, faça o que couber ao seu papel e responda curto (até 4 frases, em português, sem código): vai ao chat dele.' % (recado['texto'], F.texto)
-        motor = escada.modelo_sessao(F.texto, sessao)[0] if sessao in trabalho.SO_DO_DONO else None   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
-        id_ = trabalho.pede_local(sessao, pedido, 'chat', modelo=motor, robo=F.q, trabalho=intelecto.mandou(F.texto), fala=F.texto)
+        motor = escada.modelo_sessao(F.texto, sessao)[0] if sessao in pedido_a_cabeca.SO_DO_DONO else None   # (à Elia, o motor é o da pergunta dele: o texto da Bíblia que vai junto não é trabalho pesado)
+        id_ = pedido_a_cabeca.pede(sessao, pedido, 'chat', modelo=motor, robo=F.q, trabalho=intelecto.mandou(F.texto), fala=F.texto)
         conversas_em_espera.espera_a_cabeca(M.CX, M.doc, sessao, id_, {'quem': F.q, 'em': F.em, 'lugar': F.lugar, 'texto': F.texto, **({'ferramenta': chama['ferramenta']} if chama and chama.get('ferramenta') else {})}, M.outros)
     except Exception as e:
-        F.disse = (F.disse + ' Senhor, não consegui passar o pedido a %s agora (%s).' % (trabalho.quem_faz(sessao), str(e)[:120])).strip(); return False
+        F.disse = (F.disse + ' Senhor, não consegui passar o pedido a %s agora (%s).' % (resposta_da_cabeca.quem_faz(sessao), str(e)[:120])).strip(); return False
     if F.q == casa.STELLA and F.disse: M.balao.passo(F.disse[:200])
     M.log('conversa → pedido à cabeça: %s' % id_)
-    threading.Thread(target=trabalho.olha, kwargs={'avisa': M.log, 'so_locais': True}, daemon=True).start()   # o bilhete entregue na mão: o plantão o pega já
+    threading.Thread(target=caminho_da_cabeca.olha, kwargs={'avisa': M.log, 'so_deste_pc': True}, daemon=True).start()   # o bilhete entregue na mão: o plantão o pega já
     return True
 
 
@@ -142,7 +142,7 @@ def o_que_a_cabeca_precisa(F):
         if assunto: junto += ' O assunto (o Intelecto leu): "%s".' % assunto[0]
     except Exception as e: F.log('o fio para a cabeça (segue sem ele): %s' % str(e)[:120])
     if so_dele:
-        try: junto = (junto + '\nO QUE A FONTE TEM:\n' + (biblia.mostra(F.texto, F.aula_de(F.q), fio) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(F.texto)]   # (o pedido tem até 8.000 letras: trabalho.valida)
+        try: junto = (junto + '\nO QUE A FONTE TEM:\n' + (biblia.mostra(F.texto, F.aula_de(F.q), fio) or 'nada parecido, no texto nem nas aulas.'))[:7500 - len(F.texto)]   # (o pedido tem até 8.000 letras: pedido_a_cabeca.valida)
         except Exception as e: F.log('a fonte da Elia (segue sem ela): %s' % str(e)[:160])
     elif not (F.r.get('chama') or {}).get('ferramenta'):                # (escolheu a ferramenta: não falta ficha nem aula para esta fala)
         ficha = None

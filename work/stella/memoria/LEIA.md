@@ -725,12 +725,12 @@ pelas matérias da Stella → "não sei de qual ícone o senhor fala".
   TEMPO). O fio (`FIO_MIN`) e a bateria ficaram no relógio/na conta.
 
 **A cabeça e a bateria:**
-- A cabeça é UMA conversa que continua entre pedidos, a mesma para a Stella e o Argus (`trabalho.continua`, `--resume`, desde 13/12). Em 20/12
+- A cabeça é UMA conversa que continua entre pedidos, a mesma para a Stella e o Argus (`vagas.continua`, `--resume`, desde 13/12). Em 20/12
   18:47–19:09 foram 16 vezes na mesma conversa. Ela só lembra do que PASSOU POR ELA: o que a memória, o Groq ou o Haiku responderam, ela não viu.
 - A bateria (`robos/argus/bateria.py`) decide só pelo gasto: os passos que faltam × o que custa nascer; a única guarda é "nunca no meio de um
   passo". 19:34: "os ~8 passos que faltam custam aqui 91k a mais; nascer custa 80k" → nasceu no meio do assunto do ícone. A conta não inclui
   o que o dono apontou: a ida perdida à cabeça e ele repetindo tudo.
-- A cabeça que nasce lê "a memória" (`trabalho.instrucao`: "VOCÊ NASCE LEVE… busque na memória SÓ o assunto dele": `indice.py`, `planos.py`) — os
+- A cabeça que nasce lê "a memória" (`instrucao.texto`: "VOCÊ NASCE LEVE… busque na memória SÓ o assunto dele": `indice.py`, `planos.py`) — os
   dois são do PROJETO; a conversa do app não está em nenhum. Não há ferramenta de consulta para o caderno (`fonte/ferramentas.py`: 16
   ferramentas, nenhuma lê as conversas; `casos` lê lições e casos parecidos por palavras).
 
@@ -842,15 +842,15 @@ relido a cada pedido (as vagas do servidor). **Conferido** só com o Intelecto d
 
 **Medido depois das mudanças 1 e 2 (falas de verdade do dono, 00:28–00:34):** 7,0 a 10,1 s por fala (antes 15–25 s): a leitura 4,1–4,4 s,
 a resposta pronta aos 6,4–9,6 s. Uma fala (00:37) levou 17,6 s, com a leitura em 8,3 s — não explicado.
-**O Argus implementou pelo chat** (pedido `argus-1221-002859-849`, com a instrução nova de `trabalho.instrucao`): leu a linha do mapa, foi ao
+**O Argus implementou pelo chat** (pedido `argus-1221-002859-849`, com a instrução nova de `instrucao.texto`): leu a linha do mapa, foi ao
 laboratório (`git fetch` + `git switch -c`), mudou o ícone da Stella, montou, enviou a v760 (03ada45c7), disparou o `publicar-app` (terminou
 com sucesso) e voltou a pasta ao ramo de antes. Travou só em `gh run list` (fora da lista; o da lista é `gh api …/publicar-app.yml/runs`).
 **O relógio de um minuto** nesses pedidos: 75 s e 48 s parados antes de começar; o fim notado só na volta do minuto.
 
 **As três mudanças** (dono 21/12 00:31–00:32: "sim" · "sim" · "concordo"):
-1. **O pedido acorda o plantão:** `caminho_da_mensagem.sobe_a_cabeca`, logo depois de `trabalho.pede_local`, chama `trabalho.olha(so_locais=True)` numa
+1. **O pedido acorda o plantão:** `caminho_da_mensagem.sobe_a_cabeca`, logo depois de `pedido_a_cabeca.pede`, chama `caminho_da_cabeca.olha(so_deste_pc=True)` numa
    linha à parte — o mesmo que o ouvido da mesa já fazia (`volta`). Quem decide que a fala sobe continua sendo a leitura do Intelecto.
-2. **O plantão acompanha de perto o que roda:** `trabalho.anda()` (a parte de `_olha` que acompanha, fecha e para — agora num lugar só,
+2. **O plantão acompanha de perto o que roda:** `caminho_da_cabeca.anda()` (`o_que_roda`: entrega, fecha e para — agora num lugar só,
    `_anda`, usado pelos dois) roda a cada volta do plantão (3 s) enquanto há pedido rodando; sem nada rodando, não faz nada.
    `acompanha` passou a dizer se entregou.
 3. **A resposta pronta acorda a ponte:** quando `anda` entrega, o plantão dá o `ponte_stella.ACORDA.set()` (o "acorda" que a escuta de
@@ -860,16 +860,16 @@ entregue uma vez só) e as provas com as mesmas falhas (`prova_trabalho` 46/46, 
 
 ### 9.33 · O BALÃO "PENSANDO…" É DE QUEM PENSA (dono 21/12 00:56–01:42; work/esbocos/balao-pensando) — implementado, NÃO testado no celular
 
-A ponte conta ao app QUEM VAI RESPONDER pelo campo `quem` do pedido (`balao.Balao.quem` — um lugar só; só quando muda o que o app mostra, que é quem estava falando: `com`), o primeiro na frente e os outros a quem o dono falou depois, com vírgula. CEDO: o Intelecto escreve "para" na 2ª linha da ficha e a leitura passou a ser pedida AOS PEDAÇOS quando alguém ouve (`maior._pede(…, ve)` devolve a resposta montada, igual à de uma vez só — o texto e as forças; formato medido no PC em 21/12 01:45: `data: {content, completion_probabilities}` por pedaço, o último com `stop: true`) — `maior._entende` avisa pelo ouvinte que a conversa já punha na escada (`escada.escrevendo` → `escada.ouvinte()`: `ouve('para', nomes)`) quando a linha fecha. Ninguém em especial + o assunto é de outro = só no fim da leitura (`junta`). O passo da cabeça diz o nome de quem é o pedido (`trabalho.passo`: "a Stella está lendo o pedido…").
+A ponte conta ao app QUEM VAI RESPONDER pelo campo `quem` do pedido (`balao.Balao.quem` — um lugar só; só quando muda o que o app mostra, que é quem estava falando: `com`), o primeiro na frente e os outros a quem o dono falou depois, com vírgula. CEDO: o Intelecto escreve "para" na 2ª linha da ficha e a leitura passou a ser pedida AOS PEDAÇOS quando alguém ouve (`maior._pede(…, ve)` devolve a resposta montada, igual à de uma vez só — o texto e as forças; formato medido no PC em 21/12 01:45: `data: {content, completion_probabilities}` por pedaço, o último com `stop: true`) — `maior._entende` avisa pelo ouvinte que a conversa já punha na escada (`escada.escrevendo` → `escada.ouvinte()`: `ouve('para', nomes)`) quando a linha fecha. Ninguém em especial + o assunto é de outro = só no fim da leitura (`junta`). O passo da cabeça diz o nome de quem é o pedido (`registro_da_cabeca.passo`: "a Stella está lendo o pedido…").
 
 ### 9.34 · A cabeça com várias falas: cada fala no seu tempo (dono 21/12 02:07 "Aprovado") — implementado, NÃO testado com falas de verdade
 
 O que aconteceu (01:37–01:46): a proposta do .txt subiu (olho OBRA) e, 1 min 38 s depois, a pergunta à Stella; as duas respostas saíram juntas, 7 min depois, e os dois balões mostravam o mesmo "conferindo…". Medido no PC (oficina-1221-020909-824, lendo `obra-1221-013713-354.saida`): as três chamadas de olho com `run_in_background` False — a cabeça esperou cada olho, e o pedido novo só foi lido depois.
-- **Uma regra só para o segundo plano** (`trabalho.instrucao`): a frase de 09/12 ("NADA EM SEGUNDO PLANO") passou a valer para os COMANDOS; só os OLHOS vão em segundo plano (a de 13/12), e é isso que deixa a cabeça livre para a fala que chega no meio. A conversa fechada (a mesa) fica com a frase de antes.
-- **O passo é do pedido** (`trabalho.passo`): o olho que trabalha é o passo do pedido dele (`_olhos_do_argus`, que já existia); o resto conta só o que a cabeça fez desde que o pedido chegou (`entrega` guarda o ponto do registro em `e['desde']`). Limite: o que a cabeça faz por OUTRO pedido depois de este chegar ainda aparece no dele (o registro não diz de quem é cada passo).
-- **O gasto em cada pedido** (`trabalho._fecha`): o pedido entregue cedo (`acompanha`) nunca recebia o custo (36 de 36 sem número em 20–21/12); agora o resultado dele ganha `custo_usd`, `tokens`, `voltas`, `minutos` e `gasto_de` (os pedidos que a conversa atendeu naquela vez — o gasto é o da conversa inteira, não repartido).
+- **Uma regra só para o segundo plano** (`instrucao.texto`): a frase de 09/12 ("NADA EM SEGUNDO PLANO") passou a valer para os COMANDOS; só os OLHOS vão em segundo plano (a de 13/12), e é isso que deixa a cabeça livre para a fala que chega no meio. A conversa fechada (a mesa) fica com a frase de antes.
+- **O passo é do pedido** (`registro_da_cabeca.passo`): o olho que trabalha é o passo do pedido dele (`registro_da_cabeca.os_olhos`); o resto conta só o que a cabeça fez desde que o pedido chegou (`entra_na_conversa` guarda o ponto do registro em `Vaga.desde`). Limite: o que a cabeça faz por OUTRO pedido depois de este chegar ainda aparece no dele (o registro não diz de quem é cada passo).
+- **O gasto em cada pedido** (`caminho_da_cabeca.fecha`): o pedido entregue cedo (`entrega`) nunca recebia o custo (36 de 36 sem número em 20–21/12); agora o resultado dele ganha `custo_usd`, `tokens`, `voltas`, `minutos` e `gasto_de` (os pedidos que a conversa atendeu naquela vez — o gasto é o da conversa inteira, não repartido).
 - **A cabeça só distribui** (dono 21/12 02:25 "aprovado"; os desenhos em cima do circuito: cabeca-distribui-hoje/proposta): a condição dele foi "vale o motor mais eficiente, pela escada inteligente", e "o que eu não esperava é que a cabeça faz UMA coisa de cada vez". A conversa do Claude Code tem UM motor por vez, então quem faz cada pedido passou a ser um AJUDANTE dentro dela, em segundo plano, no motor que a escada deu ao pedido (`trabalho.modelo`, escrito na linha de cada pedido: `_pedidos_txt`) — o olho da função, ou o ajudante comum (`general-purpose`: não é olho, não passa pela conferência). Ela acorda no motor do trabalho dela, o simples, pela mesma escada (`modelo_argus` → `escada.modelo_sessao(…, peso='simples')`; se não der conta, a conferência a faz subir). O ajudante não vê a conversa: a instrução manda entregar o pedido inteiro, a ficha, o fio e as regras que valem para ele.
-- **A conferência é do pedido** (`trabalho._chamou_olho(saida, pid, juntos)`): às 01:45 a resposta da Stella voltou "erro: o Argus não conferiu esta parte" porque o olho Obra tinha sido chamado para OUTRO pedido da mesma conversa; agora a chamada que diz o id de outro pedido não conta (a instrução manda pôr o id na descrição da chamada).
+- **A conferência é do pedido** (`registro_da_cabeca.chamou_um_olho(saida, pid, juntos)`): às 01:45 a resposta da Stella voltou "erro: o Argus não conferiu esta parte" porque o olho Obra tinha sido chamado para OUTRO pedido da mesma conversa; agora a chamada que diz o id de outro pedido não conta (a instrução manda pôr o id na descrição da chamada).
 - **NÃO conferido**: nenhuma fala de verdade com a cabeça nova; se o motor leve dá conta de distribuir e repassar as regras; se a conversa atende mesmo o pedido novo enquanto os ajudantes trabalham.
 
 ### 9.35 · O balão nasce sem dono (dono 21/12 07:15–07:17: "não é legal ele retornar como 'stella' e de repente é o Argus que responde" · "Concordo, só implementa") — implementado, NÃO testado no celular
@@ -889,12 +889,12 @@ Medido no "Bom dia" das 07:30 (ponte.log + o registro do Intelecto): 23 s até a
 - **Achado no app (não mexido)**: se o último a falar foi um robô que não é o Argus nem a Stella (entrou pela conversa de mesa), a fala seguinte sem nome vai para ele e o app responde "ainda não conversa" sem mandar nada (`chatRobo`).
 
 ### 9.36b · A conversa não vai ao GitHub (24/12)
-O resultado de um pedido nascido na conversa do app (`trabalho.conversa`: `quem` = chat) é um arquivo do PC (`~/.stella/sessoes/conversas/<id>.json`): não entra em commit nem é empurrado. O código que ela mudou fica no ramo local `lf-…` (`trabalho.guardado` diz onde está). O pedido de trabalho das sessões segue como antes, no ramo `pc/…`. A trava: `tools/envia.py` recusa `docs/status/pc/resultados`.
+O resultado de um pedido nascido na conversa do app (`pedido_a_cabeca.veio_da_conversa`: `quem` = chat) é um arquivo do PC (`~/.stella/sessoes/conversas/<id>.json`): não entra em commit nem é empurrado. O código que ela mudou fica no ramo local `lf-…` (`resposta_da_cabeca.guardado` diz onde está). O pedido de trabalho das sessões segue como antes, no ramo `pc/…`. A trava: `tools/envia.py` recusa `docs/status/pc/resultados`.
 
 ### 9.37 · DESFEITO: "a cabeça só distribui" (o Claudinho, 21/12 07:5x) — a cabeça voltou a fazer ela mesma
 
 Às 07:34 o dono perguntou à Stella "Você releu mesmo ou só está mentindo?"; o pedido subiu (stella-1221-073435-223) e ficou "trabalhando…" mais de 10 minutos; ele mandou parar duas vezes (a memória respondeu, nada parou) e a fala seguinte ficou em "lendo o pedido…". A noite toda a mesma cabeça respondia em 25–40 s. O que mudou entre uma coisa e outra foi a instrução das 02:15–02:35 (9.34): o ajudante em segundo plano — um caminho que NUNCA tinha rodado de verdade (medido às 02:10: todas as chamadas com `run_in_background` False). Os dois testes das 02:3x eram perguntas de uma linha e não provaram esse caminho.
-- **Voltaram ao que eram** (a versão de 21/12 00:4x, `31e4cbe9b`): `trabalho.instrucao`, `trabalho._pedidos_txt`, `trabalho.modelo_argus` e `escada.modelo_sessao` (sem o `peso`). O circuito também.
+- **Voltaram ao que eram** (a versão de 21/12 00:4x, `31e4cbe9b`): `instrucao.texto`, `instrucao.dos_pedidos`, `caminho_da_cabeca.o_motor` e `escada.modelo_sessao` (sem o `peso`). O circuito também.
 - **Ficaram** (não dependem do segundo plano): o passo de cada pedido e com o nome de quem responde, a conferência de cada pedido (`_chamou_olho(saida, pid, juntos)`), o gasto em cada pedido.
 - **Para refazer**: provar primeiro, num teste de verdade no PC, que a conversa retoma sozinha quando um ajudante em segundo plano termina e que atende o pedido novo no meio; só então a instrução. A causa exata do pedido preso NÃO foi vista (o registro da sessão não é legível daqui).
 - **Como parar um pedido preso da conversa**: não há (o `status.py para-pc` só acha os pedidos do GitHub); hoje, só o "Religar" da Central.
@@ -940,7 +940,7 @@ no lugar dele), o cartão do plano quando o assunto é um plano aberto (planos.c
 - O fio (bibliotecaria.fio) traz NA FRENTE o cartão do plano ABERTO do assunto que o Intelecto leu (_plano_do_assunto → planos.mapa/cartao;
   as palavras do assunto pesam pela raridade entre os títulos, como no índice; metade do peso no título = é o plano). Também quando a fala abre
   o assunto. Vai à montagem, ao motor e à cabeça; a LEITURA não o recebe (ela é quem diz o assunto: lê antes de se saber qual é).
-- A cabeça recebe o assunto lido ("O assunto (o Intelecto leu)", ponte_stella) e a instrução (trabalho.instrucao): a ORDEM de fazer vira
+- A cabeça recebe o assunto lido ("O assunto (o Intelecto leu)", ponte_stella) e a instrução (instrucao.texto): a ORDEM de fazer vira
   plano no commit do trabalho (planos.guarda, estado aprovada, as palavras do dono); terminado e conferido, planos.muda → implementada (fechado:
   não volta ao fio). Conversa não vira plano. Os planos continuam só no git — nada de caminho novo na nuvem.
 

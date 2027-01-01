@@ -168,9 +168,9 @@ def _tela_da_frase(resto, telas):
 
 def _foto(r):
     """a foto que o corpo tirou → a marca ARQUIVO{…} na pasta da sessão do Argus: a conversa a entrega no balão (saida.arquivo). Quem grava é o aparelho (guarda_foto)."""
-    import trabalho, time as _t, aparelho
-    n = 'corpo-%d.jpg' % int(_t.time() * 1000)
-    return 'ARQUIVO{fotos/%s}' % n if aparelho.guarda_foto(r, os.path.join(trabalho.SESSOES, 'argus', 'fotos', n)) else None
+    import time, aparelho; from resposta_da_cabeca import FOTOS
+    n = 'corpo-%d.jpg' % int(time.time() * 1000)
+    return 'ARQUIVO{fotos/%s}' % n if aparelho.guarda_foto(r, os.path.join(FOTOS, n)) else None
 
 
 def _maos(busca, robo, quem=None, passos=None):
@@ -235,25 +235,22 @@ def _maos(busca, robo, quem=None, passos=None):
 def _andamento(busca, robo):
     """O QUE O PC ESTÁ FAZENDO AGORA (dono 21/12 08:16–08:52: "A obra terminou?" → "Verifico e respondo", e nada era verificado — work/esbocos/
     fala-acao, parte 2): os pedidos que o PC está trabalhando, o passo de cada um e os olhos que estão trabalhando — os MESMOS dados que já
-    alimentam as câmeras e o balão do app (central/trabalho: _RODANDO, passo, _olhos_do_argus) — e como terminaram os últimos (o registro
+    alimentam as câmeras e o balão do app (central/cabeca: vagas.RODANDO, registro_da_cabeca.passo e os_olhos) — e como terminaram os últimos (o registro
     trabalho.log da caixa; dos 3 mais novos, o que o pedido contou ao dono). Só no corpo do PC, onde o plantão roda os trabalhos; fora dele (a
     nuvem) não há o que ler: None. No lugar do "andamento das sessões" (pede_stella._andamento: lia docs/status/sessoes, das sessões que
     acabaram em 20/12, e só entrava quando a frase tinha certas palavras).
     O FORMATO É O DO SABER (bibliotecaria.sabe: as peças separadas por " | "): cada peça é UMA frase que se lê sozinha — o último pedido
     primeiro (21/12 09:14, na mesa: com tudo numa peça só, em linhas, o Intelecto copiava a 1ª linha, "nenhum trabalho rodando", e
     respondia isso a "o último pedido deu certo?")."""
-    T = sys.modules.get('trabalho')
-    if T is None or os.environ.get('STELLA_TRABALHO'): return None
-    import time
+    if 'caminho_da_cabeca' not in sys.modules or os.environ.get('STELLA_TRABALHO'): return None
+    import time, vagas, pedido_a_cabeca, registro_da_cabeca, resposta_da_cabeca
     so = lambda t, n: ' '.join(str(t or '').split())[:n]
     agora = []
-    for e in list(T._RODANDO.values()):
-        if 'log' not in e: continue
-        for p in e.get('P') or [e.get('p') or {}]:
-            if not p.get('id') or p['id'] in (e.get('feitos') or set()): continue
-            agora.append('agora %s trabalha no pedido "%s", desde %s; o passo: %s' % (casa.o_a(p.get('robo') or p.get('papel')), so(T.o_que(p), 140),
-                         time.strftime('%H:%M', time.localtime(e.get('t') or time.time())), T.passo(p['id'], p.get('papel'))))
-        for o, d in T._olhos_do_argus(e).items(): agora.append('agora %s trabalha: %s' % (casa.o_a(o), so(d, 100)))
+    for v in list(vagas.RODANDO.values()):
+        for p in v.espera():
+            agora.append('agora %s trabalha no pedido "%s", desde %s; o passo: %s' % (casa.o_a(pedido_a_cabeca.de_quem(p)), so(pedido_a_cabeca.o_que_pede(p), 140),
+                         time.strftime('%H:%M', time.localtime(v.comecou)), registro_da_cabeca.passo(p['id'], p['papel'])))
+        for o, d in registro_da_cabeca.os_olhos(v).items(): agora.append('agora %s trabalha: %s' % (casa.o_a(o), so(d, 100)))
     fim, vistos = [], set()
     try: L = open(casa.pc_central('trabalho.log'), encoding='utf-8', errors='ignore').read().splitlines()[-200:]
     except OSError: L = []
@@ -263,8 +260,7 @@ def _andamento(busca, robo):
         vistos.add(m.group(3)); o_que = ''
         if len(fim) < 3 and m.group(3).split('-')[0] not in casa.SO_DO_DONO:   # (o que ele conversa com a Elia é só deles) dos 3 mais novos, o que o pedido contou ao dono (o resultado no ramo dele) — o log só tem o número
             try:
-                r = T.resultado(casa.raiz(), {'id': m.group(3), 'papel': m.group(3).split('-')[0].upper()}) or {}
-                v = sys.modules.get('vigia'); o_que = so(v.para_o_dono(r.get('resumo')) if v else r.get('resumo') or r.get('motivo'), 200)
+                r = resposta_da_cabeca.le(casa.raiz(), {'id': m.group(3), 'papel': m.group(3).split('-')[0].upper()}) or {}; o_que = so(resposta_da_cabeca.para_o_dono(r.get('resumo')), 200)
             except Exception: o_que = ''
         fim.append('%s (às %s) %s%s' % ('o último pedido terminado' if not fim else 'o pedido antes dele' if len(fim) == 1 else 'um pedido de antes', m.group(2),
                    {'pronto': 'deu certo', 'erro': 'parou com erro', 'parado': 'foi parado'}.get(m.group(4), m.group(4)), (': ' + o_que) if o_que else ''))
@@ -322,10 +318,10 @@ def _foto_do_boletim(busca, robo, quem=None):
 
 def _parar_trabalho(busca, robo, quem=None):
     """PARE É PARA PARAR (dono 26/12 14:14–14:15: "Parem imediatamente, OS DOIS" · "Argus e Stella, parem, só PAREM", e nada parava: a ordem esperava atrás do trabalho): o que está sendo feito por quem
-    ele chamou (o Intelecto disse; nenhum nome = todos; a sós com um, ele) para na hora — central/trabalho.para_tudo; a Stella, também o estudo dela. Só com as mãos do dono (quem)."""
+    ele chamou (o Intelecto disse; nenhum nome = todos; a sós com um, ele) para na hora — caminho_da_cabeca.para_tudo; a Stella, também o estudo dela. Só com as mãos do dono (quem)."""
     if not quem: return ''
     import intelecto; de = intelecto.para_quem(); de = [str(x).lower() for x in ((robo,) if de is None else de)]
-    T = sys.modules.get('trabalho'); saiu, segue = T.para_tudo(de) if T else ([], [])
+    import caminho_da_cabeca; saiu, segue = caminho_da_cabeca.para_tudo(de)
     diz = lambda L: ' e '.join('%s ("%s")' % (casa.o_a(q), o[:80]) for q, o in L)
     import estuda; CX = casa.pc_central()
     e = _estudos('parar')(busca, robo, quem) if (not de or casa.STELLA in de) and os.path.isdir(CX) and estuda.folha(CX).get('estado') == 'estudando' else ''
@@ -367,7 +363,7 @@ def _ir_para_a_nuvem(busca, robo, quem=None):
 # em outra lista (OLHOS_FERRAMENTA), a linha "Ferramentas" escrita à mão no caderno (que ainda filtrava) e o texto fixo da conversa.
 # nome → (para que serve — vai na pergunta · a função que roda NA HORA, ou None = quem roda é a SESSÃO dele · o comando da sessão).
 # Na conversa ele pede qualquer uma do mesmo jeito ({"consulta": …}): a que tem função roda na hora; a que não tem, o pedido vai à sessão
-# dele já com o nome dela (trabalho.pedido_da_conversa). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
+# dele já com o nome dela (pedido_a_cabeca.da_conversa). A sessão lê esta mesma lista: python3 work/stella/cerebro/fonte/ferramentas.py
 FERRAMENTAS = {
     'onde_estou': ('onde VOCÊ está agora (no PC ou na nuvem), a sua versão e desde quando — nunca responda isso de cabeça', _onde_estou, 'python3 work/stella/cerebro/fonte/ferramentas.py consulta %s "<o quê>"' % 'onde_estou'),
     'memoria': ('as decisões do dono, o mapa do que foi aprovado, os documentos e os 10 conhecimentos (o jeito de pensar, os caminhos, os botões, as telas, o design, a loja, quem conserta o quê, os defeitos conhecidos, o vocabulário do dono, os casos resolvidos)', _memoria,

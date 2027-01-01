@@ -21,7 +21,7 @@ def o_que_faz(CX):
     o aparelho aberto (as câmeras do app)"""
     try: e = json.load(open(os.path.join(CX, 'estado.json'), encoding='utf-8-sig'))
     except Exception: e = {}
-    try: import trabalho; olhos = trabalho.olhos_agora()
+    try: import registro_da_cabeca; olhos = registro_da_cabeca.olhos_agora()
     except Exception: olhos = {}
     aparelho = sys.modules.get('aparelho')
     if aparelho and hasattr(aparelho, 'estado'): olhos = dict(olhos, **aparelho.estado())   # (o que fazem no aparelho vale mais)

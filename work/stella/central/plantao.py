@@ -27,7 +27,7 @@ os.environ.setdefault('ARGUS_ESTADO', os.path.join(CX, 'rodadas'))   # a fila (i
                                                                     # veem a rodada AO VIVO, e retomar continua de onde parou mesmo com o Ubuntu novo
 sys.path.insert(0, os.path.join(A, 'motor')); import plantao as P, montagem as M
 import saude as S   # o sinal de vida honesto: etapa com prazo, busca que nunca fica presa
-import trabalho as T   # o pedido "trabalho": o Argus no PC das sessões potenciadas (Fila 140, aprovado 08/12)
+import caminho_da_cabeca, vagas
 import estuda as E   # o pedido "estuda" (as sessões usam a placa do PC: pedido-estudar, dono 08/12)
 for d in ('pedidos', 'resultados', 'feitos'): os.makedirs(os.path.join(CX, d), exist_ok=True)
 
@@ -107,8 +107,8 @@ def atualiza_argus():
     """O plantão se atualiza sozinho (dono 03/12 06:10: "para já ser parte do Argus"): antes de cada pedido, a pasta
     work/stella/robos/argus desta cópia passa a ser a do main. Assim o Argus de HOJE chega ao PC sem reinstalar. Sem internet = desiste no prazo (saude.py), conta no estado e segue com o que tem."""
     # o plantão recomeça quando ELE ou um módulo que ele carrega uma vez só muda no main (08/12 noite: a lista nova do Argus no PC — o que
-    # ele pode publicar no Teste — chegou ao disco, mas o trabalho.py já carregado seguia com a velha)
-    # (10/12: valia só para o trabalho.py; o ciclo do cérebro — ciclo, estudo, aprende, cotas — também é carregado uma vez e o código
+    # ele pode publicar no Teste — chegou ao disco, mas a cabeça já carregada seguia com a velha)
+    # (10/12: valia só para ela; o ciclo do cérebro — ciclo, estudo, aprende, cotas — também é carregado uma vez e o código
     # novo dele só valia no próximo religar. Agora: TODO módulo da Stella que este processo carregou.)
     eu = os.path.abspath(__file__); meus = [eu] + carregados(); antes = [_conteudo(f) for f in meus]
     entra('buscando o código')
@@ -131,7 +131,7 @@ def atualiza_argus():
     mudou = [_conteudo(f) for f in meus] != antes or getattr(atualiza_argus, 'pendente', False)
     conversando = conversa_em_curso()   # NEM no meio de uma CONVERSA (mesa 14/12 12:06: o recomeço matou a dos óculos redondos)
     estudando = E.rodando()   # NEM no meio de um ESTUDO (17/12: o plantão que recomeça fecha o estudo em curso — estuda.arruma —, e um treino leva horas)
-    atualiza_argus.pendente = recomeco(mudou, T._RODANDO or conversando or estudando) == 'espera'
+    atualiza_argus.pendente = recomeco(mudou, vagas.RODANDO or conversando or estudando) == 'espera'
     if atualiza_argus.pendente: print('plantão novo no main: espera o trabalho%s%s em curso terminar' % (' e a conversa' if conversando else '', ' e o estudo %s' % estudando if estudando else ''), flush=True); return
     if mudou and __name__ == '__main__' and sys.argv[1:] != ['uma']:
         print('plantão novo no main: recomeçando com ele', flush=True)
@@ -530,7 +530,7 @@ def maior_de_pe(log=print):   # a cada volta do plantão (ele acorda também qua
         antigo = ['de um jeito que reparte o contexto da conversa'] * _de_outro_jeito(maior)
         # O QUE ESTÁ DE PÉ LIGADO DE UM JEITO DE ANTES é religado como a conversa precisa (maior.liga),
         # com ninguém a usá-lo, nunca no meio de uma conversa
-        if antigo and MAIOR.get('trocou') != antigo and not (P.pausado() or E.rodando() or T._RODANDO or conversa_em_curso()):
+        if antigo and MAIOR.get('trocou') != antigo and not (P.pausado() or E.rodando() or vagas.RODANDO or conversa_em_curso()):
             MAIOR['trocou'] = antigo; diz('troca', 'o Intelecto maior ligado %s: desligo e ligo de novo' % ' e '.join(antigo))
             _desliga_maior(maior); return False
         if maior.DE_PE['camadas'] not in (None, maior.INTEIRO) and not (P.pausado() or conversa_em_curso() or E.rodando()):
@@ -573,7 +573,7 @@ if __name__ == '__main__':
         # O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o código novo e os pedidos do Claudinho (pelo main) são
         # buscados quando o GitHub avisa (aviso-main.yml → presenca.mjs → ponte_stella.AVISO) — e na 1ª volta; no lugar dos 30 s, 5 min e 1 min
         ponte = sys.modules.get('ponte_stella'); main_ = ponte.AVISO['main'] if ponte else None
-        do_main = main_ != visto_main[0] or getattr(atualiza_argus, 'pendente', False) and not (E.rodando() or T._RODANDO)   # o código novo que esperava um trabalho acabar entra assim que ele acaba, antes do pedido seguinte (24/12: com pedidos um atrás do outro, esperava o próximo envio)
+        do_main = main_ != visto_main[0] or getattr(atualiza_argus, 'pendente', False) and not (E.rodando() or vagas.RODANDO)   # o código novo que esperava um trabalho acabar entra assim que ele acaba, antes do pedido seguinte (24/12: com pedidos um atrás do outro, esperava o próximo envio)
         if do_main:
             visto_main[0] = main_
             try: atualiza_argus()
@@ -594,11 +594,11 @@ if __name__ == '__main__':
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
         # A CABEÇA POR MOTIVO (dono 21/12 00:31: "sim" · "sim" · "concordo"): o pedido que RODA é olhado quando a cabeça DIZ algo (a fala dela, o
-        # resultado — trabalho.comeca acorda o plantão) ou acaba, e a resposta que ficou pronta ACORDA a ponte para entregá-la já.
-        if not P.pausado('trabalho') and T.anda(avisa_trabalho) and ponte: ponte.ACORDA.set()
+        # resultado — caminho_da_cabeca._ouve acorda o plantão) ou acaba, e a resposta que ficou pronta ACORDA a ponte para entregá-la já.
+        if not P.pausado('trabalho') and caminho_da_cabeca.anda(avisa_trabalho) and ponte: ponte.ACORDA.set()
         if do_main:   # os pedidos das sessões (no main) viram o Argus no PC — quando o main avisa
             if not P.pausado('trabalho'):
-                try: T.olha(R, avisa=avisa_trabalho)
+                try: caminho_da_cabeca.olha(R, avisa=avisa_trabalho)
                 except Exception as e: avisa_trabalho('trabalho (segue): %r' % e)
         try: maior_de_pe(lambda t: print(t, flush=True))   # o Intelecto maior de pé, na placa (cerebro/intelecto/maior.py)
         except Exception as e: print('o Intelecto maior (segue):', e, flush=True)

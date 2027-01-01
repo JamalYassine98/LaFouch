@@ -11,7 +11,7 @@
 # A HIERARQUIA DA STELLA (dono 13/12 12:56–13:01: "a stella pega a hierarquia e passa ao Argus"; aprovado 13:01): o Claude sai PRIMEIRO
 # DO PLANO DA SEMANA (o Claude Code com o login do plano, `claude -p`, sem chave nenhuma — _pelo_plano); o plano no limite, sem o Claude
 # Code ou sem o login nesta máquina → os CRÉDITOS DO MÊS (a chave); a RESERVA só com emergencia=True (cotas.py — 08/12). Uma regra só,
-# no PC e na nuvem, para a conversa, o trabalho de dentro e o estudo — a mesma do Argus e dos olhos (central/trabalho.py pergunta aqui: plano_cheio, claude_bin, anota_plano).
+# no PC e na nuvem, para a conversa, o trabalho de dentro e o estudo — a mesma do Argus e dos olhos (caminho_da_cabeca pergunta aqui: plano_cheio, claude_bin, anota_plano).
 # A IA NUNCA dá nem tira o selo de nada: ela explica; quem decide é a regra e o dono.
 # As chaves moram SÓ no PC do dono (variáveis GROQ_API_KEY, ANTHROPIC_API_KEY e ANTHROPIC_RESERVA_API_KEY; regra 22) — nunca no projeto.
 # DUAS CONTAS ANTHROPIC (dono 08/12): a do PLANO (a conta pessoal, os créditos do mês do Max/Ultra) = ANTHROPIC_API_KEY; a da RESERVA (a
@@ -107,7 +107,7 @@ def _plano_aqui(): return bool(os.environ.get('CLAUDE_CODE_OAUTH_TOKEN')) or os.
 
 def claude_bin():
     """onde está o Claude Code nesta máquina (o instalador põe em ~/.local/bin, que o plantão — aberto pela Stella — pode não ter no
-    caminho). None = não está instalado. Um lugar só: a escada (pensar pelo plano) e o Argus (trabalho.comeca) usam este."""
+    caminho). None = não está instalado. Um lugar só: a escada (pensar pelo plano) e a cabeça (caminho_da_cabeca.comeca) usam este."""
     return os.environ.get('STELLA_CLAUDE') or shutil.which('claude') or next(
         (c for c in (os.path.expanduser('~/.local/bin/claude'), os.path.expanduser('~/.claude/local/claude')) if os.access(c, os.X_OK)), None)
 
@@ -329,7 +329,7 @@ def _pergunta_degrau(d, texto, imagens, prazo=None, _de_novo=False, b=None):
     b = 'plano' → pelo plano da semana (sem gasto de crédito; uso None)."""
     if b == 'plano': return _pelo_plano(d, texto, imagens, prazo), None
     nome_chave = chave_do_bolso(d, b)
-    # no Argus no PC (central/trabalho.py) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (08/12)
+    # na cabeça do PC (caminho_da_cabeca._pensa) a chave vem como STELLA_<nome>: o Claude Code do plano não a vê, o cérebro da Stella sim (08/12)
     chave = (os.environ.get(nome_chave) or os.environ.get('STELLA_' + nome_chave)) if nome_chave else None
     if nome_chave and not chave: raise Pula('sem a chave %s neste computador' % nome_chave)
     try:

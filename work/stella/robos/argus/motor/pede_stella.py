@@ -192,7 +192,7 @@ def _segue_a_memoria(mensagem, ficha_, hesitou, caminho, quem=None, sessao='ARGU
     Claude do plano, com os olhos), pelo "chama" de sempre, já com o comando dela. A DÚVIDA entre situações que só a sessão faz = a sessão decide; a dúvida com
     outra situação segue para a conversa. → o resultado, ou None (o que se consulta, a conversa e o que sobe: a memória e quem pensa).
     UM LUGAR SÓ PARA OS DOIS CAMINHOS (dono 21/12 08:52, work/esbocos/fala-acao parte 2): a conversa (abaixo) e o passo da memória do
-    atendimento (caminho_da_fala.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (trabalho.cabeca). dito = a ferramenta que a STELLA escolheu pela vontade dela
+    atendimento (caminho_da_fala.atende, ANTES da resposta pronta) chamam este — sessao = a cabeça de quem responde (pedido_a_cabeca.sessao_de). dito = a ferramenta que a STELLA escolheu pela vontade dela
     (cerebro/livre.responde): é ela que se cumpre, e a marca da ficha não a troca por outra (26/12); a ficha só dá o como fez, se foi com essa ferramenta que ela o aprendeu."""
     ap = aprende_(); r_ = (ficha_ or {}).get('resolve') or {}
     if dito and r_.get('ferramenta') != dito: ficha_, r_ = None, {}
@@ -323,7 +323,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         # ninguém teve certeza (ou os pagos estão sem créditos): fala a melhor resposta que deu para ler — nunca fica mudo por isso
         j = r['resposta'] or ((r.get('ultima') or (None,))[0] if isinstance((r.get('ultima') or (None,))[0], dict) else None)
         if not (j and isinstance(j.get('consulta'), dict)): break
-        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o nome (trabalho.pedido_da_conversa)
+        if ferramentas.da_sessao(j['consulta'].get('onde')):   # a ferramenta que a SESSÃO dele roda (conferir o app, o selo, o esboço…): o pedido vai a ela, com o nome (pedido_a_cabeca.da_conversa)
             j = dict(j, resposta='Recebido, senhor. Minha sessão faz, confere e eu respondo aqui.', chama={'sessao': 'ARGUS', 'tarefa': mensagem, 'ferramenta': j['consulta']['onde']}); j.pop('consulta'); break
         if n_cons[0] >= ferramentas.MAX_CONSULTAS: break
         n_cons[0] += 1; c = j['consulta']; t_ = time.time(); res = ferramentas.consulta(dict(c, quem=maos_de) if c.get('onde') in ferramentas.FAZEM else c, 'argus'); usou.append(str(c.get('onde'))); caminho.append('⏱ consulta %.1f s' % (time.time() - t_))

@@ -7,11 +7,11 @@
 É o "A CABEÇA TERMINOU" da página A SAÍDA e o "A CONVERSA ESPERA" da página O CAMINHO DA MENSAGEM do circuito."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import json, os, subprocess, threading, time, urllib.error
-import aprende, aula_da_fala, bibliotecaria, conversa, escada, livre, pedido_do_app, saida, trabalho
-import caminho_da_fala as caminho
+import aprende, aula_da_fala, bibliotecaria, caminho_da_cabeca, conversa, escada, livre, pedido_do_app, registro_da_cabeca, saida
+import caminho_da_fala as caminho, pedido_a_cabeca as pedido, resposta_da_cabeca as resposta_dela
 from fonte import biblia
 
-PRAZO = trabalho.TEMPO_MAX + 600   # segundos: passou disso sem notícia, ninguém mais vem
+PRAZO = caminho_da_cabeca.TEMPO_MAX + 600   # segundos: passou disso sem notícia, ninguém mais vem
 _TRAVA = threading.RLock()
 
 
@@ -56,7 +56,7 @@ def olha(CX, de_novo, log=print):
 
 def mostra_o_passo(CX, c, log=print):
     """O BALÃO MOSTRA O PASSO da cabeça, só quando muda"""
-    p = trabalho.passo(c['id'], c['sessao'])
+    p = registro_da_cabeca.passo(c['id'], c['sessao'])
     if not p or p == c.get('passo'): return
     try: pedido_do_app.mostra(c['doc'], 'andamento', p); _muda(CX, c, lambda x: dict(x, passo=p))
     except Exception as e: log('o passo da cabeça (segue): %s' % str(e)[:160])
@@ -75,8 +75,8 @@ def a_cabeca_terminou(CX, c, log=print):
     """A CABEÇA TERMINOU: a resposta fica pronta e volta à conversa. → False: ela ainda trabalha"""
     resposta = c.get('resposta')   # (já estava pronta, e a nuvem não a recebeu: só se entrega)
     if not resposta:
-        r = trabalho.resultado(casa.raiz(), {'id': c['id'], 'papel': c['sessao']}) or {}
-        if r.get('estado') not in trabalho.ESTADOS_FIM and time.time() - c['em'] < PRAZO: return False
+        r = resposta_dela.le(casa.raiz(), {'id': c['id'], 'papel': c['sessao']}) or {}
+        if r.get('estado') not in resposta_dela.ACABOU and time.time() - c['em'] < PRAZO: return False
         aprende.na_caixa(CX); resposta = _a_resposta(CX, c, r, log); _muda(CX, c, lambda x: dict(x, resposta=resposta))
     if _entrega(c, resposta, log): _muda(CX, c, lambda x: None)
     return True
@@ -97,7 +97,7 @@ def _a_resposta(CX, c, r, log):
     """do que a cabeça disse à fala que vai ao dono, com as palavras de quem subiu"""
     fala = c['fala']; q = fala['quem']; pronto = r.get('estado') == 'pronto'
     ela_conta = q == casa.STELLA and pronto and not _e_perigo(fala['texto'])
-    dito, cartao = o_que_ela_ensinou(CX, c, trabalho.para_o_dono(r.get('resumo')), log) if pronto else ('', None)
+    dito, cartao = o_que_ela_ensinou(CX, c, resposta_dela.para_o_dono(r.get('resumo')), log) if pronto else ('', None)
     texto, anexo = saida.arquivo(_o_que_dizer(c, r, dito, ela_conta, log), c['id'], CX, log)
     if ela_conta: texto = a_stella_conta(CX, fala, texto, cartao, log)
     if q in casa.SO_DO_DONO: texto = _a_trava(texto, fala['texto'], biblia.aula_aberta(c['doc'].get('dados') or {}), pronto, log)
@@ -121,9 +121,9 @@ def o_que_ela_ensinou(CX, c, dito, log=print):
 def _o_que_dizer(c, r, dito, ela_conta, log):
     """o que a cabeça trouxe; ou que parou, ou que não conseguiu, e por quê"""
     estado, motivo, q = r.get('estado'), r.get('motivo'), c['fala']['quem']
-    if c['sessao'] == 'ARGUS': return trabalho.ao_dono(dito) if dito else trabalho.fala_da_cabeca(r)
+    if c['sessao'] == 'ARGUS': return resposta_dela.ao_dono(dito) if dito else resposta_dela.como_acabou(r)
     if estado == 'pronto': return (dito or 'Pronto, senhor.') + _mexeu_no_projeto(c, r, ela_conta, log)
-    if estado == 'parado' and not motivo: return trabalho.fala_da_cabeca(r)      # o dono mandou parar
+    if estado == 'parado' and not motivo: return resposta_dela.como_acabou(r)      # o dono mandou parar
     if q in casa.SO_DO_DONO: log('%s não respondeu (%s): %s' % (q, estado, str(motivo)[:200])); return 'Não consegui pensar nisso agora, senhor. Pode me dizer de novo?'
     if estado == 'parado': return 'Parei, senhor: %s.' % motivo
     return 'Não consegui, senhor%s.' % (': ' + str(motivo)[:200] if motivo else ' (o PC não terminou a tempo)')
@@ -133,8 +133,8 @@ def _mexeu_no_projeto(c, r, ela_conta, log):
     """◇ MEXEU NO PROJETO? Fica no ramo dela, e nada entra sozinho. Quando é a Stella quem conta, isso não é coisa dela: vai ao registro"""
     if c['fala']['quem'] in casa.SO_DO_DONO: return ''
     p = {'id': c['id'], 'papel': c['sessao']}; raiz = casa.raiz()
-    L = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), trabalho.guardado(raiz, p))], capture_output=True, text=True).stdout.split()
-    L = [x for x in L if not x.startswith(trabalho.PASTA + '/')]
+    L = subprocess.run(['git', '-C', raiz, 'diff', '--name-only', '%s...%s' % (r.get('commit', ''), resposta_dela.guardado(raiz, p))], capture_output=True, text=True).stdout.split()
+    L = [x for x in L if not x.startswith(pedido.PASTA + '/')]
     if not L: return ''
     if ela_conta: log('o pedido %s mudou no ramo dele: %s' % (c['id'], ', '.join(L[:6]))); return ''
     return ' (mudou %d arquivo%s — esperando a %s conferir)' % (len(L), 's' if len(L) > 1 else '', c['sessao'])

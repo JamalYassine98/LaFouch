@@ -25,7 +25,7 @@ gcloud builds submit "$CTX" --tag "$IMG" --project "$P"
 SEGREDOS=""
 # no cofre as chaves têm o nome da Stella (dono 07/12 10:15); para o código continuam GROQ_API_KEY e ANTHROPIC_API_KEY (o plano, conta pessoal) + ANTHROPIC_RESERVA_API_KEY (a reserva, conta da loja — dono 08/12)
 # + o PLANO dos olhos (12/12, juntar a casa nuvem): CLAUDE_CODE_OAUTH_TOKEN = o `claude setup-token` do dono (stella-claude-plano) — os olhos
-# desta máquina usam o plano primeiro e os créditos só com o plano cheio (trabalho.conta), a mesma hierarquia do PC
+# desta máquina usam o plano primeiro e os créditos só com o plano cheio (caminho_da_cabeca.comeca), a mesma hierarquia do PC
 for PAR in GROQ_API_KEY=stella-groq ANTHROPIC_API_KEY=stella-anthropic ANTHROPIC_RESERVA_API_KEY=stella-anthropic-reserva CLAUDE_CODE_OAUTH_TOKEN=stella-claude-plano; do K=${PAR%%=*}; S=${PAR#*=}
   if gcloud secrets describe "$S" --project "$P" >/dev/null 2>&1; then
     gcloud secrets add-iam-policy-binding "$S" --project "$P" --member "serviceAccount:$CONTA" \

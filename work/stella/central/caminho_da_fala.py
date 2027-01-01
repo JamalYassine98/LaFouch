@@ -12,7 +12,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, trabalho, pede_stella
+import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, pedido_a_cabeca, pede_stella
 from fonte import ferramentas, biblia
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
@@ -204,12 +204,12 @@ def escolhe(F):
 def faz(F, ficha, caminho, ferramenta=None):
     """FAZER: a ferramenta roda, ou as mãos tocam no app, e o que aconteceu volta a quem fez. A que SÓ A CABEÇA FAZ volta como pedido a ela
     (chama). ferramenta = a que ele escolheu; sem ela, a que o Intelecto disse ao ler (a reserva)."""
-    return pede_stella._segue_a_memoria(F.texto, ficha, None, caminho, quem=ARGUS.upper(), sessao=trabalho.cabeca(F.q), dito=ferramenta)
+    return pede_stella._segue_a_memoria(F.texto, ficha, None, caminho, quem=ARGUS.upper(), sessao=pedido_a_cabeca.sessao_de(F.q), dito=ferramenta)
 
 
 def pede_ajuda(F):
     """PEDIR AJUDA: sobe à cabeça de quem responde, o Claude do PC. A resposta chega depois (conversas_em_espera.a_cabeca_terminou)"""
-    return {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': trabalho.cabeca(F.q)},
+    return {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': pedido_a_cabeca.sessao_de(F.q)},
             'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
 
 

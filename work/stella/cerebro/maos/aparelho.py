@@ -350,7 +350,7 @@ def _senta(quem, log=None):
 
 
 def levanta(quem):
-    """o trabalho do olho acabou (trabalho.acompanha): as mãos dele saem da sala e o cômodo dele fecha no app (na_mesa). Sem ele na sala,
+    """o trabalho do olho acabou (caminho_da_cabeca.entrega): as mãos dele saem da sala e o cômodo dele fecha no app (na_mesa). Sem ele na sala,
     nada. A cadeira do próprio Argus não se levanta: fica com ele enquanto a sala viver."""
     f = _SALA.get(quem)
     if f is not None and quem in casa.OLHOS_TODOS and quem != DO_ARGUS: f.put(None)

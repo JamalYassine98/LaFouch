@@ -1,6 +1,6 @@
 # A CONFERÊNCIA DA STELLA (dono 07/12, ponto 2: "pensar e conferir antes de responder") — UM lugar só para a regra fixa "o que ela afirma
 # tem de estar na fonte": usada na conversa (robos/argus/motor/pede_stella.py) e — 12/12 — na CONFERÊNCIA DO
-# ARGUS de cada parte que um olho devolve (parte, abaixo; o trabalho.py exige que ela rode para cada pedido).
+# ARGUS de cada parte que um olho devolve (parte, abaixo; caminho_da_cabeca.confere exige que ela rode para cada pedido).
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import re
 
@@ -28,7 +28,7 @@ def tem_fonte(diz, fonte, minimo=0.6):
 #     o "26 telas" passava por haver um 26 qualquer no mapa); o número contado sem palavra ("Início 11") vale se bater com uma medida ou
 #     estiver escrito. Só o que o código não consegue medir sobe ao degrau de cima (--compara: a mesma parte refeita no motor acima);
 #   · o resultado volta à ESCADA (escada.anota_olho): é assim que ela aprende a pesar cada olho.
-# Grava docs/status/pc/resultados/<pedido>.conferencia.json na pasta do trabalho — o trabalho.py não dá o pedido por pronto sem ela.
+# Grava docs/status/pc/resultados/<pedido>.conferencia.json na pasta do trabalho — caminho_da_cabeca.confere não dá o pedido por pronto sem ela.
 import json, os, subprocess
 NUM = re.compile(r'(?<![\w./:#-])\d+(?:[.,]\d+)?(?![\w/:-])')   # o número solto (não o pedaço de um id, de um caminho ou de arquivo:linha)
 CONTAGEM = re.compile(r'(?<![\w./:#-])(\d+)\s+(?:telas?|fichas?|linhas?|itens?|arquivos?|pastas?|se[cç][oõ]es|bot[oõ]es|aprovad[oa]s|olhos|regras|pedidos)\b', re.I)
