@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a conferidora tranca o que já tem o selo",
- "arquivos": [
-  "work/stella/robos/argus/setor_codigo/conferidora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798796238.3350568,
+   "r": "a conferidora tranca o que já tem o selo (só local)"
+  },
   {
    "t": 1798796175.717914,
    "r": "parte 1: a conferidora do código, inteira (só local)"
@@ -40,10 +42,6 @@
   {
    "t": 1798744459.4453616,
    "r": "câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa"
-  },
-  {
-   "t": 1798743465.1225374,
-   "r": "v820 no Teste (a câmera do balão sem ligação pendente), esperando o teste do dono; a cerca no celular e a frase repetida enviadas e testadas"
   }
  ],
  "bateria": {

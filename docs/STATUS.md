@@ -14,7 +14,6 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | a conferidora tranca o que já tem o selo | work/stella/robos/argus/setor_codigo/conferidora.py |
 
 ## Fila
 
@@ -343,6 +342,7 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 
 ## Últimas mudanças (a mais nova em cima)
 
+- 01/01 06:37 — CLAUDINHO: a conferidora tranca o que já tem o selo (só local)
 - 01/01 06:36 — CLAUDINHO: parte 1: a conferidora do código, inteira (só local)
 - 01/01 05:30 — CLAUDINHO: o circuito pronto (104 desenhos), e a conferidora: olha a tela, entrega o mapa do arquivo, confere o código e tranca os arquivos da Stella no computador. Nada do código da Stella mudou
 - 31/12 23:05 — CLAUDINHO: o código pelo circuito: a parte do PC inteira (plantão, nuvem, Central, Claudinho, casas, bateria)
@@ -352,4 +352,3 @@ Histórico antigo (até 19/11 23:50): docs/status/historico-antigo.md
 - 31/12 17:46 — CLAUDINHO: o caminho velho das palavras saiu; o circuito arrumado: 53 caixas repetidas a menos, linhas retas
 - 31/12 16:32 — CLAUDINHO: passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)
 - 31/12 16:14 — CLAUDINHO: câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa
-- 31/12 15:57 — CLAUDINHO: v820 no Teste (a câmera do balão sem ligação pendente), esperando o teste do dono; a cerca no celular e a frase repetida enviadas e testadas
