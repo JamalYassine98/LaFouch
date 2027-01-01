@@ -2,12 +2,11 @@
 # nuvem reserva"). A CONVERSA de um robô é atendida no PC quando o PC dele está presente; com o PC fora, a NUVEM liga a máquina stella-mesa
 # com o nome do robô e o mesmo atendimento roda de lá (no_escritorio); o PC voltou → a ponte dele atende de novo.
 #   · presença ao vivo: presenca/<robô>/pc = {on, desde} (B2 do Argus; o PC grava com "ao desconectar")
-#   · crachá na nuvem: a máquina roda com a conta stella-nuvem e o Google prova quem ela é → stellaPasse {robo} (sem chave guardada)
-#   · as cotas: o caderno único (base/cotas.py) com o crachá do robô; o escritório soma o que a máquina gastou ao terminar
+#   · as cotas: o caderno único (base/cotas.py) com o crachá do robô (base/cracha.py); o escritório soma o que a máquina gastou ao terminar
 # O CORPO do Argus no app do dono (o vigia: mãos e olhos pela sala) é do PC: ele acorda POR LÓGICA pela escuta ao vivo (presenca.mjs), que
 # só o PC tem (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA não por TEMPO"). Na nuvem, sem a escuta, esperar o celular seria relógio.
-import os, sys, json, time
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa
+import os, sys, time
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')); import casa, cracha
 ROBOS = casa.ROBOS   # os seis da S.T.E.L.L.A — UMA lista só (dono 07/12 05:07: "uma só Stella… somente 1 robô de cada")
 CPU, GIB = 1, 2   # o tamanho da máquina stella-mesa (sobe_mesa.sh): a cota soma o que ela usa
 RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https://lafouch-teste-default-rtdb.firebaseio.com (B2); vazio = sem troca
@@ -17,36 +16,12 @@ RTDB = os.environ.get('STELLA_RTDB', os.environ.get('ARGUS_RTDB', ''))   # https
 # A MARCA é posta por quem NASCE na nuvem (nuvem/mesa.py), nunca ao importar este arquivo: com o setdefault aqui, o PC que importa lugar
 # passava a se achar a nuvem (mesa 11/12 22:29: "Estou na nuvem", com o PC ligado)
 TRAB = os.environ.get('STELLA_TRABALHO') or '/tmp/stella-mesa'
-_PASSE = {}
-METADATA_ID = 'http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity?audience=%s&format=full'
-
-
-def passe(robo, projeto=None):
-    """o crachá do robô NA NUVEM, sem chave: a conta do corpo (casa.conta('nuvem'), que mora na casa) pede a prova ao Google
-    (metadata, format=full traz o e-mail) → stellaPasse {robo} do `projeto` (o escritório, se não disser; o cérebro: casa.CASA_NUVEM)
-    → login → idToken. Vale ~1 h por robô e projeto; renova sozinho."""
-    import urllib.request
-    projeto = projeto or casa.ESCRITORIO; k = (robo, projeto); PASSE = casa.porta_passe(projeto)
-    t = _PASSE.get(k)
-    if t and t['ate'] > time.time() + 120: return t['id']
-    # a prova de quem pede: a que já veio pronta (STELLA_PROVA: o Argus na nuvem no GitHub, 12/12 — lá não há o metadata do Google) ou a
-    # do Google do corpo (o endereço é service-accounts/default/identity; 08/12: era service-account/identity, que dá 404)
-    prova = os.environ.get('STELLA_PROVA') or urllib.request.urlopen(urllib.request.Request(METADATA_ID % PASSE,
-                               headers={'Metadata-Flavor': 'Google'}), timeout=10).read().decode()
-    pede = lambda u, c: json.load(urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(c).encode(), headers={'Content-Type': 'application/json'}), timeout=20))
-    p = pede(PASSE, {'robo': robo, 'token': prova})
-    s = pede('https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key=' + casa.CHAVE_PUBLICA[projeto], {'token': p['token'], 'returnSecureToken': True})
-    _PASSE[k] = {'id': s['idToken'], 'ate': time.time() + 3300}; return s['idToken']
 
 
 def rtdb(robo, caminho, valor=None):
     """lê (valor None) ou grava no Realtime Database com o crachá do robô. Falhou = None (nunca derruba a mesa)."""
-    import urllib.request
     if not RTDB: return None
-    try:
-        u = '%s/%s.json?auth=%s' % (RTDB.rstrip('/'), caminho, passe(robo))
-        r = urllib.request.Request(u, data=None if valor is None else json.dumps(valor).encode(), method='GET' if valor is None else 'PUT', headers={'Content-Type': 'application/json'})
-        return json.load(urllib.request.urlopen(r, timeout=10))
+    try: return cracha.chama('GET' if valor is None else 'PUT', '%s/%s.json?auth=%s' % (RTDB.rstrip('/'), caminho, cracha.de(robo)), valor, prazo=10)
     except Exception: return None
 
 
@@ -82,39 +57,32 @@ def volta(log=print):
 
 def trabalhando(CX):
     """há olho rodando ou conversa esperando a resposta de um olho? (o corpo da nuvem não sai no meio — motivo, não relógio)"""
-    import trabalho as T, ponte_stella as P
-    f = os.path.join(CX, P.PENDENTES)
-    try: pend = bool(json.load(open(f, encoding='utf-8'))) if os.path.exists(f) else False
-    except ValueError: pend = False
-    return bool(T._RODANDO) or pend
+    import trabalho as T, conversas_em_espera
+    return bool(T._RODANDO or conversas_em_espera.lista(CX))
 
 
 def escritorio_volta(robo, log=print):
     """UMA volta do escritório na nuvem: os olhos chamados (começar, fechar, entregar) e as conversas novas do chat. Devolve True se
     atendeu alguma conversa."""
-    import ponte_stella as P, trabalho as T
-    tok = passe(robo); veio = False
+    import caminho_da_mensagem as caminho, conversas_em_espera, pedido_do_app, trabalho as T
+    veio = False; atende = lambda doc: caminho.atende(caminho.Mensagem(TRAB, doc, log))
     if trabalhando(TRAB) or T.locais():   # os olhos que o Argus chamou: começar, fechar e entregar a resposta
-        volta(log); P.anda_pendentes(TRAB, tok, log); P.fecha_pendentes(TRAB, tok, log)
-    for doc in P.novos(robo, tok):
+        volta(log); conversas_em_espera.olha(TRAB, atende, log)
+    for doc in pedido_do_app.novos(robo, ('conversa',)):
         if (doc.get('dados') or {}).get('com') in casa.SO_DO_DONO: continue   # A ELIA ESPERA O PC (o plano dela, 25/12): o Intelecto e a cabeça dela são os de lá, e aqui a cabeça é paga. O pedido fica 'novo': a ponte o atende quando o PC ligar
-        if doc.get('acao') not in P.ACOES_CONVERSA or not P.pega(doc, tok): continue
-        veio = True; log('escritório (nuvem): conversa %s' % doc['_id'])
-        try:
-            res = P.conversa(TRAB, doc, robo, log=log, tok=tok)
-            if res is not None: P.responde(doc, 'feito', res, passe(robo))   # None = virou pedido ao olho: a resposta vai pelas pendentes
-        except Exception as e: P.responde(doc, 'falhou', json.dumps({'erro': str(e)[:300]}, ensure_ascii=False), passe(robo)); log('escritório falhou: %s' % e)
+        if not pedido_do_app.pega(doc): continue
+        veio = True; log('escritório (nuvem): conversa %s' % doc['_id']); atende(doc)
     return veio
 
 
 def no_escritorio(robo, log=print, dorme=time.sleep, cada=3):
     """UM ARGUS SÓ (dono 07/12 05:04–05:07): com o PC desligado, a conversa do escritório (pedido 'conversa', lugar sala|mesa) é
-    atendida AQUI pelo MESMO atendimento do PC (ponte_stella.conversa → caminho_da_fala.atende: as lições, os casos, a memória única).
-    O PC voltou → sai (a ponte dele atende). Quem PEGA o pedido primeiro (ponte_stella.pega, de uma vez) responde: nunca os dois."""
+    atendida AQUI pelo MESMO caminho do PC (caminho_da_mensagem → caminho_da_fala: as lições, os casos, a memória única).
+    O PC voltou → sai (a ponte dele atende). Quem PEGA o pedido primeiro (pedido_do_app.pega) responde: nunca os dois."""
     if robo not in ROBOS: log('robô desconhecido: %s' % robo); return 2
     here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here); sys.path.insert(0, os.path.join(here, '..', 'cerebro'))
     import cotas
-    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: passe(robo, projeto)))   # o caderno único das cotas
+    if RTDB and cotas._CADERNO[0] is None: cotas.usar(cotas.CadernoNuvem(lambda projeto: cracha.de(robo, projeto)))   # o caderno único das cotas
     os.makedirs(TRAB, exist_ok=True); t0 = ultimo = time.time()
     try: import aprende, conversa; aprende.na_caixa(TRAB); conversa.fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
     except Exception as e: log('fuso: não li o último (%s) — sigo no relógio da máquina' % e)

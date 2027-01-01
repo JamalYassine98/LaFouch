@@ -287,7 +287,7 @@ def valida(p):
     return dict(p, id=pid, papel=papel, tarefa=tarefa, commit=commit, modelo=m or None, estudo=bool(p.get('estudo')))
 
 
-# O PEDIDO QUE VEM DA CONVERSA (o trabalho que quem responde manda à cabeça dele ou a um olho — ponte_stella._conversa): a ponte do PC põe o
+# O PEDIDO QUE VEM DA CONVERSA (o trabalho que quem responde manda à cabeça dele ou a um olho — caminho_da_mensagem): a ponte do PC põe o
 # pedido AQUI, na pasta local (sem passar pelo main); o resto é o mesmo caminho (o Argus no PC, o ramo pc/<papel>/<id>, o resultado no ramo).
 LOCAIS = os.path.join(SESSOES, 'pedidos')
 

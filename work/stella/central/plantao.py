@@ -139,8 +139,8 @@ def atualiza_argus():
 
 
 def conversa_em_curso():
-    """há uma conversa sendo atendida AGORA (a ponte da Stella conta as dela)"""
-    ps_ = sys.modules.get('ponte_stella'); return bool(ps_ and (getattr(ps_, 'EM_CURSO', None) or {}).get('n'))
+    """há uma conversa sendo atendida AGORA?"""
+    mesa = sys.modules.get('conversa_de_mesa'); return bool(mesa and mesa.alguem_conversa())
 
 
 def ferramentas():
@@ -264,8 +264,8 @@ def faz_voz(p, pid, saida):
         if m:
             sai = os.path.join(m, 'sai', pid + '.json')
             json.dump({'pedido': cam(ped), 'saida': cam(saida)}, open(os.path.join(m, 'entra', pid + '.json'), 'w', encoding='utf-8'))
-            import ponte_stella
-            t2 = time.time(); limite = ponte_stella.fala_teto(p['fala']) if p.get('fala') else 1500   # o teto de uma fala é a conta pela frase (um lugar só: a ponte)
+            from voz import banco_da_voz
+            t2 = time.time(); limite = banco_da_voz.teto(p['fala']) if p.get('fala') else 1500   # o teto de uma fala é a conta pela frase
             while not os.path.exists(sai):
                 if time.time() - t2 > limite: break
                 time.sleep(1)
@@ -275,7 +275,7 @@ def faz_voz(p, pid, saida):
             elif p.get('fala'):
                 # A FALA TRAVADA NÃO SEGURA A FILA (10/12 16:19, no PC do dono: o motor parou no meio de "Preséntemela cuando quiera." e
                 # o plantão ficou mais de 10 min esperando, com as outras falas e um estudo atrás): cada frase tem o teto dela
-                # (ponte_stella.fala_teto); passou do teto, o motor está travado — desliga-o (o próximo pedido liga um novo, limpo) e esta frase fica
+                # (banco_da_voz.teto); passou do teto, o motor está travado — desliga-o (o próximo pedido liga um novo, limpo) e esta frase fica
                 # sem voz. Não se tenta de novo pelo caminho de uma vez só: a conversa já seguiu.
                 v = _batida(m)
                 if v and v.get('pid'): mata(v['pid'], _no_windows(v))
@@ -357,7 +357,7 @@ def faz(arq):
         atualiza_argus()
         entra({'app': 'conferindo o app', 'site': 'conferindo o site'}.get(setor, setor))
         if setor == 'voz' and p.get('tira'):   # tirar falas erradas do banco (dono 11/12): {"setor": "voz", "tira": {"robo": …, "etiquetas": […]}}
-            import ponte_stella; res.update(ponte_stella.banco_tira(CX, p['tira']['robo'], p['tira']['etiquetas'], lambda t: print(t, flush=True))); raise StopIteration
+            from voz import banco_da_voz; res.update(banco_da_voz.tira(CX, p['tira']['robo'], p['tira']['etiquetas'], lambda t: print(t, flush=True))); raise StopIteration
         if setor == 'voz':
             res.update(faz_voz(p, pid, saida)); raise StopIteration
         if setor == 'gesto':
@@ -403,7 +403,7 @@ def uma():
             continue
         vistos.add(k)
         print('pedido', os.path.basename(arq), '→', faz(arq)['estado'], flush=True)
-        with casa.FEITO: casa.FEITO.notify_all()   # quem espera o resultado deste pedido (ponte_stella.caixa_local) acorda
+        with casa.FEITO: casa.FEITO.notify_all()   # quem espera o resultado deste pedido (banco_da_voz.no_estudio) acorda
 
 
 # O ESTUDO SOZINHO DA STELLA (work/esbocos/cerebro-final/ESBOCO.md §5 'Ligar tudo', dono 08/12 "vamos começar"): o plantão chama o
@@ -572,7 +572,7 @@ if __name__ == '__main__':
         casa.PLANTAO.clear()   # o que acender daqui em diante acorda a próxima volta (nada se perde no meio dela)
         # O AVISO DO MAIN (dono 21/12 18:59: "Tire tudo. Precisa ser por lógica"): o código novo e os pedidos do Claudinho (pelo main) são
         # buscados quando o GitHub avisa (aviso-main.yml → presenca.mjs → ponte_stella.AVISO) — e na 1ª volta; no lugar dos 30 s, 5 min e 1 min
-        av_ = getattr(sys.modules.get('ponte_stella'), 'AVISO', None); main_ = av_['main'] if av_ else None
+        ponte = sys.modules.get('ponte_stella'); main_ = ponte.AVISO['main'] if ponte else None
         do_main = main_ != visto_main[0] or getattr(atualiza_argus, 'pendente', False) and not (E.rodando() or T._RODANDO)   # o código novo que esperava um trabalho acabar entra assim que ele acaba, antes do pedido seguinte (24/12: com pedidos um atrás do outro, esperava o próximo envio)
         if do_main:
             visto_main[0] = main_
@@ -584,21 +584,18 @@ if __name__ == '__main__':
                 PONTE.append(1)
                 # a PONTE DA STELLA (Fila 124): os pedidos de voz do celular (stellaPedidos) entram na caixa local e voltam com o áudio
                 try:
-                    import ponte_stella
+                    import ponte_stella as ponte, cracha
                     try: import aprende, conversa; aprende.na_caixa(CX); conversa.fuso()   # nasce falando na HORA DO DONO: o último fuso do celular dele (12/12, casa.fuso)
                     except Exception as e: print('fuso: não li o último (%s) — sigo no relógio da máquina' % e, flush=True)
-                    sys.path.insert(0, os.path.join(A, 'motor')); import mundo
                     # o CADERNO ÚNICO das cotas (aprovado 06/12 00:12), na nuvem de testes, com o crachá do Argus (ele cuida das máquinas)
-                    import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: ponte_stella.cracha('argus', projeto)))
-                    threading.Thread(target=ponte_stella.laco, args=(CX, mundo.ffmpeg(), lambda t: print(t, flush=True)), daemon=True).start()
+                    import cotas; cotas.usar(cotas.CadernoNuvem(lambda projeto: cracha.de('argus', projeto)))
+                    threading.Thread(target=ponte.laco, args=(CX, lambda t: print(t, flush=True)), daemon=True).start()
                 except Exception as e: print('ponte da Stella não ligou (segue):', e, flush=True)
         try: batida(); entra('esperando pedidos'); uma()
         except Exception as e: print('erro no laço (segue):', e, flush=True)
         # A CABEÇA POR MOTIVO (dono 21/12 00:31: "sim" · "sim" · "concordo"): o pedido que RODA é olhado quando a cabeça DIZ algo (a fala dela, o
         # resultado — trabalho.comeca acorda o plantão) ou acaba, e a resposta que ficou pronta ACORDA a ponte para entregá-la já.
-        if not P.pausado('trabalho') and T.anda(avisa_trabalho):
-            ps_ = sys.modules.get('ponte_stella')
-            if ps_: ps_.ACORDA.set()
+        if not P.pausado('trabalho') and T.anda(avisa_trabalho) and ponte: ponte.ACORDA.set()
         if do_main:   # os pedidos das sessões (no main) viram o Argus no PC — quando o main avisa
             if not P.pausado('trabalho'):
                 try: T.olha(R, avisa=avisa_trabalho)
@@ -611,7 +608,6 @@ if __name__ == '__main__':
         except Exception as e: print('ciclo do cérebro (segue):', e, flush=True)
         try: estudo_da_folha(lambda t: print(t, flush=True))   # a folha: ligada pelo dono (Controles da Stella) ou porque encheu
         except Exception as e: print('o estudo da folha (segue):', e, flush=True)
-        ps_ = sys.modules.get('ponte_stella')
-        if ps_: ps_.ACORDA.set()   # o que acordou o plantão pode ser da ponte também (o estado mudou, a cabeça falou, um controle): ela faz a volta dela
+        if ponte: ponte.ACORDA.set()   # o que acordou o plantão pode ser da ponte também (o estado mudou, a cabeça falou, um controle): ela faz a volta dela
         casa.PLANTAO.wait()   # DORME ATÉ UM AVISO (dono 21/12 18:59 "Precisa ser por lógica"): um pedido na caixa, o aviso do main, um controle do
         # dono, o trabalho da cabeça que disse algo ou acabou, um estudo, o professor ou o Intelecto que acabou (casa.acorda) — no lugar dos 3 s

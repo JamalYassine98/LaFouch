@@ -8,6 +8,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # perde (a cópia fica "por mandar" e sobe na próxima vez). A primeira vez, o que já estava no arquivo sobe para a nuvem.
 # Desenho e estudo: work/esbocos/stella-cerebro-nuvem. Prova: work/stella/provas/prova_cerebro_nuvem.py.
 import io, json, os, time, threading, itertools, zlib, urllib.request, urllib.error, urllib.parse
+import cracha
 _TRAVA = threading.RLock()   # duas linhas ao mesmo tempo (a conversa e a conferência em segundo plano) não se atropelam
 
 NUVEM = None          # None = a nuvem de verdade (Firestore); a prova troca por uma de mentira
@@ -45,12 +46,7 @@ def _abre(r):
 class Firestore:
     """a nuvem de verdade: <coleção>/<documento> {linhas: uma linha JSON por linha}, com o crachá do robô (stellaPasse)"""
     def __init__(s, robo='argus'): s.robo = robo
-    def _tok(s):
-        if os.environ.get('STELLA_TRABALHO'):   # o corpo da NUVEM (central/lugar.py): o Google prova quem é a máquina
-            sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import lugar
-            return lugar.passe(s.robo, casa.CASA_NUVEM)
-        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'central')); import ponte_stella
-        return ponte_stella.cracha(s.robo, casa.CASA_NUVEM)   # o PC
+    def _tok(s): return cracha.de(s.robo, casa.CASA_NUVEM)
     def le(s, col, doc):
         r = urllib.request.Request('%s/%s/%s' % (FS, col, doc), headers={'Authorization': 'Bearer ' + s._tok()})
         try: d = json.loads(_abre(r).read())

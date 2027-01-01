@@ -319,7 +319,7 @@ def chama(CX, P, log=print):
         if not p or not p.get('recado') or p.get('chamou'): continue
         if dono.ultima(CX)[0] > time.mktime(time.strptime(p['em'], '%Y-%m-%dT%H:%M:%S')):   # ele falou enquanto ela escrevia: a conversa seguiu, e o recado não entra por cima dela (27/12: chegava antes da resposta). A página fica
             p['resposta'] = SEGUIU; _escreve(CX, {'marca': p['em'], 'resposta': p['resposta']}); continue
-        try: import ponte_stella; p['chamou'] = ponte_stella.chama(casa.STELLA, p['recado'], 'stella-' + re.sub(r'\D', '', p['em']), CX)
+        try: import saida; p['chamou'] = saida.chama_o_dono(casa.STELLA, p['recado'], 'stella-' + re.sub(r'\D', '', p['em']), CX)
         except Exception as x: log('o recado dela ainda não foi ao chat: %s' % str(x)[:160]); continue
         _escreve(CX, {'marca': p['em'], 'chamou': p['chamou']}); log('ela chamou o senhor no chat: "%s"' % p['recado'])
 

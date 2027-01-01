@@ -158,7 +158,7 @@ SESSAO_RECEBE = 'Recebido, senhor. Faço isso na minha sessão do PC, confiro e 
 
 def _monta_a_receita(mensagem, ficha_, veio, quem, sessao, caminho):
     """A RECEITA SEGUIDA, A FALA PELO INTELECTO (dono 21/12 21:29–21:35: o motor ensina de onde tirar, o que fazer com o que veio e como entregar —
-    a aula que a cabeça propõe, aprovada no cartão: ponte_stella.aprova_aula): o que os passos trouxeram (`veio`) vai à MESMA montagem da conversa
+    a aula que a cabeça propõe, aprovada no cartão: aula_da_fala.aprova): o que os passos trouxeram (`veio`) vai à MESMA montagem da conversa
     (intelecto.monta), como o saber da mesa, com a regra e a forma da ficha; as respostas da ficha dão o jeito. → a fala · None (a ficha não tem
     regra nem forma — a receita antiga, só os passos —, ou o Intelecto não está de pé: vale o que os passos disseram, como antes) · False = ELE SUBIU: a receita
     só leu, e o que leu não responde ao que o dono perguntou (dono 26/12 02:05, os números no lugar da resposta: "ISSO é grave") — quem pensa responde."""

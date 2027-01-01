@@ -45,19 +45,19 @@ def vigia(S, CX, log):
     está vivo pela linha dele (vivo); a escuta ao vivo do PC (presenca.mjs) avisa quando o celular responde e quando a sala acaba
     (ponte_stella.MAOS), e é por isso que a ordem acorda (S.espera) e que o corpo sai."""
     if not getattr(S, 'porta', None): log('vigia: esta sala não tem porta para as mãos; o corpo não entra'); return
-    import ponte_stella as P_, queue
-    if not P_._pres(QUEM.lower()).get('proc'): log('vigia: sem a escuta ao vivo aqui (presenca.mjs) o corpo não entra — esperar o celular seria relógio'); return
+    import ponte_stella as ponte, queue
+    if not ponte.escuta()['proc']: log('vigia: sem a escuta ao vivo aqui (presenca.mjs) o corpo não entra — esperar o celular seria relógio'); return
     if not getattr(S, 'token', None): S.entra()   # quem chama (liga) já entrou: um crachá só
-    M = P_.MAOS; cod = getattr(S, 'codigo', '')
+    M = ponte.MAOS; cod = getattr(S, 'codigo', '')
     with M['cond']: M['sala'], M['fim'] = cod, ''
-    p = P_._pres(QUEM.lower())['proc']; p.stdin.write(json.dumps({'sala': cod}) + '\n'); p.stdin.flush()   # a escuta passa a ouvir esta sala
+    ponte.diz_a_escuta('argus', sala=cod)   # a escuta passa a ouvir esta sala
     def espera(v):   # dorme até algo mudar na sala (v = a vez que quem espera viu) → '' (mudou: olhe de novo) ou o motivo de a sala ter acabado
         with M['cond']:
             M['cond'].wait_for(lambda: M['v'] != v or M['fim'] or M['sala'] != cod)
             return M['fim'] or ('outra sala' if M['sala'] != cod else '')
     S.vez, S.espera = (lambda: M['v']), espera
     # O APP SÓ LÊ AS ORDENS QUANDO HÁ ORDEM: a escuta ao vivo vê cada ordem nova na sala (a do corpo e a do Claudinho) e a ponte marca o
-    # sinal do Argus (ponte_stella._ouve → sinal) — o app o escuta
+    # sinal do Argus (ponte_stella._ouve → pedido_do_app.sinal) — o app o escuta
     log('vigia: o corpo do Argus entrou na sala')
     para, pedidos = threading.Event(), queue.Queue()
     def acaba():   # a sala acabou (a escuta disse) ou outra sala chegou: a mão acorda e sai

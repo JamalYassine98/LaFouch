@@ -167,7 +167,7 @@ def _tela_da_frase(resto, telas):
 
 
 def _foto(r):
-    """a foto que o corpo tirou → a marca ARQUIVO{…} na pasta da sessão do Argus: a conversa a entrega no balão (ponte_stella.arquivo_da_fala). Quem grava é o aparelho (guarda_foto)."""
+    """a foto que o corpo tirou → a marca ARQUIVO{…} na pasta da sessão do Argus: a conversa a entrega no balão (saida.arquivo). Quem grava é o aparelho (guarda_foto)."""
     import trabalho, time as _t, aparelho
     n = 'corpo-%d.jpg' % int(_t.time() * 1000)
     return 'ARQUIVO{fotos/%s}' % n if aparelho.guarda_foto(r, os.path.join(trabalho.SESSOES, 'argus', 'fotos', n)) else None
@@ -282,7 +282,7 @@ def _andamento(busca, robo):
     return ' | '.join((agora or ['agora não há nenhum trabalho rodando no PC']) + fim)
 
 
-def _material_sem_aprovar(CX):   # o rascunho de material mais novo que o dono ainda não aprovou (o cartão: ponte_stella.aula_da_fala)
+def _material_sem_aprovar(CX):   # o rascunho de material mais novo que o dono ainda não aprovou (o cartão: aula_da_fala.tira)
     for f in sorted(glob.glob(os.path.join(CX, 'aulas', '*.json')), key=os.path.getmtime, reverse=True):
         try: a = json.load(open(f, encoding='utf-8'))
         except (OSError, ValueError): continue
@@ -449,7 +449,7 @@ def ganha_de(f):
 
 def ganhas():
     """AS FERRAMENTAS QUE A STELLA GANHOU (dono 28/12 20:14–20:24: "não é uma aula, ela tem que aprender automaticamente; o que tenho que ver é se a ferramenta é o que eu quero e dali eu aprovo para ela usar"): a RECEITA que ele
-    aprovou e que só LÊ (a ficha da situação: resolve.passos, de 'dono' — ponte_stella.aprova_aula) é uma FERRAMENTA, na mesma lista das da casa (de_quem): aparece no que a leitura pode dizer e no que a Stella pode escolher, com a
+    aprovou e que só LÊ (a ficha da situação: resolve.passos, de 'dono' — aula_da_fala.aprova) é uma FERRAMENTA, na mesma lista das da casa (de_quem): aparece no que a leitura pode dizer e no que a Stella pode escolher, com a
     linha de para que serve, e quem a roda é quem já segue as receitas (_maos). Até aqui a receita ficava só na ficha: aprovada a pesquisa, ela disse "já estou buscando", e não buscou. → {o nome: (o que faz, a função, None)}"""
     import aprende
     try: m = os.path.getmtime(aprende.pasta('assuntos.jsonl'))

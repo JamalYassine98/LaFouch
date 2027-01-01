@@ -9,7 +9,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
 - Canal ao vivo do teste (Realtime Database, o mesmo da presença): `conversas/<robô>` = a hora em que uma conversa do robô mudou pela
   última vez. Um número por robô, sempre trocado (nada cresce). Regra em `tools/regras-teste.py` (`presenca()` → `database.teste.rules.json`):
   só o dono lê; só o crachá do próprio robô (pc ou nuvem, dentro do prazo) grava, e só um número ≤ agora.
-- Quem grava: `ponte_stella.sinal(doc, tok)`, chamado num lugar só depois de cada gravação no pedido de conversa (`pega`, `andamento`,
+- Quem grava: `pedido_do_app.sinal(robô)`, chamado num lugar só depois de cada gravação no pedido (`pega`, `mostra`,
   `responde`) — vale para o PC e para o corpo na nuvem (o mesmo código). Vai por fora (linha própria, 5 s): nunca atrasa a resposta.
 - Quem escuta: o app do dono (`src/nucleo/chat-unico.js`), que só lê o pedido quando o sinal chega — sem relógio.
 - Publicar a regra: `publicar-nuvem.yml` com `o_que=regras`, `onde=teste` (o PC pode). Nenhuma função nova.
@@ -26,7 +26,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
 - No PC, o Node da presença (`work/stella/central/presenca.mjs`, o mesmo crachá) ESCUTA a caixa de pedidos do robô (`stellaPedidos`:
   para = robô, estado = novo — a mesma busca que a ponte fazia a cada 3 s / 15 s) e diz `{"ouvindo": true, "pedidos": n}` a cada mudança.
 - **O pacote da resposta** (dono 21/12 23:03): `resposta`, `escrevendo` e `ja` do `stellaPedidos` aceitam até 100.000 letras (`pacote()` na regra = `casa.PACOTE`), só como proteção. O PC nunca corta uma fala para caber; se não couber, ele diz. Publicado só no Teste.
-- A ponte (`ponte_stella.ciclo`) só faz a busca quando há aviso (`_pres(robo)['ha']`); o aviso também acorda a volta na hora (`ACORDA`),
+- A ponte (`ponte_stella.volta`) só faz a busca quando há aviso (`escuta()['ha']`); o aviso também acorda a volta na hora (`ACORDA`),
   então a mensagem é pega em instantes, não na volta seguinte. Sem a escuta (caiu, crachá vencido, PC fora da conversa) = pergunta por
   tempo como antes, até o próximo crachá religar a escuta. Nenhuma regra nem função nova: é a mesma leitura, escutada.
 - Falta (parte 2): a mesa aberta — o vigia ainda lê a sala a cada 1 s; e o corpo da nuvem busca a cada 3 s enquanto está de pé.
@@ -212,9 +212,9 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
   {de:'claude', sessao:'<ROBÔ>', texto:'', pensando:true, em} e liga o trabalho `stella-mesa` (us-central1, conta stella-nuvem) com
   `[robô, código]` (sem prazo: o trabalho sai quando a sala acaba; a cota conta a 1ª hora ao ligar).
   O ESCRITÓRIO (UMA Stella, 07/12): num pedido `conversa` (lugar sala|mesa) com o PC ausente, liga o mesmo trabalho com `[robô, 'escritorio']`
-  (central/lugar.no_escritorio → o MESMO atendimento do PC, ponte_stella.conversa → caminho_da_fala.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
+  (central/lugar.no_escritorio → o MESMO atendimento do PC, caminho_da_mensagem.atende → caminho_da_fala.atende); a marca `stellaMesaNuvem/escritorio-<robô>`
   (transação) vale 2 min depois da última conversa e o trabalho só sai depois de 3 min parado — um trabalho por robô e nenhuma conversa órfã;
-  quem PEGA o pedido primeiro (ponte_stella.pega, commit com a versão lida) atende: o PC e a nuvem nunca respondem o mesmo. Cota cheia →
+  quem PEGA o pedido primeiro (pedido_do_app.pega, commit com a versão lida) atende: o PC e a nuvem nunca respondem o mesmo. Cota cheia →
   o pedido volta 'falhou' com "<Robô> fora…". As chaves do Groq e da Anthropic (no cofre: stella-groq e stella-anthropic): o stella-mesa lê do COFRE do teste (sobe.sh liga só as que
   existem; a conta stella-nuvem lê só aquele segredo). A imagem leva também docs/STATUS.md, docs/APP-MAPA.md e os caminhos (retratos/app/*.json). Não cabe → a sala recebe "<Robô> fora: PC desligado e a cota do mês acabou.". Só o próprio robô (login
   da sala, sessão = o nome dele) troca o <ROBÔ>-chegando pela 1ª fala. Os seis robôs também são sessões da sala (sala.js SESSOES).

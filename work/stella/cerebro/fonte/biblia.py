@@ -14,7 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   A TRAVA      trava(fala, pergunta) — quem escreve (o Intelecto e a cabeça) põe só a marca VERSICULO{Romanos 13:10}; o versículo escrito vira a marca do
 #                certo, o que não está no texto não sai · baloes(fala) → os balões do app: o texto, o cartão do versículo, a pergunta que continua no ar
 # Na mão:  python3 work/stella/cerebro/fonte/biblia.py "<um endereço, um pedaço lembrado ou um assunto>"
-import re, glob, json, math, os, random, functools, collections, unicodedata
+import re, glob, json, math, os, random, time, functools, collections, unicodedata
 from intelecto import lista, lingua   # as palavras de uma frase e a língua dela: a porta de ler, uma só
 
 TRECHO = 12   # quantos versículos cabem numa marca (as aulas têm de 5 a 12)
@@ -487,6 +487,14 @@ def aula(id_, trecho='', ditas=()):
     if a: return dict(a, respondida=respondida, na_pagina=not (feita or respondida))
     v = versiculo(str(trecho)) if trecho else None
     return {'trecho': v['r']} if v else None
+
+
+def aula_aberta(dados):
+    """a aula que o dono tem aberta na tela da Elia (dados do pedido do app: aula, trecho) → aula(…), sabendo o que ela já disse hoje (a pergunta já respondida não volta), ou None"""
+    try:
+        import conversa; desde = time.strftime('%Y-%m-%dT%H:%M', time.gmtime(time.time() - 12 * 3600))
+        return aula(dados.get('aula'), dados.get('trecho'), [x.get('texto') or '' for x in conversa._todas('elia') if x.get('de') == 'elia' and str(x.get('em')) >= desde])
+    except Exception: return None
 
 
 def pergunta_no_ar(a): return bool(a and a.get('id') and not a.get('respondida'))

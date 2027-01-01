@@ -305,7 +305,7 @@ CONTROLE = {'inicia': 'estudando', 'continua': 'estudando', 'pausa': 'pausado', 
 
 def folha(CX, estado=None, por=None, **mais):
     """O ESTUDO DA FOLHA, LIGADO OU NÃO (<caixa>/estudo-da-folha.json): {'estado': 'estudando' | 'pausado' | 'parado', 'por': 'dono' | 'a folha
-    encheu' | 'a escola' (terminou), 'em', 'pid' (o professor rodando), 'resumo'}. Sem estado = só lê. Um lugar só: o botão da Central (ponte_stella.atende 'controle'), a folha
+    encheu' | 'a escola' (terminou), 'em', 'pid' (o professor rodando), 'resumo'}. Sem estado = só lê. Um lugar só: o botão da Central (central_stella.faz 'controle'), a folha
     cheia (cerebro/ciclo._liga_folha) e quem estuda (plantao.estudo_da_folha)."""
     arq = os.path.join(CX, 'estudo-da-folha.json')
     if estado is None:

@@ -16,9 +16,9 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   palavras simples · g = a correção · c = acertou? · s = os segundos que ela levou (a caneta do caderno anda nesse tempo). Na prova da folha:
 #   nome = o título da aula · rodada = 1 (antes da aula) | 2 (com a aula nova) · antes = quantas acertava nas MESMAS perguntas (a Central nova,
 #   aprovada 22/12 00:41: work/esbocos/central-viva). Sem a fala dela (as matérias da língua), r e g são os campos do gabarito.
-# Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; central/ponte_stella.cracha, sem chave guardada).
+# Quem grava é o crachá do Argus no PC (a câmera da escola é o olho dele; base/cracha, sem chave guardada).
 # CONTAR NUNCA ATRAPALHA A AULA: grava numa fila à parte, em ordem; se a nuvem ou o crachá falhar, diz uma vez e a aula segue igual.
-import contextlib, glob, json, os, queue, re, threading, time, urllib.request, zlib
+import contextlib, glob, json, os, queue, re, threading, time, zlib
 
 LUGAR = 'escola/agora'
 FAZ = ('aula', 'correcao', 'prova', 'treino', 'recuperacao', 'contas', 'ouvir')   # o que ela pode estar fazendo: as linhas da tabela da tela (ST_FAZ); fora delas a tela não mostra nada
@@ -124,9 +124,8 @@ def _agora(): return os.path.join(casa.pc_central(), 'escola-agora.json')   # o 
 
 
 def _poe(lugar, valor):
-    import ponte_stella
-    u = '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, ponte_stella.cracha('argus'))
-    urllib.request.urlopen(urllib.request.Request(u, data=json.dumps(valor).encode(), method='PUT', headers={'Content-Type': 'application/json'}), timeout=10).read()
+    import cracha
+    cracha.chama('PUT', '%s/%s.json?auth=%s' % (casa.canal_vivo(casa.ESCRITORIO), lugar, cracha.de('argus')), valor, prazo=10)
 
 
 def _grava(valor):

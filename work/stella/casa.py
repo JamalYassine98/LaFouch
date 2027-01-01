@@ -11,7 +11,7 @@ import os, threading, time
 # ponte dentro), quem deixa trabalho para ele — um pedido na caixa, o aviso do main, um controle do dono — ou vê um processo dele acabar ou
 # dizer algo acende este aviso; o laço do plantão dorme até ele (central/plantao.py), no lugar de olhar de 3 em 3 s. Um lugar só.
 PLANTAO = threading.Event()
-FEITO = threading.Condition()   # o plantão terminou um pedido da caixa: quem espera o resultado dele acorda (ponte_stella.caixa_local)
+FEITO = threading.Condition()   # o plantão terminou um pedido da caixa: quem espera o resultado dele acorda (banco_da_voz.no_estudio)
 
 
 NASCEU = time.time()   # quando ESTE corpo ficou de pé: a casa é a primeira que todo processo abre (saude.quem_sou diz)
@@ -224,7 +224,7 @@ def da_ficha(nome, secao):
 
 def sem_motor(nome):
     """o que o robô diz quando nenhum motor pode pensar agora — a linha da seção "Sem motor" da ficha dele (a pergunta espera e é
-    respondida quando um motor voltar: ponte_stella.fecha_pendentes)."""
+    respondida quando um motor voltar: conversas_em_espera.a_cabeca_terminou)."""
     return next(iter(da_ficha(nome, 'Sem motor')), 'Vou confirmar e já respondo.')
 
 

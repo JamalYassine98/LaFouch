@@ -29,7 +29,7 @@ def guarda_a_parte(robo):
 
 def lembra(robo, lugar, em, texto, fala, caso=None):
     """a fala do dono e a do robô naquele momento (em). Lembrar de novo o MESMO momento troca as duas linhas — o caso que já estava fica
-    (o atendimento lembra quando o caso fica pronto e, no fim, com tudo o que ele disse). texto None = o robô falou sem o dono ter perguntado (ponte_stella.chama)."""
+    (o atendimento lembra quando o caso fica pronto e, no fim, com tudo o que ele disse). texto None = o robô falou sem o dono ter perguntado (saida.chama_o_dono)."""
     import guarda
     with guarda._TRAVA:
         L = _todas(robo); mesmo = lambda x: x.get('em') == em and x.get('lugar') == lugar

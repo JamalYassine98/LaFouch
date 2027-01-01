@@ -9,7 +9,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
     → 5 a resposta sai → 6 a informação vai à ficha → 7 o que foi dito vai ao histórico → ◇ ela soube? não → a folha
     → 8 depois, a Stella segue → a arrumação
 
-Quem chama é a ponte (ponte_stella._conversa), com a fala que chegou do app. No PC e na nuvem é o mesmo caminho."""
+Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
 import guarda, aprende, conversa, bibliotecaria, intelecto, livre, escada, ciclo, trabalho, pede_stella
@@ -23,8 +23,7 @@ FALA_PRONTA = ('Vontade', 'Memória')     # os degraus em que quem respondeu já
 class Fala:
     """UMA FALA, do começo ao fim. A porta preenche o que sabe dela; cada passo do caminho escreve o que descobriu."""
 
-    def __init__(self, texto, em, CX, log=print, *, quem, com=ARGUS, lugar='sala', foto=None, cita=None, aula=None,
-                 mesa=None, claudinho=None, junta=None, levou=None, na_escada=False, motor=None):
+    def __init__(self, texto, em, CX, log=print, *, quem, com=ARGUS, lugar='sala', foto=None, cita=None, aula=None, mesa=None, na_escada=False, motor=None):
         # o que a porta sabe
         self.texto, self.em, self.CX, self.log, self.lugar = texto, em, CX, log, lugar
         self.quem = quem              # 'dono' só com o carimbo que a nuvem dá pelo login dele; qualquer outro é 'cliente'. É obrigatório dizer: ninguém vira dono por esquecimento
@@ -33,10 +32,7 @@ class Fala:
         self.foto = foto              # a foto que veio junto (a memória não a vê: com foto, nunca a resposta já escrita)
         self.cita = cita              # a hora da fala que ele arrastou para responder
         self.aula = aula              # a aula da Elia aberta na tela dele
-        self.mesa = mesa or (com,)    # quem está na conversa (casa.mesa); sem mesa — ele arrastou a fala de alguém —, só quem estava falando
-        self.claudinho = claudinho    # como entregar uma fala ao Claudinho, quando ele está na mesa do laboratório
-        self.junta = junta            # as falas seguidas: junta esta à de antes que ainda pensava (→ o texto das duas, ou None)
-        self.levou = levou            # as falas seguidas: outra levou esta? (o texto dela já vai dentro da outra)
+        self.mesa = mesa              # a conversa de mesa (conversa_de_mesa.Mesa): quem pode responder, e as falas seguidas. Sem ela, só quem estava falando
         self.na_escada = na_escada    # só na nuvem, onde não há Intelecto: o que não está escrito quem pensa é a escada
         self.motor = motor            # a prova troca o motor da escada por um de mentira
         # o que o caminho descobre
@@ -59,7 +55,7 @@ class Fala:
 
     def foi_levada(self, fecha=False):
         """outra fala dele, para a mesma pessoa, levou esta? · fecha = a resposta vai sair agora: daqui em diante nenhuma a leva mais"""
-        self.levada = bool(self.levou and self.levou(fecha))
+        self.levada = bool(self.mesa and self.mesa.levou(fecha))
         return self.levada
 
     def marca(self, passo):
@@ -107,12 +103,12 @@ def a_fala_chega(F):
 def o_intelecto_le(F):
     """2 · O INTELECTO LÊ, uma vez só: com quem ele fala e o que quis dizer. O balão ganha o nome na hora. → False: era só para o Claudinho"""
     if F.foto: return True
-    try: F.leu = aprende.pela_mesa(F.texto, F.com, F.mesa, quem=F.quem, aula=F.aula)[0]
+    try: F.leu = aprende.pela_mesa(F.texto, F.com, F.mesa and F.mesa.quem or (F.com,), quem=F.quem, aula=F.aula)[0]
     except Exception as e: F.log('a leitura da mesa (segue com quem estava falando): %s' % str(e)[:160])
     F.marca('o Intelecto leu')
-    if F.leu and CLAUDINHO in F.leu and F.claudinho:   # é (também) para o Claudinho: vai à mesa dele, e quem responde daqui é o resto
+    if F.leu and CLAUDINHO in F.leu and F.mesa and F.mesa.claudinho:   # é (também) para o Claudinho: vai à mesa dele, e quem responde daqui é o resto
         foi = False
-        try: F.claudinho(F.texto); foi = True; F.log('a leitura: a fala é para o Claudinho — foi à mesa')
+        try: F.mesa.claudinho(F.texto); foi = True; F.log('a leitura: a fala é para o Claudinho — foi à mesa')
         except Exception as e: F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
         F.leu = tuple(x for x in F.leu if x != CLAUDINHO)
         if not F.leu: F.so_o_claudinho = foi; return False
@@ -121,7 +117,7 @@ def o_intelecto_le(F):
 
 
 def no_balao(o_que, valor):
-    """o que o balão do app mostra enquanto se pensa: quem ouve é a ponte (escada.escrevendo)"""
+    """o que o balão do app mostra enquanto se pensa (quem ouve: balao.Balao)"""
     ouve = escada.ouvinte()
     if ouve: ouve(o_que, valor)
 
@@ -157,7 +153,7 @@ def quem_responde(F):
     """quem ele chamou, ou quem estava falando; e os outros a quem ele falou respondem junto. Outra fala dele para a mesma pessoa ainda
     pensava? As duas viram uma só, e são lidas juntas."""
     if F.leu: F.q, F.tambem = F.leu[0], list(F.leu[1:])
-    juntas = F.junta(F.q, F.tambem) if F.junta else None
+    juntas = F.mesa.junta(F) if F.mesa else None
     if not juntas: return
     F.texto = juntas
     if F.cita and F.do_dono: bibliotecaria.arrastou(F.texto, F.cita)
@@ -212,7 +208,7 @@ def faz(F, ficha, caminho, ferramenta=None):
 
 
 def pede_ajuda(F):
-    """PEDIR AJUDA: sobe à cabeça de quem responde, o Claude do PC. A resposta chega depois (ponte_stella.fecha_pendentes)"""
+    """PEDIR AJUDA: sobe à cabeça de quem responde, o Claude do PC. A resposta chega depois (conversas_em_espera.a_cabeca_terminou)"""
     return {'texto': '', 'degrau': 'Cabeça', 'chama': {'sessao': trabalho.cabeca(F.q)},
             'caminho': ['a memória não tem as palavras desta fala: sobe à cabeça (a conversa do Claude no PC)']}
 
@@ -365,29 +361,3 @@ def ela_segue(CX, log, conversou=None):
     try:
         for nome in bibliotecaria.mexidas(): bibliotecaria.o_que_vale(nome, log)
     except Exception as e: log('a segunda cadeira (segue): %s' % str(e)[:160])
-
-
-# ── OS OUTROS, AO MESMO TEMPO (a página A CONVERSA DE MESA) ─────────────────────────────────────────────────────────
-
-def tambem(F, q, vale=lambda: True):
-    """OS OUTROS, AO MESMO TEMPO: outro a quem ele falou junto responde à mesma fala, pelas mesmas caixas: PENSA, e fala se quis falar; não
-    pensou, vale a resposta já escrita. Só fala: o que é para fazer é de quem respondeu primeiro, e daqui nada sobe à cabeça.
-    vale() = a do primeiro fechou, e saiu? (uma fala seguida pode ter levado esta: o que não saiu não se guarda)
-    → o que ele disse, ou None: fica calado"""
-    F = F.com_outro(q)
-    try:
-        F.ela = pensa(F, sozinho=True)
-        if F.ela:
-            if F.ela['escolha'] != 'falar' or not vale(): return None
-            F.r = da_vontade(F.ela); F.r['texto'] = intelecto.junta(F.r['texto'], dele=F.texto)
-        else:
-            escrita = aprende.pronta(q, F.texto, quem=F.quem)
-            if not vale(): return None
-            if not (escrita and escrita.get('resposta')): F.log('%s na conversa de mesa: a memória dele não tem as palavras desta fala — fica calado (%s)' % (q, no_registro(q, ultima()))); return None
-            F.r = da_memoria(escrita); ficha = F.r['gaveta'] is not None and aprende._ficha(aprende.fichas(), F.r['gaveta'])
-            if ficha and aprende.resolve_de(ficha, F.texto)[0] == 'sessao': return None      # é trabalho: só de quem responde primeiro
-        F.soube, F.disse = True, F.r['texto']
-        o_que_foi_dito_vai_ao_historico(F)
-        F.log('cérebro respondeu (%s) a %s: quem respondeu: %s · entrou na conversa de mesa' % (F.r['degrau'], no_registro(q, '"%s"' % str(F.texto)[:60]), q.upper()))
-        return F.disse
-    except Exception as e: F.log('%s na conversa de mesa (fica calado): %s' % (q, str(e)[:160])); return None
