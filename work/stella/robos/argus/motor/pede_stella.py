@@ -1,5 +1,5 @@
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada.py); aqui mora só
+# ARGUS · o Argus PEDE À STELLA (dono 05/12 14:33: "um cérebro só"). O cérebro é dela (work/stella/cerebro/escada); aqui mora só
 # o que é do Argus: o OFÍCIO dele (conferir telas do app) e o que conta como resposta certa. O programa mede tudo (regra 18); a
 # Stella só OLHA o que o programa já achou suspeito e diz, em palavras, o que parece ser. Nunca dá nem tira o selo.
 import os, json, re, time
@@ -296,7 +296,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
     # 08/12: os degraus por pergunta. O Groq responde; com certeza = vale; sem certeza ou fora = o Claude (pelo plano do mês) recebe os
     # FATOS + o rascunho dele e DECIDE, começando no degrau que a rota escolhe (11/12: o modelo de pensar do PC saiu da conversa)
     fim_ = '\n\nA MENSAGEM DO DONO, a que você responde agora (tudo acima é contexto): "%s"' % (mensagem or '')[:1500]
-    pensa_ = lambda q: (lambda q: escada.soma(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA))(q + fim_)
+    pensa_ = lambda q: (lambda q: escada.conversa(q, aceita=serve, prazo=PRAZO_CONVERSA, compara=_mesma_resposta, peso=escada.peso.da_pergunta(mensagem), imagens=imagens, direto=caminho_ == 'claude') if ate == escada.GRATIS else escada.pensa(q, imagens, aceita=serve, prazo=PRAZO_CONVERSA))(q + fim_)
     achou, caminho, gasto = [], [], {'usd': 0.0, 'pedacos': 0}   # a CONTA da mensagem inteira (escada inteligente, peça 4)
     usou = []   # as consultas que a resposta usou (vão ao caso: resposta de consulta não vira resposta pronta)
     seguiu, lido, trabalho, ficha_ = pela_memoria(mensagem, maos_de, caminho)   # maos_de = de quem são as mãos que a ferramenta usa
@@ -341,7 +341,7 @@ def conversa(mensagem, tela=None, textos=(), historico=(), ate=escada.GRATIS, lu
         k = int(j['qual'])
         if 1 <= k <= len(hesitou):
             gaveta = hesitou[k - 1]; n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), gaveta, [g for g in hesitou if g != gaveta], de='motor')
-            caminho.append('a dúvida do intelecto: %s respondeu "%s"%s — %d aula(s) na hora' % (r['degrau'], gaveta, '' if r['degrau'] in escada.USO['estudo'] else ' (o mesmo que ele pensou)', n)); hesitou = None   # resolvida: não vai ao Estuda
+            caminho.append('a dúvida do intelecto: %s respondeu "%s"%s — %d aula(s) na hora' % (r['degrau'], gaveta, '' if r['degrau'] in escada.CLAUDE else ' (o mesmo que ele pensou)', n)); hesitou = None   # resolvida: não vai ao Estuda
         elif k == 0:   # "não é nenhuma" também ensina (18/12): a frase vira "parece mas não é" das fichas da dúvida
             n = aprende_().ensina_gaveta(aprende_().sem_nome('argus', mensagem), None, list(hesitou), de='motor')
             caminho.append('a dúvida do intelecto: %s disse que não é nenhuma — %d aula(s) na hora' % (r['degrau'], n)); hesitou = None

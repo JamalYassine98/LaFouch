@@ -310,7 +310,7 @@ def professor(log=print, n=2000):
     log('o professor: %s' % melhor); return R
 
 
-PESOS = ('simples', 'normal', 'pesado', 'muito')   # os pesos da régua da frase (cerebro/intelecto/regua.py). O SENTIMENTO da ficha ainda não tem lista: o dono define (15/12)
+PESOS = ('simples', 'normal', 'pesado', 'muito')   # os pesos da régua da frase (cerebro/escada/peso.py). O SENTIMENTO da ficha ainda não tem lista: o dono define (15/12)
 
 
 def livro_da_lingua(livro, frase):

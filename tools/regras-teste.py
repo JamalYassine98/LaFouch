@@ -302,7 +302,7 @@ service firebase.storage {
 # conexão, a nuvem marca na hora (sem relógio). Vale para TODOS os robôs. Lê: o dono do teste e os robôs; as funções leem como admin.
 # A lista dos robôs e dos lugares é a do functions/stella.js (teste-regras-teste.js confere).
 ONDES_PRESENCA = ['pc', 'nuvem']
-# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/cerebro/cotas.py, TABELA): UM livro só
+# TRAVA DAS COTAS (aprovada pelo dono 06/12 00:12; work/esbocos/cotas/ESBOCO.md; cerebro: work/stella/base/cotas.py, TABELA): UM livro só
 # na nuvem de teste — stellaCotas/<página>: <AAAA-MM-DD> (dia), <AAAA-MM> (mês), 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, do dia em
 # que renova; 08/12) ou 'estado' (o tamanho de agora). E a página 'plano' (o PLANO DO MÊS, 08/12): {plano (sem|pro|max|ultra), dia (1–31),
 # teto_reserva (US$ ≥ 0)} — o dono escreve; e o crachá do ARGUS DO PC também, só com fonte 'pagina' + lido_em (REGRA A, 08/12: ele

@@ -2,7 +2,7 @@
 
     quem vai responder → o passo ("Usando calculadora") → a resposta, sendo escrita → as falas já prontas, uma a uma
 
-Quem conta é quem está pensando: a leitura, o motor que escreve, a ferramenta que demora (caminho_da_fala.no_balao, escada.ouvinte). O balão nasce
+Quem conta é quem está pensando: a leitura, o motor que escreve, a ferramenta que demora (base/quem_ouve.py). O balão nasce
 sem dono e nunca vazio: o rosto só aparece quando se sabe quem responde. A escrita vai por fora da conversa, para não a prender, e em ordem:
 a mais nova é a que vale."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo

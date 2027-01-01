@@ -66,7 +66,7 @@ def um_motor_voltou(CX, c, de_novo, log=print):
     """a conversa que esperava um motor é pensada de novo, na linha dela. Passou do prazo: ele diz que não conseguiu"""
     if time.time() - c['em'] > PRAZO:
         if _entrega(c, {'texto': 'Não consegui confirmar a tempo, senhor. Pergunte de novo, por favor.'}, log): _muda(CX, c, lambda x: None)
-    elif escada.claude_pode() or escada.cotas.pode('groq'):   # algum motor pode pensar: o plano, os créditos do mês, ou a cota do Groq
+    elif escada.alguem_pode():
         log('um motor voltou: penso de novo %s' % c['doc'].get('_id'))
         _muda(CX, c, lambda x: None); de_novo(dict(c['doc'], acao='conversa', _desde=c['em']))   # (sai da lista antes: se faltar motor outra vez, ela volta a ela)
 

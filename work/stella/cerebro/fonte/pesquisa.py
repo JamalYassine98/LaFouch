@@ -6,6 +6,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # próximo site e conta; se todos pedirem, diz que precisa do toque do dono.
 #   responde(o que procurar) → o texto do que LEU (os resultados com o endereço, e o começo da primeira página), ou a verdade de por que não leu. Nunca completa de cabeça.
 import os, re, time, urllib.parse
+import quem_ouve
 SITES = (('DuckDuckGo', 'https://duckduckgo.com/'), ('Bing', 'https://www.bing.com/'), ('Google', 'https://www.google.com/'))   # na ordem em que ela tenta
 CAIXA = 'textarea[name=q], input[name=q]'   # a caixa de busca dos três
 PROVA = re.compile(r'captcha|not a robot|n[aã]o sou um rob[oô]|unusual traffic|tr[aá]fego incomum|verify (that )?you( are|.re) (a )?human|confirme que (voc[eê] )?[eé] humano|/sorry/|challenge|bots tamb[eé]m usam|feita por um ser humano|made by a human', re.I)   # a página que pede a prova de que não é um robô
@@ -43,11 +44,11 @@ def _casa(u): return urllib.parse.urlparse(u).hostname or u
 
 
 class Camera:
-    """A CÂMERA DA PESQUISA, NO BALÃO DA CONVERSA (o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): o passo vai ao balão pela conversa (escada.ouvinte: 'passo') e diz ao app
+    """A CÂMERA DA PESQUISA, NO BALÃO DA CONVERSA (o roteiro aprovado 28/12: avisa → a câmera abre no balão → ele vê ao vivo → fecha → a resposta): o passo vai ao balão pela conversa (quem_ouve: 'passo') e diz ao app
     qual câmera abrir; o filme é o do Transmissor (central/video), direto PC → celular; e o toque dele na câmera chega pela mesma ligação. Sem conversa (rodando à mão) ou sem vídeo, a pesquisa segue igual, sem câmera."""
     def __init__(self, pg):
         self.pg, self.T, self.t, self.erro = pg, None, 0.0, None
-        e_ = sys.modules.get('escada'); self.ouve = e_.ouvinte() if e_ else None
+        self.ouve = quem_ouve.quem()
         if not self.ouve: return
         try: import video; self.T = video.Transmissor(pg.context, pg, video.SinalEscritorio(CAMERA), W, H, DPR, lambda *a: None)
         except Exception as e: self.T = None; self.erro = '%s: %s' % (type(e).__name__, str(e)[:80])

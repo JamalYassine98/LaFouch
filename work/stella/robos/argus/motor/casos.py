@@ -107,11 +107,11 @@ def cuida(relatorios, caderno, pensa=None, ja=None):
 
 
 def traz(cad):
-    """os relatórios crus que o app mandou (relatorios/ da nuvem do escritório), lidos com o crachá do Argus pelo caderno da nuvem
-    (base/cotas.py CadernoNuvem — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
+    """os relatórios crus que o app mandou (relatorios/ da nuvem do escritório), lidos com o crachá do Argus pelo livro das cotas
+    (base/livro_das_cotas.py — o mesmo que já entrega as pendências). Cada um conta 'vezes' (o mesmo caso na mesma hora só soma)."""
     out, tok = [], ''
     while True:
-        j = cad._http('GET', cad.FS_PEND + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))
+        j = cad.chama('GET', cad.CENTRAL + '/relatorios?pageSize=300' + ('&pageToken=' + tok if tok else ''))
         for d in j.get('documents', []):
             r = valores.do_documento(d, hora=str)
             out += [r] * max(1, int(r.get('vezes') or 1))   # o caso repetido na hora: cada vez conta (agrupa soma as vezes)
@@ -123,10 +123,10 @@ def ja(cad):
     """{id do caso: vezes} das pendências que o Argus já entregou (a regra deixa o robô ler só as SUAS: a consulta pede robo == argus).
     O caso guardado com OUTRO "quem conserta" não conta como entregue: é entregue de novo com o nome de hoje (o nome de um olho mudou →
     o botão da tela do caso chamaria quem não existe mais)."""
-    base = cad.FS_PEND.rsplit('/documents', 1)[0] + '/documents:runQuery'
+    base = cad.CENTRAL.rsplit('/documents', 1)[0] + '/documents:runQuery'
     q = {'structuredQuery': {'from': [{'collectionId': 'stellaPendencias'}], 'where': {'fieldFilter': {'field': {'fieldPath': 'robo'}, 'op': 'EQUAL', 'value': {'stringValue': 'argus'}}}}}
     out = {}
-    for x in cad._http('POST', base, q) or []:
+    for x in cad.chama('POST', base, q) or []:
         d = x.get('document') if isinstance(x, dict) else None
         c = valores.do_documento(d)
         if d and d['name'].split('/')[-1].startswith('caso-') and c.get('quem') == QUEM_CONSERTA:

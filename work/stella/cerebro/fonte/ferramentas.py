@@ -4,6 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # o código faz a consulta e pergunta de novo com o que achou (no máximo MAX_CONSULTAS por mensagem). Tudo SÓ LEITURA. Uma lista só,
 # na casa da Stella. O que a consulta não acha volta como "não achei" — e ele diz que não sabe.
 import os, re, json, glob, subprocess, time
+import quem_ouve
 MAX_CONSULTAS = 2
 LONGAS = {'pesquisar_na_internet': 3000}   # a que traz mais do que uma consulta comum: o que LEU e VIU em três páginas (29/12)
 TAM = 1500   # o que uma consulta devolve, no máximo (a pergunta continua curta) — a RECEITA (as mãos com passos) volta inteira: ela é a resposta (programa.SAIDA)
@@ -494,10 +495,9 @@ def avisa(nome):
 
 
 def no_balao(nome=None):
-    """O PASSO DELA VAI AO BALÃO, no lugar do "pensando…" (dono 31/12 05:13: "Carregando ferramenta · Usando calculadora"), pelo caminho que a câmera da pesquisa já usa (escada.ouvinte: 'passo' → ponte_stella: andamento).
+    """O PASSO DELA VAI AO BALÃO, no lugar do "pensando…" (dono 31/12 05:13: "Carregando ferramenta · Usando calculadora"), pelo caminho que a câmera da pesquisa já usa (quem_ouve: 'passo').
     Sem nome = ela ainda prepara o que entrega; com nome = o que o ensino dela diz ("faz"; a que ainda não tem, pelo próprio nome). Fora de uma conversa não há quem ouça, e nada acontece."""
-    e_ = sys.modules.get('escada'); ouve = e_.ouvinte() if e_ else None
-    if ouve: ouve('passo', (ensino(nome).get('faz') or 'usando %s' % str(nome).replace('_', ' ')) + '…' if nome else 'carregando a ferramenta…')
+    quem_ouve.conta('passo', (ensino(nome).get('faz') or 'usando %s' % str(nome).replace('_', ' ')) + '…' if nome else 'carregando a ferramenta…')
 
 
 def linha(nome, robo='argus', aula=None):

@@ -15,7 +15,7 @@ DE_CADA_VEZ = 8
 
 def faz():
     """A MÁQUINA ACORDOU → como acabou, ou None: não havia o que fazer"""
-    if not (escada._plano_aqui() or caminho_da_cabeca.chave()): print('o Argus na nuvem: sem o login do plano nem a chave dos créditos no cofre'); return None
+    if not (escada.tem_login() or escada.chave_do_mes()): print('o Argus na nuvem: sem o login do plano nem a chave dos créditos no cofre'); return None
     raiz, pc = casa.raiz(), conversa_na_nuvem.o_pc_esta(); P = o_que_ficou(raiz, pc)[:DE_CADA_VEZ]
     print('o Argus na nuvem: o PC está %s · %d pedido(s) para mim' % ({True: 'LIGADO (é dele)', False: 'desligado'}.get(pc, 'sem notícia (só o que espera há %d min)' % (ESPERA // 60)), len(P)), flush=True)
     if not P: return None

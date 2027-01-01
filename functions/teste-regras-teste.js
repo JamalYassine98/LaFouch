@@ -60,7 +60,7 @@ ok(rtdb['.read'] === false && rtdb['.write'] === false && pres['.validate'].incl
 const cot = teste.slice(teste.indexOf('// TESTE (06/12/2026): o LIVRO DAS COTAS'));
 const cotB = cot.slice(0, cot.indexOf('// TESTE (06/12/2026): as PENDÊNCIAS'));
 const pend = cot.slice(cot.indexOf('match /stellaPendencias/'));
-const tabela = (() => { try { return [...fs.readFileSync(path.join(RAIZ, 'work/stella/cerebro/cotas.py'), 'utf8').matchAll(/^    '([a-z_]+)':\s+\{'nome'/gm)].map((m) => m[1]); } catch (e) { return null; } })();
+const tabela = (() => { try { return [...fs.readFileSync(path.join(RAIZ, 'work/stella/base/cotas.py'), 'utf8').matchAll(/^    '([a-z_]+)':\s+\{'nome'/gm)].map((m) => m[1]); } catch (e) { return null; } })();
 ok(/allow read: if dono\(\) \|\| cracha\(\);/.test(cotB) && /allow create: if cracha\(\)/.test(cotB) && /allow update: if cracha\(\) && p != 'plano' && cotaOk\(p, request\.resource\.data, resource\.data\)/.test(cotB)
   && /allow create, update: if p == 'plano' && \(\(dono\(\) && \(planoDono\(request\.resource\.data\) \|\| planoPagina\(request\.resource\.data\)\)\)\s*\|\| \(argusPc\(\) && planoPagina\(request\.resource\.data\)\)\)/.test(cotB)
   && /function argusPc\(\) \{ return cracha\(\) && request\.auth\.token\.robo == 'argus' && request\.auth\.token\.onde == 'pc'; \}/.test(cotB)

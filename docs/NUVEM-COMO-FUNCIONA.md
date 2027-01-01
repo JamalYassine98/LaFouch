@@ -221,7 +221,7 @@ Para publicar, veja docs/PUBLICAR-NUVEM-GITHUB.md (a COFRE publica pelo workflow
   Lógica em `functions/stellamesa.js`; prova `teste-stellamesa.js`. Apagar coisa velha no teste: publicar-nuvem com o_que=apagar e o alvo
   escrito (funcao:/trabalho:/imagem:), só com o sim do dono.
 - LIVRO DAS COTAS (aprovado 06/12 00:12; só teste): `stellaCotas/<página>` — <AAAA-MM-DD>, <AAAA-MM>, 'ciclo-AAAA-MM-DD' (o ciclo do plano do Claude, 08/12) ou 'estado' (as páginas do
-  work/stella/cerebro/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
+  work/stella/base/cotas.py). Os campos são os da TABELA do cotas.py (o teste-regras-teste confere): cada cota é um número que só cresce
   (menos na página 'estado', o tamanho de agora), e <cota>_fechado (sim/não). Só os crachás da Stella escrevem; o dono e os robôs leem;
   ninguém apaga. A B8 olha `cloudrun_vcpu_s` e `cloudrun_vcpu_s_fechado` do mês. O PLANO DO MÊS (08/12): `stellaCotas/plano` = {plano:
   sem|pro|max|ultra, dia: 1–31 (o dia em que renova), teto_reserva: US$ ≥ 0} — SÓ O DONO escreve (é dinheiro dele); os robôs leem.

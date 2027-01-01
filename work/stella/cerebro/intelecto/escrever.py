@@ -3,7 +3,8 @@
     fala() → a forma e a fala pronta · cola: os pedaços da fala, lidos em seguida, com as linhas dela · ao_escrever: A FALA APARECE ENQUANTO ELE ESCREVE, letra a letra, no balão
 
 O livro ensina o que dizer; o traço, o número e a linha em branco são do programa. É a caixa ESCREVER A FALA das páginas do Intelecto e do Pensar."""
-import re, sys
+import re
+import quem_ouve
 from . import livros
 
 def forma(pensa, T, pagina):
@@ -61,12 +62,12 @@ def cola(pedacos):
 
 
 def ao_escrever(degrau, cala='(?!)', antes=''):
-    """→ quem vê a resposta enquanto ela é escrita, e a mostra a quem ouve (escada.escrevendo). cala = o que diz que esta fala não vai sair · antes = o que já foi dito nesta mesma resposta: fica no
+    """→ quem vê a resposta enquanto ela é escrita, e a mostra a quem ouve (quem_ouve). cala = o que diz que esta fala não vai sair · antes = o que já foi dito nesta mesma resposta: fica no
     balão, e o de agora vem embaixo. Para na primeira {lacuna} ou marca: é preenchida depois"""
-    e = sys.modules.get('escada'); ouve = e.ouvinte() if e else None
+    ouve = quem_ouve.quem()
     def ve(t):
         if not ouve or re.search(cala, t): return
-        dito = cola(e._parcial('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or e._parcial(t, 'fala')      # pensando e falando, ela vem aos pedaços (a trama); montada, inteira
+        dito = cola(quem_ouve.ja_escreveu('"digo"' + x, 'digo') for x in t.split('"digo"')[1:]) or quem_ouve.ja_escreveu(t, 'fala')      # pensando e falando, ela vem aos pedaços (a trama); montada, inteira
         dito = re.sub(r'\s*\b[A-ZÍ]{2,}$', '', dito.split('{')[0])
         if dito.strip(): ouve(degrau, antes + '\n\n' + dito if antes else dito)
     return ve

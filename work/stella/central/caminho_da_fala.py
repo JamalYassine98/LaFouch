@@ -12,7 +12,7 @@ mesma ordem, e cada pergunta é um `if` de `atende`.
 Quem chama é o caminho da mensagem (caminho_da_mensagem.o_atendimento), com a fala que chegou do app. No PC e na nuvem é o mesmo."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import copy, io, re, threading, time
-import guarda, aprende, conversa, bibliotecaria, intelecto, vontade, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade
+import guarda, aprende, conversa, bibliotecaria, intelecto, vontade, escada, ciclo, pedido_a_cabeca, pede_stella, personalidade, quem_ouve
 from fonte import ferramentas, biblia
 
 ARGUS = casa.ROBOS[0]                    # as mãos e os olhos são dele: um corpo só, qualquer que seja o robô que responde
@@ -112,14 +112,8 @@ def o_intelecto_le(F):
         except Exception as e: F.log('a fala ao Claudinho não foi (%s)' % str(e)[:160])
         F.leu = tuple(x for x in F.leu if x != CLAUDINHO)
         if not F.leu: F.so_o_claudinho = foi; return False
-    no_balao('para', F.leu or (F.com,))
+    quem_ouve.conta('para', F.leu or (F.com,))
     return True
-
-
-def no_balao(o_que, valor):
-    """o que o balão do app mostra enquanto se pensa (quem ouve: balao.Balao)"""
-    ouve = escada.ouvinte()
-    if ouve: ouve(o_que, valor)
 
 
 # ── ◇ O SENHOR ELOGIOU OU RECLAMOU? ─────────────────────────────────────────────────────────────────────────────────
@@ -282,7 +276,7 @@ def ultima():
 
 def limpa_o_balao(F):
     """o que ele começou a escrever não é o que sai (prometia, ou sobe): o balão o tira"""
-    if (F.r or {}).get('degrau') not in FALA_PRONTA: no_balao('Memória', '')
+    if (F.r or {}).get('degrau') not in FALA_PRONTA: quem_ouve.conta('Memória', '')
 
 
 # ── 5 · A RESPOSTA SAI ──────────────────────────────────────────────────────────────────────────────────────────────

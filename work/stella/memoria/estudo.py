@@ -6,10 +6,10 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 # Lulinet e Laulinet = atendimento). Desenho: work/esbocos/stella-estudo/ESBOCO.md. Prova: work/stella/provas/prova_estudo.py.
 #   · QUEM ESCOLHE O MOTOR É A ESCADA (dono 11/12 13:44–13:45: "as sessões de estudo, que não adianta usar groq, por que vai acabar a cota e
 #     assim o cliente não consegue falar com a IA sem ser pelo claude"; "essa escada ser responsável do uso correto de cada motor"). O
-#     estudo só diz o USO — 'estudo', ou 'estudo difícil' para o item difícil (escada.USO) — e não tem mais faixas nem lista de motores.
+#     estudo só diz o USO — 'estudo', ou 'estudo difícil' para o item difícil (escada/motores.USO) — e não tem mais faixas nem lista de motores.
 #     O que o Groq e o Haiku respondem NA CONVERSA já é estudo (o caso guardado: lista(), abaixo); a sessão de estudo é outra coisa.
 #   · UM ITEM POR VEZ, o de maior prioridade; no empate, o RODÍZIO DAS ÁREAS (a que estudou há mais tempo vai primeiro).
-#   · SÓ PELO PLANO DA SEMANA (dono 18/12): o estudo segue a hierarquia da escada e para no 1º bolso (escada.SO_PLANO) — o plano livre,
+#   · SÓ PELO PLANO DA SEMANA (dono 18/12): o estudo segue a hierarquia da escada e para no 1º bolso (escada/motores.SO_PLANO) — o plano livre,
 #     estuda; cheio, espera. Nunca os créditos pagos nem a reserva. (Até 18/12: a sobra dos créditos do mês com o "sim" do dono, que não
 #     tinha onde ser dado — nunca rodou.)
 #   · O DONO CHAMOU: para na hora (o item volta à fila, guardando onde parou).
@@ -103,7 +103,7 @@ def aberto():
 
 
 def uso(item):
-    """o que o estudo diz à escada (escada.USO): é sessão de estudo; o item difícil começa um degrau acima."""
+    """o que o estudo diz à escada (escada/motores.USO): é sessão de estudo; o item difícil começa um degrau acima."""
     return 'estudo difícil' if item['dificuldade'] == 'dificil' else 'estudo'
 
 

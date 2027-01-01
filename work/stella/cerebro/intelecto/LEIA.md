@@ -23,7 +23,6 @@ Sem ele, só com o programa:
 |---|---|
 | `porta.py` | as palavras de uma frase (`lista`, `palavras`, `chave`), por extenso (`por_extenso`), o erro de uma letra (`perto`), "dizem a mesma coisa" (`mesma_coisa`) e a **língua** (`lingua`) |
 | `juncao.py` | a fala pronta, arrumada na saída: um tratamento, um cumprimento (o da hora), a mesma língua (`junta`) |
-| `regua.py` | o peso de um pedido, para quem escolhe o motor |
 | `formas.py` | as formas e os sentidos das palavras: a escola junta por eles as situações repetidas da colheita |
 
 **A dúvida é dele** (dono 19/12): na própria leitura, ele compara o pedido com a situação e diz se bate; e a certeza com que escreveu o número é dele.

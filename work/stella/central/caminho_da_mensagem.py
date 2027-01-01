@@ -9,7 +9,7 @@
 É a página "O CAMINHO DA MENSAGEM" do circuito, e se lê como ela. Quem chama é a ponte, no PC (ponte_stella), ou a máquina da nuvem (conversa_na_nuvem): o mesmo caminho."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import datetime, os, re, threading, urllib.parse, urllib.request
-import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, personalidade, resposta_da_cabeca, saida
+import aprende, balao, bibliotecaria, caminho_da_cabeca, conversa_de_mesa, conversas_em_espera, cracha, dono, escada, intelecto, pedido_a_cabeca, pedido_do_app, personalidade, quem_ouve, resposta_da_cabeca, saida
 import caminho_da_fala as caminho
 from fonte import biblia
 from voz import banco_da_voz
@@ -31,8 +31,8 @@ class Mensagem:
 def nasce(CX, robo='argus', log=print):
     """O MESMO NASCIMENTO, no PC e na nuvem: a memória é a da caixa deste corpo; a hora, a do dono (o último fuso do celular dele); e o caderno das cotas é um
     só para todos, na nuvem, com o crachá do robô"""
-    import conversa, cotas
-    aprende.na_caixa(CX); cotas.usar(cotas.CadernoNuvem(lambda projeto: cracha.de(robo, projeto)))
+    import conversa, cotas, livro_das_cotas
+    aprende.na_caixa(CX); cotas.usar(livro_das_cotas.LivroNaNuvem(lambda projeto: cracha.de(robo, projeto)))
     try: conversa.fuso()
     except Exception as e: log('o fuso do dono (sigo no relógio da máquina): %s' % str(e)[:160])
 
@@ -111,9 +111,9 @@ def o_atendimento(M):
     em = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.%f')[:-3] + 'Z'
     F = M.fala = caminho.Fala(M.texto, em, M.CX, M.log, quem=M.quem, com=M.com, lugar=M.lugar, foto=M.foto, cita=str(d.get('responde') or '')[:30] or None,
                               aula=M.aula, mesa=M.mesa, na_escada=na_escada, motor=M.motor)
-    escada.escrevendo(M.balao.ouve)
+    quem_ouve.poe(M.balao.ouve)
     try: caminho.atende(F)
-    finally: escada.escrevendo(None); M.mesa.saiu.set()
+    finally: quem_ouve.poe(None); M.mesa.saiu.set()
     return F
 
 

@@ -73,6 +73,6 @@ def os_olhos(log=print):
 
 def le_os_erros(robo, log=print):
     """O ARGUS LÊ OS ERROS que o app mandou, e entrega os casos na Central (motor/casos.py). Um erro novo também liga esta máquina (functions: stellaRelatorio)"""
-    if robo != 'argus' or cotas._CADERNO[0] is None: return
-    try: import casos; casos.ronda(cotas._CADERNO[0], log=log)
+    if robo != 'argus' or not cotas.livro(): return
+    try: import casos; casos.ronda(cotas.livro(), log=log)
     except Exception as e: log('os erros do app (segue): %s' % str(e)[:200])

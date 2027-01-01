@@ -4,7 +4,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #   'prova'     a prova de raciocínio, por habilidade (abaixo, B6) — as linhas antigas, sem 'de', são desta;
 #   'exercicio' o exercício do bug do Argus (escola/exercicio.py): achou ou não o defeito escondido;
 #   'escada'    o que a escada aprende por tipo de pergunta: o Groq conferido pelo Claude, as subidas de cada degrau e a amostra
-#               conferida pelo de cima (cerebro/escada.py: placar, chance). Até 13/12 eram stellaAprendizado/roteador e um arquivo só da
+#               conferida pelo de cima (cerebro/escada/o_que_deu_certo.py). Até 13/12 eram stellaAprendizado/roteador e um arquivo só da
 #               máquina (exercicios.jsonl); o que estava lá entrou aqui uma vez (o pedido ao PC da parte 5).
 # Quem anota: anota(de, robo, linha); quem lê: linhas(de). O caderno morto do caderno.py saiu na parte 3.
 # B6 · O PLACAR POR HABILIDADE (aprovado 06/12, PLANO B6): cada caso da prova de raciocínio é de uma HABILIDADE (o 'erro' que ele vigia);

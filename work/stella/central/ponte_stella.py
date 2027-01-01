@@ -163,7 +163,7 @@ def aquece(CX, log=print):
     try:
         import aprende, bibliotecaria, escada; from fonte import biblia
         aprende.na_caixa(CX); aprende._mapa_fichas(); aprende.casos('argus'); [aprende._mapa_licoes(r) for r in casa.mesa('dono')]
-        if escada.plano_livre(): escada._sessao('haiku')
+        if escada.plano_livre(): escada.deixa_aberta('haiku')
         bibliotecaria.estudou('oi'); biblia._historias(); biblia._versiculos()
         log('a ponte está quente (o intelecto, a memória, o Haiku pelo plano e a Bíblia prontos) em %.1f s' % (time.time() - t))
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])

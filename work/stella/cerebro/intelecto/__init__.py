@@ -3,7 +3,7 @@
     ouvir: a leitura da fala, com quem ele fala, de quem é o fato · querer: a vontade, escolher, e saber ou imaginar · escrever: a fala · montar: a reserva, com frases prontas ·
     curtos: um livro e um assunto só · modelo: o programa na placa de vídeo · livros: o de cada trabalho · o_que_leu: fica guardado · de_pe: o plantão o mantém ligado
 
-    porta: as palavras e a língua de uma frase, sem ele · juncao: a fala pronta, arrumada na saída · regua: o peso de um pedido · formas: as formas e os sentidos das palavras (a escola)"""
+    porta: as palavras e a língua de uma frase, sem ele · juncao: a fala pronta, arrumada na saída · formas: as formas e os sentidos das palavras (a escola)"""
 from .porta import VAZIAS, lista, palavras, chave, inteira, por_extenso, girias, perto, MESMA, semelhanca, mesma_coisa, as_palavras, lingua, _CURTAS
 from .juncao import junta, so_conferencia, pela_hora
 from .ouvir import gaveta, com_quem, de_quem, a_conversa, entendeu, assunto, mandou, decidiu, anotou, hesitou, para_quem, ultima
@@ -11,4 +11,3 @@ from .querer import quer, sabe, aprendi
 from .montar import monta
 from .curtos import vale, respondeu, caderno, passa, olha
 from .formas import unidades, forma, sentidos
-from .regua import peso, ficha

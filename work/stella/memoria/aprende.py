@@ -14,7 +14,7 @@ import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file_
 #             deixa 'pendente' (área sem prova) fica guardada sem valer; mostrá-la ao dono e ouvir a resposta dele é parte a fazer.
 # Prova: work/stella/provas/prova_aprende.py
 import json, os, re, time, random, threading
-import aviso
+import aviso, quem_ouve
 
 PASTA = None   # a prova troca por uma pasta de mentira
 
@@ -671,14 +671,13 @@ def _do_intelecto(pergunta, robo, quem, M, de=None, aula=None):
             except Exception: pass
         t_ = None if dela else threading.Thread(target=_pessoa, daemon=True)
         if t_: t_.start()
-        # COM QUEM ELE FALA, ANTES DE TUDO (dono 30/12: "os robôs ainda não entenderam perfeitamente com quem eu estou falando"): a leitura curta só disso (0,3 s), e a conversa fica sabendo o nome na hora (escada.ouvinte: a ponte) —
+        # COM QUEM ELE FALA, ANTES DE TUDO (dono 30/12: "os robôs ainda não entenderam perfeitamente com quem eu estou falando"): a leitura curta só disso (0,3 s), e a conversa fica sabendo o nome na hora (quem_ouve) —
         # até 30/12 quem dizia era a leitura grande, no meio de outras onze coisas ("Argus, me chame de senhor Jamal" saiu para a Stella), e o nome só aparecia quando a 2ª linha dela fechava
         ms_ = tuple(x.capitalize() for x in de) if de and len(de) > 1 else (); cq_ = ()
         if ms_:
             try: cq_ = intelecto.com_quem(pergunta, ms_, robo, fio)
             except Exception: cq_ = ()
-            o_ = getattr(sys.modules.get('escada'), 'ouvinte', lambda: None)()
-            if o_: o_('para', cq_)
+            quem_ouve.conta('para', cq_)
         # QUEM LÊ É QUEM FOI CHAMADO (dono 30/12 06:07–06:10: "dá um pensamento pra cada, em vez de pensamentos paralelos" — ele falava com a Stella, disse "Argus, quem é a Stella?", a fala foi entendida SENDO a Stella
         # (a ficha, as ferramentas e o fio dela, com o pensamento que só ela sabe), e o Argus pensou "eu já me apresentei… Eu sou a Stella"): a leitura curta já disse a quem ele fala, e a grande é feita sendo o primeiro
         # deles; ninguém em especial = quem estava falando, como sempre. A Elia fica no caminho dela (lê de novo com as dela, abaixo)

@@ -121,7 +121,7 @@ def comeca(raiz, P, claude=None, sessoes=SESSOES):
     info['lugar'] = vagas.lugar(p); info['continua'], info['sessao'] = vagas.continua(sessoes, vagas.lugar(p))
     M = {x['id']: o_motor(x) for x in P}; info['modelo'], info['peso'] = max(M.values(), key=lambda m: MOTORES.index(m[0]))   # o dela: o do pedido mais pesado
     info['motores'] = {pid: m[0] for pid, m in M.items()}
-    _pensa(vagas.Vaga(P, info, pasta, sessoes, claude), 'api' if escada.plano_cheio() and creditos() else 'plano')
+    _pensa(vagas.Vaga(P, info, pasta, sessoes, claude), 'api' if escada.plano_cheio() and escada.creditos() else 'plano')
     resposta.guarda(pasta, P, info); return 'rodando'
 
 
@@ -130,22 +130,12 @@ def o_motor(p):
     pela_escada, peso = escada.modelo_sessao(p['tarefa'], p.get('papel')); return p.get('modelo') or pela_escada, peso
 
 
-def chave(): return os.environ.get('ANTHROPIC_API_KEY') or os.environ.get('STELLA_ANTHROPIC_API_KEY')
-
-
-def creditos():
-    """os créditos do mês podem pagar? (há a chave, e o caderno das cotas diz que o bolso tem)"""
-    return bool(chave()) and cotas.bolso(0) == 'mes'
-
-
 def _pensa(v, conta):
     """ELA PENSA E FAZ: o Claude Code sem janela, na pasta da vaga. conta = 'plano': o login da semana, sem chave nenhuma no ambiente · 'api': os
     créditos. Tudo o que ela diz e faz vai ao registro, e o plantão acorda quando ela fala ou acaba"""
     info = v.info; info.update(estado='rodando', conta=conta)
-    env = {k: x for k, x in os.environ.items() if k not in escada.SEM_CHAVES}
-    if conta == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = chave()   # (um login por vez)
-    env.update({'STELLA_' + k: os.environ[k] for k in escada.SEM_CHAVES[:2] if os.environ.get(k)})     # a escada, lá dentro, ainda pensa; o Claude Code não vê a chave
-    env.update(LF_GIT='0', LF_RAIZ=v.pasta)
+    env = dict(escada.sem_as_chaves(guarda=True), LF_GIT='0', LF_RAIZ=v.pasta)
+    if conta == 'api': env.pop('CLAUDE_CODE_OAUTH_TOKEN', None); env['ANTHROPIC_API_KEY'] = escada.chave_do_mes()      # (um login por vez)
     tarefa = instrucao.texto(v.P, bool(info.get('continua'))) + (CONTINUACAO if info.get('do_plano') else '')
     v.registro = open(os.path.join(v.sessoes, v.p['id'] + ('.saida' if conta == 'plano' else '.saida-api')), 'w', encoding='utf-8')
     v.proc = subprocess.Popen([v.claude, '-p', '--input-format', 'stream-json', *(['--resume', info['continua']] if info.get('continua') else []),
@@ -211,7 +201,7 @@ def fecha(v, estado=None, motivo=None):
     if plano.get('semana') is not None or plano.get('cinco_horas') is not None: info['plano'] = {k: plano.get(k) for k in ('semana', 'cinco_horas', 'estado')}
     if not estado and (saiu != 0 or fim.get('is_error') or not fim) and info.get('conta') == 'plano' and not info.get('do_plano'):
         cheio = escada.bateu_limite(fim, escrito, plano)
-        if faltam and creditos(): return _segue_pelos_creditos(v, faltam, fim, escrito, cheio)
+        if faltam and escada.creditos(): return _segue_pelos_creditos(v, faltam, fim, escrito, cheio)
         if cheio: motivo = motivo or 'o plano da semana bateu no limite e os créditos do mês acabaram — continua quando o plano voltar'
     info.update(estado=estado or ('pronto' if saiu == 0 and not fim.get('is_error') else 'erro'), saiu=saiu, fim=agora(), minutos=round((time.time() - v.comecou) / 60, 1),
                 resumo=str(fim.get('result') or ''), voltas=fim.get('num_turns'), custo_usd=float(fim.get('total_cost_usd') or 0))
