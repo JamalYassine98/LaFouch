@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | o app do Teste: a tela ao vivo e o mapa vivo | ../lafouch-app/src/nucleo/relatorio.js, ../lafouch-app/src/nucleo/teste-ao-vivo.js |
+| CLAUDINHO | ela lembra pelo dia e pela hora | work/stella/memoria/o_que_foi_dito.py, work/stella/provas/prova_fichas.py |
 
 ## Fila
 

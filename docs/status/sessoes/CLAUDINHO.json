@@ -1,9 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o app do Teste: a tela ao vivo e o mapa vivo",
+ "agora": "ela lembra pelo dia e pela hora",
  "arquivos": [
-  "../lafouch-app/src/nucleo/relatorio.js",
-  "../lafouch-app/src/nucleo/teste-ao-vivo.js"
+  "work/stella/memoria/o_que_foi_dito.py",
+  "work/stella/provas/prova_fichas.py"
  ],
  "ultimas": [
   {
