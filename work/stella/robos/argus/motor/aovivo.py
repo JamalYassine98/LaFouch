@@ -235,7 +235,7 @@ def selo(que, rodada, res):
 
 
 # ── A CÂMERA DE UMA CONFERÊNCIA FORA DA RODADA (dono 14/12 09:45–09:52: "por que eu não posso ver ele conferir a tela? Na câmera") ───────
-# A conferência que um olho faz no APARELHO DELE (maos/aparelho.confere — a ferramenta confere_tela, a conversa e a sessão do Argus no PC)
+# A conferência que um olho faz no APARELHO DELE (maos/confere_tela — a ferramenta confere_tela, a conversa e a sessão do Argus no PC)
 # aparece no escritório como a da rodada: o MESMO Sinal (o olho conferindo aquela tela, a foto, o aviso no fim), filmada pelo Transmissor
 # DO APARELHO DELE (o mesmo vídeo de antes e de depois da conferência: um corpo só, pacote de 15/12). Uma câmera por vez.
 _CAM = []     # o Transmissor da conferência que está rodando (olho_viu o aponta para cada tela aberta; vive o mantém respondendo)

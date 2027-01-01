@@ -61,10 +61,10 @@ def arquivo(fala, pid, CX, log=print):
 def _sobe_a_nuvem(nome, pid, CX):
     """ELE SOBE À NUVEM → {cam: o endereço, tipo, nome, tam, seg}. Só entra o que está na pasta da sessão que o fez, ou a foto que um olho
     tirou; e a nuvem só deixa criar (não troca nem apaga): o que já subiu não sobe de novo"""
-    import aparelho, mundo
+    import canal, mundo
     da_sessao = resposta_da_cabeca.no_lugar(pid, nome); arq = da_sessao or os.path.realpath(nome)
     fim = os.path.splitext(arq)[1].lower(); tipo = next((k for k, v in ENTREGA.items() if fim in v[0]), None)
-    foto_do_olho = tipo == 'imagem' and arq.startswith(os.path.realpath(aparelho.OLHOS_PEDIDOS) + os.sep)
+    foto_do_olho = tipo == 'imagem' and arq.startswith(os.path.realpath(canal.PASTA) + os.sep)
     if not (da_sessao or foto_do_olho) or not os.path.isfile(arq) or not tipo: raise ValueError('o arquivo não está na pasta da sessão (nem é foto de um olho) ou não é de um tipo que a conversa entrega')
     _, ext, conteudo, teto = ENTREGA[tipo]; ext = ext or fim[1:]; conteudo = conteudo or DOC_TIPO[ext]
     pasta = os.path.join(CX, 'fotos-chat'); os.makedirs(pasta, exist_ok=True)

@@ -41,4 +41,4 @@ def botao(busca, robo):
 def confere_tela(busca, robo, quem=None):
     """CONFERE UMA TELA: o app de hoje com o retrato, peça por peça, no navegador do PC; a primeira câmera do Argus a mostra, e fica parada no defeito. Uns 20 s. Tela sem retrato: '' """
     if not retratos(busca): return ''
-    import aparelho; return aparelho.pede(casa.OLHOS_TODOS[0], {'faz': 'confere', 'tela': busca})
+    import gestos; return gestos.pede(casa.OLHOS_TODOS[0], {'faz': 'confere', 'tela': busca})

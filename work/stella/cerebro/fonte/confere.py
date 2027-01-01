@@ -83,7 +83,7 @@ def fonte(f):
     """o texto de uma fonte: o arquivo inteiro · uma pasta: o nome do que há nela, com e sem a extensão · "tela:<OLHO>": o que está agora na tela do aparelho dele"""
     if os.path.isdir(f): return ' '.join(n + ' ' + os.path.splitext(n)[0] for n in sorted(os.listdir(f)))
     if f.startswith('tela:'):
-        import aparelho; o = aparelho.pede(f[5:].strip().upper(), {'faz': 'olha'})
+        import gestos; o = gestos.pede(f[5:].strip().upper(), {'faz': 'olha'})
         return ' '.join([str(o.get('tela') or '')] + list(o.get('textos') or [])) if isinstance(o, dict) else ''
     return open(f, encoding='utf-8', errors='ignore').read() if os.path.isfile(f) else ''
 

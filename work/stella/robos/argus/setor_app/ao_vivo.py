@@ -5,7 +5,7 @@
     o dono abre a sala no app → quem chega entra com o código: a nuvem de teste dá um login curto, só daquela sala (nenhuma chave fica guardada)
     → manda uma ordem, conferida AQUI antes de sair: o app só obedece ao VOCABULÁRIO → a resposta, e a foto, se pedida
 
-Cada um entra com o nome dele, e tem a fila dele. Quem usa: o corpo do Argus (central/vigia, maos/aparelho) e a mesa do Claudinho (tools/mesa.py). Quem compara a
+Cada um entra com o nome dele, e tem a fila dele. Quem usa: o corpo do Argus (central/vigia, maos/no_celular) e a mesa do Claudinho (tools/mesa.py). Quem compara a
 tela é o Argus (motor/compara.py): o celular só junta as peças."""
 import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
 import calendar, json, os, re, time, urllib.error, urllib.parse, urllib.request

@@ -89,12 +89,12 @@ def mapa(lugares, retratos_dir):
 
 def publicado():
     """O APP DO PASSEIO É O DO APARELHO DO ARGUS (dono 16/12 02:05: "o Argus neste caso não precisa pensar, só roda o programa"; "no PC e
-    na nuvem"): o pacote publicado do Teste — o mesmo do celular do dono, baixado e conferido pela soma (cerebro/maos/aparelho.baixa) —
+    na nuvem"): o pacote publicado do Teste — o mesmo do celular do dono, baixado e conferido pela soma (cerebro/maos/navegador_do_pc.baixa) —
     servido numa porta livre desta máquina (nunca a do aparelho vivo da mesa: servir derruba quem está na porta). → (porta, versão).
     Até 16/12 o passeio era um pedido em texto ao Argus no PC (git worktree + servidor à mão): parava sempre na permissão."""
     import socket
-    import aparelho, esboco   # a casa da Stella diz onde moram as mãos
-    www, v = aparelho.baixa()
+    import esboco, navegador_do_pc
+    www, v = navegador_do_pc.baixa()
     if not str(v.get('v', '')).isdigit(): raise SystemExit('o Teste não respondeu agora: sem a versão confirmada não há mapa novo')
     s = socket.socket(); s.bind(('127.0.0.1', 0)); porta = s.getsockname()[1]; s.close()
     return esboco.serve(www, porta), str(v['v'])

@@ -70,7 +70,7 @@ def _passos(P, pid, porque):
     """A RECEITA, passo a passo, conferida: os gestos que o corpo sabe (com o alvo: o nome, ou "<frase>" = o que ele disser na hora), as
     ferramentas da lista que rodam na hora, e qualquer programa que só lê — um do projeto, ou um que a cabeça fez agora (o texto dele vai com a
     ficha). O programa é provado aqui, debaixo da trava (fonte/programa): o que muda alguma coisa não entra. → a lista, ou None (porque = os motivos)"""
-    import aparelho
+    import gestos
     L = []
     for g in P if isinstance(P, list) else []:
         if not isinstance(g, dict): return None
@@ -88,8 +88,8 @@ def _passos(P, pid, porque):
             ok, disse = programa.roda(x, str(g.get('exemplo') or ''))
             if not ok: porque.append('o programa "%s" não roda sozinho: %s' % (x['programa'], disse)); return None
             L.append(x)
-        elif g.get('faz') in aparelho.GESTOS:
-            alvo = aparelho.GESTOS[g['faz']]; L.append({'faz': g['faz'], **({alvo: _linha(g.get(alvo) or '<frase>')[:60]} if alvo else {})})
+        elif g.get('faz') in gestos.GESTOS:
+            alvo = gestos.GESTOS[g['faz']]; L.append({'faz': g['faz'], **({alvo: _linha(g.get(alvo) or '<frase>')[:60]} if alvo else {})})
         else: return None
     return L or None
 

@@ -6,4 +6,4 @@ _Um conhecimento da Stella (B4). Cada linha diz a FONTE. Gerado por work/stella/
 - O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"); desde 21/12 o andamento é a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos), usada quando a pergunta precisa.  _(fonte: cerebro/fonte/agora (21/12; antes pede_stella._andamento, 08/12))_
 - Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.  _(fonte: cerebro/escada (08/12))_
 - "Não possuo dados sobre sua mãe": a gentileza com pessoas não pede dados.  _(fonte: caso mae-apresenta (08/12))_
-- "Feito: parei…": o Feito só quando tudo deu.  _(fonte: B2, maos/aparelho.executa (08/12))_
+- "Feito: parei…": o Feito só quando tudo deu.  _(fonte: B2, maos/gestos.executa (08/12))_

@@ -85,7 +85,7 @@ def confere(pw, pl, porta=None, temas=None, navegador=None, olha=None, fica=None
     """Abre o app (2× por tema, para achar ruído) e compara com o retrato. Devolve {tema: [diferenças]}. navegador = um já aberto (a
     conferência filmada: aovivo.camera) — cada abertura vira uma aba nele. olha(pg, D) = depois de comparar, na 2ª aba (já coletada:
     nada do que ela mostra entra na comparação), o olho percorre a tela e para em cada diferença (aovivo.olha — a câmera filma).
-    fica(fecha, pg) = a última aba olhada NÃO fecha: passa a quem pediu (o aparelho do olho: ela vira a tela dele, maos/aparelho.confere)."""
+    fica(fecha, pg) = a última aba olhada NÃO fecha: passa a quem pediu (o aparelho do olho: ela vira a tela dele, maos/confere_tela)."""
     out = {}
     for tema in (temas or list(pl['temas'])):
         tela = retrato.tela_de(pl)

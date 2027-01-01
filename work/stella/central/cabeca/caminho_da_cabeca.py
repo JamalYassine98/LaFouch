@@ -172,8 +172,8 @@ def entrega(v):
 
 def _os_olhos_se_levantam(v):
     """o pedido saiu, e nenhum olho trabalha: as mãos de cada um saem da sala, e o cômodo dele fecha no app (só agora: ela ainda confere a tela dele)"""
-    ap = sys.modules.get('aparelho')
-    for cadeira in sorted(v.cadeiras): ap and ap.levanta(cadeira)
+    maos = sys.modules.get('no_celular')
+    for cadeira in sorted(v.cadeiras): maos and maos.levanta(cadeira)
     v.cadeiras.clear()
 
 

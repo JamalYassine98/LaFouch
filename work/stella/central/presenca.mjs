@@ -55,7 +55,7 @@ function ouve() {
 
 // A SALA DO CORPO, AO VIVO (dono 21/12 18:08–18:10: "as ordens disparadas POR LÓGICA, não por TEMPO" · "JÁ EXISTE ESSA FUNÇÃO" — esta escuta):
 // a ponte diz {"sala": "<código>"} e daqui sai {"respostas": n} a cada resposta nova do celular e {"sala_fim": "<estado>"} quando a sala
-// para, termina ou some — a ordem do corpo acorda por isso (aparelho.no_comodo), sem perguntar de tempo em tempo; e {"ordens": n} a cada
+// para, termina ou some — a ordem do corpo acorda por isso (maos/no_celular), sem perguntar de tempo em tempo; e {"ordens": n} a cada
 // ordem nova na sala (o sinal que acorda o app do dono — ponte_stella._ouve)
 let sala = '', escutaSala = [];
 function ouveSala() {

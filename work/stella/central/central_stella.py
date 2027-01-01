@@ -24,8 +24,8 @@ def o_que_faz(CX):
     except Exception: e = {}
     try: import registro_da_cabeca; olhos = registro_da_cabeca.olhos_agora()
     except Exception: olhos = {}
-    aparelho = sys.modules.get('aparelho')
-    if aparelho and hasattr(aparelho, 'estado'): olhos = dict(olhos, **aparelho.estado())   # (o que fazem no aparelho vale mais)
+    no_navegador = sys.modules.get('confere_tela')
+    if no_navegador: olhos = dict(olhos, **no_navegador.estado())      # (quem está conferindo uma tela diz isso, e não o resto)
     s, f = saude.saude(e), e.get('fazendo'); robo = pedido_do_app.ROBO
     return {'por': robo, 'olhos': olhos, 'pausado': bool(e.get('pausado')), 'saude': {k: s[k] for k in ('situacao', 'etapa', 'online', 'atualizado', 'commit', 'motivo')},
             'fazendo': {'robo': robo, 'o_que': ((e.get('etapa') or f.get('setor') or 'pedido') + ' · ' + str(f.get('pedido', '')))[:80], 'desde': {'_hora': float(f.get('desde') or time.time())}} if f else None}

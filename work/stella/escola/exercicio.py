@@ -1,145 +1,111 @@
-import sys, pathlib; sys.path.insert(0, str(next(p for p in pathlib.Path(__file__).resolve().parents if (p / 'work/stella/casa.py').is_file()) / 'work/stella')); import casa  # a casa da Stella: o endereço de tudo
-# B6 · O EXERCÍCIO DO BUG (dono 07/12 00:00: "Sim" — ideia dele 23:55: "deveríamos deixar um bug para ver se ele conserta sozinho").
-# Etapa 1 · ACHAR ONDE: uma CÓPIA do app de hoje com UM defeito escondido (exercicios/<id>.json: a troca e o gabarito, que o cérebro
-# nunca vê). O Argus abre as duas no aparelho dele, anda pelas telas pelo MAPA DE CAMINHOS (o mesmo das ordens do dono), lê cada tela
-# nas duas e diz onde está a diferença. A resposta é conferida com o gabarito → a nota vai ao placar da escola (escola/placar.py) e o
-# erro vira caso. O app de verdade (o Teste do dono) nunca é mexido: a cópia mora numa pasta própria.
-# INFINITO (dono 07/12 00:17: "não adianta você preparar, precisa ser infinito"): ninguém prepara — a Stella INVENTA cada exercício
-# na hora (gera): lê as telas do app de hoje, sorteia uma tela e um texto que exista UMA vez no app.js e estraga de um jeito sorteado
-# (some uma letra, some o acento, troca um número, o botão fica sem nome). A resposta fica só com ela. Cada versão do app = exercícios
-# novos. Os de exercicios/*.json ficam como reserva (o app de hoje sem texto que sirva).
-# Etapa 2 (depois): ele propõe COMO consertar.   Prova: work/stella/provas/prova_exercicio.py
-# (Mora na ESCOLA desde 13/12, parte 5 da arrumação; antes em robos/argus/estudo/.)
-import glob, json, os, random, shutil, time
+"""O EXERCÍCIO DO BUG: uma cópia do app do Teste com UM defeito escondido, e os olhos do Argus o procuram, no navegador do PC.
 
-AQUI = os.path.dirname(os.path.abspath(__file__))
-EXERCICIOS = os.path.join(AQUI, 'exercicios')
+    ele lê as telas do app de hoje → O DEFEITO É INVENTADO na hora (inventa): some uma letra, um acento, um número muda, um botão fica sem nome → monta a cópia → ele lê as telas dela
+    → o que está diferente (compara) → ◇ é o defeito? → a nota vai ao placar da escola, e o dono ouve o que ele achou
+
+Ninguém prepara nada: cada versão do app dá exercícios novos (dono 07/12: “precisa ser infinito”). Quem sabe a resposta é só este arquivo. O app de verdade nunca é mexido: a cópia mora numa pasta dela."""
+import glob, json, os, random, re, shutil, time, unicodedata
+import casa, placar
+
+RESERVA = casa.escola('exercicios')      # os já prontos, para quando nenhum texto do app de hoje serve
+JEITOS = ('letra', 'acento', 'numero', 'some')
 
 
-def lista(): return [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(EXERCICIOS, '*.json')))]
+def faz(pasta, log=print):
+    """O EXERCÍCIO INTEIRO, uns dois minutos → a frase para o dono"""
+    from playwright.sync_api import sync_playwright
+    import navegador_do_pc as N
+    www, copia = N.baixa()[0], os.path.join(pasta, 'exercicio-copia')
+    with sync_playwright() as pw:
+        hoje = _le_o_app(pw, www, N.PORTA + 11); ex = inventa(hoje, www) or da_reserva()
+        if not ex: return 'Não consegui inventar um exercício nesta versão do app, senhor.'
+        nao = monta(www, ex, copia)
+        if nao: return 'Não deu, senhor: %s.' % nao
+        achou = compara(hoje, _le_o_app(pw, copia, N.PORTA + 12))
+    certo = acertou(achou, ex['gabarito']); placar.anota('exercicio', 'argus', {'exercicio': ex['id'], 'habilidade': ex.get('habilidade'), 'acertou': certo, 'achou': achou[:3]})
+    L = placar.linhas('exercicio'); log('estudo: %s %s' % (ex['id'], 'acertou' if certo else 'errou'))
+    return '%s %s Placar: %d de %d.' % (conta(achou), 'ACERTEI, senhor.' if certo else 'ERREI, senhor — a resposta certa estava em outro lugar.', sum(1 for l in L if l.get('acertou')), len(L))
 
 
-def monta(www, ex, destino):
-    """a cópia com o defeito: o app de hoje + a troca do exercício (o texto tem de existir UMA vez — senão o exercício não cabe)."""
-    t = ex['troca']; f = os.path.join(www, t['arquivo'])
-    s = open(f, encoding='utf-8').read()
-    if s.count(t['de']) != 1: return 'o exercício %s não cabe nesta versão do app' % ex['id']
-    shutil.rmtree(destino, ignore_errors=True); shutil.copytree(www, destino)
-    open(os.path.join(destino, t['arquivo']), 'w', encoding='utf-8').write(s.replace(t['de'], t['para']))
-    return None
+# ── LER O APP ─────────────────────────────────────────────────────────────────────────────────
+
+def _le_o_app(pw, www, porta):
+    """todas as telas que o mapa conhece → {tela: [o que está escrito nela]}"""
+    import navegador_do_pc as N; from fonte import caminhos
+    A, L = N.Aparelho(pw).abre(www, porta), {}
+    try:
+        for t in caminhos.telas():
+            try:
+                if not A.vai(t).startswith('cheguei'): A.recomeca(); A.vai(t)      # de onde está; não deu, do Início
+                L[t] = A.olha()['textos']
+            except Exception as e: L[t] = ['(não consegui abrir: %s)' % str(e)[:60]]
+    finally: A.fecha()
+    return L
 
 
-def le_telas(A, telas, ir, ler):
-    """anda por cada tela (sempre do começo: o mesmo caminho do dono) e lê o que ela mostra → {tela: [textos]}."""
-    out = {}
-    for t in telas:
-        try: ir(A, t); out[t] = ler(A)
-        except Exception as e: out[t] = ['(não consegui abrir: %s)' % str(e)[:60]]
-    return out
+# ── O DEFEITO ─────────────────────────────────────────────────────────────────────────────────
 
-
-def compara(hoje, copia):
-    """as diferenças tela a tela: o que sumiu e o que apareceu (a ordem não importa; o número que muda sozinho fica de fora)."""
-    achados = []
-    for t in hoje:
-        a, b = set(hoje.get(t) or []), set(copia.get(t) or [])
-        falta, novo = sorted(a - b), sorted(b - a)
-        if falta or novo: achados.append({'tela': t, 'falta': falta, 'novo': novo})
-    return achados
-
-
-def confere(achados, gabarito):
-    """acertou = achou a diferença na tela do gabarito, com o texto de antes sumindo ou o de depois aparecendo."""
-    g = gabarito
-    for a in achados:
-        if a['tela'] != g['tela']: continue
-        if any(g['antes'] in x for x in a['falta']) or any(g['depois'] in x for x in a['novo']): return True
-    return False
-
-
-def frase(achados):
-    if not achados: return 'Não achei diferença nenhuma entre a cópia e o app de hoje.'
-    a = achados[0]
-    partes = []
-    if a['falta']: partes.append('sumiu "%s"' % a['falta'][0][:60])
-    if a['novo']: partes.append('apareceu "%s"' % a['novo'][0][:60])
-    return 'Achei na tela %s: %s.' % (a['tela'], ' e '.join(partes)) + (' (e mais %d diferença%s)' % (len(achados) - 1, 's' if len(achados) > 2 else '') if len(achados) > 1 else '')
-
-
-def _placar():   # o placar único da escola (13/12): as notas dos exercícios são as linhas de 'exercicio'
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import placar; return placar
-
-
-def placar(pasta, ex, acertou, achados):
-    P = _placar(); P.anota('exercicio', 'argus', {'exercicio': ex['id'], 'habilidade': ex.get('habilidade'), 'acertou': acertou, 'achou': achados[:3]})
-    L = P.linhas('exercicio')
-    return sum(1 for l in L if l.get('acertou')), len(L)
-
-
-def escolhe(pasta):
-    """o próximo exercício: um que ele ainda não acertou (os errados voltam); todos acertados = qualquer um."""
-    feitos = {l['exercicio'] for l in _placar().linhas('exercicio') if l.get('acertou') and l.get('exercicio')}
-    L = lista(); faltam = [e for e in L if e['id'] not in feitos]
-    return random.choice(faltam or L) if L else None
-
-
-ESTRAGOS = ('letra', 'acento', 'numero', 'some')
-
-
-def _estraga(t, jeito, sorte):
-    import unicodedata
-    if jeito == 'acento':
-        sem = unicodedata.normalize('NFD', t); sem = ''.join(c for c in sem if unicodedata.category(c) != 'Mn'); sem = unicodedata.normalize('NFC', sem)
-        return sem if sem != t else None
-    if jeito == 'numero':
-        import re
-        d = [m.start() for m in re.finditer(r'\d', t)]
-        if not d: return None
-        i = sorte.choice(d); return t[:i] + str((int(t[i]) + 1 + sorte.randrange(8)) % 10) + t[i + 1:]
-    if jeito == 'some': return ''
-    letras = [i for i, c in enumerate(t) if c.isalpha()]
-    if len(letras) < 4: return None
-    i = sorte.choice(letras[1:]); return t[:i] + t[i + 1:]
-
-
-def gera(hoje, js, sorte=None):
-    """um exercício novo a partir do que o app de hoje MOSTRA: {id, habilidade, troca, gabarito}; None se nada serve.
-    O texto estragado é um pedaço que aparece na tela E exatamente uma vez no app.js (entre aspas): estragar só aquele lugar."""
-    import re
-    sorte = sorte or random.Random()
-    candidatos = []
+def inventa(hoje, www, sorte=None):
+    """um texto que aparece numa tela, e uma vez só no código do app: estragá-lo muda só aquele lugar → {id, habilidade, troca, gabarito}, ou None"""
+    try: codigo = open(os.path.join(www, 'app.js'), encoding='utf-8').read()
+    except OSError: return None
+    sorte, servem = sorte or random.Random(), []
     for tela, textos in hoje.items():
         for t in textos:
-            w = [x for x in re.split(r'\s+', re.sub(r'[›⌄·]', ' ', t)) if x]   # a tela junta rótulo e valor ("Sons e avisos Ligados"):
-            janelas = {' '.join(w[i:j]) for i in range(len(w)) for j in range(i + 1, len(w) + 1)}   # o pedaço que o app.js tem entre aspas
-            for pedaco in sorted((x for x in janelas if len(x) >= 5), key=len, reverse=True):
-                for aspa in ("'", '"'):
-                    if js.count(aspa + pedaco + aspa) == 1: candidatos.append((tela, pedaco, aspa)); break
-    sorte.shuffle(candidatos)
-    for tela, pedaco, aspa in candidatos:
-        for jeito in sorte.sample(ESTRAGOS, len(ESTRAGOS)):
-            novo = _estraga(pedaco, jeito, sorte)
-            if novo is None or novo == pedaco: continue
-            return {'id': 'gerado-%d' % int(time.time() * 1000), 'habilidade': 'ler tela', 'jeito': jeito,
-                    'troca': {'arquivo': 'app.js', 'de': aspa + pedaco + aspa, 'para': aspa + novo + aspa},
-                    'gabarito': {'tela': tela, 'antes': pedaco, 'depois': novo or '\u0000'}}
+            W = [x for x in re.split(r'\s+', re.sub(r'[›⌄·]', ' ', t)) if x]; pedacos = {' '.join(W[i:j]) for i in range(len(W)) for j in range(i + 1, len(W) + 1)}      # (a tela junta o rótulo e o valor)
+            servem += [(tela, p, aspa) for p in sorted((x for x in pedacos if len(x) >= 5), key=len, reverse=True) for aspa in [next((a for a in ("'", '"') if codigo.count(a + p + a) == 1), None)] if aspa]
+    sorte.shuffle(servem)
+    for tela, texto, aspa in servem:
+        for jeito in sorte.sample(JEITOS, len(JEITOS)):
+            novo = estraga(texto, jeito, sorte)
+            if novo is not None and novo != texto:
+                return {'id': 'gerado-%d' % int(time.time() * 1000), 'habilidade': 'ler tela', 'jeito': jeito, 'troca': {'arquivo': 'app.js', 'de': aspa + texto + aspa, 'para': aspa + novo + aspa},
+                        'gabarito': {'tela': tela, 'antes': texto, 'depois': novo or '\u0000'}}
     return None
 
 
-def roda(www, pasta, abre, telas, ir, ler, log=print, ex=None):
-    """o exercício inteiro: escolhe, monta a cópia, lê as telas nas duas (abre(www) → um aparelho), compara, confere e anota.
-    Volta a frase para o dono. abre/ir/ler vêm do aparelho (a prova troca por um de mentira)."""
-    A1 = abre(www); hoje = le_telas(A1, telas, ir, ler)   # primeiro o app de hoje: é dele que nasce o exercício (infinito)
-    if not ex:
-        try: ex = gera(hoje, open(os.path.join(www, 'app.js'), encoding='utf-8').read())
-        except OSError: ex = None
-        ex = ex or escolhe(pasta)
-    if not ex: return 'Não consegui inventar um exercício nesta versão do app, senhor.'
-    copia = os.path.join(pasta, 'exercicio-copia')
-    m = monta(www, ex, copia)
-    if m: return 'Não deu, senhor: %s.' % m
-    A2 = abre(copia); copia_t = le_telas(A2, telas, ir, ler)
-    achados = compara(hoje, copia_t); certo = confere(achados, ex['gabarito'])
-    ok, n = placar(pasta, ex, certo, achados)
-    log('estudo: %s %s' % (ex['id'], 'acertou' if certo else 'errou'))
-    return '%s %s Placar: %d de %d.' % (frase(achados), 'ACERTEI, senhor.' if certo else 'ERREI, senhor — a resposta certa estava em outro lugar.', ok, n)
+def estraga(t, jeito, sorte):
+    """→ o texto com o defeito, ou None: este jeito não serve para ele"""
+    if jeito == 'some': return ''
+    if jeito == 'acento': return unicodedata.normalize('NFC', ''.join(c for c in unicodedata.normalize('NFD', t) if unicodedata.category(c) != 'Mn'))
+    if jeito == 'numero':
+        D = [m.start() for m in re.finditer(r'\d', t)]
+        if not D: return None
+        i = sorte.choice(D); return t[:i] + str((int(t[i]) + 1 + sorte.randrange(8)) % 10) + t[i + 1:]
+    L = [i for i, c in enumerate(t) if c.isalpha()]
+    if len(L) < 4: return None
+    i = sorte.choice(L[1:]); return t[:i] + t[i + 1:]
+
+
+def da_reserva():
+    """um que ele ainda não acertou; acertou todos, qualquer um"""
+    certos = {l['exercicio'] for l in placar.linhas('exercicio') if l.get('acertou') and l.get('exercicio')}; L = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(RESERVA, '*.json')))]
+    return random.choice([e for e in L if e['id'] not in certos] or L) if L else None
+
+
+def monta(www, ex, copia):
+    """a cópia do app, com o defeito → '' ou por que não deu"""
+    t = ex['troca']; codigo = open(os.path.join(www, t['arquivo']), encoding='utf-8').read()
+    if codigo.count(t['de']) != 1: return 'o exercício %s não cabe nesta versão do app' % ex['id']
+    shutil.rmtree(copia, ignore_errors=True); shutil.copytree(www, copia)
+    with open(os.path.join(copia, t['arquivo']), 'w', encoding='utf-8') as f: f.write(codigo.replace(t['de'], t['para']))
+    return ''
+
+
+# ── O QUE ELE ACHOU ─────────────────────────────────────────────────────────────────────────────
+
+def compara(hoje, copia):
+    """tela por tela: o que sumiu, e o que apareceu. A ordem não importa"""
+    L = [{'tela': t, 'falta': sorted(set(hoje[t] or []) - set(copia.get(t) or [])), 'novo': sorted(set(copia.get(t) or []) - set(hoje[t] or []))} for t in hoje]
+    return [a for a in L if a['falta'] or a['novo']]
+
+
+def acertou(achou, g):
+    """◇ achou a tela certa, e nela o texto de antes sumiu, ou o estragado apareceu?"""
+    return any(a['tela'] == g['tela'] and (any(g['antes'] in x for x in a['falta']) or any(g['depois'] in x for x in a['novo'])) for a in achou)
+
+
+def conta(achou):
+    if not achou: return 'Não achei diferença nenhuma entre a cópia e o app de hoje.'
+    a, mais = achou[0], len(achou) - 1; partes = ['%s "%s"' % (v, a[k][0][:60]) for k, v in (('falta', 'sumiu'), ('novo', 'apareceu')) if a[k]]
+    return 'Achei na tela %s: %s.' % (a['tela'], ' e '.join(partes)) + (' (e mais %d diferença%s)' % (mais, 's' if mais > 1 else '') if mais else '')

@@ -1,4 +1,4 @@
-"""AS MÃOS: tocar um botão, ir a uma tela, tirar a foto, no aparelho de quem pede (maos/aparelho), sem motor nenhum. O código acha o alvo: o nome de uma tela que o mapa conhece
+"""AS MÃOS: tocar um botão, ir a uma tela, tirar a foto, com o corpo de quem pede (maos/gestos), sem motor nenhum. O código acha o alvo: o nome de uma tela que o mapa conhece
 (caminhos), e os botões que estão na tela agora. O que a frase nomeia, na ordem em que foi dito: “aperta ajustes e depois atualização” são dois toques.
 
     REFAZ O QUE JÁ APRENDEU: os passos que a ficha guardou, um de cada vez, até o primeiro que não der (receita)
@@ -22,15 +22,15 @@ def maos(busca, robo, quem=None, passos=None):
 
 def _o_que_a_frase_nomeia(busca, quem):
     """os alvos, na ordem; e a foto, se ela a pede"""
-    import aparelho; resto, telas, fez, usadas = _palavras(busca), _telas(), [], []
+    import gestos; resto, telas, fez, usadas = _palavras(busca), _telas(), [], []
     for _ in range(GESTOS):
         botao, usou = _acha_botao(resto, _na_tela(quem)); t = None if botao else _tela_da_frase(resto, telas)
         if not botao and not t: break
-        usou = usou or _palavras(t['tela']); r = str(aparelho.pede(quem, {'faz': 'toca', 'texto': botao} if botao else {'faz': 'vai', 'tela': t['tela']})); fez.append(r); usadas += usou
+        usou = usou or _palavras(t['tela']); r = str(gestos.pede(quem, {'faz': 'toca', 'texto': botao} if botao else {'faz': 'vai', 'tela': t['tela']})); fez.append(r); usadas += usou
         if not r.startswith(DEU): break
         resto = _depois(resto, usou)
     if any(w in FOTO and w not in usadas for w in _palavras(busca)) and all(r.startswith(DEU) for r in fez):      # (um botão que se chama “foto” já gastou a palavra)
-        r = aparelho.pede(quem, {'faz': 'foto'}); marca = _guarda_a_foto(r) if isinstance(r, dict) and r.get('jpg') else None
+        r = gestos.pede(quem, {'faz': 'foto'}); marca = _guarda_a_foto(r) if isinstance(r, dict) and r.get('jpg') else None
         if marca: return marca + ' ' + '; '.join(fez + ['tirei a foto'])
         fez.append('não deu a foto: %s' % str(r.get('erro') if isinstance(r, dict) else r)[:120])
     return '; '.join(fez)
@@ -42,17 +42,17 @@ class _Receita:
     def __init__(self, busca, robo, quem): self.busca, self.robo, self.quem, self.resto, self.leu, self.fotos = busca, robo, quem, _palavras(busca), [], []
 
     def refaz(self, passos):
-        import aparelho; conta, deu, feitos = aparelho.executa(passos, self._um)
+        import gestos; conta, deu, feitos = gestos.executa(passos, self._um)
         if not deu: return 'não achei como fazer agora: ' + conta
         return ' '.join(self.fotos[:1] + ['\n'.join(self.leu) if self.leu else '; '.join(str(r) for _, r in feitos)])      # (a foto na frente: o corte do tamanho nunca a parte)
 
     def _um(self, g):
-        """UM passo → o que aconteceu, em palavras: é por elas que aparelho.executa sabe se deu"""
-        import aparelho
+        """UM passo → o que aconteceu, em palavras: é por elas que gestos.executa sabe se deu"""
+        import gestos
         if g.get('ferramenta') or g.get('programa'): return self._le(g)
         g, usou, nao_achei = self._alvo(dict(g))
         if nao_achei: return nao_achei
-        r = aparelho.pede(self.quem, g)
+        r = gestos.pede(self.quem, g)
         if str(r).startswith('sem o meu corpo'): return 'não achei o meu corpo no celular agora'
         if not isinstance(r, dict):
             if usou and str(r).startswith(DEU): self.resto = _depois(self.resto, usou)
@@ -92,7 +92,7 @@ def _telas(): return sorted(caminhos.mapa().values(), key=lambda v: -len(caminho
 
 
 def _na_tela(quem):
-    import aparelho; o = aparelho.pede(quem, {'faz': 'olha'}); return o.get('textos', []) if isinstance(o, dict) else []
+    import gestos; o = gestos.pede(quem, {'faz': 'olha'}); return o.get('textos', []) if isinstance(o, dict) else []
 
 
 def _onde(W, pedaco): return next((i for i in range(len(W) - len(pedaco) + 1) if W[i:i + len(pedaco)] == pedaco), None)
@@ -125,14 +125,14 @@ def _tela_da_frase(W, telas):
 
 def _guarda_a_foto(r):
     """a foto que o corpo tirou → a marca com que a conversa a põe no balão (saida.arquivo); None = não veio foto"""
-    import aparelho; from resposta_da_cabeca import FOTOS
-    n = 'corpo-%d.jpg' % int(time.time() * 1000); return 'ARQUIVO{fotos/%s}' % n if aparelho.guarda_foto(r, os.path.join(FOTOS, n)) else None
+    import gestos; from resposta_da_cabeca import FOTOS
+    n = 'corpo-%d.jpg' % int(time.time() * 1000); return 'ARQUIVO{fotos/%s}' % n if gestos.guarda_foto(r, os.path.join(FOTOS, n)) else None
 
 
 # ── o exercício do bug ──────────────────────────────────────────────────────────────────────────────
 
 def exercicio_do_bug(busca, robo, quem=None):
-    """uns dois minutos, no PC (aparelho.exercicio)"""
+    """uns dois minutos, no navegador do PC (escola/exercicio)"""
     if not quem: return ''
     if casa.na_nuvem(): return 'não dá daqui: o exercício é no PC, e agora eu estou na nuvem'
-    import aparelho; r = aparelho.exercicio(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]
+    import exercicio; r = exercicio.faz(casa.pc_central('aprendizado')); return r[:1].lower() + r[1:]

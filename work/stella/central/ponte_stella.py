@@ -142,7 +142,7 @@ def laco(CX, avisa=print):
             open(f, 'w', encoding='utf-8').write('\n'.join(L) + '\n')
         except Exception: pass
     log('ponte da Stella ligada'); pedido_do_app._SINAL['log'] = log
-    for ao_lado in (lambda: central_stella.conta_a_escola(CX, log), lambda: aquece(CX, log), lambda: _os_aparelhos_dos_olhos(log)): threading.Thread(target=ao_lado, daemon=True).start()
+    for ao_lado in (lambda: central_stella.conta_a_escola(CX, log), lambda: aquece(CX, log), lambda: _o_canal_dos_olhos(log)): threading.Thread(target=ao_lado, daemon=True).start()
     try: retoma_os_pedidos(CX, log)
     except Exception as e: log('os pedidos que ficaram no meio (segue): %s' % str(e)[:200])
     while True: ACORDA.clear(); volta(CX, log); ACORDA.wait()
@@ -169,7 +169,7 @@ def aquece(CX, log=print):
     except Exception as e: log('aquecer (segue frio): %s' % str(e)[:160])
 
 
-def _os_aparelhos_dos_olhos(log=print):
-    """a sessão do Argus no PC e os olhos dela pedem gestos pela pasta (maos/olho.py); os aparelhos moram neste processo"""
-    try: import aparelho; aparelho.atende_pasta(log)
-    except Exception as e: log('os aparelhos dos olhos (sem o canal dos olhos): %s' % str(e)[:160])
+def _o_canal_dos_olhos(log=print):
+    """a sessão da cabeça e os olhos dela, que são outro processo, pedem os gestos por aqui (maos/canal): o corpo mora neste"""
+    try: import canal; canal.atende(log)
+    except Exception as e: log('o canal dos olhos não abriu: %s' % str(e)[:160])

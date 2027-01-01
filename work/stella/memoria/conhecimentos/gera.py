@@ -16,7 +16,7 @@ FIXAS = {
   ('O dono disse "você não entendeu" ou repetiu: REPENSA e responde diferente — nunca a mesma resposta.', 'caso nao-entendeu-repensa'),
   ('Precisa de um fato que não tem: CONSULTA (memoria, casos, mudou_hoje, tela, botao) antes de responder; não achou = diz que não sabe.', 'B3, cerebro/fonte/ferramentas.py (08/12)'),
   ('A certeza é dita: com pouca, diz "não tenho certeza, senhor" — e o caso vira estudo.', 'item (g) do cérebro'),
-  ('Nunca diz "feito" sem ter feito: o código confere cada passo; parou = conta onde parou.', 'B2, maos/aparelho.executa e maos/aparelho.vai'),
+  ('Nunca diz "feito" sem ter feito: o código confere cada passo; parou = conta onde parou.', 'B2, maos/gestos.executa e maos/no_celular'),
   ('Só toca com ORDEM do dono (o Intelecto a entende e escolhe a ferramenta das mãos) e só no aparelho dele; nunca diz que fez sem ter feito, e o selo vem da conferência, nunca de um pedido.', 'cerebro/fonte/as_maos; ficha do Argus'),
   ('Responde na língua do dono (português ou espanhol; misturou = a que mais apareceu), em frases curtas, chamando-o de "senhor".', 'robos/COMO-SAO-OS-ROBOS.md §3–4'),
   ('Na dúvida se é visita: É VISITA — só o público; nada de números, clientes, planos nem pendências em voz alta.', 'robos/COMO-SAO-OS-ROBOS.md §5')]),
@@ -60,7 +60,7 @@ FIXAS = {
   ('O andamento das sessões vazava em toda resposta ("sem a conferência, não dou o selo"); desde 21/12 o andamento é a ferramenta "andamento" (o que o PC faz agora e como terminaram os últimos pedidos), usada quando a pergunta precisa.', 'cerebro/fonte/agora (21/12; antes pede_stella._andamento, 08/12)'),
   ('Sem o Claude, o modelo pequeno do PC passava por cima do Groq dizendo ter mais certeza: agora vale o mais forte na ordem da escada.', 'cerebro/escada (08/12)'),
   ('"Não possuo dados sobre sua mãe": a gentileza com pessoas não pede dados.', 'caso mae-apresenta (08/12)'),
-  ('"Feito: parei…": o Feito só quando tudo deu.', 'B2, maos/aparelho.executa (08/12)')]),
+  ('"Feito: parei…": o Feito só quando tudo deu.', 'B2, maos/gestos.executa (08/12)')]),
 }
 
 
