@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | o código pelo circuito: O CÉREBRO | work/stella/cerebro |
 
 ## Fila
 
