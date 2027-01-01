@@ -14,7 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
-| CLAUDINHO | os livros de conversar e de pensar | work/stella/escola/intelecto/base/fala-em-conversa/06-conversar-e-contar-o-que-disse.json, work/stella/escola/intelecto/base/tempo-livre/08-cada-tempo-a-sua-mesa.json |
+| CLAUDINHO | o app do Teste: o filme | ../lafouch-app/src/nucleo/filme.js |
 
 ## Fila
 
