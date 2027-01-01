@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "a conferidora vê o nome escondido",
- "arquivos": [
-  "work/stella/robos/argus/setor_codigo/conferidora.py"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798796863.92159,
+   "r": "a conferidora vê o nome escondido (só local)"
+  },
   {
    "t": 1798796238.3350568,
    "r": "a conferidora tranca o que já tem o selo (só local)"
@@ -40,10 +42,6 @@
   {
    "t": 1798745536.8657794,
    "r": "passagem anotada: cerca do celular desfeita; próximo passo = eliminar o caminho velho das palavras (ver a tela do dono vira ferramenta)"
-  },
-  {
-   "t": 1798744459.4453616,
-   "r": "câmera da pesquisa funcionando (v820); remendo retirado; sem função duplicada no código da Stella; faltam 3 testes na mesa"
   }
  ],
  "bateria": {
