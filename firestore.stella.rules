@@ -33,9 +33,9 @@ service cloud.firestore {
       allow delete: if dono();
     }
     // TESTE (06/12/2026): o LIVRO DAS COTAS — os crachás da Stella somam (números que só crescem; 'estado' guarda o tamanho de agora)
-    // e marcam <cota>_fechado; o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
+    // e marcam <cota>_fechado e <cota>_aviso (o aviso já dado); o dono e os robôs leem; ninguém apaga; a página 'plano' é do dono e do Argus do PC (o que ele leu nas páginas)
     function cotaOk(p, d, a) {
-      return d.keys().hasOnly(['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_mes_usd_fechado', 'claude_reserva_usd_fechado', 'estudo_claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado'])
+      return d.keys().hasOnly(['claude_mes_usd', 'claude_reserva_usd', 'estudo_claude_usd', 'groq', 'cloudrun_vcpu_s', 'cloudrun_gib_s', 'cloudbuild_min', 'testlab_fisico_min', 'testlab_virtual_min', 'imagens_gb', 'claude_mes_usd_fechado', 'claude_reserva_usd_fechado', 'estudo_claude_usd_fechado', 'groq_fechado', 'cloudrun_vcpu_s_fechado', 'cloudrun_gib_s_fechado', 'cloudbuild_min_fechado', 'testlab_fisico_min_fechado', 'testlab_virtual_min_fechado', 'imagens_gb_fechado', 'claude_mes_usd_aviso', 'claude_reserva_usd_aviso', 'estudo_claude_usd_aviso', 'groq_aviso', 'cloudrun_vcpu_s_aviso', 'cloudrun_gib_s_aviso', 'cloudbuild_min_aviso', 'testlab_fisico_min_aviso', 'testlab_virtual_min_aviso', 'imagens_gb_aviso', 'claude_mes_usd_falta'])
           && (!('claude_mes_usd' in d) || (d.claude_mes_usd is number && (p == 'estado' || d.claude_mes_usd >= a.get('claude_mes_usd', 0))))
           && (!('claude_reserva_usd' in d) || (d.claude_reserva_usd is number && (p == 'estado' || d.claude_reserva_usd >= a.get('claude_reserva_usd', 0))))
           && (!('estudo_claude_usd' in d) || (d.estudo_claude_usd is number && (p == 'estado' || d.estudo_claude_usd >= a.get('estudo_claude_usd', 0))))
@@ -55,7 +55,18 @@ service cloud.firestore {
           && (!('cloudbuild_min_fechado' in d) || d.cloudbuild_min_fechado is bool)
           && (!('testlab_fisico_min_fechado' in d) || d.testlab_fisico_min_fechado is bool)
           && (!('testlab_virtual_min_fechado' in d) || d.testlab_virtual_min_fechado is bool)
-          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool);
+          && (!('imagens_gb_fechado' in d) || d.imagens_gb_fechado is bool)
+          && (!('claude_mes_usd_aviso' in d) || d.claude_mes_usd_aviso is number)
+          && (!('claude_reserva_usd_aviso' in d) || d.claude_reserva_usd_aviso is number)
+          && (!('estudo_claude_usd_aviso' in d) || d.estudo_claude_usd_aviso is number)
+          && (!('groq_aviso' in d) || d.groq_aviso is number)
+          && (!('cloudrun_vcpu_s_aviso' in d) || d.cloudrun_vcpu_s_aviso is number)
+          && (!('cloudrun_gib_s_aviso' in d) || d.cloudrun_gib_s_aviso is number)
+          && (!('cloudbuild_min_aviso' in d) || d.cloudbuild_min_aviso is number)
+          && (!('testlab_fisico_min_aviso' in d) || d.testlab_fisico_min_aviso is number)
+          && (!('testlab_virtual_min_aviso' in d) || d.testlab_virtual_min_aviso is number)
+          && (!('imagens_gb_aviso' in d) || d.imagens_gb_aviso is number)
+          && (!('claude_mes_usd_falta' in d) || (d.claude_mes_usd_falta is number && d.claude_mes_usd_falta >= 0));
     }
     // o PLANO DO MÊS (08/12): um dado só — o plano do Claude, o dia em que renova e o teto da reserva (US$ por mês)
     function planoValores(d) {
