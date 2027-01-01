@@ -1,10 +1,12 @@
 {
  "nome": "CLAUDINHO",
- "agora": "o código pelo circuito: O CÉREBRO",
- "arquivos": [
-  "work/stella/cerebro"
- ],
+ "agora": "",
+ "arquivos": [],
  "ultimas": [
+  {
+   "t": 1798792256.9240623,
+   "r": "o circuito pronto (104 desenhos), e a conferidora: olha a tela, entrega o mapa do arquivo, confere o código e tranca os arquivos da Stella no computador. Nada do código da Stella mudou"
+  },
   {
    "t": 1798769123.78877,
    "r": "o código pelo circuito: a parte do PC inteira (plantão, nuvem, Central, Claudinho, casas, bateria)"
@@ -40,10 +42,6 @@
   {
    "t": 1798740937.2716744,
    "r": "circuito fechado: 69 de 69 páginas relidas contra o código, sem caixa solta; ficam as setas dos quadros densos"
-  },
-  {
-   "t": 1798740724.088644,
-   "r": "circuito: 62 páginas relidas por dentro, 5 só com endereço, repetidas viraram porta; pendências no caderno"
   }
  ],
  "bateria": {
