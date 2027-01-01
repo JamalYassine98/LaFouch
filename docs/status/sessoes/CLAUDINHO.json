@@ -1,7 +1,9 @@
 {
  "nome": "CLAUDINHO",
- "agora": "",
- "arquivos": [],
+ "agora": "a conferidora do código na casa do fiscal",
+ "arquivos": [
+  "work/stella/robos/argus/setor_codigo/conferidora.py"
+ ],
  "ultimas": [
   {
    "t": 1798792256.9240623,

@@ -14,6 +14,7 @@
 
 | Sessão | Agora | Arquivos |
 |---|---|---|
+| CLAUDINHO | a conferidora do código na casa do fiscal | work/stella/robos/argus/setor_codigo/conferidora.py |
 
 ## Fila
 
